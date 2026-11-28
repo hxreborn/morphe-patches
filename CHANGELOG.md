@@ -1,3 +1,11 @@
+## [1.90.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.90.0-dev.3...v1.90.0-dev.4) (2026-11-28)
+
+### New Features
+
+* **Proton - Floating navigation bar:** add rim and sheen to glass bar ([16c42d0](https://github.com/hxreborn/morphe-patches/commit/16c42d07925addb824b349bd26a3a563a85641bc))
+* **Proton Pass - Floating navigation bar:** add sliding glass highlight ([c164fcc](https://github.com/hxreborn/morphe-patches/commit/c164fccd4f74949ba135ec237ea7e07bd6059773))
+* **Proton VPN - Floating navigation bar:** improve liquid glass bar ([26e0dec](https://github.com/hxreborn/morphe-patches/commit/26e0decfbf88e6cf451efa25575f58314e64de6d))
+
 ## [1.90.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.90.0-dev.2...v1.90.0-dev.3) (2026-11-28)
 
 ### Bug Fixes

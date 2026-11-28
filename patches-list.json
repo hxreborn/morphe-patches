@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.90.0-dev.3",
+  "version": "1.90.0-dev.4",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -6832,7 +6832,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Adds optional floating navigation with adjustable blur and glass.",
+      "description": "Adds an option to show the navigation bar as a floating capsule, with optional frosted glass and the content behind it blurred. Glass requires Android 12 or later.",
       "default": true,
       "category": null,
       "compatiblePackages": [
