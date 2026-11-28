@@ -11,6 +11,8 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pepper.analytics.disableAnalyticsPatch
+import app.morphe.patches.shared.misc.pepper.blankRequestArgument
+import app.morphe.patches.shared.misc.pepper.parameterIndexAnnotatedWith
 import app.morphe.patches.shared.misc.pepper.replaceStringConstants
 import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.Opcode
@@ -24,6 +26,7 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val MINIMUM_OPTIONAL_SERVICE_COUNT = 12
 private const val ADVERTISING_SERVICE_NAME = "GOOGLE_ADS"
+private const val EXPECTED_DEVICE_REQUEST_COUNT = 2
 private const val BLOCKED_IDENTITY_ENDPOINT = "http://127.0.0.1:1/identity-v2/"
 
 private val advertisingInitializers = listOf(
@@ -53,7 +56,7 @@ private val optionalServiceNames = setOf(
 @Suppress("unused")
 val disableTrackingVendorsPatch = patch(
     name = "Disable tracking vendors",
-    description = "Keeps every optional vendor and SDK off, whatever the privacy screen says.",
+    description = "Keeps every optional vendor and SDK off, whatever the privacy screen says, and withholds the advertising ID.",
 ) {
     compatibleWith(AppCompatibilities.CHOLLOMETRO, AppCompatibilities.PEPPER)
 
@@ -72,6 +75,11 @@ val disableTrackingVendorsPatch = patch(
         advertisingInitializers.forEach { (definingClass, name) ->
             advertisingInitializerFingerprint(definingClass, name).matchAll().forEach { it.method.returnEarly() }
         }
+        AdvertisingIdRequestFingerprint.matchAll(EXPECTED_DEVICE_REQUEST_COUNT..EXPECTED_DEVICE_REQUEST_COUNT)
+            .map { it.method }
+            .forEach { request ->
+                blankRequestArgument(request, request.parameterIndexAnnotatedWith(ADVERTISING_ID_PARAMETER))
+            }
     }
 }
 

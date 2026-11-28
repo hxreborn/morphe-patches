@@ -4,18 +4,12 @@
  */
 package app.morphe.patches.shared.misc.pepper.history
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pepper.analytics.WorkSuccessFingerprint
 import app.morphe.patches.shared.misc.pepper.analytics.returnWorkSuccess
-import app.morphe.patches.shared.misc.smali.descriptor
-import app.morphe.patches.shared.misc.smali.registerWidth
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import app.morphe.patches.shared.misc.pepper.blankRequestArgument
+import app.morphe.patches.shared.misc.pepper.parameterIndexAnnotatedWith
 
 private const val MINIMUM_SEEN_TRACKED_REQUEST_COUNT = 5
 
@@ -24,12 +18,6 @@ private val historyWorkerTypes = listOf(
     "Lcom/pepper/backroundjobs/worker/PostShareThreadWorker;",
     "Lcom/pepper/backroundjobs/worker/SendPressedNotificationOcularEventWorker;",
 )
-
-private fun Instruction.argumentRegister(position: Int) = when (this) {
-    is FiveRegisterInstruction -> listOf(registerC, registerD, registerE, registerF, registerG)[position]
-    is RegisterRangeInstruction -> startRegister + position
-    else -> error("Unexpected call instruction $opcode")
-}
 
 @Suppress("unused")
 val disableBrowsingHistoryPatch = patch(
@@ -49,17 +37,7 @@ val disableBrowsingHistoryPatch = patch(
             "Expected at least $MINIMUM_SEEN_TRACKED_REQUEST_COUNT seen-tracked requests, got ${requests.size}"
         }
         requests.forEach { request ->
-            val requestDescriptor = descriptor(request)
-            val parameterIndex = request.markAsSeenParameterIndex()
-            val position = 1 + request.parameterTypes.take(parameterIndex).sumOf { it.registerWidth() }
-            requestCallFingerprint(request).matchAll().forEach { call ->
-                call.method.implementation!!.instructions.withIndex().filter { (_, instruction) ->
-                    ((instruction as? ReferenceInstruction)?.reference as? MethodReference)
-                        ?.let(::descriptor) == requestDescriptor
-                }.reversed().forEach { (index, instruction) ->
-                    call.method.addInstruction(index, "const/16 v${instruction.argumentRegister(position)}, 0x0")
-                }
-            }
+            blankRequestArgument(request, request.parameterIndexAnnotatedWith(MARK_AS_SEEN_PARAMETER))
         }
     }
 }

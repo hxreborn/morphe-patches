@@ -9,10 +9,16 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patches.shared.misc.pepper.parameterIndexAnnotatedWith
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
+internal const val ADVERTISING_ID_PARAMETER = "advertising_id"
 internal const val IDENTITY_ENDPOINT = "https://api.rlcdn.com/api/identity/v2/"
+
+internal object AdvertisingIdRequestFingerprint : Fingerprint(
+    custom = { method, _ -> method.parameterIndexAnnotatedWith(ADVERTISING_ID_PARAMETER) >= 0 },
+)
 
 internal object IdentityEndpointFingerprint : Fingerprint(
     strings = listOf(IDENTITY_ENDPOINT),
