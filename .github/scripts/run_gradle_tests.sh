@@ -14,6 +14,6 @@ for attempt in $(seq 1 "$attempts"); do
     exit "$status"
   fi
   echo "::warning::A dependency download failed (attempt $attempt of $attempts)"
-  sleep 30
+  if [ "$attempt" -lt "$attempts" ]; then sleep 30; fi
 done
 exit "$status"

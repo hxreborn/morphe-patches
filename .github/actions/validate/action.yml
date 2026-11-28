@@ -1,0 +1,66 @@
+name: Validate bundle
+description: Run script, patch and extension checks before building or publishing
+runs:
+  using: composite
+  steps:
+    - name: Setup Java
+      uses: actions/setup-java@v6
+      with:
+        distribution: 'temurin'
+        java-version: '21'
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 'lts/*'
+        cache: 'npm'
+
+    - name: Setup Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+
+    - name: Fetch the README assets branch
+      shell: bash
+      run: bash .github/scripts/fetch_assets.sh
+
+    - name: Install script test dependencies
+      shell: bash
+      run: python -m pip install --retries 3 --timeout 30 requests fonttools==4.68.0 brotli==1.2.1
+
+    - name: Run script tests
+      shell: bash
+      run: bash .github/scripts/run_script_tests.sh
+
+    - name: Validate Gradle wrapper
+      uses: gradle/actions/wrapper-validation@v6
+
+    - name: Restore Robolectric runtime jars
+      id: robolectric-cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.m2/repository/org/robolectric
+        key: robolectric-${{ github.sha }}
+        restore-keys: robolectric-
+
+    - name: Run tests
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      shell: bash
+      run: .github/scripts/run_gradle_tests.sh :patches:test :testExtensions :checkExtensions
+
+    - name: List Robolectric runtime jars
+      id: robolectric-jars
+      if: always()
+      shell: bash
+      run: |
+        jars=$(find ~/.m2/repository/org/robolectric -name '*.jar' 2>/dev/null | sort | sha256sum | cut -c1-16)
+        echo "key=robolectric-$jars" >> "$GITHUB_OUTPUT"
+
+    - name: Save Robolectric runtime jars
+      if: always() && steps.robolectric-jars.outputs.key != steps.robolectric-cache.outputs.cache-matched-key
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.m2/repository/org/robolectric
+        key: ${{ steps.robolectric-jars.outputs.key }}
+
