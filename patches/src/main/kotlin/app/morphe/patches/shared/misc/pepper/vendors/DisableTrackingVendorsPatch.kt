@@ -12,6 +12,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pepper.analytics.disableAnalyticsPatch
 import app.morphe.patches.shared.misc.pepper.blankRequestArgument
+import app.morphe.patches.shared.misc.pepper.isStringConstant
 import app.morphe.patches.shared.misc.pepper.parameterIndexAnnotatedWith
 import app.morphe.patches.shared.misc.pepper.replaceStringConstants
 import app.morphe.patches.shared.misc.smali.descriptor
@@ -64,8 +65,9 @@ val disableTrackingVendorsPatch = patch(
 
     execute {
         val serviceInitializer = ConsentServiceInitializerFingerprint.method
-        blankOptionalServiceIdentifiers(serviceInitializer)
-        val advertisingService = advertisingServiceField(serviceInitializer)
+        val initializerInstructions = serviceInitializer.implementation!!.instructions.toList()
+        blankOptionalServiceIdentifiers(serviceInitializer, initializerInstructions)
+        val advertisingService = advertisingServiceField(initializerInstructions)
         skipAdvertisingServiceAddition(advertisingService)
         rejectAdvertisingVendorConsent(advertisingService)
 
@@ -76,15 +78,14 @@ val disableTrackingVendorsPatch = patch(
             advertisingInitializerFingerprint(definingClass, name).matchAll().forEach { it.method.returnEarly() }
         }
         AdvertisingIdRequestFingerprint.matchAll(EXPECTED_DEVICE_REQUEST_COUNT..EXPECTED_DEVICE_REQUEST_COUNT)
-            .map { it.method }
-            .forEach { request ->
+            .forEach { match ->
+                val request = match.method
                 blankRequestArgument(request, request.parameterIndexAnnotatedWith(ADVERTISING_ID_PARAMETER))
             }
     }
 }
 
-private fun blankOptionalServiceIdentifiers(serviceInitializer: MutableMethod) {
-    val instructions = serviceInitializer.implementation!!.instructions.toList()
+private fun blankOptionalServiceIdentifiers(serviceInitializer: MutableMethod, instructions: List<Instruction>) {
     val optionalServiceIndexes = instructions.withIndex().filter { (_, instruction) ->
         instruction.isStringConstant() && (instruction as ReferenceInstruction).stringValue() in optionalServiceNames
     }.map { it.index }
@@ -99,13 +100,12 @@ private fun blankOptionalServiceIdentifiers(serviceInitializer: MutableMethod) {
     }
 }
 
-private fun advertisingServiceField(serviceInitializer: MutableMethod): FieldReference {
-    val instructions = serviceInitializer.implementation!!.instructions.toList()
+private fun advertisingServiceField(instructions: List<Instruction>): FieldReference {
     val nameIndex = instructions.indexOfFirst {
         it.isStringConstant() && (it as ReferenceInstruction).stringValue() == ADVERTISING_SERVICE_NAME
     }
     check(nameIndex >= 0) { "Advertising service name $ADVERTISING_SERVICE_NAME not found" }
-    return instructions.drop(nameIndex).first { it.opcode == Opcode.SPUT_OBJECT }
+    return instructions.subList(nameIndex, instructions.size).first { it.opcode == Opcode.SPUT_OBJECT }
         .let { (it as ReferenceInstruction).reference as FieldReference }
 }
 
@@ -146,7 +146,5 @@ private fun List<Instruction>.identifierIndex(nameIndex: Int): Int {
     check(this[identifierIndex].isStringConstant()) { "Consent service identifier is not a string constant" }
     return identifierIndex
 }
-
-private fun Instruction.isStringConstant() = opcode == Opcode.CONST_STRING || opcode == Opcode.CONST_STRING_JUMBO
 
 private fun ReferenceInstruction.stringValue() = (reference as StringReference).string

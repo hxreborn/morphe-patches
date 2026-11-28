@@ -7,14 +7,17 @@ package app.morphe.patches.shared.misc.pepper
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
+internal fun Instruction.isStringConstant() = opcode == Opcode.CONST_STRING || opcode == Opcode.CONST_STRING_JUMBO
+
 internal fun MutableMethod.replaceStringConstants(old: String, new: String) {
     implementation!!.instructions.withIndex()
         .filter { (_, instruction) ->
-            (instruction.opcode == Opcode.CONST_STRING || instruction.opcode == Opcode.CONST_STRING_JUMBO) &&
+            instruction.isStringConstant() &&
                 (instruction as ReferenceInstruction).reference.let { (it as StringReference).string == old }
         }
         .forEach { (index, instruction) ->

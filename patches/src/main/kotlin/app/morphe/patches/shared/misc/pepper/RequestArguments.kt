@@ -8,8 +8,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patches.shared.misc.smali.descriptor
-import app.morphe.patches.shared.misc.smali.registerWidth
-import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patches.shared.misc.smali.parameterPosition
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -23,10 +22,6 @@ internal fun Method.parameterIndexAnnotatedWith(value: String) = parameters.inde
         annotation.elements.any { (it.value as? StringEncodedValue)?.value == value }
     }
 }
-
-private fun requestCallFingerprint(request: Method) = Fingerprint(
-    filters = listOf(methodCall(smali = descriptor(request))),
-)
 
 private fun Instruction.argumentRegister(position: Int) = when (this) {
     is FiveRegisterInstruction -> listOf(registerC, registerD, registerE, registerF, registerG)[position]
@@ -45,9 +40,8 @@ internal fun blankRequestArgument(request: Method, parameterIndex: Int) {
             "const/16 v$register, 0x0"
         }
     }
-    val receiver = if (AccessFlags.STATIC.isSet(request.accessFlags)) 0 else 1
-    val position = receiver + request.parameterTypes.take(parameterIndex).sumOf { it.registerWidth() }
-    requestCallFingerprint(request).matchAll().forEach { call ->
+    val position = request.parameterPosition(parameterIndex)
+    Fingerprint(filters = listOf(methodCall(smali = requestDescriptor))).matchAll().forEach { call ->
         call.method.implementation!!.instructions.withIndex().filter { (_, instruction) ->
             ((instruction as? ReferenceInstruction)?.reference as? MethodReference)
                 ?.let(::descriptor) == requestDescriptor
