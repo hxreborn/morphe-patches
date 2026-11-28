@@ -3,6 +3,7 @@ app/hxreborn/extension/protonvpn/SplitTunnelingAppAdapter
 app/hxreborn/extension/protonvpn/SplitTunnelingAppList
 app/hxreborn/extension/protonvpn/SplitTunnelingAppRow
 app/hxreborn/extension/protonvpn/SplitTunnelingCategory
+app/hxreborn/extension/protonvpn/SplitTunnelingReconnect
 app/hxreborn/extension/protonvpn/SplitTunnelingRuleEditor
 app/hxreborn/extension/protonvpn/SplitTunnelingRuleEditor$1
 app/hxreborn/extension/protonvpn/SplitTunnelingRuleMatcher

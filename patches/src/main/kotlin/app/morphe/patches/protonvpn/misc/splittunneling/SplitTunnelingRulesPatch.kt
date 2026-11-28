@@ -8,6 +8,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
@@ -23,14 +24,18 @@ import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.addSettingsRowMethod
 import app.morphe.patches.shared.misc.proton.forwardStub
 import app.morphe.patches.shared.misc.proton.markPatchApplied
+import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import java.util.logging.Logger
 
 private const val SPLIT_TUNNELING_RULES = "Lapp/hxreborn/extension/protonvpn/SplitTunnelingRules;"
 private const val SPLIT_TUNNELING_RULE_ROWS = "Lapp/hxreborn/extension/protonvpn/SplitTunnelingRuleRows;"
+private const val SPLIT_TUNNELING_RECONNECT = "Lapp/hxreborn/extension/protonvpn/SplitTunnelingReconnect;"
+private const val CAPTURE_RESULT_HANDLER = "$SPLIT_TUNNELING_RECONNECT->captureResultHandler(Ljava/lang/Object;)V"
 private const val WITH_MATCHING_APPS =
     "${SPLIT_TUNNELING_RULES}->withMatchingApps(Ljava/util/List;)Ljava/util/List;"
 private val APP_LIST_GETTERS = setOf(INCLUDED_APPS_GETTER, EXCLUDED_APPS_GETTER)
@@ -80,6 +85,32 @@ private fun addRulesRowAndSummary() {
     )
 }
 
+private fun captureSplitTunnelingResultHandler() {
+    val match = SplitTunnelingResultHandlerFingerprint.match()
+    val ipsRead = match.instructionMatches.first().index
+    val cast = match.method.getInstruction(ipsRead - 1)
+    if (cast.opcode != Opcode.CHECK_CAST) {
+        throw PatchException("No result handler cast before the read at $ipsRead in ${match.method}")
+    }
+
+    val handlerType = cast.getReference<TypeReference>()!!.type
+    val handler = (cast as OneRegisterInstruction).registerA
+    val handlerMethod = mutableClassDefBy(handlerType).methods.single().name
+    mutableClassDefBy(SPLIT_TUNNELING_RECONNECT).replaceStub(
+        "invokeResultHandler",
+        2,
+        """
+            check-cast p0, $handlerType
+            invoke-interface { p0, p1 }, $handlerType->$handlerMethod(Ljava/lang/Object;)Ljava/lang/Object;
+            return-void
+        """,
+    )
+    match.method.addInstructions(
+        ipsRead,
+        "invoke-static/range { v$handler .. v$handler }, $CAPTURE_RESULT_HANDLER",
+    )
+}
+
 @Suppress("unused")
 val splitTunnelingRulesPatch: Patch = patch(
     name = "Split tunneling rules",
@@ -103,6 +134,8 @@ val splitTunnelingRulesPatch: Patch = patch(
         } catch (ex: PatchException) {
             logger.warning("Skipped the rules row on the split tunneling screen: ${ex.message}")
         }
+
+        captureSplitTunnelingResultHandler()
 
         AppsSplitTunnelingFingerprint.method.apply {
             val reads = implementation!!.instructions.withIndex().filter { (_, instruction) ->

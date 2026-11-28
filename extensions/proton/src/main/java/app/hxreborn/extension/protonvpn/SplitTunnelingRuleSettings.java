@@ -105,6 +105,10 @@ final class SplitTunnelingRuleSettings {
         PatchSettings.setString(MATCH_COUNT, (count == UNKNOWN_MATCH_COUNT) ? "" : String.valueOf(count));
     }
 
+    static synchronized boolean matchesKnown() {
+        return !isActive() || hasCurrentMatches();
+    }
+
     static synchronized boolean hasCurrentMatches() {
         return PatchSettings.getString(MATCHES, "").startsWith(currentMatchesPrefix());
     }

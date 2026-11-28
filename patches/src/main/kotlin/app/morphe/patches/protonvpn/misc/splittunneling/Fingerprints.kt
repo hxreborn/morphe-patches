@@ -12,6 +12,7 @@ package app.morphe.patches.protonvpn.misc.splittunneling
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patches.protonvpn.misc.anchors.resourceField
@@ -37,6 +38,22 @@ internal object AppsSplitTunnelingFingerprint : Fingerprint(
         methodCall(definingClass = SPLIT_TUNNELING_SETTINGS, name = EXCLUDED_APPS_GETTER),
     ),
     strings = listOf("myPackageName"),
+)
+
+private const val SPLIT_TUNNEL_IPS_ACTIVITY = "Lcom/protonvpn/android/ui/settings/SettingsSplitTunnelIpsActivity;"
+private const val SPLIT_TUNNEL_APPS_ACTIVITY = "Lcom/protonvpn/android/ui/settings/SettingsSplitTunnelAppsActivity;"
+private const val IPS_TO_APPS_ACTIVITY_DISTANCE = 30
+
+internal object SplitTunnelingResultHandlerFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(definingClass = SPLIT_TUNNEL_IPS_ACTIVITY, opcode = Opcode.SGET_OBJECT),
+        fieldAccess(
+            definingClass = SPLIT_TUNNEL_APPS_ACTIVITY,
+            opcode = Opcode.SGET_OBJECT,
+            location = MatchAfterWithin(IPS_TO_APPS_ACTIVITY_DISTANCE),
+        ),
+    ),
 )
 
 private const val SUMMARY_TO_ICON_DISTANCE = 30
