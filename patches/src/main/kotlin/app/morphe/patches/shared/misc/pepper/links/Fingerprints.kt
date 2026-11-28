@@ -66,3 +66,10 @@ internal object AppendQueryParameterFingerprint : Fingerprint(
         methodCall(smali = "Landroid/net/Uri\$Builder;->build()Landroid/net/Uri;"),
     ),
 )
+
+internal object BrowserLaunchFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "Z",
+    parameters = listOf("Landroid/content/Context;", "Landroid/net/Uri;", "I"),
+    strings = listOf("android.intent.action.VIEW", "clipboard"),
+)
