@@ -377,6 +377,11 @@ async function run({ github, context, core, fetchImpl, retryDelayMs, formatIssue
 
   const { data: issue } = await github.rest.issues.get({ owner, repo, issue_number: issueNumber });
   if (issue.pull_request) return;
+  const {changes, sender} = context.payload;
+  if (formatIssue && context.payload.action === 'edited' && changes?.title &&
+      (!changes.body || changes.body.from === context.payload.issue.body) &&
+      (sender?.login !== issue.user?.login || MAINTAINER_ASSOCIATIONS.includes(issue.author_association)) &&
+      validTitle(issue.title)) return;
   const apps = loadApps();
   const fields = parseForm(issue.body);
   const fallback = titleParts(issue, fields, apps);
@@ -404,10 +409,6 @@ async function run({ github, context, core, fetchImpl, retryDelayMs, formatIssue
       await github.rest.issues.update({...args, title});
     }
   }
-  const editorIsMaintainer = context.payload.sender?.login !== issue.user?.login ||
-    MAINTAINER_ASSOCIATIONS.includes(issue.author_association);
-  if (task === 'title' && editorIsMaintainer && context.payload.changes?.title &&
-      !context.payload.changes.body && validTitle(issue.title)) return;
   if (task === 'title' &&
       (fallback === issue.title || labels.has('app-update') || issue.user?.type === 'Bot')) {
     await rename(fallback);
