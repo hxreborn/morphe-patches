@@ -46,8 +46,6 @@ public final class NavigationBarBackdrop {
 
     private static final String LOG_TAG = "hxProton";
 
-    private static final float CORNER_RADIUS_DP = 28f;
-
     private static SurfaceDraw bar;
 
     private NavigationBarBackdrop() {
@@ -64,7 +62,7 @@ public final class NavigationBarBackdrop {
         }
         final int strength = blurStrengthDp();
         if (strength > 0) {
-            bar = SurfaceDraw.bar(CORNER_RADIUS_DP, PatchSettings.isEnabled(GLASS_KEY, false));
+            bar = SurfaceDraw.bar(PatchSettings.isEnabled(GLASS_KEY, false));
             GlassBackdrop.startFrosted(activity, strength);
         }
     }

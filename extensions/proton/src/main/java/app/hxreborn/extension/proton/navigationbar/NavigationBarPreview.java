@@ -71,8 +71,6 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
 
     private static final int BAR_MARGIN_DP = 22;
 
-    private static final int BAR_RADIUS_DP = 28;
-
     private static final int ICON_SIZE_DP = 24;
 
     private static final int LABEL_SIZE_SP = 12;
@@ -243,7 +241,7 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
         final float top = getHeight() - margin - height;
         this.barBounds.set(margin, top, margin + width, top + height);
         this.barClip.reset();
-        this.barClip.addRoundRect(this.barBounds, dp(BAR_RADIUS_DP), dp(BAR_RADIUS_DP), Path.Direction.CW);
+        this.barClip.addRoundRect(this.barBounds, height / 2f, height / 2f, Path.Direction.CW);
         final int save = destination.save();
         destination.clipPath(this.barClip);
         destination.translate(margin, top);
@@ -266,7 +264,7 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
             destination.drawRenderNode(this.blurNode);
         }
         final int fill = (this.glass && blur) ? GlassAppearance.glassFill(this.backgroundColor) : this.surfaceColor;
-        this.appearance.drawGlass(destination, width, height, dp(BAR_RADIUS_DP), fill, this.glass, blur, 1f);
+        this.appearance.drawGlass(destination, width, height, height / 2f, fill, this.glass, blur, 1f);
         if (blur) {
             drawIndicator(destination, width, height);
         }
@@ -299,9 +297,9 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
         final float center = (this.icons.length - 0.5f) * slotWidth;
         final float half = Math.min(slotWidth / 2f - inset, dp(INDICATOR_MAX_WIDTH_DP) / 2f);
         this.indicatorBounds.set(center - half, inset, center + half, height - inset);
-        final float corner = Math.min(this.indicatorBounds.height() / 2f, dp(BAR_RADIUS_DP) - inset);
         final boolean dark = PatchesTheme.isDark(this.surfaceColor);
-        this.appearance.drawIndicator(canvas, this.indicatorBounds, corner, dark, this.accentColor);
+        this.appearance.drawIndicator(canvas, this.indicatorBounds, this.indicatorBounds.height() / 2f, dark,
+                this.accentColor);
     }
 
     private void drawIcons(Canvas canvas, float width, float height) {

@@ -35,54 +35,51 @@ public final class SurfaceDraw extends GlassDraw {
 
     private final SurfaceStyle style;
 
-    private final float cornerRadiusDp;
-
     private final float alpha;
 
     private int tint;
 
-    private SurfaceDraw(SurfaceStyle style, float cornerRadiusDp, float alpha, int tint) {
+    private SurfaceDraw(SurfaceStyle style, float alpha, int tint) {
         this.density = Utils.getContext().getResources().getDisplayMetrics().density;
         this.appearance = !style.isFrosted() ? GlassAppearance.plain(this.density) : (style.hasLightTint()
                 ? GlassAppearance.lightFrosted(this.density) : GlassAppearance.frosted(this.density));
         this.indicator = (style.hasIndicator() && GlassBackdrop.isSupported())
                 ? GlassIndicator.obtain(this.density, this.appearance) : null;
         this.style = style;
-        this.cornerRadiusDp = cornerRadiusDp;
         this.alpha = alpha;
         this.tint = tint;
     }
 
-    public static SurfaceDraw bar(float cornerRadiusDp, boolean highlights) {
-        return new SurfaceDraw(highlights ? SurfaceStyle.GLASS_BAR : SurfaceStyle.BLURRED_BAR, cornerRadiusDp, 1f, 0);
+    public static SurfaceDraw bar(boolean highlights) {
+        return new SurfaceDraw(highlights ? SurfaceStyle.GLASS_BAR : SurfaceStyle.BLURRED_BAR, 1f, 0);
     }
 
     public static SurfaceDraw floating() {
-        return new SurfaceDraw(SurfaceStyle.FLOATING, Float.NaN, 1f, 0);
+        return new SurfaceDraw(SurfaceStyle.FLOATING, 1f, 0);
     }
 
     public static SurfaceDraw frostedFloating() {
-        return new SurfaceDraw(SurfaceStyle.FROSTED_FLOATING, Float.NaN, 1f, 0);
+        return new SurfaceDraw(SurfaceStyle.FROSTED_FLOATING, 1f, 0);
     }
 
     public static SurfaceDraw plain() {
-        return new SurfaceDraw(SurfaceStyle.PLAIN, Float.NaN, 1f, 0);
+        return new SurfaceDraw(SurfaceStyle.PLAIN, 1f, 0);
     }
 
     public static SurfaceDraw frostedPlain() {
-        return new SurfaceDraw(SurfaceStyle.FROSTED_PLAIN, Float.NaN, 1f, 0);
+        return new SurfaceDraw(SurfaceStyle.FROSTED_PLAIN, 1f, 0);
     }
 
     public static SurfaceDraw tab(int tint) {
-        return new SurfaceDraw(SurfaceStyle.TAB, Float.NaN, 1f, tint);
+        return new SurfaceDraw(SurfaceStyle.TAB, 1f, tint);
     }
 
     public static SurfaceDraw selectedTab(int tint) {
-        return new SurfaceDraw(SurfaceStyle.SELECTED_TAB, Float.NaN, 1f, tint);
+        return new SurfaceDraw(SurfaceStyle.SELECTED_TAB, 1f, tint);
     }
 
     public SurfaceDraw withAlpha(float alpha) {
-        return new SurfaceDraw(this.style, this.cornerRadiusDp, alpha, this.tint);
+        return new SurfaceDraw(this.style, alpha, this.tint);
     }
 
     public void setTint(int tint) {
@@ -102,8 +99,7 @@ public final class SurfaceDraw extends GlassDraw {
     }
 
     private void draw(Canvas canvas, Object scope, float width, float height) {
-        final float radius = Float.isNaN(this.cornerRadiusDp) ? height / 2f
-                : Math.min(this.cornerRadiusDp * this.density, height / 2f);
+        final float radius = height / 2f;
         if (this.style == SurfaceStyle.SELECTED_TAB) {
             this.appearance.drawAccent(canvas, width, height, radius, this.tint, this.alpha);
             return;
@@ -122,7 +118,7 @@ public final class SurfaceDraw extends GlassDraw {
         this.appearance.drawGlass(canvas, width, height, radius, fill, highlights, blurred || !this.style.hasBackdrop(),
                 this.alpha);
         if (blurred && this.indicator != null && GlassBackdrop.isSupported()) {
-            this.indicator.draw(canvas, width, height, radius, PatchesTheme.isDark(this.tint));
+            this.indicator.draw(canvas, width, height, PatchesTheme.isDark(this.tint));
         }
     }
 

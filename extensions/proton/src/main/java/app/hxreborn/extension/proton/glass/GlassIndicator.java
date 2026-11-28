@@ -77,8 +77,6 @@ public final class GlassIndicator {
 
     private float height;
 
-    private float radius;
-
     private boolean dark;
 
     private GlassIndicator(float density, GlassAppearance appearance) {
@@ -121,10 +119,9 @@ public final class GlassIndicator {
         }
     }
 
-    void draw(Canvas canvas, float width, float height, float radius, boolean dark) {
+    void draw(Canvas canvas, float width, float height, boolean dark) {
         this.width = width;
         this.height = height;
-        this.radius = radius;
         this.dark = dark;
         update();
         canvas.drawRenderNode(this.node);
@@ -184,8 +181,7 @@ public final class GlassIndicator {
         final RecordingCanvas recording = this.node.beginRecording();
         try {
             if (this.bounds.width() > 0f && this.bounds.height() > 0f) {
-                final float corner = Math.max(0f, Math.min(this.bounds.height() / 2f, this.radius - inset));
-                this.appearance.drawIndicator(recording, this.bounds, corner, this.dark,
+                this.appearance.drawIndicator(recording, this.bounds, this.bounds.height() / 2f, this.dark,
                         AccentColor.getAccentColor(this.dark));
             }
         } finally {
