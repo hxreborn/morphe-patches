@@ -24,6 +24,11 @@ import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.util.getReference
+
+private const val SELECTED_ITEM_ARGUMENT = 1
 
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
@@ -52,6 +57,7 @@ val floatingNavigationBarPatch: Patch = patch(
             ),
             showLabels = false,
         )
+        trackNavigationItems()
         AppContentPaddingFingerprint.clearMatch()
         contentPadding = AppContentPaddingFingerprint.match()
         markPatchMetadata("floatingNavigationBar", floatingNavigationBarPatch)
@@ -125,4 +131,41 @@ val floatingNavigationBarPatch: Patch = patch(
         installFloatingContentPadding(checkNotNull(contentPadding))
     }
 
+}
+
+private fun trackNavigationItems() {
+    val items = HomeBottomBarItemsFingerprint.match()
+    val method = items.method
+    val instructions = method.instructions.toList()
+    val calls = instructions.indices.filter { bottomNavigationItemCall.matches(method, instructions[it]) }
+    check(calls.isNotEmpty())
+    val item = instructions[calls.first()].getReference<MethodReference>()!!
+    val parameters = item.parameterTypes.map(CharSequence::toString)
+    val registers = parameters.sumOf { if (it == "J" || it == "D") 2L else 1L }.toInt()
+    val bridge = mutableClassDefBy(FLOATING_NAVIGATION_BAR_CLASS).addStaticMethod(
+        "navigationItem",
+        parameters,
+        "V",
+        registers,
+        """
+            invoke-static { p$SELECTED_ITEM_ARGUMENT }, $FLOATING_NAVIGATION_BAR_CLASS->addItem(Z)V
+            invoke-static/range { p0 .. p${registers - 1} }, ${descriptor(item)}
+            return-void
+        """,
+    )
+    val firstItems = calls.filterIndexed { position, index ->
+        val start = if (position == 0) 0 else calls[position - 1] + 1
+        (start until index).any { homeBottomBarSelection.matches(method, instructions[it]) }
+    }
+    check(firstItems.isNotEmpty())
+    calls.asReversed().forEach { index ->
+        val range = instructions[index] as RegisterRangeInstruction
+        method.replaceInstruction(
+            index,
+            "invoke-static/range { v${range.startRegister} .. v${range.startRegister + range.registerCount - 1} }, $bridge",
+        )
+        if (index in firstItems) {
+            method.addInstructions(index, "invoke-static {}, $FLOATING_NAVIGATION_BAR_CLASS->beginAdjacentItems()V")
+        }
+    }
 }

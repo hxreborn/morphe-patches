@@ -47,9 +47,9 @@ public final class GlassIndicator {
 
     private static final float MAX_WIDTH_DP = 96f;
 
-    private static final float ITEM_SPACING_DP = 8f;
-
     private static int itemCount;
+
+    private static float itemSpacingDp;
 
     private static int selectedItem = -1;
 
@@ -103,8 +103,9 @@ public final class GlassIndicator {
         return shared;
     }
 
-    public static void beginItems() {
+    public static void beginItems(float spacingDp) {
         itemCount = 0;
+        itemSpacingDp = spacingDp;
     }
 
     public static void addItem(boolean selected) {
@@ -157,7 +158,7 @@ public final class GlassIndicator {
 
     private void placeTarget(int item) {
         final float inset = INSET_DP * this.density;
-        final float spacing = ITEM_SPACING_DP * this.density;
+        final float spacing = itemSpacingDp * this.density;
         final float itemWidth = (this.width - spacing * (itemCount - 1)) / itemCount;
         final float center = item * (itemWidth + spacing) + itemWidth / 2f;
         final float half = Math.min(itemWidth / 2f - inset, MAX_WIDTH_DP * this.density / 2f);

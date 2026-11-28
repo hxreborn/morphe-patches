@@ -56,6 +56,20 @@ internal fun matchHomeBottomBar(): Match {
     return HomeBottomBarFingerprint.match()
 }
 
+private const val BOTTOM_BAR_SELECTION =
+    "Lproton/android/pass/commonpresentation/api/bars/bottom/home/presentation/BottomBarSelection;"
+
+internal val homeBottomBarSelection = fieldAccess(definingClass = BOTTOM_BAR_SELECTION, name = "Home")
+
+internal val bottomNavigationItemCall = methodCall(
+    definingClass = "Landroidx/compose/material/BottomNavigationKt;",
+    name = "BottomNavigationItem-jY6E1Zs",
+)
+
+internal object HomeBottomBarItemsFingerprint : Fingerprint(
+    filters = listOf(homeBottomBarSelection, bottomNavigationItemCall),
+)
+
 internal object MainScaffoldFingerprint : Fingerprint(
     name = "PassAppContent",
     filters = listOf(methodCall(name = "Scaffold-27mzLpw")),

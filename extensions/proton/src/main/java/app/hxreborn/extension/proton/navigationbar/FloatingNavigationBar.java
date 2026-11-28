@@ -36,6 +36,8 @@ public final class FloatingNavigationBar {
 
     private static final float BAR_HEIGHT_DP = 64f;
 
+    private static final float ITEM_SPACING_DP = 8f;
+
     private static final long COLOR_ENCODING_MASK = 0xffffffffL;
 
     private FloatingNavigationBar() {
@@ -66,7 +68,13 @@ public final class FloatingNavigationBar {
 
     public static void beginItems() {
         if (GlassBackdrop.isSupported()) {
-            GlassIndicator.beginItems();
+            GlassIndicator.beginItems(ITEM_SPACING_DP);
+        }
+    }
+
+    public static void beginAdjacentItems() {
+        if (GlassBackdrop.isSupported()) {
+            GlassIndicator.beginItems(0f);
         }
     }
 
