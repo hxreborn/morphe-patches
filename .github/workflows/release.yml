@@ -1,19 +1,14 @@
 name: Release
 
 on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-      - dev
-
-concurrency:
-  group: release
-  cancel-in-progress: false
+  workflow_call:
 
 jobs:
   release:
     name: Release
+    concurrency:
+      group: release
+      cancel-in-progress: false
     permissions:
       contents: write
       issues: write
@@ -29,14 +24,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Validate bundle
-        uses: ./.github/actions/validate
+      - name: Set up toolchains
+        uses: ./.github/actions/setup
 
       - name: Install dependencies
         run: npm ci --fetch-retries=3 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=15000
-
-      - name: Remove test build outputs
-        run: rm -rf patches/build/libs
 
       - name: Release
         uses: cycjimmy/semantic-release-action@v8
@@ -132,9 +124,3 @@ jobs:
             bash -eo pipefail "$discussion" lock "$n"
             echo "closed #$n ($app) as shipped in $TAG"
           done
-
-      - name: Verify project compiles
-        if: steps.release.outputs.new_release_published != 'true'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid clean --no-daemon

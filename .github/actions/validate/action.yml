@@ -3,30 +3,8 @@ description: Run script, patch and extension checks before building or publishin
 runs:
   using: composite
   steps:
-    - name: Setup Java
-      uses: actions/setup-java@v6
-      with:
-        distribution: 'temurin'
-        java-version: '21'
-
-    - name: Setup Node.js
-      uses: actions/setup-node@v7
-      with:
-        node-version: 'lts/*'
-        cache: 'npm'
-
-    - name: Setup Python
-      uses: actions/setup-python@v7
-      with:
-        python-version: '3.12'
-
-    - name: Fetch the README assets branch
-      shell: bash
-      run: bash .github/scripts/fetch_assets.sh
-
-    - name: Install script test dependencies
-      shell: bash
-      run: python -m pip install --retries 3 --timeout 30 requests fonttools==4.68.0 brotli==1.2.1
+    - name: Set up toolchains
+      uses: ./.github/actions/setup
 
     - name: Run script tests
       shell: bash
