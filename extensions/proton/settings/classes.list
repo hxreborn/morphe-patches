@@ -14,3 +14,6 @@ app/hxreborn/extension/proton/PatchesMenu$RowClickHandler
 app/hxreborn/extension/proton/PatchesSettingsActivity
 app/hxreborn/extension/proton/PatchesSettingsPanel
 app/hxreborn/extension/proton/SettingsScreen
+app/hxreborn/extension/proton/SliderRow
+app/hxreborn/extension/proton/SliderRow$1
+app/hxreborn/extension/proton/ValueChangeListener

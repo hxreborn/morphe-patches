@@ -16,11 +16,12 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-internal const val NAVIGATION_BAR_BACKDROP_CLASS = "${PROTON_EXTENSION_PACKAGE}NavigationBarBackdrop;"
+internal const val GLASS_BACKDROP_CLASS = "${PROTON_EXTENSION_PACKAGE}glass/GlassBackdrop;"
+private const val GLASS_DRAW_CLASS = "${PROTON_EXTENSION_PACKAGE}glass/GlassDraw;"
 private const val NATIVE_CANVAS = "Landroid/graphics/Canvas;"
 private const val DRAW_NODE_KIND = 4
 
-internal fun installNavigationBarBackdrop(modifierType: String) {
+internal fun installGlassBackdrop(modifierType: String) {
     val drawMatch = BackdropDrawContentFingerprint.match()
     val draw = drawMatch.method
     val scopeType = draw.definingClass
@@ -46,7 +47,7 @@ internal fun installNavigationBarBackdrop(modifierType: String) {
     listOf(scopeType, scopeField.type, contextType, canvasClass.type).forEach { type ->
         mutableClassDefBy(type).apply { accessFlags = accessFlags or AccessFlags.PUBLIC.value }
     }
-    val extension = mutableClassDefBy(NAVIGATION_BAR_BACKDROP_CLASS)
+    val extension = mutableClassDefBy(GLASS_BACKDROP_CLASS)
     val canvasPath = """
         check-cast p0, $scopeType
         iget-object v0, p0, ${descriptor(scopeField)}
@@ -129,7 +130,7 @@ internal fun installNavigationBarBackdrop(modifierType: String) {
     val (invocation) = callback.instructionMatches
     val host = invocation.instruction.getReference<MethodReference>()!!
     check(callback.method.instructions.elementAtOrNull(invocation.index + 1)?.opcode !in setOf(Opcode.MOVE_RESULT_OBJECT, Opcode.MOVE_RESULT, Opcode.MOVE_RESULT_WIDE))
-    val target = mutableClassDefBy("${NAVIGATION_BAR_BACKDROP_CLASS.dropLast(1)}\$DrawCallback;")
+    val target = mutableClassDefBy(GLASS_DRAW_CLASS)
     target.addPatchInterface(host.definingClass, host.name, """
         invoke-virtual { p0, p1 }, ${target.type}->accept(Ljava/lang/Object;)V
         const/4 p1, 0x0

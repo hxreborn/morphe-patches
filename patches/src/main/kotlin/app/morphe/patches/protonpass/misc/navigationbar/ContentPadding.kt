@@ -13,7 +13,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patches.shared.misc.proton.FLOATING_NAVIGATION_BAR_CLASS
-import app.morphe.patches.shared.misc.proton.NAVIGATION_BAR_BACKDROP_CLASS
+import app.morphe.patches.shared.misc.proton.GLASS_BACKDROP_CLASS
 import app.morphe.patches.shared.misc.proton.literalWrittenTo
 import app.morphe.patches.shared.misc.proton.captureScaffoldPageColor
 import app.morphe.patches.shared.misc.smali.addStaticMethod
@@ -82,7 +82,7 @@ internal fun installFloatingContentPadding(content: Match) {
         :original
         invoke-static/range { p0 .. p${paddingParameters.lastIndex} }, ${descriptor(paddingCall)}
         move-result-object p0
-        invoke-static/range { p0 .. p0 }, $NAVIGATION_BAR_BACKDROP_CLASS->source(Ljava/lang/Object;)Ljava/lang/Object;
+        invoke-static/range { p0 .. p0 }, $GLASS_BACKDROP_CLASS->source(Ljava/lang/Object;)Ljava/lang/Object;
         move-result-object p0
         check-cast p0, $COMPOSE_MODIFIER
         return-object p0

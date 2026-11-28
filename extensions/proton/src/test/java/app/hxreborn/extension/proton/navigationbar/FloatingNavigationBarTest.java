@@ -18,10 +18,9 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.proton;
+package app.hxreborn.extension.proton.navigationbar;
 
 import android.content.Context;
-
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
@@ -31,6 +30,9 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
+
+import app.hxreborn.extension.proton.PatchSettings;
+import app.hxreborn.extension.proton.PatchedBuild;
 
 @RunWith(RobolectricTestRunner.class)
 public final class FloatingNavigationBarTest {

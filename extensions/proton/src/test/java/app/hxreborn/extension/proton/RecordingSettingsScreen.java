@@ -82,6 +82,16 @@ public final class RecordingSettingsScreen implements SettingsScreen {
     public void recreateContent() {
     }
 
+    @Override
+    public View sliderRow(String title, int min, int max, int value, boolean enabled, ValueChangeListener onChange) {
+        return record(title);
+    }
+
+    @Override
+    public View restartRow() {
+        return record("Restart");
+    }
+
     private View record(String title) {
         this.titles.add(title);
         return new View(this.activity);

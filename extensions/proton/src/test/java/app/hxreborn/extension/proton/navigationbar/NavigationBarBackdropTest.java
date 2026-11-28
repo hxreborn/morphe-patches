@@ -18,18 +18,21 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.proton;
+package app.hxreborn.extension.proton.navigationbar;
+
+import java.lang.reflect.Field;
+import java.util.List;
+import java.util.Map;
 
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.RenderNode;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
-import java.lang.reflect.Field;
-import java.util.List;
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
@@ -46,6 +49,11 @@ import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowActivity;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowViewGroup;
+
+import app.hxreborn.extension.proton.PatchSettings;
+import app.hxreborn.extension.proton.PatchedBuild;
+import app.hxreborn.extension.proton.PatchesSettingsActivity;
+import app.hxreborn.extension.proton.glass.GlassBackdrop;
 
 @RunWith(RobolectricTestRunner.class)
 @SuppressWarnings("deprecation")
@@ -88,7 +96,7 @@ public final class NavigationBarBackdropTest {
         NavigationBarBackdrop.watch(this.controller.get());
         Object original = new Object();
         Assert.assertFalse(NavigationBarBackdrop.isSupported());
-        Assert.assertSame(original, NavigationBarBackdrop.source(original));
+        Assert.assertSame(original, GlassBackdrop.source(original));
         Assert.assertSame(original, NavigationBarBackdrop.bar(original));
         Assert.assertEquals(SURFACE, NavigationBarBackdrop.background(SURFACE));
     }
@@ -246,19 +254,19 @@ public final class NavigationBarBackdropTest {
         NavigationBarBackdrop.setBlurStrengthDp(7);
         this.controller = Robolectric.buildActivity(Activity.class).setup();
         NavigationBarBackdrop.watch(this.controller.get());
-        Object renderer = field(NavigationBarBackdrop.class, "current").get(null);
+        Object renderer = field(GlassBackdrop.class, "current").get(null);
         Assert.assertNotNull(renderer);
         Object source = new Object();
-        Object bar = new Object();
         field(renderer.getClass(), "sourceCoordinates").set(renderer, source);
-        field(renderer.getClass(), "barCoordinates").set(renderer, bar);
+        @SuppressWarnings("unchecked")
+        Map<Object, RenderNode> crops = (Map<Object, RenderNode>) field(renderer.getClass(), "crops").get(renderer);
+        crops.put(new Object(), new RenderNode("bar"));
         Assert.assertSame(source, field(renderer.getClass(), "sourceCoordinates").get(renderer));
-        Assert.assertSame(bar, field(renderer.getClass(), "barCoordinates").get(renderer));
         this.controller.pause().stop().destroy();
         this.controller = null;
         Assert.assertNull(field(renderer.getClass(), "sourceCoordinates").get(renderer));
-        Assert.assertNull(field(renderer.getClass(), "barCoordinates").get(renderer));
-        Assert.assertNull(field(NavigationBarBackdrop.class, "current").get(null));
+        Assert.assertTrue(crops.isEmpty());
+        Assert.assertNull(field(GlassBackdrop.class, "current").get(null));
         Assert.assertEquals(SURFACE, NavigationBarBackdrop.background(SURFACE));
     }
 

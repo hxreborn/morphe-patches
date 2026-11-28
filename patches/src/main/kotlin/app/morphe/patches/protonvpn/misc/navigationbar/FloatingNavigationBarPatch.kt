@@ -19,7 +19,7 @@ import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.protonFloatingNavigationBarExtensionPatch
 import app.morphe.patches.shared.misc.proton.FLOATING_NAVIGATION_BAR_CLASS
-import app.morphe.patches.shared.misc.proton.NAVIGATION_BAR_BACKDROP_CLASS
+import app.morphe.patches.shared.misc.proton.GLASS_BACKDROP_CLASS
 import app.morphe.patches.shared.misc.proton.GraphicsLayerElementFingerprint
 import app.morphe.patches.shared.misc.proton.bindNavigationBarPreview
 import app.morphe.patches.shared.misc.proton.injectFloatingNavigationBar
@@ -273,7 +273,7 @@ private fun installFloatingContentPadding(navType: String, modifierType: String)
     content.method.addInstructions(
         paddingResult.index + 1,
         """
-            invoke-static/range { v$modifierRegister .. v$modifierRegister }, $NAVIGATION_BAR_BACKDROP_CLASS->source(Ljava/lang/Object;)Ljava/lang/Object;
+            invoke-static/range { v$modifierRegister .. v$modifierRegister }, $GLASS_BACKDROP_CLASS->source(Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object v$modifierRegister
             check-cast v$modifierRegister, $modifierType
         """,

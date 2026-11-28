@@ -18,21 +18,25 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.proton;
+package app.hxreborn.extension.proton.navigationbar;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import android.content.res.ColorStateList;
 import android.os.Build;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import android.widget.SeekBar;
 import android.widget.TextView;
 import androidx.annotation.RequiresApi;
+
+import app.hxreborn.extension.proton.AccentColor;
+import app.hxreborn.extension.proton.AppliedPatches;
+import app.hxreborn.extension.proton.PatchSettings;
+import app.hxreborn.extension.proton.PatchesDialog;
+import app.hxreborn.extension.proton.PatchesSettingsActivity;
 
 @SuppressWarnings("unused")
 public final class NavigationBarRows {
@@ -66,7 +70,7 @@ public final class NavigationBarRows {
         } else {
             addNavigationAppearance(rows, floating);
         }
-        addNavigationRestart(rows);
+        rows.add(this.activity.restartRow());
         return rows;
     }
 
@@ -76,53 +80,14 @@ public final class NavigationBarRows {
                 floating ? "Adds blur, translucency and highlights." : "Requires floating navigation bar.",
                 NavigationBarBackdrop.GLASS_KEY, floating));
         final NavigationBarPreview preview = new NavigationBarPreview(this.activity);
-        final LinearLayout strengthRow = navigationColumn();
-        final LinearLayout labelRow = new LinearLayout(this.activity);
-        labelRow.setGravity(Gravity.CENTER_VERTICAL);
-        labelRow.addView(
-                navigationLabel("Blur strength", PatchesSettingsActivity.ROW_TITLE_SP, this.activity.textNormColor()),
-                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        final TextView amount = navigationLabel(blurStrengthLabel(NavigationBarBackdrop.blurStrengthDp()),
-                PatchesSettingsActivity.ROW_SUMMARY_SP, this.activity.textWeakColor());
-        labelRow.addView(amount);
-        strengthRow.addView(labelRow);
-        final SeekBar strength = new SeekBar(this.activity);
-        strength.setMin(PatchSettings.isEnabled(NavigationBarBackdrop.GLASS_KEY, false)
-                ? NavigationBarBackdrop.MIN_GLASS_BLUR_STRENGTH_DP : 0);
-        strength.setMax(NavigationBarBackdrop.MAX_BLUR_STRENGTH_DP);
-        strength.setProgress(NavigationBarBackdrop.blurStrengthDp());
-        strength.setMinimumHeight(this.activity.dp(PatchesSettingsActivity.BACK_TOUCH_TARGET_DP));
-        strength.setContentDescription("Blur strength. " + amount.getText());
-        final ColorStateList accent = ColorStateList.valueOf(AccentColor.getAccentColor(this.activity.isDarkTheme()));
-        strength.setProgressTintList(accent);
-        strength.setThumbTintList(accent);
-        strength.setEnabled(floating);
-        strength.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                amount.setText(blurStrengthLabel(progress));
-                seekBar.setContentDescription("Blur strength. " + amount.getText());
-                if (fromUser) {
-                    NavigationBarBackdrop.setBlurStrengthDp(progress);
+        rows.add(this.activity.sliderRow("Blur strength",
+                PatchSettings.isEnabled(NavigationBarBackdrop.GLASS_KEY, false)
+                        ? NavigationBarBackdrop.MIN_GLASS_BLUR_STRENGTH_DP : 0,
+                NavigationBarBackdrop.MAX_BLUR_STRENGTH_DP, NavigationBarBackdrop.blurStrengthDp(), floating,
+                (strength) -> {
+                    NavigationBarBackdrop.setBlurStrengthDp(strength);
                     preview.updateAppearance();
-                }
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-            }
-        });
-        strengthRow.addView(strength, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                this.activity.dp(PatchesSettingsActivity.BACK_TOUCH_TARGET_DP)));
-        strengthRow.setEnabled(floating);
-        if (!floating) {
-            strengthRow.setAlpha(PatchesSettingsActivity.DISABLED_ROW_ALPHA);
-        }
-        rows.add(strengthRow);
+                }));
         final LinearLayout previewRow = navigationColumn();
         final LinearLayout previewHeading = new LinearLayout(this.activity);
         previewHeading.setGravity(Gravity.CENTER_VERTICAL);
@@ -142,24 +107,6 @@ public final class NavigationBarRows {
         previewRow.addView(preview,
                 new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, preview.getMinimumHeight()));
         rows.add(previewRow);
-    }
-
-    private void addNavigationRestart(List<View> rows) {
-        final LinearLayout restart = new LinearLayout(this.activity);
-        restart.setGravity(Gravity.CENTER_VERTICAL);
-        restart.setPadding(this.activity.dp(PatchesSettingsActivity.CARD_PADDING_DP), 0,
-                this.activity.dp(PatchesSettingsActivity.CARD_PADDING_DP), 0);
-        restart.addView(
-                navigationLabel("Restart to apply changes.", PatchesSettingsActivity.ROW_SUMMARY_SP,
-                        this.activity.textWeakColor()),
-                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        restart
-            .addView(
-                    PatchesDialog.configureActionButton(this.activity,
-                            navigationLabel("Restart", PatchesSettingsActivity.ROW_SUMMARY_SP,
-                                    AccentColor.getAccentColor(this.activity.isDarkTheme())),
-                            this.activity::restartApp));
-        rows.add(restart);
     }
 
     private LinearLayout navigationColumn() {
@@ -185,10 +132,6 @@ public final class NavigationBarRows {
             PatchSettings.setEnabled(key, checked);
             this.activity.recreateContent();
         }, enabled);
-    }
-
-    private static String blurStrengthLabel(int strength) {
-        return (strength == 0) ? "Off" : strength + " / " + NavigationBarBackdrop.MAX_BLUR_STRENGTH_DP;
     }
 
 }

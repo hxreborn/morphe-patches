@@ -1,0 +1,6 @@
+app/hxreborn/extension/proton/glass/GlassAppearance
+app/hxreborn/extension/proton/glass/GlassBackdrop
+app/hxreborn/extension/proton/glass/GlassDraw
+app/hxreborn/extension/proton/glass/GlassRenderer
+app/hxreborn/extension/proton/glass/PageDraw
+app/hxreborn/extension/proton/glass/SurfaceDraw

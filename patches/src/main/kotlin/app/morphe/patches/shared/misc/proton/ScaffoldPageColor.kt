@@ -86,7 +86,7 @@ internal fun captureScaffoldPageColor(
     val composerParameter = parameters.dropLastWhile { it == "I" }.lastIndex
     fun register(parameter: Int) = parameters.take(parameter).sumOf { if (it == "J" || it == "D") 2 else 1 }
     val count = register(parameters.size)
-    val bridge = mutableClassDefBy(NAVIGATION_BAR_BACKDROP_CLASS).addStaticMethod(
+    val bridge = mutableClassDefBy(GLASS_BACKDROP_CLASS).addStaticMethod(
         "mainScaffold", parameters, "V", count + BRIDGE_LOCALS,
         """
             move/from16 v2, p${count - 1}
@@ -103,7 +103,7 @@ internal fun captureScaffoldPageColor(
             :explicit_color
             move-wide/from16 v0, p${register(backgroundParameter)}
             :capture
-            invoke-static { v0, v1 }, $NAVIGATION_BAR_BACKDROP_CLASS->pageColor(J)J
+            invoke-static { v0, v1 }, $GLASS_BACKDROP_CLASS->pageColor(J)J
             invoke-static/range { p0 .. p${count - 1} }, ${descriptor(native)}
             return-void
         """,

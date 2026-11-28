@@ -42,20 +42,21 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
+import androidx.annotation.RequiresApi;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends Activity implements SettingsScreen {
 
+    public static final int CARD_PADDING_DP = 16;
+
+    public static final int ROW_TITLE_SP = 16;
+
+    public static final int ROW_SUMMARY_SP = 14;
+
+    public static final float DISABLED_ROW_ALPHA = 0.5f;
+
     static final int BACK_TOUCH_TARGET_DP = 48;
-
-    static final int CARD_PADDING_DP = 16;
-
-    static final int ROW_TITLE_SP = 16;
-
-    static final int ROW_SUMMARY_SP = 14;
-
-    static final float DISABLED_ROW_ALPHA = 0.5f;
 
     private static final int SCREEN_INSET_DP = 16;
 
@@ -190,12 +191,11 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
             }
         }
         if (MaterialSwitches.isPatched()) {
-            appearanceRows
-                .add(switchRow(AppliedPatches.materialSwitchesName(), AppliedPatches.materialSwitchesDescription(),
-                        MaterialSwitches.isEnabled(), (enabled) -> {
-                            MaterialSwitches.setEnabled(enabled);
-                            confirmRestart();
-                        }));
+            appearanceRows.add(switchRow(AppliedPatches.materialSwitchesName(),
+                    AppliedPatches.materialSwitchesDescription(), MaterialSwitches.isEnabled(), (enabled) -> {
+                        MaterialSwitches.setEnabled(enabled);
+                        confirmRestart();
+                    }));
         }
         addLoadingIndicatorRows(this, appearanceRows);
         addSection(column, "Appearance", appearanceRows);
@@ -251,6 +251,30 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
     }
 
     @Override
+    @RequiresApi(Build.VERSION_CODES.O)
+    public View sliderRow(String title, int min, int max, int value, boolean enabled, ValueChangeListener onChange) {
+        return new SliderRow(this).create(title, min, max, value, enabled, onChange);
+    }
+
+    @Override
+    public View restartRow() {
+        final LinearLayout restart = new LinearLayout(this);
+        restart.setGravity(Gravity.CENTER_VERTICAL);
+        restart.setPadding(dp(CARD_PADDING_DP), 0, dp(CARD_PADDING_DP), 0);
+        final TextView explanation = new TextView(this);
+        explanation.setText("Restart to apply changes.");
+        explanation.setTextSize(TypedValue.COMPLEX_UNIT_SP, ROW_SUMMARY_SP);
+        explanation.setTextColor(this.textWeakColor);
+        restart.addView(explanation, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        final TextView action = new TextView(this);
+        action.setText("Restart");
+        action.setTextSize(TypedValue.COMPLEX_UNIT_SP, ROW_SUMMARY_SP);
+        action.setTextColor(AccentColor.getAccentColor(isDarkTheme()));
+        restart.addView(PatchesDialog.configureActionButton(this, action, this::restartApp));
+        return restart;
+    }
+
+    @Override
     public View layoutSwitchRow(String title, String summary, final String key) {
         return switchRow(title, summary, PatchSettings.isEnabled(key, false), (checked) -> {
             PatchSettings.setEnabled(key, checked);
@@ -263,7 +287,7 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
         return switchRow(title, summary, checked, onChange, true);
     }
 
-    View switchRow(String title, String summary, boolean checked, final CheckedChangeListener onChange,
+    public View switchRow(String title, String summary, boolean checked, final CheckedChangeListener onChange,
             boolean enabled) {
         final LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -311,15 +335,15 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
         return row;
     }
 
-    int textNormColor() {
+    public int textNormColor() {
         return this.textNormColor;
     }
 
-    int textWeakColor() {
+    public int textWeakColor() {
         return this.textWeakColor;
     }
 
-    boolean isDarkTheme() {
+    public boolean isDarkTheme() {
         return PatchesTheme.isDark(this.cardBackgroundColor);
     }
 
@@ -504,7 +528,7 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
         return this;
     }
 
-    int dp(int value) {
+    public int dp(int value) {
         return PatchesTheme.dpToPx(this, value);
     }
 

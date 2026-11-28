@@ -84,9 +84,12 @@ internal fun markLoadingIndicatorPatched() {
 internal fun markFloatingNavigationBarPatched() {
     markFeaturePatched(FLOATING_NAVIGATION_BAR_CLASS)
     returnTrueFrom(APPLIED_PATCHES_CLASS, "floatingNavigationBar")
-    showSettingsRows("addNavigationRows", "${PROTON_EXTENSION_PACKAGE}NavigationBarRows;")
-    forwardStub(HOSTED_COMPONENT_FACTORY_CLASS, "watchActivity", "${PROTON_EXTENSION_PACKAGE}NavigationBarBackdrop;", "watch")
+    showSettingsRows("addNavigationRows", "${PROTON_EXTENSION_PACKAGE}navigationbar/NavigationBarRows;")
+    watchActivities("${PROTON_EXTENSION_PACKAGE}navigationbar/NavigationBarBackdrop;")
 }
+
+internal fun watchActivities(targetClass: String) =
+    forwardStub(HOSTED_COMPONENT_FACTORY_CLASS, "watchActivity", targetClass, "watch")
 
 internal fun MutableMethod.returnVoidWhenUpsellingHidden() = returnVoidWhen("$UPSELLING_VISIBILITY_CLASS->isHidden()Z")
 

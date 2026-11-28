@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.proton;
+package app.hxreborn.extension.proton.navigationbar;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -45,6 +45,12 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.RequiresApi;
+
+import app.hxreborn.extension.proton.AccentColor;
+import app.hxreborn.extension.proton.AmoledTheme;
+import app.hxreborn.extension.proton.PatchSettings;
+import app.hxreborn.extension.proton.PatchesTheme;
+import app.hxreborn.extension.proton.glass.GlassAppearance;
 
 @RequiresApi(Build.VERSION_CODES.S)
 final class NavigationBarPreview extends android.widget.FrameLayout {
@@ -91,7 +97,7 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
 
     private final int accentColor;
 
-    private final NavigationBarAppearance appearance;
+    private final GlassAppearance appearance;
 
     private final RenderNode sourceNode = new RenderNode("navigation preview content");
 
@@ -119,7 +125,7 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
         this.surfaceColor = FloatingNavigationBar.surfaceColor(dark);
         this.unselectedColor = showLabels() ? PatchesTheme.textWeak(context) : PatchesTheme.textNorm(context);
         this.accentColor = AccentColor.getAccentColor(dark);
-        this.appearance = new NavigationBarAppearance(this.density);
+        this.appearance = new GlassAppearance(this.density);
         final int[] iconIds = iconResources();
         final int[] labelIds = labelResources();
         if (iconIds.length == 0 || iconIds.length != labelIds.length) {
@@ -253,7 +259,11 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
                 this.blurNode.endRecording();
             }
         }
-        this.appearance.draw(destination, this.blurNode, width, height, this.surfaceColor, this.glass, blur);
+        if (blur) {
+            destination.drawRenderNode(this.blurNode);
+        }
+        this.appearance.drawGlass(destination, width, height, dp(BAR_RADIUS_DP), this.surfaceColor, this.glass, blur,
+                1f);
         drawIcons(destination, width, height);
         destination.restoreToCount(save);
     }

@@ -9,7 +9,7 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patches.shared.misc.smali.replaceMethod
 
-private const val NAVIGATION_BAR_PREVIEW_CLASS = "${PROTON_EXTENSION_PACKAGE}NavigationBarPreview;"
+private const val NAVIGATION_BAR_PREVIEW_CLASS = "${PROTON_EXTENSION_PACKAGE}navigationbar/NavigationBarPreview;"
 
 internal fun bindNavigationBarPreview(
     icons: List<String>,

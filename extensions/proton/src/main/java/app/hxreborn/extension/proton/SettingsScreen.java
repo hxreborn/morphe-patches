@@ -21,7 +21,9 @@
 package app.hxreborn.extension.proton;
 
 import android.app.Activity;
+import android.os.Build;
 import android.view.View;
+import androidx.annotation.RequiresApi;
 
 public interface SettingsScreen {
 
@@ -34,5 +36,10 @@ public interface SettingsScreen {
     View layoutSwitchRow(String title, String summary, String key);
 
     void recreateContent();
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    View sliderRow(String title, int min, int max, int value, boolean enabled, ValueChangeListener onChange);
+
+    View restartRow();
 
 }

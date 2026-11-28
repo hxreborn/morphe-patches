@@ -47,8 +47,13 @@ internal val protonLoadingIndicatorExtensionPatch = patch {
     extendWith("extensions/hxreborn/proton-loading-indicator.mpe")
 }
 
+internal val protonGlassExtensionPatch = patch {
+    dependsOn(morpheLibraryCoreExtensionPatch, protonSettingsThemeExtensionPatch)
+    extendWith("extensions/hxreborn/proton-glass.mpe")
+}
+
 internal val protonFloatingNavigationBarExtensionPatch = patch {
-    dependsOn(protonSettingsExtensionPatch)
+    dependsOn(protonSettingsExtensionPatch, protonGlassExtensionPatch)
     extendWith("extensions/hxreborn/proton-floating-navigation-bar.mpe")
 }
 

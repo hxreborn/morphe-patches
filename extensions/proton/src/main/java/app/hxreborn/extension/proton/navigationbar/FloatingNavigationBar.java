@@ -18,7 +18,10 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.proton;
+package app.hxreborn.extension.proton.navigationbar;
+
+import app.hxreborn.extension.proton.AmoledTheme;
+import app.hxreborn.extension.proton.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class FloatingNavigationBar {
