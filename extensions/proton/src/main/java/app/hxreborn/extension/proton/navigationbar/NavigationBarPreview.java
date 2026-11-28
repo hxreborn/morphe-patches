@@ -27,9 +27,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RecordingCanvas;
 import android.graphics.RectF;
-import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
-import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
@@ -81,6 +79,10 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
 
     private static final int LABEL_GAP_DP = 4;
 
+    private static final int INDICATOR_INSET_DP = 5;
+
+    private static final int INDICATOR_MAX_WIDTH_DP = 96;
+
     private final float density;
 
     private final ScrollView content;
@@ -109,6 +111,8 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
 
     private final RectF barBounds = new RectF();
 
+    private final RectF indicatorBounds = new RectF();
+
     private final Path barClip = new Path();
 
     private int strengthDp = -1;
@@ -125,7 +129,7 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
         this.surfaceColor = FloatingNavigationBar.surfaceColor(dark);
         this.unselectedColor = showLabels() ? PatchesTheme.textWeak(context) : PatchesTheme.textNorm(context);
         this.accentColor = AccentColor.getAccentColor(dark);
-        this.appearance = new GlassAppearance(this.density);
+        this.appearance = GlassAppearance.frosted(this.density);
         final int[] iconIds = iconResources();
         final int[] labelIds = labelResources();
         if (iconIds.length == 0 || iconIds.length != labelIds.length) {
@@ -194,8 +198,7 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
         if (strength != this.strengthDp) {
             this.strengthDp = strength;
             final float radius = strength * this.density;
-            this.blurNode.setRenderEffect(
-                    (strength == 0) ? null : RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP));
+            this.blurNode.setRenderEffect((strength == 0) ? null : GlassAppearance.frostedBlur(radius));
         }
         setContentDescription("Navigation bar preview. Blur strength " + strength + " of "
                 + NavigationBarBackdrop.MAX_BLUR_STRENGTH_DP + ". Glass " + (this.glass ? "on." : "off."));
@@ -262,8 +265,11 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
         if (blur) {
             destination.drawRenderNode(this.blurNode);
         }
-        this.appearance.drawGlass(destination, width, height, dp(BAR_RADIUS_DP), this.surfaceColor, this.glass, blur,
-                1f);
+        final int fill = (this.glass && blur) ? GlassAppearance.glassFill(this.backgroundColor) : this.surfaceColor;
+        this.appearance.drawGlass(destination, width, height, dp(BAR_RADIUS_DP), fill, this.glass, blur, 1f);
+        if (blur) {
+            drawIndicator(destination, width, height);
+        }
         drawIcons(destination, width, height);
         destination.restoreToCount(save);
     }
@@ -285,6 +291,17 @@ final class NavigationBarPreview extends android.widget.FrameLayout {
                 .setEllipsize(TextUtils.TruncateAt.END)
                 .build();
         }
+    }
+
+    private void drawIndicator(Canvas canvas, float width, float height) {
+        final float slotWidth = width / this.icons.length;
+        final float inset = dp(INDICATOR_INSET_DP);
+        final float center = (this.icons.length - 0.5f) * slotWidth;
+        final float half = Math.min(slotWidth / 2f - inset, dp(INDICATOR_MAX_WIDTH_DP) / 2f);
+        this.indicatorBounds.set(center - half, inset, center + half, height - inset);
+        final float corner = Math.min(this.indicatorBounds.height() / 2f, dp(BAR_RADIUS_DP) - inset);
+        final boolean dark = PatchesTheme.isDark(this.surfaceColor);
+        this.appearance.drawIndicator(canvas, this.indicatorBounds, corner, dark, this.accentColor);
     }
 
     private void drawIcons(Canvas canvas, float width, float height) {

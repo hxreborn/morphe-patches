@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.proton.glass;
 
+import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -34,6 +35,7 @@ import android.graphics.Shader;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.view.ViewTreeObserver;
 import androidx.annotation.RequiresApi;
 import app.morphe.extension.shared.Utils;
@@ -52,6 +54,8 @@ final class GlassRenderer implements Application.ActivityLifecycleCallbacks, Vie
 
     private final int outset;
 
+    private WeakReference<View> window = new WeakReference<>(null);
+
     private Object sourceCoordinates;
 
     private boolean failed;
@@ -60,9 +64,10 @@ final class GlassRenderer implements Application.ActivityLifecycleCallbacks, Vie
 
     private boolean released;
 
-    GlassRenderer(int blurStrengthDp) {
+    GlassRenderer(int blurStrengthDp, boolean frosted) {
         final float radius = blurStrengthDp * Utils.getContext().getResources().getDisplayMetrics().density;
-        this.blur = RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP);
+        this.blur = frosted ? GlassAppearance.frostedBlur(radius)
+                : RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP);
         this.outset = (int) Math.ceil(radius);
     }
 
@@ -166,6 +171,13 @@ final class GlassRenderer implements Application.ActivityLifecycleCallbacks, Vie
         }
     }
 
+    void invalidate() {
+        final View decor = this.window.get();
+        if (decor != null) {
+            decor.postInvalidateOnAnimation();
+        }
+    }
+
     private void fail() {
         if (!this.failed) {
             this.failed = true;
@@ -178,6 +190,7 @@ final class GlassRenderer implements Application.ActivityLifecycleCallbacks, Vie
         if (this.failed || this.released) {
             return true;
         }
+        GlassIndicator.refresh();
         for (Map.Entry<Object, RenderNode> entry : this.crops.entrySet()) {
             final RenderNode crop = entry.getValue();
             if (isPageReady(entry.getKey()) && crop.hasDisplayList()) {
@@ -198,7 +211,9 @@ final class GlassRenderer implements Application.ActivityLifecycleCallbacks, Vie
     @Override
     public void onActivityResumed(Activity activity) {
         GlassBackdrop.setRenderer(this);
-        activity.getWindow().getDecorView().getViewTreeObserver().addOnPreDrawListener(this);
+        final View decor = activity.getWindow().getDecorView();
+        this.window = new WeakReference<>(decor);
+        decor.getViewTreeObserver().addOnPreDrawListener(this);
     }
 
     @Override
@@ -218,6 +233,7 @@ final class GlassRenderer implements Application.ActivityLifecycleCallbacks, Vie
     public void onActivityDestroyed(Activity activity) {
         this.released = true;
         this.sourceCoordinates = null;
+        this.window.clear();
         for (RenderNode crop : this.crops.values()) {
             crop.discardDisplayList();
         }

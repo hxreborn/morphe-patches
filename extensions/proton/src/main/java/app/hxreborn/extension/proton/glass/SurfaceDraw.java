@@ -29,46 +29,60 @@ public final class SurfaceDraw extends GlassDraw {
 
     private final GlassAppearance appearance;
 
+    private final GlassIndicator indicator;
+
     private final float density;
 
+    private final SurfaceStyle style;
+
     private final float cornerRadiusDp;
-
-    private final boolean backdrop;
-
-    private final boolean shadow;
-
-    private final boolean highlights;
 
     private final float alpha;
 
     private int tint;
 
-    private SurfaceDraw(float cornerRadiusDp, boolean backdrop, boolean shadow, boolean highlights, float alpha,
-            int tint) {
+    private SurfaceDraw(SurfaceStyle style, float cornerRadiusDp, float alpha, int tint) {
         this.density = Utils.getContext().getResources().getDisplayMetrics().density;
-        this.appearance = new GlassAppearance(this.density);
+        this.appearance = !style.isFrosted() ? GlassAppearance.plain(this.density) : (style.hasLightTint()
+                ? GlassAppearance.lightFrosted(this.density) : GlassAppearance.frosted(this.density));
+        this.indicator = (style.hasIndicator() && GlassBackdrop.isSupported())
+                ? GlassIndicator.obtain(this.density, this.appearance) : null;
+        this.style = style;
         this.cornerRadiusDp = cornerRadiusDp;
-        this.backdrop = backdrop;
-        this.shadow = shadow;
-        this.highlights = highlights;
         this.alpha = alpha;
         this.tint = tint;
     }
 
     public static SurfaceDraw bar(float cornerRadiusDp, boolean highlights) {
-        return new SurfaceDraw(cornerRadiusDp, true, false, highlights, 1f, 0);
+        return new SurfaceDraw(highlights ? SurfaceStyle.GLASS_BAR : SurfaceStyle.BLURRED_BAR, cornerRadiusDp, 1f, 0);
     }
 
     public static SurfaceDraw floating() {
-        return new SurfaceDraw(Float.NaN, true, true, true, 1f, 0);
+        return new SurfaceDraw(SurfaceStyle.FLOATING, Float.NaN, 1f, 0);
+    }
+
+    public static SurfaceDraw frostedFloating() {
+        return new SurfaceDraw(SurfaceStyle.FROSTED_FLOATING, Float.NaN, 1f, 0);
     }
 
     public static SurfaceDraw plain() {
-        return new SurfaceDraw(Float.NaN, false, false, true, 1f, 0);
+        return new SurfaceDraw(SurfaceStyle.PLAIN, Float.NaN, 1f, 0);
+    }
+
+    public static SurfaceDraw frostedPlain() {
+        return new SurfaceDraw(SurfaceStyle.FROSTED_PLAIN, Float.NaN, 1f, 0);
+    }
+
+    public static SurfaceDraw tab(int tint) {
+        return new SurfaceDraw(SurfaceStyle.TAB, Float.NaN, 1f, tint);
+    }
+
+    public static SurfaceDraw selectedTab(int tint) {
+        return new SurfaceDraw(SurfaceStyle.SELECTED_TAB, Float.NaN, 1f, tint);
     }
 
     public SurfaceDraw withAlpha(float alpha) {
-        return new SurfaceDraw(this.cornerRadiusDp, this.backdrop, this.shadow, this.highlights, alpha, this.tint);
+        return new SurfaceDraw(this.style, this.cornerRadiusDp, alpha, this.tint);
     }
 
     public void setTint(int tint) {
@@ -90,16 +104,26 @@ public final class SurfaceDraw extends GlassDraw {
     private void draw(Canvas canvas, Object scope, float width, float height) {
         final float radius = Float.isNaN(this.cornerRadiusDp) ? height / 2f
                 : Math.min(this.cornerRadiusDp * this.density, height / 2f);
-        if (this.shadow) {
+        if (this.style == SurfaceStyle.SELECTED_TAB) {
+            this.appearance.drawAccent(canvas, width, height, radius, this.tint, this.alpha);
+            return;
+        }
+        if (this.style.hasShadow()) {
             this.appearance.drawShadow(canvas, width, height, radius, PatchesTheme.isDark(this.tint), this.alpha);
         }
         boolean blurred = false;
-        if (this.backdrop && GlassBackdrop.isRunning()) {
+        if (this.style.hasBackdrop() && GlassBackdrop.isRunning()) {
             blurred = GlassBackdrop.renderer()
                 .drawBackdrop(scope, canvas, width, height, this.appearance.outline(width, height, radius), this.alpha);
         }
-        this.appearance.drawGlass(canvas, width, height, radius, this.tint, this.highlights, blurred || !this.backdrop,
+        final boolean highlights = this.style.hasHighlights();
+        final int fill = (blurred && highlights && this.style.hasPageFill())
+                ? GlassAppearance.glassFill(GlassBackdrop.pageColor()) : this.tint;
+        this.appearance.drawGlass(canvas, width, height, radius, fill, highlights, blurred || !this.style.hasBackdrop(),
                 this.alpha);
+        if (blurred && this.indicator != null && GlassBackdrop.isSupported()) {
+            this.indicator.draw(canvas, width, height, radius, PatchesTheme.isDark(this.tint));
+        }
     }
 
 }

@@ -22,6 +22,8 @@ package app.hxreborn.extension.proton.navigationbar;
 
 import app.hxreborn.extension.proton.AmoledTheme;
 import app.hxreborn.extension.proton.PatchSettings;
+import app.hxreborn.extension.proton.glass.GlassBackdrop;
+import app.hxreborn.extension.proton.glass.GlassIndicator;
 
 @SuppressWarnings("unused")
 public final class FloatingNavigationBar {
@@ -32,7 +34,7 @@ public final class FloatingNavigationBar {
 
     private static final long LIGHT_SURFACE = 0xffffffff00000000L;
 
-    private static final float BAR_HEIGHT_DP = 56f;
+    private static final float BAR_HEIGHT_DP = 64f;
 
     private static final long COLOR_ENCODING_MASK = 0xffffffffL;
 
@@ -60,6 +62,22 @@ public final class FloatingNavigationBar {
 
     static int surfaceColor(boolean dark) {
         return (int) ((dark ? DARK_SURFACE : LIGHT_SURFACE) >>> Integer.SIZE);
+    }
+
+    public static void beginItems() {
+        if (GlassBackdrop.isSupported()) {
+            GlassIndicator.beginItems();
+        }
+    }
+
+    public static void addItem(boolean selected) {
+        if (GlassBackdrop.isSupported()) {
+            GlassIndicator.addItem(selected);
+        }
+    }
+
+    public static boolean hidesItemRipple() {
+        return isEnabled() && NavigationBarBackdrop.drawsIndicator();
     }
 
     public static float elevation(float original) {

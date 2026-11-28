@@ -45,7 +45,16 @@ public final class GlassBackdrop {
 
     @RequiresApi(Build.VERSION_CODES.S)
     public static void start(Activity activity, int blurStrengthDp) {
-        final GlassRenderer renderer = new GlassRenderer(blurStrengthDp);
+        start(activity, new GlassRenderer(blurStrengthDp, false));
+    }
+
+    @RequiresApi(Build.VERSION_CODES.S)
+    public static void startFrosted(Activity activity, int blurStrengthDp) {
+        start(activity, new GlassRenderer(blurStrengthDp, true));
+    }
+
+    @RequiresApi(Build.VERSION_CODES.S)
+    private static void start(Activity activity, GlassRenderer renderer) {
         current = renderer;
         activity.registerActivityLifecycleCallbacks(renderer);
     }
@@ -58,6 +67,12 @@ public final class GlassBackdrop {
     @RequiresApi(Build.VERSION_CODES.S)
     static GlassRenderer renderer() {
         return current;
+    }
+
+    static void invalidate() {
+        if (isRunning()) {
+            current.invalidate();
+        }
     }
 
     static void setRenderer(GlassRenderer renderer) {

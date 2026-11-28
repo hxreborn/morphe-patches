@@ -65,7 +65,7 @@ public final class NavigationBarBackdrop {
         final int strength = blurStrengthDp();
         if (strength > 0) {
             bar = SurfaceDraw.bar(CORNER_RADIUS_DP, PatchSettings.isEnabled(GLASS_KEY, false));
-            GlassBackdrop.start(activity, strength);
+            GlassBackdrop.startFrosted(activity, strength);
         }
     }
 
@@ -86,6 +86,10 @@ public final class NavigationBarBackdrop {
         final int minimum = PatchSettings.isEnabled(GLASS_KEY, false) ? MIN_GLASS_BLUR_STRENGTH_DP : 0;
         PatchSettings.setString(BLUR_STRENGTH_KEY,
                 String.valueOf(Math.max(minimum, Math.min(MAX_BLUR_STRENGTH_DP, strength))));
+    }
+
+    static boolean drawsIndicator() {
+        return bar != null && GlassBackdrop.isSupported();
     }
 
     public static Object bar(Object original) {

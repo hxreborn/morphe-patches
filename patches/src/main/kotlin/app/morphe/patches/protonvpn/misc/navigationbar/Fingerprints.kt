@@ -94,6 +94,16 @@ internal fun navigationIndicatorFingerprint(bar: MethodReference) = Fingerprint(
     ),
 )
 
+internal const val NAVIGATION_BAR_SCOPE = "\$this\$NavigationBar"
+
+internal fun navigationItemsFingerprint(itemsType: String) = Fingerprint(
+    definingClass = itemsType,
+    strings = listOf(NAVIGATION_BAR_SCOPE),
+    filters = listOf(
+        methodCall(returnType = "V", parameters = listOf("L", "Z", "L", "L", "L", "Z", "L", "Z", "L", "L", "I")),
+    ),
+)
+
 internal object PaddingValuesFingerprint : Fingerprint(strings = listOf("PaddingValues(start="))
 
 internal fun mainContentPaddingFingerprint(navType: String, modifierType: String, paddingType: String) = Fingerprint(

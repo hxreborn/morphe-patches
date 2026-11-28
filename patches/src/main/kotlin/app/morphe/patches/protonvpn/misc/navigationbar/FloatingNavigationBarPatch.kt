@@ -40,6 +40,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstructio
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
@@ -53,11 +54,13 @@ private const val CALLBACK_ARGUMENT = 1
 private const val LIST_CONTENT_PADDING_ARGUMENT = 2
 private const val PROFILE_BUTTON_COUNT = 2
 private const val CLEAR_DEFAULT_CONTENT_PADDING = -5
+private const val SELECTED_ITEM_ARGUMENT = 1
 
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
-    description = "Adds optional floating navigation with adjustable blur and glass.",
+    description = "Adds an option to show the navigation bar as a floating capsule, with optional frosted glass " +
+        "and the content behind it blurred. Glass requires Android 12 or later.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)
     dependsOn(protonFloatingNavigationBarExtensionPatch)
@@ -151,6 +154,7 @@ val floatingNavigationBarPatch: Patch = patch(
             """,
         )
         injectFloatingNavigationBar(navigation.method, navigationCall.index, fixedHeight = true)
+        trackNavigationItems(navigation.method)
         val modifierType = nativeBar.parameterTypes.first().toString()
         val navType = mainBar.originalClassDef.methods.filter { it.name == "<init>" }.flatMap { it.parameterTypes }.map(CharSequence::toString).distinct().single { type ->
             classDefByOrNull(type)?.methods?.any {
@@ -183,6 +187,83 @@ val floatingNavigationBarPatch: Patch = patch(
             """,
         )
     }
+}
+
+private fun trackNavigationItems(bar: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    val itemsType = bar.instructions.filter { it.opcode == Opcode.NEW_INSTANCE }
+        .mapNotNull { it.getReference<TypeReference>()?.type }
+        .distinct()
+        .single { type ->
+            classDefBy(type).methods.any { method ->
+                method.implementation?.instructions?.any {
+                    it.getReference<StringReference>()?.string == NAVIGATION_BAR_SCOPE
+                } == true
+            }
+        }
+    val items = navigationItemsFingerprint(itemsType).match()
+    val (itemCall) = items.instructionMatches
+    val item = itemCall.methodReference
+    val range = itemCall.instruction as? RegisterRangeInstruction ?: error("Expected a range navigation item call")
+    val parameters = item.parameterTypes.map(CharSequence::toString)
+    val parameterRegisters = parameters.sumOf { if (it == "J" || it == "D") 2L else 1L }.toInt()
+    hideItemRipple(item)
+    val bridge = mutableClassDefBy(FLOATING_NAVIGATION_BAR_CLASS).addStaticMethod(
+        "navigationItem",
+        parameters,
+        "V",
+        parameterRegisters,
+        """
+            invoke-static { p$SELECTED_ITEM_ARGUMENT }, $FLOATING_NAVIGATION_BAR_CLASS->addItem(Z)V
+            invoke-static/range { p0 .. p${parameterRegisters - 1} }, ${descriptor(item)}
+            return-void
+        """,
+    )
+    items.method.replaceInstruction(
+        itemCall.index,
+        "invoke-static/range { v${range.startRegister} .. v${range.startRegister + range.registerCount - 1} }, $bridge",
+    )
+    items.method.addInstructions(0, "invoke-static {}, $FLOATING_NAVIGATION_BAR_CLASS->beginItems()V")
+}
+
+private fun hideItemRipple(item: MethodReference) {
+    val method = mutableClassDefBy(item.definingClass).methods.single { descriptor(it) == descriptor(item) }
+    val instructions = method.instructions.toList()
+    val constructorIndex = instructions.indices.single { index ->
+        val instruction = instructions[index]
+        val reference = instruction.getReference<MethodReference>()
+        instruction.opcode == Opcode.INVOKE_DIRECT && reference?.name == "<init>" &&
+            reference.parameterTypes.map(CharSequence::toString).let { it.size == 2 && it[0].startsWith("L") && it[1] == "J" }
+    }
+    val constructor = instructions[constructorIndex].getReference<MethodReference>()!!
+    val call = instructions[constructorIndex] as FiveRegisterInstruction
+    val creationIndex = (constructorIndex - 1 downTo 0).first { index ->
+        instructions[index].opcode == Opcode.NEW_INSTANCE &&
+            (instructions[index] as OneRegisterInstruction).registerA == call.registerC
+    }
+    val sourceType = constructor.parameterTypes.first().toString()
+    val bridge = mutableClassDefBy(FLOATING_NAVIGATION_BAR_CLASS).addStaticMethod(
+        "itemIndicationSource",
+        listOf(sourceType, "J"),
+        constructor.definingClass,
+        4,
+        """
+            invoke-static {}, $FLOATING_NAVIGATION_BAR_CLASS->hidesItemRipple()Z
+            move-result v0
+            if-eqz v0, :original
+            new-instance p0, $sourceType
+            invoke-direct { p0 }, $sourceType-><init>()V
+            :original
+            new-instance v0, ${constructor.definingClass}
+            invoke-direct { v0, p0, p1, p2 }, ${descriptor(constructor)}
+            return-object v0
+        """,
+    )
+    method.replaceInstruction(
+        constructorIndex,
+        "invoke-static { v${call.registerD}, v${call.registerE}, v${call.registerF} }, $bridge",
+    )
+    method.addInstructions(constructorIndex + 1, "move-result-object v${call.registerC}")
+    method.replaceInstruction(creationIndex, "nop")
 }
 
 private fun installFloatingContentPadding(navType: String, modifierType: String) {

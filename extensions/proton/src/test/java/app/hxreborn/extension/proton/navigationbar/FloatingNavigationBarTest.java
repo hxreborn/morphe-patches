@@ -95,7 +95,7 @@ public final class FloatingNavigationBarTest {
         Assert.assertEquals(24f, FloatingNavigationBar.itemBottomPadding(24f), 0f);
         PatchSettings.setEnabled(FloatingNavigationBar.KEY, true);
         Assert.assertEquals(0f, FloatingNavigationBar.elevation(8f), 0f);
-        Assert.assertEquals(56f, FloatingNavigationBar.height(80f), 0f);
+        Assert.assertEquals(64f, FloatingNavigationBar.height(80f), 0f);
         Assert.assertEquals(0f, FloatingNavigationBar.itemBottomPadding(24f), 0f);
         Assert.assertEquals(0xffffffff00000000L, FloatingNavigationBar.background(0xfffafafa00000000L));
     }

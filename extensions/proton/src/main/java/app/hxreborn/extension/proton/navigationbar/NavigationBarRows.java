@@ -77,7 +77,8 @@ public final class NavigationBarRows {
     @RequiresApi(Build.VERSION_CODES.S)
     private void addNavigationAppearance(List<View> rows, boolean floating) {
         rows.add(navigationSwitchRow("Glass navigation bar",
-                floating ? "Adds blur, translucency and highlights." : "Requires floating navigation bar.",
+                floating ? "Shows the navigation bar as frosted glass, with the content behind it blurred."
+                        : "Requires floating navigation bar.",
                 NavigationBarBackdrop.GLASS_KEY, floating));
         final NavigationBarPreview preview = new NavigationBarPreview(this.activity);
         rows.add(this.activity.sliderRow("Blur strength",
