@@ -6,13 +6,18 @@ package app.morphe.patches.shared.misc.pepper.analytics
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.encodedValue.MutableStringEncodedValue
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
 import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
+import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
+import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.pepper.replaceStringConstants
 
 private const val BLOCKED_ANALYTICS_REPORT_URL = "http://127.0.0.1:1/pepper-analytics"
+private const val BLOCKED_ITERABLE_ENDPOINT = "http://127.0.0.1:1/iterable-api/"
 private const val EXPECTED_ANALYTICS_REPORT_COUNT = 4
 
 private val analyticsWorkerTypes = listOf(
@@ -22,14 +27,30 @@ private val analyticsWorkerTypes = listOf(
     "Lcom/pepper/apps/android/backgroundjob/worker/LeafletTrackingTransmissionWorker;",
 )
 
+internal fun MutableMethod.returnWorkSuccess(successType: String) {
+    addInstructions(
+        0,
+        """
+            new-instance v0, $successType
+            invoke-direct { v0 }, $successType-><init>()V
+            return-object v0
+        """,
+    )
+}
+
 @Suppress("unused")
 val disableAnalyticsPatch = patch(
     name = "Disable analytics",
-    description = "Stops usage and interaction reports.",
+    description = "Stops usage, crash and engagement reports.",
 ) {
     compatibleWith(AppCompatibilities.CHOLLOMETRO, AppCompatibilities.PEPPER)
 
-    dependsOn(disableAnalyticsCollectionPatch, deactivateFirebaseAnalyticsPatch)
+    dependsOn(
+        disableAnalyticsCollectionPatch,
+        deactivateFirebaseAnalyticsPatch,
+        disableCrashlyticsCollectionPatch,
+        disableFirebaseSessionsPatch,
+    )
 
     execute {
         AdjustInitFingerprint.method.returnEarly()
@@ -37,16 +58,7 @@ val disableAnalyticsPatch = patch(
         val successType = WorkSuccessFingerprint.match().classDef.type
         val analyticsWorkerMethods = analyticsWorkerTypes.map { analyticsWorkerFingerprint(it, successType).match().method } +
             deprecatedAnalyticsWorkerFingerprint(successType).match().method
-        analyticsWorkerMethods.forEach { method ->
-            method.addInstructions(
-                0,
-                """
-                    new-instance v0, $successType
-                    invoke-direct { v0 }, $successType-><init>()V
-                    return-object v0
-                """,
-            )
-        }
+        analyticsWorkerMethods.forEach { it.returnWorkSuccess(successType) }
 
         AnalyticsReportFingerprint.matchAll(
             EXPECTED_ANALYTICS_REPORT_COUNT..EXPECTED_ANALYTICS_REPORT_COUNT,
@@ -56,6 +68,10 @@ val disableAnalyticsPatch = patch(
                 .mapNotNull { it.value as? MutableStringEncodedValue }
                 .single { it.value.startsWith(ANALYTICS_REPORT_ANNOTATION_PREFIX) }
             annotationValue.setValue(BLOCKED_ANALYTICS_REPORT_URL)
+        }
+
+        IterableEndpointFingerprint.matchAll().forEach { match ->
+            match.method.replaceStringConstants(ITERABLE_ENDPOINT, BLOCKED_ITERABLE_ENDPOINT)
         }
     }
 }

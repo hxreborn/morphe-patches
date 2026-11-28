@@ -9,6 +9,7 @@ import app.morphe.patcher.newInstance
 import com.android.tools.smali.dexlib2.iface.value.StringEncodedValue
 
 internal const val ANALYTICS_REPORT_ANNOTATION_PREFIX = "analytics-event-report"
+internal const val ITERABLE_ENDPOINT = "https://api.iterable.com/api/"
 
 internal object AdjustInitFingerprint : Fingerprint(
     definingClass = "Lcom/adjust/sdk/Adjust;",
@@ -51,4 +52,8 @@ internal fun deprecatedAnalyticsWorkerFingerprint(successType: String) = Fingerp
         "Analytics event has been transmitted: ",
     ),
     filters = listOf(newInstance(successType)),
+)
+
+internal object IterableEndpointFingerprint : Fingerprint(
+    strings = listOf(ITERABLE_ENDPOINT),
 )
