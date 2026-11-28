@@ -205,8 +205,9 @@ public final class SplitTunnelingRulesTest {
         assertTrue(gate.entered.await(WAIT_SECONDS, TimeUnit.SECONDS));
 
         SplitTunnelingRuleSettings.saveKeywordText("game");
-        SplitTunnelingRuleSettings.saveMatches(EnumSet.noneOf(SplitTunnelingCategory.class), list("game"), Collections
-            .singletonList(new SplitTunnelingApp(GAME_APP, GAME_APP, ApplicationInfo.CATEGORY_GAME, false)));
+        SplitTunnelingRuleSettings.saveMatches(EnumSet.noneOf(SplitTunnelingCategory.class), list("game"),
+                Collections.singletonList(new SplitTunnelingApp(GAME_APP, GAME_APP, ApplicationInfo.CATEGORY_GAME,
+                        EnumSet.noneOf(SplitTunnelingCategory.class))));
         gate.release();
         awaitRefreshEnd();
 
@@ -267,6 +268,27 @@ public final class SplitTunnelingRulesTest {
         this.packages.removePackage(BANK_APP);
 
         assertEquals(Collections.emptyList(), SplitTunnelingRules.withMatchingApps(Collections.emptyList()));
+    }
+
+    @Test
+    public void selectsAnEmailAppWithTheEmailGroup() {
+        SplitTunnelingRuleSettings.saveCategories(EnumSet.of(SplitTunnelingCategory.EMAIL));
+        install("com.example.mail", "Mail", ApplicationInfo.CATEGORY_UNDEFINED, true, true);
+        final ComponentName compose = new ComponentName("com.example.mail", "com.example.mail.Compose");
+        this.packages.addActivityIfNotPresent(compose);
+        final IntentFilter filter = new IntentFilter(Intent.ACTION_SENDTO);
+        filter.addCategory(Intent.CATEGORY_DEFAULT);
+        filter.addDataScheme("mailto");
+        this.packages.addIntentFilterForActivity(compose, filter);
+
+        assertEquals(list("com.example.mail"), SplitTunnelingRules.withMatchingApps(Collections.emptyList()));
+    }
+
+    @Test
+    public void selectsLauncherAppsOutsideEveryOtherGroupWithTheNoCategoryGroup() {
+        SplitTunnelingRuleSettings.saveCategories(EnumSet.of(SplitTunnelingCategory.UNCATEGORIZED));
+
+        assertEquals(list(BANK_APP, PICKED_APP), SplitTunnelingRules.withMatchingApps(Collections.emptyList()));
     }
 
     @Test

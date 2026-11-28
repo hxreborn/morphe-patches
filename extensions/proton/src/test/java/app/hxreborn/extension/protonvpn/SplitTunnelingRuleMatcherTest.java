@@ -49,15 +49,22 @@ public final class SplitTunnelingRuleMatcherTest {
     }
 
     private static SplitTunnelingApp app(String packageName, String label) {
-        return new SplitTunnelingApp(packageName, label, ApplicationInfo.CATEGORY_UNDEFINED, false);
+        return new SplitTunnelingApp(packageName, label, ApplicationInfo.CATEGORY_UNDEFINED,
+                EnumSet.noneOf(SplitTunnelingCategory.class));
     }
 
     private static SplitTunnelingApp app(String packageName, String label, int category) {
-        return new SplitTunnelingApp(packageName, label, category, false);
+        return new SplitTunnelingApp(packageName, label, category, EnumSet.noneOf(SplitTunnelingCategory.class));
     }
 
     private static SplitTunnelingApp browser(String packageName, String label) {
-        return new SplitTunnelingApp(packageName, label, ApplicationInfo.CATEGORY_UNDEFINED, true);
+        return new SplitTunnelingApp(packageName, label, ApplicationInfo.CATEGORY_UNDEFINED,
+                EnumSet.of(SplitTunnelingCategory.BROWSER));
+    }
+
+    private static SplitTunnelingApp detected(String packageName, SplitTunnelingCategory category) {
+        return new SplitTunnelingApp(packageName, packageName, ApplicationInfo.CATEGORY_UNDEFINED,
+                EnumSet.of(category));
     }
 
     @Test
@@ -96,6 +103,57 @@ public final class SplitTunnelingRuleMatcherTest {
         final SplitTunnelingRuleMatcher matcher = matcher(EnumSet.of(SplitTunnelingCategory.BROWSER));
 
         assertFalse(matcher.matches(app("com.google.android.gm", "Gmail")));
+    }
+
+    @Test
+    public void matchesAPaymentAppInThePaymentsCategory() {
+        final SplitTunnelingRuleMatcher matcher = matcher(EnumSet.of(SplitTunnelingCategory.PAYMENTS));
+
+        assertTrue(matcher.matches(detected("com.example.wallet", SplitTunnelingCategory.PAYMENTS)));
+        assertFalse(matcher.matches(detected("com.example.mail", SplitTunnelingCategory.EMAIL)));
+    }
+
+    @Test
+    public void matchesAnEmailAppInTheEmailCategory() {
+        final SplitTunnelingRuleMatcher matcher = matcher(EnumSet.of(SplitTunnelingCategory.EMAIL));
+
+        assertTrue(matcher.matches(detected("com.example.mail", SplitTunnelingCategory.EMAIL)));
+        assertFalse(matcher.matches(app("com.example.plain", "Plain")));
+    }
+
+    @Test
+    public void matchesAMessagingAppInTheMessagingCategory() {
+        final SplitTunnelingRuleMatcher matcher = matcher(EnumSet.of(SplitTunnelingCategory.MESSAGING));
+
+        assertTrue(matcher.matches(detected("com.example.messages", SplitTunnelingCategory.MESSAGING)));
+        assertFalse(matcher.matches(detected("com.example.mail", SplitTunnelingCategory.EMAIL)));
+    }
+
+    @Test
+    public void matchesAnAppThatOpensGeoLinksAndAMapsAppInTheMapsCategory() {
+        final SplitTunnelingRuleMatcher matcher = matcher(EnumSet.of(SplitTunnelingCategory.MAPS));
+
+        assertTrue(matcher.matches(detected("com.example.places", SplitTunnelingCategory.MAPS)));
+        assertTrue(matcher.matches(app("com.example.maps", "Maps", ApplicationInfo.CATEGORY_MAPS)));
+        assertFalse(matcher.matches(app("com.example.plain", "Plain")));
+    }
+
+    @Test
+    public void matchesAnAppWithoutAnyCategoryInTheNoCategoryGroup() {
+        final SplitTunnelingRuleMatcher matcher = matcher(EnumSet.of(SplitTunnelingCategory.UNCATEGORIZED));
+
+        assertTrue(matcher.matches(app("com.example.plain", "Plain")));
+    }
+
+    @Test
+    public void skipsAnAppThatAnotherCategoryHoldsInTheNoCategoryGroup() {
+        final SplitTunnelingRuleMatcher matcher = matcher(EnumSet.of(SplitTunnelingCategory.UNCATEGORIZED));
+
+        assertFalse(matcher.matches(app("com.example.game", "Game", ApplicationInfo.CATEGORY_GAME)));
+        assertFalse(matcher.matches(browser("org.mozilla.firefox", "Firefox")));
+        assertFalse(matcher.matches(detected("com.example.mail", SplitTunnelingCategory.EMAIL)));
+        assertFalse(matcher.matches(detected("com.example.wallet", SplitTunnelingCategory.PAYMENTS)));
+        assertFalse(matcher.matches(detected("com.example.messages", SplitTunnelingCategory.MESSAGING)));
     }
 
     @Test

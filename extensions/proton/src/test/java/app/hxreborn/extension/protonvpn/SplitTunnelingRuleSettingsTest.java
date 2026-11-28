@@ -95,7 +95,8 @@ public final class SplitTunnelingRuleSettingsTest {
     }
 
     private static SplitTunnelingApp app(String packageName) {
-        return new SplitTunnelingApp(packageName, packageName, ApplicationInfo.CATEGORY_UNDEFINED, false);
+        return new SplitTunnelingApp(packageName, packageName, ApplicationInfo.CATEGORY_UNDEFINED,
+                EnumSet.noneOf(SplitTunnelingCategory.class));
     }
 
     @Test

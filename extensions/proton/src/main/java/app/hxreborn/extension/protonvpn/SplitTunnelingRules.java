@@ -21,21 +21,18 @@
 package app.hxreborn.extension.protonvpn;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashSet;
+import java.util.EnumSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import android.Manifest;
 import android.content.Context;
-import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.net.Uri;
 import android.os.Build;
 import android.util.Log;
 import app.morphe.extension.shared.Utils;
@@ -44,10 +41,6 @@ import app.morphe.extension.shared.Utils;
 public final class SplitTunnelingRules {
 
     static final String REFRESH_THREAD_NAME = "hxSplitTunnelingRules";
-
-    private static final String BROWSER_PROBE_URL = "https://example.com";
-
-    private static final String BROWSER_PROBE_MIME_TYPE = "text/html";
 
     private static final AtomicBoolean REFRESHING = new AtomicBoolean();
 
@@ -128,30 +121,22 @@ public final class SplitTunnelingRules {
 
     static List<SplitTunnelingApp> installedApps(Context context) {
         final PackageManager packageManager = context.getPackageManager();
-        final Set<String> browsers = browserPackages(packageManager);
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities.read(packageManager);
         final List<SplitTunnelingApp> apps = new ArrayList<>();
         for (ApplicationInfo info : packageManager.getInstalledApplications(0)) {
             if (isSelectable(context, packageManager, info.packageName)) {
                 apps.add(new SplitTunnelingApp(info.packageName, packageManager.getApplicationLabel(info).toString(),
-                        applicationCategory(info), browsers.contains(info.packageName)));
+                        applicationCategory(info), detectedCategories(detected, info.packageName)));
             }
         }
         Collections.sort(apps, (left, right) -> String.CASE_INSENSITIVE_ORDER.compare(left.label, right.label));
         return apps;
     }
 
-    private static Set<String> browserPackages(PackageManager packageManager) {
-        final Uri probeUri = Uri.parse(BROWSER_PROBE_URL);
-        final Intent untypedProbe = new Intent(Intent.ACTION_VIEW, probeUri).addCategory(Intent.CATEGORY_BROWSABLE);
-        final Intent typedProbe = new Intent(Intent.ACTION_VIEW).addCategory(Intent.CATEGORY_BROWSABLE)
-            .setDataAndType(probeUri, BROWSER_PROBE_MIME_TYPE);
-        final Set<String> browsers = new HashSet<>();
-        for (Intent probe : Arrays.asList(untypedProbe, typedProbe)) {
-            for (ResolveInfo resolved : packageManager.queryIntentActivities(probe, PackageManager.MATCH_ALL)) {
-                browsers.add(resolved.activityInfo.packageName);
-            }
-        }
-        return browsers;
+    private static Set<SplitTunnelingCategory> detectedCategories(Map<String, Set<SplitTunnelingCategory>> detected,
+            String packageName) {
+        final Set<SplitTunnelingCategory> categories = detected.get(packageName);
+        return (categories != null) ? categories : EnumSet.noneOf(SplitTunnelingCategory.class);
     }
 
     private static boolean isSelectable(Context context, PackageManager packageManager, String packageName) {

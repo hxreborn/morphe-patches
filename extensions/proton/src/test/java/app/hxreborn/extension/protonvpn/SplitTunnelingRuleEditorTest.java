@@ -29,6 +29,7 @@ import static org.robolectric.Shadows.shadowOf;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.List;
 
 import android.Manifest;
@@ -267,8 +268,9 @@ public final class SplitTunnelingRuleEditorTest {
     public void asksNoReconnectWhenSavedRulesMatchTheSameApps() throws InterruptedException {
         installBankApp();
         SplitTunnelingRuleSettings.saveKeywordText("bank");
-        SplitTunnelingRuleSettings.saveMatches(Collections.emptySet(), Collections.singletonList("bank"), Collections
-            .singletonList(new SplitTunnelingApp(BANK_APP, BANK_APP, ApplicationInfo.CATEGORY_UNDEFINED, false)));
+        SplitTunnelingRuleSettings.saveMatches(Collections.emptySet(), Collections.singletonList("bank"),
+                Collections.singletonList(new SplitTunnelingApp(BANK_APP, BANK_APP, ApplicationInfo.CATEGORY_UNDEFINED,
+                        EnumSet.noneOf(SplitTunnelingCategory.class))));
         SplitTunnelingReconnect.captureResultHandler(this.resultHandler);
 
         saveKeywordRule("bank");

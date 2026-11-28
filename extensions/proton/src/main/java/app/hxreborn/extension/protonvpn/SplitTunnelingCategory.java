@@ -31,7 +31,11 @@ enum SplitTunnelingCategory {
     SOCIAL("social", "Social", ApplicationInfo.CATEGORY_SOCIAL), NEWS("news", "News", ApplicationInfo.CATEGORY_NEWS),
     MAPS("maps", "Maps and navigation", ApplicationInfo.CATEGORY_MAPS),
     PRODUCTIVITY("productivity", "Productivity", ApplicationInfo.CATEGORY_PRODUCTIVITY),
-    BROWSER("browser", "Browsers", ApplicationInfo.CATEGORY_UNDEFINED);
+    BROWSER("browser", "Browsers", ApplicationInfo.CATEGORY_UNDEFINED),
+    PAYMENTS("payments", "Payments", ApplicationInfo.CATEGORY_UNDEFINED),
+    EMAIL("email", "Email", ApplicationInfo.CATEGORY_UNDEFINED),
+    MESSAGING("messaging", "SMS and messaging", ApplicationInfo.CATEGORY_UNDEFINED),
+    UNCATEGORIZED("uncategorized", "No category", ApplicationInfo.CATEGORY_UNDEFINED);
 
     final String id;
 
@@ -46,10 +50,20 @@ enum SplitTunnelingCategory {
     }
 
     boolean contains(SplitTunnelingApp app) {
-        if (this == BROWSER) {
-            return app.browser;
+        if (this == UNCATEGORIZED) {
+            return !inAnotherCategory(app);
         }
-        return app.category == this.applicationCategory;
+        return app.detected.contains(this) || (this.applicationCategory != ApplicationInfo.CATEGORY_UNDEFINED
+                && app.category == this.applicationCategory);
+    }
+
+    private boolean inAnotherCategory(SplitTunnelingApp app) {
+        for (SplitTunnelingCategory category : values()) {
+            if (category != this && category.contains(app)) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }
