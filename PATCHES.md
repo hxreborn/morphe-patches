@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.90.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**653 patches** across **214 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.90.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**658 patches** across **214 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -725,7 +725,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="chollometro-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/shared/misc/pepper/analytics/DisableAnalyticsPatch.kt) | Stops usage, crash and engagement reports. |
+| <a id="chollometro-disable-browsing-history"></a>[**Disable browsing history**](patches/src/main/kotlin/app/morphe/patches/shared/misc/pepper/history/DisableBrowsingHistoryPatch.kt) | Stops visited, shared and seen deals from being recorded on your account. |
+| <a id="chollometro-disable-tracking-vendors"></a>[**Disable tracking vendors**](patches/src/main/kotlin/app/morphe/patches/shared/misc/pepper/vendors/DisableTrackingVendorsPatch.kt) | Keeps every optional vendor and SDK off, whatever the privacy screen says, and withholds the advertising ID. |
+| <a id="chollometro-open-deal-links-directly"></a>[**Open deal links directly**](patches/src/main/kotlin/app/morphe/patches/shared/misc/pepper/links/OpenDealLinksDirectlyPatch.kt) | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="chollometro-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/shared/misc/pepper/ads/RemoveAdsPatch.kt) | Removes ad placements and sponsored deals. |
+| <a id="chollometro-remove-deal-link-identifiers"></a>[**Remove deal link identifiers**](patches/src/main/kotlin/app/morphe/patches/shared/misc/pepper/links/RemoveDealLinkIdentifiersPatch.kt) | Removes user and device identifiers from deal links. |
 
 ---
 
@@ -2266,7 +2271,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="pepper-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
+| <a id="pepper-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
+| <a id="pepper-disable-tracking-vendors"></a>**Disable tracking vendors** | Keeps every optional vendor and SDK off, whatever the privacy screen says, and withholds the advertising ID. |
+| <a id="pepper-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
+| <a id="pepper-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
 
 ---
 

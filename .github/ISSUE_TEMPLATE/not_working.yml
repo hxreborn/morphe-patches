@@ -550,11 +550,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.90.0-dev.3"
         - "1.90.0-dev.2"
         - "1.90.0-dev.1"
         - "1.89.0-dev.8"
         - "1.89.0-dev.7"
-        - "1.89.0-dev.6"
         - "1.89.0"
         - "Older than these"
         # /generated
@@ -750,7 +750,12 @@ body:
         - "Catzy \u00b7 Unlimited cat coins"
         - "Catzy \u00b7 Unlock premium"
         - "Chess Scanner \u00b7 Unlock premium"
+        - "Chollometro \u00b7 Disable analytics"
+        - "Chollometro \u00b7 Disable browsing history"
+        - "Chollometro \u00b7 Disable tracking vendors"
+        - "Chollometro \u00b7 Open deal links directly"
         - "Chollometro \u00b7 Remove ads"
+        - "Chollometro \u00b7 Remove deal link identifiers"
         - "Citra \u00b7 Remove ads"
         - "ClassDojo \u00b7 Unlock progress reports"
         - "Clink \u00b7 Unlock Pro"
@@ -1001,7 +1006,12 @@ body:
         - "Patreon \u00b7 Hide upgrade promotions"
         - "Patreon \u00b7 Remove app prompts"
         - "PCAPdroid \u00b7 Unlock premium"
+        - "Pepper \u00b7 Disable analytics"
+        - "Pepper \u00b7 Disable browsing history"
+        - "Pepper \u00b7 Disable tracking vendors"
+        - "Pepper \u00b7 Open deal links directly"
         - "Pepper \u00b7 Remove ads"
+        - "Pepper \u00b7 Remove deal link identifiers"
         - "Period Tracker and Calendar \u00b7 Unlock premium"
         - "Perplexity \u00b7 AMOLED dark theme"
         - "Perplexity \u00b7 Disable tracking"

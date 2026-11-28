@@ -1,3 +1,21 @@
+## [1.90.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.90.0-dev.2...v1.90.0-dev.3) (2026-11-28)
+
+### Bug Fixes
+
+* **Proton VPN - Split tunneling rules:** reconnect after saving rules ([904b963](https://github.com/hxreborn/morphe-patches/commit/904b963debe5af80e9b495ad84553249fd78e0c9))
+* **Proton VPN - Split tunneling rules:** stop drops on location switch ([d232ed5](https://github.com/hxreborn/morphe-patches/commit/d232ed5f040d863ea4a1828e97f4143e47c3e2ae)), closes [#1106](https://github.com/hxreborn/morphe-patches/issues/1106)
+
+### New Features
+
+* **Pepper - Disable analytics:** stop Iterable and crash reports ([5f72078](https://github.com/hxreborn/morphe-patches/commit/5f72078eafe12284881b24557b79dbabf971e889))
+* **Pepper - Disable analytics:** stop usage and interaction reports ([eac4fef](https://github.com/hxreborn/morphe-patches/commit/eac4fef620ee98c770574555084599162f45cb49))
+* **Pepper - Disable browsing history:** stop seen and visit reports ([6bd34d1](https://github.com/hxreborn/morphe-patches/commit/6bd34d1d7a7df1a07c022e2669fec4edb8d37b0a))
+* **Pepper - Disable tracking vendors:** keep optional vendors off ([3714358](https://github.com/hxreborn/morphe-patches/commit/3714358b02b40ebb41101ca51144ce187d0cafb5))
+* **Pepper - Disable tracking vendors:** withhold the advertising ID ([b68f93e](https://github.com/hxreborn/morphe-patches/commit/b68f93e857ac6e8c322e2a70d7f754a8e2b13f5c))
+* **Pepper - Open deal links directly:** skip the deal redirect ([f74d0b9](https://github.com/hxreborn/morphe-patches/commit/f74d0b9d84ce53be62ab658e8be67a75783b2b5c))
+* **Pepper - Remove deal link identifiers:** omit user and device IDs ([da664c8](https://github.com/hxreborn/morphe-patches/commit/da664c8f69168756beb3644f107b5702291b33f0))
+* **Proton VPN - Split tunneling rules:** add four app groups ([6c7f87e](https://github.com/hxreborn/morphe-patches/commit/6c7f87e511d143e3dbf06e566aea2f8ef944c422))
+
 ## [1.90.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.90.0-dev.1...v1.90.0-dev.2) (2026-11-28)
 
 ### Bug Fixes

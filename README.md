@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.90.0-dev.2](https://github.com/hxreborn/morphe-patches/releases/tag/v1.90.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**653 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.90.0-dev.3](https://github.com/hxreborn/morphe-patches/releases/tag/v1.90.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**658 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Featured apps
 
@@ -49,13 +49,13 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <table align="center">
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>3&nbsp;new&nbsp;patches<br>7&nbsp;fixed<br>1&nbsp;removed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#clip-studio-paint-jpcocelsysclipstudiopaintgoogleplay"><img src="https://publicmetadata.co.uk/jp.co.celsys.clipstudiopaint.googleplay" width="40" height="40" align="top" alt=""><br>Clip Studio Paint</a><br><sub>1&nbsp;new&nbsp;patch<br>1&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#audiomack-comaudiomack"><img src="https://publicmetadata.co.uk/com.audiomack" width="40" height="40" align="top" alt=""><br>Audiomack</a><br><sub>1&nbsp;new&nbsp;patch</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>1&nbsp;improved<br>1&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#terabox-comduboxdrive"><img src="https://publicmetadata.co.uk/com.dubox.drive" width="40" height="40" align="top" alt=""><br>TeraBox</a><br><sub>2&nbsp;new&nbsp;patches<br>1&nbsp;fixed</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>1&nbsp;improved<br>1&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#terabox-comduboxdrive"><img src="https://publicmetadata.co.uk/com.dubox.drive" width="40" height="40" align="top" alt=""><br>TeraBox</a><br><sub>2&nbsp;new&nbsp;patches<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#readera-orgreadera"><img src="https://publicmetadata.co.uk/org.readera" width="40" height="40" align="top" alt=""><br>ReadEra</a><br><sub>3&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>6&nbsp;new&nbsp;patches</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#clip-studio-paint-jpcocelsysclipstudiopaintgoogleplay"><img src="https://publicmetadata.co.uk/jp.co.celsys.clipstudiopaint.googleplay" width="40" height="40" align="top" alt=""><br>Clip Studio Paint</a><br><sub>1&nbsp;new&nbsp;patch<br>1&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#audiomack-comaudiomack"><img src="https://publicmetadata.co.uk/com.audiomack" width="40" height="40" align="top" alt=""><br>Audiomack</a><br><sub>1&nbsp;new&nbsp;patch</sub></td>
 </tr>
 </table>
 
@@ -106,7 +106,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 38 | <img src="https://publicmetadata.co.uk/com.gxnet.castle.indiatv" width="24" height="24" align="top" alt=""> [**Castle for TV**](PATCHES.md#castle-for-tv-comgxnetcastleindiatv) | 4 | `1.1.5`, `1.1.6` | [`com.gxnet.castle.indiatv`](https://play.google.com/store/apps/details?id=com.gxnet.castle.indiatv) |
 | 39 | <img src="https://publicmetadata.co.uk/com.nieruo.healthapp" width="24" height="24" align="top" alt=""> [**Catzy**](PATCHES.md#catzy-comnieruohealthapp) | 4 | `1.61.0` | [`com.nieruo.healthapp`](https://play.google.com/store/apps/details?id=com.nieruo.healthapp) |
 | 40 | <img src="https://publicmetadata.co.uk/com.stervs.chessscanner" width="24" height="24" align="top" alt=""> [**Chess Scanner**](PATCHES.md#chess-scanner-comstervschessscanner) | 1 | `1.8.33`, `1.8.36` | [`com.stervs.chessscanner`](https://play.google.com/store/apps/details?id=com.stervs.chessscanner) |
-| 41 | <img src="https://publicmetadata.co.uk/com.chollometro" width="24" height="24" align="top" alt=""> [**Chollometro**](PATCHES.md#chollometro-comchollometro) | 1 | `8.22.04` | [`com.chollometro`](https://play.google.com/store/apps/details?id=com.chollometro) |
+| 41 | <img src="https://publicmetadata.co.uk/com.chollometro" width="24" height="24" align="top" alt=""> [**Chollometro**](PATCHES.md#chollometro-comchollometro) | 6 | `8.22.04` | [`com.chollometro`](https://play.google.com/store/apps/details?id=com.chollometro) |
 | 42 | <img src="https://publicmetadata.co.uk/com.theemulator.citra" width="24" height="24" align="top" alt=""> [**Citra**](PATCHES.md#citra-comtheemulatorcitra) | 1 | `b3105a4-googlep…` | [`com.theemulator.citra`](https://play.google.com/store/apps/details?id=com.theemulator.citra) |
 | 43 | <img src="https://publicmetadata.co.uk/com.classdojo.android" width="24" height="24" align="top" alt=""> [**ClassDojo**](PATCHES.md#classdojo-comclassdojoandroid) | 1 | `9.12.0` | [`com.classdojo.android`](https://play.google.com/store/apps/details?id=com.classdojo.android) |
 | 44 | <img src="https://publicmetadata.co.uk/ltd.anti.clink" width="24" height="24" align="top" alt=""> [**Clink**](PATCHES.md#clink-ltdanticlink) | 1 | `1.9.2`, `2.0.2` | [`ltd.anti.clink`](https://play.google.com/store/apps/details?id=ltd.anti.clink) |
@@ -198,7 +198,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 130 | <img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="24" height="24" align="top" alt=""> [**Outlook**](PATCHES.md#outlook-commicrosoftofficeoutlook) | 10 | `5.2645.1` | [`com.microsoft.office.ou…`](https://play.google.com/store/apps/details?id=com.microsoft.office.outlook "com.microsoft.office.outlook") |
 | 131 | <img src="https://publicmetadata.co.uk/com.patreon.android" width="24" height="24" align="top" alt=""> [**Patreon**](PATCHES.md#patreon-compatreonandroid) | 8 | `126.46.0.14` | [`com.patreon.android`](https://play.google.com/store/apps/details?id=com.patreon.android) |
 | 132 | <img src="https://publicmetadata.co.uk/com.emanuelef.remote_capture" width="24" height="24" align="top" alt=""> [**PCAPdroid**](PATCHES.md#pcapdroid-comemanuelefremote_capture) | 1 | `2.0.5` | [`com.emanuelef.remote_ca…`](https://play.google.com/store/apps/details?id=com.emanuelef.remote_capture "com.emanuelef.remote_capture") |
-| 133 | <img src="https://publicmetadata.co.uk/com.pepperdeals" width="24" height="24" align="top" alt=""> [**Pepper**](PATCHES.md#pepper-compepperdeals) | 1 | `8.22.05` | [`com.pepperdeals`](https://play.google.com/store/apps/details?id=com.pepperdeals) |
+| 133 | <img src="https://publicmetadata.co.uk/com.pepperdeals" width="24" height="24" align="top" alt=""> [**Pepper**](PATCHES.md#pepper-compepperdeals) | 6 | `8.22.05` | [`com.pepperdeals`](https://play.google.com/store/apps/details?id=com.pepperdeals) |
 | 134 | <img src="https://publicmetadata.co.uk/com.lbrc.PeriodCalendar" width="24" height="24" align="top" alt=""> [**Period Tracker and…**](PATCHES.md#period-tracker-and-calendar-comlbrcperiodcalendar "Period Tracker and Calendar") | 1 | `13.6.0` | [`com.lbrc.PeriodCalendar`](https://play.google.com/store/apps/details?id=com.lbrc.PeriodCalendar) |
 | 135 | <img src="https://publicmetadata.co.uk/ai.perplexity.app.android" width="24" height="24" align="top" alt=""> [**Perplexity**](PATCHES.md#perplexity-aiperplexityappandroid) | 4 | `2.104.0` | [`ai.perplexity.app.andro…`](https://play.google.com/store/apps/details?id=ai.perplexity.app.android "ai.perplexity.app.android") |
 | 136 | <img src="https://publicmetadata.co.uk/photo.editor.photoeditor.photoeditorpro" width="24" height="24" align="top" alt=""> [**Photo Editor Pro**](PATCHES.md#photo-editor-pro-photoeditorphotoeditorphotoeditorpro) | 7 | `1.791.265`&nbsp;+3 | [`photo.editor.photoedito…`](https://play.google.com/store/apps/details?id=photo.editor.photoeditor.photoeditorpro "photo.editor.photoeditor.photoeditorpro") |
