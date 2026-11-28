@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
 import android.graphics.RenderNode;
 import android.view.View;
@@ -64,6 +65,8 @@ import app.hxreborn.extension.proton.glass.GlassBackdrop;
 public final class NavigationBarBackdropTest {
 
     private static final String GLASS_SWITCH_TITLE = "Glass navigation bar";
+
+    private static final String FLOATING_SWITCH_SUMMARY = "Uses Proton Mail's floating toolbar style.";
 
     private static final long SURFACE = 0xff2b2b3800000000L;
 
@@ -128,7 +131,7 @@ public final class NavigationBarBackdropTest {
         Assert.assertFalse(blurStrengthRow(activity).isEnabled());
         Assert.assertEquals("Glass navigation bar. Requires Android 12 or later.", glass.getContentDescription());
         Assert.assertTrue(containsText(blurStrengthRow(activity), "Requires Android 12 or later."));
-        Assert.assertTrue(findText(activity.findViewById(android.R.id.content), "Restart").isClickable());
+        Assert.assertFalse(containsText(activity.findViewById(android.R.id.content), "Restart to apply changes."));
     }
 
     @Test
@@ -232,18 +235,59 @@ public final class NavigationBarBackdropTest {
         Assert.assertEquals(7, slider.getProgress());
         Assert.assertEquals("Navigation bar preview. Blur strength 7 of 25. Glass on.",
                 findPreview(activity.findViewById(android.R.id.content)).getContentDescription());
+    }
+
+    @Test
+    public void showNoInlineRestartRow() {
+        PatchSettings.setEnabled(FloatingNavigationBar.KEY, true);
+        Activity activity = settings();
+        Assert.assertFalse(containsText(activity.findViewById(android.R.id.content), "Restart to apply changes."));
         Assert.assertNull(ShadowDialog.getLatestDialog());
     }
 
     @Test
-    public void showExplicitRestartActionAlongsideInlineControls() {
+    public void askToRestartWhenFloatingNavigationBarIsToggled() {
+        Activity activity = settings();
+        floatingSwitch(activity.findViewById(android.R.id.content)).performClick();
+        Assert.assertTrue(PatchSettings.isEnabled(FloatingNavigationBar.KEY, false));
+        assertRestartDialogShown();
+    }
+
+    @Test
+    public void askToRestartWhenGlassIsToggled() {
         PatchSettings.setEnabled(FloatingNavigationBar.KEY, true);
         Activity activity = settings();
-        View content = activity.findViewById(android.R.id.content);
-        Assert.assertTrue(containsText(content, "Restart to apply changes."));
-        TextView restart = findText(content, "Restart");
-        Assert.assertNotNull(restart);
-        Assert.assertTrue(restart.isClickable());
+        glassSwitch(activity).performClick();
+        Assert.assertTrue(PatchSettings.isEnabled(NavigationBarBackdrop.GLASS_KEY, false));
+        assertRestartDialogShown();
+    }
+
+    @Test
+    public void askToRestartOnceWhenBlurSliderIsReleasedAfterChange() {
+        PatchSettings.setEnabled(FloatingNavigationBar.KEY, true);
+        NavigationBarBackdrop.setBlurStrengthDp(7);
+        SeekBar slider = findSlider(settings().findViewById(android.R.id.content));
+        SeekBar.OnSeekBarChangeListener listener = Shadows.shadowOf(slider).getOnSeekBarChangeListener();
+        listener.onStartTrackingTouch(slider);
+        changeStrength(slider, 12);
+        changeStrength(slider, 20);
+        Assert.assertNull(ShadowDialog.getLatestDialog());
+        listener.onStopTrackingTouch(slider);
+        Assert.assertEquals(20, NavigationBarBackdrop.blurStrengthDp());
+        assertRestartDialogShown();
+        Assert.assertEquals(1, ShadowDialog.getShownDialogs().size());
+    }
+
+    @Test
+    public void releaseBlurSliderAtItsStartingValueWithoutAsking() {
+        PatchSettings.setEnabled(FloatingNavigationBar.KEY, true);
+        NavigationBarBackdrop.setBlurStrengthDp(7);
+        SeekBar slider = findSlider(settings().findViewById(android.R.id.content));
+        SeekBar.OnSeekBarChangeListener listener = Shadows.shadowOf(slider).getOnSeekBarChangeListener();
+        listener.onStartTrackingTouch(slider);
+        changeStrength(slider, 12);
+        changeStrength(slider, 7);
+        listener.onStopTrackingTouch(slider);
         Assert.assertNull(ShadowDialog.getLatestDialog());
     }
 
@@ -302,6 +346,32 @@ public final class NavigationBarBackdropTest {
         Assert.assertNotNull(title);
         View parent = (View) title.getParent();
         return containsText(parent, "Requires Android 12 or later.") ? parent : (View) parent.getParent();
+    }
+
+    private static Switch floatingSwitch(View view) {
+        if (view instanceof Switch && view.getContentDescription() != null
+                && view.getContentDescription().toString().endsWith(". " + FLOATING_SWITCH_SUMMARY)) {
+            return (Switch) view;
+        }
+        if (view instanceof ViewGroup group) {
+            for (int index = 0; index < group.getChildCount(); index++) {
+                Switch control = floatingSwitch(group.getChildAt(index));
+                if (control != null) {
+                    return control;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static void assertRestartDialogShown() {
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        Assert.assertNotNull(dialog);
+        Assert.assertTrue(dialog.isShowing());
+        View content = dialog.getWindow().getDecorView();
+        Assert.assertTrue(containsText(content, "Restart required"));
+        Assert.assertTrue(containsText(content, "Later"));
+        Assert.assertTrue(containsText(content, "Restart"));
     }
 
     private static SeekBar findSlider(View view) {

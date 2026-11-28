@@ -70,7 +70,6 @@ public final class NavigationBarRows {
         } else {
             addNavigationAppearance(rows, floating);
         }
-        rows.add(this.activity.restartRow());
         return rows;
     }
 
@@ -81,7 +80,7 @@ public final class NavigationBarRows {
                         : "Requires floating navigation bar.",
                 NavigationBarBackdrop.GLASS_KEY, floating));
         final NavigationBarPreview preview = new NavigationBarPreview(this.activity);
-        rows.add(this.activity.sliderRow("Blur strength",
+        rows.add(this.activity.restartSliderRow("Blur strength",
                 PatchSettings.isEnabled(NavigationBarBackdrop.GLASS_KEY, false)
                         ? NavigationBarBackdrop.MIN_GLASS_BLUR_STRENGTH_DP : 0,
                 NavigationBarBackdrop.MAX_BLUR_STRENGTH_DP, NavigationBarBackdrop.blurStrengthDp(), floating,
@@ -132,6 +131,7 @@ public final class NavigationBarRows {
         return this.activity.switchRow(title, summary, PatchSettings.isEnabled(key, false), (checked) -> {
             PatchSettings.setEnabled(key, checked);
             this.activity.recreateContent();
+            this.activity.confirmRestart();
         }, enabled);
     }
 

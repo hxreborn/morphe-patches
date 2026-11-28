@@ -36,8 +36,11 @@ final class SliderRow {
 
     private final PatchesSettingsActivity activity;
 
-    SliderRow(PatchesSettingsActivity activity) {
+    private final Runnable onRelease;
+
+    SliderRow(PatchesSettingsActivity activity, Runnable onRelease) {
         this.activity = activity;
+        this.onRelease = onRelease;
     }
 
     View create(String title, int min, int max, int value, boolean enabled, ValueChangeListener onChange) {
@@ -64,6 +67,8 @@ final class SliderRow {
         slider.setThumbTintList(accent);
         slider.setEnabled(enabled);
         slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            private int touchStartProgress;
+
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 amount.setText(amountLabel(progress, max));
@@ -75,10 +80,14 @@ final class SliderRow {
 
             @Override
             public void onStartTrackingTouch(SeekBar seekBar) {
+                this.touchStartProgress = seekBar.getProgress();
             }
 
             @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
+                if (SliderRow.this.onRelease != null && seekBar.getProgress() != this.touchStartProgress) {
+                    SliderRow.this.onRelease.run();
+                }
             }
         });
         column.addView(slider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,

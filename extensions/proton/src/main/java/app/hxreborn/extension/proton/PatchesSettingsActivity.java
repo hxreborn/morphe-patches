@@ -232,7 +232,7 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
         return label;
     }
 
-    void confirmRestart() {
+    public void confirmRestart() {
         final CharSequence appName = getApplicationInfo().loadLabel(getPackageManager());
         PatchesDialog.showConfirmation(this, "Restart required", appName + " must restart to apply the change.",
                 "Restart", this::restartApp);
@@ -253,7 +253,13 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
     @Override
     @RequiresApi(Build.VERSION_CODES.O)
     public View sliderRow(String title, int min, int max, int value, boolean enabled, ValueChangeListener onChange) {
-        return new SliderRow(this).create(title, min, max, value, enabled, onChange);
+        return new SliderRow(this, null).create(title, min, max, value, enabled, onChange);
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    public View restartSliderRow(String title, int min, int max, int value, boolean enabled,
+            ValueChangeListener onChange) {
+        return new SliderRow(this, this::confirmRestart).create(title, min, max, value, enabled, onChange);
     }
 
     @Override
