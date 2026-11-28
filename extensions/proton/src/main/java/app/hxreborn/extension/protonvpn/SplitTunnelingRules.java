@@ -27,6 +27,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import android.Manifest;
 import android.content.Context;
@@ -42,9 +43,13 @@ import app.morphe.extension.shared.Utils;
 @SuppressWarnings("unused")
 public final class SplitTunnelingRules {
 
+    static final String REFRESH_THREAD_NAME = "hxSplitTunnelingRules";
+
     private static final String BROWSER_PROBE_URL = "https://example.com";
 
     private static final String BROWSER_PROBE_MIME_TYPE = "text/html";
+
+    private static final AtomicBoolean REFRESHING = new AtomicBoolean();
 
     private SplitTunnelingRules() {
 
@@ -64,18 +69,55 @@ public final class SplitTunnelingRules {
 
     static List<String> withMatchingApps(Context context, List<String> selected) {
         try {
-            final Set<SplitTunnelingCategory> categories = SplitTunnelingRuleSettings.categories();
-            final List<String> keywords = SplitTunnelingRuleSettings.keywords();
-            final List<SplitTunnelingApp> matches = new SplitTunnelingRuleMatcher(categories, keywords)
-                .select(installedApps(context));
-            SplitTunnelingRuleSettings.saveMatches(categories, keywords, matches);
-            return union(selected, SplitTunnelingApp.packageNames(matches));
+            if (SplitTunnelingRuleSettings.hasCurrentMatches()) {
+                refreshMatchesInBackground(context.getApplicationContext());
+                return union(selected, installedPackages(context, SplitTunnelingRuleSettings.matchedApps()));
+            }
+            return union(selected, SplitTunnelingApp.packageNames(findAndSaveMatches(context)));
         } catch (RuntimeException ex) {
             Log.w(VpnSettings.LOG_TAG, "Installed app lookup failed, keeping the apps these rules matched last time",
                     ex);
             SplitTunnelingRuleSettings.saveMatchCount(SplitTunnelingRuleSettings.UNKNOWN_MATCH_COUNT);
             return union(selected, SplitTunnelingRuleSettings.matchedApps());
         }
+    }
+
+    private static List<SplitTunnelingApp> findAndSaveMatches(Context context) {
+        final Set<SplitTunnelingCategory> categories = SplitTunnelingRuleSettings.categories();
+        final List<String> keywords = SplitTunnelingRuleSettings.keywords();
+        final List<SplitTunnelingApp> matches = new SplitTunnelingRuleMatcher(categories, keywords)
+            .select(installedApps(context));
+        SplitTunnelingRuleSettings.saveMatchesIfCurrent(categories, keywords, matches);
+        return matches;
+    }
+
+    private static void refreshMatchesInBackground(Context context) {
+        if (!REFRESHING.compareAndSet(false, true)) {
+            return;
+        }
+        new Thread(() -> {
+            try {
+                findAndSaveMatches(context);
+            } catch (RuntimeException ex) {
+                Log.w(VpnSettings.LOG_TAG, "Installed app lookup failed, keeping the saved rule matches", ex);
+            } finally {
+                REFRESHING.set(false);
+            }
+        }, REFRESH_THREAD_NAME).start();
+    }
+
+    private static List<String> installedPackages(Context context, List<String> packageNames) {
+        final PackageManager packageManager = context.getPackageManager();
+        final List<String> installed = new ArrayList<>();
+        for (String packageName : packageNames) {
+            try {
+                packageManager.getApplicationInfo(packageName, 0);
+                installed.add(packageName);
+            } catch (PackageManager.NameNotFoundException ex) {
+                Log.i(VpnSettings.LOG_TAG, "A matched app is no longer installed, leaving it out", ex);
+            }
+        }
+        return installed;
     }
 
     private static List<String> union(List<String> selected, List<String> matchedApps) {

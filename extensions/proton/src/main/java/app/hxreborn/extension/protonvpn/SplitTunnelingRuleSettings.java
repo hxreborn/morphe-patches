@@ -45,9 +45,7 @@ final class SplitTunnelingRuleSettings {
 
     private static final String MATCH_COUNT = "split_tunneling_rule_match_count";
 
-    private static final String MATCHED_APPS = "split_tunneling_rule_matched_apps";
-
-    private static final String MATCHED_RULES = "split_tunneling_rule_matched_rules";
+    private static final String MATCHES = "split_tunneling_rule_matches";
 
     private static final String CONFIGURATION_SEPARATOR = "\n";
 
@@ -107,20 +105,41 @@ final class SplitTunnelingRuleSettings {
         PatchSettings.setString(MATCH_COUNT, (count == UNKNOWN_MATCH_COUNT) ? "" : String.valueOf(count));
     }
 
-    static List<String> matchedApps() {
-        final String saved = PatchSettings.getString(MATCHED_APPS, "");
-        if (saved.isEmpty()
-                || !ruleConfiguration(categories(), keywords()).equals(PatchSettings.getString(MATCHED_RULES, ""))) {
-            return Collections.emptyList();
-        }
-        return Arrays.asList(saved.split(VALUE_SEPARATOR));
+    static synchronized boolean hasCurrentMatches() {
+        return PatchSettings.getString(MATCHES, "").startsWith(currentMatchesPrefix());
     }
 
-    static void saveMatches(Set<SplitTunnelingCategory> categories, List<String> keywords,
+    static synchronized List<String> matchedApps() {
+        final String saved = PatchSettings.getString(MATCHES, "");
+        final String prefix = currentMatchesPrefix();
+        if (!saved.startsWith(prefix) || saved.length() == prefix.length()) {
+            return Collections.emptyList();
+        }
+        return Arrays.asList(saved.substring(prefix.length()).split(VALUE_SEPARATOR));
+    }
+
+    static synchronized void saveMatches(Set<SplitTunnelingCategory> categories, List<String> keywords,
             List<SplitTunnelingApp> matches) {
-        PatchSettings.setString(MATCHED_APPS, TextUtils.join(VALUE_SEPARATOR, SplitTunnelingApp.packageNames(matches)));
-        PatchSettings.setString(MATCHED_RULES, ruleConfiguration(categories, keywords));
+        PatchSettings.setString(MATCHES, matchesPrefix(categories, keywords)
+                + TextUtils.join(VALUE_SEPARATOR, SplitTunnelingApp.packageNames(matches)));
         saveMatchCount(matches.size());
+    }
+
+    static synchronized boolean saveMatchesIfCurrent(Set<SplitTunnelingCategory> categories, List<String> keywords,
+            List<SplitTunnelingApp> matches) {
+        if (!currentMatchesPrefix().equals(matchesPrefix(categories, keywords))) {
+            return false;
+        }
+        saveMatches(categories, keywords, matches);
+        return true;
+    }
+
+    private static String currentMatchesPrefix() {
+        return matchesPrefix(categories(), keywords());
+    }
+
+    private static String matchesPrefix(Set<SplitTunnelingCategory> categories, List<String> keywords) {
+        return ruleConfiguration(categories, keywords) + CONFIGURATION_SEPARATOR;
     }
 
     private static String ruleConfiguration(Set<SplitTunnelingCategory> categories, List<String> keywords) {
