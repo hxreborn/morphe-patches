@@ -31,11 +31,12 @@ internal fun String.toJavaClassName() = removePrefix("L").removeSuffix(";").repl
 
 internal fun CharSequence.registerWidth() = if (this == "J" || this == "D") 2 else 1
 
-internal fun Method.parameterRegister(index: Int): String {
+internal fun Method.parameterPosition(index: Int): Int {
     val receiver = if (AccessFlags.STATIC.isSet(accessFlags)) 0 else 1
-    val preceding = parameterTypes.take(index).sumOf { it.registerWidth() }
-    return "p${receiver + preceding}"
+    return receiver + parameterTypes.take(index).sumOf { it.registerWidth() }
 }
+
+internal fun Method.parameterRegister(index: Int): String = "p${parameterPosition(index)}"
 
 private fun MutableClass.compileMethod(
     name: String,
