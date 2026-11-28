@@ -21,7 +21,9 @@
 package app.hxreborn.extension.protonvpn;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
 import java.util.ArrayList;
@@ -29,6 +31,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import android.Manifest;
 import android.content.ComponentName;
@@ -57,6 +61,10 @@ public final class SplitTunnelingRulesTest {
     private static final String BANK_APP = "com.example.bank";
 
     private static final String GAME_APP = "com.example.game";
+
+    private static final long WAIT_SECONDS = 5;
+
+    private static final long MILLIS_PER_SECOND = 1000;
 
     private Context context;
 
@@ -170,6 +178,117 @@ public final class SplitTunnelingRulesTest {
         install("com.later.bank", ApplicationInfo.CATEGORY_UNDEFINED, true, true);
 
         assertEquals(list(BANK_APP, "com.later.bank"), SplitTunnelingRules.withMatchingApps(Collections.emptyList()));
+    }
+
+    @Test
+    public void servesTheSavedMatchesWhileTheBackgroundRefreshIsHeld() throws InterruptedException {
+        SplitTunnelingRuleSettings.saveKeywordText("bank");
+        SplitTunnelingRules.withMatchingApps(Collections.emptyList());
+        install("com.later.bank", ApplicationInfo.CATEGORY_UNDEFINED, true, true);
+        final RefreshGate gate = new RefreshGate(this.context);
+
+        final List<String> served = SplitTunnelingRules.withMatchingApps(gate, Collections.emptyList());
+        assertTrue(gate.entered.await(WAIT_SECONDS, TimeUnit.SECONDS));
+        assertEquals(list(BANK_APP), served);
+        gate.release();
+        awaitRefreshEnd();
+
+        assertEquals(list(BANK_APP, "com.later.bank"), SplitTunnelingRuleSettings.matchedApps());
+    }
+
+    @Test
+    public void dropsARefreshOfRulesThatChangedMeanwhile() throws InterruptedException {
+        SplitTunnelingRuleSettings.saveKeywordText("bank");
+        SplitTunnelingRules.withMatchingApps(Collections.emptyList());
+        final RefreshGate gate = new RefreshGate(this.context);
+        SplitTunnelingRules.withMatchingApps(gate, Collections.emptyList());
+        assertTrue(gate.entered.await(WAIT_SECONDS, TimeUnit.SECONDS));
+
+        SplitTunnelingRuleSettings.saveKeywordText("game");
+        SplitTunnelingRuleSettings.saveMatches(EnumSet.noneOf(SplitTunnelingCategory.class), list("game"),
+                Collections.singletonList(new SplitTunnelingApp(GAME_APP, GAME_APP, ApplicationInfo.CATEGORY_GAME,
+                        EnumSet.noneOf(SplitTunnelingCategory.class))));
+        gate.release();
+        awaitRefreshEnd();
+
+        assertTrue(SplitTunnelingRuleSettings.hasCurrentMatches());
+        assertEquals(list(GAME_APP), SplitTunnelingRuleSettings.matchedApps());
+    }
+
+    private static void awaitRefreshEnd() throws InterruptedException {
+        for (Thread thread : Thread.getAllStackTraces().keySet()) {
+            if (SplitTunnelingRules.REFRESH_THREAD_NAME.equals(thread.getName())) {
+                thread.join(WAIT_SECONDS * MILLIS_PER_SECOND);
+                assertFalse(thread.isAlive());
+            }
+        }
+    }
+
+    private static final class RefreshGate extends ContextWrapper {
+
+        private final Thread caller = Thread.currentThread();
+
+        private final CountDownLatch entered = new CountDownLatch(1);
+
+        private final CountDownLatch released = new CountDownLatch(1);
+
+        RefreshGate(Context base) {
+            super(base);
+        }
+
+        @Override
+        public Context getApplicationContext() {
+            return this;
+        }
+
+        @Override
+        public PackageManager getPackageManager() {
+            if (Thread.currentThread() != this.caller) {
+                this.entered.countDown();
+                try {
+                    assertTrue(this.released.await(WAIT_SECONDS, TimeUnit.SECONDS));
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException("Interrupted while the refresh was held", ex);
+                }
+            }
+            return super.getPackageManager();
+        }
+
+        void release() {
+            this.released.countDown();
+        }
+
+    }
+
+    @Test
+    public void leavesOutASavedMatchThatWasUninstalled() {
+        SplitTunnelingRuleSettings.saveKeywordText("bank");
+        SplitTunnelingRules.withMatchingApps(Collections.emptyList());
+        this.packages.removePackage(BANK_APP);
+
+        assertEquals(Collections.emptyList(), SplitTunnelingRules.withMatchingApps(Collections.emptyList()));
+    }
+
+    @Test
+    public void selectsAnEmailAppWithTheEmailGroup() {
+        SplitTunnelingRuleSettings.saveCategories(EnumSet.of(SplitTunnelingCategory.EMAIL));
+        install("com.example.mail", "Mail", ApplicationInfo.CATEGORY_UNDEFINED, true, true);
+        final ComponentName compose = new ComponentName("com.example.mail", "com.example.mail.Compose");
+        this.packages.addActivityIfNotPresent(compose);
+        final IntentFilter filter = new IntentFilter(Intent.ACTION_SENDTO);
+        filter.addCategory(Intent.CATEGORY_DEFAULT);
+        filter.addDataScheme("mailto");
+        this.packages.addIntentFilterForActivity(compose, filter);
+
+        assertEquals(list("com.example.mail"), SplitTunnelingRules.withMatchingApps(Collections.emptyList()));
+    }
+
+    @Test
+    public void selectsLauncherAppsOutsideEveryOtherGroupWithTheNoCategoryGroup() {
+        SplitTunnelingRuleSettings.saveCategories(EnumSet.of(SplitTunnelingCategory.UNCATEGORIZED));
+
+        assertEquals(list(BANK_APP, PICKED_APP), SplitTunnelingRules.withMatchingApps(Collections.emptyList()));
     }
 
     @Test

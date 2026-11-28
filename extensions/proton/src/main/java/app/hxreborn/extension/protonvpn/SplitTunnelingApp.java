@@ -22,6 +22,7 @@ package app.hxreborn.extension.protonvpn;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 final class SplitTunnelingApp {
 
@@ -31,13 +32,13 @@ final class SplitTunnelingApp {
 
     final int category;
 
-    final boolean browser;
+    final Set<SplitTunnelingCategory> detected;
 
-    SplitTunnelingApp(String packageName, String label, int category, boolean browser) {
+    SplitTunnelingApp(String packageName, String label, int category, Set<SplitTunnelingCategory> detected) {
         this.packageName = packageName;
         this.label = label;
         this.category = category;
-        this.browser = browser;
+        this.detected = detected;
     }
 
     static List<String> packageNames(List<SplitTunnelingApp> apps) {

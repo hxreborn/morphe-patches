@@ -29,6 +29,7 @@ import static org.robolectric.Shadows.shadowOf;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.List;
 
 import android.Manifest;
@@ -56,8 +57,10 @@ import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.shadows.ShadowDialog;
+import org.robolectric.shadows.ShadowLog;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowPackageManager;
+import org.robolectric.shadows.ShadowToast;
 
 @RunWith(RobolectricTestRunner.class)
 public final class SplitTunnelingRuleEditorTest {
@@ -88,8 +91,12 @@ public final class SplitTunnelingRuleEditorTest {
 
     private Activity activity;
 
+    private final Object resultHandler = new Object();
+
     @Before
     public void openAnActivityWithoutRules() {
+        SplitTunnelingReconnect.captureResultHandler(null);
+        ShadowLog.clear();
         final Context context = PatchedBuild.useApplicationContext();
         context.getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE).edit().clear().commit();
         this.activity = Robolectric.buildActivity(Activity.class).setup().get();
@@ -234,6 +241,91 @@ public final class SplitTunnelingRuleEditorTest {
         findText(decor, "Save").performClick();
 
         assertEquals(SplitTunnelingRuleSettings.UNKNOWN_MATCH_COUNT, SplitTunnelingRuleSettings.matchCount());
+    }
+
+    @Test
+    public void asksTheAppToReconnectWhenSavedRulesMatchOtherApps() throws InterruptedException {
+        installBankApp();
+        SplitTunnelingReconnect.captureResultHandler(this.resultHandler);
+
+        saveKeywordRule("bank");
+
+        assertTrue(reconnectRequested());
+        assertEquals("Saved.", ShadowToast.getTextOfLatestToast());
+    }
+
+    @Test
+    public void tellsToReconnectWhenNoSplitTunnelingScreenIsReady() throws InterruptedException {
+        installBankApp();
+
+        saveKeywordRule("bank");
+
+        assertFalse(reconnectRequested());
+        assertEquals("Saved. Reconnect to apply.", ShadowToast.getTextOfLatestToast());
+    }
+
+    @Test
+    public void asksNoReconnectWhenSavedRulesMatchTheSameApps() throws InterruptedException {
+        installBankApp();
+        SplitTunnelingRuleSettings.saveKeywordText("bank");
+        SplitTunnelingRuleSettings.saveMatches(Collections.emptySet(), Collections.singletonList("bank"),
+                Collections.singletonList(new SplitTunnelingApp(BANK_APP, BANK_APP, ApplicationInfo.CATEGORY_UNDEFINED,
+                        EnumSet.noneOf(SplitTunnelingCategory.class))));
+        SplitTunnelingReconnect.captureResultHandler(this.resultHandler);
+
+        saveKeywordRule("bank");
+
+        assertFalse(reconnectRequested());
+        assertEquals("Saved.", ShadowToast.getTextOfLatestToast());
+    }
+
+    @Test
+    public void keepsTheReconnectInstructionWhenTheAppsCouldNotBeRead() throws InterruptedException {
+        final Activity unreadable = Robolectric.buildActivity(UnreadableAppsActivity.class).setup().get();
+        SplitTunnelingReconnect.captureResultHandler(this.resultHandler);
+        SplitTunnelingRuleSettings.saveKeywordText("zzzzz");
+        SplitTunnelingRuleEditor.show(unreadable, () -> {
+        });
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+
+        assertNotNull(awaitText(decor, "Could not read installed apps."));
+        findText(decor, "Save").performClick();
+
+        assertFalse(reconnectRequested());
+        assertEquals("Saved. Reconnect to apply.", ShadowToast.getTextOfLatestToast());
+    }
+
+    @Test
+    public void keepsTheReconnectInstructionWhenSavedBeforeTheAppsLoad() {
+        installBankApp();
+        SplitTunnelingReconnect.captureResultHandler(this.resultHandler);
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+        findEditText(decor).setText("bank");
+
+        findText(decor, "Save").performClick();
+
+        assertFalse(reconnectRequested());
+        assertEquals("Saved. Reconnect to apply.", ShadowToast.getTextOfLatestToast());
+    }
+
+    private void saveKeywordRule(String keyword) throws InterruptedException {
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+        findEditText(decor).setText(keyword);
+        assertNotNull(awaitText(decor, "1 app matches"));
+        findText(decor, "Save").performClick();
+    }
+
+    private static boolean reconnectRequested() {
+        for (ShadowLog.LogItem item : ShadowLog.getLogsForTag(VpnSettings.LOG_TAG)) {
+            if (SplitTunnelingReconnect.RECONNECT_REQUESTED.equals(item.msg)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Test

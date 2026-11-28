@@ -296,6 +296,8 @@ final class SplitTunnelingRuleEditor {
     private void save() {
         final Set<SplitTunnelingCategory> categories = selectedCategories();
         final String keywordText = this.keywordInput.getText().toString();
+        final boolean previousMatchesKnown = SplitTunnelingRuleSettings.matchesKnown();
+        final List<String> previousMatches = SplitTunnelingRuleSettings.matchedApps();
         SplitTunnelingRuleSettings.saveCategories(categories);
         SplitTunnelingRuleSettings.saveKeywordText(keywordText);
         if (this.installedApps == null) {
@@ -304,7 +306,13 @@ final class SplitTunnelingRuleEditor {
             SplitTunnelingRuleSettings.saveMatches(categories, SplitTunnelingRuleSettings.split(keywordText),
                     this.matchedApps);
         }
-        Toast.makeText(this.activity, "Saved. Reconnect to apply.", Toast.LENGTH_SHORT).show();
+        final boolean matchesKnown = SplitTunnelingRuleSettings.matchesKnown();
+        final boolean matchesChanged = matchesKnown
+                && (!previousMatchesKnown || !previousMatches.equals(SplitTunnelingRuleSettings.matchedApps()));
+        final boolean reconnectRequested = matchesChanged && SplitTunnelingReconnect.requestReconnect();
+        final boolean reconnectNeeded = !matchesKnown || (matchesChanged && !reconnectRequested);
+        Toast.makeText(this.activity, reconnectNeeded ? "Saved. Reconnect to apply." : "Saved.", Toast.LENGTH_SHORT)
+            .show();
         dismissDialog();
         this.onSettingChanged.run();
     }
