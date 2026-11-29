@@ -176,7 +176,7 @@ public final class PatchesSettingsActivity
         addSection(column, "Library", library);
 
         LinearLayout about = this.rows.card();
-        this.rows.actionRow(about, "reset", "Reset to defaults", RESET_DESCRIPTION, this::confirmHostReset);
+        this.rows.actionRow(about, "reset", "Reset to defaults", RESET_DESCRIPTION, this::confirmReset);
         this.rows.valueRow(about, "info", "App version", appVersion());
         this.rows.valueRow(about, "bundle", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
@@ -262,18 +262,6 @@ public final class PatchesSettingsActivity
         column.addView(card);
     }
 
-    private void confirmHostReset() {
-        new AlertDialog.Builder(this, DIALOG_THEME).setTitle("Reset to defaults?")
-            .setMessage(RESET_DESCRIPTION)
-            .setPositiveButton("Reset", (dialog, which) -> {
-                PatchSettings.resetToDefaults();
-                setContentView(createScreen());
-                confirmRestart();
-            })
-            .setNegativeButton("Cancel", null)
-            .show();
-    }
-
     @Override
     protected void initializeSettings() {
     }
@@ -315,6 +303,16 @@ public final class PatchesSettingsActivity
     @Override
     protected AlertDialog showDialog(AlertDialog.Builder builder) {
         return builder.show();
+    }
+
+    @Override
+    protected String resetDescription() {
+        return RESET_DESCRIPTION;
+    }
+
+    @Override
+    public int dialogTheme() {
+        return DIALOG_THEME;
     }
 
 }
