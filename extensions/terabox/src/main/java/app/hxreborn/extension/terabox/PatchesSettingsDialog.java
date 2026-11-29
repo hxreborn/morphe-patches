@@ -171,7 +171,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSection(column, "Ads", ads);
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_terabox_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmReset);
+                () -> confirmReset(PatchSettings::resetToDefaults, () -> refreshContent(this.scroll),
+                        this::confirmHostRestart));
         this.rows.valueRow(about, "hx_terabox_ic_info", "App version", appVersion());
         this.rows.valueRow(about, "hx_terabox_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
@@ -188,10 +189,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (!applied) {
             return;
         }
-        this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(key), (button, enabled) -> {
+        this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(key), (enabled) -> {
             PatchSettings.setEnabled(key, enabled);
             if (restartRequired) {
-                confirmRestart();
+                confirmHostRestart();
             }
         });
     }
@@ -215,32 +216,13 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
     }
 
-    private void confirmReset() {
-        AlertDialog confirmation = new AlertDialog.Builder(this.activity).setTitle("Reset to defaults?")
-            .setMessage(PatchesMenuText.RESET_DESCRIPTION)
-            .setNegativeButton("Cancel", null)
-            .setPositiveButton("Reset", (dialog, which) -> {
-                PatchSettings.resetToDefaults();
-                refreshContent(this.scroll);
-                confirmRestart();
-            })
-            .create();
-        showConfirmation(confirmation);
+    private void confirmHostRestart() {
+        confirmRestart("TeraBox must restart to apply the change.", this::restartApp);
     }
 
-    private void confirmRestart() {
-        AlertDialog confirmation = new AlertDialog.Builder(this.activity).setTitle("Restart required")
-            .setMessage("TeraBox must restart to apply the change.")
-            .setNegativeButton("Later", null)
-            .setPositiveButton("Restart", (dialog, which) -> restartApp())
-            .create();
-        showConfirmation(confirmation);
-    }
-
-    private void showConfirmation(AlertDialog confirmation) {
-        confirmation.show();
-        confirmation.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
-        confirmation.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
+    @Override
+    protected void styleConfirmation(AlertDialog confirmation) {
+        super.styleConfirmation(confirmation);
         Window window = confirmation.getWindow();
         if (window != null) {
             window.setBackgroundDrawable(this.style.rounded(this.style.cardSurface, SettingsStyle.CARD_RADIUS_DP));

@@ -49,7 +49,7 @@ public final class SettingsRowsTest {
         SettingsStyle style = new SettingsStyle(context);
         SettingsRows rows = new SettingsRows(context, style);
         LinearLayout card = rows.card();
-        rows.switchRow(card, "", TITLE, DESCRIPTION, true, (button, enabled) -> {
+        rows.switchRow(card, "", TITLE, DESCRIPTION, true, (enabled) -> {
         });
         LinearLayout row = (LinearLayout) card.getChildAt(0);
         CheckBox control = (CheckBox) row.getChildAt(row.getChildCount() - 1);

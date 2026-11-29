@@ -20,60 +20,31 @@
  */
 package app.hxreborn.extension.terabox;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
-import android.util.TypedValue;
-import android.view.View;
 import android.widget.CheckBox;
-import android.widget.TextView;
 
-final class SettingsStyle {
-
-    static final float BAR_TITLE_SP = 24f;
-
-    static final float SECTION_SP = 14f;
-
-    static final float ROW_TITLE_SP = 17f;
-
-    static final float BODY_SP = 14f;
-
-    static final int SCREEN_INSET_DP = 16;
-
-    static final int CARD_RADIUS_DP = 16;
-
-    static final int ICON_DP = 24;
-
-    final int screenBackground;
-
-    final int cardSurface;
-
-    final int divider;
-
-    final int primaryText;
-
-    final int secondaryText;
-
-    final Typeface medium;
-
-    private final int ripple;
+final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
     private final Context context;
 
     SettingsStyle(Context context) {
+        super(context, false, context.getColor(pageBackgroundColor()), context.getColor(cardBackgroundColor()),
+                context.getColor(dividerColor()), context.getColor(primaryTextColor()),
+                context.getColor(secondaryTextColor()), context.getColor(primaryTextColor()),
+                context.getColor(dividerColor()), Typeface.create("sans-serif-medium", Typeface.NORMAL));
         this.context = context;
-        this.screenBackground = context.getColor(pageBackgroundColor());
-        this.cardSurface = context.getColor(cardBackgroundColor());
-        this.divider = context.getColor(dividerColor());
-        this.primaryText = context.getColor(primaryTextColor());
-        this.secondaryText = context.getColor(secondaryTextColor());
-        this.medium = Typeface.create("sans-serif-medium", Typeface.NORMAL);
-        this.ripple = context.getColor(dividerColor());
+    }
+
+    @Override
+    protected int backIconResource() {
+        return backIconDrawable();
+    }
+
+    @Override
+    protected int rippleMaskColor() {
+        return this.screenBackground;
     }
 
     static int pageBackgroundColor() {
@@ -104,65 +75,11 @@ final class SettingsStyle {
         return 0;
     }
 
-    int dp(float value) {
-        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
-                this.context.getResources().getDisplayMetrics()));
-    }
-
-    TextView text(String value, float sizeSp, int color, Typeface typeface) {
-        TextView view = new TextView(this.context);
-        view.setText(value);
-        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
-        view.setTextColor(color);
-        if (typeface != null) {
-            view.setTypeface(typeface);
-        }
-        return view;
-    }
-
-    GradientDrawable rounded(int color, int radiusDp) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        drawable.setCornerRadius(dp(radiusDp));
-        return drawable;
-    }
-
-    Drawable ripple(int radiusDp) {
-        return new RippleDrawable(ColorStateList.valueOf(this.ripple), null, rounded(this.screenBackground, radiusDp));
-    }
-
-    Drawable hostIcon(String name, int tint) {
-        return tinted(hostDrawable(name), tint);
-    }
-
-    Drawable backIcon(int tint) {
-        return tinted(hostDrawable(backIconDrawable()), tint);
-    }
-
     void styleSwitch(CheckBox control) {
         Drawable button = hostDrawable(switchButtonDrawable());
         if (button != null) {
             control.setButtonDrawable(button);
         }
-    }
-
-    static void markHeading(View view) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            view.setAccessibilityHeading(true);
-        }
-    }
-
-    private static Drawable tinted(Drawable icon, int tint) {
-        if (icon != null) {
-            icon.setTint(tint);
-        }
-        return icon;
-    }
-
-    @SuppressLint("DiscouragedApi")
-    private Drawable hostDrawable(String name) {
-        int identifier = this.context.getResources().getIdentifier(name, "drawable", this.context.getPackageName());
-        return (identifier != 0) ? hostDrawable(identifier) : null;
     }
 
     private Drawable hostDrawable(int identifier) {
