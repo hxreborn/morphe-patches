@@ -1,3 +1,28 @@
+## [1.91.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.90.0...v1.91.0-dev.1) (2026-11-29)
+
+### Bug Fixes
+
+* **Patches menu:** track values restored by reset and undo ([0c278be](https://github.com/hxreborn/morphe-patches/commit/0c278bed8719fc58a43568407ab81cc6ca191ee7))
+
+### New Features
+
+* **AliExpress:** declare live settings and exit handling ([03dda59](https://github.com/hxreborn/morphe-patches/commit/03dda590ab79872f3e7eb9c55336d4b65a755b02))
+* **BeReal:** remind before leaving changed settings ([e59e342](https://github.com/hxreborn/morphe-patches/commit/e59e34263315f887f5d84410543b8235362ae620))
+* **Duolingo:** remind before leaving changed settings ([8a55e80](https://github.com/hxreborn/morphe-patches/commit/8a55e80817cb699336a3196cd2d0516b52dfae82))
+* **Liftoff:** remind before leaving changed settings ([2e3f018](https://github.com/hxreborn/morphe-patches/commit/2e3f0182865e8ca5193cd32c36108be686a4888c))
+* **Outlook:** remind before leaving changed settings ([c7f8803](https://github.com/hxreborn/morphe-patches/commit/c7f88035e46843bea11b7c55b0c66380a4e1e47f))
+* **Patches menu:** remind about pending restarts on exit ([79b2b1d](https://github.com/hxreborn/morphe-patches/commit/79b2b1d6b5742d5c096e08ad0008e4f5c1fa23b3))
+* **Patreon:** remind before leaving changed settings ([237a34d](https://github.com/hxreborn/morphe-patches/commit/237a34d1054b55561fe105ce045399216f14a6a8))
+* **Proton:** remind before leaving changed settings ([59ba638](https://github.com/hxreborn/morphe-patches/commit/59ba638bba7a65eafaa03a84f9791c71f18ac047))
+* **ReadEra:** remind before leaving changed settings ([534537c](https://github.com/hxreborn/morphe-patches/commit/534537c474bdcd9453f24642eb48db2f4fb64a29))
+* **RedReader:** declare live filters and exit handling ([56f5c18](https://github.com/hxreborn/morphe-patches/commit/56f5c1835e01b85ab2c59fd23f684bbc4ca567f3))
+* **TeraBox:** remind before leaving changed settings ([0ddb149](https://github.com/hxreborn/morphe-patches/commit/0ddb149d928d8c18af416e804736183ade5472c5))
+* **Torrent menus:** remind before leaving changed settings ([042d897](https://github.com/hxreborn/morphe-patches/commit/042d897832b6c11c13ae7311ad92f477206bfd1f))
+* **ULTIMEA:** remind before leaving changed settings ([4c8c5f6](https://github.com/hxreborn/morphe-patches/commit/4c8c5f6059fc6d5c4b11de46dd14a75b1c2acd5a))
+* **ULTIMEA:** track pending theme changes in the menu ([4436620](https://github.com/hxreborn/morphe-patches/commit/4436620dbb938b0dd57f7a8908b684b29f70a315))
+* **Viber:** remind before leaving changed settings ([edd4e8d](https://github.com/hxreborn/morphe-patches/commit/edd4e8dbeacf68f8fe078ce0a554ba836befab6c))
+* **VPN Super:** declare live settings and exit handling ([be9e833](https://github.com/hxreborn/morphe-patches/commit/be9e83388fca0dd228aea4b60f6d3eec80659629))
+
 ## [1.90.0](https://github.com/hxreborn/morphe-patches/compare/v1.89.0...v1.90.0) (2026-11-29)
 
 ### Bug Fixes
