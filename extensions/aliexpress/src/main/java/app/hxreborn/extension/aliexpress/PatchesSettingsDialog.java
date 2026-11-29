@@ -40,8 +40,10 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.aliexpress.AppliedPatches.AppliedPatch;
+import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("deprecation")
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
@@ -67,8 +69,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private final ScrollView scroll;
 
     PatchesSettingsDialog(Activity activity, TextView nativeTitle) {
-        super(activity, new Dialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
+        super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
+        configureRestart("AliExpress must restart to apply the change.", this::restartApp);
         this.style = new SettingsStyle(activity, nativeTitle);
         this.rows = new SettingsRows(activity, this.style);
         this.dialog = dialog();
@@ -142,36 +145,42 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         LinearLayout browsing = this.rows.card();
         if (AppliedPatches.removeSponsoredItems()) {
             addSwitch(browsing, "hx_aliexpress_ic_sponsored", AppliedPatches.removeSponsoredItemsName(),
-                    AppliedPatches.removeSponsoredItemsDescription(), AppliedPatches.REMOVE_SPONSORED_ITEMS);
+                    AppliedPatches.removeSponsoredItemsDescription(), AppliedPatches.REMOVE_SPONSORED_ITEMS,
+                    RestartPolicy.LIVE);
         }
         if (AppliedPatches.removePromotionalPopups()) {
             addSwitch(browsing, "hx_aliexpress_ic_promotions", AppliedPatches.removePromotionalPopupsName(),
-                    AppliedPatches.removePromotionalPopupsDescription(), AppliedPatches.REMOVE_PROMOTIONAL_POPUPS);
+                    AppliedPatches.removePromotionalPopupsDescription(), AppliedPatches.REMOVE_PROMOTIONAL_POPUPS,
+                    RestartPolicy.LIVE);
         }
         if (AppliedPatches.enableImageSaving()) {
             addSwitch(browsing, "hx_aliexpress_ic_images", AppliedPatches.enableImageSavingName(),
-                    AppliedPatches.enableImageSavingDescription(), AppliedPatches.ENABLE_IMAGE_SAVING);
+                    AppliedPatches.enableImageSavingDescription(), AppliedPatches.ENABLE_IMAGE_SAVING,
+                    RestartPolicy.LIVE);
         }
         addSection(column, "Browsing", browsing);
         LinearLayout launch = this.rows.card();
         if (AppliedPatches.skipSplashPromotions()) {
             addSwitch(launch, "hx_aliexpress_ic_splash", AppliedPatches.skipSplashPromotionsName(),
-                    AppliedPatches.skipSplashPromotionsDescription(), AppliedPatches.SKIP_SPLASH_PROMOTIONS);
+                    AppliedPatches.skipSplashPromotionsDescription(), AppliedPatches.SKIP_SPLASH_PROMOTIONS,
+                    RestartPolicy.LIVE);
         }
         if (AppliedPatches.disableUpdatePrompts()) {
             addSwitch(launch, "hx_aliexpress_ic_updates", AppliedPatches.disableUpdatePromptsName(),
-                    AppliedPatches.disableUpdatePromptsDescription(), AppliedPatches.DISABLE_UPDATE_PROMPTS);
+                    AppliedPatches.disableUpdatePromptsDescription(), AppliedPatches.DISABLE_UPDATE_PROMPTS,
+                    RestartPolicy.LIVE);
         }
         addSection(column, "Launch", launch);
         LinearLayout privacy = this.rows.card();
         if (AppliedPatches.disableAnalytics()) {
             addSwitch(privacy, "hx_aliexpress_ic_analytics", AppliedPatches.disableAnalyticsName(),
-                    AppliedPatches.disableAnalyticsDescription(), AppliedPatches.DISABLE_ANALYTICS);
+                    AppliedPatches.disableAnalyticsDescription(), AppliedPatches.DISABLE_ANALYTICS, RestartPolicy.LIVE);
         }
         addSection(column, "Privacy", privacy);
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_aliexpress_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                () -> confirmReset(PatchSettings::resetToDefaults, () -> refreshContent(this.scroll), null));
+                () -> confirmReset(PatchSettings::resetToDefaults, () -> refreshContent(this.scroll),
+                        this::requestRestart));
         this.rows.valueRow(about, "hx_aliexpress_ic_info", "App version", appVersion());
         this.rows.valueRow(about, "hx_aliexpress_ic_bundle", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         column.addView(this.rows.sectionHeader("About"));
@@ -184,8 +193,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         return column;
     }
 
-    private void addSwitch(LinearLayout card, String icon, String title, String description, String key) {
+    private void addSwitch(LinearLayout card, String icon, String title, String description, String key,
+            RestartPolicy policy) {
         this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(key),
+                setting(key, policy, () -> PatchSettings.isEnabled(key)),
                 (checked) -> PatchSettings.setEnabled(key, checked));
     }
 
@@ -215,6 +226,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(this.style.accent);
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTypeface(this.style.medium);
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTypeface(this.style.medium);
+    }
+
+    private void restartApp() {
+        MenuRestart.restart(this.activity, this.activity.getSharedPreferences(PatchSettings.PREFERENCES_NAME,
+                android.content.Context.MODE_PRIVATE));
     }
 
     private static WindowInsets applySystemBarInsets(View view, WindowInsets insets) {
