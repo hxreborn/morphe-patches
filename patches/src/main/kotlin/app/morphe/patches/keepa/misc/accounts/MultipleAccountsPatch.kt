@@ -198,6 +198,13 @@ internal fun applyManageEdits(chunk: String): String {
     val first = constsCount(chunk, "ManageComponent")
     MultipleAccountsAnchors.MANAGE_CONST_NAMES.forEachIndexed { offset, name -> source.bind(name, (first + offset).toString()) }
     MultipleAccountsAnchors.manageEdits.forEach(source::splice)
+    source.find("product card decls and vars", MultipleAccountsAnchors.PRODUCT_CARD_TEMPLATE)
+    source.bind("hxProductDecls", (source.value("productDecls").toInt() + 4).toString())
+    source.bind("hxProductVars", (source.value("productVars").toInt() + 4).toString())
+    source.splice(MultipleAccountsAnchors.productCardTemplateEdit)
+    source.find("product card coupon pipe", MultipleAccountsAnchors.COUPON_PIPE)
+    source.bind("hxCouponBinding", (source.value("couponBinding").toInt() + 4).toString())
+    source.splice(MultipleAccountsAnchors.couponPipeEdit)
     return source.toString()
 }
 
@@ -205,6 +212,8 @@ internal object MultipleAccountsAnchors {
 
     const val NETWORK_MODULE = "./src/app/services/network/network.service.ts"
     const val NETWORK_CONSTRUCTOR = """class NetworkService{constructor(){this.errorService=(0,@{core}.@{inject})("""
+    const val COUPON_PIPE = """@{i}.@{pipeBind1}(8,@{couponBinding},"notification.inclCoupon")"""
+    const val PRODUCT_CARD_TEMPLATE = """ManageComponent_ng_template_4_Template,@{productDecls},@{productVars}"""
 
     val networkServiceEdits = listOf(
         Edit(
@@ -290,23 +299,25 @@ internal object MultipleAccountsAnchors {
         ),
         Edit(
             "product card create block",
-            """@{i}.@{element}(4,"Image",#{amazonLogo})(5,"Image",#{flag});@{i}.@{elementEnd}()();@{i}.@{elementStart}(6,"StackLayout",#{coupon});@{i}.@{element}(7,"Label",#{couponLabel});@{i}.@{pipe}(8,"translate");@{i}.@{element}(9,"app-product-value-coupon",#{couponValue});@{i}.@{elementEnd}();@{i}.@{elementStart}(10,"StackLayout",#{thumbs});@{i}.@{element}(11,"Label",#{thumbLabel});@{i}.@{elementEnd}()""",
-            """@{i}.@{element}(4,"Image",#{amazonLogo})(5,"Image",#{flag});@{i}.@{elementEnd}()();@{i}.@{element}(6,"Label",#{hxFlagTag});@{i}.@{elementStart}(7,"GridLayout",#{hxTagRow});@{i}.@{element}(8,"Label",#{hxTagIcon})(9,"Label",#{hxTagName});@{i}.@{elementEnd}();@{i}.@{elementStart}(10,"StackLayout",#{coupon});@{i}.@{element}(11,"Label",#{couponLabel});@{i}.@{pipe}(12,"translate");@{i}.@{element}(13,"app-product-value-coupon",#{couponValue});@{i}.@{elementEnd}();@{i}.@{elementStart}(14,"StackLayout",#{thumbs});@{i}.@{element}(15,"Label",#{thumbLabel});@{i}.@{elementEnd}()""",
-        ),
-        Edit(
-            "product card decls and vars",
-            """ManageComponent_ng_template_4_Template,12,14""",
-            """ManageComponent_ng_template_4_Template,16,18""",
+            """(5,"Image",#{flag});@{i}.@{elementEnd}()();@{i}.@{elementStart}(6,"StackLayout",#{coupon});@{i}.@{element}(7,"Label",#{couponLabel});@{i}.@{pipe}(8,"translate");@{i}.@{element}(9,"app-product-value-coupon",#{couponValue});@{i}.@{elementEnd}();@{i}.@{elementStart}(10,"StackLayout",#{thumbs});@{i}.@{element}(11,"Label",#{thumbLabel});@{i}.@{elementEnd}()""",
+            """(5,"Image",#{flag});@{i}.@{elementEnd}()();@{i}.@{element}(6,"Label",#{hxFlagTag});@{i}.@{elementStart}(7,"GridLayout",#{hxTagRow});@{i}.@{element}(8,"Label",#{hxTagIcon})(9,"Label",#{hxTagName});@{i}.@{elementEnd}();@{i}.@{elementStart}(10,"StackLayout",#{coupon});@{i}.@{element}(11,"Label",#{couponLabel});@{i}.@{pipe}(12,"translate");@{i}.@{element}(13,"app-product-value-coupon",#{couponValue});@{i}.@{elementEnd}();@{i}.@{elementStart}(14,"StackLayout",#{thumbs});@{i}.@{element}(15,"Label",#{thumbLabel});@{i}.@{elementEnd}()""",
         ),
         Edit(
             "product card flag binding",
             """@{cmp}.flagSrcMap.get(@{tracking}?@{tracking}.mainDomainId:@{cmp}.settings.domain));@{i}.@{advance}();@{i}.@{property}("visibility",""",
             """@{cmp}.flagSrcMap.get(@{tracking}?@{tracking}.mainDomainId:@{cmp}.settings.domain));{const hxTag=globalThis.hxAccounts?globalThis.hxAccounts.productTag(@{tracking}&&@{tracking}.asin):{};@{i}.@{advance}();@{i}.@{property}("text",hxTag.flag||"")("visibility",hxTag.flag?"visible":"collapsed");@{i}.@{advance}();@{i}.@{property}("visibility",hxTag.below?"visible":"collapsed");@{i}.@{advance}(2);@{i}.@{property}("text",hxTag.below||"")}@{i}.@{advance}();@{i}.@{property}("visibility",""",
         ),
-        Edit(
-            "product card coupon pipe",
-            """@{i}.@{pipeBind1}(8,12,"notification.inclCoupon")""",
-            """@{i}.@{pipeBind1}(12,16,"notification.inclCoupon")""",
-        ),
+    )
+
+    val productCardTemplateEdit = Edit(
+        "product card decls and vars",
+        PRODUCT_CARD_TEMPLATE,
+        """ManageComponent_ng_template_4_Template,@{hxProductDecls},@{hxProductVars}""",
+    )
+
+    val couponPipeEdit = Edit(
+        "product card coupon pipe",
+        COUPON_PIPE,
+        """@{i}.@{pipeBind1}(12,@{hxCouponBinding},"notification.inclCoupon")""",
     )
 }
