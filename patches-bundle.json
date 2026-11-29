@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-11-28T23:17:25",
-  "description": "## [1.90.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.90.0-dev.3...v1.90.0-dev.4) (2026-11-28)\n\n### New Features\n\n* **Proton - Floating navigation bar:** add rim and sheen to glass bar ([16c42d0](https://github.com/hxreborn/morphe-patches/commit/16c42d07925addb824b349bd26a3a563a85641bc))\n* **Proton Pass - Floating navigation bar:** add sliding glass highlight ([c164fcc](https://github.com/hxreborn/morphe-patches/commit/c164fccd4f74949ba135ec237ea7e07bd6059773))\n* **Proton VPN - Floating navigation bar:** improve liquid glass bar ([26e0dec](https://github.com/hxreborn/morphe-patches/commit/26e0decfbf88e6cf451efa25575f58314e64de6d))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.90.0-dev.4/patches-1.90.0-dev.4.mpp",
+  "created_at": "2026-11-29T00:05:15",
+  "description": "## [1.90.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.90.0-dev.4...v1.90.0-dev.5) (2026-11-29)\n\n### New Features\n\n* **Proton - Floating navigation bar:** show restart dialog on change ([e0fbc89](https://github.com/hxreborn/morphe-patches/commit/e0fbc895cfd1f83bfac35583595af03eb3598d00))\n* **Proton - Floating navigation bar:** use capsule bar and highlight ([3d807c1](https://github.com/hxreborn/morphe-patches/commit/3d807c1a4b4d011311fd48b46f625abaae74b1f8))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.90.0-dev.5/patches-1.90.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.90.0-dev.4"
+  "version": "1.90.0-dev.5"
 }
