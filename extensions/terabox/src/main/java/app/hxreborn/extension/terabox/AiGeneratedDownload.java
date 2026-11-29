@@ -47,26 +47,15 @@ public final class AiGeneratedDownload {
               if (window.__hxAiDownloadInstalled) return;
               window.__hxAiDownloadInstalled = true;
               let selectedCard = null;
-              const preview = location.pathname.startsWith('/wap/ai/filepreview');
+              const isPreview = () => location.pathname.startsWith('/wap/ai/filepreview');
               const pendingKey = 'hxAiGeneratedDownloadPending';
-              const detailPollAttempts = 60;
-              const detailPollIntervalMs = 250;
               const pendingMaxAgeMs = 15000;
               async function downloadPreview() {
                 try {
                   const docId = new URL(location.href).searchParams.get('doc_id');
                   if (!docId) throw Error('Missing document ID');
-                  let request;
-                  for (let attempt = 0; attempt < detailPollAttempts; attempt++) {
-                    request = performance.getEntriesByType('resource').find(entry => {
-                      if (!entry.name.includes('/ai/proxy/file/detail')) return false;
-                      return new URL(entry.name).searchParams.get('doc_id') === docId;
-                    });
-                    if (request) break;
-                    await new Promise(resolve => setTimeout(resolve, detailPollIntervalMs));
-                  }
-                  if (!request) throw Error('Missing file detail');
-                  const response = await fetch(request.name, {credentials: 'include'});
+                  const detail = '/ai/proxy/file/detail?need_detail=true&doc_id=' + encodeURIComponent(docId);
+                  const response = await fetch(detail, {credentials: 'include'});
                   const result = await response.json();
                   const item = result.data && result.data.item;
                   const pages = item && item.detail && item.detail.page_detail;
@@ -95,6 +84,7 @@ public final class AiGeneratedDownload {
                 }
                 const option = event.target.closest('.menu-item');
                 if (!option || !option.querySelector('img[src*="download-"]')) return;
+                const preview = isPreview();
                 if (!preview && !selectedCard) return;
                 event.preventDefault();
                 event.stopImmediatePropagation();
@@ -105,7 +95,7 @@ public final class AiGeneratedDownload {
                   selectedCard.querySelector('.file-info').click();
                 }
               }, true);
-              if (preview) {
+              if (isPreview()) {
                 const pending = Number(localStorage.getItem(pendingKey) || 0);
                 localStorage.removeItem(pendingKey);
                 if (pending && Date.now() - pending < pendingMaxAgeMs) downloadPreview();
