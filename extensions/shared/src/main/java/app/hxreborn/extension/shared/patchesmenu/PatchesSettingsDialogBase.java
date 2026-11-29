@@ -33,9 +33,66 @@ public abstract class PatchesSettingsDialogBase {
 
     private final Dialog dialog;
 
+    private final RestartReminder restartReminder = new RestartReminder(this::showRestartPrompt, this::restartMenu);
+
+    private String restartMessage;
+
+    private Runnable restartAction;
+
     protected PatchesSettingsDialogBase(Activity activity, Dialog dialog) {
         this.activity = activity;
         this.dialog = dialog;
+        if (dialog instanceof PatchesMenuDialog) {
+            ((PatchesMenuDialog) dialog).attach(this.restartReminder);
+        }
+    }
+
+    protected static Dialog createMenuDialog(Activity activity, int theme) {
+        return new PatchesMenuDialog(activity, theme);
+    }
+
+    public final RestartSetting setting(String key, RestartPolicy policy, SettingValue value) {
+        return this.restartReminder.setting(key, policy, value);
+    }
+
+    protected final void configureRestart(String message, Runnable restart) {
+        this.restartMessage = message;
+        this.restartAction = restart;
+    }
+
+    protected final void requestRestart() {
+        this.restartReminder.requestRestart();
+    }
+
+    private void showRestartPrompt(RestartPrompt prompt) {
+        if (this.activity.isFinishing() || this.activity.isDestroyed()) {
+            prompt.dismissed();
+            return;
+        }
+        String message = this.restartMessage;
+        if (message == null) {
+            message = this.activity.getApplicationInfo().loadLabel(this.activity.getPackageManager())
+                    + " must restart to apply the change.";
+        }
+        showConfirmation(MenuConfirmation.restart(message, prompt));
+    }
+
+    protected void showConfirmation(MenuConfirmation confirmation) {
+        AlertDialog dialog = new AlertDialog.Builder(this.activity).setTitle(confirmation.title)
+            .setMessage(confirmation.message)
+            .setNegativeButton(confirmation.cancelLabel, (shown, which) -> confirmation.cancel())
+            .setPositiveButton(confirmation.confirmLabel, (shown, which) -> confirmation.confirm())
+            .show();
+        dialog.setOnDismissListener((shown) -> confirmation.dismissed());
+        styleConfirmation(dialog);
+    }
+
+    private void restartMenu() {
+        if (this.restartAction != null) {
+            this.restartAction.run();
+            return;
+        }
+        MenuRestart.restart(this.activity, null);
     }
 
     protected final Dialog dialog() {
@@ -45,17 +102,18 @@ public abstract class PatchesSettingsDialogBase {
     protected abstract View createContent();
 
     protected final void confirmReset(Runnable reset, Runnable refresh, Runnable afterReset) {
-        showConfirmationDialog("Reset to defaults?", PatchesMenuText.RESET_DESCRIPTION, "Reset", "Cancel", () -> {
+        showConfirmation(MenuConfirmation.reset(PatchesMenuText.RESET_DESCRIPTION, () -> {
             reset.run();
             refresh.run();
             if (afterReset != null) {
                 afterReset.run();
             }
-        });
+        }));
     }
 
     protected final void confirmRestart(String message, Runnable restart) {
-        showConfirmationDialog("Restart required", message, "Restart", "Later", restart);
+        configureRestart(message, restart);
+        requestRestart();
     }
 
     protected void showConfirmationDialog(String title, String message, String confirmLabel, String cancelLabel,

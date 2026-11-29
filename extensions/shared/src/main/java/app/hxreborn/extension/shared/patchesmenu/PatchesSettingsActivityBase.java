@@ -23,7 +23,6 @@ package app.hxreborn.extension.shared.patchesmenu;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
@@ -58,6 +57,8 @@ public abstract class PatchesSettingsActivityBase extends Activity {
 
     private static final int TITLE_START_PADDING_DP = 12;
 
+    private final RestartReminder restartReminder = new RestartReminder(this::showRestartPrompt, this::restartApp);
+
     private SettingsStyle style;
 
     private SettingsRows rows;
@@ -69,6 +70,7 @@ public abstract class PatchesSettingsActivityBase extends Activity {
             setTheme(theme);
         }
         super.onCreate(savedInstanceState);
+        this.restartReminder.restore(savedInstanceState);
         initializeSettings();
         this.style = createStyle();
         this.rows = createRows(this.style);
@@ -78,6 +80,51 @@ public abstract class PatchesSettingsActivityBase extends Activity {
         if (styleSystemBarsOnCreate()) {
             styleSystemBars(getWindow());
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getOnBackInvokedDispatcher()
+                .registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::finish);
+        }
+    }
+
+    public final RestartSetting setting(String key, RestartPolicy policy, SettingValue value) {
+        return this.restartReminder.setting(key, policy, value);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        this.restartReminder.save(state);
+    }
+
+    @Override
+    public void finish() {
+        if (this.restartReminder.bypassLeave()) {
+            super.finish();
+            return;
+        }
+        this.restartReminder.leave(() -> super.finish());
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        finish();
+    }
+
+    private void showRestartPrompt(RestartPrompt prompt) {
+        if (this.isFinishing() || this.isDestroyed()) {
+            prompt.dismissed();
+            return;
+        }
+        showConfirmation(MenuConfirmation.restart(restartMessage(), prompt));
+    }
+
+    protected void showConfirmation(MenuConfirmation confirmation) {
+        AlertDialog dialog = showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(confirmation.title)
+            .setMessage(confirmation.message)
+            .setPositiveButton(confirmation.confirmLabel, (shown, which) -> confirmation.confirm())
+            .setNegativeButton(confirmation.cancelLabel, (shown, which) -> confirmation.cancel()));
+        dialog.setOnDismissListener((shown) -> confirmation.dismissed());
     }
 
     @SuppressWarnings({ "deprecation", "DataFlowIssue" })
@@ -199,7 +246,7 @@ public abstract class PatchesSettingsActivityBase extends Activity {
     }
 
     protected final void confirmReset(Runnable resetAction) {
-        showConfirmationDialog("Reset to defaults?", resetDescription(), "Reset", "Cancel", resetAction);
+        showConfirmation(MenuConfirmation.reset(resetDescription(), resetAction));
     }
 
     protected String resetDescription() {
@@ -216,7 +263,7 @@ public abstract class PatchesSettingsActivityBase extends Activity {
     }
 
     protected final void confirmRestart() {
-        showConfirmationDialog("Restart required", restartMessage(), "Restart", "Later", this::restartApp);
+        this.restartReminder.requestRestart();
     }
 
     protected void showConfirmationDialog(String title, String message, String confirmLabel, String cancelLabel,
@@ -261,23 +308,11 @@ public abstract class PatchesSettingsActivityBase extends Activity {
     }
 
     protected final void restartWithSavedPreferences() {
-        restartApp();
+        this.restartReminder.restart();
     }
 
     protected void restartApp() {
-        Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
-        if (launch == null) {
-            return;
-        }
-        SharedPreferences preferences = preferencesForRestart();
-        if (preferences != null && !preferences.edit().commit()) {
-            Toast.makeText(this, "Couldn't save settings. Try again.", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(launch);
-        finishAffinity();
-        Runtime.getRuntime().exit(0);
+        MenuRestart.restart(this, preferencesForRestart());
     }
 
 }

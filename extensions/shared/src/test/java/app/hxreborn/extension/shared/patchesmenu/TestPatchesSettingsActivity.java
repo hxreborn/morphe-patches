@@ -54,10 +54,8 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
                 style().dp(CONTENT_BOTTOM_PADDING_DP));
 
         LinearLayout appearance = rows().card();
-        rows().switchRow(appearance, themeIconId(), settingTitle(), settingDescription(), isEnabled(), (enabled) -> {
-            setEnabled(enabled);
-            confirmRestart();
-        });
+        rows().switchRow(appearance, themeIconId(), settingTitle(), settingDescription(), isEnabled(),
+                setting("test_setting", RestartPolicy.REQUIRED, this::isEnabled), this::setEnabled);
         addSection(column, "Appearance", appearance);
 
         LinearLayout about = rows().card();

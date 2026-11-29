@@ -4,3 +4,14 @@ app/hxreborn/extension/shared/patchesmenu/SettingsStyle
 app/hxreborn/extension/shared/patchesmenu/PatchesSettingsDialogBase
 app/hxreborn/extension/shared/patchesmenu/PatchesSettingsPanel
 app/hxreborn/extension/shared/patchesmenu/PatchesMenuText
+app/hxreborn/extension/shared/patchesmenu/RestartPolicy
+app/hxreborn/extension/shared/patchesmenu/SettingValue
+app/hxreborn/extension/shared/patchesmenu/RestartPresenter
+app/hxreborn/extension/shared/patchesmenu/RestartSetting
+app/hxreborn/extension/shared/patchesmenu/SettingsRows$1
+app/hxreborn/extension/shared/patchesmenu/RestartPrompt
+app/hxreborn/extension/shared/patchesmenu/RestartReminder
+app/hxreborn/extension/shared/patchesmenu/MenuConfirmation
+app/hxreborn/extension/shared/patchesmenu/PatchesMenuDialog
+app/hxreborn/extension/shared/patchesmenu/ChoiceAction
+app/hxreborn/extension/shared/patchesmenu/MenuRestart

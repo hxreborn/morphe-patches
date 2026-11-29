@@ -28,6 +28,7 @@ import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 
 public abstract class SettingsRows {
@@ -80,9 +81,66 @@ public abstract class SettingsRows {
         return card;
     }
 
-    @SuppressWarnings("SameParameterValue")
+    public LinearLayout switchRow(LinearLayout card, int iconId, String title, String description, boolean checked,
+            RestartSetting setting, SwitchChangeListener listener) {
+        return createSwitchRow(card, iconId, title, description, checked, (enabled) -> {
+            listener.onChanged(enabled);
+            setting.changed();
+        });
+    }
+
+    public LinearLayout switchRow(LinearLayout card, String iconName, String title, String description, boolean checked,
+            RestartSetting setting, SwitchChangeListener listener) {
+        return createSwitchRow(card, iconName, title, description, checked, (enabled) -> {
+            listener.onChanged(enabled);
+            setting.changed();
+        });
+    }
+
+    public void choiceRow(LinearLayout card, int iconId, String title, String description, RestartSetting setting,
+            ChoiceAction action) {
+        actionRow(card, iconId, title, description, () -> action.show(setting));
+    }
+
+    public void choiceRow(LinearLayout card, String iconName, String title, String description, RestartSetting setting,
+            ChoiceAction action) {
+        actionRow(card, iconName, title, description, () -> action.show(setting));
+    }
+
+    public static SeekBar.OnSeekBarChangeListener sliderListener(RestartSetting setting,
+            SeekBar.OnSeekBarChangeListener listener) {
+        return new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                listener.onProgressChanged(bar, progress, fromUser);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar bar) {
+                listener.onStartTrackingTouch(bar);
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar bar) {
+                listener.onStopTrackingTouch(bar);
+                setting.changed();
+            }
+        };
+    }
+
+    protected LinearLayout createSwitchRow(LinearLayout card, String iconName, String title, String description,
+            boolean checked, SwitchChangeListener listener) {
+        return createSwitchRow(card, this.style.iconResource(iconName), title, description, checked, listener);
+    }
+
     public LinearLayout switchRow(LinearLayout card, int iconId, String title, String description, boolean checked,
             SwitchChangeListener listener) {
+        return createSwitchRow(card, iconId, title, description, checked, listener);
+    }
+
+    @SuppressWarnings("SameParameterValue")
+    protected LinearLayout createSwitchRow(LinearLayout card, int iconId, String title, String description,
+            boolean checked, SwitchChangeListener listener) {
         LinearLayout row = baseRow(card, iconId);
         addTitleAndDescription(row, title, description);
         LinearLayout.LayoutParams params = switchLayoutParams();
