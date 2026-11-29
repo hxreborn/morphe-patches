@@ -11,10 +11,9 @@ import app.morphe.patcher.resourceLiteral
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object ApplicationSectionFingerprint : Fingerprint(
-    name = "ApplicationSection",
     filters = listOf(
         resourceLiteral(ResourceType.STRING, "settings_option_view_logs"),
-        methodCall(name = "SettingOption", opcode = Opcode.INVOKE_STATIC_RANGE),
-        methodCall(name = "PassDivider", opcode = Opcode.INVOKE_STATIC),
+        methodCall(opcode = Opcode.INVOKE_STATIC_RANGE, returnType = "V"),
+        methodCall(opcode = Opcode.INVOKE_STATIC, returnType = "V"),
     ),
 )
