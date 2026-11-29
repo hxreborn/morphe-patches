@@ -10,13 +10,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.p0Register
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.ads.failAdMobLoadsPatch
 import app.morphe.patches.shared.misc.extension.sharedSignatureExtensionPatch
+import app.morphe.patches.shared.misc.kotlin.returnUnitEarly
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.signature.spoofSignature
 import app.morphe.patches.shared.misc.smali.parameterRegister
@@ -28,24 +27,6 @@ private const val APPLICATION_CLASS = "Lcom/pepper/apps/android/app/PepperApplic
 private const val DETAIL_PRIMARY_AD_PARAMETER_INDEX = 17
 private const val DETAIL_SECONDARY_AD_PARAMETER_INDEX = 18
 private const val SOURCE_LIST_MOVE_WINDOW = 4
-private const val BYTE_REGISTER_LIMIT = 256
-
-private const val KOTLIN_UNIT = "Lkotlin/Unit;"
-
-private fun returnUnitEarly(method: MutableMethod) {
-    val returnRegister = method.p0Register
-    check(returnRegister < BYTE_REGISTER_LIMIT) {
-        "Unit return register out of range: expected 0..${BYTE_REGISTER_LIMIT - 1}, got $returnRegister"
-    }
-    val unitInstance = classDefBy(KOTLIN_UNIT).staticFields.single { it.type == KOTLIN_UNIT }.name
-    method.addInstructions(
-        0,
-        """
-            sget-object v$returnRegister, $KOTLIN_UNIT->$unitInstance:$KOTLIN_UNIT
-            return-object v$returnRegister
-        """,
-    )
-}
 
 @Suppress("unused")
 val removeAdsPatch = patch(
