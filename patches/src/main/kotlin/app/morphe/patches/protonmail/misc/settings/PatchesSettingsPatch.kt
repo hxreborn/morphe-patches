@@ -25,6 +25,9 @@ import app.morphe.patches.shared.misc.proton.patchesSettingsActivityPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.BuilderInstruction
+import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
+import com.android.tools.smali.dexlib2.builder.BuilderSwitchPayload
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -34,23 +37,34 @@ import app.morphe.patches.shared.misc.extension.protonSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 
 private const val HOST_ACTIVITY = "ch.protonmail.android.feature.applicationlogs.ApplicationLogsActivity"
-private const val SETTINGS_ITEM_NAME_PARAMETER = 1
-private const val SETTINGS_ITEM_ICON_PARAMETER = 3
-private const val SETTINGS_ITEM_BADGE_PARAMETER = 6
-private const val SETTINGS_ITEM_TEMPLATE_INDEX = 1
-private const val SETTINGS_ITEM_PARAMETERS = 11
+private const val SETTINGS_ITEM_NAME_FROM_END = 10
+private const val SETTINGS_ITEM_ICON_FROM_END = 8
+private const val SETTINGS_ITEM_BADGE_FROM_END = 5
+private const val SETTINGS_ITEM_ON_CLICK_FROM_END = 4
+private const val SETTINGS_ITEM_MIN_PARAMETERS = SETTINGS_ITEM_NAME_FROM_END
 
 private fun MethodReference.registerOffsetOf(parameter: Int) =
     parameterTypes.take(parameter).sumOf { if (it == "J" || it == "D") 2 else 1 }
+
+private fun MethodReference.parameterFromEnd(offset: Int) = parameterTypes.size - offset
 
 private fun MutableMethod.settingsItemCalls() = instructions.withIndex().filter { (_, instruction) ->
     instruction.opcode == Opcode.INVOKE_STATIC_RANGE &&
         instruction.getReference<MethodReference>()?.let {
             it.returnType == "V" &&
-                it.parameterTypes.size == SETTINGS_ITEM_PARAMETERS &&
-                it.parameterTypes[SETTINGS_ITEM_NAME_PARAMETER] == "Ljava/lang/String;" &&
+                it.parameterTypes.size >= SETTINGS_ITEM_MIN_PARAMETERS &&
+                it.parameterTypes[it.parameterFromEnd(SETTINGS_ITEM_NAME_FROM_END)] == "Ljava/lang/String;" &&
+                it.parameterTypes[it.parameterFromEnd(SETTINGS_ITEM_ICON_FROM_END)] == "I" &&
                 it.parameterTypes.takeLast(2).all { parameter -> parameter == "I" }
         } == true
+}
+
+private fun BuilderInstruction.branchTargets() = when {
+    opcode == Opcode.PACKED_SWITCH || opcode == Opcode.SPARSE_SWITCH ->
+        ((this as BuilderOffsetInstruction).target.location.instruction as BuilderSwitchPayload)
+            .switchElements.map { it.target.location.index }
+    this is BuilderOffsetInstruction -> listOf(target.location.index)
+    else -> emptyList()
 }
 
 internal val patchesSettingsPatch = patch {
@@ -68,11 +82,20 @@ internal val patchesSettingsPatch = patch {
         val iconId = resourceId(ResourceType.DRAWABLE, "ic_proton_wrench")
 
         with(MainSettingsItemsFingerprint.method) {
-            val (callIndex, settingsItemCall) =
-                settingsItemCalls().getOrNull(SETTINGS_ITEM_TEMPLATE_INDEX)
-                    ?: throw PatchException(
-                        "Missing settings item template at index $SETTINGS_ITEM_TEMPLATE_INDEX",
-                    )
+            val (foldersLabelsMatch) = MainSettingsItemsFingerprint.instructionMatches
+            val items = settingsItemCalls()
+            if (items.isEmpty()) {
+                throw PatchException("No settings item call matches the expected parameter shape")
+            }
+            val foldersLabelsPosition = items.indexOfFirst { it.index > foldersLabelsMatch.index }
+            if (foldersLabelsPosition < 0) {
+                throw PatchException("No settings item call follows Folders and labels")
+            }
+            if (foldersLabelsPosition == 0) {
+                throw PatchException("Folders and labels has no preceding settings item")
+            }
+            val (callIndex, settingsItemCall) = items[foldersLabelsPosition]
+            val mailboxItemIndex = items[foldersLabelsPosition - 1].index
 
             val reference = settingsItemCall.getReference<MethodReference>()!!
             val first = (settingsItemCall as RegisterRangeInstruction).startRegister
@@ -80,8 +103,12 @@ internal val patchesSettingsPatch = patch {
 
             fun register(parameter: Int) = first + reference.registerOffsetOf(parameter)
 
-            val onClickParameter = reference.parameterTypes.size - 4
-            if (literalWrittenTo(register(SETTINGS_ITEM_BADGE_PARAMETER), callIndex) != 0L) {
+            val nameParameter = reference.parameterFromEnd(SETTINGS_ITEM_NAME_FROM_END)
+            val iconParameter = reference.parameterFromEnd(SETTINGS_ITEM_ICON_FROM_END)
+            val badgeParameter = reference.parameterFromEnd(SETTINGS_ITEM_BADGE_FROM_END)
+            val onClickParameter = reference.parameterFromEnd(SETTINGS_ITEM_ON_CLICK_FROM_END)
+            literalWrittenTo(register(iconParameter), callIndex)
+            if (literalWrittenTo(register(badgeParameter), callIndex) != 0L) {
                 throw PatchException(
                     "Settings item template at instruction $callIndex has a nonzero badge " +
                         "parameter",
@@ -95,24 +122,34 @@ internal val patchesSettingsPatch = patch {
                 indexOfFirstInstructionOrThrow(callIndex, Opcode.INVOKE_STATIC),
             ).getReference<MethodReference>()!!
 
-            val firstItemIndex = settingsItemCalls().first().index
-            val anchorIndex = indexOfFirstInstructionOrThrow(firstItemIndex) {
+            val anchorIndex = indexOfFirstInstructionOrThrow(mailboxItemIndex) {
                 opcode == Opcode.INVOKE_STATIC &&
                     getReference<MethodReference>() == dividerReference
             }
             val dividerCall = getInstruction<FiveRegisterInstruction>(anchorIndex)
 
+            val insertIndex = anchorIndex + 1
+            val lastItemIndex = items.last().index
+            for (index in 0 until insertIndex) {
+                if (getInstruction<BuilderInstruction>(index).branchTargets().any { it in (insertIndex + 1)..lastItemIndex }) {
+                    throw PatchException(
+                        "Branch at instruction $index skips the insert point at $insertIndex, " +
+                            "so the settings row would be conditional",
+                    )
+                }
+            }
+
             addInstructions(
-                anchorIndex + 1,
+                insertIndex,
                 """
                     const-class v${register(0)}, $onClickType
                     invoke-static/range { v${register(0)} .. v${register(0)} }, $PATCHES_MENU_CLASS->settingsRowOnClick(Ljava/lang/Class;)Ljava/lang/Object;
                     move-result-object v${register(onClickParameter)}
                     check-cast v${register(onClickParameter)}, $onClickType
                     const v${register(0)}, 0x0
-                    const-string v${register(SETTINGS_ITEM_NAME_PARAMETER)}, "$SETTINGS_ROW_TITLE"
-                    const v${register(SETTINGS_ITEM_ICON_PARAMETER)}, $iconId
-                    const v${register(SETTINGS_ITEM_BADGE_PARAMETER)}, 0x0
+                    const-string v${register(nameParameter)}, "$SETTINGS_ROW_TITLE"
+                    const v${register(iconParameter)}, $iconId
+                    const v${register(badgeParameter)}, 0x0
                     const v${last - 1}, 0x0
                     const v$last, $defaultArgumentsMask
                     invoke-static/range { v$first .. v$last }, ${descriptor(reference)}
