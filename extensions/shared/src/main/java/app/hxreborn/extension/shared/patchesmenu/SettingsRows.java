@@ -21,6 +21,7 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -201,23 +202,37 @@ public abstract class SettingsRows {
         if (card.getChildCount() > 0) {
             divider(card);
         }
-        LinearLayout row = new LinearLayout(this.context);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(this.style.dp(ROW_MIN_HEIGHT_DP));
-        row.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP),
-                this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP));
-        if (iconId != 0 || showMissingIcons()) {
-            ImageView icon = new ImageView(this.context);
-            icon.setImageDrawable(this.style.hostIcon(iconId, this.style.primaryText));
-            icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
-                    this.style.dp(SettingsStyle.ICON_DP));
-            iconParams.setMarginEnd(this.style.dp(ICON_END_MARGIN_DP));
-            row.addView(icon, iconParams);
-        }
+        LinearLayout row = createRowContainer(iconId);
         card.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         return row;
+    }
+
+    protected LinearLayout createRowContainer(int iconId) {
+        LinearLayout row = new LinearLayout(this.context);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(this.style.dp(minimumRowHeightDp()));
+        row.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP),
+                this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP));
+        Drawable drawable = this.style.hostIcon(iconId, this.style.primaryText);
+        if (drawable != null || showMissingIcons()) {
+            ImageView icon = new ImageView(this.context);
+            icon.setImageDrawable(drawable);
+            icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
+                    this.style.dp(SettingsStyle.ICON_DP));
+            configureRowIconParams(iconParams);
+            row.addView(icon, iconParams);
+        }
+        return row;
+    }
+
+    protected int minimumRowHeightDp() {
+        return ROW_MIN_HEIGHT_DP;
+    }
+
+    protected void configureRowIconParams(LinearLayout.LayoutParams params) {
+        params.setMarginEnd(this.style.dp(ICON_END_MARGIN_DP));
     }
 
     private void addTitleAndDescription(LinearLayout row, String title, String description) {
