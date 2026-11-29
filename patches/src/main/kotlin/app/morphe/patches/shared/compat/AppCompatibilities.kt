@@ -461,7 +461,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769",
         ),
-        targets = listOf(AppTarget(version = "8.22.04", versionCode = 82204, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "8.22.04", versionCode = 82204, minSdk = 26),
+            AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 32),
+        ),
     )
 
     val CLASSDOJO = Compatibility(
