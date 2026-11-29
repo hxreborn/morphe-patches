@@ -9,7 +9,9 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.StringComparisonType.STARTS_WITH
+import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.literal
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
@@ -69,6 +71,38 @@ internal class PatcherFingerprintTest {
                 assertEquals(listOf(3, 4), consecutive.match().instructionMatches.map { it.index })
                 val failure = assertFailsWith<PatchException> { prefixed.match() }
                 assertTrue(failure.message.orEmpty().contains("Expected a single match but found 2 matches"))
+            }
+        }
+
+        runFixture(checkMatches, dex)
+    }
+
+    @Test
+    fun `match obfuscated helper by argument order variants and group key literal`() {
+        val key = 0x7a5581ca
+        val leftToRight = fixtureMethod(
+            "leftToRight",
+            "const v0, $key\ninvoke-static { v0, v0, v0, v0, v0 }, $FIXTURE_CLASS->lerp(JJF)J\nreturn-void",
+        )
+        val rightToLeft = fixtureMethod(
+            "rightToLeft",
+            "invoke-static { v0, v0, v0, v0, v0 }, $FIXTURE_CLASS->lerp(JFJ)J\nreturn-void",
+        )
+        val dex = fixtureDex(listOf(leftToRight, rightToLeft))
+        val checkMatches = patch(name = "Check fixture variants") {
+            execute {
+                val lerp = Fingerprint(
+                    filters = listOf(
+                        anyInstruction(
+                            methodCall(parameters = listOf("J", "J", "F"), returnType = "J"),
+                            methodCall(parameters = listOf("J", "F", "J"), returnType = "J"),
+                        ),
+                    ),
+                )
+                val keyed = Fingerprint(filters = listOf(literal(key)))
+
+                assertEquals(setOf("leftToRight", "rightToLeft"), lerp.matchAll(2..2).map { it.method.name }.toSet())
+                assertEquals("leftToRight", keyed.match().method.name)
             }
         }
 

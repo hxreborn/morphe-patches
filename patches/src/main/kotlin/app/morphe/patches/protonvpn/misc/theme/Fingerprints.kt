@@ -8,6 +8,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.StringComparisonType
+import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
@@ -104,7 +105,10 @@ internal object CollapsingToolbarColorFingerprint : Fingerprint(
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_WIDE, type = "J"),
         fieldAccess(opcode = Opcode.IGET_WIDE, type = "J", location = MatchAfterImmediately()),
-        methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("J", "J", "F"), returnType = "J"),
+        anyInstruction(
+            methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("J", "J", "F"), returnType = "J"),
+            methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("J", "F", "J"), returnType = "J"),
+        ),
     ),
     custom = { _, classDef -> classDef.methods.any { it.isToolbarColorLambdaConstructor() } },
 )
