@@ -133,14 +133,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             PatchSettings.Subscription subscription = PatchSettings.subscription();
             this.rows.switchRow(learning, "hx_duolingo_ic_premium", AppliedPatches.UNLOCK_PREMIUM,
                     AppliedPatches.unlockPremiumName(), AppliedPatches.unlockPremiumDescription(),
-                    this::confirmRestart);
+                    this::confirmHostRestart);
             this.rows.actionRow(learning, "hx_duolingo_ic_premium", SUBSCRIPTION_TITLE, subscription.description,
                     this::chooseSubscription);
         }
         if (AppliedPatches.unlimitedRampUpTime()) {
             this.rows.switchRow(learning, "hx_duolingo_ic_rampup", AppliedPatches.UNLIMITED_RAMPUP_TIME,
                     AppliedPatches.unlimitedRampUpTimeName(), AppliedPatches.unlimitedRampUpTimeDescription(),
-                    this::confirmRestart);
+                    this::confirmHostRestart);
         }
         addSection(column, "Learning", learning);
 
@@ -148,18 +148,19 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (AppliedPatches.disableDynamicAppIcon()) {
             this.rows.switchRow(app, "hx_duolingo_ic_dynamic_icon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
                     AppliedPatches.disableDynamicAppIconName(), AppliedPatches.disableDynamicAppIconDescription(),
-                    this::confirmRestart);
+                    this::confirmHostRestart);
         }
         if (AppliedPatches.enableDebugMode()) {
             this.rows.switchRow(app, "hx_duolingo_ic_debug", AppliedPatches.ENABLE_DEBUG_MODE,
                     AppliedPatches.enableDebugModeName(), AppliedPatches.enableDebugModeDescription(),
-                    this::confirmRestart);
+                    this::confirmHostRestart);
         }
         addSection(column, "App", app);
 
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_duolingo_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmReset);
+                () -> confirmReset(PatchSettings::resetToDefaults, () -> refreshContent(this.scroll),
+                        this::confirmHostRestart));
         this.rows.valueRow(about, "hx_duolingo_ic_info", "App version", appVersion());
         this.rows.valueRow(about, "hx_duolingo_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
@@ -183,18 +184,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
     }
 
-    private void confirmReset() {
-        showConfirmation("Reset to defaults?", PatchesMenuText.RESET_DESCRIPTION, "Reset", "Cancel", () -> {
-            PatchSettings.resetToDefaults();
-            refreshContent(this.scroll);
-            confirmRestart();
-        });
-    }
-
-    private void confirmRestart() {
+    private void confirmHostRestart() {
         CharSequence appName = this.activity.getApplicationInfo().loadLabel(this.activity.getPackageManager());
-        showConfirmation("Restart required", appName + " must restart to apply the change.", "Restart", "Later",
-                this::restartApp);
+        confirmRestart(appName + " must restart to apply the change.", this::restartApp);
     }
 
     private void chooseSubscription() {
@@ -207,7 +199,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 if (subscription != current) {
                     PatchSettings.setSubscription(subscription);
                     refreshContent(this.scroll);
-                    confirmRestart();
+                    confirmHostRestart();
                 }
             }), fullWidth(this.style.dp(DIALOG_GAP_DP)));
         }
@@ -240,7 +232,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         return option;
     }
 
-    private void showConfirmation(String title, String message, String confirmLabel, String cancelLabel,
+    @Override
+    protected void showConfirmationDialog(String title, String message, String confirmLabel, String cancelLabel,
             Runnable onConfirm) {
         Dialog confirmation = new Dialog(this.activity);
         LinearLayout panel = dialogPanel(title, message);
