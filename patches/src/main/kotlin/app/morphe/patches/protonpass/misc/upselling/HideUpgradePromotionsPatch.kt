@@ -8,10 +8,12 @@ import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.protonpass.misc.settings.patchesSettingsPatch
@@ -21,13 +23,25 @@ import app.morphe.patches.shared.misc.proton.UPSELLING_VISIBILITY_CLASS
 import app.morphe.patches.shared.misc.proton.markUpgradePromotionsPatched
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.proton.returnVoidWhenUpsellingHidden
+import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
 private const val ORIGINAL_UPGRADE_AVAILABLE_FIELD = "originalUpgradeAvailable"
+private const val ACCESS_UPSELL = "Upsell"
+private const val ACCESS_HIDDEN = "Hidden"
+private const val DARK_WEB_LOADING = "FreeLoading"
+private const val DARK_WEB_NO_BREACHES = "FreeNoDataBreaches"
+private const val SENTINEL_STATE_TEXT = "SecurityCenterHomeState(isSentinelEnabled="
+private const val SENTINEL_PAID_FEATURE_LABEL = "isSentinelPaidFeature="
+private const val UPSELL_ONBOARDING_ROUTE_TEXT = "UpsellV2AndOnboarding"
+private const val ONBOARDING_ROUTE_TEXT = "OnBoarding"
 
 private val Match.originalUpgradeAvailableField
     get() = "${classDef.type}->$ORIGINAL_UPGRADE_AVAILABLE_FIELD:Z"
@@ -82,70 +96,116 @@ val hideUpgradePromotionsPatch: Patch = patch(
 
         UpgradeInfoConstructorFingerprint.match().preserveAndResolveUpgradeAvailable()
         PlanLimitReachedFingerprint.match().readOriginalUpgradeAvailable()
-        UpgradeButtonFingerprint.method.returnVoidWhenUpsellingHidden()
-        AttachmentsStateConstructorFingerprint.method.addInstructions(
+        UpgradeButtonFingerprint.matchOrNull()?.method?.returnVoidWhenUpsellingHidden()
+        AttachmentsStateConstructorFingerprint.matchOrNull()?.hideAttachmentsUpsell()
+        hideDarkWebMonitoringUpsell()
+        hideSentinelUpsellRow()
+        hideOnboardingUpsell()
+    }
+}
+
+private fun Match.hideAttachmentsUpsell() {
+    val upgradeParameter = method.parameterTypes.last().toString()
+    if (upgradeParameter == "Z") {
+        method.addInstructions(
             0,
             """
                 invoke-static { p5 }, $UPSELLING_VISIBILITY_CLASS->resolveUpgradeAvailable(Z)Z
                 move-result p5
             """,
         )
+        return
+    }
 
-        DarkWebMonitoringSectionFingerprint.method.apply {
-            val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
+    val upsell = toStringFingerprint(ACCESS_UPSELL, upgradeParameter).matchOrNull()?.classDef ?: return
+    val hidden = toStringFingerprint(ACCESS_HIDDEN, upgradeParameter).matchOrNull()?.classDef ?: return
+    val hiddenInstance = hidden.staticFields.single { it.type == hidden.type }
+    val lastParameter = "p${method.parameterTypes.lastIndex + 1}"
+    val register = method.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
+    method.addInstructionsWithLabels(
+        0,
+        """
+            instance-of v$register, $lastParameter, ${upsell.type}
+            if-eqz v$register, :shown
+            invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z
+            move-result v$register
+            if-eqz v$register, :shown
+            sget-object $lastParameter, ${descriptor(hiddenInstance)}
+        """,
+        ExternalLabel("shown", method.getInstruction(0)),
+    )
+}
 
-            addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z
-                    move-result v$register
-                    if-eqz v$register, :shown
-                    move-object/from16 v$register, p2
-                    instance-of v$register, v$register, $DARK_WEB_MONITORING_CLASS${'$'}FreeNoDataBreaches;
-                    if-nez v$register, :hidden
-                    move-object/from16 v$register, p2
-                    instance-of v$register, v$register, $DARK_WEB_MONITORING_CLASS${'$'}FreeLoading;
-                    if-eqz v$register, :shown
-                    :hidden
-                    return-void
-                """,
-                ExternalLabel("shown", getInstruction(0)),
-            )
-        }
+private fun hideDarkWebMonitoringUpsell() {
+    val loading = toStringFingerprint(DARK_WEB_LOADING).matchOrNull()?.classDef ?: return
+    val state = loading.interfaces.singleOrNull() ?: return
+    val noBreaches = toStringFingerprint(DARK_WEB_NO_BREACHES, state).matchOrNull()?.classDef ?: return
+    darkWebMonitoringSectionFingerprint(state).matchOrNull()?.method?.apply {
+        val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
 
-        SentinelUpsellRowFingerprint.match().run {
-            val (_, counterRowCall) = instructionMatches
-            val rowIndex = counterRowCall.index
-            val hidden = method.getFreeRegisterProvider(rowIndex, 1).getFreeRegister()
+        addInstructionsWithLabels(
+            0,
+            """
+                invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z
+                move-result v$register
+                if-eqz v$register, :shown
+                move-object/from16 v$register, p2
+                instance-of v$register, v$register, ${noBreaches.type}
+                if-nez v$register, :hidden
+                move-object/from16 v$register, p2
+                instance-of v$register, v$register, ${loading.type}
+                if-eqz v$register, :shown
+                :hidden
+                return-void
+            """,
+            ExternalLabel("shown", getInstruction(0)),
+        )
+    }
+}
 
-            method.addInstructionsWithLabels(
-                rowIndex,
-                """
-                    invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z
-                    move-result v$hidden
-                    if-nez v$hidden, :skip_row
-                """,
-                ExternalLabel("skip_row", method.getInstruction(rowIndex + 1)),
-            )
-        }
+private fun hideSentinelUpsellRow() {
+    val state = toStringFingerprint(SENTINEL_STATE_TEXT).matchOrNull() ?: return
+    val paidFeature = state.method.instructions.toList()
+        .dropWhile { (it as? ReferenceInstruction)?.reference.let { reference -> reference !is StringReference || !reference.string.contains(SENTINEL_PAID_FEATURE_LABEL) } }
+        .firstNotNullOfOrNull { (it as? ReferenceInstruction)?.takeIf { instruction -> instruction.opcode == Opcode.IGET_BOOLEAN }?.getReference<FieldReference>() }
+        ?: return
+    sentinelUpsellRowFingerprint(state.classDef.type, paidFeature.name).matchOrNull()?.run {
+        val (_, counterRowCall) = instructionMatches
+        val rowIndex = counterRowCall.index
+        val hidden = method.getFreeRegisterProvider(rowIndex, 1).getFreeRegister()
 
-        OnboardingRouteFingerprint.match().run {
-            val (upsellRouteRead, onboardingRouteRead) = instructionMatches
-            val onboardingRoute = onboardingRouteRead.getInstruction<ReferenceInstruction>().reference
-            val firstRegister = upsellRouteRead.getInstruction<OneRegisterInstruction>().registerA
-            val shownIndex = upsellRouteRead.index + 1
-            val hidden = method.getFreeRegisterProvider(shownIndex, 1).getFreeRegister()
+        method.addInstructionsWithLabels(
+            rowIndex,
+            """
+                invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z
+                move-result v$hidden
+                if-nez v$hidden, :skip_row
+            """,
+            ExternalLabel("skip_row", method.getInstruction(rowIndex + 1)),
+        )
+    }
+}
 
-            method.addInstructionsWithLabels(
-                shownIndex,
-                """
-                    invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z
-                    move-result v$hidden
-                    if-eqz v$hidden, :shown
-                    sget-object v$firstRegister, $onboardingRoute
-                """,
-                ExternalLabel("shown", method.getInstruction(shownIndex)),
-            )
-        }
+private fun hideOnboardingUpsell() {
+    val upsellRoute = toStringFingerprint(UPSELL_ONBOARDING_ROUTE_TEXT).matchOrNull()?.classDef ?: return
+    val navigation = upsellRoute.interfaces.singleOrNull() ?: return
+    val onboardingRoute = toStringFingerprint(ONBOARDING_ROUTE_TEXT, navigation).matchOrNull()?.classDef ?: return
+    onboardingRouteFingerprint(upsellRoute.type, onboardingRoute.type).matchOrNull()?.run {
+        val (upsellRouteRead, onboardingRouteRead) = instructionMatches
+        val onboardingRouteReference = onboardingRouteRead.getInstruction<ReferenceInstruction>().reference
+        val firstRegister = upsellRouteRead.getInstruction<OneRegisterInstruction>().registerA
+        val shownIndex = upsellRouteRead.index + 1
+        val hidden = method.getFreeRegisterProvider(shownIndex, 1).getFreeRegister()
+
+        method.addInstructionsWithLabels(
+            shownIndex,
+            """
+                invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z
+                move-result v$hidden
+                if-eqz v$hidden, :shown
+                sget-object v$firstRegister, $onboardingRouteReference
+            """,
+            ExternalLabel("shown", method.getInstruction(shownIndex)),
+        )
     }
 }
