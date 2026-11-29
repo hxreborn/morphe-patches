@@ -489,7 +489,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "7c05f9ed40aff35f7e5601281fa344ef5a2e19c535197946d8221cf987b349d9",
         ),
-        targets = listOf(AppTarget(version = "9.12.0", versionCode = 260091200, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "9.12.0", versionCode = 260091200, minSdk = 26),
+            AppTarget(version = "9.16.0", versionCode = 260091600, minSdk = 29),
+        ),
     )
 
     val CITRA = Compatibility(
