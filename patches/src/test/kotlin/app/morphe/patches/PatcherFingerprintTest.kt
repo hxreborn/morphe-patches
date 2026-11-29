@@ -12,6 +12,7 @@ import app.morphe.patcher.StringComparisonType.STARTS_WITH
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
@@ -21,6 +22,7 @@ import app.morphe.patcher.util.smali.toInstructions
 import app.morphe.patches.protonvpn.misc.anchors.resourceField
 import app.morphe.patches.protonvpn.misc.anchors.resourceFieldsPatch
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.immutable.ImmutableClassDef
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
@@ -110,6 +112,47 @@ internal class PatcherFingerprintTest {
     }
 
     @Test
+    fun `match range constructor then call and result by shape`() {
+        val selector = "invoke-direct/range { v0 .. v5 }, Lfixture/Lambda;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;B)V"
+        val select = "invoke-virtual { v0, v1, v2, v3 }, Lfixture/Manager;->select(Ljava/lang/Object;Ljava/lang/Object;Lfixture/Excluded;Ljava/lang/Object;)Ljava/lang/Object;"
+        val selection = fixtureMethod("selection", "$selector\n$select\nmove-result-object v0\nreturn-void", registers = 6)
+        val withoutSelector = fixtureMethod("withoutSelector", "$select\nmove-result-object v0\nreturn-void", registers = 6)
+        val dex = fixtureDex(listOf(selection, withoutSelector))
+        val checkMatches = patch(name = "Check fixture selection") {
+            execute {
+                val fingerprint = Fingerprint(
+                    filters = listOf(
+                        anyInstruction(
+                            methodCall(
+                                name = "<init>",
+                                parameters = List(4) { "Ljava/lang/Object;" } + "B",
+                                opcodes = listOf(Opcode.INVOKE_DIRECT_RANGE),
+                            ),
+                            methodCall(
+                                name = "<init>",
+                                parameters = List(4) { "Ljava/lang/Object;" } + "I",
+                                opcodes = listOf(Opcode.INVOKE_DIRECT_RANGE),
+                            ),
+                        ),
+                        methodCall(
+                            definingClass = "Lfixture/Manager;",
+                            parameters = listOf("L", "Ljava/lang/Object;", "Lfixture/Excluded;", "L"),
+                            returnType = "Ljava/lang/Object;",
+                        ),
+                        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+                    ),
+                )
+
+                val match = fingerprint.match()
+                assertEquals("selection", match.method.name)
+                assertEquals(listOf(0, 1, 2), match.instructionMatches.map { it.index })
+            }
+        }
+
+        runFixture(checkMatches, dex)
+    }
+
+    @Test
     fun `refresh resource field and literal matches for the next APK`() {
         val fingerprint = Fingerprint(filters = listOf(resourceField(ResourceType.ID, FIXTURE_RESOURCE)))
         val results = mutableListOf<Set<String>>()
@@ -147,10 +190,10 @@ internal class PatcherFingerprintTest {
         assertEquals(List(2) { setOf("byField", "byLiteral") }, results)
     }
 
-    private fun fixtureMethod(name: String, smali: String) = ImmutableMethod(
+    private fun fixtureMethod(name: String, smali: String, registers: Int = 1) = ImmutableMethod(
         FIXTURE_CLASS, name, emptyList(), "V",
         AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-        null, null, ImmutableMethodImplementation(1, smali.trimIndent().toInstructions(), null, null),
+        null, null, ImmutableMethodImplementation(registers, smali.trimIndent().toInstructions(), null, null),
     )
 
     private fun fixtureDex(methods: List<ImmutableMethod>, fields: List<ImmutableField> = emptyList()): ByteArray {
