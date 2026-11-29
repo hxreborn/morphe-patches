@@ -6,6 +6,7 @@ package app.morphe.patches.shared.misc.proton
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
@@ -30,11 +31,13 @@ internal fun sizeElementFingerprint(modifierElementType: String) = Fingerprint(
     custom = { _, classDef -> classDef.superclass == modifierElementType },
 )
 
+private const val BACKDROP_CANVAS_CALL_WINDOW = 2
+
 internal object BackdropDrawContentFingerprint : Fingerprint(
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT),
         fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
-        methodCall(parameters = emptyList(), returnType = "L", location = MatchAfterImmediately()),
+        methodCall(parameters = emptyList(), returnType = "L", location = MatchAfterWithin(BACKDROP_CANVAS_CALL_WINDOW)),
     ),
     parameters = emptyList(),
     returnType = "V",
