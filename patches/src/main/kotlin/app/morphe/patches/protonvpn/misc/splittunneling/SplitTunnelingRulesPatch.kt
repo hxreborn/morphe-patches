@@ -38,7 +38,6 @@ private const val SPLIT_TUNNELING_RECONNECT = "Lapp/hxreborn/extension/protonvpn
 private const val CAPTURE_RESULT_HANDLER = "$SPLIT_TUNNELING_RECONNECT->captureResultHandler(Ljava/lang/Object;)V"
 private const val WITH_MATCHING_APPS =
     "${SPLIT_TUNNELING_RULES}->withMatchingApps(Ljava/util/List;)Ljava/util/List;"
-private val APP_LIST_GETTERS = setOf(INCLUDED_APPS_GETTER, EXCLUDED_APPS_GETTER)
 private const val RULES_ROW_TITLE = "Rules"
 private const val RULES_ROW_CLICK = "${SPLIT_TUNNELING_RULE_ROWS}->rulesRowOnClick(Ljava/lang/Class;)Ljava/lang/Object;"
 private const val RULES_ROW_SUMMARY = "${SPLIT_TUNNELING_RULE_ROWS}->rulesRowSummary()Ljava/lang/String;"
@@ -137,9 +136,11 @@ val splitTunnelingRulesPatch: Patch = patch(
 
         captureSplitTunnelingResultHandler()
 
-        AppsSplitTunnelingFingerprint.method.apply {
+        val appsSplitTunneling = appsSplitTunnelingFingerprint().match()
+        val appListGetters = appsSplitTunneling.instructionMatches.map { it.methodReference.name }.toSet()
+        appsSplitTunneling.method.apply {
             val reads = implementation!!.instructions.withIndex().filter { (_, instruction) ->
-                instruction.getReference<MethodReference>()?.name in APP_LIST_GETTERS
+                instruction.getReference<MethodReference>()?.name in appListGetters
             }.map { it.index }
 
             reads.asReversed().forEach { read ->
