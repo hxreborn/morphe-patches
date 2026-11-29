@@ -2105,7 +2105,10 @@ internal object AppCompatibilities {
         packageName = "com.thetrainline",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x00A88F,
-        targets = listOf(AppTarget(version = "441.0.0.185329", versionCode = 1285329, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "441.0.0.185329", versionCode = 1285329, minSdk = 26),
+            AppTarget(version = "443.0.0.186294", versionCode = 1286294, minSdk = 26),
+        ),
     )
 
     val TRANSPARENT_CLOCK = Compatibility(
