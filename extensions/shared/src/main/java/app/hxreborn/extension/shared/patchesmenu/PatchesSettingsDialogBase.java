@@ -21,6 +21,7 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.view.View;
 import android.view.ViewGroup;
@@ -42,6 +43,35 @@ public abstract class PatchesSettingsDialogBase {
     }
 
     protected abstract View createContent();
+
+    protected final void confirmReset(Runnable reset, Runnable refresh, Runnable afterReset) {
+        showConfirmationDialog("Reset to defaults?", PatchesMenuText.RESET_DESCRIPTION, "Reset", "Cancel", () -> {
+            reset.run();
+            refresh.run();
+            if (afterReset != null) {
+                afterReset.run();
+            }
+        });
+    }
+
+    protected final void confirmRestart(String message, Runnable restart) {
+        showConfirmationDialog("Restart required", message, "Restart", "Later", restart);
+    }
+
+    protected void showConfirmationDialog(String title, String message, String confirmLabel, String cancelLabel,
+            Runnable onConfirm) {
+        AlertDialog confirmation = new AlertDialog.Builder(this.activity).setTitle(title)
+            .setMessage(message)
+            .setNegativeButton(cancelLabel, null)
+            .setPositiveButton(confirmLabel, (dialog, which) -> onConfirm.run())
+            .show();
+        styleConfirmation(confirmation);
+    }
+
+    protected void styleConfirmation(AlertDialog confirmation) {
+        confirmation.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
+        confirmation.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
+    }
 
     protected final View createScreen(View appBar, View content) {
         LinearLayout screen = MenuLayout.createColumn(this.activity);
