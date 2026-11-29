@@ -12,9 +12,11 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
+import app.morphe.patches.bereal.misc.settings.filterRegisterAfter
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
 import app.morphe.patches.bereal.misc.settings.settingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import com.android.tools.smali.dexlib2.iface.ClassDef
 
 private const val EXTENSION_CLASS = "${BEREAL_EXTENSION_PACKAGE}streak/StreakPrompts;"
 
@@ -29,29 +31,48 @@ val removeStreakPromptsPatch: Patch = patch(
     execute {
         markFeaturePatched(EXTENSION_CLASS, removeStreakPromptsPatch)
 
-        listOf(
-            StreakRecoveryOfferEligibleToStringFingerprint,
-            StreakSaveOfferEligibleToStringFingerprint,
-        ).forEach { eligibleToString ->
-            val eligible = eligibleToString.match().classDef
-            val check = eligibilityCheckFingerprint(eligible.type).method
-            val notEligible = notEligibleSingletonFingerprint(eligible.interfaces).match()
-                .instructionMatches.single().fieldReference
-            notEligibleReadFingerprint(notEligible).matchOrNull(check)
-                ?: throw PatchException("${check.definingClass}->${check.name} does not read $notEligible")
-
-            val result = check.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-            check.addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static { }, $EXTENSION_CLASS->removed()Z
-                    move-result v$result
-                    if-eqz v$result, :continue
-                    sget-object v$result, ${notEligible.definingClass}->${notEligible.name}:${notEligible.type}
-                    return-object v$result
-                """,
-                ExternalLabel("continue", check.getInstruction(0)),
-            )
+        val recoveryEligible = StreakRecoveryOfferEligibleToStringFingerprint.matchOrNull()
+        if (recoveryEligible != null) {
+            returnNotEligible(recoveryEligible.classDef)
+        } else {
+            replaceComebackOffer()
         }
+        returnNotEligible(StreakSaveOfferEligibleToStringFingerprint.match().classDef)
+    }
+}
+
+private fun returnNotEligible(eligible: ClassDef) {
+    val check = eligibilityCheckFingerprint(eligible.type).method
+    val notEligible = notEligibleSingletonFingerprint(eligible.interfaces).match()
+        .instructionMatches.single().fieldReference
+    notEligibleReadFingerprint(notEligible).matchOrNull(check)
+        ?: throw PatchException("${check.definingClass}->${check.name} does not read $notEligible")
+
+    val result = check.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
+    check.addInstructionsWithLabels(
+        0,
+        """
+            invoke-static { }, $EXTENSION_CLASS->removed()Z
+            move-result v$result
+            if-eqz v$result, :continue
+            sget-object v$result, ${notEligible.definingClass}->${notEligible.name}:${notEligible.type}
+            return-object v$result
+        """,
+        ExternalLabel("continue", check.getInstruction(0)),
+    )
+}
+
+private fun replaceComebackOffer() {
+    val comeback = ComebackRecoveryToStringFingerprint.match().classDef
+    val none = notEligibleSingletonFingerprint(comeback.interfaces).match()
+        .instructionMatches.single().fieldReference
+    val creation = comebackRecoveryCreationFingerprint(comeback.type, none).match()
+    creation.method.filterRegisterAfter(creation.instructionMatches.last().index) { offer, flag ->
+        """
+            invoke-static { }, $EXTENSION_CLASS->removed()Z
+            move-result v$flag
+            if-eqz v$flag, :keep
+            sget-object v$offer, ${none.definingClass}->${none.name}:${none.type}
+        """
     }
 }
