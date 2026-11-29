@@ -29,7 +29,7 @@ import android.graphics.drawable.RippleDrawable;
 import android.util.TypedValue;
 import android.widget.TextView;
 
-final class SettingsStyle {
+final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
     static final int INSET_DP = 16;
 
@@ -62,25 +62,32 @@ final class SettingsStyle {
     private final Context context;
 
     SettingsStyle(Context context) {
+        this(context, color(context, android.R.attr.textColorPrimary),
+                color(context, android.R.attr.textColorSecondary), color(context, android.R.attr.colorBackground));
+    }
+
+    private SettingsStyle(Context context, int text, int secondary, int background) {
+        super(context,
+                Color.red(background) + Color.green(background) + Color.blue(background) < SURFACE_BRIGHTNESS_THRESHOLD,
+                background, background, secondary & RIPPLE_ALPHA_MASK, text, secondary, text,
+                secondary & RIPPLE_ALPHA_MASK, android.graphics.Typeface.DEFAULT);
         this.context = context;
-        this.text = color(android.R.attr.textColorPrimary);
-        this.secondary = color(android.R.attr.textColorSecondary);
-        this.background = color(android.R.attr.colorBackground);
+        this.text = text;
+        this.secondary = secondary;
+        this.background = background;
+    }
+
+    @Override
+    protected int backIconResource() {
+        return backIconDrawable();
     }
 
     static int backIconDrawable() {
         return 0;
     }
 
-    @SuppressWarnings("deprecation")
     Drawable backIcon() {
-        Drawable icon = this.context.getResources().getDrawable(backIconDrawable()).mutate();
-        icon.setTint(this.text);
-        return icon;
-    }
-
-    int dp(int size) {
-        return Math.round(size * this.context.getResources().getDisplayMetrics().density);
+        return backIcon(this.text);
     }
 
     TextView text(String value, float size, int color) {
@@ -108,10 +115,10 @@ final class SettingsStyle {
     }
 
     @SuppressWarnings("deprecation")
-    private int color(int attribute) {
+    private static int color(Context context, int attribute) {
         TypedValue value = new TypedValue();
-        this.context.getTheme().resolveAttribute(attribute, value, true);
-        return (value.resourceId != 0) ? this.context.getResources().getColor(value.resourceId) : value.data;
+        context.getTheme().resolveAttribute(attribute, value, true);
+        return (value.resourceId != 0) ? context.getResources().getColor(value.resourceId) : value.data;
     }
 
     private static int channel(int value) {

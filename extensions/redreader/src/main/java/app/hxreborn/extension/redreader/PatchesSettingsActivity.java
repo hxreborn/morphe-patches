@@ -20,11 +20,9 @@
  */
 package app.hxreborn.extension.redreader;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.os.Bundle;
 import android.text.InputType;
 import android.util.Log;
 import android.view.Gravity;
@@ -37,7 +35,8 @@ import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 
 @SuppressWarnings("unused")
-public final class PatchesSettingsActivity extends Activity {
+public final class PatchesSettingsActivity
+        extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase {
 
     private static final int APP_BAR_HEIGHT_DP = 64;
 
@@ -51,21 +50,9 @@ public final class PatchesSettingsActivity extends Activity {
 
     private SettingsRows rows;
 
-    @Override
-    protected void onCreate(Bundle state) {
-        int theme = settingsTheme();
-        if (theme != 0) {
-            setTheme(theme);
-        }
-        super.onCreate(state);
-        PatchSettings.initialize(this);
-        this.style = new SettingsStyle(this);
-        this.rows = new SettingsRows(this, this.style);
-        showContent();
-    }
-
     @SuppressWarnings("deprecation")
-    private void showContent() {
+    @Override
+    protected android.view.View createScreen() {
         LinearLayout bar = new LinearLayout(this);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setMinimumHeight(this.style.dp(APP_BAR_HEIGHT_DP));
@@ -81,28 +68,8 @@ public final class PatchesSettingsActivity extends Activity {
                 this.style.dp(SettingsStyle.TOUCH_TARGET_DP)));
         bar.addView(this.style.text("hxreborn patches", SettingsStyle.TITLE_SP, this.style.text));
         ScrollView scroll = new ScrollView(this);
-        LinearLayout column = new LinearLayout(this);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int inset = this.style.dp(SettingsStyle.INSET_DP);
-        column.setPadding(inset, 0, inset, inset);
-        this.rows.section(column, "Feed");
-        LinearLayout filters = this.rows.card(column);
-        this.rows.row(filters, "Title keywords", "Filters posts with matching title words.",
-                () -> editRules("Title keywords", PatchSettings.TITLES_KEY));
-        this.rows.row(filters, "Subreddit filters", "Filters posts from matching subreddits.",
-                () -> editRules("Subreddit filters", PatchSettings.SUBREDDITS_KEY));
-        this.rows.row(filters, "Post flair filters", "Filters posts with matching flair text.",
-                () -> editRules("Post flair filters", PatchSettings.FLAIRS_KEY));
-        this.rows.section(column, "About");
-        LinearLayout about = this.rows.card(column);
-        this.rows.row(about, "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION, this::confirmReset);
-        this.rows.row(about, "App version", appVersion(), null);
-        this.rows.row(about, "Patch bundle", BuildConfig.BUNDLE_VERSION, null);
-        this.rows.section(column, "Applied patches");
-        LinearLayout applied = this.rows.card(column);
-        this.rows.row(applied, "Filter posts", "Filters posts by title, subreddit or flair.", null);
-        scroll.addView(column);
-        setContentView(new PatchesSettingsPanel(this, this.style.background, bar, scroll).createContent());
+        scroll.addView(createContent());
+        return new PatchesSettingsPanel(this, this.style.background, bar, scroll).createContent();
     }
 
     private void editRules(String title, String key) {
@@ -150,17 +117,17 @@ public final class PatchesSettingsActivity extends Activity {
         return key.equals(editedKey) ? editedText : PatchSettings.value(key);
     }
 
-    private void confirmReset() {
+    private void confirmHostReset() {
         showDialog(new AlertDialog.Builder(this).setTitle("Reset to defaults?")
             .setMessage(PatchesMenuText.RESET_DESCRIPTION)
             .setNegativeButton("Cancel", null)
             .setPositiveButton("Reset", (dialog, which) -> {
                 PatchSettings.resetToDefaults();
-                confirmRestart();
+                confirmHostRestart();
             }));
     }
 
-    private void confirmRestart() {
+    private void confirmHostRestart() {
         showDialog(new AlertDialog.Builder(this).setTitle("Restart required")
             .setMessage("RedReader must restart to apply the change.")
             .setNegativeButton("Later", null)
@@ -173,14 +140,16 @@ public final class PatchesSettingsActivity extends Activity {
             }));
     }
 
-    private void showDialog(AlertDialog.Builder builder) {
+    @Override
+    protected AlertDialog showDialog(AlertDialog.Builder builder) {
         AlertDialog dialog = builder.create();
         dialog.show();
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
+        return dialog;
     }
 
-    private String appVersion() {
+    private String hostAppVersion() {
         try {
             String version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
             return (version != null) ? version : "";
@@ -190,8 +159,72 @@ public final class PatchesSettingsActivity extends Activity {
         }
     }
 
-    static int settingsTheme() {
+    @Override
+    protected int settingsTheme() {
         return 0;
+    }
+
+    @Override
+    protected void initializeSettings() {
+        PatchSettings.initialize(this);
+    }
+
+    @Override
+    protected app.hxreborn.extension.shared.patchesmenu.SettingsStyle createStyle() {
+        this.style = new SettingsStyle(this);
+        return this.style;
+    }
+
+    @Override
+    protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
+            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
+        this.rows = new SettingsRows(this, this.style);
+        return this.rows;
+    }
+
+    @Override
+    protected boolean resetToDefaults() {
+        PatchSettings.resetToDefaults();
+        return true;
+    }
+
+    @Override
+    protected String logTag() {
+        return PatchSettings.LOG_TAG;
+    }
+
+    @Override
+    protected String restartMessage() {
+        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
+    }
+
+    @Override
+    protected android.view.View createContent() {
+        LinearLayout column = new LinearLayout(this);
+        column.setOrientation(LinearLayout.VERTICAL);
+        int inset = this.style.dp(SettingsStyle.INSET_DP);
+        column.setPadding(inset, 0, inset, inset);
+        this.rows.section(column, "Feed");
+        LinearLayout filters = this.rows.card(column);
+        this.rows.row(filters, "Title keywords", "Filters posts with matching title words.",
+                () -> editRules("Title keywords", PatchSettings.TITLES_KEY));
+        this.rows.row(filters, "Subreddit filters", "Filters posts from matching subreddits.",
+                () -> editRules("Subreddit filters", PatchSettings.SUBREDDITS_KEY));
+        this.rows.row(filters, "Post flair filters", "Filters posts with matching flair text.",
+                () -> editRules("Post flair filters", PatchSettings.FLAIRS_KEY));
+        this.rows.section(column, "About");
+        LinearLayout about = this.rows.card(column);
+        this.rows.row(about, "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION, this::confirmHostReset);
+        this.rows.row(about, "App version", hostAppVersion(), null);
+        this.rows.row(about, "Patch bundle", BuildConfig.BUNDLE_VERSION, null);
+        this.rows.section(column, "Applied patches");
+        LinearLayout applied = this.rows.card(column);
+        this.rows.row(applied, "Filter posts", "Filters posts by title, subreddit or flair.", null);
+        return column;
+    }
+
+    @Override
+    protected void styleSystemBars(android.view.Window window) {
     }
 
 }

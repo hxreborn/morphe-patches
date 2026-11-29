@@ -28,7 +28,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-final class SettingsRows {
+final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
     private static final int DIVIDER_ALPHA_MASK = 0x33FFFFFF;
 
@@ -39,6 +39,7 @@ final class SettingsRows {
     private final SettingsStyle style;
 
     SettingsRows(Context context, SettingsStyle style) {
+        super(context, style);
         this.context = context;
         this.style = style;
     }
@@ -54,8 +55,8 @@ final class SettingsRows {
     }
 
     LinearLayout card(LinearLayout column) {
-        LinearLayout card = new LinearLayout(this.context);
-        card.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout card = super.card();
+        card.setClipToOutline(false);
         card.setBackground(this.style.surface());
         column.addView(card, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -85,6 +86,15 @@ final class SettingsRows {
             row.setOnClickListener((view) -> action.run());
         }
         card.addView(row);
+    }
+
+    @Override
+    protected void attachSwitch(LinearLayout row, boolean checked, int accent,
+            app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener listener, LinearLayout.LayoutParams params) {
+        android.widget.Switch toggle = new android.widget.Switch(this.context);
+        toggle.setChecked(checked);
+        toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
+        row.addView(toggle, params);
     }
 
 }
