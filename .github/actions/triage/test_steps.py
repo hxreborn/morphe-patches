@@ -126,11 +126,11 @@ elif args[0] == "api":
 elif args[:2] == ["search", "issues"]:
     fields = (opt("--json") or "").split(",")
     if opt("--match") != "title" or fields not in (["number", "title", "state"], ["number", "title"]) \
-            or (args[-2] != "--" and not opt("--jq")):
+            or ("--" not in args and not opt("--jq")):
         sys.exit(1)
-    query = args[-1 if args[-2] == "--" else 2].lower().split()
+    query = args[-1 if "--" in args else 2].lower().split()
     emit([{key: {"number": int(n), "title": i["title"], "state": i["state"].lower()}[key] for key in fields}
-          for n, i in issues.items() if opt("--label") in i["labels"]
+          for n, i in issues.items() if any(set(arg[6:].split(",")) & set(i["labels"]) for arg in args if arg.startswith("label:"))
           and all(word in i["title"].lower() for word in query)])
 elif args[:2] == ["issue", "view"]:
     emit({"state": issues[args[2]].get("live_state", issues[args[2]]["state"])})
@@ -602,7 +602,7 @@ check(status == 0 and mutations == ["issue comment 20", "issue edit 20"] and iss
 
 conventional_title = "bug(Supported): Restore from Google drive not working"
 conventional_report = issue(conventional_title, runtime_body, labels=("bug",))
-conventional_earlier = issue("bug(Supported): Backup fails without GmsCore support", runtime_body, labels=("bug",))
+conventional_earlier = issue("feat(Supported): Backup fails without GmsCore support", runtime_body, labels=("feature",))
 status, issues, mutations = run({"19": conventional_earlier, "20": conventional_report}, BUG,
                                 issue_number=20, event_issue={**runtime_payload, "title": conventional_title}, action="opened")
 check(status == 0 and mutations == ["issue comment 20", "issue edit 20"]
@@ -722,6 +722,7 @@ preview_body = (stable_body + "\n### Patch that breaks it\n\nSupported \u00b7 Sy
 preview_issues = {
     "20": issue("Supported queue duplicates episodes", preview_body, labels=("bug",)),
     "16": issue("Supported queue duplicates on refresh", "", labels=("bug",), state="CLOSED"),
+    "15": issue("Supported queue duplicates episodes", "", labels=("app-update",)),
     "17": issue("Supported Sync library freezes on launch", "", labels=("bug",)),
     "18": issue("Supported queue duplicates episodes", "", labels=("enhancement",)),
     "21": issue("Supported queue duplicates episodes", "", labels=("bug",)),
@@ -730,8 +731,16 @@ status, mutations, summary, output = run(preview_issues, PREVIEW + BUG, issue_nu
                                          tagged_lists={"v1.1.0": stable_list})
 check(status == 0 and mutations == [] and output == "kind=bug\n"
       and "Manifest: reported 1.1.0" in summary and "[#16]" in summary
-      and all(f"[#{n}]" not in summary for n in (17, 18, 20, 21)),
-      "a passing bug preview uses the tagged manifest and lists only matching older bug reports")
+      and "[#18]" in summary and all(f"[#{n}]" not in summary for n in (15, 17, 20, 21)),
+      "a passing bug preview uses the tagged manifest and lists matching earlier bugs and enhancements")
+
+feature_body = "### App\nSupported\n### Feature description\nRestore my backup from Google Drive when signing in"
+feature_title = "feat(Supported): Restore from Google Drive"
+feature_payload = {"number": 20, "state": "open", "title": feature_title, "body": feature_body, "labels": ["feature"]}
+status, issues, mutations = run({"19": earlier_backup, "20": issue(feature_title, feature_body, labels=("feature",))},
+                                ["Triage feature requests"], issue_number=20, event_issue=feature_payload, action="opened")
+check(status == 0 and "possible duplicate" in issues["20"]["labels"] and "[#19]" in issues["20"]["comments"][0]["body"],
+      "a new feature request links an earlier bug describing the same problem")
 
 bad_body = stable_body.replace(LONG, "none")
 status, mutations, summary, output = run({"20": issue("Supported", bad_body, labels=("bug",))},

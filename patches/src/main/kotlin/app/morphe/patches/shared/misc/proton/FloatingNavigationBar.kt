@@ -22,12 +22,12 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-internal const val FLOATING_NAVIGATION_BAR_CLASS = "${PROTON_EXTENSION_PACKAGE}FloatingNavigationBar;"
+internal const val FLOATING_NAVIGATION_BAR_CLASS = "${PROTON_EXTENSION_PACKAGE}navigationbar/FloatingNavigationBar;"
 private const val FLOATING_MODIFIER_REGISTERS = 19
 private const val HORIZONTAL_MARGIN_DP = 22f
 private const val BOTTOM_MARGIN_DP = 22f
-private const val CORNER_RADIUS_DP = 28f
-private const val BAR_HEIGHT_DP = 56f
+private const val BAR_HEIGHT_DP = 64f
+private const val CORNER_RADIUS_DP = BAR_HEIGHT_DP / 2
 private const val UNSPECIFIED_SIZE = Float.NaN
 private const val UNIT_SCALE = 1f
 private const val CENTER_TRANSFORM_ORIGIN = 0x3f0000003f000000L
@@ -42,7 +42,7 @@ internal fun injectFloatingNavigationBar(method: MutableMethod, callIndex: Int, 
         throw PatchException("Expected navigation background after modifier in ${descriptor(reference)}")
     }
     installFloatingModifier(modifierType, fixedHeight)
-    installNavigationBarBackdrop(modifierType)
+    installGlassBackdrop(modifierType)
     if (call.opcode != Opcode.INVOKE_STATIC_RANGE) {
         throw PatchException("Expected static navigation call in ${descriptor(method)}")
     }

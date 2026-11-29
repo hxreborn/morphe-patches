@@ -11,6 +11,12 @@ inputs:
   token:
     description: Token used to comment, label and close. Needs issues:write.
     required: true
+  openrouter-key:
+    description: Key used to review requested features against other bundles.
+    default: ""
+  openrouter-model:
+    description: Model used to review requested features.
+    default: ""
   patches-list:
     description: Path to the bundle's patches-list.json in the checked-out repo.
     default: patches-list.json
@@ -70,6 +76,9 @@ runs:
         CATEGORY: ${{ inputs.requests-category }}
         PATCHES_LIST: ${{ inputs.patches-list }}
         DRY_RUN: ${{ inputs.dry-run }}
+        OPENROUTER_API_KEY: ${{ inputs.openrouter-key }}
+        OPENROUTER_MODEL: ${{ inputs.openrouter-model }}
+        DISCUSSION_AI_FAILURE_FILE: ${{ runner.temp }}/discussion-ai-failed
       run: |
         list="$PWD/$PATCHES_LIST"
         cd "$RUNNER_TEMP"
@@ -220,6 +229,13 @@ runs:
           jq -j .comment verdict.json > comment.md
           change_issue comment --body-file comment.md
           change_issue close --reason "not planned"
+        elif [ -z "${PREVIEW_ISSUE:-}" ] && [ "$(gh api "repos/$REPO/issues/$ISSUE/comments" --jq length)" = 0 ]; then
+          related=$(python3 "${{ github.action_path }}/related_issues.py" "$event" "$list" feature "" comment) || related=""
+          if [ -n "$related" ]; then
+            printf '<!-- related-issues-bot -->\n%s\n' "$(python3 "${{ github.action_path }}/replies.py" related issues="$related")" > comment.md
+            change_issue comment --body-file comment.md
+            change_issue edit --add-label "possible duplicate"
+          fi
         fi
 
     - name: Check the report
@@ -288,7 +304,7 @@ runs:
 
         app=$(jq -r .app verdict.json)
         same_app_reports() {
-          gh search issues "$app" --repo "$REPO" --label bug --match title --limit 4 --json number,title --jq \
+          gh search issues "$app" label:bug,feature,enhancement --repo "$REPO" --match title --limit 4 --json number,title --jq \
             "map(select(.number != $ISSUE)) | .[0:3] | map(\"- [#\(.number)](https://redirect.github.com/$REPO/issues/\(.number)) \`\(.title | gsub(\"\`\"; \"'\") | gsub(\"\\\\s+\"; \" \"))\`\") | join(\"\n\")"
         }
         dupes=""

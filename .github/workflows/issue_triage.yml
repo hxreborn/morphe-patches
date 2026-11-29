@@ -60,7 +60,8 @@ jobs:
        !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
        (github.event.action == 'opened' ||
         (github.event.action == 'edited' && github.event.issue.state == 'open' &&
-         toJSON(github.event.changes.body) != 'null' &&
+         github.event.changes.body &&
+         (!github.event.changes.title || github.event.changes.body.from != github.event.issue.body) &&
          contains(github.event.issue.labels.*.name, 'needs info')))) ||
       (github.event_name == 'issues' && github.event.action == 'opened' &&
        (contains(github.event.issue.labels.*.name, 'feature') || contains(github.event.issue.labels.*.name, 'enhancement')) &&
@@ -70,7 +71,8 @@ jobs:
        contains(github.event.issue.labels.*.name, 'bug') &&
        !contains(github.event.issue.labels.*.name, 'bot-wrong') &&
        !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
-       (github.event.action != 'edited' || toJSON(github.event.changes.body) != 'null') &&
+       (github.event.action != 'edited' || (github.event.changes.body &&
+        (!github.event.changes.title || github.event.changes.body.from != github.event.issue.body))) &&
        !(github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'incomplete')) &&
        (github.event.action == 'opened' ||
         contains(github.event.issue.labels.*.name, 'incomplete') ||
@@ -91,6 +93,8 @@ jobs:
         with:
           token: ${{ github.token }}
           dry-run: ${{ inputs.dry-run || false }}
+          openrouter-key: ${{ secrets.OPENROUTER_API_KEY }}
+          openrouter-model: ${{ vars.OPENROUTER_MODEL }}
 
   titles:
     needs: triage

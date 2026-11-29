@@ -47,8 +47,13 @@ internal val protonLoadingIndicatorExtensionPatch = patch {
     extendWith("extensions/hxreborn/proton-loading-indicator.mpe")
 }
 
+internal val protonGlassExtensionPatch = patch {
+    dependsOn(morpheLibraryCoreExtensionPatch, protonSettingsThemeExtensionPatch)
+    extendWith("extensions/hxreborn/proton-glass.mpe")
+}
+
 internal val protonFloatingNavigationBarExtensionPatch = patch {
-    dependsOn(protonSettingsExtensionPatch)
+    dependsOn(protonSettingsExtensionPatch, protonGlassExtensionPatch)
     extendWith("extensions/hxreborn/proton-floating-navigation-bar.mpe")
 }
 
@@ -137,4 +142,9 @@ internal val protonMaterial3SwitchesExtensionPatch = patch {
 internal val protonVpnSettingsExtensionPatch = patch {
     dependsOn(protonSettingsExtensionPatch)
     extendWith("extensions/hxreborn/proton-vpn-settings.mpe")
+}
+
+internal val protonSplitTunnelingRulesExtensionPatch = patch {
+    dependsOn(protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/proton-split-tunneling-rules.mpe")
 }

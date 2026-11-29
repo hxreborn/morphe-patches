@@ -47,8 +47,8 @@ def suggestions(issue, app, label, repo):
     for query in dict.fromkeys(queries):
         try:
             result = subprocess.run(
-                ["gh", "search", "issues", "--repo", repo, "--label", label, "--match", "title",
-                 "--limit", "30", "--json", "number,title,state", "--", " ".join([*app_words, query]).strip()],
+                ["gh", "search", "issues", "--repo", repo, "--match", "title", "--limit", "30",
+                 "--json", "number,title,state", "--", "label:bug,feature,enhancement", " ".join([*app_words, query]).strip()],
                 capture_output=True, text=True, check=True, timeout=15,
             )
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired):

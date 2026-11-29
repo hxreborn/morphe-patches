@@ -48,6 +48,16 @@ test('format a flagged issue even when the model recommends closing it', async (
   delete process.env.OPENROUTER_API_KEY;
 });
 
+test('preserve a maintainer title edit when the event repeats the original body', async () => {
+  const report = issue('bug(MovieBox): Patching fails', 'bug', '### App and version\n1Weather 12.9.3');
+  report.state = 'closed';
+  report.state_reason = 'not_planned';
+  const payload = {issue: report, sender: {login: 'owner'}, action: 'edited',
+    changes: {title: {from: '[Bug]: MovieBox'}, body: {from: report.body}}};
+  const github = {rest: {issues: {get: async () => ({data: report})}}};
+  await run({github, context: {repo: {owner: 'owner', repo: 'patches'}, payload}, formatIssue: true});
+});
+
 test('apply reviewed titles once and preserve concurrent edits', () => {
   const {applyPlan} = require('./backfill');
   const repo = 'example/patches';
