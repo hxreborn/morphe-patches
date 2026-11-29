@@ -51,8 +51,6 @@ internal fun trackingConsentSetterFingerprint(consentType: String) = Fingerprint
 )
 
 internal object DatadogUploadRequestFingerprint : Fingerprint(
-    isStatic = true,
-    parameters = listOf("L", "L"),
     strings = listOf("DD-API-KEY", "User-Agent"),
     filters = listOf(
         opcode(Opcode.NEW_INSTANCE, location = MatchAfterLast()),

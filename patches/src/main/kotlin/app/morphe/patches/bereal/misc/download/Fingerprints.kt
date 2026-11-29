@@ -30,7 +30,6 @@ internal object FeedPostMenuFingerprint : Fingerprint(
             location = MatchAfterImmediately(),
         ),
         fieldAccess(opcode = Opcode.SGET_OBJECT, location = MatchAfterWithin(8)),
-        opcode(Opcode.INVOKE_DIRECT_RANGE, location = MatchAfterImmediately()),
     ),
 )
 

@@ -50,12 +50,11 @@ val saveFriendsBeRealsPatch: Patch = patch(
             .getReference<MethodReference>()!!
         val downloadType = feedMenu.instructionMatch(Opcode.SGET_OBJECT).getInstruction<ReferenceInstruction>()
             .getReference<FieldReference>()!!
-        val menuItemInit = feedMenu.instructionMatch(Opcode.INVOKE_DIRECT_RANGE).getInstruction<ReferenceInstruction>()
-            .getReference<MethodReference>()!!
         val friendItems = feedFriendMenuItemsFingerprint(feedMenu.classDef.type).matchOrNull(method)
             ?: throw PatchException("No friend menu items in ${method.definingClass}")
-        val friendItem = friendItems.instructionMatch(Opcode.INVOKE_DIRECT_RANGE)
-            .getInstruction<RegisterRangeInstruction>()
+        val friendItemMatch = friendItems.instructionMatch(Opcode.INVOKE_DIRECT_RANGE)
+        val friendItem = friendItemMatch.getInstruction<RegisterRangeInstruction>()
+        val menuItemInit = friendItemMatch.getInstruction<ReferenceInstruction>().getReference<MethodReference>()!!
         val (_, _, _, _, listResult) = friendItems.instructionMatches
         val listIndex = listResult.index
         val list = listResult.getInstruction<OneRegisterInstruction>().registerA
