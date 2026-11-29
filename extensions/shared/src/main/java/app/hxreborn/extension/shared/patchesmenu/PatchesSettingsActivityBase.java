@@ -187,7 +187,9 @@ public abstract class PatchesSettingsActivityBase extends Activity {
     protected final void confirmReset() {
         confirmReset(() -> {
             boolean saved = resetToDefaults();
-            refreshContent();
+            if (refreshAfterReset()) {
+                refreshContent();
+            }
             if (!saved) {
                 Toast.makeText(this, "Couldn't reset. Try again.", Toast.LENGTH_SHORT).show();
                 return;
@@ -197,10 +199,18 @@ public abstract class PatchesSettingsActivityBase extends Activity {
     }
 
     protected final void confirmReset(Runnable resetAction) {
-        showConfirmationDialog("Reset to defaults?", PatchesMenuText.RESET_DESCRIPTION, "Reset", "Cancel", resetAction);
+        showConfirmationDialog("Reset to defaults?", resetDescription(), "Reset", "Cancel", resetAction);
     }
 
-    public final int dialogTheme() {
+    protected String resetDescription() {
+        return PatchesMenuText.RESET_DESCRIPTION;
+    }
+
+    protected boolean refreshAfterReset() {
+        return true;
+    }
+
+    public int dialogTheme() {
         return this.style.dark ? android.R.style.Theme_DeviceDefault_Dialog_Alert
                 : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
     }
@@ -254,7 +264,7 @@ public abstract class PatchesSettingsActivityBase extends Activity {
         restartApp();
     }
 
-    private void restartApp() {
+    protected void restartApp() {
         Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
         if (launch == null) {
             return;

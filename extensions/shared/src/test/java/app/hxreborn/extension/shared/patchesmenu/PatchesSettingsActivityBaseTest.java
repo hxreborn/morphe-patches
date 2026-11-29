@@ -108,6 +108,42 @@ public class PatchesSettingsActivityBaseTest {
     }
 
     @Test
+    public void retainScreenWhenResetRefreshIsDisabledAndDispatchRestartOverride() {
+        org.robolectric.android.controller.ActivityController<TestPatchesSettingsActivity> controller = Robolectric
+            .buildActivity(TestPatchesSettingsActivity.class);
+        TestPatchesSettingsActivity activity = controller.get();
+        activity.resetRefreshes = false;
+        activity.enabled = false;
+        controller.setup();
+        View screen = installedScreen(activity);
+
+        confirmReset(activity);
+
+        Assertions.assertThat(activity.enabled).isTrue();
+        Assertions.assertThat(installedScreen(activity)).isSameAs(screen);
+        AlertDialog restart = (AlertDialog) ShadowAlertDialog.getLatestAlertDialog();
+        restart.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        Assertions.assertThat(activity.restarts).isEqualTo(1);
+    }
+
+    @Test
+    public void useCustomResetDescriptionAndDialogTheme() {
+        org.robolectric.android.controller.ActivityController<TestPatchesSettingsActivity> controller = Robolectric
+            .buildActivity(TestPatchesSettingsActivity.class);
+        TestPatchesSettingsActivity activity = controller.get();
+        activity.resetMessage = "Reset custom menu settings.";
+        activity.confirmationTheme = android.R.style.Theme_DeviceDefault_Dialog_Alert;
+        controller.setup();
+        View resetTitle = findText(installedScreen(activity), "Reset to defaults");
+        ((View) resetTitle.getParent().getParent()).performClick();
+
+        AlertDialog reset = (AlertDialog) ShadowAlertDialog.getLatestAlertDialog();
+        Assertions.assertThat(findText(reset.getWindow().getDecorView(), activity.resetMessage)).isNotNull();
+        Assertions.assertThat(activity.themeRequests).isEqualTo(1);
+    }
+
+    @Test
     @Config(sdk = 30)
     public void padInstalledScreenBySystemBarsAndCutoutOnApi30() {
         TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class)
