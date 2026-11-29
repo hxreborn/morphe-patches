@@ -21,12 +21,12 @@ private const val BACKGROUND_WEAK = 42
 private const val BACKGROUND_STRONG = 44
 private const val BOTTOM_SHEET_BACKGROUND = 64
 private const val ITEM_DETAIL_BACKGROUND = 65
-private const val DARK_BACKGROUND_PALETTE_FIELD = "EerieBlack"
+private const val EERIE_BLACK = 0xFF191927L
 private val DARK_BACKGROUND_ROLES = listOf(BACKGROUND_NORM, BACKGROUND_STRONG, ITEM_DETAIL_BACKGROUND)
-    .associateWith { DARK_BACKGROUND_PALETTE_FIELD }
-private const val DARK_RAISED_SURFACE_PALETTE_FIELD = "DarkGunmetal"
+    .associateWith { EERIE_BLACK }
+private const val DARK_GUNMETAL = 0xFF1F1F31L
 private val DARK_RAISED_SURFACE_ROLES = listOf(BACKGROUND_WEAK, BOTTOM_SHEET_BACKGROUND)
-    .associateWith { DARK_RAISED_SURFACE_PALETTE_FIELD }
+    .associateWith { DARK_GUNMETAL }
 private const val NIGHT_STYLES = "res/values-night/styles.xml"
 private const val SPLASH_STYLE = "ProtonTheme.Splash.Pass"
 private const val SPLASH_BACKGROUND_ITEM = "windowSplashScreenBackground"
@@ -58,12 +58,10 @@ val amoledThemePatch: Patch = patch(
         transformCoreDarkBackgrounds()
 
         PassColorsInitializerFingerprint.method.transformPassColors(
-            DARK_COLORS_FIELD,
             DARK_BACKGROUND_ROLES,
             "$AMOLED_THEME_CLASS->transformPackedBackground(J)J",
         )
         PassColorsInitializerFingerprint.method.transformPassColors(
-            DARK_COLORS_FIELD,
             DARK_RAISED_SURFACE_ROLES,
             "$AMOLED_THEME_CLASS->transformPackedRaisedSurface(J)J",
         )

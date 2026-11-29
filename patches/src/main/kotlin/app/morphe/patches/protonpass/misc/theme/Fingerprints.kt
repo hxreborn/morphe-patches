@@ -24,7 +24,7 @@ internal object PassColorsInitializerFingerprint : Fingerprint(
             returnType = "V",
             opcode = Opcode.INVOKE_DIRECT_RANGE,
         ),
-        fieldAccess(name = "Dark", opcode = Opcode.SPUT_OBJECT, location = MatchAfterWithin(4)),
+        fieldAccess(opcode = Opcode.SPUT_OBJECT, location = MatchAfterWithin(4)),
     ),
 )
 
