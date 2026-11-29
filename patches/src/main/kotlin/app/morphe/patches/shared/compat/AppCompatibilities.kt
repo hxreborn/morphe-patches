@@ -709,7 +709,10 @@ internal object AppCompatibilities {
         packageName = "com.exiftool.free",
         apkFileType = ApkFileType.XAPK_REQUIRED,
         signatures = setOf("583d9482b1cf2601f1b80f1efd822d37b78b70c885d147acfb795d0be86847ae"),
-        targets = listOf(AppTarget(version = "5.1.1-gms", versionCode = 88, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "5.1.1-gms", versionCode = 88, minSdk = 24),
+            AppTarget(version = "5.1.2-gms", versionCode = 89, minSdk = 24),
+        ),
     )
 
     val FAST_STL_VIEWER = Compatibility(

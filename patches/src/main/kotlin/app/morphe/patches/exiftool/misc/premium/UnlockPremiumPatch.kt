@@ -64,8 +64,9 @@ val unlockPremiumPatch = patch(
         val photoLocationField = photoLocationFingerprint(photoType)
             .match(photoMapOpen, photoMapFragment).instructionMatches.first().fieldReference.name
         val (latitudeField, longitudeField) = LatLngCoordinatesFingerprint.instructionMatches.map { it.fieldReference.name }
-        val photoListField = photoListFingerprint(photoMapFragment.type)
-            .match(photoMapList, photoMapFragment).instructionMatches.first().fieldReference.name
+        val photoListStore = photoListFingerprint(photoMapFragment.type)
+            .match(photoMapList, photoMapFragment).instructionMatches.first()
+        val photoListField = photoListStore.fieldReference.name
 
         val photoMapResume = PhotoMapResumeFingerprint.match(photoMapFragment)
         photoMapResume.method.addInstructions(
@@ -79,8 +80,16 @@ val unlockPremiumPatch = patch(
             """,
         )
 
-        PhotoMapRefreshFingerprint.match(photoMapFragment).method
-            .addInstructions(0, "invoke-static {p0}, $PHOTO_MAP_CLASS->update(Ljava/lang/Object;)V")
+        val photoMapRefresh = PhotoMapRefreshFingerprint.matchOrNull(photoMapFragment)
+        if (photoMapRefresh != null) {
+            photoMapRefresh.method
+                .addInstructions(0, "invoke-static {p0}, $PHOTO_MAP_CLASS->update(Ljava/lang/Object;)V")
+        } else {
+            photoMapList.addInstructions(
+                photoListStore.index + 1,
+                "invoke-static/range {p0 .. p0}, $PHOTO_MAP_CLASS->update(Ljava/lang/Object;)V",
+            )
+        }
 
         mutableClassDefBy(PHOTO_MAP_CLASS).apply {
             replaceStub("update", 9, """
