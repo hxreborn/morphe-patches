@@ -351,7 +351,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "ac7f3b3537e8e6797be7270fa4f9f6a2414e660f51a86efd47c75f00603bc328",
         ),
-        targets = listOf(AppTarget(version = "100.234.0.1", versionCode = 625, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "100.234.0.1", versionCode = 625, minSdk = 24),
+            AppTarget(version = "100.235.1.0", versionCode = 627, minSdk = 24),
+        ),
     )
 
     val BLURWALL = Compatibility(
