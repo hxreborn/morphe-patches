@@ -5,6 +5,7 @@
 package app.morphe.patches.protonpass.misc.layout
 
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
@@ -28,12 +29,17 @@ val hideLayoutComponentsPatch: Patch = patch(
         markPatchMetadata("hideLayoutComponents", hideLayoutComponentsPatch)
         markFeaturePatched(LAYOUT_COMPONENTS_CLASS)
 
-        HelpCenterSectionFingerprint.method
-            .returnVoidWhen("$LAYOUT_COMPONENTS_CLASS->isHelpCenterHidden()Z")
-        AboutSectionFingerprint.method
-            .returnVoidWhen("$LAYOUT_COMPONENTS_CLASS->isAboutHidden()Z")
+        val helpCenter = HelpCenterSectionFingerprint.matchOrNull()?.method
+            ?.returnVoidWhen("$LAYOUT_COMPONENTS_CLASS->isHelpCenterHidden()Z")
+        val about = AboutSectionFingerprint.matchOrNull()?.method
+            ?.returnVoidWhen("$LAYOUT_COMPONENTS_CLASS->isAboutHidden()Z")
+        val spreadTheWord = SpreadTheWordSectionFingerprint.matchOrNull()?.method
 
-        SpreadTheWordSectionFingerprint.matchOrNull()?.method?.let { section ->
+        if (helpCenter == null && about == null && spreadTheWord == null) {
+            throw PatchException("No profile or settings section matched")
+        }
+
+        spreadTheWord?.let { section ->
             section.returnVoidWhen("$LAYOUT_COMPONENTS_CLASS->isSpreadTheWordHidden()Z")
             mutableClassDefBy(LAYOUT_COMPONENTS_CLASS).methods
                 .single { it.name == "hasSpreadTheWord" }
