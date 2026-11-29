@@ -904,7 +904,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "d36aa4f8780c982853e75476b6740ef10c2bb2cce972b5ff515eb2ea8edf891c",
         ),
-        targets = listOf(AppTarget(version = "4.2.3", versionCode = 4002003, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "4.2.3", versionCode = 4002003, minSdk = 26),
+            AppTarget(version = "4.3.0", versionCode = 4003000, minSdk = 32),
+        ),
     )
 
     val IMO = Compatibility(
