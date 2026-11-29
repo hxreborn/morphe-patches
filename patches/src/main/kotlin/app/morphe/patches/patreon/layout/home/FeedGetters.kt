@@ -8,6 +8,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
+import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val SCHEMA_PACKAGE = "Lcom/patreon/android/data/api/network/requestobject"
 private const val BASE_FEED_ITEM = "$SCHEMA_PACKAGE/BaseFeedItemSchema;"
@@ -20,26 +21,34 @@ private const val FEEDS_V2_CARD_POST = "$SCHEMA_PACKAGE/FeedsV2LauncherCardPostS
 private const val QUICK_POST_CARD = "$SCHEMA_PACKAGE/FeedCardQuickPostLevel2Schema;"
 private const val POST_ID = "Lcom/patreon/android/database/model/ids/PostId;"
 private const val CAMPAIGN_ID = "Lcom/patreon/android/database/model/ids/CampaignId;"
-private const val DATA_RESULT_SUCCESS = "Lcom/patreon/android/data/model/DataResult\$Success;"
 private const val NETWORK_SCHEMA = "Lcom/patreon/android/network/intf/schema/NetworkSchema;"
 
-private class FeedGetter(val definingClass: String, val name: String)
+private class FeedGetter(val definingClass: String, val name: String, val fieldType: String? = null)
 
-private fun getterReturning(definingClass: String, returnType: String) = FeedGetter(
-    definingClass,
-    Fingerprint(definingClass = definingClass, returnType = returnType, parameters = emptyList()).originalMethod.name,
-)
+private fun getterReturning(definingClass: String, returnType: String): FeedGetter {
+    val classDef = mutableClassDefBy(definingClass)
+    val getter = classDef.methods.firstOrNull {
+        it.returnType == returnType && it.parameterTypes.isEmpty() && !AccessFlags.STATIC.isSet(it.accessFlags)
+    }
+    if (getter != null) return FeedGetter(definingClass, getter.name)
+    val field = classDef.fields.single { it.type == returnType && !AccessFlags.STATIC.isSet(it.accessFlags) }
+    return FeedGetter(definingClass, field.name, field.type)
+}
 
 private fun replaceGetterStub(extensionClass: String, stub: String, vararg getters: FeedGetter) {
     val branches = getters.mapIndexed { index, getter ->
-        val method = Fingerprint(definingClass = getter.definingClass, name = getter.name, parameters = emptyList())
-            .originalMethod
+        val read = if (getter.fieldType == null) {
+            val method = Fingerprint(definingClass = getter.definingClass, name = getter.name, parameters = emptyList())
+                .originalMethod
+            "invoke-virtual { p0 }, ${descriptor(method)}\nmove-result-object v0"
+        } else {
+            "iget-object v0, p0, ${getter.definingClass}->${getter.name}:${getter.fieldType}"
+        }
         """
             instance-of v0, p0, ${getter.definingClass}
             if-eqz v0, :other$index
             check-cast p0, ${getter.definingClass}
-            invoke-virtual { p0 }, ${descriptor(method)}
-            move-result-object v0
+            $read
             return-object v0
             :other$index
         """.trimIndent()
@@ -104,7 +113,7 @@ private fun replaceRowCampaignStubs(extensionClass: String) {
     val launcherFeedPostState = LauncherFeedPostStateToStringFingerprint.originalClassDef.type
     val feedPostState = FeedPostStateToStringFingerprint.originalClassDef.type
     val campaignPostOwner = CampaignPostOwnerToStringFingerprint.originalClassDef
-    replaceGetterStub(extensionClass, "dataOf", FeedGetter(DATA_RESULT_SUCCESS, "getData"))
+    replaceDataStub(extensionClass)
     replaceGetterStub(
         extensionClass,
         "feedPostStateOf",
@@ -117,6 +126,30 @@ private fun replaceRowCampaignStubs(extensionClass: String) {
         getterReturning(feedPostState, campaignPostOwner.interfaces.single()),
     )
     replaceGetterStub(extensionClass, "campaignIdOf", getterReturning(campaignPostOwner.type, CAMPAIGN_ID))
+}
+
+private fun replaceDataStub(extensionClass: String) {
+    val success = DataResultSuccessToStringFingerprint.originalClassDef
+    val getter = success.methods.firstOrNull { it.name == "getData" && it.parameterTypes.isEmpty() }
+    val read = if (getter != null) {
+        "invoke-virtual { p0 }, ${descriptor(getter)}\nmove-result-object v0"
+    } else {
+        "iget-object v0, p0, ${descriptor(success.fields.single { !AccessFlags.STATIC.isSet(it.accessFlags) })}"
+    }
+    mutableClassDefBy(extensionClass).replaceStub(
+        "dataOf",
+        2,
+        """
+            instance-of v0, p0, ${success.type}
+            if-eqz v0, :other
+            check-cast p0, ${success.type}
+            $read
+            return-object v0
+            :other
+            const/4 v0, 0x0
+            return-object v0
+        """.trimIndent(),
+    )
 }
 
 internal fun replaceQuickPostCardStub(extensionClass: String) =

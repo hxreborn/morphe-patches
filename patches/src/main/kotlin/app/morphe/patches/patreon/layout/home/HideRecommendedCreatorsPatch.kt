@@ -70,21 +70,24 @@ val hideRecommendedCreatorsPatch: Patch = patch(
             }
         }
 
-        FeedSectionItemStatesFingerprint.let { itemStates ->
-            val (sectionCall, itemCall, stateCast) = itemStates.instructionMatches
-            itemStates.method.apply {
-                val section = getInstruction<OneRegisterInstruction>(sectionCall.index + 1).registerA
-                val item = getInstruction<OneRegisterInstruction>(itemCall.index + 1).registerA
-                val state = stateCast.getInstruction<OneRegisterInstruction>().registerA
-                addInstructions(
-                    stateCast.index + 1,
-                    """
-                        invoke-static { v$state, v$item, v$section }, $EXTENSION_CLASS_DESCRIPTOR->removeNonMemberItemState(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-                        move-result-object v$state
-                        check-cast v$state, Lcom/patreon/android/data/model/DataResult;
-                    """,
-                )
-            }
+        val dataResult = DataResultSuccessToStringFingerprint.originalClassDef.interfaces.single()
+        val legacyItemStates = FeedSectionItemStatesFingerprint.matchOrNull()
+        val itemStates = legacyItemStates ?: feedSectionItemStatesFingerprint(dataResult).match()
+        val (sectionSource, itemCall, stateCast) = itemStates.instructionMatches
+        itemStates.method.apply {
+            val section = getInstruction<OneRegisterInstruction>(
+                if (legacyItemStates != null) sectionSource.index + 1 else sectionSource.index,
+            ).registerA
+            val item = getInstruction<OneRegisterInstruction>(itemCall.index + 1).registerA
+            val state = stateCast.getInstruction<OneRegisterInstruction>().registerA
+            addInstructions(
+                stateCast.index + 1,
+                """
+                    invoke-static { v$state, v$item, v$section }, $EXTENSION_CLASS_DESCRIPTOR->removeNonMemberItemState(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+                    move-result-object v$state
+                    check-cast v$state, $dataResult
+                """,
+            )
         }
 
         RecommendedPostsQueryPostIdFingerprint.let { postId ->
