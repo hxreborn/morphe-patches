@@ -115,7 +115,7 @@ public abstract class SettingsStyle {
         view.setText(value);
         view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
         view.setTextColor(color);
-        view.setTypeface(typeface);
+        view.setTypeface((typeface != null) ? typeface : regularTypeface());
         return view;
     }
 
@@ -127,7 +127,7 @@ public abstract class SettingsStyle {
     }
 
     public Drawable ripple(int radiusDp) {
-        return new RippleDrawable(ColorStateList.valueOf(this.rippleColor), null, rounded(Color.WHITE, radiusDp));
+        return new RippleDrawable(ColorStateList.valueOf(this.rippleColor), null, rounded(rippleMaskColor(), radiusDp));
     }
 
     @SuppressWarnings("DataFlowIssue")
@@ -165,6 +165,14 @@ public abstract class SettingsStyle {
 
     private int color(int identifier) {
         return this.context.getColor(identifier);
+    }
+
+    protected Typeface regularTypeface() {
+        return null;
+    }
+
+    protected int rippleMaskColor() {
+        return Color.WHITE;
     }
 
     protected abstract int backIconResource();
