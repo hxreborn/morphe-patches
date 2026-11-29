@@ -5,6 +5,7 @@
 package app.morphe.patches.shared.misc.kotlin
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 
@@ -13,6 +14,11 @@ internal fun returnUnitEarly(method: MutableMethod) {
     val unitType = unitClass.type
     val instanceField = unitClass.fields.single {
         AccessFlags.STATIC.isSet(it.accessFlags) && it.type == unitType
+    }
+    val registerCount = method.implementation?.registerCount
+        ?: throw PatchException("${method.definingClass}->${method.name} has no implementation")
+    if (registerCount == 0) {
+        throw PatchException("${method.definingClass}->${method.name} has no register for the Unit instance")
     }
 
     method.addInstructions(
