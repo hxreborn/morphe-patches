@@ -24,13 +24,9 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,12 +36,14 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
-public final class PatchesSettingsActivity extends Activity {
+public final class PatchesSettingsActivity
+        extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase {
 
     private static final int APP_BAR_HEIGHT_DP = 56;
 
@@ -77,31 +75,26 @@ public final class PatchesSettingsActivity extends Activity {
     }
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        int theme = settingsTheme();
-        if (theme != 0) {
-            setTheme(theme);
-        }
-        super.onCreate(savedInstanceState);
-        this.style = new SettingsStyle(this);
-        this.rows = new SettingsRows(this, this.style);
-        styleSystemBars(getWindow());
+    protected int settingsTheme() {
+        return menuTheme();
     }
 
-    static int settingsTheme() {
+    private static int menuTheme() {
         return 0;
     }
 
     @SuppressWarnings("deprecation")
-    private void styleSystemBars(Window window) {
+    @Override
+    protected void styleSystemBars(Window window) {
         window.setStatusBarColor(this.style.screenBackground);
         window.setNavigationBarColor(this.style.screenBackground);
     }
 
-    private View screen() {
+    @Override
+    protected View createScreen() {
         View bar = appBar();
         this.scroll = new ScrollView(this);
-        this.scroll.addView(content(),
+        this.scroll.addView(createContent(),
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return new PatchesSettingsPanel(this, this.style.screenBackground, bar, this.scroll).createContent();
     }
@@ -132,7 +125,8 @@ public final class PatchesSettingsActivity extends Activity {
         return bar;
     }
 
-    private View content() {
+    @Override
+    protected View createContent() {
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
@@ -147,15 +141,17 @@ public final class PatchesSettingsActivity extends Activity {
         }
         LinearLayout appearance = this.rows.card();
         if (explanations.containsKey("App theme")) {
-            View theme = this.rows.choiceRow(appearance, "theme", "App theme", explanations.get("App theme"),
-                    AppTheme.amoledSelected(this) ? "AMOLED ▾" : "Stock ▾");
-            theme.setOnClickListener(this::showThemeMenu);
+            this.rows.choiceRow(appearance, "theme", "App theme", explanations.get("App theme"),
+                    AppTheme.amoledSelected(this) ? "AMOLED ▾" : "Stock ▾",
+                    setting(AppTheme.THEME, RestartPolicy.REQUIRED, () -> AppTheme.amoledSelected(this)),
+                    this::showThemeMenu);
         }
         if (explanations.containsKey(AccentColor.TITLE)) {
-            View accent = this.rows.choiceRow(appearance, "palette", AccentColor.TITLE,
-                    explanations.get(AccentColor.TITLE), AccentPalette.label(AccentPalette.getPreset(this)) + " ▾");
-            accent.setOnClickListener(
-                    (view) -> new AccentColorDialog(this, this.style, DIALOG_THEME, this::onAccentSaved).show());
+            this.rows.choiceRow(appearance, "palette", AccentColor.TITLE, explanations.get(AccentColor.TITLE),
+                    AccentPalette.label(AccentPalette.getPreset(this)) + " ▾",
+                    setting(AccentPalette.PREFERENCE_KEY, RestartPolicy.REQUIRED, () -> AccentPalette.getPreset(this)),
+                    (view, change) -> new AccentColorDialog(this, this.style, DIALOG_THEME, () -> onAccentSaved(change))
+                        .show());
         }
         addSection(column, "Appearance", appearance);
 
@@ -163,24 +159,33 @@ public final class PatchesSettingsActivity extends Activity {
         if (explanations.containsKey(SpeechScreenLock.TITLE)) {
             this.rows.switchRow(speech, "lock", SpeechScreenLock.TITLE, explanations.get(SpeechScreenLock.TITLE),
                     SpeechScreenLock.active(this),
+                    setting(SpeechScreenLock.PREFERENCE, RestartPolicy.LIVE, () -> SpeechScreenLock.enabled(this)),
                     (button, enabled) -> SpeechScreenLock.onSwitchToggled(this, enabled));
         }
-        addMirror(speech, explanations, "footnote", "Read footnotes aloud", PatchSettings.FOOTNOTES);
-        addMirror(speech, explanations, "headers", "Skip headers and footers", PatchSettings.SKIP_HEADERS);
+        addMirror(speech, explanations, "footnote", "Read footnotes aloud", PatchSettings.FOOTNOTES,
+                RestartPolicy.LIVE);
+        addMirror(speech, explanations, "headers", "Skip headers and footers", PatchSettings.SKIP_HEADERS,
+                RestartPolicy.LIVE);
         if (explanations.containsKey(SpeechFilterSettings.TITLE)) {
-            View omit = this.rows.choiceRow(speech, "omit", SpeechFilterSettings.TITLE,
-                    explanations.get(SpeechFilterSettings.TITLE),
-                    SpeechFilterSettings.count(this) + " ›");
-            omit.setOnClickListener((view) -> SpeechFilterSettings.open(this, this::refresh));
+            this.rows.choiceRow(speech, "omit", SpeechFilterSettings.TITLE,
+                    explanations.get(SpeechFilterSettings.TITLE), SpeechFilterSettings.count(this) + " ›",
+                    setting(SpeechFilterSettings.OMITTED_TEXT, RestartPolicy.LIVE,
+                            () -> PatchSettings.speechPreferences(this)
+                                .getString(SpeechFilterSettings.OMITTED_TEXT, SpeechTextFilter.DEFAULT_CONFIGURATION)),
+                    (view, change) -> SpeechFilterSettings.open(this, () -> {
+                        refresh();
+                        change.changed();
+                    }));
         }
         addSection(column, "Read aloud", speech);
 
         LinearLayout library = this.rows.card();
         if (explanations.containsKey("Library full screen")) {
-            View fullScreen = this.rows.choiceRow(library, "fullscreen", "Library full screen",
-                    explanations.get("Library full screen"),
-                    PatchSettings.nativeEnabled(PatchSettings.FULL_LIBRARY, false) ? "Always ▾" : "Never ▾");
-            fullScreen.setOnClickListener(this::showFullScreenMenu);
+            this.rows.choiceRow(library, "fullscreen", "Library full screen", explanations.get("Library full screen"),
+                    PatchSettings.nativeEnabled(PatchSettings.FULL_LIBRARY, false) ? "Always ▾" : "Never ▾",
+                    setting(PatchSettings.FULL_LIBRARY, RestartPolicy.LIVE,
+                            () -> PatchSettings.nativeEnabled(PatchSettings.FULL_LIBRARY, false)),
+                    this::showFullScreenMenu);
         }
         addSection(column, "Library", library);
 
@@ -198,50 +203,53 @@ public final class PatchesSettingsActivity extends Activity {
         return column;
     }
 
-    private void showThemeMenu(View anchor) {
+    private void showThemeMenu(View anchor, RestartSetting change) {
         boolean amoled = AppTheme.amoledSelected(this);
         new MaterialMenu(this, this.style).show(anchor,
-                new MaterialMenu.Item("Stock", "stock", !amoled, () -> selectTheme(false)),
-                new MaterialMenu.Item("AMOLED", "amoled", amoled, () -> selectTheme(true)));
+                new MaterialMenu.Item("Stock", "stock", !amoled, () -> selectTheme(false, change)),
+                new MaterialMenu.Item("AMOLED", "amoled", amoled, () -> selectTheme(true, change)));
     }
 
-    private void selectTheme(boolean amoled) {
+    private void selectTheme(boolean amoled, RestartSetting change) {
         if (amoled == AppTheme.amoledSelected(this)) {
             return;
         }
         boolean saved = AppTheme.saveAmoledSelected(this, amoled);
         refresh();
         if (saved) {
-            confirmRestart();
+            change.changed();
         }
     }
 
-    private void onAccentSaved() {
+    private void onAccentSaved(RestartSetting change) {
         refresh();
-        confirmRestart();
+        change.changed();
     }
 
-    private void showFullScreenMenu(View anchor) {
+    private void showFullScreenMenu(View anchor, RestartSetting change) {
         boolean enabled = PatchSettings.nativeEnabled(PatchSettings.FULL_LIBRARY, false);
         new MaterialMenu(this, this.style).show(anchor,
-                new MaterialMenu.Item("Never", "fullscreenExit", !enabled, () -> setLibraryFullScreen(false)),
-                new MaterialMenu.Item("Always", "fullscreen", enabled, () -> setLibraryFullScreen(true)));
+                new MaterialMenu.Item("Never", "fullscreenExit", !enabled, () -> setLibraryFullScreen(false, change)),
+                new MaterialMenu.Item("Always", "fullscreen", enabled, () -> setLibraryFullScreen(true, change)));
     }
 
-    private void setLibraryFullScreen(boolean enabled) {
+    private void setLibraryFullScreen(boolean enabled, RestartSetting change) {
         PatchSettings.setNativeEnabled(PatchSettings.FULL_LIBRARY, enabled);
+        change.changed();
         refresh();
     }
 
     private void refresh() {
         int position = (this.scroll != null) ? this.scroll.getScrollY() : 0;
-        setContentView(screen());
+        setContentView(createScreen());
         this.scroll.post(() -> this.scroll.scrollTo(0, position));
     }
 
-    private void addMirror(LinearLayout card, Map<String, String> applied, String icon, String title, String key) {
+    private void addMirror(LinearLayout card, Map<String, String> applied, String icon, String title, String key,
+            RestartPolicy policy) {
         if (applied.containsKey(title)) {
             this.rows.switchRow(card, icon, title, applied.get(title), PatchSettings.nativeEnabled(key, true),
+                    setting(key, policy, () -> PatchSettings.nativeEnabled(key, true)),
                     (button, enabled) -> PatchSettings.setNativeEnabled(key, enabled));
         }
     }
@@ -271,46 +279,62 @@ public final class PatchesSettingsActivity extends Activity {
         column.addView(card);
     }
 
-    private String appVersion() {
-        try {
-            String version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            return (version != null) ? version : "";
-        } catch (PackageManager.NameNotFoundException ex) {
-            Log.w(PatchSettings.LOG_TAG, "Package info lookup failed for " + getPackageName(), ex);
-            return "unknown";
-        }
+    @Override
+    protected void initializeSettings() {
     }
 
-    private void confirmReset() {
-        new AlertDialog.Builder(this, DIALOG_THEME).setTitle("Reset to defaults?")
-            .setMessage(RESET_DESCRIPTION)
-            .setPositiveButton("Reset", (dialog, which) -> {
-                PatchSettings.resetToDefaults();
-                setContentView(screen());
-                confirmRestart();
-            })
-            .setNegativeButton("Cancel", null)
-            .show();
+    @Override
+    protected app.hxreborn.extension.shared.patchesmenu.SettingsStyle createStyle() {
+        this.style = new SettingsStyle(this);
+        return this.style;
     }
 
-    private void confirmRestart() {
-        CharSequence appName = getApplicationInfo().loadLabel(getPackageManager());
-        new AlertDialog.Builder(this, DIALOG_THEME).setTitle("Restart required")
-            .setMessage(appName + " must restart to apply the change.")
-            .setPositiveButton("Restart", (dialog, which) -> restartApp())
-            .setNegativeButton("Later", null)
-            .show();
+    @Override
+    protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
+            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
+        this.rows = new SettingsRows(this, this.style);
+        return this.rows;
     }
 
-    private void restartApp() {
-        Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
-        if (launch == null) {
-            return;
-        }
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(launch);
-        finishAffinity();
-        Runtime.getRuntime().exit(0);
+    @Override
+    protected boolean resetToDefaults() {
+        PatchSettings.resetToDefaults();
+        return true;
+    }
+
+    @Override
+    protected android.content.SharedPreferences preferencesForRestart() {
+        return PatchSettings.preferences(this);
+    }
+
+    @Override
+    protected String logTag() {
+        return PatchSettings.LOG_TAG;
+    }
+
+    @Override
+    protected String restartMessage() {
+        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
+    }
+
+    @Override
+    protected boolean showScreenOnCreate() {
+        return false;
+    }
+
+    @Override
+    protected AlertDialog showDialog(AlertDialog.Builder builder) {
+        return builder.show();
+    }
+
+    @Override
+    protected String resetDescription() {
+        return RESET_DESCRIPTION;
+    }
+
+    @Override
+    public int dialogTheme() {
+        return DIALOG_THEME;
     }
 
 }

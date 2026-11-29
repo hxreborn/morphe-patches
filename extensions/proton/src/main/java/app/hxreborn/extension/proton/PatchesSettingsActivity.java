@@ -27,7 +27,7 @@ import java.util.List;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -44,9 +44,15 @@ import android.widget.Switch;
 import android.widget.TextView;
 import androidx.annotation.RequiresApi;
 
+import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
+import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
+import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
-public final class PatchesSettingsActivity extends Activity implements SettingsScreen {
+public final class PatchesSettingsActivity extends PatchesSettingsActivityBase implements SettingsScreen {
 
     public static final int CARD_PADDING_DP = 16;
 
@@ -120,7 +126,11 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(createContent());
+    }
 
+    @Override
+    protected void initializeSettings() {
         final int backgroundNormColor = PatchesTheme.backgroundNorm(this);
         this.screenBackgroundColor = (AmoledTheme.isEnabled() && PatchesTheme.isDark(backgroundNormColor)) ? Color.BLACK
                 : backgroundNormColor;
@@ -129,7 +139,53 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
         this.textWeakColor = PatchesTheme.textWeak(this);
         this.iconDisabledColor = PatchesTheme.iconDisabled(this);
 
-        setContentView(new PatchesSettingsPanel(this).createContent());
+    }
+
+    @Override
+    protected SettingsStyle createStyle() {
+        return new SettingsStyle(this, this.screenBackgroundColor, this.cardBackgroundColor, this.textNormColor,
+                this.textWeakColor);
+    }
+
+    @Override
+    protected boolean showScreenOnCreate() {
+        return false;
+    }
+
+    @Override
+    protected boolean styleSystemBarsOnCreate() {
+        return false;
+    }
+
+    @Override
+    protected View createContent() {
+        return new PatchesSettingsPanel(this).createContent();
+    }
+
+    @Override
+    protected boolean resetToDefaults() {
+        return preferencesForRestart().edit().clear().commit();
+    }
+
+    @Override
+    protected SharedPreferences preferencesForRestart() {
+        return getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE);
+    }
+
+    @Override
+    protected String logTag() {
+        return "hxProton";
+    }
+
+    @Override
+    protected String restartMessage() {
+        CharSequence appName = getApplicationInfo().loadLabel(getPackageManager());
+        return appName + " must restart to apply the change.";
+    }
+
+    @Override
+    protected void showConfirmation(MenuConfirmation confirmation) {
+        PatchesDialog.showConfirmation(this, confirmation);
     }
 
     @Override
@@ -177,25 +233,24 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
         addAccentColorRows(this, appearanceRows);
         if (AmoledTheme.isPatched()) {
             appearanceRows.add(switchRow(AppliedPatches.amoledDarkThemeName(),
-                    AppliedPatches.amoledDarkThemeDescription(), AmoledTheme.isEnabled(), (enabled) -> {
+                    AppliedPatches.amoledDarkThemeDescription(), AmoledTheme.isEnabled(),
+                    setting(AmoledTheme.KEY, RestartPolicy.REQUIRED, AmoledTheme::isEnabled), (enabled) -> {
                         AmoledTheme.setEnabled(enabled);
                         recreateContent();
-                        confirmRestart();
                     }));
             if (AmoledTheme.isEnabled()) {
                 appearanceRows.add(switchRow("Dim raised surfaces", "Dims bars, cards, buttons and sheets.",
-                        AmoledTheme.isDimRaisedSurfacesEnabled(), (enabled) -> {
-                            AmoledTheme.setDimRaisedSurfacesEnabled(enabled);
-                            confirmRestart();
-                        }));
+                        AmoledTheme.isDimRaisedSurfacesEnabled(),
+                        setting(AmoledTheme.DIM_RAISED_SURFACES_KEY, RestartPolicy.REQUIRED,
+                                () -> PatchSettings.isEnabled(AmoledTheme.DIM_RAISED_SURFACES_KEY, false)),
+                        (enabled) -> AmoledTheme.setDimRaisedSurfacesEnabled(enabled)));
             }
         }
         if (MaterialSwitches.isPatched()) {
             appearanceRows.add(switchRow(AppliedPatches.materialSwitchesName(),
-                    AppliedPatches.materialSwitchesDescription(), MaterialSwitches.isEnabled(), (enabled) -> {
-                        MaterialSwitches.setEnabled(enabled);
-                        confirmRestart();
-                    }));
+                    AppliedPatches.materialSwitchesDescription(), MaterialSwitches.isEnabled(),
+                    setting(MaterialSwitches.KEY, RestartPolicy.REQUIRED, MaterialSwitches::isEnabled),
+                    (enabled) -> MaterialSwitches.setEnabled(enabled)));
         }
         addLoadingIndicatorRows(this, appearanceRows);
         addSection(column, "Appearance", appearanceRows);
@@ -232,34 +287,11 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
         return label;
     }
 
-    public void confirmRestart() {
-        final CharSequence appName = getApplicationInfo().loadLabel(getPackageManager());
-        PatchesDialog.showConfirmation(this, "Restart required", appName + " must restart to apply the change.",
-                "Restart", this::restartApp);
-    }
-
-    void restartApp() {
-        final Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
-        if (launch == null) {
-            return;
-        }
-
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(launch);
-        finishAffinity();
-        Runtime.getRuntime().exit(0);
-    }
-
     @Override
     @RequiresApi(Build.VERSION_CODES.O)
-    public View sliderRow(String title, int min, int max, int value, boolean enabled, ValueChangeListener onChange) {
-        return new SliderRow(this, null).create(title, min, max, value, enabled, onChange);
-    }
-
-    @RequiresApi(Build.VERSION_CODES.O)
-    public View restartSliderRow(String title, int min, int max, int value, boolean enabled,
+    public View sliderRow(String title, int min, int max, int value, boolean enabled, RestartSetting change,
             ValueChangeListener onChange) {
-        return new SliderRow(this, this::confirmRestart).create(title, min, max, value, enabled, onChange);
+        return new SliderRow(this).create(title, min, max, value, enabled, change, onChange);
     }
 
     @Override
@@ -276,25 +308,25 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
         action.setText("Restart");
         action.setTextSize(TypedValue.COMPLEX_UNIT_SP, ROW_SUMMARY_SP);
         action.setTextColor(AccentColor.getAccentColor(isDarkTheme()));
-        restart.addView(PatchesDialog.configureActionButton(this, action, this::restartApp));
+        restart.addView(PatchesDialog.configureActionButton(this, action, this::restartWithSavedPreferences));
         return restart;
     }
 
     @Override
-    public View layoutSwitchRow(String title, String summary, final String key) {
-        return switchRow(title, summary, PatchSettings.isEnabled(key, false), (checked) -> {
-            PatchSettings.setEnabled(key, checked);
-            confirmRestart();
-        });
+    public View layoutSwitchRow(String title, String summary, final String key, RestartPolicy policy) {
+        return switchRow(title, summary, PatchSettings.isEnabled(key, false),
+                setting(key, policy, () -> PatchSettings.isEnabled(key, false)),
+                (checked) -> PatchSettings.setEnabled(key, checked));
     }
 
     @Override
-    public View switchRow(String title, String summary, boolean checked, final CheckedChangeListener onChange) {
-        return switchRow(title, summary, checked, onChange, true);
+    public View switchRow(String title, String summary, boolean checked, RestartSetting change,
+            final CheckedChangeListener onChange) {
+        return switchRow(title, summary, checked, change, onChange, true);
     }
 
-    public View switchRow(String title, String summary, boolean checked, final CheckedChangeListener onChange,
-            boolean enabled) {
+    public View switchRow(String title, String summary, boolean checked, RestartSetting change,
+            final CheckedChangeListener onChange, boolean enabled) {
         final LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -329,7 +361,10 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
         controlParams.setMarginStart(dp(ROW_CONTROL_START_MARGIN_DP));
         control.setLayoutParams(controlParams);
         styleSwitch(control);
-        control.setOnCheckedChangeListener((button, isChecked) -> onChange.onCheckedChanged(isChecked));
+        control.setOnCheckedChangeListener((button, isChecked) -> {
+            onChange.onCheckedChanged(isChecked);
+            change.changed();
+        });
         row.addView(control);
 
         row.setOnClickListener((ignored) -> control.performClick());
@@ -410,6 +445,15 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
     }
 
     @Override
+    public View choiceRow(String title, String summary, RestartSetting change, ChoiceAction action) {
+        return row(title, summary, () -> action.show(change));
+    }
+
+    View choiceRow(String title, String summary, Integer swatchColor, RestartSetting change, ChoiceAction action) {
+        return row(title, summary, swatchColor, () -> action.show(change));
+    }
+
+    @Override
     public View row(String title, String summary, final Runnable onClick) {
         return row(title, summary, null, onClick);
     }
@@ -475,7 +519,7 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
     }
 
     @SuppressWarnings("deprecation")
-    private String appVersion() {
+    private String appVersionWithCode() {
         try {
             final PackageInfo packageInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
             return packageInfo.versionName + " (" + packageInfo.versionCode + ")";
@@ -495,7 +539,7 @@ public final class PatchesSettingsActivity extends Activity implements SettingsS
 
     private View appFields() {
         final LinearLayout fields = fieldColumn();
-        fields.addView(field("App version", appVersion()));
+        fields.addView(field("App version", appVersionWithCode()));
         fields.addView(field("Patch bundle", PatchesMenu.bundleVersion()));
 
         final List<String> applied = AppliedPatches.names();

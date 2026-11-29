@@ -40,9 +40,9 @@ import org.json.JSONObject;
 @SuppressWarnings("unused")
 public final class ThemeSettings {
 
-    private static final String MODE_FILE = "hx_ultimea_theme";
+    static final String MODE = "theme_mode";
 
-    private static final String MODE = "theme_mode";
+    private static final String MODE_FILE = "hx_ultimea_theme";
 
     private static final int DARK = 1;
 
@@ -100,7 +100,7 @@ public final class ThemeSettings {
     }
 
     public static void addMenuRow(Activity activity, LinearLayout card) {
-        new ThemeChoice(activity).addTo(card);
+        new ThemeChoice((PatchesSettingsActivity) activity).addTo(card);
     }
 
     public static void addAppliedNames(List<String> names) {

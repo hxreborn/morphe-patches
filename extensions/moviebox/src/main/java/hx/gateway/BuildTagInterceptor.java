@@ -34,12 +34,6 @@ public final class BuildTagInterceptor extends ChainInterceptor {
 
     private static final String INFO_HEADER = "X-Client-Info";
 
-    private static final String PLAY_INFO_PATH = "/subject-api/play-info";
-
-    private static final String RESOURCE_LIST_PATH = "/subject-api/resource";
-
-    private static final String RESOURCE_LIST_V2_PATH = "/subject-api/resource/v2";
-
     private static final String CARRIER_FIELD = "sp_code";
 
     private static final String DIRECT_FILE_CARRIER = "21403";
@@ -122,7 +116,7 @@ public final class BuildTagInterceptor extends ChainInterceptor {
 
     private static boolean isDirectFileLookup(Object request) throws ReflectiveOperationException {
         String path = (String) Reflect.call(Reflect.call(request, "url"), "encodedPath");
-        return path.contains(Endpoints.RESOURCE_POSITION);
+        return Endpoints.isResourcePosition(path);
     }
 
     private static String withDirectFileCarrier(String clientInfo) {
@@ -136,8 +130,7 @@ public final class BuildTagInterceptor extends ChainInterceptor {
 
     private static boolean isStreamList(Object request) throws ReflectiveOperationException {
         String path = (String) Reflect.call(Reflect.call(request, "url"), "encodedPath");
-        return path.contains(PLAY_INFO_PATH) || path.endsWith(RESOURCE_LIST_PATH)
-                || path.endsWith(RESOURCE_LIST_V2_PATH);
+        return Endpoints.isPlayInfo(path) || Endpoints.isResourceList(path);
     }
 
     private static String header(Object request, String name) throws ReflectiveOperationException {

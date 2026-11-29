@@ -10,17 +10,13 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.ultimea.misc.settings.patchesSettingsPatch
 import app.morphe.patches.ultimea.misc.settings.FlutterInitFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.misc.extension.ultimeaDarkThemeExtensionPatch
@@ -61,31 +57,18 @@ internal val themeSettingsPatch = patch {
             .methods.single { it.name == "onCreate" }.addInstructions(0,
                 "invoke-static { p0 }, $THEME_SETTINGS_CLASS->initialize(Landroid/app/Activity;)V")
         val style = mutableClassDefBy("Lapp/hxreborn/extension/ultimea/SettingsStyle;")
-            .methods.single { it.name == "<init>" }
-        style.implementation!!.instructions.withIndex().filter { (_, instruction) ->
-            instruction is ReferenceInstruction && instruction.reference is FieldReference &&
-                instruction.getReference<FieldReference>()!!.definingClass == style.definingClass &&
-                instruction.getReference<FieldReference>()!!.name in setOf("dark", "screenBackground") &&
-                instruction.opcode in setOf(Opcode.IPUT_BOOLEAN, Opcode.IPUT)
-        }.map { it.index }.reversed().forEach { index ->
-            val instruction = style.getInstruction<TwoRegisterInstruction>(index)
-            val field = instruction.getReference<FieldReference>()!!
-            val register = instruction.registerA
-            val receiver = instruction.registerB
-            if (field.name == "dark") {
-                style.replaceInstruction(index, "const/16 v$register, 0x1")
-                style.addInstructions(index + 1, "iput-boolean v$register, v$receiver, $field")
-            } else {
-                style.replaceInstruction(index, "invoke-static {}, $THEME_SETTINGS_CLASS->pageBackground()I")
-                style.addInstructions(index + 1, "move-result v$register\niput v$register, v$receiver, $field")
-            }
-        }
+        style.replaceStub("darkThemeApplied", 1, "const/4 v0, 0x1\nreturn v0")
+        style.replaceStub("themedPageBackground", 1,
+            "invoke-static {}, $THEME_SETTINGS_CLASS->pageBackground()I\nmove-result v0\nreturn v0")
         val content = mutableClassDefBy("Lapp/hxreborn/extension/ultimea/PatchesSettingsActivity;")
-            .methods.single { it.name == "content" }
+            .methods.single { it.name == "createContent" }
         val instructions = content.implementation!!.instructions.toList()
         val cardCall = instructions.indexOfFirst { instruction ->
             instruction is ReferenceInstruction && instruction.reference is MethodReference &&
-                instruction.getReference<MethodReference>()!!.definingClass == "Lapp/hxreborn/extension/ultimea/SettingsRows;" &&
+                instruction.getReference<MethodReference>()!!.definingClass in setOf(
+                    "Lapp/hxreborn/extension/ultimea/SettingsRows;",
+                    "Lapp/hxreborn/extension/shared/patchesmenu/SettingsRows;",
+                ) &&
                 instruction.getReference<MethodReference>()!!.name == "card"
         }
         check(cardCall >= 0) { "Could not find the patches menu App card" }

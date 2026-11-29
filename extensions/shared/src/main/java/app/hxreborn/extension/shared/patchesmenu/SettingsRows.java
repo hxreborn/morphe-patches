@@ -21,12 +21,14 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 
 public abstract class SettingsRows {
@@ -73,19 +75,76 @@ public abstract class SettingsRows {
     public LinearLayout card() {
         LinearLayout card = new LinearLayout(this.context);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(this.style.rounded(this.style.cardSurface, SettingsStyle.CARD_RADIUS_DP));
+        card.setBackground(this.style.rounded(this.style.cardSurface, this.style.cardRadiusDp()));
         card.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
         card.setClipToOutline(true);
         return card;
     }
 
-    @SuppressWarnings("SameParameterValue")
     public LinearLayout switchRow(LinearLayout card, int iconId, String title, String description, boolean checked,
-            SwitchChangeListener listener) {
+            RestartSetting setting, SwitchChangeListener listener) {
+        return createSwitchRow(card, iconId, title, description, checked, (enabled) -> {
+            listener.onChanged(enabled);
+            setting.changed();
+        });
+    }
+
+    public LinearLayout switchRow(LinearLayout card, String iconName, String title, String description, boolean checked,
+            RestartSetting setting, SwitchChangeListener listener) {
+        return createSwitchRow(card, iconName, title, description, checked, (enabled) -> {
+            listener.onChanged(enabled);
+            setting.changed();
+        });
+    }
+
+    public void choiceRow(LinearLayout card, int iconId, String title, String description, RestartSetting setting,
+            ChoiceAction action) {
+        actionRow(card, iconId, title, description, () -> action.show(setting));
+    }
+
+    public void choiceRow(LinearLayout card, String iconName, String title, String description, RestartSetting setting,
+            ChoiceAction action) {
+        actionRow(card, iconName, title, description, () -> action.show(setting));
+    }
+
+    public static SeekBar.OnSeekBarChangeListener sliderListener(RestartSetting setting,
+            SeekBar.OnSeekBarChangeListener listener) {
+        return new SeekBar.OnSeekBarChangeListener() {
+            private boolean touching;
+
+            @Override
+            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                listener.onProgressChanged(bar, progress, fromUser);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar bar) {
+                this.touching = true;
+                listener.onStartTrackingTouch(bar);
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar bar) {
+                listener.onStopTrackingTouch(bar);
+                if (this.touching) {
+                    this.touching = false;
+                    setting.changed();
+                }
+            }
+        };
+    }
+
+    protected LinearLayout createSwitchRow(LinearLayout card, String iconName, String title, String description,
+            boolean checked, SwitchChangeListener listener) {
+        return createSwitchRow(card, this.style.iconResource(iconName), title, description, checked, listener);
+    }
+
+    @SuppressWarnings("SameParameterValue")
+    protected LinearLayout createSwitchRow(LinearLayout card, int iconId, String title, String description,
+            boolean checked, SwitchChangeListener listener) {
         LinearLayout row = baseRow(card, iconId);
         addTitleAndDescription(row, title, description);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(this.style.dp(SWITCH_WIDTH_DP),
-                this.style.dp(SWITCH_HEIGHT_DP));
+        LinearLayout.LayoutParams params = switchLayoutParams();
         params.setMarginStart(this.style.dp(SWITCH_START_MARGIN_DP));
         attachSwitch(row, checked, this.style.accent, listener, params);
         row.setBackground(this.style.ripple(0));
@@ -104,10 +163,10 @@ public abstract class SettingsRows {
 
     public void valueRow(LinearLayout card, int iconId, String label, String value) {
         LinearLayout row = baseRow(card, iconId);
-        TextView labelView = this.style.text(label, SettingsStyle.BODY_SP, this.style.secondaryText, null);
+        TextView labelView = this.style.text(label, valueSizeSp(), this.style.secondaryText, null);
         row.addView(labelView, new LinearLayout.LayoutParams(this.style.dp(FIELD_LABEL_WIDTH_DP),
                 ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView valueView = this.style.text(value, SettingsStyle.BODY_SP, this.style.primaryText, null);
+        TextView valueView = this.style.text(value, valueSizeSp(), this.style.primaryText, null);
         row.addView(valueView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
     }
 
@@ -122,28 +181,112 @@ public abstract class SettingsRows {
         card.addView(row);
     }
 
-    protected abstract void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
-            LinearLayout.LayoutParams params);
+    public void actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
+        actionRow(card, this.style.iconResource(iconName), title, description, action);
+    }
 
-    private LinearLayout baseRow(LinearLayout card, int iconId) {
+    public void valueRow(LinearLayout card, String iconName, String label, String value) {
+        valueRow(card, this.style.iconResource(iconName), label, value);
+    }
+
+    public void expandableRow(LinearLayout card, String title, String description, int chevronIcon) {
         if (card.getChildCount() > 0) {
-            divider(card);
+            divider(card, SettingsStyle.SCREEN_INSET_DP);
         }
         LinearLayout row = new LinearLayout(this.context);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(this.style.dp(ROW_MIN_HEIGHT_DP));
         row.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP),
                 this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP));
-        ImageView icon = new ImageView(this.context);
-        icon.setImageDrawable(this.style.hostIcon(iconId, this.style.primaryText));
-        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
+        LinearLayout labels = new LinearLayout(this.context);
+        labels.setOrientation(LinearLayout.VERTICAL);
+        labels.addView(this.style.text(title, SettingsStyle.BODY_SP, this.style.primaryText, null));
+        TextView details = this.style.text(description, rowDescriptionSizeSp(), this.style.secondaryText, null);
+        details.setPadding(0, this.style.dp(DESCRIPTION_TOP_PADDING_DP), 0, 0);
+        details.setSingleLine(false);
+        details.setEllipsize(null);
+        details.setVisibility(View.GONE);
+        labels.addView(details);
+        row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        ImageView chevron = new ImageView(this.context);
+        chevron.setImageDrawable(this.style.hostIcon(chevronIcon, this.style.secondaryText));
+        chevron.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams chevronParams = new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
                 this.style.dp(SettingsStyle.ICON_DP));
-        iconParams.setMarginEnd(this.style.dp(ICON_END_MARGIN_DP));
-        row.addView(icon, iconParams);
+        chevronParams.setMarginStart(this.style.dp(SWITCH_START_MARGIN_DP));
+        row.addView(chevron, chevronParams);
+        row.setBackground(this.style.ripple(0));
+        boolean hasDescription = description != null && !description.isEmpty();
+        chevron.setVisibility(hasDescription ? View.VISIBLE : View.GONE);
+        row.setContentDescription(hasDescription ? title + ". Collapsed." : title);
+        labels.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        row.setFocusable(hasDescription);
+        if (hasDescription) {
+            row.setOnClickListener((view) -> {
+                boolean expanding = details.getVisibility() == View.GONE;
+                details.setVisibility(expanding ? View.VISIBLE : View.GONE);
+                chevron.setRotation(expanding ? 180f : 0f);
+                row.setContentDescription(expanding ? title + ". Expanded. " + description : title + ". Collapsed.");
+            });
+        }
+        card.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    protected float rowDescriptionSizeSp() {
+        return SettingsStyle.BODY_SP;
+    }
+
+    protected float valueSizeSp() {
+        return SettingsStyle.BODY_SP;
+    }
+
+    protected boolean showMissingIcons() {
+        return true;
+    }
+
+    protected abstract void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
+            LinearLayout.LayoutParams params);
+
+    protected LinearLayout.LayoutParams switchLayoutParams() {
+        return new LinearLayout.LayoutParams(this.style.dp(SWITCH_WIDTH_DP), this.style.dp(SWITCH_HEIGHT_DP));
+    }
+
+    private LinearLayout baseRow(LinearLayout card, int iconId) {
+        if (card.getChildCount() > 0) {
+            divider(card);
+        }
+        LinearLayout row = createRowContainer(iconId);
         card.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         return row;
+    }
+
+    protected LinearLayout createRowContainer(int iconId) {
+        LinearLayout row = new LinearLayout(this.context);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(this.style.dp(minimumRowHeightDp()));
+        row.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP),
+                this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP));
+        Drawable drawable = this.style.hostIcon(iconId, this.style.primaryText);
+        if (drawable != null || showMissingIcons()) {
+            ImageView icon = new ImageView(this.context);
+            icon.setImageDrawable(drawable);
+            icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
+                    this.style.dp(SettingsStyle.ICON_DP));
+            configureRowIconParams(iconParams);
+            row.addView(icon, iconParams);
+        }
+        return row;
+    }
+
+    protected int minimumRowHeightDp() {
+        return ROW_MIN_HEIGHT_DP;
+    }
+
+    protected void configureRowIconParams(LinearLayout.LayoutParams params) {
+        params.setMarginEnd(this.style.dp(ICON_END_MARGIN_DP));
     }
 
     private void addTitleAndDescription(LinearLayout row, String title, String description) {
@@ -151,17 +294,20 @@ public abstract class SettingsRows {
         labels.setOrientation(LinearLayout.VERTICAL);
         row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         labels.addView(this.style.text(title, SettingsStyle.ROW_TITLE_SP, this.style.primaryText, this.style.medium));
-        TextView body = this.style.text(description, SettingsStyle.BODY_SP, this.style.secondaryText, null);
+        TextView body = this.style.text(description, rowDescriptionSizeSp(), this.style.secondaryText, null);
         body.setPadding(0, this.style.dp(DESCRIPTION_TOP_PADDING_DP), 0, 0);
         labels.addView(body);
     }
 
     private void divider(LinearLayout card) {
+        divider(card, SettingsStyle.SCREEN_INSET_DP + SettingsStyle.ICON_DP + ICON_END_MARGIN_DP);
+    }
+
+    private void divider(LinearLayout card, int startInsetDp) {
         View divider = new View(this.context);
         divider.setBackgroundColor(this.style.divider);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1);
-        params
-            .setMarginStart(this.style.dp(SettingsStyle.SCREEN_INSET_DP + SettingsStyle.ICON_DP + ICON_END_MARGIN_DP));
+        params.setMarginStart(this.style.dp(startInsetDp));
         card.addView(divider, params);
     }
 

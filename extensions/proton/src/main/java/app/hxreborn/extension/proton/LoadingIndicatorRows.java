@@ -24,6 +24,8 @@ import java.util.List;
 
 import android.view.View;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+
 @SuppressWarnings("unused")
 public final class LoadingIndicatorRows {
 
@@ -32,7 +34,9 @@ public final class LoadingIndicatorRows {
 
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
         rows.add(activity.switchRow(AppliedPatches.loadingIndicatorName(), AppliedPatches.loadingIndicatorDescription(),
-                LoadingIndicator.isEnabled(), LoadingIndicator::setEnabled));
+                LoadingIndicator.isEnabled(),
+                activity.setting(LoadingIndicator.KEY, RestartPolicy.LIVE, LoadingIndicator::isEnabled),
+                LoadingIndicator::setEnabled));
     }
 
 }

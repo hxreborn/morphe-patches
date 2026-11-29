@@ -31,7 +31,7 @@ import app.hxreborn.extension.shared.ProxyHandler;
 @SuppressWarnings("unused")
 public final class LoadingIndicator {
 
-    private static final String KEY = "loading_indicator";
+    static final String KEY = "loading_indicator";
 
     private static final float FULL_TURN_DEGREES = 360f;
 

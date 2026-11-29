@@ -24,6 +24,8 @@ import java.util.List;
 
 import android.view.View;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+
 @SuppressWarnings("unused")
 public final class UpgradePromotionRows {
 
@@ -31,12 +33,11 @@ public final class UpgradePromotionRows {
     }
 
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
-        rows.add(activity.switchRow(AppliedPatches.hideUpgradePromotionsName(),
-                AppliedPatches.hideUpgradePromotionsDescription(), UpsellingVisibility.isHidden(),
-                (hidden) -> {
-                    UpsellingVisibility.setHidden(hidden);
-                    activity.confirmRestart();
-                }));
+        rows.add(
+                activity.switchRow(AppliedPatches.hideUpgradePromotionsName(),
+                        AppliedPatches.hideUpgradePromotionsDescription(), UpsellingVisibility.isHidden(), activity
+                            .setting(UpsellingVisibility.KEY, RestartPolicy.REQUIRED, UpsellingVisibility::isHidden),
+                        (hidden) -> UpsellingVisibility.setHidden(hidden)));
     }
 
 }

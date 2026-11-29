@@ -49,21 +49,21 @@ val galleryPhotosPatch: Patch = patch(
     dependsOn(settingsPatch, addMediaPermissionsPatch)
 
     execute {
-        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}GalleryPhotos;", galleryPhotosPatch)
-        mutableClassDefBy("${BEREAL_EXTENSION_PACKAGE}GalleryButton;").replaceResourceIdStubs(
+        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}gallery/GalleryPhotos;", galleryPhotosPatch)
+        mutableClassDefBy("${BEREAL_EXTENSION_PACKAGE}gallery/GalleryButton;").replaceResourceIdStubs(
             ResourceType.DRAWABLE,
             mapOf("photoIconId" to "ic_photo"),
         )
         val cameraViewModel = CameraViewModelFingerprint.match().classDef
         cameraBindFingerprint(cameraViewModel.type).method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p2 }, ${BEREAL_EXTENSION_PACKAGE}GalleryPhotos;->cameraOpened(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V",
+            "invoke-static/range { p0 .. p2 }, ${BEREAL_EXTENSION_PACKAGE}gallery/GalleryPhotos;->cameraOpened(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V",
         )
         CapturedPhotoTransformFingerprint.method.apply {
             addInstructionsWithLabels(
                 0,
                 """
-                    invoke-static/range { p2 .. p2 }, ${BEREAL_EXTENSION_PACKAGE}GalleryPhotos;->replace(Z)Landroid/graphics/Bitmap;
+                    invoke-static/range { p2 .. p2 }, ${BEREAL_EXTENSION_PACKAGE}gallery/GalleryPhotos;->replace(Z)Landroid/graphics/Bitmap;
                     move-result-object v0
                     if-eqz v0, :camera
                     move-object/from16 p0, v0

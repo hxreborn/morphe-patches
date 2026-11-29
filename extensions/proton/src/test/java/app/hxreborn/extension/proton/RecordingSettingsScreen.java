@@ -28,6 +28,12 @@ import android.view.View;
 
 import org.robolectric.Robolectric;
 
+import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartReminder;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SettingValue;
+
 public final class RecordingSettingsScreen implements SettingsScreen {
 
     @SuppressWarnings("resource")
@@ -59,6 +65,20 @@ public final class RecordingSettingsScreen implements SettingsScreen {
     }
 
     @Override
+    public RestartSetting setting(String key, RestartPolicy policy, SettingValue value) {
+        return new RestartReminder((prompt) -> {
+            throw new AssertionError("No setting changed");
+        }, () -> {
+            throw new AssertionError("No restart requested");
+        }).setting(key, policy, value);
+    }
+
+    @Override
+    public View choiceRow(String title, String summary, RestartSetting change, ChoiceAction action) {
+        return record(title);
+    }
+
+    @Override
     public Activity activity() {
         return this.activity;
     }
@@ -69,12 +89,13 @@ public final class RecordingSettingsScreen implements SettingsScreen {
     }
 
     @Override
-    public View switchRow(String title, String summary, boolean checked, CheckedChangeListener onChange) {
+    public View switchRow(String title, String summary, boolean checked, RestartSetting change,
+            CheckedChangeListener onChange) {
         return record(title);
     }
 
     @Override
-    public View layoutSwitchRow(String title, String summary, String key) {
+    public View layoutSwitchRow(String title, String summary, String key, RestartPolicy policy) {
         return record(title);
     }
 
@@ -83,7 +104,8 @@ public final class RecordingSettingsScreen implements SettingsScreen {
     }
 
     @Override
-    public View sliderRow(String title, int min, int max, int value, boolean enabled, ValueChangeListener onChange) {
+    public View sliderRow(String title, int min, int max, int value, boolean enabled, RestartSetting change,
+            ValueChangeListener onChange) {
         return record(title);
     }
 

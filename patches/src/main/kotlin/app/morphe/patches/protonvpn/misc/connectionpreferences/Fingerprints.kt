@@ -114,42 +114,45 @@ internal fun recentsDaoReference(): InstructionFilter {
     )
 }
 
-internal object RecentsListViewStateFlowFingerprint : Fingerprint(
-    name = "<init>",
-    strings = listOf("changeServerManager", "observeConnectionFeedbackViewState"),
+internal object RecentsDataToStringFingerprint : ToStringFingerprint("RecentsData(user=")
+
+internal fun recentsListFreeUserCheckFingerprint() = freeUserCheckFingerprint(
+    name = "invokeSuspend",
+    followingFilters = arrayOf(newInstance(RecentsDataToStringFingerprint.originalClassDef.type)),
 )
 
-internal object DefaultConnectionViewStateFlowFingerprint : Fingerprint(
-    name = "<init>",
-    strings = listOf("effectiveCurrentUserSettings", "getConnectIntentViewState", "observeDefaultConnection"),
-)
-
-internal fun defaultConnectionRecentsFingerprint(): Fingerprint {
-    val owner = DefaultConnectionViewStateFlowFingerprint.originalClassDef.type
-    return Fingerprint(
-        name = "invokeSuspend",
-        filters = listOf(
-            isFreeUserCall(),
+internal fun defaultConnectionRecentsFingerprint() = Fingerprint(
+    name = "invokeSuspend",
+    filters = listOf(
+        isFreeUserCall(),
+        anyInstruction(
             methodCall(
-                definingClass = owner,
-                parameters = listOf(owner, "L", vpnUserType, "L", "L", "L", "L"),
+                parameters = listOf("L", "L", vpnUserType, "L", "L", "L", "L"),
+                returnType = "Ljava/io/Serializable;",
                 opcodes = listOf(Opcode.INVOKE_STATIC, Opcode.INVOKE_STATIC_RANGE),
             ),
+            methodCall(
+                parameters = listOf("L", vpnUserType, "L", "L", "L", "L"),
+                returnType = "Ljava/io/Serializable;",
+                opcodes = listOf(Opcode.INVOKE_VIRTUAL, Opcode.INVOKE_VIRTUAL_RANGE),
+            ),
         ),
+    ),
+)
+
+internal fun quickConnectIntentFingerprint(): Fingerprint {
+    val recentsLambda = recentsListFreeUserCheckFingerprint().originalClassDef.type
+    return Fingerprint(
+        returnType = "Ljava/lang/Object;",
+        parameters = listOf("L"),
+        filters = listOf(
+            isFreeUserCall(),
+            opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+            newInstance(recentsLambda),
+        ),
+        custom = { _, classDef -> classDef.type != recentsLambda },
     )
 }
-
-internal object GetQuickConnectIntentConstructorFingerprint : Fingerprint(
-    name = "<init>",
-    parameters = List(7) { "L" },
-    strings = listOf("getDefaultConnectIntent", "observeDefaultConnection"),
-)
-
-internal fun quickConnectIntentFingerprint() = freeUserCheckFingerprint(
-    definingClass = GetQuickConnectIntentConstructorFingerprint.originalClassDef.type,
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("L"),
-)
 
 internal fun bestServerForConnectIntentCallFingerprint(): Fingerprint {
     val excludedLocations = ExcludedLocationsToStringFingerprint.originalClassDef.type
@@ -160,6 +163,33 @@ internal fun bestServerForConnectIntentCallFingerprint(): Fingerprint {
                 definingClass = SERVER_MANAGER,
                 parameters = listOf("L", vpnUserType, PROTOCOL_SELECTION, "Ljava/util/List;", excludedLocations),
                 returnType = SERVER,
+            ),
+            opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        ),
+    )
+}
+
+internal fun bestServerSelectionFingerprint(): Fingerprint {
+    val excludedLocations = ExcludedLocationsToStringFingerprint.originalClassDef.type
+    return Fingerprint(
+        parameters = listOf("L", vpnUserType, PROTOCOL_SELECTION, excludedLocations, "L"),
+        filters = listOf(
+            anyInstruction(
+                methodCall(
+                    name = "<init>",
+                    parameters = listOf(OBJECT, OBJECT, OBJECT, OBJECT, "B"),
+                    opcodes = listOf(Opcode.INVOKE_DIRECT_RANGE),
+                ),
+                methodCall(
+                    name = "<init>",
+                    parameters = listOf(OBJECT, OBJECT, OBJECT, OBJECT, "I"),
+                    opcodes = listOf(Opcode.INVOKE_DIRECT_RANGE),
+                ),
+            ),
+            methodCall(
+                definingClass = SERVER_MANAGER,
+                parameters = listOf("L", OBJECT, excludedLocations, "L"),
+                returnType = OBJECT,
             ),
             opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
         ),

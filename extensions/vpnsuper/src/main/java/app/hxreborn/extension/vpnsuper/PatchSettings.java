@@ -30,7 +30,7 @@ final class PatchSettings {
 
     static final String DISCONNECT_FROM_NOTIFICATION = "disconnect_from_notification";
 
-    private static final String PREFERENCES_NAME = "hx_vpnsuper_patches";
+    static final String PREFERENCES_NAME = "hx_vpnsuper_patches";
 
     private PatchSettings() {
     }

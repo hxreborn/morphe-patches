@@ -57,9 +57,9 @@ private val optionalServiceNames = setOf(
 @Suppress("unused")
 val disableTrackingVendorsPatch = patch(
     name = "Disable tracking vendors",
-    description = "Keeps every optional vendor and SDK off, whatever the privacy screen says, and withholds the advertising ID.",
+    description = "Blocks optional tracking vendors and SDKs and withholds the advertising ID.",
 ) {
-    compatibleWith(AppCompatibilities.CHOLLOMETRO, AppCompatibilities.PEPPER)
+    compatibleWith(*AppCompatibilities.PEPPER_APPS)
 
     dependsOn(disableAnalyticsPatch)
 

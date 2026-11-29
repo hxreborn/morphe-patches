@@ -22,9 +22,9 @@ package app.hxreborn.extension.proton;
 
 public final class AmoledTheme {
 
-    private static final String KEY = "amoled_dark_theme";
+    static final String KEY = "amoled_dark_theme";
 
-    private static final String DIM_RAISED_SURFACES_KEY = "amoled_dim_raised_surfaces";
+    static final String DIM_RAISED_SURFACES_KEY = "amoled_dim_raised_surfaces";
 
     private static final long BLACK = 0xFF000000L;
 

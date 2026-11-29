@@ -23,7 +23,9 @@ package app.hxreborn.extension.shared.patchesmenu;
 import static org.junit.Assert.assertEquals;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
+import android.os.Looper;
 import android.view.View;
 import android.widget.LinearLayout;
 
@@ -31,9 +33,30 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.Shadows;
+import org.robolectric.shadows.ShadowAlertDialog;
+import org.robolectric.shadows.ShadowLog;
 
 @RunWith(RobolectricTestRunner.class)
 public class PatchesSettingsDialogBaseTest {
+
+    @Test
+    public void failedRestartLogsUnderTheConfiguredTag() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        PatchesSettingsDialogBase screen = new PatchesSettingsDialogBase(activity, new Dialog(activity)) {
+            @Override
+            protected View createContent() {
+                return new View(activity);
+            }
+        };
+        screen.configureRestart("Test must restart.", "hxTest", null);
+
+        screen.requestRestart();
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        assertEquals(1, ShadowLog.getLogsForTag("hxTest").size());
+    }
 
     @Test
     public void removePreviousContentBeforeBuildingReplacement() {

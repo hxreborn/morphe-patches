@@ -27,6 +27,7 @@ import android.view.View;
 
 import app.hxreborn.extension.proton.AppSettings;
 import app.hxreborn.extension.proton.SettingsScreen;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
 public final class MailSettings implements AppSettings {
@@ -91,9 +92,9 @@ public final class MailSettings implements AppSettings {
     public void layoutRows(SettingsScreen screen, List<View> rows) {
         if (SidebarEntries.isPatched()) {
             rows.add(screen.layoutSwitchRow("Hide Subscription", "Hides the plan and billing entry in the sidebar.",
-                    SidebarEntries.SUBSCRIPTION));
+                    SidebarEntries.SUBSCRIPTION, RestartPolicy.REQUIRED));
             rows.add(screen.layoutSwitchRow("Hide Report a problem", "Hides the bug report entry in the sidebar.",
-                    SidebarEntries.REPORT_A_PROBLEM));
+                    SidebarEntries.REPORT_A_PROBLEM, RestartPolicy.REQUIRED));
         }
     }
 

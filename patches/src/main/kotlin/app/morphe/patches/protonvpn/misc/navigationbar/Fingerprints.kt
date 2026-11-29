@@ -6,9 +6,8 @@ package app.morphe.patches.protonvpn.misc.navigationbar
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.anyInstruction
-import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
@@ -50,6 +49,7 @@ internal fun navigationBarFingerprint(bar: MethodReference) = Fingerprint(
         anyInstruction(
             methodCall(returnType = "V", parameters = listOf("L", "J", "J", "F", "L", "L", "L", "I")),
             methodCall(returnType = "V", parameters = listOf("L", "J", "J", "F", "L", "L", "L", "I", "I")),
+            methodCall(returnType = "V", parameters = listOf("L", "J", "J", "L", "L", "L", "I")),
         ),
     ),
 )
@@ -65,19 +65,17 @@ internal fun navigationInsetsContentFingerprint(holder: String, insetType: Strin
     },
 )
 
-private const val INSET_CONSTRUCTOR_WINDOW = 3
+internal const val INSET_CONSTRUCTOR_WINDOW = 3
 
 internal fun navigationInsetSidesFingerprint(bar: MethodReference, constructor: MethodReference) = Fingerprint(
     definingClass = bar.definingClass,
     name = bar.name,
     parameters = bar.parameterTypes.map(CharSequence::toString),
     filters = listOf(
-        fieldAccess(opcode = com.android.tools.smali.dexlib2.Opcode.SGET, type = "I"),
         methodCall(
             definingClass = constructor.definingClass,
             name = constructor.name,
             parameters = constructor.parameterTypes.map(CharSequence::toString),
-            location = MatchAfterWithin(INSET_CONSTRUCTOR_WINDOW),
         ),
     ),
 )
@@ -94,20 +92,24 @@ internal fun navigationIndicatorFingerprint(bar: MethodReference) = Fingerprint(
     ),
 )
 
-internal const val NAVIGATION_BAR_SCOPE = "\$this\$NavigationBar"
+private val NAVIGATION_ITEM_PARAMETERS = listOf("L", "Z", "L", "L", "L", "Z", "L", "Z", "L", "L", "I")
+
+internal fun MethodReference.isNavigationItemCall() = returnType == "V" &&
+    parameterTypes.size == NAVIGATION_ITEM_PARAMETERS.size &&
+    parameterTypes.zip(NAVIGATION_ITEM_PARAMETERS).all { (type, shape) ->
+        if (shape == "L") type.startsWith("L") else type == shape
+    }
 
 internal fun navigationItemsFingerprint(itemsType: String) = Fingerprint(
     definingClass = itemsType,
-    strings = listOf(NAVIGATION_BAR_SCOPE),
     filters = listOf(
-        methodCall(returnType = "V", parameters = listOf("L", "Z", "L", "L", "L", "Z", "L", "Z", "L", "L", "I")),
+        methodCall(returnType = "V", parameters = NAVIGATION_ITEM_PARAMETERS),
     ),
 )
 
 internal object PaddingValuesFingerprint : Fingerprint(strings = listOf("PaddingValues(start="))
 
 internal fun mainContentPaddingFingerprint(navType: String, modifierType: String, paddingType: String) = Fingerprint(
-    strings = listOf("paddingValues"),
     filters = listOf(
         methodCall(parameters = listOf(modifierType, paddingType), returnType = modifierType),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
@@ -125,7 +127,10 @@ internal fun settingsScrollFingerprint(type: String, modifier: String, padding: 
     filters = listOf(
         methodCall(parameters = listOf(modifier, padding), returnType = modifier),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
-        methodCall(parameters = listOf("I", "L", "I"), returnType = "L", location = MatchAfterImmediately()),
+        anyInstruction(
+            methodCall(parameters = listOf("I", "L", "I"), returnType = "L", location = MatchAfterImmediately()),
+            methodCall(parameters = listOf("I", "I", "L"), returnType = "L", location = MatchAfterImmediately()),
+        ),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
         methodCall(parameters = listOf(modifier, "L"), returnType = modifier, location = MatchAfterImmediately()),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
@@ -140,9 +145,13 @@ internal fun profileButtonPaddingFingerprint(modifier: String) = Fingerprint(
     ),
 )
 
+private const val COUNTRIES_LIST_GROUP_KEY = -0x5d81bc5d
+
 internal fun countriesListFingerprint(modifier: String, padding: String) = Fingerprint(
-    strings = listOf("items", "onItemOpen", "onItemClick", "onOpenInfo", "navigateToUpsell"),
-    filters = listOf(methodCall(parameters = listOf(modifier, "L", padding, "L", "L", "L", "Z", "L", "L", "L", "I", "I"), returnType = "V")),
+    filters = listOf(
+        literal(COUNTRIES_LIST_GROUP_KEY),
+        methodCall(parameters = listOf(modifier, "L", padding, "L", "L", "L", "Z", "L", "L", "L", "I", "I"), returnType = "V"),
+    ),
 )
 
 internal fun recentsListFingerprint(list: MethodReference) = Fingerprint(

@@ -12,7 +12,9 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
@@ -46,11 +48,13 @@ internal fun captureScaffoldPageColor(
                 instructions[it].opcode in listOf(Opcode.AND_INT_LIT8, Opcode.AND_INT_LIT16)
         }.mapNotNull { index ->
             (index + 1 until minOf(instructions.size, index + DEFAULT_COLOR_READ_WINDOW)).firstOrNull {
-                instructions[it].opcode == Opcode.IGET_WIDE
+                instructions[it].opcode == Opcode.IGET_WIDE || instructions[it].getReference<MethodReference>()?.let { call ->
+                    instructions[it].opcode == Opcode.INVOKE_VIRTUAL && call.returnType == "J" && call.parameterTypes.isEmpty()
+                } == true
             }
         }
     }
-    val readIndex = readIndices.distinctBy { index ->
+    val readIndex = readIndices.ifEmpty { explicitColorDefaultRead(instructions, sdk, backgroundParameter) }.distinctBy { index ->
         instructions[index].getReference<MethodReference>()?.let(::descriptor)
             ?: descriptor(instructions[index].getReference<FieldReference>()!!)
     }.single()
@@ -112,4 +116,25 @@ internal fun captureScaffoldPageColor(
         callMatch.index,
         "invoke-static/range { v${call.startRegister} .. v${call.startRegister + call.registerCount - 1} }, $bridge",
     )
+}
+
+private fun explicitColorDefaultRead(
+    instructions: List<Instruction>,
+    method: Method,
+    colorParameter: Int,
+): List<Int> {
+    val widths = method.parameterTypes.map { if (it == "J" || it == "D") 2 else 1 }
+    val colorRegister = method.implementation!!.registerCount - widths.sum() + widths.take(colorParameter).sum()
+    return instructions.indices.filter {
+        instructions[it].opcode in listOf(Opcode.MOVE_WIDE, Opcode.MOVE_WIDE_FROM16, Opcode.MOVE_WIDE_16) &&
+            (instructions[it] as TwoRegisterInstruction).registerB == colorRegister
+    }.mapNotNull { explicit ->
+        val branchEnd = (explicit downTo 0).firstOrNull {
+            instructions[it].opcode in listOf(Opcode.GOTO, Opcode.GOTO_16, Opcode.GOTO_32)
+        } ?: return@mapNotNull null
+        (branchEnd downTo 0).firstOrNull {
+            val call = instructions[it].getReference<MethodReference>()
+            instructions[it].opcode == Opcode.INVOKE_VIRTUAL && call?.returnType == "J" && call.parameterTypes.isEmpty()
+        }
+    }
 }

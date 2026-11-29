@@ -47,7 +47,7 @@ val removeAdsPatch: Patch = patch(
     )
 
     execute {
-        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}SponsoredPosts;", removeAdsPatch)
+        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}feed/SponsoredPosts;", removeAdsPatch)
 
         val adRequestType = AdRequestIdToStringFingerprint.match().classDef.type
         val adSelector = adSelectorFingerprint(adRequestType).match()
@@ -79,7 +79,7 @@ val removeAdsPatch: Patch = patch(
             loop.method.addInstructions(
                 iteratorCall.index,
                 """
-                    invoke-static/range { v$items .. v$items }, ${BEREAL_EXTENSION_PACKAGE}SponsoredPosts;->withoutSponsored(Ljava/lang/Iterable;)Ljava/lang/Iterable;
+                    invoke-static/range { v$items .. v$items }, ${BEREAL_EXTENSION_PACKAGE}feed/SponsoredPosts;->withoutSponsored(Ljava/lang/Iterable;)Ljava/lang/Iterable;
                     move-result-object v$items
                 """,
             )
@@ -116,7 +116,7 @@ private fun replaceSponsoredStub(entries: List<ClassDef>) {
             :other$index
         """.trimIndent()
     }
-    mutableClassDefBy("${BEREAL_EXTENSION_PACKAGE}SponsoredPosts;").replaceStub(
+    mutableClassDefBy("${BEREAL_EXTENSION_PACKAGE}feed/SponsoredPosts;").replaceStub(
         "isSponsored",
         2,
         checks.joinToString("\n") + "\nconst/4 v0, 0x0\nreturn v0",

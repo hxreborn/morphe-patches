@@ -24,14 +24,15 @@ import android.content.Context;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewOutlineProvider;
 import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 
-final class SettingsRows {
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+
+final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
     private static final int SECTION_HEADER_START_PADDING_DP = 4;
 
@@ -62,11 +63,13 @@ final class SettingsRows {
     private final SettingsStyle style;
 
     SettingsRows(Context context, SettingsStyle style) {
+        super(context, style);
         this.context = context;
         this.style = style;
     }
 
-    TextView sectionHeader(String title) {
+    @Override
+    public TextView sectionHeader(String title) {
         TextView header = this.style.text(title, SettingsStyle.SECTION_SP, this.style.secondaryText, this.style.medium);
         header.setPadding(this.style.dp(SECTION_HEADER_START_PADDING_DP), this.style.dp(SECTION_HEADER_TOP_PADDING_DP),
                 0, this.style.dp(SECTION_HEADER_BOTTOM_PADDING_DP));
@@ -74,22 +77,24 @@ final class SettingsRows {
         return header;
     }
 
-    LinearLayout card() {
-        LinearLayout card = new LinearLayout(this.context);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(this.style.rounded(this.style.cardSurface, SettingsStyle.CARD_RADIUS_DP));
-        card.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
-        card.setClipToOutline(true);
+    @Override
+    public LinearLayout card() {
+        LinearLayout card = super.card();
+        ((android.graphics.drawable.GradientDrawable) card.getBackground())
+            .setCornerRadius(this.style.dp(SettingsStyle.CARD_RADIUS_DP));
         return card;
     }
 
     void switchRow(LinearLayout card, String iconName, String title, String description, boolean checked,
-            CompoundButton.OnCheckedChangeListener listener) {
+            RestartSetting change, CompoundButton.OnCheckedChangeListener listener) {
         Switch toggle = new Switch(this.context);
         toggle.setChecked(checked);
         toggle.setContentDescription(title + ". " + description);
         this.style.styleSwitch(toggle);
-        toggle.setOnCheckedChangeListener(listener);
+        toggle.setOnCheckedChangeListener((button, checkedValue) -> {
+            listener.onCheckedChanged(button, checkedValue);
+            change.changed();
+        });
         LinearLayout row = baseRow(card, iconName);
         LinearLayout labels = addTitleAndDescription(row, title, description);
         labels.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
@@ -104,14 +109,16 @@ final class SettingsRows {
     }
 
     @SuppressWarnings("SameParameterValue")
-    void actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
+    @Override
+    public void actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
         LinearLayout row = baseRow(card, iconName);
         addTitleAndDescription(row, title, description);
         row.setBackground(this.style.ripple(0));
         row.setOnClickListener((view) -> action.run());
     }
 
-    void valueRow(LinearLayout card, String iconName, String label, String value) {
+    @Override
+    public void valueRow(LinearLayout card, String iconName, String label, String value) {
         LinearLayout row = baseRow(card, iconName);
         TextView labelView = this.style.text(label, SettingsStyle.BODY_SP, this.style.secondaryText, null);
         row.addView(labelView, new LinearLayout.LayoutParams(this.style.dp(FIELD_LABEL_WIDTH_DP),
@@ -120,7 +127,8 @@ final class SettingsRows {
         row.addView(valueView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
     }
 
-    View choiceRow(LinearLayout card, String iconName, String title, String description, String value) {
+    View choiceRow(LinearLayout card, String iconName, String title, String description, String value,
+            RestartSetting change, ChoiceSelection action) {
         LinearLayout row = baseRow(card, iconName);
         addTitleAndDescription(row, title, description);
         TextView selected = this.style.text(value, SettingsStyle.BODY_SP, this.style.secondaryText, null);
@@ -130,6 +138,7 @@ final class SettingsRows {
         row.addView(selected, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         row.setBackground(this.style.ripple(0));
+        row.setOnClickListener((view) -> action.show(view, change));
         return row;
     }
 
@@ -143,6 +152,17 @@ final class SettingsRows {
         addTitleAndDescription(row, title, description);
         card.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    @Override
+    protected void attachSwitch(LinearLayout row, boolean checked, int accent,
+            app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener listener, LinearLayout.LayoutParams params) {
+        Switch toggle = new Switch(this.context);
+        toggle.setChecked(checked);
+        this.style.styleSwitch(toggle);
+        toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
+        row.addView(toggle, params);
+        row.setOnClickListener((view) -> toggle.performClick());
     }
 
     private LinearLayout baseRow(LinearLayout card, String iconName) {

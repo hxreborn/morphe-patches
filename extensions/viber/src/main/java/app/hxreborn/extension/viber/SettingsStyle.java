@@ -119,9 +119,10 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
         return new RippleDrawable(ColorStateList.valueOf(this.divider), null, rounded(this.primaryText, radius));
     }
 
+    @Override
     @SuppressLint("DiscouragedApi")
     @SuppressWarnings("DataFlowIssue")
-    Drawable hostIcon(String name, int tint) {
+    public Drawable hostIcon(String name, int tint) {
         int id = this.context.getResources().getIdentifier(name, "drawable", this.context.getPackageName());
         Drawable drawable = this.context.getDrawable(id).mutate();
         drawable.setTint(tint);

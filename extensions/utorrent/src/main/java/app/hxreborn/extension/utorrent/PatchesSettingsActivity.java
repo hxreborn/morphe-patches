@@ -20,11 +20,13 @@
  */
 package app.hxreborn.extension.utorrent;
 
+import android.content.SharedPreferences;
 import android.view.View;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
@@ -40,10 +42,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 style().dp(CONTENT_BOTTOM_PADDING_DP));
 
         LinearLayout appearance = rows().card();
-        rows().switchRow(appearance, themeIconId(), settingTitle(), settingDescription(), isEnabled(), (enabled) -> {
-            setEnabled(enabled);
-            confirmRestart();
-        });
+        rows().switchRow(appearance, themeIconId(), settingTitle(), settingDescription(), isEnabled(),
+                setting(PatchSettings.AMOLED_KEY, RestartPolicy.REQUIRED, this::isEnabled), this::setEnabled);
         addSection(column, "Appearance", appearance);
 
         LinearLayout about = rows().card();
@@ -93,6 +93,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
             app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
         return new SettingsRows(this, (SettingsStyle) style);
+    }
+
+    @Override
+    protected SharedPreferences preferencesForRestart() {
+        return getSharedPreferences(PatchSettings.PREFERENCES_NAME, MODE_PRIVATE);
     }
 
     private boolean isEnabled() {

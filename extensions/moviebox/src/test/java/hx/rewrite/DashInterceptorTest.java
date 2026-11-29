@@ -207,6 +207,88 @@ public final class DashInterceptorTest {
     }
 
     @Test
+    public void routesResourceListsOfAnyVersionThroughTheLoopback() throws JSONException, IOException {
+        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":720,"
+                + "\"resourceLink\":\"https://origin.example.com/a.mp4\"}]}}";
+        String expected = DashServer.buildUrl("77", 1, 2, 720, "https://origin.example.com/a.mp4", 0, null);
+        for (String path : new String[] { V1_RESOURCE_LIST, V1_RESOURCE_LIST + "/v3", V1_RESOURCE_LIST + "/v10" }) {
+            this.server.put(path, list.getBytes(StandardCharsets.UTF_8));
+
+            String body = fetch(path + "?subjectId=77", true, Collections.emptySet());
+
+            JSONObject item = new JSONObject(body).getJSONObject("data").getJSONArray("list").getJSONObject(0);
+            Assertions.assertThat(item.getString("resourceLink")).as(path).isEqualTo(expected);
+        }
+    }
+
+    @Test
+    public void requestsTheUnversionedResourceListWhenV3CarriesTheUpgradeNotice() throws JSONException, IOException {
+        String notice = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":1080,"
+                + "\"resourceLink\":\"https:\\/\\/macdn.aoneroom.com\\/other\\/notice.mp4\",\"size\":\"824720\"}]}}";
+        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":1080,"
+                + "\"resourceLink\":\"https://origin.example.com/a.mp4\"}]}}";
+        this.server.put(V1_RESOURCE_LIST + "/v3", notice.getBytes(StandardCharsets.UTF_8));
+        this.server.put(V1_RESOURCE_LIST, list.getBytes(StandardCharsets.UTF_8));
+
+        String body = fetch(V1_RESOURCE_LIST + "/v3?subjectId=77&isVip=true", true, Collections.emptySet());
+
+        JSONObject item = new JSONObject(body).getJSONObject("data").getJSONArray("list").getJSONObject(0);
+        Assertions.assertThat(item.getString("resourceLink"))
+            .isEqualTo(DashServer.buildUrl("77", 1, 2, 1080, "https://origin.example.com/a.mp4", 0, null));
+        Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST + "/v3")).isEqualTo(1);
+        Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST)).isEqualTo(1);
+    }
+
+    @Test
+    public void doesNotRetryAnUnversionedResourceList() throws IOException {
+        String notice = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"resourceLink\":"
+                + "\"https:\\/\\/macdn.aoneroom.com\\/other\\/notice.mp4\"}]}}";
+        this.server.put(V1_RESOURCE_LIST, notice.getBytes(StandardCharsets.UTF_8));
+
+        String body = fetch(V1_RESOURCE_LIST + "?subjectId=77&isVip=true", false, Collections.emptySet());
+
+        Assertions.assertThat(body).isEqualTo(notice);
+        Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST)).isEqualTo(1);
+    }
+
+    @Test
+    public void doesNotRetryAfterTheUnversionedFallbackAlsoCarriesTheUpgradeNotice() throws IOException {
+        String notice = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":720,"
+                + "\"resourceLink\":\"https:\\/\\/macdn.aoneroom.com\\/other\\/notice.mp4\"}]}}";
+        this.server.put(V1_RESOURCE_LIST + "/v3", notice.getBytes(StandardCharsets.UTF_8));
+        this.server.put(V1_RESOURCE_LIST, notice.getBytes(StandardCharsets.UTF_8));
+
+        fetch(V1_RESOURCE_LIST + "/v3?subjectId=77&isVip=true", true, Collections.emptySet());
+
+        Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST + "/v3")).isEqualTo(1);
+        Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST)).isEqualTo(1);
+    }
+
+    @Test
+    public void leavesUnknownEndpointRenamesAlone() throws IOException {
+        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":720,"
+                + "\"resourceLink\":\"https://origin.example.com/a.mp4\"}]}}";
+        String playInfoExtension = V1_RESOURCE_LIST.replace("resource", "play-info-ext");
+        String resourceDetail = V1_RESOURCE_LIST + "/v2/detail";
+        this.server.put(playInfoExtension, UNSIGNED_PLAY_INFO.getBytes(StandardCharsets.UTF_8));
+        this.server.put(resourceDetail, list.getBytes(StandardCharsets.UTF_8));
+
+        Assertions.assertThat(fetch(playInfoExtension, true, Collections.emptySet())).isEqualTo(UNSIGNED_PLAY_INFO);
+        Assertions.assertThat(fetch(resourceDetail, true, Collections.emptySet())).isEqualTo(list);
+    }
+
+    @Test
+    public void leavesChangedEndpointResponsesAlone() throws IOException {
+        String changed = "{\"payload\":{\"items\":[]}}";
+        String futureResourceList = V1_RESOURCE_LIST + "/v10";
+        this.server.put(PLAY_INFO, changed.getBytes(StandardCharsets.UTF_8));
+        this.server.put(futureResourceList, changed.getBytes(StandardCharsets.UTF_8));
+
+        Assertions.assertThat(fetch(PLAY_INFO, true, Collections.emptySet())).isEqualTo(changed);
+        Assertions.assertThat(fetch(futureResourceList, true, Collections.emptySet())).isEqualTo(changed);
+    }
+
+    @Test
     public void requestsResourceListsFromTheV2Endpoint() throws IOException {
         // given
         String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":1080,"

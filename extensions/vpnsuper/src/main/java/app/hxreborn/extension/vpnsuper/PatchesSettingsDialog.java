@@ -23,7 +23,6 @@ package app.hxreborn.extension.vpnsuper;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
-import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.ColorDrawable;
 import android.util.Log;
@@ -38,8 +37,10 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
@@ -80,8 +81,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     private PatchesSettingsDialog(Activity activity, SettingsStyle style, SettingsRows rows) {
-        super(activity, new Dialog(activity));
+        super(activity, createMenuDialog(activity, 0));
         this.activity = activity;
+        configureRestart(activity.getApplicationInfo().loadLabel(activity.getPackageManager())
+                + " must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
         this.style = style;
         this.rows = rows;
         this.dialog = dialog();
@@ -142,13 +145,16 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             this.rows.switchRow(notification, "hx_vpnsuper_ic_notifications",
                     AppliedPatches.disconnectFromNotificationName(), DISCONNECT_DESCRIPTION,
                     PatchSettings.isEnabled(this.activity, PatchSettings.DISCONNECT_FROM_NOTIFICATION),
-                    (button, enabled) -> PatchSettings.setEnabled(this.activity,
-                            PatchSettings.DISCONNECT_FROM_NOTIFICATION, enabled));
+                    setting(PatchSettings.DISCONNECT_FROM_NOTIFICATION, RestartPolicy.LIVE,
+                            () -> PatchSettings.isEnabled(this.activity, PatchSettings.DISCONNECT_FROM_NOTIFICATION)),
+                    (enabled) -> PatchSettings.setEnabled(this.activity, PatchSettings.DISCONNECT_FROM_NOTIFICATION,
+                            enabled));
         }
         addSection(column, "Notification", notification);
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_vpnsuper_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmReset);
+                () -> confirmReset(() -> PatchSettings.resetToDefaults(this.activity),
+                        () -> refreshContent(this.scroll), this::requestRestart));
         this.rows.valueRow(about, "hx_vpnsuper_ic_info", "App version", appVersion());
         this.rows.valueRow(about, "hx_vpnsuper_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
@@ -179,33 +185,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
     }
 
-    private void confirmReset() {
-        AlertDialog confirmation = new AlertDialog.Builder(this.activity).setTitle("Reset to defaults?")
-            .setMessage(PatchesMenuText.RESET_DESCRIPTION)
-            .setNegativeButton("Cancel", null)
-            .setPositiveButton("Reset", (dialog, which) -> {
-                PatchSettings.resetToDefaults(this.activity);
-                refreshContent(this.scroll);
-                confirmRestart();
-            })
-            .create();
-        showConfirmation(confirmation);
-    }
-
-    private void confirmRestart() {
-        CharSequence appName = this.activity.getApplicationInfo().loadLabel(this.activity.getPackageManager());
-        AlertDialog confirmation = new AlertDialog.Builder(this.activity).setTitle("Restart required")
-            .setMessage(appName + " must restart to apply the change.")
-            .setNegativeButton("Later", null)
-            .setPositiveButton("Restart", (dialog, which) -> restartApp())
-            .create();
-        showConfirmation(confirmation);
-    }
-
-    private void showConfirmation(AlertDialog confirmation) {
-        confirmation.show();
-        confirmation.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
-        confirmation.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
+    @Override
+    protected void styleConfirmation(AlertDialog confirmation) {
+        super.styleConfirmation(confirmation);
         Window window = confirmation.getWindow();
         if (window != null) {
             window.setBackgroundDrawable(this.style.rounded(this.style.cardSurface, SettingsStyle.CARD_RADIUS_DP));
@@ -230,15 +212,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     private void restartApp() {
-        Intent launch = this.activity.getPackageManager().getLaunchIntentForPackage(this.activity.getPackageName());
-        if (launch == null) {
-            Log.w(PatchSettings.LOG_TAG, "Launch intent lookup failed for " + this.activity.getPackageName());
-            return;
-        }
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        this.activity.startActivity(launch);
-        this.activity.finishAffinity();
-        Runtime.getRuntime().exit(0);
+        MenuRestart.restart(this.activity, this.activity.getSharedPreferences(PatchSettings.PREFERENCES_NAME,
+                android.content.Context.MODE_PRIVATE), PatchSettings.LOG_TAG);
     }
 
     @SuppressWarnings("deprecation")

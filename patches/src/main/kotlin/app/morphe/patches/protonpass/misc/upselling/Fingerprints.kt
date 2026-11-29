@@ -11,70 +11,78 @@ import app.morphe.patcher.methodCall
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
-private const val UPGRADE_AVAILABLE_FIELD = "isUpgradeAvailable"
-private const val HOME_NAVIGATION_CLASS = "Lproton/android/pass/features/home/HomeNavigation"
-private const val ONBOARDING_ROUTE = "$HOME_NAVIGATION_CLASS\$OnBoarding;"
-private const val UPSELL_ONBOARDING_ROUTE = "$HOME_NAVIGATION_CLASS\$UpsellV2AndOnboarding;"
-internal const val DARK_WEB_MONITORING_CLASS =
-    "Lproton/android/pass/features/security/center/home/presentation/SecurityCenterHomeDarkWebMonitoring"
+private const val STRING = "Ljava/lang/String;"
+private const val ATTACHMENTS_STATE_PARAMETERS = 5
+
+internal fun toStringFingerprint(text: String) = Fingerprint(
+    name = "toString",
+    returnType = STRING,
+    strings = listOf(text),
+)
+
+internal fun toStringFingerprint(text: String, interfaceType: String) = Fingerprint(
+    name = "toString",
+    returnType = STRING,
+    interfaces = listOf(interfaceType),
+    strings = listOf(text),
+)
+
+private object UpgradeInfoFingerprint : Fingerprint(
+    name = "toString",
+    returnType = STRING,
+    strings = listOf("UpgradeInfo(isUpgradeAvailable="),
+)
 
 internal object UpgradeInfoConstructorFingerprint : Fingerprint(
-    definingClass = "Lproton/android/pass/data/api/usecases/UpgradeInfo;",
+    classFingerprint = UpgradeInfoFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     returnType = "V",
-    filters = listOf(
-        fieldAccess(name = UPGRADE_AVAILABLE_FIELD, type = "Z", opcode = Opcode.IPUT_BOOLEAN),
-    ),
+    filters = listOf(fieldAccess(type = "Z", opcode = Opcode.IPUT_BOOLEAN)),
 )
 
 internal object PlanLimitReachedFingerprint : Fingerprint(
+    classFingerprint = UpgradeInfoFingerprint,
     returnType = "Z",
     parameters = listOf("L", "I"),
-    filters = listOf(
-        fieldAccess(name = UPGRADE_AVAILABLE_FIELD, type = "Z", opcode = Opcode.IGET_BOOLEAN),
-    ),
-)
-
-internal object OnboardingRouteFingerprint : Fingerprint(
-    filters = listOf(
-        fieldAccess(type = UPSELL_ONBOARDING_ROUTE, opcode = Opcode.SGET_OBJECT),
-        fieldAccess(type = ONBOARDING_ROUTE, opcode = Opcode.SGET_OBJECT, location = MatchAfterWithin(3)),
-    ),
+    filters = listOf(fieldAccess(type = "Z", opcode = Opcode.IGET_BOOLEAN)),
 )
 
 internal object UpgradeButtonFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
-    custom = { method, _ -> method.name.substringBefore('-') == "UpgradeButton" },
+    parameters = listOf("L", "L", "J", "J", "L", "L", "I", "I"),
+    strings = listOf("onUpgradeClick"),
+)
+
+internal object AttachmentsStateFingerprint : Fingerprint(
+    name = "toString",
+    returnType = STRING,
+    strings = listOf("AttachmentsState(draftAttachmentsList="),
 )
 
 internal object AttachmentsStateConstructorFingerprint : Fingerprint(
-    definingClass = "Lproton/android/pass/commonuimodels/api/attachments/AttachmentsState;",
-    name = "<init>",
-    parameters = listOf(
-        "Ljava/util/List;",
-        "Ljava/util/List;",
-        "Ljava/util/Set;",
-        "Lproton/android/pass/common/api/Option;",
-        "Z",
-    ),
-)
-
-internal object DarkWebMonitoringSectionFingerprint : Fingerprint(
-    name = "SecurityCenterHomeDarkWebMonitoringSection",
+    classFingerprint = AttachmentsStateFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     returnType = "V",
-    parameters = listOf(
-        "Landroidx/compose/ui/Modifier;",
-        "Lkotlin/jvm/functions/Function1;",
-        "$DARK_WEB_MONITORING_CLASS;",
-        "Landroidx/compose/runtime/Composer;",
-        "I",
+    custom = { method, _ -> method.parameterTypes.size == ATTACHMENTS_STATE_PARAMETERS },
+)
+
+internal fun darkWebMonitoringSectionFingerprint(stateType: String) = Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L", "L", stateType, "L", "I"),
+)
+
+internal fun sentinelUpsellRowFingerprint(stateType: String, paidFeatureField: String) = Fingerprint(
+    filters = listOf(
+        fieldAccess(definingClass = stateType, name = paidFeatureField, type = "Z", opcode = Opcode.IGET_BOOLEAN),
+        methodCall(opcode = Opcode.INVOKE_STATIC_RANGE, returnType = "V"),
     ),
 )
 
-internal object SentinelUpsellRowFingerprint : Fingerprint(
+internal fun onboardingRouteFingerprint(upsellRoute: String, onboardingRoute: String) = Fingerprint(
     filters = listOf(
-        fieldAccess(name = "isSentinelPaidFeature", type = "Z", opcode = Opcode.IGET_BOOLEAN),
-        methodCall(definingClass = "Lproton/android/pass/composecomponents/impl/row/CounterRowKt;"),
+        fieldAccess(type = upsellRoute, opcode = Opcode.SGET_OBJECT),
+        fieldAccess(type = onboardingRoute, opcode = Opcode.SGET_OBJECT, location = MatchAfterWithin(3)),
     ),
 )

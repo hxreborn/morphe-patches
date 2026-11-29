@@ -656,11 +656,12 @@ class RealReports(unittest.TestCase):
     def tearDownClass(cls):
         cls.directory.cleanup()
 
-    def triage(self, body, title=""):
+    def triage(self, body, title="", action="edited"):
         body_path = self.list_path.with_name("body.md")
         body_path.write_text(body)
         result = subprocess.run([sys.executable, str(TRIAGE), str(body_path), str(self.list_path)],
-                                env={**os.environ, "ISSUE_TITLE": title, "GITHUB_REPOSITORY": "hxreborn/morphe-patches"},
+                                env={**os.environ, "ACTION": action, "ISSUE_TITLE": title,
+                                     "GITHUB_REPOSITORY": "hxreborn/morphe-patches"},
                                 capture_output=True, text=True, check=True)
         return json.loads(result.stdout)
 
@@ -675,6 +676,16 @@ class RealReports(unittest.TestCase):
         result = self.triage(MOVIEBOX_15_MINUTES_1074)
         self.assertEqual("MovieBox", result["app"])
         self.assertNotIn("untargeted version", result["labels"])
+
+    def test_ask_only_new_moviebox_reports_to_recheck_transient_failures(self):
+        prompt = ("does this still happen after an hour, with another title, on another network or VPN location, "
+                  "and after reopening the app? include the exact MovieBox and patches versions")
+        result = self.triage(MOVIEBOX_WHITE_SCREEN_933, action="opened")
+        self.assertEqual("flag", result["verdict"])
+        self.assertEqual(["needs info"], result["labels"])
+        self.assertIn(prompt, result["comment"])
+        self.assertNotIn(prompt, self.triage(MOVIEBOX_WHITE_SCREEN_933)["comment"])
+        self.assertNotIn(prompt, self.triage(GROUND_NEWS_NOTIFICATIONS_910, action="opened")["comment"])
 
     def test_flag_only_the_untried_stock_app_on_a_report_without_screenshot(self):
         result = self.triage(MOVIEBOX_15_MINUTES_1074)

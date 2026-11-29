@@ -33,6 +33,8 @@ import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.viber.AppliedPatches.AppliedPatch;
 
 @SuppressLint("SetTextI18n")
@@ -66,7 +68,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected void initializeSettings() {
         PatchSettings.initialize(this);
-        this.businessChatSelection = new BusinessChatSelection(this, this::confirmRestart);
+        this.businessChatSelection = new BusinessChatSelection(this);
     }
 
     @Override
@@ -156,24 +158,25 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private void addSetting(LinearLayout card, PatchSetting setting) {
         if (setting.choice) {
-            this.rows.actionRow(card, setting.icon(), setting.title(), setting.description(),
-                    () -> showStartFolderSelection(setting));
+            this.rows.choiceRow(card, setting.icon(), setting.title(), setting.description(),
+                    setting(PatchSettings.START_FOLDER, setting.restartPolicy, PatchSettings::startFolder),
+                    (change) -> showStartFolderSelection(setting, change));
             return;
         }
-        this.rows.switchRow(card, setting, PatchSettings.isEnabled(setting.key), (button, enabled) -> {
-            PatchSettings.setEnabled(setting.key, enabled);
-            if (setting.restart) {
-                confirmRestart();
-            }
-        });
+        this.rows.switchRow(card, setting, PatchSettings.isEnabled(setting.key),
+                setting(PatchSettings.DISABLED_KEY_PREFIX + setting.key, setting.restartPolicy,
+                        () -> PatchSettings.isEnabled(setting.key)),
+                (button, enabled) -> PatchSettings.setEnabled(setting.key, enabled));
         if (setting == PatchSetting.FILTER_BUSINESS_CHATS) {
-            this.rows.actionRow(card, "hx_viber_ic_select_business_chats", "Business chats",
-                    "Choose chats to filter after reading.", this.businessChatSelection::show);
+            this.rows.choiceRow(card, "hx_viber_ic_select_business_chats", "Business chats",
+                    "Choose chats to filter after reading.", setting(PatchSettings.SELECTED_BUSINESS_CHATS,
+                            RestartPolicy.REQUIRED, PatchSettings::selectedBusinessChats),
+                    this.businessChatSelection::show);
         }
     }
 
     @SuppressWarnings("DataFlowIssue")
-    private void showStartFolderSelection(PatchSetting setting) {
+    private void showStartFolderSelection(PatchSetting setting, RestartSetting change) {
         List<Object> choices = StartFolder.folders();
         if (choices.isEmpty()) {
             showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(setting.title())
@@ -188,14 +191,16 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(setting.title())
             .setSingleChoiceItems(names, StartFolder.savedFolderIndexOrAll(), (dialog, index) -> {
                 String folderId = StartFolder.folderId(choices.get(index));
-                boolean changed = !folderId.equals(PatchSettings.startFolder());
                 PatchSettings.setStartFolder(folderId);
                 dialog.dismiss();
-                if (changed && setting.restart) {
-                    confirmRestart();
-                }
+                change.changed();
             })
             .setNegativeButton("Cancel", null));
+    }
+
+    @Override
+    protected android.content.SharedPreferences preferencesForRestart() {
+        return getSharedPreferences(PatchSettings.PREFERENCES_NAME, MODE_PRIVATE);
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {

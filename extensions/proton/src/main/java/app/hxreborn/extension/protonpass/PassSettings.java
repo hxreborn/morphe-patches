@@ -27,6 +27,7 @@ import android.view.View;
 
 import app.hxreborn.extension.proton.AppSettings;
 import app.hxreborn.extension.proton.SettingsScreen;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
 public final class PassSettings implements AppSettings {
@@ -67,17 +68,20 @@ public final class PassSettings implements AppSettings {
     public void layoutRows(SettingsScreen screen, List<View> rows) {
         if (LayoutComponents.isPatched()) {
             rows.add(screen.layoutSwitchRow("Hide Help center", "Hides the feedback, import/export and tutorial links.",
-                    LayoutComponents.HELP_CENTER));
+                    LayoutComponents.HELP_CENTER, RestartPolicy.REQUIRED));
             if (LayoutComponents.hasSpreadTheWord()) {
                 rows.add(screen.layoutSwitchRow("Hide Spread the word", "Hides Tell a friend and Rate app.",
-                        LayoutComponents.SPREAD_THE_WORD));
+                        LayoutComponents.SPREAD_THE_WORD, RestartPolicy.REQUIRED));
             }
             rows.add(screen.layoutSwitchRow("Hide About", "Hides Privacy policy and Terms of service.",
-                    LayoutComponents.ABOUT));
+                    LayoutComponents.ABOUT, RestartPolicy.REQUIRED));
         }
         if (NavigationBarAutoHide.isPatched()) {
-            rows.add(screen.switchRow(hideNavigationBarOnScrollName(), hideNavigationBarOnScrollDescription(),
-                    NavigationBarAutoHide.isEnabled(), NavigationBarAutoHide::setEnabled));
+            rows.add(
+                    screen.switchRow(hideNavigationBarOnScrollName(), hideNavigationBarOnScrollDescription(),
+                            NavigationBarAutoHide.isEnabled(), screen.setting(NavigationBarAutoHide.KEY,
+                                    RestartPolicy.LIVE, NavigationBarAutoHide::isEnabled),
+                            NavigationBarAutoHide::setEnabled));
         }
     }
 

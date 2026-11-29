@@ -26,6 +26,7 @@ import java.util.List;
 import android.view.View;
 
 import app.hxreborn.extension.proton.SettingsScreen;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
 public final class SplitTunnelingRuleRows {
@@ -37,8 +38,15 @@ public final class SplitTunnelingRuleRows {
     }
 
     public static void add(SettingsScreen screen, List<View> rows) {
-        rows.add(screen.row(SplitTunnelingRuleEditor.SETTINGS_ROW_TITLE, SplitTunnelingRuleEditor.summary(),
-                () -> SplitTunnelingRuleEditor.show(screen.activity(), screen::recreateContent)));
+        rows.add(screen.choiceRow(SplitTunnelingRuleEditor.SETTINGS_ROW_TITLE, SplitTunnelingRuleEditor.summary(),
+                screen.setting(SplitTunnelingRuleSettings.CATEGORIES, RestartPolicy.LIVE,
+                        () -> new java.util.ArrayList<>(
+                                java.util.Arrays.asList(SplitTunnelingRuleSettings.categories().toString(),
+                                        SplitTunnelingRuleSettings.keywordText()))),
+                (change) -> SplitTunnelingRuleEditor.show(screen.activity(), () -> {
+                    screen.recreateContent();
+                    change.changed();
+                })));
     }
 
     public static Object rulesRowOnClick(Class<?> onClickType) {

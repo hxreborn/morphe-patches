@@ -24,14 +24,14 @@ val customLocationPatch: Patch = patch(
     dependsOn(settingsPatch)
 
     execute {
-        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}CustomLocation;", customLocationPatch)
+        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}location/CustomLocation;", customLocationPatch)
         FusedLocationClientGetterFingerprint.match().let { getter ->
             val cast = getter.instructionMatches.single()
             val client = cast.getInstruction<OneRegisterInstruction>().registerA
             getter.method.addInstructions(
                 cast.index + 1,
                 """
-                    invoke-static { v$client }, ${BEREAL_EXTENSION_PACKAGE}CustomLocation;->locationClient(Ljava/lang/Object;)Ljava/lang/Object;
+                    invoke-static { v$client }, ${BEREAL_EXTENSION_PACKAGE}location/CustomLocation;->locationClient(Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object v$client
                     check-cast v$client, Lcom/google/android/gms/location/FusedLocationProviderClient;
                 """,
@@ -53,7 +53,7 @@ val customLocationPatch: Patch = patch(
                 locationIndex + 1,
                 """
                     const-class v$type, $locationType
-                    invoke-static { v$location, v$type }, ${BEREAL_EXTENSION_PACKAGE}CustomLocation;->location(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+                    invoke-static { v$location, v$type }, ${BEREAL_EXTENSION_PACKAGE}location/CustomLocation;->location(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
                     move-result-object v$location
                     check-cast v$location, $locationType
                 """,

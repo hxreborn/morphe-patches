@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.90.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**658 patches** across **214 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.91.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**666 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -28,8 +28,8 @@
 
 **Supported versions:**
 
-| 3.1.0 |
-| :---: |
+| 3.1.0 | 3.1.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -151,8 +151,8 @@
 
 **Supported versions:**
 
-| 1.3.3 | 1.3.4 | 1.3.5 |
-| :---: | :---: | :---: |
+| 1.3.3 | 1.3.4 | 1.3.5 | 1.3.6 |
+| :---: | :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -167,8 +167,8 @@
 
 **Supported versions:**
 
-| 2.4.1 |
-| :---: |
+| 2.4.1 | 2.4.1b |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -213,8 +213,8 @@
 
 **Supported versions:**
 
-| 1.4.2.141 | 1.5.0.145 |
-| :---: | :---: |
+| 1.4.2.141 | 1.5.0.145 | 1.5.1.147 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -230,8 +230,8 @@
 
 **Supported versions:**
 
-| 9.7.6 |
-| :---: |
+| 9.7.6 | 9.8.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -266,8 +266,8 @@
 
 **Supported versions:**
 
-| 2.0.2 | 2.0.3 |
-| :---: | :---: |
+| 2.0.2 | 2.0.3 | 2.0.4 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -475,8 +475,8 @@
 
 **Supported versions:**
 
-| 4.0.4 | 4.0.5 |
-| :---: | :---: |
+| 4.0.4 | 4.0.5 | 4.0.7 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -544,8 +544,8 @@
 
 **Supported versions:**
 
-| 4.20.1 | 4.21.0 | 4.21.1 |
-| :---: | :---: | :---: |
+| 4.20.1 | 4.21.0 | 4.21.1 | 4.22.1 |
+| :---: | :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -567,8 +567,8 @@
 
 **Supported versions:**
 
-| 2.25.111 |
-| :---: |
+| 2.25.111 | 2.25.112 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -725,12 +725,20 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="chollometro-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/shared/misc/pepper/analytics/DisableAnalyticsPatch.kt) | Stops usage, crash and engagement reports. |
-| <a id="chollometro-disable-browsing-history"></a>[**Disable browsing history**](patches/src/main/kotlin/app/morphe/patches/shared/misc/pepper/history/DisableBrowsingHistoryPatch.kt) | Stops visited, shared and seen deals from being recorded on your account. |
-| <a id="chollometro-disable-tracking-vendors"></a>[**Disable tracking vendors**](patches/src/main/kotlin/app/morphe/patches/shared/misc/pepper/vendors/DisableTrackingVendorsPatch.kt) | Keeps every optional vendor and SDK off, whatever the privacy screen says, and withholds the advertising ID. |
-| <a id="chollometro-open-deal-links-directly"></a>[**Open deal links directly**](patches/src/main/kotlin/app/morphe/patches/shared/misc/pepper/links/OpenDealLinksDirectlyPatch.kt) | Opens the store page without the deal redirect and drops affiliate tags. |
-| <a id="chollometro-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/shared/misc/pepper/ads/RemoveAdsPatch.kt) | Removes ad placements and sponsored deals. |
-| <a id="chollometro-remove-deal-link-identifiers"></a>[**Remove deal link identifiers**](patches/src/main/kotlin/app/morphe/patches/shared/misc/pepper/links/RemoveDealLinkIdentifiersPatch.kt) | Removes user and device identifiers from deal links. |
+| <a id="chollometro-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="chollometro-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
+| <a id="chollometro-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
+| <a id="chollometro-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
+| <a id="chollometro-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="chollometro-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="chollometro-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="chollometro-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
+| <a id="chollometro-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
+| <a id="chollometro-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
+| <a id="chollometro-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="chollometro-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="chollometro-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="chollometro-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
 
@@ -803,8 +811,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.2.3 | 4.2.5 |
-| :---: | :---: |
+| 4.2.3 | 4.2.5 | 4.2.6 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -871,8 +879,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.7.8 | 2.7.9 | 2.8.1 |
-| :---: | :---: | :---: |
+| 2.7.8 | 2.7.9 | 2.8.1 | 2.8.3 |
+| :---: | :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -888,14 +896,42 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.6_arm64 | 6.0_arm64 |
-| :---: | :---: |
+| 5.6_arm64 | 6.0_arm64 | 6.1_arm64 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="cxxdroid-amoled-dark-theme"></a>**AMOLED dark theme** | Adds an AMOLED option to Settings &gt; Appearance &gt; Editor theme (dark). Applies only while the Dark theme is active. |
 | <a id="cxxdroid-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics from collecting usage data. |
 | <a id="cxxdroid-unlock-premium"></a>**Unlock premium** | Unlocks premium and removes ads. |
+
+---
+
+## Dealabs (com.dealabs.apps.android)
+
+<img src="https://publicmetadata.co.uk/com.dealabs.apps.android" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.22.05 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="dealabs-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="dealabs-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
+| <a id="dealabs-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
+| <a id="dealabs-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
+| <a id="dealabs-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="dealabs-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="dealabs-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="dealabs-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
+| <a id="dealabs-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
+| <a id="dealabs-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
+| <a id="dealabs-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="dealabs-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="dealabs-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="dealabs-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
 
@@ -954,8 +990,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 6.106.6 |
-| :---: |
+| 6.106.6 | 6.106.7 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -989,8 +1025,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 9.7 | 10.0 |
-| :---: | :---: |
+| 9.7 | 10.0 | 10.2 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1004,8 +1040,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.0 |
-| :---: |
+| 1.1.0 | 1.1.5 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1065,8 +1101,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| v7.8.7-Build-1-gms-release |
-| :---: |
+| v7.8.7-Build-1-gms-release | v7.9.0-Build-1-gms-release |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1080,8 +1116,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.1 |
-| :---: |
+| 1.1.1 | 1.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1192,8 +1228,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.28.6 |
-| :---: |
+| 1.28.6 | 1.29.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1242,8 +1278,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.0.0 | 5.1.0 |
-| :---: | :---: |
+| 5.0.0 | 5.1.0 | 5.2.0 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1275,8 +1311,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 52.1.0 |
-| :---: |
+| 52.1.0 | 53.4.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1301,6 +1337,34 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## HotUKDeals (com.tippingcanoe.hukd)
+
+<img src="https://publicmetadata.co.uk/com.tippingcanoe.hukd" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.22.05 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="hotukdeals-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="hotukdeals-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
+| <a id="hotukdeals-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
+| <a id="hotukdeals-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
+| <a id="hotukdeals-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="hotukdeals-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="hotukdeals-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="hotukdeals-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
+| <a id="hotukdeals-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
+| <a id="hotukdeals-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
+| <a id="hotukdeals-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="hotukdeals-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="hotukdeals-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="hotukdeals-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
+
+---
+
 ## Hourly Chime: Talking Clock (com.caynax.hourlychime)
 
 <img src="https://publicmetadata.co.uk/com.caynax.hourlychime" width="48" height="48" align="top" alt="">
@@ -1322,8 +1386,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 10.1.0 |
-| :---: |
+| 10.1.0 | 10.3.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1340,8 +1404,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.2.3 |
-| :---: |
+| 4.2.3 | 4.3.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1561,8 +1625,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| p5.12.1 |
-| :---: |
+| p5.12.1 | p5.12.3 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1622,8 +1686,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.17.5 | 2.18.0 |
-| :---: | :---: |
+| 2.17.5 | 2.18.0 | 2.18.4 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1717,8 +1781,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.11.0 | 8.12.2 |
-| :---: | :---: |
+| 8.11.0 | 8.12.2 | 8.13.1 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1799,8 +1863,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.1 |
-| :---: |
+| 1.1.1 | 1.1.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1920,8 +1984,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.5.0 |
-| :---: |
+| 1.1.5.0 | 1.1.7.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1942,6 +2006,34 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="my-apk-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/myapk/premium/UnlockPremiumPatch.kt) | Unlocks premium and removes ads. |
+
+---
+
+## Mydealz (com.tippingcanoe.mydealz)
+
+<img src="https://publicmetadata.co.uk/com.tippingcanoe.mydealz" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.22.05 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="mydealz-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="mydealz-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
+| <a id="mydealz-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
+| <a id="mydealz-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
+| <a id="mydealz-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="mydealz-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="mydealz-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="mydealz-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
+| <a id="mydealz-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
+| <a id="mydealz-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
+| <a id="mydealz-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="mydealz-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="mydealz-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="mydealz-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
 
@@ -2113,8 +2205,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| v2.1.37.0 | v2.1.49.0 | v2.1.56.0 |
-| :---: | :---: | :---: |
+| v2.1.37.0 | v2.1.49.0 | v2.1.56.0 | v2.1.67.0 |
+| :---: | :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2128,8 +2220,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.4.12 | 3.4.13 | 3.4.14 | 3.4.15 |
-| :---: | :---: | :---: | :---: |
+| 3.4.12 | 3.4.13 | 3.4.14 | 3.4.15 | 3.4.17 |
+| :---: | :---: | :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2159,8 +2251,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.0.1 |
-| :---: |
+| 3.0.1 | 3.1.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2174,8 +2266,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 0.5.145 | 0.5.190 |
-| :---: | :---: |
+| 0.5.145 | 0.5.190 | 0.5.230 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2189,8 +2281,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.17.0 | 4.19.1 |
-| :---: | :---: |
+| 4.17.0 | 4.19.1 | 4.21.1 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2271,12 +2363,104 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="pepper-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
 | <a id="pepper-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="pepper-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
-| <a id="pepper-disable-tracking-vendors"></a>**Disable tracking vendors** | Keeps every optional vendor and SDK off, whatever the privacy screen says, and withholds the advertising ID. |
+| <a id="pepper-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
+| <a id="pepper-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="pepper-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
+| <a id="pepper-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
 | <a id="pepper-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="pepper-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="pepper-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="pepper-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
+
+---
+
+## Pepper NL (com.tippingcanoe.peppernl)
+
+<img src="https://publicmetadata.co.uk/com.tippingcanoe.peppernl" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.22.05 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="pepper-nl-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="pepper-nl-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
+| <a id="pepper-nl-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
+| <a id="pepper-nl-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
+| <a id="pepper-nl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="pepper-nl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-nl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="pepper-nl-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
+| <a id="pepper-nl-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
+| <a id="pepper-nl-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
+| <a id="pepper-nl-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="pepper-nl-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="pepper-nl-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="pepper-nl-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
+
+---
+
+## Pepper PL (com.tippingcanoe.pepperpl)
+
+<img src="https://publicmetadata.co.uk/com.tippingcanoe.pepperpl" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.22.05 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="pepper-pl-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="pepper-pl-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
+| <a id="pepper-pl-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
+| <a id="pepper-pl-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
+| <a id="pepper-pl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="pepper-pl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-pl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="pepper-pl-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
+| <a id="pepper-pl-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
+| <a id="pepper-pl-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
+| <a id="pepper-pl-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="pepper-pl-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="pepper-pl-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="pepper-pl-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
+
+---
+
+## Pepper SE (se.pepperdeals)
+
+<img src="https://publicmetadata.co.uk/se.pepperdeals" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.22.05 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="pepper-se-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="pepper-se-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
+| <a id="pepper-se-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
+| <a id="pepper-se-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
+| <a id="pepper-se-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="pepper-se-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-se-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="pepper-se-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
+| <a id="pepper-se-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
+| <a id="pepper-se-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
+| <a id="pepper-se-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="pepper-se-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="pepper-se-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="pepper-se-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
 
@@ -2461,6 +2645,34 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Preisjäger (com.preisjaeger)
+
+<img src="https://publicmetadata.co.uk/com.preisjaeger" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.22.05 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="preisj-ger-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="preisj-ger-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
+| <a id="preisj-ger-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
+| <a id="preisj-ger-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
+| <a id="preisj-ger-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="preisj-ger-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="preisj-ger-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="preisj-ger-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
+| <a id="preisj-ger-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
+| <a id="preisj-ger-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
+| <a id="preisj-ger-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="preisj-ger-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="preisj-ger-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="preisj-ger-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
+
+---
+
 ## Privacy Notes (app.privacynotes)
 
 <img src="https://publicmetadata.co.uk/app.privacynotes" width="48" height="48" align="top" alt="">
@@ -2473,6 +2685,34 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="privacy-notes-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/privacynotes/premium/UnlockPremiumPatch.kt) | Unlocks Pro features, unlimited devices and larger file uploads. The server still blocks note history and caps storage at 50 MB. |
+
+---
+
+## PromoDescuentos (com.tippingcanoe.promodescuentos)
+
+<img src="https://publicmetadata.co.uk/com.tippingcanoe.promodescuentos" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.22.05 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="promodescuentos-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="promodescuentos-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
+| <a id="promodescuentos-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
+| <a id="promodescuentos-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
+| <a id="promodescuentos-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="promodescuentos-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="promodescuentos-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="promodescuentos-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
+| <a id="promodescuentos-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
+| <a id="promodescuentos-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
+| <a id="promodescuentos-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="promodescuentos-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="promodescuentos-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="promodescuentos-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
 
@@ -2520,8 +2760,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.12.1 |
-| :---: |
+| 7.12.1 | 7.12.4 | 7.12.11 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2545,8 +2785,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.40.3 | 1.41.2 | 1.41.3 | 1.41.4 | 1.41.5 |
-| :---: | :---: | :---: | :---: | :---: |
+| 1.40.3 | 1.41.2 | 1.41.3 | 1.41.4 | 1.41.5 | 1.42.1 | 1.43.0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2724,8 +2964,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.0.2 | 3.1.0 |
-| :---: | :---: |
+| 3.0.2 | 3.1.0 | 3.4.2 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3185,8 +3425,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 441.0.0.185329 |
-| :---: |
+| 441.0.0.185329 | 443.0.0.186294 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|

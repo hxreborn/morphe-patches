@@ -40,9 +40,9 @@ import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
 
 internal const val BEREAL_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/bereal/"
 private const val PATCH_CONTEXT_CLASS = "${BEREAL_EXTENSION_PACKAGE}PatchContext;"
-private const val SETTINGS_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.PatchesSettingsActivity"
-private const val GALLERY_PICKER_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.GalleryPickerActivity"
-private const val RETAKE_COUNT_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.RetakeCountActivity"
+private const val SETTINGS_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.settings.PatchesSettingsActivity"
+private const val GALLERY_PICKER_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.gallery.GalleryPickerActivity"
+private const val RETAKE_COUNT_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.settings.RetakeCountActivity"
 private const val PAIRIP_APPLICATION_CLASS = "Lcom/pairip/application/Application;"
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
 private const val SETTINGS_ROW_TAG = "settingsscreen_patches_button"
@@ -137,7 +137,7 @@ internal val settingsPatch = patch {
             .single { it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" }
             .addInstruction(0, "invoke-static/range { p0 .. p0 }, $PATCH_CONTEXT_CLASS->attach(Landroid/app/Application;)V")
 
-        mutableClassDefBy("${BEREAL_EXTENSION_PACKAGE}HostFonts;").replaceResourceIdStubs(
+        mutableClassDefBy("${BEREAL_EXTENSION_PACKAGE}settings/HostFonts;").replaceResourceIdStubs(
             ResourceType.FONT,
             mapOf(
                 "interRegular" to "inter_regular",

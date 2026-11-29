@@ -55,6 +55,8 @@ app/hxreborn/extension/netanalyzer/MdnsChangeListener
 app/hxreborn/extension/netanalyzer/OuiDatabase
 app/hxreborn/extension/netanalyzer/PaletteRoles
 app/hxreborn/extension/netanalyzer/PatchesMenuActivity
+app/hxreborn/extension/netanalyzer/PatchesMenuRows
+app/hxreborn/extension/netanalyzer/PatchesMenuStyle
 app/hxreborn/extension/netanalyzer/PingStatistics
 app/hxreborn/extension/netanalyzer/PortScanExport
 app/hxreborn/extension/netanalyzer/PortScanExport$PortRange

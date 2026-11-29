@@ -29,6 +29,7 @@ import android.content.ContextWrapper;
 import android.content.Intent;
 import app.morphe.extension.shared.Utils;
 
+import app.hxreborn.extension.bereal.settings.PatchesSettingsActivity;
 import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.HostedComponents;
 
@@ -54,7 +55,7 @@ public final class PatchContext {
         open(PatchesSettingsActivity.class);
     }
 
-    static Activity activityFor(Object hostContext) {
+    public static Activity activityFor(Object hostContext) {
         Object context = hostContext;
         while (context instanceof ContextWrapper) {
             if (context instanceof Activity) {
@@ -65,7 +66,7 @@ public final class PatchContext {
         return resumedActivityReference.get();
     }
 
-    static void open(Class<? extends Activity> screen) {
+    public static void open(Class<? extends Activity> screen) {
         final Activity activity = resumedActivityReference.get();
         final Context context = (activity != null) ? activity : Utils.getContext();
         final Intent intent = new Intent(context, screen);

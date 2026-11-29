@@ -89,7 +89,7 @@ internal val patchesSettingsPatch = patch {
                     document.getElementsByTagName("application").item(0).appendChild(activity)
                 }
                 mutableClassDefBy(SETTINGS_ACTIVITY_TYPE)
-                    .replaceThemeStub("settingsTheme", addStyle(SETTINGS_STYLE, SETTINGS_THEME))
+                    .replaceThemeStub("menuTheme", addStyle(SETTINGS_STYLE, SETTINGS_THEME))
                 drawables.forEach { name ->
                     val path = "readera/drawable/hx_readera_${name.lowercase()}.xml"
                     SettingsResources::class.java.getResourceAsStream("/$path")!!.use { input ->

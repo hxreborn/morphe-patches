@@ -100,7 +100,11 @@ public class PatchSettingsTest {
 
         Assert.assertTrue(PatchSettings.isFeatureEnabled(true, AppliedPatches.REMOVE_PROMOTIONAL_POPUPS));
         Assert.assertTrue(PatchSettings.isFeatureEnabled(true, AppliedPatches.SKIP_SPLASH_PROMOTIONS));
-        Assert.assertSame(reset, ShadowAlertDialog.getLatestAlertDialog());
+        AlertDialog restart = ShadowAlertDialog.getLatestAlertDialog();
+        Assert.assertNotSame(reset, restart);
+        Assert.assertEquals("Later", restart.getButton(AlertDialog.BUTTON_NEGATIVE).getText().toString());
+        Assert.assertEquals("Restart", restart.getButton(AlertDialog.BUTTON_POSITIVE).getText().toString());
+        Assert.assertTrue(restart.isShowing());
     }
 
     private static TextView findText(View view, String text) {

@@ -79,7 +79,7 @@ internal val patchesSettingsPatch = patch {
                     document.documentElement.appendChild(style)
                 }
             }
-            mutableClassDefBy(ACTIVITY_TYPE).replaceThemeStub("settingsTheme", declarePublicStyle(MENU_STYLE))
+            mutableClassDefBy(ACTIVITY_TYPE).replaceThemeStub("menuTheme", declarePublicStyle(MENU_STYLE))
             val library = dartAotLibrary()
             library.writeBytes(library.readBytes().apply { addPatchesMenu() })
             document("AndroidManifest.xml").use { document ->

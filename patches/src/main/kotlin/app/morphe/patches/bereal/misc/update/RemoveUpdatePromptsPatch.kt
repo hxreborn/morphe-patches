@@ -24,7 +24,7 @@ val removeUpdatePromptsPatch: Patch = patch(
     dependsOn(beRealBasePatch)
 
     execute {
-        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}UpdatePrompts;", removeUpdatePromptsPatch)
+        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}update/UpdatePrompts;", removeUpdatePromptsPatch)
 
         listOf("androidMandatoryVersion", "androidRecommendedVersion").forEach { fieldName ->
             requiredVersionGetterFingerprint(fieldName).method.addInstructions(

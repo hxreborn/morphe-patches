@@ -45,7 +45,7 @@ import android.widget.Checkable;
 import android.widget.Switch;
 import android.widget.TextView;
 
-final class SettingsStyle {
+final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
     static final int SECTION_SP = 14;
 
@@ -102,18 +102,38 @@ final class SettingsStyle {
     private final Typeface regular;
 
     SettingsStyle(Context context) {
+        super(context,
+                (context.getResources().getConfiguration().uiMode
+                        & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES,
+                context.getColor(snowColor()), context.getColor(polarColor()), context.getColor(swanColor()),
+                context.getColor(eelColor()), context.getColor(wolfColor()), context.getColor(macawColor()),
+                context.getColor(swanColor()), font(context, boldFont(), Typeface.DEFAULT_BOLD));
         this.context = context;
-        this.night = (this.context.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        this.snow = context.getColor(snowColor());
-        this.polar = context.getColor(polarColor());
-        this.swan = context.getColor(swanColor());
-        this.eel = context.getColor(eelColor());
-        this.wolf = context.getColor(wolfColor());
-        this.macaw = context.getColor(macawColor());
+        this.night = this.dark;
+        this.snow = this.screenBackground;
+        this.polar = this.cardSurface;
+        this.swan = this.divider;
+        this.eel = this.primaryText;
+        this.wolf = this.secondaryText;
+        this.macaw = this.accent;
         this.whale = context.getColor(whaleColor());
-        this.bold = font(boldFont(), Typeface.DEFAULT_BOLD);
-        this.regular = font(regularFont(), Typeface.DEFAULT);
+        this.bold = this.medium;
+        this.regular = font(context, regularFont(), Typeface.DEFAULT);
+    }
+
+    @Override
+    protected Typeface regularTypeface() {
+        return this.regular;
+    }
+
+    @Override
+    protected int backIconResource() {
+        return backIconDrawable();
+    }
+
+    @Override
+    public Drawable ripple(int radiusDp) {
+        return pressedFeedback();
     }
 
     static int snowColor() {
@@ -156,11 +176,6 @@ final class SettingsStyle {
         return 0;
     }
 
-    int dp(float value) {
-        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
-                this.context.getResources().getDisplayMetrics()));
-    }
-
     TextView boldText(CharSequence text, int sp, int color) {
         return text(text, sp, color, this.bold);
     }
@@ -190,14 +205,6 @@ final class SettingsStyle {
     }
 
     @SuppressWarnings("SameParameterValue")
-    GradientDrawable rounded(int fill, float radiusDp) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(fill);
-        drawable.setCornerRadius(dp(radiusDp));
-        return drawable;
-    }
-
-    @SuppressWarnings("SameParameterValue")
     GradientDrawable outlined(int fill, int stroke, float radiusDp) {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(fill);
@@ -208,31 +215,6 @@ final class SettingsStyle {
 
     RippleDrawable pressedFeedback() {
         return new RippleDrawable(ColorStateList.valueOf(this.swan), null, new ColorDrawable(Color.WHITE));
-    }
-
-    Drawable backIcon(int tint) {
-        return tinted(this.context.getDrawable(backIconDrawable()), tint);
-    }
-
-    @SuppressLint("DiscouragedApi")
-    Drawable hostIcon(String name, int tint) {
-        int id = this.context.getResources().getIdentifier(name, "drawable", this.context.getPackageName());
-        return tinted((id != 0) ? this.context.getDrawable(id) : null, tint);
-    }
-
-    private static Drawable tinted(Drawable icon, int tint) {
-        if (icon == null) {
-            return null;
-        }
-        icon = icon.mutate();
-        icon.setTint(tint);
-        return icon;
-    }
-
-    static void markHeading(View view) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            view.setAccessibilityHeading(true);
-        }
     }
 
     View divider() {
@@ -258,12 +240,12 @@ final class SettingsStyle {
         return view;
     }
 
-    private Typeface font(int id, Typeface fallback) {
+    private static Typeface font(Context context, int id, Typeface fallback) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             return fallback;
         }
         try {
-            return this.context.getResources().getFont(id);
+            return context.getResources().getFont(id);
         } catch (Resources.NotFoundException ex) {
             Log.w(PatchSettings.LOG_TAG, "Font lookup failed for " + id, ex);
             return fallback;

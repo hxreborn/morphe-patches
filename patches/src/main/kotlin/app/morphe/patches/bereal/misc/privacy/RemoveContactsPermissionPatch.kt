@@ -48,6 +48,6 @@ val removeContactsPermissionPatch: Patch = patch(
     dependsOn(removeContactsPermissionsResourcePatch, beRealBasePatch)
 
     execute {
-        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}ContactsPermission;", removeContactsPermissionPatch)
+        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}privacy/ContactsPermission;", removeContactsPermissionPatch)
     }
 }

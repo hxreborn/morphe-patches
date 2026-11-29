@@ -31,7 +31,7 @@ public final class SpeechFilterSettings {
 
     static final String TITLE = "Omit words and symbols";
 
-    private static final String OMITTED_TEXT = "omitted_text";
+    static final String OMITTED_TEXT = "omitted_text";
 
     private static final int EDITOR_LINES = 6;
 

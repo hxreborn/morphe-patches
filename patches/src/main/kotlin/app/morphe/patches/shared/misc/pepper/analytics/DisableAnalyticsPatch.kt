@@ -43,7 +43,7 @@ val disableAnalyticsPatch = patch(
     name = "Disable analytics",
     description = "Stops usage, crash and engagement reports.",
 ) {
-    compatibleWith(AppCompatibilities.CHOLLOMETRO, AppCompatibilities.PEPPER)
+    compatibleWith(*AppCompatibilities.PEPPER_APPS)
 
     dependsOn(
         disableAnalyticsCollectionPatch,

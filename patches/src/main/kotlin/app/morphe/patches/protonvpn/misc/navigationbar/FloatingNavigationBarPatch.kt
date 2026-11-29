@@ -4,10 +4,12 @@
  */
 package app.morphe.patches.protonvpn.misc.navigationbar
 
+import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -31,23 +33,26 @@ import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
+import java.util.logging.Logger
 
-private const val NAVIGATION_INSETS_PARAMETER = 4
+private val logger = Logger.getLogger("app.morphe.patches.protonvpn.misc.navigationbar")
 private const val SCAFFOLD_BACKGROUND_PARAMETER = 6
 private const val SCAFFOLD_BACKGROUND_DEFAULT = 0x40
 private const val BOTTOM_INSET_SIDE = 0x20
+private const val HEX_RADIX = 16
 private const val SETTINGS_CONTENT_ARGUMENT = 6
 private const val PADDING_VALUES_ARGUMENT = 1
 private const val CALLBACK_ARGUMENT = 1
@@ -97,7 +102,7 @@ val floatingNavigationBarPatch: Patch = patch(
         val nativeMethod = classDefBy(nativeBar.definingClass).methods.single {
             it.name == nativeBar.name && it.parameterTypes == nativeBar.parameterTypes
         }
-        val insetType = nativeBar.parameterTypes[NAVIGATION_INSETS_PARAMETER].toString()
+        val insetType = nativeBar.parameterTypes.drop(1).first { it != "J" && it != "F" }.toString()
         val composerType = nativeBar.parameterTypes.dropLastWhile { it == "I" }.last().toString()
         val calls = nativeMethod.implementation!!.instructions.mapNotNull { it.getReference<MethodReference>() }.distinctBy(::descriptor)
         val insetConstructor = calls.single {
@@ -120,8 +125,8 @@ val floatingNavigationBarPatch: Patch = patch(
                 it.returnType == nativeBar.parameterTypes.first().toString()
         }
         val sideMatch = navigationInsetSidesFingerprint(nativeBar, insetConstructor).match()
-        val (sidesRead) = sideMatch.instructionMatches
-        val sides = sidesRead.fieldReference
+        val (constructorCall) = sideMatch.instructionMatches
+        val sidesLoad = insetSidesLoad(sideMatch.method.instructions.toList(), constructorCall.index)
         mutableClassDefBy(FLOATING_NAVIGATION_BAR_CLASS).replaceStub(
             "outerInsets",
             5,
@@ -131,7 +136,7 @@ val floatingNavigationBarPatch: Patch = patch(
                 invoke-static { p1 }, ${descriptor(insetFactory)}
                 move-result-object v1
                 new-instance v0, ${insetConstructor.definingClass}
-                sget v2, ${descriptor(sides)}
+                $sidesLoad
                 or-int/lit8 v2, v2, $BOTTOM_INSET_SIDE
                 invoke-direct { v0, v1, v2 }, ${descriptor(insetConstructor)}
                 invoke-static { p0, v0 }, ${descriptor(padding)}
@@ -196,7 +201,7 @@ private fun trackNavigationItems(bar: app.morphe.patcher.util.proxy.mutableTypes
         .single { type ->
             classDefBy(type).methods.any { method ->
                 method.implementation?.instructions?.any {
-                    it.getReference<StringReference>()?.string == NAVIGATION_BAR_SCOPE
+                    it.getReference<MethodReference>()?.isNavigationItemCall() == true
                 } == true
             }
         }
@@ -348,7 +353,11 @@ private fun installFloatingContentPadding(navType: String, modifierType: String)
         """,
     )
     installContentClearance(modifierType, paddingType, footprintHeight)
-    val content = mainContentPaddingFingerprint(navType, modifierType, paddingType).match()
+    val content = mainContentPaddingFingerprint(navType, modifierType, paddingType).matchOrNull()
+    if (content == null) {
+        logger.warning("Skipped the main content clearance and glass source: no main content padding")
+        return
+    }
     val (paddingCall, paddingResult) = content.instructionMatches
     val modifierRegister = paddingResult.getInstruction<OneRegisterInstruction>().registerA
     content.method.addInstructions(
@@ -360,12 +369,12 @@ private fun installFloatingContentPadding(navType: String, modifierType: String)
         """,
     )
     val register = paddingCall.instruction.argumentRegister(PADDING_VALUES_ARGUMENT)
-    content.method.addInstructions(
+    content.method.addInstructionsAtControlFlowLabel(
         paddingCall.index,
         """
             invoke-static/range { v$register .. v$register }, $wrapper
             move-result-object v$register
-        """,
+        """.trimIndent(),
     )
 }
 
@@ -415,42 +424,48 @@ private fun installContentClearance(modifier: String, padding: String, footprint
             move-result-object v$register
         """)
     }
-    val settings = settingsScreenFingerprint(modifier).match()
-    val (_, scaffoldCall) = settings.instructionMatches
-    val callbackRegister = (scaffoldCall.instruction as RegisterRangeInstruction).startRegister + SETTINGS_CONTENT_ARGUMENT
-    val instructions = settings.method.instructions.toList()
-    val callbackResult = instructions.take(scaffoldCall.index).indexOfLast {
-        it.opcode == Opcode.MOVE_RESULT_OBJECT && (it as OneRegisterInstruction).registerA == callbackRegister
+    val lambdaType = settingsScreenFingerprint(modifier).matchOrNull()?.let(::settingsContentLambdaType)
+    val scrolling = lambdaType?.let { settingsScrollFingerprint(it, modifier, padding).matchOrNull() }
+    if (scrolling == null) {
+        logger.warning("Skipped the settings list clearance: no settings scroll")
+    } else {
+        val (_, _, stateCall, _, scrollCall) = scrolling.instructionMatches
+        val scrollResult = scrolling.instructionMatches.last()
+        if (stateCall.methodReference.returnType == scrollCall.methodReference.parameterTypes[1]) {
+            transformArgument(scrolling.method, scrollResult.index + 1, scrollResult.getInstruction<OneRegisterInstruction>().registerA, append)
+        } else {
+            logger.warning("Skipped the settings list clearance: unexpected scroll state")
+        }
     }
-    check(callbackResult > 0) { "Missing settings content callback" }
-    val callbackFactory = instructions[callbackResult - 1]
-    val callbackReference = callbackFactory.getReference<MethodReference>()!!
-    check(callbackReference.parameterTypes.first() == "I" && callbackReference.parameterTypes.size == 3)
-    val lambdaRegister = callbackFactory.argumentRegister(CALLBACK_ARGUMENT)
-    val allocation = instructions.take(callbackResult - 1).last {
-        it.opcode == Opcode.NEW_INSTANCE && (it as OneRegisterInstruction).registerA == lambdaRegister
-    }
-    val lambdaType = allocation.getReference<TypeReference>()!!.type
-    val scrolling = settingsScrollFingerprint(lambdaType, modifier, padding).match()
-    val (_, _, stateCall, _, scrollCall) = scrolling.instructionMatches
-    val scrollResult = scrolling.instructionMatches.last()
-    check(stateCall.methodReference.returnType == scrollCall.methodReference.parameterTypes[1])
-    transformArgument(scrolling.method, scrollResult.index + 1, scrollResult.getInstruction<OneRegisterInstruction>().registerA, append)
     val profileButtons = profileButtonPaddingFingerprint(modifier).matchAll().toList()
-    check(profileButtons.size == PROFILE_BUTTON_COUNT) { "Expected populated and empty profile buttons" }
-    profileButtons.forEach { match ->
-        val (_, _, result) = match.instructionMatches
-        transformArgument(match.method, result.index + 1, result.getInstruction<OneRegisterInstruction>().registerA, append)
+    if (profileButtons.size == PROFILE_BUTTON_COUNT) {
+        profileButtons.forEach { match ->
+            val (_, _, result) = match.instructionMatches
+            transformArgument(match.method, result.index + 1, result.getInstruction<OneRegisterInstruction>().registerA, append)
+        }
+    } else {
+        logger.warning("Skipped the profile button clearance: found ${profileButtons.size} buttons")
     }
-    val countries = countriesListFingerprint(modifier, padding).match()
-    val (listCall) = countries.instructionMatches
+    val countries = countriesListFingerprint(modifier, padding).matchOrNull()
+    if (countries == null) {
+        logger.warning("Skipped the countries list clearance: no countries list")
+        return
+    }
+    val (_, listCall) = countries.instructionMatches
     val list = listCall.methodReference
     val listRegister = (listCall.instruction as RegisterRangeInstruction).startRegister
     transformArgument(countries.method, listCall.index, listRegister + LIST_CONTENT_PADDING_ARGUMENT, reserve)
-    val recents = recentsListFingerprint(list).match()
+    val recents = recentsListFingerprint(list).matchOrNull()
+    if (recents == null) {
+        logger.warning("Skipped the recents list clearance: no recents list")
+        return
+    }
     val (recentsCall) = recents.instructionMatches
-    val recentsRange = recentsCall.instruction as RegisterRangeInstruction
-    check(recentsCall.instruction.opcode == Opcode.INVOKE_STATIC_RANGE) { "Expected static recents list call" }
+    val recentsRange = recentsCall.instruction as? RegisterRangeInstruction
+    if (recentsRange == null || recentsCall.instruction.opcode != Opcode.INVOKE_STATIC_RANGE) {
+        logger.warning("Skipped the recents list clearance: no static range call")
+        return
+    }
     val listParameters = list.parameterTypes.map(CharSequence::toString)
     val recentsBridge = extension.addStaticMethod(
         "recentsList",
@@ -473,6 +488,35 @@ private fun installContentClearance(modifier: String, padding: String, footprint
         recentsCall.index,
         "invoke-static/range { v${recentsRange.startRegister} .. v${recentsRange.startRegister + recentsRange.registerCount - 1} }, $recentsBridge",
     )
+}
+
+private fun insetSidesLoad(instructions: List<Instruction>, constructorIndex: Int): String {
+    val window = instructions.subList(maxOf(0, constructorIndex - INSET_CONSTRUCTOR_WINDOW), constructorIndex)
+    val field = window.firstNotNullOfOrNull { instruction ->
+        instruction.getReference<FieldReference>()?.takeIf { instruction.opcode == Opcode.SGET && it.type == "I" }
+    }
+    if (field != null) return "sget v2, ${descriptor(field)}"
+    val literal = window.firstOrNull { it.opcode == Opcode.CONST_16 } as? NarrowLiteralInstruction
+        ?: throw PatchException("No inset sides before the constructor call at $constructorIndex")
+    return "const/16 v2, 0x${literal.narrowLiteral.toString(HEX_RADIX)}"
+}
+
+private fun settingsContentLambdaType(settings: Match): String? {
+    val (_, scaffoldCall) = settings.instructionMatches
+    val callbackRegister = (scaffoldCall.instruction as RegisterRangeInstruction).startRegister + SETTINGS_CONTENT_ARGUMENT
+    val instructions = settings.method.instructions.toList()
+    val callbackResult = instructions.take(scaffoldCall.index).indexOfLast {
+        it.opcode == Opcode.MOVE_RESULT_OBJECT && (it as OneRegisterInstruction).registerA == callbackRegister
+    }
+    if (callbackResult <= 0) return null
+    val callbackFactory = instructions[callbackResult - 1]
+    val callbackReference = callbackFactory.getReference<MethodReference>() ?: return null
+    if (callbackReference.parameterTypes.first() != "I" || callbackReference.parameterTypes.size != 3) return null
+    val lambdaRegister = callbackFactory.argumentRegister(CALLBACK_ARGUMENT)
+    val allocation = instructions.take(callbackResult - 1).lastOrNull {
+        it.opcode == Opcode.NEW_INSTANCE && (it as OneRegisterInstruction).registerA == lambdaRegister
+    } ?: return null
+    return allocation.getReference<TypeReference>()?.type
 }
 
 private fun Instruction.argumentRegister(index: Int): Int = when (this) {

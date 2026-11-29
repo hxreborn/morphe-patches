@@ -24,7 +24,7 @@ val disableBrowsingHistoryPatch = patch(
     name = "Disable browsing history",
     description = "Stops visited, shared and seen deals from being recorded on your account.",
 ) {
-    compatibleWith(AppCompatibilities.CHOLLOMETRO, AppCompatibilities.PEPPER)
+    compatibleWith(*AppCompatibilities.PEPPER_APPS)
 
     execute {
         val successType = WorkSuccessFingerprint.match().classDef.type

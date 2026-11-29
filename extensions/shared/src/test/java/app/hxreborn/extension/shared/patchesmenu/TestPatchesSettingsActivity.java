@@ -33,6 +33,16 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
 
     boolean resetSaves = true;
 
+    boolean resetRefreshes = true;
+
+    String resetMessage = PatchesMenuText.RESET_DESCRIPTION;
+
+    int confirmationTheme;
+
+    int themeRequests;
+
+    int restarts;
+
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
     @Override
@@ -44,10 +54,8 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
                 style().dp(CONTENT_BOTTOM_PADDING_DP));
 
         LinearLayout appearance = rows().card();
-        rows().switchRow(appearance, themeIconId(), settingTitle(), settingDescription(), isEnabled(), (enabled) -> {
-            setEnabled(enabled);
-            confirmRestart();
-        });
+        rows().switchRow(appearance, themeIconId(), settingTitle(), settingDescription(), isEnabled(),
+                setting("test_setting", RestartPolicy.REQUIRED, this::isEnabled), this::setEnabled);
         addSection(column, "Appearance", appearance);
 
         LinearLayout about = rows().card();
@@ -118,6 +126,27 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
     protected boolean resetToDefaults() {
         this.enabled = true;
         return this.resetSaves;
+    }
+
+    @Override
+    protected boolean refreshAfterReset() {
+        return this.resetRefreshes;
+    }
+
+    @Override
+    protected String resetDescription() {
+        return this.resetMessage;
+    }
+
+    @Override
+    public int dialogTheme() {
+        this.themeRequests++;
+        return (this.confirmationTheme != 0) ? this.confirmationTheme : super.dialogTheme();
+    }
+
+    @Override
+    protected void restartApp() {
+        this.restarts++;
     }
 
     private int themeIconId() {

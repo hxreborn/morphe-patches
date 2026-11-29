@@ -8,6 +8,7 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.protonpass.misc.modifierCompanion
 import app.morphe.patches.protonpass.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.protonLoadingIndicatorExtensionPatch
@@ -15,6 +16,7 @@ import app.morphe.patches.shared.misc.proton.drawPullRefreshAsLoadingIndicator
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.proton.resizeLoadingIndicatorContainer
 import app.morphe.patches.shared.misc.smali.descriptor
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -31,10 +33,17 @@ val loadingIndicatorPatch: Patch = patch(
 
     execute {
         markPatchMetadata("loadingIndicator", loadingIndicatorPatch, withDescription = true)
-        val progressReads = PullRefreshProgressFingerprint.matchAll(2..2).map { match ->
+        val content = PullRefreshContentFingerprint.match()
+        val (progressCall, pullCall) = content.instructionMatches
+        val indicator = pullCall.getInstruction<ReferenceInstruction>().getReference<MethodReference>()!!
+        val modifierType = progressCall.getInstruction<ReferenceInstruction>().getReference<MethodReference>()!!.parameterTypes.last().toString()
+        val pullState = indicator.parameterTypes.first().toString()
+        val progressReads = PullRefreshProgressFingerprint.matchAll(1..Int.MAX_VALUE).mapNotNull { match ->
             val instructions = match.instructionMatches.map { it.instruction }
+            val distancePulled = instructions.first().getReference<MethodReference>()!!
+            if (distancePulled.definingClass != pullState) return@mapNotNull null
             Triple(
-                descriptor(instructions.first().getReference<MethodReference>()!!),
+                descriptor(distancePulled),
                 descriptor(instructions[2].getReference<FieldReference>()!!),
                 descriptor(instructions[3].getReference<MethodReference>()!!),
             )
@@ -42,7 +51,14 @@ val loadingIndicatorPatch: Patch = patch(
         val (distancePulled, threshold, thresholdValue) = progressReads.singleOrNull()
             ?: throw PatchException("Expected one PullRefreshState progress computation, found $progressReads")
 
-        drawPullRefreshAsLoadingIndicator(PullRefreshContentFingerprint, ANDROID_VIEW_PARAMETERS) { _, state, progress, scratch ->
+        drawPullRefreshAsLoadingIndicator(
+            PullRefreshContentFingerprint,
+            ANDROID_VIEW_PARAMETERS,
+            AndroidViewFingerprint,
+            progressCallIndex = { progressCall.index },
+            pullCallIndex = { pullCall.index },
+            modifierCompanionOf = { it.method.modifierCompanion(modifierType, progressCall.index) },
+        ) { _, state, progress, scratch ->
             """
                 invoke-virtual { $state }, $distancePulled
                 move-result $progress
@@ -52,7 +68,7 @@ val loadingIndicatorPatch: Patch = patch(
                 div-float/2addr $progress, $scratch
             """
         }
-        PullRefreshIndicatorSizeFingerprint.match().let { match ->
+        pullRefreshIndicatorSizeFingerprint(indicator.definingClass).matchOrNull()?.let { match ->
             val (_, sizeModifier) = match.instructionMatches
             resizeLoadingIndicatorContainer(match.method, sizeModifier)
         }

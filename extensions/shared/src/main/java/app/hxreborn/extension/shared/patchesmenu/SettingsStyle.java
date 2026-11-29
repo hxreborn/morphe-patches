@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -47,6 +48,10 @@ public abstract class SettingsStyle {
     public static final int CARD_RADIUS_DP = 16;
 
     public static final int ICON_DP = 24;
+
+    public static final int APP_BAR_HEIGHT_DP = 64;
+
+    public static final int BACK_TOUCH_TARGET_DP = 48;
 
     private static final int DARK_RIPPLE = 0x33FFFFFF;
 
@@ -114,7 +119,7 @@ public abstract class SettingsStyle {
         view.setText(value);
         view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
         view.setTextColor(color);
-        view.setTypeface(typeface);
+        view.setTypeface((typeface != null) ? typeface : regularTypeface());
         return view;
     }
 
@@ -126,14 +131,30 @@ public abstract class SettingsStyle {
     }
 
     public Drawable ripple(int radiusDp) {
-        return new RippleDrawable(ColorStateList.valueOf(this.rippleColor), null, rounded(Color.WHITE, radiusDp));
+        return new RippleDrawable(ColorStateList.valueOf(this.rippleColor), null, rounded(rippleMaskColor(), radiusDp));
     }
 
     @SuppressWarnings("DataFlowIssue")
     public Drawable hostIcon(int identifier, int tint) {
-        Drawable icon = this.context.getDrawable(identifier).mutate();
+        if (identifier == 0) {
+            return null;
+        }
+        Drawable icon = this.context.getDrawable(identifier);
+        if (icon == null) {
+            return null;
+        }
+        icon = icon.mutate();
         icon.setTint(tint);
         return icon;
+    }
+
+    @SuppressLint("DiscouragedApi")
+    public int iconResource(String name) {
+        return this.context.getResources().getIdentifier(name, "drawable", this.context.getPackageName());
+    }
+
+    public Drawable hostIcon(String name, int tint) {
+        return hostIcon(iconResource(name), tint);
     }
 
     public Drawable backIcon(int tint) {
@@ -148,6 +169,18 @@ public abstract class SettingsStyle {
 
     private int color(int identifier) {
         return this.context.getColor(identifier);
+    }
+
+    public int cardRadiusDp() {
+        return CARD_RADIUS_DP;
+    }
+
+    protected Typeface regularTypeface() {
+        return null;
+    }
+
+    protected int rippleMaskColor() {
+        return Color.WHITE;
     }
 
     protected abstract int backIconResource();

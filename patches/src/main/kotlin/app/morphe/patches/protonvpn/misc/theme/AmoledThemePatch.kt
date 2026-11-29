@@ -89,7 +89,12 @@ val amoledThemePatch: Patch = patch(
         CollapsingToolbarColorFingerprint.match().run {
             val (_, _, colorInterpolation) = instructionMatches
             val lerpIndex = colorInterpolation.index
-            val collapsedColorRegister = method.getInstruction<FiveRegisterInstruction>(lerpIndex).registerE
+            val interpolation = method.getInstruction<FiveRegisterInstruction>(lerpIndex)
+            val collapsedColorRegister = if (colorInterpolation.methodReference.parameterTypes[1] == "F") {
+                interpolation.registerF
+            } else {
+                interpolation.registerE
+            }
             method.injectColorTransformCall(
                 method.indexOfLastWrite(collapsedColorRegister, lerpIndex),
                 "$AMOLED_THEME_CLASS->transformPackedBackground(J)J",
