@@ -62,21 +62,9 @@ val floatingNavigationBarPatch: Patch = patch(
         contentPadding = AppContentPaddingFingerprint.match()
         markPatchMetadata("floatingNavigationBar", floatingNavigationBarPatch)
         markFloatingNavigationBarPatched()
-        val insets = NavigationBarsPaddingFingerprint.matchOrNull()?.method
-        if (insets == null) {
-            installMeasuredBottomInsets(COMPOSE_MODIFIER)
-        } else {
-            mutableClassDefBy(FLOATING_NAVIGATION_BAR_CLASS).replaceStub(
-                "outerInsets",
-                2,
-                """
-                    check-cast p0, $COMPOSE_MODIFIER
-                    invoke-static { p0 }, ${descriptor(insets)}
-                    move-result-object p0
-                    return-object p0
-                """,
-            )
-        }
+        installMeasuredBottomInsets(
+            contentPadding!!.instructionMatches.single { it.filter === contentPaddingCall }.methodReference.returnType,
+        )
         matchHomeBottomBar().let { match ->
             val (navigationCall) = match.instructionMatches
             val outer = navigationCall.methodReference
@@ -102,29 +90,16 @@ val floatingNavigationBarPatch: Patch = patch(
                 "invoke-static/range { v${nativeRange.startRegister} .. v${nativeRange.startRegister + nativeRange.registerCount - 1} }, $bridge",
             )
             injectFloatingNavigationBar(match.method, navigationCall.index)
-            if (insets == null) {
-                val animation = navigationInsetAnimationFingerprint(match.method).match()
-                val (animationCall) = animation.instructionMatches
-                val register = animationCall.getInstruction<RegisterRangeInstruction>().startRegister
-                match.method.addInstructions(
-                    animationCall.index,
-                    """
-                        invoke-static { v$register }, $FLOATING_NAVIGATION_BAR_CLASS->itemBottomPadding(F)F
-                        move-result v$register
-                    """,
-                )
-            } else {
-                val conversion = navigationInsetConversionFingerprint(match.method).match()
-                val (_, paddingResult) = conversion.instructionMatches
-                val register = paddingResult.getInstruction<OneRegisterInstruction>().registerA
-                match.method.addInstructions(
-                    paddingResult.index + 1,
-                    """
-                        invoke-static { v$register }, $FLOATING_NAVIGATION_BAR_CLASS->itemBottomPadding(F)F
-                        move-result v$register
-                    """,
-                )
-            }
+            val animation = navigationInsetAnimationFingerprint(match.method).match()
+            val (animationCall) = animation.instructionMatches
+            val register = animationCall.getInstruction<RegisterRangeInstruction>().startRegister
+            match.method.addInstructions(
+                animationCall.index,
+                """
+                    invoke-static { v$register }, $FLOATING_NAVIGATION_BAR_CLASS->itemBottomPadding(F)F
+                    move-result v$register
+                """,
+            )
         }
     }
     finalize {
@@ -134,7 +109,9 @@ val floatingNavigationBarPatch: Patch = patch(
 }
 
 private fun trackNavigationItems() {
-    val items = HomeBottomBarItemsFingerprint.match()
+    val home = bottomBarSelectionHome()
+    val selection = homeBottomBarSelection(home)
+    val items = homeBottomBarItemsFingerprint(home).match()
     val method = items.method
     val instructions = method.instructions.toList()
     val calls = instructions.indices.filter { bottomNavigationItemCall.matches(method, instructions[it]) }
@@ -155,7 +132,7 @@ private fun trackNavigationItems() {
     )
     val firstItems = calls.filterIndexed { position, index ->
         val start = if (position == 0) 0 else calls[position - 1] + 1
-        (start until index).any { homeBottomBarSelection.matches(method, instructions[it]) }
+        (start until index).any { selection.matches(method, instructions[it]) }
     }
     check(firstItems.isNotEmpty())
     calls.asReversed().forEach { index ->

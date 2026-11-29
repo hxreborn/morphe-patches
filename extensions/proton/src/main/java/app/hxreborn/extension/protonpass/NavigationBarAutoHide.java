@@ -28,10 +28,6 @@ import java.lang.reflect.Proxy;
 import android.animation.ValueAnimator;
 import android.content.res.Resources;
 import android.view.animation.PathInterpolator;
-import androidx.compose.foundation.lazy.LazyListState;
-import androidx.compose.ui.Modifier;
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection;
-import androidx.compose.ui.unit.Velocity;
 
 import app.hxreborn.extension.proton.PatchSettings;
 import app.hxreborn.extension.shared.ProxyHandler;
@@ -57,11 +53,11 @@ public final class NavigationBarAutoHide {
 
     private static Boolean enabled;
 
-    private static NestedScrollConnection scrollConnection;
+    private static Object scrollConnection;
 
     private static boolean awaitingScrolledList;
 
-    private static WeakReference<LazyListState> scrolledList = new WeakReference<>(null);
+    private static WeakReference<Object> scrolledList = new WeakReference<>(null);
 
     private NavigationBarAutoHide() {
 
@@ -84,11 +80,10 @@ public final class NavigationBarAutoHide {
         moveTo(0f);
     }
 
-    public static synchronized NestedScrollConnection scrollConnection() {
+    public static synchronized Object scrollConnection(Class<?> connectionType) {
         if (scrollConnection == null) {
-            scrollConnection = (NestedScrollConnection) Proxy.newProxyInstance(
-                    NavigationBarAutoHide.class.getClassLoader(), new Class<?>[] { NestedScrollConnection.class },
-                    new ScrollHandler());
+            scrollConnection = Proxy.newProxyInstance(NavigationBarAutoHide.class.getClassLoader(),
+                    new Class<?>[] { connectionType }, new ScrollHandler());
         }
         return scrollConnection;
     }
@@ -102,27 +97,27 @@ public final class NavigationBarAutoHide {
         if (barReturned) {
             moveTo(0f);
         }
-        return paddingDp - Math.min(HiddenOffset.hiddenDp.getFloatValue(), paddingDp);
+        return paddingDp - Math.min(floatValue(HiddenOffset.hiddenDp), paddingDp);
     }
 
-    public static Modifier contentModifier(Modifier padded, Modifier sizeAnimated) {
-        return (isEnabled() && HiddenOffset.hiddenDp.getFloatValue() > 0f) ? padded : sizeAnimated;
+    public static Object contentModifier(Object padded, Object sizeAnimated) {
+        return (isEnabled() && floatValue(HiddenOffset.hiddenDp) > 0f) ? padded : sizeAnimated;
     }
 
     public static float barOffsetDp() {
-        return (isEnabled()) ? HiddenOffset.hiddenDp.getFloatValue() : 0f;
+        return (isEnabled()) ? floatValue(HiddenOffset.hiddenDp) : 0f;
     }
 
     public static float snackbarOffsetDp() {
         return (barHeightDp > 0f) ? Math.min(barOffsetDp(), BOTTOM_NAVIGATION_HEIGHT_DP) : 0f;
     }
 
-    public static void onListMeasured(LazyListState list) {
-        if (awaitingScrolledList && list.isScrollInProgress()) {
+    public static void onListMeasured(Object list) {
+        if (awaitingScrolledList && isScrollInProgress(list)) {
             awaitingScrolledList = false;
             scrolledList = new WeakReference<>(list);
         }
-        if (hiddenDpValue > 0f && scrolledList.get() == list && !list.getCanScrollBackward()) {
+        if (hiddenDpValue > 0f && scrolledList.get() == list && !canScrollBackward(list)) {
             animateTo(0f);
         }
     }
@@ -156,6 +151,29 @@ public final class NavigationBarAutoHide {
         }
     }
 
+    static Class<?> velocityType() {
+        return null;
+    }
+
+    static Object newFloatState() {
+        return null;
+    }
+
+    static float floatValue(Object state) {
+        return 0f;
+    }
+
+    static void setFloatValue(Object state, float value) {
+    }
+
+    static boolean isScrollInProgress(Object list) {
+        return false;
+    }
+
+    static boolean canScrollBackward(Object list) {
+        return true;
+    }
+
     private static void moveTo(float hidden) {
         if (settle != null) {
             settle.cancel();
@@ -165,7 +183,7 @@ public final class NavigationBarAutoHide {
 
     private static void setHiddenDp(float hidden) {
         hiddenDpValue = hidden;
-        HiddenOffset.hiddenDp.setFloatValue(hidden);
+        setFloatValue(HiddenOffset.hiddenDp, hidden);
     }
 
     private static void animateTo(float target) {
@@ -189,8 +207,7 @@ public final class NavigationBarAutoHide {
 
     private static final class HiddenOffset {
 
-        private static final androidx.compose.runtime.ParcelableSnapshotMutableFloatState hiddenDp =
-                new androidx.compose.runtime.ParcelableSnapshotMutableFloatState(0f);
+        private static final Object hiddenDp = newFloatState();
 
     }
 
@@ -198,19 +215,29 @@ public final class NavigationBarAutoHide {
 
         private static final long NO_SCROLL = 0L;
 
+        private static final int POST_SCROLL_PARAMETERS = 3;
+
+        private static final int POST_FLING_PARAMETERS = 3;
+
         private Object noVelocity;
 
         @Override
         protected Object handle(Method method, Object[] args) {
-            final String name = method.getName();
-            if (name.startsWith("onPostScroll")) {
-                onScroll((long) args[0], (long) args[1]);
+            final Class<?>[] parameters = method.getParameterTypes();
+            boolean scroll = false;
+            for (Class<?> parameter : parameters) {
+                scroll |= parameter == int.class;
+            }
+            if (scroll && parameters.length == POST_SCROLL_PARAMETERS) {
+                final long consumed = (long) ((parameters[0] == long.class) ? args[0] : args[1]);
+                final long available = (long) ((parameters[0] == long.class) ? args[1] : args[2]);
+                onScroll(consumed, available);
                 return NO_SCROLL;
             }
-            if (name.startsWith("onPreScroll")) {
+            if (scroll) {
                 return NO_SCROLL;
             }
-            if (name.startsWith("onPostFling")) {
+            if (parameters.length == POST_FLING_PARAMETERS) {
                 onScrollEnd();
             }
             return noVelocity();
@@ -220,7 +247,7 @@ public final class NavigationBarAutoHide {
         private Object noVelocity() {
             if (this.noVelocity == null) {
                 try {
-                    final Constructor<Velocity> constructor = Velocity.class.getDeclaredConstructor(long.class);
+                    final Constructor<?> constructor = velocityType().getDeclaredConstructor(long.class);
                     constructor.setAccessible(true);
                     this.noVelocity = constructor.newInstance(NO_SCROLL);
                 } catch (ReflectiveOperationException ex) {

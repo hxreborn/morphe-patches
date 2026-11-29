@@ -7,6 +7,7 @@ package app.morphe.patches.protonpass.misc.navigationbar
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -27,27 +28,28 @@ import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstructio
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
-private const val PADDING_VALUES = "Landroidx/compose/foundation/layout/PaddingValues;"
 private const val AUTO_HIDE = "Lapp/hxreborn/extension/protonpass/NavigationBarAutoHide;"
 private const val DEFAULT_LIST_PADDING = 0x4
 private const val DEFAULT_SCROLL_SIDE_PADDING = 0x7
 private const val LIST_PADDING_STABILITY = 0x380
 private const val CONTENT_BOTTOM_ARGUMENT = 4
+private const val BANNER_PADDING_ARGUMENT = 3
 private const val LIST_CONTENT_PADDING_ARGUMENT = 2
 private const val SCAFFOLD_BACKGROUND_PARAMETER = 13
 private const val SCAFFOLD_BACKGROUND_DEFAULT = 0x2000
 
 internal fun installFloatingContentPadding(content: Match) {
-    captureScaffoldPageColor(
-        MainScaffoldFingerprint.match(), SCAFFOLD_BACKGROUND_PARAMETER, SCAFFOLD_BACKGROUND_DEFAULT,
-        "getBackground-0d7_KjU",
-    )
+    MainScaffoldFingerprint.matchOrNull()?.let { scaffold ->
+        captureScaffoldPageColor(scaffold, SCAFFOLD_BACKGROUND_PARAMETER, SCAFFOLD_BACKGROUND_DEFAULT)
+    }
     val bottomCall = content.instructionMatches.single { it.filter === scaffoldBottomPaddingCall }.methodReference
     val paddingCall = content.instructionMatches.single { it.filter === contentPaddingCall }.methodReference
+    val paddingValues = bottomCall.definingClass
+    val modifier = paddingCall.returnType
     val extension = mutableClassDefBy(FLOATING_NAVIGATION_BAR_CLASS)
-    val scaffold = ImmutableField(extension.type, "passScaffoldPadding", PADDING_VALUES, AccessFlags.PRIVATE.value or AccessFlags.STATIC.value, null, null, null)
+    val scaffold = ImmutableField(extension.type, "passScaffoldPadding", paddingValues, AccessFlags.PRIVATE.value or AccessFlags.STATIC.value, null, null, null)
     extension.fields.add(scaffold.toMutable())
-    val capture = extension.addStaticMethod("passBottomPadding", listOf(PADDING_VALUES), "F", 1, """
+    val capture = extension.addStaticMethod("passBottomPadding", listOf(paddingValues), "F", 1, """
         sput-object p0, ${descriptor(scaffold)}
         invoke-interface { p0 }, ${descriptor(bottomCall)}
         move-result p0
@@ -73,8 +75,8 @@ internal fun installFloatingContentPadding(content: Match) {
         return v0
     """)
     val paddingParameters = paddingCall.parameterTypes.map(CharSequence::toString)
-    check(paddingParameters == listOf(COMPOSE_MODIFIER, "F", "F", "F", "F", "I"))
-    val overlay = extension.addStaticMethod("passContentPadding", paddingParameters, COMPOSE_MODIFIER, paddingParameters.size + 1, """
+    check(paddingParameters == listOf(modifier, "F", "F", "F", "F", "I"))
+    val overlay = extension.addStaticMethod("passContentPadding", paddingParameters, modifier, paddingParameters.size + 1, """
         invoke-static {}, $FLOATING_NAVIGATION_BAR_CLASS->isEnabled()Z
         move-result v0
         if-eqz v0, :original
@@ -84,7 +86,7 @@ internal fun installFloatingContentPadding(content: Match) {
         move-result-object p0
         invoke-static/range { p0 .. p0 }, $GLASS_BACKDROP_CLASS->source(Ljava/lang/Object;)Ljava/lang/Object;
         move-result-object p0
-        check-cast p0, $COMPOSE_MODIFIER
+        check-cast p0, $modifier
         return-object p0
     """)
     val bottomIndex = content.method.indexOfFirstInstructionOrThrow(methodCall(bottomCall))
@@ -93,7 +95,7 @@ internal fun installFloatingContentPadding(content: Match) {
     val paddingIndex = content.method.indexOfFirstInstructionOrThrow(methodCall(paddingCall))
     val padding = content.method.getInstruction<Instruction>(paddingIndex)
     content.method.replaceInstruction(paddingIndex, staticInvocation(padding, overlay))
-    val append = extension.addStaticMethod("passScrollClearance", listOf(COMPOSE_MODIFIER), COMPOSE_MODIFIER, 7, """
+    val append = extension.addStaticMethod("passScrollClearance", listOf(modifier), modifier, 7, """
         invoke-static {}, $FLOATING_NAVIGATION_BAR_CLASS->isEnabled()Z
         move-result v0
         if-eqz v0, :original
@@ -110,7 +112,7 @@ internal fun installFloatingContentPadding(content: Match) {
         return-object p0
     """)
     listOf("profile_option_account", "security_center_home_section_password_health", "home_empty_vault_create_login").forEach { resource ->
-        val scroll = scrollContentFingerprint(resource).match()
+        val scroll = scrollContentFingerprint(resource, modifier).matchOrNull() ?: return@forEach
         val (_, result) = scroll.instructionMatches
         val register = result.getInstruction<OneRegisterInstruction>().registerA
         scroll.method.addInstructions(result.index + 1, """
@@ -118,11 +120,31 @@ internal fun installFloatingContentPadding(content: Match) {
             move-result-object v$register
         """)
     }
-    val items = HomeItemsContentFingerprint.matchAll(0..1).singleOrNull() ?: HomeItemsWithPaddingImplFingerprint.match()
-    val lists = listOfNotNull(items, HomePagedItemsContentFingerprint.matchAll(0..1).singleOrNull())
-    val native = items.itemsColumnCall().methodReference
+    val banner = extension.addStaticMethod("passBannerPadding", listOf("F"), "F", 2, """
+        invoke-static {}, $FLOATING_NAVIGATION_BAR_CLASS->isEnabled()Z
+        move-result v0
+        if-eqz v0, :original
+        invoke-static {}, $clearance
+        move-result v0
+        invoke-static { p0, v0 }, Ljava/lang/Math;->max(FF)F
+        move-result p0
+        :original
+        return p0
+    """)
+    val bannerIndex = content.method.instructions.indexOfFirst { bannerContainerCall.matches(content.method, it) }
+    if (bannerIndex >= 0) {
+        val bannerPadding = content.method.getInstruction<RegisterRangeInstruction>(bannerIndex).startRegister + BANNER_PADDING_ARGUMENT
+        content.method.addInstructions(bannerIndex, """
+            invoke-static/range { v$bannerPadding .. v$bannerPadding }, $banner
+            move-result v$bannerPadding
+        """)
+    }
+    val lists = listOfNotNull(HomeItemsContentFingerprint.matchOrNull(), HomePagedItemsContentFingerprint.matchOrNull())
+    if (lists.isEmpty()) return
+    val native = lists.first().itemsColumnCall().methodReference
+    val paddingImpl = PaddingValuesImplFingerprint.matchOrNull()?.classDef?.type ?: return
     val parameters = native.parameterTypes.map(CharSequence::toString)
-    check(parameters[LIST_CONTENT_PADDING_ARGUMENT] in listOf(PADDING_VALUES, "Landroidx/compose/foundation/layout/PaddingValuesImpl;") && parameters.takeLast(2) == listOf("I", "I"))
+    if (parameters[LIST_CONTENT_PADDING_ARGUMENT] !in listOf(paddingValues, paddingImpl) || parameters.takeLast(2) != listOf("I", "I")) return
     val count = parameters.size
     val bridge = extension.addStaticMethod("passItemsContent", parameters, "V", count + 5, """
         invoke-static {}, $FLOATING_NAVIGATION_BAR_CLASS->isEnabled()Z
@@ -133,8 +155,8 @@ internal fun installFloatingContentPadding(content: Match) {
         const/4 v2, 0x0
         invoke-static {}, $clearance
         move-result v3
-        new-instance v4, Landroidx/compose/foundation/layout/PaddingValuesImpl;
-        invoke-direct { v4, v0, v1, v2, v3 }, Landroidx/compose/foundation/layout/PaddingValuesImpl;-><init>(FFFF)V
+        new-instance v4, $paddingImpl
+        invoke-direct { v4, v0, v1, v2, v3 }, $paddingImpl-><init>(FFFF)V
         move-object/from16 p$LIST_CONTENT_PADDING_ARGUMENT, v4
         move/from16 v0, p${count - 1}
         and-int/lit8 v0, v0, ${DEFAULT_LIST_PADDING.inv()}
@@ -148,16 +170,14 @@ internal fun installFloatingContentPadding(content: Match) {
     """)
     lists.forEach { match ->
         val call = match.itemsColumnCall()
-        check(call.instruction.getReference<MethodReference>() == native) { "Expected shared item list layout" }
+        if (call.instruction.getReference<MethodReference>() != native) return@forEach
         val defaultRegister = (call.instruction as RegisterRangeInstruction).let { it.startRegister + it.registerCount - 1 }
-        check(match.method.literalWrittenTo(defaultRegister, call.index) and DEFAULT_LIST_PADDING.toLong() != 0L) { "Expected default item list padding" }
+        if (match.method.literalWrittenTo(defaultRegister, call.index) and DEFAULT_LIST_PADDING.toLong() == 0L) return@forEach
         match.method.replaceInstruction(call.index, staticInvocation(call.instruction, bridge))
     }
 }
 
-private fun Match.itemsColumnCall() = instructionMatches.single {
-    it.filter === lazyItemsColumnCall || it.filter === lazyItemsColumnWithPaddingImplCall
-}
+internal fun Match.itemsColumnCall() = instructionMatches.single { it.filter === lazyItemsColumnCall }
 
 private fun staticInvocation(call: Instruction, method: String): String = when (call) {
     is RegisterRangeInstruction -> "invoke-static/range { v${call.startRegister} .. v${call.startRegister + call.registerCount - 1} }, $method"
