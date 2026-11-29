@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.92.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**668 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.92.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**668 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -508,8 +508,8 @@
 
 **Supported versions:**
 
-| 100.234.0.1 |
-| :---: |
+| 100.234.0.1 | 100.235.1.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -582,8 +582,8 @@
 
 **Supported versions:**
 
-| 1.340.0.1 |
-| :---: |
+| 1.340.0.1 | 1.341.2.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -608,8 +608,8 @@
 
 **Supported versions:**
 
-| 1.331.3 |
-| :---: |
+| 1.331.3 | 1.332.6 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|

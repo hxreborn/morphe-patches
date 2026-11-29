@@ -1,3 +1,16 @@
+## [1.92.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.92.0-dev.4...v1.92.0-dev.5) (2026-11-29)
+
+### Bug Fixes
+
+* **Candy Crush Saga - Add boosters:** support the newest game builds ([4ae094b](https://github.com/hxreborn/morphe-patches/commit/4ae094bd90090044fd4665349ae241ea83a68b5a))
+* **Candy Crush Saga - Unlock booster slots:** track all redirected pages ([8293362](https://github.com/hxreborn/morphe-patches/commit/8293362ab44bec43c4e9b3a41c150ce2e0da01d9))
+
+### Updated App Support
+
+* **Blossom Blast Saga:** add support for `100.235.1.0` ([523622a](https://github.com/hxreborn/morphe-patches/commit/523622acdcc2b52e71e5a281db92de4ec458c5d4)), closes [#1146](https://github.com/hxreborn/morphe-patches/issues/1146)
+* **Candy Crush Saga:** add support for `1.341.2.1` ([a2e5a87](https://github.com/hxreborn/morphe-patches/commit/a2e5a8713d5139e9eb468116ad7ee53a73d3576e)), closes [#1149](https://github.com/hxreborn/morphe-patches/issues/1149)
+* **Candy Crush Soda Saga:** add support for `1.332.6` ([77b1ed7](https://github.com/hxreborn/morphe-patches/commit/77b1ed75b834cbe32b18ac6a138407461c8ee1b3)), closes [#1150](https://github.com/hxreborn/morphe-patches/issues/1150)
+
 ## [1.92.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.92.0-dev.3...v1.92.0-dev.4) (2026-11-29)
 
 ### Bug Fixes
