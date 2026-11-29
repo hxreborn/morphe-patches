@@ -5,8 +5,10 @@
 package app.morphe.patches.devcheck.misc.pairip
 
 import app.morphe.patcher.InstructionFilter
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.Match
 import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -15,9 +17,13 @@ import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private fun stub(name: String) = "Lstub/$name;"
+
+private fun MutableMethod.callsVmRunner() =
+    instructions.any { it.getReference<MethodReference>()?.definingClass == "Lcom/pairip/VMRunner;" }
 
 internal fun resolveRestoredMethodBindings(): Pair<Map<String, String>, Map<MutableMethod, String>> {
     val stubs = mutableMapOf<String, String>()
@@ -309,6 +315,25 @@ internal fun resolveRestoredMethodBindings(): Pair<Map<String, String>, Map<Muta
     field("RootServiceReceiver", "owner", "Ljava/lang/Object;", rootReceiverOwnerStore.fieldReference)
     field("RootServiceReceiver", "messenger", "Ljava/lang/Object;", messengerStore.fieldReference)
 
+    val usbReceiverType = UsbReceiverRegistrationFingerprint.match().instructionMatches.first().fieldReference.type
+    val usbReceiver = classDefBy(usbReceiverType)
+    val usbActivity = classDefBy(USB_ACTIVITY)
+    stubs[stub("UsbReceiver")] = usbReceiverType
+    stubs[stub("UsbActivity")] = USB_ACTIVITY
+    field("UsbReceiver", "mode", "B", usbReceiver)
+    member("UsbReceiver", "activity:${stub("UsbActivity")}", descriptor(usbReceiver.fields.single { it.type == USB_ACTIVITY }))
+    member("UsbActivity", "refresh()V", descriptor(UsbDeviceRefreshFingerprint.method))
+    field("UsbActivity", "handler", "Landroid/os/Handler;", usbActivity)
+    member(
+        "UsbActivity",
+        "refreshTask:Ljava/lang/Runnable;",
+        descriptor(
+            usbActivity.fields.single { usbField ->
+                classDefByOrNull(usbField.type)?.interfaces?.contains("Ljava/lang/Runnable;") == true
+            },
+        ),
+    )
+
     fun receiver(type: String) = mutableClassDefBy(type).methods.single { it.name == "onReceive" }
 
     val virtualizedMethods = mapOf(
@@ -316,7 +341,8 @@ internal fun resolveRestoredMethodBindings(): Pair<Map<String, String>, Map<Muta
         batteryTask to "batteryActivityDoInBackground",
         bluetoothTask to "bluetoothDoInBackground",
         publicIpTask to "publicIpDoInBackground",
-    ).mapKeys { (match, _) -> match.classDef.methods.single { it.name == "doInBackground" } } + mapOf(
+    ).mapKeys { (match, _) -> match.classDef.methods.single { it.name == "doInBackground" } }
+        .filterKeys { it.callsVmRunner() } + mapOf(
         receiver(BOOT_RECEIVER) to "bootReceive",
         receiver(MONITOR_RECEIVER) to "monitorReceive",
         receiver(UPDATE_RECEIVER) to "updateReceive",
@@ -326,6 +352,6 @@ internal fun resolveRestoredMethodBindings(): Pair<Map<String, String>, Map<Muta
         receiver(shizukuReceiver) to "shizukuBinderReceive",
         receiver(rootServiceReceiver.classDef.type) to "rootServiceReceive",
         receiver(hardwareReceiver.classDef.type) to "hardwareReceive",
-    )
+    ) + mapOf(receiver(usbReceiverType) to "usbReceive").filterKeys { it.callsVmRunner() }
     return stubs to virtualizedMethods
 }

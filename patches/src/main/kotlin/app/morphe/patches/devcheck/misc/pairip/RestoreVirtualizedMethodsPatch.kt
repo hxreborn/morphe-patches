@@ -23,7 +23,7 @@ private val RESTORED_SOURCES = listOf(
     "DevCheckRestored\$HardwareReload.smali",
 )
 
-private val stringResourceRead = Regex("""sget ([vp]\d+), Lstub/StringRes;->(\w+):I""")
+private val resourceRead = Regex("""sget ([vp]\d+), Lstub/(String|Id|Color|Attr)Res;->(\w+):I""")
 
 private lateinit var restoredSmali: List<String>
 
@@ -39,8 +39,9 @@ private val resolveRestoredMethodsPatch = patch {
             }
             val smali = replacements
                 .fold(template) { smali, (stub, real) -> smali.replace(stub, real) }
-                .replace(stringResourceRead) { read ->
-                    "const ${read.groupValues[1]}, ${resourceId(ResourceType.STRING, read.groupValues[2])}"
+                .replace(resourceRead) { read ->
+                    val type = ResourceType.fromValue(read.groupValues[2].lowercase())
+                    "const ${read.groupValues[1]}, ${resourceId(type, read.groupValues[3])}"
                 }
             check("Lstub/" !in smali) { "Unresolved stub reference in $name" }
             smali

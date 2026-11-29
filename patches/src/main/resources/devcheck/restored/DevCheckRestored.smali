@@ -2602,3 +2602,499 @@
     :goto_1
     return-void
 .end method
+
+.method public static usbReceive(Lstub/UsbReceiver;Landroid/content/Context;Landroid/content/Intent;)V
+    .registers 6
+    iget-byte v0, p0, Lstub/UsbReceiver;->mode:B
+    iget-object v1, p0, Lstub/UsbReceiver;->activity:Lstub/UsbActivity;
+    if-eqz v0, :devices
+    invoke-static {v1, p2}, LDevCheckRestored;->usbBasics(Lstub/UsbActivity;Landroid/content/Intent;)V
+    invoke-static {v1, p2}, LDevCheckRestored;->usbPower(Lstub/UsbActivity;Landroid/content/Intent;)V
+    return-void
+    :devices
+    invoke-static {v1, p2}, LDevCheckRestored;->usbDevices(Lstub/UsbActivity;Landroid/content/Intent;)V
+    return-void
+.end method
+
+.method public static usbDevices(Lstub/UsbActivity;Landroid/content/Intent;)V
+    .registers 7
+    invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+    move-result-object v0
+    const-string v1, "android.hardware.usb.action.USB_DEVICE_ATTACHED"
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :detached
+    invoke-virtual {p0}, Lstub/UsbActivity;->refresh()V
+    iget-object v1, p0, Lstub/UsbActivity;->handler:Landroid/os/Handler;
+    iget-object v2, p0, Lstub/UsbActivity;->refreshTask:Ljava/lang/Runnable;
+    const-wide/16 v3, 0x7d0
+    invoke-virtual {v1, v2, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    return-void
+    :detached
+    const-string v1, "android.hardware.usb.action.USB_DEVICE_DETACHED"
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :done
+    invoke-virtual {p0}, Lstub/UsbActivity;->refresh()V
+    :done
+    return-void
+.end method
+
+.method public static usbSet(Lstub/UsbActivity;ILjava/lang/String;)V
+    .registers 5
+    invoke-virtual {p0, p1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+    move-result-object v0
+    check-cast v0, Landroid/widget/TextView;
+    invoke-virtual {v0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    return-void
+.end method
+
+.method public static usbLabeled(Lstub/UsbActivity;ILjava/lang/String;)Ljava/lang/String;
+    .registers 6
+    new-instance v0, Ljava/lang/StringBuilder;
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {p0, p1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v1, " "
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public static usbFahrenheit()Z
+    .registers 3
+    :try_start_0
+    sget-object v0, Lstub/ProviderPrefs;->instance:Lstub/ProviderPrefs;
+    const-string v1, "prefFahrenheit"
+    invoke-virtual {v0, v1}, Lstub/ProviderPrefs;->getBoolean(Ljava/lang/String;)Z
+    move-result v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    return v0
+    :catch_0
+    const/4 v0, 0x0
+    return v0
+.end method
+
+.method public static usbBasics(Lstub/UsbActivity;Landroid/content/Intent;)V
+    .registers 10
+    const/4 v1, 0x0
+    const-string v0, "level"
+    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
+    move-result v0
+    const-string v2, "scale"
+    const/4 v3, -0x1
+    invoke-virtual {p1, v2, v3}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
+    move-result v2
+    int-to-float v0, v0
+    const/high16 v3, 0x42c80000
+    mul-float/2addr v0, v3
+    int-to-float v2, v2
+    div-float/2addr v0, v2
+    float-to-int v0, v0
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object v0
+    const-string v2, "%"
+    invoke-virtual {v0, v2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    sget v2, Lstub/StringRes;->battery_level:I
+    invoke-static {p0, v2, v0}, LDevCheckRestored;->usbLabeled(Lstub/UsbActivity;ILjava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    sget v2, Lstub/IdRes;->bat_level:I
+    invoke-static {p0, v2, v0}, LDevCheckRestored;->usbSet(Lstub/UsbActivity;ILjava/lang/String;)V
+    const-string v0, "temperature"
+    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
+    move-result v0
+    div-int/lit8 v0, v0, 0xa
+    invoke-static {}, LDevCheckRestored;->usbFahrenheit()Z
+    move-result v2
+    if-eqz v2, :celsius
+    int-to-double v2, v0
+    const-wide v4, 0x3ffccccccccccccdL
+    mul-double/2addr v2, v4
+    const-wide/high16 v4, 0x4040000000000000L
+    add-double/2addr v2, v4
+    double-to-int v2, v2
+    invoke-static {v2}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object v2
+    const-string v3, "°F"
+    goto :temperature_unit
+    :celsius
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object v2
+    const-string v3, "°C"
+    :temperature_unit
+    invoke-virtual {v2, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
+    sget v3, Lstub/StringRes;->temperature:I
+    invoke-static {p0, v3, v2}, LDevCheckRestored;->usbLabeled(Lstub/UsbActivity;ILjava/lang/String;)Ljava/lang/String;
+    move-result-object v2
+    sget v3, Lstub/IdRes;->bat_temp:I
+    invoke-static {p0, v3, v2}, LDevCheckRestored;->usbSet(Lstub/UsbActivity;ILjava/lang/String;)V
+    const-string v0, "plugged"
+    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
+    move-result v0
+    const-string v2, "status"
+    invoke-virtual {p1, v2, v1}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
+    move-result v2
+    const-string v3, ""
+    const/4 v4, 0x1
+    if-ne v0, v4, :plugged_usb
+    sget v5, Lstub/StringRes;->ac:I
+    goto :plugged_read
+    :plugged_usb
+    const/4 v4, 0x2
+    if-ne v0, v4, :plugged_wireless
+    sget v5, Lstub/StringRes;->usb:I
+    goto :plugged_read
+    :plugged_wireless
+    const/4 v4, 0x4
+    if-ne v0, v4, :plugged_done
+    sget v5, Lstub/StringRes;->wireless:I
+    :plugged_read
+    invoke-virtual {p0, v5}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+    move-result-object v3
+    :plugged_done
+    const-string v4, "NA"
+    const/4 v6, 0x2
+    if-ne v2, v6, :status_discharging
+    sget v5, Lstub/StringRes;->charging:I
+    goto :status_read
+    :status_discharging
+    const/4 v6, 0x3
+    if-ne v2, v6, :status_full
+    sget v5, Lstub/StringRes;->discharging:I
+    goto :status_read
+    :status_full
+    const/4 v6, 0x5
+    if-ne v2, v6, :status_not_charging
+    sget v5, Lstub/StringRes;->full:I
+    goto :status_read
+    :status_not_charging
+    const/4 v6, 0x4
+    if-ne v2, v6, :status_unknown
+    sget v5, Lstub/StringRes;->not_charging:I
+    goto :status_read
+    :status_unknown
+    const/4 v6, 0x1
+    if-ne v2, v6, :status_done
+    sget v5, Lstub/StringRes;->unknown:I
+    :status_read
+    invoke-virtual {p0, v5}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+    move-result-object v4
+    :status_done
+    const-string v5, " "
+    invoke-virtual {v4, v5}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
+    invoke-virtual {v4, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
+    sget v5, Lstub/IdRes;->bat_status:I
+    invoke-static {p0, v5, v4}, LDevCheckRestored;->usbSet(Lstub/UsbActivity;ILjava/lang/String;)V
+    return-void
+.end method
+
+.method public static usbVoltage(Landroid/content/Intent;)F
+    .registers 5
+    const-string v0, "voltage"
+    const/4 v1, -0x1
+    invoke-virtual {p0, v0, v1}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
+    move-result v0
+    if-gtz v0, :valid
+    const/high16 v0, -0x40800000
+    return v0
+    :valid
+    int-to-float v0, v0
+    const/high16 v1, 0x447a0000
+    div-float/2addr v0, v1
+    const/high16 v1, 0x40c00000
+    cmpg-float v2, v0, v1
+    if-ltz v2, :done
+    const/high16 v1, 0x3f000000
+    mul-float/2addr v0, v1
+    :done
+    return v0
+.end method
+
+.method public static usbCurrent(Lstub/UsbActivity;II)I
+    .registers 8
+    :try_start_0
+    const-string v0, "batterymanager"
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+    move-result-object v0
+    check-cast v0, Landroid/os/BatteryManager;
+    const/4 v1, 0x2
+    invoke-virtual {v0, v1}, Landroid/os/BatteryManager;->getIntProperty(I)I
+    move-result v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    invoke-static {v0}, Ljava/lang/Math;->abs(I)I
+    move-result v1
+    const/16 v2, 0x2710
+    if-lt v1, v2, :scaled
+    div-int/lit16 v0, v0, 0x3e8
+    :scaled
+    if-ltz v0, :signed
+    const/16 v2, 0xa
+    if-ge v0, v2, :signed
+    mul-int/lit16 v0, v0, 0x3e8
+    :signed
+    if-lez v0, :non_positive
+    const/4 v1, 0x3
+    if-eq p1, v1, :negate
+    const/4 v1, 0x4
+    if-eq p1, v1, :negate
+    const/4 v1, 0x1
+    if-eq p2, v1, :done
+    const/4 v1, 0x2
+    if-eq p2, v1, :done
+    const/4 v1, 0x4
+    if-eq p2, v1, :done
+    :negate
+    neg-int v0, v0
+    return v0
+    :non_positive
+    if-gez v0, :done
+    const/4 v1, 0x2
+    if-ne p1, v1, :done
+    neg-int v0, v0
+    :done
+    return v0
+    :catch_0
+    const/high16 v0, -0x80000000
+    return v0
+.end method
+
+.method public static usbMaxCurrent(I)Ljava/lang/String;
+    .registers 6
+    const v0, 0xf4240
+    if-le p0, v0, :milliamps
+    int-to-double v0, p0
+    const-wide v2, 0x412e848000000000L
+    div-double/2addr v0, v2
+    invoke-static {v0, v1}, Ljava/lang/String;->valueOf(D)Ljava/lang/String;
+    move-result-object v0
+    const-string v1, " A"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+    :milliamps
+    const v0, 0x186a0
+    if-le p0, v0, :raw
+    div-int/lit16 v0, p0, 0x3e8
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object v0
+    const-string v1, " mA"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+    :raw
+    invoke-static {p0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public static usbMaxVoltage(I)Ljava/lang/String;
+    .registers 6
+    const v0, 0xf4240
+    if-le p0, v0, :raw
+    int-to-double v0, p0
+    const-wide v2, 0x412e848000000000L
+    div-double/2addr v0, v2
+    invoke-static {v0, v1}, Ljava/lang/String;->valueOf(D)Ljava/lang/String;
+    move-result-object v0
+    const-string v1, " V"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+    :raw
+    invoke-static {p0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public static usbSecondaryColor(Lstub/UsbActivity;)I
+    .registers 5
+    new-instance v0, Landroid/util/TypedValue;
+    invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
+    invoke-virtual {p0}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+    move-result-object v1
+    sget v2, Lstub/AttrRes;->textSecondary:I
+    const/4 v3, 0x1
+    invoke-virtual {v1, v2, v0, v3}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
+    move-result v1
+    if-eqz v1, :fallback
+    iget v0, v0, Landroid/util/TypedValue;->data:I
+    return v0
+    :fallback
+    const v0, -0x777778
+    return v0
+.end method
+
+.method public static usbPower(Lstub/UsbActivity;Landroid/content/Intent;)V
+    .registers 16
+    const/4 v1, 0x0
+    const-string v0, "status"
+    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
+    move-result v0
+    const-string v2, "plugged"
+    invoke-virtual {p1, v2, v1}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
+    move-result v2
+    invoke-static {p1}, LDevCheckRestored;->usbVoltage(Landroid/content/Intent;)F
+    move-result v3
+    const/high16 v4, 0x40400000
+    cmpl-float v5, v3, v4
+    if-lez v5, :voltage_unavailable
+    const/high16 v4, 0x40c00000
+    cmpg-float v5, v3, v4
+    if-gez v5, :voltage_unavailable
+    new-instance v4, Ljava/text/DecimalFormat;
+    const-string v5, "0.000"
+    invoke-direct {v4, v5}, Ljava/text/DecimalFormat;-><init>(Ljava/lang/String;)V
+    float-to-double v6, v3
+    invoke-virtual {v4, v6, v7}, Ljava/text/NumberFormat;->format(D)Ljava/lang/String;
+    move-result-object v4
+    const-string v5, " V"
+    invoke-virtual {v4, v5}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
+    sget v5, Lstub/StringRes;->voltage:I
+    invoke-static {p0, v5, v4}, LDevCheckRestored;->usbLabeled(Lstub/UsbActivity;ILjava/lang/String;)Ljava/lang/String;
+    move-result-object v4
+    goto :voltage_set
+    :voltage_unavailable
+    sget v5, Lstub/StringRes;->not_avail:I
+    invoke-virtual {p0, v5}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+    move-result-object v4
+    :voltage_set
+    sget v5, Lstub/IdRes;->bat_voltage:I
+    invoke-static {p0, v5, v4}, LDevCheckRestored;->usbSet(Lstub/UsbActivity;ILjava/lang/String;)V
+    sget v4, Lstub/StringRes;->not_avail:I
+    invoke-virtual {p0, v4}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+    move-result-object v4
+    const-string v5, ""
+    invoke-static {p0, v0, v2}, LDevCheckRestored;->usbCurrent(Lstub/UsbActivity;II)I
+    move-result v6
+    const/high16 v7, -0x80000000
+    if-eq v6, v7, :current_ready
+    sget v7, Lstub/StringRes;->current:I
+    invoke-static {v6}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object v8
+    const-string v9, " mA"
+    invoke-virtual {v8, v9}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v8
+    invoke-static {p0, v7, v8}, LDevCheckRestored;->usbLabeled(Lstub/UsbActivity;ILjava/lang/String;)Ljava/lang/String;
+    move-result-object v4
+    if-eqz v6, :current_ready
+    const/4 v7, 0x2
+    if-ne v0, v7, :current_ready
+    const/high16 v7, 0x40400000
+    cmpl-float v8, v3, v7
+    if-lez v8, :current_ready
+    const/high16 v7, 0x40c00000
+    cmpg-float v8, v3, v7
+    if-gez v8, :current_ready
+    int-to-float v7, v6
+    const/high16 v8, 0x447a0000
+    div-float/2addr v7, v8
+    mul-float/2addr v7, v3
+    const/4 v8, 0x0
+    cmpl-float v8, v7, v8
+    if-lez v8, :current_ready
+    const/high16 v8, 0x43020000
+    cmpg-float v8, v7, v8
+    if-gez v8, :current_ready
+    new-instance v8, Ljava/text/DecimalFormat;
+    const-string v9, "###.#"
+    invoke-direct {v8, v9}, Ljava/text/DecimalFormat;-><init>(Ljava/lang/String;)V
+    float-to-double v10, v7
+    invoke-virtual {v8, v10, v11}, Ljava/text/NumberFormat;->format(D)Ljava/lang/String;
+    move-result-object v8
+    const-string v9, " W"
+    invoke-virtual {v8, v9}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v8
+    sget v9, Lstub/StringRes;->power:I
+    invoke-static {p0, v9, v8}, LDevCheckRestored;->usbLabeled(Lstub/UsbActivity;ILjava/lang/String;)Ljava/lang/String;
+    move-result-object v5
+    :current_ready
+    sget v7, Lstub/IdRes;->bat_current:I
+    invoke-virtual {p0, v7}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+    move-result-object v7
+    check-cast v7, Landroid/widget/TextView;
+    sget v8, Lstub/IdRes;->bat_power:I
+    invoke-virtual {p0, v8}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+    move-result-object v8
+    check-cast v8, Landroid/widget/TextView;
+    const-string v9, "NA"
+    invoke-virtual {v4, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v9
+    const/16 v10, 0x8
+    if-eqz v9, :current_visible
+    invoke-virtual {v7, v10}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {v8, v10}, Landroid/view/View;->setVisibility(I)V
+    goto :max_input
+    :current_visible
+    invoke-virtual {v7, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v8, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :max_input
+    sget v7, Lstub/IdRes;->bat_max_current:I
+    invoke-virtual {p0, v7}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+    move-result-object v7
+    check-cast v7, Landroid/widget/TextView;
+    const/4 v9, -0x1
+    const-string v4, "max_charging_current"
+    invoke-virtual {p1, v4, v9}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
+    move-result v4
+    const-string v5, "max_charging_voltage"
+    invoke-virtual {p1, v5, v9}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
+    move-result v5
+    if-lez v4, :max_hidden
+    if-lez v5, :max_hidden
+    const/4 v9, 0x0
+    invoke-virtual {v7, v9}, Landroid/view/View;->setVisibility(I)V
+    invoke-static {v4}, LDevCheckRestored;->usbMaxCurrent(I)Ljava/lang/String;
+    move-result-object v4
+    invoke-static {v5}, LDevCheckRestored;->usbMaxVoltage(I)Ljava/lang/String;
+    move-result-object v5
+    const-string v9, "/"
+    invoke-virtual {v4, v9}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
+    invoke-virtual {v4, v5}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
+    sget v5, Lstub/StringRes;->max_input:I
+    invoke-static {p0, v5, v4}, LDevCheckRestored;->usbLabeled(Lstub/UsbActivity;ILjava/lang/String;)Ljava/lang/String;
+    move-result-object v4
+    invoke-virtual {v7, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    goto :charger_state
+    :max_hidden
+    invoke-virtual {v7, v10}, Landroid/view/View;->setVisibility(I)V
+    :charger_state
+    sget v4, Lstub/IdRes;->charging_container:I
+    invoke-virtual {p0, v4}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+    move-result-object v4
+    sget v5, Lstub/IdRes;->placeholder:I
+    invoke-virtual {p0, v5}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+    move-result-object v5
+    if-nez v2, :plugged_in
+    sget v6, Lstub/ColorRes;->red_text:I
+    invoke-virtual {p0, v6}, Landroid/content/Context;->getColor(I)I
+    move-result v6
+    invoke-virtual {v8, v6}, Landroid/widget/TextView;->setTextColor(I)V
+    sget v6, Lstub/StringRes;->connect_charger:I
+    invoke-virtual {p0, v6}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+    move-result-object v6
+    invoke-virtual {v8, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v4, v10}, Landroid/view/View;->setVisibility(I)V
+    const/4 v6, 0x0
+    invoke-virtual {v5, v6}, Landroid/view/View;->setVisibility(I)V
+    return-void
+    :plugged_in
+    const/4 v6, 0x0
+    invoke-virtual {v4, v6}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {v5, v10}, Landroid/view/View;->setVisibility(I)V
+    invoke-static {p0}, LDevCheckRestored;->usbSecondaryColor(Lstub/UsbActivity;)I
+    move-result v6
+    invoke-virtual {v8, v6}, Landroid/widget/TextView;->setTextColor(I)V
+    return-void
+.end method

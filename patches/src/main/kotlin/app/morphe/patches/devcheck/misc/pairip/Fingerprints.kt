@@ -19,6 +19,7 @@ import com.android.tools.smali.dexlib2.Opcode
 
 internal const val CPU_TIME_ACTIVITY = "Lflar2/devcheck/cputimes/CPUTimeActivity;"
 internal const val SENSOR_ACTIVITY = "Lflar2/devcheck/sensors/SensorActivity;"
+internal const val USB_ACTIVITY = "Lflar2/devcheck/tools/USBActivity;"
 
 private const val STRING = "Ljava/lang/String;"
 
@@ -442,4 +443,25 @@ internal fun notifyDataSetChangedFingerprint(adapterClass: String) = Fingerprint
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = emptyList(),
+)
+
+internal object UsbReceiverRegistrationFingerprint : Fingerprint(
+    definingClass = USB_ACTIVITY,
+    name = "onResume",
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = USB_ACTIVITY),
+        methodCall(name = "registerReceiver"),
+    ),
+)
+
+internal object UsbDeviceRefreshFingerprint : Fingerprint(
+    definingClass = USB_ACTIVITY,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(name = "getInputDeviceIds"),
+        methodCall(name = "getDeviceList"),
+    ),
 )
