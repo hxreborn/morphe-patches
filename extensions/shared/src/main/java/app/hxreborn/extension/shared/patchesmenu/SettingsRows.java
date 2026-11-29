@@ -84,8 +84,7 @@ public abstract class SettingsRows {
             SwitchChangeListener listener) {
         LinearLayout row = baseRow(card, iconId);
         addTitleAndDescription(row, title, description);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(this.style.dp(SWITCH_WIDTH_DP),
-                this.style.dp(SWITCH_HEIGHT_DP));
+        LinearLayout.LayoutParams params = switchLayoutParams();
         params.setMarginStart(this.style.dp(SWITCH_START_MARGIN_DP));
         attachSwitch(row, checked, this.style.accent, listener, params);
         row.setBackground(this.style.ripple(0));
@@ -124,6 +123,10 @@ public abstract class SettingsRows {
 
     protected abstract void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params);
+
+    protected LinearLayout.LayoutParams switchLayoutParams() {
+        return new LinearLayout.LayoutParams(this.style.dp(SWITCH_WIDTH_DP), this.style.dp(SWITCH_HEIGHT_DP));
+    }
 
     private LinearLayout baseRow(LinearLayout card, int iconId) {
         if (card.getChildCount() > 0) {
