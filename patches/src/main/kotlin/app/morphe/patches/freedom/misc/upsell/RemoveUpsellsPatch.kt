@@ -7,22 +7,14 @@ package app.morphe.patches.freedom.misc.upsell
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.arm64.Arm64
 import app.morphe.patches.shared.misc.dart.DART_AOT_LIBRARY
+import app.morphe.patches.shared.misc.dart.NativeMethods
 import app.morphe.patches.shared.misc.dart.dartAotLibrary
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.readInt
 import app.morphe.patches.shared.replaceMasked
-
-internal val ONBOARDING_PAYWALL_CALL =
-    ("403f40f9002c4af9504b40f91f00106b810000546237409142cc40f9a8f5199401f040b8" +
-        "21801c8b3f00166b20160054207044b800801c8b504b40f91f00106ba015005401f05ff8" +
-        "217c4cd3f00300aae00301aae10310aa62834091424841f9c3c200911e0440d1be7a7ef8" +
-        "c0033fd6e10300aaa1831df803f31994").hexToByteArray()
-
-internal val ONBOARDING_PAYWALL_CALL_MASK =
-    ("ffffffffff03c0ffffffffffffffffff1f0000ffff03c0ffff03c0ff000000fcffffffff" +
-        "ffffffffffffffff1f0000ffff0fe0ffffffffffffffffffffffffff1f0000ffffffffff" +
-        "ffffffffffffffffffffffffffffffffff03c0ffff03c0ffffffffffffffffffffffffff" +
-        "ffffffffffffffffffffffff000000fc").hexToByteArray()
+import app.morphe.patches.shared.writeInt
 
 internal val OUTRO_STEP_LIST =
     ("e10316aac20080d2325f1794e20300aaa0035ff8a2831ff840f000b8a0035ef8403001b8" +
@@ -56,11 +48,28 @@ internal const val TODAY_FREE_USER_CALL_OFFSET = 24
 
 internal const val SETTINGS_FREE_USER_CALL_OFFSET = 16
 
-internal val BRANCH_PAST_ONBOARDING_PAYWALL = "1f000014".hexToByteArray()
-
 internal val OUTRO_LENGTH_ONE_STEP = "400080d2".hexToByteArray()
 
 internal const val OUTRO_LENGTH_OFFSET = 72
+
+private const val ONBOARDING_PAYWALL_CLOSED_LOG = "Onboarding paywall closed"
+private const val BRANCH_REGISTER_WITH_LINK = 0xd63f0000.toInt()
+private const val BRANCH_REGISTER_MASK = 0xfffffc1f.toInt()
+private const val MOVE_X1_FROM_X0 = 0xaa0003e1.toInt()
+
+internal fun ByteArray.skipOnboardingPaywall() {
+    val methods = NativeMethods(this)
+    val function = methods.single(ONBOARDING_PAYWALL_CLOSED_LOG)
+    val dispatch = (function.start until function.end step Arm64.INSTRUCTION_BYTES)
+        .singleOrNull { readInt(it) and BRANCH_REGISTER_MASK == BRANCH_REGISTER_WITH_LINK }
+        ?: throw PatchException("Expected one dynamic call in the onboarding paywall function")
+    if (readInt(dispatch + Arm64.INSTRUCTION_BYTES) != MOVE_X1_FROM_X0) {
+        throw PatchException("Expected the onboarding paywall result to be moved out of the call result")
+    }
+    val awaitCall = methods.calls(function).firstOrNull { it > dispatch }
+        ?: throw PatchException("Expected an await after the onboarding paywall call")
+    writeInt(dispatch, Arm64.branch((awaitCall + Arm64.INSTRUCTION_BYTES - dispatch) / Arm64.INSTRUCTION_BYTES))
+}
 
 @Suppress("unused")
 val removeUpsellsPatch = patch(
@@ -73,12 +82,9 @@ val removeUpsellsPatch = patch(
     execute {
         val library = dartAotLibrary()
 
-        val callPatched = library.replaceMasked(
-            ONBOARDING_PAYWALL_CALL,
-            ONBOARDING_PAYWALL_CALL_MASK,
-            mapOf(0 to BRANCH_PAST_ONBOARDING_PAYWALL),
-        )
-        if (!callPatched) throw PatchException("Could not find the onboarding paywall call in $DART_AOT_LIBRARY")
+        val bytes = library.readBytes()
+        bytes.skipOnboardingPaywall()
+        library.writeBytes(bytes)
 
         val outroPatched = library.replaceMasked(
             OUTRO_STEP_LIST,
