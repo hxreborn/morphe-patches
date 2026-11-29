@@ -69,7 +69,7 @@ public final class SearchSuggestionsTest {
                 SectionType.POPULAR_CAMPAIGNS, SectionType.NEW_CAMPAIGNS, SectionType.TOPICS,
                 SectionType.RECOMMENDED_CAMPAIGNS, SectionType.CURATED_GUIDES };
         for (SectionType type : suggestions) {
-            assertTrue(type.name(), SearchSuggestions.filterItems(items, type, null).isEmpty());
+            assertTrue(type.name(), SearchSuggestions.filterItems(null, type, items).isEmpty());
         }
     }
 
@@ -79,8 +79,8 @@ public final class SearchSuggestionsTest {
         DisplayType[] topics = { DisplayType.ONE_ROW_TOPIC_CAROUSEL, DisplayType.TWO_ROW_TOPIC_CAROUSEL,
                 DisplayType.HIGHLIGHTED_ONE_ROW_TOPIC_CAROUSEL };
         for (DisplayType type : topics) {
-            assertTrue(type.name(), SearchSuggestions.filterItems(items, null, type).isEmpty());
-            assertTrue(type.name(), SearchSuggestions.filterItems(items, SectionType.UNKNOWN, type).isEmpty());
+            assertTrue(type.name(), SearchSuggestions.filterItems(type, null, items).isEmpty());
+            assertTrue(type.name(), SearchSuggestions.filterItems(type, SectionType.UNKNOWN, items).isEmpty());
         }
     }
 
@@ -88,35 +88,35 @@ public final class SearchSuggestionsTest {
     public void preserveTopicCarouselsWhenDisabled() {
         PatchSettings.setEnabled(SearchSuggestions.HIDE_SEARCH_SUGGESTIONS, false);
         List<Object> items = Collections.singletonList(new Object());
-        assertSame(items, SearchSuggestions.filterItems(items, null, DisplayType.TWO_ROW_TOPIC_CAROUSEL));
+        assertSame(items, SearchSuggestions.filterItems(DisplayType.TWO_ROW_TOPIC_CAROUSEL, null, items));
     }
 
     @Test
     public void preserveUnknownSectionsWithOtherDisplays() {
         List<Object> items = Collections.singletonList(new Object());
         assertSame(items,
-                SearchSuggestions.filterItems(items, SectionType.UNKNOWN, DisplayType.TILE_CAMPAIGN_CAROUSEL));
+                SearchSuggestions.filterItems(DisplayType.TILE_CAMPAIGN_CAROUSEL, SectionType.UNKNOWN, items));
     }
 
     @Test
     public void keepOriginalItemsWhenDisabled() {
         PatchSettings.setEnabled(SearchSuggestions.HIDE_SEARCH_SUGGESTIONS, false);
         List<Object> items = Collections.singletonList(new Object());
-        assertSame(items, SearchSuggestions.filterItems(items, SectionType.POPULAR_CAMPAIGNS, null));
+        assertSame(items, SearchSuggestions.filterItems(null, SectionType.POPULAR_CAMPAIGNS, items));
     }
 
     @Test
     public void preservePersonalSections() {
         List<Object> items = Collections.singletonList(new Object());
-        assertSame(items, SearchSuggestions.filterItems(items, SectionType.RECENTLY_VISITED_CAMPAIGNS, null));
-        assertSame(items, SearchSuggestions.filterItems(items, SectionType.YOUR_CREATORS, null));
+        assertSame(items, SearchSuggestions.filterItems(null, SectionType.RECENTLY_VISITED_CAMPAIGNS, items));
+        assertSame(items, SearchSuggestions.filterItems(null, SectionType.YOUR_CREATORS, items));
     }
 
     @Test
     public void preserveUnknownSections() {
         List<Object> items = Collections.singletonList(new Object());
-        assertSame(items, SearchSuggestions.filterItems(items, SectionType.UNKNOWN, null));
-        assertSame(items, SearchSuggestions.filterItems(items, null, null));
+        assertSame(items, SearchSuggestions.filterItems(null, SectionType.UNKNOWN, items));
+        assertSame(items, SearchSuggestions.filterItems(null, null, items));
     }
 
     @Test

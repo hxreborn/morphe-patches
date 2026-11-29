@@ -4,16 +4,16 @@
  */
 package app.morphe.patches.patreon.layout.search
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.patreon.misc.settings.markFeaturePatched
 import app.morphe.patches.patreon.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.smali.replaceMethod
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/patreon/SearchSuggestions;"
-private const val ITEMS_GETTER_REGISTERS = 3
 
 @Suppress("unused")
 val hideSearchSuggestionsPatch: Patch = patch(
@@ -25,25 +25,16 @@ val hideSearchSuggestionsPatch: Patch = patch(
 
     execute {
         markFeaturePatched(EXTENSION_CLASS_DESCRIPTOR, hideSearchSuggestionsPatch)
-        val itemsGetter = ExploreSectionItemsFingerprint.matchAll(1..1).single()
-        val sectionTypeGetter = ExploreSectionTypeFingerprint.matchAll(1..1).single()
-        val displayTypeGetter = ExploreSectionDisplayTypeFingerprint.matchAll(1..1).single()
-        val (itemsRead) = itemsGetter.instructionMatches
-        val (sectionTypeRead) = sectionTypeGetter.instructionMatches
-        val (displayTypeRead) = displayTypeGetter.instructionMatches
-        val itemsField = itemsRead.fieldReference
-        val sectionTypeField = sectionTypeRead.fieldReference
-        val displayTypeField = displayTypeRead.fieldReference
-        mutableClassDefBy(itemsGetter.method.definingClass).replaceMethod(
-            itemsGetter.method.name,
-            ITEMS_GETTER_REGISTERS,
+        val constructor = ExploreSectionConstructorFingerprint.method
+        val (displayType, sectionType) = constructor.parameterTypes.slice(5..6).map { classDefBy(it.toString()) }
+        if (displayType.sourceFile != "ExploreSectionDisplayType.kt" || sectionType.sourceFile != "ExploreSectionType.kt") {
+            throw PatchException("Explore section constructor parameters are not the display type and section type")
+        }
+        constructor.addInstructions(
+            0,
             """
-                iget-object v0, p0, $sectionTypeField
-                iget-object v1, p0, $displayTypeField
-                iget-object p0, p0, $itemsField
-                invoke-static { p0, v0, v1 }, $EXTENSION_CLASS_DESCRIPTOR->filterItems(Ljava/util/List;Ljava/lang/Enum;Ljava/lang/Enum;)Ljava/util/List;
-                move-result-object p0
-                return-object p0
+                invoke-static/range { p6 .. p8 }, $EXTENSION_CLASS_DESCRIPTOR->filterItems(Ljava/lang/Enum;Ljava/lang/Enum;Ljava/util/List;)Ljava/util/List;
+                move-result-object p8
             """,
         )
     }

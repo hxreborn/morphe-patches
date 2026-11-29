@@ -49,7 +49,7 @@ public final class SearchSuggestions {
         return PatchSettings.isEnabled(HIDE_SEARCH_SUGGESTIONS, true);
     }
 
-    public static List<?> filterItems(List<?> items, Enum<?> sectionType, Enum<?> displayType) {
+    public static List<?> filterItems(Enum<?> displayType, Enum<?> sectionType, List<?> items) {
         boolean suggestedSection = sectionType != null && SUGGESTION_TYPES.contains(sectionType.name());
         boolean topicCarousel = displayType != null && TOPIC_DISPLAYS.contains(displayType.name());
         if ((suggestedSection || topicCarousel) && isEnabled()) {
