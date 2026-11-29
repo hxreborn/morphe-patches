@@ -9,3 +9,7 @@ import app.morphe.patcher.patch.patch
 internal val pepperDealLinksExtensionPatch = patch {
     extendWith("extensions/hxreborn/pepper-deal-links.mpe")
 }
+
+internal val pepperPrivacyExtensionPatch = patch {
+    extendWith("extensions/hxreborn/pepper-privacy.mpe")
+}
