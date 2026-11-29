@@ -171,7 +171,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSection(column, "Privacy", privacy);
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_aliexpress_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmReset);
+                () -> confirmReset(PatchSettings::resetToDefaults, () -> refreshContent(this.scroll), null));
         this.rows.valueRow(about, "hx_aliexpress_ic_info", "App version", appVersion());
         this.rows.valueRow(about, "hx_aliexpress_ic_bundle", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         column.addView(this.rows.sectionHeader("About"));
@@ -186,7 +186,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private void addSwitch(LinearLayout card, String icon, String title, String description, String key) {
         this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(key),
-                (button, checked) -> PatchSettings.setEnabled(key, checked));
+                (checked) -> PatchSettings.setEnabled(key, checked));
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {
@@ -208,21 +208,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
     }
 
-    private void confirmReset() {
-        AlertDialog confirmation = new AlertDialog.Builder(this.activity).setTitle("Reset to defaults?")
-            .setMessage(PatchesMenuText.RESET_DESCRIPTION)
-            .setNegativeButton("Cancel", null)
-            .setPositiveButton("Reset", (dialog, which) -> {
-                PatchSettings.resetToDefaults();
-                refreshContent(this.scroll);
-            })
-            .show();
-        styleButtons(confirmation);
-    }
-
-    private void styleButtons(AlertDialog dialog) {
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
+    @Override
+    protected void styleConfirmation(AlertDialog dialog) {
+        super.styleConfirmation(dialog);
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(this.style.accent);
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(this.style.accent);
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTypeface(this.style.medium);
