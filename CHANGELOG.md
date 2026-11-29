@@ -1,3 +1,10 @@
+## [1.90.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.90.0-dev.4...v1.90.0-dev.5) (2026-11-29)
+
+### New Features
+
+* **Proton - Floating navigation bar:** show restart dialog on change ([e0fbc89](https://github.com/hxreborn/morphe-patches/commit/e0fbc895cfd1f83bfac35583595af03eb3598d00))
+* **Proton - Floating navigation bar:** use capsule bar and highlight ([3d807c1](https://github.com/hxreborn/morphe-patches/commit/3d807c1a4b4d011311fd48b46f625abaae74b1f8))
+
 ## [1.90.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.90.0-dev.3...v1.90.0-dev.4) (2026-11-28)
 
 ### New Features
