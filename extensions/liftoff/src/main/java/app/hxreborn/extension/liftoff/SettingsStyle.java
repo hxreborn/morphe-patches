@@ -20,52 +20,27 @@
  */
 package app.hxreborn.extension.liftoff;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
-import android.os.Build;
 import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.style.CharacterStyle;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
-import app.hxreborn.extension.shared.Dimensions;
-
-final class SettingsStyle {
+final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
     static final float TITLE_SP = 24;
     static final float MESSAGE_SP = 14;
 
     static final float BUTTON_SP = 14;
-
-    static final float BAR_TITLE_SP = 24;
-
-    static final float SECTION_SP = 14;
-
-    static final float ROW_TITLE_SP = 17;
-
-    static final float BODY_SP = 14;
-
-    static final int SCREEN_INSET_DP = 16;
-
-    static final int CARD_RADIUS_DP = 16;
-
-    static final int ICON_DP = 24;
 
     private static final int BUTTON_PADDING_DP = 16;
 
@@ -75,66 +50,37 @@ final class SettingsStyle {
 
     private static final int RIPPLE_ALPHA = 48;
 
-    private static final int OPAQUE_ALPHA = 255;
-
-    private static final int CARD_TINT_PERCENT = 7;
-
-    private static final int PERCENT = 100;
-
-    private static final int SECONDARY_TEXT_ALPHA = 179;
-
     private static final int SWITCH_TRACK_ALPHA = 128;
 
     private static final int SWITCH_OFF_THUMB_ALPHA = 153;
 
     private static final int SWITCH_ICON_DP = 16;
 
-    final int screenBackground;
-
-    final int cardSurface;
-
-    final int divider;
-
-    final int primaryText;
-
-    final int secondaryText;
-
-    final int accent;
-
-    final boolean dark;
-
-    final Typeface medium;
-
-    private final Context context;
-
     private final Typeface regular;
 
     SettingsStyle(Context context, TextView template) {
-        this.context = context;
-        TextPaint hostText = hostTextPaint(template);
-        this.primaryText = hostText.getColor();
-        this.secondaryText = withAlpha(this.primaryText, SECONDARY_TEXT_ALPHA);
-        this.accent = this.primaryText;
-        View page = settingsPage(template);
-        this.screenBackground = pageBackground(page);
-        this.cardSurface = blend(this.screenBackground, this.primaryText);
-        this.divider = this.screenBackground;
-        this.dark = brightness(this.screenBackground) < brightness(this.primaryText);
-        this.regular = hostText.getTypeface();
-        this.medium = Typeface.create(this.regular, Typeface.BOLD);
+        this(context, new SettingsColors(template));
     }
 
-    int dp(float value) {
-        return Dimensions.dp(this.context, value);
+    private SettingsStyle(Context context, SettingsColors colors) {
+        super(context, colors.dark, colors.screenBackground, colors.cardSurface, colors.divider, colors.primaryText,
+                colors.secondaryText, colors.accent, colors.rippleColor, colors.medium);
+        this.regular = colors.regular;
     }
 
-    TextView text(String value, float sizeSp, int color, Typeface typeface) {
-        TextView view = new TextView(this.context);
-        view.setText(value);
-        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
-        view.setTextColor(color);
-        view.setTypeface((typeface != null) ? typeface : this.regular);
-        return view;
+    @Override
+    protected Typeface regularTypeface() {
+        return this.regular;
+    }
+
+    @Override
+    protected int rippleMaskColor() {
+        return this.primaryText;
+    }
+
+    @Override
+    protected int backIconResource() {
+        return iconResource("hx_liftoff_ic_back");
     }
 
     TextView textButton(String value, View.OnClickListener listener) {
@@ -145,30 +91,6 @@ final class SettingsStyle {
         button.setBackground(ripple(BUTTON_RADIUS_DP));
         button.setOnClickListener(listener);
         return button;
-    }
-
-    GradientDrawable rounded(int color, int radiusDp) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        drawable.setCornerRadius(dp(radiusDp));
-        return drawable;
-    }
-
-    Drawable ripple(int radiusDp) {
-        int color = Color.argb(RIPPLE_ALPHA, Color.red(this.primaryText), Color.green(this.primaryText),
-                Color.blue(this.primaryText));
-        return new RippleDrawable(ColorStateList.valueOf(color), null, rounded(this.primaryText, radiusDp));
-    }
-
-    @SuppressLint("DiscouragedApi")
-    Drawable hostIcon(String name, int tint) {
-        int identifier = this.context.getResources().getIdentifier(name, "drawable", this.context.getPackageName());
-        Drawable drawable = (identifier != 0) ? this.context.getDrawable(identifier) : null;
-        if (drawable != null) {
-            drawable = drawable.mutate();
-            drawable.setTint(tint);
-        }
-        return drawable;
     }
 
     void styleSwitch(Switch control) {
@@ -229,12 +151,6 @@ final class SettingsStyle {
         return paint;
     }
 
-    static void markHeading(View view) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            view.setAccessibilityHeading(true);
-        }
-    }
-
     private static ColorStateList checkedTint(int checked, int unchecked) {
         return new ColorStateList(new int[][] { { android.R.attr.state_checked }, {} },
                 new int[] { checked, unchecked });
@@ -242,58 +158,6 @@ final class SettingsStyle {
 
     private static int withAlpha(int color, int alpha) {
         return Color.argb(Math.min(Color.alpha(color), alpha), Color.red(color), Color.green(color), Color.blue(color));
-    }
-
-    private static int blend(int base, int tint) {
-        int basePercent = PERCENT - CARD_TINT_PERCENT;
-        return Color.rgb((Color.red(base) * basePercent + Color.red(tint) * CARD_TINT_PERCENT) / PERCENT,
-                (Color.green(base) * basePercent + Color.green(tint) * CARD_TINT_PERCENT) / PERCENT,
-                (Color.blue(base) * basePercent + Color.blue(tint) * CARD_TINT_PERCENT) / PERCENT);
-    }
-
-    private static int brightness(int color) {
-        return Color.red(color) + Color.green(color) + Color.blue(color);
-    }
-
-    private static View settingsPage(TextView template) {
-        View page = template;
-        while (page.getParent() instanceof View) {
-            if (page instanceof ScrollView) {
-                return (View) page.getParent();
-            }
-            page = (View) page.getParent();
-        }
-        return page;
-    }
-
-    private static int pageBackground(View page) {
-        View ancestor = page;
-        while (true) {
-            Drawable background = ancestor.getBackground();
-            if (background != null) {
-                int color = backgroundColor(background);
-                if (Color.alpha(color) == OPAQUE_ALPHA) {
-                    return color;
-                }
-            }
-            if (!(ancestor.getParent() instanceof View)) {
-                return ancestor.getSolidColor();
-            }
-            ancestor = (View) ancestor.getParent();
-        }
-    }
-
-    private static int backgroundColor(Drawable background) {
-        if (background instanceof ColorDrawable) {
-            return ((ColorDrawable) background).getColor();
-        }
-        Bitmap pixel = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(pixel);
-        canvas.translate(-background.getBounds().centerX(), -background.getBounds().centerY());
-        background.draw(canvas);
-        int color = pixel.getPixel(0, 0);
-        pixel.recycle();
-        return color;
     }
 
 }

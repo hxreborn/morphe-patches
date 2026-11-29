@@ -24,6 +24,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.util.Log;
@@ -43,6 +44,16 @@ import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 
 @SuppressWarnings({ "deprecation", "NullableProblems" })
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements View.OnAttachStateChangeListener {
+
+    private static final int CONFIRMATION_WIDTH_DP = 320;
+
+    private static final int CONFIRMATION_PADDING_DP = 24;
+
+    private static final int CONFIRMATION_GAP_DP = 16;
+
+    private static final int CONFIRMATION_RADIUS_DP = 28;
+
+    private static final int CONFIRMATION_BOTTOM_PADDING_DP = 12;
 
     private static final String UNKNOWN_VERSION = "unknown";
 
@@ -133,24 +144,25 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
         if (AppliedPatches.unlockPremium()) {
             this.rows.switchRow(features, "hx_liftoff_ic_premium", AppliedPatches.unlockPremiumName(),
                     AppliedPatches.unlockPremiumDescription(), PatchSettings.isEnabled(AppliedPatches.UNLOCK_PREMIUM),
-                    (button, enabled) -> {
+                    (enabled) -> {
                         PatchSettings.setEnabled(AppliedPatches.UNLOCK_PREMIUM, enabled);
-                        confirmRestart();
+                        confirmHostRestart();
                     });
         }
         if (AppliedPatches.unlockCustomizations()) {
             this.rows.switchRow(features, "hx_liftoff_ic_customizations", AppliedPatches.unlockCustomizationsName(),
                     AppliedPatches.unlockCustomizationsDescription(),
-                    PatchSettings.isEnabled(AppliedPatches.UNLOCK_CUSTOMIZATIONS), (button, enabled) -> {
+                    PatchSettings.isEnabled(AppliedPatches.UNLOCK_CUSTOMIZATIONS), (enabled) -> {
                         PatchSettings.setEnabled(AppliedPatches.UNLOCK_CUSTOMIZATIONS, enabled);
-                        confirmRestart();
+                        confirmHostRestart();
                     });
         }
         addSection(column, "Features", features);
 
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_liftoff_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmReset);
+                () -> confirmReset(PatchSettings::resetToDefaults, () -> refreshContent(this.scroll),
+                        this::confirmHostRestart));
         this.rows.valueRow(about, "hx_liftoff_ic_info", "App version", appVersion());
         this.rows.valueRow(about, "hx_liftoff_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
@@ -182,16 +194,47 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
         }
     }
 
-    private void confirmReset() {
-        observeConfirmation(ConfirmationDialog.showReset(this.activity, this.style, () -> {
-            PatchSettings.resetToDefaults();
-            refreshContent(this.scroll);
-            confirmRestart();
-        }));
+    private void confirmHostRestart() {
+        confirmRestart("Liftoff must restart to apply the change.", this::restartApp);
     }
 
-    private void confirmRestart() {
-        observeConfirmation(ConfirmationDialog.showRestart(this.activity, this.style, this::restartApp));
+    @Override
+    protected void showConfirmationDialog(String title, String message, String confirmLabel, String cancelLabel,
+            Runnable onConfirm) {
+        Dialog confirmation = new Dialog(this.activity);
+        confirmation.setOwnerActivity(this.activity);
+        confirmation.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        LinearLayout panel = new LinearLayout(this.activity);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        int padding = this.style.dp(CONFIRMATION_PADDING_DP);
+        panel.setPadding(padding, padding, padding, this.style.dp(CONFIRMATION_BOTTOM_PADDING_DP));
+        panel.setBackground(this.style.rounded(this.style.cardSurface, CONFIRMATION_RADIUS_DP));
+        panel.addView(this.style.text(title, SettingsStyle.TITLE_SP, this.style.primaryText, this.style.medium));
+        TextView body = this.style.text(message, SettingsStyle.MESSAGE_SP, this.style.secondaryText, null);
+        body.setPadding(0, this.style.dp(CONFIRMATION_GAP_DP), 0, padding);
+        panel.addView(body);
+        LinearLayout buttons = new LinearLayout(this.activity);
+        buttons.setGravity(Gravity.END);
+        buttons.addView(this.style.textButton(cancelLabel, (view) -> confirmation.dismiss()));
+        buttons.addView(this.style.textButton(confirmLabel, (view) -> {
+            confirmation.dismiss();
+            onConfirm.run();
+        }));
+        panel.addView(buttons, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+        confirmation.setContentView(panel);
+        confirmation.show();
+        Window window = confirmation.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            int availableWidth = this.activity.getWindow().getDecorView().getWidth();
+            if (availableWidth <= 0) {
+                availableWidth = this.activity.getResources().getDisplayMetrics().widthPixels;
+            }
+            window.setLayout(Math.min(this.style.dp(CONFIRMATION_WIDTH_DP), availableWidth),
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        observeConfirmation(confirmation);
     }
 
     private void observeConfirmation(Dialog confirmation) {
