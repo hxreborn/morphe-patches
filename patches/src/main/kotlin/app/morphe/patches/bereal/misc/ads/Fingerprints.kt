@@ -5,7 +5,6 @@
 package app.morphe.patches.bereal.misc.ads
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
@@ -77,20 +76,17 @@ internal fun spotlightAdEntryFingerprint(loaderType: String) = Fingerprint(
     filters = listOf(newInstance(loaderType)),
 )
 
-internal object ServerFeedAdsExperimentFingerprint : Fingerprint(
+internal object AdsInFeedConfigToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    strings = listOf("AdsInFeedConfig(firstIndex="),
+)
+
+internal fun serverFeedAdsRequestFingerprint(adsConfigType: String) = Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Ljava/lang/Object;",
-    strings = listOf("ads-s2s-fof-android", "activate"),
-    filters = listOf(
-        opcode(Opcode.NEW_INSTANCE),
-        methodCall(
-            name = "<init>",
-            parameters = listOf("Z"),
-            returnType = "V",
-            opcode = Opcode.INVOKE_DIRECT,
-            location = MatchAfterImmediately(),
-        ),
-        opcode(Opcode.RETURN_OBJECT, location = MatchAfterImmediately()),
-    ),
+    parameters = listOf("Ljava/lang/String;", "L", "L", adsConfigType, "L"),
 )
 
 internal object FeedAddMessageFingerprint : Fingerprint(
