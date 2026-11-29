@@ -28,6 +28,7 @@ import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Build;
+import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,13 +41,13 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
+import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
-public final class PatchesSettingsActivity
-        extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase {
+public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final int APP_BAR_START_PADDING_DP = 4;
 
@@ -61,7 +62,7 @@ public final class PatchesSettingsActivity
     private SettingsRows rows;
 
     @Override
-    protected void onCreate(android.os.Bundle state) {
+    protected void onCreate(Bundle state) {
         super.onCreate(state);
     }
 

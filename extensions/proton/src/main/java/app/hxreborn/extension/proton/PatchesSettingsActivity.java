@@ -46,13 +46,13 @@ import androidx.annotation.RequiresApi;
 
 import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
+import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
-public final class PatchesSettingsActivity extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase
-        implements SettingsScreen {
+public final class PatchesSettingsActivity extends PatchesSettingsActivityBase implements SettingsScreen {
 
     public static final int CARD_PADDING_DP = 16;
 

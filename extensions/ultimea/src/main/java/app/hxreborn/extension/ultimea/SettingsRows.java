@@ -27,6 +27,8 @@ import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
+
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
     private static final int ROW_VERTICAL_PADDING_DP = 14;
@@ -56,8 +58,8 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     @Override
-    protected void attachSwitch(LinearLayout row, boolean checked, int accent,
-            app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener listener, LinearLayout.LayoutParams params) {
+    protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
+            LinearLayout.LayoutParams params) {
         Switch toggle = new Switch(this.context);
         toggle.setChecked(checked);
         this.style.styleSwitch(toggle);
@@ -68,7 +70,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
 
     @Override
     protected LinearLayout createSwitchRow(LinearLayout card, String iconName, String title, String description,
-            boolean checked, app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener listener) {
+            boolean checked, SwitchChangeListener listener) {
         LinearLayout row = super.createSwitchRow(card, iconName, title, description, checked, listener);
         row.setContentDescription(null);
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);

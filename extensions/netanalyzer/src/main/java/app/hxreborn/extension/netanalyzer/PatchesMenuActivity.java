@@ -23,12 +23,28 @@ package app.hxreborn.extension.netanalyzer;
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.content.Intent;
+import android.content.res.Configuration;
+import android.graphics.Insets;
 import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+
+import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
+import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
+import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 @TargetApi(Build.VERSION_CODES.Q)
 @SuppressLint("UseRequiresApi")
 @SuppressWarnings("unused")
-public final class PatchesMenuActivity extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase {
+public final class PatchesMenuActivity extends PatchesSettingsActivityBase {
 
     static final String EXTRA_ENTRIES = "app.hxreborn.extension.netanalyzer.MENU_ENTRIES";
 
@@ -47,8 +63,8 @@ public final class PatchesMenuActivity extends app.hxreborn.extension.shared.pat
     private int nightMode;
 
     @Override
-    protected android.view.View createContent() {
-        android.widget.LinearLayout column = app.hxreborn.extension.shared.patchesmenu.MenuLayout.createColumn(this);
+    protected View createContent() {
+        LinearLayout column = MenuLayout.createColumn(this);
         final String entries = getIntent().getStringExtra(EXTRA_ENTRIES);
         if (entries == null || entries.isEmpty()) {
             finish();
@@ -72,8 +88,8 @@ public final class PatchesMenuActivity extends app.hxreborn.extension.shared.pat
     }
 
     @Override
-    protected void onCreate(android.os.Bundle state) {
-        requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+    protected void onCreate(Bundle state) {
+        requestWindowFeature(Window.FEATURE_NO_TITLE);
         super.onCreate(state);
     }
 
@@ -83,35 +99,33 @@ public final class PatchesMenuActivity extends app.hxreborn.extension.shared.pat
     }
 
     @Override
-    public void startActivityForResult(Intent intent, int requestCode, android.os.Bundle options) {
-        Intent routed = app.hxreborn.extension.shared.HostedComponents.routeOrShowUnreachableMessage(this, intent);
+    public void startActivityForResult(Intent intent, int requestCode, Bundle options) {
+        Intent routed = HostedComponents.routeOrShowUnreachableMessage(this, intent);
         if (routed != null) {
             super.startActivityForResult(routed, requestCode, options);
         }
     }
 
     @Override
-    public void onConfigurationChanged(android.content.res.Configuration configuration) {
+    public void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        if ((configuration.uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) != this.nightMode) {
+        if ((configuration.uiMode & Configuration.UI_MODE_NIGHT_MASK) != this.nightMode) {
             recreate();
         }
     }
 
     @Override
     protected void initializeSettings() {
-        this.nightMode = getResources().getConfiguration().uiMode
-                & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+        this.nightMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
     }
 
     @Override
-    protected app.hxreborn.extension.shared.patchesmenu.SettingsStyle createStyle() {
+    protected SettingsStyle createStyle() {
         return new PatchesMenuStyle(this, HostPalette.of(this));
     }
 
     @Override
-    protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
-            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
+    protected SettingsRows createRows(SettingsStyle style) {
         return new PatchesMenuRows(this, (PatchesMenuStyle) style);
     }
 
@@ -131,23 +145,22 @@ public final class PatchesMenuActivity extends app.hxreborn.extension.shared.pat
     }
 
     @Override
-    protected android.view.View createScreen() {
+    protected View createScreen() {
         PatchesMenuStyle style = (PatchesMenuStyle) style();
-        android.widget.LinearLayout root = app.hxreborn.extension.shared.patchesmenu.MenuLayout.createColumn(this);
+        LinearLayout root = MenuLayout.createColumn(this);
         root.setBackgroundColor(style.palette.bar);
-        root.addView(style.toolbar(this), new android.widget.LinearLayout.LayoutParams(
-                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
-                style.dp(app.hxreborn.extension.shared.patchesmenu.SettingsStyle.APP_BAR_HEIGHT_DP)));
-        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        root.addView(style.toolbar(this), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                style.dp(SettingsStyle.APP_BAR_HEIGHT_DP)));
+        ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(style.palette.header);
-        scroll.addView(createContent(), new android.widget.FrameLayout.LayoutParams(
-                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
-        app.hxreborn.extension.shared.patchesmenu.MenuLayout.addWeightedContent(root, scroll);
+        scroll.addView(createContent(),
+                new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        MenuLayout.addWeightedContent(root, scroll);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             root.setOnApplyWindowInsetsListener((view, insets) -> {
-                android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
+                Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
                 view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-                return android.view.WindowInsets.CONSUMED;
+                return WindowInsets.CONSUMED;
             });
         }
         return root;
@@ -155,13 +168,13 @@ public final class PatchesMenuActivity extends app.hxreborn.extension.shared.pat
 
     @Override
     @SuppressWarnings("deprecation")
-    protected void styleSystemBars(android.view.Window window) {
+    protected void styleSystemBars(Window window) {
         PatchesMenuStyle style = (PatchesMenuStyle) style();
         window.setStatusBarColor(style.palette.bar);
         window.setNavigationBarColor(style.palette.bar);
         window.getDecorView()
-            .setSystemUiVisibility(style.dark ? 0 : android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-                    | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+            .setSystemUiVisibility(
+                    style.dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
     }
 
 }

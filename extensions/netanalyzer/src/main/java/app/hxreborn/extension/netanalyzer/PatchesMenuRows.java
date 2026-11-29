@@ -20,9 +20,12 @@
  */
 package app.hxreborn.extension.netanalyzer;
 
+import android.annotation.TargetApi;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.view.Gravity;
 import android.view.View;
@@ -31,10 +34,12 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
-@android.annotation.TargetApi(29)
-final class PatchesMenuRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
+@TargetApi(29)
+final class PatchesMenuRows extends SettingsRows {
 
     private static final int ROW_INSET_DP = 16;
 
@@ -73,17 +78,15 @@ final class PatchesMenuRows extends app.hxreborn.extension.shared.patchesmenu.Se
     @Override
     public void actionRow(LinearLayout column, int iconId, String title, String description, Runnable action) {
         if (this.previousRow) {
-            android.graphics.drawable.GradientDrawable line = new android.graphics.drawable.GradientDrawable();
+            GradientDrawable line = new GradientDrawable();
             line.setColor(this.style.palette.divider);
             View divider = new View(this.context);
-            divider.setBackground(new android.graphics.drawable.InsetDrawable(line, this.style.dp(ROW_INSET_DP), 0,
-                    this.style.dp(ROW_INSET_DP), 0));
+            divider
+                .setBackground(new InsetDrawable(line, this.style.dp(ROW_INSET_DP), 0, this.style.dp(ROW_INSET_DP), 0));
             LinearLayout backdrop = new LinearLayout(this.context);
             backdrop.setBackgroundColor(this.style.palette.background);
-            backdrop.addView(divider,
-                    new LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, 1));
-            column.addView(backdrop,
-                    new LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, 1));
+            backdrop.addView(divider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+            column.addView(backdrop, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
         }
         LinearLayout row = new LinearLayout(this.context);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -102,7 +105,7 @@ final class PatchesMenuRows extends app.hxreborn.extension.shared.patchesmenu.Se
                 this.style.palette.valueText);
         value.setGravity(Gravity.END);
         value.setTextIsSelectable(false);
-        row.addView(value, new LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(value, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         ImageView chevron = new ImageView(this.context);
         chevron.setImageDrawable(new VectorIcon(MaterialIcons.CHEVRON,
                 HostScreenActivity.withAlpha(this.style.palette.onSurfaceVariant, 0.6f)));
@@ -117,8 +120,8 @@ final class PatchesMenuRows extends app.hxreborn.extension.shared.patchesmenu.Se
     }
 
     @Override
-    protected void attachSwitch(LinearLayout row, boolean checked, int accent,
-            app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener listener, LinearLayout.LayoutParams params) {
+    protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
+            LinearLayout.LayoutParams params) {
         MaterialSwitch toggle = new MaterialSwitch(this.context, this.style.palette);
         toggle.setChecked(checked);
         toggle.setListener(listener);

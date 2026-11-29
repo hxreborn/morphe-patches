@@ -34,6 +34,7 @@ import android.widget.TextView;
 import app.morphe.extension.shared.settings.BooleanSetting;
 
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 @SuppressWarnings("UnusedReturnValue")
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
@@ -64,8 +65,8 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     @Override
-    protected void attachSwitch(LinearLayout row, boolean checked, int accent,
-            app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener listener, LinearLayout.LayoutParams params) {
+    protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
+            LinearLayout.LayoutParams params) {
         HostToggle toggle = displayToggle(checked);
         toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
         row.addView(toggle, params);

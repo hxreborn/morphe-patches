@@ -26,19 +26,21 @@ import android.content.pm.PackageManager;
 import android.text.InputType;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.View;
+import android.view.Window;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
+import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
 @SuppressWarnings("unused")
-public final class PatchesSettingsActivity
-        extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase {
+public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final int BACK_ICON_INSET_DP = 12;
 
@@ -52,7 +54,7 @@ public final class PatchesSettingsActivity
 
     @SuppressWarnings("deprecation")
     @Override
-    protected android.view.View createScreen() {
+    protected View createScreen() {
         LinearLayout bar = new LinearLayout(this);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setMinimumHeight(this.style.dp(SettingsStyle.APP_BAR_HEIGHT_DP));
@@ -177,7 +179,7 @@ public final class PatchesSettingsActivity
     }
 
     @Override
-    protected android.view.View createContent() {
+    protected View createContent() {
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         int inset = this.style.dp(SettingsStyle.INSET_DP);
@@ -208,7 +210,7 @@ public final class PatchesSettingsActivity
     }
 
     @Override
-    protected void styleSystemBars(android.view.Window window) {
+    protected void styleSystemBars(Window window) {
     }
 
     @Override

@@ -23,6 +23,7 @@ package app.hxreborn.extension.bereal;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.os.Build;
@@ -35,6 +36,7 @@ import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -44,12 +46,12 @@ import android.window.OnBackInvokedDispatcher;
 
 import app.hxreborn.extension.bereal.download.DownloadFolder;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
+import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanelBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
 @SuppressWarnings({ "unused", "deprecation" })
-public final class PatchesSettingsActivity extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase
-        implements PageHost {
+public final class PatchesSettingsActivity extends PatchesSettingsActivityBase implements PageHost {
 
     private static final String TAG = "PatchesSettingsActivity";
 
@@ -171,13 +173,13 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
     }
 
     @Override
-    protected void styleSystemBars(android.view.Window window) {
+    protected void styleSystemBars(Window window) {
         window.setStatusBarColor(SettingsStyle.SCREEN_BACKGROUND);
         window.setNavigationBarColor(SettingsStyle.SCREEN_BACKGROUND);
     }
 
     @Override
-    protected android.content.SharedPreferences preferencesForRestart() {
+    protected SharedPreferences preferencesForRestart() {
         return app.morphe.extension.shared.settings.Setting.preferences.preferences;
     }
 
