@@ -19,7 +19,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <a href="#-disclaimer"><picture><source media="(min-width: 768px)" srcset=".github/readme/disclaimer.svg" width="298" height="79"><img src=".github/readme/disclaimer.svg" width="42%" alt="Disclaimer"></picture></a>&nbsp;<a href="#-license"><picture><source media="(min-width: 768px)" srcset=".github/readme/license.svg" width="298" height="79"><img src=".github/readme/license.svg" width="42%" alt="License"></picture></a>
 </p>
 
-<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
+<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
 <!-- INDEX_END -->
 
 </div>
@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.91.0](https://github.com/hxreborn/morphe-patches/releases/tag/v1.91.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**666 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.92.0-dev.1](https://github.com/hxreborn/morphe-patches/releases/tag/v1.92.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**667 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Featured apps
 
@@ -106,7 +106,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 38 | <img src="https://publicmetadata.co.uk/com.gxnet.castle.indiatv" width="24" height="24" align="top" alt=""> [**Castle for TV**](PATCHES.md#castle-for-tv-comgxnetcastleindiatv) | 4 | `1.1.5`, `1.1.6` | [`com.gxnet.castle.indiatv`](https://play.google.com/store/apps/details?id=com.gxnet.castle.indiatv) |
 | 39 | <img src="https://publicmetadata.co.uk/com.nieruo.healthapp" width="24" height="24" align="top" alt=""> [**Catzy**](PATCHES.md#catzy-comnieruohealthapp) | 4 | `1.61.0` | [`com.nieruo.healthapp`](https://play.google.com/store/apps/details?id=com.nieruo.healthapp) |
 | 40 | <img src="https://publicmetadata.co.uk/com.stervs.chessscanner" width="24" height="24" align="top" alt=""> [**Chess Scanner**](PATCHES.md#chess-scanner-comstervschessscanner) | 1 | `1.8.33`, `1.8.36` | [`com.stervs.chessscanner`](https://play.google.com/store/apps/details?id=com.stervs.chessscanner) |
-| 41 | <img src="https://publicmetadata.co.uk/com.chollometro" width="24" height="24" align="top" alt=""> [**Chollometro**](PATCHES.md#chollometro-comchollometro) | 14 | `8.22.04` | [`com.chollometro`](https://play.google.com/store/apps/details?id=com.chollometro) |
+| 41 | <img src="https://publicmetadata.co.uk/com.chollometro" width="24" height="24" align="top" alt=""> [**Chollometro**](PATCHES.md#chollometro-comchollometro) | 14 | `8.22.04`, `8.22.05` | [`com.chollometro`](https://play.google.com/store/apps/details?id=com.chollometro) |
 | 42 | <img src="https://publicmetadata.co.uk/com.theemulator.citra" width="24" height="24" align="top" alt=""> [**Citra**](PATCHES.md#citra-comtheemulatorcitra) | 1 | `b3105a4-googlep…` | [`com.theemulator.citra`](https://play.google.com/store/apps/details?id=com.theemulator.citra) |
 | 43 | <img src="https://publicmetadata.co.uk/com.classdojo.android" width="24" height="24" align="top" alt=""> [**ClassDojo**](PATCHES.md#classdojo-comclassdojoandroid) | 1 | `9.12.0` | [`com.classdojo.android`](https://play.google.com/store/apps/details?id=com.classdojo.android) |
 | 44 | <img src="https://publicmetadata.co.uk/ltd.anti.clink" width="24" height="24" align="top" alt=""> [**Clink**](PATCHES.md#clink-ltdanticlink) | 1 | `1.9.2`, `2.0.2` | [`ltd.anti.clink`](https://play.google.com/store/apps/details?id=ltd.anti.clink) |
@@ -114,7 +114,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 46 | <img src="https://publicmetadata.co.uk/com.pengyou.cloneapp" width="24" height="24" align="top" alt=""> [**Clone App**](PATCHES.md#clone-app-compengyoucloneapp) | 4 | `4.2.3`, `4.2.5`&nbsp;+1 | [`com.pengyou.cloneapp`](https://play.google.com/store/apps/details?id=com.pengyou.cloneapp) |
 | 47 | <img src="https://publicmetadata.co.uk/tech.coddy.coddyapp" width="24" height="24" align="top" alt=""> [**Coddy**](PATCHES.md#coddy-techcoddycoddyapp) | 1 | `2.3.8` | [`tech.coddy.coddyapp`](https://play.google.com/store/apps/details?id=tech.coddy.coddyapp) |
 | 48 | <img src="https://publicmetadata.co.uk/com.connected2.ozzy.c2m" width="24" height="24" align="top" alt=""> [**Connected2.me**](PATCHES.md#connected2me-comconnected2ozzyc2m) | 5 | `3.396` | [`com.connected2.ozzy.c2m`](https://play.google.com/store/apps/details?id=com.connected2.ozzy.c2m) |
-| 49 | <img src="https://publicmetadata.co.uk/com.steinberg.cubasisle3" width="24" height="24" align="top" alt=""> [**Cubasis LE 3**](PATCHES.md#cubasis-le-3-comsteinbergcubasisle3) | 2 | `3.8.6` | [`com.steinberg.cubasisle3`](https://play.google.com/store/apps/details?id=com.steinberg.cubasisle3) |
+| 49 | <img src="https://publicmetadata.co.uk/com.steinberg.cubasisle3" width="24" height="24" align="top" alt=""> [**Cubasis LE 3**](PATCHES.md#cubasis-le-3-comsteinbergcubasisle3) | 3 | `3.8.6` | [`com.steinberg.cubasisle3`](https://play.google.com/store/apps/details?id=com.steinberg.cubasisle3) |
 | 50 | <img src="https://publicmetadata.co.uk/com.cxinventor.file.explorer" width="24" height="24" align="top" alt=""> [**Cx File Explorer**](PATCHES.md#cx-file-explorer-comcxinventorfileexplorer) | 3 | `2.7.8`, `2.7.9`&nbsp;+2 | [`com.cxinventor.file.exp…`](https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer "com.cxinventor.file.explorer") |
 | 51 | <img src="https://publicmetadata.co.uk/ru.iiec.cxxdroid" width="24" height="24" align="top" alt=""> [**Cxxdroid**](PATCHES.md#cxxdroid-ruiieccxxdroid) | 3 | `5.6_arm64`&nbsp;+2 | [`ru.iiec.cxxdroid`](https://play.google.com/store/apps/details?id=ru.iiec.cxxdroid) |
 | 52 | <img src="https://publicmetadata.co.uk/com.dealabs.apps.android" width="24" height="24" align="top" alt=""> [**Dealabs**](PATCHES.md#dealabs-comdealabsappsandroid) | 14 | `8.22.05` | [`com.dealabs.apps.android`](https://play.google.com/store/apps/details?id=com.dealabs.apps.android) |

@@ -1,3 +1,18 @@
+## [1.92.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.91.0...v1.92.0-dev.1) (2026-11-29)
+
+### Bug Fixes
+
+* **Proton Pass - Floating navigation bar:** stop covering Home lists ([109bbdf](https://github.com/hxreborn/morphe-patches/commit/109bbdf713f949028a40f99e878bd3edad74f006))
+* **Proton Pass - Floating navigation bar:** stop covering vault menu ([ad8c977](https://github.com/hxreborn/morphe-patches/commit/ad8c977a31faed7e27cfd39a0396a6589e6e7009)), closes [#1232](https://github.com/hxreborn/morphe-patches/issues/1232)
+
+### New Features
+
+* **Cubasis LE 3 - Add project template:** open new projects ([ca2ede3](https://github.com/hxreborn/morphe-patches/commit/ca2ede3297e03aef89fc710184d61279bbc7dc82)), closes [#1128](https://github.com/hxreborn/morphe-patches/issues/1128)
+
+### Updated App Support
+
+* **Chollometro:** add support for `8.22.05` ([dce1687](https://github.com/hxreborn/morphe-patches/commit/dce168719491f188337e6670f02ad8fe4179b573)), closes [#1152](https://github.com/hxreborn/morphe-patches/issues/1152)
+
 ## [1.91.0](https://github.com/hxreborn/morphe-patches/compare/v1.90.0...v1.91.0) (2026-11-29)
 
 ### Bug Fixes

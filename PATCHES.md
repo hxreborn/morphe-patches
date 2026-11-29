@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.91.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**666 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.92.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**667 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -720,8 +720,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.04 |
-| :---: |
+| 8.22.04 | 8.22.05 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -868,6 +868,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="cubasis-le-3-add-project-template"></a>[**Add project template**](patches/src/main/kotlin/app/morphe/patches/cubasisle3/misc/templates/AddProjectTemplatePatch.kt) | Adds an empty project template when the APK lacks the Play content pack, so new projects open. Demo projects, loops and instrument sounds still need the content pack. |
 | <a id="cubasis-le-3-disable-telemetry"></a>[**Disable telemetry**](patches/src/main/kotlin/app/morphe/patches/cubasisle3/misc/telemetry/DisableTelemetryPatch.kt) | Stops crash reports, sessions and configuration requests from reaching Bugsnag. |
 | <a id="cubasis-le-3-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/cubasisle3/misc/premium/UnlockPremiumPatch.kt) | Unlocks the full Cubasis version and the in-app shop content. |
 
