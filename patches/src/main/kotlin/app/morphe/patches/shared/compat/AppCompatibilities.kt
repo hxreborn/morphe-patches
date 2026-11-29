@@ -1452,6 +1452,7 @@ internal object AppCompatibilities {
             AppTarget(version = "v2.1.37.0", versionCode = 409, minSdk = 26),
             AppTarget(version = "v2.1.49.0", versionCode = 413, minSdk = 26),
             AppTarget(version = "v2.1.56.0", versionCode = 414, minSdk = 26),
+            AppTarget(version = "v2.1.67.0", versionCode = 419, minSdk = 26),
         ),
     )
 
