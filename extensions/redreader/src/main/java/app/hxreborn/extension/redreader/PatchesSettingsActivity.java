@@ -117,29 +117,6 @@ public final class PatchesSettingsActivity
         return key.equals(editedKey) ? editedText : PatchSettings.value(key);
     }
 
-    private void confirmHostReset() {
-        showDialog(new AlertDialog.Builder(this).setTitle("Reset to defaults?")
-            .setMessage(PatchesMenuText.RESET_DESCRIPTION)
-            .setNegativeButton("Cancel", null)
-            .setPositiveButton("Reset", (dialog, which) -> {
-                PatchSettings.resetToDefaults();
-                confirmHostRestart();
-            }));
-    }
-
-    private void confirmHostRestart() {
-        showDialog(new AlertDialog.Builder(this).setTitle("Restart required")
-            .setMessage("RedReader must restart to apply the change.")
-            .setNegativeButton("Later", null)
-            .setPositiveButton("Restart", (dialog, which) -> {
-                Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
-                if (launch != null) {
-                    startActivity(Intent.makeRestartActivityTask(launch.getComponent()));
-                }
-                finish();
-            }));
-    }
-
     @Override
     protected AlertDialog showDialog(AlertDialog.Builder builder) {
         AlertDialog dialog = builder.create();
@@ -195,7 +172,7 @@ public final class PatchesSettingsActivity
 
     @Override
     protected String restartMessage() {
-        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
+        return "RedReader must restart to apply the change.";
     }
 
     @Override
@@ -214,7 +191,7 @@ public final class PatchesSettingsActivity
                 () -> editRules("Post flair filters", PatchSettings.FLAIRS_KEY));
         this.rows.section(column, "About");
         LinearLayout about = this.rows.card(column);
-        this.rows.row(about, "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION, this::confirmHostReset);
+        this.rows.row(about, "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION, this::confirmReset);
         this.rows.row(about, "App version", hostAppVersion(), null);
         this.rows.row(about, "Patch bundle", BuildConfig.BUNDLE_VERSION, null);
         this.rows.section(column, "Applied patches");
@@ -225,6 +202,25 @@ public final class PatchesSettingsActivity
 
     @Override
     protected void styleSystemBars(android.view.Window window) {
+    }
+
+    @Override
+    public int dialogTheme() {
+        return 0;
+    }
+
+    @Override
+    protected boolean refreshAfterReset() {
+        return false;
+    }
+
+    @Override
+    protected void restartApp() {
+        Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
+        if (launch != null) {
+            startActivity(Intent.makeRestartActivityTask(launch.getComponent()));
+        }
+        finish();
     }
 
 }
