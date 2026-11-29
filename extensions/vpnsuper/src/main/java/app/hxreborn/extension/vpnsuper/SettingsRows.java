@@ -21,156 +21,81 @@
 package app.hxreborn.extension.vpnsuper;
 
 import android.content.Context;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewOutlineProvider;
-import android.widget.CompoundButton;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 
-final class SettingsRows {
+import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
-    private static final int SECTION_HEADER_START_PADDING_DP = 4;
-
-    private static final int SECTION_HEADER_TOP_PADDING_DP = 24;
-
-    private static final int SECTION_HEADER_BOTTOM_PADDING_DP = 8;
-
-    private static final int DESCRIPTION_TOP_PADDING_DP = 2;
-
-    private static final int ROW_MIN_HEIGHT_DP = 64;
-
-    private static final int ROW_VERTICAL_PADDING_DP = 14;
-
-    private static final int ICON_END_MARGIN_DP = 16;
-
-    private static final int SWITCH_START_MARGIN_DP = 16;
-
-    private static final int FIELD_LABEL_WIDTH_DP = 112;
+final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
     private static final int CONTROL_TOUCH_TARGET_DP = 48;
 
-    private static final int DIVIDER_HEIGHT_PX = 1;
+    private static final int ROW_VERTICAL_PADDING_DP = 14;
 
     private final Context context;
 
     private final SettingsStyle style;
 
     SettingsRows(Context context, SettingsStyle style) {
+        super(context, style);
         this.context = context;
         this.style = style;
     }
 
-    TextView sectionHeader(String title) {
-        TextView header = this.style.text(title, SettingsStyle.SECTION_SP, this.style.secondaryText, this.style.medium);
-        header.setPadding(this.style.dp(SECTION_HEADER_START_PADDING_DP), this.style.dp(SECTION_HEADER_TOP_PADDING_DP),
-                0, this.style.dp(SECTION_HEADER_BOTTOM_PADDING_DP));
-        SettingsStyle.markHeading(header);
-        return header;
+    @Override
+    protected LinearLayout.LayoutParams switchLayoutParams() {
+        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
-    LinearLayout card() {
-        LinearLayout card = new LinearLayout(this.context);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(this.style.rounded(this.style.cardSurface, SettingsStyle.CARD_RADIUS_DP));
-        card.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
-        card.setClipToOutline(true);
-        return card;
-    }
-
-    @SuppressWarnings("SameParameterValue")
-    void switchRow(LinearLayout card, String iconName, String title, String description, boolean checked,
-            CompoundButton.OnCheckedChangeListener listener) {
+    @Override
+    protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
+            LinearLayout.LayoutParams params) {
         Switch toggle = new Switch(this.context);
-        toggle.setChecked(checked);
-        toggle.setContentDescription(title + ". " + description);
         this.style.styleSwitch(toggle);
         toggle.setMinWidth(this.style.dp(CONTROL_TOUCH_TARGET_DP));
         toggle.setMinHeight(this.style.dp(CONTROL_TOUCH_TARGET_DP));
-        toggle.setOnCheckedChangeListener(listener);
-        LinearLayout row = baseRow(card, iconName);
-        addTitleAndDescription(row, title, description);
-        LinearLayout.LayoutParams toggleParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        toggleParams.setMarginStart(this.style.dp(SWITCH_START_MARGIN_DP));
-        row.addView(toggle, toggleParams);
-        row.setBackground(this.style.ripple(0));
+        toggle.setChecked(checked);
+        toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
+        row.addView(toggle, params);
         row.setOnClickListener((view) -> toggle.toggle());
+    }
+
+    @Override
+    public LinearLayout switchRow(LinearLayout card, String icon, String title, String description, boolean checked,
+            SwitchChangeListener listener) {
+        LinearLayout row = super.switchRow(card, icon, title, description, checked, listener);
+        describeRow(row, title, description);
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        row.getChildAt(row.getChildCount() - 1).setContentDescription(title + ". " + description);
+        return row;
     }
 
-    @SuppressWarnings("SameParameterValue")
-    void actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
-        LinearLayout row = baseRow(card, iconName);
-        addTitleAndDescription(row, title, description);
-        row.setBackground(this.style.ripple(0));
-        row.setOnClickListener((view) -> action.run());
+    @Override
+    public void actionRow(LinearLayout card, String icon, String title, String description, Runnable action) {
+        super.actionRow(card, icon, title, description, action);
+        describeRow((LinearLayout) card.getChildAt(card.getChildCount() - 1), title, description);
     }
 
-    void valueRow(LinearLayout card, String iconName, String label, String value) {
-        LinearLayout row = baseRow(card, iconName);
-        TextView labelView = this.style.text(label, SettingsStyle.BODY_SP, this.style.secondaryText,
-                this.style.regular);
-        row.addView(labelView, new LinearLayout.LayoutParams(this.style.dp(FIELD_LABEL_WIDTH_DP),
-                ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView valueView = this.style.text(value, SettingsStyle.BODY_SP, this.style.primaryText, this.style.regular);
-        row.addView(valueView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+    private void describeRow(LinearLayout row, String title, String description) {
+        row.setContentDescription(title + ". " + description);
+        row.getChildAt(1).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
     }
 
     void textRow(LinearLayout card, String title) {
         if (card.getChildCount() > 0) {
-            divider(card, SettingsStyle.SCREEN_INSET_DP);
+            View divider = new View(this.context);
+            divider.setBackgroundColor(this.style.screenBackground);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1);
+            params.setMarginStart(this.style.dp(SettingsStyle.SCREEN_INSET_DP));
+            card.addView(divider, params);
         }
         TextView text = this.style.text(title, SettingsStyle.BODY_SP, this.style.primaryText, this.style.regular);
         text.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP),
                 this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP));
         card.addView(text);
-    }
-
-    private LinearLayout baseRow(LinearLayout card, String iconName) {
-        if (card.getChildCount() > 0) {
-            divider(card, SettingsStyle.SCREEN_INSET_DP + SettingsStyle.ICON_DP + ICON_END_MARGIN_DP);
-        }
-        LinearLayout row = new LinearLayout(this.context);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(this.style.dp(ROW_MIN_HEIGHT_DP));
-        row.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP),
-                this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP));
-        ImageView icon = new ImageView(this.context);
-        icon.setImageDrawable(this.style.icon(iconName));
-        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
-                this.style.dp(SettingsStyle.ICON_DP));
-        iconParams.setMarginEnd(this.style.dp(ICON_END_MARGIN_DP));
-        row.addView(icon, iconParams);
-        card.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
-        return row;
-    }
-
-    private void addTitleAndDescription(LinearLayout row, String title, String description) {
-        LinearLayout labels = new LinearLayout(this.context);
-        labels.setOrientation(LinearLayout.VERTICAL);
-        labels.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-        row.setContentDescription(title + ". " + description);
-        row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        labels.addView(this.style.text(title, SettingsStyle.ROW_TITLE_SP, this.style.primaryText, this.style.medium));
-        TextView body = this.style.text(description, SettingsStyle.BODY_SP, this.style.secondaryText,
-                this.style.regular);
-        body.setPadding(0, this.style.dp(DESCRIPTION_TOP_PADDING_DP), 0, 0);
-        labels.addView(body);
-    }
-
-    private void divider(LinearLayout card, int startInsetDp) {
-        View divider = new View(this.context);
-        divider.setBackgroundColor(this.style.screenBackground);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                DIVIDER_HEIGHT_PX);
-        params.setMarginStart(this.style.dp(startInsetDp));
-        card.addView(divider, params);
     }
 
 }

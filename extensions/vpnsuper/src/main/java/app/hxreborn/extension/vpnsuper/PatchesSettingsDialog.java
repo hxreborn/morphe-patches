@@ -142,13 +142,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             this.rows.switchRow(notification, "hx_vpnsuper_ic_notifications",
                     AppliedPatches.disconnectFromNotificationName(), DISCONNECT_DESCRIPTION,
                     PatchSettings.isEnabled(this.activity, PatchSettings.DISCONNECT_FROM_NOTIFICATION),
-                    (button, enabled) -> PatchSettings.setEnabled(this.activity,
-                            PatchSettings.DISCONNECT_FROM_NOTIFICATION, enabled));
+                    (enabled) -> PatchSettings.setEnabled(this.activity, PatchSettings.DISCONNECT_FROM_NOTIFICATION,
+                            enabled));
         }
         addSection(column, "Notification", notification);
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_vpnsuper_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmReset);
+                () -> confirmReset(() -> PatchSettings.resetToDefaults(this.activity),
+                        () -> refreshContent(this.scroll), this::confirmHostRestart));
         this.rows.valueRow(about, "hx_vpnsuper_ic_info", "App version", appVersion());
         this.rows.valueRow(about, "hx_vpnsuper_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
@@ -179,33 +180,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
     }
 
-    private void confirmReset() {
-        AlertDialog confirmation = new AlertDialog.Builder(this.activity).setTitle("Reset to defaults?")
-            .setMessage(PatchesMenuText.RESET_DESCRIPTION)
-            .setNegativeButton("Cancel", null)
-            .setPositiveButton("Reset", (dialog, which) -> {
-                PatchSettings.resetToDefaults(this.activity);
-                refreshContent(this.scroll);
-                confirmRestart();
-            })
-            .create();
-        showConfirmation(confirmation);
-    }
-
-    private void confirmRestart() {
+    private void confirmHostRestart() {
         CharSequence appName = this.activity.getApplicationInfo().loadLabel(this.activity.getPackageManager());
-        AlertDialog confirmation = new AlertDialog.Builder(this.activity).setTitle("Restart required")
-            .setMessage(appName + " must restart to apply the change.")
-            .setNegativeButton("Later", null)
-            .setPositiveButton("Restart", (dialog, which) -> restartApp())
-            .create();
-        showConfirmation(confirmation);
+        confirmRestart(appName + " must restart to apply the change.", this::restartApp);
     }
 
-    private void showConfirmation(AlertDialog confirmation) {
-        confirmation.show();
-        confirmation.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
-        confirmation.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
+    @Override
+    protected void styleConfirmation(AlertDialog confirmation) {
+        super.styleConfirmation(confirmation);
         Window window = confirmation.getWindow();
         if (window != null) {
             window.setBackgroundDrawable(this.style.rounded(this.style.cardSurface, SettingsStyle.CARD_RADIUS_DP));

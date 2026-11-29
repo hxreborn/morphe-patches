@@ -26,58 +26,47 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
-import android.util.TypedValue;
-import android.view.View;
 import android.widget.Switch;
-import android.widget.TextView;
 
-final class SettingsStyle {
-
-    static final float BAR_TITLE_SP = 24f;
-
-    static final float SECTION_SP = 14f;
-
-    static final float ROW_TITLE_SP = 17f;
-
-    static final float BODY_SP = 14f;
-
-    static final int SCREEN_INSET_DP = 16;
+final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
     static final int CARD_RADIUS_DP = 12;
 
-    static final int ICON_DP = 24;
-
-    final int screenBackground;
-
-    final int cardSurface;
-
-    final int primaryText;
-
-    final int secondaryText;
-
     final Typeface regular;
-
-    final Typeface medium;
 
     private final int switchOn;
 
     private final int switchOff;
 
-    private final Context context;
-
     SettingsStyle(Context context) {
-        this.context = context;
-        this.screenBackground = context.getColor(screenBackgroundColor());
-        this.cardSurface = context.getColor(cardBackgroundColor());
-        this.primaryText = context.getColor(primaryTextColor());
-        this.secondaryText = context.getColor(secondaryTextColor());
-        this.switchOn = context.getColor(switchOnColor());
+        super(context, false, context.getColor(screenBackgroundColor()), context.getColor(cardBackgroundColor()),
+                context.getColor(screenBackgroundColor()), context.getColor(primaryTextColor()),
+                context.getColor(secondaryTextColor()), context.getColor(switchOnColor()),
+                context.getColor(screenBackgroundColor()), hostFont(context, mediumFont(), Typeface.DEFAULT_BOLD));
+        this.switchOn = this.accent;
         this.switchOff = context.getColor(switchOffColor());
-        this.regular = hostFont(regularFont(), Typeface.DEFAULT);
-        this.medium = hostFont(mediumFont(), Typeface.DEFAULT_BOLD);
+        this.regular = hostFont(context, regularFont(), Typeface.DEFAULT);
+    }
+
+    @Override
+    protected Typeface regularTypeface() {
+        return this.regular;
+    }
+
+    @Override
+    public int cardRadiusDp() {
+        return CARD_RADIUS_DP;
+    }
+
+    @Override
+    protected int rippleMaskColor() {
+        return this.cardSurface;
+    }
+
+    @Override
+    protected int backIconResource() {
+        return backIconDrawable();
     }
 
     static int screenBackgroundColor() {
@@ -116,40 +105,12 @@ final class SettingsStyle {
         return 0;
     }
 
-    int dp(float value) {
-        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
-                this.context.getResources().getDisplayMetrics()));
-    }
-
-    TextView text(String value, float sizeSp, int color, Typeface typeface) {
-        TextView view = new TextView(this.context);
-        view.setText(value);
-        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
-        view.setTextColor(color);
-        view.setTypeface(typeface);
-        return view;
-    }
-
-    GradientDrawable rounded(int color, int radiusDp) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        drawable.setCornerRadius(dp(radiusDp));
-        return drawable;
-    }
-
-    Drawable ripple(int radiusDp) {
-        return new RippleDrawable(ColorStateList.valueOf(this.screenBackground), null,
-                rounded(this.cardSurface, radiusDp));
-    }
-
-    @SuppressLint("DiscouragedApi")
     Drawable icon(String name) {
-        int identifier = this.context.getResources().getIdentifier(name, "drawable", this.context.getPackageName());
-        return (identifier != 0) ? tinted(identifier) : null;
+        return hostIcon(name, this.primaryText);
     }
 
     Drawable backIcon() {
-        return tinted(backIconDrawable());
+        return backIcon(this.primaryText);
     }
 
     void styleSwitch(Switch control) {
@@ -157,33 +118,17 @@ final class SettingsStyle {
         control.setTrackTintList(checkedTint(this.switchOn, this.secondaryText));
     }
 
-    static void markHeading(View view) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            view.setAccessibilityHeading(true);
-        }
-    }
-
-    private Drawable tinted(int identifier) {
-        Drawable drawable = this.context.getDrawable(identifier);
-        if (drawable == null) {
-            return null;
-        }
-        drawable = drawable.mutate();
-        drawable.setTint(this.primaryText);
-        return drawable;
-    }
-
-    private Typeface hostFont(int identifier, Typeface fallback) {
+    private static Typeface hostFont(Context context, int identifier, Typeface fallback) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             return fallback;
         }
-        return font(identifier);
+        return font(context, identifier);
     }
 
     @TargetApi(Build.VERSION_CODES.O)
     @SuppressLint("UseRequiresApi")
-    private Typeface font(int identifier) {
-        return this.context.getResources().getFont(identifier);
+    private static Typeface font(Context context, int identifier) {
+        return context.getResources().getFont(identifier);
     }
 
     private static ColorStateList checkedTint(int checked, int unchecked) {
