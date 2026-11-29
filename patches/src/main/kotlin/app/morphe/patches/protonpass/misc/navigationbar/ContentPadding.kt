@@ -10,6 +10,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
@@ -27,7 +28,9 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
+import java.util.logging.Logger
 
+private val logger = Logger.getLogger("app.morphe.patches.protonpass.misc.navigationbar")
 private const val AUTO_HIDE = "Lapp/hxreborn/extension/protonpass/NavigationBarAutoHide;"
 private const val DEFAULT_LIST_PADDING = 0x4
 private const val DEFAULT_SCROLL_SIDE_PADDING = 0x7
@@ -139,12 +142,18 @@ internal fun installFloatingContentPadding(content: Match) {
             move-result v$bannerPadding
         """)
     }
-    val lists = listOfNotNull(HomeItemsContentFingerprint.matchOrNull(), HomePagedItemsContentFingerprint.matchOrNull())
-    if (lists.isEmpty()) return
-    val native = lists.first().itemsColumnCall().methodReference
-    val paddingImpl = PaddingValuesImplFingerprint.matchOrNull()?.classDef?.type ?: return
+    val paged = HomePagedItemsContentFingerprint.match()
+    val items = HomeItemsContentFingerprint.matchOrNull()
+    if (items == null) {
+        logger.warning("Skipped the Home items list clearance: no Home items list")
+    }
+    val lists = listOfNotNull(items, paged)
+    val native = paged.itemsColumnCall().methodReference
+    val paddingImpl = PaddingValuesImplFingerprint.match().classDef.type
     val parameters = native.parameterTypes.map(CharSequence::toString)
-    if (parameters[LIST_CONTENT_PADDING_ARGUMENT] !in listOf(paddingValues, paddingImpl) || parameters.takeLast(2) != listOf("I", "I")) return
+    if (parameters[LIST_CONTENT_PADDING_ARGUMENT] !in listOf(paddingValues, paddingImpl) || parameters.takeLast(2) != listOf("I", "I")) {
+        throw PatchException("Unexpected Home list layout ${descriptor(native)}")
+    }
     val count = parameters.size
     val bridge = extension.addStaticMethod("passItemsContent", parameters, "V", count + 5, """
         invoke-static {}, $FLOATING_NAVIGATION_BAR_CLASS->isEnabled()Z
@@ -170,14 +179,16 @@ internal fun installFloatingContentPadding(content: Match) {
     """)
     lists.forEach { match ->
         val call = match.itemsColumnCall()
-        if (call.instruction.getReference<MethodReference>() != native) return@forEach
-        val defaultRegister = (call.instruction as RegisterRangeInstruction).let { it.startRegister + it.registerCount - 1 }
-        if (match.method.literalWrittenTo(defaultRegister, call.index) and DEFAULT_LIST_PADDING.toLong() == 0L) return@forEach
+        if (call.methodReference != native) {
+            throw PatchException("Home list in ${descriptor(match.method)} calls ${descriptor(call.methodReference)} instead of ${descriptor(native)}")
+        }
+        val defaultRegister = call.instruction.let { it.startRegister + it.registerCount - 1 }
+        if (match.method.literalWrittenTo(defaultRegister, call.index) and DEFAULT_LIST_PADDING.toLong() == 0L) {
+            throw PatchException("Home list in ${descriptor(match.method)} sets its own content padding")
+        }
         match.method.replaceInstruction(call.index, staticInvocation(call.instruction, bridge))
     }
 }
-
-internal fun Match.itemsColumnCall() = instructionMatches.single { it.filter === lazyItemsColumnCall }
 
 private fun staticInvocation(call: Instruction, method: String): String = when (call) {
     is RegisterRangeInstruction -> "invoke-static/range { v${call.startRegister} .. v${call.startRegister + call.registerCount - 1} }, $method"
