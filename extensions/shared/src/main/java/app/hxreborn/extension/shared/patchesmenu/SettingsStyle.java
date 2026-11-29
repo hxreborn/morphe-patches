@@ -167,6 +167,10 @@ public abstract class SettingsStyle {
         return this.context.getColor(identifier);
     }
 
+    public int cardRadiusDp() {
+        return CARD_RADIUS_DP;
+    }
+
     protected Typeface regularTypeface() {
         return null;
     }

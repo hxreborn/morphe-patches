@@ -73,7 +73,7 @@ public abstract class SettingsRows {
     public LinearLayout card() {
         LinearLayout card = new LinearLayout(this.context);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(this.style.rounded(this.style.cardSurface, SettingsStyle.CARD_RADIUS_DP));
+        card.setBackground(this.style.rounded(this.style.cardSurface, this.style.cardRadiusDp()));
         card.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
         card.setClipToOutline(true);
         return card;
