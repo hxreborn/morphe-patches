@@ -24,7 +24,7 @@ import app.morphe.patches.protonvpn.misc.profiles.VpnCountryToStringFingerprint
 import app.morphe.patches.protonvpn.misc.restrictions.SERVER
 import app.morphe.patches.protonvpn.misc.restrictions.clearConstructorProperty
 import app.morphe.patches.protonvpn.misc.restrictions.clearFreeUserCheck
-import app.morphe.patches.protonvpn.misc.restrictions.clearFreeUserCheckInLambdaOf
+import app.morphe.patches.protonvpn.misc.restrictions.clearFreeUserCheckOrSkip
 import app.morphe.patches.protonvpn.misc.restrictions.keepUserSetting
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -35,14 +35,20 @@ import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction20t
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.protonUnlockConnectionPreferencesExtensionPatch
+import java.util.logging.Logger
 
+private val logger = Logger.getLogger("app.morphe.patches.protonvpn.misc.connectionpreferences")
 private const val EXCLUDED_LOCATIONS_CLASS = "Lapp/hxreborn/extension/protonvpn/ExcludedLocations;"
-private const val VPN_USER_ARGUMENT_OFFSET = 2
-private const val EXCLUDED_LOCATIONS_ARGUMENT_OFFSET = 5
+private const val WRAPPED_VPN_USER_ARGUMENT = 2
+private const val WRAPPED_EXCLUDED_LOCATIONS_ARGUMENT = 5
+private const val SELECTOR_VPN_USER_ARGUMENT = 2
+private const val SELECTION_EXCLUDED_LOCATIONS_ARGUMENT = 3
 private const val MAX_INVOKE_REGISTER = 15
 
 @Suppress("unused")
@@ -59,9 +65,8 @@ val unlockConnectionPreferencesPatch: Patch = patch(
         clearConstructorProperty(ConnectionPreferencesToStringFingerprint, "isFreeUser")
         keepUserSetting(defaultConnectionRestrictionFingerprint())
         clearRecentsRecordingFreeUserCheck()
-        clearFreeUserCheckInLambdaOf(RecentsListViewStateFlowFingerprint)
-        clearLastFreeUserCheckBefore(defaultConnectionRecentsFingerprint().match())
-        clearFreeUserCheck(quickConnectIntentFingerprint())
+        clearRecentsListFreeUserCheck()
+        clearDefaultConnectionRecentsFreeUserCheck()
         clearFreeUserCheck(addExcludedLocationFingerprint())
         clearFreeUserCheck(removeExcludedLocationFingerprint())
         clearFreeUserCheck(excludedLocationsFlowFingerprint())
@@ -85,6 +90,24 @@ val unlockConnectionPreferencesPatch: Patch = patch(
             }
         }
     }
+}
+
+private fun clearRecentsListFreeUserCheck() {
+    if (RecentsDataToStringFingerprint.matchOrNull() == null) {
+        logger.warning("Skipped the recents free-user checks: no recents data class")
+        return
+    }
+    clearFreeUserCheckOrSkip(recentsListFreeUserCheckFingerprint(), "the recents list free-user check")
+    clearFreeUserCheckOrSkip(quickConnectIntentFingerprint(), "the quick connect free-user check")
+}
+
+private fun clearDefaultConnectionRecentsFreeUserCheck() {
+    val anchor = defaultConnectionRecentsFingerprint().matchOrNull()
+    if (anchor == null) {
+        logger.warning("Skipped the default connection recents free-user check: no call site")
+        return
+    }
+    clearLastFreeUserCheckBefore(anchor)
 }
 
 private fun excludeLocationsFromRandomServers() {
@@ -149,34 +172,82 @@ private fun excludeLocationsFromRandomServers() {
     }
 }
 
-private fun excludeLocationsFromFreeUserConnections() {
-    bestServerForConnectIntentCallFingerprint().match().run {
-        val (bestServerCall, bestServerResult) = instructionMatches
-        val arguments = bestServerCall.instruction as? RegisterRangeInstruction
-            ?: throw PatchException("Best server call is not a range call in $method")
-        val server = bestServerResult.getInstruction<OneRegisterInstruction>().registerA
-        val vpnUser = arguments.startRegister + VPN_USER_ARGUMENT_OFFSET
-        val excludedLocations = arguments.startRegister + EXCLUDED_LOCATIONS_ARGUMENT_OFFSET
-        if (maxOf(server, vpnUser, excludedLocations) > MAX_INVOKE_REGISTER) {
-            throw PatchException("Best server registers do not fit a non-range invoke in $method")
-        }
-        method.addInstructions(
-            bestServerResult.index + 1,
-            """
-                invoke-static { v$server, v$vpnUser, v$excludedLocations }, $EXCLUDED_LOCATIONS_CLASS->serverUnlessExcludedForFreeUser(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-                move-result-object v$server
-                check-cast v$server, $SERVER
-            """,
+private data class BestServerCall(
+    val match: Match,
+    val resultIndex: Int,
+    val server: Int,
+    val vpnUser: Int,
+    val excludedLocations: Int,
+)
+
+private fun Instruction.argumentRegister(index: Int) = when (this) {
+    is RegisterRangeInstruction -> startRegister + index
+    is FiveRegisterInstruction -> when (index) {
+        0 -> registerC
+        1 -> registerD
+        2 -> registerE
+        3 -> registerF
+        4 -> registerG
+        else -> null
+    }
+    else -> null
+}
+
+private fun bestServerCall(): BestServerCall? {
+    val wrapped = bestServerForConnectIntentCallFingerprint().matchOrNull()
+    if (wrapped != null) {
+        val (call, result) = wrapped.instructionMatches
+        return BestServerCall(
+            wrapped,
+            result.index,
+            result.getInstruction<OneRegisterInstruction>().registerA,
+            call.instruction.argumentRegister(WRAPPED_VPN_USER_ARGUMENT) ?: return null,
+            call.instruction.argumentRegister(WRAPPED_EXCLUDED_LOCATIONS_ARGUMENT) ?: return null,
         )
     }
+    val selection = bestServerSelectionFingerprint().matchOrNull() ?: return null
+    val (selector, call, result) = selection.instructionMatches
+    return BestServerCall(
+        selection,
+        result.index,
+        result.getInstruction<OneRegisterInstruction>().registerA,
+        selector.instruction.argumentRegister(SELECTOR_VPN_USER_ARGUMENT) ?: return null,
+        call.instruction.argumentRegister(SELECTION_EXCLUDED_LOCATIONS_ARGUMENT) ?: return null,
+    )
+}
+
+private fun excludeLocationsFromFreeUserConnections() {
+    val bestServer = bestServerCall()
+    if (bestServer == null) {
+        logger.warning("Skipped excluding locations from free-user connections: no best server call")
+        return
+    }
+    val (match, resultIndex, server, vpnUser, excludedLocations) = bestServer
+    if (maxOf(server, vpnUser, excludedLocations) > MAX_INVOKE_REGISTER) {
+        logger.warning("Skipped excluding locations from free-user connections: registers do not fit an invoke")
+        return
+    }
+    match.method.addInstructions(
+        resultIndex + 1,
+        """
+            invoke-static { v$server, v$vpnUser, v$excludedLocations }, $EXCLUDED_LOCATIONS_CLASS->serverUnlessExcludedForFreeUser(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+            move-result-object v$server
+            check-cast v$server, $SERVER
+        """,
+    )
 
     mutableClassDefBy(EXCLUDED_LOCATIONS_CLASS).replaceStub(
         "isFreeUser",
         2,
         """
+            instance-of v0, p0, $vpnUserType
+            if-eqz v0, :not_a_user
             check-cast p0, $vpnUserType
             invoke-virtual { p0 }, ${descriptor(VpnUserIsFreeUserFingerprint.originalMethod)}
             move-result v0
+            return v0
+            :not_a_user
+            const/4 v0, 0x0
             return v0
         """,
     )
