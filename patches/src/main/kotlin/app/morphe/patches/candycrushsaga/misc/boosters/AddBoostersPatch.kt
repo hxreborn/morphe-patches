@@ -13,12 +13,12 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patches.candycrushsaga.shared.candyCrushNativePatch
 import app.morphe.patches.candycrushsaga.shared.candyCrushNativeBuild
-import app.morphe.patches.candycrushsaga.shared.SODA_LIBRARY_WITH_EXTRA_MOVES_SHA256
 import app.morphe.patches.candycrushsaga.shared.isCandyCrushSodaSaga
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.patches.shared.sha256Hex
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.inputStreamFromBundledResource
@@ -60,6 +60,7 @@ internal val candyCrushRewardsPatch = patch {
         val nativeHandleGetter = NativeHandleGetterFingerprint.originalMethod
         val activityType = runOnGameThread.definingClass
         val build = candyCrushNativeBuild(packageMetadata.packageName)
+        val version = build.requireVersion(resourceFile(build.libraryEntry).sha256Hex())
         val soda = isCandyCrushSodaSaga(packageMetadata.packageName)
         val boosterIds = if (soda) SODA_BOOSTER_IDS else SAGA_BOOSTER_IDS
         mutableClassDefBy(BOOSTERS).apply {
@@ -74,8 +75,8 @@ internal val candyCrushRewardsPatch = patch {
                 .end array-data
             """)
             val hashes = mapOf(
-                "gameSha256" to build.sha256Hex,
-                "extraMovesGameSha256" to if (soda) SODA_LIBRARY_WITH_EXTRA_MOVES_SHA256 else "",
+                "gameSha256" to version.sha256Hex,
+                "extraMovesGameSha256" to version.extraMovesSha256Hex,
             )
             hashes.forEach { (name, hash) ->
                 replaceStub(name, 1, """

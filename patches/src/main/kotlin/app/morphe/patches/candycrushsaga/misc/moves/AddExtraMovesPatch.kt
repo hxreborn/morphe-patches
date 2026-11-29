@@ -16,33 +16,65 @@ import app.morphe.patches.candycrushsaga.shared.isCandyCrushSodaSaga
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.patches.shared.sha256Hex
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 private const val MODIFIERS = "Lapp/hxreborn/extension/candycrushsaga/GameModifiers;"
 
-private const val INITIALIZE_MOVES_OFFSET = 0x32a8d28
-private const val ADJUST_MOVES_OFFSET = 0x7889b0
-private const val STORE_MOVES_OFFSET = 0x1a95334
-private const val DISPLAY_MOVES_OFFSET = 0x27c04a0
-private const val ADJUST_DISPLAY_OFFSET = 0x4dcde74
-private const val FINISH_DISPLAY_OFFSET = 0x4dcdeb4
 private const val DISPLAY_MOVES_CODE = 0x2a0103f3
-private const val CALL_ADJUST_DISPLAY = 0x94983675.toInt()
-private val ADJUST_DISPLAY_CODE = intArrayOf(0x31001433, 0x1a936033, 0x1400000e)
 private val FINISH_DISPLAY_CODE = intArrayOf(0x7100003f, 0x1a81c273, 0xd65f03c0.toInt())
-private const val BRANCH_TO_ADJUST_MOVES = 0x17537f22
 private val INITIALIZE_MOVES_CODE = intArrayOf(0x29000401, 0x29017c01, 0xb9001001.toInt(), 0xd65f03c0.toInt())
-private val ADJUST_MOVES_CODE = intArrayOf(0x31001428, 0x1a886028, 0x7100003f, 0x144c325e)
-private val STORE_MOVES_CODE = intArrayOf(0x1a81c101, 0x29000401, 0x14604e7c)
+private const val BRANCH_RANGE = 1 shl 27
+
+private class SodaMovesBuild(
+    val initializeMoves: Int,
+    val adjustMoves: Int,
+    val storeMoves: Int,
+    val displayMoves: Int,
+    val adjustDisplay: Int,
+    val finishDisplay: Int,
+)
+
+private val SODA_MOVES_BUILDS = mapOf(
+    "1fd641f801e1e3ed690172ab37034cef2876d4df812aab9700a0c39ec09a5a23" to SodaMovesBuild(
+        0x32a8d28,
+        0x7889b0,
+        0x1a95334,
+        0x27c04a0,
+        0x4dcde74,
+        0x4dcdeb4,
+    ),
+    "0e04ef6a541ed79d891bd96b27ff842740fcc808e8f91e36ce97ff50b046c835" to SodaMovesBuild(
+        0x3407e9c,
+        0x7af8b0,
+        0x1b40664,
+        0x289f104,
+        0x4f5eb04,
+        0x4f5eb44,
+    ),
+)
+
+private fun branch(from: Int, to: Int, link: Boolean = false): Int {
+    val difference = to - from
+    if (difference % Int.SIZE_BYTES != 0 || difference !in -BRANCH_RANGE until BRANCH_RANGE) {
+        throw PatchException("Soda extra moves branch out of range: 0x${from.toString(16)} to 0x${to.toString(16)}")
+    }
+    return (if (link) 0x94000000.toInt() else 0x14000000) or
+        ((difference / Int.SIZE_BYTES) and 0x03ffffff)
+}
 
 private val addSodaExtraMovesPatch = patch {
     dependsOn(candyCrushNativePatch)
 
     execute {
         if (!isCandyCrushSodaSaga(packageMetadata.packageName)) return@execute
-        val library = resourceFile(candyCrushNativeBuild(packageMetadata.packageName).libraryEntry)
+        val nativeBuild = candyCrushNativeBuild(packageMetadata.packageName)
+        val library = resourceFile(nativeBuild.libraryEntry)
         val bytes = library.readBytes()
+        val version = nativeBuild.requireVersion(library.sha256Hex())
+        val build = SODA_MOVES_BUILDS[version.sha256Hex]
+            ?: throw PatchException("Missing Soda extra moves profile for SHA-256 ${version.sha256Hex}")
         val words = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
         fun requireInstructions(offset: Int, expected: IntArray) {
             expected.forEachIndexed { index, instruction ->
@@ -56,23 +88,39 @@ private val addSodaExtraMovesPatch = patch {
                 }
             }
         }
-        requireInstructions(INITIALIZE_MOVES_OFFSET, INITIALIZE_MOVES_CODE)
-        requireInstructions(DISPLAY_MOVES_OFFSET, intArrayOf(DISPLAY_MOVES_CODE))
-        requireInstructions(ADJUST_DISPLAY_OFFSET, IntArray(ADJUST_DISPLAY_CODE.size))
-        requireInstructions(FINISH_DISPLAY_OFFSET, IntArray(FINISH_DISPLAY_CODE.size))
-        requireInstructions(ADJUST_MOVES_OFFSET, IntArray(ADJUST_MOVES_CODE.size))
-        requireInstructions(STORE_MOVES_OFFSET, IntArray(STORE_MOVES_CODE.size))
+        val adjustMovesCode = intArrayOf(
+            0x31001428,
+            0x1a886028,
+            0x7100003f,
+            branch(build.adjustMoves + 3 * Int.SIZE_BYTES, build.storeMoves),
+        )
+        val storeMovesCode = intArrayOf(
+            0x1a81c101,
+            0x29000401,
+            branch(build.storeMoves + 2 * Int.SIZE_BYTES, build.initializeMoves + Int.SIZE_BYTES),
+        )
+        val adjustDisplayCode = intArrayOf(
+            0x31001433,
+            0x1a936033,
+            branch(build.adjustDisplay + 2 * Int.SIZE_BYTES, build.finishDisplay),
+        )
+        requireInstructions(build.initializeMoves, INITIALIZE_MOVES_CODE)
+        requireInstructions(build.displayMoves, intArrayOf(DISPLAY_MOVES_CODE))
+        requireInstructions(build.adjustDisplay, IntArray(adjustDisplayCode.size))
+        requireInstructions(build.finishDisplay, IntArray(FINISH_DISPLAY_CODE.size))
+        requireInstructions(build.adjustMoves, IntArray(adjustMovesCode.size))
+        requireInstructions(build.storeMoves, IntArray(storeMovesCode.size))
         fun writeInstructions(offset: Int, instructions: IntArray) {
             instructions.forEachIndexed { index, instruction ->
                 words.putInt(offset + index * Int.SIZE_BYTES, instruction)
             }
         }
-        writeInstructions(INITIALIZE_MOVES_OFFSET, intArrayOf(BRANCH_TO_ADJUST_MOVES))
-        writeInstructions(ADJUST_MOVES_OFFSET, ADJUST_MOVES_CODE)
-        writeInstructions(STORE_MOVES_OFFSET, STORE_MOVES_CODE)
-        writeInstructions(DISPLAY_MOVES_OFFSET, intArrayOf(CALL_ADJUST_DISPLAY))
-        writeInstructions(ADJUST_DISPLAY_OFFSET, ADJUST_DISPLAY_CODE)
-        writeInstructions(FINISH_DISPLAY_OFFSET, FINISH_DISPLAY_CODE)
+        writeInstructions(build.initializeMoves, intArrayOf(branch(build.initializeMoves, build.adjustMoves)))
+        writeInstructions(build.adjustMoves, adjustMovesCode)
+        writeInstructions(build.storeMoves, storeMovesCode)
+        writeInstructions(build.displayMoves, intArrayOf(branch(build.displayMoves, build.adjustDisplay, link = true)))
+        writeInstructions(build.adjustDisplay, adjustDisplayCode)
+        writeInstructions(build.finishDisplay, FINISH_DISPLAY_CODE)
         library.writeBytes(bytes)
     }
 }

@@ -40,34 +40,16 @@ namespace {
 constexpr char LOG_TAG[] = "hxCandyCrush";
 #if CANDY_CRUSH_SODA
 constexpr char GAME_LIBRARY[] = "libstritz.so";
-constexpr size_t GAME_LIBRARY_SIZE = 84765280;
-constexpr uintptr_t BUILD_ID_OFFSET = 0x2e0;
 constexpr uintptr_t UNLOCK_SLOT = 0x60;
 #else
 constexpr char GAME_LIBRARY[] = "libcandycrushsaga.so";
-constexpr size_t GAME_LIBRARY_SIZE = 83963536;
-constexpr uintptr_t BUILD_ID_OFFSET = 0x2e0;
 constexpr uintptr_t UNLOCK_SLOT = 0x18;
 #endif
+constexpr uintptr_t BUILD_ID_OFFSET = 0x2e0;
 constexpr jint UNLOCK_SLOTS = 1;
 constexpr jint ADD_MOVES = 2;
 constexpr int EXTRA_MOVES = 5;
-constexpr uintptr_t MOVE_LIMIT_SLOT = 0x4e26a00;
-constexpr uintptr_t MOVE_LIMIT_GETTER = 0x31bb6e0;
-constexpr uintptr_t MOVE_LIMIT_SETTER = 0x31bb758;
-constexpr uintptr_t TRACKER_MOVE_LIMIT_RETURN = 0x324a5ec;
 std::atomic<uintptr_t> activeBase{0};
-#if CANDY_CRUSH_SODA
-constexpr std::array<uint8_t, 16> BUILD_ID = {
-    0x45, 0x5f, 0x62, 0x63, 0x0a, 0x53, 0xc9, 0x01,
-    0x04, 0x2a, 0x2f, 0x87, 0x86, 0x61, 0xff, 0x78,
-};
-#else
-constexpr std::array<uint8_t, 16> BUILD_ID = {
-    0x85, 0x26, 0x5c, 0x8b, 0xa4, 0x5b, 0x0b, 0x97,
-    0x9b, 0x90, 0xf7, 0xa0, 0xc4, 0x5c, 0x58, 0x0b,
-};
-#endif
 
 struct UnlockGetter {
     uintptr_t vtable;
@@ -75,11 +57,14 @@ struct UnlockGetter {
 };
 
 #if CANDY_CRUSH_SODA
-constexpr std::array<UnlockGetter, 1> UNLOCK_GETTERS = {{
+constexpr std::array<UnlockGetter, 1> OLD_UNLOCK_GETTERS = {{
     {0x4f07c60, 0x2d7bc3c},
 }};
+constexpr std::array<UnlockGetter, 1> NEW_UNLOCK_GETTERS = {{
+    {0x50a0ab0, 0x2e74600},
+}};
 #else
-constexpr std::array<UnlockGetter, 13> UNLOCK_GETTERS = {{
+constexpr std::array<UnlockGetter, 13> OLD_UNLOCK_GETTERS = {{
     {0x4ccf5e8, 0x21d1c94},
     {0x4ccf668, 0x21d1fd4},
     {0x4ccf6e8, 0x21d231c},
@@ -94,37 +79,126 @@ constexpr std::array<UnlockGetter, 13> UNLOCK_GETTERS = {{
     {0x4ccfb80, 0x21d3cb0},
     {0x4ccfc00, 0x21d3ff0},
 }};
+constexpr std::array<UnlockGetter, 13> NEW_UNLOCK_GETTERS = {{
+    {0x4e2ba58, 0x2266ba8},
+    {0x4e2bad8, 0x2266ee8},
+    {0x4e2bb58, 0x2267230},
+    {0x4e2bbd8, 0x2267570},
+    {0x4e2bc58, 0x22678b0},
+    {0x4e2bcd8, 0x2267bf8},
+    {0x4e2bd58, 0x2267f38},
+    {0x4e2bdd8, 0x2268280},
+    {0x4e2be58, 0x22685c8},
+    {0x4e2bed8, 0x2268908},
+    {0x4e2bf58, 0x2268bc4},
+    {0x4e2bff0, 0x2268bc4},
+    {0x4e2c070, 0x2268f04},
+}};
 #endif
+
+struct GameProfile {
+    size_t librarySize;
+    std::array<uint8_t, 20> buildId;
+    size_t buildIdSize;
+    std::array<uintptr_t, 3> segmentAddresses;
+    std::array<uintptr_t, 3> segmentSizes;
+    const UnlockGetter *unlockGetters;
+    size_t unlockGetterCount;
+    uintptr_t moveLimitSlot;
+    uintptr_t moveLimitGetter;
+    uintptr_t moveLimitSetter;
+    uintptr_t trackerMoveLimitReturn;
+    uintptr_t initializeMoves;
+    uintptr_t adjustMoves;
+    uintptr_t storeMoves;
+    uintptr_t displayMoves;
+    uintptr_t adjustDisplay;
+    uintptr_t finishDisplay;
+};
+
+#if CANDY_CRUSH_SODA
+constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
+    {
+        84765280,
+        {0x45, 0x5f, 0x62, 0x63, 0x0a, 0x53, 0xc9, 0x01, 0x04, 0x2a,
+                0x2f, 0x87, 0x86, 0x61, 0xff, 0x78, 0xf7, 0x0d, 0x95, 0x9c},
+        20,
+        {0, 0x4dda4c0, 0x50d2490},
+        {0x4dd64c0, 0x2f4b40, 0x1eff00},
+        OLD_UNLOCK_GETTERS.data(),
+        OLD_UNLOCK_GETTERS.size(),
+        0, 0, 0, 0,
+        0x32a8d28, 0x7889b0, 0x1a95334, 0x27c04a0, 0x4dcde74, 0x4dcdeb4,
+    },
+    {
+        86468992,
+        {0x90, 0x19, 0xe5, 0x41, 0x42, 0xdf, 0x50, 0xa0, 0xac, 0xfe,
+                0x31, 0xf7, 0x0e, 0x0c, 0x82, 0xf5, 0x6a, 0x64, 0x16, 0xf1},
+        20,
+        {0, 0x4f6b130, 0x5272350},
+        {0x4f67130, 0x303ed0, 0x1ea380},
+        NEW_UNLOCK_GETTERS.data(),
+        NEW_UNLOCK_GETTERS.size(),
+        0, 0, 0, 0,
+        0x3407e9c, 0x7af8b0, 0x1b40664, 0x289f104, 0x4f5eb04, 0x4f5eb44,
+    },
+}};
+#else
+constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
+    {
+        83963536,
+        {0x85, 0x26, 0x5c, 0x8b, 0xa4, 0x5b, 0x0b, 0x97,
+                0x9b, 0x90, 0xf7, 0xa0, 0xc4, 0x5c, 0x58, 0x0b},
+        16,
+        {0, 0x4c80000, 0x500b920},
+        {0x4c7d930, 0x388000, 0x1adc98},
+        OLD_UNLOCK_GETTERS.data(),
+        OLD_UNLOCK_GETTERS.size(),
+        0x4e26a00, 0x31bb6e0, 0x31bb758, 0x324a5ec,
+        0, 0, 0, 0, 0, 0,
+    },
+    {
+        85487344,
+        {0xf7, 0x69, 0x5d, 0xd5, 0xa2, 0xed, 0xfe, 0xf3,
+                0xb7, 0xdd, 0xd6, 0x2e, 0x00, 0xbb, 0x27, 0x4e},
+        16,
+        {0, 0x4ddc000, 0x517f7d0},
+        {0x4dd9860, 0x3a0000, 0x1b1a28},
+        NEW_UNLOCK_GETTERS.data(),
+        NEW_UNLOCK_GETTERS.size(),
+        0x4f82898, 0x3243b5c, 0x3243bd4, 0x32d1c04,
+        0, 0, 0, 0, 0, 0,
+    },
+}};
+#endif
+
+std::atomic<const GameProfile *> activeProfile{nullptr};
 
 bool unlocked(const void *, const void *) {
     return true;
 }
 
-bool segmentsMatch(uintptr_t base) {
+bool segmentsMatch(uintptr_t base, const GameProfile &profile) {
     struct Check {
         uintptr_t base;
+        const GameProfile *profile;
         bool matches;
-    } check = {base, false};
+    } check = {base, &profile, false};
     dl_iterate_phdr([](dl_phdr_info *info, size_t, void *data) {
         auto &check = *static_cast<Check *>(data);
         if (info->dlpi_addr != check.base) return 0;
-#if CANDY_CRUSH_SODA
-        constexpr std::array<uintptr_t, 3> addresses = {0, 0x4dda4c0, 0x50d2490};
-        constexpr std::array<uintptr_t, 3> sizes = {0x4dd64c0, 0x2f4b40, 0x1eff00};
-#else
-        constexpr std::array<uintptr_t, 3> addresses = {0, 0x4c80000, 0x500b920};
-        constexpr std::array<uintptr_t, 3> sizes = {0x4c7d930, 0x388000, 0x1adc98};
-#endif
         constexpr std::array<uint32_t, 3> flags = {PF_R | PF_X, PF_R | PF_W, PF_R | PF_W};
         size_t count = 0;
         for (size_t index = 0; index < info->dlpi_phnum; index++) {
             const auto &header = info->dlpi_phdr[index];
             if (header.p_type != PT_LOAD) continue;
-            if (count >= addresses.size() || header.p_vaddr != addresses[count]
-                    || header.p_memsz != sizes[count] || header.p_flags != flags[count]) return 1;
+            if (count >= check.profile->segmentAddresses.size()
+                    || header.p_vaddr != check.profile->segmentAddresses[count]
+                    || header.p_memsz != check.profile->segmentSizes[count]
+                    || header.p_flags != flags[count]) return 1;
             count++;
         }
-        check.matches = count == addresses.size();
+        check.matches = count == check.profile->segmentAddresses.size();
         return 1;
     }, &check);
     return check.matches;
@@ -133,10 +207,12 @@ bool segmentsMatch(uintptr_t base) {
 int moveLimit(void *state) {
     const uintptr_t caller = reinterpret_cast<uintptr_t>(__builtin_return_address(0));
     const uintptr_t base = activeBase.load();
-    const int limit = reinterpret_cast<int (*)(void *)>(base + MOVE_LIMIT_GETTER)(state);
-    if (caller == base + TRACKER_MOVE_LIMIT_RETURN && limit > 0
+    const GameProfile *profile = activeProfile.load();
+    if (profile == nullptr) return 0;
+    const int limit = reinterpret_cast<int (*)(void *)>(base + profile->moveLimitGetter)(state);
+    if (caller == base + profile->trackerMoveLimitReturn && limit > 0
             && limit <= std::numeric_limits<int>::max() - EXTRA_MOVES) {
-        reinterpret_cast<void (*)(void *, int)>(base + MOVE_LIMIT_SETTER)(state, limit + EXTRA_MOVES);
+        reinterpret_cast<void (*)(void *, int)>(base + profile->moveLimitSetter)(state, limit + EXTRA_MOVES);
         __android_log_print(ANDROID_LOG_INFO, LOG_TAG, "Extra moves added, amount=%d", EXTRA_MOVES);
     }
     return limit;
@@ -154,50 +230,63 @@ jint activate(jint features) {
     Dl_info info = {};
     struct stat file = {};
     if (symbol == nullptr || dladdr(symbol, &info) == 0 || info.dli_fbase == nullptr
-            || info.dli_fname == nullptr || stat(info.dli_fname, &file) != 0
-            || file.st_size != GAME_LIBRARY_SIZE) return -1;
+            || info.dli_fname == nullptr || stat(info.dli_fname, &file) != 0) return -1;
+    const GameProfile *profile = nullptr;
+    for (const auto &candidate : GAME_PROFILES) {
+        if (file.st_size == candidate.librarySize) profile = &candidate;
+    }
+    if (profile == nullptr) return -1;
     const uintptr_t base = reinterpret_cast<uintptr_t>(info.dli_fbase);
-    if (!segmentsMatch(base)
-            || std::memcmp(reinterpret_cast<void *>(base + BUILD_ID_OFFSET), BUILD_ID.data(), BUILD_ID.size()) != 0) {
+    if (!segmentsMatch(base, *profile)
+            || std::memcmp(reinterpret_cast<void *>(base + BUILD_ID_OFFSET),
+                    profile->buildId.data(), profile->buildIdSize) != 0) {
         return -1;
     }
     redirects = {};
     auto &changes = redirects.changes;
     auto &changeCount = redirects.changeCount;
     if ((features & UNLOCK_SLOTS) != 0) {
-        for (const auto &getter : UNLOCK_GETTERS) {
+        for (size_t index = 0; index < profile->unlockGetterCount; index++) {
+            const auto &getter = profile->unlockGetters[index];
             changes[changeCount++] = {base + getter.vtable + UNLOCK_SLOT,
                     base + getter.method, reinterpret_cast<uintptr_t>(&unlocked)};
         }
     }
     if ((features & ADD_MOVES) != 0) {
 #if CANDY_CRUSH_SODA
-        constexpr uintptr_t INITIALIZE_MOVES_OFFSET = 0x32a8d28;
-        constexpr uintptr_t ADJUST_MOVES_OFFSET = 0x7889b0;
-        constexpr uintptr_t STORE_MOVES_OFFSET = 0x1a95334;
-        constexpr uintptr_t DISPLAY_MOVES_OFFSET = 0x27c04a0;
-        constexpr uintptr_t ADJUST_DISPLAY_OFFSET = 0x4dcde74;
-        constexpr uintptr_t FINISH_DISPLAY_OFFSET = 0x4dcdeb4;
-        constexpr uint32_t CALL_ADJUST_DISPLAY = 0x94983675;
-        constexpr std::array<uint32_t, 3> ADJUST_DISPLAY_CODE = {0x31001433, 0x1a936033, 0x1400000e};
+        const auto branch = [](uintptr_t from, uintptr_t to, bool link = false) {
+            const auto difference = static_cast<intptr_t>(to) - static_cast<intptr_t>(from);
+            return static_cast<uint32_t>((link ? 0x94000000 : 0x14000000)
+                    | ((difference / sizeof(uint32_t)) & 0x3ffffff));
+        };
+        const uint32_t callAdjustDisplay = branch(profile->displayMoves, profile->adjustDisplay, true);
+        const std::array<uint32_t, 3> adjustDisplayCode = {
+            0x31001433, 0x1a936033, branch(profile->adjustDisplay + 2 * sizeof(uint32_t), profile->finishDisplay),
+        };
         constexpr std::array<uint32_t, 3> FINISH_DISPLAY_CODE = {0x7100003f, 0x1a81c273, 0xd65f03c0};
-        constexpr uint32_t BRANCH_TO_ADJUST_MOVES = 0x17537f22;
-        constexpr std::array<uint32_t, 4> ADJUST_MOVES_CODE = {0x31001428, 0x1a886028, 0x7100003f, 0x144c325e};
-        constexpr std::array<uint32_t, 3> STORE_MOVES_CODE = {0x1a81c101, 0x29000401, 0x14604e7c};
-        if (*reinterpret_cast<uint32_t *>(base + DISPLAY_MOVES_OFFSET) != CALL_ADJUST_DISPLAY
-                || std::memcmp(reinterpret_cast<void *>(base + ADJUST_DISPLAY_OFFSET),
-                        ADJUST_DISPLAY_CODE.data(), sizeof(ADJUST_DISPLAY_CODE)) != 0
-                || std::memcmp(reinterpret_cast<void *>(base + FINISH_DISPLAY_OFFSET),
+        const uint32_t branchToAdjustMoves = branch(profile->initializeMoves, profile->adjustMoves);
+        const std::array<uint32_t, 4> adjustMovesCode = {
+            0x31001428, 0x1a886028, 0x7100003f,
+            branch(profile->adjustMoves + 3 * sizeof(uint32_t), profile->storeMoves),
+        };
+        const std::array<uint32_t, 3> storeMovesCode = {
+            0x1a81c101, 0x29000401,
+            branch(profile->storeMoves + 2 * sizeof(uint32_t), profile->initializeMoves + sizeof(uint32_t)),
+        };
+        if (*reinterpret_cast<uint32_t *>(base + profile->displayMoves) != callAdjustDisplay
+                || std::memcmp(reinterpret_cast<void *>(base + profile->adjustDisplay),
+                        adjustDisplayCode.data(), sizeof(adjustDisplayCode)) != 0
+                || std::memcmp(reinterpret_cast<void *>(base + profile->finishDisplay),
                         FINISH_DISPLAY_CODE.data(), sizeof(FINISH_DISPLAY_CODE)) != 0
-                || *reinterpret_cast<uint32_t *>(base + INITIALIZE_MOVES_OFFSET) != BRANCH_TO_ADJUST_MOVES
-                || std::memcmp(reinterpret_cast<void *>(base + ADJUST_MOVES_OFFSET),
-                        ADJUST_MOVES_CODE.data(), sizeof(ADJUST_MOVES_CODE)) != 0
-                || std::memcmp(reinterpret_cast<void *>(base + STORE_MOVES_OFFSET),
-                        STORE_MOVES_CODE.data(), sizeof(STORE_MOVES_CODE)) != 0) return -1;
+                || *reinterpret_cast<uint32_t *>(base + profile->initializeMoves) != branchToAdjustMoves
+                || std::memcmp(reinterpret_cast<void *>(base + profile->adjustMoves),
+                        adjustMovesCode.data(), sizeof(adjustMovesCode)) != 0
+                || std::memcmp(reinterpret_cast<void *>(base + profile->storeMoves),
+                        storeMovesCode.data(), sizeof(storeMovesCode)) != 0) return -1;
 #else
-        if (*reinterpret_cast<uintptr_t *>(base + MOVE_LIMIT_SLOT + sizeof(uintptr_t))
-                != base + MOVE_LIMIT_SETTER) return -1;
-        changes[changeCount++] = {base + MOVE_LIMIT_SLOT, base + MOVE_LIMIT_GETTER,
+        if (*reinterpret_cast<uintptr_t *>(base + profile->moveLimitSlot + sizeof(uintptr_t))
+                != base + profile->moveLimitSetter) return -1;
+        changes[changeCount++] = {base + profile->moveLimitSlot, base + profile->moveLimitGetter,
                 reinterpret_cast<uintptr_t>(&moveLimit)};
 #endif
     }
@@ -225,10 +314,12 @@ jint activate(jint features) {
         }
     }
     activeBase.store(base);
+    activeProfile.store(profile);
     const int result = redirects.install();
     if (result != 1) return result;
     if ((features & UNLOCK_SLOTS) != 0) {
-        __android_log_print(ANDROID_LOG_INFO, LOG_TAG, "Booster slots unlocked, count=%zu", UNLOCK_GETTERS.size());
+        __android_log_print(ANDROID_LOG_INFO, LOG_TAG,
+                "Booster slots unlocked, count=%zu", profile->unlockGetterCount);
     }
     if ((features & ADD_MOVES) != 0) {
         __android_log_print(ANDROID_LOG_INFO, LOG_TAG, "Extra moves enabled, amount=%d", EXTRA_MOVES);
