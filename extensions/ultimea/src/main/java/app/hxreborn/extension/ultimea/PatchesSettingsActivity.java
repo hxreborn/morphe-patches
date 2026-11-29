@@ -25,13 +25,9 @@ import java.util.Collections;
 import java.util.List;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.os.Build;
-import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -48,7 +44,8 @@ import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
-public final class PatchesSettingsActivity extends Activity {
+public final class PatchesSettingsActivity
+        extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase {
 
     private static final int APP_BAR_HEIGHT_DP = 64;
 
@@ -67,19 +64,7 @@ public final class PatchesSettingsActivity extends Activity {
     private SettingsRows rows;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        int theme = settingsTheme();
-        if (theme != 0) {
-            setTheme(theme);
-        }
-        super.onCreate(savedInstanceState);
-        this.style = new SettingsStyle(this);
-        this.rows = new SettingsRows(this, this.style);
-        styleSystemBars(getWindow());
-        setContentView(screen());
-    }
-
-    static int settingsTheme() {
+    protected int settingsTheme() {
         return 0;
     }
 
@@ -93,7 +78,8 @@ public final class PatchesSettingsActivity extends Activity {
 
     @SuppressWarnings("deprecation")
     @SuppressLint("InlinedApi")
-    private void styleSystemBars(Window window) {
+    @Override
+    protected void styleSystemBars(Window window) {
         window.setStatusBarColor(this.style.screenBackground);
         window.setNavigationBarColor(this.style.screenBackground);
         window.getDecorView()
@@ -109,10 +95,11 @@ public final class PatchesSettingsActivity extends Activity {
         }
     }
 
-    private View screen() {
+    @Override
+    protected View createScreen() {
         View bar = appBar();
         ScrollView scroll = new ScrollView(this);
-        scroll.addView(content(),
+        scroll.addView(createContent(),
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return new PatchesSettingsPanel(this, this.style.screenBackground, bar, scroll).createContent();
     }
@@ -142,7 +129,8 @@ public final class PatchesSettingsActivity extends Activity {
         return bar;
     }
 
-    private View content() {
+    @Override
+    protected View createContent() {
         LinearLayout column = MenuLayout.createColumn(this);
         column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
                 this.style.dp(CONTENT_BOTTOM_PADDING_DP));
@@ -154,30 +142,30 @@ public final class PatchesSettingsActivity extends Activity {
         }
         if (AppliedPatches.removeDistractions()) {
             this.rows.switchRow(app, "hx_ultimea_ic_distractions", AppliedPatches.removeDistractionsName(),
-                    "Removes social and support entries.", PatchSettings.removeDistractions(), (button, enabled) -> {
+                    "Removes social and support entries.", PatchSettings.removeDistractions(), (enabled) -> {
                         PatchSettings.setEnabled(PatchSettings.REMOVE_DISTRACTIONS, enabled);
-                        confirmRestart();
+                        confirmHostRestart();
                     });
         }
         if (AppliedPatches.removePopups()) {
             this.rows.switchRow(app, "hx_ultimea_ic_popups", AppliedPatches.removePopupsName(),
-                    "Removes promotions and ratings.", PatchSettings.removePopups(), (button, enabled) -> {
+                    "Removes promotions and ratings.", PatchSettings.removePopups(), (enabled) -> {
                         PatchSettings.setEnabled(PatchSettings.REMOVE_POPUPS, enabled);
-                        confirmRestart();
+                        confirmHostRestart();
                     });
         }
         if (AppliedPatches.stopFirmwareReminders()) {
             this.rows.switchRow(app, "hx_ultimea_ic_firmware", AppliedPatches.stopFirmwareRemindersName(),
-                    "Stops automatic update reminders.", PatchSettings.stopFirmwareReminders(), (button, enabled) -> {
+                    "Stops automatic update reminders.", PatchSettings.stopFirmwareReminders(), (enabled) -> {
                         PatchSettings.setEnabled(PatchSettings.STOP_FIRMWARE_REMINDERS, enabled);
-                        confirmRestart();
+                        confirmHostRestart();
                     });
         }
         addSection(column, "App", app);
 
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_ultimea_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmReset);
+                this::confirmHostReset);
         this.rows.valueRow(about, "hx_ultimea_ic_info", "App version", appVersion());
         this.rows.valueRow(about, "hx_ultimea_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
@@ -224,23 +212,13 @@ public final class PatchesSettingsActivity extends Activity {
         column.addView(card);
     }
 
-    private String appVersion() {
-        try {
-            String version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            return (version != null) ? version : "";
-        } catch (PackageManager.NameNotFoundException ex) {
-            Log.w(PatchSettings.LOG_TAG, "Package info lookup failed for " + getPackageName(), ex);
-            return "unknown";
-        }
-    }
-
-    private void confirmReset() {
-        AlertDialog dialog = new AlertDialog.Builder(this, dialogTheme()).setTitle("Reset to defaults?")
+    private void confirmHostReset() {
+        AlertDialog dialog = new AlertDialog.Builder(this, hostDialogTheme()).setTitle("Reset to defaults?")
             .setMessage(PatchesMenuText.RESET_DESCRIPTION)
             .setPositiveButton("Reset", (confirmation, which) -> {
                 PatchSettings.resetToDefaults();
-                setContentView(screen());
-                confirmRestart();
+                setContentView(createScreen());
+                confirmHostRestart();
             })
             .setNegativeButton("Cancel", null)
             .show();
@@ -248,23 +226,23 @@ public final class PatchesSettingsActivity extends Activity {
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
     }
 
-    private int dialogTheme() {
+    private int hostDialogTheme() {
         return this.style.dark ? android.R.style.Theme_DeviceDefault_Dialog_Alert
                 : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
     }
 
-    private void confirmRestart() {
+    private void confirmHostRestart() {
         CharSequence appName = getApplicationInfo().loadLabel(getPackageManager());
-        AlertDialog dialog = new AlertDialog.Builder(this, dialogTheme()).setTitle("Restart required")
+        AlertDialog dialog = new AlertDialog.Builder(this, hostDialogTheme()).setTitle("Restart required")
             .setMessage(appName + " must restart to apply the change.")
-            .setPositiveButton("Restart", (confirmation, which) -> restartApp())
+            .setPositiveButton("Restart", (confirmation, which) -> restartHostApp())
             .setNegativeButton("Later", null)
             .show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
     }
 
-    private void restartApp() {
+    private void restartHostApp() {
         Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
         if (launch == null) {
             return;
@@ -272,6 +250,39 @@ public final class PatchesSettingsActivity extends Activity {
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(launch);
         Runtime.getRuntime().exit(0);
+    }
+
+    @Override
+    protected void initializeSettings() {
+    }
+
+    @Override
+    protected app.hxreborn.extension.shared.patchesmenu.SettingsStyle createStyle() {
+        this.style = new SettingsStyle(this);
+        return this.style;
+    }
+
+    @Override
+    protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
+            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
+        this.rows = new SettingsRows(this, this.style);
+        return this.rows;
+    }
+
+    @Override
+    protected boolean resetToDefaults() {
+        PatchSettings.resetToDefaults();
+        return true;
+    }
+
+    @Override
+    protected String logTag() {
+        return PatchSettings.LOG_TAG;
+    }
+
+    @Override
+    protected String restartMessage() {
+        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
     }
 
 }

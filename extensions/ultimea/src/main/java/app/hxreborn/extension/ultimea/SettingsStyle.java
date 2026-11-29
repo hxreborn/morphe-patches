@@ -20,7 +20,6 @@
  */
 package app.hxreborn.extension.ultimea;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -31,29 +30,10 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableWrapper;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
-import android.os.Build;
-import android.util.TypedValue;
-import android.view.View;
 import android.widget.Switch;
-import android.widget.TextView;
 
-final class SettingsStyle {
-
-    static final float BAR_TITLE_SP = 24f;
-
-    static final float SECTION_SP = 14f;
-
-    static final float ROW_TITLE_SP = 17f;
-
-    static final float BODY_SP = 14f;
-
-    static final int SCREEN_INSET_DP = 16;
-
-    static final int CARD_RADIUS_DP = 16;
-
-    static final int ICON_DP = 24;
+final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
     private static final int DARK_SCREEN_BACKGROUND = 0xFF121212;
 
@@ -77,75 +57,26 @@ final class SettingsStyle {
 
     private static final int LIGHT_SCREEN_BACKGROUND = 0xFFF6F6F6;
 
-    final boolean dark;
-
-    final int screenBackground;
-
-    final int cardSurface;
-
-    final int divider;
-
-    final int primaryText;
-
-    final int secondaryText;
-
-    final Typeface medium = Typeface.create("sans-serif-medium", Typeface.NORMAL);
-
-    private final int ripple;
-
     private final Context context;
 
     SettingsStyle(Context context) {
+        this(context, (context.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES);
+    }
+
+    private SettingsStyle(Context context, boolean dark) {
+        super(context, dark, dark ? DARK_SCREEN_BACKGROUND : LIGHT_SCREEN_BACKGROUND,
+                dark ? DARK_CARD_SURFACE : Color.WHITE, dark ? DARK_DIVIDER : LIGHT_DIVIDER,
+                dark ? Color.WHITE : LIGHT_PRIMARY_TEXT, dark ? DARK_SECONDARY_TEXT : LIGHT_SECONDARY_TEXT,
+                AccentColor.primary(context, dark), dark ? DARK_RIPPLE : LIGHT_RIPPLE,
+                Typeface.create("sans-serif-medium", Typeface.NORMAL));
         this.context = context;
-        this.dark = (context.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        this.screenBackground = this.dark ? DARK_SCREEN_BACKGROUND : LIGHT_SCREEN_BACKGROUND;
-        this.cardSurface = this.dark ? DARK_CARD_SURFACE : Color.WHITE;
-        this.divider = this.dark ? DARK_DIVIDER : LIGHT_DIVIDER;
-        this.primaryText = this.dark ? Color.WHITE : LIGHT_PRIMARY_TEXT;
-        this.secondaryText = this.dark ? DARK_SECONDARY_TEXT : LIGHT_SECONDARY_TEXT;
-        this.ripple = this.dark ? DARK_RIPPLE : LIGHT_RIPPLE;
     }
 
-    int dp(float value) {
-        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
-                this.context.getResources().getDisplayMetrics()));
-    }
-
-    TextView text(String value, float sizeSp, int color, Typeface typeface) {
-        TextView view = new TextView(this.context);
-        view.setText(value);
-        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
-        view.setTextColor(color);
-        view.setTypeface(typeface);
-        return view;
-    }
-
-    GradientDrawable rounded(int color, int radiusDp) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        drawable.setCornerRadius(dp(radiusDp));
-        return drawable;
-    }
-
-    Drawable ripple(int radiusDp) {
-        return new RippleDrawable(ColorStateList.valueOf(this.ripple), null, rounded(Color.WHITE, radiusDp));
-    }
-
-    @SuppressLint("DiscouragedApi")
-    Drawable hostIcon(String name, int tint) {
-        int identifier = this.context.getResources().getIdentifier(name, "drawable", this.context.getPackageName());
-        Drawable icon = hostDrawable(identifier);
-        if (icon != null) {
-            icon.setTint(tint);
-        }
-        return icon;
-    }
-
-    Drawable backIcon(int tint) {
-        Drawable icon = hostIcon("hx_ultimea_ic_back", tint);
-        icon.setTint(tint);
-        return icon;
+    @Override
+    protected int backIconResource() {
+        return this.context.getResources()
+            .getIdentifier("hx_ultimea_ic_back", "drawable", this.context.getPackageName());
     }
 
     void styleSwitch(Switch control) {
@@ -154,17 +85,6 @@ final class SettingsStyle {
         control.setThumbTintMode(PorterDuff.Mode.SRC_IN);
         control.setThumbTintList(ColorStateList.valueOf(colors.thumb));
         control.setTrackDrawable(switchTrack(control.getTrackDrawable(), colors));
-    }
-
-    static void markHeading(View view) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            view.setAccessibilityHeading(true);
-        }
-    }
-
-    private Drawable hostDrawable(int identifier) {
-        Drawable drawable = this.context.getDrawable(identifier);
-        return (drawable != null) ? drawable.mutate() : null;
     }
 
     private Drawable switchTrack(Drawable stock, SwitchColors colors) {
