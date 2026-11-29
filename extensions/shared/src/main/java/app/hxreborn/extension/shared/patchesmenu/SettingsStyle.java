@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -131,9 +132,25 @@ public abstract class SettingsStyle {
 
     @SuppressWarnings("DataFlowIssue")
     public Drawable hostIcon(int identifier, int tint) {
-        Drawable icon = this.context.getDrawable(identifier).mutate();
+        if (identifier == 0) {
+            return null;
+        }
+        Drawable icon = this.context.getDrawable(identifier);
+        if (icon == null) {
+            return null;
+        }
+        icon = icon.mutate();
         icon.setTint(tint);
         return icon;
+    }
+
+    @SuppressLint("DiscouragedApi")
+    public int iconResource(String name) {
+        return this.context.getResources().getIdentifier(name, "drawable", this.context.getPackageName());
+    }
+
+    public Drawable hostIcon(String name, int tint) {
+        return hostIcon(iconResource(name), tint);
     }
 
     public Drawable backIcon(int tint) {

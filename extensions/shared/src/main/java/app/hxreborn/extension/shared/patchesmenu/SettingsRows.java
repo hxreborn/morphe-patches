@@ -121,6 +121,19 @@ public abstract class SettingsRows {
         card.addView(row);
     }
 
+    public LinearLayout switchRow(LinearLayout card, String iconName, String title, String description, boolean checked,
+            SwitchChangeListener listener) {
+        return switchRow(card, this.style.iconResource(iconName), title, description, checked, listener);
+    }
+
+    public void actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
+        actionRow(card, this.style.iconResource(iconName), title, description, action);
+    }
+
+    public void valueRow(LinearLayout card, String iconName, String label, String value) {
+        valueRow(card, this.style.iconResource(iconName), label, value);
+    }
+
     protected abstract void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params);
 
