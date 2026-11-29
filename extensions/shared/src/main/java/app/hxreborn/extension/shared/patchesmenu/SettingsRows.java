@@ -110,6 +110,8 @@ public abstract class SettingsRows {
     public static SeekBar.OnSeekBarChangeListener sliderListener(RestartSetting setting,
             SeekBar.OnSeekBarChangeListener listener) {
         return new SeekBar.OnSeekBarChangeListener() {
+            private boolean touching;
+
             @Override
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 listener.onProgressChanged(bar, progress, fromUser);
@@ -117,13 +119,17 @@ public abstract class SettingsRows {
 
             @Override
             public void onStartTrackingTouch(SeekBar bar) {
+                this.touching = true;
                 listener.onStartTrackingTouch(bar);
             }
 
             @Override
             public void onStopTrackingTouch(SeekBar bar) {
                 listener.onStopTrackingTouch(bar);
-                setting.changed();
+                if (this.touching) {
+                    this.touching = false;
+                    setting.changed();
+                }
             }
         };
     }

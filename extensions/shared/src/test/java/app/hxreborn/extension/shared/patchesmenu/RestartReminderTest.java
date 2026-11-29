@@ -159,6 +159,41 @@ public class RestartReminderTest {
     }
 
     @Test
+    public void sliderChangedWithoutTouchWaitsForLeaving() {
+        List<RestartPrompt> prompts = new ArrayList<>();
+        int[] value = { 0 };
+        int[] closed = { 0 };
+        RestartReminder reminder = new RestartReminder(prompts::add, () -> value[0]++);
+        RestartSetting setting = reminder.setting("size", RestartPolicy.REQUIRED, () -> value[0]);
+        SeekBar bar = new SeekBar(RuntimeEnvironment.getApplication());
+        SeekBar.OnSeekBarChangeListener listener = SettingsRows.sliderListener(setting,
+                new SeekBar.OnSeekBarChangeListener() {
+                    @Override
+                    public void onProgressChanged(SeekBar changed, int progress, boolean fromUser) {
+                        value[0] = progress;
+                    }
+
+                    @Override
+                    public void onStartTrackingTouch(SeekBar changed) {
+                    }
+
+                    @Override
+                    public void onStopTrackingTouch(SeekBar changed) {
+                    }
+                });
+
+        listener.onProgressChanged(bar, 1, true);
+        listener.onProgressChanged(bar, 2, true);
+        listener.onStopTrackingTouch(bar);
+        Assertions.assertThat(prompts).isEmpty();
+
+        reminder.leave(() -> closed[0]++);
+
+        Assertions.assertThat(prompts).hasSize(1);
+        Assertions.assertThat(value[0]).isEqualTo(2);
+    }
+
+    @Test
     public void screenRebuildAndSavedStateRetainTheOpeningValue() {
         List<RestartPrompt> prompts = new ArrayList<>();
         int[] value = { 0 };
