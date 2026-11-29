@@ -35,7 +35,7 @@ public final class AccentColorRows {
                 AccentColorDialog.getPresetLabel(AccentColor.getPreset()),
                 AccentColor.getAccentColor(activity.isDarkTheme()), () -> AccentColorDialog.show(activity, () -> {
                     activity.recreateContent();
-                    activity.confirmRestart();
+                    activity.confirmHostRestart();
                 })));
     }
 

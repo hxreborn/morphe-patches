@@ -114,8 +114,8 @@ public final class PatchesDialog {
     }
 
     @SuppressWarnings("SameParameterValue")
-    static void showConfirmation(Activity activity, String titleText, String message, String confirmLabel,
-            Runnable onConfirm) {
+    static void showConfirmation(Activity activity, String titleText, String message, String cancelLabel,
+            String confirmLabel, Runnable onConfirm) {
         if (activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
@@ -133,7 +133,7 @@ public final class PatchesDialog {
 
         final LinearLayout actions = createButtonRow(activity);
         final Dialog dialog = createDialog(activity, contentLayout);
-        actions.addView(configureActionButton(activity, createTextView(activity, "Later", LABEL_SP, textWeakColor),
+        actions.addView(configureActionButton(activity, createTextView(activity, cancelLabel, LABEL_SP, textWeakColor),
                 dialog::dismiss));
         actions.addView(configureActionButton(activity,
                 createTextView(activity, confirmLabel, LABEL_SP,

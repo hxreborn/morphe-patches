@@ -35,7 +35,7 @@ public final class UpgradePromotionRows {
                 AppliedPatches.hideUpgradePromotionsDescription(), UpsellingVisibility.isHidden(),
                 (hidden) -> {
                     UpsellingVisibility.setHidden(hidden);
-                    activity.confirmRestart();
+                    activity.confirmHostRestart();
                 }));
     }
 

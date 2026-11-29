@@ -131,7 +131,7 @@ public final class NavigationBarRows {
         return this.activity.switchRow(title, summary, PatchSettings.isEnabled(key, false), (checked) -> {
             PatchSettings.setEnabled(key, checked);
             this.activity.recreateContent();
-            this.activity.confirmRestart();
+            this.activity.confirmHostRestart();
         }, enabled);
     }
 
