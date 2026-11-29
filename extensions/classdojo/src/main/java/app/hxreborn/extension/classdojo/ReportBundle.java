@@ -41,8 +41,6 @@ public final class ReportBundle {
 
     private static final long HERMES_MAGIC = 0x1f1903c103bc1fc6L;
 
-    private static final int HERMES_VERSION = 98;
-
     private static final int VERSION_OFFSET = 8;
 
     private static final int FILE_LENGTH_OFFSET = 32;
@@ -73,11 +71,9 @@ public final class ReportBundle {
 
     private static final int STRING_OFFSET_MASK = 0x7fffff;
 
-    private static final int NON_PLUS_CONTENT_ID = 30782;
-
-    private static final int PLUS_CONTENT_ID = 30783;
-
     private static final int HEX_RADIX = 16;
+
+    private static final String PATTERN_SEPARATOR = "\\|";
 
     private ReportBundle() {
     }
@@ -95,10 +91,10 @@ public final class ReportBundle {
             byte[] bytes = new byte[(int) length];
             input.readFully(bytes);
             ByteBuffer header = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);
-            if (header.getLong(0) != HERMES_MAGIC || header.getInt(VERSION_OFFSET) != HERMES_VERSION
-                    || unsigned(header, FILE_LENGTH_OFFSET) != length
-                    || !hasString(header, NON_PLUS_CONTENT_ID, "NonPlusContent")
-                    || !hasString(header, PLUS_CONTENT_ID, "PlusContent")) {
+            HermesLayout layout = HermesLayout.forVersion(header.getInt(VERSION_OFFSET));
+            if (header.getLong(0) != HERMES_MAGIC || layout == null || unsigned(header, FILE_LENGTH_OFFSET) != length
+                    || !hasString(header, layout.nonPlusContentId, "NonPlusContent")
+                    || !hasString(header, layout.plusContentId, "PlusContent")) {
                 Log.w(TAG, "Unsupported report bundle layout");
                 return path;
             }
@@ -109,8 +105,14 @@ public final class ReportBundle {
                 Log.w(TAG, "Report bundle footer mismatch");
                 return path;
             }
-            byte[] before = decodeHex(originalHex);
-            byte[] after = decodeHex(replacementHex);
+            String[] originals = originalHex.split(PATTERN_SEPARATOR, -1);
+            String[] replacements = replacementHex.split(PATTERN_SEPARATOR, -1);
+            if (originals.length != HermesLayout.values().length || replacements.length != originals.length) {
+                Log.w(TAG, "Unsupported report bundle patterns");
+                return path;
+            }
+            byte[] before = decodeHex(originals[layout.ordinal()]);
+            byte[] after = decodeHex(replacements[layout.ordinal()]);
             int offset = indexOf(bytes, before, HEADER_LENGTH, footer);
             if (before.length != after.length || offset < 0 || indexOf(bytes, before, offset + 1, footer) >= 0) {
                 Log.w(TAG, "Report bundle pattern does not match exactly once");

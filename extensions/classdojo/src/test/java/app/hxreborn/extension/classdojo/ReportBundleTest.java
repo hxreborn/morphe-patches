@@ -52,9 +52,11 @@ public final class ReportBundleTest {
 
     private static final byte[] ORIGINAL = { 2, 4, 6, 8 };
 
-    private static final String ORIGINAL_HEX = "02 04 06 08";
+    private static final byte[] ORIGINAL_HBC_99 = { 3, 4, 6, 8 };
 
-    private static final String REPLACEMENT_HEX = "02 05 06 09";
+    private static final String ORIGINAL_HEX = "02 04 06 08|03 04 06 08";
+
+    private static final String REPLACEMENT_HEX = "02 05 06 09|03 05 06 09";
 
     private final Context context = RuntimeEnvironment.getApplication();
 
@@ -65,6 +67,16 @@ public final class ReportBundleTest {
         String result = ReportBundle.prepare(this.context, source.getPath(), ORIGINAL_HEX, REPLACEMENT_HEX);
         Assert.assertNotEquals(source.getPath(), result);
         Assert.assertArrayEquals(bytes, Files.readAllBytes(source.toPath()));
+        byte[] derived = Files.readAllBytes(new File(result).toPath());
+        Assert.assertEquals(5, derived[CODE + 1]);
+        Assert.assertEquals(9, derived[CODE + 3]);
+        Assert.assertArrayEquals(seal(derived.clone()), derived);
+    }
+
+    @Test
+    public void writesHermes99DerivedBundle() throws Exception {
+        File source = source(bundle(99, 29823, 29824, ORIGINAL_HBC_99));
+        String result = ReportBundle.prepare(this.context, source.getPath(), ORIGINAL_HEX, REPLACEMENT_HEX);
         byte[] derived = Files.readAllBytes(new File(result).toPath());
         Assert.assertEquals(5, derived[CODE + 1]);
         Assert.assertEquals(9, derived[CODE + 3]);
@@ -160,18 +172,22 @@ public final class ReportBundleTest {
     }
 
     private byte[] bundle() throws Exception {
+        return bundle(98, 30782, 30783, ORIGINAL);
+    }
+
+    private byte[] bundle(int version, int nonPlusContentId, int plusContentId, byte[] original) throws Exception {
         byte[] bytes = new byte[CODE + ORIGINAL.length * 2 + 20];
         ByteBuffer header = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);
         header.putLong(0, 0x1f1903c103bc1fc6L);
-        header.putInt(8, 98);
+        header.putInt(8, version);
         header.putInt(32, bytes.length);
         header.putInt(52, STRING_COUNT);
         header.putInt(60, 25);
-        header.putInt(STRING_TABLE + 30782 * 4, 14 << 24);
-        header.putInt(STRING_TABLE + 30783 * 4, (11 << 24) | (14 << 1));
+        header.putInt(STRING_TABLE + nonPlusContentId * 4, 14 << 24);
+        header.putInt(STRING_TABLE + plusContentId * 4, (11 << 24) | (14 << 1));
         byte[] names = "NonPlusContentPlusContent".getBytes(StandardCharsets.US_ASCII);
         System.arraycopy(names, 0, bytes, STRING_STORAGE, names.length);
-        System.arraycopy(ORIGINAL, 0, bytes, CODE, ORIGINAL.length);
+        System.arraycopy(original, 0, bytes, CODE, original.length);
         return seal(bytes);
     }
 
