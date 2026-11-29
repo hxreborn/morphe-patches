@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.92.0-dev.2",
+  "version": "1.92.0-dev.3",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -381,6 +381,18 @@
                 "ARMEABI_V7A": 260675,
                 "X86_64": 260675,
                 "X86": 260675
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "2.106.0",
+              "versionCodes": {
+                "ARM64_V8A": 260682,
+                "ARMEABI_V7A": 260682,
+                "X86_64": 260682,
+                "X86": 260682
               },
               "isExperimental": false,
               "minSdk": 26,
@@ -5394,6 +5406,18 @@
               "isExperimental": false,
               "minSdk": 26,
               "description": null
+            },
+            {
+              "version": "2.106.0",
+              "versionCodes": {
+                "ARM64_V8A": 260682,
+                "ARMEABI_V7A": 260682,
+                "X86_64": 260682,
+                "X86": 260682
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
             }
           ]
         }
@@ -7838,6 +7862,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "8.12.1",
+              "versionCodes": {
+                "ARM64_V8A": 33943,
+                "ARMEABI_V7A": 33943,
+                "X86_64": 33943,
+                "X86": 33943
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -9310,6 +9346,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "8.12.1",
+              "versionCodes": {
+                "ARM64_V8A": 33943,
+                "ARMEABI_V7A": 33943,
+                "X86_64": 33943,
+                "X86": 33943
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -10083,6 +10131,18 @@
                 "ARMEABI_V7A": 260675,
                 "X86_64": 260675,
                 "X86": 260675
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "2.106.0",
+              "versionCodes": {
+                "ARM64_V8A": 260682,
+                "ARMEABI_V7A": 260682,
+                "X86_64": 260682,
+                "X86": 260682
               },
               "isExperimental": false,
               "minSdk": 26,
@@ -13845,6 +13905,18 @@
                 "ARMEABI_V7A": 260675,
                 "X86_64": 260675,
                 "X86": 260675
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "2.106.0",
+              "versionCodes": {
+                "ARM64_V8A": 260682,
+                "ARMEABI_V7A": 260682,
+                "X86_64": 260682,
+                "X86": 260682
               },
               "isExperimental": false,
               "minSdk": 26,
@@ -26470,6 +26542,18 @@
                 "ARMEABI_V7A": 33762,
                 "X86_64": 33762,
                 "X86": 33762
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "8.12.1",
+              "versionCodes": {
+                "ARM64_V8A": 33943,
+                "ARMEABI_V7A": 33943,
+                "X86_64": 33943,
+                "X86": 33943
               },
               "isExperimental": false,
               "minSdk": 24,

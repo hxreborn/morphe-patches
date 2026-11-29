@@ -1,3 +1,15 @@
+## [1.92.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.92.0-dev.2...v1.92.0-dev.3) (2026-11-29)
+
+### Bug Fixes
+
+* **Audiomack - Export downloaded songs:** find the row methods on 8.12.1 ([698eb6e](https://github.com/hxreborn/morphe-patches/commit/698eb6eb7ac366e983e573ce6c8ef54568e5bf2f))
+* **Perplexity - Hide upgrade promotions:** find the banner on 2.106.0 ([0ae1d00](https://github.com/hxreborn/morphe-patches/commit/0ae1d00fc9b370d8b9c4f91b00c771ac0642eaf0))
+
+### Updated App Support
+
+* **Audiomack:** add support for `8.12.1` ([cccf11b](https://github.com/hxreborn/morphe-patches/commit/cccf11b59f60cdc36ccb4b3171098c76e018f818)), closes [#1144](https://github.com/hxreborn/morphe-patches/issues/1144)
+* **Perplexity:** add support for `2.106.0` ([0b72644](https://github.com/hxreborn/morphe-patches/commit/0b72644b8f90745447184c9b4d8ff1afa5e87518)), closes [#1190](https://github.com/hxreborn/morphe-patches/issues/1190)
+
 ## [1.92.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.92.0-dev.1...v1.92.0-dev.2) (2026-11-29)
 
 ### Bug Fixes
