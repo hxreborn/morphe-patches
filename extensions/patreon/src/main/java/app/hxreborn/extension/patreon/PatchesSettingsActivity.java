@@ -25,12 +25,7 @@ import java.util.Collections;
 import java.util.List;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -45,7 +40,8 @@ import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
-public final class PatchesSettingsActivity extends Activity {
+public final class PatchesSettingsActivity
+        extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase {
 
     private static final int APP_BAR_HEIGHT_DP = 64;
 
@@ -63,18 +59,10 @@ public final class PatchesSettingsActivity extends Activity {
 
     private SettingsRows rows;
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        this.style = new SettingsStyle(this);
-        this.rows = new SettingsRows(this, this.style);
-        styleSystemBars(getWindow());
-        setContentView(screen());
-    }
-
     @SuppressWarnings("deprecation")
     @SuppressLint("InlinedApi")
-    private void styleSystemBars(Window window) {
+    @Override
+    protected void styleSystemBars(Window window) {
         window.setStatusBarColor(this.style.screenBackground);
         window.setNavigationBarColor(this.style.screenBackground);
         window.getDecorView()
@@ -82,10 +70,11 @@ public final class PatchesSettingsActivity extends Activity {
                     : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
     }
 
-    private View screen() {
+    @Override
+    protected View createScreen() {
         View bar = appBar();
         ScrollView scroll = new ScrollView(this);
-        scroll.addView(content(),
+        scroll.addView(createContent(),
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return new PatchesSettingsPanel(this, this.style.screenBackground, bar, scroll).createContent();
     }
@@ -115,7 +104,8 @@ public final class PatchesSettingsActivity extends Activity {
         return bar;
     }
 
-    private View content() {
+    @Override
+    protected View createContent() {
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
@@ -124,21 +114,21 @@ public final class PatchesSettingsActivity extends Activity {
         LinearLayout feed = this.rows.card();
         if (HomeFeedFilter.isPatched()) {
             this.rows.switchRow(feed, "hx_patreon_ic_recommended", HomeFeedFilter.patchName(),
-                    HomeFeedFilter.patchDescription(), HomeFeedFilter.isEnabled(), (button, enabled) -> {
+                    HomeFeedFilter.patchDescription(), HomeFeedFilter.isEnabled(), (enabled) -> {
                         PatchSettings.setEnabled(HomeFeedFilter.HIDE_RECOMMENDED_CREATORS, enabled);
                         confirmRestart();
                     });
         }
         if (HomeTab.isPatched()) {
             this.rows.switchRow(feed, "hx_patreon_ic_home_tab", HomeTab.patchName(), HomeTab.patchDescription(),
-                    HomeTab.isHidden(), (button, hidden) -> {
+                    HomeTab.isHidden(), (hidden) -> {
                         PatchSettings.setEnabled(HomeTab.HIDE_HOME_TAB, hidden);
                         confirmRestart();
                     });
         }
         if (QuipsAndAutoplay.isPatched()) {
             this.rows.switchRow(feed, "hx_patreon_ic_quips", QuipsAndAutoplay.patchName(),
-                    QuipsAndAutoplay.patchDescription(), QuipsAndAutoplay.isDisabled(), (button, disabled) -> {
+                    QuipsAndAutoplay.patchDescription(), QuipsAndAutoplay.isDisabled(), (disabled) -> {
                         PatchSettings.setEnabled(QuipsAndAutoplay.DISABLE_QUIPS_AND_AUTOPLAY, disabled);
                         confirmRestart();
                     });
@@ -148,7 +138,7 @@ public final class PatchesSettingsActivity extends Activity {
         LinearLayout search = this.rows.card();
         if (SearchSuggestions.isPatched()) {
             this.rows.switchRow(search, "hx_patreon_ic_search", SearchSuggestions.patchName(),
-                    SearchSuggestions.patchDescription(), SearchSuggestions.isEnabled(), (button, enabled) -> {
+                    SearchSuggestions.patchDescription(), SearchSuggestions.isEnabled(), (enabled) -> {
                         PatchSettings.setEnabled(SearchSuggestions.HIDE_SEARCH_SUGGESTIONS, enabled);
                         confirmRestart();
                     });
@@ -161,8 +151,7 @@ public final class PatchesSettingsActivity extends Activity {
                 String tab = NavigationButtons.TABS[index];
                 String label = NavigationButtons.TAB_LABELS[index];
                 this.rows.switchRow(navigation, NavigationButtons.TAB_ICONS[index], "Hide " + label,
-                        NavigationButtons.TAB_DESCRIPTIONS[index], NavigationButtons.isHiddenByUser(tab),
-                        (button, hidden) -> {
+                        NavigationButtons.TAB_DESCRIPTIONS[index], NavigationButtons.isHiddenByUser(tab), (hidden) -> {
                             NavigationButtons.setHiddenByUser(tab, hidden);
                             confirmRestart();
                         });
@@ -173,21 +162,21 @@ public final class PatchesSettingsActivity extends Activity {
         LinearLayout app = this.rows.card();
         if (UpgradePromotions.isPatched()) {
             this.rows.switchRow(app, "hx_patreon_ic_promotions", UpgradePromotions.patchName(),
-                    UpgradePromotions.patchDescription(), UpgradePromotions.isHidden(), (button, hidden) -> {
+                    UpgradePromotions.patchDescription(), UpgradePromotions.isHidden(), (hidden) -> {
                         PatchSettings.setEnabled(UpgradePromotions.HIDE_UPGRADE_PROMOTIONS, hidden);
                         confirmRestart();
                     });
         }
         if (AppPrompts.isPatched()) {
             this.rows.switchRow(app, "hx_patreon_ic_prompts", AppPrompts.patchName(), AppPrompts.patchDescription(),
-                    AppPrompts.isRemoved(), (button, removed) -> {
+                    AppPrompts.isRemoved(), (removed) -> {
                         PatchSettings.setEnabled(AppPrompts.REMOVE_APP_PROMPTS, removed);
                         confirmRestart();
                     });
         }
         if (Tracking.isPatched()) {
             this.rows.switchRow(app, "hx_patreon_ic_tracking", Tracking.patchName(), Tracking.patchDescription(),
-                    Tracking.isDisabled(), (button, disabled) -> {
+                    Tracking.isDisabled(), (disabled) -> {
                         PatchSettings.setEnabled(Tracking.DISABLE_TRACKING, disabled);
                         confirmRestart();
                     });
@@ -243,50 +232,42 @@ public final class PatchesSettingsActivity extends Activity {
         column.addView(card);
     }
 
-    private String appVersion() {
-        try {
-            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-        } catch (PackageManager.NameNotFoundException ex) {
-            Log.w(PatchSettings.LOG_TAG, "Package info lookup failed for " + getPackageName(), ex);
-            return "unknown";
-        }
+    @Override
+    protected void initializeSettings() {
     }
 
-    private void confirmReset() {
-        new AlertDialog.Builder(this, dialogTheme()).setTitle("Reset to defaults?")
-            .setMessage(PatchesMenuText.RESET_DESCRIPTION)
-            .setPositiveButton("Reset", (dialog, which) -> {
-                PatchSettings.resetToDefaults();
-                setContentView(screen());
-                confirmRestart();
-            })
-            .setNegativeButton("Cancel", null)
-            .show();
+    @Override
+    protected app.hxreborn.extension.shared.patchesmenu.SettingsStyle createStyle() {
+        this.style = new SettingsStyle(this);
+        return this.style;
     }
 
-    private int dialogTheme() {
-        return this.style.dark ? android.R.style.Theme_DeviceDefault_Dialog_Alert
-                : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
+    @Override
+    protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
+            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
+        this.rows = new SettingsRows(this, this.style);
+        return this.rows;
     }
 
-    private void confirmRestart() {
-        CharSequence appName = getApplicationInfo().loadLabel(getPackageManager());
-        new AlertDialog.Builder(this, dialogTheme()).setTitle("Restart required")
-            .setMessage(appName + " must restart to apply the change.")
-            .setPositiveButton("Restart", (dialog, which) -> restartApp())
-            .setNegativeButton("Later", null)
-            .show();
+    @Override
+    protected boolean resetToDefaults() {
+        PatchSettings.resetToDefaults();
+        return true;
     }
 
-    private void restartApp() {
-        Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
-        if (launch == null) {
-            return;
-        }
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(launch);
-        finishAffinity();
-        Runtime.getRuntime().exit(0);
+    @Override
+    protected String logTag() {
+        return PatchSettings.LOG_TAG;
+    }
+
+    @Override
+    protected String restartMessage() {
+        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
+    }
+
+    @Override
+    protected AlertDialog showDialog(AlertDialog.Builder builder) {
+        return builder.show();
     }
 
 }
