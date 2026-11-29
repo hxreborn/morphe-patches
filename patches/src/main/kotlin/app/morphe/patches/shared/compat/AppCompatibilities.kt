@@ -1728,6 +1728,8 @@ internal object AppCompatibilities {
             AppTarget(version = "1.41.3", versionCode = 14103401, minSdk = 27),
             AppTarget(version = "1.41.4", versionCode = 14104406, minSdk = 27),
             AppTarget(version = "1.41.5", versionCode = 14105409, minSdk = 27),
+            AppTarget(version = "1.42.1", versionCode = 14201430, minSdk = 27),
+            AppTarget(version = "1.43.0", versionCode = 14300433, minSdk = 27),
         ),
     )
 
