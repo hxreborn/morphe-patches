@@ -11,7 +11,6 @@ import com.android.tools.smali.dexlib2.Opcode
 internal val settingsNavigationRowParameters = listOf("I", "Lkotlin/jvm/functions/Function0;", "L", "I")
 
 internal object AccountSettingsSectionFingerprint : Fingerprint(
-    returnType = "Lkotlin/Unit;",
     filters = listOf(
         methodCall(
             opcode = Opcode.INVOKE_STATIC,
@@ -20,6 +19,5 @@ internal object AccountSettingsSectionFingerprint : Fingerprint(
         ),
         methodCall(opcode = Opcode.INVOKE_STATIC, returnType = "V", parameters = settingsNavigationRowParameters),
     ),
-    custom = { _, classDef -> classDef.sourceFile == "SettingsHomeScreen.kt" },
 )
 
