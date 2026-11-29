@@ -177,6 +177,46 @@ public class RestartReminderTest {
     }
 
     @Test
+    public void rebuildingAfterUndoAllowsTheSameChangeToPromptAgain() {
+        List<RestartPrompt> prompts = new ArrayList<>();
+        int[] value = { 0 };
+        RestartReminder reminder = new RestartReminder(prompts::add, () -> value[0]++);
+        RestartSetting setting = reminder.setting("mode", RestartPolicy.REQUIRED, () -> value[0]);
+        value[0] = 1;
+        reminder.setting("mode", RestartPolicy.REQUIRED, () -> value[0]);
+        setting.changed();
+        prompts.get(0).later();
+
+        value[0] = 0;
+        reminder.setting("mode", RestartPolicy.REQUIRED, () -> value[0]);
+        value[0] = 1;
+        setting.changed();
+
+        Assertions.assertThat(prompts).hasSize(2);
+    }
+
+    @Test
+    public void resetSynchronizesObservedValuesWithoutReplacingTheOpeningValue() {
+        List<RestartPrompt> prompts = new ArrayList<>();
+        int[] value = { 0 };
+        RestartReminder reminder = new RestartReminder(prompts::add, () -> value[0]++);
+        RestartSetting setting = reminder.setting("mode", RestartPolicy.REQUIRED, () -> value[0]);
+        value[0] = 2;
+        setting.changed();
+        prompts.get(0).later();
+
+        value[0] = 1;
+        reminder.requestRestart();
+        prompts.get(1).later();
+        value[0] = 2;
+        setting.changed();
+
+        Assertions.assertThat(prompts).hasSize(3);
+        value[0] = 0;
+        Assertions.assertThat(reminder.requiresRestart()).isFalse();
+    }
+
+    @Test
     public void cancellingAPromptAllowsTheNextLeaveAttempt() {
         List<RestartPrompt> prompts = new ArrayList<>();
         int[] value = { 0 };

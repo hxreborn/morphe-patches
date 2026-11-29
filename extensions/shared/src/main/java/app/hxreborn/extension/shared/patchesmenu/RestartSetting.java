@@ -45,6 +45,14 @@ public final class RestartSetting {
 
     void observe(SettingValue value) {
         this.value = value;
+        Serializable current = value.read();
+        if (Objects.equals(this.original, current)) {
+            this.observed = current;
+        }
+    }
+
+    void synchronize() {
+        this.observed = this.value.read();
     }
 
     boolean pending() {

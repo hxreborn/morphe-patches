@@ -86,6 +86,9 @@ public final class RestartReminder {
     }
 
     public void requestRestart() {
+        for (RestartSetting setting : this.settings.values()) {
+            setting.synchronize();
+        }
         if (this.prompt == null) {
             show(null);
         }
