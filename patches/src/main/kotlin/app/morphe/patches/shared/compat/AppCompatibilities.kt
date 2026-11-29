@@ -385,7 +385,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "81a63b3b52728ce385b0897c6f6537dfe994ae950a605dcea41feebb8150d569",
         ),
-        targets = listOf(AppTarget(version = "2.25.111", versionCode = 1523, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "2.25.111", versionCode = 1523, minSdk = 24),
+            AppTarget(version = "2.25.112", versionCode = 1532, minSdk = 29),
+        ),
     )
 
     val CANDY_CRUSH_SAGA = Compatibility(
