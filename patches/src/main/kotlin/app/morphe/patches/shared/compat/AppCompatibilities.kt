@@ -744,7 +744,10 @@ internal object AppCompatibilities {
             "8c4796b83da37c13eb88c9ca7f1703afbdba5ed65929c3bacae7ddc4597b843a",
             "978fffa2caaebc8f8cdf0e1423bbd2558e1a2e7716b45a50b7bb538a533b9fd4",
         ),
-        targets = listOf(AppTarget(version = "1.1.1", versionCode = 16, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "1.1.1", versionCode = 16, minSdk = 26),
+            AppTarget(version = "1.2", versionCode = 18, minSdk = 32),
+        ),
     )
 
     val FLIPACLIP = Compatibility(
