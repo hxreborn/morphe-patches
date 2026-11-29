@@ -133,11 +133,6 @@ public abstract class SettingsRows {
         return createSwitchRow(card, this.style.iconResource(iconName), title, description, checked, listener);
     }
 
-    public LinearLayout switchRow(LinearLayout card, int iconId, String title, String description, boolean checked,
-            SwitchChangeListener listener) {
-        return createSwitchRow(card, iconId, title, description, checked, listener);
-    }
-
     @SuppressWarnings("SameParameterValue")
     protected LinearLayout createSwitchRow(LinearLayout card, int iconId, String title, String description,
             boolean checked, SwitchChangeListener listener) {
@@ -178,11 +173,6 @@ public abstract class SettingsRows {
                 this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP));
         addTitleAndDescription(row, title, description);
         card.addView(row);
-    }
-
-    public LinearLayout switchRow(LinearLayout card, String iconName, String title, String description, boolean checked,
-            SwitchChangeListener listener) {
-        return switchRow(card, this.style.iconResource(iconName), title, description, checked, listener);
     }
 
     public void actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
