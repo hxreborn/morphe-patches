@@ -161,6 +161,17 @@ internal fun offsetModifierFingerprint(element: String) = Fingerprint(
 
 internal fun offsetElementType() = OffsetElementFingerprint.match().classDef.type
 
+private object HomeDrawerStateFingerprint : Fingerprint(
+    strings = listOf(", canOrganiseVaults="),
+)
+
+internal fun homeDrawerStateType() = HomeDrawerStateFingerprint.match().classDef.type
+
+internal fun homeDrawerContentFingerprint(state: String) = Fingerprint(
+    filters = listOf(contentPaddingCall, contentPaddingResult),
+    custom = { method, _ -> method.parameterTypes.any { it.toString() == state } },
+)
+
 internal object VelocityFingerprint : Fingerprint(
     strings = listOf(") px/sec"),
 )

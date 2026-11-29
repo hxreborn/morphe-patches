@@ -114,11 +114,12 @@ internal fun installFloatingContentPadding(content: Match) {
         :original
         return-object p0
     """)
-    listOf("profile_option_account", "security_center_home_section_password_health", "home_empty_vault_create_login").forEach { resource ->
-        val scroll = scrollContentFingerprint(resource, modifier).matchOrNull() ?: return@forEach
-        val (_, result) = scroll.instructionMatches
+    val scrollContents = listOf("profile_option_account", "security_center_home_section_password_health", "home_empty_vault_create_login")
+        .mapNotNull { resource -> scrollContentFingerprint(resource, modifier).matchOrNull() }
+    (scrollContents + homeDrawerContentFingerprint(homeDrawerStateType()).match()).forEach { clearedContent ->
+        val (_, result) = clearedContent.instructionMatches
         val register = result.getInstruction<OneRegisterInstruction>().registerA
-        scroll.method.addInstructions(result.index + 1, """
+        clearedContent.method.addInstructions(result.index + 1, """
             invoke-static/range { v$register .. v$register }, $append
             move-result-object v$register
         """)
