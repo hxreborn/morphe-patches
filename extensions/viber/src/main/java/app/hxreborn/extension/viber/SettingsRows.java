@@ -78,14 +78,16 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         row.setOnClickListener((view) -> toggle.toggle());
     }
 
-    void actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
+    @Override
+    public void actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
         LinearLayout row = baseRow(card, iconName);
         addTitleAndDescription(row, title, description);
         row.setBackground(this.style.ripple(0));
         row.setOnClickListener((view) -> action.run());
     }
 
-    void valueRow(LinearLayout card, String iconName, String label, String value) {
+    @Override
+    public void valueRow(LinearLayout card, String iconName, String label, String value) {
         LinearLayout row = baseRow(card, iconName);
         TextView labelView = this.style.text(label, SettingsStyle.BODY_SP, this.style.secondaryText, null);
         row.addView(labelView, new LinearLayout.LayoutParams(this.style.dp(FIELD_LABEL_WIDTH_DP),
