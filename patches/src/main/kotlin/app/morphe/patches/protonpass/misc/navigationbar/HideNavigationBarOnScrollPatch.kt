@@ -13,8 +13,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.classDefBy
-import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
@@ -26,22 +25,22 @@ import app.morphe.patches.shared.misc.proton.PASS_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.markFeaturePatched
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.smali.descriptor
+import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val NAVIGATION_BAR_CLASS = "Lapp/hxreborn/extension/protonpass/NavigationBarAutoHide;"
-private const val SCROLL_HANDLER_CLASS = "Lapp/hxreborn/extension/protonpass/NavigationBarAutoHide\$ScrollHandler;"
-private const val HIDDEN_OFFSET_CLASS = "Lapp/hxreborn/extension/protonpass/NavigationBarAutoHide\$HiddenOffset;"
-private const val COMPOSER = "Landroidx/compose/runtime/Composer;"
 private const val FIRST_PARAMETER_STABILITY_BITS = 0b1110L
 private const val LAST_FIVE_REGISTER_INVOKE_REGISTER = 15
 private const val PADDING_BOTTOM_ARGUMENT = 4
+private const val LIST_STATE_PARAMETER = 1
 
 @Suppress("unused")
 val hideNavigationBarOnScrollPatch: Patch = patch(
@@ -59,11 +58,12 @@ val hideNavigationBarOnScrollPatch: Patch = patch(
             settingsClass = PASS_SETTINGS_CLASS,
         )
         markFeaturePatched(NAVIGATION_BAR_CLASS)
-        requireAppMethods(NAVIGATION_BAR_CLASS, SCROLL_HANDLER_CLASS, HIDDEN_OFFSET_CLASS)
-        VelocityConstructorFingerprint.match()
+        bindHostMembers()
 
-        val nestedScroll = descriptor(NestedScrollModifierFingerprint.originalMethod)
-        val offset = descriptor(OffsetModifierFingerprint.originalMethod)
+        val nestedScrollMethod = NestedScrollModifierFingerprint.originalMethod
+        val nestedScroll = descriptor(nestedScrollMethod)
+        val connectionType = nestedScrollMethod.parameterTypes[1].toString()
+        val offset = descriptor(offsetModifierFingerprint(offsetElementType()).originalMethod)
 
         matchHomeBottomBar().let { match ->
             val (bottomNavigationCall) = match.instructionMatches
@@ -73,7 +73,7 @@ val hideNavigationBarOnScrollPatch: Patch = patch(
                 "$NAVIGATION_BAR_CLASS->barOffsetDp()F",
             )
         }
-        AppSnackbarHostFingerprint.match().let { match ->
+        AppSnackbarHostFingerprint.matchOrNull()?.let { match ->
             val (_, _, snackbarHostCall) = match.instructionMatches
             match.method.offsetModifierArgument(
                 snackbarHostCall.index,
@@ -82,33 +82,101 @@ val hideNavigationBarOnScrollPatch: Patch = patch(
             )
         }
         AppContentPaddingFingerprint.match().let { match ->
-            match.method.hookContentPadding(match, nestedScroll)
+            match.method.hookContentPadding(match, nestedScroll, connectionType)
         }
-        LazyListApplyMeasureResultFingerprint.method.reportMeasuredList()
+        hookListMeasurement()
     }
 }
 
-private fun requireAppMethods(vararg extensionClasses: String) {
-    val missing = extensionClasses
-        .flatMap { classDefBy(it).methods }
-        .mapNotNull { it.implementation }
-        .flatMap { it.instructions }
-        .mapNotNull { it.getReference<MethodReference>() }
-        .filter { it.definingClass.startsWith("Landroidx/") && !declares(it.definingClass, it) }
-        .map { descriptor(it) }
-        .distinct()
-    if (missing.isNotEmpty()) {
-        throw PatchException("The app does not declare ${missing.joinToString()}")
+private fun hookListMeasurement() {
+    val listType = listOfNotNull(HomeItemsContentFingerprint.matchOrNull(), HomePagedItemsContentFingerprint.matchOrNull())
+        .firstOrNull()?.itemsColumnCall()?.methodReference?.parameterTypes?.get(LIST_STATE_PARAMETER)?.toString() ?: return
+    val measure = listStateMeasureFingerprint(listType).matchOrNull() ?: return
+    val list = measure.classDef
+    val instructions = measure.method.instructions.toList()
+    val backwardState = (instructions.indexOfLast(::isBooleanValueOf) - 1 downTo 0).firstNotNullOfOrNull { index ->
+        (instructions[index] as? ReferenceInstruction)
+            ?.takeIf { it.opcode == Opcode.IGET_OBJECT }
+            ?.getReference<FieldReference>()
+            ?.takeIf { it.definingClass == list.type }
+    } ?: return
+    val getters = list.methods.filter { it.name != "<init>" && it.returnType == "Z" && it.parameterTypes.isEmpty() }
+    val canScrollBackward = getters.singleOrNull { getter ->
+        getter.implementation?.instructions?.any { it.getReference<FieldReference>() == backwardState } == true
+    } ?: return
+    val scrollInProgress = getters.filter { it != canScrollBackward }.singleOrNull { getter ->
+        getter.implementation?.instructions?.none(::isBooleanValueOf) == true &&
+            getter.implementation?.instructions?.none { it.getReference<MethodReference>()?.name == "booleanValue" } == true
+    } ?: return
+    val extension = mutableClassDefBy(NAVIGATION_BAR_CLASS)
+    listOf("isScrollInProgress" to scrollInProgress, "canScrollBackward" to canScrollBackward).forEach { (stub, getter) ->
+        extension.replaceStub(
+            stub,
+            1,
+            """
+                check-cast p0, ${list.type}
+                invoke-virtual { p0 }, ${descriptor(getter)}
+                move-result p0
+                return p0
+            """,
+        )
+    }
+    measure.method.reportMeasuredList()
+}
+
+private fun MutableMethod.reportMeasuredList() {
+    val list = implementation!!.registerCount - 1 - parameterTypes.sumOf { if (it == "J" || it == "D") 2L else 1L }.toInt()
+    val overwritesList = instructions.any {
+        it is OneRegisterInstruction && it.opcode.setsRegister() &&
+            (it.registerA == list || (it.opcode.setsWideRegister() && it.registerA + 1 == list))
+    }
+    if (overwritesList) {
+        throw PatchException("${descriptor(this)} overwrites its receiver register")
+    }
+    instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_VOID }.map { it.index }.reversed().forEach {
+        replaceInstruction(it, "invoke-static/range { v$list .. v$list }, $NAVIGATION_BAR_CLASS->onListMeasured(Ljava/lang/Object;)V")
+        addInstruction(it + 1, "return-void")
     }
 }
 
-private fun declares(type: String, method: MethodReference): Boolean {
-    val classDef = classDefByOrNull(type) ?: return false
-    return classDef.methods.any { MethodUtil.methodSignaturesMatch(it, method) } ||
-        (listOfNotNull(classDef.superclass) + classDef.interfaces).any { declares(it, method) }
+private fun bindHostMembers() {
+    val extension = mutableClassDefBy(NAVIGATION_BAR_CLASS)
+    extension.replaceStub("velocityType", 1, "const-class v0, ${VelocityFingerprint.match().classDef.type}\nreturn-object v0")
+    val state = FloatStateConstructorFingerprint.match().classDef
+    val getter = state.methods.single { it.parameterTypes.isEmpty() && it.returnType == "F" && it.name != "<init>" }
+    val setter = state.methods.single { it.parameterTypes.map(CharSequence::toString) == listOf("F") && it.returnType == "V" && it.name != "<init>" }
+    extension.replaceStub(
+        "newFloatState",
+        2,
+        """
+            new-instance v0, ${state.type}
+            const/4 v1, 0x0
+            invoke-direct { v0, v1 }, ${state.type}-><init>(F)V
+            return-object v0
+        """,
+    )
+    extension.replaceStub(
+        "floatValue",
+        1,
+        """
+            check-cast p0, ${state.type}
+            invoke-virtual { p0 }, ${descriptor(getter)}
+            move-result p0
+            return p0
+        """,
+    )
+    extension.replaceStub(
+        "setFloatValue",
+        2,
+        """
+            check-cast p0, ${state.type}
+            invoke-virtual { p0, p1 }, ${descriptor(setter)}
+            return-void
+        """,
+    )
 }
 
-private fun MutableMethod.hookContentPadding(match: Match, nestedScroll: String) {
+private fun MutableMethod.hookContentPadding(match: Match, nestedScroll: String, connectionType: String) {
     fun indexOf(filter: InstructionFilter) = match.instructionMatches.single { it.filter === filter }.index
     fun resultRegister(filter: InstructionFilter) = getInstruction<OneRegisterInstruction>(indexOf(filter)).registerA
 
@@ -119,8 +187,9 @@ private fun MutableMethod.hookContentPadding(match: Match, nestedScroll: String)
     val sizeAnimated = resultRegister(contentSizeAnimationResult)
 
     val paddingCall = getInstruction(paddingCallIndex)
+    val modifier = paddingCall.getReference<MethodReference>()!!.returnType
     val paddingParameters = paddingCall.getReference<MethodReference>()!!.parameterTypes.map(CharSequence::toString)
-    if (paddingParameters != listOf(COMPOSE_MODIFIER, "F", "F", "F", "F", "I")) {
+    if (paddingParameters != listOf(modifier, "F", "F", "F", "F", "I")) {
         throw PatchException("Unexpected content padding parameters $paddingParameters")
     }
     val bottom = argumentRegisters(paddingCall)[PADDING_BOTTOM_ARGUMENT]
@@ -137,15 +206,18 @@ private fun MutableMethod.hookContentPadding(match: Match, nestedScroll: String)
         sizeAnimationResultIndex + 1,
         """
             move-object/16 v$connection, v$sizeAnimated
-            invoke-static { v$scrolling, v$connection }, $NAVIGATION_BAR_CLASS->contentModifier($COMPOSE_MODIFIER$COMPOSE_MODIFIER)$COMPOSE_MODIFIER
+            invoke-static { v$scrolling, v$connection }, $NAVIGATION_BAR_CLASS->contentModifier(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object v$sizeAnimated
+            check-cast v$sizeAnimated, $modifier
         """,
     )
     addInstructions(
         paddingResultIndex + 1,
         """
-            invoke-static { }, $NAVIGATION_BAR_CLASS->scrollConnection()$NESTED_SCROLL_CONNECTION
+            const-class v$connection, $connectionType
+            invoke-static { v$connection }, $NAVIGATION_BAR_CLASS->scrollConnection(Ljava/lang/Class;)Ljava/lang/Object;
             move-result-object v$connection
+            check-cast v$connection, $connectionType
             const/4 v$dispatcher, 0x0
             move-object/16 v$scrolling, v$padded
             invoke-static { v$scrolling, v$connection, v$dispatcher }, $nestedScroll
@@ -160,21 +232,6 @@ private fun MutableMethod.hookContentPadding(match: Match, nestedScroll: String)
             move-result v$bottom
         """,
     )
-}
-
-private fun MutableMethod.reportMeasuredList() {
-    val list = implementation!!.registerCount - 1 - parameterTypes.sumOf { if (it == "J" || it == "D") 2L else 1L }.toInt()
-    val overwritesList = instructions.any {
-        it is OneRegisterInstruction && it.opcode.setsRegister() &&
-            (it.registerA == list || (it.opcode.setsWideRegister() && it.registerA + 1 == list))
-    }
-    if (overwritesList) {
-        throw PatchException("${descriptor(this)} overwrites its receiver register")
-    }
-    instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_VOID }.map { it.index }.reversed().forEach {
-        replaceInstruction(it, "invoke-static/range { v$list .. v$list }, $NAVIGATION_BAR_CLASS->onListMeasured($LAZY_LIST_STATE)V")
-        addInstruction(it + 1, "return-void")
-    }
 }
 
 private fun MutableMethod.offsetModifierArgument(callIndex: Int, offset: String, distanceGetter: String) {
@@ -216,7 +273,7 @@ private fun MutableMethod.offsetModifierArgument(callIndex: Int, offset: String,
 
 private fun changedArgumentRegister(call: Instruction, arguments: List<Int>): Int {
     val parameters = call.getReference<MethodReference>()!!.parameterTypes.map(CharSequence::toString)
-    val composer = parameters.indexOf(COMPOSER)
+    val composer = parameters.dropLastWhile { it == "I" }.lastIndex
     if (composer < 0 || composer == parameters.lastIndex) {
         throw PatchException("Expected a composable call, found ${descriptor(call.getReference<MethodReference>()!!)}")
     }
