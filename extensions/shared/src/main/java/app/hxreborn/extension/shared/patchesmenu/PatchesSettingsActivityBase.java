@@ -75,7 +75,9 @@ public abstract class PatchesSettingsActivityBase extends Activity {
         if (showScreenOnCreate()) {
             setContentView(createScreen());
         }
-        styleSystemBars(getWindow());
+        if (styleSystemBarsOnCreate()) {
+            styleSystemBars(getWindow());
+        }
     }
 
     @SuppressWarnings({ "deprecation", "DataFlowIssue" })
@@ -158,6 +160,10 @@ public abstract class PatchesSettingsActivityBase extends Activity {
         setContentView(createScreen());
     }
 
+    protected boolean styleSystemBarsOnCreate() {
+        return true;
+    }
+
     protected boolean showScreenOnCreate() {
         return true;
     }
@@ -230,7 +236,9 @@ public abstract class PatchesSettingsActivityBase extends Activity {
 
     protected abstract SettingsStyle createStyle();
 
-    protected abstract SettingsRows createRows(SettingsStyle style);
+    protected SettingsRows createRows(SettingsStyle style) {
+        return null;
+    }
 
     protected abstract boolean resetToDefaults();
 
