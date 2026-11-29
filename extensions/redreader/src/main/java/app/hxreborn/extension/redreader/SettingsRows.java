@@ -28,6 +28,9 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
     private static final int DIVIDER_ALPHA_MASK = 0x33FFFFFF;
@@ -61,6 +64,10 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         column.addView(card, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         return card;
+    }
+
+    void choiceRow(LinearLayout card, String title, String description, RestartSetting change, ChoiceAction action) {
+        row(card, title, description, () -> action.show(change));
     }
 
     void row(LinearLayout card, String title, String description, Runnable action) {

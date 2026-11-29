@@ -33,6 +33,8 @@ import android.widget.ScrollView;
 
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity
@@ -72,7 +74,7 @@ public final class PatchesSettingsActivity
         return new PatchesSettingsPanel(this, this.style.background, bar, scroll).createContent();
     }
 
-    private void editRules(String title, String key) {
+    private void editRules(String title, String key, RestartSetting change) {
         EditText input = new EditText(this);
         input.setText(PatchSettings.value(key));
         input.setTextColor(this.style.text);
@@ -105,6 +107,7 @@ public final class PatchesSettingsActivity
                             ruleText(key, PatchSettings.SUBREDDITS_KEY, value),
                             ruleText(key, PatchSettings.FLAIRS_KEY, value));
                     dialog.dismiss();
+                    change.changed();
                 } catch (IllegalArgumentException ex) {
                     input.setError(ex.getMessage());
                 }
@@ -183,12 +186,18 @@ public final class PatchesSettingsActivity
         column.setPadding(inset, 0, inset, inset);
         this.rows.section(column, "Feed");
         LinearLayout filters = this.rows.card(column);
-        this.rows.row(filters, "Title keywords", "Filters posts with matching title words.",
-                () -> editRules("Title keywords", PatchSettings.TITLES_KEY));
-        this.rows.row(filters, "Subreddit filters", "Filters posts from matching subreddits.",
-                () -> editRules("Subreddit filters", PatchSettings.SUBREDDITS_KEY));
-        this.rows.row(filters, "Post flair filters", "Filters posts with matching flair text.",
-                () -> editRules("Post flair filters", PatchSettings.FLAIRS_KEY));
+        this.rows.choiceRow(filters, "Title keywords", "Filters posts with matching title words.",
+                setting(PatchSettings.TITLES_KEY, RestartPolicy.LIVE,
+                        () -> PatchSettings.value(PatchSettings.TITLES_KEY)),
+                (change) -> editRules("Title keywords", PatchSettings.TITLES_KEY, change));
+        this.rows.choiceRow(filters, "Subreddit filters", "Filters posts from matching subreddits.",
+                setting(PatchSettings.SUBREDDITS_KEY, RestartPolicy.LIVE,
+                        () -> PatchSettings.value(PatchSettings.SUBREDDITS_KEY)),
+                (change) -> editRules("Subreddit filters", PatchSettings.SUBREDDITS_KEY, change));
+        this.rows.choiceRow(filters, "Post flair filters", "Filters posts with matching flair text.",
+                setting(PatchSettings.FLAIRS_KEY, RestartPolicy.LIVE,
+                        () -> PatchSettings.value(PatchSettings.FLAIRS_KEY)),
+                (change) -> editRules("Post flair filters", PatchSettings.FLAIRS_KEY, change));
         this.rows.section(column, "About");
         LinearLayout about = this.rows.card(column);
         this.rows.row(about, "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION, this::confirmReset);
