@@ -1449,7 +1449,10 @@ internal object AppCompatibilities {
         packageName = "wtf.riedel.onesec",
         apkFileType = ApkFileType.APKS_REQUIRED,
         signatures = setOf("2b775346be30d06dfd99abc150fbd1ceb15a506bd6ffb7040b50116382de1eda"),
-        targets = listOf(AppTarget(version = "3.0.1", versionCode = 20909, minSdk = 29)),
+        targets = listOf(
+            AppTarget(version = "3.0.1", versionCode = 20909, minSdk = 29),
+            AppTarget(version = "3.1.0", versionCode = 20910, minSdk = 32),
+        ),
     )
 
     val ONE_WEATHER = Compatibility(
