@@ -14,6 +14,7 @@ import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val MANIFEST_ALIAS_TYPE = "Lcom/pepper/presentation/customappicon/ManifestAliasId;"
+internal const val MAIN_ACTIVITY_TYPE = "Lcom/pepper/apps/android/presentation/MainActivity;"
 internal const val SUMMER_EVENT_KEY = "custom_app_icon_event_theming_summer_sales"
 internal const val DEFAULT_ICON_KEY = "custom_app_icon_default"
 internal const val TIER_ONE_KEY = "custom_app_icon_tier1_default"
@@ -63,4 +64,12 @@ internal object CustomIconModelsFingerprint : Fingerprint(
             fieldAccess(opcode = Opcode.SGET_OBJECT, location = MatchAfterImmediately()),
         )
     },
+)
+
+internal object EventIconResetFingerprint : Fingerprint(
+    name = "invokeSuspend",
+    returnType = OBJECT,
+    parameters = listOf(OBJECT),
+    filters = listOf(fieldAccess(definingClass = MANIFEST_ALIAS_TYPE, opcode = Opcode.SGET_OBJECT)),
+    custom = { _, classDef -> classDef.fields.any { it.type == MAIN_ACTIVITY_TYPE } },
 )
