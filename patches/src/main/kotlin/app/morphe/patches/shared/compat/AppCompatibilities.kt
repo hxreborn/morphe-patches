@@ -708,6 +708,7 @@ internal object AppCompatibilities {
         ),
         targets = listOf(
             AppTarget(version = "v7.8.7-Build-1-gms-release", versionCode = 7080701, minSdk = 26),
+            AppTarget(version = "v7.9.0-Build-1-gms-release", versionCode = 7090001, minSdk = 26),
         ),
     )
 
