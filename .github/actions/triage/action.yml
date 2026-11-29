@@ -243,6 +243,7 @@ runs:
         contains(github.event.issue.labels.*.name, 'bug') || steps.preview.outputs.kind == 'bug'
       shell: bash
       env:
+        ACTION: ${{ github.event.action }}
         PATCHES_LIST: ${{ inputs.patches-list }}
         PREVIEW_ISSUE: ${{ inputs.preview-issue }}
       run: |

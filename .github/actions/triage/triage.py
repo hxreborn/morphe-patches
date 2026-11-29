@@ -38,6 +38,11 @@ REPACKAGERS = ("softonic", "happymod", "apkmod", "apkmody", "modyolo", "moddroid
 
 MARKER = "<!-- triage-bot -->"
 
+MOVIEBOX_REPRODUCTION = (
+    "does this still happen after an hour, with another title, on another network or VPN location, and after "
+    "reopening the app? include the exact MovieBox and patches versions"
+)
+
 REPORT = re.compile(
     r"Exception|Error|INSTALL_FAILED|Failed to match|Manager:|manager=|\(API \d+\)|^[ \t]+at \S"
     r"|Fatal signal|SIG(?:SEGV|ABRT|BUS|ILL)|backtrace:|user-attachments/files/"
@@ -266,6 +271,10 @@ for (name, package), versions in apps.items():
         best, matched = rank, (name, versions)
 
 contradicted = contradicting_app(matched[0], f"{title}\n{apk_source}", apps) if matched and shown_name else ""
+
+if matched and matched[0] == "MovieBox" and not contradicted and os.environ.get("ACTION") == "opened":
+    flags.append(MOVIEBOX_REPRODUCTION)
+    labels.append("needs info")
 
 if repackager_host:
     blockers.append(
