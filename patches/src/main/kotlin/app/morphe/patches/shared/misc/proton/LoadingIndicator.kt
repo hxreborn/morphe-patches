@@ -120,25 +120,31 @@ internal fun bindLoadingIndicatorView(androidView: Method, modifierCompanion: Fi
 internal fun drawPullRefreshAsLoadingIndicator(
     contentFingerprint: Fingerprint,
     androidViewParameterCount: Int,
+    androidViewFingerprint: Fingerprint = androidViewFingerprint(COMPOSE_MODIFIER, COMPOSE_COMPOSER, androidViewParameterCount),
+    progressCallIndex: (Match) -> Int = { match ->
+        val (_, progressCall) = match.instructionMatches
+        progressCall.index
+    },
+    pullCallIndex: (Match) -> Int = { it.instructionMatches.last().index },
+    modifierCompanionOf: (Match) -> FieldReference? = { it.instructionMatches.first().instruction.getReference<FieldReference>() },
     loadPullProgress: (stateType: String, state: String, progress: String, scratch: String) -> String,
 ) {
     markLoadingIndicatorPatched()
 
     val match = contentFingerprint.match()
     val content = match.method
-    val androidView = androidViewFingerprint(COMPOSE_MODIFIER, COMPOSE_COMPOSER, androidViewParameterCount)
-        .originalMethod
-    val modifierCompanion = match.instructionMatches.first().instruction.getReference<FieldReference>()
-    bindLoadingIndicatorView(androidView, modifierCompanion)
+    val androidView = androidViewFingerprint.originalMethod
+    val composerType = androidView.parameterTypes[ANDROID_VIEW_COMPOSER_PARAMETER].toString()
+    bindLoadingIndicatorView(androidView, modifierCompanionOf(match))
 
-    redirectToLoadingIndicator(content, match.instructionMatches[1].index, "loadingIndicatorRefreshing") { _ ->
+    redirectToLoadingIndicator(content, progressCallIndex(match), "loadingIndicatorRefreshing", composerType) { _ ->
         """
             const/4 v1, 0x1
             const/4 v2, 0x0
             invoke-static { v0, v1, v2 }, $SHOW_LOADING_INDICATOR
         """
     }
-    redirectToLoadingIndicator(content, match.instructionMatches.last().index, "loadingIndicatorPulling") { target ->
+    redirectToLoadingIndicator(content, pullCallIndex(match), "loadingIndicatorPulling", composerType) { target ->
         """
             ${loadPullProgress(target.parameterTypes.first().toString(), PULL_STATE_PARAMETER, "v1", "v2")}
             invoke-static { v0, v1 }, $SHOW_LOADING_PROGRESS
@@ -150,13 +156,14 @@ private fun redirectToLoadingIndicator(
     caller: MutableMethod,
     index: Int,
     wrapperName: String,
+    composerType: String,
     showIndicator: (target: MethodReference) -> String,
 ) {
     val call = caller.getInstruction(index)
     val target = call.getReference<MethodReference>()!!
     val parameters = target.parameterTypes.map(CharSequence::toString)
     val parameterRegisters = parameters.sumOf(::registerWidth)
-    val composerParameter = parameters.indexOf(COMPOSE_COMPOSER)
+    val composerParameter = parameters.indexOf(composerType)
     if (composerParameter < 0) throw PatchException("No Composer parameter in ${descriptor(target)}")
 
     val composerRegister = parameters.take(composerParameter).sumOf(::registerWidth)
