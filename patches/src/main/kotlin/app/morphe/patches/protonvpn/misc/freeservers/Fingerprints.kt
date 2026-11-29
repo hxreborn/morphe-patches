@@ -51,12 +51,16 @@ internal val saveStateToStringFingerprints = listOf(
     "ServersScreenSaveState(countryId=",
 ).map(::ToStringFingerprint)
 
+internal const val SEARCH_RESULT_PARAMETER_COUNT = 6
+internal const val SEARCH_RESULT_LIST_PARAMETER = 1
+internal const val SEARCH_RESULT_TIER_PARAMETER = 3
+
 internal fun searchResultSectionFingerprint() = Fingerprint(
     filters = listOf(methodCall(serverGroupItemStateFingerprint().originalMethod)),
     custom = { method, _ ->
-        val parameters = method.parameterTypes.map { it.toString() }
-            .let { if (AccessFlags.STATIC.isSet(method.accessFlags)) it.drop(1) else it }
-        !AccessFlags.SYNTHETIC.isSet(method.accessFlags) && parameters.size == 6 && parameters[0] == "I" && parameters[1] == "Ljava/util/List;" &&
-            parameters[3] == "Ljava/lang/Integer;" && parameters[5] == "Ljava/util/Locale;"
+        val parameters = method.parameterTypes.takeLast(SEARCH_RESULT_PARAMETER_COUNT).map { it.toString() }
+        !AccessFlags.SYNTHETIC.isSet(method.accessFlags) && parameters.size == SEARCH_RESULT_PARAMETER_COUNT &&
+            parameters[0] == "I" && parameters[SEARCH_RESULT_LIST_PARAMETER] == "Ljava/util/List;" &&
+            parameters[SEARCH_RESULT_TIER_PARAMETER] == "Ljava/lang/Integer;" && parameters[5] == "Ljava/util/Locale;"
     },
 )

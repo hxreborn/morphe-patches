@@ -32,7 +32,9 @@ import app.morphe.patches.shared.misc.smali.parameterRegister
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.protonFreeServerLocationsExtensionPatch
+import java.util.logging.Logger
 
+private val logger = Logger.getLogger("app.morphe.patches.protonvpn.misc.freeservers")
 private const val FREE_SERVER_LOCATIONS = "Lapp/hxreborn/extension/protonvpn/FreeServerLocations;"
 
 @Suppress("unused")
@@ -91,12 +93,22 @@ val showFreeServerLocationsPatch: Patch = patch(
             )
         }
 
-        searchResultSectionFingerprint().method.addInstructions(
-            0,
-            """
-                invoke-static { p2, p4 }, $FREE_SERVER_LOCATIONS->itemsVisibleToTier(Ljava/util/List;Ljava/lang/Integer;)Ljava/util/List;
-                move-result-object p2
-            """,
-        )
+        val searchResultSection = searchResultSectionFingerprint().matchOrNull()
+        if (searchResultSection == null) {
+            logger.warning("Skipped filtering search results by tier: no search result section")
+            return@execute
+        }
+        searchResultSection.method.apply {
+            val firstSearchParameter = parameterTypes.size - SEARCH_RESULT_PARAMETER_COUNT
+            val items = parameterRegister(firstSearchParameter + SEARCH_RESULT_LIST_PARAMETER)
+            val tier = parameterRegister(firstSearchParameter + SEARCH_RESULT_TIER_PARAMETER)
+            addInstructions(
+                0,
+                """
+                    invoke-static { $items, $tier }, $FREE_SERVER_LOCATIONS->itemsVisibleToTier(Ljava/util/List;Ljava/lang/Integer;)Ljava/util/List;
+                    move-result-object $items
+                """,
+            )
+        }
     }
 }
