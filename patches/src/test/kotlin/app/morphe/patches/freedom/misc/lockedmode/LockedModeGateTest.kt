@@ -73,12 +73,12 @@ internal class LockedModeGateTest {
         val replaced = library.replaceMasked(
             LOCKED_MODE_TAP_CHECK,
             LOCKED_MODE_TAP_CHECK_MASK,
-            mapOf(TAP_COMPARE_OFFSET to COMPARE_W1_WITH_ITSELF),
+            mapOf(LOCKED_MODE_TAP_COMPARE_OFFSET to COMPARE_W1_WITH_ITSELF),
         )
 
         // then
         assertTrue(replaced)
-        val compareAt = tapAt + TAP_COMPARE_OFFSET
+        val compareAt = tapAt + LOCKED_MODE_TAP_COMPARE_OFFSET
         val branchAt = compareAt + COMPARE_W1_WITH_ITSELF.size
         val patched = library.readBytes()
         assertContentEquals(COMPARE_W1_WITH_ITSELF, patched.copyOfRange(compareAt, branchAt))

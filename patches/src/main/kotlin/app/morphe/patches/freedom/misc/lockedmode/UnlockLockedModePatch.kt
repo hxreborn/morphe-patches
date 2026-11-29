@@ -22,12 +22,10 @@ internal val LOCKED_MODE_PREMIUM_CHECK_MASK =
         "ff03c0ffffffffffffffffffffffffffffffffffffffffff").hexToByteArray()
 
 internal val LOCKED_MODE_TAP_CHECK =
-    ("413041b821801c8b227042b842801c8b413041b821801c8b70634091109245f93f00106b" +
-        "6002005401b040b821801c8b").hexToByteArray()
+    "70634091109245f93f00106b6002005401b040b821801c8b".hexToByteArray()
 
 internal val LOCKED_MODE_TAP_CHECK_MASK =
-    ("ffffffffffffffffffffffffffffffffffffffffffffffffff03c0ffff03c0ffffffffff" +
-        "1f0000ffffffffffffffffff").hexToByteArray()
+    "ff03c0ffff03c0ffffffffff1f0000ffffffffffffffffff".hexToByteArray()
 
 internal val WEEKLY_EARLY_EXIT_TAP_CHECK =
     ("643041b884801c8b837042b863801c8b643041b884801c8b70634091109245f99f00106b" +
@@ -73,6 +71,8 @@ internal val SKIP_LOCKED_MODE_RESET = "07000014".hexToByteArray()
 
 internal const val TAP_COMPARE_OFFSET = 32
 
+internal const val LOCKED_MODE_TAP_COMPARE_OFFSET = 8
+
 private const val GETTER_COMPARE_OFFSET = 40
 
 private const val LOCKED_MODE_RESET_BRANCH_OFFSET = 24
@@ -110,7 +110,7 @@ val unlockLockedModePatch = patch(
         library.replaceMaskedOrThrow(
             LOCKED_MODE_TAP_CHECK,
             LOCKED_MODE_TAP_CHECK_MASK,
-            TAP_COMPARE_OFFSET,
+            LOCKED_MODE_TAP_COMPARE_OFFSET,
             COMPARE_W1_WITH_ITSELF,
             "Locked Mode tap check",
         )
