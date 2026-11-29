@@ -122,6 +122,10 @@ internal object EmojiSuggestionSenderFingerprint : Fingerprint(
     filters = listOf(string(SUPABASE_REST_URL + "emoji_suggestion_analytics")),
 )
 
+internal object SettingsSearchSenderFingerprint : Fingerprint(
+    filters = listOf(string(SUPABASE_REST_URL + "settings_search_analytics")),
+)
+
 internal object EmojiSearchSenderFingerprint : Fingerprint(
     filters = listOf(string(SUPABASE_REST_URL + "emoji_search_analytics")),
 )

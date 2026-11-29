@@ -54,13 +54,15 @@ val disableTrackingPatch = patch(
             LearnedWordsSenderFingerprint,
             VoiceInputSenderFingerprint,
             StickerStatsSenderFingerprint,
-            EmojiSuggestionSenderFingerprint,
             EmojiSearchSenderFingerprint,
             ReviewPromptSenderFingerprint,
             AppSizeSenderFingerprint,
             UserHistorySenderFingerprint,
             SetupDeviceInfoSenderFingerprint,
         ).forEach { it.match().removeRequestEnqueue(enqueue) }
+        listOf(EmojiSuggestionSenderFingerprint, SettingsSearchSenderFingerprint).forEach {
+            it.matchOrNull()?.removeRequestEnqueue(enqueue)
+        }
 
         KeystrokeSuggestionSenderFingerprint.match().let { match ->
             val (_, _, requestTagWrite) = match.instructionMatches
