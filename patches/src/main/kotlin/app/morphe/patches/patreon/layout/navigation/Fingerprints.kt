@@ -6,6 +6,7 @@ package app.morphe.patches.patreon.layout.navigation
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
@@ -25,17 +26,22 @@ internal object NavigationBarSpecToStringFingerprint : Fingerprint(
     filters = listOf(string("MemberModeNavigationBarSpec")),
 )
 
-internal object NavigationBarTabsFingerprint : Fingerprint(
-    classFingerprint = NavigationBarSpecToStringFingerprint,
-    returnType = "L",
-    parameters = listOf("Ljava/lang/String;", "Z", "Z", "Z"),
+internal fun tabListFingerprint(feedTab: String) = Fingerprint(
     filters = listOf(
-        opcode(Opcode.NEW_ARRAY),
+        fieldAccess(opcode = Opcode.SGET_OBJECT, definingClass = feedTab, type = feedTab),
         methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("[Ljava/lang/Object;")),
     ),
 )
 
 internal fun startTabRouteFingerprint(navigationBarSpec: String, feedTab: String) = Fingerprint(
+    filters = listOf(
+        fieldAccess(opcode = Opcode.SGET_OBJECT, definingClass = navigationBarSpec, type = feedTab),
+        methodCall(definingClass = "Ljava/lang/Object;", name = "getClass"),
+        fieldAccess(opcode = Opcode.SGET_OBJECT, definingClass = feedTab, location = MatchAfterImmediately()),
+    ),
+)
+
+internal fun legacyStartTabRouteFingerprint(navigationBarSpec: String, feedTab: String) = Fingerprint(
     filters = listOf(
         methodCall(definingClass = navigationBarSpec, returnType = feedTab),
         methodCall(definingClass = feedTab, opcode = Opcode.INVOKE_VIRTUAL),
