@@ -24,13 +24,9 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,12 +36,12 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
-public final class PatchesSettingsActivity extends Activity {
+public final class PatchesSettingsActivity
+        extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase {
 
     private static final int APP_BAR_HEIGHT_DP = 56;
 
@@ -77,31 +73,26 @@ public final class PatchesSettingsActivity extends Activity {
     }
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        int theme = settingsTheme();
-        if (theme != 0) {
-            setTheme(theme);
-        }
-        super.onCreate(savedInstanceState);
-        this.style = new SettingsStyle(this);
-        this.rows = new SettingsRows(this, this.style);
-        styleSystemBars(getWindow());
+    protected int settingsTheme() {
+        return menuTheme();
     }
 
-    static int settingsTheme() {
+    private static int menuTheme() {
         return 0;
     }
 
     @SuppressWarnings("deprecation")
-    private void styleSystemBars(Window window) {
+    @Override
+    protected void styleSystemBars(Window window) {
         window.setStatusBarColor(this.style.screenBackground);
         window.setNavigationBarColor(this.style.screenBackground);
     }
 
-    private View screen() {
+    @Override
+    protected View createScreen() {
         View bar = appBar();
         this.scroll = new ScrollView(this);
-        this.scroll.addView(content(),
+        this.scroll.addView(createContent(),
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return new PatchesSettingsPanel(this, this.style.screenBackground, bar, this.scroll).createContent();
     }
@@ -132,7 +123,8 @@ public final class PatchesSettingsActivity extends Activity {
         return bar;
     }
 
-    private View content() {
+    @Override
+    protected View createContent() {
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
@@ -169,8 +161,7 @@ public final class PatchesSettingsActivity extends Activity {
         addMirror(speech, explanations, "headers", "Skip headers and footers", PatchSettings.SKIP_HEADERS);
         if (explanations.containsKey(SpeechFilterSettings.TITLE)) {
             View omit = this.rows.choiceRow(speech, "omit", SpeechFilterSettings.TITLE,
-                    explanations.get(SpeechFilterSettings.TITLE),
-                    SpeechFilterSettings.count(this) + " ›");
+                    explanations.get(SpeechFilterSettings.TITLE), SpeechFilterSettings.count(this) + " ›");
             omit.setOnClickListener((view) -> SpeechFilterSettings.open(this, this::refresh));
         }
         addSection(column, "Read aloud", speech);
@@ -185,7 +176,7 @@ public final class PatchesSettingsActivity extends Activity {
         addSection(column, "Library", library);
 
         LinearLayout about = this.rows.card();
-        this.rows.actionRow(about, "reset", "Reset to defaults", RESET_DESCRIPTION, this::confirmReset);
+        this.rows.actionRow(about, "reset", "Reset to defaults", RESET_DESCRIPTION, this::confirmHostReset);
         this.rows.valueRow(about, "info", "App version", appVersion());
         this.rows.valueRow(about, "bundle", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
@@ -235,7 +226,7 @@ public final class PatchesSettingsActivity extends Activity {
 
     private void refresh() {
         int position = (this.scroll != null) ? this.scroll.getScrollY() : 0;
-        setContentView(screen());
+        setContentView(createScreen());
         this.scroll.post(() -> this.scroll.scrollTo(0, position));
     }
 
@@ -271,46 +262,59 @@ public final class PatchesSettingsActivity extends Activity {
         column.addView(card);
     }
 
-    private String appVersion() {
-        try {
-            String version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            return (version != null) ? version : "";
-        } catch (PackageManager.NameNotFoundException ex) {
-            Log.w(PatchSettings.LOG_TAG, "Package info lookup failed for " + getPackageName(), ex);
-            return "unknown";
-        }
-    }
-
-    private void confirmReset() {
+    private void confirmHostReset() {
         new AlertDialog.Builder(this, DIALOG_THEME).setTitle("Reset to defaults?")
             .setMessage(RESET_DESCRIPTION)
             .setPositiveButton("Reset", (dialog, which) -> {
                 PatchSettings.resetToDefaults();
-                setContentView(screen());
+                setContentView(createScreen());
                 confirmRestart();
             })
             .setNegativeButton("Cancel", null)
             .show();
     }
 
-    private void confirmRestart() {
-        CharSequence appName = getApplicationInfo().loadLabel(getPackageManager());
-        new AlertDialog.Builder(this, DIALOG_THEME).setTitle("Restart required")
-            .setMessage(appName + " must restart to apply the change.")
-            .setPositiveButton("Restart", (dialog, which) -> restartApp())
-            .setNegativeButton("Later", null)
-            .show();
+    @Override
+    protected void initializeSettings() {
     }
 
-    private void restartApp() {
-        Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
-        if (launch == null) {
-            return;
-        }
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(launch);
-        finishAffinity();
-        Runtime.getRuntime().exit(0);
+    @Override
+    protected app.hxreborn.extension.shared.patchesmenu.SettingsStyle createStyle() {
+        this.style = new SettingsStyle(this);
+        return this.style;
+    }
+
+    @Override
+    protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
+            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
+        this.rows = new SettingsRows(this, this.style);
+        return this.rows;
+    }
+
+    @Override
+    protected boolean resetToDefaults() {
+        PatchSettings.resetToDefaults();
+        return true;
+    }
+
+    @Override
+    protected String logTag() {
+        return PatchSettings.LOG_TAG;
+    }
+
+    @Override
+    protected String restartMessage() {
+        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
+    }
+
+    @Override
+    protected boolean showScreenOnCreate() {
+        return false;
+    }
+
+    @Override
+    protected AlertDialog showDialog(AlertDialog.Builder builder) {
+        return builder.show();
     }
 
 }

@@ -22,23 +22,14 @@ package app.hxreborn.extension.readera;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
-import android.util.TypedValue;
-import android.view.View;
 import android.widget.Switch;
-import android.widget.TextView;
 
-public final class SettingsStyle {
+public final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
     static final float BAR_TITLE_SP = 20f;
-
-    static final float SECTION_SP = 14f;
 
     static final float ROW_TITLE_SP = 16f;
 
@@ -47,8 +38,6 @@ public final class SettingsStyle {
     static final int SCREEN_INSET_DP = 12;
 
     static final int CARD_RADIUS_DP = 8;
-
-    static final int ICON_DP = 24;
 
     private static final int SWITCH_WIDTH_DP = 52;
 
@@ -80,57 +69,22 @@ public final class SettingsStyle {
 
     final int appBarBackground;
 
-    final int screenBackground;
-
-    final int cardSurface;
-
     final int menuSurface;
-
-    final int divider;
-
-    final int primaryText;
-
-    final int secondaryText;
-
-    final Typeface medium = Typeface.create("sans-serif-medium", Typeface.NORMAL);
 
     private final Context context;
 
     public SettingsStyle(Context context) {
+        this(context, AppTheme.amoledApplied());
+    }
+
+    private SettingsStyle(Context context, boolean amoled) {
+        super(context, true, amoled ? AMOLED_SCREEN_BACKGROUND : SCREEN_BACKGROUND,
+                amoled ? AMOLED_CARD_SURFACE : CARD_SURFACE, DIVIDER, Color.WHITE,
+                amoled ? AMOLED_SECONDARY_TEXT : SECONDARY_TEXT, Color.WHITE, RIPPLE,
+                Typeface.create("sans-serif-medium", Typeface.NORMAL));
         this.context = context;
-        boolean amoled = AppTheme.amoledApplied();
         this.appBarBackground = amoled ? AMOLED_APP_BAR_BACKGROUND : APP_BAR_BACKGROUND;
-        this.screenBackground = amoled ? AMOLED_SCREEN_BACKGROUND : SCREEN_BACKGROUND;
-        this.cardSurface = amoled ? AMOLED_CARD_SURFACE : CARD_SURFACE;
         this.menuSurface = amoled ? AMOLED_MENU_SURFACE : MENU_SURFACE;
-        this.divider = DIVIDER;
-        this.primaryText = Color.WHITE;
-        this.secondaryText = amoled ? AMOLED_SECONDARY_TEXT : SECONDARY_TEXT;
-    }
-
-    int dp(float value) {
-        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
-                this.context.getResources().getDisplayMetrics()));
-    }
-
-    TextView text(String value, float sizeSp, int color, Typeface typeface) {
-        TextView view = new TextView(this.context);
-        view.setText(value);
-        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
-        view.setTextColor(color);
-        view.setTypeface(typeface);
-        return view;
-    }
-
-    GradientDrawable rounded(int color, int radiusDp) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        drawable.setCornerRadius(dp(radiusDp));
-        return drawable;
-    }
-
-    Drawable ripple(int radiusDp) {
-        return new RippleDrawable(ColorStateList.valueOf(RIPPLE), null, rounded(Color.WHITE, radiusDp));
     }
 
     Drawable icon(String name, int tint) {
@@ -139,8 +93,14 @@ public final class SettingsStyle {
         return icon;
     }
 
-    Drawable backIcon(int tint) {
+    @Override
+    public Drawable backIcon(int tint) {
         return icon("back", tint);
+    }
+
+    @Override
+    protected int backIconResource() {
+        return this.context.getResources().getIdentifier("hx_readera_back", "drawable", this.context.getPackageName());
     }
 
     void styleSwitch(Switch control) {
@@ -161,12 +121,6 @@ public final class SettingsStyle {
             .getIdentifier("hx_readera_" + name.toLowerCase(java.util.Locale.ROOT), "drawable",
                     this.context.getPackageName());
         return this.context.getDrawable(resource).mutate();
-    }
-
-    static void markHeading(View view) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            view.setAccessibilityHeading(true);
-        }
     }
 
 }
