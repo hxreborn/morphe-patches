@@ -1521,6 +1521,99 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 29)),
     )
 
+    val DEALABS = Compatibility(
+        name = "Dealabs",
+        packageName = "com.dealabs.apps.android",
+        apkFileType = ApkFileType.XAPK_REQUIRED,
+        signatures = setOf(
+            "b71a36cae1728721f0bfe32a5a0865b071b305c9e39c46e656aa5d83dd1a4633",
+        ),
+        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 29)),
+    )
+
+    val HOTUKDEALS = Compatibility(
+        name = "HotUKDeals",
+        packageName = "com.tippingcanoe.hukd",
+        apkFileType = ApkFileType.XAPK_REQUIRED,
+        signatures = setOf(
+            "60be6f7d74bc074fe3bc0dae883ab4a8c5e3f1e98e7d5270510be65e296d71a0",
+        ),
+        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 29)),
+    )
+
+    val MYDEALZ = Compatibility(
+        name = "Mydealz",
+        packageName = "com.tippingcanoe.mydealz",
+        apkFileType = ApkFileType.XAPK_REQUIRED,
+        signatures = setOf(
+            "535f096cdd742686a530dcd0568fe5d97c8ca8cad1bb17059533f192637e7e01",
+        ),
+        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 29)),
+    )
+
+    val PEPPER_NL = Compatibility(
+        name = "Pepper NL",
+        packageName = "com.tippingcanoe.peppernl",
+        apkFileType = ApkFileType.XAPK_REQUIRED,
+        signatures = setOf(
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769",
+        ),
+        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 29)),
+    )
+
+    val PEPPER_PL = Compatibility(
+        name = "Pepper PL",
+        packageName = "com.tippingcanoe.pepperpl",
+        apkFileType = ApkFileType.XAPK_REQUIRED,
+        signatures = setOf(
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769",
+        ),
+        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 29)),
+    )
+
+    val PEPPER_SE = Compatibility(
+        name = "Pepper SE",
+        packageName = "se.pepperdeals",
+        apkFileType = ApkFileType.XAPK_REQUIRED,
+        signatures = setOf(
+            "5ec9c6dfdd3ecea8aa33fe48017ba26832b2e67390299a80e3f1025b972166d2",
+        ),
+        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 29)),
+    )
+
+    val PREISJAEGER = Compatibility(
+        name = "Preisjäger",
+        packageName = "com.preisjaeger",
+        apkFileType = ApkFileType.XAPK_REQUIRED,
+        signatures = setOf(
+            "d13109e38f663b598e831a16c44fc5ff095ea7684730e94f09c2dbc50318fc31",
+        ),
+        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 29)),
+    )
+
+    val PROMODESCUENTOS = Compatibility(
+        name = "PromoDescuentos",
+        packageName = "com.tippingcanoe.promodescuentos",
+        apkFileType = ApkFileType.XAPK_REQUIRED,
+        signatures = setOf(
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769",
+        ),
+        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 29)),
+    )
+
+    val PEPPER_APPS = arrayOf(
+        CHOLLOMETRO,
+        DEALABS,
+        HOTUKDEALS,
+        MYDEALZ,
+        PEPPER,
+        PEPPER_NL,
+        PEPPER_PL,
+        PEPPER_SE,
+        PREISJAEGER,
+        PROMODESCUENTOS,
+    )
+
     val PERPLEXITY = Compatibility(
         name = "Perplexity",
         packageName = "ai.perplexity.app.android",
