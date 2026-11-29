@@ -420,7 +420,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "ac7f3b3537e8e6797be7270fa4f9f6a2414e660f51a86efd47c75f00603bc328",
         ),
-        targets = listOf(AppTarget(version = "1.331.3", versionCode = 13310030, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "1.331.3", versionCode = 13310030, minSdk = 24),
+            AppTarget(version = "1.332.6", versionCode = 13320060, minSdk = 24),
+        ),
     )
 
     val CASTLE = Compatibility(
