@@ -31,6 +31,7 @@ import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
 import hx.source.MovieBoxSource;
 import hx.testing.PlayInfoFixtures;
+import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
 import org.assertj.core.api.Assertions;
@@ -171,8 +172,8 @@ public final class DashInterceptorReplacementTest {
 
     public static final class FakeRequest {
 
-        public String url() {
-            return PLAY_INFO_URL;
+        public HttpUrl url() {
+            return HttpUrl.get(PLAY_INFO_URL);
         }
 
     }

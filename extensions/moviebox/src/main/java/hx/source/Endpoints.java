@@ -20,13 +20,10 @@
  */
 package hx.source;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public final class Endpoints {
-
-    public static final String PLAY_INFO_SEGMENT = "/subject-api/play-info/";
-
-    public static final String RESOURCE_LIST_SEGMENT = "/subject-api/resource/";
-
-    public static final String RESOURCE_LIST_V2_SEGMENT = "/subject-api/resource/v2";
 
     public static final String API_PATH_PREFIX = "/wefeed-mobile-bff/";
 
@@ -54,19 +51,53 @@ public final class Endpoints {
 
     private static final String ESCAPED_UPGRADE_NOTICE_PATH = "aoneroom.com\\/other\\/";
 
+    private static final Pattern PLAY_INFO_PATTERN = endpointPattern("play-info");
+
+    private static final Pattern RESOURCE_LIST_PATTERN = endpointPattern("resource");
+
+    private static final Pattern RESOURCE_POSITION_PATTERN = endpointPattern("resource-position");
+
     private Endpoints() {
     }
 
+    public static boolean isPlayInfo(String path) {
+        return matches(PLAY_INFO_PATTERN, path);
+    }
+
+    public static boolean isResourceList(String path) {
+        return matches(RESOURCE_LIST_PATTERN, path);
+    }
+
+    public static String unversionedResourceList(String path) {
+        if (path == null) {
+            return null;
+        }
+        Matcher listing = RESOURCE_LIST_PATTERN.matcher(path);
+        return (listing.matches() && listing.group(2) != null) ? listing.group(1) : null;
+    }
+
+    public static boolean isResourcePosition(String path) {
+        return matches(RESOURCE_POSITION_PATTERN, path);
+    }
+
     public static boolean limitsStreamsByLocation(String path) {
-        return path.contains(PLAY_INFO_SEGMENT) || listsResourceLinks(path);
+        return isPlayInfo(path) || listsResourceLinks(path);
     }
 
     public static boolean listsResourceLinks(String path) {
-        return path.endsWith(RESOURCE_LIST) || path.endsWith(RESOURCE_LIST_V2) || path.contains(RESOURCE_POSITION);
+        return isResourceList(path) || isResourcePosition(path);
     }
 
     public static boolean carriesUpgradeNotice(String body) {
         return body.contains(UPGRADE_NOTICE_PATH) || body.contains(ESCAPED_UPGRADE_NOTICE_PATH);
+    }
+
+    private static Pattern endpointPattern(String endpoint) {
+        return Pattern.compile("\\A(/(?:[^/?#]+/)*wefeed-mobile-bff/subject-api/" + endpoint + ")(/v[0-9]+)?/?\\z");
+    }
+
+    private static boolean matches(Pattern pattern, String path) {
+        return path != null && pattern.matcher(path).matches();
     }
 
 }
