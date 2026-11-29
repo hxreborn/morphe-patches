@@ -84,7 +84,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         super(activity, createMenuDialog(activity, 0));
         this.activity = activity;
         configureRestart(activity.getApplicationInfo().loadLabel(activity.getPackageManager())
-                + " must restart to apply the change.", this::restartApp);
+                + " must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
         this.style = style;
         this.rows = rows;
         this.dialog = dialog();

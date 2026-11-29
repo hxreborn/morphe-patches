@@ -84,7 +84,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
         configureRestart(activity.getApplicationInfo().loadLabel(activity.getPackageManager())
-                + " must restart to apply the change.", this::restartApp);
+                + " must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
         this.style = new SettingsStyle(activity);
         this.rows = new SettingsRows(this.style);
         this.dialog = dialog();

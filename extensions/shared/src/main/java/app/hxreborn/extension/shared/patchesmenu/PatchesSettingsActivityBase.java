@@ -312,7 +312,7 @@ public abstract class PatchesSettingsActivityBase extends Activity {
     }
 
     protected void restartApp() {
-        MenuRestart.restart(this, preferencesForRestart());
+        MenuRestart.restart(this, preferencesForRestart(), logTag());
     }
 
 }

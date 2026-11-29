@@ -84,7 +84,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     PatchesSettingsDialog(Activity activity, TextView template) {
         super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
-        configureRestart("Liftoff must restart to apply the change.", this::restartApp);
+        configureRestart("Liftoff must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
         this.style = new SettingsStyle(activity, template);
         this.rows = new SettingsRows(activity, this.style);
         this.dialog = dialog();

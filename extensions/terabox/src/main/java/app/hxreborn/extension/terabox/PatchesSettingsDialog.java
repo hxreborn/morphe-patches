@@ -82,7 +82,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private PatchesSettingsDialog(Activity activity, SettingsStyle style, SettingsRows rows) {
         super(activity, createMenuDialog(activity, 0));
         this.activity = activity;
-        configureRestart("TeraBox must restart to apply the change.", this::restartApp);
+        configureRestart("TeraBox must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
         this.style = style;
         this.rows = rows;
         this.dialog = dialog();

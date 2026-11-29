@@ -37,6 +37,8 @@ public abstract class PatchesSettingsDialogBase {
 
     private String restartMessage;
 
+    private String restartLogTag;
+
     private Runnable restartAction;
 
     protected PatchesSettingsDialogBase(Activity activity, Dialog dialog) {
@@ -55,8 +57,9 @@ public abstract class PatchesSettingsDialogBase {
         return this.restartReminder.setting(key, policy, value);
     }
 
-    protected final void configureRestart(String message, Runnable restart) {
+    protected final void configureRestart(String message, String logTag, Runnable restart) {
         this.restartMessage = message;
+        this.restartLogTag = logTag;
         this.restartAction = restart;
     }
 
@@ -92,7 +95,7 @@ public abstract class PatchesSettingsDialogBase {
             this.restartAction.run();
             return;
         }
-        MenuRestart.restart(this.activity, null);
+        MenuRestart.restart(this.activity, null, this.restartLogTag);
     }
 
     protected final Dialog dialog() {
@@ -111,8 +114,8 @@ public abstract class PatchesSettingsDialogBase {
         }));
     }
 
-    protected final void confirmRestart(String message, Runnable restart) {
-        configureRestart(message, restart);
+    protected final void confirmRestart(String message, String logTag, Runnable restart) {
+        configureRestart(message, logTag, restart);
         requestRestart();
     }
 

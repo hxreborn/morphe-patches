@@ -108,7 +108,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     private PatchesSettingsDialog(Activity activity, SettingsStyle style) {
         super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
-        configureRestart("Outlook must restart to apply the change.", this::restartApp);
+        configureRestart("Outlook must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
         this.style = style;
         this.rows = new SettingsRows(activity, style);
         this.dialog = dialog();
