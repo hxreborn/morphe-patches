@@ -20,7 +20,7 @@ val removeDealLinkIdentifiersPatch = patch(
     name = "Remove deal link identifiers",
     description = "Removes user and device identifiers from deal links.",
 ) {
-    compatibleWith(AppCompatibilities.CHOLLOMETRO, AppCompatibilities.PEPPER)
+    compatibleWith(*AppCompatibilities.PEPPER_APPS)
 
     execute {
         DealUrlIdentifiersFingerprint.method.addInstructions(

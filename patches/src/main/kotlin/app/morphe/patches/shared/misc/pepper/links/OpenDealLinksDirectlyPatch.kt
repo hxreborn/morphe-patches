@@ -19,7 +19,7 @@ val openDealLinksDirectlyPatch = patch(
     name = "Open deal links directly",
     description = "Opens the store page without the deal redirect and drops affiliate tags.",
 ) {
-    compatibleWith(AppCompatibilities.CHOLLOMETRO, AppCompatibilities.PEPPER)
+    compatibleWith(*AppCompatibilities.PEPPER_APPS)
     dependsOn(removeDealLinkIdentifiersPatch, pepperDealLinksExtensionPatch)
 
     execute {

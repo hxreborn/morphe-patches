@@ -52,7 +52,7 @@ val removeAdsPatch = patch(
     name = "Remove ads",
     description = "Removes ad placements and sponsored deals.",
 ) {
-    compatibleWith(AppCompatibilities.CHOLLOMETRO, AppCompatibilities.PEPPER)
+    compatibleWith(*AppCompatibilities.PEPPER_APPS)
 
     dependsOn(failAdMobLoadsPatch, removePairipProtectionPatch, sharedSignatureExtensionPatch)
 
