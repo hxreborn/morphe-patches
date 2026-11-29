@@ -40,8 +40,6 @@ import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 public final class PatchesSettingsActivity
         extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase {
 
-    private static final int APP_BAR_HEIGHT_DP = 64;
-
     private static final int BACK_ICON_INSET_DP = 12;
 
     private static final int EDITOR_MIN_LINES = 4;
@@ -57,7 +55,7 @@ public final class PatchesSettingsActivity
     protected android.view.View createScreen() {
         LinearLayout bar = new LinearLayout(this);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setMinimumHeight(this.style.dp(APP_BAR_HEIGHT_DP));
+        bar.setMinimumHeight(this.style.dp(SettingsStyle.APP_BAR_HEIGHT_DP));
         ImageView back = new ImageView(this);
         back.setImageDrawable(this.style.backIcon());
         int backInset = this.style.dp(BACK_ICON_INSET_DP);

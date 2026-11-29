@@ -38,6 +38,10 @@ import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 @SuppressWarnings("UnusedReturnValue")
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
+    private static final int ROW_MIN_HEIGHT_DP = 56;
+
+    private static final int ICON_END_MARGIN_DP = 16;
+
     private final Context context;
 
     private final SettingsStyle style;
@@ -70,7 +74,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
 
     @Override
     protected int minimumRowHeightDp() {
-        return 56;
+        return ROW_MIN_HEIGHT_DP;
     }
 
     @Override
@@ -80,7 +84,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
 
     @Override
     protected void configureRowIconParams(LinearLayout.LayoutParams params) {
-        params.rightMargin = this.style.dp(16);
+        params.rightMargin = this.style.dp(ICON_END_MARGIN_DP);
     }
 
     void divider(LinearLayout card) {

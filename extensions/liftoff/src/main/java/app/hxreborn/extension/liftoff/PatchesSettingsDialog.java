@@ -59,10 +59,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
     private static final String UNKNOWN_VERSION = "unknown";
 
-    private static final int APP_BAR_HEIGHT_DP = 64;
-
-    private static final int BACK_TOUCH_TARGET_DP = 48;
-
     private static final int APP_BAR_START_PADDING_DP = 4;
 
     private static final int BACK_ICON_INSET_DP = 12;
@@ -115,7 +111,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
         LinearLayout bar = new LinearLayout(this.activity);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(this.style.dp(APP_BAR_START_PADDING_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0);
-        bar.setMinimumHeight(this.style.dp(APP_BAR_HEIGHT_DP));
+        bar.setMinimumHeight(this.style.dp(SettingsStyle.APP_BAR_HEIGHT_DP));
 
         ImageView back = new ImageView(this.activity);
         back.setImageDrawable(this.style.hostIcon("hx_liftoff_ic_back", this.style.primaryText));
@@ -125,7 +121,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
         back.setContentDescription("Back");
         back.setBackground(this.style.ripple(0));
         back.setOnClickListener((view) -> this.dialog.dismiss());
-        int touchTarget = this.style.dp(BACK_TOUCH_TARGET_DP);
+        int touchTarget = this.style.dp(SettingsStyle.BACK_TOUCH_TARGET_DP);
         bar.addView(back, new LinearLayout.LayoutParams(touchTarget, touchTarget));
 
         TextView title = this.style.text(PatchesMenu.SETTINGS_ROW_TITLE, SettingsStyle.BAR_TITLE_SP,

@@ -54,8 +54,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String SUBSCRIPTION_MESSAGE = "Picks the tier to unlock.";
 
-    private static final int APP_BAR_HEIGHT_DP = 64;
-
     private static final int APP_BAR_START_PADDING_DP = 4;
 
     private static final int BACK_ICON_INSET_DP = 12;
@@ -105,7 +103,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         LinearLayout bar = new LinearLayout(this.activity);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(this.style.dp(APP_BAR_START_PADDING_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0);
-        bar.setMinimumHeight(this.style.dp(APP_BAR_HEIGHT_DP));
+        bar.setMinimumHeight(this.style.dp(SettingsStyle.APP_BAR_HEIGHT_DP));
 
         ImageView back = new ImageView(this.activity);
         back.setImageDrawable(this.style.backIcon(this.style.eel));

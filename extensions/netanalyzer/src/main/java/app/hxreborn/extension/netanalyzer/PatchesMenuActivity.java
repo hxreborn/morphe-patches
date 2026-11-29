@@ -136,7 +136,8 @@ public final class PatchesMenuActivity extends app.hxreborn.extension.shared.pat
         android.widget.LinearLayout root = app.hxreborn.extension.shared.patchesmenu.MenuLayout.createColumn(this);
         root.setBackgroundColor(style.palette.bar);
         root.addView(style.toolbar(this), new android.widget.LinearLayout.LayoutParams(
-                android.view.ViewGroup.LayoutParams.MATCH_PARENT, style.dp(64)));
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                style.dp(app.hxreborn.extension.shared.patchesmenu.SettingsStyle.APP_BAR_HEIGHT_DP)));
         android.widget.ScrollView scroll = new android.widget.ScrollView(this);
         scroll.setBackgroundColor(style.palette.header);
         scroll.addView(createContent(), new android.widget.FrameLayout.LayoutParams(

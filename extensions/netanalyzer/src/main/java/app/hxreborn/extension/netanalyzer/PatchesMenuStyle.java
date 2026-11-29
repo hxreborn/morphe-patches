@@ -35,6 +35,8 @@ import android.widget.TextView;
 @android.annotation.TargetApi(29)
 final class PatchesMenuStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
+    private static final int TOOLBAR_INSET_DP = 4;
+
     final HostPalette palette;
 
     PatchesMenuStyle(Context context, HostPalette palette) {
@@ -67,25 +69,26 @@ final class PatchesMenuStyle extends app.hxreborn.extension.shared.patchesmenu.S
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setBackgroundColor(this.palette.bar);
-        bar.setPaddingRelative(0, 0, dp(4), 0);
+        bar.setPaddingRelative(0, 0, dp(TOOLBAR_INSET_DP), 0);
         ImageButton back = new ImageButton(activity);
-        back.setImageDrawable(
-                new InsetDrawable(new VectorIcon(MaterialIcons.BACK, this.palette.title), (dp(48) - dp(24)) / 2));
+        back.setImageDrawable(new InsetDrawable(new VectorIcon(MaterialIcons.BACK, this.palette.title),
+                (dp(BACK_TOUCH_TARGET_DP) - dp(ICON_DP)) / 2));
         back.setScaleType(ImageView.ScaleType.FIT_XY);
         back.setPadding(0, 0, 0, 0);
         back.setBackground(new RippleDrawable(
                 ColorStateList.valueOf(HostScreenActivity.withAlpha(this.palette.keyText, 0.12f)), null, null));
         back.setContentDescription("Back");
         back.setOnClickListener((view) -> activity.finish());
-        LinearLayout.LayoutParams backParams = new LinearLayout.LayoutParams(dp(48), dp(48));
-        backParams.setMarginStart(dp(4));
+        LinearLayout.LayoutParams backParams = new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP),
+                dp(BACK_TOUCH_TARGET_DP));
+        backParams.setMarginStart(dp(TOOLBAR_INSET_DP));
         bar.addView(back, backParams);
         TextView title = hostText(activity, "hxreborn patches", HostScreenActivity.TITLE_LARGE, this.palette.title);
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(0,
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        titleParams.setMarginStart(dp(4));
+        titleParams.setMarginStart(dp(TOOLBAR_INSET_DP));
         bar.addView(title, titleParams);
         return bar;
     }

@@ -31,8 +31,20 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+
 @android.annotation.TargetApi(29)
 final class PatchesMenuRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
+
+    private static final int ROW_INSET_DP = 16;
+
+    private static final int HEADER_TOP_PADDING_DP = 12;
+
+    private static final int HEADER_BOTTOM_PADDING_DP = 8;
+
+    private static final int KEY_VERTICAL_PADDING_DP = 7;
+
+    private static final int CHEVRON_END_MARGIN_DP = 8;
 
     private final Context context;
 
@@ -51,8 +63,9 @@ final class PatchesMenuRows extends app.hxreborn.extension.shared.patchesmenu.Se
         TextView header = this.style.hostText(this.context, title, HostScreenActivity.TITLE_SMALL,
                 this.style.palette.sectionText);
         header.setBackgroundColor(this.style.palette.header);
-        header.setPaddingRelative(this.style.dp(16), this.style.dp(12) + header.getPaddingTop(), this.style.dp(16),
-                this.style.dp(8) + header.getPaddingBottom());
+        header.setPaddingRelative(this.style.dp(ROW_INSET_DP),
+                this.style.dp(HEADER_TOP_PADDING_DP) + header.getPaddingTop(), this.style.dp(ROW_INSET_DP),
+                this.style.dp(HEADER_BOTTOM_PADDING_DP) + header.getPaddingBottom());
         this.previousRow = false;
         return header;
     }
@@ -63,8 +76,8 @@ final class PatchesMenuRows extends app.hxreborn.extension.shared.patchesmenu.Se
             android.graphics.drawable.GradientDrawable line = new android.graphics.drawable.GradientDrawable();
             line.setColor(this.style.palette.divider);
             View divider = new View(this.context);
-            divider.setBackground(
-                    new android.graphics.drawable.InsetDrawable(line, this.style.dp(16), 0, this.style.dp(16), 0));
+            divider.setBackground(new android.graphics.drawable.InsetDrawable(line, this.style.dp(ROW_INSET_DP), 0,
+                    this.style.dp(ROW_INSET_DP), 0));
             LinearLayout backdrop = new LinearLayout(this.context);
             backdrop.setBackgroundColor(this.style.palette.background);
             backdrop.addView(divider,
@@ -81,8 +94,9 @@ final class PatchesMenuRows extends app.hxreborn.extension.shared.patchesmenu.Se
         TextView key = this.style.hostText(this.context, title, HostScreenActivity.BODY_MEDIUM,
                 this.style.palette.keyText);
         key.setSingleLine(true);
-        key.setPaddingRelative(this.style.dp(16), key.getPaddingTop() + this.style.dp(7), this.style.dp(16),
-                key.getPaddingBottom() + this.style.dp(7));
+        key.setPaddingRelative(this.style.dp(ROW_INSET_DP),
+                key.getPaddingTop() + this.style.dp(KEY_VERTICAL_PADDING_DP), this.style.dp(ROW_INSET_DP),
+                key.getPaddingBottom() + this.style.dp(KEY_VERTICAL_PADDING_DP));
         row.addView(key);
         TextView value = this.style.hostText(this.context, description, HostScreenActivity.BODY_MEDIUM,
                 this.style.palette.valueText);
@@ -92,8 +106,9 @@ final class PatchesMenuRows extends app.hxreborn.extension.shared.patchesmenu.Se
         ImageView chevron = new ImageView(this.context);
         chevron.setImageDrawable(new VectorIcon(MaterialIcons.CHEVRON,
                 HostScreenActivity.withAlpha(this.style.palette.onSurfaceVariant, 0.6f)));
-        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(this.style.dp(24), this.style.dp(24));
-        iconParams.setMarginEnd(this.style.dp(8));
+        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
+                this.style.dp(SettingsStyle.ICON_DP));
+        iconParams.setMarginEnd(this.style.dp(CHEVRON_END_MARGIN_DP));
         row.addView(chevron, iconParams);
         row.setOnClickListener((view) -> action.run());
         column.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,

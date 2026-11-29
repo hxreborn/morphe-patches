@@ -49,6 +49,10 @@ public abstract class SettingsStyle {
 
     public static final int ICON_DP = 24;
 
+    public static final int APP_BAR_HEIGHT_DP = 64;
+
+    public static final int BACK_TOUCH_TARGET_DP = 48;
+
     private static final int DARK_RIPPLE = 0x33FFFFFF;
 
     private static final int LIGHT_RIPPLE = 0x1F000000;
