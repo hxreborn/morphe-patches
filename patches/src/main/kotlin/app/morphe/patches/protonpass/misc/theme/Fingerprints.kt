@@ -8,6 +8,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.patch.classDefByOrNull
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -27,28 +28,17 @@ internal object PassColorsInitializerFingerprint : Fingerprint(
     ),
 )
 
+internal const val SWITCH_COLORS_PARAMETER = 4
+internal const val SWITCH_COLOR_COUNT = 8
+
+private fun isSwitchColors(type: String) = classDefByOrNull(type)?.let { colors ->
+    colors.instanceFields.count() == SWITCH_COLOR_COUNT &&
+        colors.methods.any { it.name == "<init>" && it.parameterTypes.all { parameter -> parameter == "J" } && it.parameterTypes.size == SWITCH_COLOR_COUNT }
+} == true
+
 internal object MaterialSwitchFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-    name = "Switch",
     returnType = "V",
-    parameters = listOf(
-        "Z",
-        "Lkotlin/jvm/functions/Function1;",
-        "Landroidx/compose/ui/Modifier;",
-        "Z",
-        "L",
-        "Landroidx/compose/runtime/Composer;",
-        "I",
-        "I",
-    ),
-    filters = listOf(
-        fieldAccess(definingClass = "Landroidx/compose/ui/Modifier\$Companion;", opcode = Opcode.SGET_OBJECT),
-    ),
-)
-
-internal fun androidViewFingerprint(function: String, modifier: String, composer: String) = Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-    name = "AndroidView",
-    returnType = "V",
-    parameters = listOf(function, modifier, function, composer, "I"),
+    parameters = listOf("Z", "L", "L", "Z", "L", "L", "I", "I"),
+    custom = { method, _ -> isSwitchColors(method.parameterTypes[SWITCH_COLORS_PARAMETER].toString()) },
 )

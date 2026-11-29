@@ -29,6 +29,7 @@ internal fun drawSwitchAsView(
     androidViewFingerprint: (function: String, modifier: String, composer: String) -> Fingerprint,
     enabledParameter: Int = ENABLED_PARAMETER,
     colorsParameter: Int? = null,
+    checkedThumbColorField: String = "checkedThumbColor",
 ) {
     val modifierDefaultBit = 1 shl MODIFIER_PARAMETER
     val enabledDefaultBit = 1 shl enabledParameter
@@ -57,7 +58,7 @@ internal fun drawSwitchAsView(
             const/4 v5, 0x0
             move-object/from16 v6, p$parameter
             if-eqz v6, :colors
-            iget-wide v5, v6, ${method.parameterTypes[parameter]}->checkedThumbColor:J
+            iget-wide v5, v6, ${method.parameterTypes[parameter]}->$checkedThumbColorField:J
             invoke-static { v5, v6 }, $SWITCH_VIEW_CLASS->composeColorArgb(J)I
             move-result v5
             :colors
