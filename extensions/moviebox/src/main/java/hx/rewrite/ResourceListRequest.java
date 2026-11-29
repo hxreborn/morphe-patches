@@ -20,12 +20,14 @@
  */
 package hx.rewrite;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import android.net.Uri;
+import android.text.TextUtils;
 import hx.source.Endpoints;
 
 final class ResourceListRequest {
-
-    private static final String VERSION_SUFFIX = "/v2";
 
     private static final String MEMBERSHIP_PARAMETER = "isVip";
 
@@ -34,21 +36,28 @@ final class ResourceListRequest {
 
     static String listingUrl(String url) {
         Uri requested = Uri.parse(url);
-        String path = requested.getEncodedPath();
-        if (path == null || !path.endsWith(Endpoints.RESOURCE_LIST_V2_SEGMENT)) {
+        String unversionedPath = Endpoints.unversionedResourceList(requested.getEncodedPath());
+        if (unversionedPath == null) {
             return null;
         }
         Uri.Builder listing = requested.buildUpon()
-            .encodedPath(path.substring(0, path.length() - VERSION_SUFFIX.length()))
-            .clearQuery();
-        for (String name : requested.getQueryParameterNames()) {
+            .encodedPath(unversionedPath)
+            .encodedQuery(withoutMembershipParameter(requested.getEncodedQuery()));
+        return listing.build().toString();
+    }
+
+    private static String withoutMembershipParameter(String encodedQuery) {
+        if (encodedQuery == null) {
+            return null;
+        }
+        List<String> keptParameters = new ArrayList<>();
+        for (String parameter : encodedQuery.split("&", -1)) {
+            String name = Uri.decode(parameter.split("=", 2)[0]);
             if (!MEMBERSHIP_PARAMETER.equals(name)) {
-                for (String value : requested.getQueryParameters(name)) {
-                    listing.appendQueryParameter(name, value);
-                }
+                keptParameters.add(parameter);
             }
         }
-        return listing.build().toString();
+        return keptParameters.isEmpty() ? null : TextUtils.join("&", keptParameters);
     }
 
 }

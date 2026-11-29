@@ -179,7 +179,7 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         setHeader(builder, FORWARDED_FOR_HEADER, WITHHELD_ADDRESS);
         String clientInfo = (String) Reflect.call(request, "header", new Class<?>[] { String.class },
                 CLIENT_INFO_HEADER);
-        if (clientInfo != null && !path.contains(Endpoints.RESOURCE_POSITION)) {
+        if (clientInfo != null && !Endpoints.isResourcePosition(path)) {
             setHeader(builder, CLIENT_INFO_HEADER, withCarrierWithheld(clientInfo));
         }
         return Reflect.call(builder, "build");

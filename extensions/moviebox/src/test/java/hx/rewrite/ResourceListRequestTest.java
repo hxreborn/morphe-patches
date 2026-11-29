@@ -33,7 +33,7 @@ public final class ResourceListRequestTest {
     private static final String HOST = "https://apig.example.com";
 
     @Test
-    public void movesTheV2ListingToV1() {
+    public void movesTheV2ListingToTheUnversionedPath() {
         // given
         String v2 = HOST + "/wefeed-mobile-bff/subject-api/resource/v2?subjectId=7&page=1&perPage=10&all=0"
                 + "&startPosition=1&endPosition=1&pagerMode=0&resolution=0&se=1&epFrom=1&epTo=1&isVip=true";
@@ -57,7 +57,33 @@ public final class ResourceListRequestTest {
     }
 
     @Test
-    public void leavesTheV1ListingAlone() {
+    public void movesAnyVersionedListingToTheUnversionedPath() {
+        String v3 = ResourceListRequest.listingUrl(HOST + "/wefeed-mobile-bff/subject-api/resource/v3?a=1&isVip=false");
+        String v12 = ResourceListRequest.listingUrl(HOST + "/wefeed-mobile-bff/subject-api/resource/v12?a=1");
+
+        Assertions.assertThat(v3).isEqualTo(HOST + "/wefeed-mobile-bff/subject-api/resource?a=1");
+        Assertions.assertThat(v12).isEqualTo(HOST + "/wefeed-mobile-bff/subject-api/resource?a=1");
+    }
+
+    @Test
+    public void keepsEncodedRepeatedAndEmptyQueryParametersAndTheFragment() {
+        String listing = ResourceListRequest.listingUrl(HOST + "/api/wefeed-mobile-bff/subject-api/resource/v10/"
+                + "?token=a%2Fb&tag=x&tag=y&empty=&flag&isVip=true#part");
+
+        Assertions.assertThat(listing)
+            .isEqualTo(HOST + "/api/wefeed-mobile-bff/subject-api/resource?token=a%2Fb&tag=x&tag=y&empty=&flag#part");
+    }
+
+    @Test
+    public void removesEveryMembershipParameterWithoutChangingTheOthers() {
+        String listing = ResourceListRequest
+            .listingUrl(HOST + "/wefeed-mobile-bff/subject-api/resource/v3?a=1&isVip=true&b=2&%69sVip=false");
+
+        Assertions.assertThat(listing).isEqualTo(HOST + "/wefeed-mobile-bff/subject-api/resource?a=1&b=2");
+    }
+
+    @Test
+    public void leavesTheUnversionedListingAlone() {
         // when
         String listing = ResourceListRequest.listingUrl(HOST + "/wefeed-mobile-bff/subject-api/resource?a=1");
 
@@ -73,6 +99,15 @@ public final class ResourceListRequestTest {
 
         // then
         Assertions.assertThat(listing).isNull();
+    }
+
+    @Test
+    public void leavesMalformedVersionsAndNestedPathsAlone() {
+        Assertions.assertThat(ResourceListRequest.listingUrl(HOST + "/wefeed-mobile-bff/subject-api/resource/v2.1?a=1"))
+            .isNull();
+        Assertions
+            .assertThat(ResourceListRequest.listingUrl(HOST + "/wefeed-mobile-bff/subject-api/resource/v2/detail?a=1"))
+            .isNull();
     }
 
 }

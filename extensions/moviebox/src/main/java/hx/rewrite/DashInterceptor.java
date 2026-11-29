@@ -62,9 +62,11 @@ public final class DashInterceptor extends ChainInterceptor {
     @Override
     protected Object intercept(Object chain) throws ReflectiveOperationException {
         Object request = request(chain);
-        String url = String.valueOf(Reflect.call(request, "url"));
+        Object requestUrl = Reflect.call(request, "url");
+        String url = String.valueOf(requestUrl);
+        String path = (String) Reflect.call(requestUrl, "encodedPath");
         Object response = proceed(chain, request);
-        Endpoint endpoint = classify(url);
+        Endpoint endpoint = classify(path);
         if (endpoint == Endpoint.OTHER) {
             return response;
         }
@@ -75,7 +77,7 @@ public final class DashInterceptor extends ChainInterceptor {
         byte[] bytes = (byte[]) Reflect.call(body, "bytes");
         String listing = (endpoint == Endpoint.RESOURCE_LIST) ? ResourceListRequest.listingUrl(url) : null;
         if (listing != null && Endpoints.carriesUpgradeNotice(new String(bytes, StandardCharsets.UTF_8))) {
-            Log.w(Logs.TAG, "resource list v2 carries the upgrade notice, requesting v1");
+            Log.w(Logs.TAG, "versioned resource list carries the upgrade notice, requesting the unversioned path");
             response = proceed(chain, withUrl(request, listing));
             body = Reflect.call(response, "body");
             if (body == null) {
@@ -92,26 +94,26 @@ public final class DashInterceptor extends ChainInterceptor {
         return Reflect.call(builder, "build");
     }
 
-    private Endpoint classify(String url) {
-        if (url.contains(Endpoints.PLAY_INFO_SEGMENT)) {
+    private Endpoint classify(String path) {
+        if (Endpoints.isPlayInfo(path)) {
             return Endpoint.PLAY_INFO;
         }
-        if (url.contains(Endpoints.RESOURCE_LIST_SEGMENT)) {
+        if (Endpoints.isResourceList(path)) {
             return Endpoint.RESOURCE_LIST;
         }
-        if (this.premiumUnlocked && url.contains(Endpoints.OPERATING_PAGE)) {
+        if (this.premiumUnlocked && path.contains(Endpoints.OPERATING_PAGE)) {
             return Endpoint.OPERATING_PAGE;
         }
-        if (this.premiumUnlocked && url.contains(Endpoints.SKU_PROMOTION)) {
+        if (this.premiumUnlocked && path.contains(Endpoints.SKU_PROMOTION)) {
             return Endpoint.SKU_PROMOTION;
         }
-        boolean appTab = !this.hiddenHomeTabs.isEmpty() && url.contains(Endpoints.APP_TAB);
+        boolean appTab = !this.hiddenHomeTabs.isEmpty() && path.contains(Endpoints.APP_TAB);
         boolean memberInfo = this.premiumUnlocked
-                && (url.contains(Endpoints.USER_PROFILE) || url.contains(Endpoints.MEMBER_DETAIL));
+                && (path.contains(Endpoints.USER_PROFILE) || path.contains(Endpoints.MEMBER_DETAIL));
         if (!appTab && !memberInfo) {
             return Endpoint.OTHER;
         }
-        return url.contains(Endpoints.APP_TAB) ? Endpoint.APP_TAB : Endpoint.MEMBER_INFO;
+        return path.contains(Endpoints.APP_TAB) ? Endpoint.APP_TAB : Endpoint.MEMBER_INFO;
     }
 
     private byte[] rewriteOrKeep(Endpoint endpoint, String url, Object response, byte[] bytes) {
