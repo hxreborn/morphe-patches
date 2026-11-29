@@ -44,11 +44,11 @@ import app.hxreborn.extension.protonmail.UniffiCalls;
 @SuppressWarnings("unused")
 public final class AccountAvatarSwipe {
 
+    static final String HAPTIC_FEEDBACK_KEY = "account_swipe_haptic_feedback";
+
+    static final String SWITCH_STYLE_KEY = "account_swipe_animation";
+
     private static final String TAG = "AccountAvatarSwipe";
-
-    private static final String HAPTIC_FEEDBACK_KEY = "account_swipe_haptic_feedback";
-
-    private static final String SWITCH_STYLE_KEY = "account_swipe_animation";
 
     private static final AtomicBoolean SWITCHING = new AtomicBoolean();
 

@@ -22,7 +22,7 @@ package app.hxreborn.extension.proton;
 
 public final class MaterialSwitches {
 
-    private static final String KEY = "material_switches";
+    static final String KEY = "material_switches";
 
     private MaterialSwitches() {
 

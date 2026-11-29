@@ -27,6 +27,7 @@ import android.view.View;
 
 import app.hxreborn.extension.proton.AppSettings;
 import app.hxreborn.extension.proton.SettingsScreen;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
 public final class AuthenticatorSettings implements AppSettings {
@@ -43,11 +44,13 @@ public final class AuthenticatorSettings implements AppSettings {
     public void layoutRows(SettingsScreen screen, List<View> rows) {
         if (SettingsSections.isPatched()) {
             rows.add(screen.layoutSwitchRow("Hide Spread the word", "Hides Tell a friend and Rate app.",
-                    SettingsSections.SPREAD_THE_WORD));
+                    SettingsSections.SPREAD_THE_WORD, RestartPolicy.REQUIRED));
             rows.add(screen.layoutSwitchRow("Hide Discover Proton",
-                    "Hides the Proton Mail, Pass, VPN, Drive and Calendar cards.", SettingsSections.DISCOVER_PROTON));
+                    "Hides the Proton Mail, Pass, VPN, Drive and Calendar cards.", SettingsSections.DISCOVER_PROTON,
+                    RestartPolicy.REQUIRED));
             rows.add(screen.layoutSwitchRow("Hide Proton Pass banner",
-                    "Hides the promotion card at the top of Settings.", SettingsSections.PASS_BANNER));
+                    "Hides the promotion card at the top of Settings.", SettingsSections.PASS_BANNER,
+                    RestartPolicy.REQUIRED));
         }
     }
 

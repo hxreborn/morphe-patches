@@ -23,7 +23,7 @@ package app.hxreborn.extension.proton;
 @SuppressWarnings("unused")
 public final class UpsellingVisibility {
 
-    private static final String KEY = "hide_upgrade_promotions";
+    static final String KEY = "hide_upgrade_promotions";
 
     private UpsellingVisibility() {
 

@@ -31,19 +31,20 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import androidx.annotation.RequiresApi;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
+
 @RequiresApi(Build.VERSION_CODES.O)
 final class SliderRow {
 
     private final PatchesSettingsActivity activity;
 
-    private final Runnable onRelease;
-
-    SliderRow(PatchesSettingsActivity activity, Runnable onRelease) {
+    SliderRow(PatchesSettingsActivity activity) {
         this.activity = activity;
-        this.onRelease = onRelease;
     }
 
-    View create(String title, int min, int max, int value, boolean enabled, ValueChangeListener onChange) {
+    View create(String title, int min, int max, int value, boolean enabled, RestartSetting change,
+            ValueChangeListener onChange) {
         final LinearLayout column = new LinearLayout(this.activity);
         column.setOrientation(LinearLayout.VERTICAL);
         final int padding = this.activity.dp(PatchesSettingsActivity.CARD_PADDING_DP);
@@ -66,8 +67,7 @@ final class SliderRow {
         slider.setProgressTintList(accent);
         slider.setThumbTintList(accent);
         slider.setEnabled(enabled);
-        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            private int touchStartProgress;
+        slider.setOnSeekBarChangeListener(SettingsRows.sliderListener(change, new SeekBar.OnSeekBarChangeListener() {
 
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
@@ -80,16 +80,12 @@ final class SliderRow {
 
             @Override
             public void onStartTrackingTouch(SeekBar seekBar) {
-                this.touchStartProgress = seekBar.getProgress();
             }
 
             @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
-                if (SliderRow.this.onRelease != null && seekBar.getProgress() != this.touchStartProgress) {
-                    SliderRow.this.onRelease.run();
-                }
             }
-        });
+        }));
         column.addView(slider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 this.activity.dp(PatchesSettingsActivity.BACK_TOUCH_TARGET_DP)));
         column.setEnabled(enabled);

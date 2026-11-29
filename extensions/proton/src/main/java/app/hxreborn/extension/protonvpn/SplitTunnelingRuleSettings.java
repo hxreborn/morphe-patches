@@ -37,9 +37,9 @@ final class SplitTunnelingRuleSettings {
 
     static final int UNKNOWN_MATCH_COUNT = -1;
 
-    private static final String VALUE_SEPARATOR = ",";
+    static final String CATEGORIES = "split_tunneling_rule_categories";
 
-    private static final String CATEGORIES = "split_tunneling_rule_categories";
+    private static final String VALUE_SEPARATOR = ",";
 
     private static final String KEYWORDS = "split_tunneling_rule_keywords";
 

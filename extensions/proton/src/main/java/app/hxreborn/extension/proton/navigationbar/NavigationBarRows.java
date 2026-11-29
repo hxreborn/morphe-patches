@@ -37,6 +37,7 @@ import app.hxreborn.extension.proton.AppliedPatches;
 import app.hxreborn.extension.proton.PatchSettings;
 import app.hxreborn.extension.proton.PatchesDialog;
 import app.hxreborn.extension.proton.PatchesSettingsActivity;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
 public final class NavigationBarRows {
@@ -55,10 +56,10 @@ public final class NavigationBarRows {
         final List<View> rows = new ArrayList<>();
         final boolean floating = FloatingNavigationBar.isEnabled();
         rows.add(navigationSwitchRow(AppliedPatches.floatingNavigationBarName(),
-                "Uses Proton Mail's floating toolbar style.", FloatingNavigationBar.KEY, true));
+                "Uses Proton Mail's floating toolbar style.", FloatingNavigationBar.KEY, RestartPolicy.REQUIRED, true));
         if (!NavigationBarBackdrop.isSupported()) {
             rows.add(navigationSwitchRow("Glass navigation bar", "Requires Android 12 or later.",
-                    NavigationBarBackdrop.GLASS_KEY, false));
+                    NavigationBarBackdrop.GLASS_KEY, RestartPolicy.REQUIRED, false));
             final LinearLayout explanation = navigationColumn();
             explanation.addView(navigationLabel("Blur strength", PatchesSettingsActivity.ROW_TITLE_SP,
                     this.activity.textNormColor()));
@@ -78,12 +79,14 @@ public final class NavigationBarRows {
         rows.add(navigationSwitchRow("Glass navigation bar",
                 floating ? "Shows the navigation bar as frosted glass, with the content behind it blurred."
                         : "Requires floating navigation bar.",
-                NavigationBarBackdrop.GLASS_KEY, floating));
+                NavigationBarBackdrop.GLASS_KEY, RestartPolicy.REQUIRED, floating));
         final NavigationBarPreview preview = new NavigationBarPreview(this.activity);
-        rows.add(this.activity.restartSliderRow("Blur strength",
+        rows.add(this.activity.sliderRow("Blur strength",
                 PatchSettings.isEnabled(NavigationBarBackdrop.GLASS_KEY, false)
                         ? NavigationBarBackdrop.MIN_GLASS_BLUR_STRENGTH_DP : 0,
                 NavigationBarBackdrop.MAX_BLUR_STRENGTH_DP, NavigationBarBackdrop.blurStrengthDp(), floating,
+                this.activity.setting(NavigationBarBackdrop.BLUR_STRENGTH_KEY, RestartPolicy.REQUIRED,
+                        NavigationBarBackdrop::blurStrengthDp),
                 (strength) -> {
                     NavigationBarBackdrop.setBlurStrengthDp(strength);
                     preview.updateAppearance();
@@ -127,12 +130,12 @@ public final class NavigationBarRows {
         return label;
     }
 
-    private View navigationSwitchRow(String title, String summary, String key, boolean enabled) {
-        return this.activity.switchRow(title, summary, PatchSettings.isEnabled(key, false), (checked) -> {
-            PatchSettings.setEnabled(key, checked);
-            this.activity.recreateContent();
-            this.activity.confirmHostRestart();
-        }, enabled);
+    private View navigationSwitchRow(String title, String summary, String key, RestartPolicy policy, boolean enabled) {
+        return this.activity.switchRow(title, summary, PatchSettings.isEnabled(key, false),
+                this.activity.setting(key, policy, () -> PatchSettings.isEnabled(key, false)), (checked) -> {
+                    PatchSettings.setEnabled(key, checked);
+                    this.activity.recreateContent();
+                }, enabled);
     }
 
 }

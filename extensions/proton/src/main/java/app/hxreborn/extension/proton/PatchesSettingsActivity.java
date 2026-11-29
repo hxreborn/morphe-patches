@@ -44,6 +44,11 @@ import android.widget.Switch;
 import android.widget.TextView;
 import androidx.annotation.RequiresApi;
 
+import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
+import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase
@@ -179,9 +184,8 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
     }
 
     @Override
-    protected void showConfirmationDialog(String title, String message, String confirmLabel, String cancelLabel,
-            Runnable onConfirm) {
-        PatchesDialog.showConfirmation(this, title, message, cancelLabel, confirmLabel, onConfirm);
+    protected void showConfirmation(MenuConfirmation confirmation) {
+        PatchesDialog.showConfirmation(this, confirmation);
     }
 
     @Override
@@ -229,25 +233,24 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
         addAccentColorRows(this, appearanceRows);
         if (AmoledTheme.isPatched()) {
             appearanceRows.add(switchRow(AppliedPatches.amoledDarkThemeName(),
-                    AppliedPatches.amoledDarkThemeDescription(), AmoledTheme.isEnabled(), (enabled) -> {
+                    AppliedPatches.amoledDarkThemeDescription(), AmoledTheme.isEnabled(),
+                    setting(AmoledTheme.KEY, RestartPolicy.REQUIRED, AmoledTheme::isEnabled), (enabled) -> {
                         AmoledTheme.setEnabled(enabled);
                         recreateContent();
-                        confirmHostRestart();
                     }));
             if (AmoledTheme.isEnabled()) {
                 appearanceRows.add(switchRow("Dim raised surfaces", "Dims bars, cards, buttons and sheets.",
-                        AmoledTheme.isDimRaisedSurfacesEnabled(), (enabled) -> {
-                            AmoledTheme.setDimRaisedSurfacesEnabled(enabled);
-                            confirmHostRestart();
-                        }));
+                        AmoledTheme.isDimRaisedSurfacesEnabled(),
+                        setting(AmoledTheme.DIM_RAISED_SURFACES_KEY, RestartPolicy.REQUIRED,
+                                () -> PatchSettings.isEnabled(AmoledTheme.DIM_RAISED_SURFACES_KEY, false)),
+                        (enabled) -> AmoledTheme.setDimRaisedSurfacesEnabled(enabled)));
             }
         }
         if (MaterialSwitches.isPatched()) {
             appearanceRows.add(switchRow(AppliedPatches.materialSwitchesName(),
-                    AppliedPatches.materialSwitchesDescription(), MaterialSwitches.isEnabled(), (enabled) -> {
-                        MaterialSwitches.setEnabled(enabled);
-                        confirmHostRestart();
-                    }));
+                    AppliedPatches.materialSwitchesDescription(), MaterialSwitches.isEnabled(),
+                    setting(MaterialSwitches.KEY, RestartPolicy.REQUIRED, MaterialSwitches::isEnabled),
+                    (enabled) -> MaterialSwitches.setEnabled(enabled)));
         }
         addLoadingIndicatorRows(this, appearanceRows);
         addSection(column, "Appearance", appearanceRows);
@@ -284,20 +287,11 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
         return label;
     }
 
-    public void confirmHostRestart() {
-        super.confirmRestart();
-    }
-
     @Override
     @RequiresApi(Build.VERSION_CODES.O)
-    public View sliderRow(String title, int min, int max, int value, boolean enabled, ValueChangeListener onChange) {
-        return new SliderRow(this, null).create(title, min, max, value, enabled, onChange);
-    }
-
-    @RequiresApi(Build.VERSION_CODES.O)
-    public View restartSliderRow(String title, int min, int max, int value, boolean enabled,
+    public View sliderRow(String title, int min, int max, int value, boolean enabled, RestartSetting change,
             ValueChangeListener onChange) {
-        return new SliderRow(this, this::confirmHostRestart).create(title, min, max, value, enabled, onChange);
+        return new SliderRow(this).create(title, min, max, value, enabled, change, onChange);
     }
 
     @Override
@@ -319,20 +313,20 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
     }
 
     @Override
-    public View layoutSwitchRow(String title, String summary, final String key) {
-        return switchRow(title, summary, PatchSettings.isEnabled(key, false), (checked) -> {
-            PatchSettings.setEnabled(key, checked);
-            confirmHostRestart();
-        });
+    public View layoutSwitchRow(String title, String summary, final String key, RestartPolicy policy) {
+        return switchRow(title, summary, PatchSettings.isEnabled(key, false),
+                setting(key, policy, () -> PatchSettings.isEnabled(key, false)),
+                (checked) -> PatchSettings.setEnabled(key, checked));
     }
 
     @Override
-    public View switchRow(String title, String summary, boolean checked, final CheckedChangeListener onChange) {
-        return switchRow(title, summary, checked, onChange, true);
+    public View switchRow(String title, String summary, boolean checked, RestartSetting change,
+            final CheckedChangeListener onChange) {
+        return switchRow(title, summary, checked, change, onChange, true);
     }
 
-    public View switchRow(String title, String summary, boolean checked, final CheckedChangeListener onChange,
-            boolean enabled) {
+    public View switchRow(String title, String summary, boolean checked, RestartSetting change,
+            final CheckedChangeListener onChange, boolean enabled) {
         final LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -367,7 +361,10 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
         controlParams.setMarginStart(dp(ROW_CONTROL_START_MARGIN_DP));
         control.setLayoutParams(controlParams);
         styleSwitch(control);
-        control.setOnCheckedChangeListener((button, isChecked) -> onChange.onCheckedChanged(isChecked));
+        control.setOnCheckedChangeListener((button, isChecked) -> {
+            onChange.onCheckedChanged(isChecked);
+            change.changed();
+        });
         row.addView(control);
 
         row.setOnClickListener((ignored) -> control.performClick());
@@ -445,6 +442,15 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
             card.addView(rows.get(index));
         }
         column.addView(card);
+    }
+
+    @Override
+    public View choiceRow(String title, String summary, RestartSetting change, ChoiceAction action) {
+        return row(title, summary, () -> action.show(change));
+    }
+
+    View choiceRow(String title, String summary, Integer swatchColor, RestartSetting change, ChoiceAction action) {
+        return row(title, summary, swatchColor, () -> action.show(change));
     }
 
     @Override

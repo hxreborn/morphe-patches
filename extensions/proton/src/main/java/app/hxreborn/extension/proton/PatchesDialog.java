@@ -34,6 +34,8 @@ import android.view.Window;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
+
 public final class PatchesDialog {
 
     static final int BACKGROUND_RADIUS_DP = 32;
@@ -114,17 +116,16 @@ public final class PatchesDialog {
     }
 
     @SuppressWarnings("SameParameterValue")
-    static void showConfirmation(Activity activity, String titleText, String message, String cancelLabel,
-            String confirmLabel, Runnable onConfirm) {
+    static void showConfirmation(Activity activity, MenuConfirmation confirmation) {
         if (activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
 
         final int textWeakColor = PatchesTheme.textWeak(activity);
         final LinearLayout contentLayout = createContentLayout(activity);
-        contentLayout.addView(createTitle(activity, titleText));
+        contentLayout.addView(createTitle(activity, confirmation.title));
 
-        final TextView body = createTextView(activity, message, BODY_SP, textWeakColor);
+        final TextView body = createTextView(activity, confirmation.message, BODY_SP, textWeakColor);
         final LinearLayout.LayoutParams bodyParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         bodyParams.topMargin = dp(activity, GAP_DP);
@@ -133,18 +134,22 @@ public final class PatchesDialog {
 
         final LinearLayout actions = createButtonRow(activity);
         final Dialog dialog = createDialog(activity, contentLayout);
-        actions.addView(configureActionButton(activity, createTextView(activity, cancelLabel, LABEL_SP, textWeakColor),
-                dialog::dismiss));
         actions.addView(configureActionButton(activity,
-                createTextView(activity, confirmLabel, LABEL_SP,
+                createTextView(activity, confirmation.cancelLabel, LABEL_SP, textWeakColor), () -> {
+                    dialog.dismiss();
+                    confirmation.cancel();
+                }));
+        actions.addView(configureActionButton(activity,
+                createTextView(activity, confirmation.confirmLabel, LABEL_SP,
                         AccentColor.getAccentColor(PatchesTheme.isDark(PatchesTheme.backgroundSecondary(activity)))),
                 () -> {
                     dialog.dismiss();
-                    onConfirm.run();
+                    confirmation.confirm();
                 }));
         contentLayout.addView(actions, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        dialog.setOnDismissListener((ignored) -> confirmation.dismissed());
         dialog.show();
     }
 

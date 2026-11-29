@@ -24,6 +24,8 @@ import java.util.List;
 
 import android.view.View;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+
 @SuppressWarnings("unused")
 public final class AccentColorRows {
 
@@ -31,11 +33,13 @@ public final class AccentColorRows {
     }
 
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
-        rows.add(activity.row(AppliedPatches.accentColorName(),
+        rows.add(activity.choiceRow(AppliedPatches.accentColorName(),
                 AccentColorDialog.getPresetLabel(AccentColor.getPreset()),
-                AccentColor.getAccentColor(activity.isDarkTheme()), () -> AccentColorDialog.show(activity, () -> {
+                AccentColor.getAccentColor(activity.isDarkTheme()),
+                activity.setting(AccentColor.PREFERENCE_KEY, RestartPolicy.REQUIRED, AccentColor::getPreset),
+                (change) -> AccentColorDialog.show(activity, () -> {
                     activity.recreateContent();
-                    activity.confirmHostRestart();
+                    change.changed();
                 })));
     }
 

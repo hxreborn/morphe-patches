@@ -42,7 +42,7 @@ public final class AccentColor {
     static final String SYSTEM = "system";
     static final int STOCK_LIGHT_ACCENT = 0xFF6D4AFF;
 
-    private static final String PREFERENCE_KEY = "accent_color";
+    static final String PREFERENCE_KEY = "accent_color";
 
     private static final long ARGB_MASK = 0xFFFFFFFFL;
 
