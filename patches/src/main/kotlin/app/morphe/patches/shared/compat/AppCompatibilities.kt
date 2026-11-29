@@ -575,6 +575,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "5.6_arm64", versionCode = 1074, minSdk = 21),
             AppTarget(version = "6.0_arm64", versionCode = 1075, minSdk = 24),
+            AppTarget(version = "6.1_arm64", versionCode = 1077, minSdk = 24),
         ),
     )
 
