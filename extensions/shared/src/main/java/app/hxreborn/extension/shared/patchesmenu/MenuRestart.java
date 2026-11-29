@@ -23,6 +23,7 @@ package app.hxreborn.extension.shared.patchesmenu;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.util.Log;
 import android.widget.Toast;
 
 public final class MenuRestart {
@@ -31,8 +32,15 @@ public final class MenuRestart {
     }
 
     public static void restart(Activity activity, SharedPreferences preferences) {
+        restart(activity, preferences, null);
+    }
+
+    public static void restart(Activity activity, SharedPreferences preferences, String logTag) {
         Intent launch = activity.getPackageManager().getLaunchIntentForPackage(activity.getPackageName());
         if (launch == null) {
+            if (logTag != null) {
+                Log.w(logTag, "Launch intent lookup failed for " + activity.getPackageName());
+            }
             return;
         }
         if (preferences != null && !preferences.edit().commit()) {
