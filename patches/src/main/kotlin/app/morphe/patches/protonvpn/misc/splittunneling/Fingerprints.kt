@@ -15,6 +15,8 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patches.protonvpn.misc.anchors.ToStringFingerprint
+import app.morphe.patches.protonvpn.misc.anchors.propertyGetterCall
 import app.morphe.patches.protonvpn.misc.anchors.resourceField
 import app.morphe.patches.protonvpn.misc.restrictions.restrictionGuardFingerprint
 import com.android.tools.smali.dexlib2.Opcode
@@ -26,18 +28,21 @@ internal object SplitTunnelingViewStateFingerprint : Fingerprint(
 
 internal fun splitTunnelingRestrictionFingerprint() = restrictionGuardFingerprint("getSplitTunneling")
 
-private const val SPLIT_TUNNELING_SETTINGS = "Lcom/protonvpn/android/settings/data/SplitTunnelingSettings;"
+internal object SplitTunnelingSettingsToStringFingerprint : ToStringFingerprint("SplitTunnelingSettings(isEnabled=")
 
-internal const val INCLUDED_APPS_GETTER = "getIncludedApps"
-internal const val EXCLUDED_APPS_GETTER = "getExcludedApps"
-
-internal object AppsSplitTunnelingFingerprint : Fingerprint(
+internal fun appsSplitTunnelingFingerprint() = Fingerprint(
     returnType = "V",
-    filters = listOf(
-        methodCall(definingClass = SPLIT_TUNNELING_SETTINGS, name = INCLUDED_APPS_GETTER),
-        methodCall(definingClass = SPLIT_TUNNELING_SETTINGS, name = EXCLUDED_APPS_GETTER),
+    parameters = listOf(
+        "L",
+        "L",
+        "Ljava/lang/String;",
+        SplitTunnelingSettingsToStringFingerprint.originalClassDef.type,
+        "Z",
     ),
-    strings = listOf("myPackageName"),
+    filters = listOf(
+        propertyGetterCall(SplitTunnelingSettingsToStringFingerprint, "includedApps"),
+        propertyGetterCall(SplitTunnelingSettingsToStringFingerprint, "excludedApps"),
+    ),
 )
 
 private const val SPLIT_TUNNEL_IPS_ACTIVITY = "Lcom/protonvpn/android/ui/settings/SettingsSplitTunnelIpsActivity;"
