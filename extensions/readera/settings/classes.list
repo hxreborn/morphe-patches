@@ -7,6 +7,7 @@ app/hxreborn/extension/readera/AccentColorDialog$Swatch
 app/hxreborn/extension/readera/AccentPalette
 app/hxreborn/extension/readera/AccentPalette$Fixed
 app/hxreborn/extension/readera/AppTheme
+app/hxreborn/extension/readera/ChoiceSelection
 app/hxreborn/extension/readera/MaterialMenu
 app/hxreborn/extension/readera/MaterialMenu$1
 app/hxreborn/extension/readera/MaterialMenu$Item
@@ -18,4 +19,3 @@ app/hxreborn/extension/readera/SettingsStyle
 app/hxreborn/extension/readera/SpeechFilterSettings
 app/hxreborn/extension/readera/SpeechScreenLock
 app/hxreborn/extension/readera/SpeechTextFilter
-app/hxreborn/extension/readera/ChoiceSelection
