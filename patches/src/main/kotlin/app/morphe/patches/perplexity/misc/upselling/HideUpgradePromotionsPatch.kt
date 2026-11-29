@@ -8,14 +8,17 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.kotlin.returnUnitEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 @Suppress("unused")
 val hideUpgradePromotionsPatch = patch(
@@ -64,10 +67,20 @@ val hideUpgradePromotionsPatch = patch(
 
         if (UpgradePlanBannerToStringFingerprint.matchOrNull() != null) {
             UpgradePlanBannerFlagFingerprint.match().apply {
-                val (_, bannerFlagWrite) = instructionMatches
-                val index = bannerFlagWrite.index
-                val bannerFlag = method.getInstruction<ReferenceInstruction>(index).reference
-                val homeStateRegister = method.getInstruction<TwoRegisterInstruction>(index).registerB
+                val dataFields = HomeStateToStringFingerprint.originalMethod.implementation!!.instructions
+                    .filterIsInstance<ReferenceInstruction>()
+                    .mapNotNull { it.reference as? FieldReference }
+                    .toSet()
+                val derivedBooleanWrites = originalMethod.implementation!!.instructions.withIndex().filter { (_, instruction) ->
+                    instruction.opcode == Opcode.IPUT_BOOLEAN &&
+                        (instruction as ReferenceInstruction).reference.let { it is FieldReference && it !in dataFields }
+                }
+                if (derivedBooleanWrites.size != 4) {
+                    throw PatchException("HomeState has ${derivedBooleanWrites.size} derived boolean fields, expected 4")
+                }
+                val (index, bannerFlagWrite) = derivedBooleanWrites[1]
+                val bannerFlag = (bannerFlagWrite as ReferenceInstruction).reference
+                val homeStateRegister = (bannerFlagWrite as TwoRegisterInstruction).registerB
                 val falseRegister = method.getFreeRegisterProvider(index + 1, 1).getFreeRegister4Bit()
 
                 method.addInstructions(

@@ -5,11 +5,7 @@
 package app.morphe.patches.perplexity.misc.upselling
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.methodCall
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
 
 internal object SignInFunnelUserDataToStringFingerprint : Fingerprint(
     name = "toString",
@@ -43,10 +39,6 @@ internal object HomeStateToStringFingerprint : Fingerprint(
 internal object UpgradePlanBannerFlagFingerprint : Fingerprint(
     classFingerprint = HomeStateToStringFingerprint,
     name = "<init>",
-    filters = listOf(
-        methodCall(definingClass = "Ljava/util/Set;", name = "contains"),
-        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, definingClass = "this", location = MatchAfterWithin(8)),
-    ),
 )
 
 internal object ThreadUpsellMapperFingerprint : Fingerprint(
