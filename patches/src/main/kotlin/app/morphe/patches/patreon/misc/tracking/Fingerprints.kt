@@ -12,25 +12,26 @@ private const val APPS_FLYER_LIB = "Lcom/appsflyer/AppsFlyerLib;"
 
 internal object AmplitudeLogEventFingerprint : Fingerprint(
     returnType = "J",
-    filters = listOf(string("Logged event to Amplitude: ")),
+    parameters = listOf("Ljava/lang/String;", "Lorg/json/JSONObject;"),
+    filters = listOf(string("\$identify"), string("\$groupidentify")),
 )
 
 internal object AppsFlyerInitFingerprint : Fingerprint(
-    returnType = "V",
     filters = listOf(methodCall(definingClass = APPS_FLYER_LIB, name = "init")),
-    custom = { _, classDef -> classDef.sourceFile == "AppsFlyerImpl.kt" },
+    custom = { _, classDef -> !classDef.type.startsWith("Lcom/appsflyer/") },
 )
 
 internal object AppsFlyerStartFingerprint : Fingerprint(
-    returnType = "V",
     filters = listOf(methodCall(definingClass = APPS_FLYER_LIB, name = "start")),
-    custom = { _, classDef -> classDef.sourceFile == "AppsFlyerImpl.kt" },
+    custom = { _, classDef -> !classDef.type.startsWith("Lcom/appsflyer/") },
 )
 
 internal object SentryOptionsFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(methodCall(name = "setDsn", parameters = listOf("Ljava/lang/String;"))),
-    custom = { _, classDef -> classDef.sourceFile == "SentryUtilImpl.kt" },
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lio/sentry/") && classDef.methods.none { it.name == "setDsn" }
+    },
 )
 
 internal object SiftOpenFingerprint : Fingerprint(
@@ -49,6 +50,5 @@ internal object SiftCollectFingerprint : Fingerprint(
 
 internal object MuxStatsTrackingFingerprint : Fingerprint(
     returnType = "V",
-    parameters = listOf("Lcom/patreon/android/data/model/PatreonMediaItem;"),
     filters = listOf(string("Mux stats operations are happening after release of player.")),
 )
