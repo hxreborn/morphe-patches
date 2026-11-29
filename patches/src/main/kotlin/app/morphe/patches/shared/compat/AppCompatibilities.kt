@@ -223,7 +223,10 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.APK,
         appIconColor = 0xFFA200,
         signatures = setOf("3562a57fd9e67dc1ef9f3c35a2c5448069a1b4534b91a8c8f9fd8342fcc9fcd4"),
-        targets = listOf(AppTarget(version = "8.11.4", versionCode = 33762, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "8.11.4", versionCode = 33762, minSdk = 24),
+            AppTarget(version = "8.12.1", versionCode = 33943, minSdk = 24),
+        ),
     )
 
     val AUDIOLAB = Compatibility(
