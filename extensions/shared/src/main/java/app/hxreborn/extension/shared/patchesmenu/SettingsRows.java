@@ -103,10 +103,10 @@ public abstract class SettingsRows {
 
     public void valueRow(LinearLayout card, int iconId, String label, String value) {
         LinearLayout row = baseRow(card, iconId);
-        TextView labelView = this.style.text(label, SettingsStyle.BODY_SP, this.style.secondaryText, null);
+        TextView labelView = this.style.text(label, valueSizeSp(), this.style.secondaryText, null);
         row.addView(labelView, new LinearLayout.LayoutParams(this.style.dp(FIELD_LABEL_WIDTH_DP),
                 ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView valueView = this.style.text(value, SettingsStyle.BODY_SP, this.style.primaryText, null);
+        TextView valueView = this.style.text(value, valueSizeSp(), this.style.primaryText, null);
         row.addView(valueView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
     }
 
@@ -146,7 +146,7 @@ public abstract class SettingsRows {
         LinearLayout labels = new LinearLayout(this.context);
         labels.setOrientation(LinearLayout.VERTICAL);
         labels.addView(this.style.text(title, SettingsStyle.BODY_SP, this.style.primaryText, null));
-        TextView details = this.style.text(description, SettingsStyle.BODY_SP, this.style.secondaryText, null);
+        TextView details = this.style.text(description, rowDescriptionSizeSp(), this.style.secondaryText, null);
         details.setPadding(0, this.style.dp(DESCRIPTION_TOP_PADDING_DP), 0, 0);
         details.setSingleLine(false);
         details.setEllipsize(null);
@@ -178,6 +178,18 @@ public abstract class SettingsRows {
                 ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
+    protected float rowDescriptionSizeSp() {
+        return SettingsStyle.BODY_SP;
+    }
+
+    protected float valueSizeSp() {
+        return SettingsStyle.BODY_SP;
+    }
+
+    protected boolean showMissingIcons() {
+        return true;
+    }
+
     protected abstract void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params);
 
@@ -194,13 +206,15 @@ public abstract class SettingsRows {
         row.setMinimumHeight(this.style.dp(ROW_MIN_HEIGHT_DP));
         row.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP),
                 this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP));
-        ImageView icon = new ImageView(this.context);
-        icon.setImageDrawable(this.style.hostIcon(iconId, this.style.primaryText));
-        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
-                this.style.dp(SettingsStyle.ICON_DP));
-        iconParams.setMarginEnd(this.style.dp(ICON_END_MARGIN_DP));
-        row.addView(icon, iconParams);
+        if (iconId != 0 || showMissingIcons()) {
+            ImageView icon = new ImageView(this.context);
+            icon.setImageDrawable(this.style.hostIcon(iconId, this.style.primaryText));
+            icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
+                    this.style.dp(SettingsStyle.ICON_DP));
+            iconParams.setMarginEnd(this.style.dp(ICON_END_MARGIN_DP));
+            row.addView(icon, iconParams);
+        }
         card.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         return row;
@@ -211,7 +225,7 @@ public abstract class SettingsRows {
         labels.setOrientation(LinearLayout.VERTICAL);
         row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         labels.addView(this.style.text(title, SettingsStyle.ROW_TITLE_SP, this.style.primaryText, this.style.medium));
-        TextView body = this.style.text(description, SettingsStyle.BODY_SP, this.style.secondaryText, null);
+        TextView body = this.style.text(description, rowDescriptionSizeSp(), this.style.secondaryText, null);
         body.setPadding(0, this.style.dp(DESCRIPTION_TOP_PADDING_DP), 0, 0);
         labels.addView(body);
     }
