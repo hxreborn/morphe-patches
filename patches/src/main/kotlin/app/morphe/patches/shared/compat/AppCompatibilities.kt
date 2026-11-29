@@ -188,7 +188,10 @@ internal object AppCompatibilities {
         packageName = "dev.vodik7.atvtools",
         apkFileType = ApkFileType.XAPK_REQUIRED,
         appIconColor = 0x2F2F2F,
-        targets = listOf(AppTarget(version = "1.3.2", versionCode = 49, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "1.3.2", versionCode = 49, minSdk = 26),
+            AppTarget(version = "2.0.0", versionCode = 53, minSdk = 26),
+        ),
     )
 
     val AUDIBLE = Compatibility(

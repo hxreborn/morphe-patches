@@ -25,9 +25,11 @@ internal object BillingHelperConstructorFingerprint : Fingerprint(
     ),
 )
 
-internal object PurchaseGetProductsFingerprint : Fingerprint(
-    returnType = "Ljava/util/ArrayList;",
-    strings = listOf("productIds", "productId"),
+internal object PurchaseToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    strings = listOf("Purchase. Json: "),
 )
 
 internal object PremiumActivityOnCreateFingerprint : Fingerprint(
