@@ -65,6 +65,10 @@ public final class PatchesSettingsActivity
 
     @Override
     protected int settingsTheme() {
+        return menuTheme();
+    }
+
+    private static int menuTheme() {
         return 0;
     }
 
