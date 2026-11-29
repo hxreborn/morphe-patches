@@ -1,3 +1,30 @@
+## [1.92.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.92.0-dev.1...v1.92.0-dev.2) (2026-11-29)
+
+### Bug Fixes
+
+* **ClassDojo - Unlock progress reports:** handle both report layouts ([43a3780](https://github.com/hxreborn/morphe-patches/commit/43a378008ca30f889dbf9bf0347279cb46bda889))
+* **Desh Telugu Keyboard - Disable tracking:** block settings search data ([3a01fca](https://github.com/hxreborn/morphe-patches/commit/3a01fcae44d8bf48846d5e1be17a3308a59e9c43))
+* **Freedom - Remove upsells:** skip paywall after onboarding ([209a4e5](https://github.com/hxreborn/morphe-patches/commit/209a4e5bd64b41635982d71cf1df3f24b06194b1))
+* **imo - Enable burn-after-read messages:** skip settings imo removed ([3737424](https://github.com/hxreborn/morphe-patches/commit/3737424d1036e4d0a458d75697fd218baded2091))
+* **imo - Hide invite prompts:** skip dialog setting imo removed ([d510d3d](https://github.com/hxreborn/morphe-patches/commit/d510d3d6442928b202971a2f9b696b931aa383b7))
+
+### New Features
+
+* **Viber - Hide Polish message:** remove AI rewrite button from chats ([8777f84](https://github.com/hxreborn/morphe-patches/commit/8777f84a60cae40087e5e088acf41978cfe96f69)), closes [#1231](https://github.com/hxreborn/morphe-patches/issues/1231)
+
+### Updated App Support
+
+* **ClassDojo:** add support for `9.16.0` ([487624d](https://github.com/hxreborn/morphe-patches/commit/487624d7b8fc0636c665f0d883c39a8a4c000526)), closes [#1153](https://github.com/hxreborn/morphe-patches/issues/1153)
+* **Clink:** add support for `2.1.2` ([d0a80a9](https://github.com/hxreborn/morphe-patches/commit/d0a80a957905ecdea5e209b1faf3efb7c1dfe4f6)), closes [#1154](https://github.com/hxreborn/morphe-patches/issues/1154)
+* **Connected2.me:** add support for `3.397` ([a196e46](https://github.com/hxreborn/morphe-patches/commit/a196e46edbe0bb2adb8e0ed4200eba4aea38d1aa)), closes [#1157](https://github.com/hxreborn/morphe-patches/issues/1157)
+* **Desh Telugu Keyboard:** add support for `17.7.5` ([5acf1bf](https://github.com/hxreborn/morphe-patches/commit/5acf1bf683d9a2b8c95efafbb9245b01402f9a81)), closes [#1160](https://github.com/hxreborn/morphe-patches/issues/1160)
+* **ExifTool:** add support for `5.1.2-gms` ([ecde1e0](https://github.com/hxreborn/morphe-patches/commit/ecde1e02d3bb0f7a56c9f2a1c31687ba1847e7ef)), closes [#1165](https://github.com/hxreborn/morphe-patches/issues/1165)
+* **Freedom:** add support for `7.20.0` ([383b8d0](https://github.com/hxreborn/morphe-patches/commit/383b8d0c64efad7c39f932421f293153ac9d144c)), closes [#1169](https://github.com/hxreborn/morphe-patches/issues/1169)
+* **imo:** add support for `2026.11.1021` ([0fc53bc](https://github.com/hxreborn/morphe-patches/commit/0fc53bc816eb744b9df3d22dacbba052e87df2a8)), closes [#1175](https://github.com/hxreborn/morphe-patches/issues/1175)
+* **Joyn:** add support for `6.10.0-AOS-610020444` ([531e40d](https://github.com/hxreborn/morphe-patches/commit/531e40dfda94af64a52310219797c13b0ae1e3b6)), closes [#1176](https://github.com/hxreborn/morphe-patches/issues/1176)
+* **Keepa:** add support for `6.9.0` ([f680808](https://github.com/hxreborn/morphe-patches/commit/f68080893c1ceac626a96a659e5b4030c60b547a)), closes [#1177](https://github.com/hxreborn/morphe-patches/issues/1177)
+* **MuscleWiki:** add support for `3.2.8` ([fd3c4a5](https://github.com/hxreborn/morphe-patches/commit/fd3c4a5aabb43fd9f636375521f5c8c97540528d)), closes [#1182](https://github.com/hxreborn/morphe-patches/issues/1182)
+
 ## [1.92.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.91.0...v1.92.0-dev.1) (2026-11-29)
 
 ### Bug Fixes

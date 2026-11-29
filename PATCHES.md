@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.92.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**667 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.92.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**668 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -763,8 +763,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 9.12.0 |
-| :---: |
+| 9.12.0 | 9.16.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -778,8 +778,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.9.2 | 2.0.2 |
-| :---: | :---: |
+| 1.9.2 | 2.0.2 | 2.1.2 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -844,8 +844,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.396 |
-| :---: |
+| 3.396 | 3.397 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -959,8 +959,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 17.7.1 | 17.7.3 |
-| :---: | :---: |
+| 17.7.1 | 17.7.3 | 17.7.5 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1071,8 +1071,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.1.1-gms |
-| :---: |
+| 5.1.1-gms | 5.1.2-gms |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1213,8 +1213,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.18.2 |
-| :---: |
+| 7.18.2 | 7.20.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1421,8 +1421,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2026.10.1031 |
-| :---: |
+| 2026.10.1031 | 2026.11.1021 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1530,8 +1530,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 6.9.2-AOS-609282180 |
-| :---: |
+| 6.9.2-AOS-609282180 | 6.10.0-AOS-610020444 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1593,8 +1593,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 6.7.0 |
-| :---: |
+| 6.7.0 | 6.9.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1938,8 +1938,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.2.7 |
-| :---: |
+| 3.2.7 | 3.2.8 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3575,6 +3575,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="viber-filter-business-chats"></a>[**Filter business chats**](patches/src/main/kotlin/app/morphe/patches/viber/layout/business/FilterBusinessChatsPatch.kt) | Filters selected business chats after reading and removes inbox discovery prompts. Shows unread chats and verification-code chats. |
 | <a id="viber-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires GmsCore to be installed. |
 | <a id="viber-hide-more-screen-items"></a>[**Hide More screen items**](patches/src/main/kotlin/app/morphe/patches/viber/layout/more/HideMoreItemsPatch.kt) | Hides selected entries from the main screen and More screen.<br><sub>Options: Hide About and FAQ, Hide Business Account, Hide Caller ID, +11 more</sub> |
+| <a id="viber-hide-polish-message"></a>[**Hide Polish message**](patches/src/main/kotlin/app/morphe/patches/viber/layout/polish/HidePolishMessagePatch.kt) | Hides the AI Polish message button above the message input. |
 | <a id="viber-hide-viber-out-and-channel-promotions"></a>[**Hide Viber Out and channel promotions**](patches/src/main/kotlin/app/morphe/patches/viber/layout/promotions/HidePromotionsPatch.kt) | Hides the Viber Out banners and intro on the Calls tab and the channel and bot suggestions in the chat list. |
 | <a id="viber-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/viber/ads/HideAdsPatch.kt) | Hides ads in the chat list, the More screen, Explore, search and after calls. |
 | <a id="viber-hide-image-remix"></a>[**Hide image remix**](patches/src/main/kotlin/app/morphe/patches/viber/layout/remix/HideImageRemixPatch.kt) | Hides Remix actions and the Remix introduction popup on images. |
