@@ -36,6 +36,7 @@ import app.hxreborn.extension.bereal.promos.Promotions;
 import app.hxreborn.extension.bereal.seen.ViewReceipts;
 import app.hxreborn.extension.bereal.streak.StreakPrompts;
 import app.hxreborn.extension.bereal.typing.TypingIndicator;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 final class PatchCatalog {
 
@@ -85,19 +86,19 @@ final class PatchCatalog {
         final PatchGroup group = new PatchGroup("Your posts");
         if (GalleryPhotos.isPatchIncluded()) {
             group.addToggle("ic_photo", GalleryPhotos.patchName(), GalleryPhotos.patchDescription(),
-                    PatchSettings.GALLERY_PHOTOS);
+                    PatchSettings.GALLERY_PHOTOS, RestartPolicy.LIVE);
         }
         if (CustomLocation.isPatchIncluded()) {
             group.addLocation("ic_location_fill", CustomLocation.patchName(), CustomLocation.patchDescription(),
-                    PatchSettings.CUSTOM_LOCATION);
+                    PatchSettings.CUSTOM_LOCATION, RestartPolicy.LIVE);
         }
         if (RetakeCount.isPatchIncluded()) {
             group.addToggle("ic_retake", RetakeCount.patchName(), RetakeCount.patchDescription(),
-                    PatchSettings.CUSTOM_RETAKE_COUNT);
+                    PatchSettings.CUSTOM_RETAKE_COUNT, RestartPolicy.LIVE);
         }
         if (LateFlag.isPatchIncluded()) {
             group.addToggle("ic_clock", LateFlag.patchName(), LateFlag.patchDescription(),
-                    PatchSettings.REMOVE_LATE_FLAG);
+                    PatchSettings.REMOVE_LATE_FLAG, RestartPolicy.LIVE);
         }
         return group;
     }
@@ -106,18 +107,19 @@ final class PatchCatalog {
         final PatchGroup group = new PatchGroup("Friends' posts");
         if (FriendsPosts.isPatchIncluded()) {
             group.addToggle("ic_eyes", FriendsPosts.patchName(), FriendsPosts.patchDescription(),
-                    PatchSettings.SHOW_FRIENDS_POSTS, true);
+                    PatchSettings.SHOW_FRIENDS_POSTS, RestartPolicy.REQUIRED);
         }
         if (FriendsPostDownload.isPatchIncluded()) {
             group.addToggle("ic_square_and_arrow_down", FriendsPostDownload.patchName(),
-                    FriendsPostDownload.patchDescription(), PatchSettings.SAVE_FRIENDS_BEREALS);
+                    FriendsPostDownload.patchDescription(), PatchSettings.SAVE_FRIENDS_BEREALS, RestartPolicy.LIVE);
         }
         if (DownloadWatermark.isPatchIncluded()) {
             group.addToggle("ic_photo_on_rectangle_angled", DownloadWatermark.patchName(),
-                    DownloadWatermark.patchDescription(), PatchSettings.REMOVE_WATERMARK);
+                    DownloadWatermark.patchDescription(), PatchSettings.REMOVE_WATERMARK, RestartPolicy.LIVE);
         }
         if (DownloadFolder.isPatchIncluded()) {
-            group.addFolder("ic_folder", "Download folder", "Saves downloaded BeReals to this folder.");
+            group.addFolder("ic_folder", "Download folder", "Saves downloaded BeReals to this folder.",
+                    RestartPolicy.LIVE);
         }
         if (MemoriesBackup.isPatchIncluded()) {
             group.addAction("ic_square_and_arrow_down", MemoriesBackup.patchName(), MemoriesBackup.summary(),
@@ -133,31 +135,33 @@ final class PatchCatalog {
         }
         if (FriendSuggestions.isPatchIncluded()) {
             group.addToggle("ic_person_2_foreground_fill", FriendSuggestions.patchName(),
-                    FriendSuggestions.patchDescription(), PatchSettings.REMOVE_FRIEND_SUGGESTIONS);
+                    FriendSuggestions.patchDescription(), PatchSettings.REMOVE_FRIEND_SUGGESTIONS, RestartPolicy.LIVE);
         }
         if (StreakPrompts.isPatchIncluded()) {
             group.addExperimentalToggle("ic_bell_slash_fill", StreakPrompts.patchName(),
-                    StreakPrompts.patchDescription(), PatchSettings.REMOVE_STREAK_PROMPTS);
+                    StreakPrompts.patchDescription(), PatchSettings.REMOVE_STREAK_PROMPTS, RestartPolicy.LIVE);
         }
         if (Promotions.isPatchIncluded()) {
             group.addToggle("ic_rating_star_fill", Promotions.patchName(), Promotions.patchDescription(),
-                    PatchSettings.REMOVE_PROMOTIONS);
+                    PatchSettings.REMOVE_PROMOTIONS, RestartPolicy.LIVE);
         }
         if (FriendsOfFriendsPrompts.isPatchIncluded()) {
             group.addExperimentalToggle("ic_person_2_badge_plus_fill", FriendsOfFriendsPrompts.patchName(),
-                    FriendsOfFriendsPrompts.patchDescription(), PatchSettings.REMOVE_FRIENDS_OF_FRIENDS_PROMPTS);
+                    FriendsOfFriendsPrompts.patchDescription(), PatchSettings.REMOVE_FRIENDS_OF_FRIENDS_PROMPTS,
+                    RestartPolicy.LIVE);
         }
         if (LateLabel.isPatchIncluded()) {
             group.addToggle("ic_tag_fill", LateLabel.patchName(), LateLabel.patchDescription(),
-                    PatchSettings.REMOVE_LATE_LABEL);
+                    PatchSettings.REMOVE_LATE_LABEL, RestartPolicy.LIVE);
         }
         if (BeFakeHeader.isPatchIncluded()) {
             group.addToggle("ic_pencil", BeFakeHeader.patchName(), BeFakeHeader.patchDescription(),
-                    PatchSettings.CUSTOM_BEFAKE_HEADER, true);
+                    PatchSettings.CUSTOM_BEFAKE_HEADER, RestartPolicy.REQUIRED);
         }
         if (FriendsOfFriendsTab.isPatchIncluded()) {
             group.addToggle("ic_person_fill_and_arrow_left_and_arrow_right_outward", FriendsOfFriendsTab.patchName(),
-                    FriendsOfFriendsTab.patchDescription(), PatchSettings.REMOVE_FRIENDS_OF_FRIENDS_TAB, true);
+                    FriendsOfFriendsTab.patchDescription(), PatchSettings.REMOVE_FRIENDS_OF_FRIENDS_TAB,
+                    RestartPolicy.REQUIRED);
         }
         return group;
     }
@@ -166,11 +170,11 @@ final class PatchCatalog {
         final PatchGroup group = new PatchGroup("Privacy");
         if (ViewReceipts.isPatchIncluded()) {
             group.addToggle("ic_eye_slash_fill", ViewReceipts.patchName(), ViewReceipts.patchDescription(),
-                    PatchSettings.DISABLE_VIEW_RECEIPTS);
+                    PatchSettings.DISABLE_VIEW_RECEIPTS, RestartPolicy.LIVE);
         }
         if (TypingIndicator.isPatchIncluded()) {
             group.addToggle("ic_bubble_fill", TypingIndicator.patchName(), TypingIndicator.patchDescription(),
-                    PatchSettings.DISABLE_TYPING_INDICATOR);
+                    PatchSettings.DISABLE_TYPING_INDICATOR, RestartPolicy.LIVE);
         }
         if (DataCollection.isPatchIncluded()) {
             group.addAlwaysOn("ic_lock_shield", DataCollection.patchName(), DataCollection.patchDescription());

@@ -47,6 +47,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+
 @SuppressLint("SetTextI18n")
 final class LocationRows {
 
@@ -64,6 +66,8 @@ final class LocationRows {
 
     private final SettingsRows rows;
 
+    private final RestartSetting change;
+
     private SettingsRows.Row row;
 
     private LinearLayout dependents;
@@ -78,10 +82,11 @@ final class LocationRows {
 
     private TextView hint;
 
-    LocationRows(Activity activity, SettingsStyle style, SettingsRows rows) {
+    LocationRows(Activity activity, SettingsStyle style, SettingsRows rows, RestartSetting change) {
         this.activity = activity;
         this.style = style;
         this.rows = rows;
+        this.change = change;
     }
 
     View build(SettingsRows.Row switchRow) {
@@ -172,6 +177,7 @@ final class LocationRows {
             PatchSettings.LOCATION_LATITUDE.save(String.format(Locale.US, "%.6f", latitude));
             PatchSettings.LOCATION_LONGITUDE.save(String.format(Locale.US, "%.6f", longitude));
             PatchSettings.LOCATION_LABEL.save("");
+            this.change.changed();
             this.place.setText("");
             refresh();
         });
@@ -250,6 +256,7 @@ final class LocationRows {
                 PatchSettings.LOCATION_LABEL.save(describe(address, name));
                 PatchSettings.LOCATION_LATITUDE.save(String.format(Locale.US, "%.6f", address.getLatitude()));
                 PatchSettings.LOCATION_LONGITUDE.save(String.format(Locale.US, "%.6f", address.getLongitude()));
+                this.change.changed();
                 this.map.moveTo(address.getLatitude(), address.getLongitude(), MAP_SAVED_ZOOM);
                 refresh();
             });

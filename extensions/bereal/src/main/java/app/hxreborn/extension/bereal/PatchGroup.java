@@ -28,6 +28,8 @@ import java.util.function.Consumer;
 import android.content.Context;
 import app.morphe.extension.shared.settings.BooleanSetting;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+
 @SuppressWarnings("SameParameterValue")
 final class PatchGroup {
 
@@ -39,32 +41,29 @@ final class PatchGroup {
         this.title = title;
     }
 
-    void addToggle(String iconName, String title, String description, BooleanSetting setting) {
-        addToggle(iconName, title, description, setting, false);
+    void addToggle(String iconName, String title, String description, BooleanSetting setting, RestartPolicy policy) {
+        this.rows.add(new Row(Kind.TOGGLE, iconName, title, description, setting, policy, null, null));
     }
 
-    void addToggle(String iconName, String title, String description, BooleanSetting setting, boolean restart) {
-        this.rows.add(new Row(Kind.TOGGLE, iconName, title, description, setting, restart, null, null));
+    void addExperimentalToggle(String iconName, String title, String description, BooleanSetting setting,
+            RestartPolicy policy) {
+        this.rows.add(new Row(Kind.TOGGLE, iconName, title, description, setting, policy, "Experimental", null));
     }
 
-    void addExperimentalToggle(String iconName, String title, String description, BooleanSetting setting) {
-        this.rows.add(new Row(Kind.TOGGLE, iconName, title, description, setting, false, "Experimental", null));
+    void addLocation(String iconName, String title, String description, BooleanSetting setting, RestartPolicy policy) {
+        this.rows.add(new Row(Kind.LOCATION, iconName, title, description, setting, policy, null, null));
     }
 
-    void addLocation(String iconName, String title, String description, BooleanSetting setting) {
-        this.rows.add(new Row(Kind.LOCATION, iconName, title, description, setting, false, null, null));
-    }
-
-    void addFolder(String iconName, String title, String description) {
-        this.rows.add(new Row(Kind.FOLDER, iconName, title, description, null, false, null, null));
+    void addFolder(String iconName, String title, String description, RestartPolicy policy) {
+        this.rows.add(new Row(Kind.FOLDER, iconName, title, description, null, policy, null, null));
     }
 
     void addAction(String iconName, String title, String description, Consumer<Context> action) {
-        this.rows.add(new Row(Kind.ACTION, iconName, title, description, null, false, null, action));
+        this.rows.add(new Row(Kind.ACTION, iconName, title, description, null, RestartPolicy.LIVE, null, action));
     }
 
     void addAlwaysOn(String iconName, String title, String description) {
-        this.rows.add(new Row(Kind.ALWAYS_ON, iconName, title, description, null, false, null, null));
+        this.rows.add(new Row(Kind.ALWAYS_ON, iconName, title, description, null, RestartPolicy.LIVE, null, null));
     }
 
     boolean isEmpty() {
@@ -103,20 +102,20 @@ final class PatchGroup {
 
         final BooleanSetting setting;
 
-        final boolean restart;
+        final RestartPolicy restartPolicy;
 
         final String chip;
 
         final Consumer<Context> action;
 
         private Row(Kind kind, String iconName, String title, String description, BooleanSetting setting,
-                boolean restart, String chip, Consumer<Context> action) {
+                RestartPolicy policy, String chip, Consumer<Context> action) {
             this.kind = kind;
             this.iconName = iconName;
             this.title = title;
             this.description = description;
             this.setting = setting;
-            this.restart = restart;
+            this.restartPolicy = policy;
             this.chip = chip;
             this.action = action;
         }

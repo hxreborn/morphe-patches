@@ -43,7 +43,9 @@ import android.widget.TextView;
 import android.window.OnBackInvokedDispatcher;
 
 import app.hxreborn.extension.bereal.download.DownloadFolder;
+import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanelBase;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
 @SuppressWarnings({ "unused", "deprecation" })
 public final class PatchesSettingsActivity extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase
@@ -66,6 +68,8 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
     private final Runnable undoTimeout = this::expireUndo;
 
     private SettingsStyle style;
+
+    private RestartSetting folderChange;
 
     private SettingsPages pages;
 
@@ -141,11 +145,6 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
     }
 
     @Override
-    public void requestRestart() {
-        confirmRestart();
-    }
-
-    @Override
     protected void initializeSettings() {
         this.catalog = PatchCatalog.collect();
     }
@@ -178,6 +177,11 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
     }
 
     @Override
+    protected android.content.SharedPreferences preferencesForRestart() {
+        return app.morphe.extension.shared.settings.Setting.preferences.preferences;
+    }
+
+    @Override
     protected String logTag() {
         return TAG;
     }
@@ -188,13 +192,13 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
     }
 
     @Override
-    protected void showConfirmationDialog(String title, String message, String confirmLabel, String cancelLabel,
-            Runnable onConfirm) {
-        ConfirmDialog.show(this, this.style, title, message, cancelLabel, confirmLabel, onConfirm);
+    protected void showConfirmation(MenuConfirmation confirmation) {
+        ConfirmDialog.show(this, this.style, confirmation);
     }
 
     @Override
-    public void chooseDownloadFolder() {
+    public void chooseDownloadFolder(RestartSetting change) {
+        this.folderChange = change;
         try {
             startActivityForResult(DownloadFolder.pickerIntent(), DOWNLOAD_FOLDER_REQUEST);
         } catch (ActivityNotFoundException ex) {
@@ -203,9 +207,10 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
     }
 
     @Override
-    public void useDownloadPreset(String folder) {
+    public void useDownloadPreset(String folder, RestartSetting change) {
         final String replacedFolder = PatchSettings.DOWNLOAD_FOLDER.get();
         DownloadFolder.usePreset(folder);
+        change.changed();
         releaseReplacedFolderGrant(replacedFolder);
         showPage();
     }
@@ -220,6 +225,10 @@ public final class PatchesSettingsActivity extends app.hxreborn.extension.shared
         final String replacedFolder = PatchSettings.DOWNLOAD_FOLDER.get();
         try {
             DownloadFolder.choose(getContentResolver(), data.getData());
+            if (this.folderChange != null) {
+                this.folderChange.changed();
+                this.folderChange = null;
+            }
         } catch (RuntimeException ex) {
             Log.e(TAG, "Download folder not saved", ex);
         }

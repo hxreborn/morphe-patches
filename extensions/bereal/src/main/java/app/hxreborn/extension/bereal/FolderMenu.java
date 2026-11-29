@@ -34,6 +34,7 @@ import android.widget.PopupWindow;
 import android.widget.TextView;
 
 import app.hxreborn.extension.bereal.download.DownloadFolder;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
 final class FolderMenu {
 
@@ -53,7 +54,7 @@ final class FolderMenu {
         this.host = host;
     }
 
-    View build() {
+    View build(RestartSetting change) {
         final boolean customAvailable = DownloadFolder.isCustomAvailable(this.activity.getContentResolver());
         final String title = customAvailable ? DownloadFolder.label() : DownloadFolder.presetFolder();
         final String volume = customAvailable ? DownloadFolder.volume() : DownloadFolder.INTERNAL_STORAGE;
@@ -85,7 +86,7 @@ final class FolderMenu {
             }
         });
         field.setClickable(true);
-        field.setOnClickListener((view) -> show(field, customAvailable));
+        field.setOnClickListener((view) -> show(field, customAvailable, change));
         body.addView(field, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         if (!customAvailable && DownloadFolder.isCustom()) {
@@ -98,7 +99,7 @@ final class FolderMenu {
         return body;
     }
 
-    private void show(View anchor, boolean customAvailable) {
+    private void show(View anchor, boolean customAvailable, RestartSetting change) {
         final LinearLayout column = new LinearLayout(this.activity);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(0, this.style.dp(8), 0, this.style.dp(8));
@@ -106,12 +107,12 @@ final class FolderMenu {
         final String preset = DownloadFolder.presetFolder();
         for (String folder : new String[] { DownloadFolder.PICTURES_FOLDER, DownloadFolder.DCIM_FOLDER }) {
             column.addView(item(popup, folder, DownloadFolder.INTERNAL_STORAGE,
-                    !customAvailable && folder.equals(preset), () -> this.host.useDownloadPreset(folder)));
+                    !customAvailable && folder.equals(preset), () -> this.host.useDownloadPreset(folder, change)));
         }
         if (customAvailable) {
             column.addView(item(popup, DownloadFolder.label(), DownloadFolder.volume(), true, null));
         }
-        column.addView(item(popup, "Choose folder…", null, false, this.host::chooseDownloadFolder));
+        column.addView(item(popup, "Choose folder…", null, false, () -> this.host.chooseDownloadFolder(change)));
         popup.setBackgroundDrawable(this.style.rounded(SettingsStyle.FIELD_SURFACE, SettingsStyle.FIELD_RADIUS_DP));
         popup.setElevation(this.style.dp(MENU_ELEVATION_DP));
         column.measure(View.MeasureSpec.makeMeasureSpec(anchor.getWidth(), View.MeasureSpec.EXACTLY),

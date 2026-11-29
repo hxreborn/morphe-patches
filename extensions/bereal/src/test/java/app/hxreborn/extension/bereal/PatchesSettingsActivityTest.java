@@ -34,6 +34,7 @@ import android.view.View;
 import android.widget.TextView;
 
 import app.hxreborn.extension.bereal.download.DownloadFolder;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.morphe.extension.shared.Utils;
 import org.junit.After;
 import org.junit.Before;
@@ -71,7 +72,8 @@ public final class PatchesSettingsActivityTest {
         DownloadFolder.choose(resolver(), PICKED_FOLDER);
 
         // when
-        activity.useDownloadPreset(DownloadFolder.PICTURES_FOLDER);
+        activity.useDownloadPreset(DownloadFolder.PICTURES_FOLDER, activity.setting(PatchSettings.DOWNLOAD_FOLDER.key,
+                RestartPolicy.LIVE, PatchSettings.DOWNLOAD_FOLDER::get));
 
         // then
         assertEquals(0, resolver().getPersistedUriPermissions().size());
@@ -84,7 +86,8 @@ public final class PatchesSettingsActivityTest {
         DownloadFolder.choose(resolver(), PICKED_FOLDER);
         activity.resetToDefaults();
         DownloadFolder.choose(resolver(), PICKED_FOLDER);
-        activity.useDownloadPreset(DownloadFolder.DCIM_FOLDER);
+        activity.useDownloadPreset(DownloadFolder.DCIM_FOLDER, activity.setting(PatchSettings.DOWNLOAD_FOLDER.key,
+                RestartPolicy.LIVE, PatchSettings.DOWNLOAD_FOLDER::get));
 
         // when
         undo(activity).performClick();

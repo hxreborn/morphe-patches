@@ -33,6 +33,8 @@ import android.widget.Switch;
 import android.widget.TextView;
 import app.morphe.extension.shared.settings.BooleanSetting;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+
 @SuppressWarnings("UnusedReturnValue")
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
@@ -90,12 +92,13 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     Row switchRow(LinearLayout card, String iconName, String title, String description, String chip,
-            BooleanSetting setting, Runnable onChanged) {
+            BooleanSetting setting, RestartSetting change, Runnable onChanged) {
         final HostToggle toggle = displayToggle(setting.get());
         final Row row = baseRow(card, iconName, title, description, chip, chip, toggle);
         toggle.setOnCheckedChangeListener((button, checked) -> {
             setting.save(checked);
             onChanged.run();
+            change.changed();
             row.view.sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
         });
         row.view.setAccessibilityDelegate(new View.AccessibilityDelegate() {
