@@ -563,7 +563,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "f264ad5badb9510986215aea993d48b47399e2d516f014f71ea04551303df459",
         ),
-        targets = listOf(AppTarget(version = "3.396", versionCode = 1822300993, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "3.396", versionCode = 1822300993, minSdk = 24),
+            AppTarget(version = "3.397", versionCode = 1822301003, minSdk = 24),
+        ),
     )
 
     val CUBASIS_LE_3 = Compatibility(
