@@ -38,7 +38,7 @@ final class AccentPalette {
 
     static final Fixed DEFAULT_FIXED = Fixed.GREEN;
 
-    private static final String PREFERENCE_KEY = "accent_color";
+    static final String PREFERENCE_KEY = "accent_color";
 
     private static final Pattern HEX_PRESET = Pattern.compile("#[0-9a-fA-F]{6}");
 

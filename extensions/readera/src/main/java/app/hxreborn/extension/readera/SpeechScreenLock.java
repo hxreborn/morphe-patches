@@ -39,7 +39,7 @@ public final class SpeechScreenLock {
     static final String ADMIN_MISSING_NOTICE = "Screen not locked: device admin is off. Turn the lock on again in "
             + "the patches menu.";
 
-    private static final String PREFERENCE = "lock_screen_while_reading_aloud";
+    static final String PREFERENCE = "lock_screen_while_reading_aloud";
 
     private static final String ACTIVATION_EXPLANATION = "Lets ReadEra lock the phone when Read chapter aloud "
             + "starts. The chapter keeps playing.";

@@ -30,6 +30,8 @@ import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
     private static final int SECTION_HEADER_START_PADDING_DP = 4;
@@ -84,12 +86,15 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     void switchRow(LinearLayout card, String iconName, String title, String description, boolean checked,
-            CompoundButton.OnCheckedChangeListener listener) {
+            RestartSetting change, CompoundButton.OnCheckedChangeListener listener) {
         Switch toggle = new Switch(this.context);
         toggle.setChecked(checked);
         toggle.setContentDescription(title + ". " + description);
         this.style.styleSwitch(toggle);
-        toggle.setOnCheckedChangeListener(listener);
+        toggle.setOnCheckedChangeListener((button, checkedValue) -> {
+            listener.onCheckedChanged(button, checkedValue);
+            change.changed();
+        });
         LinearLayout row = baseRow(card, iconName);
         LinearLayout labels = addTitleAndDescription(row, title, description);
         labels.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
@@ -122,7 +127,8 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         row.addView(valueView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
     }
 
-    View choiceRow(LinearLayout card, String iconName, String title, String description, String value) {
+    View choiceRow(LinearLayout card, String iconName, String title, String description, String value,
+            RestartSetting change, ChoiceSelection action) {
         LinearLayout row = baseRow(card, iconName);
         addTitleAndDescription(row, title, description);
         TextView selected = this.style.text(value, SettingsStyle.BODY_SP, this.style.secondaryText, null);
@@ -132,6 +138,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         row.addView(selected, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         row.setBackground(this.style.ripple(0));
+        row.setOnClickListener((view) -> action.show(view, change));
         return row;
     }
 

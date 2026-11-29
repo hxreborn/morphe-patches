@@ -28,7 +28,7 @@ import android.util.Log;
 @SuppressWarnings("unused")
 public final class AppTheme {
 
-    private static final String THEME = "theme";
+    static final String THEME = "theme";
 
     private static final String STOCK = "stock";
 
