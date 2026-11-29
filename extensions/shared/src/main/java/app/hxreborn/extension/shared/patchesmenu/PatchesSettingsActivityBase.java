@@ -24,6 +24,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Insets;
@@ -231,9 +232,18 @@ public abstract class PatchesSettingsActivityBase extends Activity {
 
     protected abstract String restartMessage();
 
+    protected SharedPreferences preferencesForRestart() {
+        return null;
+    }
+
     private void restartApp() {
         Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
         if (launch == null) {
+            return;
+        }
+        SharedPreferences preferences = preferencesForRestart();
+        if (preferences != null && !preferences.edit().commit()) {
+            Toast.makeText(this, "Couldn't save settings. Try again.", Toast.LENGTH_SHORT).show();
             return;
         }
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
