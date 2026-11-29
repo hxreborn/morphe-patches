@@ -210,6 +210,10 @@ public final class PatchesSettingsActivity
         return column;
     }
 
+    SettingsRows menuRows() {
+        return this.rows;
+    }
+
     void refreshSettings() {
         refreshContent();
     }

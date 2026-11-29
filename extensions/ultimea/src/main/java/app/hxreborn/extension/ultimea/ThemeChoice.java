@@ -37,19 +37,16 @@ final class ThemeChoice {
 
     private final PatchesSettingsActivity activity;
 
-    private final SettingsRows rows;
-
     ThemeChoice(PatchesSettingsActivity activity) {
         this.activity = activity;
-        this.rows = new SettingsRows(activity, new SettingsStyle(activity));
     }
 
     void addTo(LinearLayout card) {
         int mode = ThemeSettings.getMode(this.activity);
-        this.rows.choiceRow(
-                card, "hx_ultimea_ic_patches", "Theme", (mode == AMOLED) ? "AMOLED" : "Dark", this.activity
-                    .setting(ThemeSettings.MODE, RestartPolicy.REQUIRED, () -> ThemeSettings.getMode(this.activity)),
-                this::show);
+        this.activity.menuRows()
+            .choiceRow(card, "hx_ultimea_ic_patches", "Theme", (mode == AMOLED) ? "AMOLED" : "Dark", this.activity
+                .setting(ThemeSettings.MODE, RestartPolicy.REQUIRED, () -> ThemeSettings.getMode(this.activity)),
+                    this::show);
     }
 
     private void show(RestartSetting change) {

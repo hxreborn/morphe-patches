@@ -72,12 +72,23 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
     }
 
     private static boolean isDark(Context context) {
-        return (context.getResources().getConfiguration().uiMode
+        return darkThemeApplied() || (context.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
     }
 
     private static int pageBackground(boolean dark) {
+        if (darkThemeApplied()) {
+            return themedPageBackground();
+        }
         return dark ? DARK_SCREEN_BACKGROUND : LIGHT_SCREEN_BACKGROUND;
+    }
+
+    private static boolean darkThemeApplied() {
+        return false;
+    }
+
+    private static int themedPageBackground() {
+        return DARK_SCREEN_BACKGROUND;
     }
 
     @Override

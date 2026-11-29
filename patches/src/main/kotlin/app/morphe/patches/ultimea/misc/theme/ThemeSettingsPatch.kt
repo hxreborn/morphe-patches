@@ -57,8 +57,8 @@ internal val themeSettingsPatch = patch {
             .methods.single { it.name == "onCreate" }.addInstructions(0,
                 "invoke-static { p0 }, $THEME_SETTINGS_CLASS->initialize(Landroid/app/Activity;)V")
         val style = mutableClassDefBy("Lapp/hxreborn/extension/ultimea/SettingsStyle;")
-        style.replaceStub("isDark", 1, "const/4 v0, 0x1\nreturn v0")
-        style.replaceStub("pageBackground", 1,
+        style.replaceStub("darkThemeApplied", 1, "const/4 v0, 0x1\nreturn v0")
+        style.replaceStub("themedPageBackground", 1,
             "invoke-static {}, $THEME_SETTINGS_CLASS->pageBackground()I\nmove-result v0\nreturn v0")
         val content = mutableClassDefBy("Lapp/hxreborn/extension/ultimea/PatchesSettingsActivity;")
             .methods.single { it.name == "createContent" }
