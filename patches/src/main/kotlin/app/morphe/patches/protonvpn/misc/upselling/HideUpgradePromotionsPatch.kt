@@ -33,7 +33,9 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.protonHideUpgradePromotionsExtensionPatch
 import app.morphe.patches.shared.misc.extension.protonMembersExtensionPatch
+import java.util.logging.Logger
 
+private val logger = Logger.getLogger("app.morphe.patches.protonvpn.misc.upselling")
 private const val PROMOTIONS_CLASS = "Lapp/hxreborn/extension/protonvpn/Promotions;"
 private const val IS_HIDDEN = "$UPSELLING_VISIBILITY_CLASS->isHidden()Z"
 
@@ -71,37 +73,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
             )
         }
 
-        val settingViewState = SettingsValueItemFingerprint.originalMethod.parameterTypes.first().toString()
-        val settingViewStateClass = classDefBy(settingViewState)
-        val isRestrictedGetter = settingViewStateClass.methods.singleOrNull {
-            it.returnType == "Z" && it.parameterTypes.isEmpty() && !AccessFlags.STATIC.isSet(it.accessFlags)
-        }
-        val readIsRestricted = if (isRestrictedGetter != null) {
-            """
-                invoke-virtual/range { p0 .. p0 }, $settingViewState->${isRestrictedGetter.name}()Z
-                move-result v0
-            """
-        } else {
-            val field = settingViewStateClass.instanceFields.single { it.type == "Z" }
-            """
-                move-object/from16 v0, p0
-                iget-boolean v0, v0, $settingViewState->${field.name}:Z
-            """
-        }
-        SettingsValueItemFingerprint.method.apply {
-            addInstructionsWithLabels(
-                0,
-                """
-                    $readIsRestricted
-                    if-eqz v0, :shown
-                    invoke-static { }, $IS_HIDDEN
-                    move-result v0
-                    if-eqz v0, :shown
-                    return-void
-                """,
-                ExternalLabel("shown", getInstruction(0)),
-            )
-        }
+        hideRestrictedSettingsItems()
 
         setExtensionMember("apiNotificationType", findPropertyField(ApiNotificationToStringFingerprint, "type").name)
         val inlinedActiveNotifications = inlinedActiveNotificationsFingerprint().matchOrNull()
@@ -206,5 +178,44 @@ val hideUpgradePromotionsPatch: Patch = patch(
                 )
             }
         }
+    }
+}
+
+private fun hideRestrictedSettingsItems() {
+    val settingsValueItem = SettingsValueItemFingerprint.matchOrNull()
+    if (settingsValueItem == null) {
+        logger.warning("Skipped hiding restricted settings rows: no settings value item")
+        return
+    }
+    val settingViewState = settingsValueItem.originalMethod.parameterTypes.first().toString()
+    val settingViewStateClass = classDefBy(settingViewState)
+    val isRestrictedGetter = settingViewStateClass.methods.singleOrNull {
+        it.returnType == "Z" && it.parameterTypes.isEmpty() && !AccessFlags.STATIC.isSet(it.accessFlags)
+    }
+    val readIsRestricted = if (isRestrictedGetter != null) {
+        """
+            invoke-virtual/range { p0 .. p0 }, $settingViewState->${isRestrictedGetter.name}()Z
+            move-result v0
+        """
+    } else {
+        val field = settingViewStateClass.instanceFields.single { it.type == "Z" }
+        """
+            move-object/from16 v0, p0
+            iget-boolean v0, v0, $settingViewState->${field.name}:Z
+        """
+    }
+    settingsValueItem.method.apply {
+        addInstructionsWithLabels(
+            0,
+            """
+                $readIsRestricted
+                if-eqz v0, :shown
+                invoke-static { }, $IS_HIDDEN
+                move-result v0
+                if-eqz v0, :shown
+                return-void
+            """,
+            ExternalLabel("shown", getInstruction(0)),
+        )
     }
 }

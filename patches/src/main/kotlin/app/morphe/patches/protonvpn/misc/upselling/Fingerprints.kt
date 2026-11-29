@@ -38,10 +38,12 @@ internal fun settingRowWithIconFingerprint(): Fingerprint {
     )
 }
 
+private const val SETTINGS_VALUE_ITEM_GROUP_KEY = 0x7a5581ca
+
 internal object SettingsValueItemFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L", "L", "L", "L", "L", "I"),
-    strings = listOf("onNavigateTo", "onRestricted"),
+    filters = listOf(literal(SETTINGS_VALUE_ITEM_GROUP_KEY)),
 )
 
 internal object ApiNotificationToStringFingerprint : ToStringFingerprint("ApiNotification(id=")
