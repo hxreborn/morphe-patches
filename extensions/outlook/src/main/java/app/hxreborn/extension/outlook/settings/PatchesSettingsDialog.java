@@ -27,7 +27,6 @@ import java.util.List;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
-import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
@@ -44,8 +43,10 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.outlook.AppliedPatches;
 import app.hxreborn.extension.outlook.BuildConfig;
+import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings({ "deprecation", "NullableProblems" })
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements View.OnAttachStateChangeListener {
@@ -105,8 +106,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     }
 
     private PatchesSettingsDialog(Activity activity, SettingsStyle style) {
-        super(activity, new Dialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
+        super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
+        configureRestart("Outlook must restart to apply the change.", this::restartApp);
         this.style = style;
         this.rows = new SettingsRows(activity, style);
         this.dialog = dialog();
@@ -164,17 +166,23 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
             this.rows.switchRow(mail, SettingsStyle.unreadIconId(),
                     AppliedPatches.name(AppliedPatches.KEEP_MESSAGES_UNREAD), KEEP_MESSAGES_UNREAD_SUMMARY,
                     PatchSettings.isEnabled(PatchSettings.KEEP_MESSAGES_UNREAD),
+                    setting(PatchSettings.KEEP_MESSAGES_UNREAD, RestartPolicy.LIVE,
+                            () -> PatchSettings.isEnabled(PatchSettings.KEEP_MESSAGES_UNREAD)),
                     (enabled) -> PatchSettings.setEnabled(PatchSettings.KEEP_MESSAGES_UNREAD, enabled));
         }
         if (AppliedPatches.isApplied(AppliedPatches.REMOVE_INBOX_ADS)) {
             this.rows.switchRow(mail, SettingsStyle.adsIconId(), AppliedPatches.name(AppliedPatches.REMOVE_INBOX_ADS),
                     REMOVE_INBOX_ADS_SUMMARY, PatchSettings.isEnabled(PatchSettings.REMOVE_INBOX_ADS),
-                    (enabled) -> saveAndConfirmRestart(PatchSettings.REMOVE_INBOX_ADS, enabled));
+                    setting(PatchSettings.REMOVE_INBOX_ADS, RestartPolicy.REQUIRED,
+                            () -> PatchSettings.isEnabled(PatchSettings.REMOVE_INBOX_ADS)),
+                    (enabled) -> saveOrRestore(PatchSettings.REMOVE_INBOX_ADS, enabled));
         }
         if (AppliedPatches.isApplied(AppliedPatches.OPEN_EMAIL_TEMPLATES)) {
             this.rows.switchRow(mail, SettingsStyle.templatesIconId(),
                     AppliedPatches.name(AppliedPatches.OPEN_EMAIL_TEMPLATES), OPEN_EMAIL_TEMPLATES_SUMMARY,
                     PatchSettings.isEnabled(PatchSettings.OPEN_EMAIL_TEMPLATES),
+                    setting(PatchSettings.OPEN_EMAIL_TEMPLATES, RestartPolicy.LIVE,
+                            () -> PatchSettings.isEnabled(PatchSettings.OPEN_EMAIL_TEMPLATES)),
                     (enabled) -> PatchSettings.setEnabled(PatchSettings.OPEN_EMAIL_TEMPLATES, enabled));
         }
         addSection(column, "Mail", mail);
@@ -185,6 +193,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
                     AppliedPatches.name(AppliedPatches.SELECT_MULTIPLE_SEARCH_RESULTS),
                     SELECT_MULTIPLE_SEARCH_RESULTS_SUMMARY,
                     PatchSettings.isEnabled(PatchSettings.SELECT_MULTIPLE_SEARCH_RESULTS),
+                    setting(PatchSettings.SELECT_MULTIPLE_SEARCH_RESULTS, RestartPolicy.LIVE,
+                            () -> PatchSettings.isEnabled(PatchSettings.SELECT_MULTIPLE_SEARCH_RESULTS)),
                     (enabled) -> PatchSettings.setEnabled(PatchSettings.SELECT_MULTIPLE_SEARCH_RESULTS, enabled));
         }
         addSection(column, "Search", search);
@@ -193,12 +203,17 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_COPILOT)) {
             this.rows.switchRow(app, SettingsStyle.copilotIconId(), AppliedPatches.name(AppliedPatches.HIDE_COPILOT),
                     HIDE_COPILOT_SUMMARY, PatchSettings.isEnabled(PatchSettings.HIDE_COPILOT),
-                    (enabled) -> saveAndConfirmRestart(PatchSettings.HIDE_COPILOT, enabled));
+                    setting(PatchSettings.HIDE_COPILOT, RestartPolicy.REQUIRED,
+                            () -> PatchSettings.isEnabled(PatchSettings.HIDE_COPILOT)),
+                    (enabled) -> saveOrRestore(PatchSettings.HIDE_COPILOT, enabled));
         }
         if (AppliedPatches.isApplied(AppliedPatches.ADD_UNREAD_SHORTCUT)) {
             this.rows.switchRow(app, SettingsStyle.shortcutIconId(),
                     AppliedPatches.name(AppliedPatches.ADD_UNREAD_SHORTCUT), ADD_UNREAD_SHORTCUT_SUMMARY,
-                    PatchSettings.isEnabled(PatchSettings.ADD_UNREAD_SHORTCUT), (enabled) -> {
+                    PatchSettings.isEnabled(PatchSettings.ADD_UNREAD_SHORTCUT),
+                    setting(PatchSettings.ADD_UNREAD_SHORTCUT, RestartPolicy.LIVE,
+                            () -> PatchSettings.isEnabled(PatchSettings.ADD_UNREAD_SHORTCUT)),
+                    (enabled) -> {
                         PatchSettings.setEnabled(PatchSettings.ADD_UNREAD_SHORTCUT, enabled);
                         PatchSettings.updateUnreadShortcut(this.activity);
                     });
@@ -209,15 +224,22 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_NAVIGATION_BUTTONS)) {
             LinearLayout calendarRow = this.rows.switchRow(navigation, SettingsStyle.calendarTabIconId(),
                     HIDE_CALENDAR_TAB_TITLE, HIDE_CALENDAR_TAB_SUMMARY, PatchSettings.hideCalendarTab(),
-                    (enabled) -> saveAndConfirmRestart(PatchSettings.HIDE_CALENDAR_TAB, enabled));
+                    setting(PatchSettings.HIDE_CALENDAR_TAB, RestartPolicy.REQUIRED,
+                            () -> PatchSettings.isEnabled(PatchSettings.HIDE_CALENDAR_TAB)),
+                    (enabled) -> saveOrRestore(PatchSettings.HIDE_CALENDAR_TAB, enabled));
             LinearLayout appsRow = this.rows.switchRow(navigation, SettingsStyle.appsTabIconId(), HIDE_APPS_TAB_TITLE,
                     HIDE_APPS_TAB_SUMMARY, PatchSettings.hideAppsTab(),
-                    (enabled) -> saveAndConfirmRestart(PatchSettings.HIDE_APPS_TAB, enabled));
+                    setting(PatchSettings.HIDE_APPS_TAB, RestartPolicy.REQUIRED,
+                            () -> PatchSettings.isEnabled(PatchSettings.HIDE_APPS_TAB)),
+                    (enabled) -> saveOrRestore(PatchSettings.HIDE_APPS_TAB, enabled));
             this.rows.switchRow(navigation, SettingsStyle.navigationBarIconId(), HIDE_NAVIGATION_BAR_TITLE,
-                    HIDE_NAVIGATION_BAR_SUMMARY, PatchSettings.hideNavigationBar(), (enabled) -> {
+                    HIDE_NAVIGATION_BAR_SUMMARY, PatchSettings.hideNavigationBar(),
+                    setting(PatchSettings.HIDE_NAVIGATION_BAR, RestartPolicy.REQUIRED,
+                            () -> PatchSettings.isEnabled(PatchSettings.HIDE_NAVIGATION_BAR)),
+                    (enabled) -> {
                         this.rows.setRowEnabled(calendarRow, !enabled);
                         this.rows.setRowEnabled(appsRow, !enabled);
-                        saveAndConfirmRestart(PatchSettings.HIDE_NAVIGATION_BAR, enabled);
+                        saveOrRestore(PatchSettings.HIDE_NAVIGATION_BAR, enabled);
                     });
             this.rows.setRowEnabled(calendarRow, !PatchSettings.hideNavigationBar());
             this.rows.setRowEnabled(appsRow, !PatchSettings.hideNavigationBar());
@@ -279,24 +301,19 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
                 PatchSettings.updateUnreadShortcut(this.activity);
                 refreshContent(this.scroll);
                 if (saved) {
-                    confirmRestart();
+                    requestRestart();
                 }
             })
             .create();
         showConfirmation(confirmation);
     }
 
-    private void saveAndConfirmRestart(String key, boolean enabled) {
+    private void saveOrRestore(String key, boolean enabled) {
         if (PatchSettings.setEnabled(key, enabled)) {
-            confirmRestart();
             return;
         }
         PatchSettings.setEnabled(key, !enabled);
         this.scroll.post(() -> refreshContent(this.scroll));
-    }
-
-    private void confirmRestart() {
-        confirmRestart("Outlook must restart to apply the change.", this::restartApp);
     }
 
     private void showConfirmation(AlertDialog confirmation) {
@@ -306,15 +323,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     }
 
     private void restartApp() {
-        Intent launch = this.activity.getPackageManager().getLaunchIntentForPackage(this.activity.getPackageName());
-        if (launch == null) {
-            Log.w(PatchSettings.LOG_TAG, "Launch intent lookup failed for " + this.activity.getPackageName());
-            return;
-        }
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        this.activity.startActivity(launch);
-        this.activity.finishAffinity();
-        Runtime.getRuntime().exit(0);
+        MenuRestart.restart(this.activity, this.activity.getSharedPreferences(PatchSettings.PREFERENCES_NAME,
+                android.content.Context.MODE_PRIVATE), PatchSettings.LOG_TAG);
     }
 
     private void styleWindow(Window window) {

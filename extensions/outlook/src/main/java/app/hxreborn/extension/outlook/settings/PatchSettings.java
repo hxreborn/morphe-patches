@@ -49,7 +49,7 @@ public final class PatchSettings {
 
     static final boolean HIDE_NAVIGATION_BAR_DEFAULT = false;
 
-    private static final String PREFERENCES_NAME = "hx_outlook_patches";
+    static final String PREFERENCES_NAME = "hx_outlook_patches";
 
     private static volatile SharedPreferences preferences;
 
