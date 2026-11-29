@@ -296,12 +296,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     }
 
     private void confirmRestart() {
-        AlertDialog confirmation = new AlertDialog.Builder(this.activity).setTitle("Restart required")
-            .setMessage("Outlook must restart to apply the change.")
-            .setNegativeButton("Later", null)
-            .setPositiveButton("Restart", (dialog, which) -> restartApp())
-            .create();
-        showConfirmation(confirmation);
+        confirmRestart("Outlook must restart to apply the change.", this::restartApp);
     }
 
     private void showConfirmation(AlertDialog confirmation) {
