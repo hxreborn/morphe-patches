@@ -26,6 +26,9 @@ import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartReminder;
+
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -49,8 +52,11 @@ public final class SettingsRowsTest {
         SettingsStyle style = new SettingsStyle(context);
         SettingsRows rows = new SettingsRows(context, style);
         LinearLayout card = rows.card();
-        rows.switchRow(card, "", TITLE, DESCRIPTION, true, (enabled) -> {
-        });
+        boolean[] value = { true };
+        RestartReminder reminder = new RestartReminder((prompt) -> Assert.fail("Live row requested restart"),
+                () -> Assert.fail("Live row restarted the app"));
+        rows.switchRow(card, "", TITLE, DESCRIPTION, true,
+                reminder.setting("recent", RestartPolicy.LIVE, () -> value[0]), (enabled) -> value[0] = enabled);
         LinearLayout row = (LinearLayout) card.getChildAt(0);
         CheckBox control = (CheckBox) row.getChildAt(row.getChildCount() - 1);
 
@@ -61,6 +67,8 @@ public final class SettingsRowsTest {
         Assert.assertTrue(control.isChecked());
         row.performClick();
         Assert.assertFalse(control.isChecked());
+        Assert.assertFalse(value[0]);
+        Assert.assertFalse(reminder.requiresRestart());
     }
 
     @Test

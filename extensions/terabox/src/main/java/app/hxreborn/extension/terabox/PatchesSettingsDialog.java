@@ -23,7 +23,6 @@ package app.hxreborn.extension.terabox;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
-import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.ColorDrawable;
 import android.util.Log;
@@ -38,8 +37,10 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.terabox.AppliedPatches.AppliedPatch;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
@@ -79,8 +80,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     private PatchesSettingsDialog(Activity activity, SettingsStyle style, SettingsRows rows) {
-        super(activity, new Dialog(activity));
+        super(activity, createMenuDialog(activity, 0));
         this.activity = activity;
+        configureRestart("TeraBox must restart to apply the change.", this::restartApp);
         this.style = style;
         this.rows = rows;
         this.dialog = dialog();
@@ -140,39 +142,40 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         LinearLayout home = this.rows.card();
         addSwitch(home, AppliedPatches.hideHomeShortcuts(), AppliedPatches.hideHomeShortcutsName(),
                 AppliedPatches.HIDE_HOME_SHORTCUTS, AppliedPatches.hideHomeShortcutsDescription(),
-                "hx_terabox_ic_shortcuts", true);
+                "hx_terabox_ic_shortcuts", RestartPolicy.REQUIRED);
         addSwitch(home, AppliedPatches.removeRecentPanel(), AppliedPatches.removeRecentPanelName(),
                 AppliedPatches.REMOVE_RECENT_PANEL, AppliedPatches.removeRecentPanelDescription(),
-                "hx_terabox_ic_recent", false);
+                "hx_terabox_ic_recent", RestartPolicy.LIVE);
         addSection(column, "Home", home);
         LinearLayout backup = this.rows.card();
         addSwitch(backup, AppliedPatches.showBackupCount(), AppliedPatches.showBackupCountName(),
-                AppliedPatches.SHOW_BACKUP_COUNT, "Shows remaining backup files.", "hx_terabox_ic_backup", true);
+                AppliedPatches.SHOW_BACKUP_COUNT, "Shows remaining backup files.", "hx_terabox_ic_backup",
+                RestartPolicy.REQUIRED);
         addSection(column, "Backup", backup);
         LinearLayout files = this.rows.card();
         addSwitch(files, AppliedPatches.sortByOriginalDate(), AppliedPatches.sortByOriginalDateName(),
                 AppliedPatches.SORT_BY_ORIGINAL_DATE, AppliedPatches.sortByOriginalDateDescription(),
-                "hx_terabox_ic_sort", true);
+                "hx_terabox_ic_sort", RestartPolicy.REQUIRED);
         addSection(column, "Files", files);
         LinearLayout videos = this.rows.card();
         addSwitch(videos, AppliedPatches.hideVideoRecommendations(), AppliedPatches.hideVideoRecommendationsName(),
                 AppliedPatches.HIDE_VIDEO_RECOMMENDATIONS, AppliedPatches.hideVideoRecommendationsDescription(),
-                "hx_terabox_ic_video", false);
+                "hx_terabox_ic_video", RestartPolicy.LIVE);
         addSwitch(videos, AppliedPatches.unlockPremium(), AppliedPatches.unlockPremiumName(),
                 AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.unlockPremiumDescription(), "hx_terabox_ic_premium",
-                false);
+                RestartPolicy.LIVE);
         addSection(column, "Videos", videos);
         LinearLayout ads = this.rows.card();
         addSwitch(ads, AppliedPatches.hideAds(), AppliedPatches.hideAdsName(), AppliedPatches.HIDE_ADS,
-                AppliedPatches.hideAdsDescription(), "hx_terabox_ic_ads", false);
+                AppliedPatches.hideAdsDescription(), "hx_terabox_ic_ads", RestartPolicy.LIVE);
         addSwitch(ads, AppliedPatches.hidePromotions(), AppliedPatches.hidePromotionsName(),
                 AppliedPatches.HIDE_PROMOTIONS, AppliedPatches.hidePromotionsDescription(), "hx_terabox_ic_promotions",
-                false);
+                RestartPolicy.LIVE);
         addSection(column, "Ads", ads);
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_terabox_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
                 () -> confirmReset(PatchSettings::resetToDefaults, () -> refreshContent(this.scroll),
-                        this::confirmHostRestart));
+                        this::requestRestart));
         this.rows.valueRow(about, "hx_terabox_ic_info", "App version", appVersion());
         this.rows.valueRow(about, "hx_terabox_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
@@ -185,16 +188,13 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     private void addSwitch(LinearLayout card, boolean applied, String title, String key, String description,
-            String icon, boolean restartRequired) {
+            String icon, RestartPolicy policy) {
         if (!applied) {
             return;
         }
-        this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(key), (enabled) -> {
-            PatchSettings.setEnabled(key, enabled);
-            if (restartRequired) {
-                confirmHostRestart();
-            }
-        });
+        this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(key),
+                setting(key, policy, () -> PatchSettings.isEnabled(key)),
+                (enabled) -> PatchSettings.setEnabled(key, enabled));
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {
@@ -214,10 +214,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             Log.w(PatchSettings.LOG_TAG, "Package info lookup failed", ex);
             return "";
         }
-    }
-
-    private void confirmHostRestart() {
-        confirmRestart("TeraBox must restart to apply the change.", this::restartApp);
     }
 
     @Override
@@ -246,15 +242,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     private void restartApp() {
-        Intent launch = this.activity.getPackageManager().getLaunchIntentForPackage(this.activity.getPackageName());
-        if (launch == null) {
-            Log.w(PatchSettings.LOG_TAG, "Launch intent missing");
-            return;
-        }
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        this.activity.startActivity(launch);
-        this.activity.finishAffinity();
-        Runtime.getRuntime().exit(0);
+        MenuRestart.restart(this.activity, this.activity.getSharedPreferences(PatchSettings.PREFERENCES_NAME,
+                android.content.Context.MODE_PRIVATE), PatchSettings.LOG_TAG);
     }
 
     @SuppressWarnings("deprecation")
