@@ -76,11 +76,10 @@ final class SettingsPages {
         }
         content.addView(this.rows.sectionHeader("About"));
         final LinearLayout card = this.rows.card();
-        this.rows.actionRow(card, "ic_arrow_counterclockwise", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                () -> ConfirmDialog.show(this.activity, this.style, "Reset to defaults?",
-                        PatchesMenuText.RESET_DESCRIPTION, "Cancel", "Reset", this.host::resetToDefaults));
-        this.rows.valueRow(card, "ic_info_circle", "App version", this.hostVersion);
-        this.rows.valueRow(card, "ic_hammer_circle", "Patch bundle", BuildConfig.BUNDLE_VERSION);
+        this.rows.action(card, "ic_arrow_counterclockwise", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
+                this.host::requestReset);
+        this.rows.value(card, "ic_info_circle", "App version", this.hostVersion);
+        this.rows.value(card, "ic_hammer_circle", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         addCard(content, card);
     }
 
@@ -123,7 +122,7 @@ final class SettingsPages {
                 folderRow(card, spec);
                 break;
             case ACTION:
-                this.rows.actionRow(card, spec.iconName, spec.title, spec.description,
+                this.rows.action(card, spec.iconName, spec.title, spec.description,
                         () -> spec.action.accept(this.activity));
                 break;
             case ALWAYS_ON:
@@ -133,7 +132,7 @@ final class SettingsPages {
                 this.rows.switchRow(card, spec.iconName, spec.title, spec.description, spec.chip, spec.setting, () -> {
                     refreshStatus();
                     if (spec.restart) {
-                        ConfirmDialog.showRestart(this.activity, this.style);
+                        this.host.requestRestart();
                     }
                 });
                 break;

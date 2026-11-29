@@ -22,7 +22,6 @@ package app.hxreborn.extension.bereal;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.util.DisplayMetrics;
@@ -44,11 +43,6 @@ final class ConfirmDialog {
     private static final int PILL_RADIUS_DP = 24;
 
     private ConfirmDialog() {
-    }
-
-    static void showRestart(Activity activity, SettingsStyle style) {
-        show(activity, style, "Restart required", "BeReal must restart to apply the change.", "Later", "Restart",
-                () -> restartApp(activity));
     }
 
     static void show(Activity activity, SettingsStyle style, String titleText, String messageText, String cancelLabel,
@@ -109,17 +103,6 @@ final class ConfirmDialog {
         button.setClickable(true);
         button.setOnClickListener((view) -> action.run());
         return button;
-    }
-
-    private static void restartApp(Activity activity) {
-        final Intent launch = activity.getPackageManager().getLaunchIntentForPackage(activity.getPackageName());
-        if (launch == null) {
-            return;
-        }
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        activity.startActivity(launch);
-        activity.finishAffinity();
-        Runtime.getRuntime().exit(0);
     }
 
 }

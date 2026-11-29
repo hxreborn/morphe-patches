@@ -22,7 +22,9 @@ package app.hxreborn.extension.bereal;
 
 interface PageHost {
 
-    void resetToDefaults();
+    void requestReset();
+
+    void requestRestart();
 
     void chooseDownloadFolder();
 

@@ -21,7 +21,6 @@
 package app.hxreborn.extension.bereal;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -47,7 +46,8 @@ import app.hxreborn.extension.bereal.download.DownloadFolder;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanelBase;
 
 @SuppressWarnings({ "unused", "deprecation" })
-public final class PatchesSettingsActivity extends Activity implements PageHost {
+public final class PatchesSettingsActivity extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase
+        implements PageHost {
 
     private static final String TAG = "PatchesSettingsActivity";
 
@@ -69,6 +69,8 @@ public final class PatchesSettingsActivity extends Activity implements PageHost 
 
     private SettingsPages pages;
 
+    private PatchCatalog catalog;
+
     private LinearLayout content;
 
     private View undoBar;
@@ -82,12 +84,7 @@ public final class PatchesSettingsActivity extends Activity implements PageHost 
         // Hosted on mount installs by an activity that uses BeReal's theme.
         setTheme(android.R.style.Theme_DeviceDefault_NoActionBar);
         super.onCreate(savedInstanceState);
-        getWindow().setStatusBarColor(SettingsStyle.SCREEN_BACKGROUND);
-        getWindow().setNavigationBarColor(SettingsStyle.SCREEN_BACKGROUND);
-        this.style = new SettingsStyle(this);
-        final PatchCatalog catalog = PatchCatalog.collect();
-        this.pages = new SettingsPages(this, this.style, new SettingsRows(this, this.style), catalog, this,
-                hostVersion());
+        this.pages = new SettingsPages(this, this.style, (SettingsRows) rows(), this.catalog, this, hostVersion());
 
         setContentView(new SettingsPanel().createContent());
 
@@ -125,7 +122,7 @@ public final class PatchesSettingsActivity extends Activity implements PageHost 
     }
 
     @Override
-    public void resetToDefaults() {
+    protected boolean resetToDefaults() {
         if (this.undoSnapshot == null) {
             this.undoSnapshot = SettingsSnapshot.capture();
         }
@@ -135,6 +132,65 @@ public final class PatchesSettingsActivity extends Activity implements PageHost 
         this.undoDeadline = SystemClock.elapsedRealtime() + UNDO_WINDOW_MS;
         this.handler.removeCallbacks(this.undoTimeout);
         this.handler.postDelayed(this.undoTimeout, UNDO_WINDOW_MS);
+        return true;
+    }
+
+    @Override
+    public void requestReset() {
+        confirmReset(this::resetToDefaults);
+    }
+
+    @Override
+    public void requestRestart() {
+        confirmRestart();
+    }
+
+    @Override
+    protected void initializeSettings() {
+        this.catalog = PatchCatalog.collect();
+    }
+
+    @Override
+    protected SettingsStyle createStyle() {
+        this.style = new SettingsStyle(this);
+        return this.style;
+    }
+
+    @Override
+    protected SettingsRows createRows(app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
+        return new SettingsRows(this, this.style);
+    }
+
+    @Override
+    protected boolean showScreenOnCreate() {
+        return false;
+    }
+
+    @Override
+    protected View createContent() {
+        return new SettingsPanel().createContent();
+    }
+
+    @Override
+    protected void styleSystemBars(android.view.Window window) {
+        window.setStatusBarColor(SettingsStyle.SCREEN_BACKGROUND);
+        window.setNavigationBarColor(SettingsStyle.SCREEN_BACKGROUND);
+    }
+
+    @Override
+    protected String logTag() {
+        return TAG;
+    }
+
+    @Override
+    protected String restartMessage() {
+        return "BeReal must restart to apply the change.";
+    }
+
+    @Override
+    protected void showConfirmationDialog(String title, String message, String confirmLabel, String cancelLabel,
+            Runnable onConfirm) {
+        ConfirmDialog.show(this, this.style, title, message, cancelLabel, confirmLabel, onConfirm);
     }
 
     @Override

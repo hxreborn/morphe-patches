@@ -26,20 +26,15 @@ import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
 import android.util.Log;
-import android.util.TypedValue;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.shared.Dimensions;
-
-final class SettingsStyle {
+final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
     static final int SCREEN_BACKGROUND = Color.BLACK;
 
@@ -94,21 +89,24 @@ final class SettingsStyle {
     private final Context context;
 
     SettingsStyle(Context context) {
+        this(context, new HostFonts(context));
+    }
+
+    private SettingsStyle(Context context, HostFonts fonts) {
+        super(context, true, SCREEN_BACKGROUND, CARD_SURFACE, DIVIDER, PRIMARY_TEXT, SECONDARY_TEXT, ACCENT, RIPPLE,
+                fonts.medium);
         this.context = context;
-        this.fonts = new HostFonts(context);
+        this.fonts = fonts;
     }
 
-    int dp(float value) {
-        return Dimensions.dp(this.context, value);
+    @Override
+    protected int backIconResource() {
+        return iconResource("ic_arrow_left");
     }
 
-    TextView text(String value, float sizeSp, int color, Typeface typeface) {
-        final TextView view = new TextView(this.context);
-        view.setText(value);
-        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
-        view.setTextColor(color);
-        view.setTypeface(typeface);
-        return view;
+    @Override
+    public Drawable ripple(int radiusDp) {
+        return ripple(Color.TRANSPARENT, radiusDp);
     }
 
     TextView chip(String label) {
@@ -118,13 +116,6 @@ final class SettingsStyle {
         chip.setPadding(dp(8), dp(3), dp(8), dp(3));
         chip.setBackground(rounded(CAUTION_SURFACE, CHIP_RADIUS_DP));
         return chip;
-    }
-
-    GradientDrawable rounded(int color, int radiusDp) {
-        final GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        drawable.setCornerRadius(dp(radiusDp));
-        return drawable;
     }
 
     Drawable ripple(int surface, int radiusDp) {
@@ -138,15 +129,24 @@ final class SettingsStyle {
         return (id != 0) ? hostIcon(context, id) : null;
     }
 
-    @SuppressWarnings("deprecation")
+    @Override
+    public Drawable hostIcon(int id, int tint) {
+        return (id == 0) ? null : hostIcon(this.context, id, tint);
+    }
+
     static Drawable hostIcon(Context context, int id) {
+        return hostIcon(context, id, PRIMARY_TEXT);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static Drawable hostIcon(Context context, int id, int tint) {
         try {
             final Drawable icon = context.getDrawable(id);
             if (icon == null) {
                 return null;
             }
             final Drawable tinted = icon.mutate();
-            tinted.setColorFilter(PRIMARY_TEXT, PorterDuff.Mode.SRC_IN);
+            tinted.setColorFilter(tint, PorterDuff.Mode.SRC_IN);
             return tinted;
         } catch (Resources.NotFoundException ex) {
             Log.e(TAG, "Host icon not loaded: " + id, ex);
@@ -164,12 +164,6 @@ final class SettingsStyle {
         view.setImageDrawable(icon);
         view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return view;
-    }
-
-    static void markHeading(View view) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            view.setAccessibilityHeading(true);
-        }
     }
 
 }

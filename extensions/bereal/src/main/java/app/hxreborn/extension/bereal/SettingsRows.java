@@ -23,32 +23,31 @@ package app.hxreborn.extension.bereal;
 import android.content.Context;
 import android.graphics.Color;
 import android.text.TextUtils;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewOutlineProvider;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 import app.morphe.extension.shared.settings.BooleanSetting;
 
 @SuppressWarnings("UnusedReturnValue")
-final class SettingsRows {
+final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
     private final Context context;
 
     private final SettingsStyle style;
 
     SettingsRows(Context context, SettingsStyle style) {
+        super(context, style);
         this.context = context;
         this.style = style;
     }
 
-    TextView sectionHeader(String title) {
+    @Override
+    public TextView sectionHeader(String title) {
         final TextView header = this.style.text(title, SettingsStyle.SECTION_SP, SettingsStyle.SECONDARY_TEXT,
                 this.style.fonts.medium);
         header.setAllCaps(true);
@@ -58,13 +57,28 @@ final class SettingsRows {
         return header;
     }
 
-    LinearLayout card() {
-        final LinearLayout card = new LinearLayout(this.context);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(this.style.rounded(SettingsStyle.CARD_SURFACE, SettingsStyle.CARD_RADIUS_DP));
-        card.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
-        card.setClipToOutline(true);
-        return card;
+    @Override
+    protected void attachSwitch(LinearLayout row, boolean checked, int accent,
+            app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener listener, LinearLayout.LayoutParams params) {
+        HostToggle toggle = displayToggle(checked);
+        toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
+        row.addView(toggle, params);
+        pressable(row, toggle::toggle);
+    }
+
+    @Override
+    protected int minimumRowHeightDp() {
+        return 56;
+    }
+
+    @Override
+    protected boolean showMissingIcons() {
+        return false;
+    }
+
+    @Override
+    protected void configureRowIconParams(LinearLayout.LayoutParams params) {
+        params.rightMargin = this.style.dp(16);
     }
 
     void divider(LinearLayout card) {
@@ -116,7 +130,7 @@ final class SettingsRows {
         return row;
     }
 
-    Row actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
+    Row action(LinearLayout card, String iconName, String title, String description, Runnable action) {
         final Row row = baseRow(card, iconName, title, description, null, null, null);
         row.view.setAccessibilityDelegate(buttonDelegate());
         pressable(row.view, action);
@@ -127,7 +141,7 @@ final class SettingsRows {
         return baseRow(card, iconName, title, description, null, null, null);
     }
 
-    Row valueRow(LinearLayout card, String iconName, String title, String value) {
+    Row value(LinearLayout card, String iconName, String title, String value) {
         final Row row = baseRow(card, iconName, title, "", null, null, null);
         row.setValue(value);
         return row;
@@ -138,19 +152,7 @@ final class SettingsRows {
         if (card.getChildCount() > 0) {
             divider(card);
         }
-        final LinearLayout row = new LinearLayout(this.context);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(this.style.dp(56));
-        row.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(14),
-                this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(14));
-
-        final ImageView icon = this.style.hostIconView(iconName);
-        if (icon != null) {
-            final LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(
-                    this.style.dp(SettingsStyle.ICON_DP), this.style.dp(SettingsStyle.ICON_DP));
-            iconParams.rightMargin = this.style.dp(16);
-            row.addView(icon, iconParams);
-        }
+        final LinearLayout row = createRowContainer(this.style.iconResource(iconName));
 
         final LinearLayout labels = new LinearLayout(this.context);
         labels.setOrientation(LinearLayout.VERTICAL);
