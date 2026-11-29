@@ -44,3 +44,12 @@ internal object ReadDeviceDataFingerprint : Fingerprint(
         fieldAccess(type = STRING, opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(FIELD_READ_WINDOW)),
     ),
 )
+
+internal object AppStartProcessRequiredStepsFingerprint : Fingerprint(
+    name = "toString",
+    strings = listOf(", shouldShowAndroidNotificationPermissionScreen="),
+    filters = listOf(
+        string("AppStartProcessRequiredSteps(shouldShowConsentManagementPlatform="),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, location = MatchAfterWithin(FIELD_READ_WINDOW)),
+    ),
+)
