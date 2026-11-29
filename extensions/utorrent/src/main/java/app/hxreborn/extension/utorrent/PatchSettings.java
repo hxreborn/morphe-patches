@@ -30,7 +30,7 @@ public final class PatchSettings {
     static final String LOG_TAG = "hxUTorrent";
     static final String AMOLED_KEY = "prefer_amoled_dark_mode";
 
-    private static final String PREFERENCES_NAME = "hx_utorrent_patches";
+    static final String PREFERENCES_NAME = "hx_utorrent_patches";
 
     private static volatile SharedPreferences preferences;
 
