@@ -22,7 +22,6 @@ package app.hxreborn.extension.duolingo;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
@@ -40,8 +39,12 @@ import android.widget.RadioButton;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
+import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
@@ -78,8 +81,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private final ScrollView scroll;
 
     PatchesSettingsDialog(Activity activity) {
-        super(activity, new Dialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
+        super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
+        configureRestart(activity.getApplicationInfo().loadLabel(activity.getPackageManager())
+                + " must restart to apply the change.", this::restartApp);
         this.style = new SettingsStyle(activity);
         this.rows = new SettingsRows(this.style);
         this.dialog = dialog();
@@ -133,14 +138,15 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             PatchSettings.Subscription subscription = PatchSettings.subscription();
             this.rows.switchRow(learning, "hx_duolingo_ic_premium", AppliedPatches.UNLOCK_PREMIUM,
                     AppliedPatches.unlockPremiumName(), AppliedPatches.unlockPremiumDescription(),
-                    this::confirmHostRestart);
-            this.rows.actionRow(learning, "hx_duolingo_ic_premium", SUBSCRIPTION_TITLE, subscription.description,
+                    switchSetting(AppliedPatches.UNLOCK_PREMIUM, RestartPolicy.REQUIRED));
+            this.rows.choiceRow(learning, "hx_duolingo_ic_premium", SUBSCRIPTION_TITLE, subscription.description,
+                    setting(PatchSettings.SUBSCRIPTION_KEY, RestartPolicy.REQUIRED, PatchSettings::subscription),
                     this::chooseSubscription);
         }
         if (AppliedPatches.unlimitedRampUpTime()) {
             this.rows.switchRow(learning, "hx_duolingo_ic_rampup", AppliedPatches.UNLIMITED_RAMPUP_TIME,
                     AppliedPatches.unlimitedRampUpTimeName(), AppliedPatches.unlimitedRampUpTimeDescription(),
-                    this::confirmHostRestart);
+                    switchSetting(AppliedPatches.UNLIMITED_RAMPUP_TIME, RestartPolicy.LIVE));
         }
         addSection(column, "Learning", learning);
 
@@ -148,19 +154,19 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (AppliedPatches.disableDynamicAppIcon()) {
             this.rows.switchRow(app, "hx_duolingo_ic_dynamic_icon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
                     AppliedPatches.disableDynamicAppIconName(), AppliedPatches.disableDynamicAppIconDescription(),
-                    this::confirmHostRestart);
+                    switchSetting(AppliedPatches.DISABLE_DYNAMIC_APP_ICON, RestartPolicy.LIVE));
         }
         if (AppliedPatches.enableDebugMode()) {
             this.rows.switchRow(app, "hx_duolingo_ic_debug", AppliedPatches.ENABLE_DEBUG_MODE,
                     AppliedPatches.enableDebugModeName(), AppliedPatches.enableDebugModeDescription(),
-                    this::confirmHostRestart);
+                    switchSetting(AppliedPatches.ENABLE_DEBUG_MODE, RestartPolicy.REQUIRED));
         }
         addSection(column, "App", app);
 
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_duolingo_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
                 () -> confirmReset(PatchSettings::resetToDefaults, () -> refreshContent(this.scroll),
-                        this::confirmHostRestart));
+                        this::requestRestart));
         this.rows.valueRow(about, "hx_duolingo_ic_info", "App version", appVersion());
         this.rows.valueRow(about, "hx_duolingo_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
@@ -184,12 +190,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
     }
 
-    private void confirmHostRestart() {
-        CharSequence appName = this.activity.getApplicationInfo().loadLabel(this.activity.getPackageManager());
-        confirmRestart(appName + " must restart to apply the change.", this::restartApp);
+    private RestartSetting switchSetting(String key, RestartPolicy policy) {
+        return setting(key, policy, () -> PatchSettings.isEnabled(key, PatchSettings.defaultEnabled(key)));
     }
 
-    private void chooseSubscription() {
+    private void chooseSubscription(RestartSetting setting) {
         Dialog chooser = new Dialog(this.activity);
         LinearLayout panel = dialogPanel(SUBSCRIPTION_TITLE, SUBSCRIPTION_MESSAGE);
         PatchSettings.Subscription current = PatchSettings.subscription();
@@ -199,7 +204,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 if (subscription != current) {
                     PatchSettings.setSubscription(subscription);
                     refreshContent(this.scroll);
-                    confirmHostRestart();
+                    setting.changed();
                 }
             }), fullWidth(this.style.dp(DIALOG_GAP_DP)));
         }
@@ -233,16 +238,18 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     @Override
-    protected void showConfirmationDialog(String title, String message, String confirmLabel, String cancelLabel,
-            Runnable onConfirm) {
+    protected void showConfirmation(MenuConfirmation prompt) {
         Dialog confirmation = new Dialog(this.activity);
-        LinearLayout panel = dialogPanel(title, message);
-        panel.addView(this.style.solidButton(confirmLabel, (view) -> {
+        LinearLayout panel = dialogPanel(prompt.title, prompt.message);
+        panel.addView(this.style.solidButton(prompt.confirmLabel, (view) -> {
             confirmation.dismiss();
-            onConfirm.run();
+            prompt.confirm();
         }), fullWidth(0));
-        panel.addView(this.style.textButton(cancelLabel, (view) -> confirmation.dismiss()),
-                fullWidth(this.style.dp(DIALOG_GAP_DP)));
+        panel.addView(this.style.textButton(prompt.cancelLabel, (view) -> {
+            confirmation.dismiss();
+            prompt.cancel();
+        }), fullWidth(this.style.dp(DIALOG_GAP_DP)));
+        confirmation.setOnDismissListener((shown) -> prompt.dismissed());
         showDialog(confirmation, panel);
     }
 
@@ -279,15 +286,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     private void restartApp() {
-        Intent launch = this.activity.getPackageManager().getLaunchIntentForPackage(this.activity.getPackageName());
-        if (launch == null) {
-            Log.w(PatchSettings.LOG_TAG, "No launch intent for " + this.activity.getPackageName());
-            return;
-        }
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        this.activity.startActivity(launch);
-        this.activity.finishAffinity();
-        Runtime.getRuntime().exit(0);
+        MenuRestart.restart(this.activity, this.activity.getSharedPreferences(PatchSettings.PREFERENCES_NAME,
+                android.content.Context.MODE_PRIVATE), PatchSettings.LOG_TAG);
     }
 
     @SuppressWarnings("deprecation")

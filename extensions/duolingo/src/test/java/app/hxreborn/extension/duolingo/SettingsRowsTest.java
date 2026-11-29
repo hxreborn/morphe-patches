@@ -28,6 +28,8 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
 import android.widget.Switch;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartReminder;
 import app.morphe.extension.shared.Utils;
 
 import org.junit.Before;
@@ -55,13 +57,15 @@ public final class SettingsRowsTest {
     }
 
     private View addSwitchRow(LinearLayout card) {
+        RestartReminder reminder = new RestartReminder((prompt) -> this.changes++,
+                () -> org.junit.Assert.fail("Unexpected app restart"));
         this.rows.switchRow(card, "hx_duolingo_ic_premium", KEY, KEY, "Unlocks Super and keeps energy full.",
-                () -> this.changes++);
+                reminder.setting(KEY, RestartPolicy.REQUIRED, () -> PatchSettings.isEnabled(KEY, true)));
         return card.getChildAt(card.getChildCount() - 1);
     }
 
     @Test
-    public void storesNewStateAndReportsChangeWhenSwitchRowTapped() {
+    public void storesNewStateAndRequestsRestartWhenSwitchRowTapped() {
         // given
         View row = addSwitchRow(this.rows.card());
 

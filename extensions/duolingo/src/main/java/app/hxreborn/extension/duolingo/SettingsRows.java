@@ -26,6 +26,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
@@ -70,12 +71,10 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     void switchRow(LinearLayout card, String iconName, String key, String patchName, String description,
-            Runnable onChanged) {
+            RestartSetting setting) {
         boolean enabled = PatchSettings.isEnabled(key, PatchSettings.defaultEnabled(key));
-        LinearLayout row = super.switchRow(card, iconName, patchName, description, enabled, (checked) -> {
-            PatchSettings.setEnabled(key, checked);
-            onChanged.run();
-        });
+        LinearLayout row = super.switchRow(card, iconName, patchName, description, enabled, setting,
+                (checked) -> PatchSettings.setEnabled(key, checked));
         row.setContentDescription(null);
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
     }
