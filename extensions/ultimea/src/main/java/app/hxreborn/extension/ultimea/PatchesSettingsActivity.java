@@ -153,28 +153,28 @@ public final class PatchesSettingsActivity
             this.rows.switchRow(app, "hx_ultimea_ic_distractions", AppliedPatches.removeDistractionsName(),
                     "Removes social and support entries.", PatchSettings.removeDistractions(), (enabled) -> {
                         PatchSettings.setEnabled(PatchSettings.REMOVE_DISTRACTIONS, enabled);
-                        confirmHostRestart();
+                        confirmRestart();
                     });
         }
         if (AppliedPatches.removePopups()) {
             this.rows.switchRow(app, "hx_ultimea_ic_popups", AppliedPatches.removePopupsName(),
                     "Removes promotions and ratings.", PatchSettings.removePopups(), (enabled) -> {
                         PatchSettings.setEnabled(PatchSettings.REMOVE_POPUPS, enabled);
-                        confirmHostRestart();
+                        confirmRestart();
                     });
         }
         if (AppliedPatches.stopFirmwareReminders()) {
             this.rows.switchRow(app, "hx_ultimea_ic_firmware", AppliedPatches.stopFirmwareRemindersName(),
                     "Stops automatic update reminders.", PatchSettings.stopFirmwareReminders(), (enabled) -> {
                         PatchSettings.setEnabled(PatchSettings.STOP_FIRMWARE_REMINDERS, enabled);
-                        confirmHostRestart();
+                        confirmRestart();
                     });
         }
         addSection(column, "App", app);
 
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_ultimea_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmHostReset);
+                this::confirmReset);
         this.rows.valueRow(about, "hx_ultimea_ic_info", "App version", appVersion());
         this.rows.valueRow(about, "hx_ultimea_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
@@ -221,37 +221,8 @@ public final class PatchesSettingsActivity
         column.addView(card);
     }
 
-    private void confirmHostReset() {
-        AlertDialog dialog = new AlertDialog.Builder(this, hostDialogTheme()).setTitle("Reset to defaults?")
-            .setMessage(PatchesMenuText.RESET_DESCRIPTION)
-            .setPositiveButton("Reset", (confirmation, which) -> {
-                PatchSettings.resetToDefaults();
-                setContentView(createScreen());
-                confirmHostRestart();
-            })
-            .setNegativeButton("Cancel", null)
-            .show();
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
-    }
-
-    private int hostDialogTheme() {
-        return this.style.dark ? android.R.style.Theme_DeviceDefault_Dialog_Alert
-                : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
-    }
-
-    private void confirmHostRestart() {
-        CharSequence appName = getApplicationInfo().loadLabel(getPackageManager());
-        AlertDialog dialog = new AlertDialog.Builder(this, hostDialogTheme()).setTitle("Restart required")
-            .setMessage(appName + " must restart to apply the change.")
-            .setPositiveButton("Restart", (confirmation, which) -> restartHostApp())
-            .setNegativeButton("Later", null)
-            .show();
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
-    }
-
-    private void restartHostApp() {
+    @Override
+    protected void restartApp() {
         Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
         if (launch == null) {
             return;
@@ -292,6 +263,14 @@ public final class PatchesSettingsActivity
     @Override
     protected String restartMessage() {
         return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
+    }
+
+    @Override
+    protected AlertDialog showDialog(AlertDialog.Builder builder) {
+        AlertDialog dialog = builder.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
+        return dialog;
     }
 
 }
