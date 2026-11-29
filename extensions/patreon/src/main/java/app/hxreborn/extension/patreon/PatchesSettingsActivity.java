@@ -37,6 +37,7 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
@@ -114,34 +115,33 @@ public final class PatchesSettingsActivity
         LinearLayout feed = this.rows.card();
         if (HomeFeedFilter.isPatched()) {
             this.rows.switchRow(feed, "hx_patreon_ic_recommended", HomeFeedFilter.patchName(),
-                    HomeFeedFilter.patchDescription(), HomeFeedFilter.isEnabled(), (enabled) -> {
-                        PatchSettings.setEnabled(HomeFeedFilter.HIDE_RECOMMENDED_CREATORS, enabled);
-                        confirmRestart();
-                    });
+                    HomeFeedFilter.patchDescription(), HomeFeedFilter.isEnabled(),
+                    setting(HomeFeedFilter.HIDE_RECOMMENDED_CREATORS, RestartPolicy.LIVE,
+                            () -> HomeFeedFilter.isEnabled()),
+                    (enabled) -> PatchSettings.setEnabled(HomeFeedFilter.HIDE_RECOMMENDED_CREATORS, enabled));
         }
         if (HomeTab.isPatched()) {
             this.rows.switchRow(feed, "hx_patreon_ic_home_tab", HomeTab.patchName(), HomeTab.patchDescription(),
-                    HomeTab.isHidden(), (hidden) -> {
-                        PatchSettings.setEnabled(HomeTab.HIDE_HOME_TAB, hidden);
-                        confirmRestart();
-                    });
+                    HomeTab.isHidden(),
+                    setting(HomeTab.HIDE_HOME_TAB, RestartPolicy.REQUIRED, () -> HomeTab.isHidden()),
+                    (hidden) -> PatchSettings.setEnabled(HomeTab.HIDE_HOME_TAB, hidden));
         }
         if (QuipsAndAutoplay.isPatched()) {
             this.rows.switchRow(feed, "hx_patreon_ic_quips", QuipsAndAutoplay.patchName(),
-                    QuipsAndAutoplay.patchDescription(), QuipsAndAutoplay.isDisabled(), (disabled) -> {
-                        PatchSettings.setEnabled(QuipsAndAutoplay.DISABLE_QUIPS_AND_AUTOPLAY, disabled);
-                        confirmRestart();
-                    });
+                    QuipsAndAutoplay.patchDescription(), QuipsAndAutoplay.isDisabled(),
+                    setting(QuipsAndAutoplay.DISABLE_QUIPS_AND_AUTOPLAY, RestartPolicy.REQUIRED,
+                            () -> QuipsAndAutoplay.isDisabled()),
+                    (disabled) -> PatchSettings.setEnabled(QuipsAndAutoplay.DISABLE_QUIPS_AND_AUTOPLAY, disabled));
         }
         addSection(column, "Feed", feed);
 
         LinearLayout search = this.rows.card();
         if (SearchSuggestions.isPatched()) {
             this.rows.switchRow(search, "hx_patreon_ic_search", SearchSuggestions.patchName(),
-                    SearchSuggestions.patchDescription(), SearchSuggestions.isEnabled(), (enabled) -> {
-                        PatchSettings.setEnabled(SearchSuggestions.HIDE_SEARCH_SUGGESTIONS, enabled);
-                        confirmRestart();
-                    });
+                    SearchSuggestions.patchDescription(), SearchSuggestions.isEnabled(),
+                    setting(SearchSuggestions.HIDE_SEARCH_SUGGESTIONS, RestartPolicy.LIVE,
+                            () -> SearchSuggestions.isEnabled()),
+                    (enabled) -> PatchSettings.setEnabled(SearchSuggestions.HIDE_SEARCH_SUGGESTIONS, enabled));
         }
         addSection(column, "Search", search);
 
@@ -151,10 +151,10 @@ public final class PatchesSettingsActivity
                 String tab = NavigationButtons.TABS[index];
                 String label = NavigationButtons.TAB_LABELS[index];
                 this.rows.switchRow(navigation, NavigationButtons.TAB_ICONS[index], "Hide " + label,
-                        NavigationButtons.TAB_DESCRIPTIONS[index], NavigationButtons.isHiddenByUser(tab), (hidden) -> {
-                            NavigationButtons.setHiddenByUser(tab, hidden);
-                            confirmRestart();
-                        });
+                        NavigationButtons.TAB_DESCRIPTIONS[index], NavigationButtons.isHiddenByUser(tab),
+                        setting(NavigationButtons.HIDE_TAB_KEY_PREFIX + tab, RestartPolicy.REQUIRED,
+                                () -> NavigationButtons.isHiddenByUser(tab)),
+                        (hidden) -> NavigationButtons.setHiddenByUser(tab, hidden));
             }
         }
         addSection(column, "Navigation bar", navigation);
@@ -162,24 +162,22 @@ public final class PatchesSettingsActivity
         LinearLayout app = this.rows.card();
         if (UpgradePromotions.isPatched()) {
             this.rows.switchRow(app, "hx_patreon_ic_promotions", UpgradePromotions.patchName(),
-                    UpgradePromotions.patchDescription(), UpgradePromotions.isHidden(), (hidden) -> {
-                        PatchSettings.setEnabled(UpgradePromotions.HIDE_UPGRADE_PROMOTIONS, hidden);
-                        confirmRestart();
-                    });
+                    UpgradePromotions.patchDescription(), UpgradePromotions.isHidden(),
+                    setting(UpgradePromotions.HIDE_UPGRADE_PROMOTIONS, RestartPolicy.LIVE,
+                            () -> UpgradePromotions.isHidden()),
+                    (hidden) -> PatchSettings.setEnabled(UpgradePromotions.HIDE_UPGRADE_PROMOTIONS, hidden));
         }
         if (AppPrompts.isPatched()) {
             this.rows.switchRow(app, "hx_patreon_ic_prompts", AppPrompts.patchName(), AppPrompts.patchDescription(),
-                    AppPrompts.isRemoved(), (removed) -> {
-                        PatchSettings.setEnabled(AppPrompts.REMOVE_APP_PROMPTS, removed);
-                        confirmRestart();
-                    });
+                    AppPrompts.isRemoved(),
+                    setting(AppPrompts.REMOVE_APP_PROMPTS, RestartPolicy.LIVE, () -> AppPrompts.isRemoved()),
+                    (removed) -> PatchSettings.setEnabled(AppPrompts.REMOVE_APP_PROMPTS, removed));
         }
         if (Tracking.isPatched()) {
             this.rows.switchRow(app, "hx_patreon_ic_tracking", Tracking.patchName(), Tracking.patchDescription(),
-                    Tracking.isDisabled(), (disabled) -> {
-                        PatchSettings.setEnabled(Tracking.DISABLE_TRACKING, disabled);
-                        confirmRestart();
-                    });
+                    Tracking.isDisabled(),
+                    setting(Tracking.DISABLE_TRACKING, RestartPolicy.REQUIRED, () -> Tracking.isDisabled()),
+                    (disabled) -> PatchSettings.setEnabled(Tracking.DISABLE_TRACKING, disabled));
         }
         addSection(column, "App", app);
 
@@ -247,6 +245,11 @@ public final class PatchesSettingsActivity
             app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
         this.rows = new SettingsRows(this, this.style);
         return this.rows;
+    }
+
+    @Override
+    protected android.content.SharedPreferences preferencesForRestart() {
+        return getSharedPreferences(PatchSettings.PREFERENCES_NAME, MODE_PRIVATE);
     }
 
     @Override

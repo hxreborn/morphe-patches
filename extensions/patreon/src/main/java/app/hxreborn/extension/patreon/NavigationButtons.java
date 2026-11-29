@@ -46,7 +46,7 @@ public final class NavigationButtons {
     static final String[] TAB_ICONS = { "hx_patreon_ic_feed", "hx_patreon_ic_library", "hx_patreon_ic_quip",
             "hx_patreon_ic_community", "hx_patreon_ic_notifications" };
 
-    private static final String HIDE_TAB_KEY_PREFIX = "hide_navigation_tab_";
+    static final String HIDE_TAB_KEY_PREFIX = "hide_navigation_tab_";
 
     private NavigationButtons() {
     }
