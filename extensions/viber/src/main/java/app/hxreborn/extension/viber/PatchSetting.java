@@ -22,43 +22,48 @@ package app.hxreborn.extension.viber;
 
 import java.util.Locale;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+
 enum PatchSetting {
 
-    REMOVE_CHAT_PAYMENTS("Chats", "Remove chat payment actions", true),
-    REMOVE_DELETED_MESSAGE_NOTICES("Chats", "removeDeletedMessageNotices", false),
-    HIDE_IMAGE_REMIX("Chats", "hideImageRemix", false),
-    REMOVE_TYPING_PRIVACY_BANNER("Chats", "removeTypingPrivacyBanner", true),
-    REMOVE_LIST_GAPS("Chats", "removeListGaps", true), DISABLE_AI_FEATURES("Chats", "Disable AI features", true),
-    SAVE_DISAPPEARING_MEDIA("Chats", "saveDisappearingMedia", false),
-    FILTER_BUSINESS_CHATS("Chats", "filterBusinessChats", true),
-    IGNORE_ACCENTS_IN_CONTACT_SEARCH("Chats", "ignoreAccentsInContactSearch", false),
-    UNFILED_CHATS("Folders", "unfiledChats", true), START_FOLDER("Folders", "startFolder", true, true),
-    RAISE_FOLDER_LIMIT("Folders", "raiseFolderLimit", false), HIDE_ADS("Ads", "Hide ads", false),
-    HIDE_PROMOTIONS("Ads", "hidePromotions", true),
-    HIDE_NAVIGATION_BUTTONS("Navigation", "Hide navigation buttons", true),
-    HIDE_MORE_ITEMS("Navigation", "Hide More screen items", false),
-    REMOVE_ONLINE_STATUS_LIMIT("Privacy", "removeOnlineStatusLimit", false),
-    DISAPPEARING_MEDIA_PRIVACY("Privacy", "disappearingMediaPrivacy", false),
-    DISABLE_ANALYTICS("Privacy", "Disable analytics", true),
-    LINK_AS_SECONDARY_DEVICE("App", "linkAsSecondaryDevice", true), UNLOCK_VIBER_PLUS("App", "Unlock Viber Plus", true);
+    REMOVE_CHAT_PAYMENTS("Chats", "Remove chat payment actions", RestartPolicy.REQUIRED),
+    REMOVE_DELETED_MESSAGE_NOTICES("Chats", "removeDeletedMessageNotices", RestartPolicy.LIVE),
+    HIDE_IMAGE_REMIX("Chats", "hideImageRemix", RestartPolicy.LIVE),
+    REMOVE_TYPING_PRIVACY_BANNER("Chats", "removeTypingPrivacyBanner", RestartPolicy.REQUIRED),
+    REMOVE_LIST_GAPS("Chats", "removeListGaps", RestartPolicy.REQUIRED),
+    DISABLE_AI_FEATURES("Chats", "Disable AI features", RestartPolicy.REQUIRED),
+    SAVE_DISAPPEARING_MEDIA("Chats", "saveDisappearingMedia", RestartPolicy.LIVE),
+    FILTER_BUSINESS_CHATS("Chats", "filterBusinessChats", RestartPolicy.REQUIRED),
+    IGNORE_ACCENTS_IN_CONTACT_SEARCH("Chats", "ignoreAccentsInContactSearch", RestartPolicy.LIVE),
+    UNFILED_CHATS("Folders", "unfiledChats", RestartPolicy.REQUIRED),
+    START_FOLDER("Folders", "startFolder", RestartPolicy.REQUIRED, true),
+    RAISE_FOLDER_LIMIT("Folders", "raiseFolderLimit", RestartPolicy.LIVE),
+    HIDE_ADS("Ads", "Hide ads", RestartPolicy.LIVE), HIDE_PROMOTIONS("Ads", "hidePromotions", RestartPolicy.REQUIRED),
+    HIDE_NAVIGATION_BUTTONS("Navigation", "Hide navigation buttons", RestartPolicy.REQUIRED),
+    HIDE_MORE_ITEMS("Navigation", "Hide More screen items", RestartPolicy.LIVE),
+    REMOVE_ONLINE_STATUS_LIMIT("Privacy", "removeOnlineStatusLimit", RestartPolicy.LIVE),
+    DISAPPEARING_MEDIA_PRIVACY("Privacy", "disappearingMediaPrivacy", RestartPolicy.LIVE),
+    DISABLE_ANALYTICS("Privacy", "Disable analytics", RestartPolicy.REQUIRED),
+    LINK_AS_SECONDARY_DEVICE("App", "linkAsSecondaryDevice", RestartPolicy.REQUIRED),
+    UNLOCK_VIBER_PLUS("App", "Unlock Viber Plus", RestartPolicy.REQUIRED);
 
     final String section;
 
     final String key;
 
-    final boolean restart;
+    final RestartPolicy restartPolicy;
 
     final boolean choice;
 
-    PatchSetting(String section, String key, boolean restart) {
-        this(section, key, restart, false);
+    PatchSetting(String section, String key, RestartPolicy restartPolicy) {
+        this(section, key, restartPolicy, false);
     }
 
-    PatchSetting(String section, String key, boolean restart, boolean choice) {
+    PatchSetting(String section, String key, RestartPolicy restartPolicy, boolean choice) {
         this.choice = choice;
         this.section = section;
         this.key = key;
-        this.restart = restart;
+        this.restartPolicy = restartPolicy;
     }
 
     String title() {

@@ -37,13 +37,15 @@ public final class PatchSettings {
 
     static final String LOG_TAG = "hxViber";
 
+    static final String PREFERENCES_NAME = "hx_viber_patches";
+
     static final String DISABLED_KEY_PREFIX = "hx_disabled_";
 
+    static final String START_FOLDER = "start_folder";
+
+    static final String SELECTED_BUSINESS_CHATS = "selected_business_chats";
+
     private static final int SILENT_DELETED_MESSAGE_MIME = 1007;
-
-    private static final String START_FOLDER = "start_folder";
-
-    private static final String SELECTED_BUSINESS_CHATS = "selected_business_chats";
 
     private static final int RAISED_FOLDER_LIMIT = 10;
 
@@ -53,7 +55,7 @@ public final class PatchSettings {
     }
 
     public static void initialize(Context context) {
-        preferences = context.getSharedPreferences("hx_viber_patches", Context.MODE_PRIVATE);
+        preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
     static boolean isEnabled(String key) {
@@ -219,7 +221,7 @@ public final class PatchSettings {
         }
     }
 
-    static Set<String> selectedBusinessChats() {
+    static HashSet<String> selectedBusinessChats() {
         return (preferences != null)
                 ? new HashSet<>(preferences.getStringSet(SELECTED_BUSINESS_CHATS, Collections.emptySet()))
                 : new HashSet<>();

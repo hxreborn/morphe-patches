@@ -30,6 +30,8 @@ import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
     private static final int HALF_TURN_DEGREES = 180;
@@ -58,7 +60,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         this.style = style;
     }
 
-    void switchRow(LinearLayout card, PatchSetting setting, boolean checked,
+    void switchRow(LinearLayout card, PatchSetting setting, boolean checked, RestartSetting change,
             CompoundButton.OnCheckedChangeListener listener) {
         Switch toggle = new Switch(this.context);
         toggle.setChecked(checked);
@@ -66,7 +68,10 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         toggle.setMinHeight(this.style.dp(SWITCH_TOUCH_TARGET_DP));
         toggle.setContentDescription(setting.title());
 
-        toggle.setOnCheckedChangeListener(listener);
+        toggle.setOnCheckedChangeListener((button, enabled) -> {
+            listener.onCheckedChanged(button, enabled);
+            change.changed();
+        });
         LinearLayout row = baseRow(card, setting.icon());
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         addTitleAndDescription(row, setting.title(), setting.description());

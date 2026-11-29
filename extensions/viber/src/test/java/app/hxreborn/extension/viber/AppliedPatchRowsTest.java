@@ -60,8 +60,13 @@ public final class AppliedPatchRowsTest {
         Context context = RuntimeEnvironment.getApplication();
         SettingsRows rows = new SettingsRows(context, new SettingsStyle(context));
         LinearLayout card = rows.card();
-        rows.switchRow(card, PatchSetting.REMOVE_CHAT_PAYMENTS, true, (button, checked) -> {
-        });
+        app.hxreborn.extension.shared.patchesmenu.RestartReminder reminder = new app.hxreborn.extension.shared.patchesmenu.RestartReminder(
+                (prompt) -> Assert.fail("Unexpected reminder"), () -> Assert.fail("Unexpected app restart"));
+        rows.switchRow(card, PatchSetting.REMOVE_CHAT_PAYMENTS, true,
+                reminder.setting(PatchSetting.REMOVE_CHAT_PAYMENTS.key, PatchSetting.REMOVE_CHAT_PAYMENTS.restartPolicy,
+                        () -> true),
+                (button, checked) -> {
+                });
         LinearLayout row = (LinearLayout) card.getChildAt(0);
         LinearLayout labels = (LinearLayout) row.getChildAt(1);
         TextView description = (TextView) labels.getChildAt(1);
@@ -116,8 +121,7 @@ public final class AppliedPatchRowsTest {
             LinearLayout row = row(description);
             Assert.assertFalse(row.isClickable());
             Assert.assertFalse(row.performClick());
-            Assert.assertEquals(View.GONE,
-                    ((LinearLayout) row.getChildAt(0)).getChildAt(1).getVisibility());
+            Assert.assertEquals(View.GONE, ((LinearLayout) row.getChildAt(0)).getChildAt(1).getVisibility());
             Assert.assertEquals(TITLE, row.getContentDescription());
         }
     }
