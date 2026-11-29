@@ -1,3 +1,30 @@
+## [1.92.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.92.0-dev.3...v1.92.0-dev.4) (2026-11-29)
+
+### Bug Fixes
+
+* **BeReal - Remove ads:** block Friends of Friends feed ads on 3.101.1 ([44c82f0](https://github.com/hxreborn/morphe-patches/commit/44c82f09cd98cab71788934b08d8cc6752672f76))
+* **BeReal - Remove streak prompts:** hide comeback offers ([89b86db](https://github.com/hxreborn/morphe-patches/commit/89b86dbeaa49866c15ce8c22e47fe95b743a599f))
+* **Patreon - Disable Quips and autoplay:** find the setting on 126.48 ([3bfb1e5](https://github.com/hxreborn/morphe-patches/commit/3bfb1e5d51be81d05a77b99d4334582cd07f97fe))
+* **Patreon - Disable tracking:** find the SDK calls on 126.48 ([b4ce5c8](https://github.com/hxreborn/morphe-patches/commit/b4ce5c8c03d8573b0790b50e6d531194b4b42e65))
+* **Patreon - Hide Home tab:** find the launcher state on 126.48 ([e51e814](https://github.com/hxreborn/morphe-patches/commit/e51e8144ff43ac623d345df3c52ac4bda91e2367))
+* **Patreon - Hide navigation buttons:** find the tab list on 126.48 ([8acf0c2](https://github.com/hxreborn/morphe-patches/commit/8acf0c21b47f623f9b5464b8dedd85029a665334))
+* **Patreon - Hide recommended creators:** find the feed items on 126.48 ([36a77b1](https://github.com/hxreborn/morphe-patches/commit/36a77b13f48f71097f15c8a72cd96ed95ea2dd41))
+* **Patreon - Hide search suggestions:** find the suggestions on 126.48 ([249f430](https://github.com/hxreborn/morphe-patches/commit/249f430a8b29c8f736c5692025fcc3f243c1af62))
+* **Patreon - Hide upgrade promotions:** find the upsell sheet on 126.48 ([ddf60d8](https://github.com/hxreborn/morphe-patches/commit/ddf60d8a6805c365343afdc5f2b1e14a24178d6f))
+* **Patreon - Patches settings:** find the settings row on 126.48 ([e8d2db4](https://github.com/hxreborn/morphe-patches/commit/e8d2db4883ce419af64c3a094849e8bbce0555d5))
+
+### New Features
+
+* **TeraBox - Download generated files:** download docs and PDFs ([b5861c6](https://github.com/hxreborn/morphe-patches/commit/b5861c6024ef3f3030cf274f6245fc10e17cfc82)), closes [#1118](https://github.com/hxreborn/morphe-patches/issues/1118)
+
+### Updated App Support
+
+* **atvTools:** add support for `2.0.0` ([d9dbc72](https://github.com/hxreborn/morphe-patches/commit/d9dbc72e4d83bb1d8be8fca040e7594c01c7292a)), closes [#1233](https://github.com/hxreborn/morphe-patches/issues/1233)
+* **BeReal:** add support for `3.101.1` ([c2e726e](https://github.com/hxreborn/morphe-patches/commit/c2e726eea29534516295b3a034ff768280062d04)), closes [#796](https://github.com/hxreborn/morphe-patches/issues/796)
+* **DevCheck:** add support for `6.68` ([1ed4f0c](https://github.com/hxreborn/morphe-patches/commit/1ed4f0c1ec11a045ac06728524403e8acb271de3)), closes [#1161](https://github.com/hxreborn/morphe-patches/issues/1161)
+* **Patreon:** add support for `126.48.0.15` ([1c93fee](https://github.com/hxreborn/morphe-patches/commit/1c93fee8b7327443d3a468e363aae3237a10b8d8)), closes [#1189](https://github.com/hxreborn/morphe-patches/issues/1189)
+* **Proton VPN:** add support for `5.22.3.0` ([cb8e52e](https://github.com/hxreborn/morphe-patches/commit/cb8e52e2496df831fe2f0737dd7b444cd48b2a44)), closes [#1132](https://github.com/hxreborn/morphe-patches/issues/1132)
+
 ## [1.92.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.92.0-dev.2...v1.92.0-dev.3) (2026-11-29)
 
 ### Bug Fixes

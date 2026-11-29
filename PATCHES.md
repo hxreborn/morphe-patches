@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.92.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**668 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.92.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**668 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -281,8 +281,8 @@
 
 **Supported versions:**
 
-| 1.3.2 |
-| :---: |
+| 1.3.2 | 2.0.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -391,8 +391,8 @@
 
 **Supported versions:**
 
-| 3.98.0 |
-| :---: |
+| 3.98.0 | 3.101.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -975,8 +975,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 6.63 |
-| :---: |
+| 6.63 | 6.68 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2322,8 +2322,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 126.46.0.14 |
-| :---: |
+| 126.46.0.14 | 126.48.0.15 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2834,8 +2834,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.21.57.0 |
-| :---: |
+| 5.21.57.0 | 5.22.3.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
