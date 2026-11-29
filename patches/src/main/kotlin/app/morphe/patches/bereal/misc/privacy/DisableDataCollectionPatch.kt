@@ -68,7 +68,7 @@ val disableDataCollectionPatch: Patch = patch(
     )
 
     execute {
-        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}DataCollection;", disableDataCollectionPatch)
+        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}privacy/DataCollection;", disableDataCollectionPatch)
 
         val start = ShakeStartCallFingerprint.match()
         start.method.removeInstruction(start.instructionMatches.single().index)

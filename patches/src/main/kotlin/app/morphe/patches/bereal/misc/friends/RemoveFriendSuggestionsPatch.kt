@@ -26,7 +26,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
-private const val EXTENSION_CLASS = "${BEREAL_EXTENSION_PACKAGE}FriendSuggestions;"
+private const val EXTENSION_CLASS = "${BEREAL_EXTENSION_PACKAGE}feed/FriendSuggestions;"
 private const val IS_REMOVED = "invoke-static { }, $EXTENSION_CLASS->removed()Z"
 
 private fun MutableMethod.filterRegisterAfter(index: Int, body: (register: Int, temp: Int) -> String) {

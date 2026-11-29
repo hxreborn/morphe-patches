@@ -44,7 +44,7 @@ val removeLateFlagPatch: Patch = patch(
     dependsOn(settingsPatch)
 
     execute {
-        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}LateFlag;", removeLateFlagPatch)
+        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}camera/LateFlag;", removeLateFlagPatch)
         val moment = MomentToStringFingerprint.match().classDef
         val creationDate = moment.fields.single { it.name == CREATION_DATE_FIELD }
         val expirationDate = moment.fields.single { it.name == EXPIRATION_DATE_FIELD }
@@ -54,7 +54,7 @@ val removeLateFlagPatch: Patch = patch(
         val readCreationDate = mutableClassDefBy(moment.type).addFieldReader(creationDate)
         val readExpirationDate = mutableClassDefBy(moment.type).addFieldReader(expirationDate)
         val readInstantValue = mutableClassDefBy(instantType).addFieldReader(instantValue)
-        mutableClassDefBy("${BEREAL_EXTENSION_PACKAGE}LateFlag;").apply {
+        mutableClassDefBy("${BEREAL_EXTENSION_PACKAGE}camera/LateFlag;").apply {
             replaceStub("creationDate", 1, readFieldSmali(moment.type, readCreationDate))
             replaceStub("expirationDate", 1, readFieldSmali(moment.type, readExpirationDate))
             replaceStub("instantValue", 1, readFieldSmali(instantType, readInstantValue))
@@ -73,7 +73,7 @@ val removeLateFlagPatch: Patch = patch(
             val register = momentCast.getInstruction<OneRegisterInstruction>().registerA
             lateCheck.method.addInstruction(
                 momentCast.index + 1,
-                "invoke-static/range { v$register .. v$register }, ${BEREAL_EXTENSION_PACKAGE}LateFlag;->onMoment(Ljava/lang/Object;)V",
+                "invoke-static/range { v$register .. v$register }, ${BEREAL_EXTENSION_PACKAGE}camera/LateFlag;->onMoment(Ljava/lang/Object;)V",
             )
         }
 
@@ -98,7 +98,7 @@ val removeLateFlagPatch: Patch = patch(
                 conversion.index,
                 """
                     iget-boolean v$isMain, v$corePost, $isMainField
-                    invoke-static { v$takenAt, v$isMain }, ${BEREAL_EXTENSION_PACKAGE}LateFlag;->takenAt(Ljava/lang/Object;Z)Ljava/lang/Object;
+                    invoke-static { v$takenAt, v$isMain }, ${BEREAL_EXTENSION_PACKAGE}camera/LateFlag;->takenAt(Ljava/lang/Object;Z)Ljava/lang/Object;
                     move-result-object v$takenAt
                     check-cast v$takenAt, $instantType
                 """,

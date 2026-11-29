@@ -26,11 +26,11 @@ val customRetakeCountPatch: Patch = patch(
     dependsOn(settingsPatch)
 
     execute {
-        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}RetakeCount;", customRetakeCountPatch)
+        markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}camera/RetakeCount;", customRetakeCountPatch)
         CreatePostRetakeCounterSetterFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, ${BEREAL_EXTENSION_PACKAGE}RetakeCount;->retakeCount(I)I
+                invoke-static/range { p1 .. p1 }, ${BEREAL_EXTENSION_PACKAGE}camera/RetakeCount;->retakeCount(I)I
                 move-result p1
             """,
         )
@@ -44,7 +44,7 @@ val customRetakeCountPatch: Patch = patch(
             ?: throw PatchException("No $continuationType construction in ${sendPost.classDef.type}")
         sendPost.method.addInstruction(
             construction.instructionMatches.single().index + 1,
-            "invoke-static/range { p4 .. p4 }, ${BEREAL_EXTENSION_PACKAGE}RetakeCount;->sendStarted(I)V",
+            "invoke-static/range { p4 .. p4 }, ${BEREAL_EXTENSION_PACKAGE}camera/RetakeCount;->sendStarted(I)V",
         )
     }
 }
