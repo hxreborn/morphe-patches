@@ -23,7 +23,6 @@ import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.indexOfFirstInstructionOrThrow
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -141,14 +140,14 @@ val exportDownloadedSongsPatch: Patch = patch(
         val rowBaseType = DownloadRowLabelFingerprint.classDef.superclass
             ?: throw PatchException("The download row has no superclass")
         val rowBase = classDefBy(rowBaseType)
-        fun abstractMethodName(returnType: String) = rowBase.methods.single {
-            AccessFlags.ABSTRACT.isSet(it.accessFlags) && it.returnType == returnType && it.parameterTypes.isEmpty()
+        fun rowMethodName(returnType: String) = rowBase.methods.single {
+            it.returnType == returnType && it.parameterTypes.isEmpty()
         }.name
 
         mutableClassDefBy(ROW_CLASS).apply {
             setSuperClass(rowBaseType)
-            methods.single { it.name == "label" }.setName(abstractMethodName("I"))
-            methods.single { it.name == "disabled" }.setName(abstractMethodName("Z"))
+            methods.single { it.name == "label" }.setName(rowMethodName("I"))
+            methods.single { it.name == "disabled" }.setName(rowMethodName("Z"))
             val constructor = methods.single { it.name == "<init>" }
             val objectConstructorCall = constructor.indexOfFirstInstructionOrThrow {
                 opcode == Opcode.INVOKE_DIRECT && getReference<MethodReference>()?.let {
