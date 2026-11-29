@@ -64,6 +64,11 @@ public final class PatchesSettingsActivity
     private SettingsRows rows;
 
     @Override
+    protected void onCreate(android.os.Bundle state) {
+        super.onCreate(state);
+    }
+
+    @Override
     protected int settingsTheme() {
         return menuTheme();
     }

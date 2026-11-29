@@ -60,17 +60,24 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
     private final Context context;
 
     SettingsStyle(Context context) {
-        this(context, (context.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES);
+        this(context, isDark(context));
     }
 
     private SettingsStyle(Context context, boolean dark) {
-        super(context, dark, dark ? DARK_SCREEN_BACKGROUND : LIGHT_SCREEN_BACKGROUND,
-                dark ? DARK_CARD_SURFACE : Color.WHITE, dark ? DARK_DIVIDER : LIGHT_DIVIDER,
-                dark ? Color.WHITE : LIGHT_PRIMARY_TEXT, dark ? DARK_SECONDARY_TEXT : LIGHT_SECONDARY_TEXT,
-                AccentColor.primary(context, dark), dark ? DARK_RIPPLE : LIGHT_RIPPLE,
-                Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        super(context, dark, pageBackground(dark), dark ? DARK_CARD_SURFACE : Color.WHITE,
+                dark ? DARK_DIVIDER : LIGHT_DIVIDER, dark ? Color.WHITE : LIGHT_PRIMARY_TEXT,
+                dark ? DARK_SECONDARY_TEXT : LIGHT_SECONDARY_TEXT, AccentColor.primary(context, dark),
+                dark ? DARK_RIPPLE : LIGHT_RIPPLE, Typeface.create("sans-serif-medium", Typeface.NORMAL));
         this.context = context;
+    }
+
+    private static boolean isDark(Context context) {
+        return (context.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    private static int pageBackground(boolean dark) {
+        return dark ? DARK_SCREEN_BACKGROUND : LIGHT_SCREEN_BACKGROUND;
     }
 
     @Override
