@@ -6,6 +6,7 @@ package app.morphe.patches.imo.misc.privacy
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -52,14 +53,18 @@ internal object VoiceRoomFullAvatarFingerprint : Fingerprint(
     },
 )
 
-private const val CHAT_PROTECTION_PACKAGE = "Lcom/imo/android/imoim/im/business/protection/"
+private const val CHAT_IDENTITY = "Lcom/imo/android/imoim/im/domain/ChatIdentity"
+
+private const val PROTECTION_FLAG_READ_DISTANCE = 20
 
 internal object ProtectedMessageFingerprint : Fingerprint(
-    definingClass = CHAT_PROTECTION_PACKAGE,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "Z",
     parameters = listOf("L"),
-    filters = listOf(fieldAccess(type = "Z", opcode = Opcode.SGET_BOOLEAN)),
+    filters = listOf(
+        methodCall(definingClass = CHAT_IDENTITY, returnType = "Z", parameters = listOf("Ljava/lang/String;")),
+        fieldAccess(type = "Z", opcode = Opcode.SGET_BOOLEAN, location = MatchAfterWithin(PROTECTION_FLAG_READ_DISTANCE)),
+    ),
 )
 
 internal fun copyAvailabilityFingerprint(copyDisabledConstant: FieldReference) = Fingerprint(
