@@ -110,7 +110,13 @@ public class AccentPaletteTest {
         try (org.robolectric.android.controller.ActivityController<android.app.Activity> controller = org.robolectric.Robolectric
             .buildActivity(android.app.Activity.class)
             .setup()) {
-            AccentColorDialog.show(controller.get());
+            app.hxreborn.extension.shared.patchesmenu.RestartReminder reminder = new app.hxreborn.extension.shared.patchesmenu.RestartReminder(
+                    (prompt) -> Assert.fail("A live accent should not prompt"),
+                    () -> Assert.fail("No restart requested"));
+            AccentColorDialog.show(controller.get(),
+                    reminder.setting(AccentPalette.PREFERENCE_KEY,
+                            app.hxreborn.extension.shared.patchesmenu.RestartPolicy.LIVE,
+                            () -> AccentPalette.getPreset(controller.get())));
             android.app.AlertDialog dialog = org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog();
             Assert.assertTrue(dialog.isShowing());
             android.view.View focused = dialog.getCurrentFocus();

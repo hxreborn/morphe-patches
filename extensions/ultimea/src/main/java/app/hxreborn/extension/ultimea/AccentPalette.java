@@ -48,7 +48,7 @@ final class AccentPalette {
 
     static final int STOCK_DARK_SURFACE = 0xff332343;
 
-    private static final String PREFERENCE_KEY = "accent_color";
+    static final String PREFERENCE_KEY = "accent_color";
 
     private static final int RGB_MASK = 0x00ffffff;
 

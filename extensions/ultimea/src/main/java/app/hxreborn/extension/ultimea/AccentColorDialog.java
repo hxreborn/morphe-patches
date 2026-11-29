@@ -50,6 +50,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+
 final class AccentColorDialog {
 
     private static final int COLUMNS = 4;
@@ -96,6 +98,8 @@ final class AccentColorDialog {
 
     private final Activity activity;
 
+    private final RestartSetting change;
+
     private final SettingsStyle style;
 
     private final List<Swatch> swatches = new ArrayList<>();
@@ -108,16 +112,17 @@ final class AccentColorDialog {
 
     private AlertDialog dialog;
 
-    private AccentColorDialog(Activity activity) {
+    private AccentColorDialog(Activity activity, RestartSetting change) {
         this.activity = activity;
+        this.change = change;
         this.style = new SettingsStyle(activity);
         this.selectedPreset = AccentPalette.getPreset(activity);
         this.custom = new EditText(activity);
     }
 
-    static void show(Activity activity) {
+    static void show(Activity activity, RestartSetting change) {
         if (!activity.isFinishing() && !activity.isDestroyed()) {
-            new AccentColorDialog(activity).show();
+            new AccentColorDialog(activity, change).show();
         }
     }
 
@@ -317,6 +322,7 @@ final class AccentColorDialog {
             return;
         }
         this.dialog.dismiss();
+        this.change.changed();
         this.activity.recreate();
     }
 

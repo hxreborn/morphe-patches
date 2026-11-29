@@ -41,6 +41,7 @@ import android.widget.TextView;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
@@ -146,29 +147,29 @@ public final class PatchesSettingsActivity
 
         LinearLayout app = this.rows.card();
         if (AppliedPatches.accentColor()) {
-            this.rows.actionRow(app, "hx_ultimea_ic_patches", "Accent color", AccentPalette.label(this),
-                    () -> AccentColorDialog.show(this));
+            this.rows.choiceRow(app, "hx_ultimea_ic_patches", "Accent color", AccentPalette.label(this),
+                    setting(AccentPalette.PREFERENCE_KEY, RestartPolicy.LIVE, () -> AccentPalette.getPreset(this)),
+                    (change) -> AccentColorDialog.show(this, change));
         }
         if (AppliedPatches.removeDistractions()) {
             this.rows.switchRow(app, "hx_ultimea_ic_distractions", AppliedPatches.removeDistractionsName(),
-                    "Removes social and support entries.", PatchSettings.removeDistractions(), (enabled) -> {
-                        PatchSettings.setEnabled(PatchSettings.REMOVE_DISTRACTIONS, enabled);
-                        confirmRestart();
-                    });
+                    "Removes social and support entries.", PatchSettings.removeDistractions(),
+                    setting(PatchSettings.REMOVE_DISTRACTIONS, RestartPolicy.REQUIRED,
+                            PatchSettings::removeDistractions),
+                    (enabled) -> PatchSettings.setEnabled(PatchSettings.REMOVE_DISTRACTIONS, enabled));
         }
         if (AppliedPatches.removePopups()) {
             this.rows.switchRow(app, "hx_ultimea_ic_popups", AppliedPatches.removePopupsName(),
-                    "Removes promotions and ratings.", PatchSettings.removePopups(), (enabled) -> {
-                        PatchSettings.setEnabled(PatchSettings.REMOVE_POPUPS, enabled);
-                        confirmRestart();
-                    });
+                    "Removes promotions and ratings.", PatchSettings.removePopups(),
+                    setting(PatchSettings.REMOVE_POPUPS, RestartPolicy.REQUIRED, PatchSettings::removePopups),
+                    (enabled) -> PatchSettings.setEnabled(PatchSettings.REMOVE_POPUPS, enabled));
         }
         if (AppliedPatches.stopFirmwareReminders()) {
             this.rows.switchRow(app, "hx_ultimea_ic_firmware", AppliedPatches.stopFirmwareRemindersName(),
-                    "Stops automatic update reminders.", PatchSettings.stopFirmwareReminders(), (enabled) -> {
-                        PatchSettings.setEnabled(PatchSettings.STOP_FIRMWARE_REMINDERS, enabled);
-                        confirmRestart();
-                    });
+                    "Stops automatic update reminders.", PatchSettings.stopFirmwareReminders(),
+                    setting(PatchSettings.STOP_FIRMWARE_REMINDERS, RestartPolicy.REQUIRED,
+                            PatchSettings::stopFirmwareReminders),
+                    (enabled) -> PatchSettings.setEnabled(PatchSettings.STOP_FIRMWARE_REMINDERS, enabled));
         }
         addSection(column, "App", app);
 
