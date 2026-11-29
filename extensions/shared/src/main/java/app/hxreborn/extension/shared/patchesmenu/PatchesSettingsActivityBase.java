@@ -179,18 +179,19 @@ public abstract class PatchesSettingsActivityBase extends Activity {
     }
 
     protected final void confirmReset() {
-        showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle("Reset to defaults?")
-            .setMessage(PatchesMenuText.RESET_DESCRIPTION)
-            .setPositiveButton("Reset", (dialog, which) -> {
-                boolean saved = resetToDefaults();
-                refreshContent();
-                if (!saved) {
-                    Toast.makeText(this, "Couldn't reset. Try again.", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                confirmRestart();
-            })
-            .setNegativeButton("Cancel", null));
+        confirmReset(() -> {
+            boolean saved = resetToDefaults();
+            refreshContent();
+            if (!saved) {
+                Toast.makeText(this, "Couldn't reset. Try again.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            confirmRestart();
+        });
+    }
+
+    protected final void confirmReset(Runnable resetAction) {
+        showConfirmationDialog("Reset to defaults?", PatchesMenuText.RESET_DESCRIPTION, "Reset", "Cancel", resetAction);
     }
 
     public final int dialogTheme() {
@@ -199,10 +200,15 @@ public abstract class PatchesSettingsActivityBase extends Activity {
     }
 
     protected final void confirmRestart() {
-        showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle("Restart required")
-            .setMessage(restartMessage())
-            .setPositiveButton("Restart", (dialog, which) -> restartApp())
-            .setNegativeButton("Later", null));
+        showConfirmationDialog("Restart required", restartMessage(), "Restart", "Later", this::restartApp);
+    }
+
+    protected void showConfirmationDialog(String title, String message, String confirmLabel, String cancelLabel,
+            Runnable onConfirm) {
+        showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(title)
+            .setMessage(message)
+            .setPositiveButton(confirmLabel, (dialog, which) -> onConfirm.run())
+            .setNegativeButton(cancelLabel, null));
     }
 
     protected AlertDialog showDialog(AlertDialog.Builder builder) {
@@ -234,6 +240,10 @@ public abstract class PatchesSettingsActivityBase extends Activity {
 
     protected SharedPreferences preferencesForRestart() {
         return null;
+    }
+
+    protected final void restartWithSavedPreferences() {
+        restartApp();
     }
 
     private void restartApp() {
