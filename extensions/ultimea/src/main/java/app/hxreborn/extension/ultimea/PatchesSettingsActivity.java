@@ -214,6 +214,10 @@ public final class PatchesSettingsActivity
         return column;
     }
 
+    void refreshSettings() {
+        refreshContent();
+    }
+
     private void addSection(LinearLayout column, String title, LinearLayout card) {
         if (card.getChildCount() == 0) {
             return;

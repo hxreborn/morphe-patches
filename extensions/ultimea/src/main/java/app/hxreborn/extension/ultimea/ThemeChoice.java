@@ -20,11 +20,12 @@
  */
 package app.hxreborn.extension.ultimea;
 
-import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.Intent;
 import android.widget.LinearLayout;
 import android.widget.Toast;
+
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
 final class ThemeChoice {
 
@@ -34,21 +35,24 @@ final class ThemeChoice {
 
     private static final CharSequence[] CHOICES = { "Dark", "AMOLED" };
 
-    private final Activity activity;
+    private final PatchesSettingsActivity activity;
 
     private final SettingsRows rows;
 
-    ThemeChoice(Activity activity) {
+    ThemeChoice(PatchesSettingsActivity activity) {
         this.activity = activity;
         this.rows = new SettingsRows(activity, new SettingsStyle(activity));
     }
 
     void addTo(LinearLayout card) {
         int mode = ThemeSettings.getMode(this.activity);
-        this.rows.actionRow(card, "hx_ultimea_ic_patches", "Theme", (mode == AMOLED) ? "AMOLED" : "Dark", this::show);
+        this.rows.choiceRow(
+                card, "hx_ultimea_ic_patches", "Theme", (mode == AMOLED) ? "AMOLED" : "Dark", this.activity
+                    .setting(ThemeSettings.MODE, RestartPolicy.REQUIRED, () -> ThemeSettings.getMode(this.activity)),
+                this::show);
     }
 
-    private void show() {
+    private void show(RestartSetting change) {
         new AlertDialog.Builder(this.activity, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Theme")
             .setSingleChoiceItems(CHOICES, ThemeSettings.getMode(this.activity) - DARK, (dialog, which) -> {
                 int mode = which + DARK;
@@ -57,34 +61,14 @@ final class ThemeChoice {
                     return;
                 }
                 if (ThemeSettings.setMode(this.activity, mode)) {
-                    confirmRestart();
+                    this.activity.refreshSettings();
+                    change.changed();
                 } else {
                     Toast.makeText(this.activity, "Could not save theme", Toast.LENGTH_SHORT).show();
                 }
             })
             .setNegativeButton("Cancel", null)
             .show();
-    }
-
-    private void confirmRestart() {
-        CharSequence appName = this.activity.getApplicationInfo().loadLabel(this.activity.getPackageManager());
-        new AlertDialog.Builder(this.activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle("Restart required")
-            .setMessage(appName + " must restart to apply the change.")
-            .setPositiveButton("Restart", (dialog, which) -> restart())
-            .setNegativeButton("Later", (dialog, which) -> this.activity.recreate())
-            .show();
-    }
-
-    private void restart() {
-        Intent launch = this.activity.getPackageManager().getLaunchIntentForPackage(this.activity.getPackageName());
-        if (launch == null) {
-            return;
-        }
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        this.activity.startActivity(launch);
-        this.activity.finishAffinity();
-        Runtime.getRuntime().exit(0);
     }
 
 }
