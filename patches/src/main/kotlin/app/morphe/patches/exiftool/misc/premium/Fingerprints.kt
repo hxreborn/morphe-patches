@@ -53,7 +53,6 @@ internal object PhotoMapFragmentFingerprint : Fingerprint(
 
 internal object PhotoMapListFingerprint : Fingerprint(
     returnType = "V",
-    parameters = listOf("I", "Ljava/util/ArrayList;"),
     filters = listOf(resourceLiteral(ResourceType.STRING, "photo_map_loading_progress")),
 )
 

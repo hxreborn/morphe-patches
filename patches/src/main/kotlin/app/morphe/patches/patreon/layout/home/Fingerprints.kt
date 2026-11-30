@@ -6,8 +6,10 @@ package app.morphe.patches.patreon.layout.home
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.checkCast
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 internal fun launcherSectionItemsFingerprint(sectionSchema: String) = Fingerprint(
@@ -43,6 +45,28 @@ internal object FeedSectionItemStatesFingerprint : Fingerprint(
         methodCall(returnType = "Lcom/patreon/android/data/api/network/requestobject/FeedItemSchema;"),
         checkCast("Lcom/patreon/android/data/model/DataResult;"),
         methodCall(definingClass = "Lcom/patreon/android/data/model/DataResultKt;", name = "isNullFailure"),
+    ),
+)
+
+internal object DataResultSuccessToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(string("Success(data=")),
+    custom = { _, classDef -> classDef.sourceFile == "DataResult.kt" },
+)
+
+internal fun feedSectionItemStatesFingerprint(dataResult: String) = Fingerprint(
+    name = "invokeSuspend",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Lcom/patreon/android/data/api/network/requestobject/FeedSectionSchema;",
+        ),
+        methodCall(returnType = "Lcom/patreon/android/data/api/network/requestobject/FeedItemSchema;"),
+        checkCast(dataResult),
     ),
 )
 

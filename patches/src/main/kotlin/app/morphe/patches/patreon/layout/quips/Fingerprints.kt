@@ -5,13 +5,11 @@
 package app.morphe.patches.patreon.layout.quips
 
 import app.morphe.patcher.Fingerprint
-import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.string
 
 internal const val AUTO_PLAYBACK_SETTING = "Lcom/patreon/android/data/model/AutoPlaybackInFeedsSetting;"
 
 internal object AutoPlaybackSettingParserFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = AUTO_PLAYBACK_SETTING,
-    parameters = listOf("Ljava/lang/String;"),
-    custom = { _, classDef -> classDef.sourceFile == "FeedPostFeaturesUseCaseImpl.kt" },
+    filters = listOf(string("More than one value matching ")),
 )

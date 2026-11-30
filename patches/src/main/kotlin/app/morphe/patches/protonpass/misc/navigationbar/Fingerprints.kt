@@ -17,11 +17,16 @@ import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patches.shared.misc.proton.indexOfLastWriteOrNull
+import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -156,6 +161,17 @@ internal fun offsetModifierFingerprint(element: String) = Fingerprint(
 
 internal fun offsetElementType() = OffsetElementFingerprint.match().classDef.type
 
+private object HomeDrawerStateFingerprint : Fingerprint(
+    strings = listOf(", canOrganiseVaults="),
+)
+
+internal fun homeDrawerStateType() = HomeDrawerStateFingerprint.match().classDef.type
+
+internal fun homeDrawerContentFingerprint(state: String) = Fingerprint(
+    filters = listOf(contentPaddingCall, contentPaddingResult),
+    custom = { method, _ -> method.parameterTypes.any { it.toString() == state } },
+)
+
 internal object VelocityFingerprint : Fingerprint(
     strings = listOf(") px/sec"),
 )
@@ -212,14 +228,15 @@ internal val lazyItemsColumnCall = anyInstruction(
 )
 
 private const val HOME_ITEMS_CONSTRUCTOR_PARAMETERS = 12
+internal const val LIST_STATE_PARAMETER = 1
 
 internal object HomeItemsContentFingerprint : Fingerprint(
     strings = listOf("\$this\$AnimatedVisibility"),
     filters = listOf(lazyItemsColumnCall),
     custom = { method, classDef ->
         val listType = method.implementation?.instructions
-            ?.firstNotNullOfOrNull { ((it as? ReferenceInstruction)?.reference as? MethodReference)?.takeIf { call -> call.parameterTypes.size > 1 && call.returnType == "V" && call.parameterTypes.last() == "I" } }
-            ?.parameterTypes?.get(1)?.toString()
+            ?.firstOrNull { lazyItemsColumnCall.matches(method, it) }
+            ?.getReference<MethodReference>()?.parameterTypes?.get(LIST_STATE_PARAMETER)?.toString()
         classDef.methods.any { constructor ->
             constructor.name == "<init>" && constructor.parameterTypes.size >= HOME_ITEMS_CONSTRUCTOR_PARAMETERS &&
                 constructor.parameterTypes.first().toString() == listType
@@ -227,13 +244,28 @@ internal object HomeItemsContentFingerprint : Fingerprint(
     },
 )
 
+internal fun homeListStateType() =
+    HomePagedItemsContentFingerprint.match().itemsColumnCall().methodReference.parameterTypes[LIST_STATE_PARAMETER].toString()
+
 internal object HomePagedItemsContentFingerprint : Fingerprint(
     strings = listOf("homeLoading"),
-    filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT),
-        lazyItemsColumnCall,
-    ),
+    filters = listOf(lazyItemsColumnCall),
 )
+
+internal class ItemsColumnCall(val index: Int, val instruction: RegisterRangeInstruction) {
+    val methodReference: MethodReference get() = instruction.getReference<MethodReference>()!!
+}
+
+internal fun Match.itemsColumnCall(): ItemsColumnCall {
+    val instructions = method.instructions.toList()
+    return instructions.withIndex().mapNotNull { (index, instruction) ->
+        if (!lazyItemsColumnCall.matches(method, instruction)) return@mapNotNull null
+        val call = ItemsColumnCall(index, instruction as RegisterRangeInstruction)
+        val stateWrite = method.indexOfLastWriteOrNull(call.instruction.startRegister + LIST_STATE_PARAMETER, index)
+            ?.let { instructions[it] }
+        call.takeIf { stateWrite != null && stateWrite !is NarrowLiteralInstruction }
+    }.singleOrNull() ?: throw PatchException("Expected one list call with a list state in ${descriptor(method)}")
+}
 
 internal object PaddingValuesImplFingerprint : Fingerprint(
     name = "toString",

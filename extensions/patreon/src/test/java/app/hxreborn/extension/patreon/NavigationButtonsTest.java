@@ -2,7 +2,6 @@ package app.hxreborn.extension.patreon;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
@@ -39,13 +38,15 @@ public final class NavigationButtonsTest {
     }
 
     @Test
-    public void hiddenTabIsRemoved() {
+    public void hiddenTabIsRemovedFromList() {
         NavigationButtons.setHiddenByUser(NavigationButtons.LIBRARY, true);
         Object library = new Tab(NavigationButtons.LIBRARY);
         Object community = new Tab(NavigationButtons.COMMUNITY);
 
-        assertNull(NavigationButtons.visibleTab(library));
-        assertSame(community, NavigationButtons.visibleTab(community));
+        Object[] visible = NavigationButtons.visibleTabs(new Object[] { library, null, community });
+
+        assertEquals(1, visible.length);
+        assertSame(community, visible[0]);
     }
 
     @Test

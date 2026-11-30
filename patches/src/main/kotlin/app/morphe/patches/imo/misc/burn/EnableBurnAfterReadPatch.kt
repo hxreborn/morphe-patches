@@ -16,7 +16,7 @@ val enableBurnAfterReadPatch = patch(
     compatibleWith(AppCompatibilities.IMO)
 
     execute {
-        EnableBurnAfterReadForSendFingerprint.method.returnEarly(true)
-        EnableGroupBurnAfterReadForSendFingerprint.method.returnEarly(true)
+        EnableBurnAfterReadForSendFingerprint.methodUnlessRetired()?.returnEarly(true)
+        EnableGroupBurnAfterReadForSendFingerprint.methodUnlessRetired()?.returnEarly(true)
     }
 }

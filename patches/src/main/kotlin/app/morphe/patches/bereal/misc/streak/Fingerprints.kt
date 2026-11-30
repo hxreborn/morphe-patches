@@ -5,7 +5,9 @@
 package app.morphe.patches.bereal.misc.streak
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -15,6 +17,27 @@ internal object StreakRecoveryOfferEligibleToStringFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
     parameters = emptyList(),
     strings = listOf("Eligible(offerId="),
+)
+
+internal object ComebackRecoveryToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    strings = listOf("Comeback(offer="),
+)
+
+internal fun comebackRecoveryCreationFingerprint(comebackType: String, none: FieldReference) = Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        fieldAccess(reference = none, opcode = Opcode.SGET_OBJECT),
+        newInstance(comebackType),
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = comebackType,
+            name = "<init>",
+            location = MatchAfterImmediately(),
+        ),
+    ),
 )
 
 internal object StreakSaveOfferEligibleToStringFingerprint : Fingerprint(

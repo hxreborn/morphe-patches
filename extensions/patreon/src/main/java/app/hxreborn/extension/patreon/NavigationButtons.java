@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.patreon;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -79,8 +80,14 @@ public final class NavigationButtons {
         return "";
     }
 
-    public static Object visibleTab(Object tab) {
-        return (tab != null && isHidden(tab.toString())) ? null : tab;
+    public static Object[] visibleTabs(Object[] tabs) {
+        List<Object> visible = new ArrayList<>(tabs.length);
+        for (Object tab : tabs) {
+            if (tab != null && !isHidden(tab.toString())) {
+                visible.add(tab);
+            }
+        }
+        return visible.toArray();
     }
 
     public static boolean startsOnLibrary() {

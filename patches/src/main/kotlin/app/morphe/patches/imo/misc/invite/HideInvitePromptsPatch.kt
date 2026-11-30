@@ -61,7 +61,7 @@ val hideInvitePromptsPatch = patch(
 
         CallShareGuideFingerprint.method.returnEarly(false)
         ContactsInviteFingerprint.method.returnEarly(false)
-        DownloadFreeImoDialogFingerprint.method.returnEarly(false)
+        DownloadFreeImoDialogFingerprint.methodUnlessRetired()?.returnEarly(false)
         DownloadFreeImoTipsFingerprint.method.returnEarly(false)
         DownloadFreeImoTips2Fingerprint.method.returnEarly(false)
     }

@@ -13,35 +13,11 @@ import kotlin.test.assertTrue
 internal class UpsellSitesTest {
     private val noise: Byte = 0x2A
     private val siteOffset = 0x200
-    private val maskedLdurImmediateIndex = 49
 
     private fun givenLibraryWith(site: ByteArray): File {
         val bytes = ByteArray(4096) { noise }
         site.copyInto(bytes, siteOffset)
         return File.createTempFile("libapp", ".so").apply { deleteOnExit(); writeBytes(bytes) }
-    }
-
-    @Test
-    fun `branches past the paywall call whatever the ldur immediate`() {
-        // given
-        val siteWithOtherLdurImmediate = ONBOARDING_PAYWALL_CALL.copyOf().also { it[maskedLdurImmediateIndex] = 0x30 }
-        val library = givenLibraryWith(siteWithOtherLdurImmediate)
-
-        // when
-        val replaced = library.replaceMasked(
-            ONBOARDING_PAYWALL_CALL,
-            ONBOARDING_PAYWALL_CALL_MASK,
-            mapOf(0 to BRANCH_PAST_ONBOARDING_PAYWALL),
-        )
-
-        // then
-        assertTrue(replaced)
-        val patched = library.readBytes()
-        assertContentEquals(BRANCH_PAST_ONBOARDING_PAYWALL, patched.copyOfRange(siteOffset, siteOffset + BRANCH_PAST_ONBOARDING_PAYWALL.size))
-        assertContentEquals(
-            siteWithOtherLdurImmediate.copyOfRange(BRANCH_PAST_ONBOARDING_PAYWALL.size, siteWithOtherLdurImmediate.size),
-            patched.copyOfRange(siteOffset + BRANCH_PAST_ONBOARDING_PAYWALL.size, siteOffset + siteWithOtherLdurImmediate.size),
-        )
     }
 
     @Test

@@ -17,8 +17,8 @@ private const val FEATURE_FLAGS_CLASS = "${PATREON_EXTENSION_PACKAGE}FeatureFlag
 internal val featureFlagsPatch = patch {
     dependsOn(patreonFeatureFlagsExtensionPatch, patreonSettingsExtensionPatch)
     execute {
-        listOf(UserFlagCheckFingerprint, CampaignFlagCheckFingerprint).forEach { fingerprint ->
-            fingerprint.method.apply {
+        listOfNotNull(UserFlagCheckFingerprint.match(), CampaignFlagCheckFingerprint.matchOrNull()).forEach { match ->
+            match.method.apply {
                 addInstructionsWithLabels(
                     0,
                     """

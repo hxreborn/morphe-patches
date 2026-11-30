@@ -6,6 +6,7 @@ package app.morphe.patches.patreon.layout.promotions
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -14,6 +15,10 @@ import app.morphe.patches.patreon.misc.settings.PATREON_EXTENSION_PACKAGE
 import app.morphe.patches.patreon.misc.settings.markFeaturePatched
 import app.morphe.patches.patreon.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.smali.descriptor
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val UPGRADE_PROMOTIONS_CLASS = "${PATREON_EXTENSION_PACKAGE}UpgradePromotions;"
 
@@ -44,17 +49,24 @@ val hideUpgradePromotionsPatch: Patch = patch(
         }
 
         val upsellSheetState = UpsellSheetStateToStringFingerprint.classDef
-        val stateInterface = upsellSheetState.interfaces.single()
-        upsellStateDispatcherFingerprint(stateInterface).method.apply {
+        upsellStateDispatcherFingerprint(upsellSheetState.type).method.apply {
+            val stateRegister = if (AccessFlags.STATIC.isSet(accessFlags)) "p0" else "p1"
+            val returnInstructions = if (returnType == "V") {
+                "return-void"
+            } else {
+                val unit = instructions.mapNotNull { (it as? ReferenceInstruction)?.reference as? FieldReference }
+                    .first { it.definingClass == "Lkotlin/Unit;" }
+                "sget-object v0, ${descriptor(unit)}\nreturn-object v0"
+            }
             addInstructionsWithLabels(
                 0,
                 """
                     invoke-static { }, $UPGRADE_PROMOTIONS_CLASS->isHidden()Z
                     move-result v0
                     if-eqz v0, :keep_state
-                    instance-of v0, p0, ${upsellSheetState.type}
+                    instance-of v0, $stateRegister, ${upsellSheetState.type}
                     if-eqz v0, :keep_state
-                    return-void
+                    $returnInstructions
                 """,
                 ExternalLabel("keep_state", getInstruction(0)),
             )

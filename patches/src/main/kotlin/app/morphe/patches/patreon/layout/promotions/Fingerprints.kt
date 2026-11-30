@@ -5,8 +5,8 @@
 package app.morphe.patches.patreon.layout.promotions
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.instanceOf
 import app.morphe.patcher.string
-import com.android.tools.smali.dexlib2.AccessFlags
 
 internal object FeedBannerCardFingerprint : Fingerprint(
     definingClass = "Lcom/patreon/android/data/api/network/requestobject/FeedItemSchemaKt;",
@@ -20,9 +20,7 @@ internal object UpsellSheetStateToStringFingerprint : Fingerprint(
     filters = listOf(string("ShowFreeMembershipUpsellBottomSheet(campaignId=")),
 )
 
-internal fun upsellStateDispatcherFingerprint(stateInterface: String) = Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-    returnType = "V",
-    parameters = listOf(stateInterface, "L", "L", "L", "Lkotlin/jvm/functions/Function1;"),
-    custom = { _, classDef -> classDef.sourceFile == "FreeMembershipUpsellHandler.kt" },
+internal fun upsellStateDispatcherFingerprint(upsellSheetType: String) = Fingerprint(
+    filters = listOf(instanceOf(upsellSheetType)),
+    custom = { _, classDef -> classDef.type != upsellSheetType },
 )

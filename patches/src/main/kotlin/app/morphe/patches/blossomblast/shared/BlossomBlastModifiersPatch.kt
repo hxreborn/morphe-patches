@@ -22,8 +22,23 @@ import org.w3c.dom.Element
 
 internal const val MODIFIERS = "Lapp/hxreborn/extension/blossomblast/GameModifiers;"
 private const val GAME_LIBRARY = "lib/arm64-v8a/libBlossomFF.so"
-private const val GAME_LIBRARY_SHA256 = "1bc3bb08220612777091e8ea88137d90829c19f4a505f5030eccc5f636c24c8f"
-private const val GAME_BUILD_ID = "b4b8b2a2df4ca5fbe98f734511725652b11aad90"
+private class GameBuild(val sha256: String, val buildId: String)
+
+private val GAME_BUILDS = listOf(
+    GameBuild(
+        "1bc3bb08220612777091e8ea88137d90829c19f4a505f5030eccc5f636c24c8f",
+        "b4b8b2a2df4ca5fbe98f734511725652b11aad90",
+    ),
+    GameBuild(
+        "eda527d85ee14bbcf1976dc0e37173e0fd986d8f28bd06c6b36df2c09c66c935",
+        "d8de5be7f1ec9475cc5b5c621b9af856862ea9d5",
+    ),
+)
+
+private fun requireGameBuild(hash: String): GameBuild = GAME_BUILDS.firstOrNull { it.sha256 == hash }
+    ?: throw PatchException(
+        "Unsupported Blossom Blast native library: SHA-256 $hash, expected " + GAME_BUILDS.joinToString { it.sha256 },
+    )
 private const val BRIDGE_LIBRARY = "libblossomblast.so"
 private const val BRIDGE_DIRECTORY = "blossomblast"
 private const val ENGINE_TYPE_NAME = "N2ff7Console7Command6EngineE"
@@ -38,10 +53,7 @@ private val addModifiersLibraryPatch = patch {
     execute {
         val gameLibrary = resourceFile(GAME_LIBRARY)
         if (!gameLibrary.isFile) throw PatchException("Missing Blossom Blast native library")
-        val hash = gameLibrary.sha256Hex()
-        if (hash != GAME_LIBRARY_SHA256) {
-            throw PatchException("Unsupported Blossom Blast native library: SHA-256 $hash, expected $GAME_LIBRARY_SHA256")
-        }
+        requireGameBuild(gameLibrary.sha256Hex())
         document("AndroidManifest.xml").use { manifest ->
             val application = manifest.getElementsByTagName("application").item(0) as? Element
                 ?: throw PatchException("Blossom Blast manifest has no application element")
@@ -57,13 +69,14 @@ internal val blossomBlastModifiersPatch = patch {
     dependsOn(blossomblastGameModifiersExtensionPatch, addModifiersLibraryPatch)
 
     execute {
+        val gameBuild = requireGameBuild(resourceFile(GAME_LIBRARY).sha256Hex())
         val gameThread = NativeApplicationGameThreadFingerprint.originalMethod
         mutableClassDefBy(MODIFIERS).apply {
             replaceArrayStub(
                 "gameBuildId",
                 "B",
                 BYTE_WIDTH,
-                GAME_BUILD_ID.chunked(HEX_CHARACTERS_PER_BYTE).map { "0x${it}t" },
+                gameBuild.buildId.chunked(HEX_CHARACTERS_PER_BYTE).map { "0x${it}t" },
             )
             replaceStringStub("engineTypeName", ENGINE_TYPE_NAME)
             replaceStringStub("engineReference", ENGINE_REFERENCE)

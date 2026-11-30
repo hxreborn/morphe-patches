@@ -40,33 +40,6 @@ namespace {
 constexpr char LOG_TAG[] = "hxCandyCrush";
 constexpr size_t MAPS_LINE_SIZE = 512;
 constexpr size_t PERMISSION_TEXT_SIZE = 5;
-#if CANDY_CRUSH_SODA
-constexpr char GAME_LIBRARY[] = "libstritz.so";
-constexpr uintptr_t GAME_LIBRARY_SIZE = 84765280;
-constexpr uintptr_t GAME_INSTANCE_OFFSET = 0x50ff3e0;
-constexpr uintptr_t GAME_VTABLE_OFFSET = 0x4e350b0;
-constexpr uintptr_t UPDATER_VTABLE_OFFSET = 0x4df6a80;
-constexpr uintptr_t DELIVERY_VTABLE_OFFSET = 0x4e63740;
-constexpr uintptr_t DELIVERY_METHOD_OFFSET = 0x237c240;
-constexpr uintptr_t GAME_UPDATER_OFFSET = 0x290;
-constexpr uintptr_t UPDATER_SYSTEM_OFFSET = 0xa8;
-#else
-constexpr char GAME_LIBRARY[] = "libcandycrushsaga.so";
-constexpr uintptr_t GAME_LIBRARY_SIZE = 83963536;
-
-constexpr uintptr_t HANDLE_VTABLE_OFFSET = 0x4c837b0;
-constexpr uintptr_t GAME_INSTANCE_OFFSET = 0x5016d98;
-constexpr uintptr_t GAME_VTABLE_OFFSET = 0x4c84330;
-constexpr uintptr_t UPDATER_VTABLE_OFFSET = 0x4c84e18;
-constexpr uintptr_t SYSTEM_VTABLE_OFFSET = 0x4e9da48;
-constexpr uintptr_t DELIVERY_VTABLE_OFFSET = 0x4e9dc98;
-constexpr uintptr_t DELIVERY_METHOD_OFFSET = 0x38652d0;
-constexpr uintptr_t DELIVERY_MEMBER_OFFSET = 0x48;
-constexpr uintptr_t DELIVERY_SLOT_OFFSET = 0x68;
-constexpr uintptr_t GAME_UPDATER_OFFSET = 0x70;
-constexpr uintptr_t UPDATER_SYSTEM_OFFSET = 0x1d20;
-constexpr uintptr_t CONTEXT_OFFSET = 0xbd81e0;
-#endif
 constexpr uintptr_t BUILD_ID_OFFSET = 0x2e0;
 constexpr uintptr_t POINTER_ADDRESS_MASK = 0x00ffffffffffffff;
 constexpr size_t MAX_ITEMS = 16;
@@ -74,24 +47,90 @@ constexpr jint NOT_SUBMITTED = 0;
 constexpr jint SUBMITTED = 1;
 constexpr jint SUBMISSION_UNKNOWN = 2;
 #if CANDY_CRUSH_SODA
-constexpr std::array<uint8_t, 16> BUILD_ID = {
-    0x45, 0x5f, 0x62, 0x63, 0x0a, 0x53, 0xc9, 0x01,
-    0x04, 0x2a, 0x2f, 0x87, 0x86, 0x61, 0xff, 0x78,
-};
-constexpr std::array<uint32_t, 8> DELIVERY_SIGNATURE = {
-    0xa9ba7bfd, 0xa9016ffc, 0xa90267fa, 0xa9035ff8,
-    0xa90457f6, 0xa9054ff4, 0x910003fd, 0xd10ac3ff,
-};
+constexpr char GAME_LIBRARY[] = "libstritz.so";
 #else
-constexpr std::array<uint8_t, 16> BUILD_ID = {
-    0x85, 0x26, 0x5c, 0x8b, 0xa4, 0x5b, 0x0b, 0x97,
-    0x9b, 0x90, 0xf7, 0xa0, 0xc4, 0x5c, 0x58, 0x0b,
-};
-constexpr std::array<uint32_t, 8> DELIVERY_SIGNATURE = {
-    0xa9ba7bfd, 0xa9016ffc, 0xa90267fa, 0xa9035ff8,
-    0xa90457f6, 0xa9054ff4, 0xd10783ff, 0xd53bd048,
+constexpr char GAME_LIBRARY[] = "libcandycrushsaga.so";
+constexpr uintptr_t DELIVERY_SLOT_OFFSET = 0x68;
+#endif
+
+struct GameProfile {
+    uintptr_t librarySize;
+    std::array<uint8_t, 20> buildId;
+    size_t buildIdSize;
+    std::array<uintptr_t, 3> segmentAddresses;
+    std::array<uintptr_t, 3> segmentSizes;
+    std::array<uint32_t, 8> deliverySignature;
+    uintptr_t gameInstance;
+    uintptr_t gameVtable;
+    uintptr_t updaterVtable;
+    uintptr_t deliveryVtable;
+    uintptr_t deliveryMethod;
+    uintptr_t gameUpdater;
+    uintptr_t updaterSystem;
+    uintptr_t deliveryMember;
+#if CANDY_CRUSH_SODA
+    uintptr_t boosterMember;
+    uintptr_t livesMember;
+    uintptr_t boosterVtable;
+    uintptr_t livesVtable;
+    uintptr_t boosterGetter;
+#else
+    uintptr_t handleVtable;
+    uintptr_t systemVtable;
+    uintptr_t context;
+#endif
 };
 
+#if CANDY_CRUSH_SODA
+constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
+    {
+        84765280,
+        {0x45, 0x5f, 0x62, 0x63, 0x0a, 0x53, 0xc9, 0x01, 0x04, 0x2a, 0x2f, 0x87, 0x86, 0x61, 0xff, 0x78, 0xf7, 0x0d, 0x95, 0x9c},
+        20,
+        {0, 0x4dda4c0, 0x50d2490},
+        {0x4dd64c0, 0x2f4b40, 0x1eff00},
+        {0xa9ba7bfd, 0xa9016ffc, 0xa90267fa, 0xa9035ff8, 0xa90457f6, 0xa9054ff4, 0x910003fd, 0xd10ac3ff},
+        0x50ff3e0, 0x4e350b0, 0x4df6a80, 0x4e63740, 0x237c240,
+        0x290, 0xa8, 0x1548,
+        0x1528, 0x14f0, 0x4f07c60, 0x4f09b38, 0x2d7b2dc,
+    },
+    {
+        86468992,
+        {0x90, 0x19, 0xe5, 0x41, 0x42, 0xdf, 0x50, 0xa0, 0xac, 0xfe, 0x31, 0xf7, 0x0e, 0x0c, 0x82, 0xf5, 0x6a, 0x64, 0x16, 0xf1},
+        20,
+        {0, 0x4f6b130, 0x5272350},
+        {0x4f67130, 0x303ed0, 0x1ea380},
+        {0xa9ba7bfd, 0xa9016ffc, 0xa90267fa, 0xa9035ff8, 0xa90457f6, 0xa9054ff4, 0x910003fd, 0xd10ac3ff},
+        0x529df20, 0x4fc6ee0, 0x4f88b18, 0x4ff85a8, 0x2450320,
+        0x278, 0xa8, 0x1558,
+        0x1530, 0x14f8, 0x50a0ab0, 0x50a2978, 0x2e73c38,
+    },
+}};
+#else
+constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
+    {
+        83963536,
+        {0x85, 0x26, 0x5c, 0x8b, 0xa4, 0x5b, 0x0b, 0x97, 0x9b, 0x90, 0xf7, 0xa0, 0xc4, 0x5c, 0x58, 0x0b},
+        16,
+        {0, 0x4c80000, 0x500b920},
+        {0x4c7d930, 0x388000, 0x1adc98},
+        {0xa9ba7bfd, 0xa9016ffc, 0xa90267fa, 0xa9035ff8, 0xa90457f6, 0xa9054ff4, 0xd10783ff, 0xd53bd048},
+        0x5016d98, 0x4c84330, 0x4c84e18, 0x4e9dc98, 0x38652d0,
+        0x70, 0x1d20, 0x48,
+        0x4c837b0, 0x4e9da48, 0xbd81e0,
+    },
+    {
+        85487344,
+        {0xf7, 0x69, 0x5d, 0xd5, 0xa2, 0xed, 0xfe, 0xf3, 0xb7, 0xdd, 0xd6, 0x2e, 0x00, 0xbb, 0x27, 0x4e},
+        16,
+        {0, 0x4ddc000, 0x517f7d0},
+        {0x4dd9860, 0x3a0000, 0x1b1a28},
+        {0xa9ba7bfd, 0xa9016ffc, 0xa90267fa, 0xa9035ff8, 0xa90457f6, 0xa9054ff4, 0xd10783ff, 0xd53bd048},
+        0x518ae18, 0x4de0330, 0x4de0e18, 0x4ff8408, 0x38df900,
+        0x70, 0x1cd8, 0x48,
+        0x4ddf7b0, 0x4ff81b8, 0xc1e818,
+    },
+}};
 #endif
 
 struct Item {
@@ -133,24 +172,6 @@ static_assert(sizeof(Reward) == 0x30);
 static_assert(sizeof(Context) == 0x20);
 static_assert(offsetof(Context, gameRoundId) == 0x10);
 static_assert(offsetof(Context, hasGameRoundId) == 0x18);
-
-struct LoadSegment {
-    uintptr_t address;
-    uintptr_t size;
-    uint32_t flags;
-};
-
-constexpr std::array<LoadSegment, 3> LOAD_SEGMENTS = {{
-#if CANDY_CRUSH_SODA
-    {0, 0x4dd64c0, PF_R | PF_X},
-    {0x4dda4c0, 0x2f4b40, PF_R | PF_W},
-    {0x50d2490, 0x1eff00, PF_R | PF_W},
-#else
-    {0, 0x4c7d930, PF_R | PF_X},
-    {0x4c80000, 0x388000, PF_R | PF_W},
-    {0x500b920, 0x1adc98, PF_R | PF_W},
-#endif
-}};
 
 class ProcessMemory {
     struct Mapping {
@@ -200,30 +221,32 @@ public:
     }
 };
 
-bool mappedSegmentsMatch(uintptr_t base) {
+bool mappedSegmentsMatch(uintptr_t base, const GameProfile &profile) {
     struct Segments {
         uintptr_t base;
+        const GameProfile *profile;
         bool matched;
-    } segments = {base, false};
+    } segments = {base, &profile, false};
     dl_iterate_phdr([](dl_phdr_info *info, size_t, void *data) {
         auto &result = *static_cast<Segments *>(data);
         if (info->dlpi_addr != result.base) return 0;
+        constexpr std::array<uint32_t, 3> flags = {PF_R | PF_X, PF_R | PF_W, PF_R | PF_W};
         size_t count = 0;
         for (size_t index = 0; index < info->dlpi_phnum; index++) {
             const auto &header = info->dlpi_phdr[index];
             if (header.p_type != PT_LOAD) continue;
-            if (count >= LOAD_SEGMENTS.size()) return 1;
-            const auto &expected = LOAD_SEGMENTS[count++];
-            if (header.p_vaddr != expected.address || header.p_memsz != expected.size
-                    || header.p_flags != expected.flags) return 1;
+            if (count >= flags.size() || header.p_vaddr != result.profile->segmentAddresses[count]
+                    || header.p_memsz != result.profile->segmentSizes[count]
+                    || header.p_flags != flags[count]) return 1;
+            count++;
         }
-        result.matched = count == LOAD_SEGMENTS.size();
+        result.matched = count == flags.size();
         return 1;
     }, &segments);
     return segments.matched;
 }
 
-uintptr_t gameBase(const ProcessMemory &memory) {
+uintptr_t gameBase(const ProcessMemory &memory, const GameProfile *&profile) {
     void *handle = dlopen(GAME_LIBRARY, RTLD_NOW | RTLD_NOLOAD);
     if (handle == nullptr) return 0;
     std::unique_ptr<void, decltype(&dlclose)> library(handle, &dlclose);
@@ -231,26 +254,32 @@ uintptr_t gameBase(const ProcessMemory &memory) {
     Dl_info info = {};
     struct stat file = {};
     if (symbol == nullptr || dladdr(symbol, &info) == 0 || info.dli_fbase == nullptr
-            || info.dli_fname == nullptr || stat(info.dli_fname, &file) != 0
-            || file.st_size != GAME_LIBRARY_SIZE) return 0;
+            || info.dli_fname == nullptr || stat(info.dli_fname, &file) != 0) return 0;
+    const GameProfile *match = nullptr;
+    for (const auto &candidate : GAME_PROFILES) {
+        if (static_cast<uintptr_t>(file.st_size) == candidate.librarySize) match = &candidate;
+    }
+    if (match == nullptr) return 0;
     const uintptr_t base = reinterpret_cast<uintptr_t>(info.dli_fbase);
-    std::array<uint8_t, BUILD_ID.size()> id = {};
-    std::array<uint32_t, DELIVERY_SIGNATURE.size()> signature = {};
-    if (!mappedSegmentsMatch(base)
-            || !memory.readMemory(base + BUILD_ID_OFFSET, id.data(), id.size()) || id != BUILD_ID
-            || !memory.mapped(base + DELIVERY_METHOD_OFFSET, sizeof(signature), true)
-            || !memory.readMemory(base + DELIVERY_METHOD_OFFSET, signature.data(), sizeof(signature))
-            || signature != DELIVERY_SIGNATURE
+    std::array<uint8_t, 20> id = {};
+    std::array<uint32_t, 8> signature = {};
+    if (!mappedSegmentsMatch(base, *match)
+            || !memory.readMemory(base + BUILD_ID_OFFSET, id.data(), match->buildIdSize)
+            || std::memcmp(id.data(), match->buildId.data(), match->buildIdSize) != 0
+            || !memory.mapped(base + match->deliveryMethod, sizeof(signature), true)
+            || !memory.readMemory(base + match->deliveryMethod, signature.data(), sizeof(signature))
+            || signature != match->deliverySignature
 #if !CANDY_CRUSH_SODA
-            || !memory.mapped(base + HANDLE_VTABLE_OFFSET, sizeof(uintptr_t), false)
-            || !memory.mapped(base + GAME_INSTANCE_OFFSET, sizeof(uintptr_t), false)
-            || !memory.mapped(base + GAME_VTABLE_OFFSET, sizeof(uintptr_t), false)
-            || !memory.mapped(base + UPDATER_VTABLE_OFFSET, sizeof(uintptr_t), false)
-            || !memory.mapped(base + SYSTEM_VTABLE_OFFSET, sizeof(uintptr_t), false)
-            || !memory.mapped(base + DELIVERY_VTABLE_OFFSET + DELIVERY_SLOT_OFFSET, sizeof(uintptr_t), false)
-            || !memory.mapped(base + CONTEXT_OFFSET, sizeof(uint64_t), false)
+            || !memory.mapped(base + match->handleVtable, sizeof(uintptr_t), false)
+            || !memory.mapped(base + match->gameInstance, sizeof(uintptr_t), false)
+            || !memory.mapped(base + match->gameVtable, sizeof(uintptr_t), false)
+            || !memory.mapped(base + match->updaterVtable, sizeof(uintptr_t), false)
+            || !memory.mapped(base + match->systemVtable, sizeof(uintptr_t), false)
+            || !memory.mapped(base + match->deliveryVtable + DELIVERY_SLOT_OFFSET, sizeof(uintptr_t), false)
+            || !memory.mapped(base + match->context, sizeof(uint64_t), false)
 #endif
             ) return 0;
+    profile = match;
     return base;
 }
 
@@ -260,12 +289,6 @@ bool validObject(const ProcessMemory &memory, uintptr_t address, uintptr_t expec
 }
 
 #if CANDY_CRUSH_SODA
-constexpr uintptr_t BOOSTER_MEMBER_OFFSET = 0x1528;
-constexpr uintptr_t LIVES_MEMBER_OFFSET = 0x14f0;
-constexpr uintptr_t DELIVERY_MEMBER_OFFSET = 0x1548;
-constexpr uintptr_t BOOSTER_VTABLE_OFFSET = 0x4f07c60;
-constexpr uintptr_t LIVES_VTABLE_OFFSET = 0x4f09b38;
-constexpr uintptr_t BOOSTER_GETTER_OFFSET = 0x2d7b2dc;
 constexpr uintptr_t BOOSTER_QUANTITY_OFFSET = 0x20;
 constexpr uintptr_t LIVES_REPOSITORY_OFFSET = 8;
 constexpr uintptr_t IDENTITY_PROVIDER_OFFSET = 0x38;
@@ -290,28 +313,29 @@ struct PendingReward {
 
 std::array<PendingReward, REWARD_TYPES> pendingRewards = {};
 
-bool readSodaServices(const ProcessMemory &memory, uintptr_t base, uintptr_t &services) {
+bool readSodaServices(const ProcessMemory &memory, uintptr_t base, const GameProfile &profile,
+        uintptr_t &services) {
     uintptr_t game = 0;
     uintptr_t updater = 0;
-    return memory.readPointer(base + GAME_INSTANCE_OFFSET, game)
-            && validObject(memory, game, base + GAME_VTABLE_OFFSET)
-            && memory.readPointer(game + GAME_UPDATER_OFFSET, updater)
-            && validObject(memory, updater, base + UPDATER_VTABLE_OFFSET)
-            && memory.readPointer(updater + UPDATER_SYSTEM_OFFSET, services)
-            && memory.mapped(services, DELIVERY_MEMBER_OFFSET + sizeof(uintptr_t), false);
+    return memory.readPointer(base + profile.gameInstance, game)
+            && validObject(memory, game, base + profile.gameVtable)
+            && memory.readPointer(game + profile.gameUpdater, updater)
+            && validObject(memory, updater, base + profile.updaterVtable)
+            && memory.readPointer(updater + profile.updaterSystem, services)
+            && memory.mapped(services, profile.deliveryMember + sizeof(uintptr_t), false);
 }
 
-bool readSodaAmounts(const ProcessMemory &memory, uintptr_t base, uintptr_t services, PendingReward &reward,
-        bool lives, bool &active) {
+bool readSodaAmounts(const ProcessMemory &memory, uintptr_t base, const GameProfile &profile, uintptr_t services,
+        PendingReward &reward, bool lives, bool &active) {
     uintptr_t owner = 0;
-    if (!memory.readPointer(services + (lives ? LIVES_MEMBER_OFFSET : BOOSTER_MEMBER_OFFSET), owner)
-            || !validObject(memory, owner, base + (lives ? LIVES_VTABLE_OFFSET : BOOSTER_VTABLE_OFFSET))) return false;
+    if (!memory.readPointer(services + (lives ? profile.livesMember : profile.boosterMember), owner)
+            || !validObject(memory, owner, base + (lives ? profile.livesVtable : profile.boosterVtable))) return false;
     uintptr_t delivery = 0;
     uintptr_t provider = 0;
     uintptr_t providerVtable = 0;
     uintptr_t identityGetter = 0;
-    if (!memory.readPointer(services + DELIVERY_MEMBER_OFFSET, delivery)
-            || !validObject(memory, delivery, base + DELIVERY_VTABLE_OFFSET)
+    if (!memory.readPointer(services + profile.deliveryMember, delivery)
+            || !validObject(memory, delivery, base + profile.deliveryVtable)
             || !memory.readPointer(delivery + IDENTITY_PROVIDER_OFFSET, provider)
             || !memory.readPointer(provider, providerVtable)
             || !memory.readPointer(providerVtable + IDENTITY_GETTER_SLOT, identityGetter)
@@ -335,7 +359,7 @@ bool readSodaAmounts(const ProcessMemory &memory, uintptr_t base, uintptr_t serv
                 ? reinterpret_cast<int (*)(void *)>(remaining)(reinterpret_cast<void *>(repository)) : 0;
         return reward.expected[0] >= 0;
     }
-    auto getter = reinterpret_cast<void *(*)(void *, uint32_t)>(base + BOOSTER_GETTER_OFFSET);
+    auto getter = reinterpret_cast<void *(*)(void *, uint32_t)>(base + profile.boosterGetter);
     for (size_t index = 0; index < reward.count; index++) {
         const uintptr_t item = reinterpret_cast<uintptr_t>(getter(reinterpret_cast<void *>(owner), reward.ids[index]));
         if (item == 0 || !memory.readMemory(item + BOOSTER_QUANTITY_OFFSET,
@@ -346,13 +370,15 @@ bool readSodaAmounts(const ProcessMemory &memory, uintptr_t base, uintptr_t serv
 
 jint submit(uintptr_t handle, const Item *items, size_t count) {
     const ProcessMemory memory;
-    const uintptr_t base = gameBase(memory);
+    const GameProfile *profilePointer = nullptr;
+    const uintptr_t base = gameBase(memory, profilePointer);
     if (base == 0 || handle == 0) return NOT_SUBMITTED;
+    const GameProfile &profile = *profilePointer;
     uintptr_t services = 0;
     uintptr_t delivery = 0;
-    if (!readSodaServices(memory, base, services)
-            || !memory.readPointer(services + DELIVERY_MEMBER_OFFSET, delivery)
-            || !validObject(memory, delivery, base + DELIVERY_VTABLE_OFFSET)) return NOT_SUBMITTED;
+    if (!readSodaServices(memory, base, profile, services)
+            || !memory.readPointer(services + profile.deliveryMember, delivery)
+            || !validObject(memory, delivery, base + profile.deliveryVtable)) return NOT_SUBMITTED;
     const bool lives = count == 1 && items[0].id == LIVES_ITEM_ID;
     if (lives && items[0].amount > INT32_MAX / SECONDS_PER_MINUTE) return NOT_SUBMITTED;
     auto &pending = pendingRewards[lives ? 1 : 0];
@@ -361,7 +387,7 @@ jint submit(uintptr_t handle, const Item *items, size_t count) {
     reward.count = count;
     for (size_t index = 0; index < count; index++) reward.ids[index] = items[index].id;
     bool active = false;
-    if (!readSodaAmounts(memory, base, services, reward, lives, active)) return NOT_SUBMITTED;
+    if (!readSodaAmounts(memory, base, profile, services, reward, lives, active)) return NOT_SUBMITTED;
     for (size_t index = 0; index < count; index++) {
         const int64_t amount = items[index].amount * (lives ? SECONDS_PER_MINUTE : 1);
         if (amount <= 0 || reward.expected[index] > INT64_MAX - amount) return NOT_SUBMITTED;
@@ -372,7 +398,7 @@ jint submit(uintptr_t handle, const Item *items, size_t count) {
     auto *begin = const_cast<Item *>(items);
     Reward vector = {begin, begin + count, begin + count, {0, 0, 0}};
     auto deliver = reinterpret_cast<void (*)(void *, void *, const char *, int, int, const char *, bool)>(
-            base + DELIVERY_METHOD_OFFSET);
+            base + profile.deliveryMethod);
     try {
         deliver(reinterpret_cast<void *>(delivery), &vector, "", 0, REWARD_SOURCE, "", false);
     } catch (...) {
@@ -387,12 +413,13 @@ jint confirm(uint32_t firstId) {
     const auto &pending = pendingRewards[lives ? 1 : 0];
     if (pending.count == 0 || pending.ids[0] != firstId) return CONFIRMATION_FAILED;
     const ProcessMemory memory;
-    const uintptr_t base = gameBase(memory);
+    const GameProfile *profilePointer = nullptr;
+    const uintptr_t base = gameBase(memory, profilePointer);
     uintptr_t services = 0;
-    if (base == 0 || !readSodaServices(memory, base, services)) return CONFIRMATION_FAILED;
+    if (base == 0 || !readSodaServices(memory, base, *profilePointer, services)) return CONFIRMATION_FAILED;
     auto observed = pending;
     bool active = false;
-    if (!readSodaAmounts(memory, base, services, observed, lives, active)) return CONFIRMATION_FAILED;
+    if (!readSodaAmounts(memory, base, *profilePointer, services, observed, lives, active)) return CONFIRMATION_FAILED;
     if (lives && !active) return CONFIRMATION_PENDING;
     const int64_t elapsed = std::chrono::duration_cast<std::chrono::seconds>(
             std::chrono::steady_clock::now() - pending.submitted).count();
@@ -406,11 +433,13 @@ jint confirm(uint32_t firstId) {
 #else
 jint submit(uintptr_t handle, const Item *items, size_t count) {
     const ProcessMemory memory;
-    const uintptr_t base = gameBase(memory);
+    const GameProfile *profilePointer = nullptr;
+    const uintptr_t base = gameBase(memory, profilePointer);
     if (base == 0) {
         __android_log_print(ANDROID_LOG_WARN, LOG_TAG, "game library validation failed");
         return NOT_SUBMITTED;
     }
+    const GameProfile &profile = *profilePointer;
     if (handle == 0) {
         __android_log_print(ANDROID_LOG_WARN, LOG_TAG, "game handle is not ready");
         return NOT_SUBMITTED;
@@ -419,36 +448,36 @@ jint submit(uintptr_t handle, const Item *items, size_t count) {
     uintptr_t updater = 0;
     uintptr_t system = 0;
     uintptr_t method = 0;
-    if (!validObject(memory, handle, base + HANDLE_VTABLE_OFFSET)) {
+    if (!validObject(memory, handle, base + profile.handleVtable)) {
         __android_log_print(ANDROID_LOG_WARN, LOG_TAG, "game handle target mismatch");
         return NOT_SUBMITTED;
     }
-    if (!memory.readPointer(base + GAME_INSTANCE_OFFSET, game)
-            || !validObject(memory, game, base + GAME_VTABLE_OFFSET)) {
+    if (!memory.readPointer(base + profile.gameInstance, game)
+            || !validObject(memory, game, base + profile.gameVtable)) {
         __android_log_print(ANDROID_LOG_WARN, LOG_TAG, "game singleton is not ready");
         return NOT_SUBMITTED;
     }
-    if (!memory.readPointer(game + GAME_UPDATER_OFFSET, updater)
-            || !validObject(memory, updater, base + UPDATER_VTABLE_OFFSET)) {
+    if (!memory.readPointer(game + profile.gameUpdater, updater)
+            || !validObject(memory, updater, base + profile.updaterVtable)) {
         __android_log_print(ANDROID_LOG_WARN, LOG_TAG, "game updater is not ready");
         return NOT_SUBMITTED;
     }
-    if (!memory.readPointer(updater + UPDATER_SYSTEM_OFFSET, system)
-            || !validObject(memory, system, base + SYSTEM_VTABLE_OFFSET)
-            || !validObject(memory, system + DELIVERY_MEMBER_OFFSET, base + DELIVERY_VTABLE_OFFSET)
-            || !memory.readPointer(base + DELIVERY_VTABLE_OFFSET + DELIVERY_SLOT_OFFSET, method)
-            || method != base + DELIVERY_METHOD_OFFSET) {
+    if (!memory.readPointer(updater + profile.updaterSystem, system)
+            || !validObject(memory, system, base + profile.systemVtable)
+            || !validObject(memory, system + profile.deliveryMember, base + profile.deliveryVtable)
+            || !memory.readPointer(base + profile.deliveryVtable + DELIVERY_SLOT_OFFSET, method)
+            || method != base + profile.deliveryMethod) {
         __android_log_print(ANDROID_LOG_WARN, LOG_TAG, "game reward system is not ready");
         return NOT_SUBMITTED;
     }
     uint64_t contextValue = 0;
-    if (!memory.readMemory(base + CONTEXT_OFFSET, &contextValue, sizeof(contextValue))) return NOT_SUBMITTED;
+    if (!memory.readMemory(base + profile.context, &contextValue, sizeof(contextValue))) return NOT_SUBMITTED;
     auto *begin = const_cast<Item *>(items);
     Reward reward = {begin, begin + count, begin + count, {0, 0, 0}};
     Context context = {contextValue, 1, {}, 0, 1, {}};
     auto deliver = reinterpret_cast<void (*)(void *, void *, int, void *)>(method);
     try {
-        deliver(reinterpret_cast<void *>(system + DELIVERY_MEMBER_OFFSET), &reward, 1, &context);
+        deliver(reinterpret_cast<void *>(system + profile.deliveryMember), &reward, 1, &context);
     } catch (...) {
         __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, "reward submission result unknown");
         return SUBMISSION_UNKNOWN;
@@ -490,10 +519,11 @@ extern "C" JNIEXPORT jstring JNICALL
 Java_app_hxreborn_extension_candycrushsaga_Boosters_libraryPath(JNIEnv *env, jclass) {
     try {
         const ProcessMemory memory;
-        const uintptr_t base = gameBase(memory);
+        const GameProfile *profilePointer = nullptr;
+        const uintptr_t base = gameBase(memory, profilePointer);
         if (base == 0) return nullptr;
         Dl_info info = {};
-        if (dladdr(reinterpret_cast<void *>(base + DELIVERY_METHOD_OFFSET), &info) == 0
+        if (dladdr(reinterpret_cast<void *>(base + profilePointer->deliveryMethod), &info) == 0
                 || info.dli_fname == nullptr) return nullptr;
         return env->NewStringUTF(info.dli_fname);
     } catch (...) {

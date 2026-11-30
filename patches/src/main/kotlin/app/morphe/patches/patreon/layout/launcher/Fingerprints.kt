@@ -34,3 +34,22 @@ internal fun launcherTabsFingerprint(membershipsTab: String) = Fingerprint(
     ),
     custom = { _, classDef -> classDef.sourceFile == "LauncherV3ViewModel.kt" },
 )
+
+internal object HomeTabToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(string("Home")),
+    custom = { _, classDef -> classDef.sourceFile == "LauncherV3Contract.kt" },
+)
+
+internal fun launcherStateFingerprint(membershipsTab: String, homeTab: String) = Fingerprint(
+    parameters = listOf("L"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.SGET_OBJECT, definingClass = membershipsTab, type = membershipsTab),
+        fieldAccess(opcode = Opcode.SGET_OBJECT, definingClass = homeTab, type = homeTab),
+        methodCall(name = "contains", parameters = listOf("Ljava/lang/Object;")),
+        fieldAccess(opcode = Opcode.SGET_OBJECT, type = homeTab),
+    ),
+    custom = { _, classDef -> classDef.sourceFile == "LauncherV3ViewModel.kt" },
+)

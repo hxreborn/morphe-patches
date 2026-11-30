@@ -5,43 +5,23 @@
 package app.morphe.patches.bereal.misc.friends
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
+import app.morphe.patches.bereal.misc.settings.filterRegisterAfter
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
 import app.morphe.patches.bereal.misc.settings.returnEarlyWhen
 import app.morphe.patches.bereal.misc.settings.settingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val EXTENSION_CLASS = "${BEREAL_EXTENSION_PACKAGE}feed/FriendSuggestions;"
 private const val IS_REMOVED = "invoke-static { }, $EXTENSION_CLASS->removed()Z"
-
-private fun MutableMethod.filterRegisterAfter(index: Int, body: (register: Int, temp: Int) -> String) {
-    val register = when (val construction = getInstruction(index)) {
-        is FiveRegisterInstruction -> construction.registerC
-        is RegisterRangeInstruction -> construction.startRegister
-        else -> throw PatchException("Unexpected constructor call: ${construction.opcode}")
-    }
-    val temp = getFreeRegisterProvider(index + 1, 1).getFreeRegister4Bit()
-    addInstructionsWithLabels(
-        index + 1,
-        body(register, temp),
-        ExternalLabel("keep", getInstruction(index + 1)),
-    )
-}
 
 @Suppress("unused")
 val removeFriendSuggestionsPatch: Patch = patch(

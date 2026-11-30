@@ -25,11 +25,7 @@ internal object PublishEntitlementFingerprint : Fingerprint(
 internal object LoadStoredEntitlementFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
-    filters = listOf(
-        string("debugPro"),
-        string("storedVerdict"),
-        string("shared-subscription"),
-    ),
+    strings = listOf("debugPro", "storedVerdict", "shared-subscription"),
 )
 
 internal object ApplyPurchasesFingerprint : Fingerprint(

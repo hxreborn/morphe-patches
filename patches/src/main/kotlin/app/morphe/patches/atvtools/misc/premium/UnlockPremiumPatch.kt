@@ -19,7 +19,7 @@ val unlockPremiumPatch = patch(
     dependsOn(disableSignatureCheckPatch)
 
     execute {
-        val purchaseType = PurchaseGetProductsFingerprint.match().classDef.type
+        val purchaseType = PurchaseToStringFingerprint.match().classDef.type
 
         BillingHelperConstructorFingerprint.match().apply {
             val (_, _, purchasesFlowStore) = instructionMatches

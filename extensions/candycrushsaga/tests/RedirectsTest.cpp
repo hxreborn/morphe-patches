@@ -98,7 +98,7 @@ void check(size_t pages, size_t entries, std::set<int> injected, bool pending, b
 int main() {
     for (bool writable : {false, true}) {
         for (size_t entries : {size_t(1), size_t(13), size_t(14)}) {
-            const size_t pages = entries == 14 ? 2 : 1;
+            const size_t pages = entries == 14 ? 3 : 1;
             check(pages, entries, {}, false, writable);
             for (size_t index = 1; index <= pages; index++) {
                 check(pages, entries, {static_cast<int>(index)}, false, writable);

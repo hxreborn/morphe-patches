@@ -20,6 +20,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.protonpass.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.proton.indexOfLastWriteOrNull
 import app.morphe.patches.shared.misc.proton.literalWrittenTo
 import app.morphe.patches.shared.misc.proton.PASS_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.markFeaturePatched
@@ -27,6 +28,7 @@ import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -40,7 +42,6 @@ private const val NAVIGATION_BAR_CLASS = "Lapp/hxreborn/extension/protonpass/Nav
 private const val FIRST_PARAMETER_STABILITY_BITS = 0b1110L
 private const val LAST_FIVE_REGISTER_INVOKE_REGISTER = 15
 private const val PADDING_BOTTOM_ARGUMENT = 4
-private const val LIST_STATE_PARAMETER = 1
 
 @Suppress("unused")
 val hideNavigationBarOnScrollPatch: Patch = patch(
@@ -89,25 +90,17 @@ val hideNavigationBarOnScrollPatch: Patch = patch(
 }
 
 private fun hookListMeasurement() {
-    val listType = listOfNotNull(HomeItemsContentFingerprint.matchOrNull(), HomePagedItemsContentFingerprint.matchOrNull())
-        .firstOrNull()?.itemsColumnCall()?.methodReference?.parameterTypes?.get(LIST_STATE_PARAMETER)?.toString() ?: return
-    val measure = listStateMeasureFingerprint(listType).matchOrNull() ?: return
+    val measure = listStateMeasureFingerprint(homeListStateType()).match()
     val list = measure.classDef
-    val instructions = measure.method.instructions.toList()
-    val backwardState = (instructions.indexOfLast(::isBooleanValueOf) - 1 downTo 0).firstNotNullOfOrNull { index ->
-        (instructions[index] as? ReferenceInstruction)
-            ?.takeIf { it.opcode == Opcode.IGET_OBJECT }
-            ?.getReference<FieldReference>()
-            ?.takeIf { it.definingClass == list.type }
-    } ?: return
+    val backwardState = measure.method.canScrollBackwardState(list.type)
     val getters = list.methods.filter { it.name != "<init>" && it.returnType == "Z" && it.parameterTypes.isEmpty() }
     val canScrollBackward = getters.singleOrNull { getter ->
         getter.implementation?.instructions?.any { it.getReference<FieldReference>() == backwardState } == true
-    } ?: return
+    } ?: throw PatchException("Expected one getter reading ${descriptor(backwardState)}")
     val scrollInProgress = getters.filter { it != canScrollBackward }.singleOrNull { getter ->
         getter.implementation?.instructions?.none(::isBooleanValueOf) == true &&
             getter.implementation?.instructions?.none { it.getReference<MethodReference>()?.name == "booleanValue" } == true
-    } ?: return
+    } ?: throw PatchException("Expected one scroll-in-progress getter in ${list.type}")
     val extension = mutableClassDefBy(NAVIGATION_BAR_CLASS)
     listOf("isScrollInProgress" to scrollInProgress, "canScrollBackward" to canScrollBackward).forEach { (stub, getter) ->
         extension.replaceStub(
@@ -122,6 +115,24 @@ private fun hookListMeasurement() {
         )
     }
     measure.method.reportMeasuredList()
+}
+
+private fun Method.canScrollBackwardState(listType: String): FieldReference {
+    val instructions = implementation!!.instructions.toList()
+    val computedFlag = instructions.indices.filter { isBooleanValueOf(instructions[it]) }.singleOrNull { valueOf ->
+        val flag = (instructions[valueOf] as FiveRegisterInstruction).registerC
+        indexOfLastWriteOrNull(flag, valueOf)?.let { instructions[it].opcode != Opcode.IGET_BOOLEAN } == true
+    } ?: throw PatchException("Expected one computed boolean state write in ${descriptor(this)}")
+    val boxed = (instructions[computedFlag + 1] as OneRegisterInstruction).registerA
+    val store = (computedFlag + 2 until instructions.size).firstOrNull { index ->
+        (instructions[index] as? FiveRegisterInstruction)?.let { it.registerCount == 2 && it.registerD == boxed } == true
+    } ?: throw PatchException("No state store after instruction $computedFlag in ${descriptor(this)}")
+    return indexOfLastWriteOrNull((instructions[store] as FiveRegisterInstruction).registerC, store)
+        ?.let { instructions[it] }
+        ?.takeIf { it.opcode == Opcode.IGET_OBJECT }
+        ?.getReference<FieldReference>()
+        ?.takeIf { it.definingClass == listType }
+        ?: throw PatchException("No state field stored at instruction $store in ${descriptor(this)}")
 }
 
 private fun MutableMethod.reportMeasuredList() {

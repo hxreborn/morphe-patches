@@ -102,37 +102,44 @@ internal class AtvToolsSignatureCheckTargetTest {
     }
 
     @Test
-    fun `each check matches exactly one site and replaces it across the stock samples`() {
+    fun `each version's checks match exactly one site and replace it across the stock samples`() {
         val configured = System.getenv("ATVTOOLS_STOCK_XAPK")
         assumeTrue(configured != null, "ATVTOOLS_STOCK_XAPK is not set")
 
         configured!!.split(File.pathSeparatorChar).filter { it.isNotBlank() }.forEach { path ->
-            val xapk = File(path)
-            assertTrue(xapk.isFile, "configured stock XAPK does not exist: $xapk")
+            val stock = File(path)
+            assertTrue(stock.isFile, "configured stock does not exist: $stock")
 
-            val target = AtvToolsSignatureCheckTarget.targets.firstOrNull { nativeLibraryOf(xapk, it.libraryPath) != null }
-            assertTrue(target != null, "${xapk.name} has none of ${AtvToolsSignatureCheckTarget.targets.joinToString { it.libraryPath }}")
+            val libraryPaths = AtvToolsSignatureCheckTarget.targets.map { it.libraryPath }.distinct()
+            val libraries = libraryPaths.mapNotNull { libraryPath -> nativeLibraryOf(stock, libraryPath)?.let { libraryPath to it } }
+            assertTrue(libraries.isNotEmpty(), "${stock.name} has none of ${libraryPaths.joinToString()}")
 
-            val library = nativeLibraryOf(xapk, target.libraryPath)!!
-            val sites = target.checks.map { check ->
-                val hits = indicesOf(library, check.pattern)
-                assertEquals(1, hits.size, "${xapk.name}: ${check.name} matched ${hits.size} sites")
-                check to hits.single()
-            }
+            libraries.forEach { (libraryPath, library) ->
+                val matching = AtvToolsSignatureCheckTarget.targetsByVersion.filterValues { targets ->
+                    targets.filter { it.libraryPath == libraryPath }.any { target ->
+                        target.checks.all { indicesOf(library, it.pattern).size == 1 }
+                    }
+                }
+                assertEquals(1, matching.size, "${stock.name} $libraryPath matched the targets of ${matching.keys}")
 
-            target.applyTo(library)
+                val target = matching.values.single().single { it.libraryPath == libraryPath }
+                val sites = target.checks.map { check -> check to indicesOf(library, check.pattern).single() }
 
-            sites.forEach { (check, at) ->
-                assertTrue(
-                    regionMatches(library, at, check.replacement),
-                    "${xapk.name}: ${check.name} was not replaced at $at",
-                )
+                target.applyTo(library)
+
+                sites.forEach { (check, at) ->
+                    assertTrue(
+                        regionMatches(library, at, check.replacement),
+                        "${stock.name} $libraryPath: ${check.name} was not replaced at $at",
+                    )
+                }
             }
         }
     }
 
-    private fun nativeLibraryOf(xapk: File, path: String): ByteArray? {
-        ZipFile(xapk).use { outer ->
+    private fun nativeLibraryOf(stock: File, path: String): ByteArray? {
+        ZipFile(stock).use { outer ->
+            outer.getEntry(path)?.let { entry -> return outer.getInputStream(entry).readBytes() }
             outer.entries().asSequence().filter { it.name.endsWith(".apk") }.forEach { split ->
                 ZipInputStream(outer.getInputStream(split)).use { zip ->
                     generateSequence { zip.nextEntry }.forEach { entry ->

@@ -57,8 +57,6 @@ private val settingsHostActivity = ComponentHost(
 )
 private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
 private const val ROW_TITLE_PARAMETER = 0
-private const val ROW_ON_CLICK_PARAMETER = 5
-private const val ROW_COMPOSER_PARAMETER = 6
 
 private val logger = Logger.getLogger("app.morphe.patches.patreon.misc.settings")
 
@@ -92,8 +90,11 @@ private fun addPatchesSettingsRow() {
     val template = navigationRowMethod.getInstruction<RegisterRangeInstruction>(templateIndex)
     val templateRow = template.getReference<MethodReference>()!!
     val parameterTypes = templateRow.parameterTypes.map(CharSequence::toString)
+    val onClickParameter = parameterTypes.indexOfLast { it == "Lkotlin/jvm/functions/Function0;" }
+    val composerParameter = onClickParameter + 1
     if (parameterTypes[ROW_TITLE_PARAMETER] != "Ljava/lang/String;" ||
-        parameterTypes[ROW_ON_CLICK_PARAMETER] != "Lkotlin/jvm/functions/Function0;" ||
+        onClickParameter < 0 ||
+        composerParameter >= parameterTypes.lastIndex ||
         parameterTypes.any { it == "J" || it == "D" }
     ) {
         throw PatchException("Unexpected settings row signature ${descriptor(templateRow)}")
@@ -107,22 +108,22 @@ private fun addPatchesSettingsRow() {
     val mask = (navigationRowMethod.getInstruction(maskIndex) as? WideLiteralInstruction)?.wideLiteral
         ?: throw PatchException("No default-arguments mask before ${descriptor(templateRow)}")
 
-    val onClickType = parameterTypes[ROW_ON_CLICK_PARAMETER]
-    val assigned = setOf(ROW_TITLE_PARAMETER, ROW_ON_CLICK_PARAMETER, ROW_COMPOSER_PARAMETER, maskParameter)
+    val onClickType = parameterTypes[onClickParameter]
+    val assigned = setOf(ROW_TITLE_PARAMETER, onClickParameter, composerParameter, maskParameter)
     val settingsRow = rowClass.addMethod(
         SETTINGS_ROW_METHOD,
-        listOf(parameterTypes[ROW_COMPOSER_PARAMETER]),
+        listOf(parameterTypes[composerParameter]),
         "V",
         AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
         parameterTypes.size + 1,
         """
             ${(parameterTypes.indices - assigned).joinToString("\n") { "const/4 v$it, 0x0" }}
             const-string v$ROW_TITLE_PARAMETER, "$SETTINGS_ROW_TITLE"
-            const-class v$ROW_ON_CLICK_PARAMETER, $onClickType
-            invoke-static/range { v$ROW_ON_CLICK_PARAMETER .. v$ROW_ON_CLICK_PARAMETER }, $PATCHES_MENU_CLASS->settingsRowOnClick(Ljava/lang/Class;)Ljava/lang/Object;
-            move-result-object v$ROW_ON_CLICK_PARAMETER
-            check-cast v$ROW_ON_CLICK_PARAMETER, $onClickType
-            move-object/from16 v$ROW_COMPOSER_PARAMETER, p0
+            const-class v$onClickParameter, $onClickType
+            invoke-static/range { v$onClickParameter .. v$onClickParameter }, $PATCHES_MENU_CLASS->settingsRowOnClick(Ljava/lang/Class;)Ljava/lang/Object;
+            move-result-object v$onClickParameter
+            check-cast v$onClickParameter, $onClickType
+            move-object/from16 v$composerParameter, p0
             const v$maskParameter, $mask
             invoke-static/range { v0 .. v$maskParameter }, ${descriptor(templateRow)}
             return-void

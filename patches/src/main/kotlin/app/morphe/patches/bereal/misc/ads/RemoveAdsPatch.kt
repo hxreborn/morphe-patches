@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.bereal.misc.base.beRealBasePatch
@@ -16,11 +15,10 @@ import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.addFieldReader
+import app.morphe.patches.shared.misc.smali.parameterRegister
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import app.morphe.patches.shared.misc.extension.berealSponsoredPostsExtensionPatch
 
 private const val SPONSORED_FIELD = "isSponsored_"
@@ -87,18 +85,11 @@ val removeAdsPatch: Patch = patch(
 
         replaceSponsoredStub(feedPostEntries.map { it.classDef })
 
-        val experiment = ServerFeedAdsExperimentFingerprint.match()
-        val (resultInstance, _, _) = experiment.instructionMatches
-        val resultType = resultInstance.getInstruction<ReferenceInstruction>().getReference<TypeReference>()!!.type
-        experiment.method.addInstructions(
-            0,
-            """
-                new-instance p0, $resultType
-                const/16 p1, 0x0
-                invoke-direct/range { p0 .. p1 }, $resultType-><init>(Z)V
-                return-object p0
-            """,
-        )
+        val adsConfigType = AdsInFeedConfigToStringFingerprint.match().classDef.type
+        serverFeedAdsRequestFingerprint(adsConfigType).method.apply {
+            val adsConfig = parameterRegister(parameterTypes.indexOfFirst { it.toString() == adsConfigType })
+            addInstructions(0, "const/16 $adsConfig, 0x0")
+        }
     }
 }
 

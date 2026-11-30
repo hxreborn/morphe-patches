@@ -14,7 +14,7 @@ import app.morphe.util.childElementsSequence
 import org.w3c.dom.Element
 
 private const val BLACK = "#ff000000"
-private const val SKIN_FLAG_ITEM = "biui_skin_flag"
+private val SKIN_FLAG_ITEMS = setOf("biui_skin_flag", "biui_view_skin_flag")
 private const val DARK_SKIN_FLAG = "1"
 private const val ROW_SELECTOR = "hx_amoled_row_selector"
 private const val ROW_RIPPLE = "hx_amoled_row_ripple"
@@ -80,7 +80,7 @@ val amoledThemePatch = patch(
                 .associateBy { it.getAttribute("name") }
 
             fun Element.skinFlag() = generateSequence(this) { styles[it.getAttribute("parent").substringAfter("@style/")] }
-                .firstNotNullOfOrNull { style -> style.items().firstOrNull { it.getAttribute("name") == SKIN_FLAG_ITEM } }
+                .firstNotNullOfOrNull { style -> style.items().firstOrNull { it.getAttribute("name") in SKIN_FLAG_ITEMS } }
                 ?.textContent
 
             val darkStyles = styles.values.filter { it.skinFlag() == DARK_SKIN_FLAG }
@@ -91,7 +91,9 @@ val amoledThemePatch = patch(
             val missing = BLACK_ITEMS.keys - blackened.map { it.getAttribute("name") }.toSet()
             if (missing.isNotEmpty()) throw PatchException("Dark skin does not define $missing")
 
-            val darkSkins = darkStyles.filter { style -> style.items().any { it.getAttribute("name") == SKIN_FLAG_ITEM } }
+            val darkSkins = darkStyles.filter { style ->
+                style.items().any { it.getAttribute("name") in SKIN_FLAG_ITEMS || it.getAttribute("name") == CHAT_BACKGROUND_SOURCE }
+            }
             styles.values.forEach { style ->
                 val chatBackground = style.items().firstOrNull { it.getAttribute("name") == CHAT_BACKGROUND_SOURCE }
                 when {

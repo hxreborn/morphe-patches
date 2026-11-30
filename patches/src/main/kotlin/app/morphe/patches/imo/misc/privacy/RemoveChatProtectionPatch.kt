@@ -25,7 +25,7 @@ val removeChatProtectionPatch = patch(
 
     execute {
         val protectedMessage = ProtectedMessageFingerprint.match()
-        val protectionFlag = protectedMessage.instructionMatches.single().fieldReference
+        val protectionFlag = protectedMessage.instructionMatches.last().fieldReference
 
         fieldAccess(protectionFlag, Opcode.SPUT_BOOLEAN).matchAllMethodIndicesForEach { index ->
             val register = getInstruction<OneRegisterInstruction>(index).registerA
