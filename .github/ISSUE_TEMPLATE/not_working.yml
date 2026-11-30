@@ -625,12 +625,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.92.0"
         - "1.92.0-dev.5"
         - "1.92.0-dev.4"
         - "1.92.0-dev.3"
         - "1.92.0-dev.2"
         - "1.92.0-dev.1"
-        - "1.91.0"
         - "Older than these"
         # /generated
     validations:
