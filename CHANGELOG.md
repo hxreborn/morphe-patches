@@ -1,3 +1,11 @@
+## [1.93.1-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.93.1-dev.1...v1.93.1-dev.2) (2026-11-30)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** offer 1080p on titles that stream 480p ([f377580](https://github.com/hxreborn/morphe-patches/commit/f37758049d0c260b2a9ed77f281baf71d65565d5)), closes [#1120](https://github.com/hxreborn/morphe-patches/issues/1120)
+* **Pepper - Disable analytics:** block Usercentrics session pings ([d7a82af](https://github.com/hxreborn/morphe-patches/commit/d7a82af71221f0b86adef086ff586e63f242d62c))
+* **Pepper - Disable tracking vendors:** deny Ocular and Usercentrics ([8f51721](https://github.com/hxreborn/morphe-patches/commit/8f51721a5162d891528864723cee94f14187706a))
+
 ## [1.93.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.93.0...v1.93.1-dev.1) (2026-11-30)
 
 ### Bug Fixes
