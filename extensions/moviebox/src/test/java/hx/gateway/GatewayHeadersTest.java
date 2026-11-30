@@ -146,8 +146,8 @@ public final class GatewayHeadersTest {
                 return 45;
             }
         };
-        return BuildTag.fromCertificate("stock-certificate".getBytes(StandardCharsets.UTF_8), () -> 1700000000123L,
-                fixed);
+        return BuildTag.fromCertificate("stock-certificate".getBytes(StandardCharsets.UTF_8),
+                BuildTagFormat.MICROS_WITH_NONCE, () -> 1700000000123L, fixed);
     }
 
 }

@@ -24,10 +24,11 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
-import java.util.Locale;
 import java.util.Random;
 
+import android.content.Context;
 import android.util.Log;
+import hx.platform.HostConfig;
 import hx.platform.InstalledApp;
 import hx.util.Logs;
 import hx.util.Streams;
@@ -42,29 +43,39 @@ public final class BuildTag {
 
     private static final String CERTIFICATE_RESOURCE = "assets/" + CERTIFICATE_ASSET;
 
-    private static final String SALT = "oneroom";
-
-    private static final int RANDOM_BOUND = 1000;
-
-    private static final long MICROS_PER_MILLI = 1000L;
-
-    private static final long MILLIS_PER_SECOND = 1000L;
-
     private final String certificateSha256;
+
+    private final BuildTagFormat format;
 
     private final MillisClock clock;
 
     private final Random random;
 
-    private BuildTag(String certificateSha256, MillisClock clock, Random random) {
+    private BuildTag(String certificateSha256, BuildTagFormat format, MillisClock clock, Random random) {
         this.certificateSha256 = certificateSha256;
+        this.format = format;
         this.clock = clock;
         this.random = random;
     }
 
     public static BuildTag fromInstalledApp() {
+        BuildTagFormat format = readFormat();
+        return (format != null) ? fromInstalledApp(format) : null;
+    }
+
+    public static BuildTag fromInstalledApp(BuildTagFormat format) {
         byte[] certificate = readCertificate(BuildTag.class.getClassLoader());
-        return (certificate != null) ? fromCertificate(certificate) : null;
+        return (certificate != null) ? fromCertificate(certificate, format) : null;
+    }
+
+    private static BuildTagFormat readFormat() {
+        try {
+            Context context = InstalledApp.context();
+            return (context != null) ? HostConfig.read(context).buildTagFormat() : null;
+        } catch (IOException | ReflectiveOperationException ex) {
+            Log.e(Logs.TAG, "cannot read the build tag format", ex);
+            return null;
+        }
     }
 
     static byte[] readCertificate(ClassLoader loader) {
@@ -90,13 +101,13 @@ public final class BuildTag {
         }
     }
 
-    static BuildTag fromCertificate(byte[] certificate) {
-        return fromCertificate(certificate, System::currentTimeMillis, new Random());
+    static BuildTag fromCertificate(byte[] certificate, BuildTagFormat format) {
+        return fromCertificate(certificate, format, System::currentTimeMillis, new Random());
     }
 
-    static BuildTag fromCertificate(byte[] certificate, MillisClock clock, Random random) {
+    static BuildTag fromCertificate(byte[] certificate, BuildTagFormat format, MillisClock clock, Random random) {
         try {
-            return new BuildTag(Digests.sha256Hex(certificate), clock, random);
+            return new BuildTag(Digests.sha256Hex(certificate), format, clock, random);
         } catch (NoSuchAlgorithmException ex) {
             throw new IllegalStateException(ex);
         }
@@ -112,10 +123,8 @@ public final class BuildTag {
     }
 
     String next() {
-        long nowMillis = this.clock.nowMillis();
-        String timestamp = String.format(Locale.ROOT, "%d%06d%d", nowMillis / MILLIS_PER_SECOND,
-                (nowMillis % MILLIS_PER_SECOND) * MICROS_PER_MILLI, this.random.nextInt(RANDOM_BOUND));
-        String seed = this.certificateSha256 + SALT + timestamp;
+        String timestamp = this.format.timestamp(this.clock.nowMillis(), this.random);
+        String seed = this.certificateSha256 + this.format.salt() + timestamp;
         try {
             return timestamp + "." + Digests.md5Hex(seed.getBytes(StandardCharsets.UTF_8));
         } catch (NoSuchAlgorithmException ex) {

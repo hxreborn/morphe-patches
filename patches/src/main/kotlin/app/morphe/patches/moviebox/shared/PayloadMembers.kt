@@ -14,8 +14,21 @@
  */
 package app.morphe.patches.moviebox.shared
 
+import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.packageMetadata
+
+internal const val MOVIEBOX_4_0_03 = "4.0.03.1020.03"
+internal const val MOVIEBOX_4_0_04 = "4.0.04.1127.03"
+
 internal const val MEMBER_PROVIDER = "Lcom/transsion/member/MemberProvider;"
 internal const val PREMIUM_PROVIDER = "Lcom/transsion/member/premium/PremiumProvider;"
 
 internal const val UNLIMITED = Int.MAX_VALUE
 internal const val FREE = 0
+
+internal fun <T> Map<String, T>.forPatchedVersion(): T {
+    val version = packageMetadata.versionName
+    return get(version) ?: throw PatchException(
+        "MovieBox $version has no known member names. Patch one of: ${keys.joinToString()}",
+    )
+}

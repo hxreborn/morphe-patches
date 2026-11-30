@@ -60,7 +60,8 @@ public final class BuildTagTest {
     @Test
     public void joinsTheTimestampAndTheMd5OfTheCertificateDigestSaltAndTimestamp() {
         // given
-        BuildTag buildTag = BuildTag.fromCertificate(CERTIFICATE, () -> 1700000000123L, fixedRandom(45));
+        BuildTag buildTag = BuildTag.fromCertificate(CERTIFICATE, BuildTagFormat.MICROS_WITH_NONCE,
+                () -> 1700000000123L, fixedRandom(45));
 
         // when
         String tag = buildTag.next();
@@ -72,7 +73,8 @@ public final class BuildTagTest {
     @Test
     public void writesTheRandomPartWithoutPadding() {
         // given
-        BuildTag buildTag = BuildTag.fromCertificate(CERTIFICATE, () -> 1700000000007L, fixedRandom(7));
+        BuildTag buildTag = BuildTag.fromCertificate(CERTIFICATE, BuildTagFormat.MICROS_WITH_NONCE,
+                () -> 1700000000007L, fixedRandom(7));
 
         // when
         String tag = buildTag.next();
@@ -85,7 +87,8 @@ public final class BuildTagTest {
     public void readsTheClockAndTheRandomOnEveryTag() {
         // given
         long[] now = { 1700000000123L };
-        BuildTag buildTag = BuildTag.fromCertificate(CERTIFICATE, () -> now[0]++, fixedRandom(45));
+        BuildTag buildTag = BuildTag.fromCertificate(CERTIFICATE, BuildTagFormat.MICROS_WITH_NONCE, () -> now[0]++,
+                fixedRandom(45));
         String first = buildTag.next();
 
         // when
@@ -97,9 +100,35 @@ public final class BuildTagTest {
     }
 
     @Test
+    public void saltsTheMillisFormatWithItsOwnSalt() {
+        // given
+        BuildTag buildTag = BuildTag.fromCertificate(CERTIFICATE, BuildTagFormat.MILLIS, () -> 1796029650198L,
+                fixedRandom(45));
+
+        // when
+        String tag = buildTag.next();
+
+        // then
+        Assertions.assertThat(tag).isEqualTo("1796029650198.aea24dfe541128a44ccf2bd1a050f675");
+    }
+
+    @Test
+    public void padsTheMillisTimestampToThirteenDigits() {
+        // given
+        BuildTag buildTag = BuildTag.fromCertificate(CERTIFICATE, BuildTagFormat.MILLIS, () -> 1234567L,
+                fixedRandom(45));
+
+        // when
+        String tag = buildTag.next();
+
+        // then
+        Assertions.assertThat(tag).isEqualTo("0000001234567.c9dadf40ade63e1bc4e7778f51fce626");
+    }
+
+    @Test
     public void drawsATimestampedTagFromTheClock() {
         // given
-        BuildTag buildTag = BuildTag.fromCertificate(CERTIFICATE);
+        BuildTag buildTag = BuildTag.fromCertificate(CERTIFICATE, BuildTagFormat.MICROS_WITH_NONCE);
 
         // when
         String tag = buildTag.next();
