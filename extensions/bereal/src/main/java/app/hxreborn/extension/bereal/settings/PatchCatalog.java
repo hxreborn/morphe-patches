@@ -148,8 +148,8 @@ final class PatchCatalog {
                     FriendSuggestions.patchDescription(), PatchSettings.REMOVE_FRIEND_SUGGESTIONS, RestartPolicy.LIVE);
         }
         if (StreakPrompts.isPatchIncluded()) {
-            group.addExperimentalToggle("ic_bell_slash_fill", StreakPrompts.patchName(),
-                    StreakPrompts.patchDescription(), PatchSettings.REMOVE_STREAK_PROMPTS, RestartPolicy.LIVE);
+            group.addToggle("ic_bell_slash_fill", StreakPrompts.patchName(), StreakPrompts.patchDescription(),
+                    PatchSettings.REMOVE_STREAK_PROMPTS, RestartPolicy.LIVE);
         }
         if (Promotions.isPatchIncluded()) {
             group.addToggle("ic_rating_star_fill", Promotions.patchName(), Promotions.patchDescription(),
