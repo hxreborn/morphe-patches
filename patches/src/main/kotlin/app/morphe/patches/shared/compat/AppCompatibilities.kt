@@ -2215,7 +2215,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "872a79aa71a501d4ca5be37addba5b6f8f958d58220b74799151df424ae831f0",
         ),
-        targets = listOf(AppTarget(version = "3.4.7", versionCode = 84, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "3.4.7", versionCode = 84, minSdk = 26),
+            AppTarget(version = "3.5.0", versionCode = 86, minSdk = 26),
+        ),
     )
 
     val SPIKE_STATS = Compatibility(
