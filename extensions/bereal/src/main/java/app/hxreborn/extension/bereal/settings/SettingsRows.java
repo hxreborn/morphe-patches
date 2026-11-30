@@ -96,10 +96,10 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         card.addView(divider, params);
     }
 
-    Row switchRow(LinearLayout card, String iconName, String title, String description, String chip,
-            BooleanSetting setting, RestartSetting change, Runnable onChanged) {
+    Row switchRow(LinearLayout card, String iconName, String title, String description, BooleanSetting setting,
+            RestartSetting change, Runnable onChanged) {
         final HostToggle toggle = displayToggle(setting.get());
-        final Row row = baseRow(card, iconName, title, description, chip, chip, toggle);
+        final Row row = baseRow(card, iconName, title, description, null, toggle);
         toggle.setOnCheckedChangeListener((button, checked) -> {
             setting.save(checked);
             onChanged.run();
@@ -123,7 +123,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     Row alwaysOnRow(LinearLayout card, String iconName, String title, String description) {
         final HostToggle toggle = displayToggle(true);
         toggle.setEnabled(false);
-        final Row row = baseRow(card, iconName, title, description, "always on", null, toggle);
+        final Row row = baseRow(card, iconName, title, description, "always on", toggle);
         row.view.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override
             @SuppressWarnings({ "NullableProblems", "deprecation" })
@@ -139,24 +139,24 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     Row action(LinearLayout card, String iconName, String title, String description, Runnable action) {
-        final Row row = baseRow(card, iconName, title, description, null, null, null);
+        final Row row = baseRow(card, iconName, title, description, null, null);
         row.view.setAccessibilityDelegate(buttonDelegate());
         pressable(row.view, action);
         return row;
     }
 
     Row textRow(LinearLayout card, String iconName, String title, String description) {
-        return baseRow(card, iconName, title, description, null, null, null);
+        return baseRow(card, iconName, title, description, null, null);
     }
 
     Row value(LinearLayout card, String iconName, String title, String value) {
-        final Row row = baseRow(card, iconName, title, "", null, null, null);
+        final Row row = baseRow(card, iconName, title, "", null, null);
         row.setValue(value);
         return row;
     }
 
     private Row baseRow(LinearLayout card, String iconName, String title, String description, String spokenState,
-            String chip, View trailing) {
+            View trailing) {
         if (card.getChildCount() > 0) {
             divider(card);
         }
@@ -166,12 +166,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         labels.setOrientation(LinearLayout.VERTICAL);
         labels.addView(this.style.text(title, SettingsStyle.ROW_TITLE_SP, SettingsStyle.PRIMARY_TEXT,
                 this.style.fonts.medium));
-        if (chip != null) {
-            final LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            chipParams.topMargin = this.style.dp(4);
-            labels.addView(this.style.chip(chip), chipParams);
-        }
         final TextView value = this.style.text("", SettingsStyle.BODY_SP, SettingsStyle.PRIMARY_TEXT,
                 this.style.fonts.regular);
         value.setPadding(0, this.style.dp(2), 0, 0);

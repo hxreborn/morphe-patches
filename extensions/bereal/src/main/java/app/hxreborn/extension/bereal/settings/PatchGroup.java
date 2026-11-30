@@ -42,28 +42,23 @@ final class PatchGroup {
     }
 
     void addToggle(String iconName, String title, String description, BooleanSetting setting, RestartPolicy policy) {
-        this.rows.add(new Row(Kind.TOGGLE, iconName, title, description, setting, policy, null, null));
-    }
-
-    void addExperimentalToggle(String iconName, String title, String description, BooleanSetting setting,
-            RestartPolicy policy) {
-        this.rows.add(new Row(Kind.TOGGLE, iconName, title, description, setting, policy, "Experimental", null));
+        this.rows.add(new Row(Kind.TOGGLE, iconName, title, description, setting, policy, null));
     }
 
     void addLocation(String iconName, String title, String description, BooleanSetting setting, RestartPolicy policy) {
-        this.rows.add(new Row(Kind.LOCATION, iconName, title, description, setting, policy, null, null));
+        this.rows.add(new Row(Kind.LOCATION, iconName, title, description, setting, policy, null));
     }
 
     void addFolder(String iconName, String title, String description, RestartPolicy policy) {
-        this.rows.add(new Row(Kind.FOLDER, iconName, title, description, null, policy, null, null));
+        this.rows.add(new Row(Kind.FOLDER, iconName, title, description, null, policy, null));
     }
 
     void addAction(String iconName, String title, String description, Consumer<Context> action) {
-        this.rows.add(new Row(Kind.ACTION, iconName, title, description, null, RestartPolicy.LIVE, null, action));
+        this.rows.add(new Row(Kind.ACTION, iconName, title, description, null, RestartPolicy.LIVE, action));
     }
 
     void addAlwaysOn(String iconName, String title, String description) {
-        this.rows.add(new Row(Kind.ALWAYS_ON, iconName, title, description, null, RestartPolicy.LIVE, null, null));
+        this.rows.add(new Row(Kind.ALWAYS_ON, iconName, title, description, null, RestartPolicy.LIVE, null));
     }
 
     boolean isEmpty() {
@@ -104,19 +99,16 @@ final class PatchGroup {
 
         final RestartPolicy restartPolicy;
 
-        final String chip;
-
         final Consumer<Context> action;
 
         private Row(Kind kind, String iconName, String title, String description, BooleanSetting setting,
-                RestartPolicy policy, String chip, Consumer<Context> action) {
+                RestartPolicy policy, Consumer<Context> action) {
             this.kind = kind;
             this.iconName = iconName;
             this.title = title;
             this.description = description;
             this.setting = setting;
             this.restartPolicy = policy;
-            this.chip = chip;
             this.action = action;
         }
 

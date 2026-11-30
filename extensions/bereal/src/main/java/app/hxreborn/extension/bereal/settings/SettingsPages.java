@@ -132,7 +132,7 @@ final class SettingsPages {
                 this.rows.alwaysOnRow(card, spec.iconName, spec.title, spec.description);
                 break;
             default:
-                this.rows.switchRow(card, spec.iconName, spec.title, spec.description, spec.chip, spec.setting,
+                this.rows.switchRow(card, spec.iconName, spec.title, spec.description, spec.setting,
                         this.host.setting(spec.setting.key, spec.restartPolicy, spec.setting::get),
                         this::refreshStatus);
                 break;
@@ -144,7 +144,7 @@ final class SettingsPages {
                 this.host.setting(PatchSettings.LOCATION_LATITUDE.key, RestartPolicy.LIVE,
                         () -> new java.util.ArrayList<>(java.util.Arrays.asList(PatchSettings.LOCATION_LATITUDE.get(),
                                 PatchSettings.LOCATION_LONGITUDE.get(), PatchSettings.LOCATION_LABEL.get()))));
-        final SettingsRows.Row row = this.rows.switchRow(card, spec.iconName, spec.title, spec.description, spec.chip,
+        final SettingsRows.Row row = this.rows.switchRow(card, spec.iconName, spec.title, spec.description,
                 spec.setting, this.host.setting(spec.setting.key, spec.restartPolicy, spec.setting::get), () -> {
                     refreshStatus();
                     location.refresh();

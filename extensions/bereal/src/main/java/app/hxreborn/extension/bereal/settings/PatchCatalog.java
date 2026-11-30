@@ -156,7 +156,7 @@ final class PatchCatalog {
                     PatchSettings.REMOVE_PROMOTIONS, RestartPolicy.LIVE);
         }
         if (FriendsOfFriendsPrompts.isPatchIncluded()) {
-            group.addExperimentalToggle("ic_person_2_badge_plus_fill", FriendsOfFriendsPrompts.patchName(),
+            group.addToggle("ic_person_2_badge_plus_fill", FriendsOfFriendsPrompts.patchName(),
                     FriendsOfFriendsPrompts.patchDescription(), PatchSettings.REMOVE_FRIENDS_OF_FRIENDS_PROMPTS,
                     RestartPolicy.LIVE);
         }
