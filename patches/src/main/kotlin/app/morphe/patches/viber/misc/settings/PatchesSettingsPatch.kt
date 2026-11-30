@@ -96,6 +96,7 @@ internal val patchesSettingsPatch = patch {
             mapOf(
                 "remove_chat_payments" to "money_off",
                 "remove_deleted_message_notices" to "speaker_notes_off",
+                "keep_deleted_messages" to "download",
                 "hide_image_remix" to "auto_awesome",
                 "remove_list_gaps" to "vertical_align_center",
                 "remove_typing_privacy_banner" to "speaker_notes_off",

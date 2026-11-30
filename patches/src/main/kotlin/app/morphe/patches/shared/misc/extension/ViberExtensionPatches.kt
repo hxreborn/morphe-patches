@@ -36,6 +36,11 @@ internal val viberDisappearingMediaPrivacyExtensionPatch = patch {
     extendWith("extensions/hxreborn/viber-disappearing-media-privacy.mpe")
 }
 
+internal val viberKeepDeletedMessagesExtensionPatch = patch {
+    dependsOn(viberSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/viber-keep-deleted-messages.mpe")
+}
+
 internal val viberRemoveListGapsExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
     extendWith("extensions/hxreborn/viber-remove-list-gaps.mpe")
