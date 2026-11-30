@@ -2001,7 +2001,10 @@ internal object AppCompatibilities {
         packageName = "ru.iiec.pydroid3",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x3776AB,
-        targets = listOf(AppTarget(version = "8.6_arm64", versionCode = 1133, minSdk = 23)),
+        targets = listOf(
+            AppTarget(version = "8.6_arm64", versionCode = 1133, minSdk = 23),
+            AppTarget(version = "8.72_arm64", versionCode = 1136, minSdk = 23),
+        ),
     )
 
     val IIEC_APPS = arrayOf(CXXDROID, JVDROID, PYDROID)
