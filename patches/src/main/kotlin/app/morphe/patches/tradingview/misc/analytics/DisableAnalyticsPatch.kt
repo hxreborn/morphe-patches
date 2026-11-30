@@ -5,6 +5,7 @@
 package app.morphe.patches.tradingview.misc.analytics
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
@@ -13,10 +14,12 @@ import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
 import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
 import app.morphe.patches.shared.misc.analytics.putApplicationMetaData
+import app.morphe.patches.shared.misc.extension.tradingviewDisableAnalyticsExtensionPatch
 import app.morphe.patches.shared.misc.manifest.removeUsesPermissions
 import app.morphe.patches.shared.misc.smali.addMethod
+import app.morphe.patches.tradingview.misc.settings.markPatchApplied
+import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
 import com.android.tools.smali.dexlib2.AccessFlags
-import app.morphe.patches.shared.misc.extension.tradingviewDisableAnalyticsExtensionPatch
 
 private const val ANALYTICS_REQUEST_DESCRIPTOR = "Lapp/hxreborn/extension/tradingview/AnalyticsRequest;"
 private const val WEB_VIEW_DESCRIPTOR = "Landroid/webkit/WebView;"
@@ -33,7 +36,7 @@ private val advertisingIdPermissions = setOf(
 )
 
 @Suppress("unused")
-val disableAnalyticsPatch = patch(
+val disableAnalyticsPatch: Patch = patch(
     name = "Disable analytics",
     description = "Disables Firebase Analytics and Sessions, Snowplow, network telemetry and the advertising ID.",
 ) {
@@ -44,7 +47,9 @@ val disableAnalyticsPatch = patch(
         disableFirebaseSessionsPatch,
     )
     compatibleWith(AppCompatibilities.TRADINGVIEW)
+    dependsOn(patchesSettingsPatch)
     execute {
+        markPatchApplied("disableAnalytics", disableAnalyticsPatch)
         NetworkTelemetryInitializationFingerprint.method.returnEarly()
         SnowPlowTrackerInitializationFingerprint.method.returnEarly()
         AnalyticsServiceConstructorFingerprint.method.addInstructions(

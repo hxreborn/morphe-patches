@@ -1,0 +1,104 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+package app.morphe.patches.tradingview.misc.settings
+
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.util.getFreeRegisterProvider
+import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.shared.misc.addAppliedPatchMetadata
+import app.morphe.patches.shared.misc.extension.tradingviewSettingsExtensionPatch
+import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
+import app.morphe.util.ResourceGroup
+import app.morphe.util.asSequence
+import app.morphe.util.copyResources
+import org.w3c.dom.Element
+import java.util.logging.Logger
+
+private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/tradingview/AppliedPatches;"
+private const val SETTINGS_STYLE_CLASS = "Lapp/hxreborn/extension/tradingview/SettingsStyle;"
+private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/tradingview/PatchesMenu;"
+private const val SETTINGS_ROW_TITLE = "hxreborn patches"
+private const val SETTINGS_MENU = "res/menu/menu_settings.xml"
+private const val ANCHOR_ITEM_ID = "@id/menu_languages"
+private const val CONTEXT_TYPE = "Landroid/content/Context;"
+private val ICON_RESOURCES = arrayOf(
+    "hx_tradingview_ic_patches.xml",
+    "hx_tradingview_ic_community.xml",
+    "hx_tradingview_ic_reset.xml",
+    "hx_tradingview_ic_info.xml",
+)
+
+private val logger = Logger.getLogger("app.morphe.patches.tradingview.misc.settings")
+
+internal fun markPatchApplied(key: String, patch: Patch) = addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)
+
+private val settingsEntryPatch = patch {
+    execute {
+        copyResources("tradingview", ResourceGroup("drawable", *ICON_RESOURCES))
+        document(SETTINGS_MENU).use { menu ->
+            val anchor = menu.getElementsByTagName("item").asSequence().filterIsInstance<Element>()
+                .singleOrNull { it.getAttribute("android:id") == ANCHOR_ITEM_ID }
+            if (anchor == null) {
+                logger.warning("Skipped the patches settings row: $ANCHOR_ITEM_ID is not in $SETTINGS_MENU")
+                return@use
+            }
+            val entry = menu.createElement("item")
+            entry.setAttribute("android:icon", "@drawable/hx_tradingview_ic_patches")
+            entry.setAttribute("android:title", SETTINGS_ROW_TITLE)
+            anchor.parentNode.insertBefore(entry, anchor.nextSibling)
+        }
+    }
+}
+
+internal val patchesSettingsPatch = patch {
+    dependsOn(tradingviewSettingsExtensionPatch, settingsEntryPatch)
+
+    execute {
+        mutableClassDefBy(SETTINGS_STYLE_CLASS).apply {
+            replaceResourceIdStubs(
+                ResourceType.ATTR,
+                mapOf(
+                    "backgroundAttr" to "colorBackground",
+                    "cardAttr" to "colorBackgroundChip",
+                    "textAttr" to "colorText",
+                    "secondaryTextAttr" to "colorContentDescription",
+                    "accentAttr" to "colorPrimary",
+                    "rippleAttr" to "colorControlHighlight",
+                    "regularFontAttr" to "fontRegular",
+                    "mediumFontAttr" to "fontMedium",
+                ),
+            )
+            replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("backIconDrawable" to "ic_back"))
+        }
+
+        val match = SettingsMenuSelectionFingerprint.matchOrNull()
+        val contextField = match?.classDef?.fields?.singleOrNull { it.type == CONTEXT_TYPE }
+        if (contextField == null) {
+            logger.warning("Skipped the patches settings row hook: the settings menu click handler changed")
+            return@execute
+        }
+        match.method.apply {
+            val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
+            addInstructionsWithLabels(
+                0,
+                """
+                    iget-object v$register, p0, $contextField
+                    invoke-static { p1, v$register }, $PATCHES_MENU_CLASS->openIfSelected(Landroid/view/MenuItem;$CONTEXT_TYPE)Z
+                    move-result v$register
+                    if-eqz v$register, :host
+                    const/4 v$register, 0x0
+                    return v$register
+                """,
+                ExternalLabel("host", getInstruction(0)),
+            )
+        }
+    }
+}

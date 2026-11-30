@@ -6,6 +6,14 @@ package app.morphe.patches.shared.misc.extension
 
 import app.morphe.patcher.patch.patch
 
+internal val tradingviewAppliedPatchesExtensionPatch = patch {
+    extendWith("extensions/hxreborn/tradingview-applied-patches.mpe")
+}
+
+internal val tradingviewSettingsExtensionPatch = patch {
+    dependsOn(tradingviewAppliedPatchesExtensionPatch, sharedPatchesMenuExtensionPatch, sharedHostedComponentsExtensionPatch)
+    extendWith("extensions/hxreborn/tradingview-settings.mpe")
+}
 
 internal val tradingviewDisableAnalyticsExtensionPatch = patch {
     extendWith("extensions/hxreborn/tradingview-disable-analytics.mpe")

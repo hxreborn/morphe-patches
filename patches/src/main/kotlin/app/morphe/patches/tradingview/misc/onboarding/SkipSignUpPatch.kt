@@ -5,17 +5,22 @@
 package app.morphe.patches.tradingview.misc.onboarding
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.tradingview.misc.settings.markPatchApplied
+import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
 
 @Suppress("unused")
-val skipSignUpPatch = patch(
+val skipSignUpPatch: Patch = patch(
     name = "Skip sign-up screen",
     description = "Opens the app without signing in. Sign in later from the menu.",
 ) {
     compatibleWith(AppCompatibilities.TRADINGVIEW)
+    dependsOn(patchesSettingsPatch)
 
     execute {
+        markPatchApplied("skipSignUp", skipSignUpPatch)
         OnboardingAvailabilityFingerprint.method.addInstructions(
             0,
             """
