@@ -1479,6 +1479,17 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "5.1", versionCode = 19502, minSdk = 29)),
     )
 
+    val NETWORK_MANAGER = Compatibility(
+        name = "Network Manager",
+        packageName = "com.eakteam.networkmanager.pro",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xFFE105,
+        signatures = setOf(
+            "1cc857da28741d2960a535d146df3967dc60854cd21d1635d024850c17a2184f",
+        ),
+        targets = listOf(AppTarget(version = "32.0.1-PRO", versionCode = 3201, minSdk = 23)),
+    )
+
     val NETWORKFLOW = Compatibility(
         name = "NetworkFlow",
         packageName = "com.evozi.network",
