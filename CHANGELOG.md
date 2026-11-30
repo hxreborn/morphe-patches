@@ -1,3 +1,10 @@
+## [1.93.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.93.0...v1.93.1-dev.1) (2026-11-30)
+
+### Bug Fixes
+
+* **BeReal - Remove Friends of Friends prompts:** remove experimental tag ([d8829d0](https://github.com/hxreborn/morphe-patches/commit/d8829d071ddf970e076baa834a70c1506b183f1d))
+* **BeReal - Remove streak prompts:** remove experimental tag ([63447ae](https://github.com/hxreborn/morphe-patches/commit/63447ae928503e2046dc329ce0126d312526181c))
+
 ## [1.93.0](https://github.com/hxreborn/morphe-patches/compare/v1.92.0...v1.93.0) (2026-11-30)
 
 ### Bug Fixes
