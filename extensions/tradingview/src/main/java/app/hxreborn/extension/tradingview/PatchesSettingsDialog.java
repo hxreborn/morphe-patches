@@ -146,6 +146,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 PatchSettings.HIDE_COMMUNITY_TAB);
         addSwitch(interfaceCard, "hx_tradingview_ic_brokers", AppliedPatches.HIDE_BROKER_UI,
                 PatchSettings.HIDE_BROKER_UI);
+        addSwitch(interfaceCard, "hx_tradingview_ic_ideas", AppliedPatches.HIDE_MINDS_IDEAS_TABS,
+                PatchSettings.HIDE_MINDS_IDEAS_TABS);
         addSection(column, "Interface", interfaceCard);
         LinearLayout menuCard = this.rows.card();
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_MENU_ROWS)) {

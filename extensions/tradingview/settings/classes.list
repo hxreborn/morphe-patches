@@ -5,3 +5,4 @@ app/hxreborn/extension/tradingview/PatchSwitch
 app/hxreborn/extension/tradingview/PatchesSettingsDialog
 app/hxreborn/extension/tradingview/SettingsRows
 app/hxreborn/extension/tradingview/SettingsStyle
+app/hxreborn/extension/tradingview/SymbolTabs

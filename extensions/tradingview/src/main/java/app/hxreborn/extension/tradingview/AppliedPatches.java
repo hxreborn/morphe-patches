@@ -33,9 +33,11 @@ public final class AppliedPatches {
 
     public static final String HIDE_MENU_ROWS = "hideMenuRows";
 
+    public static final String HIDE_MINDS_IDEAS_TABS = "hideMindsIdeasTabs";
+
     private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList("disableAnalytics",
             "fixGoogleSignIn", "gmsCoreSupport", "hideAds", HIDE_BROKER_UI, HIDE_COMMUNITY_TAB, HIDE_MENU_ROWS,
-            "hideUpgradePromotions", "skipChartTour", "skipSignUp", "unlockChartFeatures"));
+            HIDE_MINDS_IDEAS_TABS, "hideUpgradePromotions", "skipChartTour", "skipSignUp", "unlockChartFeatures"));
 
     private AppliedPatches() {
     }

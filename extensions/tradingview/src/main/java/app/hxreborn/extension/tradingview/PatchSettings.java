@@ -39,6 +39,8 @@ final class PatchSettings {
 
     static final String HIDE_RATE_US = "hide_rate_us";
 
+    static final String HIDE_MINDS_IDEAS_TABS = "hide_minds_ideas_tabs";
+
     private PatchSettings() {
     }
 
