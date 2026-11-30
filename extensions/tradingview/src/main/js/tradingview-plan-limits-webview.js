@@ -6,12 +6,324 @@
   var REPLAY_CREATE_PREFIX = '{"m":"replay_create_session"';
   var REPLAY_DELETE_PREFIX = '{"m":"replay_delete_session"';
   var SERVER_LIMITED_FEATURES = [
-    'BAR_REPLAY_INTRADAY', 'BAR_REPLAY_1S', 'BAR_REPLAY_1T',
+    'BAR_REPLAY_1S', 'BAR_REPLAY_1T',
     'SERVER_SIDE_ALERTS', 'NEWS_ALERTS', 'ALERTS_AI_CREATION', 'ALERTS_MULTICONDITIONS', 'ALERTS_ON_SECONDS',
     'ALERTS_NO_EXPIRATION', 'ALERTS_WEBHOOK', 'ALERTS_ON_EARNINGS', 'ALERTS_ON_FUNDAMENTAL_METRICS',
     'MULTIPLE_WATCHLISTS', 'IMPORT_WATCHLISTS', 'WATCHLIST_SYMBOLS',
     'MULTICOLOR_FLAGGED_SYMBOLS', 'MULTIFLAGGED_SYMBOLS_LISTS'
   ];
+  var serverIntradayReplayPlans = {};
+  var NativeWebSocket = window.WebSocket;
+  var FRAME = '~m~';
+  var LOOKBACK_BARS = 1500;
+  var LOCAL_COMMANDS = ['replay_step', 'replay_start', 'replay_stop', 'replay_reset'];
+  function localReplaySeconds(resolution) {
+    var plan = (window.user && window.user.pro_plan) || 'free';
+    if (serverIntradayReplayPlans[plan] || !/^\d+$/.test(resolution)) return 0;
+    return Number(resolution) * 60;
+  }
+  function decodeFrames(data) {
+    var bodies = [];
+    while (data) {
+      var end = data.indexOf(FRAME, FRAME.length);
+      var length = Number(data.substring(FRAME.length, end));
+      if (data.indexOf(FRAME) !== 0 || end < 0 || !(length >= 0) || end + FRAME.length + length > data.length) return null;
+      bodies.push(data.substr(end + FRAME.length, length));
+      data = data.substring(end + FRAME.length + length);
+    }
+    return bodies;
+  }
+  function encodeFrames(bodies) {
+    var data = '';
+    for (var i = 0; i < bodies.length; i++) data += FRAME + bodies[i].length + FRAME + bodies[i];
+    return data;
+  }
+  function frame(method, params) {
+    return encodeFrames([JSON.stringify({m: method, p: params})]);
+  }
+  function filterFrames(data, keep) {
+    var bodies = decodeFrames(data);
+    if (!bodies) return data;
+    var kept = [];
+    for (var i = 0; i < bodies.length; i++) {
+      var message = bodies[i].charAt(0) === '{' ? parseMessage(bodies[i]) : null;
+      var body = message ? keep(message, bodies[i]) : bodies[i];
+      if (body) kept.push(body);
+    }
+    return encodeFrames(kept);
+  }
+  function parseMessage(body) {
+    try { return originalParse(body); } catch (e) { return null; }
+  }
+  function attachLocalReplay(socket) {
+    var nativeSend = socket.send;
+    var nativeOnMessageSetter = Object.getOwnPropertyDescriptor(NativeWebSocket.prototype, 'onmessage').set;
+    var pageOnMessage = null;
+    var replayPoints = {};
+    var replaySymbols = {};
+    var autoplayTimers = {};
+    var localCharts = {};
+    function deliver(method, params) {
+      if (pageOnMessage) pageOnMessage.call(socket, {data: frame(method, params)});
+    }
+    function deliverLater(method, params) {
+      setTimeout(function () { deliver(method, params); }, 0);
+    }
+    function sendToServer(method, params) {
+      nativeSend.call(socket, frame(method, params));
+    }
+    function hasLocalCharts() {
+      for (var id in localCharts) return true;
+      return false;
+    }
+    function sessionCharts(session) {
+      var charts = [];
+      for (var id in localCharts) if (localCharts[id].session === session) charts.push(localCharts[id]);
+      return charts;
+    }
+    function firstIndex(chart) {
+      var first = Infinity;
+      for (var index in chart.times) first = Math.min(first, Number(index));
+      return first;
+    }
+    function cutIndex(chart) {
+      var point = replayPoints[chart.session];
+      var cut = -Infinity;
+      for (var index in chart.times) {
+        if (chart.times[index] + chart.seconds - 1 <= point) cut = Math.max(cut, Number(index));
+      }
+      return cut === -Infinity ? Math.min(0, firstIndex(chart)) - 1 : cut;
+    }
+    function marksUpTo(marks, index) {
+      return marks.filter(function (mark) { return mark[2] <= index; });
+    }
+    function storeAndTrimRows(chart, objects, cut) {
+      for (var id in objects) {
+        var object = objects[id];
+        var key = object.s ? 's' : object.st ? 'st' : null;
+        if (!key) continue;
+        var stored = chart.objects[id] || (chart.objects[id] = {key: key, rows: {}, meta: {}});
+        for (var field in object) if (field !== key && field !== 'lbs') stored.meta[field] = object[field];
+        var shown = [];
+        for (var r = 0; r < object[key].length; r++) {
+          var row = object[key][r];
+          stored.rows[row.i] = row;
+          if (row.i <= cut) shown.push(row);
+        }
+        object[key] = shown;
+        delete object.lbs;
+      }
+    }
+    function recordTimescale(chart, scale) {
+      if (!scale || typeof scale.index !== 'number') return;
+      if (scale.changes) for (var k = 0; k < scale.changes.length; k++) chart.times[scale.index + k] = scale.changes[k];
+      if (scale.marks) chart.marks = scale.marks;
+      chart.zoffset = scale.zoffset || 0;
+    }
+    function trimTimescale(scale, cut) {
+      if (!scale) return;
+      if (scale.index > cut + 1) {
+        scale.index = cut + 1;
+        scale.changes = [];
+      } else if (scale.changes) {
+        scale.changes = scale.changes.slice(0, cut + 1 - scale.index);
+      }
+      if (scale.marks) scale.marks = marksUpTo(scale.marks, cut);
+    }
+    function filterIncoming(message, body) {
+      var params = message.p;
+      if (message.m === 'replay_point') replayPoints[params[0]] = params[1];
+      if (message.m === 'replay_ok' && params[1] === 'hx_sync') return null;
+      var chart = params && localCharts[params[0]];
+      if (!chart) return body;
+      if (message.m === 'symbol_resolved' && String(params[1]).indexOf('hx_') === 0) return null;
+      if (message.m === 'series_timeframe' || message.m === 'tickmark_update') return null;
+      if (message.m === 'series_completed') {
+        if (params[2] === 'streaming') params[2] = 'replay';
+        if (chart.cutSeriesPending) setTimeout(function () { deliverCutSeries(chart); }, 0);
+      } else if (message.m === 'timescale_update' || message.m === 'du') {
+        var isTimescale = message.m === 'timescale_update';
+        if (isTimescale) recordTimescale(chart, params[2]);
+        var cut = cutIndex(chart);
+        if (isTimescale) trimTimescale(params[2], cut);
+        storeAndTrimRows(chart, params[1], cut);
+      } else {
+        return body;
+      }
+      return JSON.stringify(message);
+    }
+    function deliverRange(chart, from, to, includeGraphics) {
+      var start = Math.max(from, firstIndex(chart));
+      var objects = {};
+      for (var id in chart.objects) {
+        var stored = chart.objects[id];
+        var rows = [];
+        for (var i = start; i <= to; i++) if (stored.rows[i]) rows.push(stored.rows[i]);
+        if (!rows.length) continue;
+        var object = {};
+        for (var field in stored.meta) if (includeGraphics || field !== 'ns') object[field] = stored.meta[field];
+        object[stored.key] = rows;
+        objects[id] = object;
+      }
+      var changes = [];
+      for (var t = start; t <= to; t++) changes.push(chart.times[t]);
+      deliver('timescale_update', [chart.id, objects, {
+        index: start,
+        zoffset: chart.zoffset || 0,
+        changes: changes,
+        marks: marksUpTo(chart.marks, to),
+        index_diff: [],
+        last_session_switches: {}
+      }]);
+    }
+    function deliverCutSeries(chart) {
+      if (localCharts[chart.id] !== chart) return;
+      chart.cutSeriesPending = firstIndex(chart) === Infinity;
+      if (chart.cutSeriesPending) return;
+      deliverRange(chart, -Infinity, cutIndex(chart), true);
+      deliver('series_completed', [chart.id, chart.seriesParams[1], 'replay', chart.seriesParams[2], {rt_update_period: 1}]);
+    }
+    function stepSession(session) {
+      var charts = sessionCharts(session);
+      var cuts = charts.map(cutIndex);
+      var next = Infinity;
+      for (var c = 0; c < charts.length; c++) {
+        var nextTime = charts[c].times[cuts[c] + 1];
+        if (nextTime !== undefined) next = Math.min(next, nextTime + charts[c].seconds - 1);
+      }
+      if (next === Infinity) {
+        stopAutoplay(session);
+        deliver('replay_data_end', [session]);
+        return;
+      }
+      replayPoints[session] = next;
+      for (var k = 0; k < charts.length; k++) {
+        var after = cutIndex(charts[k]);
+        if (after > cuts[k]) deliverRange(charts[k], cuts[k] + 1, after, false);
+      }
+      deliver('replay_point', [session, next]);
+    }
+    function stopAutoplay(session) {
+      if (autoplayTimers[session]) clearInterval(autoplayTimers[session]);
+      autoplayTimers[session] = null;
+    }
+    function requestLocalSeries(params, isCreate) {
+      var chartSession = params[0];
+      var symbolId = params[3];
+      var replay = replaySymbols[chartSession + '|' + symbolId];
+      var seconds = localReplaySeconds(params[4]);
+      if (!replay || !seconds || replayPoints[replay.session] === undefined) {
+        delete localCharts[chartSession];
+        return false;
+      }
+      var plainId = 'hx_' + symbolId;
+      if (!replay.plainSymbolResolved) {
+        replay.plainSymbolResolved = true;
+        sendToServer('resolve_symbol', [chartSession, plainId, '=' + JSON.stringify(replay.symbol)]);
+      }
+      if (!(replay.session in autoplayTimers)) autoplayTimers[replay.session] = null;
+      var point = replayPoints[replay.session];
+      var seriesParams = params.slice();
+      seriesParams[3] = plainId;
+      seriesParams[isCreate ? 6 : 5] = 'r,' + (point - seconds * LOOKBACK_BARS) + ':' + point;
+      localCharts[chartSession] = {id: chartSession, session: replay.session, seconds: seconds, seriesParams: seriesParams,
+        times: {}, objects: {}, marks: [], cutSeriesPending: true};
+      sendToServer(isCreate ? 'create_series' : 'modify_series', seriesParams);
+      return true;
+    }
+    function filterOutgoing(message, body) {
+      var params = message.p || [];
+      var method = message.m;
+      if (method === 'resolve_symbol') {
+        var symbol = parseMessage(String(params[2]).substring(1));
+        if (symbol && symbol.replay) replaySymbols[params[0] + '|' + params[1]] = {session: symbol.replay, symbol: symbol.symbol};
+        return body;
+      }
+      if (method === 'create_series' || method === 'modify_series') return requestLocalSeries(params, method === 'create_series') ? null : body;
+      if (method === 'chart_delete_session') delete localCharts[params[0]];
+      if (method === 'request_more_tickmarks' && localCharts[params[0]]) return null;
+      var session = params[0];
+      var isLocalSession = session in autoplayTimers;
+      if (method === 'replay_reset') replayPoints[session] = params[2];
+      if (method === 'replay_add_series' || method === 'replay_remove_series') {
+        if (!localReplaySeconds(params[3])) {
+          if (isLocalSession && method === 'replay_add_series') sendToServer('replay_reset', [session, 'hx_sync', replayPoints[session]]);
+          return body;
+        }
+        if (!isLocalSession) autoplayTimers[session] = null;
+        deliverLater('replay_ok', [session, params[1]]);
+        if (method === 'replay_add_series') {
+          deliverLater('replay_resolutions', [session, params[3], params[3]]);
+          setTimeout(function () { sessionCharts(session).forEach(deliverCutSeries); }, 0);
+        }
+        return null;
+      }
+      if (method === 'replay_delete_session') {
+        stopAutoplay(session);
+        delete autoplayTimers[session];
+        sessionCharts(session).forEach(function (chart) { delete localCharts[chart.id]; });
+        return body;
+      }
+      if (!isLocalSession || !sessionCharts(session).length || LOCAL_COMMANDS.indexOf(method) < 0) return body;
+      deliverLater('replay_ok', [session, params[1]]);
+      if (method !== 'replay_step') stopAutoplay(session);
+      if (method === 'replay_step') {
+        setTimeout(function () { for (var n = 0; n < (params[2] || 1); n++) stepSession(session); }, 0);
+      } else if (method === 'replay_start') {
+        autoplayTimers[session] = setInterval(function () { stepSession(session); }, params[2] || 1000);
+      } else {
+        deliverLater('replay_point', [session, replayPoints[session]]);
+      }
+      return null;
+    }
+    socket.send = function (data) {
+      if (typeof data !== 'string') return nativeSend.apply(socket, arguments);
+      var kept;
+      try {
+        kept = filterFrames(data, filterOutgoing);
+      } catch (e) {
+        kept = data;
+      }
+      if (kept) nativeSend.call(socket, kept);
+    };
+    socket.addEventListener('close', function () {
+      for (var session in autoplayTimers) stopAutoplay(session);
+      localCharts = {};
+    });
+    Object.defineProperty(socket, 'onmessage', {
+      configurable: true,
+      get: function () { return pageOnMessage; },
+      set: function (handler) {
+        pageOnMessage = handler;
+        nativeOnMessageSetter.call(socket, handler && function (event) {
+          var data = event.data;
+          if (typeof data !== 'string' || data.indexOf(FRAME) !== 0) return handler.call(socket, event);
+          if (data.indexOf('"replay_') < 0 && !hasLocalCharts()) return handler.call(socket, event);
+          var kept;
+          try {
+            kept = filterFrames(data, filterIncoming);
+          } catch (e) {
+            kept = data;
+          }
+          if (kept) handler.call(socket, {data: kept});
+        });
+      }
+    });
+  }
+  function ChartWebSocket(url, protocols) {
+    var socket = arguments.length > 1 ? new NativeWebSocket(url, protocols) : new NativeWebSocket(url);
+    if (String(url).indexOf('/socket.io/websocket') >= 0) {
+      try {
+        attachLocalReplay(socket);
+      } catch (e) {
+        return socket;
+      }
+    }
+    return socket;
+  }
+  ChartWebSocket.prototype = NativeWebSocket.prototype;
+  ['CONNECTING', 'OPEN', 'CLOSING', 'CLOSED'].forEach(function (name) { ChartWebSocket[name] = NativeWebSocket[name]; });
+  window.WebSocket = ChartWebSocket;
   Object.defineProperty(window, 'WEBSOCKET_HOST', {
     configurable: true,
     get: function () { return CHART_HOST; },
@@ -78,6 +390,7 @@
     var unlocked = {};
     for (planName in plans) {
       var planFeatures = resolvedFeatures(planName);
+      if (planFeatures.BAR_REPLAY_INTRADAY) serverIntradayReplayPlans[planName] = true;
       var copy = {};
       for (var name in topFeatures) copy[name] = topFeatures[name];
       for (var k = 0; k < SERVER_LIMITED_FEATURES.length; k++) {
