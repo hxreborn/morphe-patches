@@ -1,3 +1,16 @@
+## [1.93.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.5...v1.93.0-dev.6) (2026-11-30)
+
+### Bug Fixes
+
+* **Pleco - Unlock add-ons:** find the purchase check on 3.2.102 ([6d8b65a](https://github.com/hxreborn/morphe-patches/commit/6d8b65a4b23758cd1160282dd1efe6ff41d843cd))
+
+### Updated App Support
+
+* **Pleco:** add support for `3.2.102` ([c1e4f54](https://github.com/hxreborn/morphe-patches/commit/c1e4f548bea7335d00645f31e554969621e36a2e))
+* **Podcast Republic:** add support for `26.11.28R` ([32039fd](https://github.com/hxreborn/morphe-patches/commit/32039fdf6f62e4f429c5df811feb2f11ccb6f2a2))
+* **Quranify:** add support for `2.4.1` ([d8166e8](https://github.com/hxreborn/morphe-patches/commit/d8166e8804643b756c8d2b0649fcd7c374e29416))
+* **TradingView:** add support for `1.20.87.2.1002610` ([48900fb](https://github.com/hxreborn/morphe-patches/commit/48900fb071e54c2ea55b2eaa35df19c4f63e793f))
+
 ## [1.93.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.4...v1.93.0-dev.5) (2026-11-30)
 
 ### Bug Fixes

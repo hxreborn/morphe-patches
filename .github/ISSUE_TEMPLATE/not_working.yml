@@ -423,9 +423,11 @@ body:
         - "Pixlr 3.9.4"
         - "Pixlr (another version, type it below)"
         - "Pleco 3.2.101"
+        - "Pleco 3.2.102"
         - "Pleco (another version, type it below)"
         - "Pocket Whip 2.3"
         - "Pocket Whip (another version, type it below)"
+        - "Podcast Republic 26.11.28R"
         - "Podcast Republic 26.11.4R"
         - "Podcast Republic (another version, type it below)"
         - "Poe a3.80.1"
@@ -482,6 +484,7 @@ body:
         - "Quick Cursor 3.4.2"
         - "Quick Cursor (another version, type it below)"
         - "Quranify 2.4.0"
+        - "Quranify 2.4.1"
         - "Quranify (another version, type it below)"
         - "Radio Javan 11.20.1"
         - "Radio Javan 11.23.0"
@@ -542,6 +545,7 @@ body:
         - "TeraBox 4.29.0"
         - "TeraBox (another version, type it below)"
         - "TradingView 1.20.86.0.1002565"
+        - "TradingView 1.20.87.2.1002610"
         - "TradingView (another version, type it below)"
         - "Trainline 441.0.0.185329"
         - "Trainline 443.0.0.186294"
@@ -625,11 +629,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.93.0-dev.6"
         - "1.93.0-dev.5"
         - "1.93.0-dev.4"
         - "1.93.0-dev.3"
         - "1.93.0-dev.2"
-        - "1.93.0-dev.1"
         - "1.92.0"
         - "Older than these"
         # /generated
