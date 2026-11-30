@@ -4,10 +4,13 @@
  */
 package app.morphe.patches.showly.misc.theme
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.showlyAppliedPatchesExtensionPatch
+import app.morphe.patches.showly.misc.settings.markPatchApplied
 import app.morphe.util.childElementsSequence
 import app.morphe.util.forEachChildElement
 import org.w3c.dom.Element
@@ -25,13 +28,15 @@ private val APP_THEME_ITEM_NAMES = setOf(
 )
 
 @Suppress("unused")
-val amoledThemePatch = patch(
+val amoledThemePatch: Patch = patch(
     name = "AMOLED dark theme",
     description = "Replaces the dark theme background with pure black.",
 ) {
     compatibleWith(AppCompatibilities.SHOWLY)
+    dependsOn(showlyAppliedPatchesExtensionPatch)
 
     execute {
+        markPatchApplied("amoledDarkTheme", amoledThemePatch)
         var matched = 0
 
         document("res/values/colors.xml").use { document ->

@@ -37,9 +37,9 @@ import android.widget.FrameLayout;
 
 public final class GlassNavigationView extends FrameLayout {
 
-    private static final float BLUR_RADIUS_DP = 7f;
+    private static final int DEFAULT_BLUR_STRENGTH_DP = 7;
 
-    private static final int TINT_ALPHA = 150;
+    private static final int DEFAULT_TINT_ALPHA = 150;
 
     private final Backdrop backdrop;
 
@@ -50,12 +50,21 @@ public final class GlassNavigationView extends FrameLayout {
     public GlassNavigationView(Context context, AttributeSet attributes) {
         super(context, attributes);
         setWillNotDraw(false);
-        this.backdrop = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
-                ? new Backdrop(BLUR_RADIUS_DP * getResources().getDisplayMetrics().density) : null;
+        final int blurStrengthDp = blurStrengthDp(context);
+        this.backdrop = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && blurStrengthDp > 0)
+                ? new Backdrop(blurStrengthDp * getResources().getDisplayMetrics().density) : null;
     }
 
     private static int sourceId() {
         return 0;
+    }
+
+    private static int blurStrengthDp(Context context) {
+        return DEFAULT_BLUR_STRENGTH_DP;
+    }
+
+    private static int tintAlpha(Context context) {
+        return DEFAULT_TINT_ALPHA;
     }
 
     @Override
@@ -79,14 +88,14 @@ public final class GlassNavigationView extends FrameLayout {
         final Drawable background = navigation.getBackground();
         if (background != null) {
             final Drawable tint = background.mutate();
-            tint.setAlpha(TINT_ALPHA);
+            tint.setAlpha(tintAlpha(getContext()));
             navigation.setBackground(tint);
         }
     }
 
     @Override
     protected void dispatchDraw(Canvas canvas) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && canvas.isHardwareAccelerated()) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && this.backdrop != null && canvas.isHardwareAccelerated()) {
             final View source = getRootView().findViewById(sourceId());
             if (source != null && getWidth() > 0 && getHeight() > 0) {
                 this.backdrop.draw(canvas, source, this);
