@@ -24,6 +24,12 @@ internal object SnowPlowTrackerInitializationFingerprint : Fingerprint(
     strings = listOf("tradingview_android"),
 )
 
+internal object AnalyticsServiceConstructorFingerprint : Fingerprint(
+    definingClass = "Lcom/tradingview/tradingviewapp/feature/analytics/impl/services/AnalyticsServiceImpl;",
+    name = "<init>",
+    parameters = listOf("Ljava/util/Set;", "Lcom/tradingview/tradingviewapp/feature/analytics/impl/store/AnalyticsStore;"),
+)
+
 internal object ChartWebViewClientFingerprint : Fingerprint(
     superclass = "Landroid/webkit/WebViewClient;",
     returnType = "V",

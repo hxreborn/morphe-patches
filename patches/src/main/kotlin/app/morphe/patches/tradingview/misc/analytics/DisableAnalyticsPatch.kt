@@ -4,9 +4,16 @@
  */
 package app.morphe.patches.tradingview.misc.analytics
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
+import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
+import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.analytics.putApplicationMetaData
+import app.morphe.patches.shared.misc.manifest.removeUsesPermissions
 import app.morphe.patches.shared.misc.smali.addMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 import app.morphe.patches.shared.misc.extension.tradingviewDisableAnalyticsExtensionPatch
@@ -18,16 +25,39 @@ private const val WEB_RESOURCE_RESPONSE_DESCRIPTOR = "Landroid/webkit/WebResourc
 private const val INTERCEPT_REQUEST_METHOD = "shouldInterceptRequest"
 private const val INTERCEPT_REQUEST_REGISTER_COUNT = 4
 
+private val advertisingIdPermissions = setOf(
+    "com.google.android.gms.permission.AD_ID",
+    "android.permission.ACCESS_ADSERVICES_AD_ID",
+    "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+    "android.permission.ACCESS_ADSERVICES_TOPICS",
+)
+
 @Suppress("unused")
 val disableAnalyticsPatch = patch(
     name = "Disable analytics",
-    description = "Disables network telemetry and Snowplow analytics.",
+    description = "Disables Firebase Analytics and Sessions, Snowplow, network telemetry and the advertising ID.",
 ) {
-    dependsOn(tradingviewDisableAnalyticsExtensionPatch)
+    dependsOn(
+        tradingviewDisableAnalyticsExtensionPatch,
+        disableAnalyticsCollectionPatch,
+        deactivateFirebaseAnalyticsPatch,
+        disableFirebaseSessionsPatch,
+    )
     compatibleWith(AppCompatibilities.TRADINGVIEW)
     execute {
         NetworkTelemetryInitializationFingerprint.method.returnEarly()
         SnowPlowTrackerInitializationFingerprint.method.returnEarly()
+        AnalyticsServiceConstructorFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, Ljava/util/Collections;->emptySet()Ljava/util/Set;
+                move-result-object p1
+            """,
+        )
+        document("AndroidManifest.xml").use { manifest ->
+            manifest.putApplicationMetaData("firebase_performance_collection_deactivated", "true")
+            manifest.removeUsesPermissions(advertisingIdPermissions)
+        }
 
         ChartWebViewClientFingerprint.match().classDef.apply {
             check(methods.none { it.name == INTERCEPT_REQUEST_METHOD }) {
