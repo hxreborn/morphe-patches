@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.93.0-dev.6** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**670 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.93.0-dev.7** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**671 patches** across **223 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -2289,6 +2289,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="opal-skip-sign-in"></a>[**Skip sign-in**](patches/src/main/kotlin/app/morphe/patches/opal/misc/signin/SkipSignInPatch.kt) | Skips sign-in and runs Opal without an account. Features that need the Opal server are unavailable. |
 | <a id="opal-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/opal/misc/premium/UnlockPremiumPatch.kt) | Unlocks Opal Pro. |
+
+---
+
+## Oto Music (com.piyush.music)
+
+<img src="https://publicmetadata.co.uk/com.piyush.music" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 5.1.8 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="oto-music-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/otomusic/misc/premium/UnlockPremiumPatch.kt) | Unlocks Oto Music+ features and disables the signature checks that close the app and lower AutoEq gain. |
 
 ---
 

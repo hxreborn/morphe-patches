@@ -392,6 +392,8 @@ body:
         - "Opal 4.19.1"
         - "Opal 4.21.1"
         - "Opal (another version, type it below)"
+        - "Oto Music 5.1.8"
+        - "Oto Music (another version, type it below)"
         - "Outlook 5.2645.1"
         - "Outlook (another version, type it below)"
         - "Patreon 126.46.0.14"
@@ -629,11 +631,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.93.0-dev.7"
         - "1.93.0-dev.6"
         - "1.93.0-dev.5"
         - "1.93.0-dev.4"
         - "1.93.0-dev.3"
-        - "1.93.0-dev.2"
         - "1.92.0"
         - "Older than these"
         # /generated
@@ -1117,6 +1119,7 @@ body:
         - "One4Home Launcher \u00b7 Unlock premium"
         - "Opal \u00b7 Skip sign-in"
         - "Opal \u00b7 Unlock premium"
+        - "Oto Music \u00b7 Unlock premium"
         - "Outlook \u00b7 Add custom themes"
         - "Outlook \u00b7 Add unread shortcut"
         - "Outlook \u00b7 Fix sign-in"

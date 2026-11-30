@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.93.0-dev.6",
+  "version": "1.93.0-dev.7",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -31033,6 +31033,40 @@
               },
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium",
+      "description": "Unlocks Oto Music+ features and disables the signature checks that close the app and lower AutoEq gain.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.piyush.music",
+          "name": "Oto Music",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "4ed5c1eb146b2bdd01675d4ab73321159b810ef1825bc5459e315de8c20f2eeb"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.1.8",
+              "versionCodes": {
+                "ARM64_V8A": 280050108,
+                "ARMEABI_V7A": 280050108,
+                "X86_64": 280050108,
+                "X86": 280050108
+              },
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]

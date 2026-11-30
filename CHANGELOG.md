@@ -1,3 +1,9 @@
+## [1.93.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.6...v1.93.0-dev.7) (2026-11-30)
+
+### New Features
+
+* **Oto Music - Unlock premium:** enable Oto Music+ features ([aab2743](https://github.com/hxreborn/morphe-patches/commit/aab27437ea2eaf72bb1e28e400e0c71aac995116))
+
 ## [1.93.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.5...v1.93.0-dev.6) (2026-11-30)
 
 ### Bug Fixes
