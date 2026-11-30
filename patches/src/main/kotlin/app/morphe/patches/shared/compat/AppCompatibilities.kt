@@ -2655,7 +2655,10 @@ internal object AppCompatibilities {
         packageName = "com.yunyi.smartcamera",
         apkFileType = ApkFileType.XAPK_REQUIRED,
         appIconColor = 0x38D880,
-        targets = listOf(AppTarget(version = "5.2.1_20261110", versionCode = 3803, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "5.2.1_20261110", versionCode = 3803, minSdk = 24),
+            AppTarget(version = "5.2.2_20261124", versionCode = 3804, minSdk = 24),
+        ),
     )
 
     val YUKA = Compatibility(
