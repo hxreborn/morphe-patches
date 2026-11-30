@@ -133,6 +133,19 @@ public final class SignedResourceTest {
     }
 
     @Test
+    public void givesNoResourceForHlsOnlyPlayInfo() {
+        // given
+        String body = "{\"data\":{\"streams\":[{\"format\":\"HLS\",\"signCookie\":\""
+                + PlayInfoFixtures.edgeCacheCookie("https://sbcdn7.example.com/hls/77-0-0-360/") + "\"}]}}";
+
+        // when
+        SignedResource resource = SignedResource.fromPlayInfo(body);
+
+        // then
+        Assertions.assertThat(resource).isNull();
+    }
+
+    @Test
     public void givesNoResourceForPlayInfoThatIsNotJson() {
         // when
         SignedResource resource = SignedResource.fromPlayInfo("<html>");

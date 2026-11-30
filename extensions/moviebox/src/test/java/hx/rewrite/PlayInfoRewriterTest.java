@@ -80,6 +80,20 @@ public final class PlayInfoRewriterTest {
     }
 
     @Test
+    public void leavesSignedHlsStreamsAlone() {
+        // given
+        String body = "{\"data\":{\"streams\":[{\"url\":\"https://sbcdn7.example.com/hls/77-0-0-360/local.m3u8\","
+                + "\"format\":\"HLS\",\"resolutions\":\"360\",\"signCookie\":\""
+                + PlayInfoFixtures.edgeCacheCookie("https://sbcdn7.example.com/hls/77-0-0-360/") + "\"}]}}";
+
+        // when
+        String rewritten = PlayInfoRewriter.rewrite(body, "77", 0, 0);
+
+        // then
+        Assertions.assertThat(rewritten).isSameAs(body);
+    }
+
+    @Test
     public void routesUnsignedStreamsThroughTheLoopbackAtTheirHighestResolution() throws JSONException {
         // given
         String body = "{\"data\":{\"streams\":[{\"url\":\"https://origin.example.com/f.mp4\",\"signCookie\":\"\","

@@ -78,7 +78,7 @@ public final class TvPlayInfo {
             JSONArray signedStreams = new JSONArray();
             for (int i = 0; i < streams.length(); i++) {
                 JSONObject stream = streams.getJSONObject(i);
-                SignedResource resource = SignedResource.fromCookie(stream.optString("signCookie"));
+                SignedResource resource = SignedResource.fromStream(stream);
                 if (resource != null) {
                     stream.put("url", resource.manifestUrl).put("format", "DASH");
                     signedStreams.put(stream);
