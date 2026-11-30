@@ -76,10 +76,13 @@ final class LocalAlert {
         return this.minTemperature;
     }
 
+    String normalizedKeyword() {
+        return this.keyword.trim().toLowerCase(Locale.ROOT);
+    }
+
     boolean hasSameCriteria(LocalAlert other) {
-        return this.keyword.toLowerCase(Locale.ROOT).equals(other.keyword.toLowerCase(Locale.ROOT))
-                && Objects.equals(this.minPrice, other.minPrice) && Objects.equals(this.maxPrice, other.maxPrice)
-                && this.minTemperature == other.minTemperature;
+        return normalizedKeyword().equals(other.normalizedKeyword()) && Objects.equals(this.minPrice, other.minPrice)
+                && Objects.equals(this.maxPrice, other.maxPrice) && this.minTemperature == other.minTemperature;
     }
 
     JSONObject toJson() throws JSONException {

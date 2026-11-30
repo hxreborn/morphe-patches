@@ -142,7 +142,7 @@ final class DealSearch implements DealSource {
         return OAuthSigner.normalize(parameters);
     }
 
-    private static String userAgent(Context context) {
+    static String userAgent(Context context) {
         String versionName = "";
         try {
             String installed = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
@@ -155,7 +155,7 @@ final class DealSearch implements DealSource {
                 + Build.MODEL + "] [@" + density + "x]";
     }
 
-    private static String readBody(InputStream stream) throws IOException {
+    static String readBody(InputStream stream) throws IOException {
         try {
             ByteArrayOutputStream buffer = new ByteArrayOutputStream();
             byte[] chunk = new byte[8192];
@@ -163,7 +163,7 @@ final class DealSearch implements DealSource {
             while ((read = stream.read(chunk)) != -1) {
                 buffer.write(chunk, 0, read);
                 if (buffer.size() > MAX_RESPONSE_BYTES) {
-                    throw new IOException("Deal search response is too large");
+                    throw new IOException("Response is too large");
                 }
             }
             return buffer.toString("UTF-8");

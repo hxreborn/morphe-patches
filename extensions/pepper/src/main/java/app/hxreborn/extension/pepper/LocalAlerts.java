@@ -20,12 +20,19 @@
  */
 package app.hxreborn.extension.pepper;
 
+import android.app.Activity;
 import android.app.Application;
 import android.content.Intent;
 import android.os.Parcelable;
+import android.view.Menu;
+import android.view.MenuItem;
 
 @SuppressWarnings("unused")
 public final class LocalAlerts {
+
+    private static final int MENU_ITEM_ID = 0x68785041;
+
+    private static final String MENU_TITLE = "Local keyword alerts";
 
     private static volatile Application application;
 
@@ -65,6 +72,21 @@ public final class LocalAlerts {
         return true;
     }
 
+    public static void addMenuItem(Menu menu) {
+        if (menu.findItem(MENU_ITEM_ID) == null) {
+            menu.add(Menu.NONE, MENU_ITEM_ID, Menu.CATEGORY_SECONDARY, MENU_TITLE)
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        }
+    }
+
+    public static boolean openFromMenu(Activity activity, MenuItem item) {
+        if (item.getItemId() != MENU_ITEM_ID) {
+            return false;
+        }
+        activity.startActivity(new Intent(activity, LocalAlertsActivity.class));
+        return true;
+    }
+
     public static void rememberConsumer(String key, String secret) {
         Application context = application;
         if (context != null && key != null && secret != null) {
@@ -96,6 +118,18 @@ public final class LocalAlerts {
     }
 
     static String keywordAlertChannelId() {
+        return "";
+    }
+
+    static String alertsDatabaseName() {
+        return "";
+    }
+
+    static String userDatabaseName() {
+        return "";
+    }
+
+    static String keywordAlertMutation() {
         return "";
     }
 

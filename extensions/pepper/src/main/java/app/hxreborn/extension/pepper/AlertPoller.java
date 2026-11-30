@@ -38,10 +38,13 @@ final class AlertPoller {
     private AlertPoller() {
     }
 
-    static List<AlertMatch> poll(LocalAlertStore store, DealSource source) {
+    static List<AlertMatch> poll(LocalAlertStore store, DealSource source, Set<String> accountKeywords) {
         List<AlertMatch> matches = new ArrayList<>();
         int consecutiveFailures = 0;
         for (LocalAlert alert : store.alerts()) {
+            if (accountKeywords.contains(alert.normalizedKeyword())) {
+                continue;
+            }
             List<Deal> deals;
             try {
                 deals = source.search(alert);

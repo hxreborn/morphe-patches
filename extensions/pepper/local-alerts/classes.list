@@ -20,4 +20,13 @@ app/hxreborn/extension/pepper/AlertJobService$1
 app/hxreborn/extension/pepper/LocalAlertsActivity$1
 app/hxreborn/extension/pepper/LocalAlertsActivity$2
 app/hxreborn/extension/pepper/LocalAlerts$1
+app/hxreborn/extension/pepper/LocalAlertsActivity$3
+app/hxreborn/extension/pepper/AccountAlerts
+app/hxreborn/extension/pepper/LocalAlertsActivity$4
+app/hxreborn/extension/pepper/LocalAlertsActivity$4$1
+app/hxreborn/extension/pepper/LocalAlertsActivity$5
+app/hxreborn/extension/pepper/LocalAlertsActivity$6
+app/hxreborn/extension/pepper/AccountToken
+app/hxreborn/extension/pepper/AccountAlertRequest
+app/hxreborn/extension/pepper/AlertsScreenStyle
 app/hxreborn/extension/pepper/Hmac

@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.addFreeRegisters
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.pepperLocalAlertsExtensionPatch
@@ -26,9 +27,11 @@ import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
 
 private const val LOCAL_ALERTS = "Lapp/hxreborn/extension/pepper/LocalAlerts;"
+private const val SCREEN_STYLE = "Lapp/hxreborn/extension/pepper/AlertsScreenStyle;"
 private const val ALERT_JOB_SERVICE = "app.hxreborn.extension.pepper.AlertJobService"
 private const val ALERTS_ACTIVITY = "app.hxreborn.extension.pepper.LocalAlertsActivity"
 private const val KEYWORD_PAYLOAD = "Lcom/pepper/presentation/keywordalert/onboarding/KeywordAlertSubscriptionPayload\$Keyword;"
@@ -61,7 +64,8 @@ private val registerComponentsPatch = patch {
 @Suppress("unused")
 val localKeywordAlertsPatch = patch(
     name = "Local keyword alerts",
-    description = "Saves keyword alerts on the device while signed out and notifies you about new matching deals. " +
+    description = "Saves keyword alerts on the device while signed out, notifies you about new matching deals " +
+        "and lists them in the main screen menu. " +
         "Requires a standard install.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
@@ -71,9 +75,11 @@ val localKeywordAlertsPatch = patch(
 
     execute {
         hookGuestRegistrationPrompt()
+        hookMainMenu()
         hookOAuthConsumer()
         hookCloudflareSecret()
         resolveHostValues()
+        resolveScreenStyle()
 
         PepperApplicationOnCreateFingerprint.method.addInstructions(
             0,
@@ -109,6 +115,24 @@ private fun hookGuestRegistrationPrompt() {
             return-void
         """,
         ExternalLabel("stock", prompt.getInstruction(0)),
+    )
+}
+
+private fun hookMainMenu() {
+    MainActivityPrepareMenuFingerprint.method.addInstructions(
+        0,
+        "invoke-static { p1 }, $LOCAL_ALERTS->addMenuItem(Landroid/view/Menu;)V",
+    )
+    val (selection, _) = MainActivityMenuSelectionFingerprint.method.addFreeRegisters(1)
+    selection.addInstructionsWithLabels(
+        0,
+        """
+            invoke-static { p0, p1 }, $LOCAL_ALERTS->openFromMenu(Landroid/app/Activity;Landroid/view/MenuItem;)Z
+            move-result v0
+            if-eqz v0, :stock
+            return v0
+        """,
+        ExternalLabel("stock", selection.getInstruction(0)),
     )
 }
 
@@ -157,6 +181,8 @@ private fun hookCloudflareSecret() {
 
 private fun resolveHostValues() {
     KeywordAlertChannelFingerprint.match()
+    AlertsDatabaseNameFingerprint.matchAll()
+    UserDatabaseNameFingerprint.matchAll()
     val extension = mutableClassDefBy(LOCAL_ALERTS)
     extension.replaceResourceIdStubs(
         ResourceType.STRING,
@@ -178,4 +204,50 @@ private fun resolveHostValues() {
             return-object v0
         """,
     )
+    val mutation = KeywordAlertMutationFingerprint.instructionMatches.first().instruction
+        .getReference<StringReference>()?.string
+        ?: throw PatchException("Expected the keyword alert mutation document as a string literal")
+    mapOf(
+        "alertsDatabaseName" to ALERTS_DATABASE_NAME,
+        "userDatabaseName" to USER_DATABASE_NAME,
+        "keywordAlertMutation" to mutation,
+    )
+        .forEach { (stub, value) ->
+            extension.replaceStub(
+                stub,
+                1,
+                """
+                    const-string v0, "${value.replace("\\", "\\\\").replace("\"", "\\\"")}"
+                    return-object v0
+                """,
+            )
+        }
+}
+
+private fun resolveScreenStyle() {
+    val style = mutableClassDefBy(SCREEN_STYLE)
+    style.replaceResourceIdStubs(
+        ResourceType.COLOR,
+        mapOf(
+            "pageColorResourceId" to "bg_base_secondary",
+            "cardColorResourceId" to "bg_neutral_primary",
+            "strokeColorResourceId" to "border_neutral_primary",
+            "primaryTextColorResourceId" to "text_neutral_primary",
+            "secondaryTextColorResourceId" to "text_neutral_secondary",
+            "iconColorResourceId" to "graphic_neutral_secondary",
+            "negativeColorResourceId" to "graphic_status_negative",
+            "accentColorResourceId" to "static_bg_accent_brand_primary",
+            "onAccentColorResourceId" to "static_text_neutral_inverted_primary",
+        ),
+    )
+    style.replaceResourceIdStubs(
+        ResourceType.DRAWABLE,
+        mapOf(
+            "backIconResourceId" to "ic_arrow_back_black_24",
+            "deleteIconResourceId" to "ic_delete_24dp",
+            "addIconResourceId" to "ic_alarm_add",
+            "emptyImageResourceId" to "keyword_alert_bell_non_tintable",
+        ),
+    )
+    style.replaceResourceIdStubs(ResourceType.STRING, mapOf("navigateUpResourceId" to "abc_action_bar_up_description"))
 }

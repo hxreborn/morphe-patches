@@ -47,7 +47,8 @@ final class AlertRunner {
                 return;
             }
             List<AlertMatch> matches = AlertPoller.poll(store,
-                    new DealSearch(context, credentials, context.getString(LocalAlerts.domainResourceId())));
+                    new DealSearch(context, credentials, context.getString(LocalAlerts.domainResourceId())),
+                    AccountAlerts.keywordsOf(AccountAlerts.of(context).alerts()));
             for (AlertMatch match : matches) {
                 AlertNotifications.post(context, match);
             }
