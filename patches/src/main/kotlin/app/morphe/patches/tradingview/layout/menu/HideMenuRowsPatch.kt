@@ -20,7 +20,7 @@ private const val HIDE_RATE_US_KEY = "hide_rate_us"
 
 @Suppress("unused")
 val hideMenuRowsPatch: Patch = patch(
-    name = "Hide Menu rows",
+    name = "Hide referral and rating rows",
     description = "Hides Refer a friend and Rate us in the Menu tab.",
 ) {
     compatibleWith(AppCompatibilities.TRADINGVIEW)
