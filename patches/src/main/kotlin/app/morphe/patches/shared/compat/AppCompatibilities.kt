@@ -2476,7 +2476,10 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.XAPK_REQUIRED,
         appIconColor = 0x2D363F,
         signatures = setOf("a0e89e1d2a45c1897186beccee98a7e6a9a1aaae335e20d97b80ad3f208b2820"),
-        targets = listOf(AppTarget(version = "5.2.1", versionCode = 336, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "5.2.1", versionCode = 336, minSdk = 24),
+            AppTarget(version = "5.2.2", versionCode = 337, minSdk = 24),
+        ),
     )
 
     val VPNIFY = Compatibility(
