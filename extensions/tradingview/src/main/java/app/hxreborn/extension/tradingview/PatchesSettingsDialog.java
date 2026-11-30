@@ -141,17 +141,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         column.setOrientation(LinearLayout.VERTICAL);
         int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-        LinearLayout navigation = this.rows.card();
-        if (AppliedPatches.isApplied(AppliedPatches.HIDE_COMMUNITY_TAB)) {
-            this.rows.switchRow(navigation, "hx_tradingview_ic_community",
-                    AppliedPatches.name(AppliedPatches.HIDE_COMMUNITY_TAB),
-                    AppliedPatches.description(AppliedPatches.HIDE_COMMUNITY_TAB),
-                    PatchSettings.isEnabled(this.activity, PatchSettings.HIDE_COMMUNITY_TAB),
-                    setting(PatchSettings.HIDE_COMMUNITY_TAB, RestartPolicy.REQUIRED,
-                            () -> PatchSettings.isEnabled(this.activity, PatchSettings.HIDE_COMMUNITY_TAB)),
-                    (enabled) -> PatchSettings.setEnabled(this.activity, PatchSettings.HIDE_COMMUNITY_TAB, enabled));
-        }
-        addSection(column, "Navigation bar", navigation);
+        LinearLayout interfaceCard = this.rows.card();
+        addSwitch(interfaceCard, "hx_tradingview_ic_community", AppliedPatches.HIDE_COMMUNITY_TAB,
+                PatchSettings.HIDE_COMMUNITY_TAB);
+        addSwitch(interfaceCard, "hx_tradingview_ic_brokers", AppliedPatches.HIDE_BROKER_UI,
+                PatchSettings.HIDE_BROKER_UI);
+        addSection(column, "Interface", interfaceCard);
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_tradingview_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
                 () -> confirmReset(() -> PatchSettings.resetToDefaults(this.activity),
@@ -167,6 +162,16 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         addSection(column, "Applied patches", applied);
         return column;
+    }
+
+    private void addSwitch(LinearLayout card, String icon, String patchKey, String settingKey) {
+        if (!AppliedPatches.isApplied(patchKey)) {
+            return;
+        }
+        this.rows.switchRow(card, icon, AppliedPatches.name(patchKey), AppliedPatches.description(patchKey),
+                PatchSettings.isEnabled(this.activity, settingKey),
+                setting(settingKey, RestartPolicy.REQUIRED, () -> PatchSettings.isEnabled(this.activity, settingKey)),
+                (enabled) -> PatchSettings.setEnabled(this.activity, settingKey, enabled));
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {

@@ -23,6 +23,7 @@ package app.hxreborn.extension.tradingview;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.util.Log;
 
 final class PatchSettings {
 
@@ -31,6 +32,8 @@ final class PatchSettings {
     static final String PREFERENCES_NAME = "hx_tradingview_patches";
 
     static final String HIDE_COMMUNITY_TAB = "hide_community_tab";
+
+    static final String HIDE_BROKER_UI = "hide_broker_ui";
 
     private PatchSettings() {
     }
@@ -51,6 +54,16 @@ final class PatchSettings {
     @SuppressLint("ApplySharedPref")
     static void resetToDefaults(Context context) {
         preferences(context).edit().clear().commit();
+    }
+
+    @SuppressLint({ "PrivateApi", "DiscouragedPrivateApi" })
+    static Context application() {
+        try {
+            return (Context) Class.forName("android.app.ActivityThread").getMethod("currentApplication").invoke(null);
+        } catch (ReflectiveOperationException ex) {
+            Log.w(LOG_TAG, "ActivityThread.currentApplication failed", ex);
+            return null;
+        }
     }
 
     static SharedPreferences preferences(Context context) {

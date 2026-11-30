@@ -34,11 +34,19 @@ private val ICON_RESOURCES = arrayOf(
     "hx_tradingview_ic_community.xml",
     "hx_tradingview_ic_reset.xml",
     "hx_tradingview_ic_info.xml",
+    "hx_tradingview_ic_brokers.xml",
 )
 
 private val logger = Logger.getLogger("app.morphe.patches.tradingview.misc.settings")
 
 internal fun markPatchApplied(key: String, patch: Patch) = addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)
+
+internal fun isSwitchOn(register: Int, settingKey: String) =
+    """
+        const-string v$register, "$settingKey"
+        invoke-static { v$register }, Lapp/hxreborn/extension/tradingview/PatchSwitch;->isOn(Ljava/lang/String;)Z
+        move-result v$register
+    """
 
 private val settingsEntryPatch = patch {
     execute {

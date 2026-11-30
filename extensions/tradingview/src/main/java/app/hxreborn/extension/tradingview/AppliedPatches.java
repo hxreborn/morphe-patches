@@ -29,9 +29,11 @@ public final class AppliedPatches {
 
     public static final String HIDE_COMMUNITY_TAB = "hideCommunityTab";
 
+    public static final String HIDE_BROKER_UI = "hideBrokerUi";
+
     private static final List<String> KEYS = Collections
         .unmodifiableList(Arrays.asList("disableAnalytics", "fixGoogleSignIn", "gmsCoreSupport", "hideAds",
-                "hideBrokerUi", HIDE_COMMUNITY_TAB, "hideUpgradePromotions", "skipSignUp", "unlockChartFeatures"));
+                HIDE_BROKER_UI, HIDE_COMMUNITY_TAB, "hideUpgradePromotions", "skipSignUp", "unlockChartFeatures"));
 
     private AppliedPatches() {
     }
