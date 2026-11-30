@@ -1058,7 +1058,10 @@ internal object AppCompatibilities {
         packageName = "ru.iiec.jvdroid",
         apkFileType = ApkFileType.APK,
         appIconColor = 0xE76F00,
-        targets = listOf(AppTarget(version = "2.8", versionCode = 1041, minSdk = 21)),
+        targets = listOf(
+            AppTarget(version = "2.8", versionCode = 1041, minSdk = 21),
+            AppTarget(version = "2.9", versionCode = 1042, minSdk = 21),
+        ),
     )
 
     val JOYN = Compatibility(
