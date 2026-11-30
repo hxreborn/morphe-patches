@@ -273,7 +273,8 @@ for (name, package), versions in apps.items():
 
 contradicted = contradicting_app(matched[0], f"{title}\n{apk_source}", apps) if matched and shown_name else ""
 
-if matched and matched[0] == "MovieBox" and not contradicted and os.environ.get("ACTION") == "opened":
+if (matched and matched[0] == "MovieBox" and not contradicted and os.environ.get("ACTION") == "opened"
+        and not report_attached and not failure.startswith(OPTIONS_CRASH)):
     flags.append(MOVIEBOX_REPRODUCTION)
     labels.append("needs info")
 
