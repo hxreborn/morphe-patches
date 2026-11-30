@@ -6,15 +6,22 @@ package app.morphe.patches.shared.misc.pepper.vendors
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.string
 import app.morphe.patches.shared.misc.pepper.parameterIndexAnnotatedWith
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 internal const val ADVERTISING_ID_PARAMETER = "advertising_id"
 internal const val IDENTITY_ENDPOINT = "https://api.rlcdn.com/api/identity/v2/"
+internal const val CONSENT_LOGGING_ENDPOINT = "https://consent-api.service.consent.usercentrics.eu"
+internal const val CONSENT_LOGGING_ENDPOINT_EU = "https://consent-api.service.consent.eu1.usercentrics.eu"
+
+private const val STRING = "Ljava/lang/String;"
+private const val FIELD_READ_WINDOW = 3
 
 internal object AdvertisingIdRequestFingerprint : Fingerprint(
     custom = { method, _ -> method.parameterIndexAnnotatedWith(ADVERTISING_ID_PARAMETER) >= 0 },
@@ -22,6 +29,23 @@ internal object AdvertisingIdRequestFingerprint : Fingerprint(
 
 internal object IdentityEndpointFingerprint : Fingerprint(
     strings = listOf(IDENTITY_ENDPOINT),
+)
+
+internal object ConsentLoggingEndpointFingerprint : Fingerprint(
+    strings = listOf(CONSENT_LOGGING_ENDPOINT),
+)
+
+internal object UsercentricsServiceModelFingerprint : Fingerprint(
+    name = "toString",
+    returnType = STRING,
+    parameters = emptyList(),
+    filters = listOf(
+        string("LegacyService(dataCollected="),
+        string(", name="),
+        fieldAccess(type = STRING, opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(FIELD_READ_WINDOW)),
+        string(", processorId="),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, location = MatchAfterWithin(FIELD_READ_WINDOW)),
+    ),
 )
 
 internal object ConsentServiceInitializerFingerprint : Fingerprint(
