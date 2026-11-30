@@ -1,3 +1,41 @@
+## [1.93.0](https://github.com/hxreborn/morphe-patches/compare/v1.92.0...v1.93.0) (2026-11-30)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** play titles streamed as HLS ([8bdb9c4](https://github.com/hxreborn/morphe-patches/commit/8bdb9c407c3c3cfdda4ec8fec2751268d48250c7))
+* **MovieBox - Unlock premium:** stop slow streaming on Indian networks ([e13f474](https://github.com/hxreborn/morphe-patches/commit/e13f474a1d104ef95139f39d577cb3fbf3a0d9d9))
+* **Pleco - Unlock add-ons:** find the purchase check on 3.2.102 ([6d8b65a](https://github.com/hxreborn/morphe-patches/commit/6d8b65a4b23758cd1160282dd1efe6ff41d843cd))
+* **TradingView - Unlock chart features:** allow intraday bar replay ([3ec3b8e](https://github.com/hxreborn/morphe-patches/commit/3ec3b8ea0e6f5c617f2a145b890f70159260e0b1)), closes [#1124](https://github.com/hxreborn/morphe-patches/issues/1124)
+
+### New Features
+
+* **Network Manager - Remove ads:** drop banner and full-screen ads ([0d62143](https://github.com/hxreborn/morphe-patches/commit/0d6214316f9f00c35ae475c67c9dbb3217b604ee))
+* **Network Manager - Unlock premium:** open premium tools and backup ([1ca6d42](https://github.com/hxreborn/morphe-patches/commit/1ca6d42c6981cc202f18d8b94a3aca304df6ad76))
+* **Oto Music - Unlock premium:** enable Oto Music+ features ([aab2743](https://github.com/hxreborn/morphe-patches/commit/aab27437ea2eaf72bb1e28e400e0c71aac995116))
+* **Proton Mail - Per-account notifications:** silence chosen accounts ([06a7dd4](https://github.com/hxreborn/morphe-patches/commit/06a7dd4301b60d7bf550b9eb3bb1754564a2c9e1)), closes [#1236](https://github.com/hxreborn/morphe-patches/issues/1236)
+* **Viber - Keep deleted messages:** keep messages the sender deleted ([2590ad8](https://github.com/hxreborn/morphe-patches/commit/2590ad8afd385c441828dc46b4049f39a1d184e7)), closes [#1242](https://github.com/hxreborn/morphe-patches/issues/1242)
+
+### Updated App Support
+
+* **Etsy:** add support for `8.4.0` ([f50ae0c](https://github.com/hxreborn/morphe-patches/commit/f50ae0c8238282eecaabfaebb68c3621050bb1df))
+* **Filmish:** add support for `1.2.1` ([e6f618c](https://github.com/hxreborn/morphe-patches/commit/e6f618caf395b670281e7ed887ae220cc17a7858))
+* **iVoox:** add support for `2.4060` ([e797ca1](https://github.com/hxreborn/morphe-patches/commit/e797ca1bb637d7dc6102eaf22f93080f05b974ac))
+* **Jujo:** add support for `1.3.0` ([6bb2550](https://github.com/hxreborn/morphe-patches/commit/6bb255004d7653444e21f151b95513cbe854fcf5))
+* **Jvdroid:** add support for `2.9` ([5f69c74](https://github.com/hxreborn/morphe-patches/commit/5f69c74bd84abbc4dad2a80980649c5d58bad170))
+* **MangaTime:** add support for `1.26.4` ([4051310](https://github.com/hxreborn/morphe-patches/commit/40513102470ee3bdab3f6feeec41dc2b5fe83a7a))
+* **MovieBox:** add support for `4.0.04.1127.03` ([d6735fc](https://github.com/hxreborn/morphe-patches/commit/d6735fc4916d55a68e19cef793611b7f96f60713)), closes [#901](https://github.com/hxreborn/morphe-patches/issues/901)
+* **Period Tracker and Calendar:** add support for `13.7.0` ([de01aa5](https://github.com/hxreborn/morphe-patches/commit/de01aa57ca47a4c58be4049668e9058032258587))
+* **Pleco:** add support for `3.2.102` ([c1e4f54](https://github.com/hxreborn/morphe-patches/commit/c1e4f548bea7335d00645f31e554969621e36a2e))
+* **Podcast Republic:** add support for `26.11.28R` ([32039fd](https://github.com/hxreborn/morphe-patches/commit/32039fdf6f62e4f429c5df811feb2f11ccb6f2a2))
+* **Pydroid 3:** add support for `8.72_arm64` ([21f1328](https://github.com/hxreborn/morphe-patches/commit/21f1328db07c376e2d69dce1d21aa34eedf14a48))
+* **Quranify:** add support for `2.4.1` ([d8166e8](https://github.com/hxreborn/morphe-patches/commit/d8166e8804643b756c8d2b0649fcd7c374e29416))
+* **RateGlance:** add support for `1.19.3` ([9d67b3d](https://github.com/hxreborn/morphe-patches/commit/9d67b3d9ab0975ce48caa55331df07d375a24179))
+* **Rubber Bands:** add support for `3.22` ([37cfe3b](https://github.com/hxreborn/morphe-patches/commit/37cfe3bb679149718007e6581996777ee12727c8))
+* **SHTTPS Marketless:** add support for `3.5.0` ([f9f2235](https://github.com/hxreborn/morphe-patches/commit/f9f22353af188f16a3d762439ea6688edf2f94b4))
+* **TeraBox:** add support for `4.30.0` ([b8b582f](https://github.com/hxreborn/morphe-patches/commit/b8b582fe40579e93797347426872a3cb9e191ebc))
+* **TradingView:** add support for `1.20.87.2.1002610` ([48900fb](https://github.com/hxreborn/morphe-patches/commit/48900fb071e54c2ea55b2eaa35df19c4f63e793f))
+* **VoCat - My Own Vocabulary:** add support for `5.2.2` ([041d17e](https://github.com/hxreborn/morphe-patches/commit/041d17ef4f6e64232d00bd516588d2cbd1df12c7))
+
 ## [1.93.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.8...v1.93.0-dev.9) (2026-11-30)
 
 ### New Features
