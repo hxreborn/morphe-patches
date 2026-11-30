@@ -18,6 +18,8 @@ import app.morphe.patches.shared.misc.pepper.replaceStringConstants
 
 private const val BLOCKED_ANALYTICS_REPORT_URL = "http://127.0.0.1:1/pepper-analytics"
 private const val BLOCKED_ITERABLE_ENDPOINT = "http://127.0.0.1:1/iterable-api/"
+private const val BLOCKED_USERCENTRICS_SESSION_PIXEL = "http://127.0.0.1:1/usercentrics-session/1px.png"
+private const val BLOCKED_USERCENTRICS_EVENTS_ENDPOINT = "http://127.0.0.1:1/usercentrics-events"
 private const val EXPECTED_ANALYTICS_REPORT_COUNT = 4
 
 private val analyticsWorkerTypes = listOf(
@@ -73,5 +75,14 @@ val disableAnalyticsPatch = patch(
         IterableEndpointFingerprint.matchAll().forEach { match ->
             match.method.replaceStringConstants(ITERABLE_ENDPOINT, BLOCKED_ITERABLE_ENDPOINT)
         }
+
+        UsercentricsSessionPixelFingerprint.method.replaceStringConstants(
+            listOf(USERCENTRICS_SESSION_PIXEL, USERCENTRICS_SESSION_PIXEL_EU),
+            BLOCKED_USERCENTRICS_SESSION_PIXEL,
+        )
+        UsercentricsEventsFingerprint.method.replaceStringConstants(
+            listOf(USERCENTRICS_EVENTS_ENDPOINT, USERCENTRICS_EVENTS_ENDPOINT_EU),
+            BLOCKED_USERCENTRICS_EVENTS_ENDPOINT,
+        )
     }
 }
