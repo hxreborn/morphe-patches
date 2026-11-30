@@ -149,6 +149,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSection(column, "Learning", learning);
 
         LinearLayout app = this.rows.card();
+        if (AppliedPatches.amoledDarkTheme()) {
+            this.rows.switchRow(app, "hx_duolingo_ic_theme", AppliedPatches.AMOLED_DARK_THEME,
+                    AppliedPatches.amoledDarkThemeName(), AppliedPatches.amoledDarkThemeDescription(),
+                    switchSetting(AppliedPatches.AMOLED_DARK_THEME, RestartPolicy.REQUIRED));
+        }
         if (AppliedPatches.disableDynamicAppIcon()) {
             this.rows.switchRow(app, "hx_duolingo_ic_dynamic_icon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
                     AppliedPatches.disableDynamicAppIconName(), AppliedPatches.disableDynamicAppIconDescription(),

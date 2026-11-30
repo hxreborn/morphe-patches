@@ -164,7 +164,7 @@ public final class PatchSettingsTest {
         // then
         assertEquals(PatchSettings.Subscription.SUPER, PatchSettings.subscription());
         for (String key : new String[] { AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
-                AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
+                AppliedPatches.UNLIMITED_RAMPUP_TIME, AppliedPatches.AMOLED_DARK_THEME }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));
