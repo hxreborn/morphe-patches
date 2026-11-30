@@ -261,12 +261,13 @@ if (fields and not shows_media and VISUAL_PROBLEM.search(visual_description)
 
 matched = None
 best = (0, 0)
-normalized_app = normalize(app_haystack)
+normalized_app = normalize(shown_name or app_haystack)
 for (name, package), versions in apps.items():
     words = [normalize(word) for word in name.split() if len(word) > 3]
-    signals = [normalize(name), normalize(package)] + words
+    normalized_name = normalize(name)
+    signals = [normalized_name, normalize(package)] + words
     score = max((len(sig) for sig in signals if sig and sig in normalized_app), default=0)
-    rank = (score, normalize(name) in normalized_app, -sum(word not in normalized_app for word in words))
+    rank = (score, normalized_name in normalized_app, -sum(word not in normalized_app for word in words))
     if score and rank > best:
         best, matched = rank, (name, versions)
 

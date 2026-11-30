@@ -1328,6 +1328,32 @@ ok = (contradicted["verdict"], contradicted["labels"], contradicted["app"]) == (
 record(ok)
 print(f"{'ok  ' if ok else 'FAIL'} an app named by the title and the APK source but not picked closes the report")
 
+lumo_report = """### App and version
+
+Proton Lumo (another version, type it below)
+
+### Other version
+
+Proton Authenticator, Proton Mail, Proton Pass, Proton VPN (same problem in all)
+
+### Bug description
+
+Essentially, the toggles would not respect the user and would ALWAYS use light theme even when user's system theme and app theme is dark.
+"""
+lumo_apps = {"version": "test", "patches": [{"compatiblePackages": [
+    {"name": "Proton Lumo", "packageName": "me.proton.lumo", "targets": [{"version": "1.0"}]},
+    {"name": "Proton Authenticator", "packageName": "me.proton.authenticator", "targets": [{"version": "1.3.10"}]},
+]}]}
+lumo = triage(lumo_report, lumo_apps, title="bug(Proton Lumo): Material 3 toggles use light by default instead of the theme used in Proton apps")
+ok = lumo["app"] == "Proton Lumo" and "untargeted version" not in lumo["labels"]
+record(ok)
+print(f"{'ok  ' if ok else 'FAIL'} the selected app takes precedence over other apps in the version field")
+
+unknown = triage(lumo_report.replace("Proton Lumo (another version, type it below)", "Unlisted Reader"), lumo_apps)
+ok = not unknown["app"] and "untargeted version" not in unknown["labels"]
+record(ok)
+print(f"{'ok  ' if ok else 'FAIL'} an unknown selected app is not replaced by one named in the version field")
+
 spared = [triage(report("Showly 3.70.0"), title="[Not working]: Showly crashes like Proton Mail did"),
           triage(report("MovieBox TV 1.2.0.0923.web_socialmedia"), title="[Not working]: MovieBox keeps buffering"),
           triage(report("Showly 3.70.0"), title="[Not working]: Proton Mail and Etsy crash")]
