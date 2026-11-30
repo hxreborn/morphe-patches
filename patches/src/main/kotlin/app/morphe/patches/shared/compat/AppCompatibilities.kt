@@ -725,7 +725,10 @@ internal object AppCompatibilities {
         packageName = "com.etsy.android",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0xF1641E,
-        targets = listOf(AppTarget(version = "8.3.0", versionCode = 80300148, minSdk = 29)),
+        targets = listOf(
+            AppTarget(version = "8.3.0", versionCode = 80300148, minSdk = 29),
+            AppTarget(version = "8.4.0", versionCode = 80400152, minSdk = 29),
+        ),
     )
 
     val EXIFTOOL = Compatibility(
