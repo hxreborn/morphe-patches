@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.93.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**670 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.93.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**670 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -3417,7 +3417,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="tradingview-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/tradingview/ads/HideAdsPatch.kt) | Hides the ads and upgrade cards in the Ideas and Community feeds. |
 | <a id="tradingview-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the Upgrade button, plan banners, subscription card and paywalls. Extra indicators, watchlists, flag colors, alerts, second and tick intervals, and intraday replay are not unlocked. |
 | <a id="tradingview-skip-sign-up-screen"></a>[**Skip sign-up screen**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/onboarding/SkipSignUpPatch.kt) | Opens the app without signing in. Sign in later from the menu. |
-| <a id="tradingview-unlock-chart-features"></a>[**Unlock chart features**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/UnlockChartFeaturesPatch.kt) | Unlocks layouts with up to 8 charts, more than 3 indicators per chart and the Renko, Kagi, Point &amp; Figure, Line break, Range, Volume candles and HLC area chart types. Bar replay, alerts, watchlists, profile indicators and second or tick intervals follow your plan. |
+| <a id="tradingview-unlock-chart-features"></a>[**Unlock chart features**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/UnlockChartFeaturesPatch.kt) | Unlocks layouts with up to 8 charts, more than 3 indicators per chart, bar replay on intraday timeframes and the Renko, Kagi, Point &amp; Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. |
 
 ---
 

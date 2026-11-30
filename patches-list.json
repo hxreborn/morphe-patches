@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.93.0-dev.2",
+  "version": "1.93.0-dev.3",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -26720,7 +26720,7 @@
     },
     {
       "name": "Unlock chart features",
-      "description": "Unlocks layouts with up to 8 charts, more than 3 indicators per chart and the Renko, Kagi, Point & Figure, Line break, Range, Volume candles and HLC area chart types. Bar replay, alerts, watchlists, profile indicators and second or tick intervals follow your plan.",
+      "description": "Unlocks layouts with up to 8 charts, more than 3 indicators per chart, bar replay on intraday timeframes and the Renko, Kagi, Point & Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan.",
       "default": true,
       "category": null,
       "compatiblePackages": [

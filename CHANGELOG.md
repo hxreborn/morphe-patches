@@ -1,3 +1,9 @@
+## [1.93.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.2...v1.93.0-dev.3) (2026-11-30)
+
+### Bug Fixes
+
+* **TradingView - Unlock chart features:** allow intraday bar replay ([3ec3b8e](https://github.com/hxreborn/morphe-patches/commit/3ec3b8ea0e6f5c617f2a145b890f70159260e0b1)), closes [#1124](https://github.com/hxreborn/morphe-patches/issues/1124)
+
 ## [1.93.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.1...v1.93.0-dev.2) (2026-11-30)
 
 ### New Features
