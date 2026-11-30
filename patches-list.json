@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.93.1-dev.2",
+  "version": "1.93.1-dev.3",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -14977,7 +14977,7 @@
     },
     {
       "name": "Hide upgrade promotions",
-      "description": "Hides the Upgrade button, plan banners, subscription card and paywalls. Extra indicators, watchlists, flag colors, alerts, second and tick intervals, and intraday replay are not unlocked.",
+      "description": "Hides the Upgrade button, plan banners, subscription card, full-screen sale offers and paywalls. Extra indicators, watchlists, flag colors, alerts, second and tick intervals, and intraday replay are not unlocked.",
       "default": true,
       "category": null,
       "compatiblePackages": [

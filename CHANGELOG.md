@@ -1,3 +1,9 @@
+## [1.93.1-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.93.1-dev.2...v1.93.1-dev.3) (2026-11-30)
+
+### Bug Fixes
+
+* **TradingView - Hide upgrade promotions:** stop sale screen at launch ([2257c37](https://github.com/hxreborn/morphe-patches/commit/2257c37d08cdf52cff44ecb68c8cebaa046a6dfa))
+
 ## [1.93.1-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.93.1-dev.1...v1.93.1-dev.2) (2026-11-30)
 
 ### Bug Fixes
