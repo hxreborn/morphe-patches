@@ -1040,7 +1040,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "abf5cdd2d0f7377cb763ddee219d3cb282492fec262e43bc50b638b2d5e7555e",
         ),
-        targets = listOf(AppTarget(version = "2.4041", versionCode = 621, minSdk = 23)),
+        targets = listOf(
+            AppTarget(version = "2.4041", versionCode = 621, minSdk = 23),
+            AppTarget(version = "2.4060", versionCode = 625, minSdk = 23),
+        ),
     )
 
     val JUJO = Compatibility(
