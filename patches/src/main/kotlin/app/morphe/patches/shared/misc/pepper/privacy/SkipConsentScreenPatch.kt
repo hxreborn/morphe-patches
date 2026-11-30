@@ -19,7 +19,6 @@ val skipConsentScreenPatch = patch(
     name = "Skip consent screen",
     description = "Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, " +
         "because the app turns on several optional vendors when the screen is skipped.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
 
