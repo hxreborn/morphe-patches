@@ -64,8 +64,9 @@ public final class BuildTagInterceptorTest {
 
     private final Map<String, String> sharedHeaders = new ConcurrentHashMap<>();
 
-    private final BuildTagInterceptor interceptor = new BuildTagInterceptor(BuildTag.fromCertificate(CERTIFICATE),
-            this.sharedHeaders, new ClientIdentity("{\"gaid\":\"g\"}", RuntimeEnvironment.getApplication()
+    private final BuildTagInterceptor interceptor = new BuildTagInterceptor(
+            BuildTag.fromCertificate(CERTIFICATE, BuildTagFormat.MICROS_WITH_NONCE), this.sharedHeaders,
+            new ClientIdentity("{\"gaid\":\"g\"}", RuntimeEnvironment.getApplication()
                 .getSharedPreferences("build_tag_interceptor_test", Context.MODE_PRIVATE)));
 
     @Test

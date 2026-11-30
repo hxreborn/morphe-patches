@@ -322,6 +322,18 @@ public final class AppliedPatches {
         return description("removeDeletedMessageNotices");
     }
 
+    public static boolean keepDeletedMessages() {
+        return isApplied("keepDeletedMessages");
+    }
+
+    public static String keepDeletedMessagesName() {
+        return name("keepDeletedMessages");
+    }
+
+    public static String keepDeletedMessagesDescription() {
+        return description("keepDeletedMessages");
+    }
+
     public static boolean hideImageRemix() {
         return isApplied("hideImageRemix");
     }
@@ -355,6 +367,7 @@ public final class AppliedPatches {
         add(applied, removeChatPayments(), removeChatPaymentsName(), removeChatPaymentsDescription());
         add(applied, removeDeletedMessageNotices(), removeDeletedMessageNoticesName(),
                 removeDeletedMessageNoticesDescription());
+        add(applied, keepDeletedMessages(), keepDeletedMessagesName(), keepDeletedMessagesDescription());
         add(applied, hideImageRemix(), hideImageRemixName(), hideImageRemixDescription());
         add(applied, hideAds(), hideAdsName(), hideAdsDescription());
         add(applied, hidePromotions(), hidePromotionsName(), hidePromotionsDescription());

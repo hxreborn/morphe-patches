@@ -70,10 +70,9 @@ public final class MailSettingsTest {
     @Test
     @Config(shadows = { PatchedBuild.Mail.class })
     public void patchedBuildListsTheMailPatchesInDisplayOrder() {
-        assertEquals(
-                Arrays.asList("Remove 'Sent from' signature", "Remove free accounts limit",
-                        "Scheduled Trash and Spam deletion", "Unlock custom time picker", "Swipe to switch accounts"),
-                new MailSettings().appliedPatchNames());
+        assertEquals(Arrays.asList("Remove 'Sent from' signature", "Remove free accounts limit",
+                "Scheduled Trash and Spam deletion", "Unlock custom time picker", "Swipe to switch accounts",
+                "Per-account notifications"), new MailSettings().appliedPatchNames());
     }
 
     @Test

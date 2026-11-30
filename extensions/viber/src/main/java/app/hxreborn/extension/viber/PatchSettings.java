@@ -51,11 +51,19 @@ public final class PatchSettings {
 
     private static SharedPreferences preferences;
 
+    private static Context applicationContext;
+
     private PatchSettings() {
     }
 
     public static void initialize(Context context) {
         preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        Context application = context.getApplicationContext();
+        applicationContext = (application != null) ? application : context;
+    }
+
+    static Context applicationContext() {
+        return applicationContext;
     }
 
     static boolean isEnabled(String key) {
@@ -99,6 +107,10 @@ public final class PatchSettings {
 
     public static String deletedMessageBody(String notice) {
         return removeDeletedMessageNotices() ? "" : notice;
+    }
+
+    public static boolean keepDeletedMessages() {
+        return AppliedPatches.keepDeletedMessages() && isEnabled(PatchSetting.KEEP_DELETED_MESSAGES.key);
     }
 
     public static boolean hideImageRemix() {

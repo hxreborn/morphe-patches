@@ -54,7 +54,7 @@ final class PlayInfoRewriter {
 
     private static boolean pointAtManifest(JSONObject node, String subjectId, int season, int episode)
             throws JSONException {
-        SignedResource resource = SignedResource.fromCookie(node.optString("signCookie", ""));
+        SignedResource resource = SignedResource.fromStream(node);
         if (resource == null) {
             return false;
         }

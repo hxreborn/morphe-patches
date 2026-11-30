@@ -59,6 +59,10 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
 
     private static final String DEVICE_COUNTRY = "";
 
+    private static final String THROTTLE_RETRY_COUNTRY = "BD";
+
+    private static final String THROTTLE_FIELD = "cdnThrottleLevel";
+
     private final boolean premiumUnlocked;
 
     private final ChosenCountry chosenCountry;
@@ -85,9 +89,10 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         if (!isSuccessful(response)) {
             return resendAppRequest(chain, request, response, path);
         }
-        if (Endpoints.listsResourceLinks(path)) {
-            warnAboutRowsWithoutLinks(path, response);
+        if (Endpoints.isPlayInfo(path)) {
+            return isThrottled(response) ? retryWithCountryAddress(chain, request, response, path) : response;
         }
+        warnAboutRowsWithoutLinks(path, response);
         return response;
     }
 
@@ -147,6 +152,27 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         return proceed(chain, request);
     }
 
+    private Object retryWithCountryAddress(Object chain, Object request, Object throttled, String path)
+            throws ReflectiveOperationException {
+        Log.w(Logs.TAG, path + " answered with a CDN throttle level, retrying with an address in "
+                + THROTTLE_RETRY_COUNTRY);
+        Object retry = proceed(chain, withForwardedFor(withLocationWithheld(request, path),
+                CountryAddresses.addressIn(THROTTLE_RETRY_COUNTRY)));
+        if (isSuccessful(retry) && !isThrottled(retry)) {
+            Reflect.call(throttled, "close");
+            return retry;
+        }
+        Log.w(Logs.TAG,
+                path + " retry in " + THROTTLE_RETRY_COUNTRY + " failed or was throttled, keeping the first answer");
+        Reflect.call(retry, "close");
+        return throttled;
+    }
+
+    private static boolean isThrottled(Object response) throws ReflectiveOperationException {
+        JSONObject data = peekedData(response);
+        return data != null && data.optInt(THROTTLE_FIELD) > 0;
+    }
+
     private static boolean isRefusal(int code) {
         return code == FORBIDDEN || code == TOO_MANY_REQUESTS;
     }
@@ -199,11 +225,8 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
     }
 
     private static void warnAboutRowsWithoutLinks(String path, Object response) throws ReflectiveOperationException {
-        if (Reflect.call(response, "body") == null) {
-            return;
-        }
-        Object peeked = Reflect.call(response, "peekBody", new Class<?>[] { long.class }, PEEKED_BYTES);
-        JSONArray rows = rows((String) Reflect.call(peeked, "string"));
+        JSONObject data = peekedData(response);
+        JSONArray rows = (data != null) ? data.optJSONArray("list") : null;
         if (rows == null) {
             return;
         }
@@ -220,12 +243,15 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         }
     }
 
-    private static JSONArray rows(String body) {
+    private static JSONObject peekedData(Object response) throws ReflectiveOperationException {
+        if (Reflect.call(response, "body") == null) {
+            return null;
+        }
+        Object peeked = Reflect.call(response, "peekBody", new Class<?>[] { long.class }, PEEKED_BYTES);
         try {
-            JSONObject data = new JSONObject(body).optJSONObject("data");
-            return (data != null) ? data.optJSONArray("list") : null;
+            return new JSONObject((String) Reflect.call(peeked, "string")).optJSONObject("data");
         } catch (JSONException ex) {
-            Log.w(Logs.TAG, "resource rows not read");
+            Log.w(Logs.TAG, "API response data not read");
             return null;
         }
     }

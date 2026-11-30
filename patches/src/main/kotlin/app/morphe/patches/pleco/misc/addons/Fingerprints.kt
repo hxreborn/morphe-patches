@@ -11,7 +11,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 internal object PurchaseOwnedFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "Z",
-    parameters = listOf("Lcom/pleco/chinesesystem/plecoengine/", "I"),
+    parameters = listOf("L", "I"),
     filters = listOf(
         methodCall(
             definingClass = "Lcom/pleco/chinesesystem/plecoengine/plecoengineJNI;",

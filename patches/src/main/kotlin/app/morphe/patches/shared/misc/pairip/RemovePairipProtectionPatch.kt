@@ -59,6 +59,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.MYMOVESET,
         AppCompatibilities.MYSCRIPT_NOTES,
         AppCompatibilities.NEETPREP,
+        AppCompatibilities.NETWORK_MANAGER,
         AppCompatibilities.NOTEIN,
         AppCompatibilities.ONE_SEC,
         AppCompatibilities.OPAL,

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.92.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**668 patches** across **222 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.93.0-dev.9** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**673 patches** across **224 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1056,8 +1056,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.3.0 |
-| :---: |
+| 8.3.0 | 8.4.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1117,8 +1117,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.1 | 1.2 |
-| :---: | :---: |
+| 1.1.1 | 1.2 | 1.2.1 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1514,8 +1514,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.4041 |
-| :---: |
+| 2.4041 | 2.4060 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1560,8 +1560,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.2.5 | 1.2.6 |
-| :---: | :---: |
+| 1.2.5 | 1.2.6 | 1.3.0 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1576,8 +1576,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.8 |
-| :---: |
+| 2.8 | 2.9 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1751,8 +1751,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.24.5 | 1.25.3 |
-| :---: | :---: |
+| 1.24.5 | 1.25.3 | 1.26.4 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1896,8 +1896,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.0.03.1020.03 |
-| :---: |
+| 4.0.03.1020.03 | 4.0.04.1127.03 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2169,6 +2169,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Network Manager (com.eakteam.networkmanager.pro)
+
+<img src="https://publicmetadata.co.uk/com.eakteam.networkmanager.pro" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 32.0.1-PRO |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="network-manager-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/networkmanager/misc/ads/RemoveAdsPatch.kt) | Removes ads and the ad consent form. |
+| <a id="network-manager-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/networkmanager/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium tools such as Network Change Tracer, Bonjour scanner and backup. Tools the app downloads from Play, such as Nmap and the VPN clients, can't download on a standard install. |
+
+---
+
 ## NetworkFlow (com.evozi.network)
 
 <img src="https://publicmetadata.co.uk/com.evozi.network" width="48" height="48" align="top" alt="">
@@ -2289,6 +2305,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="opal-skip-sign-in"></a>[**Skip sign-in**](patches/src/main/kotlin/app/morphe/patches/opal/misc/signin/SkipSignInPatch.kt) | Skips sign-in and runs Opal without an account. Features that need the Opal server are unavailable. |
 | <a id="opal-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/opal/misc/premium/UnlockPremiumPatch.kt) | Unlocks Opal Pro. |
+
+---
+
+## Oto Music (com.piyush.music)
+
+<img src="https://publicmetadata.co.uk/com.piyush.music" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 5.1.8 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="oto-music-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/otomusic/misc/premium/UnlockPremiumPatch.kt) | Unlocks Oto Music+ features and disables the signature checks that close the app and lower AutoEq gain. |
 
 ---
 
@@ -2471,8 +2502,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 13.6.0 |
-| :---: |
+| 13.6.0 | 13.7.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2558,8 +2589,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.2.101 |
-| :---: |
+| 3.2.101 | 3.2.102 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2590,8 +2621,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 26.11.4R |
-| :---: |
+| 26.11.4R | 26.11.28R |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2772,6 +2803,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-mail-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the top-bar upgrade button, promotional sidebar rows and the auto-delete upgrade banner in Trash and Spam, and skips the seasonal sale screens shown at launch. Keeps the Empty trash and Empty spam buttons. |
 | <a id="proton-mail-m3e-loading-indicator"></a>[**M3E loading indicator**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/loadingindicator/LoadingIndicatorPatch.kt) | Shows the pull to refresh indicator as the Material 3 Expressive shape-morphing loading indicator. |
 | <a id="proton-mail-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/materialswitch/MaterialSwitchesPatch.kt) | Shows switches in the Material 3 style with check and close icons. |
+| <a id="proton-mail-per-account-notifications"></a>[**Per-account notifications**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/notifications/AccountNotificationsPatch.kt) | Turns off new mail notifications for chosen signed-in accounts, with a switch for each account in the patches menu. |
 | <a id="proton-mail-remove-sent-from-signature"></a>[**Remove 'Sent from' signature**](patches/src/main/kotlin/app/morphe/patches/protonmail/signature/RemoveSentFromSignaturePatch.kt) | Removes the 'Sent from Proton Mail' signature and unlocks the mobile signature setting. |
 | <a id="proton-mail-remove-free-accounts-limit"></a>[**Remove free accounts limit**](patches/src/main/kotlin/app/morphe/patches/protonmail/account/RemoveFreeAccountsLimitPatch.kt) | Removes the limit on signed-in free accounts. |
 | <a id="proton-mail-scheduled-trash-and-spam-deletion"></a>[**Scheduled Trash and Spam deletion**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/scheduleddeletion/ScheduledDeletionPatch.kt) | Deletes all messages in Trash and Spam on separate configurable schedules, also while the app is closed. Deleted messages cannot be recovered. |
@@ -2933,8 +2965,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.6_arm64 |
-| :---: |
+| 8.6_arm64 | 8.72_arm64 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2980,8 +3012,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.4.0 |
-| :---: |
+| 2.4.0 | 2.4.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3032,8 +3064,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.17.6 | 1.18.6 |
-| :---: | :---: |
+| 1.17.6 | 1.18.6 | 1.19.3 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3199,8 +3231,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.19 |
-| :---: |
+| 3.19 | 3.22 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3263,8 +3295,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.4.7 |
-| :---: |
+| 3.4.7 | 3.5.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3377,8 +3409,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.29.0 |
-| :---: |
+| 4.29.0 | 4.30.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3405,8 +3437,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.20.86.0.1002565 |
-| :---: |
+| 1.20.86.0.1002565 | 1.20.87.2.1002610 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3416,7 +3448,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="tradingview-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/tradingview/ads/HideAdsPatch.kt) | Hides the ads and upgrade cards in the Ideas and Community feeds. |
 | <a id="tradingview-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the Upgrade button, plan banners, subscription card and paywalls. Extra indicators, watchlists, flag colors, alerts, second and tick intervals, and intraday replay are not unlocked. |
 | <a id="tradingview-skip-sign-up-screen"></a>[**Skip sign-up screen**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/onboarding/SkipSignUpPatch.kt) | Opens the app without signing in. Sign in later from the menu. |
-| <a id="tradingview-unlock-chart-features"></a>[**Unlock chart features**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/UnlockChartFeaturesPatch.kt) | Unlocks layouts with up to 8 charts, more than 3 indicators per chart and the Renko, Kagi, Point &amp; Figure, Line break, Range, Volume candles and HLC area chart types. Bar replay, alerts, watchlists, profile indicators and second or tick intervals follow your plan. |
+| <a id="tradingview-unlock-chart-features"></a>[**Unlock chart features**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/UnlockChartFeaturesPatch.kt) | Unlocks layouts with up to 8 charts, more than 3 indicators per chart, bar replay on intraday timeframes and the Renko, Kagi, Point &amp; Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. |
 
 ---
 
@@ -3581,6 +3613,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="viber-hide-image-remix"></a>[**Hide image remix**](patches/src/main/kotlin/app/morphe/patches/viber/layout/remix/HideImageRemixPatch.kt) | Hides Remix actions and the Remix introduction popup on images. |
 | <a id="viber-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/viber/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the selected tabs from the bottom navigation bar.<br><sub>Options: Hide Calls, Hide ChatGPT, Hide Explore, +3 more</sub> |
 | <a id="viber-ignore-accents-in-contact-search"></a>[**Ignore accents in contact search**](patches/src/main/kotlin/app/morphe/patches/viber/misc/contactsearch/IgnoreAccentsInContactSearchPatch.kt) | Matches accented contact names when the search has no accents. |
+| <a id="viber-keep-deleted-messages"></a>[**Keep deleted messages**](patches/src/main/kotlin/app/morphe/patches/viber/misc/keepdeleted/KeepDeletedMessagesPatch.kt) | Keeps incoming messages the sender deleted for everyone and marks them as deleted. Wins over Remove deleted message notices for those messages. |
 | <a id="viber-link-as-secondary-device"></a>[**Link as secondary device**](patches/src/main/kotlin/app/morphe/patches/viber/misc/secondary/LinkAsSecondaryDevicePatch.kt) | Links to your main Viber phone. |
 | <a id="viber-raise-folder-limit"></a>[**Raise folder limit**](patches/src/main/kotlin/app/morphe/patches/viber/layout/folders/RaiseFolderLimitPatch.kt) | Allows up to 10 chat folders. |
 | <a id="viber-remove-caller-id-prompts"></a>[**Remove Caller ID prompts**](patches/src/main/kotlin/app/morphe/patches/viber/layout/callerid/RemoveCallerIdPromptsPatch.kt) | Removes Caller ID introduction sheets and the Calls tab banner. |
@@ -3665,8 +3698,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 5.2.1 |
-| :---: |
+| 5.2.1 | 5.2.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|

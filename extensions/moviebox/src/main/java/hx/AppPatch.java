@@ -35,6 +35,7 @@ import hx.gateway.CloudFrontPlayInfoClient;
 import hx.gateway.SharedHeaders;
 import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
+import hx.platform.HostConfig;
 import hx.platform.HotPatches;
 import hx.platform.InstalledApp;
 import hx.platform.Notices;
@@ -46,10 +47,6 @@ import hx.util.Logs;
 
 @SuppressWarnings("unused")
 public final class AppPatch {
-
-    private static final String MANAGER_CLASS = "fh.c";
-
-    private static final String SHARED_HEADERS_CLASS = "eh.b";
 
     private static final String INSTALL_FAILED = "Playback patch failed to load";
 
@@ -123,9 +120,9 @@ public final class AppPatch {
         return tagged;
     }
 
-    private static Map<String, String> sharedHeaders(ClassLoader loader) {
+    private static Map<String, String> sharedHeaders(ClassLoader loader, String store) {
         try {
-            Map<String, String> headers = SharedHeaders.of(Class.forName(SHARED_HEADERS_CLASS, false, loader));
+            Map<String, String> headers = SharedHeaders.of(Class.forName(store, false, loader));
             Log.i(Logs.TAG, "shared request headers found");
             return headers;
         } catch (ReflectiveOperationException | RuntimeException ex) {
@@ -166,6 +163,8 @@ public final class AppPatch {
 
         private boolean hotPatchesChecked;
 
+        private HostConfig hostConfig;
+
         private BuildTag buildTag;
 
         private BuildTagInterceptor tagger;
@@ -201,7 +200,10 @@ public final class AppPatch {
             if (!this.hotPatchesChecked) {
                 this.hotPatchesChecked = removeHotPatches();
             }
-            Class<?> manager = resolve(MANAGER_CLASS, this.preferred);
+            if (this.hostConfig == null && !readHostConfig()) {
+                return false;
+            }
+            Class<?> manager = resolve(this.hostConfig.networkManager(), this.preferred);
             if (manager == null) {
                 return false;
             }
@@ -225,6 +227,20 @@ public final class AppPatch {
             }
         }
 
+        private boolean readHostConfig() {
+            try {
+                Context context = InstalledApp.context();
+                if (context == null) {
+                    return false;
+                }
+                this.hostConfig = HostConfig.read(context);
+                return true;
+            } catch (IOException | ReflectiveOperationException ex) {
+                this.failure = ex;
+                return false;
+            }
+        }
+
         private boolean removeHotPatches() {
             try {
                 Context context = InstalledApp.context();
@@ -242,12 +258,12 @@ public final class AppPatch {
         }
 
         private boolean createTagger(ClassLoader loader) {
-            BuildTag tag = BuildTag.fromInstalledApp();
+            BuildTag tag = BuildTag.fromInstalledApp(this.hostConfig.buildTagFormat());
             if (tag == null) {
                 return false;
             }
             this.buildTag = tag;
-            this.tagger = new BuildTagInterceptor(tag, sharedHeaders(loader));
+            this.tagger = new BuildTagInterceptor(tag, sharedHeaders(loader, this.hostConfig.sharedHeaders()));
             return true;
         }
 

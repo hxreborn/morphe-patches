@@ -77,6 +77,11 @@ internal val protonSwipeToSwitchAccountsExtensionPatch = patch {
     extendWith("extensions/hxreborn/proton-swipe-to-switch-accounts.mpe")
 }
 
+internal val protonAccountNotificationsExtensionPatch = patch {
+    dependsOn(protonPatchApplicationExtensionPatch, protonSettingsExtensionPatch, protonUniffiCallsExtensionPatch)
+    extendWith("extensions/hxreborn/proton-account-notifications.mpe")
+}
+
 internal val protonWebMaterialSwitchExtensionPatch = patch {
     dependsOn(morpheLibraryCoreExtensionPatch, protonSettingsThemeExtensionPatch)
     extendWith("extensions/hxreborn/proton-web-material-switch.mpe")

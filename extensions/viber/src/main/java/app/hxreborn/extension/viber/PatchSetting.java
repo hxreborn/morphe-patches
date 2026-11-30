@@ -28,6 +28,7 @@ enum PatchSetting {
 
     REMOVE_CHAT_PAYMENTS("Chats", "Remove chat payment actions", RestartPolicy.REQUIRED),
     REMOVE_DELETED_MESSAGE_NOTICES("Chats", "removeDeletedMessageNotices", RestartPolicy.LIVE),
+    KEEP_DELETED_MESSAGES("Chats", "keepDeletedMessages", RestartPolicy.LIVE),
     HIDE_IMAGE_REMIX("Chats", "hideImageRemix", RestartPolicy.LIVE),
     REMOVE_TYPING_PRIVACY_BANNER("Chats", "removeTypingPrivacyBanner", RestartPolicy.REQUIRED),
     REMOVE_LIST_GAPS("Chats", "removeListGaps", RestartPolicy.REQUIRED),
@@ -72,6 +73,7 @@ enum PatchSetting {
             case REMOVE_TYPING_PRIVACY_BANNER -> AppliedPatches.removeTypingPrivacyBannerName();
             case REMOVE_CHAT_PAYMENTS -> AppliedPatches.removeChatPaymentsName();
             case REMOVE_DELETED_MESSAGE_NOTICES -> AppliedPatches.removeDeletedMessageNoticesName();
+            case KEEP_DELETED_MESSAGES -> AppliedPatches.keepDeletedMessagesName();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemixName();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeaturesName();
             case START_FOLDER -> AppliedPatches.startFolderName();
@@ -99,6 +101,7 @@ enum PatchSetting {
             case REMOVE_TYPING_PRIVACY_BANNER -> AppliedPatches.removeTypingPrivacyBannerDescription();
             case REMOVE_CHAT_PAYMENTS -> AppliedPatches.removeChatPaymentsDescription();
             case REMOVE_DELETED_MESSAGE_NOTICES -> AppliedPatches.removeDeletedMessageNoticesDescription();
+            case KEEP_DELETED_MESSAGES -> AppliedPatches.keepDeletedMessagesDescription();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemixDescription();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeaturesDescription();
             case DISAPPEARING_MEDIA_PRIVACY -> {
@@ -129,6 +132,7 @@ enum PatchSetting {
             case REMOVE_TYPING_PRIVACY_BANNER -> AppliedPatches.removeTypingPrivacyBanner();
             case REMOVE_CHAT_PAYMENTS -> AppliedPatches.removeChatPayments();
             case REMOVE_DELETED_MESSAGE_NOTICES -> AppliedPatches.removeDeletedMessageNotices();
+            case KEEP_DELETED_MESSAGES -> AppliedPatches.keepDeletedMessages();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemix();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeatures();
             case START_FOLDER -> AppliedPatches.startFolder();

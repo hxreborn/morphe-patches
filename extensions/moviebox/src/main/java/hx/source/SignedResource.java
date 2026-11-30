@@ -34,6 +34,8 @@ public final class SignedResource {
 
     private static final String EDGE_KEY = "Edge-Cache-Cookie=";
 
+    private static final String HLS_FORMAT = "HLS";
+
     public final String manifestUrl;
 
     final String cookie;
@@ -46,6 +48,10 @@ public final class SignedResource {
     public static SignedResource fromCookie(String cookie) {
         SignedResource cloudFront = fromCloudFront(cookie);
         return (cloudFront != null) ? cloudFront : fromEdgeCache(cookie);
+    }
+
+    public static SignedResource fromStream(JSONObject stream) {
+        return HLS_FORMAT.equals(stream.optString("format")) ? null : fromCookie(stream.optString("signCookie", ""));
     }
 
     public static SignedResource fromPlayInfo(String body) {
@@ -85,7 +91,7 @@ public final class SignedResource {
 
     private static SignedResource firstSigned(JSONArray streams) throws JSONException {
         for (int i = 0; i < streams.length(); i++) {
-            SignedResource resource = fromCookie(streams.getJSONObject(i).optString("signCookie", ""));
+            SignedResource resource = fromStream(streams.getJSONObject(i));
             if (resource != null) {
                 return resource;
             }
