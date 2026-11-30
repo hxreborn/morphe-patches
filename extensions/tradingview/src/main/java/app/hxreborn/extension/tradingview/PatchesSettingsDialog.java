@@ -147,6 +147,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSwitch(interfaceCard, "hx_tradingview_ic_brokers", AppliedPatches.HIDE_BROKER_UI,
                 PatchSettings.HIDE_BROKER_UI);
         addSection(column, "Interface", interfaceCard);
+        LinearLayout menuCard = this.rows.card();
+        if (AppliedPatches.isApplied(AppliedPatches.HIDE_MENU_ROWS)) {
+            addSwitch(menuCard, "hx_tradingview_ic_refer", "Hide Refer a friend", "Removes the Refer a friend row.",
+                    PatchSettings.HIDE_REFER_FRIEND);
+            addSwitch(menuCard, "hx_tradingview_ic_rate", "Hide Rate us", "Removes the Rate us row.",
+                    PatchSettings.HIDE_RATE_US);
+        }
+        addSection(column, "Menu tab", menuCard);
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_tradingview_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
                 () -> confirmReset(() -> PatchSettings.resetToDefaults(this.activity),
@@ -165,11 +173,13 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     private void addSwitch(LinearLayout card, String icon, String patchKey, String settingKey) {
-        if (!AppliedPatches.isApplied(patchKey)) {
-            return;
+        if (AppliedPatches.isApplied(patchKey)) {
+            addSwitch(card, icon, AppliedPatches.name(patchKey), AppliedPatches.description(patchKey), settingKey);
         }
-        this.rows.switchRow(card, icon, AppliedPatches.name(patchKey), AppliedPatches.description(patchKey),
-                PatchSettings.isEnabled(this.activity, settingKey),
+    }
+
+    private void addSwitch(LinearLayout card, String icon, String title, String description, String settingKey) {
+        this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(this.activity, settingKey),
                 setting(settingKey, RestartPolicy.REQUIRED, () -> PatchSettings.isEnabled(this.activity, settingKey)),
                 (enabled) -> PatchSettings.setEnabled(this.activity, settingKey, enabled));
     }

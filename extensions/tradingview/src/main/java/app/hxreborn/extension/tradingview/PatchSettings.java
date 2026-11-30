@@ -35,6 +35,10 @@ final class PatchSettings {
 
     static final String HIDE_BROKER_UI = "hide_broker_ui";
 
+    static final String HIDE_REFER_FRIEND = "hide_refer_friend";
+
+    static final String HIDE_RATE_US = "hide_rate_us";
+
     private PatchSettings() {
     }
 
