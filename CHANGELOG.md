@@ -1,3 +1,9 @@
+## [1.93.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.92.0...v1.93.0-dev.1) (2026-11-30)
+
+### New Features
+
+* **Proton Mail - Per-account notifications:** silence chosen accounts ([06a7dd4](https://github.com/hxreborn/morphe-patches/commit/06a7dd4301b60d7bf550b9eb3bb1754564a2c9e1)), closes [#1236](https://github.com/hxreborn/morphe-patches/issues/1236)
+
 ## [1.92.0](https://github.com/hxreborn/morphe-patches/compare/v1.91.0...v1.92.0) (2026-11-30)
 
 ### Bug Fixes

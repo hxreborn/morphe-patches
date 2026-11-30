@@ -19,7 +19,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <a href="#-disclaimer"><picture><source media="(min-width: 768px)" srcset=".github/readme/disclaimer.svg" width="298" height="79"><img src=".github/readme/disclaimer.svg" width="42%" alt="Disclaimer"></picture></a>&nbsp;<a href="#-license"><picture><source media="(min-width: 768px)" srcset=".github/readme/license.svg" width="298" height="79"><img src=".github/readme/license.svg" width="42%" alt="License"></picture></a>
 </p>
 
-<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
+<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
 <!-- INDEX_END -->
 
 </div>
@@ -27,13 +27,13 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.92.0](https://github.com/hxreborn/morphe-patches/releases/tag/v1.92.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**668 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.93.0-dev.1](https://github.com/hxreborn/morphe-patches/releases/tag/v1.93.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**669 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Featured apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-mail-chprotonmailandroid"><img src="https://publicmetadata.co.uk/ch.protonmail.android" width="40" height="40" align="top" alt=""><br>Proton Mail</a><br><sub>11&nbsp;patches</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-mail-chprotonmailandroid"><img src="https://publicmetadata.co.uk/ch.protonmail.android" width="40" height="40" align="top" alt=""><br>Proton Mail</a><br><sub>12&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>15&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#proton-pass-protonandroidpass"><img src="https://publicmetadata.co.uk/proton.android.pass" width="40" height="40" align="top" alt=""><br>Proton Pass</a><br><sub>10&nbsp;patches</sub></td>
 </tr>
@@ -221,7 +221,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 153 | <img src="https://publicmetadata.co.uk/com.tippingcanoe.promodescuentos" width="24" height="24" align="top" alt=""> [**PromoDescuentos**](PATCHES.md#promodescuentos-comtippingcanoepromodescuentos) | 14 | `8.22.05` | [`com.tippingcanoe.promod…`](https://play.google.com/store/apps/details?id=com.tippingcanoe.promodescuentos "com.tippingcanoe.promodescuentos") |
 | 154 | <img src="https://publicmetadata.co.uk/proton.android.authenticator" width="24" height="24" align="top" alt=""> [**Proton Authenticator**](PATCHES.md#proton-authenticator-protonandroidauthenticator) | 5 | `1.3.10` | [`proton.android.authenti…`](https://play.google.com/store/apps/details?id=proton.android.authenticator "proton.android.authenticator") |
 | 155 | <img src="https://publicmetadata.co.uk/me.proton.android.lumo" width="24" height="24" align="top" alt=""> [**Proton Lumo**](PATCHES.md#proton-lumo-meprotonandroidlumo) | 5 | `2.2.0-gms`&nbsp;+1 | [`me.proton.android.lumo`](https://play.google.com/store/apps/details?id=me.proton.android.lumo) |
-| 156 | <img src="https://publicmetadata.co.uk/ch.protonmail.android" width="24" height="24" align="top" alt=""> [**Proton Mail**](PATCHES.md#proton-mail-chprotonmailandroid) | 11 | `7.12.1`, `7.12.4`&nbsp;+1 | [`ch.protonmail.android`](https://play.google.com/store/apps/details?id=ch.protonmail.android) |
+| 156 | <img src="https://publicmetadata.co.uk/ch.protonmail.android" width="24" height="24" align="top" alt=""> [**Proton Mail**](PATCHES.md#proton-mail-chprotonmailandroid) | 12 | `7.12.1`, `7.12.4`&nbsp;+1 | [`ch.protonmail.android`](https://play.google.com/store/apps/details?id=ch.protonmail.android) |
 | 157 | <img src="https://publicmetadata.co.uk/proton.android.pass" width="24" height="24" align="top" alt=""> [**Proton Pass**](PATCHES.md#proton-pass-protonandroidpass) | 10 | `1.40.3`, `1.41.2`&nbsp;+5 | [`proton.android.pass`](https://play.google.com/store/apps/details?id=proton.android.pass) |
 | 158 | <img src="https://publicmetadata.co.uk/proton.android.pass.fdroid" width="24" height="24" align="top" alt=""> [**Proton Pass…**](PATCHES.md#proton-pass-f-droid-protonandroidpassfdroid "Proton Pass (F-Droid)") | 10 | `1.41.5` | [`proton.android.pass.fdr…`](https://play.google.com/store/apps/details?id=proton.android.pass.fdroid "proton.android.pass.fdroid") |
 | 159 | <img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="24" height="24" align="top" alt=""> [**Proton VPN**](PATCHES.md#proton-vpn-chprotonvpnandroid) | 15 | `5.21.57.0`&nbsp;+1 | [`ch.protonvpn.android`](https://play.google.com/store/apps/details?id=ch.protonvpn.android) |

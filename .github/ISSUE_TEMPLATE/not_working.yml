@@ -625,12 +625,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
-        - "1.92.0"
+        - "1.93.0-dev.1"
         - "1.92.0-dev.5"
         - "1.92.0-dev.4"
         - "1.92.0-dev.3"
         - "1.92.0-dev.2"
-        - "1.92.0-dev.1"
+        - "1.92.0"
         - "Older than these"
         # /generated
     validations:
@@ -1260,6 +1260,7 @@ body:
         - "Proton Mail \u00b7 Hide upgrade promotions"
         - "Proton Mail \u00b7 M3E loading indicator"
         - "Proton Mail \u00b7 Material 3 switches"
+        - "Proton Mail \u00b7 Per-account notifications"
         - "Proton Mail \u00b7 Remove 'Sent from' signature"
         - "Proton Mail \u00b7 Remove free accounts limit"
         - "Proton Mail \u00b7 Scheduled Trash and Spam deletion"
