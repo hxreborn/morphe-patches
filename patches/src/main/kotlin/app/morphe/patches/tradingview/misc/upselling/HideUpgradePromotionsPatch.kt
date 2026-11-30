@@ -36,7 +36,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
         markPatchApplied("hideUpgradePromotions", hideUpgradePromotionsPatch)
         PaywallEventPushFingerprint.method.returnUnit()
         GoProActionDispatchFingerprint.method.returnEarly()
-        FullscreenSalePromoFingerprint.method.returnNull()
+        FullscreenSalePromoFingerprint.method.returnEarly(null)
         UpgradeButtonParamsFingerprint.method.returnStateFlowOfNull()
         MenuBannerContentFingerprint.method
             .returnNullUnlessFirstParameterIsInstanceOf(PAYMENT_ERROR_BANNER)
@@ -54,14 +54,6 @@ private fun MutableMethod.returnUnit() = addInstructions(
     0,
     """
         sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
-        return-object v0
-    """,
-)
-
-private fun MutableMethod.returnNull() = addInstructions(
-    0,
-    """
-        const/4 v0, 0x0
         return-object v0
     """,
 )
