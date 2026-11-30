@@ -10,17 +10,23 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
-internal object SubscriptionRepositoryFingerprint : Fingerprint(
-    strings = listOf("behisabi_subscription_prefs"),
+internal object IntegrityStateFingerprint : Fingerprint(
+    isStatic = true,
+    parameters = listOf("Landroid/content/Context;"),
+    strings = listOf("de.robv.android.xposed.XposedBridge"),
 )
 
-internal fun publishProStateFingerprint(tierType: String) = Fingerprint(
-    classFingerprint = SubscriptionRepositoryFingerprint,
+internal object EntitlementLedgerFingerprint : Fingerprint(
+    strings = listOf("LedgerState(playVerified="),
+)
+
+internal fun publishEntitlementFingerprint(ledgerType: String) = Fingerprint(
     isStatic = false,
+    returnType = "V",
+    parameters = listOf(ledgerType),
     filters = listOf(
         methodCall(definingClass = "Ljava/lang/Boolean;", name = "valueOf"),
-        fieldAccess(opcode = Opcode.IGET_BOOLEAN),
-        fieldAccess(type = tierType, opcode = Opcode.IGET_OBJECT),
+        methodCall(definingClass = "Lkotlinx/coroutines/flow/MutableStateFlow;", name = "setValue"),
     ),
 )
 
