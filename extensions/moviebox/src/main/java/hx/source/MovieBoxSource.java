@@ -142,6 +142,10 @@ public final class MovieBoxSource implements DashFileSource {
         return this.directFiles.playInfoLongerThanPreview(playInfo, subjectId, season, episode);
     }
 
+    public String directFilePlayInfoTallerThanLowStream(String playInfo, String subjectId, int season, int episode) {
+        return this.directFiles.playInfoTallerThanLowStream(playInfo, subjectId, season, episode);
+    }
+
     public String withDirectFileSizes(String resourceList) {
         return this.directFiles.withSizes(resourceList);
     }

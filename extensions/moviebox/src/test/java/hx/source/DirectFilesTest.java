@@ -54,6 +54,10 @@ public final class DirectFilesTest {
     private static final String PREVIEW_PLAY_INFO = "{\"data\":{\"streams\":[{\"url\":"
             + "\"https://cdn.example.com/preview/20684872/v1/116943/index.mpd\",\"duration\":900}]}}";
 
+    private static final String LOW_PLAY_INFO = "{\"data\":{\"streams\":[{\"url\":"
+            + "\"https://cdn.example.com/low/480p/32924648/v1/410527/index.mpd\",\"resolutions\":\"480\","
+            + "\"duration\":2981}]}}";
+
     private static final String FULL_PLAY_INFO = "{\"data\":{\"streams\":[{\"url\":"
             + "\"https://cdn.example.com/dash/77_0_0_360_h265_977/index_web.mpd\",\"duration\":6261}]}}";
 
@@ -283,6 +287,49 @@ public final class DirectFilesTest {
     }
 
     @Test
+    public void replacesALowStreamWithTheTallerDirectFile() throws JSONException {
+        // given
+        putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
+        this.server.put(LISTING, episodeListing(2981, 1080).getBytes(StandardCharsets.UTF_8));
+
+        // when
+        String playInfo = this.directFiles.playInfoTallerThanLowStream(LOW_PLAY_INFO, "77", 1, 2);
+
+        // then
+        JSONObject data = new JSONObject(playInfo).getJSONObject("data");
+        Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("url"))
+            .isEqualTo(this.server.url("/f.mp4"));
+        Assertions.assertThat(data.getString("displayResolutions")).isEqualTo("1080");
+    }
+
+    @Test
+    public void keepsALowStreamWhenNoDirectFileIsTaller() {
+        // given
+        putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
+        this.server.put(LISTING, episodeListing(2981, 480).getBytes(StandardCharsets.UTF_8));
+
+        // when
+        String playInfo = this.directFiles.playInfoTallerThanLowStream(LOW_PLAY_INFO, "77", 1, 2);
+
+        // then
+        Assertions.assertThat(playInfo).isNull();
+        Assertions.assertThat(this.server.hitsOn(POSITION_V2)).isZero();
+    }
+
+    @Test
+    public void asksForNoDirectFileWhenTheStreamIsNoLowStream() {
+        // given
+        this.server.put(LISTING, episodeListing(6261).getBytes(StandardCharsets.UTF_8));
+
+        // when
+        String playInfo = this.directFiles.playInfoTallerThanLowStream(FULL_PLAY_INFO, "77", 1, 2);
+
+        // then
+        Assertions.assertThat(playInfo).isNull();
+        Assertions.assertThat(this.server.hitsOn(LISTING)).isZero();
+    }
+
+    @Test
     public void asksForNoDirectFileWhenThePlayInfoIsUnreadable() {
         // when
         String playInfo = this.directFiles.playInfoLongerThanPreview("<html>", "77", 1, 2);
@@ -356,7 +403,11 @@ public final class DirectFilesTest {
     }
 
     private static String episodeListing(int durationSeconds) {
-        return "{\"data\":{\"list\":[{\"se\":1,\"ep\":2,\"resolution\":720,\"resourceId\":\"r1\","
+        return episodeListing(durationSeconds, 720);
+    }
+
+    private static String episodeListing(int durationSeconds, int resolution) {
+        return "{\"data\":{\"list\":[{\"se\":1,\"ep\":2,\"resolution\":" + resolution + ",\"resourceId\":\"r1\","
                 + "\"resourceLink\":\"" + ORIGIN + "\",\"size\":\"2048\",\"duration\":" + durationSeconds + "}]}}";
     }
 

@@ -170,6 +170,10 @@ public final class DashInterceptor extends ChainInterceptor {
             if (fullLength != null) {
                 return fullLength;
             }
+            String taller = this.source.directFilePlayInfoTallerThanLowStream(playInfo, subjectId, season, episode);
+            if (taller != null) {
+                return taller;
+            }
         }
         Object sent = Reflect.call(response, "request");
         String apiHost = Uri.parse(String.valueOf(Reflect.call(sent, "url"))).getHost();

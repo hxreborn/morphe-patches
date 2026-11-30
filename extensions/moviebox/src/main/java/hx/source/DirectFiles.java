@@ -49,7 +49,11 @@ final class DirectFiles {
 
     private static final String PREVIEW_PATH_PREFIX = "/preview/";
 
+    private static final String LOW_PATH_PREFIX = "/low/";
+
     private static final int ANY_DURATION = 0;
+
+    private static final int ANY_HEIGHT = 0;
 
     private final ApiClient api;
 
@@ -99,7 +103,7 @@ final class DirectFiles {
     }
 
     String playInfoFor(String playInfo, String subjectId, int season, int episode) {
-        return playInfoFor(playInfo, subjectId, season, episode, ANY_DURATION);
+        return playInfoFor(playInfo, subjectId, season, episode, ANY_DURATION, ANY_HEIGHT);
     }
 
     String playInfoLongerThanPreview(String playInfo, String subjectId, int season, int episode) {
@@ -109,11 +113,22 @@ final class DirectFiles {
         }
         Log.i(Logs.TAG, "play-info " + subjectId + "/" + season + "/" + episode + ": " + previewSeconds
                 + " s preview, looking for a longer direct file");
-        return playInfoFor(playInfo, subjectId, season, episode, previewSeconds);
+        return playInfoFor(playInfo, subjectId, season, episode, previewSeconds, ANY_HEIGHT);
+    }
+
+    String playInfoTallerThanLowStream(String playInfo, String subjectId, int season, int episode) {
+        int lowHeight = lowStreamHeight(playInfo);
+        if (lowHeight <= 0) {
+            return null;
+        }
+        Log.i(Logs.TAG, "play-info " + subjectId + "/" + season + "/" + episode + ": only a " + lowHeight
+                + "p stream, looking for taller direct files");
+        return playInfoFor(playInfo, subjectId, season, episode, ANY_DURATION, lowHeight);
     }
 
     @SuppressWarnings("ComparatorCombinators")
-    private String playInfoFor(String playInfo, String subjectId, int season, int episode, int longerThanSeconds) {
+    private String playInfoFor(String playInfo, String subjectId, int season, int episode, int longerThanSeconds,
+            int tallerThanHeight) {
         if (subjectId == null || season < 0 || episode < 0) {
             return null;
         }
@@ -122,12 +137,21 @@ final class DirectFiles {
             JSONObject root = new JSONObject(playInfo);
             JSONObject data = root.getJSONObject("data");
             List<JSONObject> rows = rowsLongerThan(fetchEpisodeRows(subjectId, season, episode), longerThanSeconds);
+            if (tallerThanHeight != ANY_HEIGHT && !hasResolutionAbove(rows, tallerThanHeight)) {
+                Log.w(Logs.TAG, "play-info " + key + ": no direct file above " + tallerThanHeight + "p");
+                return null;
+            }
             List<JSONObject> streams = directStreams(subjectId, rows, key);
             if (streams.isEmpty()) {
                 Log.w(Logs.TAG, "play-info " + key + ": no direct file");
                 return null;
             }
             Collections.sort(streams, (a, b) -> Integer.compare(a.optInt("resolutions"), b.optInt("resolutions")));
+            if (tallerThanHeight != ANY_HEIGHT
+                    && streams.get(streams.size() - 1).optInt("resolutions") <= tallerThanHeight) {
+                Log.w(Logs.TAG, "play-info " + key + ": no direct file above " + tallerThanHeight + "p");
+                return null;
+            }
             String resolutions = joinResolutions(streams);
             data.put("streams", new JSONArray(streams));
             data.put("displayResolutions", resolutions);
@@ -161,12 +185,20 @@ final class DirectFiles {
     }
 
     private static int previewSeconds(String playInfo) {
+        return firstStreamInt(playInfo, PREVIEW_PATH_PREFIX, "duration");
+    }
+
+    private static int lowStreamHeight(String playInfo) {
+        return firstStreamInt(playInfo, LOW_PATH_PREFIX, "resolutions");
+    }
+
+    private static int firstStreamInt(String playInfo, String pathPrefix, String field) {
         try {
             JSONArray streams = new JSONObject(playInfo).getJSONObject("data").getJSONArray("streams");
             for (int i = 0; i < streams.length(); i++) {
                 JSONObject stream = streams.optJSONObject(i);
-                if (stream != null && isPreview(stream.optString("url"))) {
-                    return stream.optInt("duration");
+                if (stream != null && hasPathPrefix(stream.optString("url"), pathPrefix)) {
+                    return stream.optInt(field);
                 }
             }
             return 0;
@@ -175,9 +207,9 @@ final class DirectFiles {
         }
     }
 
-    private static boolean isPreview(String url) {
+    private static boolean hasPathPrefix(String url, String prefix) {
         String path = Uri.parse(url).getPath();
-        return path != null && path.startsWith(PREVIEW_PATH_PREFIX);
+        return path != null && path.startsWith(prefix);
     }
 
     private static List<JSONObject> rowsLongerThan(List<JSONObject> rows, int seconds) {
@@ -280,6 +312,15 @@ final class DirectFiles {
                 rows.add(row);
             }
         }
+    }
+
+    private static boolean hasResolutionAbove(List<JSONObject> rows, int height) {
+        for (JSONObject row : rows) {
+            if (row.optInt("resolution") > height) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean hasResolution(List<JSONObject> rows, int resolution) {

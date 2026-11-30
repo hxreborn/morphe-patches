@@ -152,6 +152,34 @@ public final class DashInterceptorTest {
     }
 
     @Test
+    public void replacesALowStreamWithTheTallerDirectFile() throws JSONException, IOException {
+        // given
+        putLowStreamWithATallerDirectFile();
+
+        // when
+        String body = fetch(PLAY_INFO + "?subjectId=77&se=0&ep=0", true, Collections.emptySet());
+
+        // then
+        JSONObject data = new JSONObject(body).getJSONObject("data");
+        Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("url"))
+            .isEqualTo(this.server.url("/full.mp4"));
+        Assertions.assertThat(data.getString("displayResolutions")).isEqualTo("1080");
+    }
+
+    @Test
+    public void keepsALowStreamWithoutPremium() throws JSONException, IOException {
+        // given
+        putLowStreamWithATallerDirectFile();
+
+        // when
+        String body = fetchWithoutPremium(PLAY_INFO + "?subjectId=77&se=0&ep=0");
+
+        // then
+        JSONObject stream = new JSONObject(body).getJSONObject("data").getJSONArray("streams").getJSONObject(0);
+        Assertions.assertThat(stream.getString("resolutions")).isEqualTo("480");
+    }
+
+    @Test
     public void keepsAPreviewWithoutPremium() throws JSONException, IOException {
         // given
         putPreviewWithALongerDirectFile();
@@ -427,6 +455,20 @@ public final class DashInterceptorTest {
         this.server.put(PLAY_INFO, preview.getBytes(StandardCharsets.UTF_8));
         this.server
             .put(RESOURCE_LIST, ("{\"data\":{\"list\":[{\"se\":0,\"ep\":0,\"resolution\":720,\"resourceId\":\"r1\","
+                    + "\"resourceLink\":\"https://origin.example.com/a.mp4\",\"size\":\"2048\",\"duration\":6261}]}}")
+                .getBytes(StandardCharsets.UTF_8));
+        this.server.put(DIRECT_FILE_POSITION,
+                ("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/full.mp4") + "\",\"size\":2048}]}}")
+                    .getBytes(StandardCharsets.UTF_8));
+    }
+
+    private void putLowStreamWithATallerDirectFile() {
+        String cookie = PlayInfoFixtures.edgeCacheCookie("https://cdn.example.com/low/480p/32924648/v1/410527/");
+        String low = "{\"data\":{\"streams\":[{\"url\":\"https://cdn.example.com/low/480p/32924648/v1/410527/index.mpd\","
+                + "\"resolutions\":\"480\",\"duration\":6261,\"signCookie\":\"" + cookie + "\"}]}}";
+        this.server.put(PLAY_INFO, low.getBytes(StandardCharsets.UTF_8));
+        this.server
+            .put(RESOURCE_LIST, ("{\"data\":{\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,\"resourceId\":\"r1\","
                     + "\"resourceLink\":\"https://origin.example.com/a.mp4\",\"size\":\"2048\",\"duration\":6261}]}}")
                 .getBytes(StandardCharsets.UTF_8));
         this.server.put(DIRECT_FILE_POSITION,
