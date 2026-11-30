@@ -6,6 +6,7 @@ package app.morphe.patches.protonvpn.misc.navigationbar
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
@@ -109,11 +110,24 @@ internal fun navigationItemsFingerprint(itemsType: String) = Fingerprint(
 
 internal object PaddingValuesFingerprint : Fingerprint(strings = listOf("PaddingValues(start="))
 
+private const val MAIN_CONTENT_MODIFIER_WINDOW = 12
+
 internal fun mainContentPaddingFingerprint(navType: String, modifierType: String, paddingType: String) = Fingerprint(
     filters = listOf(
         methodCall(parameters = listOf(modifierType, paddingType), returnType = modifierType),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
-        methodCall(definingClass = navType, parameters = listOf(modifierType, "L", "I"), returnType = "V"),
+        methodCall(
+            parameters = listOf(modifierType, "L"),
+            returnType = modifierType,
+            location = MatchAfterWithin(MAIN_CONTENT_MODIFIER_WINDOW),
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        methodCall(
+            definingClass = navType,
+            parameters = listOf(modifierType, "L", "I"),
+            returnType = "V",
+            location = MatchAfterImmediately(),
+        ),
     ),
 )
 
