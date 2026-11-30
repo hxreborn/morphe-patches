@@ -1,3 +1,9 @@
+## [1.93.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.3...v1.93.0-dev.4) (2026-11-30)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** stop slow streaming on Indian networks ([e13f474](https://github.com/hxreborn/morphe-patches/commit/e13f474a1d104ef95139f39d577cb3fbf3a0d9d9))
+
 ## [1.93.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.2...v1.93.0-dev.3) (2026-11-30)
 
 ### Bug Fixes
