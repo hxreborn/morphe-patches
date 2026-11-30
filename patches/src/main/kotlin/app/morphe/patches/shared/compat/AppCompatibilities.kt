@@ -1775,7 +1775,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "626c56a43dab2f279a257008783c7e752d1ad9ad46cfff9fd858ce68d3ff10ab",
         ),
-        targets = listOf(AppTarget(version = "13.6.0", versionCode = 21306000, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "13.6.0", versionCode = 21306000, minSdk = 24),
+            AppTarget(version = "13.7.0", versionCode = 21307000, minSdk = 24),
+        ),
     )
 
     val PIXLR = Compatibility(
