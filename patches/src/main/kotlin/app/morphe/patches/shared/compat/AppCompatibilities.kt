@@ -1128,6 +1128,19 @@ internal object AppCompatibilities {
         ),
     )
 
+    val KWGT = Compatibility(
+        name = "KWGT",
+        packageName = "org.kustom.widget",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x5087BC,
+        signatures = setOf(
+            "62beafc9b4eb12ac6b242b0420f11b4b3c3f7dd3c0eb732e5d791a66776cc274",
+        ),
+        targets = listOf(
+            AppTarget(version = "3.82b621115", versionCode = 382621115, minSdk = 26),
+        ),
+    )
+
     val LAGGUY_WALLPAPERS = Compatibility(
         name = "Lagguy Wallpapers",
         packageName = "com.lagguy.wallpapers",
