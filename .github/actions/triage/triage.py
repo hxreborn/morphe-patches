@@ -312,7 +312,7 @@ elif another_version:
         "\"Another version\" is selected, but the Other version field is empty."
     )
     labels.append("needs info")
-elif manifest_source != "unverified" and matched[1] and not (
+elif manifest_source != "unverified" and matched[1] and re.search(r"\d", app_haystack) and not (
     any(matches_target(v) for v in matched[1]) if version_tokens
     else any(form in version_haystack for v in matched[1] for form in target_forms(v))
 ):

@@ -752,6 +752,14 @@ Fddb (another version, type it below)
 
 {LONG}
 """, ONE_AND_TWO_PATCH_APPS)),
+    "a feature form relabeled as a bug names no version": ("pass", f"""### App
+
+Proton Mail
+
+### Feature description
+
+{LONG}
+"""),
     "another ABI of a targeted version is untargeted": ("flag", f"""### App and version
 
 Cxxdroid (another version, type it below)
