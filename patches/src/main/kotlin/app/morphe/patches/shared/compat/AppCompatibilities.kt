@@ -2051,6 +2051,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val QUITZILLA = Compatibility(
+        name = "Quitzilla",
+        packageName = "com.despdev.quitzilla",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0xF15257,
+        signatures = setOf(
+            "728cd6661d238d304dd411327793b999c5f3cad04d06ad438cd8caf338d50b05",
+        ),
+        targets = listOf(AppTarget(version = "3.0.2", versionCode = 67, minSdk = 28)),
+    )
+
     val QURANIFY = Compatibility(
         name = "Quranify",
         packageName = "com.mchutov.Quranify",
