@@ -4,14 +4,18 @@
  */
 package app.morphe.patches.tradingview.misc.settings
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
+import app.morphe.patcher.resource.PublicXmlManager
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getFreeRegisterProvider
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.extension.tradingviewSettingsExtensionPatch
@@ -28,6 +32,7 @@ private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/tradingview/Patc
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
 private const val SETTINGS_MENU = "res/menu/menu_settings.xml"
 private const val ANCHOR_ITEM_ID = "@id/menu_languages"
+private const val SETTINGS_ITEM_ID = "hx_tradingview_patches"
 private const val CONTEXT_TYPE = "Landroid/content/Context;"
 private val ICON_RESOURCES = arrayOf(
     "hx_tradingview_ic_patches.xml",
@@ -51,28 +56,60 @@ internal fun isSwitchOn(register: Int, settingKey: String) =
         move-result v$register
     """
 
-private val settingsEntryPatch = patch {
+internal val patchesSettingsPatch = patch {
+    dependsOn(tradingviewSettingsExtensionPatch)
+
     execute {
-        copyResources("tradingview", ResourceGroup("drawable", *ICON_RESOURCES))
-        document(SETTINGS_MENU).use { menu ->
+        val match = SettingsMenuSelectionFingerprint.matchOrNull()
+        val contextField = match?.classDef?.fields?.singleOrNull { it.type == CONTEXT_TYPE }
+        if (contextField == null) {
+            logger.warning("Skipped the patches settings row: the settings menu click handler changed")
+            return@execute
+        }
+        val forwardableMethod = SettingsMenuForwardableFingerprint.matchOrNull()?.method
+        if (forwardableMethod == null) {
+            logger.warning("Skipped the patches settings row: the settings menu forwardable helper changed")
+            return@execute
+        }
+
+        val settingsItemId = document(SETTINGS_MENU).use { menu ->
             val anchor = menu.getElementsByTagName("item").asSequence().filterIsInstance<Element>()
                 .singleOrNull { it.getAttribute("android:id") == ANCHOR_ITEM_ID }
             if (anchor == null) {
                 logger.warning("Skipped the patches settings row: $ANCHOR_ITEM_ID is not in $SETTINGS_MENU")
-                return@use
+                return@execute
+            }
+            val identifier = PublicXmlManager(resourceFile("res/values/public.xml")).use { publicIds ->
+                publicIds.createPublicId("id", SETTINGS_ITEM_ID)
+                publicIds.getDefinedIds().getValue("id" to SETTINGS_ITEM_ID)
             }
             val entry = menu.createElement("item")
+            entry.setAttribute("android:id", "@+id/$SETTINGS_ITEM_ID")
             entry.setAttribute("android:icon", "@drawable/hx_tradingview_ic_patches")
             entry.setAttribute("android:title", SETTINGS_ROW_TITLE)
             anchor.parentNode.insertBefore(entry, anchor.nextSibling)
+            identifier
         }
-    }
-}
+        copyResources("tradingview", ResourceGroup("drawable", *ICON_RESOURCES))
 
-internal val patchesSettingsPatch = patch {
-    dependsOn(tradingviewSettingsExtensionPatch, settingsEntryPatch)
-
-    execute {
+        mutableClassDefBy(PATCHES_MENU_CLASS).methods.single { it.name == "settingsItemId" }
+            .returnEarly(settingsItemId.toInt())
+        forwardableMethod.apply {
+            val registers = getFreeRegisterProvider(0, 2)
+            val lengthRegister = registers.getFreeRegister4Bit()
+            val itemIdRegister = registers.getFreeRegister4Bit()
+            addInstructions(
+                0,
+                """
+                    array-length v$lengthRegister, p1
+                    add-int/lit8 v$itemIdRegister, v$lengthRegister, 0x1
+                    invoke-static { p1, v$itemIdRegister }, Ljava/util/Arrays;->copyOf([II)[I
+                    move-result-object p1
+                    const v$itemIdRegister, $settingsItemId
+                    aput v$itemIdRegister, p1, v$lengthRegister
+                """,
+            )
+        }
         mutableClassDefBy(SETTINGS_STYLE_CLASS).apply {
             replaceResourceIdStubs(
                 ResourceType.ATTR,
@@ -88,14 +125,9 @@ internal val patchesSettingsPatch = patch {
                 ),
             )
             replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("backIconDrawable" to "ic_back"))
+            replaceResourceIdStubs(ResourceType.STYLE, mapOf("appSwitchStyle" to "AppSwitch"))
         }
 
-        val match = SettingsMenuSelectionFingerprint.matchOrNull()
-        val contextField = match?.classDef?.fields?.singleOrNull { it.type == CONTEXT_TYPE }
-        if (contextField == null) {
-            logger.warning("Skipped the patches settings row hook: the settings menu click handler changed")
-            return@execute
-        }
         match.method.apply {
             val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
             addInstructionsWithLabels(

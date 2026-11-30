@@ -44,10 +44,6 @@ final class PatchSettings {
     private PatchSettings() {
     }
 
-    static boolean isCommunityTabHidden(Context context) {
-        return isEnabled(context, HIDE_COMMUNITY_TAB);
-    }
-
     static boolean isEnabled(Context context, String key) {
         return preferences(context).getBoolean(key, true);
     }

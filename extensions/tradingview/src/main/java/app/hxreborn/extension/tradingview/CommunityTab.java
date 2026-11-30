@@ -29,7 +29,7 @@ public final class CommunityTab {
     }
 
     public static void hide(View tab) {
-        if (tab != null && PatchSettings.isCommunityTabHidden(tab.getContext())) {
+        if (tab != null && PatchSettings.isEnabled(tab.getContext(), PatchSettings.HIDE_COMMUNITY_TAB)) {
             tab.setVisibility(View.GONE);
         }
     }

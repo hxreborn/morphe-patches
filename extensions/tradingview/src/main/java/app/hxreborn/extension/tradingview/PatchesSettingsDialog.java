@@ -94,13 +94,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     void show() {
-        LinearLayout screen = new LinearLayout(this.activity);
-        screen.setOrientation(LinearLayout.VERTICAL);
+        View screen = createScreen(appBar(), this.scroll);
         screen.setBackgroundColor(this.style.screenBackground);
         screen.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applySystemBarInsets);
-        screen.addView(appBar());
         refreshContent(this.scroll);
-        screen.addView(this.scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         this.dialog.setContentView(screen);
         Window window = this.dialog.getWindow();
         if (window != null) {

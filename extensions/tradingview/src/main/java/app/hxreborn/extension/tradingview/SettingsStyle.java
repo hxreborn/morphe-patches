@@ -23,13 +23,11 @@ package app.hxreborn.extension.tradingview;
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.util.TypedValue;
-import android.widget.Switch;
 
 final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
@@ -101,17 +99,12 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
         return 0;
     }
 
-    Drawable icon(String name) {
-        return hostIcon(name, this.primaryText);
+    static int appSwitchStyle() {
+        return 0;
     }
 
     Drawable backIcon() {
         return backIcon(this.primaryText);
-    }
-
-    void styleSwitch(Switch control) {
-        control.setThumbTintList(checkedTint(this.accent, this.secondaryText));
-        control.setTrackTintList(checkedTint(this.accent, this.secondaryText));
     }
 
     private static boolean isDark(Context context) {
@@ -146,11 +139,6 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
     @SuppressLint("UseRequiresApi")
     private static Typeface font(Context context, int identifier) {
         return context.getResources().getFont(identifier);
-    }
-
-    private static ColorStateList checkedTint(int checked, int unchecked) {
-        return new ColorStateList(new int[][] { { android.R.attr.state_checked }, {} },
-                new int[] { checked, unchecked });
     }
 
 }

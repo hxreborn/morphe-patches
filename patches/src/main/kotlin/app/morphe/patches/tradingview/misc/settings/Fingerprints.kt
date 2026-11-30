@@ -12,3 +12,11 @@ internal object SettingsMenuSelectionFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf("Landroid/view/MenuItem;"),
 )
+
+internal object SettingsMenuForwardableFingerprint : Fingerprint(
+    classFingerprint = SettingsMenuSelectionFingerprint,
+    name = "setMenuItemForwardable",
+    returnType = "V",
+    parameters = listOf("[I"),
+    isStatic = false,
+)

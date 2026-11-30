@@ -34,9 +34,12 @@ public final class PatchesMenu {
     private PatchesMenu() {
     }
 
+    static int settingsItemId() {
+        return 0;
+    }
+
     public static boolean openIfSelected(MenuItem item, Context context) {
-        CharSequence title = item.getTitle();
-        if (title == null || !SETTINGS_ROW_TITLE.contentEquals(title)) {
+        if (item.getItemId() != settingsItemId()) {
             return false;
         }
         Context host = context;

@@ -50,8 +50,8 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     @Override
     protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params) {
-        Switch toggle = new Switch(this.context);
-        this.style.styleSwitch(toggle);
+        Switch toggle = new Switch(this.context, null, 0, SettingsStyle.appSwitchStyle());
+        toggle.setShowText(false);
         toggle.setMinWidth(this.style.dp(CONTROL_TOUCH_TARGET_DP));
         toggle.setMinHeight(this.style.dp(CONTROL_TOUCH_TARGET_DP));
         toggle.setChecked(checked);
@@ -64,8 +64,8 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     protected LinearLayout createSwitchRow(LinearLayout card, String icon, String title, String description,
             boolean checked, SwitchChangeListener listener) {
         LinearLayout row = super.createSwitchRow(card, icon, title, description, checked, listener);
-        describeRow(row, title, description);
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        row.getChildAt(1).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         row.getChildAt(row.getChildCount() - 1).setContentDescription(title + ". " + description);
         return row;
     }
@@ -73,10 +73,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     @Override
     public void actionRow(LinearLayout card, String icon, String title, String description, Runnable action) {
         super.actionRow(card, icon, title, description, action);
-        describeRow((LinearLayout) card.getChildAt(card.getChildCount() - 1), title, description);
-    }
-
-    private void describeRow(LinearLayout row, String title, String description) {
+        LinearLayout row = (LinearLayout) card.getChildAt(card.getChildCount() - 1);
         row.setContentDescription(title + ". " + description);
         row.getChildAt(1).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
     }
