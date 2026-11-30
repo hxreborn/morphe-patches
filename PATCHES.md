@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.93.0-dev.7** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**671 patches** across **223 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.93.0-dev.8** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**671 patches** across **223 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1560,8 +1560,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.2.5 | 1.2.6 |
-| :---: | :---: |
+| 1.2.5 | 1.2.6 | 1.3.0 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1576,8 +1576,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.8 |
-| :---: |
+| 2.8 | 2.9 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1751,8 +1751,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.24.5 | 1.25.3 |
-| :---: | :---: |
+| 1.24.5 | 1.25.3 | 1.26.4 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2486,8 +2486,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 13.6.0 |
-| :---: |
+| 13.6.0 | 13.7.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2949,8 +2949,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.6_arm64 |
-| :---: |
+| 8.6_arm64 | 8.72_arm64 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3048,8 +3048,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.17.6 | 1.18.6 |
-| :---: | :---: |
+| 1.17.6 | 1.18.6 | 1.19.3 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3279,8 +3279,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.4.7 |
-| :---: |
+| 3.4.7 | 3.5.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3393,8 +3393,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.29.0 |
-| :---: |
+| 4.29.0 | 4.30.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3682,8 +3682,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 5.2.1 |
-| :---: |
+| 5.2.1 | 5.2.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|

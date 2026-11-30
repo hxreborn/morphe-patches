@@ -1,3 +1,17 @@
+## [1.93.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.7...v1.93.0-dev.8) (2026-11-30)
+
+### Updated App Support
+
+* **Jujo:** add support for `1.3.0` ([6bb2550](https://github.com/hxreborn/morphe-patches/commit/6bb255004d7653444e21f151b95513cbe854fcf5))
+* **Jvdroid:** add support for `2.9` ([5f69c74](https://github.com/hxreborn/morphe-patches/commit/5f69c74bd84abbc4dad2a80980649c5d58bad170))
+* **MangaTime:** add support for `1.26.4` ([4051310](https://github.com/hxreborn/morphe-patches/commit/40513102470ee3bdab3f6feeec41dc2b5fe83a7a))
+* **Period Tracker and Calendar:** add support for `13.7.0` ([de01aa5](https://github.com/hxreborn/morphe-patches/commit/de01aa57ca47a4c58be4049668e9058032258587))
+* **Pydroid 3:** add support for `8.72_arm64` ([21f1328](https://github.com/hxreborn/morphe-patches/commit/21f1328db07c376e2d69dce1d21aa34eedf14a48))
+* **RateGlance:** add support for `1.19.3` ([9d67b3d](https://github.com/hxreborn/morphe-patches/commit/9d67b3d9ab0975ce48caa55331df07d375a24179))
+* **SHTTPS Marketless:** add support for `3.5.0` ([f9f2235](https://github.com/hxreborn/morphe-patches/commit/f9f22353af188f16a3d762439ea6688edf2f94b4))
+* **TeraBox:** add support for `4.30.0` ([b8b582f](https://github.com/hxreborn/morphe-patches/commit/b8b582fe40579e93797347426872a3cb9e191ebc))
+* **VoCat - My Own Vocabulary:** add support for `5.2.2` ([041d17e](https://github.com/hxreborn/morphe-patches/commit/041d17ef4f6e64232d00bd516588d2cbd1df12c7))
+
 ## [1.93.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.6...v1.93.0-dev.7) (2026-11-30)
 
 ### New Features
