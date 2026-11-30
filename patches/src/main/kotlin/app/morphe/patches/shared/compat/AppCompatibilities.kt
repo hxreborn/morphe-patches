@@ -2314,7 +2314,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "44f047fc6b34b0ba0c491f825bb4e43770d2bc941220d290a70f3a8467aed601",
         ),
-        targets = listOf(AppTarget(version = "1.20.86.0.1002565", versionCode = 1002565, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "1.20.86.0.1002565", versionCode = 1002565, minSdk = 26),
+            AppTarget(version = "1.20.87.2.1002610", versionCode = 1002610, minSdk = 26),
+        ),
     )
 
     val TRAINLINE = Compatibility(
