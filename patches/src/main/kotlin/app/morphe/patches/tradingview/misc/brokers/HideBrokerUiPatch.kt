@@ -41,8 +41,7 @@ private fun MutableMethod.returnWhenBrokerUiHidden(result: (register: Int) -> St
 @Suppress("unused")
 val hideBrokerUiPatch: Patch = patch(
     name = "Hide broker UI",
-    description = "Hides the Trade buttons, the broker buttons under the chart and in its More menu, " +
-        "the Brokers shortcut and list in Explore, and the connect-a-broker prompts.",
+    description = "Hides Trade actions, broker entry points and connect prompts across Explore, symbol pages and the chart.",
     default = true,
 ) {
     compatibleWith(AppCompatibilities.TRADINGVIEW)
