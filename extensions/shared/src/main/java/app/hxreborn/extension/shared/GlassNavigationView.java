@@ -20,14 +20,8 @@
  */
 package app.hxreborn.extension.shared;
 
-import android.annotation.TargetApi;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.util.AttributeSet;
@@ -41,7 +35,7 @@ public final class GlassNavigationView extends FrameLayout {
 
     private static final int DEFAULT_TINT_ALPHA = 150;
 
-    private final Backdrop backdrop;
+    private final GlassBackdrop backdrop;
 
     private final ViewTreeObserver.OnScrollChangedListener scrollListener = this::invalidate;
 
@@ -52,7 +46,7 @@ public final class GlassNavigationView extends FrameLayout {
         setWillNotDraw(false);
         final int blurStrengthDp = blurStrengthDp(context);
         this.backdrop = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && blurStrengthDp > 0)
-                ? new Backdrop(blurStrengthDp * getResources().getDisplayMetrics().density) : null;
+                ? new GlassBackdrop(blurStrengthDp * getResources().getDisplayMetrics().density) : null;
     }
 
     private static int sourceId() {
@@ -102,45 +96,6 @@ public final class GlassNavigationView extends FrameLayout {
             }
         }
         super.dispatchDraw(canvas);
-    }
-
-    @TargetApi(Build.VERSION_CODES.S)
-    private static final class Backdrop {
-
-        private final Path outline = new Path();
-
-        private final int[] sourcePosition = new int[2];
-
-        private final int[] barPosition = new int[2];
-
-        private final RenderNode blur = new RenderNode("navigation blur");
-
-        private Backdrop(float radius) {
-            this.blur.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP));
-        }
-
-        private void draw(Canvas canvas, View source, View bar) {
-            final int width = bar.getWidth();
-            final int height = bar.getHeight();
-            source.getLocationOnScreen(this.sourcePosition);
-            bar.getLocationOnScreen(this.barPosition);
-            this.blur.setPosition(0, 0, width, height);
-            final RecordingCanvas recording = this.blur.beginRecording(width, height);
-            try {
-                recording.translate(this.sourcePosition[0] - this.barPosition[0],
-                        this.sourcePosition[1] - this.barPosition[1]);
-                source.draw(recording);
-            } finally {
-                this.blur.endRecording();
-            }
-            this.outline.reset();
-            this.outline.addRoundRect(0, 0, width, height, height / 2f, height / 2f, Path.Direction.CW);
-            final int save = canvas.save();
-            canvas.clipPath(this.outline);
-            canvas.drawRenderNode(this.blur);
-            canvas.restoreToCount(save);
-        }
-
     }
 
 }

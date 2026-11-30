@@ -53,7 +53,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         this.style = style;
     }
 
-    void sliderRow(LinearLayout card, GlassSetting glassSetting, RestartSetting setting) {
+    void sliderRow(LinearLayout card, GlassSetting glassSetting, RestartSetting setting, Runnable onChange) {
         if (card.getChildCount() > 0) {
             View divider = new View(this.context);
             divider.setBackgroundColor(this.style.divider);
@@ -98,6 +98,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
                 showAmount(glassSetting, bar, amount, progress);
                 if (fromUser) {
                     glassSetting.write(SettingsRows.this.context, progress);
+                    onChange.run();
                 }
             }
 

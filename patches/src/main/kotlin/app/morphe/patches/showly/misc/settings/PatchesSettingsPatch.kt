@@ -26,6 +26,7 @@ private const val SHOWLY_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/showly/"
 private const val APPLIED_PATCHES_CLASS = "${SHOWLY_EXTENSION_PACKAGE}AppliedPatches;"
 private const val SETTINGS_STYLE_CLASS = "${SHOWLY_EXTENSION_PACKAGE}SettingsStyle;"
 private const val SETTINGS_ACTIVITY_CLASS = "${SHOWLY_EXTENSION_PACKAGE}PatchesSettingsActivity;"
+private const val GLASS_PREVIEW_CLASS = "${SHOWLY_EXTENSION_PACKAGE}GlassBarPreview;"
 private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.showly.PatchesSettingsActivity"
 private const val SETTINGS_ROW = "app.hxreborn.extension.showly.PatchesMenuRow"
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
@@ -62,6 +63,18 @@ internal val patchesSettingsPatch = patch {
         }
         mutableClassDefBy(SETTINGS_ACTIVITY_CLASS)
             .replaceResourceIdStubs(ResourceType.STYLE, mapOf("settingsThemeStyle" to SETTINGS_THEME))
+        mutableClassDefBy(GLASS_PREVIEW_CLASS).apply {
+            replaceResourceIdStubs(ResourceType.LAYOUT, mapOf("bottomMenuLayout" to "view_bottom_menu"))
+            replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("bottomMenuBackground" to "bg_bottom_menu"))
+            replaceResourceIdStubs(
+                ResourceType.DIMEN,
+                mapOf(
+                    "bottomMenuHeight" to "bottomNavigationHeight",
+                    "bottomMenuSideMargin" to "bottomMenuHorizontalPadding",
+                    "bottomMenuBottomMargin" to "spaceMedium",
+                ),
+            )
+        }
 
         document("AndroidManifest.xml").use { manifest ->
             val application = manifest.getElementsByTagName("application").item(0) as Element

@@ -16,6 +16,7 @@ internal val showlySettingsExtensionPatch = patch {
         sharedPatchesMenuExtensionPatch,
         sharedHostedComponentsExtensionPatch,
         sharedNightModeExtensionPatch,
+        sharedGlassNavigationExtensionPatch,
     )
     extendWith("extensions/hxreborn/showly-settings.mpe")
 }

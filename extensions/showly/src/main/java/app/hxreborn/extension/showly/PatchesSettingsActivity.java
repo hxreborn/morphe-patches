@@ -25,6 +25,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.HostedComponents;
@@ -82,9 +83,16 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 this.style.dp(CONTENT_BOTTOM_PADDING_DP));
 
         LinearLayout navigation = this.rows.card();
+        GlassBarPreview preview = new GlassBarPreview(this, this.style);
+        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        int previewMargin = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
+        previewParams.setMargins(previewMargin, previewMargin, previewMargin, previewMargin);
+        navigation.addView(preview, previewParams);
         for (GlassSetting glassSetting : GlassSetting.values()) {
             this.rows.sliderRow(navigation, glassSetting,
-                    setting(glassSetting.key, RestartPolicy.REQUIRED, () -> glassSetting.read(this)));
+                    setting(glassSetting.key, RestartPolicy.REQUIRED, () -> glassSetting.read(this)),
+                    preview::updateAppearance);
         }
         addSection(column, "Navigation bar", navigation);
 
