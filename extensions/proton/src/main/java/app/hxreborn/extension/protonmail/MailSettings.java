@@ -52,6 +52,10 @@ public final class MailSettings implements AppSettings {
         return false;
     }
 
+    public static boolean accountNotifications() {
+        return false;
+    }
+
     public static String removeSentFromSignatureName() {
         return null;
     }
@@ -72,12 +76,20 @@ public final class MailSettings implements AppSettings {
         return null;
     }
 
+    public static String accountNotificationsName() {
+        return null;
+    }
+
     @Override
     public void accountRows(SettingsScreen screen, List<View> rows) {
         addSwipeToSwitchAccountsRows(screen, rows);
+        addAccountNotificationsRows(screen, rows);
     }
 
     public static void addSwipeToSwitchAccountsRows(SettingsScreen screen, List<View> rows) {
+    }
+
+    public static void addAccountNotificationsRows(SettingsScreen screen, List<View> rows) {
     }
 
     @Override
@@ -120,6 +132,9 @@ public final class MailSettings implements AppSettings {
         }
         if (swipeToSwitchAccounts()) {
             names.add(swipeToSwitchAccountsName());
+        }
+        if (accountNotifications()) {
+            names.add(accountNotificationsName());
         }
         return names;
     }

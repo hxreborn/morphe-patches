@@ -245,6 +245,16 @@ public final class PatchedBuild {
             return "Swipe to switch accounts";
         }
 
+        @Implementation
+        public static boolean accountNotifications() {
+            return true;
+        }
+
+        @Implementation
+        public static String accountNotificationsName() {
+            return "Per-account notifications";
+        }
+
     }
 
     @Implements(PassSettings.class)
