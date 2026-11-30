@@ -1428,7 +1428,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "12645b76721993f0f3faf82dddecd6c96355260bf44d06ce6246caf2fcf3ada8",
         ),
-        targets = listOf(AppTarget(version = "7.4.9", versionCode = 183411, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "7.4.9", versionCode = 183411, minSdk = 26),
+            AppTarget(version = "7.4.10", versionCode = 184211, minSdk = 26),
+        ),
     )
 
     val MY_APK = Compatibility(
