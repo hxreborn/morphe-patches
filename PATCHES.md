@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.93.1-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**673 patches** across **224 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.94.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**677 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -73,7 +73,7 @@
 
 **Supported versions:**
 
-| 1.28.1 |
+| 1.28.2 |
 | :---: |
 
 | Patch | Details |
@@ -312,7 +312,7 @@
 
 **Supported versions:**
 
-| 1.7.30 |
+| 1.7.32 |
 | :---: |
 
 | Patch | Details |
@@ -376,7 +376,7 @@
 
 **Supported versions:**
 
-| 1.0.7 |
+| 1.0.8 |
 | :---: |
 
 | Patch | Details |
@@ -732,6 +732,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
 | <a id="chollometro-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="chollometro-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="chollometro-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
 | <a id="chollometro-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="chollometro-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="chollometro-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -829,7 +830,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.3.8 |
+| 2.3.11 |
 | :---: |
 
 | Patch | Details |
@@ -926,6 +927,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
 | <a id="dealabs-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="dealabs-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="dealabs-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
 | <a id="dealabs-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="dealabs-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="dealabs-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -996,6 +998,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="duolingo-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="duolingo-disable-dynamic-app-icon"></a>[**Disable dynamic app icon**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/icon/DisableDynamicAppIconPatch.kt) | Keeps the default launcher icon. |
 | <a id="duolingo-enable-debug-mode"></a>[**Enable debug mode**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/debug/EnableDebugModePatch.kt) | Shows the debug menu and debug button. Turn it on in the patches menu. |
 | <a id="duolingo-unlimited-rampup-time"></a>[**Unlimited RampUp time**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/rampup/UnlimitedRampUpTimePatch.kt) | Holds the RampUp timer at one hour. |
@@ -1356,6 +1359,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
 | <a id="hotukdeals-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="hotukdeals-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="hotukdeals-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
 | <a id="hotukdeals-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="hotukdeals-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="hotukdeals-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -1632,6 +1636,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="klassik-radio-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/klassikradio/misc/premium/UnlockPremiumPatch.kt) | Unlocks the premium music channels, on-demand playback and unlimited track skipping, and hides the trial banner. Requires a signed-in account. |
+
+---
+
+## KWGT (org.kustom.widget)
+
+<img src="https://publicmetadata.co.uk/org.kustom.widget" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.82b621115 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="kwgt-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/kwgt/misc/premium/UnlockProPatch.kt) | Unlocks Pro features, including imported and third-party presets, and removes ads. |
 
 ---
 
@@ -2028,6 +2047,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
 | <a id="mydealz-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="mydealz-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="mydealz-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
 | <a id="mydealz-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="mydealz-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="mydealz-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -2060,8 +2080,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.0.0 |
-| :---: |
+| 2.0.0 | 2.0.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2076,8 +2096,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.4.9 |
-| :---: |
+| 7.4.9 | 7.4.10 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2283,8 +2303,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 0.5.145 | 0.5.190 | 0.5.230 |
-| :---: | :---: | :---: |
+| 0.5.145 | 0.5.190 | 0.5.230 | 0.5.239 |
+| :---: | :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2402,6 +2422,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
 | <a id="pepper-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="pepper-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="pepper-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
 | <a id="pepper-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -2430,6 +2451,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
 | <a id="pepper-nl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="pepper-nl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="pepper-nl-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
 | <a id="pepper-nl-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-nl-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-nl-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -2458,6 +2480,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
 | <a id="pepper-pl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="pepper-pl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="pepper-pl-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
 | <a id="pepper-pl-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-pl-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-pl-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -2486,6 +2509,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
 | <a id="pepper-se-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="pepper-se-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="pepper-se-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
 | <a id="pepper-se-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-se-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-se-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -2517,8 +2541,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.104.0 | 2.106.0 |
-| :---: | :---: |
+| 2.104.0 | 2.106.0 | 2.106.1 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2695,6 +2719,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
 | <a id="preisj-ger-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="preisj-ger-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="preisj-ger-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
 | <a id="preisj-ger-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="preisj-ger-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="preisj-ger-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -2738,6 +2763,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
 | <a id="promodescuentos-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="promodescuentos-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
+| <a id="promodescuentos-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
 | <a id="promodescuentos-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="promodescuentos-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="promodescuentos-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -3006,6 +3032,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Quitzilla (com.despdev.quitzilla)
+
+<img src="https://publicmetadata.co.uk/com.despdev.quitzilla" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.0.2 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="quitzilla-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/quitzilla/premium/UnlockPremiumPatch.kt) | Unlocks premium features and removes ads. |
+
+---
+
 ## Quranify (com.mchutov.Quranify)
 
 <img src="https://publicmetadata.co.uk/com.mchutov.Quranify" width="48" height="48" align="top" alt="">
@@ -3027,8 +3068,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 11.20.1 | 11.23.0 | 11.24.0 |
-| :---: | :---: | :---: |
+| 11.20.1 | 11.23.0 | 11.24.0 | 11.27.0 |
+| :---: | :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3198,7 +3239,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.02.03.1117 |
+| 1.02.04.1124 |
 | :---: |
 
 | Patch | Details |
@@ -3214,8 +3255,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| Android V1.79.4 |
-| :---: |
+| Android V1.79.4 | Android V1.79.5 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3246,8 +3287,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.992 |
-| :---: |
+| 1.992 | 1.1002 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3376,8 +3417,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 26.6.1-120585 | 26.6.2-121046 |
-| :---: | :---: |
+| 26.6.1-120585 | 26.6.2-121046 | 26.7.1-123008 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3578,7 +3619,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.171 |
+| 1.176 |
 | :---: |
 
 | Patch | Details |
@@ -3822,8 +3863,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 11.43.4 |
-| :---: |
+| 11.43.4 | 11.44.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3885,7 +3926,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 4.53.05 |
+| 4.54.00 |
 | :---: |
 
 | Patch | Details |
@@ -3949,8 +3990,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 5.2.1_20261110 |
-| :---: |
+| 5.2.1_20261110 | 5.2.2_20261124 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|

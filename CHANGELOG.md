@@ -1,3 +1,32 @@
+## [1.94.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.93.1-dev.3...v1.94.0-dev.1) (2026-11-30)
+
+### New Features
+
+* **Duolingo - AMOLED dark theme:** make dark mode pages pure black ([813fb8d](https://github.com/hxreborn/morphe-patches/commit/813fb8d1cad3735b4cf3d26d9ccbdd89761a4031)), closes [#1246](https://github.com/hxreborn/morphe-patches/issues/1246)
+* **KWGT - Unlock Pro:** unlock Pro features and remove ads ([4683271](https://github.com/hxreborn/morphe-patches/commit/468327176606e361243b5f1ecada798d25344a33))
+* **Pepper - Local keyword alerts:** store alerts on the device ([3cdea25](https://github.com/hxreborn/morphe-patches/commit/3cdea25fe6fbdbf2eabb25b96cf8f9cd2c2cef69))
+* **Quitzilla - Unlock premium:** unlock premium features and remove ads ([c798416](https://github.com/hxreborn/morphe-patches/commit/c79841650728beb2e36db592e51ea5cc27c7ebfb))
+
+### Updated App Support
+
+* **Albo:** add support for `1.28.2` ([c03a013](https://github.com/hxreborn/morphe-patches/commit/c03a01321f085896ae5a40499c8225f2f13d7ed5))
+* **Audiobook Unlimited for Kindle:** add support for `1.7.32` ([0fc6d3a](https://github.com/hxreborn/morphe-patches/commit/0fc6d3aeb1e20d165f6bc75766fbd57c22f3fe4a))
+* **BeHisabi:** add support for `1.0.8` ([5c64c47](https://github.com/hxreborn/morphe-patches/commit/5c64c47fb8671fde78902bc0f096134c57172d82))
+* **Coddy:** add support for `2.3.11` ([439e40c](https://github.com/hxreborn/morphe-patches/commit/439e40c77451cc4bca7accec22d4f5a9ca9ba05b))
+* **MyScript Math:** add support for `2.0.1` ([9de6167](https://github.com/hxreborn/morphe-patches/commit/9de61676f187ad84ff8ebec1b464b0bfe9cd3e57))
+* **MyScript Notes:** add support for `7.4.10` ([1db0531](https://github.com/hxreborn/morphe-patches/commit/1db0531ebc1fd98b7cafc9c4edf8f78493e81d0f))
+* **One4Home Launcher:** add support for `0.5.239` ([393847e](https://github.com/hxreborn/morphe-patches/commit/393847edaedfd167826bbc46ffb74ebebe5ae398))
+* **Perplexity:** add support for `2.106.1` ([fcb92e6](https://github.com/hxreborn/morphe-patches/commit/fcb92e67710f18b54c6f815ed796adea3c585063))
+* **Radio Javan:** add support for `11.27.0` ([cede5fb](https://github.com/hxreborn/morphe-patches/commit/cede5fb6d8b9c9688d0c32f5f4482f92dd441a18))
+* **Ringtone Maker:** add support for `1.02.04.1124` ([9103def](https://github.com/hxreborn/morphe-patches/commit/9103defe8925e1a373328032f30ddce24fa45899))
+* **RISE Sleep Tracker:** add support for `Android V1.79.5` ([c5acd3c](https://github.com/hxreborn/morphe-patches/commit/c5acd3c24593e3802bdecb2a0a8a137a08a65e2e))
+* **Serializd:** add support for `1.1002` ([a1401cd](https://github.com/hxreborn/morphe-patches/commit/a1401cd4928cf0f9b4f01ee5eb3fe01fc08ba1ba))
+* **Sygic:** add support for `26.7.1-123008` ([14b8a42](https://github.com/hxreborn/morphe-patches/commit/14b8a42a7775d8074f34283436930609b29203d1))
+* **USA VPN:** add support for `1.176` ([f1a09b8](https://github.com/hxreborn/morphe-patches/commit/f1a09b8b31483ac1bcf26dfa6e9ce58d06f7e439))
+* **Wattpad:** add support for `11.44.0` ([dcf221c](https://github.com/hxreborn/morphe-patches/commit/dcf221c6600f9f2b7af9406bbfbb34a60675c20c))
+* **X-plore File Manager:** add support for `4.54.00` ([5842dbe](https://github.com/hxreborn/morphe-patches/commit/5842dbe8a14715fb6cb765c168f2ffc99c9fab80))
+* **Yi iot:** add support for `5.2.2_20261124` ([7dea4ae](https://github.com/hxreborn/morphe-patches/commit/7dea4ae3a13542b8df71474bc29d182eec49cd02))
+
 ## [1.93.1-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.93.1-dev.2...v1.93.1-dev.3) (2026-11-30)
 
 ### Bug Fixes
