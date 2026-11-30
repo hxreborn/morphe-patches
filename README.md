@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.93.0-dev.4](https://github.com/hxreborn/morphe-patches/releases/tag/v1.93.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**670 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.93.0-dev.5](https://github.com/hxreborn/morphe-patches/releases/tag/v1.93.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**670 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Featured apps
 
@@ -48,7 +48,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>3&nbsp;new&nbsp;patches<br>9&nbsp;fixed<br>1&nbsp;removed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>3&nbsp;new&nbsp;patches<br>10&nbsp;fixed<br>1&nbsp;removed</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>14&nbsp;new&nbsp;patches<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#patreon-compatreonandroid"><img src="https://publicmetadata.co.uk/com.patreon.android" width="40" height="40" align="top" alt=""><br>Patreon</a><br><sub>2&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>

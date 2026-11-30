@@ -1,3 +1,9 @@
+## [1.93.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.4...v1.93.0-dev.5) (2026-11-30)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** play titles streamed as HLS ([8bdb9c4](https://github.com/hxreborn/morphe-patches/commit/8bdb9c407c3c3cfdda4ec8fec2751268d48250c7))
+
 ## [1.93.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.3...v1.93.0-dev.4) (2026-11-30)
 
 ### Bug Fixes
