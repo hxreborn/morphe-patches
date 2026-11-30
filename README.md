@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.93.0-dev.1](https://github.com/hxreborn/morphe-patches/releases/tag/v1.93.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**669 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.93.0-dev.2](https://github.com/hxreborn/morphe-patches/releases/tag/v1.93.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**670 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Featured apps
 
@@ -40,7 +40,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>10&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#bereal-comberealft"><img src="https://publicmetadata.co.uk/com.bereal.ft" width="40" height="40" align="top" alt=""><br>BeReal</a><br><sub>22&nbsp;patches</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>28&nbsp;patches</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>29&nbsp;patches</sub></td>
 </tr>
 </table>
 
@@ -264,7 +264,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 196 | <img src="https://publicmetadata.co.uk/com.dynanic.ultimea" width="24" height="24" align="top" alt=""> [**ULTIMEA**](PATCHES.md#ultimea-comdynanicultimea) | 9 | `1.4.4` | [`com.dynanic.ultimea`](https://play.google.com/store/apps/details?id=com.dynanic.ultimea) |
 | 197 | <img src="https://publicmetadata.co.uk/com.ufoneselfcare" width="24" height="24" align="top" alt=""> [**UPTCL**](PATCHES.md#uptcl-comufoneselfcare) | 5 | `11.0.41` | [`com.ufoneselfcare`](https://play.google.com/store/apps/details?id=com.ufoneselfcare) |
 | 198 | <img src="https://publicmetadata.co.uk/vpn.usa_tap2free" width="24" height="24" align="top" alt=""> [**USA VPN**](PATCHES.md#usa-vpn-vpnusa_tap2free) | 1 | `1.171` | [`vpn.usa_tap2free`](https://play.google.com/store/apps/details?id=vpn.usa_tap2free) |
-| 199 | <img src="https://publicmetadata.co.uk/com.viber.voip" width="24" height="24" align="top" alt=""> [**Viber**](PATCHES.md#viber-comvibervoip) | 28 | `29.3.1.0` | [`com.viber.voip`](https://play.google.com/store/apps/details?id=com.viber.voip) |
+| 199 | <img src="https://publicmetadata.co.uk/com.viber.voip" width="24" height="24" align="top" alt=""> [**Viber**](PATCHES.md#viber-comvibervoip) | 29 | `29.3.1.0` | [`com.viber.voip`](https://play.google.com/store/apps/details?id=com.viber.voip) |
 | 200 | <img src="https://publicmetadata.co.uk/videoeditor.videomaker.videoeditorforyoutube" width="24" height="24" align="top" alt=""> [**Video Editor**](PATCHES.md#video-editor-videoeditorvideomakervideoeditorforyoutube) | 1 | `1.631.200.I` | [`videoeditor.videomaker.…`](https://play.google.com/store/apps/details?id=videoeditor.videomaker.videoeditorforyoutube "videoeditor.videomaker.videoeditorforyoutube") |
 | 201 | <img src="https://publicmetadata.co.uk/com.fundevs.app.mediaconverter" width="24" height="24" align="top" alt=""> [**Video MP3 Converter**](PATCHES.md#video-mp3-converter-comfundevsappmediaconverter) | 1 | `2.8.1` | [`com.fundevs.app.mediaco…`](https://play.google.com/store/apps/details?id=com.fundevs.app.mediaconverter "com.fundevs.app.mediaconverter") |
 | 202 | <img src="https://publicmetadata.co.uk/com.darinsoft.vimo" width="24" height="24" align="top" alt=""> [**VLLO**](PATCHES.md#vllo-comdarinsoftvimo) | 2 | `14.0.2` | [`com.darinsoft.vimo`](https://play.google.com/store/apps/details?id=com.darinsoft.vimo) |

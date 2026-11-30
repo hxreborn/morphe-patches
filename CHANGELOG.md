@@ -1,3 +1,9 @@
+## [1.93.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.1...v1.93.0-dev.2) (2026-11-30)
+
+### New Features
+
+* **Viber - Keep deleted messages:** keep messages the sender deleted ([2590ad8](https://github.com/hxreborn/morphe-patches/commit/2590ad8afd385c441828dc46b4049f39a1d184e7)), closes [#1242](https://github.com/hxreborn/morphe-patches/issues/1242)
+
 ## [1.93.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.92.0...v1.93.0-dev.1) (2026-11-30)
 
 ### New Features
