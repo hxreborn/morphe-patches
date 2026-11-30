@@ -1576,6 +1576,16 @@ internal object AppCompatibilities {
         ),
     )
 
+    val OTO_MUSIC = Compatibility(
+        name = "Oto Music",
+        packageName = "com.piyush.music",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "4ed5c1eb146b2bdd01675d4ab73321159b810ef1825bc5459e315de8c20f2eeb",
+        ),
+        targets = listOf(AppTarget(version = "5.1.8", versionCode = 280050108, minSdk = 28)),
+    )
+
     val OUTLOOK = Compatibility(
         name = "Outlook",
         packageName = "com.microsoft.office.outlook",
