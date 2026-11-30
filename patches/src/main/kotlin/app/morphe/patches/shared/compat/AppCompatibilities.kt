@@ -2105,6 +2105,7 @@ internal object AppCompatibilities {
             AppTarget(version = "11.20.1", versionCode = 452, minSdk = 29),
             AppTarget(version = "11.23.0", versionCode = 470, minSdk = 31),
             AppTarget(version = "11.24.0", versionCode = 477, minSdk = 32),
+            AppTarget(version = "11.27.0", versionCode = 485, minSdk = 32),
         ),
     )
 
