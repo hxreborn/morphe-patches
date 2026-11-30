@@ -27,7 +27,7 @@ APP_VERSION_FIELDS = ("Other version", "App version", "Broken app version", "App
                       "App and version")
 DESCRIPTION_FIELDS = ("Bug description", "What happens", "Describe the bug", "Summary")
 STEP_FIELDS = ("Steps to reproduce", "Expected behaviour", "Actual behaviour")
-ANSWER_FIELDS = ("Bug description", "Device and Android version", "APK source")
+ANSWER_FIELDS = ("Bug description", "Device and Android version", "APK source", "Manager, desktop or CLI version")
 LOG_FIELDS = ("Debug log", "Error logs", "Morphe logs", "Logs")
 SOURCE_FIELDS = ("APK source", "APK source and type", "APK source and architecture")
 BUNDLE_VERSION = r"\d+\.\d+\.\d+(?:-dev\.\d+)?"

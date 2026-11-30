@@ -680,8 +680,19 @@ body:
       label: Patched with
       options:
         - Morphe Manager
+        - Morphe desktop
         - morphe-cli
         - A pre-patched APK from somewhere else
+    validations:
+      required: true
+  - type: input
+    id: patcher-version
+    attributes:
+      label: Manager, desktop or CLI version
+      description: |
+        The version of the tool you patched with. Manager shows it in Settings > About. Desktop and
+        CLI show it in the file name.
+      placeholder: "2.5.0"
     validations:
       required: true
   - type: input
