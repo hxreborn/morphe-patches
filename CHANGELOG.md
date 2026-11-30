@@ -1,3 +1,18 @@
+## [1.93.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.8...v1.93.0-dev.9) (2026-11-30)
+
+### New Features
+
+* **Network Manager - Remove ads:** drop banner and full-screen ads ([0d62143](https://github.com/hxreborn/morphe-patches/commit/0d6214316f9f00c35ae475c67c9dbb3217b604ee))
+* **Network Manager - Unlock premium:** open premium tools and backup ([1ca6d42](https://github.com/hxreborn/morphe-patches/commit/1ca6d42c6981cc202f18d8b94a3aca304df6ad76))
+
+### Updated App Support
+
+* **Etsy:** add support for `8.4.0` ([f50ae0c](https://github.com/hxreborn/morphe-patches/commit/f50ae0c8238282eecaabfaebb68c3621050bb1df))
+* **Filmish:** add support for `1.2.1` ([e6f618c](https://github.com/hxreborn/morphe-patches/commit/e6f618caf395b670281e7ed887ae220cc17a7858))
+* **iVoox:** add support for `2.4060` ([e797ca1](https://github.com/hxreborn/morphe-patches/commit/e797ca1bb637d7dc6102eaf22f93080f05b974ac))
+* **MovieBox:** add support for `4.0.04.1127.03` ([d6735fc](https://github.com/hxreborn/morphe-patches/commit/d6735fc4916d55a68e19cef793611b7f96f60713)), closes [#901](https://github.com/hxreborn/morphe-patches/issues/901)
+* **Rubber Bands:** add support for `3.22` ([37cfe3b](https://github.com/hxreborn/morphe-patches/commit/37cfe3bb679149718007e6581996777ee12727c8))
+
 ## [1.93.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.93.0-dev.7...v1.93.0-dev.8) (2026-11-30)
 
 ### Updated App Support

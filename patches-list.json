@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.93.0-dev.8",
+  "version": "1.93.0-dev.9",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -7181,6 +7181,18 @@
               "isExperimental": false,
               "minSdk": 29,
               "description": null
+            },
+            {
+              "version": "4.0.04.1127.03",
+              "versionCodes": {
+                "ARM64_V8A": 50020139,
+                "ARMEABI_V7A": 50020139,
+                "X86_64": 50020139,
+                "X86": 50020139
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
             }
           ]
         }
@@ -11330,6 +11342,18 @@
               "isExperimental": false,
               "minSdk": 29,
               "description": null
+            },
+            {
+              "version": "4.0.04.1127.03",
+              "versionCodes": {
+                "ARM64_V8A": 50020139,
+                "ARMEABI_V7A": 50020139,
+                "X86_64": 50020139,
+                "X86": 50020139
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
             }
           ]
         }
@@ -11510,6 +11534,18 @@
                 "ARMEABI_V7A": 50020133,
                 "X86_64": 50020133,
                 "X86": 50020133
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "4.0.04.1127.03",
+              "versionCodes": {
+                "ARM64_V8A": 50020139,
+                "ARMEABI_V7A": 50020139,
+                "X86_64": 50020139,
+                "X86": 50020139
               },
               "isExperimental": false,
               "minSdk": 29,
@@ -12161,6 +12197,18 @@
                 "ARMEABI_V7A": 80300148,
                 "X86_64": 80300148,
                 "X86": 80300148
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "8.4.0",
+              "versionCodes": {
+                "ARM64_V8A": 80400152,
+                "ARMEABI_V7A": 80400152,
+                "X86_64": 80400152,
+                "X86": 80400152
               },
               "isExperimental": false,
               "minSdk": 29,
@@ -14032,6 +14080,18 @@
                 "ARMEABI_V7A": 50020133,
                 "X86_64": 50020133,
                 "X86": 50020133
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "4.0.04.1127.03",
+              "versionCodes": {
+                "ARM64_V8A": 50020139,
+                "ARMEABI_V7A": 50020139,
+                "X86_64": 50020139,
+                "X86": 50020139
               },
               "isExperimental": false,
               "minSdk": 29,
@@ -19306,6 +19366,18 @@
               "isExperimental": false,
               "minSdk": 29,
               "description": null
+            },
+            {
+              "version": "4.0.04.1127.03",
+              "versionCodes": {
+                "ARM64_V8A": 50020139,
+                "ARMEABI_V7A": 50020139,
+                "X86_64": 50020139,
+                "X86": 50020139
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
             }
           ]
         }
@@ -19373,6 +19445,40 @@
               },
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Removes ads and the ad consent form.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.eakteam.networkmanager.pro",
+          "name": "Network Manager",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FFE105",
+          "signatures": [
+            "1cc857da28741d2960a535d146df3967dc60854cd21d1635d024850c17a2184f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "32.0.1-PRO",
+              "versionCodes": {
+                "ARM64_V8A": 3201,
+                "ARMEABI_V7A": 3201,
+                "X86_64": 3201,
+                "X86": 3201
+              },
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
@@ -22301,6 +22407,18 @@
                 "ARMEABI_V7A": 621,
                 "X86_64": 621,
                 "X86": 621
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "2.4060",
+              "versionCodes": {
+                "ARM64_V8A": 625,
+                "ARMEABI_V7A": 625,
+                "X86_64": 625,
+                "X86": 625
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -29144,6 +29262,18 @@
               "isExperimental": false,
               "minSdk": 32,
               "description": null
+            },
+            {
+              "version": "1.2.1",
+              "versionCodes": {
+                "ARM64_V8A": 19,
+                "ARMEABI_V7A": 19,
+                "X86_64": 19,
+                "X86": 19
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
             }
           ]
         }
@@ -30005,6 +30135,18 @@
               "isExperimental": false,
               "minSdk": 23,
               "description": null
+            },
+            {
+              "version": "2.4060",
+              "versionCodes": {
+                "ARM64_V8A": 625,
+                "ARMEABI_V7A": 625,
+                "X86_64": 625,
+                "X86": 625
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
             }
           ]
         }
@@ -30648,6 +30790,18 @@
               "isExperimental": false,
               "minSdk": 29,
               "description": null
+            },
+            {
+              "version": "4.0.04.1127.03",
+              "versionCodes": {
+                "ARM64_V8A": 50020139,
+                "ARMEABI_V7A": 50020139,
+                "X86_64": 50020139,
+                "X86": 50020139
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
             }
           ]
         }
@@ -31102,6 +31256,40 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium",
+      "description": "Unlocks premium tools such as Network Change Tracer, Bonjour scanner and backup. Tools the app downloads from Play, such as Nmap and the VPN clients, can't download on a standard install.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.eakteam.networkmanager.pro",
+          "name": "Network Manager",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FFE105",
+          "signatures": [
+            "1cc857da28741d2960a535d146df3967dc60854cd21d1635d024850c17a2184f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "32.0.1-PRO",
+              "versionCodes": {
+                "ARM64_V8A": 3201,
+                "ARMEABI_V7A": 3201,
+                "X86_64": 3201,
+                "X86": 3201
+              },
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
@@ -32077,6 +32265,18 @@
                 "ARMEABI_V7A": 306,
                 "X86_64": 306,
                 "X86": 306
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "3.22",
+              "versionCodes": {
+                "ARM64_V8A": 309,
+                "ARMEABI_V7A": 309,
+                "X86_64": 309,
+                "X86": 309
               },
               "isExperimental": false,
               "minSdk": 29,

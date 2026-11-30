@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.93.0-dev.8** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**671 patches** across **223 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.93.0-dev.9** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**673 patches** across **224 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1056,8 +1056,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.3.0 |
-| :---: |
+| 8.3.0 | 8.4.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1117,8 +1117,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.1 | 1.2 |
-| :---: | :---: |
+| 1.1.1 | 1.2 | 1.2.1 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1514,8 +1514,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.4041 |
-| :---: |
+| 2.4041 | 2.4060 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1896,8 +1896,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.0.03.1020.03 |
-| :---: |
+| 4.0.03.1020.03 | 4.0.04.1127.03 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2166,6 +2166,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="network-analyzer-visual-traceroute"></a>[**Visual traceroute**](patches/src/main/kotlin/app/morphe/patches/netanalyzer/misc/visualtraceroute/VisualTraceroutePatch.kt) | Shows the hops of the current or last traceroute on an OpenStreetMap map. Map tiles load from tile.openstreetmap.org. |
 | <a id="network-analyzer-wi-fi-channel-usage"></a>[**Wi-Fi channel usage**](patches/src/main/kotlin/app/morphe/patches/netanalyzer/misc/channelusage/ChannelUsagePatch.kt) | Adds a chart of how busy each Wi-Fi channel is, stacking the networks that share it. |
 | <a id="network-analyzer-wi-fi-network-details"></a>[**Wi-Fi network details**](patches/src/main/kotlin/app/morphe/patches/netanalyzer/misc/wifidetails/WifiDetailsPatch.kt) | Adds a details page for each network in the Signal list with its channel range, utilization, beamforming support, maximum speed and modulation. |
+
+---
+
+## Network Manager (com.eakteam.networkmanager.pro)
+
+<img src="https://publicmetadata.co.uk/com.eakteam.networkmanager.pro" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 32.0.1-PRO |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="network-manager-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/networkmanager/misc/ads/RemoveAdsPatch.kt) | Removes ads and the ad consent form. |
+| <a id="network-manager-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/networkmanager/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium tools such as Network Change Tracer, Bonjour scanner and backup. Tools the app downloads from Play, such as Nmap and the VPN clients, can't download on a standard install. |
 
 ---
 
@@ -3215,8 +3231,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.19 |
-| :---: |
+| 3.19 | 3.22 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
