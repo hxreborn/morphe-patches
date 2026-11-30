@@ -70,7 +70,8 @@ private val optionalServiceNames = setOf(
 @Suppress("unused")
 val disableTrackingVendorsPatch = patch(
     name = "Disable tracking vendors",
-    description = "Blocks optional tracking vendors and SDKs and withholds the advertising ID.",
+    description = "Blocks optional tracking vendors and SDKs, keeps their privacy switches off and " +
+        "withholds the advertising ID.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
 
@@ -142,6 +143,8 @@ private fun denyVendorConsent() {
     constructor.addInstructionsWithLabels(
         returnIndex,
         """
+            iget-boolean p1, p0, ${descriptor(essentialField)}
+            if-eqz p1, :deny
             iget-object p1, p0, ${descriptor(nameField)}
             $nameChecks
             goto :done
