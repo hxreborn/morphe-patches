@@ -1787,7 +1787,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "780a2a639a3ccb65621e0caccf18fa38c91f6cbf351d453742ebe2a114b09624",
         ),
-        targets = listOf(AppTarget(version = "3.2.101", versionCode = 3460, minSdk = 28)),
+        targets = listOf(
+            AppTarget(version = "3.2.101", versionCode = 3460, minSdk = 28),
+            AppTarget(version = "3.2.102", versionCode = 3468, minSdk = 28),
+        ),
     )
 
     val POCKET_WHIP = Compatibility(
