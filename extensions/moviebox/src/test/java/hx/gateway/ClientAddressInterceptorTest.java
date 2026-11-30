@@ -81,6 +81,10 @@ public final class ClientAddressInterceptorTest {
 
     private static final String UNREADABLE_CLIENT_INFO = "sp_code=405840";
 
+    private static final String THROTTLED_PLAY_INFO = "{\"data\":{\"cdnThrottleLevel\":1,\"streams\":[]}}";
+
+    private static final String FREE_PLAY_INFO = "{\"data\":{\"cdnThrottleLevel\":0,\"streams\":[]}}";
+
     private static final String NO_LINK_WARNING = "2 of 3 rows have no link with the client address withheld";
 
     private final ClassLoader loader = getClass().getClassLoader();
@@ -521,6 +525,47 @@ public final class ClientAddressInterceptorTest {
         Assertions.assertThat(ShadowLog.getLogs()).noneMatch((entry) -> entry.msg.contains("have no link"));
     }
 
+    @Test
+    public void retriesAThrottledPlayInfoWithACountryAddress() throws IOException {
+        // when
+        Response response = send(PLAY_INFO, true, throttlingTheWithheldAddress());
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(FREE_PLAY_INFO);
+        Assertions.assertThat(this.addressesSent).hasSize(2);
+        Assertions.assertThat(this.addressesSent.get(0)).isEqualTo(ClientAddressInterceptor.WITHHELD_ADDRESS);
+        Assertions.assertThat(this.addressesSent.get(1))
+            .isNotIn(ClientAddressInterceptor.WITHHELD_ADDRESS, APP_ADDRESS);
+    }
+
+    @Test
+    public void keepsTheFirstPlayInfoWhenTheRetryIsStillThrottled() throws IOException {
+        // when
+        Response response = send(PLAY_INFO, true, answering(200, THROTTLED_PLAY_INFO));
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(THROTTLED_PLAY_INFO);
+        Assertions.assertThat(this.addressesSent).hasSize(2);
+    }
+
+    @Test
+    public void doesNotRetryAnUnthrottledPlayInfo() throws IOException {
+        // when
+        send(PLAY_INFO, true, answering(200, FREE_PLAY_INFO));
+
+        // then
+        Assertions.assertThat(this.addressesSent).containsExactly(ClientAddressInterceptor.WITHHELD_ADDRESS);
+    }
+
+    @Test
+    public void doesNotRetryAThrottledResourceList() throws IOException {
+        // when
+        send(RESOURCE_LIST, true, answering(200, THROTTLED_PLAY_INFO));
+
+        // then
+        Assertions.assertThat(this.addressesSent).containsExactly(ClientAddressInterceptor.WITHHELD_ADDRESS);
+    }
+
     private Response send(String url, boolean premiumUnlocked, Interceptor server) throws IOException {
         return send(url, proxy(premiumUnlocked), server);
     }
@@ -561,6 +606,14 @@ public final class ClientAddressInterceptorTest {
             boolean withheld = ClientAddressInterceptor.WITHHELD_ADDRESS
                 .equals(chain.request().header(ClientAddressInterceptor.FORWARDED_FOR_HEADER));
             return withheld ? response(chain.request(), 200, FEED) : response(chain.request(), 403, REGION_BLOCK);
+        };
+    }
+
+    private static Interceptor throttlingTheWithheldAddress() {
+        return (chain) -> {
+            boolean withheld = ClientAddressInterceptor.WITHHELD_ADDRESS
+                .equals(chain.request().header(ClientAddressInterceptor.FORWARDED_FOR_HEADER));
+            return response(chain.request(), 200, withheld ? THROTTLED_PLAY_INFO : FREE_PLAY_INFO);
         };
     }
 
