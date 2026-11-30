@@ -41,7 +41,6 @@ val disableTrackingVendorStartupPatch = patch(
     name = "Disable tracking vendor startup",
     description = "Stops the Vungle, Adjust and Facebook Audience Network startup providers and " +
         "Google's background event upload jobs from running.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
 
