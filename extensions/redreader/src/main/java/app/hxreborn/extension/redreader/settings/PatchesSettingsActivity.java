@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.redreader;
+package app.hxreborn.extension.redreader.settings;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -29,6 +29,8 @@ import android.view.Window;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 
+import app.hxreborn.extension.redreader.BuildConfig;
+import app.hxreborn.extension.redreader.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;

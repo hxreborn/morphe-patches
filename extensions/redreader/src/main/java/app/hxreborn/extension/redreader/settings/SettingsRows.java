@@ -18,28 +18,24 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.redreader;
+package app.hxreborn.extension.redreader.settings;
 
-@SuppressWarnings("unused")
-public final class PostFilter {
+import android.content.Context;
 
-    private PostFilter() {
+final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
+
+    static final String RESET_ICON = "hx_redreader_ic_reset";
+
+    private final SettingsStyle style;
+
+    SettingsRows(Context context, SettingsStyle style) {
+        super(context, style);
+        this.style = style;
     }
 
-    public static boolean keepPost(Object post, boolean isNewPost) {
-        return isNewPost && !PatchSettings.isFiltered(title(post), subreddit(post), flair(post));
-    }
-
-    private static String title(Object post) {
-        return null;
-    }
-
-    private static String subreddit(Object post) {
-        return null;
-    }
-
-    private static String flair(Object post) {
-        return null;
+    @Override
+    protected int resetIconResource() {
+        return this.style.iconResource(RESET_ICON);
     }
 
 }

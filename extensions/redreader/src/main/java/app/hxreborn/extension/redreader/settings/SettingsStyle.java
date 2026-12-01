@@ -18,13 +18,15 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.redreader;
+package app.hxreborn.extension.redreader.settings;
 
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.util.Log;
 import android.util.TypedValue;
+
+import app.hxreborn.extension.redreader.PatchSettings;
 
 final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 

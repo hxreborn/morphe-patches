@@ -25,10 +25,10 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.redreaderSettingsExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/redreader/PostFilter;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/redreader/filter/PostFilter;"
 private const val SETTINGS_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/redreader/PatchSettings;"
-private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.redreader.PatchesSettingsActivity"
-private const val SETTINGS_ACTIVITY_TYPE = "Lapp/hxreborn/extension/redreader/PatchesSettingsActivity;"
+private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.redreader.settings.PatchesSettingsActivity"
+private const val SETTINGS_ACTIVITY_TYPE = "Lapp/hxreborn/extension/redreader/settings/PatchesSettingsActivity;"
 private const val SETTINGS_THEME = "RR.Settings"
 private const val PREFERENCES_ACTIVITY = ".settings.SettingsActivity"
 private val ICON_RESOURCES = arrayOf(
@@ -91,7 +91,7 @@ val filterPostsPatch = patch(
     dependsOn(filterResourcesPatch)
 
     execute {
-        mutableClassDefBy("Lapp/hxreborn/extension/redreader/SettingsStyle;").apply {
+        mutableClassDefBy("Lapp/hxreborn/extension/redreader/settings/SettingsStyle;").apply {
             replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("backIconDrawable" to "ic_action_back_dark"))
             replaceResourceIdStubs(ResourceType.ATTR, mapOf("accentAttribute" to "colorAccent"))
         }

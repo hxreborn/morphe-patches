@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.redreader;
+package app.hxreborn.extension.redreader.filter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +26,7 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
-final class FilterRules {
+public final class FilterRules {
 
     enum Field {
 
@@ -40,13 +40,13 @@ final class FilterRules {
 
     private final List<Pattern> flairs;
 
-    FilterRules(String titles, String subreddits, String flairs) {
+    public FilterRules(String titles, String subreddits, String flairs) {
         this.titles = compile(titles, Field.TITLE);
         this.subreddits = compile(subreddits, Field.SUBREDDIT);
         this.flairs = compile(flairs, Field.FLAIR);
     }
 
-    boolean matches(String title, String subreddit, String flair) {
+    public boolean matches(String title, String subreddit, String flair) {
         return matches(this.titles, title) || matches(this.subreddits, subreddit) || matches(this.flairs, flair);
     }
 
