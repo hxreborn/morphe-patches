@@ -1,0 +1,49 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+package app.morphe.patches.shared.misc.glass
+
+import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
+import app.morphe.patches.shared.misc.smali.replaceStub
+
+internal const val FLOATING_BAR_SETTING_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingBarSetting;"
+internal val FLOATING_BAR_ICONS = listOf("width", "edge", "height", "spacing", "margin")
+
+internal fun MutableClass.fillFloatingBarSettings(
+    preferences: String,
+    keyPrefix: String,
+    iconPrefix: String,
+    isEnabled: String? = null,
+) {
+    replaceStub(
+        "preferences",
+        2,
+        """
+            invoke-static { p0 }, $preferences
+            move-result-object v0
+            return-object v0
+        """,
+    )
+    mapOf("keyPrefix" to keyPrefix, "iconPrefix" to iconPrefix).forEach { (stub, value) ->
+        replaceStub(
+            stub,
+            1,
+            """
+                const-string v0, "$value"
+                return-object v0
+            """,
+        )
+    }
+    isEnabled?.let {
+        replaceStub(
+            "isEnabled",
+            1,
+            """
+                invoke-static { }, $it
+                move-result v0
+                return v0
+            """,
+        )
+    }
+}

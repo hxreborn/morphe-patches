@@ -121,6 +121,74 @@ public class RestartReminderTest {
     }
 
     @Test
+    public void leaveOnlyRowsAskOnceWhenLeaving() {
+        List<RestartPrompt> prompts = new ArrayList<>();
+        int[] value = { 0 };
+        int[] closed = { 0 };
+        RestartReminder reminder = new RestartReminder(prompts::add, () -> value[0]++);
+        RestartSetting setting = reminder.setting("blur", RestartPolicy.ON_LEAVE, () -> value[0]);
+        value[0] = 1;
+        setting.changed();
+        Assertions.assertThat(prompts).isEmpty();
+
+        reminder.leave(() -> closed[0]++);
+
+        Assertions.assertThat(prompts).hasSize(1);
+        Assertions.assertThat(closed[0]).isZero();
+        prompts.get(0).later();
+        Assertions.assertThat(closed[0]).isEqualTo(1);
+    }
+
+    @Test
+    public void leaveOnlyRowsRestoredToTheOpeningValueLeaveWithoutAPrompt() {
+        List<RestartPrompt> prompts = new ArrayList<>();
+        int[] value = { 0 };
+        int[] closed = { 0 };
+        RestartReminder reminder = new RestartReminder(prompts::add, () -> value[0]++);
+        RestartSetting setting = reminder.setting("blur", RestartPolicy.ON_LEAVE, () -> value[0]);
+        value[0] = 1;
+        setting.changed();
+        value[0] = 0;
+        setting.changed();
+
+        reminder.leave(() -> closed[0]++);
+
+        Assertions.assertThat(prompts).isEmpty();
+        Assertions.assertThat(closed[0]).isEqualTo(1);
+    }
+
+    @Test
+    public void leaveOnlySliderAsksNothingOnRelease() {
+        List<RestartPrompt> prompts = new ArrayList<>();
+        int[] value = { 0 };
+        RestartReminder reminder = new RestartReminder(prompts::add, () -> value[0]++);
+        RestartSetting setting = reminder.setting("size", RestartPolicy.ON_LEAVE, () -> value[0]);
+        SeekBar bar = new SeekBar(RuntimeEnvironment.getApplication());
+        SeekBar.OnSeekBarChangeListener listener = SettingsRows.sliderListener(setting,
+                new SeekBar.OnSeekBarChangeListener() {
+                    @Override
+                    public void onProgressChanged(SeekBar changed, int progress, boolean fromUser) {
+                        value[0] = progress;
+                    }
+
+                    @Override
+                    public void onStartTrackingTouch(SeekBar changed) {
+                    }
+
+                    @Override
+                    public void onStopTrackingTouch(SeekBar changed) {
+                    }
+                });
+
+        listener.onStartTrackingTouch(bar);
+        listener.onProgressChanged(bar, 3, true);
+        listener.onStopTrackingTouch(bar);
+
+        Assertions.assertThat(prompts).isEmpty();
+        Assertions.assertThat(reminder.requiresRestart()).isTrue();
+    }
+
+    @Test
     public void sliderAsksOnceOnReleaseAfterProgressIsSaved() {
         List<RestartPrompt> prompts = new ArrayList<>();
         List<String> events = new ArrayList<>();

@@ -49,7 +49,11 @@ public final class MenuConfirmation {
     }
 
     public static MenuConfirmation reset(String message, Runnable action) {
-        return new MenuConfirmation("Reset to defaults?", message, "Reset", "Cancel", action, null);
+        return reset("Reset to defaults?", message, action);
+    }
+
+    public static MenuConfirmation reset(String title, String message, Runnable action) {
+        return new MenuConfirmation(title, message, "Reset", "Cancel", action, null);
     }
 
     public void confirm() {

@@ -56,7 +56,7 @@ public final class RestartSetting {
     }
 
     boolean pending() {
-        return this.policy == RestartPolicy.REQUIRED && !Objects.equals(this.original, this.value.read());
+        return this.policy.tracksChanges() && !Objects.equals(this.original, this.value.read());
     }
 
     public void changed() {
@@ -65,7 +65,7 @@ public final class RestartSetting {
             return;
         }
         this.observed = current;
-        if (this.policy == RestartPolicy.REQUIRED && !Objects.equals(this.original, current)) {
+        if (this.policy.promptsOnChange() && !Objects.equals(this.original, current)) {
             this.reminder.changed();
         }
     }

@@ -30,7 +30,10 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public abstract class SettingsStyle {
@@ -52,6 +55,12 @@ public abstract class SettingsStyle {
     public static final int APP_BAR_HEIGHT_DP = 64;
 
     public static final int BACK_TOUCH_TARGET_DP = 48;
+
+    private static final int APP_BAR_START_PADDING_DP = 4;
+
+    private static final int BACK_ICON_INSET_DP = 12;
+
+    private static final int TITLE_START_PADDING_DP = 12;
 
     private static final int DARK_RIPPLE = 0x33FFFFFF;
 
@@ -121,6 +130,27 @@ public abstract class SettingsStyle {
         view.setTextColor(color);
         view.setTypeface((typeface != null) ? typeface : regularTypeface());
         return view;
+    }
+
+    public LinearLayout appBar(String title, Runnable back) {
+        LinearLayout bar = new LinearLayout(this.context);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(dp(APP_BAR_START_PADDING_DP), 0, dp(SCREEN_INSET_DP), 0);
+        bar.setMinimumHeight(dp(APP_BAR_HEIGHT_DP));
+        ImageView backButton = new ImageView(this.context);
+        backButton.setImageDrawable(backIcon(this.primaryText));
+        backButton.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        int inset = dp(BACK_ICON_INSET_DP);
+        backButton.setPadding(inset, inset, inset, inset);
+        backButton.setContentDescription("Back");
+        backButton.setBackground(ripple(BACK_TOUCH_TARGET_DP / 2));
+        backButton.setOnClickListener((view) -> back.run());
+        bar.addView(backButton, new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP), dp(BACK_TOUCH_TARGET_DP)));
+        TextView heading = text(title, BAR_TITLE_SP, this.primaryText, this.medium);
+        heading.setPadding(dp(TITLE_START_PADDING_DP), 0, 0, 0);
+        markHeading(heading);
+        bar.addView(heading);
+        return bar;
     }
 
     public GradientDrawable rounded(int color, int radiusDp) {

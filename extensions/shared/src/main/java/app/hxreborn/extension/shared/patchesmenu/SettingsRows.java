@@ -21,6 +21,7 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
 import android.view.Gravity;
 import android.view.View;
@@ -54,6 +55,12 @@ public abstract class SettingsRows {
     private static final int SWITCH_HEIGHT_DP = 21;
 
     private static final int FIELD_LABEL_WIDTH_DP = 112;
+
+    private static final int AMOUNT_START_MARGIN_DP = 16;
+
+    private static final int CHEVRON_STROKE_DP = 2;
+
+    private static final float DISABLED_ROW_ALPHA = 0.5f;
 
     private final Context context;
 
@@ -105,6 +112,92 @@ public abstract class SettingsRows {
     public void choiceRow(LinearLayout card, String iconName, String title, String description, RestartSetting setting,
             ChoiceAction action) {
         actionRow(card, iconName, title, description, () -> action.show(setting));
+    }
+
+    public void sliderRow(LinearLayout card, SliderSetting slider, RestartSetting setting, Runnable onChange) {
+        addDivider(card);
+        LinearLayout row = createRowContainer(this.style.iconResource(slider.iconName()));
+        LinearLayout column = rowColumn(row);
+        LinearLayout heading = new LinearLayout(this.context);
+        heading.setGravity(Gravity.CENTER_VERTICAL);
+        heading.addView(
+                this.style.text(slider.title(), SettingsStyle.ROW_TITLE_SP, this.style.primaryText, this.style.medium),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView amount = this.style.text("", SettingsStyle.BODY_SP, this.style.secondaryText, null);
+        LinearLayout.LayoutParams amountParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        amountParams.setMarginStart(this.style.dp(AMOUNT_START_MARGIN_DP));
+        heading.addView(amount, amountParams);
+        column.addView(heading);
+        column.addView(rowDescription(slider.description()));
+
+        int value = slider.read(this.context);
+        SeekBar bar = new SeekBar(this.context);
+        bar.setMax(slider.max());
+        bar.setProgress(value);
+        showAmount(slider, bar, amount, value);
+        ColorStateList accent = ColorStateList.valueOf(this.style.accent);
+        bar.setProgressTintList(accent);
+        bar.setThumbTintList(accent);
+        bar.setOnSeekBarChangeListener(sliderListener(setting, new SeekBar.OnSeekBarChangeListener() {
+
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                showAmount(slider, seekBar, amount, progress);
+                if (fromUser) {
+                    slider.write(SettingsRows.this.context, progress);
+                    onChange.run();
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+
+        }));
+        column.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                this.style.dp(SettingsStyle.BACK_TOUCH_TARGET_DP)));
+        boolean supported = slider.isSupported();
+        bar.setEnabled(supported);
+        if (!supported) {
+            row.setAlpha(DISABLED_ROW_ALPHA);
+        }
+        card.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    private void addDivider(LinearLayout card) {
+        if (card.getChildCount() == 0) {
+            return;
+        }
+        View divider = new View(this.context);
+        divider.setBackgroundColor(this.style.divider);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1);
+        params
+            .setMarginStart(this.style.dp(SettingsStyle.SCREEN_INSET_DP + SettingsStyle.ICON_DP + ICON_END_MARGIN_DP));
+        card.addView(divider, params);
+    }
+
+    private LinearLayout rowColumn(LinearLayout row) {
+        LinearLayout column = new LinearLayout(this.context);
+        column.setOrientation(LinearLayout.VERTICAL);
+        row.addView(column, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        return column;
+    }
+
+    private TextView rowDescription(String text) {
+        TextView description = this.style.text(text, SettingsStyle.BODY_SP, this.style.secondaryText, null);
+        description.setPadding(0, this.style.dp(DESCRIPTION_TOP_PADDING_DP), 0, 0);
+        return description;
+    }
+
+    private static void showAmount(SliderSetting slider, SeekBar bar, TextView amount, int value) {
+        amount.setText(slider.label(value));
+        bar.setContentDescription(slider.title() + ". " + amount.getText());
     }
 
     public static SeekBar.OnSeekBarChangeListener sliderListener(RestartSetting setting,
@@ -161,6 +254,14 @@ public abstract class SettingsRows {
         row.setOnClickListener((view) -> action.run());
     }
 
+    public void pageRow(LinearLayout card, String iconName, String title, String description, Runnable open) {
+        LinearLayout row = baseRow(card, this.style.iconResource(iconName));
+        addTitleAndDescription(row, title, description);
+        addTrailingIcon(row, new ChevronDrawable(this.style.secondaryText, this.style.dp(CHEVRON_STROKE_DP)));
+        row.setBackground(this.style.ripple(0));
+        row.setOnClickListener((view) -> open.run());
+    }
+
     public void valueRow(LinearLayout card, int iconId, String label, String value) {
         LinearLayout row = baseRow(card, iconId);
         TextView labelView = this.style.text(label, valueSizeSp(), this.style.secondaryText, null);
@@ -208,13 +309,7 @@ public abstract class SettingsRows {
         details.setVisibility(View.GONE);
         labels.addView(details);
         row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        ImageView chevron = new ImageView(this.context);
-        chevron.setImageDrawable(this.style.hostIcon(chevronIcon, this.style.secondaryText));
-        chevron.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams chevronParams = new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
-                this.style.dp(SettingsStyle.ICON_DP));
-        chevronParams.setMarginStart(this.style.dp(SWITCH_START_MARGIN_DP));
-        row.addView(chevron, chevronParams);
+        ImageView chevron = addTrailingIcon(row, this.style.hostIcon(chevronIcon, this.style.secondaryText));
         row.setBackground(this.style.ripple(0));
         boolean hasDescription = description != null && !description.isEmpty();
         chevron.setVisibility(hasDescription ? View.VISIBLE : View.GONE);
@@ -231,6 +326,17 @@ public abstract class SettingsRows {
         }
         card.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    private ImageView addTrailingIcon(LinearLayout row, Drawable drawable) {
+        ImageView icon = new ImageView(this.context);
+        icon.setImageDrawable(drawable);
+        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
+                this.style.dp(SettingsStyle.ICON_DP));
+        params.setMarginStart(this.style.dp(SWITCH_START_MARGIN_DP));
+        row.addView(icon, params);
+        return icon;
     }
 
     protected float rowDescriptionSizeSp() {

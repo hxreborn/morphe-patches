@@ -56,7 +56,7 @@ public final class RestartReminder {
         }
         Objects.requireNonNull(policy);
         Objects.requireNonNull(value);
-        if (policy == RestartPolicy.LIVE) {
+        if (!policy.tracksChanges()) {
             return new RestartSetting(this, policy, value.read(), value);
         }
         RestartSetting existing = this.settings.get(key);

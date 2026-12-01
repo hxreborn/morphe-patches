@@ -18,31 +18,13 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.shared;
+package app.hxreborn.extension.shared.glass;
 
-import android.graphics.Color;
+import android.content.Context;
 import android.view.View;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.robolectric.RobolectricTestRunner;
-import org.robolectric.RuntimeEnvironment;
-import org.robolectric.annotation.Config;
 
-@RunWith(RobolectricTestRunner.class)
-@Config(sdk = { 23, 28, 30 })
-public class GlassNavigationViewTest {
+public interface TabRowFactory {
 
-    private static final int TRANSLUCENT_ALPHA = 150;
-
-    @Test
-    public void showTranslucentBackgroundOnOlderAndroid() {
-        GlassNavigationView navigation = new GlassNavigationView(RuntimeEnvironment.getApplication(), null);
-        View child = new View(RuntimeEnvironment.getApplication());
-        child.setBackgroundColor(Color.WHITE);
-        navigation.addView(child);
-        navigation.onFinishInflate();
-        Assert.assertEquals(TRANSLUCENT_ALPHA, child.getBackground().getAlpha());
-    }
+    View createRow(Context context);
 
 }
