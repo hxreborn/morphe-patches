@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.utorrent;
+package app.hxreborn.extension.utorrent.settings;
 
 import android.content.Context;
 import android.view.View;
@@ -26,6 +26,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Switch;
 
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
+import app.hxreborn.extension.utorrent.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class HostSwitch extends View.AccessibilityDelegate {

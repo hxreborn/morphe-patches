@@ -18,12 +18,14 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.utorrent;
+package app.hxreborn.extension.utorrent.theme;
 
 import android.graphics.Color;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
+import app.hxreborn.extension.utorrent.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class AmoledTheme {

@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.utorrent;
+package app.hxreborn.extension.utorrent.settings;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -31,6 +31,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.utorrent.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class PatchesMenu {

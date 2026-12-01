@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.utorrent;
+package app.hxreborn.extension.utorrent.settings;
 
 import android.content.SharedPreferences;
 import android.view.View;
@@ -26,6 +26,8 @@ import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.utorrent.BuildConfig;
+import app.hxreborn.extension.utorrent.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {

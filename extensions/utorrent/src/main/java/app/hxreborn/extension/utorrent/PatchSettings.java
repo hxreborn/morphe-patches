@@ -27,10 +27,10 @@ import android.util.Log;
 @SuppressWarnings("unused")
 public final class PatchSettings {
 
-    static final String LOG_TAG = "hxUTorrent";
-    static final String AMOLED_KEY = "prefer_amoled_dark_mode";
+    public static final String LOG_TAG = "hxUTorrent";
+    public static final String AMOLED_KEY = "prefer_amoled_dark_mode";
 
-    static final String PREFERENCES_NAME = "hx_utorrent_patches";
+    public static final String PREFERENCES_NAME = "hx_utorrent_patches";
 
     private static volatile SharedPreferences preferences;
 
@@ -47,7 +47,7 @@ public final class PatchSettings {
         return preferences == null || preferences.getBoolean(AMOLED_KEY, true);
     }
 
-    static boolean setEnabled(boolean enabled) {
+    public static boolean setEnabled(boolean enabled) {
         boolean saved = preferences.edit().putBoolean(AMOLED_KEY, enabled).commit();
         if (!saved) {
             Log.w(LOG_TAG, "Failed to save the AMOLED setting");
@@ -55,11 +55,11 @@ public final class PatchSettings {
         return saved;
     }
 
-    static boolean resetToDefaults() {
+    public static boolean resetToDefaults() {
         return setEnabled(true);
     }
 
-    static boolean isDark(Context context) {
+    public static boolean isDark(Context context) {
         return false;
     }
 

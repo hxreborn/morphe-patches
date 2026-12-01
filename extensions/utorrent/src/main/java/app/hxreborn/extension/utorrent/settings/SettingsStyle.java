@@ -18,9 +18,12 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.utorrent;
+package app.hxreborn.extension.utorrent.settings;
 
 import android.content.Context;
+
+import app.hxreborn.extension.utorrent.PatchSettings;
+import app.hxreborn.extension.utorrent.theme.AmoledTheme;
 
 final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
