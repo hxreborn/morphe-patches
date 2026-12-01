@@ -1,3 +1,17 @@
+## [1.94.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.8...v1.94.0-dev.9) (2026-12-01)
+
+### New Features
+
+* **AliExpress - Patches menu:** add row icons and a tonal reset button ([7994ff2](https://github.com/hxreborn/morphe-patches/commit/7994ff29f92cf6112af7009df96e249f859ae7bc))
+* **BeReal - Patches menu:** add row icons and grouped rows ([e3d8f82](https://github.com/hxreborn/morphe-patches/commit/e3d8f8273efb9aabdb868a375a53971234dc145b))
+* **BitTorrent - Patches menu:** add row icons and grouped rows ([b4cd180](https://github.com/hxreborn/morphe-patches/commit/b4cd1804316fb0c3396531da3a787d583f1b8c38))
+* **Duolingo - Patches menu:** add row icons and grouped rows ([de42260](https://github.com/hxreborn/morphe-patches/commit/de4226085050d25e6473d83163b7de4a65b0e8ab))
+* **RedReader - Patches menu:** restyle the menu in Material 3 ([b69b5cd](https://github.com/hxreborn/morphe-patches/commit/b69b5cdf50d7f326b88912076cbb9456f93247e9))
+* **Showly - Patches menu:** restyle the menu as Material 3 with icons ([118ca41](https://github.com/hxreborn/morphe-patches/commit/118ca41a74094550683370b218f61e02113a9240))
+* **TradingView - Patches menu:** restyle rows and add row icons ([c7769ad](https://github.com/hxreborn/morphe-patches/commit/c7769ad82e6a05b53315da092e83c72a0ea02895))
+* **ULTIMEA - Patches menu:** restyle the menu with Material 3 rows ([675848e](https://github.com/hxreborn/morphe-patches/commit/675848edb59936cbbf0efb7e242acab515bb7f9e))
+* **µTorrent - Patches menu:** add row icons and grouped rows ([1f3efb9](https://github.com/hxreborn/morphe-patches/commit/1f3efb9b0074052b35525a4e9a4e5cb58c84209b))
+
 ## [1.94.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.7...v1.94.0-dev.8) (2026-12-01)
 
 ### Bug Fixes
