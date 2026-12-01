@@ -1,3 +1,14 @@
+## [1.94.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.7...v1.94.0-dev.8) (2026-12-01)
+
+### Bug Fixes
+
+* **Shared - Hosted components:** stop the RedReader Settings crash ([eff19b5](https://github.com/hxreborn/morphe-patches/commit/eff19b55f1391a013af9bd62866fecc72ade13e0))
+* **Sygic - Unlock premium:** stop crash when entering a destination ([7030c43](https://github.com/hxreborn/morphe-patches/commit/7030c438c0dd397fcea381f076c2d7498785b3ba)), closes [#1257](https://github.com/hxreborn/morphe-patches/issues/1257)
+
+### New Features
+
+* **Proton VPN - Floating navigation bar:** use the shared glass bar ([e8c3a71](https://github.com/hxreborn/morphe-patches/commit/e8c3a7124c95509ff9f47d12bba2d5e3ffbedb23)), closes [#1252](https://github.com/hxreborn/morphe-patches/issues/1252)
+
 ## [1.94.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.6...v1.94.0-dev.7) (2026-12-01)
 
 ### Bug Fixes
