@@ -24,6 +24,8 @@ import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.res.Resources;
 import android.util.TypedValue;
+import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.Button;
 import android.widget.TextView;
@@ -31,6 +33,8 @@ import android.widget.TextView;
 public final class MaterialDialogStyle {
 
     private static final int CORNER_DP = 28;
+
+    private static final int MAX_WIDTH_DP = 560;
 
     private static final float HEADLINE_SP = 24f;
 
@@ -47,8 +51,16 @@ public final class MaterialDialogStyle {
         Window window = dialog.getWindow();
         if (window != null) {
             window.setBackgroundDrawable(style.rounded(style.cardSurface, CORNER_DP));
+            int maxWidth = style.dp(MAX_WIDTH_DP);
+            if (window.getDecorView().getResources().getDisplayMetrics().widthPixels > maxWidth) {
+                window.setLayout(maxWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
+            }
         }
-        TextView headline = dialog.findViewById(alertTitleId());
+        View content = dialog.findViewById(systemId("contentPanel"));
+        if (content != null) {
+            content.setMinimumHeight(0);
+        }
+        TextView headline = dialog.findViewById(systemId("alertTitle"));
         if (headline != null) {
             headline.setTextSize(TypedValue.COMPLEX_UNIT_SP, HEADLINE_SP);
             headline.setTextColor(style.primaryText);
@@ -75,8 +87,8 @@ public final class MaterialDialogStyle {
     }
 
     @SuppressLint("DiscouragedApi")
-    private static int alertTitleId() {
-        return Resources.getSystem().getIdentifier("alertTitle", "id", "android");
+    private static int systemId(String name) {
+        return Resources.getSystem().getIdentifier(name, "id", "android");
     }
 
 }
