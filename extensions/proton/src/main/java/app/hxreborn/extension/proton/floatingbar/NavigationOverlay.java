@@ -56,6 +56,7 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
     private NavigationOverlay(Activity activity, ViewGroup content, BarTabs tabs) {
         this.shield = new FrameLayout(activity);
         this.shield.setClickable(true);
+        this.shield.setClipToPadding(false);
         this.shield.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         this.shield.setVisibility(View.GONE);
         this.sideMargin = Dimensions.dp(activity, SIDE_MARGIN_DP);
@@ -76,6 +77,7 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
             source.setId(View.generateViewId());
         }
         FloatingNavigationBar.setSourceId(source.getId());
+        content.setClipChildren(false);
         return new NavigationOverlay(activity, content, tabs);
     }
 
