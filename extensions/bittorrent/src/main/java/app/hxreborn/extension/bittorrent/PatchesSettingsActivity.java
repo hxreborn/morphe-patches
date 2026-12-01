@@ -24,7 +24,6 @@ import android.content.SharedPreferences;
 import android.view.View;
 import android.widget.LinearLayout;
 
-import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
@@ -32,6 +31,10 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+
+    private static final String DARK_MODE_ICON = "hx_bittorrent_ic_dark_mode";
+
+    private static final String PREMIUM_ICON = "hx_bittorrent_ic_premium";
 
     @Override
     protected View createContent() {
@@ -46,17 +49,17 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 setting(PatchSettings.AMOLED_KEY, RestartPolicy.REQUIRED, this::isEnabled), this::setEnabled);
         addSection(column, "Appearance", appearance);
 
+        column.addView(rows().resetButton(this::confirmReset));
+
         LinearLayout about = rows().card();
-        rows().actionRow(about, resetIconId(), "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmReset);
-        rows().valueRow(about, infoIconId(), "App version", appVersion());
-        rows().valueRow(about, patchesIconId(), "Patch bundle", bundleVersion());
+        rows().versionRows(about, infoIconId(), patchesIconId(), bundleVersion());
         addSection(column, "About", about);
 
         LinearLayout applied = rows().card();
-        rows().patchRow(applied, primaryPatchTitle(), settingDescription());
+        rows().patchRow(applied, style().iconResource(DARK_MODE_ICON), primaryPatchTitle(), settingDescription());
         if (optionalPatchApplied()) {
-            rows().patchRow(applied, optionalPatchTitle(), optionalPatchDescription());
+            rows().patchRow(applied, style().iconResource(PREMIUM_ICON), optionalPatchTitle(),
+                    optionalPatchDescription());
         }
         addSection(column, "Applied patches", applied);
         return column;
@@ -115,10 +118,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private int themeIconId() {
         return SettingsStyle.themeIconId();
-    }
-
-    private int resetIconId() {
-        return SettingsStyle.resetIconId();
     }
 
     private int infoIconId() {

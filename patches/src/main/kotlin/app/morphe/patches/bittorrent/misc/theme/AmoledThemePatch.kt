@@ -25,6 +25,8 @@ import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.misc.torrent.removeProtectionPatch
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.bittorrentSettingsMenuAndAmoledThemeExtensionPatch
 import app.morphe.patches.shared.misc.extension.bittorrentSettingsExtensionPatch
@@ -47,12 +49,14 @@ private val DARK_DRAWABLES = mapOf(
     "bg_mini_player_dark" to 1,
     "bg_artist_icon_dark" to 1,
 )
+private val ICON_RESOURCES = arrayOf("hx_bittorrent_ic_dark_mode.xml", "hx_bittorrent_ic_premium.xml")
 private lateinit var amoledResourceIds: AmoledResourceIds
 private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
 
 private val amoledResourcesPatch = patch {
     dependsOn(bittorrentSettingsExtensionPatch, hostedComponents.patch)
     execute {
+        copyResources("bittorrent", ResourceGroup("drawable", *ICON_RESOURCES))
         amoledResourceIds = addAmoledResources(DARK_DRAWABLES.keys, SETTINGS_ACTIVITY)
         mutableClassDefBy("${EXTENSION_PACKAGE}PatchesSettingsActivity;")
             .replaceThemeStub("menuTheme", addStyle(SETTINGS_STYLE, SETTINGS_THEME))
