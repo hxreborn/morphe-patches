@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.94.0-dev.5](https://github.com/hxreborn/morphe-patches/releases/tag/v1.94.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**689 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.94.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.94.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**690 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Featured apps
 
@@ -48,13 +48,13 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>20&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>11&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>6&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>4&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>20&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>13&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>6&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>5&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#patreon-compatreonandroid"><img src="https://publicmetadata.co.uk/com.patreon.android" width="40" height="40" align="top" alt=""><br>Patreon</a><br><sub>2&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#showly-commichaldrabikshowly2"><img src="https://publicmetadata.co.uk/com.michaldrabik.showly2" width="40" height="40" align="top" alt=""><br>Showly</a><br><sub>1&nbsp;new&nbsp;patch<br>3&nbsp;improved<br>1&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#showly-commichaldrabikshowly2"><img src="https://publicmetadata.co.uk/com.michaldrabik.showly2" width="40" height="40" align="top" alt=""><br>Showly</a><br><sub>1&nbsp;new&nbsp;patch<br>3&nbsp;improved<br>2&nbsp;fixed</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#terabox-comduboxdrive"><img src="https://publicmetadata.co.uk/com.dubox.drive" width="40" height="40" align="top" alt=""><br>TeraBox</a><br><sub>2&nbsp;improved<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 </table>
@@ -178,7 +178,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 110 | <img src="https://publicmetadata.co.uk/com.flyersoft.moonreader" width="24" height="24" align="top" alt=""> [**Moon+ Reader**](PATCHES.md#moon-reader-comflyersoftmoonreader) | 3 | `10.7`, `10.8` | [`com.flyersoft.moonreader`](https://play.google.com/store/apps/details?id=com.flyersoft.moonreader) |
 | 111 | <img src="https://publicmetadata.co.uk/com.community.oneroom" width="24" height="24" align="top" alt=""> [**MovieBox**](PATCHES.md#moviebox-comcommunityoneroom) | 6 | `4.0.03.1020.03`&nbsp;+1 | [`com.community.oneroom`](https://play.google.com/store/apps/details?id=com.community.oneroom) |
 | 112 | <img src="https://publicmetadata.co.uk/com.community.mbox.tv" width="24" height="24" align="top" alt=""> [**MovieBox TV**](PATCHES.md#moviebox-tv-comcommunitymboxtv) | 6 | `1.2.3.1113.03` | [`com.community.mbox.tv`](https://play.google.com/store/apps/details?id=com.community.mbox.tv) |
-| 113 | <img src="https://publicmetadata.co.uk/com.musclewiki.macro" width="24" height="24" align="top" alt=""> [**MuscleWiki**](PATCHES.md#musclewiki-commusclewikimacro) | 3 | `3.2.7`, `3.2.8` | [`com.musclewiki.macro`](https://play.google.com/store/apps/details?id=com.musclewiki.macro) |
+| 113 | <img src="https://publicmetadata.co.uk/com.musclewiki.macro" width="24" height="24" align="top" alt=""> [**MuscleWiki**](PATCHES.md#musclewiki-commusclewikimacro) | 4 | `3.2.7`, `3.2.8` | [`com.musclewiki.macro`](https://play.google.com/store/apps/details?id=com.musclewiki.macro) |
 | 114 | <img src="https://publicmetadata.co.uk/in.krosbits.musicolet" width="24" height="24" align="top" alt=""> [**Musicolet**](PATCHES.md#musicolet-inkrosbitsmusicolet) | 1 | `6.14.1 build540` | [`in.krosbits.musicolet`](https://play.google.com/store/apps/details?id=in.krosbits.musicolet) |
 | 115 | <img src="https://publicmetadata.co.uk/com.musixmatch.android.lyrify" width="24" height="24" align="top" alt=""> [**Musixmatch**](PATCHES.md#musixmatch-commusixmatchandroidlyrify) | 1 | `8.5.0` | [`com.musixmatch.android.…`](https://play.google.com/store/apps/details?id=com.musixmatch.android.lyrify "com.musixmatch.android.lyrify") |
 | 116 | <img src="https://publicmetadata.co.uk/com.sparkine.widgets" width="24" height="24" align="top" alt=""> [**Muviz Widgets**](PATCHES.md#muviz-widgets-comsparkinewidgets) | 2 | `1.1.5.0`, `1.1.7.0` | [`com.sparkine.widgets`](https://play.google.com/store/apps/details?id=com.sparkine.widgets) |

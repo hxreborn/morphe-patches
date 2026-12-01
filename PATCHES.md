@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.94.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**689 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.94.0-dev.6** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**690 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1978,6 +1978,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="musclewiki-clone-app"></a>[**Clone app**](patches/src/main/kotlin/app/morphe/patches/musclewiki/misc/clone/CloneAppPatch.kt) | Installs MuscleWiki as a separate app alongside the original, with its own account and settings. Each copy needs a different clone number.<br><sub>Options: Package name, App name</sub> |
 | <a id="musclewiki-clone-routines"></a>[**Clone routines**](patches/src/main/kotlin/app/morphe/patches/musclewiki/misc/clone/CloneRoutinesPatch.kt) | Add Duplicate to the routine list and routine detail menus. |
 | <a id="musclewiki-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="musclewiki-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/musclewiki/misc/premium/UnlockPremiumPatch.kt) | Unlocks MuscleWiki Premium and removes ads. Requires a signed-in account. |

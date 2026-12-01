@@ -1,3 +1,20 @@
+## [1.94.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.5...v1.94.0-dev.6) (2026-12-01)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** download the whole title, not an ad clip ([f33cbfa](https://github.com/hxreborn/morphe-patches/commit/f33cbfaa986895354be89931ce204d56236f3286)), closes [#1271](https://github.com/hxreborn/morphe-patches/issues/1271)
+* **MovieBox:** stop crash on launch in builds for one architecture ([a87bbe3](https://github.com/hxreborn/morphe-patches/commit/a87bbe3b62db638126e399608e57ec9b6aa8326f)), closes [#1258](https://github.com/hxreborn/morphe-patches/issues/1258)
+* **Pepper - Floating navigation bar:** fill the strip behind the bar ([2be94fb](https://github.com/hxreborn/morphe-patches/commit/2be94fb580b3809702f30d3032d4870d34141537))
+* **Pydroid 3:** query plugin packages after dropping shared user id ([f94d77b](https://github.com/hxreborn/morphe-patches/commit/f94d77b731fa4a2ccf8b4b2a15ed8f5fceb9e660)), closes [#1272](https://github.com/hxreborn/morphe-patches/issues/1272)
+* **Shared - Floating navigation bar:** blur list text behind the bar ([8eee9a3](https://github.com/hxreborn/morphe-patches/commit/8eee9a31bc5a89e7521750780dc1a4dc2f76757d)), closes [#1269](https://github.com/hxreborn/morphe-patches/issues/1269)
+* **Shared - Floating navigation bar:** fit labels and hide on keyboard ([ad4f29c](https://github.com/hxreborn/morphe-patches/commit/ad4f29c15fae6dd12c2ab6bcac22829d8f1b9233))
+* **Showly - Floating navigation bar:** ask once on leave ([4f3822c](https://github.com/hxreborn/morphe-patches/commit/4f3822cbbea75ae3384b12a0b4240f1337aef6c4))
+* **TradingView - Floating navigation bar:** ask once on leave ([0823e87](https://github.com/hxreborn/morphe-patches/commit/0823e87c81d9f86ee6ac4a03331002102828570d))
+
+### New Features
+
+* **MuscleWiki - Clone app:** install beside the original with own data ([dfe4cf7](https://github.com/hxreborn/morphe-patches/commit/dfe4cf75abd0fb3cc1b5af07e05d23ba80799775)), closes [#1250](https://github.com/hxreborn/morphe-patches/issues/1250)
+
 ## [1.94.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.4...v1.94.0-dev.5) (2026-12-01)
 
 ### Bug Fixes
