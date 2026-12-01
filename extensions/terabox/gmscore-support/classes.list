@@ -1,2 +1,2 @@
-app/hxreborn/extension/terabox/GmsCoreSignIn
-app/hxreborn/extension/terabox/GmsCoreSignIn$TokenCallback
+app/hxreborn/extension/terabox/login/GmsCoreSignIn
+app/hxreborn/extension/terabox/login/GmsCoreSignIn$TokenCallback

@@ -3,7 +3,7 @@ const fs = require('fs');
 const vm = require('vm');
 const test = require('node:test');
 
-const source = fs.readFileSync(__dirname + '/../../main/java/app/hxreborn/extension/terabox/GoogleLoginChromeClient.java', 'utf8');
+const source = fs.readFileSync(__dirname + '/../../main/java/app/hxreborn/extension/terabox/login/GoogleLoginChromeClient.java', 'utf8');
 const script = source.split('private static final String LOGIN_PAGE_SCRIPT = """')[1]
   .split('""";')[0].replace(/\\\n\s*/g, '').trim();
 

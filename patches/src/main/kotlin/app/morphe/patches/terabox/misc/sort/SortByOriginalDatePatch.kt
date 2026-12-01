@@ -29,7 +29,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.teraboxSortByOriginalDateExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/terabox/OriginalDateSort;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/terabox/files/OriginalDateSort;"
 private const val UTILS_CLASS = "Lapp/morphe/extension/shared/Utils;"
 private const val BUILT_IN_SORT_ORDER_RETURNS = 9
 private const val FILE_ROW_CHANGE_CALLBACKS = 2

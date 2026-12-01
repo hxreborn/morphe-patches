@@ -27,7 +27,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import app.morphe.patches.shared.misc.extension.teraboxShowBackupCountExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/BackupCount;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/home/BackupCount;"
 
 @Suppress("unused")
 val showBackupCountPatch: Patch = patch(

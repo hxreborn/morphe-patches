@@ -35,8 +35,8 @@ import app.morphe.patches.shared.misc.extension.teraboxUnlockPremiumPlusExtensio
 
 private const val PREMIUM_PLUS_LEVEL = 2
 private const val MAX_PLAYBACK_SPEED = 3.0
-private const val DATA_SAVER_OPTION_CLASS = "Lapp/hxreborn/extension/terabox/DataSaverOption;"
-private const val SERVER_MEMBERSHIP_CLASS = "Lapp/hxreborn/extension/terabox/TeraboxServerMembership;"
+private const val DATA_SAVER_OPTION_CLASS = "Lapp/hxreborn/extension/terabox/premium/DataSaverOption;"
+private const val SERVER_MEMBERSHIP_CLASS = "Lapp/hxreborn/extension/terabox/premium/TeraboxServerMembership;"
 
 private val DATA_SAVER_LAYOUTS = listOf(
     "video_bottom_bar_resolution_b",
@@ -50,7 +50,7 @@ private val hideDataSaverOptionPatch = patch {
     execute {
         DATA_SAVER_LAYOUTS.forEach { layout ->
             document("res/layout/$layout.xml").use { document ->
-                val controller = document.createElement("app.hxreborn.extension.terabox.DataSaverOption")
+                val controller = document.createElement("app.hxreborn.extension.terabox.premium.DataSaverOption")
                 controller.setAttribute("android:layout_width", "0dp")
                 controller.setAttribute("android:layout_height", "0dp")
                 document.documentElement.appendChild(controller)

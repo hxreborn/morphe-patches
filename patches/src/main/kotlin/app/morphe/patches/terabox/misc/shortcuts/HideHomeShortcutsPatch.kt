@@ -18,7 +18,7 @@ import app.morphe.patches.terabox.misc.settings.patchesSettingsPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.teraboxHideHomeShortcutsExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/HomeShortcutFilter;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/home/HomeShortcutFilter;"
 
 private const val HOME_SHORTCUTS_CONFIG_KEY = "na_ai_new_home_search_tool_lv1"
 private const val MORE_SHORTCUTS_CONFIG_KEY = "na_ai_new_home_search_tool_lv2"

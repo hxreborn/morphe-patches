@@ -17,7 +17,7 @@ import app.morphe.patches.terabox.misc.settings.markPatchApplied
 import app.morphe.patches.terabox.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.extension.teraboxRemoveRecentPanelExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/terabox/RecentPanel;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/terabox/home/RecentPanel;"
 
 @Suppress("unused")
 val removeRecentPanelPatch: Patch = patch(

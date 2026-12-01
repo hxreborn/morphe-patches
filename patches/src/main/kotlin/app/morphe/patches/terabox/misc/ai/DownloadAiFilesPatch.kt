@@ -10,7 +10,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.teraboxDownloadAiFilesExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/AiGeneratedDownload;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/files/AiGeneratedDownload;"
 
 @Suppress("unused")
 val downloadAiFilesPatch: Patch = patch(
