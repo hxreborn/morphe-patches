@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.94.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**677 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.94.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**688 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -725,14 +725,18 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="chollometro-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
 | <a id="chollometro-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
 | <a id="chollometro-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="chollometro-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="chollometro-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
-| <a id="chollometro-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="chollometro-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="chollometro-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="chollometro-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="chollometro-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
+| <a id="chollometro-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="chollometro-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
+| <a id="chollometro-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="chollometro-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="chollometro-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="chollometro-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="chollometro-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -920,14 +924,18 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="dealabs-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
 | <a id="dealabs-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
 | <a id="dealabs-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="dealabs-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="dealabs-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
-| <a id="dealabs-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="dealabs-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="dealabs-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="dealabs-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="dealabs-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
+| <a id="dealabs-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="dealabs-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
+| <a id="dealabs-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="dealabs-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="dealabs-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="dealabs-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="dealabs-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -1315,8 +1323,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 52.1.0 | 53.4.0 |
-| :---: | :---: |
+| 52.1.0 | 53.4.0 | 54.0.0 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1352,14 +1360,18 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="hotukdeals-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
 | <a id="hotukdeals-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
 | <a id="hotukdeals-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="hotukdeals-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="hotukdeals-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
-| <a id="hotukdeals-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="hotukdeals-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="hotukdeals-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="hotukdeals-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="hotukdeals-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
+| <a id="hotukdeals-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="hotukdeals-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
+| <a id="hotukdeals-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="hotukdeals-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="hotukdeals-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="hotukdeals-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="hotukdeals-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -1650,6 +1662,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="kwgt-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="kwgt-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/kwgt/misc/premium/UnlockProPatch.kt) | Unlocks Pro features, including imported and third-party presets, and removes ads. |
 
 ---
@@ -2040,14 +2053,18 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="mydealz-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
 | <a id="mydealz-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
 | <a id="mydealz-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="mydealz-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="mydealz-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
-| <a id="mydealz-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="mydealz-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="mydealz-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="mydealz-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="mydealz-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
+| <a id="mydealz-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="mydealz-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
+| <a id="mydealz-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="mydealz-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="mydealz-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="mydealz-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="mydealz-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -2415,14 +2432,18 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="pepper-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
 | <a id="pepper-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
 | <a id="pepper-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="pepper-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="pepper-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
-| <a id="pepper-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="pepper-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="pepper-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="pepper-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
+| <a id="pepper-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="pepper-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
+| <a id="pepper-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="pepper-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="pepper-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -2444,14 +2465,18 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="pepper-nl-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
 | <a id="pepper-nl-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
 | <a id="pepper-nl-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="pepper-nl-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="pepper-nl-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
-| <a id="pepper-nl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="pepper-nl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-nl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="pepper-nl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="pepper-nl-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
+| <a id="pepper-nl-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="pepper-nl-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
+| <a id="pepper-nl-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="pepper-nl-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="pepper-nl-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-nl-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-nl-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -2473,14 +2498,18 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="pepper-pl-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
 | <a id="pepper-pl-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
 | <a id="pepper-pl-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="pepper-pl-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="pepper-pl-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
-| <a id="pepper-pl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="pepper-pl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-pl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="pepper-pl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="pepper-pl-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
+| <a id="pepper-pl-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="pepper-pl-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
+| <a id="pepper-pl-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="pepper-pl-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="pepper-pl-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-pl-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-pl-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -2502,14 +2531,18 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="pepper-se-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
 | <a id="pepper-se-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
 | <a id="pepper-se-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="pepper-se-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="pepper-se-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
-| <a id="pepper-se-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="pepper-se-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-se-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="pepper-se-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="pepper-se-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
+| <a id="pepper-se-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="pepper-se-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
+| <a id="pepper-se-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="pepper-se-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="pepper-se-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-se-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-se-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -2712,14 +2745,18 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="preisj-ger-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
 | <a id="preisj-ger-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
 | <a id="preisj-ger-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="preisj-ger-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="preisj-ger-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
-| <a id="preisj-ger-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="preisj-ger-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="preisj-ger-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="preisj-ger-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="preisj-ger-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
+| <a id="preisj-ger-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="preisj-ger-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
+| <a id="preisj-ger-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="preisj-ger-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="preisj-ger-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="preisj-ger-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="preisj-ger-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -2756,14 +2793,18 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="promodescuentos-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
 | <a id="promodescuentos-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
 | <a id="promodescuentos-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="promodescuentos-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="promodescuentos-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
-| <a id="promodescuentos-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs and withholds the advertising ID. |
+| <a id="promodescuentos-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="promodescuentos-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="promodescuentos-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="promodescuentos-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out and notifies you about new matching deals. Requires a standard install. |
+| <a id="promodescuentos-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="promodescuentos-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
+| <a id="promodescuentos-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="promodescuentos-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="promodescuentos-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="promodescuentos-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="promodescuentos-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
@@ -3423,7 +3464,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="sygic-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
-| <a id="sygic-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/sygic/misc/premium/UnlockPremiumPatch.kt) | Unlocks Premium+ features, including live traffic, speed cameras and Motorbike mode. |
+| <a id="sygic-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/sygic/misc/premium/UnlockPremiumPatch.kt) | Unlocks Premium+ features, including live traffic, speed cameras and Motorbike mode. Removes ads, upgrade banners and full-screen promotions. |
 
 ---
 
@@ -3483,11 +3524,17 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="tradingview-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/analytics/DisableAnalyticsPatch.kt) | Disables network telemetry and Snowplow analytics. |
+| <a id="tradingview-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/analytics/DisableAnalyticsPatch.kt) | Disables Firebase Analytics and Sessions, Snowplow, network telemetry and the advertising ID. |
 | <a id="tradingview-fix-google-sign-in"></a>[**Fix Google sign-in**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/signin/FixGoogleSignInPatch.kt) | Signs in with Google through a web page. |
+| <a id="tradingview-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating rounded bar. |
 | <a id="tradingview-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
+| <a id="tradingview-hide-community-tab"></a>[**Hide Community tab**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/community/HideCommunityTabPatch.kt) | Hides the Community tab from the bottom bar. |
+| <a id="tradingview-hide-minds-and-ideas-tabs"></a>[**Hide Minds and Ideas tabs**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/symbol/HideMindsIdeasTabsPatch.kt) | Hides the Minds and Ideas tabs on symbol pages. |
 | <a id="tradingview-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/tradingview/ads/HideAdsPatch.kt) | Hides the ads and upgrade cards in the Ideas and Community feeds. |
+| <a id="tradingview-hide-broker-ui"></a>[**Hide broker UI**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/brokers/HideBrokerUiPatch.kt) | Hides Trade actions, broker entry points and connect prompts across Explore, symbol pages and the chart. |
+| <a id="tradingview-hide-referral-and-rating-rows"></a>[**Hide referral and rating rows**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/menu/HideMenuRowsPatch.kt) | Hides Refer a friend and Rate us in the Menu tab. |
 | <a id="tradingview-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the Upgrade button, plan banners, subscription card, full-screen sale offers and paywalls. Extra indicators, watchlists, flag colors, alerts, second and tick intervals, and intraday replay are not unlocked. |
+| <a id="tradingview-skip-chart-tour"></a>[**Skip chart tour**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/tutorial/SkipChartTourPatch.kt) | Skips the toolbar tour that covers the chart on first use and after app updates. |
 | <a id="tradingview-skip-sign-up-screen"></a>[**Skip sign-up screen**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/onboarding/SkipSignUpPatch.kt) | Opens the app without signing in. Sign in later from the menu. |
 | <a id="tradingview-unlock-chart-features"></a>[**Unlock chart features**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/UnlockChartFeaturesPatch.kt) | Unlocks layouts with up to 8 charts, more than 3 indicators per chart, bar replay on intraday timeframes and the Renko, Kagi, Point &amp; Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. |
 

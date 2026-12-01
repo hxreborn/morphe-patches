@@ -1,3 +1,37 @@
+## [1.94.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.1...v1.94.0-dev.2) (2026-12-01)
+
+### Bug Fixes
+
+* **Pepper - Disable tracking vendor startup:** apply by default ([a3ed1a4](https://github.com/hxreborn/morphe-patches/commit/a3ed1a40ed5550e22b9fe7d8ff91e50e630f94bd))
+* **Pepper - Disable tracking vendors:** turn off every optional vendor ([a957c8e](https://github.com/hxreborn/morphe-patches/commit/a957c8e625ac2fc758c1aa5ef912f250497012f2))
+* **Pepper - Remove ads:** filter promotional feed banners ([3566ac8](https://github.com/hxreborn/morphe-patches/commit/3566ac8ea55a8bb391522018191c7e73b923c602))
+* **Pepper - Skip consent screen:** apply by default ([481fd3b](https://github.com/hxreborn/morphe-patches/commit/481fd3b54f8d5181d1b7b8e7799a64cdb86d73a6))
+* **Proton VPN - Floating navigation bar:** show content through glass ([df872a3](https://github.com/hxreborn/morphe-patches/commit/df872a3bf06411d6010f45113c6b8d058c1b0553)), closes [#1252](https://github.com/hxreborn/morphe-patches/issues/1252)
+* **Sygic - Unlock premium:** remove ads and upgrade promotions ([79023aa](https://github.com/hxreborn/morphe-patches/commit/79023aaf532391ef99b87144f2b2292f2d1638c4)), closes [#1257](https://github.com/hxreborn/morphe-patches/issues/1257)
+* **TradingView - Unlock chart features:** clear replay state on close ([7a9a85f](https://github.com/hxreborn/morphe-patches/commit/7a9a85f86fc490cce7706d040c293a8134ae0cdc))
+
+### New Features
+
+* **KWGT - GmsCore support:** sign in to Google through GmsCore ([71822f7](https://github.com/hxreborn/morphe-patches/commit/71822f79ee386970d6d3fdbabcf950ef3a83814a))
+* **Pepper - AMOLED dark theme:** use pure black page backgrounds ([8211ca7](https://github.com/hxreborn/morphe-patches/commit/8211ca79f9a69470663f8bb3844c92619d7b2e9f))
+* **Pepper - Local keyword alerts:** manage alerts from the main menu ([d5adfd7](https://github.com/hxreborn/morphe-patches/commit/d5adfd7ac4a14b3ace794f7981cb2838622c85af))
+* **Pepper - Material 3 loading indicator:** replace loading rings ([c938b52](https://github.com/hxreborn/morphe-patches/commit/c938b52fd693b14a7f6d610bb9155647475aa536))
+* **Pepper - Material 3 switches:** style settings controls ([1b24630](https://github.com/hxreborn/morphe-patches/commit/1b24630ef7353aaec5154d620160bdea059eea86))
+* **Pepper - Material You accent:** follow the system palette ([0d7df0a](https://github.com/hxreborn/morphe-patches/commit/0d7df0a7e877c00471a18ed7e5fc2fbb26701674))
+* **Showly - Glass navigation bar:** adjust blur and bar opacity ([7537ac6](https://github.com/hxreborn/morphe-patches/commit/7537ac69f885bb5b095a0fd85bf3d7da09a51fbf)), closes [#1253](https://github.com/hxreborn/morphe-patches/issues/1253)
+* **Showly - Glass navigation bar:** preview bar while adjusting it ([c6c55b6](https://github.com/hxreborn/morphe-patches/commit/c6c55b60397077dc7e56d910b070d6fc966be908))
+* **TradingView - Disable analytics:** stop Firebase tracking and ad ID ([a9519e6](https://github.com/hxreborn/morphe-patches/commit/a9519e6a3aad06d4854f34a18c7a928e66096606))
+* **TradingView - Floating navigation bar:** show tabs in a rounded bar ([7e23a49](https://github.com/hxreborn/morphe-patches/commit/7e23a49aa562f22ac04b00bd0739170f70899b07))
+* **TradingView - Hide broker UI:** remove Trade and broker buttons ([33c9d75](https://github.com/hxreborn/morphe-patches/commit/33c9d759430ed168106040794b953157a39e1f0a))
+* **TradingView - Hide Community tab:** add patches menu with tab switch ([b525fb1](https://github.com/hxreborn/morphe-patches/commit/b525fb137779acfa660603d285c8b95a9112de38))
+* **TradingView - Hide Menu rows:** hide Refer a friend and Rate us ([d2c56c6](https://github.com/hxreborn/morphe-patches/commit/d2c56c680f3bf2a44218f87be44e428b70d45e4c))
+* **TradingView - Hide Minds and Ideas tabs:** keep Overview and News ([9ebc401](https://github.com/hxreborn/morphe-patches/commit/9ebc4019749536b8c6ac971557ff5a5bfe3962e8))
+* **TradingView - Skip chart tour:** skip toolbar tour on chart ([f83c1ef](https://github.com/hxreborn/morphe-patches/commit/f83c1efb5c8dfa0f811bdb6acef8e09f59b36f38))
+
+### Updated App Support
+
+* **Habitify:** add support for `54.0.0` ([7df727b](https://github.com/hxreborn/morphe-patches/commit/7df727bbe0bd879331850e944a39721fbae37e9a))
+
 ## [1.94.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.93.1-dev.3...v1.94.0-dev.1) (2026-11-30)
 
 ### New Features
