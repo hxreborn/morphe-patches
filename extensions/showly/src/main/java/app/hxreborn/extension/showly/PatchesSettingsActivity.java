@@ -116,7 +116,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         boolean enabled = PatchSettings.isFloatingNavigationBarEnabled(this);
         this.rows.switchRow(card, "hx_showly_ic_navigation", name,
                 AppliedPatches.description(FLOATING_NAVIGATION_BAR_PATCH), enabled,
-                setting(PatchSettings.FLOATING_NAVIGATION_BAR, RestartPolicy.REQUIRED,
+                setting(PatchSettings.FLOATING_NAVIGATION_BAR, RestartPolicy.ON_LEAVE,
                         () -> PatchSettings.isFloatingNavigationBarEnabled(this)),
                 (checked) -> {
                     PatchSettings.setFloatingNavigationBarEnabled(this, checked);
