@@ -12,18 +12,16 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.replaceStrings
-import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.encodedValue.MutableStringEncodedValue
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.clone.cloneOptions
+import app.morphe.patches.shared.misc.clone.renameCloneManifest
 import app.morphe.patches.shared.misc.requireStandardInstall
 import app.morphe.patches.terabox.misc.settings.markPatchApplied
 import app.morphe.patches.terabox.misc.settings.patchesSettingsPatch
-import app.morphe.util.asSequence
-import app.morphe.util.getNode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.value.StringEncodedValue
-import org.w3c.dom.Element
 
 private const val CONTENT_URI_PREFIX = "content://"
 private const val ACCOUNT_TYPE = "com.dubox.drive.jkeng.account_type"
@@ -69,25 +67,7 @@ val cloneAppPatch: Patch = patch(
     compatibleWith(AppCompatibilities.TERABOX)
     availability(requireStandardInstall)
 
-    val packageName by stringOption(
-        key = "packageName",
-        default = "com.dubox.drive.clone1",
-        values = (1..5).associate { "Clone $it" to "com.dubox.drive.clone$it" },
-        title = "Package name",
-        description = "Package name of this copy.",
-        required = true,
-    ) {
-        it!!.matches(Regex("^[a-z]\\w*(\\.[a-z]\\w*)+$")) && it != AppCompatibilities.TERABOX.packageName
-    }
-
-    val appName by stringOption(
-        key = "appName",
-        title = "App name",
-        description = "Name shown on the launcher, in recent apps and in Settings. " +
-            "Leave empty for TeraBox followed by the last part of the package name.",
-    ) {
-        it.isNullOrBlank() || it.trim().first() !in "@?"
-    }
+    val clone = cloneOptions(AppCompatibilities.TERABOX, "TeraBox")
 
     val renames = mutableMapOf<String, String>()
 
@@ -95,47 +75,11 @@ val cloneAppPatch: Patch = patch(
         patchesSettingsPatch,
         patch {
             execute {
-                val clonePackageName = packageName!!
-                val originalPackageName = AppCompatibilities.TERABOX.packageName!!
-
-                fun cloneName(name: String) =
-                    if (name == originalPackageName || name.startsWith("$originalPackageName.")) {
-                        clonePackageName + name.removePrefix(originalPackageName)
-                    } else {
-                        "${clonePackageName}_$name"
-                    }
-
                 renames.clear()
-                renames[originalPackageName] = clonePackageName
-                renames[ACCOUNT_TYPE] = cloneName(ACCOUNT_TYPE)
+                renames[clone.originalPackageName] = clone.clonePackageName
+                renames[ACCOUNT_TYPE] = clone.cloneName(ACCOUNT_TYPE)
 
-                document("AndroidManifest.xml").use { document ->
-                    val manifest = document.getNode("manifest") as Element
-                    manifest.setAttribute("package", clonePackageName)
-
-                    fun rename(tag: String, attribute: String, prefixedOnly: Boolean) =
-                        document.getElementsByTagName(tag).asSequence()
-                            .filterIsInstance<Element>()
-                            .filter { !prefixedOnly || it.getAttribute(attribute).startsWith("$originalPackageName.") }
-                            .forEach {
-                                val name = it.getAttribute(attribute)
-                                val clone = cloneName(name)
-                                renames[name] = clone
-                                it.setAttribute(attribute, clone)
-                            }
-
-                    rename("provider", "android:authorities", prefixedOnly = false)
-                    rename("permission", "android:name", prefixedOnly = true)
-                    rename("uses-permission", "android:name", prefixedOnly = true)
-
-                    val cloneLabel = appName?.trim()?.takeIf { it.isNotEmpty() }
-                        ?: "TeraBox ${clonePackageName.substringAfterLast('.')}"
-
-                    document.getElementsByTagName("*").asSequence()
-                        .filterIsInstance<Element>()
-                        .filter { it.getAttribute("android:label") in APP_LABELS }
-                        .forEach { it.setAttribute("android:label", cloneLabel) }
-                }
+                document("AndroidManifest.xml").use { it.renameCloneManifest(clone, APP_LABELS, renames) }
 
                 ACCOUNT_XML_FILES.forEach { path ->
                     document(path).use { document ->
