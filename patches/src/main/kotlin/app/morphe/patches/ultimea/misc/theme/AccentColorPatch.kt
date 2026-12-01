@@ -14,7 +14,7 @@ import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.ultimea.misc.settings.markPatchApplied
 import app.morphe.patches.ultimea.misc.settings.patchesSettingsPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/ultimea/AccentColor;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/ultimea/theme/AccentColor;"
 
 @Suppress("unused")
 val accentColorPatch: Patch = patch(

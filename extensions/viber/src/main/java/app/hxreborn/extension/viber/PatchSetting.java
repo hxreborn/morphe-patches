@@ -24,7 +24,7 @@ import java.util.Locale;
 
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
-enum PatchSetting {
+public enum PatchSetting {
 
     REMOVE_CHAT_PAYMENTS("Chats", "Remove chat payment actions", RestartPolicy.REQUIRED),
     REMOVE_DELETED_MESSAGE_NOTICES("Chats", "removeDeletedMessageNotices", RestartPolicy.LIVE),
@@ -48,13 +48,13 @@ enum PatchSetting {
     LINK_AS_SECONDARY_DEVICE("App", "linkAsSecondaryDevice", RestartPolicy.REQUIRED),
     UNLOCK_VIBER_PLUS("App", "Unlock Viber Plus", RestartPolicy.REQUIRED);
 
-    final String section;
+    public final String section;
 
-    final String key;
+    public final String key;
 
-    final RestartPolicy restartPolicy;
+    public final RestartPolicy restartPolicy;
 
-    final boolean choice;
+    public final boolean choice;
 
     PatchSetting(String section, String key, RestartPolicy restartPolicy) {
         this(section, key, restartPolicy, false);
@@ -67,7 +67,7 @@ enum PatchSetting {
         this.restartPolicy = restartPolicy;
     }
 
-    String title() {
+    public String title() {
         return switch (this) {
             case REMOVE_LIST_GAPS -> AppliedPatches.removeListGapsName();
             case REMOVE_TYPING_PRIVACY_BANNER -> AppliedPatches.removeTypingPrivacyBannerName();
@@ -95,7 +95,7 @@ enum PatchSetting {
     }
 
     @SuppressWarnings("DataFlowIssue")
-    String description() {
+    public String description() {
         return switch (this) {
             case REMOVE_LIST_GAPS -> AppliedPatches.removeListGapsDescription();
             case REMOVE_TYPING_PRIVACY_BANNER -> AppliedPatches.removeTypingPrivacyBannerDescription();
@@ -126,7 +126,7 @@ enum PatchSetting {
         };
     }
 
-    boolean applied() {
+    public boolean applied() {
         return switch (this) {
             case REMOVE_LIST_GAPS -> AppliedPatches.removeListGaps();
             case REMOVE_TYPING_PRIVACY_BANNER -> AppliedPatches.removeTypingPrivacyBanner();
@@ -153,7 +153,7 @@ enum PatchSetting {
         };
     }
 
-    String icon() {
+    public String icon() {
         return "hx_viber_ic_" + name().toLowerCase(Locale.ROOT);
     }
 

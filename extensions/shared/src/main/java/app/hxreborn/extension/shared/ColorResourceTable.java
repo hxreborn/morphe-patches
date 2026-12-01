@@ -81,7 +81,11 @@ public final class ColorResourceTable {
 
     private static final int CONFIG_BYTES_BEFORE_SDK_VERSION = 20;
 
-    private static final int CONFIG_BYTES_AFTER_SDK_VERSION = 36;
+    private static final int CONFIG_BYTES_AFTER_UI_MODE = 34;
+
+    private static final int UI_MODE_NIGHT_YES = 0x20;
+
+    private static final int CONFIG_UI_MODE = 0x1000;
 
     private static final int TYPE_FIELDS_SIZE = 20;
 
@@ -110,6 +114,8 @@ public final class ColorResourceTable {
     private static final int NO_INDEX = 0xFFFFFFFF;
 
     private static final int UTF8_FLAG = 0x100;
+
+    private static final byte TYPE_REFERENCE = 0x01;
 
     private static final byte TYPE_STRING = 0x03;
 
@@ -172,20 +178,38 @@ public final class ColorResourceTable {
 
     public static void writeApk(File target, String packageName, Resources resources, ColorEntries entries)
             throws IOException {
-        if (entries.size() == 0) {
+        writeApk(target, packageName, resources, entries, null, TYPE_INT_COLOR_ARGB8);
+    }
+
+    public static void writeColorReferencesApk(File target, String packageName, Resources resources, ColorEntries day,
+            int[] night) throws IOException {
+        if (night.length != day.size()) {
+            throw new IllegalArgumentException("Night colors do not match the day entries");
+        }
+        writeApk(target, packageName, resources, day, night, TYPE_REFERENCE);
+    }
+
+    private static void writeApk(File target, String packageName, Resources resources, ColorEntries day, int[] night,
+            byte valueType) throws IOException {
+        if (day.size() == 0) {
             throw new IllegalArgumentException("The color table has no entries");
         }
-        int lastId = entries.resourceId(0);
-        for (int position = 1; position < entries.size(); position++) {
-            lastId = Math.max(lastId, entries.resourceId(position));
+        int lastId = day.resourceId(0);
+        for (int position = 1; position < day.size(); position++) {
+            lastId = Math.max(lastId, day.resourceId(position));
         }
-        writeApk(target, packageName, resources.getResourceTypeName(lastId), typeEntryCount(resources, lastId),
-                entries);
+        writeApk(target, packageName, resources.getResourceTypeName(lastId), typeEntryCount(resources, lastId), day,
+                night, valueType);
     }
 
     static void writeApk(File target, String packageName, String typeName, int entryCount, ColorEntries entries)
             throws IOException {
-        byte[] table = table(packageName, typeName, entryCount, entries);
+        writeApk(target, packageName, typeName, entryCount, entries, null, TYPE_INT_COLOR_ARGB8);
+    }
+
+    private static void writeApk(File target, String packageName, String typeName, int entryCount, ColorEntries day,
+            int[] night, byte valueType) throws IOException {
+        byte[] table = table(packageName, typeName, entryCount, day, night, valueType);
         byte[] manifest = manifest(packageName);
         File temporary = File.createTempFile(target.getName(), TEMPORARY_SUFFIX, target.getParentFile());
         try {
@@ -203,7 +227,8 @@ public final class ColorResourceTable {
         }
     }
 
-    private static byte[] table(String packageName, String typeName, int entryCount, ColorEntries entries) {
+    private static byte[] table(String packageName, String typeName, int entryCount, ColorEntries entries, int[] night,
+            byte valueType) {
         if (packageName.length() >= PACKAGE_NAME_CHARS) {
             throw new IllegalArgumentException("Package name exceeds " + (PACKAGE_NAME_CHARS - 1) + " characters");
         }
@@ -240,7 +265,9 @@ public final class ColorResourceTable {
         byte[] keyStrings = stringPool(entries.names(), true);
         int typeSpecSize = TYPE_SPEC_HEADER_SIZE + entryCount * INT_BYTES;
         int typeSize = TYPE_HEADER_SIZE + entryCount * INT_BYTES + entries.size() * (ENTRY_SIZE + VALUE_SIZE);
-        int packageSize = PACKAGE_HEADER_SIZE + typeStrings.length + keyStrings.length + typeSpecSize + typeSize;
+        int typeCount = (night != null) ? 2 : TYPES_IN_SPEC;
+        int packageSize = PACKAGE_HEADER_SIZE + typeStrings.length + keyStrings.length + typeSpecSize
+                + typeSize * typeCount;
         int tableSize = TABLE_HEADER_SIZE + valueStrings.length + packageSize;
 
         ByteBuffer out = ByteBuffer.allocate(tableSize).order(ByteOrder.LITTLE_ENDIAN);
@@ -248,8 +275,11 @@ public final class ColorResourceTable {
         out.putInt(PACKAGES_IN_TABLE);
         out.put(valueStrings);
         putPackageHeader(out, packageSize, packageId, packageName, typeStrings, keyStrings);
-        putTypeSpecChunk(out, typeSpecSize, typeId, entryCount, entryIndexes);
-        putTypeChunk(out, typeSize, typeId, entryCount, entryIndexes, entries);
+        putTypeSpecChunk(out, typeSpecSize, typeId, entryCount, entryIndexes, typeCount);
+        putTypeChunk(out, typeSize, typeId, entryCount, entryIndexes, entries, null, valueType);
+        if (night != null) {
+            putTypeChunk(out, typeSize, typeId, entryCount, entryIndexes, entries, night, valueType);
+        }
         return out.array();
     }
 
@@ -270,15 +300,15 @@ public final class ColorResourceTable {
     }
 
     private static void putTypeSpecChunk(ByteBuffer out, int typeSpecSize, int typeId, int entryCount,
-            int[] entryIndexes) {
+            int[] entryIndexes, int typeCount) {
         putChunkHeader(out, RES_TABLE_TYPE_SPEC_TYPE, TYPE_SPEC_HEADER_SIZE, typeSpecSize);
         out.put((byte) typeId);
         out.put((byte) RESERVED);
-        out.putShort((short) TYPES_IN_SPEC);
+        out.putShort((short) typeCount);
         out.putInt(entryCount);
         int[] flags = new int[entryCount];
         for (int entryIndex : entryIndexes) {
-            flags[entryIndex] = SPEC_PUBLIC;
+            flags[entryIndex] = SPEC_PUBLIC | ((typeCount > TYPES_IN_SPEC) ? CONFIG_UI_MODE : 0);
         }
         for (int flag : flags) {
             out.putInt(flag);
@@ -286,7 +316,7 @@ public final class ColorResourceTable {
     }
 
     private static void putTypeChunk(ByteBuffer out, int typeSize, int typeId, int entryCount, int[] entryIndexes,
-            ColorEntries entries) {
+            ColorEntries entries, int[] night, byte valueType) {
         putChunkHeader(out, RES_TABLE_TYPE_TYPE, TYPE_HEADER_SIZE, typeSize);
         out.put((byte) typeId);
         out.put((byte) TYPE_FLAGS);
@@ -297,7 +327,9 @@ public final class ColorResourceTable {
         out.put(new byte[CONFIG_BYTES_BEFORE_SDK_VERSION]);
         out.putShort((short) SDK_QUALIFIER);
         out.putShort((short) CONFIG_SDK_MINOR_VERSION);
-        out.put(new byte[CONFIG_BYTES_AFTER_SDK_VERSION]);
+        out.put((byte) RESERVED);
+        out.put((byte) ((night != null) ? UI_MODE_NIGHT_YES : 0));
+        out.put(new byte[CONFIG_BYTES_AFTER_UI_MODE]);
         int[] offsets = new int[entryCount];
         Arrays.fill(offsets, NO_ENTRY);
         for (int position = 0; position < entryIndexes.length; position++) {
@@ -312,8 +344,8 @@ public final class ColorResourceTable {
             out.putInt(position);
             out.putShort((short) VALUE_SIZE);
             out.put((byte) RESERVED);
-            out.put(TYPE_INT_COLOR_ARGB8);
-            out.putInt(entries.color(position));
+            out.put(valueType);
+            out.putInt((night != null) ? night[position] : entries.color(position));
         }
     }
 

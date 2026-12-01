@@ -27,33 +27,25 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Insets;
-import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
-public abstract class PatchesSettingsActivityBase extends Activity {
-
-    private static final int APP_BAR_START_PADDING_DP = 4;
-
-    private static final int BACK_ICON_INSET_DP = 12;
-
-    private static final int TITLE_START_PADDING_DP = 12;
+public abstract class PatchesSettingsActivityBase extends Activity implements SettingsMenu {
 
     private final RestartReminder restartReminder = new RestartReminder(this::showRestartPrompt, this::restartApp);
+
+    private final MenuPages pages = new MenuPages();
 
     private SettingsStyle style;
 
@@ -66,6 +58,7 @@ public abstract class PatchesSettingsActivityBase extends Activity {
             setTheme(theme);
         }
         super.onCreate(savedInstanceState);
+        this.restartReminder.trackRunningValues(RunningValues.of(this));
         this.restartReminder.restore(savedInstanceState);
         initializeSettings();
         this.style = createStyle();
@@ -77,13 +70,29 @@ public abstract class PatchesSettingsActivityBase extends Activity {
             styleSystemBars(getWindow());
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            getOnBackInvokedDispatcher()
-                .registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::finish);
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::navigateBack);
         }
     }
 
+    @Override
     public final RestartSetting setting(String key, RestartPolicy policy, SettingValue value) {
         return this.restartReminder.setting(key, policy, value);
+    }
+
+    @Override
+    public final void openPage(View page) {
+        this.pages.open(findViewById(android.R.id.content), page);
+    }
+
+    @Override
+    public final void closePage() {
+        this.pages.close();
+    }
+
+    @Override
+    public final void confirm(MenuConfirmation confirmation) {
+        showConfirmation(confirmation);
     }
 
     @Override
@@ -104,7 +113,13 @@ public abstract class PatchesSettingsActivityBase extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        finish();
+        navigateBack();
+    }
+
+    private void navigateBack() {
+        if (!this.pages.close()) {
+            finish();
+        }
     }
 
     private void showRestartPrompt(RestartPrompt prompt) {
@@ -144,7 +159,7 @@ public abstract class PatchesSettingsActivityBase extends Activity {
         LinearLayout screen = MenuLayout.createColumn(this);
         screen.setBackgroundColor(this.style.screenBackground);
         screen.setOnApplyWindowInsetsListener(this::applySystemBarInsets);
-        screen.addView(appBar());
+        screen.addView(this.style.appBar("hxreborn patches", this::finish));
 
         ScrollView scroll = new ScrollView(this);
         scroll.addView(createContent(),
@@ -164,31 +179,6 @@ public abstract class PatchesSettingsActivityBase extends Activity {
         view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
                 insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
         return insets.consumeSystemWindowInsets();
-    }
-
-    private View appBar() {
-        LinearLayout bar = new LinearLayout(this);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(this.style.dp(APP_BAR_START_PADDING_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0);
-        bar.setMinimumHeight(this.style.dp(SettingsStyle.APP_BAR_HEIGHT_DP));
-
-        ImageView back = new ImageView(this);
-        back.setImageDrawable(this.style.backIcon(this.style.primaryText));
-        back.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int inset = this.style.dp(BACK_ICON_INSET_DP);
-        back.setPadding(inset, inset, inset, inset);
-        back.setContentDescription("Back");
-        back.setBackground(this.style.ripple(SettingsStyle.BACK_TOUCH_TARGET_DP / 2));
-        back.setOnClickListener((view) -> finish());
-        bar.addView(back, new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.BACK_TOUCH_TARGET_DP),
-                this.style.dp(SettingsStyle.BACK_TOUCH_TARGET_DP)));
-
-        TextView title = this.style.text("hxreborn patches", SettingsStyle.BAR_TITLE_SP, this.style.primaryText,
-                this.style.medium);
-        title.setPadding(this.style.dp(TITLE_START_PADDING_DP), 0, 0, 0);
-        SettingsStyle.markHeading(title);
-        bar.addView(title);
-        return bar;
     }
 
     protected final SettingsStyle style() {
@@ -272,17 +262,8 @@ public abstract class PatchesSettingsActivityBase extends Activity {
 
     protected AlertDialog showDialog(AlertDialog.Builder builder) {
         AlertDialog dialog = builder.show();
-        styleDialog(dialog);
+        MaterialDialogStyle.apply(dialog, this.style);
         return dialog;
-    }
-
-    @SuppressWarnings("DataFlowIssue")
-    private void styleDialog(AlertDialog dialog) {
-        dialog.getWindow().setBackgroundDrawable(new ColorDrawable(this.style.screenBackground));
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(this.style.accent);
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(this.style.accent);
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
     }
 
     protected abstract void initializeSettings();

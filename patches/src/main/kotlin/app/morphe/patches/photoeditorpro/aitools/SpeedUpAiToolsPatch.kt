@@ -6,6 +6,7 @@ package app.morphe.patches.photoeditorpro.aitools
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -14,6 +15,8 @@ import app.morphe.patches.photoeditorpro.misc.fix.platform.spoofIosPlatformPatch
 import app.morphe.patches.photoeditorpro.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.photoeditorpro.shared.AI_TASK_CALLBACK_CLASSES
 import app.morphe.patches.photoeditorpro.shared.PATCH_GATES_CLASS
+import app.morphe.patches.photoeditorpro.shared.markPatchInstalled
+import app.morphe.patches.photoeditorpro.shared.markPatchMetadata
 import app.morphe.patches.photoeditorpro.shared.methodMatching
 import app.morphe.patches.photoeditorpro.shared.taskClass
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -34,7 +37,7 @@ private const val STOCK_CHUNK_BYTES = 262144L
 private val PLAUSIBLE_POLL_BUDGET = 1L..10_000L
 
 @Suppress("unused")
-val speedUpAiToolsPatch = patch(
+val speedUpAiToolsPatch: Patch = patch(
     name = "Speed up AI tools",
     description = "Shortens the AI tool wait by polling for the result more often and " +
         "uploading the photo in larger chunks.",
@@ -44,6 +47,8 @@ val speedUpAiToolsPatch = patch(
     dependsOn(spoofIosPlatformPatch, spoofSignaturePatch)
 
     execute {
+        markPatchMetadata("speedUpAiTools", speedUpAiToolsPatch)
+
         AI_TASK_CALLBACK_CLASSES.forEach { callback ->
             val task = taskClass(callback)
             val pollMethod = task.methodMatching("poll") { method ->
@@ -125,5 +130,7 @@ val speedUpAiToolsPatch = patch(
                 )
             }
         }
+
+        markPatchInstalled("pep_speed_up_ai_tools")
     }
 }

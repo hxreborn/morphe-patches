@@ -20,8 +20,10 @@
  */
 package app.hxreborn.extension.proton;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import app.hxreborn.extension.proton.settings.PatchesIcons;
 
 @SuppressWarnings("unused")
 public final class AppliedPatches {
@@ -54,32 +56,32 @@ public final class AppliedPatches {
         return false;
     }
 
-    static List<String> names() {
-        final List<String> names = new ArrayList<>();
+    static Map<String, String> iconsByName() {
+        final Map<String, String> icons = new LinkedHashMap<>();
         if (accentColor()) {
-            names.add(accentColorName());
+            icons.put(accentColorName(), PatchesIcons.PALETTE);
         }
         if (amoledDarkTheme()) {
-            names.add(amoledDarkThemeName());
+            icons.put(amoledDarkThemeName(), PatchesIcons.DARK_MODE);
         }
         if (hideUpgradePromotions()) {
-            names.add(hideUpgradePromotionsName());
+            icons.put(hideUpgradePromotionsName(), PatchesIcons.REMOVE_SHOPPING_CART);
         }
         if (MaterialSwitches.isPatched()) {
-            names.add(materialSwitchesName());
+            icons.put(materialSwitchesName(), PatchesIcons.TOGGLE_ON);
         }
         if (loadingIndicator()) {
-            names.add(loadingIndicatorName());
+            icons.put(loadingIndicatorName(), PatchesIcons.PROGRESS_ACTIVITY);
         }
         final AppSettings appSettings = AppSettingsBinding.current();
         if (appSettings.hasLayoutComponents()) {
-            names.add(hideLayoutComponentsName());
+            icons.put(hideLayoutComponentsName(), PatchesIcons.VISIBILITY_OFF);
         }
         if (floatingNavigationBar()) {
-            names.add(floatingNavigationBarName());
+            icons.put(floatingNavigationBarName(), PatchesIcons.BOTTOM_NAVIGATION);
         }
-        names.addAll(appSettings.appliedPatchNames());
-        return names;
+        icons.putAll(appSettings.appliedPatchIcons());
+        return icons;
     }
 
     public static String accentColorName() {

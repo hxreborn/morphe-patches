@@ -79,6 +79,14 @@ calls.clear()
 app_updates.sync_issues(apps, [{**record, "package": "new", "candidate": "1.2", "readiness": "untested"},
                                {**record, "package": "tagged", "candidate": "6.3_arm64", "readiness": "untested"}], "1.38.0")
 assert [c[1:3] for c in calls if c[0] == "issue" and c[1] != "list"] == [], calls
+calls.clear()
+issues = []
+apps[("tech.coddy.coddyapp", "MOBILE")] = {"package": "tech.coddy.coddyapp", "name": "Coddy", "current": "2.3.10", "current_version_codes": []}
+app_updates.sync_issues(apps, [{**record, "package": "tech.coddy.coddyapp", "candidate": "2.3.12"},
+                               {**record, "package": "new", "candidate": "1.3"}], "1.38.0")
+created = [c for c in calls if c[:2] == ("issue", "create")]
+assert [[c[i + 1] for i, a in enumerate(c) if a == "--label"] for c in created] == [["app-update", "non-dex"], ["app-update"]], created
+print("Bot update issues for non-dex apps carry the non-dex label")
 sys.path.insert(0, str(Path(".github/actions/triage").resolve()))
 from app_update import form_options
 from test_real_reports import DUOLINGO_UPDATE_1048

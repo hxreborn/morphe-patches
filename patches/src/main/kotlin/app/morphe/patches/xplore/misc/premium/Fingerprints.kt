@@ -11,7 +11,7 @@ import com.android.tools.smali.dexlib2.Opcode
 
 internal object BillingInitializerFingerprint : Fingerprint(
     name = "<clinit>",
-    strings = listOf("X-plore unlocker", "X-plore shop"),
+    strings = listOf("X-plore shop"),
 )
 
 internal object HasDonationFingerprint : Fingerprint(

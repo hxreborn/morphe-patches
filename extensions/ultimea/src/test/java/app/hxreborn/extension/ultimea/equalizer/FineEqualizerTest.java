@@ -29,18 +29,16 @@ import java.util.List;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Typeface;
 import android.os.Looper;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import android.widget.ScrollView;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import org.robolectric.shadows.ShadowPopupMenu;
-
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
@@ -49,12 +47,13 @@ import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
+import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
-import org.robolectric.android.controller.ActivityController;
 import org.robolectric.shadows.ShadowDialog;
+import org.robolectric.shadows.ShadowPopupMenu;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 33, qualifiers = "mdpi", shadows = { FineEqualizerTest.ConnectionShadow.class,
@@ -334,7 +333,7 @@ public class FineEqualizerTest {
         Assert.assertEquals(TextUtils.TruncateAt.END, preset.getEllipsize());
         Assert.assertNull(text(root(), "Untitled 2"));
         TextView saved = text(root(), "Saved");
-        Assert.assertEquals(new app.hxreborn.extension.ultimea.HostStyle(this.activity).secondaryText,
+        Assert.assertEquals(new HostStyle(this.activity).secondaryText,
                 saved.getCurrentTextColor());
         Assert.assertEquals(14f, saved.getTextSize(), 0f);
         Assert.assertTrue("Caption height " + saved.getHeight(), saved.getHeight() < 48);
@@ -408,7 +407,7 @@ public class FineEqualizerTest {
     @Test
     @Config(qualifiers = "notnight")
     public void keepSelectedLabelsReadableOnLightSurface() {
-        app.hxreborn.extension.ultimea.HostStyle style = new app.hxreborn.extension.ultimea.HostStyle(this.activity);
+        HostStyle style = new HostStyle(this.activity);
         Assert.assertFalse(style.dark);
         FineEqualizer.open(this.activity);
         Assert.assertEquals(style.accent, button(root(), "MOVIE").getCurrentTextColor());
@@ -423,7 +422,7 @@ public class FineEqualizerTest {
     @Test
     @Config(qualifiers = "night")
     public void retainWhiteSelectedLabelsOnDarkSurface() {
-        Assert.assertTrue(new app.hxreborn.extension.ultimea.HostStyle(this.activity).dark);
+        Assert.assertTrue(new HostStyle(this.activity).dark);
         FineEqualizer.open(this.activity);
         Assert.assertEquals(android.graphics.Color.WHITE, button(root(), "MOVIE").getCurrentTextColor());
     }

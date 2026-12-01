@@ -25,7 +25,7 @@ import app.morphe.util.childElementsSequence
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import org.w3c.dom.Element
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/AppTheme;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/theme/AppTheme;"
 private const val AMOLED_QUALIFIER = "wheel"
 private const val CARD_VIEW = "androidx.cardview.widget.CardView"
 private const val NAVIGATION_VIEW = "com.google.android.material.navigation.NavigationView"
@@ -35,7 +35,7 @@ private const val DRAWER_THEME = "hx_readera_drawer"
 private const val CARD_FILL = "hx_readera_card_fill"
 private const val OUTLINE = "hx_readera_outline"
 private const val BAR_FOREGROUND = "hx_readera_bar_foreground"
-private val themeIcons = listOf("theme", "stock", "amoled")
+private val themeIcons = listOf("stock", "amoled")
 private val amoledControlColors = mapOf(
     "hx_readera_control_outline" to "#777777",
     "hx_readera_control_outline_disabled" to "#61777777",

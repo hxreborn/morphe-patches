@@ -48,6 +48,11 @@ public final class EveryPatchApplied {
     }
 
     @Implementation
+    public static boolean amoledDarkTheme() {
+        return true;
+    }
+
+    @Implementation
     public static String unlockPremiumDescription() {
         return "Unlocks Super or Max and keeps energy full. Max Video Call does not work.";
     }
@@ -85,6 +90,16 @@ public final class EveryPatchApplied {
     @Implementation
     public static String unlimitedRampUpTimeDescription() {
         return "Holds the RampUp timer at one hour.";
+    }
+
+    @Implementation
+    public static String amoledDarkThemeName() {
+        return "AMOLED dark theme";
+    }
+
+    @Implementation
+    public static String amoledDarkThemeDescription() {
+        return "Replaces the dark theme background with pure black.";
     }
 
 }

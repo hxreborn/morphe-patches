@@ -296,6 +296,7 @@ val removePairipVirtualizationPatch = patch {
         AppCompatibilities.HINDU_CALENDAR,
         AppCompatibilities.INFINITE_PAINTER,
         AppCompatibilities.INTERNET_SPEED_METER_LITE,
+        AppCompatibilities.KWGT,
         AppCompatibilities.LINGODEER,
         AppCompatibilities.LUMO,
         AppCompatibilities.MUSICOLET,

@@ -32,9 +32,9 @@ import app.morphe.extension.shared.Utils;
 @SuppressWarnings("unused")
 public final class PatchSettings {
 
-    static final String LOG_TAG = "hxTeraBox";
+    public static final String LOG_TAG = "hxTeraBox";
 
-    static final String PREFERENCES_NAME = "hx_terabox_patches";
+    public static final String PREFERENCES_NAME = "hx_terabox_patches";
 
     private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.HIDE_ADS,
             AppliedPatches.HIDE_PROMOTIONS, AppliedPatches.HIDE_HOME_SHORTCUTS,
@@ -84,20 +84,20 @@ public final class PatchSettings {
         return patched && isEnabled(key);
     }
 
-    static boolean hasGmsCoreSignIn() {
+    public static boolean hasGmsCoreSignIn() {
         return false;
     }
 
-    static void startGmsCoreSignIn(Activity activity, String clientId, Object listener) {
+    public static void startGmsCoreSignIn(Activity activity, String clientId, Object listener) {
     }
 
-    static boolean isEnabled(String key) {
+    public static boolean isEnabled(String key) {
         SharedPreferences preferences = preferences();
         return preferences == null || preferences.getBoolean(key, true);
     }
 
     @SuppressLint("ApplySharedPref")
-    static void setEnabled(String key, boolean enabled) {
+    public static void setEnabled(String key, boolean enabled) {
         SharedPreferences preferences = preferences();
         if (preferences != null) {
             preferences.edit().putBoolean(key, enabled).commit();
@@ -105,7 +105,7 @@ public final class PatchSettings {
     }
 
     @SuppressLint("ApplySharedPref")
-    static void resetToDefaults() {
+    public static void resetToDefaults() {
         SharedPreferences preferences = preferences();
         if (preferences != null) {
             SharedPreferences.Editor editor = preferences.edit();

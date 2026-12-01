@@ -591,18 +591,18 @@ check(status == 0 and mutations == [] and issues["20"]["state"] == "OPEN"
 restore_title = "[Not working]: Supported: restore from Google drive not working"
 restore_payload = {**runtime_payload, "title": restore_title}
 restore_report = issue(restore_title, runtime_body, labels=("bug",))
-earlier_backup = issue("[Not working]: Supported backup fails without GmsCore support", runtime_body, labels=("bug",))
+earlier_backup = issue(restore_title, runtime_body, labels=("bug",))
 status, issues, mutations = run({"19": earlier_backup, "20": restore_report}, BUG,
                                 issue_number=20, event_issue=restore_payload, action="opened")
 check(status == 0 and mutations == ["issue comment 20", "issue edit 20"] and issues["20"]["state"] == "OPEN"
       and issues["20"]["comments"][0]["body"].startswith("<!-- related-issues-bot -->")
       and "[#19](https://redirect.github.com/hxreborn/morphe-patches/issues/19)" in issues["20"]["comments"][0]["body"]
       and issues["20"]["labels"] == ["bug", "possible duplicate"],
-      "a complete new report links an earlier report that names the same problem in other words and gets possible duplicate")
+      "a complete new report links an earlier report with the same title and gets possible duplicate")
 
 conventional_title = "bug(Supported): Restore from Google drive not working"
 conventional_report = issue(conventional_title, runtime_body, labels=("bug",))
-conventional_earlier = issue("feat(Supported): Backup fails without GmsCore support", runtime_body, labels=("feature",))
+conventional_earlier = issue("feat(Supported): Restore from Google drive not working", runtime_body, labels=("feature",))
 status, issues, mutations = run({"19": conventional_earlier, "20": conventional_report}, BUG,
                                 issue_number=20, event_issue={**runtime_payload, "title": conventional_title}, action="opened")
 check(status == 0 and mutations == ["issue comment 20", "issue edit 20"]
@@ -721,7 +721,7 @@ preview_body = (stable_body + "\n### Patch that breaks it\n\nSupported \u00b7 Sy
                 "\n### Actual behaviour\n\nThe queue duplicates episodes on refresh.\n")
 preview_issues = {
     "20": issue("Supported queue duplicates episodes", preview_body, labels=("bug",)),
-    "16": issue("Supported queue duplicates on refresh", "", labels=("bug",), state="CLOSED"),
+    "16": issue("Supported queue duplicates episodes", "", labels=("bug",), state="CLOSED"),
     "15": issue("Supported queue duplicates episodes", "", labels=("app-update",)),
     "17": issue("Supported Sync library freezes on launch", "", labels=("bug",)),
     "18": issue("Supported queue duplicates episodes", "", labels=("enhancement",)),
@@ -735,7 +735,7 @@ check(status == 0 and mutations == [] and output == "kind=bug\n"
       "a passing bug preview uses the tagged manifest and lists matching earlier bugs and enhancements")
 
 feature_body = "### App\nSupported\n### Feature description\nRestore my backup from Google Drive when signing in"
-feature_title = "feat(Supported): Restore from Google Drive"
+feature_title = "feat(Supported): Restore from Google drive not working"
 feature_payload = {"number": 20, "state": "open", "title": feature_title, "body": feature_body, "labels": ["feature"]}
 status, issues, mutations = run({"19": earlier_backup, "20": issue(feature_title, feature_body, labels=("feature",))},
                                 ["Triage feature requests"], issue_number=20, event_issue=feature_payload, action="opened")

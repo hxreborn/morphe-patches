@@ -58,7 +58,6 @@ import android.widget.Toast;
 import org.json.JSONException;
 
 import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
-import app.hxreborn.extension.ultimea.EqualizerStyle;
 
 @SuppressWarnings("unused")
 public final class LocalPresets extends ActivityCallbacksAdapter {

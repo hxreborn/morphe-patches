@@ -63,6 +63,10 @@ public abstract class ChainInterceptor implements InvocationHandler {
         return Reflect.call(chain, "request");
     }
 
+    protected static String path(Object request) throws ReflectiveOperationException {
+        return (String) Reflect.call(Reflect.call(request, "url"), "encodedPath");
+    }
+
     protected static Object proceed(Object chain, Object request) throws ReflectiveOperationException {
         return Reflect.call(chain, "proceed", new Class<?>[] { request.getClass() }, request);
     }

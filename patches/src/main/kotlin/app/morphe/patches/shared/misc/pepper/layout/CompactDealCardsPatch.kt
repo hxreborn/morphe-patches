@@ -4,10 +4,13 @@
  */
 package app.morphe.patches.shared.misc.pepper.layout
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
@@ -15,12 +18,13 @@ private const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/androi
 private const val APP_NAMESPACE = "http://schemas.android.com/apk/res-auto"
 
 @Suppress("unused")
-val compactDealCardsPatch = patch(
+val compactDealCardsPatch: Patch = patch(
     name = "Compact deal cards",
     description = "Makes deal cards and their loading placeholders more compact.",
     default = false,
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
+    dependsOn(patchesSettingsPatch)
 
     execute {
         document("res/layout/item_deal_thread_card_content.xml").use { layout ->
@@ -84,6 +88,7 @@ val compactDealCardsPatch = patch(
         normalizeSmileyPlaceholder("16")
         normalizeSmileyPlaceholder("18")
         normalizeSmileyPlaceholder("24")
+        markPatchApplied("compactDealCards", compactDealCardsPatch)
     }
 }
 

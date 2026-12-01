@@ -63,8 +63,9 @@
     var replaySymbols = {};
     var autoplayTimers = {};
     var localCharts = {};
+    var closed = false;
     function deliver(method, params) {
-      if (pageOnMessage) pageOnMessage.call(socket, {data: frame(method, params)});
+      if (!closed && pageOnMessage) pageOnMessage.call(socket, {data: frame(method, params)});
     }
     function deliverLater(method, params) {
       setTimeout(function () { deliver(method, params); }, 0);
@@ -80,6 +81,18 @@
       var charts = [];
       for (var id in localCharts) if (localCharts[id].session === session) charts.push(localCharts[id]);
       return charts;
+    }
+    function deleteChartSession(session) {
+      delete localCharts[session];
+      var prefix = session + '|';
+      for (var key in replaySymbols) if (key.indexOf(prefix) === 0) delete replaySymbols[key];
+    }
+    function deleteReplaySession(session) {
+      stopAutoplay(session);
+      delete autoplayTimers[session];
+      delete replayPoints[session];
+      for (var key in replaySymbols) if (replaySymbols[key].session === session) delete replaySymbols[key];
+      sessionCharts(session).forEach(function (chart) { delete localCharts[chart.id]; });
     }
     function firstIndex(chart) {
       var first = Infinity;
@@ -184,6 +197,7 @@
       deliver('series_completed', [chart.id, chart.seriesParams[1], 'replay', chart.seriesParams[2], {rt_update_period: 1}]);
     }
     function stepSession(session) {
+      if (!(session in autoplayTimers)) return;
       var charts = sessionCharts(session);
       var cuts = charts.map(cutIndex);
       var next = Infinity;
@@ -240,7 +254,7 @@
         return body;
       }
       if (method === 'create_series' || method === 'modify_series') return requestLocalSeries(params, method === 'create_series') ? null : body;
-      if (method === 'chart_delete_session') delete localCharts[params[0]];
+      if (method === 'chart_delete_session') deleteChartSession(params[0]);
       if (method === 'request_more_tickmarks' && localCharts[params[0]]) return null;
       var session = params[0];
       var isLocalSession = session in autoplayTimers;
@@ -259,9 +273,7 @@
         return null;
       }
       if (method === 'replay_delete_session') {
-        stopAutoplay(session);
-        delete autoplayTimers[session];
-        sessionCharts(session).forEach(function (chart) { delete localCharts[chart.id]; });
+        deleteReplaySession(session);
         return body;
       }
       if (!isLocalSession || !sessionCharts(session).length || LOCAL_COMMANDS.indexOf(method) < 0) return body;
@@ -287,7 +299,11 @@
       if (kept) nativeSend.call(socket, kept);
     };
     socket.addEventListener('close', function () {
+      closed = true;
       for (var session in autoplayTimers) stopAutoplay(session);
+      replayPoints = {};
+      replaySymbols = {};
+      autoplayTimers = {};
       localCharts = {};
     });
     Object.defineProperty(socket, 'onmessage', {

@@ -20,7 +20,6 @@
  */
 package hx.source;
 
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class Endpoints {
@@ -43,8 +42,6 @@ public final class Endpoints {
 
     static final String RESOURCE_POSITION_V2 = "wefeed-mobile-bff/subject-api/resource-position/v2";
 
-    static final String RESOURCE_LIST = "wefeed-mobile-bff/subject-api/resource";
-
     static final String RESOURCE_LIST_V2 = "wefeed-mobile-bff/subject-api/resource/v2";
 
     static final String UPGRADE_NOTICE_PATH = "aoneroom.com/other/";
@@ -60,20 +57,16 @@ public final class Endpoints {
     private Endpoints() {
     }
 
+    public static boolean isApi(String path) {
+        return path != null && path.contains(API_PATH_PREFIX);
+    }
+
     public static boolean isPlayInfo(String path) {
         return matches(PLAY_INFO_PATTERN, path);
     }
 
     public static boolean isResourceList(String path) {
         return matches(RESOURCE_LIST_PATTERN, path);
-    }
-
-    public static String unversionedResourceList(String path) {
-        if (path == null) {
-            return null;
-        }
-        Matcher listing = RESOURCE_LIST_PATTERN.matcher(path);
-        return (listing.matches() && listing.group(2) != null) ? listing.group(1) : null;
     }
 
     public static boolean isResourcePosition(String path) {

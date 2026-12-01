@@ -42,3 +42,10 @@ internal object WatchlistBannerUpdateFingerprint : Fingerprint(
     name = "updateBanner",
     returnType = "V",
 )
+
+internal object FullscreenSalePromoFingerprint : Fingerprint(
+    definingClass = "Lcom/tradingview/tradingviewapp/gopro/impl/promo/ForcePromoInteractorImpl;",
+    name = "getForcePromoRoundOrNull",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Lkotlin/coroutines/Continuation;"),
+)

@@ -123,6 +123,21 @@ public final class PatchesSettingsDialogTest {
         assertTrue(texts.contains(AppliedPatches.UNLIMITED_RAMPUP_TIME));
         assertTrue(texts.contains(AppliedPatches.DISABLE_DYNAMIC_APP_ICON));
         assertTrue(texts.contains(AppliedPatches.ENABLE_DEBUG_MODE));
+        assertTrue(texts.contains(AppliedPatches.AMOLED_DARK_THEME));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void asksToRestartWhenAmoledThemeSwitchChanges() {
+        // given
+        showDialog();
+
+        // when
+        clickText(AppliedPatches.AMOLED_DARK_THEME);
+
+        // then
+        assertFalse(PatchSettings.isAmoledThemeEnabled());
+        assertTrue(latestDialogTexts().contains("Restart required"));
     }
 
     @Test

@@ -34,6 +34,12 @@ DOWNLOAD_TIMEOUT = 600
 PATCH_TIMEOUT = 900
 
 ISSUE_LABEL = "app-update"
+NON_DEX_LABEL = "non-dex"
+NON_DEX_PACKAGES = {
+    "com.droid27.transparentclockweather",
+    "in.krosbits.musicolet",
+    "tech.coddy.coddyapp",
+}
 UNCHECKED_PACKAGES = {
     "com.biobird.exvee",
     "com.darinsoft.vimo",
@@ -687,8 +693,9 @@ def sync_issues(apps, results, bundle_version):
         elif open_same and open_same["title"] != title:
             gh("issue", "edit", str(open_same["number"]), "--title", title)
         elif not open_newer and not already_reported:
-            gh("issue", "create", "--title", title, "--label", ISSUE_LABEL, "--body-file", "-",
-               input=issue_body({**app, **record}, record))
+            issue_labels = [ISSUE_LABEL, NON_DEX_LABEL] if record["package"] in NON_DEX_PACKAGES else [ISSUE_LABEL]
+            gh("issue", "create", "--title", title, *[arg for name in issue_labels for arg in ("--label", name)],
+               "--body-file", "-", input=issue_body({**app, **record}, record))
 
 
 def main():

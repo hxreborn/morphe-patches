@@ -39,6 +39,7 @@ import org.robolectric.RobolectricTestRunner;
 import app.hxreborn.extension.proton.PatchSettings;
 import app.hxreborn.extension.proton.PatchedBuild;
 import app.hxreborn.extension.proton.RecordingSettingsScreen;
+import app.hxreborn.extension.proton.settings.PatchesIcons;
 
 @RunWith(RobolectricTestRunner.class)
 public final class AccountNotificationsTest {
@@ -138,6 +139,7 @@ public final class AccountNotificationsTest {
         AccountNotificationRows.add(screen, screen.views());
 
         assertEquals(Arrays.asList(MAIN_EMAIL, SECONDARY_EMAIL), screen.titles());
+        assertEquals(Arrays.asList(PatchesIcons.ACCOUNT_CIRCLE, PatchesIcons.FACE), screen.icons());
     }
 
     @Test

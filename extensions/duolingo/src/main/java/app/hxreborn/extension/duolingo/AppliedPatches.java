@@ -31,6 +31,8 @@ public final class AppliedPatches {
 
     static final String UNLIMITED_RAMPUP_TIME = "Unlimited RampUp time";
 
+    static final String AMOLED_DARK_THEME = "AMOLED dark theme";
+
     private AppliedPatches() {
     }
 
@@ -66,6 +68,10 @@ public final class AppliedPatches {
         return isApplied("unlimitedRampUpTime");
     }
 
+    public static boolean amoledDarkTheme() {
+        return isApplied("amoledDarkTheme");
+    }
+
     public static String unlockPremiumDescription() {
         return description("unlockPremium");
     }
@@ -96,6 +102,14 @@ public final class AppliedPatches {
 
     public static String unlimitedRampUpTimeDescription() {
         return description("unlimitedRampUpTime");
+    }
+
+    public static String amoledDarkThemeName() {
+        return name("amoledDarkTheme");
+    }
+
+    public static String amoledDarkThemeDescription() {
+        return description("amoledDarkTheme");
     }
 
 }

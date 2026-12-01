@@ -40,8 +40,6 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.ultimea.HostStyle;
-
 final class HostViews {
 
     private static final int HOLD_DELAY_MS = 400;

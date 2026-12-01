@@ -7,7 +7,10 @@ package app.morphe.patches.netanalyzer.misc.externalip
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
 import app.morphe.patches.netanalyzer.shared.composableParameters
@@ -24,7 +27,7 @@ private const val BUTTON_LABEL = "buttonLabel"
 private const val BUTTON_ON_CLICK = "onButtonClick"
 
 @Suppress("unused")
-val externalIpDetailsPatch = patch(
+val externalIpDetailsPatch: Patch = patch(
     name = "External IP details",
     description = "Adds a Details button to the External IP rows that shows the address's hostname, " +
         "network operator and location.",
@@ -34,7 +37,8 @@ val externalIpDetailsPatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
-        addFeatureActivity("ExternalIpActivity")
+        addAppliedPatch(externalIpDetailsPatch)
+        addFeatureActivity("$EXTENSION_PACKAGE.externalip.ExternalIpActivity")
 
         val buttonRowMatch = ButtonRowFingerprint.match()
         val buttonRow = buttonRowMatch.originalMethod

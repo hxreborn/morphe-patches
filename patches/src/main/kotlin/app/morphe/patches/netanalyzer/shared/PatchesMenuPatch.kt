@@ -7,11 +7,13 @@ package app.morphe.patches.netanalyzer.shared
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.extension.netanalyzerFeaturesExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
@@ -27,6 +29,7 @@ import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.util.StringUtils.escapeString
 import org.w3c.dom.Element
 
 internal const val FEATURES_CLASS = "Lapp/hxreborn/extension/netanalyzer/Features;"
@@ -34,7 +37,7 @@ internal const val EXTENSION_PACKAGE = "app.hxreborn.extension.netanalyzer"
 private const val SERVICE_NAMES_CLASS = "Lapp/hxreborn/extension/netanalyzer/ServiceNames;"
 private const val ACTIVITY_THEME = "@android:style/Theme.DeviceDefault.DayNight"
 private const val ACTIVITY_STYLE = "hx_netanalyzer_screen"
-private const val HOST_SCREEN_ACTIVITY = "Lapp/hxreborn/extension/netanalyzer/HostScreenActivity;"
+private const val HOST_SCREEN_ACTIVITY = "Lapp/hxreborn/extension/netanalyzer/ui/HostScreenActivity;"
 private val screenHostActivity = ComponentHost(
     "activity",
     "com.google.android.gms.ads.OutOfContextTestingActivity",
@@ -43,10 +46,14 @@ private val screenHostActivity = ComponentHost(
 private const val PATCHES_SECTION_METHOD = "hxPatchesSection"
 private const val PATCHES_SECTION_HEADER = "Patches"
 private const val PATCHES_MENU_TITLE = "hxreborn patches"
-private const val PATCHES_MENU_ACTIVITY = "PatchesMenuActivity"
+private const val PATCHES_MENU_ACTIVITY = "$EXTENSION_PACKAGE.patchesmenu.PatchesMenuActivity"
 private const val MENU_ENTRY_SEPARATOR = ";"
 private const val MENU_FIELD_SEPARATOR = "|"
 private const val ABOUT_SECTION_BELOW = "Support"
+private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/netanalyzer/patchesmenu/AppliedPatches;"
+private const val APPLIED_PATCHES_METHOD = "entries"
+private const val APPLIED_ENTRY_SEPARATOR = "\n"
+private const val APPLIED_FIELD_SEPARATOR = "\t"
 
 private const val ROW_TITLE = "keyText"
 private const val ROW_VALUE = "valueText"
@@ -69,16 +76,22 @@ private val menuEntries = mutableListOf<MenuEntry>()
 
 private val featureActivities = mutableListOf<String>()
 
+private val appliedPatches = mutableListOf<Patch>()
+
+internal fun addAppliedPatch(patch: Patch) {
+    appliedPatches += patch
+}
+
 internal fun addMenuEntry(section: MenuSection, title: String, activity: String) {
-    menuEntries += MenuEntry(section, title, "$EXTENSION_PACKAGE.$activity")
+    menuEntries += MenuEntry(section, title, activity)
     addFeatureActivity(activity)
 }
 
 internal fun addFeatureActivity(activity: String) {
-    featureActivities += "$EXTENSION_PACKAGE.$activity"
+    featureActivities += activity
 }
 
-private const val EXPORT_FILE_PROVIDER = "ExportFileProvider"
+private const val EXPORT_FILE_PROVIDER = "$EXTENSION_PACKAGE.export.ExportFileProvider"
 private const val EXPORT_PROVIDER_AUTHORITY_SUFFIX = ".netanalyzer-an.provider"
 
 private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
@@ -98,7 +111,7 @@ private val featureActivitiesPatch = patch {
                 application.appendChild(activity)
             }
             val provider = document.createElement("provider")
-            provider.setAttribute("android:name", "$EXTENSION_PACKAGE.$EXPORT_FILE_PROVIDER")
+            provider.setAttribute("android:name", EXPORT_FILE_PROVIDER)
             provider.setAttribute("android:authorities", document.documentElement.getAttribute("package") + EXPORT_PROVIDER_AUTHORITY_SUFFIX)
             provider.setAttribute("android:exported", "false")
             provider.setAttribute("android:grantUriPermissions", "true")
@@ -118,6 +131,7 @@ internal val patchesMenuPatch = patch {
     execute {
         menuEntries.clear()
         featureActivities.clear()
+        appliedPatches.clear()
         mutableClassDefBy(SERVICE_NAMES_CLASS).replaceResourceIdStubs(
             ResourceType.RAW,
             mapOf("portDatabase" to "port_database"),
@@ -131,6 +145,11 @@ internal val patchesMenuPatch = patch {
 
     finalize {
         if (menuEntries.isEmpty()) return@finalize
+
+        val encodedPatches = appliedPatches.distinct().sortedBy { it.name }
+            .joinToString(APPLIED_ENTRY_SEPARATOR) { patch -> "${patch.name}$APPLIED_FIELD_SEPARATOR${patch.description}" }
+        mutableClassDefBy(APPLIED_PATCHES_CLASS).methods.single { it.name == APPLIED_PATCHES_METHOD }
+            .returnEarly(escapeString(encodedPatches))
 
         val headerMatch = HeaderRowFingerprint.match()
         val rowMatch = ClickableRowFingerprint.match()

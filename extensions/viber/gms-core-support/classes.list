@@ -1,2 +1,2 @@
-app/hxreborn/extension/viber/ChooseAccountIntent
-app/hxreborn/extension/viber/GmsCoreAccountRequest
+app/hxreborn/extension/viber/gms/ChooseAccountIntent
+app/hxreborn/extension/viber/gms/GmsCoreAccountRequest

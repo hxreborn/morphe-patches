@@ -102,7 +102,6 @@ public final class LocationRows {
         this.body.setOrientation(LinearLayout.VERTICAL);
         this.body.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0,
                 this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(16));
-        this.rows.divider(this.dependents);
         this.dependents.addView(this.body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         placeSearch();

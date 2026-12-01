@@ -103,7 +103,7 @@ final class PatchCatalog {
                     PatchSettings.CUSTOM_LOCATION, RestartPolicy.LIVE);
         }
         if (RetakeCount.isPatchIncluded()) {
-            group.addToggle("ic_retake", RetakeCount.patchName(), RetakeCount.patchDescription(),
+            group.addToggle(retakeIconId(), RetakeCount.patchName(), RetakeCount.patchDescription(),
                     PatchSettings.CUSTOM_RETAKE_COUNT, RestartPolicy.LIVE);
         }
         if (LateFlag.isPatchIncluded()) {
@@ -111,6 +111,10 @@ final class PatchCatalog {
                     PatchSettings.REMOVE_LATE_FLAG, RestartPolicy.LIVE);
         }
         return group;
+    }
+
+    private static int retakeIconId() {
+        return 0;
     }
 
     private static PatchGroup friends() {
@@ -132,7 +136,7 @@ final class PatchCatalog {
                     RestartPolicy.LIVE);
         }
         if (MemoriesBackup.isPatchIncluded()) {
-            group.addAction("ic_square_and_arrow_down", MemoriesBackup.patchName(), MemoriesBackup.summary(),
+            group.addAction("ic_tray_fill", MemoriesBackup.patchName(), MemoriesBackup.summary(),
                     MemoriesBackup::start);
         }
         return group;
@@ -148,15 +152,15 @@ final class PatchCatalog {
                     FriendSuggestions.patchDescription(), PatchSettings.REMOVE_FRIEND_SUGGESTIONS, RestartPolicy.LIVE);
         }
         if (StreakPrompts.isPatchIncluded()) {
-            group.addExperimentalToggle("ic_bell_slash_fill", StreakPrompts.patchName(),
-                    StreakPrompts.patchDescription(), PatchSettings.REMOVE_STREAK_PROMPTS, RestartPolicy.LIVE);
+            group.addToggle("ic_bell_slash_fill", StreakPrompts.patchName(), StreakPrompts.patchDescription(),
+                    PatchSettings.REMOVE_STREAK_PROMPTS, RestartPolicy.LIVE);
         }
         if (Promotions.isPatchIncluded()) {
             group.addToggle("ic_rating_star_fill", Promotions.patchName(), Promotions.patchDescription(),
                     PatchSettings.REMOVE_PROMOTIONS, RestartPolicy.LIVE);
         }
         if (FriendsOfFriendsPrompts.isPatchIncluded()) {
-            group.addExperimentalToggle("ic_person_2_badge_plus_fill", FriendsOfFriendsPrompts.patchName(),
+            group.addToggle("ic_person_2_badge_plus_fill", FriendsOfFriendsPrompts.patchName(),
                     FriendsOfFriendsPrompts.patchDescription(), PatchSettings.REMOVE_FRIENDS_OF_FRIENDS_PROMPTS,
                     RestartPolicy.LIVE);
         }

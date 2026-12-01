@@ -25,11 +25,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.Switch;
-import android.widget.TextView;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
-    private static final int ROW_VERTICAL_PADDING_DP = 14;
+    private static final String RESET_ICON = "hx_patreon_ic_reset";
 
     private final Context context;
 
@@ -41,18 +40,9 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         this.style = style;
     }
 
-    void textRow(LinearLayout card, String title) {
-        if (card.getChildCount() > 0) {
-            View divider = new View(this.context);
-            divider.setBackgroundColor(this.style.divider);
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1);
-            params.setMarginStart(this.style.dp(SettingsStyle.SCREEN_INSET_DP));
-            card.addView(divider, params);
-        }
-        TextView text = this.style.text(title, SettingsStyle.BODY_SP, this.style.primaryText, null);
-        text.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP),
-                this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP));
-        card.addView(text);
+    @Override
+    protected int resetIconResource() {
+        return this.style.iconResource(RESET_ICON);
     }
 
     @Override

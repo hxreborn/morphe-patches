@@ -21,8 +21,9 @@ import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.extension.outlookSettingsExtensionPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.registerWidth
-import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -35,11 +36,28 @@ internal const val OUTLOOK_PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/outlo
 private const val OUTLOOK_APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/outlook/AppliedPatches;"
 private const val PATCH_CONTEXT_CLASS = "Lapp/hxreborn/extension/outlook/settings/PatchContext;"
 private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/outlook/settings/PatchesMenu;"
-private const val SETTINGS_STYLE_CLASS = "Lapp/hxreborn/extension/outlook/settings/SettingsStyle;"
 private const val SETTINGS_ROW_TITLE_FACTORY = "$PATCHES_MENU_CLASS->settingsRowTitle(Ljava/lang/Class;)Ljava/lang/Object;"
 private const val SETTINGS_ROW_ICON_FACTORY = "$PATCHES_MENU_CLASS->settingsRowIcon(Ljava/lang/Class;)Ljava/lang/Object;"
 private const val SETTINGS_ROW_PATH = "settings/hxreborn_patches"
 private const val ENTRY_ICON = "ic_fluent_puzzle_piece_24_regular"
+private val ICON_RESOURCES = arrayOf(
+    "hx_outlook_ic_ads.xml",
+    "hx_outlook_ic_apps.xml",
+    "hx_outlook_ic_back.xml",
+    "hx_outlook_ic_calendar.xml",
+    "hx_outlook_ic_copilot.xml",
+    "hx_outlook_ic_gms.xml",
+    "hx_outlook_ic_info.xml",
+    "hx_outlook_ic_navigation.xml",
+    "hx_outlook_ic_patches.xml",
+    "hx_outlook_ic_reset.xml",
+    "hx_outlook_ic_search.xml",
+    "hx_outlook_ic_shortcut.xml",
+    "hx_outlook_ic_sign_in.xml",
+    "hx_outlook_ic_templates.xml",
+    "hx_outlook_ic_themes.xml",
+    "hx_outlook_ic_unread.xml",
+)
 
 private const val CATEGORY_FIELD = "category"
 private const val TITLE_FIELD = "titleString"
@@ -196,24 +214,7 @@ internal val patchesSettingsPatch = patch {
             0,
             "invoke-static/range { p0 .. p0 }, $PATCH_CONTEXT_CLASS->attach(Landroid/app/Application;)V",
         )
-        mutableClassDefBy(SETTINGS_STYLE_CLASS).replaceResourceIdStubs(
-            ResourceType.DRAWABLE,
-            mapOf(
-                "backIconId" to "ic_fluent_arrow_left_24_regular",
-                "unreadIconId" to "ic_fluent_mail_unread_24_regular",
-                "adsIconId" to "ic_fluent_megaphone_24_regular",
-                "templatesIconId" to "ic_fluent_document_24_regular",
-                "searchIconId" to "ic_fluent_checkbox_checked_24_regular",
-                "copilotIconId" to "ic_fluent_copilot_24_regular",
-                "shortcutIconId" to "ic_fluent_apps_24_regular",
-                "calendarTabIconId" to "ic_fluent_calendar_24_regular",
-                "appsTabIconId" to "ic_fluent_grid_24_regular",
-                "navigationBarIconId" to "ic_fluent_navigation_24_regular",
-                "resetIconId" to "ic_fluent_arrow_reset_24_regular",
-                "infoIconId" to "ic_fluent_info_24_regular",
-                "patchesIconId" to ENTRY_ICON,
-            ),
-        )
+        copyResources("outlook", ResourceGroup("drawable", *ICON_RESOURCES))
 
         try {
             addSettingsRow()

@@ -13,3 +13,12 @@ internal val pepperDealLinksExtensionPatch = patch {
 internal val pepperPrivacyExtensionPatch = patch {
     extendWith("extensions/hxreborn/pepper-privacy.mpe")
 }
+
+internal val pepperLocalAlertsExtensionPatch = patch {
+    extendWith("extensions/hxreborn/pepper-local-alerts.mpe")
+}
+
+internal val pepperNavigationBarExtensionPatch = patch {
+    dependsOn(sharedGlassNavigationExtensionPatch)
+    extendWith("extensions/hxreborn/pepper-navigation-bar.mpe")
+}

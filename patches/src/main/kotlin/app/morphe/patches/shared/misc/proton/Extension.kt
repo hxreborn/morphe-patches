@@ -40,7 +40,6 @@ private const val APP_SETTINGS_BINDING_CLASS = "${PROTON_EXTENSION_PACKAGE}AppSe
 private const val PATCH_CONTEXT_CLASS = "${PROTON_EXTENSION_PACKAGE}PatchContext;"
 private const val APPLIED_PATCHES_CLASS = "${PROTON_EXTENSION_PACKAGE}AppliedPatches;"
 private const val PATCHES_SETTINGS_ACTIVITY_CLASS = "${PROTON_EXTENSION_PACKAGE}PatchesSettingsActivity;"
-private const val HOSTED_COMPONENT_FACTORY_CLASS = "Lapp/hxreborn/extension/shared/HostedComponentFactory;"
 
 internal fun attachPatchContext(applicationClass: String) =
     mutableClassDefBy(applicationClass).methods
@@ -52,7 +51,7 @@ internal fun attachPatchContext(applicationClass: String) =
 
 internal fun markFeaturePatched(featureClass: String) = returnTrueFrom(featureClass, "isPatched")
 
-internal fun forwardStub(stubClass: String, stubName: String, targetClass: String, targetName: String = "add") {
+internal fun forwardStub(stubClass: String, stubName: String, targetClass: String) {
     val stubs = mutableClassDefBy(stubClass)
     val parameterTypes = stubs.methods.single { it.name == stubName }.parameterTypes
     val registers = parameterTypes.indices.joinToString { "p$it" }
@@ -60,7 +59,7 @@ internal fun forwardStub(stubClass: String, stubName: String, targetClass: Strin
         stubName,
         parameterTypes.size,
         """
-            invoke-static { $registers }, $targetClass->$targetName(${parameterTypes.joinToString("")})V
+            invoke-static { $registers }, $targetClass->add(${parameterTypes.joinToString("")})V
             return-void
         """,
     )
@@ -81,15 +80,10 @@ internal fun markLoadingIndicatorPatched() {
     showSettingsRows("addLoadingIndicatorRows", "${PROTON_EXTENSION_PACKAGE}LoadingIndicatorRows;")
 }
 
-internal fun markFloatingNavigationBarPatched() {
-    markFeaturePatched(FLOATING_NAVIGATION_BAR_CLASS)
+internal fun markFloatingNavigationBarRows(rowsClass: String) {
     returnTrueFrom(APPLIED_PATCHES_CLASS, "floatingNavigationBar")
-    showSettingsRows("addNavigationRows", "${PROTON_EXTENSION_PACKAGE}navigationbar/NavigationBarRows;")
-    watchActivities("${PROTON_EXTENSION_PACKAGE}navigationbar/NavigationBarBackdrop;")
+    showSettingsRows("addNavigationRows", rowsClass)
 }
-
-internal fun watchActivities(targetClass: String) =
-    forwardStub(HOSTED_COMPONENT_FACTORY_CLASS, "watchActivity", targetClass, "watch")
 
 internal fun MutableMethod.returnVoidWhenUpsellingHidden() = returnVoidWhen("$UPSELLING_VISIBILITY_CLASS->isHidden()Z")
 

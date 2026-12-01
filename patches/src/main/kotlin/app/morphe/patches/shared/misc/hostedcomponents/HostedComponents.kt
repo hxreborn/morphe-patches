@@ -9,6 +9,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.mutableClassDefByOrNull
@@ -22,6 +24,7 @@ import app.morphe.util.asSequence
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Document
 import org.w3c.dom.Element
@@ -157,15 +160,21 @@ private fun Document.requireHost(host: ComponentHost, packageName: String) {
     }
 }
 
+private fun isLaunchMethod(method: Method) =
+    method.name == LAUNCH_METHOD && method.parameterTypes.map(CharSequence::toString) == launchParameters
+
 private fun routeLaunches(activity: String) {
-    val activityClass = mutableClassDefBy(activity.toDescriptor())
-    val launch = activityClass.methods.singleOrNull {
-        it.name == LAUNCH_METHOD && it.parameterTypes.map(CharSequence::toString) == launchParameters
-    }
-    if (launch != null) {
+    val activityType = activity.toDescriptor()
+    val routedClass = generateSequence(classDefBy(activityType)) { it.superclass?.let(::classDefByOrNull) }
+        .firstNotNullOfOrNull { type -> type.methods.firstOrNull(::isLaunchMethod)?.let { type to it } }
+        ?.takeIf { (type, launch) -> type.type == activityType || AccessFlags.FINAL.isSet(launch.accessFlags) }
+        ?.first
+    if (routedClass != null) {
+        val launch = mutableClassDefBy(routedClass.type).methods.single(::isLaunchMethod)
         launch.addInstructionsWithLabels(0, routeLaunch, ExternalLabel("launch", launch.getInstruction(0)))
         return
     }
+    val activityClass = mutableClassDefBy(activityType)
     activityClass.addMethod(
         LAUNCH_METHOD,
         launchParameters,

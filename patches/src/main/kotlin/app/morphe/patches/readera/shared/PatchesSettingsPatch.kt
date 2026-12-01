@@ -28,8 +28,8 @@ import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.readeraSettingsExtensionPatch
 
 internal const val READERA_SETTINGS = "Lapp/hxreborn/extension/readera/PatchSettings;"
-private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.readera.PatchesSettingsActivity"
-private const val SETTINGS_ACTIVITY_TYPE = "Lapp/hxreborn/extension/readera/PatchesSettingsActivity;"
+private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.readera.settings.PatchesSettingsActivity"
+private const val SETTINGS_ACTIVITY_TYPE = "Lapp/hxreborn/extension/readera/settings/PatchesSettingsActivity;"
 private const val SETTINGS_STYLE = "hx_readera_settings"
 private const val SETTINGS_THEME = "@android:style/Theme.DeviceDefault.NoActionBar"
 private const val PREFERENCES_ACTIVITY = "org.readera.pref.PrefsActivity"
@@ -38,8 +38,12 @@ internal val readEraHostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
 private const val GENERAL_CATEGORY_TITLE = "General"
 private val appliedExplanations = sortedMapOf<String, String>()
 private val drawables = listOf(
-    "headphones", "footnote", "headers", "omit", "fullscreen", "fullscreenExit",
-    "reset", "info", "bundle", "back", "check", "share", "switch_thumb", "switch_thumb_on", "switch_thumb_off", "switch_track",
+    "back", "check", "share", "switch_thumb", "switch_thumb_on", "switch_thumb_off", "switch_track",
+    "ic_contrast", "ic_palette", "ic_lock", "ic_notes", "ic_view_agenda", "ic_format_strikethrough", "ic_fullscreen",
+    "ic_restart_alt", "ic_info", "ic_extension", "ic_headphones", "ic_format_quote", "ic_content_copy",
+    "ic_font_download", "ic_dictionary", "ic_format_color_text", "ic_description", "ic_view_module", "ic_toggle_on",
+    "ic_bedtime", "ic_pin", "ic_photo_library", "ic_sticky_note_2", "ic_record_voice_over", "ic_notifications",
+    "ic_hearing", "ic_do_not_disturb_on", "ic_search", "ic_graphic_eq", "ic_speed", "ic_fullscreen_exit",
 )
 
 internal fun registerReadEraPatch(name: String, explanation: String) {

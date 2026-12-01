@@ -35,10 +35,6 @@ internal val sharedInstalledCertificateExtensionPatch = patch {
     extendWith("extensions/hxreborn/shared-installed-certificate.mpe")
 }
 
-internal val sharedGlassNavigationExtensionPatch = patch {
-    extendWith("extensions/hxreborn/shared-glass-navigation.mpe")
-}
-
 internal val sharedHostedComponentsExtensionPatch = patch {
     extendWith("extensions/hxreborn/shared-hosted-components.mpe")
 }
@@ -87,4 +83,13 @@ internal val sharedPatchesMenuLayoutExtensionPatch = patch {
 internal val sharedPatchesMenuExtensionPatch = patch {
     dependsOn(sharedPatchesMenuLayoutExtensionPatch)
     extendWith("extensions/hxreborn/shared-patches-menu.mpe")
+}
+
+internal val sharedLoadingIndicatorShapesExtensionPatch = patch {
+    extendWith("extensions/hxreborn/shared-loading-indicator-shapes.mpe")
+}
+
+internal val sharedGlassNavigationExtensionPatch = patch {
+    dependsOn(sharedDimensionsExtensionPatch, sharedNightModeExtensionPatch, sharedPatchesMenuExtensionPatch)
+    extendWith("extensions/hxreborn/shared-glass-navigation.mpe")
 }

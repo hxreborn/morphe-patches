@@ -25,6 +25,8 @@ import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -40,6 +42,50 @@ private const val BUNDLE_VERSION_RESOURCE = "/proton-bundle-version.txt"
 private const val PATCHES_THEME_CLASS = "${PROTON_EXTENSION_PACKAGE}PatchesTheme;"
 private const val APP_COMPAT_MODE_NIGHT_NO = 1
 private const val APP_COMPAT_MODE_NIGHT_YES = 2
+private val ICON_RESOURCES = arrayOf(
+    "hx_proton_ic_account_circle.xml",
+    "hx_proton_ic_alt_route.xml",
+    "hx_proton_ic_apps.xml",
+    "hx_proton_ic_auto_delete.xml",
+    "hx_proton_ic_badge.xml",
+    "hx_proton_ic_blur_on.xml",
+    "hx_proton_ic_bottom_navigation.xml",
+    "hx_proton_ic_brightness_medium.xml",
+    "hx_proton_ic_bug_report.xml",
+    "hx_proton_ic_call_split.xml",
+    "hx_proton_ic_campaign.xml",
+    "hx_proton_ic_credit_card_off.xml",
+    "hx_proton_ic_dark_mode.xml",
+    "hx_proton_ic_dns.xml",
+    "hx_proton_ic_draw.xml",
+    "hx_proton_ic_extension.xml",
+    "hx_proton_ic_face.xml",
+    "hx_proton_ic_fast_forward.xml",
+    "hx_proton_ic_folder_special.xml",
+    "hx_proton_ic_group_add.xml",
+    "hx_proton_ic_help.xml",
+    "hx_proton_ic_info.xml",
+    "hx_proton_ic_lan.xml",
+    "hx_proton_ic_mobile_vibrate.xml",
+    "hx_proton_ic_more_time.xml",
+    "hx_proton_ic_notifications.xml",
+    "hx_proton_ic_palette.xml",
+    "hx_proton_ic_person.xml",
+    "hx_proton_ic_policy.xml",
+    "hx_proton_ic_privacy_tip.xml",
+    "hx_proton_ic_progress_activity.xml",
+    "hx_proton_ic_public.xml",
+    "hx_proton_ic_remove_shopping_cart.xml",
+    "hx_proton_ic_restart_alt.xml",
+    "hx_proton_ic_settings_ethernet.xml",
+    "hx_proton_ic_share.xml",
+    "hx_proton_ic_shield.xml",
+    "hx_proton_ic_supervisor_account.xml",
+    "hx_proton_ic_swipe_vertical.xml",
+    "hx_proton_ic_swipe.xml",
+    "hx_proton_ic_toggle_on.xml",
+    "hx_proton_ic_visibility_off.xml",
+)
 
 private fun coreNightModeFingerprint(appCompatDelegate: String) = Fingerprint(
     filters = listOf(
@@ -89,6 +135,7 @@ internal fun patchesSettingsActivityPatch(
     )
     execute {
         hostedComponents.host(SETTINGS_ACTIVITY_CLASS, ComponentHost("activity", hostActivity))
+        copyResources("proton", ResourceGroup("drawable", *ICON_RESOURCES))
         bindAppSettings(settingsClass)
         try {
             replacePatchesThemeStubs()

@@ -8,12 +8,15 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
 import app.morphe.patches.bereal.misc.settings.settingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
@@ -27,6 +30,10 @@ val customRetakeCountPatch: Patch = patch(
 
     execute {
         markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}camera/RetakeCount;", customRetakeCountPatch)
+        mutableClassDefBy("${BEREAL_EXTENSION_PACKAGE}settings/PatchCatalog;").replaceResourceIdStubs(
+            ResourceType.DRAWABLE,
+            mapOf("retakeIconId" to "ic_repeat"),
+        )
         CreatePostRetakeCounterSetterFingerprint.method.addInstructions(
             0,
             """

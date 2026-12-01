@@ -33,7 +33,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.Reference
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/StartFolder;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/folders/StartFolder;"
 private const val FOLDER_NAME_PARAMETER_INDEX = 1
 private const val FOLDER_TYPE_PARAMETER_INDEX = 2
 

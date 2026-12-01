@@ -33,6 +33,7 @@ import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 
 import app.hxreborn.extension.proton.RecordingSettingsScreen;
+import app.hxreborn.extension.proton.settings.PatchesIcons;
 
 @RunWith(RobolectricTestRunner.class)
 public final class AuthenticatorSettingsTest {
@@ -44,7 +45,7 @@ public final class AuthenticatorSettingsTest {
         final AuthenticatorSettings settings = new AuthenticatorSettings();
 
         assertTrue(this.screen.rowsFrom(settings, "layout").isEmpty());
-        assertTrue(settings.appliedPatchNames().isEmpty());
+        assertTrue(settings.appliedPatchIcons().isEmpty());
     }
 
     @Test
@@ -56,6 +57,7 @@ public final class AuthenticatorSettingsTest {
 
         assertEquals(Arrays.asList("Hide Spread the word", "Hide Discover Proton", "Hide Proton Pass banner"),
                 this.screen.titles());
+        assertEquals(Arrays.asList(PatchesIcons.SHARE, PatchesIcons.APPS, PatchesIcons.CAMPAIGN), this.screen.icons());
         assertTrue(settings.hasLayoutComponents());
     }
 

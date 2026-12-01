@@ -9,6 +9,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
+import app.morphe.patcher.util.proxy.mutableTypes.MutableField
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -157,6 +158,14 @@ internal fun MutableClass.replaceMethod(name: String, registers: Int, smali: Str
             smali,
         ),
     )
+}
+
+internal fun MutableClass.makePublic() {
+    accessFlags = accessFlags or AccessFlags.PUBLIC.value
+}
+
+internal fun MutableField.makePublic() {
+    accessFlags = accessFlags and (AccessFlags.PRIVATE.value or AccessFlags.PROTECTED.value).inv() or AccessFlags.PUBLIC.value
 }
 
 internal fun MutableClass.addDefaultConstructor() {

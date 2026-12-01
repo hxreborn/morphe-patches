@@ -6,9 +6,12 @@ package app.morphe.patches.shared.misc.pepper.links
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 
 private const val EXPECTED_SESSION_ID_APPEND_COUNT = 2
@@ -16,11 +19,12 @@ private const val EXPECTED_SESSION_ID_APPEND_COUNT = 2
 private val identifierQueryKeys = listOf("user_id", "device_id", "analytics_context", "recombee_id")
 
 @Suppress("unused")
-val removeDealLinkIdentifiersPatch = patch(
+val removeDealLinkIdentifiersPatch: Patch = patch(
     name = "Remove deal link identifiers",
     description = "Removes user and device identifiers from deal links.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
+    dependsOn(patchesSettingsPatch)
 
     execute {
         DealUrlIdentifiersFingerprint.method.addInstructions(
@@ -69,5 +73,6 @@ val removeDealLinkIdentifiersPatch = patch(
             val appendEnd = match.instructionMatches.last().index
             match.method.removeInstructions(appendStart, appendEnd - appendStart + 1)
         }
+        markPatchApplied("removeDealLinkIdentifiers", removeDealLinkIdentifiersPatch)
     }
 }

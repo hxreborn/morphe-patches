@@ -27,13 +27,15 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
-public abstract class PatchesSettingsDialogBase {
+public abstract class PatchesSettingsDialogBase implements SettingsMenu {
 
     private final Activity activity;
 
     private final Dialog dialog;
 
     private final RestartReminder restartReminder = new RestartReminder(this::showRestartPrompt, this::restartMenu);
+
+    private final MenuPages pages = new MenuPages();
 
     private String restartMessage;
 
@@ -44,8 +46,9 @@ public abstract class PatchesSettingsDialogBase {
     protected PatchesSettingsDialogBase(Activity activity, Dialog dialog) {
         this.activity = activity;
         this.dialog = dialog;
+        this.restartReminder.trackRunningValues(RunningValues.of(activity));
         if (dialog instanceof PatchesMenuDialog) {
-            ((PatchesMenuDialog) dialog).attach(this.restartReminder);
+            ((PatchesMenuDialog) dialog).attach(this.restartReminder, this.pages);
         }
     }
 
@@ -53,8 +56,24 @@ public abstract class PatchesSettingsDialogBase {
         return new PatchesMenuDialog(activity, theme);
     }
 
+    @Override
     public final RestartSetting setting(String key, RestartPolicy policy, SettingValue value) {
         return this.restartReminder.setting(key, policy, value);
+    }
+
+    @Override
+    public final void openPage(View page) {
+        this.pages.open(this.dialog.findViewById(android.R.id.content), page);
+    }
+
+    @Override
+    public final void closePage() {
+        this.pages.close();
+    }
+
+    @Override
+    public final void confirm(MenuConfirmation confirmation) {
+        showConfirmation(confirmation);
     }
 
     protected final void configureRestart(String message, String logTag, Runnable restart) {
@@ -65,6 +84,12 @@ public abstract class PatchesSettingsDialogBase {
 
     protected final void requestRestart() {
         this.restartReminder.requestRestart();
+    }
+
+    protected final void requestRestartIfPending() {
+        if (this.restartReminder.requiresRestart()) {
+            requestRestart();
+        }
     }
 
     private void showRestartPrompt(RestartPrompt prompt) {

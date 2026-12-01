@@ -25,9 +25,7 @@ import app.morphe.patches.readera.shared.registerReadEraPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
-import app.morphe.util.ResourceGroup
 import app.morphe.util.asSequence
-import app.morphe.util.copyResources
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -36,7 +34,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/AccentColor;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/theme/AccentColor;"
 private const val MENU_SWITCH_TRACK = "res/drawable/hx_readera_switch_track.xml"
 private const val COLOR_REFERENCE_PREFIX = "@color/"
 private const val MENU_TRACK_CHECKED_FILL = "android:color=\"#ffc107\""
@@ -67,8 +65,6 @@ private val accentColorResourcesPatch = patch {
             throw PatchException("Expected one $MENU_TRACK_CHECKED_FILL in $MENU_SWITCH_TRACK, found $checkedFillCount")
         }
         trackFile.writeText(track.replace(MENU_TRACK_CHECKED_FILL, "android:color=\"$accent\""))
-
-        copyResources("readera", ResourceGroup("drawable", "hx_readera_palette.xml"))
     }
 }
 

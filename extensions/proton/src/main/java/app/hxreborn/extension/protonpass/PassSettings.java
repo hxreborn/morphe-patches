@@ -20,13 +20,15 @@
  */
 package app.hxreborn.extension.protonpass;
 
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import android.view.View;
 
 import app.hxreborn.extension.proton.AppSettings;
 import app.hxreborn.extension.proton.SettingsScreen;
+import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
@@ -67,21 +69,21 @@ public final class PassSettings implements AppSettings {
     @Override
     public void layoutRows(SettingsScreen screen, List<View> rows) {
         if (LayoutComponents.isPatched()) {
-            rows.add(screen.layoutSwitchRow("Hide Help center", "Hides the feedback, import/export and tutorial links.",
-                    LayoutComponents.HELP_CENTER, RestartPolicy.REQUIRED));
+            rows.add(screen.layoutSwitchRow(PatchesIcons.HELP, "Hide Help center",
+                    "Hides the feedback, import/export and tutorial links.", LayoutComponents.HELP_CENTER,
+                    RestartPolicy.REQUIRED));
             if (LayoutComponents.hasSpreadTheWord()) {
-                rows.add(screen.layoutSwitchRow("Hide Spread the word", "Hides Tell a friend and Rate app.",
-                        LayoutComponents.SPREAD_THE_WORD, RestartPolicy.REQUIRED));
+                rows.add(screen.layoutSwitchRow(PatchesIcons.SHARE, "Hide Spread the word",
+                        "Hides Tell a friend and Rate app.", LayoutComponents.SPREAD_THE_WORD, RestartPolicy.REQUIRED));
             }
-            rows.add(screen.layoutSwitchRow("Hide About", "Hides Privacy policy and Terms of service.",
-                    LayoutComponents.ABOUT, RestartPolicy.REQUIRED));
+            rows.add(screen.layoutSwitchRow(PatchesIcons.POLICY, "Hide About",
+                    "Hides Privacy policy and Terms of service.", LayoutComponents.ABOUT, RestartPolicy.REQUIRED));
         }
         if (NavigationBarAutoHide.isPatched()) {
-            rows.add(
-                    screen.switchRow(hideNavigationBarOnScrollName(), hideNavigationBarOnScrollDescription(),
-                            NavigationBarAutoHide.isEnabled(), screen.setting(NavigationBarAutoHide.KEY,
-                                    RestartPolicy.LIVE, NavigationBarAutoHide::isEnabled),
-                            NavigationBarAutoHide::setEnabled));
+            rows.add(screen.switchRow(PatchesIcons.SWIPE_VERTICAL, hideNavigationBarOnScrollName(),
+                    hideNavigationBarOnScrollDescription(), NavigationBarAutoHide.isEnabled(),
+                    screen.setting(NavigationBarAutoHide.KEY, RestartPolicy.LIVE, NavigationBarAutoHide::isEnabled),
+                    NavigationBarAutoHide::setEnabled));
         }
     }
 
@@ -91,18 +93,18 @@ public final class PassSettings implements AppSettings {
     }
 
     @Override
-    public List<String> appliedPatchNames() {
-        final List<String> names = new ArrayList<>();
+    public Map<String, String> appliedPatchIcons() {
+        final Map<String, String> icons = new LinkedHashMap<>();
         if (NavigationBarAutoHide.isPatched()) {
-            names.add(hideNavigationBarOnScrollName());
+            icons.put(hideNavigationBarOnScrollName(), PatchesIcons.SWIPE_VERTICAL);
         }
         if (hidePromotionalMessages()) {
-            names.add(hidePromotionalMessagesName());
+            icons.put(hidePromotionalMessagesName(), PatchesIcons.CAMPAIGN);
         }
         if (removeFreeAccountsLimit()) {
-            names.add(removeFreeAccountsLimitName());
+            icons.put(removeFreeAccountsLimitName(), PatchesIcons.GROUP_ADD);
         }
-        return names;
+        return icons;
     }
 
 }

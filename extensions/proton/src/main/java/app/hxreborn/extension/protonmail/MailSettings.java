@@ -20,13 +20,15 @@
  */
 package app.hxreborn.extension.protonmail;
 
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import android.view.View;
 
 import app.hxreborn.extension.proton.AppSettings;
 import app.hxreborn.extension.proton.SettingsScreen;
+import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
@@ -103,10 +105,12 @@ public final class MailSettings implements AppSettings {
     @Override
     public void layoutRows(SettingsScreen screen, List<View> rows) {
         if (SidebarEntries.isPatched()) {
-            rows.add(screen.layoutSwitchRow("Hide Subscription", "Hides the plan and billing entry in the sidebar.",
-                    SidebarEntries.SUBSCRIPTION, RestartPolicy.REQUIRED));
-            rows.add(screen.layoutSwitchRow("Hide Report a problem", "Hides the bug report entry in the sidebar.",
-                    SidebarEntries.REPORT_A_PROBLEM, RestartPolicy.REQUIRED));
+            rows.add(screen.layoutSwitchRow(PatchesIcons.CREDIT_CARD_OFF, "Hide Subscription",
+                    "Hides the plan and billing entry in the sidebar.", SidebarEntries.SUBSCRIPTION,
+                    RestartPolicy.REQUIRED));
+            rows.add(screen.layoutSwitchRow(PatchesIcons.BUG_REPORT, "Hide Report a problem",
+                    "Hides the bug report entry in the sidebar.", SidebarEntries.REPORT_A_PROBLEM,
+                    RestartPolicy.REQUIRED));
         }
     }
 
@@ -116,27 +120,27 @@ public final class MailSettings implements AppSettings {
     }
 
     @Override
-    public List<String> appliedPatchNames() {
-        final List<String> names = new ArrayList<>();
+    public Map<String, String> appliedPatchIcons() {
+        final Map<String, String> icons = new LinkedHashMap<>();
         if (removeSentFromSignature()) {
-            names.add(removeSentFromSignatureName());
+            icons.put(removeSentFromSignatureName(), PatchesIcons.DRAW);
         }
         if (removeFreeAccountsLimit()) {
-            names.add(removeFreeAccountsLimitName());
+            icons.put(removeFreeAccountsLimitName(), PatchesIcons.GROUP_ADD);
         }
         if (scheduledDeletion()) {
-            names.add(scheduledDeletionName());
+            icons.put(scheduledDeletionName(), PatchesIcons.AUTO_DELETE);
         }
         if (unlockCustomTimePicker()) {
-            names.add(unlockCustomTimePickerName());
+            icons.put(unlockCustomTimePickerName(), PatchesIcons.MORE_TIME);
         }
         if (swipeToSwitchAccounts()) {
-            names.add(swipeToSwitchAccountsName());
+            icons.put(swipeToSwitchAccountsName(), PatchesIcons.SWIPE);
         }
         if (accountNotifications()) {
-            names.add(accountNotificationsName());
+            icons.put(accountNotificationsName(), PatchesIcons.NOTIFICATIONS);
         }
-        return names;
+        return icons;
     }
 
 }

@@ -358,7 +358,7 @@ public final class AppliedPatches {
         return description("explainDriveErrors");
     }
 
-    static List<AppliedPatch> applied() {
+    public static List<AppliedPatch> applied() {
         List<AppliedPatch> applied = new ArrayList<>();
         add(applied, removeListGaps(), removeListGapsName(), removeListGapsDescription());
         add(applied, removeTypingPrivacyBanner(), removeTypingPrivacyBannerName(),
@@ -399,11 +399,11 @@ public final class AppliedPatches {
         }
     }
 
-    static final class AppliedPatch {
+    public static final class AppliedPatch {
 
-        final String name;
+        public final String name;
 
-        final String description;
+        public final String description;
 
         AppliedPatch(String name, String description) {
             this.name = name;

@@ -21,9 +21,7 @@
 package app.hxreborn.extension.proton;
 
 import android.app.Activity;
-import android.os.Build;
 import android.view.View;
-import androidx.annotation.RequiresApi;
 
 import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -36,21 +34,13 @@ public interface SettingsScreen {
 
     RestartSetting setting(String key, RestartPolicy policy, SettingValue value);
 
-    View choiceRow(String title, String summary, RestartSetting change, ChoiceAction action);
+    View choiceRow(String iconName, String title, String value, RestartSetting change, ChoiceAction action);
 
-    View row(String title, String summary, Runnable onClick);
-
-    View switchRow(String title, String summary, boolean checked, RestartSetting change,
+    View switchRow(String iconName, String title, String summary, boolean checked, RestartSetting change,
             CheckedChangeListener onChange);
 
-    View layoutSwitchRow(String title, String summary, String key, RestartPolicy policy);
+    View layoutSwitchRow(String iconName, String title, String summary, String key, RestartPolicy policy);
 
     void recreateContent();
-
-    @RequiresApi(Build.VERSION_CODES.O)
-    View sliderRow(String title, int min, int max, int value, boolean enabled, RestartSetting change,
-            ValueChangeListener onChange);
-
-    View restartRow();
 
 }

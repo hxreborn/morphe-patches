@@ -130,12 +130,37 @@ ok = [(r["verdict"], r["reason"]) for r in contradicted] == [("close", "not plan
 failures += not ok
 print(f"{'ok  ' if ok else 'FAIL'} an app the title or the APK source names instead of the picked one closes the request")
 
+bereal_patches = {"version": "1.67.0", "patches": [{"compatiblePackages": [
+    {"name": "1Weather", "packageName": "com.handmark.expressweather", "targets": [{"version": "13.1.0"}]},
+    {"name": "BeReal", "packageName": "com.bereal.ft", "targets": [{"version": "3.97.1"}]},
+]}]}
+bereal_body = """### App
+
+1Weather
+
+### New version
+
+3.98.0
+
+### APK source
+
+https://play.google.com/store/apps/details?id=com.bereal.ft&hl=ja&pli=1
+
+### Patching this version
+
+Not tried
+"""
+bereal = decide(513, bereal_body, [], bereal_patches, "update(BeReal): Support 3.98.0")
+ok = bereal["reason"] == "not planned" and "names BeReal" in bereal["comment"] and "newer than" not in bereal["comment"]
+failures += not ok
+print(f"{'ok  ' if ok else 'FAIL'} issue 513 does not compare BeReal against the selected 1Weather version")
+
 spared = [decide(9, body("Proton VPN", "5.20.57.0"), [], PATCHES, "[App Update]: Proton VPN like Showly")["verdict"],
           decide(9, body("MovieBox TV", "1.2.1.0930"), [], PATCHES, "[App Update]: MovieBox 1.2.1")["verdict"]]
 ok = spared == ["close", "pass"]
 failures += not ok
 print(f"{'ok  ' if ok else 'FAIL'} the picked app in the title and a shorter app inside its name are not contradictions, got {spared}")
 
-total = len(CASES) + 4
+total = len(CASES) + 5
 print(f"\n{total - failures}/{total} passed")
 sys.exit(1 if failures else 0)

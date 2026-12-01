@@ -80,7 +80,7 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
     @Override
     protected Object intercept(Object chain) throws ReflectiveOperationException {
         Object request = request(chain);
-        String path = (String) Reflect.call(Reflect.call(request, "url"), "encodedPath");
+        String path = path(request);
         String country = chosenCountryWithAddress();
         if (!this.premiumUnlocked || !Endpoints.limitsStreamsByLocation(path)) {
             return proceedWithCountryAddress(chain, request, country, path);

@@ -24,7 +24,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
 import app.morphe.patches.shared.misc.extension.teraboxFixGoogleLoginExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/GoogleLoginChromeClient;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/login/GoogleLoginChromeClient;"
 
 private const val LOADING_INDICATOR_SIZE = "64.0dp"
 

@@ -21,7 +21,7 @@ import app.morphe.patches.terabox.misc.login.webLoginPagePatch
 import app.morphe.patches.terabox.misc.settings.markPatchApplied
 import app.morphe.patches.terabox.misc.settings.patchesSettingsPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/GmsCoreSignIn;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/login/GmsCoreSignIn;"
 private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/terabox/PatchSettings;"
 
 @Suppress("unused")

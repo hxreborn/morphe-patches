@@ -34,8 +34,8 @@ import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.readeraQuotesAndNotesSectionExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
 
-private const val NOTES_ACTIVITY = "app.hxreborn.extension.readera.NotesActivity"
-private const val NOTES_ACTIVITY_TYPE = "Lapp/hxreborn/extension/readera/NotesActivity;"
+private const val NOTES_ACTIVITY = "app.hxreborn.extension.readera.notes.NotesActivity"
+private const val NOTES_ACTIVITY_TYPE = "Lapp/hxreborn/extension/readera/notes/NotesActivity;"
 private const val CURSOR_TYPE = "Landroid/database/Cursor;"
 private const val QUOTE_TYPE = 3
 private const val POSITION_BRIDGE_REGISTERS = 6

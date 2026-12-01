@@ -1,0 +1,288 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Additional term under GPLv3 Section 7(b): When conveying this material
+ * or modified versions, preserve this notice and credit hxreborn for this
+ * material in any Appropriate Legal Notices displayed by works containing it.
+ */
+package app.hxreborn.extension.shared.glass;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.assertj.core.api.Assertions;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
+
+import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartReminder;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SettingValue;
+import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
+import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = { 23, 28, 30 })
+public class NavigationBarPageTest {
+
+    private static final String PREFERENCES = "navigation_bar_page_test";
+
+    private static final String BLUR_KEY = "floating_navigation_bar_blur_radius";
+
+    private static final String UNRELATED_KEY = "material_you";
+
+    private static final int BLUR_DEFAULT = 7;
+
+    private static final int CHANGED_BLUR = 20;
+
+    private static final int BAR_HEIGHT = 120;
+
+    @Test
+    public void resetRestoresBarValuesAndKeepsOtherSettings() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = activity.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
+        preferences.edit().putInt(BLUR_KEY, CHANGED_BLUR).putBoolean(UNRELATED_KEY, true).commit();
+        RecordingSettingsMenu menu = new RecordingSettingsMenu();
+        SettingsStyle style = style(activity);
+        new NavigationBarPage.Builder(menu).style(style)
+            .preview(preview(activity))
+            .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
+            .open();
+
+        clickableParent(viewWithText(menu.page, "Reset navigation bar")).performClick();
+
+        Assertions.assertThat(menu.confirmations).hasSize(1);
+        Assertions.assertThat(menu.confirmations.get(0).title).isEqualTo("Reset navigation bar settings?");
+        Assertions.assertThat(preferences.getInt(BLUR_KEY, 0)).isEqualTo(CHANGED_BLUR);
+        menu.confirmations.get(0).confirm();
+        Assertions.assertThat(preferences.getInt(BLUR_KEY, 0)).isEqualTo(BLUR_DEFAULT);
+        Assertions.assertThat(preferences.getBoolean(UNRELATED_KEY, false)).isTrue();
+    }
+
+    @Test
+    public void everyBarRowWaitsForLeavingBeforeAskingToRestart() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = activity.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
+        RecordingSettingsMenu menu = new RecordingSettingsMenu();
+        SettingsStyle style = style(activity);
+
+        new NavigationBarPage.Builder(menu).style(style)
+            .preview(preview(activity))
+            .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
+            .open();
+
+        Assertions.assertThat(menu.policies).isNotEmpty().containsOnly(RestartPolicy.ON_LEAVE);
+    }
+
+    @Test
+    public void labelsRowIsAShowLabelsSwitch() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = activity.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
+        RecordingSettingsMenu menu = new RecordingSettingsMenu();
+        SettingsStyle style = style(activity);
+
+        new NavigationBarPage.Builder(menu).style(style)
+            .preview(preview(activity))
+            .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
+            .open();
+
+        Assertions.assertThat(viewsWithText(menu.page, "Show labels")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Selected")).isEmpty();
+    }
+
+    @Test
+    public void rowResetRestoresItsDefaultWithoutAskingAndThenDisables() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = activity.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
+        preferences.edit().putInt(BLUR_KEY, CHANGED_BLUR).commit();
+        RecordingSettingsMenu menu = new RecordingSettingsMenu();
+        SettingsStyle style = style(activity);
+        new NavigationBarPage.Builder(menu).style(style)
+            .preview(preview(activity))
+            .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
+            .open();
+        View reset = viewWithDescription(menu.page, "Reset Blur radius");
+        Assertions.assertThat(reset.isEnabled()).isTrue();
+
+        reset.performClick();
+
+        Assertions.assertThat(preferences.getInt(BLUR_KEY, 0)).isEqualTo(BLUR_DEFAULT);
+        Assertions.assertThat(reset.isEnabled()).isFalse();
+        Assertions.assertThat(menu.confirmations).isEmpty();
+    }
+
+    private static GlassPreview preview(Activity activity) {
+        return new GlassPreview(activity, 0, LinearLayout::new, BAR_HEIGHT);
+    }
+
+    private static SettingsStyle style(Activity activity) {
+        return new SettingsStyle(activity, false, 0, android.R.color.black, android.R.color.black,
+                android.R.color.black, android.R.color.black) {
+            @Override
+            protected int backIconResource() {
+                return 0;
+            }
+
+            @Override
+            public Drawable hostIcon(int identifier, int tint) {
+                return new ColorDrawable(tint);
+            }
+        };
+    }
+
+    private static View viewWithText(View root, String text) {
+        List<View> found = viewsWithText(root, text);
+        Assertions.assertThat(found).hasSize(1);
+        return found.get(0);
+    }
+
+    private static List<View> viewsWithText(View root, String text) {
+        ArrayList<View> found = new ArrayList<>();
+        root.findViewsWithText(found, text, View.FIND_VIEWS_WITH_TEXT);
+        return found;
+    }
+
+    private static View viewWithDescription(View root, String description) {
+        ArrayList<View> found = new ArrayList<>();
+        root.findViewsWithText(found, description, View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
+        Assertions.assertThat(found).hasSize(1);
+        return found.get(0);
+    }
+
+    private static View clickableParent(View view) {
+        View current = view;
+        while (current != null && !current.hasOnClickListeners()) {
+            current = (View) current.getParent();
+        }
+        return current;
+    }
+
+    private static final class RecordingSettingsMenu implements SettingsMenu {
+
+        final List<RestartPolicy> policies = new ArrayList<>();
+
+        final List<MenuConfirmation> confirmations = new ArrayList<>();
+
+        View page;
+
+        private final RestartReminder reminder = new RestartReminder((prompt) -> {
+        }, () -> {
+        });
+
+        @Override
+        public RestartSetting setting(String key, RestartPolicy policy, SettingValue value) {
+            this.policies.add(policy);
+            return this.reminder.setting(key, policy, value);
+        }
+
+        @Override
+        public void openPage(View page) {
+            this.page = page;
+        }
+
+        @Override
+        public void closePage() {
+            this.page = null;
+        }
+
+        @Override
+        public void confirm(MenuConfirmation confirmation) {
+            this.confirmations.add(confirmation);
+        }
+
+    }
+
+    private static final class PreferenceSlider implements SliderSetting {
+
+        private static final int MAX = 25;
+
+        private final SharedPreferences preferences;
+
+        private final String key;
+
+        private final int defaultValue;
+
+        PreferenceSlider(SharedPreferences preferences, String key, int defaultValue) {
+            this.preferences = preferences;
+            this.key = key;
+            this.defaultValue = defaultValue;
+        }
+
+        @Override
+        public String key() {
+            return this.key;
+        }
+
+        @Override
+        public String iconName() {
+            return "";
+        }
+
+        @Override
+        public String title() {
+            return "Blur radius";
+        }
+
+        @Override
+        public String description() {
+            return "";
+        }
+
+        @Override
+        public int max() {
+            return MAX;
+        }
+
+        @Override
+        public int defaultValue() {
+            return this.defaultValue;
+        }
+
+        @Override
+        public int read(Context context) {
+            return this.preferences.getInt(this.key, this.defaultValue);
+        }
+
+        @Override
+        public void write(Context context, int value) {
+            this.preferences.edit().putInt(this.key, value).commit();
+        }
+
+        @Override
+        public String label(int value) {
+            return String.valueOf(value);
+        }
+
+        @Override
+        public boolean isSupported() {
+            return true;
+        }
+
+    }
+
+}

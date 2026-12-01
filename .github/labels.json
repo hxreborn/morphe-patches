@@ -33,7 +33,8 @@
     "protection:ollvm": {"color": "5319E7", "description": "OLLVM obfuscation identified in native code"},
     "protection:pairip": {"color": "5319E7", "description": "PairIP licensing or code virtualization identified"},
     "protection:play-integrity": {"color": "5319E7", "description": "App uses Google Play Integrity attestation"},
-    "protection:secshell": {"color": "5319E7", "description": "SecShell packing or runtime protection identified"}
+    "protection:secshell": {"color": "5319E7", "description": "SecShell packing or runtime protection identified"},
+    "non-dex": {"color": "BFD4F2", "description": "Patched logic runs in native code or a code VM (Flutter AOT, PairIP virtualization)"}
   },
   "retired": ["invalid", "discussion", "dependencies", "github_actions", "java", "javascript", "r: fixed"]
 }

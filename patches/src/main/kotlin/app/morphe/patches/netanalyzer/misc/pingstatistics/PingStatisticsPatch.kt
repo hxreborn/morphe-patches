@@ -4,7 +4,10 @@
  */
 package app.morphe.patches.netanalyzer.misc.pingstatistics
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.MaterialIcons
 import app.morphe.patches.netanalyzer.shared.MenuSection
 import app.morphe.patches.netanalyzer.shared.addMenuEntry
@@ -17,8 +20,10 @@ import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.extension.netanalyzerChartViewExtensionPatch
 import app.morphe.patches.shared.misc.extension.netanalyzerPingStatisticsExtensionPatch
 
+private const val PING_STATISTICS_ACTIVITY = "$EXTENSION_PACKAGE.pingstatistics.PingStatisticsActivity"
+
 @Suppress("unused")
-val pingStatisticsPatch = patch(
+val pingStatisticsPatch: Patch = patch(
     name = "Ping statistics",
     description = "Adds a bar chart of the current or last ping's round-trip times with min, median, max " +
         "and lost packets.",
@@ -29,7 +34,8 @@ val pingStatisticsPatch = patch(
     dependsOn(toolbarActionsPatch, hostToolsPatch)
 
     execute {
-        addToolbarIcon(emptyGroupSlot("ToolsPingMenu"), "bar_chart", MaterialIcons.BAR_CHART, "Statistics", "PingStatisticsActivity")
-        addMenuEntry(MenuSection.TOOLS, "Ping Statistics", "PingStatisticsActivity")
+        addAppliedPatch(pingStatisticsPatch)
+        addToolbarIcon(emptyGroupSlot("ToolsPingMenu"), "bar_chart", MaterialIcons.BAR_CHART, "Statistics", PING_STATISTICS_ACTIVITY)
+        addMenuEntry(MenuSection.TOOLS, "Ping Statistics", PING_STATISTICS_ACTIVITY)
     }
 }

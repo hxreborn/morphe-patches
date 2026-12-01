@@ -31,7 +31,7 @@ import android.database.sqlite.SQLiteStatement;
 import android.os.Build;
 import android.util.Log;
 
-final class OuiDatabase {
+public final class OuiDatabase {
 
     private static final String TAG = "hxNetAnalyzer";
 
@@ -48,7 +48,7 @@ final class OuiDatabase {
     private OuiDatabase() {
     }
 
-    static String vendor(Context context, String mac) {
+    public static String vendor(Context context, String mac) {
         if (mac == null || mac.length() < MAC_TEXT_LENGTH) {
             return null;
         }

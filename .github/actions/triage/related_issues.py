@@ -33,10 +33,13 @@ def meaning(word):
 def suggestions(issue, app, label, repo):
     fields = parse_fields(issue["body"] or "")
     title = TITLE_PREFIX.sub("", issue["title"])
+    app_words = words(app)
+    title_words = [word for word in words(title) if word not in app_words]
+    if len(set(title_words) - GENERIC_WORDS) < 2:
+        return [], False
     patch = field(fields, "Patch that breaks it").partition("\u00b7")[2].strip()
     error = ERROR_CODE.search(field(fields, "Error logs", "Debug log"))
     subject = field(fields, "Feature description") if label in {"feature", "enhancement"} else field(fields, "Actual behaviour")
-    app_words = words(app)
     patch_words = words(patch)
     excluded = GENERIC_WORDS | set(app_words) | set(patch_words)
     terms = list(dict.fromkeys(word for word in words(f"{title} {subject}") if len(word) >= 3 and word not in excluded))
@@ -59,6 +62,10 @@ def suggestions(issue, app, label, repo):
                 continue
             candidate_words = words(candidate["title"])
             if not set(app_words) <= set(candidate_words):
+                continue
+            candidate_title = TITLE_PREFIX.sub("", candidate["title"])
+            candidate_title_words = [word for word in words(candidate_title) if word not in app_words]
+            if title_words != candidate_title_words:
                 continue
             candidate_meanings = {meaning(word) for word in candidate_words}
             shared = [term for term in term_meanings if term in candidate_meanings]

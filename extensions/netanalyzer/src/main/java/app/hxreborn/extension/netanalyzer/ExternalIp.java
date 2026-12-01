@@ -25,34 +25,34 @@ import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.List;
 
-final class ExternalIp {
+public final class ExternalIp {
 
     private static final String[] LOCATION_TEXT_FIELDS = { "country_code", "country_name", "region", "city",
             "region_name", "time_zone", "as_num", "as_name" };
 
     private static final String[] LOCATION_COORDINATE_FIELDS = { "latitude", "longitude" };
 
-    final InetAddress address;
+    public final InetAddress address;
 
-    final String hostname;
+    public final String hostname;
 
-    final String countryCode;
+    public final String countryCode;
 
-    final String countryName;
+    public final String countryName;
 
-    final String region;
+    public final String region;
 
-    final String city;
+    public final String city;
 
-    final String timeZone;
+    public final String timeZone;
 
-    final String asNumber;
+    public final String asNumber;
 
-    final String asName;
+    public final String asName;
 
-    final Double latitude;
+    public final Double latitude;
 
-    final Double longitude;
+    public final Double longitude;
 
     private ExternalIp(InetAddress address, String hostname, List<Object> texts, List<Object> coordinates) {
         this.address = address;
@@ -74,15 +74,15 @@ final class ExternalIp {
     }
 
     @SuppressWarnings("unused")
-    static Object flowValue(Object flowHolder) {
+    public static Object flowValue(Object flowHolder) {
         return null;
     }
 
-    static ExternalIp read(Object stateHolder) throws ReflectiveOperationException {
+    public static ExternalIp read(Object stateHolder) throws ReflectiveOperationException {
         return fromState(stateValue(stateHolder));
     }
 
-    static ExternalIp readFlow(Object flowHolder) throws ReflectiveOperationException {
+    public static ExternalIp readFlow(Object flowHolder) throws ReflectiveOperationException {
         return fromState(flowValue(flowHolder));
     }
 

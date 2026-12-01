@@ -16,6 +16,8 @@ app/hxreborn/extension/photoeditorpro/PatchPanel
 app/hxreborn/extension/photoeditorpro/PatchPanel$1
 app/hxreborn/extension/photoeditorpro/PatchPanel$Entry
 app/hxreborn/extension/photoeditorpro/PatchSettings
+app/hxreborn/extension/photoeditorpro/settings/PatchesSettingsRows
+app/hxreborn/extension/photoeditorpro/settings/PatchesSettingsStyle
 app/hxreborn/extension/photoeditorpro/ProgressTrace
 app/hxreborn/extension/photoeditorpro/RequestLog
 app/hxreborn/extension/photoeditorpro/RequestLog$1

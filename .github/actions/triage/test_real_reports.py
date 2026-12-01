@@ -680,11 +680,12 @@ class RealReports(unittest.TestCase):
     def test_ask_only_new_moviebox_reports_to_recheck_transient_failures(self):
         prompt = ("does this still happen after an hour, with another title, on another network or VPN location, "
                   "and after reopening the app? include the exact MovieBox and patches versions")
-        result = self.triage(MOVIEBOX_WHITE_SCREEN_933, action="opened")
-        self.assertEqual("flag", result["verdict"])
-        self.assertEqual(["needs info"], result["labels"])
+        result = self.triage(MOVIEBOX_15_MINUTES_1074, action="opened")
         self.assertIn(prompt, result["comment"])
-        self.assertNotIn(prompt, self.triage(MOVIEBOX_WHITE_SCREEN_933)["comment"])
+        self.assertNotIn(prompt, self.triage(MOVIEBOX_15_MINUTES_1074)["comment"])
+        crash = self.triage(MOVIEBOX_WHITE_SCREEN_933, action="opened")
+        self.assertNotIn(prompt, crash.get("comment", ""))
+        self.assertNotIn("needs info", crash["labels"])
         self.assertNotIn(prompt, self.triage(GROUND_NEWS_NOTIFICATIONS_910, action="opened")["comment"])
 
     def test_flag_only_the_untried_stock_app_on_a_report_without_screenshot(self):

@@ -23,7 +23,19 @@ internal object PremiumUserFingerprint : Fingerprint(
     ),
 )
 
-internal object StartPurchaseScreenFingerprint : Fingerprint(
+internal object PurchaseScreenBaseFingerprint : Fingerprint(
+    interfaces = listOf(
+        "Lcom/betterapp/googlebilling/BillingPriceChangeListener;",
+        "Lcom/betterapp/googlebilling/BillingResultListener;",
+    ),
+    returnType = "Z",
+    parameters = listOf("Ljava/lang/String;"),
+    custom = { _, classDef -> AccessFlags.ABSTRACT.isSet(classDef.accessFlags) },
+)
+
+internal fun purchaseScreenFingerprint(baseType: String) = Fingerprint(
+    name = "onCreate",
     returnType = "V",
-    strings = listOf("vip_entry_click", "purchase_origin"),
+    parameters = listOf("Landroid/os/Bundle;"),
+    custom = { _, classDef -> classDef.superclass == baseType },
 )

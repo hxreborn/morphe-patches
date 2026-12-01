@@ -27,15 +27,15 @@ import android.util.Log;
 
 public final class PatchSettings {
 
-    static final String LOG_TAG = "hxUltimea";
+    public static final String LOG_TAG = "hxUltimea";
 
-    static final String PREFERENCES_NAME = "hx_ultimea_patches";
+    public static final String PREFERENCES_NAME = "hx_ultimea_patches";
 
-    static final String REMOVE_DISTRACTIONS = "remove_distractions";
+    public static final String REMOVE_DISTRACTIONS = "remove_distractions";
 
-    static final String REMOVE_POPUPS = "remove_popups";
+    public static final String REMOVE_POPUPS = "remove_popups";
 
-    static final String STOP_FIRMWARE_REMINDERS = "stop_firmware_reminders";
+    public static final String STOP_FIRMWARE_REMINDERS = "stop_firmware_reminders";
 
     private PatchSettings() {
     }
@@ -58,7 +58,7 @@ public final class PatchSettings {
         return (preferences != null) ? preferences.getBoolean(key, fallback) : fallback;
     }
 
-    static void setEnabled(String key, boolean enabled) {
+    public static void setEnabled(String key, boolean enabled) {
         SharedPreferences preferences = preferences();
         if (preferences != null) {
             if (!preferences.edit().putBoolean(key, enabled).commit()) {
@@ -68,7 +68,7 @@ public final class PatchSettings {
     }
 
     @SuppressLint("ApplySharedPref")
-    static void resetToDefaults() {
+    public static void resetToDefaults() {
         SharedPreferences preferences = preferences();
         if (preferences != null) {
             preferences.edit().clear().commit();

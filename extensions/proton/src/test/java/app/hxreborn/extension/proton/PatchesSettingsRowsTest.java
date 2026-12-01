@@ -38,7 +38,7 @@ import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowActivity;
 
-import app.hxreborn.extension.proton.navigationbar.NavigationBarRows;
+import app.hxreborn.extension.proton.floatingbar.NavigationBarRows;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;

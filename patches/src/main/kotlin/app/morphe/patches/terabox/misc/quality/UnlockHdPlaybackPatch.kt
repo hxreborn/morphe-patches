@@ -28,7 +28,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import app.morphe.patches.shared.misc.extension.teraboxUnlockPremiumPlusExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/TeraboxHdUnlock;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/premium/TeraboxHdUnlock;"
 private const val MAIN_PLAYER_VIEW_ID = 115
 private const val RELOAD_METHOD = "reloadWithResolution"
 private const val FIRST_HD_HEIGHT = 720

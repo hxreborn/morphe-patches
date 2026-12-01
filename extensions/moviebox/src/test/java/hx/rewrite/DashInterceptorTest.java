@@ -152,6 +152,34 @@ public final class DashInterceptorTest {
     }
 
     @Test
+    public void replacesALowStreamWithTheTallerDirectFile() throws JSONException, IOException {
+        // given
+        putLowStreamWithATallerDirectFile();
+
+        // when
+        String body = fetch(PLAY_INFO + "?subjectId=77&se=0&ep=0", true, Collections.emptySet());
+
+        // then
+        JSONObject data = new JSONObject(body).getJSONObject("data");
+        Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("url"))
+            .isEqualTo(this.server.url("/full.mp4"));
+        Assertions.assertThat(data.getString("displayResolutions")).isEqualTo("1080");
+    }
+
+    @Test
+    public void keepsALowStreamWithoutPremium() throws JSONException, IOException {
+        // given
+        putLowStreamWithATallerDirectFile();
+
+        // when
+        String body = fetchWithoutPremium(PLAY_INFO + "?subjectId=77&se=0&ep=0");
+
+        // then
+        JSONObject stream = new JSONObject(body).getJSONObject("data").getJSONArray("streams").getJSONObject(0);
+        Assertions.assertThat(stream.getString("resolutions")).isEqualTo("480");
+    }
+
+    @Test
     public void keepsAPreviewWithoutPremium() throws JSONException, IOException {
         // given
         putPreviewWithALongerDirectFile();
@@ -222,46 +250,18 @@ public final class DashInterceptorTest {
     }
 
     @Test
-    public void requestsTheUnversionedResourceListWhenV3CarriesTheUpgradeNotice() throws JSONException, IOException {
-        String notice = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":1080,"
-                + "\"resourceLink\":\"https:\\/\\/macdn.aoneroom.com\\/other\\/notice.mp4\",\"size\":\"824720\"}]}}";
-        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":1080,"
-                + "\"resourceLink\":\"https://origin.example.com/a.mp4\"}]}}";
-        this.server.put(V1_RESOURCE_LIST + "/v3", notice.getBytes(StandardCharsets.UTF_8));
-        this.server.put(V1_RESOURCE_LIST, list.getBytes(StandardCharsets.UTF_8));
-
-        String body = fetch(V1_RESOURCE_LIST + "/v3?subjectId=77&isVip=true", true, Collections.emptySet());
-
-        JSONObject item = new JSONObject(body).getJSONObject("data").getJSONArray("list").getJSONObject(0);
-        Assertions.assertThat(item.getString("resourceLink"))
-            .isEqualTo(DashServer.buildUrl("77", 1, 2, 1080, "https://origin.example.com/a.mp4", 0, null));
-        Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST + "/v3")).isEqualTo(1);
-        Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST)).isEqualTo(1);
-    }
-
-    @Test
-    public void doesNotRetryAnUnversionedResourceList() throws IOException {
+    public void keepsAResourceListThatCarriesTheUpgradeNotice() throws IOException {
+        // given
         String notice = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"resourceLink\":"
                 + "\"https:\\/\\/macdn.aoneroom.com\\/other\\/notice.mp4\"}]}}";
-        this.server.put(V1_RESOURCE_LIST, notice.getBytes(StandardCharsets.UTF_8));
+        this.server.put(RESOURCE_LIST, notice.getBytes(StandardCharsets.UTF_8));
 
-        String body = fetch(V1_RESOURCE_LIST + "?subjectId=77&isVip=true", false, Collections.emptySet());
+        // when
+        String body = fetch(RESOURCE_LIST + "?subjectId=77&isVip=true", false, Collections.emptySet());
 
+        // then
         Assertions.assertThat(body).isEqualTo(notice);
-        Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST)).isEqualTo(1);
-    }
-
-    @Test
-    public void doesNotRetryAfterTheUnversionedFallbackAlsoCarriesTheUpgradeNotice() throws IOException {
-        String notice = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":720,"
-                + "\"resourceLink\":\"https:\\/\\/macdn.aoneroom.com\\/other\\/notice.mp4\"}]}}";
-        this.server.put(V1_RESOURCE_LIST + "/v3", notice.getBytes(StandardCharsets.UTF_8));
-        this.server.put(V1_RESOURCE_LIST, notice.getBytes(StandardCharsets.UTF_8));
-
-        fetch(V1_RESOURCE_LIST + "/v3?subjectId=77&isVip=true", true, Collections.emptySet());
-
-        Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST + "/v3")).isEqualTo(1);
-        Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST)).isEqualTo(1);
+        Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST)).isZero();
     }
 
     @Test
@@ -301,26 +301,6 @@ public final class DashInterceptorTest {
         // then
         Assertions.assertThat(this.server.hitsOn(RESOURCE_LIST)).isEqualTo(1);
         Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST)).isZero();
-    }
-
-    @Test
-    public void requestsTheV1ResourceListWhenV2CarriesTheUpgradeNotice() throws JSONException, IOException {
-        // given
-        String notice = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":1080,"
-                + "\"resourceLink\":\"https:\\/\\/macdn.aoneroom.com\\/other\\/notice.mp4\",\"size\":\"824720\"}]}}";
-        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":1080,"
-                + "\"resourceLink\":\"https://origin.example.com/a.mp4\"}]}}";
-        this.server.put(RESOURCE_LIST, notice.getBytes(StandardCharsets.UTF_8));
-        this.server.put(V1_RESOURCE_LIST, list.getBytes(StandardCharsets.UTF_8));
-
-        // when
-        String body = fetch(RESOURCE_LIST + "?subjectId=77&isVip=true", true, Collections.emptySet());
-
-        // then
-        JSONObject item = new JSONObject(body).getJSONObject("data").getJSONArray("list").getJSONObject(0);
-        Assertions.assertThat(item.getString("resourceLink"))
-            .isEqualTo(DashServer.buildUrl("77", 1, 2, 1080, "https://origin.example.com/a.mp4", 0, null));
-        Assertions.assertThat(this.server.hitsOn(V1_RESOURCE_LIST)).isEqualTo(1);
     }
 
     @Test
@@ -427,6 +407,20 @@ public final class DashInterceptorTest {
         this.server.put(PLAY_INFO, preview.getBytes(StandardCharsets.UTF_8));
         this.server
             .put(RESOURCE_LIST, ("{\"data\":{\"list\":[{\"se\":0,\"ep\":0,\"resolution\":720,\"resourceId\":\"r1\","
+                    + "\"resourceLink\":\"https://origin.example.com/a.mp4\",\"size\":\"2048\",\"duration\":6261}]}}")
+                .getBytes(StandardCharsets.UTF_8));
+        this.server.put(DIRECT_FILE_POSITION,
+                ("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/full.mp4") + "\",\"size\":2048}]}}")
+                    .getBytes(StandardCharsets.UTF_8));
+    }
+
+    private void putLowStreamWithATallerDirectFile() {
+        String cookie = PlayInfoFixtures.edgeCacheCookie("https://cdn.example.com/low/480p/32924648/v1/410527/");
+        String low = "{\"data\":{\"streams\":[{\"url\":\"https://cdn.example.com/low/480p/32924648/v1/410527/index.mpd\","
+                + "\"resolutions\":\"480\",\"duration\":6261,\"signCookie\":\"" + cookie + "\"}]}}";
+        this.server.put(PLAY_INFO, low.getBytes(StandardCharsets.UTF_8));
+        this.server
+            .put(RESOURCE_LIST, ("{\"data\":{\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,\"resourceId\":\"r1\","
                     + "\"resourceLink\":\"https://origin.example.com/a.mp4\",\"size\":\"2048\",\"duration\":6261}]}}")
                 .getBytes(StandardCharsets.UTF_8));
         this.server.put(DIRECT_FILE_POSITION,

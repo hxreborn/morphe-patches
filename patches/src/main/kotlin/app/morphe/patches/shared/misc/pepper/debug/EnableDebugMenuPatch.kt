@@ -5,19 +5,23 @@
 package app.morphe.patches.shared.misc.pepper.debug
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 
 @Suppress("unused")
-val enableDebugMenuPatch = patch(
+val enableDebugMenuPatch: Patch = patch(
     name = "Enable debug menu",
     description = "Shows the hidden developer menu in the main screen.",
     default = false,
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
+    dependsOn(patchesSettingsPatch)
 
     execute {
         val (menuCreation, _) = MainActivityMenuFingerprint.method.addFreeRegisters(2)
@@ -32,5 +36,6 @@ val enableDebugMenuPatch = patch(
                 return v1
             """,
         )
+        markPatchApplied("enableDebugMenu", enableDebugMenuPatch)
     }
 }

@@ -14,7 +14,7 @@ import app.morphe.patches.viber.shared.markPatchApplied
 import app.morphe.patches.viber.shared.redirectPreferences
 import app.morphe.patches.shared.misc.extension.viberFilterBusinessChatsExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/BusinessChats;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/chats/BusinessChats;"
 
 @Suppress("unused")
 val filterBusinessChatsPatch: Patch = patch(

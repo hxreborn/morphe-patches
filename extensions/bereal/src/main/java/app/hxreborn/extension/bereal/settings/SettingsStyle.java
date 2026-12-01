@@ -26,13 +26,13 @@ import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.TextView;
 
 public final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
@@ -54,8 +54,6 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
 
     static final int CAUTION = 0xFFFF9F0A;
 
-    static final int CAUTION_SURFACE = 0x33FF9F0A;
-
     static final int MAP_CONTROL_SURFACE = 0xE61C1C1E;
 
     static final float BAR_TITLE_SP = 17f;
@@ -68,8 +66,6 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
 
     static final float SECTION_SP = 13f;
 
-    static final float CHIP_SP = 12f;
-
     static final int SCREEN_INSET_DP = 16;
 
     static final int CARD_RADIUS_DP = 16;
@@ -77,8 +73,6 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
     static final int FIELD_RADIUS_DP = 12;
 
     static final int ICON_DP = 24;
-
-    static final int CHIP_RADIUS_DP = 8;
 
     static final int CONTENT_MAX_DP = 640;
 
@@ -100,6 +94,11 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
     }
 
     @Override
+    protected Typeface regularTypeface() {
+        return this.fonts.regular;
+    }
+
+    @Override
     protected int backIconResource() {
         return iconResource("ic_arrow_left");
     }
@@ -107,15 +106,6 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
     @Override
     public Drawable ripple(int radiusDp) {
         return ripple(Color.TRANSPARENT, radiusDp);
-    }
-
-    TextView chip(String label) {
-        final TextView chip = text(label, CHIP_SP, CAUTION, this.fonts.medium);
-        chip.setSingleLine(true);
-        chip.setIncludeFontPadding(false);
-        chip.setPadding(dp(8), dp(3), dp(8), dp(3));
-        chip.setBackground(rounded(CAUTION_SURFACE, CHIP_RADIUS_DP));
-        return chip;
     }
 
     Drawable ripple(int surface, int radiusDp) {

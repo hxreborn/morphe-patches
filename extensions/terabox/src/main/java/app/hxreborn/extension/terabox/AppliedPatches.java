@@ -27,26 +27,26 @@ import java.util.List;
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
-    static final String HIDE_ADS = "Hide ads";
+    public static final String HIDE_ADS = "Hide ads";
 
-    static final String HIDE_HOME_SHORTCUTS = "Hide home shortcuts";
+    public static final String HIDE_HOME_SHORTCUTS = "Hide home shortcuts";
 
-    static final String HIDE_PROMOTIONS = "Hide promotions";
+    public static final String HIDE_PROMOTIONS = "Hide promotions";
 
-    static final String HIDE_VIDEO_RECOMMENDATIONS = "Hide video recommendations";
+    public static final String HIDE_VIDEO_RECOMMENDATIONS = "Hide video recommendations";
 
-    static final String REMOVE_RECENT_PANEL = "Remove recent panel";
+    public static final String REMOVE_RECENT_PANEL = "Remove recent panel";
 
-    static final String SHOW_BACKUP_COUNT = "Show backup count";
+    public static final String SHOW_BACKUP_COUNT = "Show backup count";
 
-    static final String SORT_BY_ORIGINAL_DATE = "Sort by original date";
+    public static final String SORT_BY_ORIGINAL_DATE = "Sort by original date";
 
-    static final String UNLOCK_PREMIUM = "Unlock Premium Plus";
+    public static final String UNLOCK_PREMIUM = "Unlock Premium Plus";
 
     private AppliedPatches() {
     }
 
-    static List<AppliedPatch> applied() {
+    public static List<AppliedPatch> applied() {
         List<AppliedPatch> applied = new ArrayList<>();
         add(applied, cloneApp(), cloneAppName(), cloneAppDescription());
         add(applied, fixGoogleLogin(), fixGoogleLoginName(), fixGoogleLoginDescription());
@@ -243,11 +243,11 @@ public final class AppliedPatches {
         return description("unlockPremium");
     }
 
-    static final class AppliedPatch {
+    public static final class AppliedPatch {
 
-        final String name;
+        public final String name;
 
-        final String description;
+        public final String description;
 
         AppliedPatch(String name, String description) {
             this.name = name;

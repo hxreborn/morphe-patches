@@ -21,6 +21,7 @@
 package app.hxreborn.extension.proton;
 
 import java.util.List;
+import java.util.Map;
 
 import android.view.View;
 
@@ -34,6 +35,6 @@ public interface AppSettings {
 
     boolean hasLayoutComponents();
 
-    List<String> appliedPatchNames();
+    Map<String, String> appliedPatchIcons();
 
 }

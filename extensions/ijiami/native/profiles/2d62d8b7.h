@@ -33,6 +33,7 @@
     {0x36328, 0x97ff2d5b, MOV_W0_0, "component factory caller check"}, \
     {0x1f498, 0x94001a7d, MOV_W0_0, "debugger check"}, \
     {0x11358, 0x54ffdb60, 0x17fffedb, "added dex check"}, \
+    {0x112b0, 0x54000700, NOP, "archive entry check"}, \
     {0x11314, 0x350003e0, NOP, "archive digest check"}, \
     {0x10c2c, 0x9400039c, MOV_W0_1, "structure integrity check"}, \
 }

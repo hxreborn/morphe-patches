@@ -54,59 +54,7 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
 
     @Override
     protected int backIconResource() {
-        return backIconId();
-    }
-
-    static int backIconId() {
-        return 0;
-    }
-
-    static int unreadIconId() {
-        return 0;
-    }
-
-    static int adsIconId() {
-        return 0;
-    }
-
-    static int templatesIconId() {
-        return 0;
-    }
-
-    static int searchIconId() {
-        return 0;
-    }
-
-    static int copilotIconId() {
-        return 0;
-    }
-
-    static int shortcutIconId() {
-        return 0;
-    }
-
-    static int calendarTabIconId() {
-        return 0;
-    }
-
-    static int appsTabIconId() {
-        return 0;
-    }
-
-    static int navigationBarIconId() {
-        return 0;
-    }
-
-    static int resetIconId() {
-        return 0;
-    }
-
-    static int infoIconId() {
-        return 0;
-    }
-
-    static int patchesIconId() {
-        return 0;
+        return iconResource(PatchIcons.BACK);
     }
 
     private static boolean isDark(Context context) {

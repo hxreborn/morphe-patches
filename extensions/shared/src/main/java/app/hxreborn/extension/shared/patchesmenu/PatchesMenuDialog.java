@@ -29,13 +29,25 @@ public final class PatchesMenuDialog extends Dialog {
 
     private RestartReminder reminder;
 
+    private MenuPages pages;
+
     public PatchesMenuDialog(Activity activity, int theme) {
         super(activity, theme);
         this.activity = activity;
     }
 
-    void attach(RestartReminder reminder) {
+    void attach(RestartReminder reminder, MenuPages pages) {
         this.reminder = reminder;
+        this.pages = pages;
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        if (this.pages != null && this.pages.close()) {
+            return;
+        }
+        super.onBackPressed();
     }
 
     @Override

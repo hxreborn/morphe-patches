@@ -22,8 +22,8 @@ package app.hxreborn.extension.readera.speech.chapter;
 
 import android.view.View;
 
-import app.hxreborn.extension.readera.MaterialMenu;
-import app.hxreborn.extension.readera.SettingsStyle;
+import app.hxreborn.extension.readera.settings.MaterialMenu;
+import app.hxreborn.extension.readera.settings.SettingsStyle;
 import app.hxreborn.extension.readera.speech.ChapterReader;
 
 final class ContentsRowMenu implements View.OnLongClickListener {
@@ -45,7 +45,7 @@ final class ContentsRowMenu implements View.OnLongClickListener {
             return false;
         }
         new MaterialMenu(this.row.getContext(), new SettingsStyle(this.row.getContext())).show(this.row,
-                new MaterialMenu.Item(ChapterSpeech.TITLE, "headphones", () -> readChapter(entry)));
+                new MaterialMenu.Item(ChapterSpeech.TITLE, "ic_headphones", () -> readChapter(entry)));
         return true;
     }
 

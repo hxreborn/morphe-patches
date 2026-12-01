@@ -30,7 +30,6 @@ import android.bluetooth.BluetoothGattCharacteristic;
 import android.bluetooth.BluetoothProfile;
 import android.bluetooth.BluetoothStatusCodes;
 import android.os.Looper;
-
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;

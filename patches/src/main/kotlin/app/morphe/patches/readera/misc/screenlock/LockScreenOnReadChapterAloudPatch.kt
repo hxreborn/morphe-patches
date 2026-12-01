@@ -14,12 +14,10 @@ import app.morphe.patches.readera.misc.chapterspeech.readChapterAloudPatch
 import app.morphe.patches.readera.shared.registerReadEraPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
-import app.morphe.util.ResourceGroup
-import app.morphe.util.copyResources
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/SpeechScreenLock;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/speech/screenlock/SpeechScreenLock;"
 private const val PATCH_NAME = "Lock screen on Read chapter aloud"
-private const val ADMIN_RECEIVER = "app.hxreborn.extension.readera.ScreenLockAdmin"
+private const val ADMIN_RECEIVER = "app.hxreborn.extension.readera.speech.screenlock.ScreenLockAdmin"
 
 @Suppress("unused")
 val lockScreenOnReadChapterAloudPatch = patch(
@@ -35,7 +33,6 @@ val lockScreenOnReadChapterAloudPatch = patch(
         backgroundListeningPatch,
         patch {
             execute {
-                copyResources("readera", ResourceGroup("drawable", "hx_readera_lock.xml"))
                 resourceFile("res/xml/hx_readera_screen_lock_admin.xml").writeText(
                     """<device-admin xmlns:android="http://schemas.android.com/apk/res/android"><uses-policies><force-lock/></uses-policies></device-admin>""",
                 )

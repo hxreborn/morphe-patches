@@ -15,7 +15,7 @@ import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
 import app.morphe.patches.viber.shared.markPatchApplied
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/ContactSearch;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/chats/ContactSearch;"
 
 private const val SQLITE_SCALAR_FUNCTION_INTERFACE = "Lorg/sqlite/database/util/UnaryOperator;"
 

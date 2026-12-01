@@ -21,8 +21,8 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.misc.extension.ultimeaDarkThemeExtensionPatch
 
-private const val THEME_ARTWORK_CLASS = "Lapp/hxreborn/extension/ultimea/ThemeArtwork;"
-internal const val THEME_SETTINGS_CLASS = "Lapp/hxreborn/extension/ultimea/ThemeSettings;"
+private const val THEME_ARTWORK_CLASS = "Lapp/hxreborn/extension/ultimea/theme/ThemeArtwork;"
+internal const val THEME_SETTINGS_CLASS = "Lapp/hxreborn/extension/ultimea/theme/ThemeSettings;"
 
 internal val themeSettingsPatch = patch {
     dependsOn(ultimeaDarkThemeExtensionPatch)
@@ -53,20 +53,20 @@ internal val themeSettingsPatch = patch {
             0,
             "invoke-static { p0 }, $THEME_SETTINGS_CLASS->initialize(Landroid/app/Activity;)V",
         )
-        mutableClassDefBy("Lapp/hxreborn/extension/ultimea/PatchesSettingsActivity;")
+        mutableClassDefBy("Lapp/hxreborn/extension/ultimea/settings/PatchesSettingsActivity;")
             .methods.single { it.name == "onCreate" }.addInstructions(0,
                 "invoke-static { p0 }, $THEME_SETTINGS_CLASS->initialize(Landroid/app/Activity;)V")
-        val style = mutableClassDefBy("Lapp/hxreborn/extension/ultimea/SettingsStyle;")
+        val style = mutableClassDefBy("Lapp/hxreborn/extension/ultimea/settings/SettingsStyle;")
         style.replaceStub("darkThemeApplied", 1, "const/4 v0, 0x1\nreturn v0")
         style.replaceStub("themedPageBackground", 1,
             "invoke-static {}, $THEME_SETTINGS_CLASS->pageBackground()I\nmove-result v0\nreturn v0")
-        val content = mutableClassDefBy("Lapp/hxreborn/extension/ultimea/PatchesSettingsActivity;")
+        val content = mutableClassDefBy("Lapp/hxreborn/extension/ultimea/settings/PatchesSettingsActivity;")
             .methods.single { it.name == "createContent" }
         val instructions = content.implementation!!.instructions.toList()
         val cardCall = instructions.indexOfFirst { instruction ->
             instruction is ReferenceInstruction && instruction.reference is MethodReference &&
                 instruction.getReference<MethodReference>()!!.definingClass in setOf(
-                    "Lapp/hxreborn/extension/ultimea/SettingsRows;",
+                    "Lapp/hxreborn/extension/ultimea/settings/SettingsRows;",
                     "Lapp/hxreborn/extension/shared/patchesmenu/SettingsRows;",
                 ) &&
                 instruction.getReference<MethodReference>()!!.name == "card"

@@ -26,9 +26,9 @@ import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.ultimeaSettingsExtensionPatch
 
 internal const val ULTIMEA_EXTENSION = "Lapp/hxreborn/extension/ultimea/"
-private const val MENU = "${ULTIMEA_EXTENSION}PatchesMenu;"
-private const val ACTIVITY = "app.hxreborn.extension.ultimea.PatchesSettingsActivity"
-private const val ACTIVITY_TYPE = "${ULTIMEA_EXTENSION}PatchesSettingsActivity;"
+private const val MENU = "${ULTIMEA_EXTENSION}settings/PatchesMenu;"
+private const val ACTIVITY = "app.hxreborn.extension.ultimea.settings.PatchesSettingsActivity"
+private const val ACTIVITY_TYPE = "${ULTIMEA_EXTENSION}settings/PatchesSettingsActivity;"
 private const val MENU_STYLE = "hx_ultimea_menu"
 private val settingsHostActivity = ComponentHost(
     "activity",
@@ -43,6 +43,12 @@ private val icons = listOf(
     "hx_ultimea_ic_distractions",
     "hx_ultimea_ic_popups",
     "hx_ultimea_ic_firmware",
+    "hx_ultimea_ic_accent",
+    "hx_ultimea_ic_theme",
+    "hx_ultimea_ic_tracking",
+    "hx_ultimea_ic_equalizer",
+    "hx_ultimea_ic_presets",
+    "hx_ultimea_ic_xupmix",
 )
 
 internal fun markPatchApplied(methodName: String, patch: Patch) =
@@ -97,7 +103,7 @@ internal val patchesSettingsPatch = patch {
         FlutterInitFingerprint.matchAll(1..1).single().method.addInstructions(
             0,
             """
-                invoke-static { p1, p2 }, ${ULTIMEA_EXTENSION}NativeSettings;->prepare(Landroid/content/Context;[Ljava/lang/String;)[Ljava/lang/String;
+                invoke-static { p1, p2 }, ${ULTIMEA_EXTENSION}settings/NativeSettings;->prepare(Landroid/content/Context;[Ljava/lang/String;)[Ljava/lang/String;
                 move-result-object p2
             """,
         )

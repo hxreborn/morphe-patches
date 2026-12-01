@@ -29,7 +29,7 @@ internal val EMPTY_SUBSCRIPTION_SKIP =
     "e10302aa1edc1d91be7a7ef8c0033fd6e0012037f1238092a06b71f803f04ab8".hexToByteArray()
 
 internal val EMPTY_SUBSCRIPTION_SKIP_MASK =
-    "ffffffffff03c0ffffffffffffffffff1f00f8ffffffffffffffffffe0ffffff".hexToByteArray()
+    "ffffffffff03c0ffffffffffffffffff1f00f8ff1f00e0ffffffffffe0ffffff".hexToByteArray()
 
 internal val INITIAL_SUBSCRIPTION =
     "2dbaf59770674091101645f9e04100a9647f47f943fbff97a1835ff820f00ab8".hexToByteArray()

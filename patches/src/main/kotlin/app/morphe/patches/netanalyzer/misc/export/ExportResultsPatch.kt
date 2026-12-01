@@ -9,9 +9,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.LAN_SCAN_MENU
 import app.morphe.patches.netanalyzer.shared.TOOLS_PING_MENU
 import app.morphe.patches.netanalyzer.shared.WIFI_PAGER_MENU
@@ -43,10 +45,10 @@ private const val WHOIS_ITEM = "item"
 private const val WHOIS_ITEM_ADDRESS = "address"
 private const val WHOIS_ITEM_USE_RDAP = "useRdap"
 private const val WHOIS_STATE_PAIRS = 3
-private const val WHOIS_EXPORT_CLASS = "Lapp/hxreborn/extension/netanalyzer/WhoisExport;"
-private const val PORT_SCAN_EXPORT_CLASS = "Lapp/hxreborn/extension/netanalyzer/PortScanExport;"
-private const val DNS_EXPORT_CLASS = "Lapp/hxreborn/extension/netanalyzer/DnsExport;"
-private const val WIFI_EXPORT_CLASS = "Lapp/hxreborn/extension/netanalyzer/WifiExport;"
+private const val WHOIS_EXPORT_CLASS = "Lapp/hxreborn/extension/netanalyzer/export/WhoisExport;"
+private const val PORT_SCAN_EXPORT_CLASS = "Lapp/hxreborn/extension/netanalyzer/export/PortScanExport;"
+private const val DNS_EXPORT_CLASS = "Lapp/hxreborn/extension/netanalyzer/export/DnsExport;"
+private const val WIFI_EXPORT_CLASS = "Lapp/hxreborn/extension/netanalyzer/export/WifiExport;"
 private val DNS_MENU_PARAMETERS = listOf("response", "showAllSections", "hostname")
 private val DNS_MENU_PARAMETER_TYPES = listOf("L", "Z", "Ljava/lang/String;")
 private val DNS_RECORD_PROPERTIES = listOf("type", "name", "ttl", "rdata", "priority")
@@ -55,7 +57,7 @@ private const val LIST_SEPARATOR = ","
 private const val REGISTRATION_SEPARATOR = ";"
 
 @Suppress("unused")
-val exportResultsPatch = patch(
+val exportResultsPatch: Patch = patch(
     name = "Export results",
     description = "Adds an export menu to Ping, Traceroute, Port Scan, DNS, Whois, LAN Scan, Wi-Fi Signal and " +
         "Information, with plain text and CSV output.",
@@ -65,6 +67,7 @@ val exportResultsPatch = patch(
     dependsOn(toolbarActionsPatch, hostToolsPatch, lanScanObserverPatch)
 
     execute {
+        addAppliedPatch(exportResultsPatch)
         addExportMenu(afterTextButtonSlot(TOOLS_PING_MENU), "ping")
         addExportMenu(afterTextButtonSlot(TOOLS_TRACEROUTE_MENU), "traceroute")
         addExportMenu(afterTextButtonSlot(TOOLS_PORTSCAN_MENU), "portscan")

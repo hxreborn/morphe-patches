@@ -5,7 +5,10 @@
 package app.morphe.patches.netanalyzer.misc.lanhistory
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.MainActivityOnCreateFingerprint
 import app.morphe.patches.netanalyzer.shared.MaterialIcons
@@ -21,8 +24,10 @@ import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.extension.netanalyzerHistoryRowsExtensionPatch
 import app.morphe.patches.shared.misc.extension.netanalyzerLanScanHistoryExtensionPatch
 
+private const val LAN_HISTORY_ACTIVITY = "$EXTENSION_PACKAGE.lanhistory.LanHistoryActivity"
+
 @Suppress("unused")
-val lanScanHistoryPatch = patch(
+val lanScanHistoryPatch: Patch = patch(
     name = "LAN scan history",
     description = "Saves each finished LAN scan and its devices, lets you star, delete or clear saved scans, " +
         "and scans a custom IP range.",
@@ -33,12 +38,13 @@ val lanScanHistoryPatch = patch(
     dependsOn(toolbarActionsPatch, lanScanObserverPatch)
 
     execute {
-        addToolbarIcon(emptyGroupSlot("LanScanMenu"), "history", MaterialIcons.HISTORY, "History", "LanHistoryActivity")
-        addMenuEntry(MenuSection.NETWORK, "LAN Scan History", "LanHistoryActivity")
-        addFeatureActivity("LanScanResultsActivity")
-        addFeatureActivity("LanDeviceActivity")
-        addFeatureActivity("LanCustomNameActivity")
-        addFeatureActivity("WakeOnLanActivity")
+        addAppliedPatch(lanScanHistoryPatch)
+        addToolbarIcon(emptyGroupSlot("LanScanMenu"), "history", MaterialIcons.HISTORY, "History", LAN_HISTORY_ACTIVITY)
+        addMenuEntry(MenuSection.NETWORK, "LAN Scan History", LAN_HISTORY_ACTIVITY)
+        addFeatureActivity("$EXTENSION_PACKAGE.lanhistory.LanScanResultsActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.lan.LanDeviceActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.lan.LanCustomNameActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.lan.WakeOnLanActivity")
         MainActivityOnCreateFingerprint.method.addInstructions(
             0,
             "invoke-static { }, $FEATURES_CLASS->enableLanScanHistory()V",

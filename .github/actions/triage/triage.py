@@ -27,7 +27,7 @@ APP_VERSION_FIELDS = ("Other version", "App version", "Broken app version", "App
                       "App and version")
 DESCRIPTION_FIELDS = ("Bug description", "What happens", "Describe the bug", "Summary")
 STEP_FIELDS = ("Steps to reproduce", "Expected behaviour", "Actual behaviour")
-ANSWER_FIELDS = ("Bug description", "Device and Android version", "APK source")
+ANSWER_FIELDS = ("Bug description", "Device and Android version", "APK source", "Manager, desktop or CLI version")
 LOG_FIELDS = ("Debug log", "Error logs", "Morphe logs", "Logs")
 SOURCE_FIELDS = ("APK source", "APK source and type", "APK source and architecture")
 BUNDLE_VERSION = r"\d+\.\d+\.\d+(?:-dev\.\d+)?"
@@ -261,18 +261,20 @@ if (fields and not shows_media and VISUAL_PROBLEM.search(visual_description)
 
 matched = None
 best = (0, 0)
-normalized_app = normalize(app_haystack)
+normalized_app = normalize(shown_name or app_haystack)
 for (name, package), versions in apps.items():
     words = [normalize(word) for word in name.split() if len(word) > 3]
-    signals = [normalize(name), normalize(package)] + words
+    normalized_name = normalize(name)
+    signals = [normalized_name, normalize(package)] + words
     score = max((len(sig) for sig in signals if sig and sig in normalized_app), default=0)
-    rank = (score, normalize(name) in normalized_app, -sum(word not in normalized_app for word in words))
+    rank = (score, normalized_name in normalized_app, -sum(word not in normalized_app for word in words))
     if score and rank > best:
         best, matched = rank, (name, versions)
 
 contradicted = contradicting_app(matched[0], f"{title}\n{apk_source}", apps) if matched and shown_name else ""
 
-if matched and matched[0] == "MovieBox" and not contradicted and os.environ.get("ACTION") == "opened":
+if (matched and matched[0] == "MovieBox" and not contradicted and os.environ.get("ACTION") == "opened"
+        and not report_attached and not failure.startswith(OPTIONS_CRASH)):
     flags.append(MOVIEBOX_REPRODUCTION)
     labels.append("needs info")
 
@@ -312,7 +314,7 @@ elif another_version:
         "\"Another version\" is selected, but the Other version field is empty."
     )
     labels.append("needs info")
-elif manifest_source != "unverified" and matched[1] and not (
+elif manifest_source != "unverified" and matched[1] and re.search(r"\d", app_haystack) and not (
     any(matches_target(v) for v in matched[1]) if version_tokens
     else any(form in version_haystack for v in matched[1] for form in target_forms(v))
 ):

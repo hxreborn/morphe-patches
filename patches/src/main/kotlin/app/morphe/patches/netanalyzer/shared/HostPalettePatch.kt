@@ -23,7 +23,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.netanalyzerFeaturesExtensionPatch
 
 private const val THEME = "MyApplicationTheme"
-private const val HOST_PALETTE_CLASS = "Lapp/hxreborn/extension/netanalyzer/HostPalette;"
+private const val HOST_PALETTE_CLASS = "Lapp/hxreborn/extension/netanalyzer/ui/HostPalette;"
 private const val CAPTURE_METHOD = "hxCapturePalette"
 private const val REGISTRATION_SEPARATOR = ";"
 private const val LIST_SEPARATOR = ","

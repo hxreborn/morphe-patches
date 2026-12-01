@@ -41,8 +41,6 @@ import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.SeekBar;
 
-import app.hxreborn.extension.ultimea.HostStyle;
-
 @SuppressLint("ViewConstructor")
 final class EqualizerGraph extends ViewGroup {
 

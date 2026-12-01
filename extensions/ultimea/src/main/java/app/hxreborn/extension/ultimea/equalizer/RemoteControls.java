@@ -26,8 +26,6 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.ultimea.HostStyle;
-
 final class RemoteControls {
 
     private static final String CONTROL_TAG = "hx_ultimea_remote_control";

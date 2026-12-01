@@ -32,7 +32,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.viberUnfiledChatsExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/UnfiledChats;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/folders/UnfiledChats;"
 private const val PREDEFINED_FOLDER_TYPE = 1
 private const val READ_ONLY_FOLDER_FLAGS = 7
 

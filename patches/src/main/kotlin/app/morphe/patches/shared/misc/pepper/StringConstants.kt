@@ -14,11 +14,13 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 internal fun Instruction.isStringConstant() = opcode == Opcode.CONST_STRING || opcode == Opcode.CONST_STRING_JUMBO
 
-internal fun MutableMethod.replaceStringConstants(old: String, new: String) {
+internal fun MutableMethod.replaceStringConstants(old: String, new: String) = replaceStringConstants(listOf(old), new)
+
+internal fun MutableMethod.replaceStringConstants(olds: Collection<String>, new: String) {
     implementation!!.instructions.withIndex()
         .filter { (_, instruction) ->
             instruction.isStringConstant() &&
-                (instruction as ReferenceInstruction).reference.let { (it as StringReference).string == old }
+                (instruction as ReferenceInstruction).reference.let { (it as StringReference).string in olds }
         }
         .forEach { (index, instruction) ->
             replaceInstruction(index, "const-string v${(instruction as OneRegisterInstruction).registerA}, \"$new\"")

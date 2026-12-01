@@ -65,8 +65,13 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         return row;
     }
 
-    void expandableRow(LinearLayout card, String title, String description) {
-        expandableRow(card, title, description, this.style.iconResource("hx_aliexpress_ic_expand"));
+    void expandableRow(LinearLayout card, String iconName, String title, String description) {
+        expandableRow(card, iconName, title, description, this.style.iconResource("hx_aliexpress_ic_expand"));
+    }
+
+    @Override
+    protected int resetIconResource() {
+        return this.style.iconResource("hx_aliexpress_ic_reset");
     }
 
 }

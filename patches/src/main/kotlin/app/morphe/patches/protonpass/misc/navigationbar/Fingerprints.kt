@@ -11,7 +11,6 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.anyInstruction
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.methodCall
@@ -23,8 +22,10 @@ import app.morphe.patches.shared.misc.proton.indexOfLastWriteOrNull
 import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -69,6 +70,13 @@ private object HomeBottomBarFingerprint : Fingerprint(
     ),
 )
 
+internal object MainActivityOnCreateFingerprint : Fingerprint(
+    definingClass = "Lproton/android/pass/ui/MainActivity;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+)
+
 internal fun matchHomeBottomBar(): Match {
     HomeBottomBarFingerprint.clearMatch()
     return HomeBottomBarFingerprint.match()
@@ -79,37 +87,34 @@ private object BottomBarSelectionFingerprint : Fingerprint(
     strings = listOf("Home", "Profile", "SecurityCenter", "ItemCreate", "None"),
 )
 
-internal fun bottomBarSelectionHome(): FieldReference {
-    val method = BottomBarSelectionFingerprint.match().method
-    val instructions = method.instructions.toList()
-    val home = instructions.indexOfFirst { (it as? ReferenceInstruction)?.reference.let { reference -> reference is StringReference && reference.string == "Home" } }
-    return instructions.drop(home).first { it.opcode == Opcode.SPUT_OBJECT }.getReference<FieldReference>()!!
+internal fun bottomBarSelections(): Map<String, FieldReference> {
+    val match = BottomBarSelectionFingerprint.match()
+    val type = match.classDef.type
+    val strings = mutableMapOf<Int, String>()
+    val named = mutableMapOf<Int, String>()
+    val fields = mutableMapOf<String, FieldReference>()
+    match.method.instructions.forEach { instruction ->
+        when (instruction.opcode) {
+            Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO -> strings[(instruction as OneRegisterInstruction).registerA] =
+                ((instruction as ReferenceInstruction).reference as StringReference).string
+            Opcode.INVOKE_DIRECT -> {
+                val constructor = instruction.getReference<MethodReference>()
+                if (constructor?.name == "<init>" && constructor.definingClass in setOf(type, "Ljava/lang/Enum;")) {
+                    val call = instruction as FiveRegisterInstruction
+                    strings[call.registerD]?.let { named[call.registerC] = it }
+                }
+            }
+            Opcode.SPUT_OBJECT -> {
+                val field = instruction.getReference<FieldReference>()
+                if (field?.type == type) {
+                    named[(instruction as OneRegisterInstruction).registerA]?.let { fields[it] = field }
+                }
+            }
+            else -> {}
+        }
+    }
+    return fields
 }
-
-internal val bottomNavigationItemCall = anyInstruction(
-    methodCall(parameters = listOf("L", "Z", "L", "L", "L", "Z", "L", "Z", "J", "J", "L", "I", "I"), returnType = "V"),
-    methodCall(parameters = listOf("L", "Z", "L", "L", "L", "Z", "Z", "J", "J", "L", "I"), returnType = "V"),
-)
-
-internal fun homeBottomBarSelection(home: FieldReference) =
-    fieldAccess(definingClass = home.definingClass, name = home.name, opcode = Opcode.SGET_OBJECT)
-
-internal fun homeBottomBarItemsFingerprint(home: FieldReference) = Fingerprint(
-    filters = listOf(homeBottomBarSelection(home), bottomNavigationItemCall),
-)
-
-internal object MainScaffoldFingerprint : Fingerprint(
-    strings = listOf("onInAppMessageBannerCTAClicked"),
-    filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC_RANGE,
-            parameters = listOf(
-                "L", "L", "L", "L", "L", "L", "I", "Z", "L", "F", "J", "J", "J", "J", "J", "L", "L", "I", "I", "I",
-            ),
-            returnType = "V",
-        ),
-    ),
-)
 
 internal object AppSnackbarHostFingerprint : Fingerprint(
     filters = listOf(
@@ -180,18 +185,6 @@ internal object FloatStateConstructorFingerprint : Fingerprint(
     name = "<init>",
     interfaces = listOf("Landroid/os/Parcelable;"),
     parameters = listOf("F"),
-)
-
-internal fun navigationInsetAnimationFingerprint(bar: MethodReference) = Fingerprint(
-    definingClass = bar.definingClass,
-    name = bar.name,
-    parameters = bar.parameterTypes.map(CharSequence::toString),
-    filters = listOf(
-        anyInstruction(
-            methodCall(parameters = listOf("F", "L", "Ljava/lang/String;", "L", "L", "I", "I"), returnType = "L"),
-            methodCall(parameters = listOf("F", "L", "Ljava/lang/String;", "L", "I", "I"), returnType = "L"),
-        ),
-    ),
 )
 
 internal fun scrollContentFingerprint(resourceName: String, modifier: String) = Fingerprint(
@@ -271,19 +264,6 @@ internal object PaddingValuesImplFingerprint : Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",
     strings = listOf("PaddingValues(start="),
-)
-
-internal fun nativeBottomNavigationFingerprint(outer: MethodReference) = Fingerprint(
-    definingClass = outer.definingClass,
-    name = outer.name,
-    parameters = outer.parameterTypes.map(CharSequence::toString),
-    filters = listOf(
-        methodCall(
-            definingClass = outer.definingClass,
-            parameters = listOf("L", "L", "J", "J", "F", "L", "L", "I"),
-            returnType = "V",
-        ),
-    ),
 )
 
 private const val BOOLEAN_STATE_WRITES = 2

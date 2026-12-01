@@ -1,4 +1,4 @@
-app/hxreborn/extension/netanalyzer/ChartView
-app/hxreborn/extension/netanalyzer/ChartView$Axis
-app/hxreborn/extension/netanalyzer/ChartView$Bar
-app/hxreborn/extension/netanalyzer/ValueFormatter
+app/hxreborn/extension/netanalyzer/chart/ChartView
+app/hxreborn/extension/netanalyzer/chart/ChartView$Axis
+app/hxreborn/extension/netanalyzer/chart/ChartView$Bar
+app/hxreborn/extension/netanalyzer/chart/ValueFormatter

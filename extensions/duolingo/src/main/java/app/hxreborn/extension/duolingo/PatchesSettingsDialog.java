@@ -22,11 +22,9 @@ package app.hxreborn.extension.duolingo;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -41,14 +39,11 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
-import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
-
-    private static final String UNKNOWN_VERSION = "unknown";
 
     private static final String SUBSCRIPTION_TITLE = "Subscription";
 
@@ -137,7 +132,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             this.rows.switchRow(learning, "hx_duolingo_ic_premium", AppliedPatches.UNLOCK_PREMIUM,
                     AppliedPatches.unlockPremiumName(), AppliedPatches.unlockPremiumDescription(),
                     switchSetting(AppliedPatches.UNLOCK_PREMIUM, RestartPolicy.REQUIRED));
-            this.rows.choiceRow(learning, "hx_duolingo_ic_premium", SUBSCRIPTION_TITLE, subscription.description,
+            this.rows.choiceRow(learning, "hx_duolingo_ic_subscription", SUBSCRIPTION_TITLE, subscription.description,
                     setting(PatchSettings.SUBSCRIPTION_KEY, RestartPolicy.REQUIRED, PatchSettings::subscription),
                     this::chooseSubscription);
         }
@@ -149,6 +144,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSection(column, "Learning", learning);
 
         LinearLayout app = this.rows.card();
+        if (AppliedPatches.amoledDarkTheme()) {
+            this.rows.switchRow(app, "hx_duolingo_ic_theme", AppliedPatches.AMOLED_DARK_THEME,
+                    AppliedPatches.amoledDarkThemeName(), AppliedPatches.amoledDarkThemeDescription(),
+                    switchSetting(AppliedPatches.AMOLED_DARK_THEME, RestartPolicy.REQUIRED));
+        }
         if (AppliedPatches.disableDynamicAppIcon()) {
             this.rows.switchRow(app, "hx_duolingo_ic_dynamic_icon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
                     AppliedPatches.disableDynamicAppIconName(), AppliedPatches.disableDynamicAppIconDescription(),
@@ -161,12 +161,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         addSection(column, "App", app);
 
+        column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
+                () -> refreshContent(this.scroll), this::requestRestart)));
+
         LinearLayout about = this.rows.card();
-        this.rows.actionRow(about, "hx_duolingo_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                () -> confirmReset(PatchSettings::resetToDefaults, () -> refreshContent(this.scroll),
-                        this::requestRestart));
-        this.rows.valueRow(about, "hx_duolingo_ic_info", "App version", appVersion());
-        this.rows.valueRow(about, "hx_duolingo_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
+        this.rows.versionRows(about, "hx_duolingo_ic_info", "hx_duolingo_ic_patches", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
         return column;
     }
@@ -177,15 +176,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         column.addView(this.rows.sectionHeader(title));
         column.addView(card);
-    }
-
-    private String appVersion() {
-        try {
-            return this.activity.getPackageManager().getPackageInfo(this.activity.getPackageName(), 0).versionName;
-        } catch (PackageManager.NameNotFoundException ex) {
-            Log.w(PatchSettings.LOG_TAG, "Package info lookup failed for " + this.activity.getPackageName(), ex);
-            return UNKNOWN_VERSION;
-        }
     }
 
     private RestartSetting switchSetting(String key, RestartPolicy policy) {

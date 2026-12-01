@@ -23,10 +23,13 @@ package app.hxreborn.extension.shared.patchesmenu;
 import android.app.AlertDialog;
 import android.graphics.Insets;
 import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.assertj.core.api.Assertions;
 import org.junit.Test;
@@ -42,6 +45,8 @@ import org.robolectric.util.ReflectionHelpers;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 28, 30 })
 public class PatchesSettingsActivityBaseTest {
+
+    private static final int DIALOG_CORNER_DP = 28;
 
     private static final int LEFT_INSET = 11;
 
@@ -141,6 +146,43 @@ public class PatchesSettingsActivityBaseTest {
         AlertDialog reset = (AlertDialog) ShadowAlertDialog.getLatestAlertDialog();
         Assertions.assertThat(findText(reset.getWindow().getDecorView(), activity.resetMessage)).isNotNull();
         Assertions.assertThat(activity.themeRequests).isEqualTo(1);
+    }
+
+    @Test
+    public void showChoiceValueAtRowEndAndOpenChoice() {
+        TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class)
+            .setup()
+            .get();
+        LinearLayout card = activity.rows().card();
+        RestartSetting setting = activity.setting("choice", RestartPolicy.LIVE, () -> "Dark");
+        RestartSetting[] shown = new RestartSetting[1];
+
+        activity.rows().choiceRow(card, 0, "Theme", null, "Dark", setting, (change) -> shown[0] = change);
+        View row = card.getChildAt(0);
+        TextView value = (TextView) findText(row, "Dark");
+        row.performClick();
+
+        Assertions.assertThat(value.getCurrentTextColor()).isEqualTo(activity.style().accent);
+        Assertions.assertThat(shown[0]).isSameAs(setting);
+    }
+
+    @Test
+    @Config(sdk = 30)
+    public void styleConfirmationAsMaterialDialog() {
+        TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class)
+            .setup()
+            .get();
+        View resetTitle = findText(installedScreen(activity), "Reset to defaults");
+        ((View) resetTitle.getParent().getParent()).performClick();
+
+        AlertDialog reset = (AlertDialog) ShadowAlertDialog.getLatestAlertDialog();
+        GradientDrawable surface = (GradientDrawable) reset.getWindow().getDecorView().getBackground();
+        Button confirm = reset.getButton(AlertDialog.BUTTON_POSITIVE);
+
+        Assertions.assertThat(surface.getCornerRadius()).isEqualTo((float) activity.style().dp(DIALOG_CORNER_DP));
+        Assertions.assertThat(surface.getColor().getDefaultColor()).isEqualTo(activity.style().cardSurface);
+        Assertions.assertThat(confirm.getCurrentTextColor()).isEqualTo(activity.style().accent);
+        Assertions.assertThat(confirm.isAllCaps()).isFalse();
     }
 
     @Test

@@ -1,0 +1,6 @@
+app/hxreborn/extension/pepper/navigation/BottomSpace
+app/hxreborn/extension/pepper/navigation/FloatingNavigationBar
+app/hxreborn/extension/pepper/navigation/NavigationBarPreview
+app/hxreborn/extension/pepper/navigation/NavigationBarSection
+app/hxreborn/extension/pepper/navigation/NavigationBarSetting
+app/hxreborn/extension/pepper/navigation/PageEdgeFill

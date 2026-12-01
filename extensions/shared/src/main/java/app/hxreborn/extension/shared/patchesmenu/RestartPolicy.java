@@ -22,6 +22,14 @@ package app.hxreborn.extension.shared.patchesmenu;
 
 public enum RestartPolicy {
 
-    LIVE, REQUIRED
+    LIVE, REQUIRED, ON_LEAVE;
+
+    boolean tracksChanges() {
+        return this != LIVE;
+    }
+
+    boolean promptsOnChange() {
+        return this == REQUIRED;
+    }
 
 }

@@ -24,6 +24,7 @@ import java.util.List;
 
 import android.view.View;
 
+import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
@@ -34,7 +35,7 @@ public final class UpgradePromotionRows {
 
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
         rows.add(
-                activity.switchRow(AppliedPatches.hideUpgradePromotionsName(),
+                activity.switchRow(PatchesIcons.REMOVE_SHOPPING_CART, AppliedPatches.hideUpgradePromotionsName(),
                         AppliedPatches.hideUpgradePromotionsDescription(), UpsellingVisibility.isHidden(), activity
                             .setting(UpsellingVisibility.KEY, RestartPolicy.REQUIRED, UpsellingVisibility::isHidden),
                         (hidden) -> UpsellingVisibility.setHidden(hidden)));

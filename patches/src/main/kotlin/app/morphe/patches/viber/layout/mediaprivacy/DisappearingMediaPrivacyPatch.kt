@@ -34,7 +34,7 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import app.morphe.patches.shared.misc.extension.viberDisappearingMediaPrivacyExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/viber/DisappearingMediaPrivacy;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/viber/privacy/DisappearingMediaPrivacy;"
 private const val UPDATE_READ_STATE = "$EXTENSION_CLASS->updateReadState(Ljava/lang/Object;Ljava/lang/String;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I"
 private const val SCREENSHOT_EVENT_PARAMETER = "p5"
 

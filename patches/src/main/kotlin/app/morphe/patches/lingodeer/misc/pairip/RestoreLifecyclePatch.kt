@@ -28,6 +28,7 @@ private const val EXCEPTION_HANDLER = "Ljava/lang/Thread${'$'}UncaughtExceptionH
 
 private val finishingActivityTypes = listOf(
     "Lcom/facebook/CustomTabMainActivity;",
+    "Lcom/facebook/FacebookActivity;",
     "Lcom/android/billingclient/api/ProxyBillingActivity;",
     "Lcom/android/billingclient/api/ProxyBillingActivityV2;",
     "Lcom/google/android/gms/auth/api/signin/internal/SignInHubActivity;",
@@ -36,10 +37,24 @@ private val finishingActivityTypes = listOf(
 )
 
 private val referencedTypes = listOf(
-    "Lim9;", "Li73;", "Lz79;", "Lm73;", "Ltpf;", "Lhgf;", "Ltre;", "Ljlb;", "Lwo3;", "Lje0;", "Ln56;",
-    "Ldu9;", "Leu9;", "Law8;", "Ltf0;", "Ls1;", "Lyyf;", "Lrs4;", "Lri0;", "Lfe9;", "Lo31;",
-    "Lu23;", "Lxcc;", "Leje;", "Lbp3;", "Lrr3;", "Lir3;", "Lvr3;", "Lxi7;", "Lfbg;",
+    "Lfh9;", "Lyc8;", "Lr79;", "Lu73;", "Lhsf;", "Lzif;", "Lvue;", "Lml2;", "Lko3;", "Lla5;", "Lrd0;", "Li66;",
+    "Lbu9;", "Lcu9;", "Lt78;", "Ldf0;", "Lht4;", "Lze6;", "Lvyh;", "Lit4;", "Ltu6;", "Lzuh;", "Ls3f;", "Lbi0;",
+    "Lae9;", "Lp21;", "Ld33;", "Lefc;", "Lgme;", "Lpo3;", "Ler3;", "Lvq3;", "Lir3;", "Lnj7;", "Lndg;", "Ls1;", "Lo0g;",
 )
+
+private fun koinInstance(type: String, register: String) = """
+    iget-object v0, v4, Lr79;->a:Lu73;
+    iget-object v0, v0, Lu73;->d:Ljava/lang/Object;
+    check-cast v0, Lhsf;
+    iget-object v0, v0, Lhsf;->e:Ljava/lang/Object;
+    check-cast v0, Lzif;
+    const-class v1, L$type;
+    invoke-static {v1}, Lvue;->a(Ljava/lang/Class;)Ld33;
+    move-result-object v1
+    invoke-virtual {v0, v1, v2, v2}, Lzif;->e(Ld33;Lefc;Lgme;)Ljava/lang/Object;
+    move-result-object $register
+    check-cast $register, L$type;
+"""
 
 private class CredentialFlowFailure(val type: String, val errorName: String, val sendFailure: String, val pendingFailure: String)
 
@@ -233,6 +248,7 @@ val restoreLifecyclePatch = patch {
                 :no_name
                 move-object v0, v2
                 :have_name
+                move-object v11, v0
                 if-eqz v0, :main_process
                 invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
                 move-result-object v1
@@ -240,21 +256,25 @@ val restoreLifecyclePatch = patch {
                 move-result v0
                 if-eqz v0, :done
                 :main_process
-                new-instance v0, Lim9;
-                const/4 v1, 0x3
-                invoke-direct {v0, p0, v1}, Lim9;-><init>(Ljava/lang/Object;B)V
-                sget-object v3, Li73;->M:Li73;
+                if-nez v11, :name_ready
+                invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+                move-result-object v11
+                :name_ready
+                new-instance v0, Lfh9;
+                const/4 v1, 0x4
+                invoke-direct {v0, p0, v1}, Lfh9;-><init>(Ljava/lang/Object;B)V
+                sget-object v3, Lyc8;->d:Lyc8;
                 monitor-enter v3
                 :try_start
-                new-instance v4, Lz79;
-                invoke-direct {v4}, Lz79;-><init>()V
-                sget-object v5, Li73;->N:Lm73;
+                new-instance v4, Lr79;
+                invoke-direct {v4}, Lr79;-><init>()V
+                sget-object v5, Lyc8;->e:Lu73;
                 if-nez v5, :already_started
-                iget-object v5, v4, Lz79;->a:Lm73;
-                sput-object v5, Li73;->N:Lm73;
-                invoke-virtual {v0, v4}, Lim9;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
-                iget-object v0, v4, Lz79;->a:Lm73;
-                invoke-virtual {v0}, Lm73;->w()V
+                iget-object v5, v4, Lr79;->a:Lu73;
+                sput-object v5, Lyc8;->e:Lu73;
+                invoke-virtual {v0, v4}, Lfh9;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+                iget-object v0, v4, Lr79;->a:Lu73;
+                invoke-virtual {v0}, Lu73;->v()V
                 :try_end
                 .catchall {:try_start .. :try_end} :unlock
                 monitor-exit v3
@@ -272,40 +292,26 @@ val restoreLifecyclePatch = patch {
                 monitor-exit v3
                 throw v0
                 :koin_started
-                iget-object v6, p0, $APPLICATION_CLASS->a:Lwo3;
-                iget-object v0, v4, Lz79;->a:Lm73;
-                iget-object v0, v0, Lm73;->d:Ljava/lang/Object;
-                check-cast v0, Ltpf;
-                iget-object v0, v0, Ltpf;->e:Ljava/lang/Object;
-                check-cast v0, Lhgf;
-                const-class v1, Lje0;
-                invoke-static {v1}, Ltre;->a(Ljava/lang/Class;)Lu23;
-                move-result-object v1
-                invoke-virtual {v0, v1, v2, v2}, Lhgf;->e(Lu23;Lxcc;Leje;)Ljava/lang/Object;
-                move-result-object v5
-                check-cast v5, Lje0;
+                iget-object v6, p0, $APPLICATION_CLASS->a:Lko3;
                 const/4 v9, 0x3
+                iget-object v0, v4, Lr79;->a:Lu73;
+                new-instance v7, Lla5;
+                const/16 v8, 0x10
+                invoke-direct {v7, v0, v2, v8}, Lla5;-><init>(Ljava/lang/Object;Lpo3;B)V
+                invoke-static {v6, v2, v2, v7, v9}, Lml2;->f0(Ler3;Lvq3;Lir3;Lnj7;I)Lndg;
+                ${koinInstance("rd0", "v5")}
                 const/4 v8, 0x0
-                new-instance v7, Ldu9;
-                invoke-direct {v7, p0, v2, v8}, Ldu9;-><init>(Lcom/lingo/app/LingoSkillApplication;Lbp3;B)V
-                invoke-static {v6, v2, v2, v7, v9}, Ljlb;->g0(Lrr3;Lir3;Lvr3;Lxi7;I)Lfbg;
-                new-instance v7, Leu9;
-                invoke-direct {v7, v5, p0, v2, v8}, Leu9;-><init>(Lje0;Lcom/lingo/app/LingoSkillApplication;Lbp3;B)V
-                invoke-static {v6, v2, v2, v7, v9}, Ljlb;->g0(Lrr3;Lir3;Lvr3;Lxi7;I)Lfbg;
-                new-instance v7, Leu9;
+                new-instance v7, Lbu9;
+                invoke-direct {v7, p0, v2, v8}, Lbu9;-><init>(Lcom/lingo/app/LingoSkillApplication;Lpo3;B)V
+                invoke-static {v6, v2, v2, v7, v9}, Lml2;->f0(Ler3;Lvq3;Lir3;Lnj7;I)Lndg;
+                new-instance v7, Lcu9;
+                invoke-direct {v7, v5, p0, v2, v8}, Lcu9;-><init>(Lrd0;Lcom/lingo/app/LingoSkillApplication;Lpo3;B)V
+                invoke-static {v6, v2, v2, v7, v9}, Lml2;->f0(Ler3;Lvq3;Lir3;Lnj7;I)Lndg;
+                new-instance v7, Lcu9;
                 const/4 v8, 0x1
-                invoke-direct {v7, v5, p0, v2, v8}, Leu9;-><init>(Lje0;Lcom/lingo/app/LingoSkillApplication;Lbp3;B)V
-                invoke-static {v6, v2, v2, v7, v9}, Ljlb;->g0(Lrr3;Lir3;Lvr3;Lxi7;I)Lfbg;
-                iget-object v0, v4, Lz79;->a:Lm73;
-                iget-object v0, v0, Lm73;->d:Ljava/lang/Object;
-                check-cast v0, Ltpf;
-                iget-object v0, v0, Ltpf;->e:Ljava/lang/Object;
-                check-cast v0, Lhgf;
-                const-class v1, Ln56;
-                invoke-static {v1}, Ltre;->a(Ljava/lang/Class;)Lu23;
-                move-result-object v1
-                invoke-virtual {v0, v1, v2, v2}, Lhgf;->e(Lu23;Lxcc;Leje;)Ljava/lang/Object;
-                move-result-object v10
+                invoke-direct {v7, v5, p0, v2, v8}, Lcu9;-><init>(Lrd0;Lcom/lingo/app/LingoSkillApplication;Lpo3;B)V
+                invoke-static {v6, v2, v2, v7, v9}, Lml2;->f0(Ler3;Lvq3;Lir3;Lnj7;I)Lndg;
+                ${koinInstance("i66", "v10")}
                 sget v0, $BUILD_VERSION->SDK_INT:I
                 const/16 v1, 0x1f
                 if-lt v0, v1, :no_night_mode
@@ -314,28 +320,49 @@ val restoreLifecyclePatch = patch {
                 move-result-object v0
                 check-cast v0, Landroid/app/UiModeManager;
                 if-eqz v0, :no_night_mode
-                new-instance v7, Law8;
-                const/16 v8, 0x9
-                invoke-direct {v7, v8, v2, v10, v0}, Law8;-><init>(BLbp3;Ljava/lang/Object;Ljava/lang/Object;)V
-                invoke-static {v6, v2, v2, v7, v9}, Ljlb;->g0(Lrr3;Lir3;Lvr3;Lxi7;I)Lfbg;
+                new-instance v7, Lt78;
+                const/16 v8, 0xb
+                invoke-direct {v7, v8, v2, v10, v0}, Lt78;-><init>(BLpo3;Ljava/lang/Object;Ljava/lang/Object;)V
+                invoke-static {v6, v2, v2, v7, v9}, Lml2;->f0(Ler3;Lvq3;Lir3;Lnj7;I)Lndg;
                 :no_night_mode
-                new-instance v0, Ltf0;
-                const/4 v8, 0x0
-                invoke-direct {v0, p0, v10, v8}, Ltf0;-><init>(Ljava/lang/Object;Ljava/lang/Object;B)V
+                ${koinInstance("i66", "v10")}
+                new-instance v0, Ldf0;
+                const/16 v8, 0xd
+                invoke-direct {v0, p0, v10, v8}, Ldf0;-><init>(Ljava/lang/Object;Ljava/lang/Object;B)V
                 invoke-static {}, Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()$EXCEPTION_HANDLER
                 move-result-object v1
                 if-eqz v1, :keep_handler
-                new-instance v7, Lrs4;
+                new-instance v7, Lht4;
                 const/4 v8, 0x1
-                invoke-direct {v7, v1, v8}, Lrs4;-><init>(${EXCEPTION_HANDLER}B)V
+                invoke-direct {v7, v1, v8}, Lht4;-><init>(${EXCEPTION_HANDLER}B)V
                 invoke-static {v7}, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler($EXCEPTION_HANDLER)V
                 :keep_handler
                 new-instance v1, Ls1;
                 const/16 v7, 0x8
                 invoke-direct {v1, v0, v7}, Ls1;-><init>(Ljava/lang/Object;B)V
-                new-instance v0, Lyyf;
-                invoke-direct {v0, v1}, Lyyf;-><init>(Ls1;)V
+                new-instance v0, Lo0g;
+                invoke-direct {v0, v1}, Lo0g;-><init>(Ls1;)V
                 invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+                invoke-static {}, Lze6;->l()V
+                invoke-static {}, Lze6;->m()V
+                invoke-static {}, Lze6;->n()V
+                invoke-static {}, Lvyh;->i()V
+                sget-object v0, Lit4;->a:Ljava/util/Set;
+                invoke-interface {v0, v11}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+                move-result v0
+                if-nez v0, :done
+                sget-object v0, Lvyh;->j:Ltu6;
+                sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+                iput-object v1, v0, Ltu6;->d:Ljava/lang/Object;
+                invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+                move-result-wide v3
+                iput-wide v3, v0, Ltu6;->b:J
+                sget-object v0, Lvyh;->b:Ljava/util/concurrent/atomic/AtomicBoolean;
+                invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+                move-result v0
+                if-eqz v0, :done
+                sget-object v0, Lzuh;->a:Lzuh;
+                invoke-static {v0}, Ls3f;->a(Ljava/lang/Object;)Ljava/lang/Throwable;
                 :done
                 return-void
             """,
@@ -354,21 +381,21 @@ val restoreLifecyclePatch = patch {
                 :no_state
                 move-object v1, v0
                 :have_session
-                iput-object v1, p0, $MAIN_ACTIVITY_CLASS->S:Ljava/lang/String;
-                iget-object v2, p0, $MAIN_ACTIVITY_CLASS->Q:Lfe9;
-                invoke-interface {v2}, Lfe9;->getValue()Ljava/lang/Object;
+                iput-object v1, p0, $MAIN_ACTIVITY_CLASS->Y:Ljava/lang/String;
+                iget-object v2, p0, $MAIN_ACTIVITY_CLASS->W:Lae9;
+                invoke-interface {v2}, Lae9;->getValue()Ljava/lang/Object;
                 move-result-object v2
-                check-cast v2, Lri0;
+                check-cast v2, Lbi0;
                 if-eqz v1, :session_restored
-                iget-object v3, v2, Lri0;->d:Lm73;
-                invoke-virtual {v2}, Lri0;->c()Ljava/lang/String;
+                iget-object v3, v2, Lbi0;->d:Lu73;
+                invoke-virtual {v2}, Lbi0;->c()Ljava/lang/String;
                 move-result-object v4
-                iget-object v5, v3, Lm73;->b:Ljava/lang/Object;
+                iget-object v5, v3, Lu73;->b:Ljava/lang/Object;
                 if-nez v5, :session_restored
                 invoke-static {v4, v1}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
                 move-result v4
                 if-nez v4, :session_restored
-                iput-object v1, v3, Lm73;->f:Ljava/lang/Object;
+                iput-object v1, v3, Lu73;->f:Ljava/lang/Object;
                 :session_restored
                 const/16 v2, 0xd
                 if-eqz p1, :from_intent
@@ -389,7 +416,7 @@ val restoreLifecyclePatch = patch {
                 :not_relogin
                 const/4 v1, 0x0
                 :have_relogin
-                iput-boolean v1, p0, $MAIN_ACTIVITY_CLASS->M:Z
+                iput-boolean v1, p0, $MAIN_ACTIVITY_CLASS->Q:Z
                 if-eqz p1, :uid_from_intent
                 const-string v1, "state_force_relogin_expected_uid"
                 invoke-virtual {p1, v1}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
@@ -402,8 +429,8 @@ val restoreLifecyclePatch = patch {
                 invoke-virtual {v1, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
                 move-result-object v1
                 :have_uid
-                iput-object v1, p0, $MAIN_ACTIVITY_CLASS->N:Ljava/lang/String;
-                invoke-super {p0, p1}, Lo31;->onCreate(Landroid/os/Bundle;)V
+                iput-object v1, p0, $MAIN_ACTIVITY_CLASS->R:Ljava/lang/String;
+                invoke-super {p0, p1}, Lp21;->onCreate(Landroid/os/Bundle;)V
                 return-void
             """,
         )

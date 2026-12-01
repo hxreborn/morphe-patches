@@ -47,6 +47,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.IOTOTOY,
         AppCompatibilities.JUJO,
         AppCompatibilities.KEEPA,
+        AppCompatibilities.KWGT,
         AppCompatibilities.LAGGUY_WALLPAPERS,
         AppCompatibilities.LED_BLINKER,
         AppCompatibilities.LINGODEER,
