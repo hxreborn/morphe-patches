@@ -31,6 +31,7 @@ import android.app.AlertDialog;
 import android.app.Application;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
@@ -50,18 +51,21 @@ import android.view.WindowInsets;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ScrollView;
-import android.widget.Switch;
 import android.widget.TextView;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.Setting;
 
+import app.hxreborn.extension.photoeditorpro.settings.PatchesSettingsRows;
+import app.hxreborn.extension.photoeditorpro.settings.PatchesSettingsStyle;
 import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.Dimensions;
-import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanelBase;
+import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
+import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
-public final class PatchPanel extends PatchesSettingsPanelBase {
+public final class PatchPanel extends PatchesSettingsDialogBase {
 
     static final int FG = Color.parseColor("#FFFFFF");
     static final int DIM = Color.parseColor("#8E8E93");
@@ -78,7 +82,7 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
 
     private static final String BUNDLE_VERSION = BuildConfig.BUNDLE_VERSION;
 
-    private static final int BG = Color.parseColor("#0B0B0D");
+    private static final int BG = PatchesSettingsStyle.PAGE;
 
     private static final int CARD_BG = Color.parseColor("#17171A");
 
@@ -108,6 +112,40 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
 
     private static final float DISABLED_ALPHA = 0.38f;
 
+    private static final String ICON_PREFIX = "hx_photoeditorpro_ic_";
+
+    private static final String ICON_HIDE_ADS = ICON_PREFIX + "ad_off";
+
+    private static final String ICON_UNLOCK_PREMIUM = ICON_PREFIX + "premium";
+
+    private static final String ICON_HIDE_SHARE = ICON_PREFIX + "share";
+
+    private static final String ICON_SHOW_AI_PROGRESS = ICON_PREFIX + "progress";
+
+    private static final String ICON_INSPECT_AI_REQUESTS = ICON_PREFIX + "bug";
+
+    private static final String ICON_OVERLAY_POSITION = ICON_PREFIX + "overlay";
+
+    private static final String ICON_OVERLAY_LINGER = ICON_PREFIX + "timer";
+
+    private static final String ICON_AI_REQUESTS = ICON_PREFIX + "requests";
+
+    private static final String ICON_SPOOF_SIGNATURE = ICON_PREFIX + "signature";
+
+    private static final String ICON_SPOOF_IOS_PLATFORM = ICON_PREFIX + "ios";
+
+    private static final String ICON_DISABLE_PUSH = ICON_PREFIX + "push_off";
+
+    private static final String ICON_SPEED_UP_AI_TOOLS = ICON_PREFIX + "speed";
+
+    private static final String ICON_APP_VERSION = ICON_PREFIX + "info";
+
+    private static final String ICON_PATCH_BUNDLE = ICON_PREFIX + "bundle";
+
+    private static final int CONTENT_INSET_DP = 16;
+
+    private static final int CONTENT_BOTTOM_PAD_DP = 24;
+
     private static final String GENERAL = "General";
 
     private static final String AI_TOOLS = "AI tools";
@@ -124,13 +162,25 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
 
     private static final String DISABLE_PUSH_KEY = "pep_disable_push";
 
-    private static final String[][] ALWAYS_ON = {
-            { SPOOF_SIGNATURE_KEY, "Spoof signature",
-                    "Spoofs the original app signature and disables the pairip client-side license check." },
-            { SPOOF_IOS_PLATFORM_KEY, "Spoof iOS platform",
+    private static final String SPEED_UP_AI_TOOLS_KEY = "pep_speed_up_ai_tools";
+
+    private static final String[][] APPLIED = {
+            { DISABLE_PUSH_KEY, ICON_DISABLE_PUSH, disablePushNotificationsName(),
+                    disablePushNotificationsDescription() },
+            { PatchSettings.HIDE_ADS.key, ICON_HIDE_ADS, hideAdsName(), hideAdsDescription() },
+            { PatchSettings.HIDE_SHARE.key, ICON_HIDE_SHARE, hideShareOptionsName(), hideShareOptionsDescription() },
+            { PatchSettings.LOG_ENDPOINTS.key, ICON_INSPECT_AI_REQUESTS, traceAiRequestsName(),
+                    traceAiRequestsDescription() },
+            { PatchSettings.SHOW_AI_PROGRESS.key, ICON_SHOW_AI_PROGRESS, showAiProgressName(),
+                    showAiProgressDescription() },
+            { SPEED_UP_AI_TOOLS_KEY, ICON_SPEED_UP_AI_TOOLS, speedUpAiToolsName(), speedUpAiToolsDescription() },
+            { SPOOF_IOS_PLATFORM_KEY, ICON_SPOOF_IOS_PLATFORM, "Spoof iOS platform",
                     "Sends the AI requests as the iOS app, which the server accepts without a Play Integrity "
                             + "token." },
-            { DISABLE_PUSH_KEY, disablePushNotificationsName(), disablePushNotificationsDescription() }, };
+            { SPOOF_SIGNATURE_KEY, ICON_SPOOF_SIGNATURE, "Spoof signature",
+                    "Spoofs the original app signature and disables the pairip client-side license check." },
+            { PatchSettings.UNLOCK_PREMIUM.key, ICON_UNLOCK_PREMIUM, unlockPremiumName(),
+                    unlockPremiumDescription() }, };
 
     private static final Set<String> SAFE_METHODS = Set.of("GET", "HEAD", "OPTIONS", "TRACE");
 
@@ -140,21 +190,34 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
     private static final float EQUAL_CONTRAST_LUMINANCE = (float) (Math.sqrt(1.05 * 0.05) - 0.05);
 
     private static final List<Entry> ENTRIES = List.of(
-            new Entry(PatchSettings.HIDE_ADS, GENERAL, hideAdsName(), hideAdsDescription()),
-            new Entry(PatchSettings.UNLOCK_PREMIUM, GENERAL, unlockPremiumName(), unlockPremiumDescription()),
-            new Entry(PatchSettings.HIDE_SHARE, GENERAL, hideShareOptionsName(), hideShareOptionsDescription()),
-            new Entry(PatchSettings.SHOW_AI_PROGRESS, AI_TOOLS, showAiProgressName(), showAiProgressDescription()),
-            new Entry(PatchSettings.LOG_ENDPOINTS, DIAGNOSTICS, traceAiRequestsName(), traceAiRequestsDescription()),
-            new Entry(PatchSettings.OVERLAY_POSITION, DIAGNOSTICS, "Live overlay position",
+            new Entry(PatchSettings.HIDE_ADS, GENERAL, ICON_HIDE_ADS, hideAdsName(), hideAdsDescription()),
+            new Entry(PatchSettings.UNLOCK_PREMIUM, GENERAL, ICON_UNLOCK_PREMIUM, unlockPremiumName(),
+                    unlockPremiumDescription()),
+            new Entry(PatchSettings.HIDE_SHARE, GENERAL, ICON_HIDE_SHARE, hideShareOptionsName(),
+                    hideShareOptionsDescription()),
+            new Entry(PatchSettings.SHOW_AI_PROGRESS, AI_TOOLS, ICON_SHOW_AI_PROGRESS, showAiProgressName(),
+                    showAiProgressDescription()),
+            new Entry(PatchSettings.LOG_ENDPOINTS, DIAGNOSTICS, ICON_INSPECT_AI_REQUESTS, traceAiRequestsName(),
+                    traceAiRequestsDescription()),
+            new Entry(PatchSettings.OVERLAY_POSITION, DIAGNOSTICS, ICON_OVERLAY_POSITION, "Live overlay position",
                     "Sets where the live network request list sits on the screen.", PatchSettings.LOG_ENDPOINTS),
-            new Entry(PatchSettings.OVERLAY_LINGER, DIAGNOSTICS, "Live overlay hold time",
+            new Entry(PatchSettings.OVERLAY_LINGER, DIAGNOSTICS, ICON_OVERLAY_LINGER, "Live overlay hold time",
                     "Sets the delay before the overlay disappears.", PatchSettings.LOG_ENDPOINTS));
 
-    private final Dialog dialog;
+    private final Activity activity;
 
-    private PatchPanel(Activity activity, Dialog dialog) {
-        super(activity);
-        this.dialog = dialog;
+    private final PatchesSettingsStyle style;
+
+    private final PatchesSettingsRows rows;
+
+    private final ScrollView scroll;
+
+    private PatchPanel(Activity activity) {
+        super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
+        this.activity = activity;
+        this.style = new PatchesSettingsStyle(activity);
+        this.rows = new PatchesSettingsRows(activity, this.style);
+        this.scroll = new ScrollView(activity);
     }
 
     public static String traceAiRequestsDescription() {
@@ -194,6 +257,14 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
     }
 
     public static String unlockPremiumName() {
+        return null;
+    }
+
+    public static String speedUpAiToolsName() {
+        return null;
+    }
+
+    public static String speedUpAiToolsDescription() {
         return null;
     }
 
@@ -332,12 +403,20 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
         return badge;
     }
 
-    @SuppressWarnings("deprecation")
     public static void show(Activity activity) {
-        Dialog dialog = new Dialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        new PatchPanel(activity).display();
+    }
 
-        dialog.setContentView(new PatchPanel(activity, dialog).createContent());
+    @SuppressWarnings("deprecation")
+    private void display() {
+        Dialog dialog = dialog();
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        this.scroll.setFillViewport(true);
+        refreshContent(this.scroll);
+        View screen = createScreen(this.style.appBar(TITLE, dialog::dismiss), this.scroll);
+        screen.setBackgroundColor(BG);
+        fitSystemBars(screen);
+        dialog.setContentView(screen);
         Window window = dialog.getWindow();
         if (window != null) {
             window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
@@ -349,18 +428,23 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
     }
 
     @Override
-    public View createContent() {
-        Activity activity = activity();
-        Dialog dialog = this.dialog;
-        LinearLayout root = createColumn();
-        root.setBackgroundColor(BG);
-        fitSystemBars(root);
-        root.addView(toolbar(activity, dialog, TITLE));
-
-        LinearLayout content = new LinearLayout(activity);
+    protected View createContent() {
+        LinearLayout content = new LinearLayout(this.activity);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(0, 0, 0, dp(activity, 24));
+        int inset = dp(this.activity, CONTENT_INSET_DP);
+        content.setPaddingRelative(inset, 0, inset, dp(this.activity, CONTENT_BOTTOM_PAD_DP));
+        addSettings(content);
+        addAbout(content);
+        addAppliedPatches(content);
+        return content;
+    }
 
+    @Override
+    protected void styleConfirmation(AlertDialog confirmation) {
+        MaterialDialogStyle.apply(confirmation, this.style);
+    }
+
+    private void addSettings(LinearLayout content) {
         List<Runnable> dependants = new ArrayList<>();
         Runnable syncDependants = () -> {
             for (Runnable dependant : dependants) {
@@ -369,24 +453,24 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
         };
 
         String previous = null;
+        LinearLayout card = null;
         for (Entry entry : ENTRIES) {
             if (!installed(entry.setting)) {
                 continue;
             }
-            View row;
-            if (entry.setting instanceof BooleanSetting) {
-                row = booleanRow(activity, entry, syncDependants);
-            } else if (entry.setting instanceof EnumSetting) {
-                row = choiceRow(activity, entry);
-            } else {
-                continue;
-            }
             if (!entry.category.equals(previous)) {
-                content.addView(sectionHeader(activity, entry.category));
+                card = this.rows.card();
+                content.addView(this.rows.sectionHeader(entry.category));
+                content.addView(card);
                 previous = entry.category;
             }
-            content.addView(divider(activity));
-            content.addView(row);
+            int index = card.getChildCount();
+            if (entry.setting instanceof BooleanSetting setting) {
+                addBooleanRow(card, entry, setting, syncDependants);
+            } else {
+                addChoiceRow(card, entry);
+            }
+            View row = card.getChildAt(index);
             if (entry.parent != null) {
                 dependants.add(() -> setRowEnabled(row, entry.parent.get()));
             }
@@ -394,33 +478,29 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
         syncDependants.run();
 
         if (installed(PatchSettings.SHOW_AI_PROGRESS) || installed(PatchSettings.LOG_ENDPOINTS)) {
-            content.addView(divider(activity));
-            content.addView(traceRow(activity, RequestLog.summary(), () -> RequestLog.show(activity)));
+            this.rows.pageRow(card, ICON_AI_REQUESTS, TRACE_ROW_TITLE, RequestLog.summary(),
+                    () -> RequestLog.show(this.activity));
         }
+    }
 
-        boolean anyAlwaysOn = false;
-        for (String[] item : ALWAYS_ON) {
-            if (!installed(item[0])) {
-                continue;
+    private void addAbout(LinearLayout content) {
+        LinearLayout about = this.rows.card();
+        this.rows.versionRows(about, ICON_APP_VERSION, ICON_PATCH_BUNDLE, BUNDLE_VERSION);
+        content.addView(this.rows.sectionHeader("About"));
+        content.addView(about);
+    }
+
+    private void addAppliedPatches(LinearLayout content) {
+        LinearLayout applied = this.rows.card();
+        for (String[] patch : APPLIED) {
+            if (installed(patch[0])) {
+                this.rows.patchRow(applied, patch[1], patch[2], patch[3]);
             }
-            if (!anyAlwaysOn) {
-                content.addView(sectionHeader(activity, "Always on"));
-                anyAlwaysOn = true;
-            }
-            content.addView(divider(activity));
-            content.addView(staticRow(activity, item[1], item[2]));
         }
-
-        content.addView(sectionHeader(activity, "About"));
-        content.addView(divider(activity));
-        content.addView(staticRow(activity, "App version", appVersion(activity)));
-
-        ScrollView scroll = new ScrollView(activity);
-        scroll.setFillViewport(true);
-        scroll.addView(content);
-        addWeightedContent(root, scroll);
-
-        return root;
+        if (applied.getChildCount() > 0) {
+            content.addView(this.rows.sectionHeader("Applied patches"));
+            content.addView(applied);
+        }
     }
 
     private static void stackAbove(Activity activity, ListView list, View row) {
@@ -473,28 +553,6 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
         bar.addView(title);
 
         return bar;
-    }
-
-    private static View booleanRow(Activity activity, Entry entry, Runnable onChange) {
-        BooleanSetting setting = (BooleanSetting) entry.setting;
-        LinearLayout row = flatRow(activity);
-        row.addView(labels(activity, entry.title, entry.summary));
-
-        Switch toggle = new Switch(activity);
-        toggle.setChecked(setting.get());
-        toggle.setClickable(false);
-        toggle.setFocusable(false);
-        tint(toggle);
-        row.addView(toggle);
-
-        row.setContentDescription(entry.title + ". " + entry.summary);
-        row.setOnClickListener((v) -> {
-            boolean next = !toggle.isChecked();
-            toggle.setChecked(next);
-            setting.save(next);
-            onChange.run();
-        });
-        return row;
     }
 
     private static TextView title(Activity activity, String text) {
@@ -557,56 +615,44 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
         return block;
     }
 
+    private void addBooleanRow(LinearLayout card, Entry entry, BooleanSetting setting, Runnable onChange) {
+        this.rows.switchRow(card, entry.icon, entry.title, entry.summary, setting.get(),
+                setting(setting.key, RestartPolicy.LIVE, setting::get), (checked) -> {
+                    setting.save(checked);
+                    onChange.run();
+                });
+    }
+
     @SuppressWarnings({ "unchecked", "DataFlowIssue" })
-    private static View choiceRow(Activity activity, Entry entry) {
+    private void addChoiceRow(LinearLayout card, Entry entry) {
         EnumSetting<Enum<?>> setting = (EnumSetting<Enum<?>>) entry.setting;
         Enum<?>[] choices = setting.get().getDeclaringClass().getEnumConstants();
-
-        LinearLayout row = flatRow(activity);
-        row.addView(labels(activity, entry.title, entry.summary));
-
-        TextView value = new TextView(activity);
-        value.setTextColor(ACCENT);
-        value.setTextSize(TypedValue.COMPLEX_UNIT_SP, TITLE_SP);
-        value.setText(setting.get().toString());
-        row.addView(value);
-
         String[] items = new String[choices.length];
         for (int i = 0; i < choices.length; i++) {
             items[i] = choices[i].toString();
         }
-        row.setContentDescription(entry.title + ". " + entry.summary);
-        row.setOnClickListener(
-                (v) -> new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle(entry.title)
-                    .setItems(items, (dialog, which) -> {
-                        setting.save(choices[which]);
-                        value.setText(items[which]);
-                    })
-                    .show());
-        return row;
+        int index = card.getChildCount();
+        this.rows.choiceRow(card, entry.icon, entry.title, entry.summary, setting.get().toString(),
+                setting(setting.key, RestartPolicy.LIVE, setting::get),
+                (restart) -> showChoices(entry.title, items, (dialog, which) -> {
+                    setting.save(choices[which]);
+                    LinearLayout row = (LinearLayout) card.getChildAt(index);
+                    ((TextView) row.getChildAt(row.getChildCount() - 1)).setText(items[which]);
+                    restart.changed();
+                }));
+    }
+
+    private void showChoices(String title, String[] items, DialogInterface.OnClickListener onPick) {
+        AlertDialog dialog = new AlertDialog.Builder(this.activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(title)
+            .setItems(items, onPick)
+            .show();
+        styleConfirmation(dialog);
     }
 
     private static void setRowEnabled(View row, boolean enabled) {
         row.setEnabled(enabled);
         row.setAlpha((enabled) ? 1f : DISABLED_ALPHA);
-    }
-
-    private static View traceRow(Activity activity, String summaryText, Runnable onOpen) {
-        LinearLayout row = flatRow(activity);
-        row.setPadding(dp(activity, SIDE_PAD_DP), dp(activity, 16), dp(activity, SIDE_PAD_DP), dp(activity, 16));
-        row.addView(labels(activity, TRACE_ROW_TITLE, summaryText));
-        row.addView(chevron(activity));
-        row.setContentDescription(TRACE_ROW_TITLE + ". " + summaryText);
-        row.setOnClickListener((v) -> onOpen.run());
-        return row;
-    }
-
-    private static View staticRow(Activity activity, String titleText, String summaryText) {
-        LinearLayout row = flatRow(activity);
-        row.setPadding(dp(activity, SIDE_PAD_DP), dp(activity, 16), dp(activity, SIDE_PAD_DP), dp(activity, 16));
-        row.addView(labels(activity, titleText, summaryText));
-        return row;
     }
 
     static LinearLayout logBody(Activity activity) {
@@ -713,28 +759,13 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
         return (drawable != null) ? drawable : new ColorDrawable(Color.TRANSPARENT);
     }
 
-    private static String appVersion(Activity activity) {
-        try {
-            return activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
-        } catch (Exception ex) {
-            return "unknown";
-        }
-    }
-
-    private static void tint(Switch toggle) {
-        int[][] states = { { android.R.attr.state_checked }, {} };
-        toggle.setThumbTintList(
-                new android.content.res.ColorStateList(states, new int[] { ACCENT, Color.parseColor("#B0B0B6") }));
-        toggle.setTrackTintList(new android.content.res.ColorStateList(states,
-                new int[] { Color.argb(130, Color.red(ACCENT), Color.green(ACCENT), Color.blue(ACCENT)),
-                        Color.parseColor("#4A4A50"), }));
-    }
-
     private static final class Entry {
 
         final Setting<?> setting;
 
         final String category;
+
+        final String icon;
 
         final String title;
 
@@ -742,13 +773,14 @@ public final class PatchPanel extends PatchesSettingsPanelBase {
 
         final BooleanSetting parent;
 
-        Entry(Setting<?> setting, String category, String title, String summary) {
-            this(setting, category, title, summary, null);
+        Entry(Setting<?> setting, String category, String icon, String title, String summary) {
+            this(setting, category, icon, title, summary, null);
         }
 
-        Entry(Setting<?> setting, String category, String title, String summary, BooleanSetting parent) {
+        Entry(Setting<?> setting, String category, String icon, String title, String summary, BooleanSetting parent) {
             this.setting = setting;
             this.category = category;
+            this.icon = icon;
             this.title = title;
             this.summary = summary;
             this.parent = parent;
