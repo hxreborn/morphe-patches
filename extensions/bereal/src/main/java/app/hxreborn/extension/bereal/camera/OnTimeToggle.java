@@ -20,12 +20,11 @@
  */
 package app.hxreborn.extension.bereal.camera;
 
+import java.lang.ref.WeakReference;
 import java.time.Instant;
 
-import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.res.ColorStateList;
-import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.Typeface;
@@ -46,14 +45,9 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.bereal.PatchContext;
 import app.hxreborn.extension.bereal.PatchSettings;
-import app.hxreborn.extension.bereal.gallery.CameraScreenState;
 import app.hxreborn.extension.bereal.settings.SettingsStyle;
 import app.hxreborn.extension.shared.Dimensions;
 
-/**
- * While "Remove late flag" is on, shows a pill on the review screen after a late BeReal is taken. Each photo starts
- * as on time; the pill switches that post to late.
- */
 @SuppressWarnings("unused")
 public final class OnTimeToggle {
 
@@ -65,7 +59,6 @@ public final class OnTimeToggle {
 
     private static final int TITLE_ROW_CENTER_DP = 32;
 
-    /** Matches the inset of BeReal's back arrow on the other side of the title row. */
     private static final int END_DP = 20;
 
     private static final int ICON_DP = 16;
@@ -74,18 +67,13 @@ public final class OnTimeToggle {
 
     private static final int GAP_DP = 6;
 
-    /** A faint grey on the black review screen, like BeReal's own chips there, so "Late" still reads as a button. */
     private static final int OFF_FILL = 0x26FFFFFF;
 
     private static final int RIPPLE = 0x33808080;
 
-    private static volatile OnTimeToggle active;
+    private static WeakReference<OnTimeToggle> active = new WeakReference<>(null);
 
-    /** A photo was taken since the viewfinder was last on screen. */
-    private static volatile boolean captured;
-
-    /** This photo's choice, or null for the default (on time). */
-    private static volatile Boolean choice;
+    private static volatile boolean sendsLate;
 
     private final Activity activity;
 
@@ -157,8 +145,10 @@ public final class OnTimeToggle {
         return 0;
     }
 
-    /** Called when the camera screen binds its camera. */
     public static void cameraOpened(Object cameraViewModel, Object hostContext, Object lifecycleOwner) {
+        if (!PatchSettings.REMOVE_LATE_FLAG.get()) {
+            return;
+        }
         final Activity activity = PatchContext.activityFor(hostContext);
         if (activity == null) {
             return;
@@ -168,47 +158,38 @@ public final class OnTimeToggle {
             if (content == null || activity.isFinishing()) {
                 return;
             }
-            final OnTimeToggle current = active;
+            final OnTimeToggle current = active.get();
             if (current != null && current.content == content && current.cameraViewModel == cameraViewModel
-                    && current.lifecycleOwner == lifecycleOwner && content.findViewWithTag(VIEW_TAG) != null) {
+                    && (lifecycleOwner == null || current.lifecycleOwner == lifecycleOwner)
+                    && content.findViewWithTag(VIEW_TAG) != null) {
                 return;
             }
             if (current != null) {
                 current.remove();
             }
-            active = new OnTimeToggle(activity, content, lifecycleOwner, cameraViewModel);
-            active.attach();
+            final OnTimeToggle toggle = new OnTimeToggle(activity, content, lifecycleOwner, cameraViewModel);
+            active = new WeakReference<>(toggle);
+            toggle.attach();
         });
     }
 
-    /** Called for each photo BeReal processes after a capture. */
     public static void photoCaptured() {
-        captured = true;
+        sendsLate = false;
     }
 
-    /** Whether the main BeReal being sent goes out as on time. */
     static boolean sendsOnTime() {
-        if (!PatchSettings.REMOVE_LATE_FLAG.get()) {
-            return false;
-        }
-        final Boolean value = choice;
-        return (value == null) || value;
+        return PatchSettings.REMOVE_LATE_FLAG.get() && !sendsLate;
     }
 
     static void choose(boolean onTime) {
-        choice = onTime;
-    }
-
-    static void newCapture() {
-        captured = false;
-        choice = null;
+        sendsLate = !onTime;
     }
 
     private void attach() {
         final FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 dp(HEIGHT_DP), Gravity.TOP | Gravity.END);
         params.setMarginEnd(dp(END_DP));
-        params.topMargin = titleRowTop(statusBarHeight());
+        params.topMargin = titleRowTop(0);
         this.content.addView(this.pill, params);
         this.pill.requestApplyInsets();
         this.handler.postDelayed(this.hostStateCheck, HOST_STATE_CHECK_MS);
@@ -221,8 +202,8 @@ public final class OnTimeToggle {
         this.removed = true;
         this.handler.removeCallbacks(this.hostStateCheck);
         this.content.removeView(this.pill);
-        if (active == this) {
-            active = null;
+        if (active.get() == this) {
+            active.clear();
         }
     }
 
@@ -235,20 +216,19 @@ public final class OnTimeToggle {
             remove();
             return;
         }
-        final boolean viewfinder = CameraScreenState.previewLive(this.cameraViewModel)
-                && CameraScreenState.hasVisibleViewfinder(this.content);
-        if (viewfinder) {
-            newCapture();
-        }
-        final boolean enabled = PatchSettings.REMOVE_LATE_FLAG.get();
-        final boolean screenActive = CameraScreenState.lifecycleActive(this.lifecycleOwner);
-        final boolean late = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && LateFlag.lateForMainPost(Instant.now());
-        final boolean show = enabled && captured && !viewfinder && screenActive && late;
-        if (show) {
+        final boolean show = offersChoice();
+        if (show && this.pill.getVisibility() != View.VISIBLE) {
             render();
         }
         this.pill.setVisibility(show ? View.VISIBLE : View.GONE);
         this.handler.postDelayed(this.hostStateCheck, HOST_STATE_CHECK_MS);
+    }
+
+    private boolean offersChoice() {
+        return PatchSettings.REMOVE_LATE_FLAG.get() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                && CameraScreenState.reviewing(this.cameraViewModel)
+                && CameraScreenState.displaysLateBy(this.cameraViewModel) && LateFlag.isLate(Instant.now())
+                && CameraScreenState.lifecycleActive(this.lifecycleOwner);
     }
 
     private void flip() {
@@ -262,11 +242,9 @@ public final class OnTimeToggle {
         final int text = onTime ? Color.BLACK : Color.WHITE;
         this.label.setText(onTime ? "On time" : "Late");
         this.label.setTextColor(text);
-        // The host icon comes with a colour filter, which wins over a tint list, so replace the filter.
         this.icon.setColorFilter(text, PorterDuff.Mode.SRC_IN);
         this.pill.setBackground(background(onTime ? Color.WHITE : OFF_FILL));
-        this.pill.setContentDescription(onTime
-                ? "Sends this BeReal as on time. Tap to send it as late."
+        this.pill.setContentDescription(onTime ? "Sends this BeReal as on time. Tap to send it as late."
                 : "Sends this BeReal as late. Tap to send it as on time.");
     }
 
@@ -291,13 +269,6 @@ public final class OnTimeToggle {
 
     private int titleRowTop(int statusBarInset) {
         return statusBarInset + dp(TITLE_ROW_CENTER_DP) - dp(HEIGHT_DP) / 2;
-    }
-
-    @SuppressLint({ "DiscouragedApi", "InternalInsetResource" })
-    private int statusBarHeight() {
-        final Resources resources = this.activity.getResources();
-        final int id = resources.getIdentifier("status_bar_height", "dimen", "android");
-        return (id != 0) ? resources.getDimensionPixelSize(id) : dp(24);
     }
 
     private int dp(float value) {

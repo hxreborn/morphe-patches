@@ -24,7 +24,6 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
-import java.lang.reflect.Field;
 import java.time.Instant;
 
 import app.hxreborn.extension.bereal.PatchSettings;
@@ -54,15 +53,10 @@ public final class LateFlagTest {
     }
 
     @After
-    public void restoreDefaults() throws ReflectiveOperationException {
-        LateFlag.onMoment(null);
-        final Field timer = LateFlag.class.getDeclaredField("timerWindow");
-        timer.setAccessible(true);
-        timer.set(null, null);
-        OnTimeToggle.newCapture();
+    public void restoreDefaults() {
+        LateFlag.resetWindows();
+        OnTimeToggle.photoCaptured();
         PatchSettings.REMOVE_LATE_FLAG.save(false);
-        RuntimeEnvironment.getApplication().getSharedPreferences("hxreborn_bereal_late_flag", 0).edit().clear()
-                .commit();
     }
 
     @Test
@@ -100,7 +94,7 @@ public final class LateFlagTest {
         OnTimeToggle.choose(false);
 
         // when
-        OnTimeToggle.newCapture();
+        OnTimeToggle.photoCaptured();
 
         // then
         assertTrue(OnTimeToggle.sendsOnTime());
@@ -112,8 +106,8 @@ public final class LateFlagTest {
         LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
 
         // then
-        assertFalse(LateFlag.lateForMainPost(START.plusSeconds(30)));
-        assertTrue(LateFlag.lateForMainPost(END.plusSeconds(3600)));
+        assertFalse(LateFlag.isLate(START.plusSeconds(30)));
+        assertTrue(LateFlag.isLate(END.plusSeconds(3600)));
     }
 
     @Test
@@ -122,8 +116,8 @@ public final class LateFlagTest {
         LateFlag.onTimer(START.toEpochMilli(), END.toEpochMilli());
 
         // then
-        assertFalse(LateFlag.lateForMainPost(START.plusSeconds(30)));
-        assertTrue(LateFlag.lateForMainPost(END.plusSeconds(3600)));
+        assertFalse(LateFlag.isLate(START.plusSeconds(30)));
+        assertTrue(LateFlag.isLate(END.plusSeconds(3600)));
     }
 
     @Test
@@ -137,7 +131,7 @@ public final class LateFlagTest {
         LateFlag.onTimer(nextStart.toEpochMilli(), nextStart.plusSeconds(120).toEpochMilli());
 
         // then
-        assertTrue(LateFlag.lateForMainPost(nextStart.plusSeconds(3600)));
+        assertTrue(LateFlag.isLate(nextStart.plusSeconds(3600)));
     }
 
     @Test
@@ -146,17 +140,7 @@ public final class LateFlagTest {
         LateFlag.onTimer(END.toEpochMilli(), START.toEpochMilli());
 
         // then
-        assertFalse(LateFlag.lateForMainPost(END.plusSeconds(3600)));
-    }
-
-    @Test
-    public void stopsOfferingTheChoiceAfterTheMainPost() {
-        // given
-        LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
-        LateFlag.takenAt(new Timestamp(END.plusSeconds(3600)), true);
-
-        // then
-        assertFalse(LateFlag.lateForMainPost(END.plusSeconds(7200)));
+        assertFalse(LateFlag.isLate(END.plusSeconds(3600)));
     }
 
     @Test
@@ -170,7 +154,7 @@ public final class LateFlagTest {
         LateFlag.onMoment(new Moment(new Timestamp(nextStart), new Timestamp(nextStart.plusSeconds(120))));
 
         // then
-        assertTrue(LateFlag.lateForMainPost(nextStart.plusSeconds(3600)));
+        assertTrue(LateFlag.isLate(nextStart.plusSeconds(3600)));
     }
 
     @Test

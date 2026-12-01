@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.bereal.gallery;
+package app.hxreborn.extension.bereal.camera;
 
 import java.io.Serializable;
 import java.lang.reflect.Field;
@@ -39,6 +39,14 @@ public final class CameraScreenState {
     private static Field surfaceField;
 
     private CameraScreenState() {
+    }
+
+    public static boolean reviewing(Object cameraViewModel) {
+        return false;
+    }
+
+    public static boolean displaysLateBy(Object cameraViewModel) {
+        return false;
     }
 
     public static boolean lifecycleActive(Object owner) {

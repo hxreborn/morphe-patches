@@ -12,9 +12,11 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getFreeRegisterProvider
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.bereal.misc.gallery.CameraViewModelFingerprint
 import app.morphe.patches.bereal.misc.gallery.CapturedPhotoTransformFingerprint
 import app.morphe.patches.bereal.misc.gallery.cameraBindFingerprint
+import app.morphe.patches.bereal.misc.gallery.cameraScreenStatePatch
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
 import app.morphe.patches.bereal.misc.settings.settingsPatch
@@ -55,7 +57,6 @@ private fun addOnTimeToggle() {
         0,
         "invoke-static { }, $ON_TIME_TOGGLE_CLASS->photoCaptured()V",
     )
-    // The late check only runs at send, so the toggle learns the moment from BeReal's countdown timer.
     val timerInfo = TimerInfoToStringFingerprint.match().classDef
     mutableClassDefBy(timerInfo.type).methods.single { method ->
         method.name == "<init>" && method.parameterTypes.map { it.toString() } == listOf("J", "J", "Z")
@@ -72,7 +73,7 @@ val removeLateFlagPatch: Patch = patch(
         "a toggle on the photo lets you send that post as late instead.",
 ) {
     compatibleWith(AppCompatibilities.BEREAL)
-    dependsOn(settingsPatch)
+    dependsOn(settingsPatch, cameraScreenStatePatch)
 
     execute {
         markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}camera/LateFlag;", removeLateFlagPatch)
