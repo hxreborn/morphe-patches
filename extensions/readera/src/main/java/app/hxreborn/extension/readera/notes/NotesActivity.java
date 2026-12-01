@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.notes;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -62,6 +62,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.readera.PatchSettings;
 import app.hxreborn.extension.shared.Dimensions;
 import app.hxreborn.extension.shared.HostedComponents;
 

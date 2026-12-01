@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.speech.screenlock;
 
 import android.app.Activity;
 import android.app.KeyguardManager;
@@ -41,6 +41,8 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowToast;
+
+import app.hxreborn.extension.readera.PatchSettings;
 
 @SuppressWarnings({ "resource", "deprecation" })
 @RunWith(RobolectricTestRunner.class)

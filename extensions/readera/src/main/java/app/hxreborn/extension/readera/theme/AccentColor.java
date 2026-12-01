@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.theme;
 
 import java.io.File;
 import java.io.IOException;
@@ -36,13 +36,14 @@ import android.os.Build;
 import android.os.ParcelFileDescriptor;
 import android.util.Log;
 
+import app.hxreborn.extension.readera.PatchSettings;
 import app.hxreborn.extension.shared.ColorEntries;
 import app.hxreborn.extension.shared.ColorResourceTable;
 
 @SuppressWarnings("unused")
 public final class AccentColor {
 
-    static final String TITLE = "Accent color";
+    public static final String TITLE = "Accent color";
 
     private static final String TABLE_PREFIX = "hx_readera_accent_";
 
@@ -106,11 +107,11 @@ public final class AccentColor {
         return (tableApk != null) ? accent : stockColor;
     }
 
-    static int stockAccent() {
+    public static int stockAccent() {
         return stockAccent;
     }
 
-    static int menuAccent() {
+    public static int menuAccent() {
         if (tableApk != null) {
             return accent;
         }

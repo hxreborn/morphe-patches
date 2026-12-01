@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.speech.filter;
 
 import android.app.AlertDialog;
 import android.content.Context;
@@ -26,12 +26,14 @@ import android.content.SharedPreferences;
 import android.text.InputType;
 import android.widget.EditText;
 
+import app.hxreborn.extension.readera.PatchSettings;
+
 @SuppressWarnings("unused")
 public final class SpeechFilterSettings {
 
-    static final String TITLE = "Omit words and symbols";
+    public static final String TITLE = "Omit words and symbols";
 
-    static final String OMITTED_TEXT = "omitted_text";
+    public static final String OMITTED_TEXT = "omitted_text";
 
     private static final int EDITOR_LINES = 6;
 
@@ -48,11 +50,11 @@ public final class SpeechFilterSettings {
         return savedFilter(context).filter(text);
     }
 
-    static void open(Context context, Runnable saved) {
+    public static void open(Context context, Runnable saved) {
         new SpeechFilterSettings(context).edit(saved);
     }
 
-    static int count(Context context) {
+    public static int count(Context context) {
         return savedFilter(context).entryCount();
     }
 

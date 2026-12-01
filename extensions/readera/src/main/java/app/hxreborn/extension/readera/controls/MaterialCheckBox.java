@@ -18,14 +18,18 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.controls;
 
-import android.view.View;
+import android.content.Context;
+import android.util.AttributeSet;
+import android.widget.CheckBox;
 
-import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+@SuppressWarnings("unused")
+public final class MaterialCheckBox extends CheckBox {
 
-interface ChoiceSelection {
-
-    void show(View anchor, RestartSetting change);
+    public MaterialCheckBox(Context context, AttributeSet attributes) {
+        super(context, attributes);
+        MaterialControls.styleButton(this, false);
+    }
 
 }

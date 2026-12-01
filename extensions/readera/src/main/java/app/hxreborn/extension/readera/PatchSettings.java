@@ -25,19 +25,21 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 
+import app.hxreborn.extension.readera.speech.screenlock.SpeechScreenLock;
+
 public final class PatchSettings {
 
     public static final String LOG_TAG = "hxReadEra";
 
-    static final String PREFERENCES_NAME = "hx_readera_patches";
+    public static final String PREFERENCES_NAME = "hx_readera_patches";
+
+    public static final String FOOTNOTES = "pref_tts_speak_notes";
+
+    public static final String SKIP_HEADERS = "pref_tts_skip_colontitles";
+
+    public static final String FULL_LIBRARY = "pref_full_library";
 
     static final String SPEECH_PREFERENCES_NAME = "hx_readera_speech";
-
-    static final String FOOTNOTES = "pref_tts_speak_notes";
-
-    static final String SKIP_HEADERS = "pref_tts_skip_colontitles";
-
-    static final String FULL_LIBRARY = "pref_full_library";
 
     private PatchSettings() {
     }
@@ -51,12 +53,12 @@ public final class PatchSettings {
     static void reloadNativeSettings() {
     }
 
-    static boolean nativeEnabled(String key, boolean fallback) {
+    public static boolean nativeEnabled(String key, boolean fallback) {
         SharedPreferences preferences = nativePreferences();
         return preferences != null && preferences.getBoolean(key, fallback);
     }
 
-    static void setNativeEnabled(String key, boolean enabled) {
+    public static void setNativeEnabled(String key, boolean enabled) {
         SharedPreferences preferences = nativePreferences();
         if (preferences != null) {
             preferences.edit().putBoolean(key, enabled).apply();
@@ -64,12 +66,12 @@ public final class PatchSettings {
         }
     }
 
-    static String appliedPatches() {
+    public static String appliedPatches() {
         return "";
     }
 
     @SuppressLint("ApplySharedPref")
-    static void resetToDefaults() {
+    public static void resetToDefaults() {
         Context context = application();
         if (context != null) {
             SpeechScreenLock.removeAdmin(context);
@@ -95,7 +97,7 @@ public final class PatchSettings {
         }
     }
 
-    static SharedPreferences preferences(Context context) {
+    public static SharedPreferences preferences(Context context) {
         return context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 

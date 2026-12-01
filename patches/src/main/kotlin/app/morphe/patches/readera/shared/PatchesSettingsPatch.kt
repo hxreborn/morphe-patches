@@ -28,8 +28,8 @@ import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.readeraSettingsExtensionPatch
 
 internal const val READERA_SETTINGS = "Lapp/hxreborn/extension/readera/PatchSettings;"
-private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.readera.PatchesSettingsActivity"
-private const val SETTINGS_ACTIVITY_TYPE = "Lapp/hxreborn/extension/readera/PatchesSettingsActivity;"
+private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.readera.settings.PatchesSettingsActivity"
+private const val SETTINGS_ACTIVITY_TYPE = "Lapp/hxreborn/extension/readera/settings/PatchesSettingsActivity;"
 private const val SETTINGS_STYLE = "hx_readera_settings"
 private const val SETTINGS_THEME = "@android:style/Theme.DeviceDefault.NoActionBar"
 private const val PREFERENCES_ACTIVITY = "org.readera.pref.PrefsActivity"

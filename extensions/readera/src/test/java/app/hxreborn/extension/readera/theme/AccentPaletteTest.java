@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.theme;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -31,6 +31,8 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+
+import app.hxreborn.extension.readera.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
 public final class AccentPaletteTest {

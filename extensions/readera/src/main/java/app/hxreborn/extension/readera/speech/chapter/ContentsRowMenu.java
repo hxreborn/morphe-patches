@@ -22,8 +22,8 @@ package app.hxreborn.extension.readera.speech.chapter;
 
 import android.view.View;
 
-import app.hxreborn.extension.readera.MaterialMenu;
-import app.hxreborn.extension.readera.SettingsStyle;
+import app.hxreborn.extension.readera.settings.MaterialMenu;
+import app.hxreborn.extension.readera.settings.SettingsStyle;
 import app.hxreborn.extension.readera.speech.ChapterReader;
 
 final class ContentsRowMenu implements View.OnLongClickListener {

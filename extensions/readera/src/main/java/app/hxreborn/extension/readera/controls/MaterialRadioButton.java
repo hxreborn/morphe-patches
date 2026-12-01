@@ -18,20 +18,18 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.controls;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.widget.CheckBox;
-
-import app.hxreborn.extension.readera.controls.MaterialControls;
+import android.widget.RadioButton;
 
 @SuppressWarnings("unused")
-public final class MaterialCheckBox extends CheckBox {
+public final class MaterialRadioButton extends RadioButton {
 
-    public MaterialCheckBox(Context context, AttributeSet attributes) {
+    public MaterialRadioButton(Context context, AttributeSet attributes) {
         super(context, attributes);
-        MaterialControls.styleButton(this, false);
+        MaterialControls.styleButton(this, true);
     }
 
 }

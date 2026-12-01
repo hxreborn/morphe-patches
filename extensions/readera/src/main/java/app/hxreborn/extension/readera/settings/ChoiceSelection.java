@@ -18,20 +18,14 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.settings;
 
-import android.content.Context;
-import android.util.AttributeSet;
-import android.widget.RadioButton;
+import android.view.View;
 
-import app.hxreborn.extension.readera.controls.MaterialControls;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
-@SuppressWarnings("unused")
-public final class MaterialRadioButton extends RadioButton {
+interface ChoiceSelection {
 
-    public MaterialRadioButton(Context context, AttributeSet attributes) {
-        super(context, attributes);
-        MaterialControls.styleButton(this, true);
-    }
+    void show(View anchor, RestartSetting change);
 
 }

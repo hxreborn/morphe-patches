@@ -15,9 +15,9 @@ import app.morphe.patches.readera.shared.registerReadEraPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/SpeechScreenLock;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/speech/screenlock/SpeechScreenLock;"
 private const val PATCH_NAME = "Lock screen on Read chapter aloud"
-private const val ADMIN_RECEIVER = "app.hxreborn.extension.readera.ScreenLockAdmin"
+private const val ADMIN_RECEIVER = "app.hxreborn.extension.readera.speech.screenlock.ScreenLockAdmin"
 
 @Suppress("unused")
 val lockScreenOnReadChapterAloudPatch = patch(

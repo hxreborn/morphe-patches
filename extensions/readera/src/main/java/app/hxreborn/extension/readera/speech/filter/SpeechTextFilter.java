@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.speech.filter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -26,9 +26,9 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-final class SpeechTextFilter {
+public final class SpeechTextFilter {
 
-    static final String DEFAULT_CONFIGURATION = "【\n】\n〖\n〗\n〈\n〉\n《\n》\n「\n」\n『\n』";
+    public static final String DEFAULT_CONFIGURATION = "【\n】\n〖\n〗\n〈\n〉\n《\n》\n「\n」\n『\n』";
 
     private final List<Pattern> entries = new ArrayList<>();
 

@@ -18,17 +18,19 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.theme;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.util.Log;
 
+import app.hxreborn.extension.readera.PatchSettings;
+
 @SuppressWarnings("unused")
 public final class AppTheme {
 
-    static final String THEME = "theme";
+    public static final String THEME = "theme";
 
     private static final String STOCK = "stock";
 
@@ -57,15 +59,15 @@ public final class AppTheme {
         return base.createConfigurationContext(override);
     }
 
-    static boolean amoledApplied() {
+    public static boolean amoledApplied() {
         return amoledApplied;
     }
 
-    static boolean amoledSelected(Context context) {
+    public static boolean amoledSelected(Context context) {
         return AMOLED.equals(PatchSettings.preferences(context).getString(THEME, STOCK));
     }
 
-    static boolean saveAmoledSelected(Context context, boolean amoled) {
+    public static boolean saveAmoledSelected(Context context, boolean amoled) {
         SharedPreferences preferences = PatchSettings.preferences(context);
         String previous = preferences.getString(THEME, STOCK);
         if (preferences.edit().putString(THEME, amoled ? AMOLED : STOCK).commit()) {

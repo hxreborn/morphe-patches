@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.settings;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -26,6 +26,9 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.widget.Switch;
+
+import app.hxreborn.extension.readera.theme.AccentColor;
+import app.hxreborn.extension.readera.theme.AppTheme;
 
 public final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 

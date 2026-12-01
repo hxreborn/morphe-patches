@@ -25,8 +25,8 @@ import app.morphe.patches.shared.misc.extension.readeraMaterial3ControlsExtensio
 import app.morphe.patches.shared.misc.extension.readeraMaterialRadioButtonExtensionPatch
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/controls/MaterialControls;"
-internal const val MATERIAL_CHECK_BOX_TAG = "app.hxreborn.extension.readera.MaterialCheckBox"
-internal const val MATERIAL_RADIO_BUTTON_TAG = "app.hxreborn.extension.readera.MaterialRadioButton"
+internal const val MATERIAL_CHECK_BOX_TAG = "app.hxreborn.extension.readera.controls.MaterialCheckBox"
+internal const val MATERIAL_RADIO_BUTTON_TAG = "app.hxreborn.extension.readera.controls.MaterialRadioButton"
 private const val SWITCH_CLASS = "Landroidx/appcompat/widget/SwitchCompat;"
 private const val BUTTON_CLASS = "Landroid/widget/CompoundButton;"
 private const val DRAWABLE_CLASS = "Landroid/graphics/drawable/Drawable;"

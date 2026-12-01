@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.speech.screenlock;
 
 import android.app.Activity;
 import android.app.admin.DevicePolicyManager;
@@ -30,16 +30,18 @@ import android.os.Looper;
 import android.util.Log;
 import android.widget.Toast;
 
+import app.hxreborn.extension.readera.PatchSettings;
+
 public final class SpeechScreenLock {
 
-    static final String TITLE = "Lock screen on Read chapter aloud";
+    public static final String TITLE = "Lock screen on Read chapter aloud";
 
-    static final int ACTIVATION_REQUEST = 7401;
+    public static final int ACTIVATION_REQUEST = 7401;
+
+    public static final String PREFERENCE = "lock_screen_while_reading_aloud";
 
     static final String ADMIN_MISSING_NOTICE = "Screen not locked: device admin is off. Turn the lock on again in "
             + "the patches menu.";
-
-    static final String PREFERENCE = "lock_screen_while_reading_aloud";
 
     private static final String ACTIVATION_EXPLANATION = "Lets ReadEra lock the phone when Read chapter aloud "
             + "starts. The chapter keeps playing.";
@@ -51,11 +53,11 @@ public final class SpeechScreenLock {
         return false;
     }
 
-    static boolean enabled(Context context) {
+    public static boolean enabled(Context context) {
         return PatchSettings.preferences(context).getBoolean(PREFERENCE, false);
     }
 
-    static boolean active(Context context) {
+    public static boolean active(Context context) {
         return enabled(context) && adminActive(context);
     }
 
@@ -63,7 +65,7 @@ public final class SpeechScreenLock {
         PatchSettings.preferences(context).edit().putBoolean(PREFERENCE, enabled).apply();
     }
 
-    static void onSwitchToggled(Activity activity, boolean enabled) {
+    public static void onSwitchToggled(Activity activity, boolean enabled) {
         if (!enabled) {
             removeAdmin(activity);
             return;
@@ -79,11 +81,11 @@ public final class SpeechScreenLock {
         activity.startActivityForResult(activate, ACTIVATION_REQUEST);
     }
 
-    static void onActivationResult(Context context) {
+    public static void onActivationResult(Context context) {
         setEnabled(context, adminActive(context));
     }
 
-    static void removeAdmin(Context context) {
+    public static void removeAdmin(Context context) {
         setEnabled(context, false);
         if (adminActive(context)) {
             policy(context).removeActiveAdmin(adminComponent(context));

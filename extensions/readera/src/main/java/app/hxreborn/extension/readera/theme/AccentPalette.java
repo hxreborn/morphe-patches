@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.theme;
 
 import java.util.Locale;
 import java.util.regex.Pattern;
@@ -30,22 +30,24 @@ import android.graphics.Color;
 import android.os.Build;
 import android.util.Log;
 
-final class AccentPalette {
+import app.hxreborn.extension.readera.PatchSettings;
 
-    static final String STOCK = "stock";
+public final class AccentPalette {
 
-    static final String SYSTEM = "system";
+    public static final String STOCK = "stock";
+
+    public static final String SYSTEM = "system";
+
+    public static final String PREFERENCE_KEY = "accent_color";
 
     static final Fixed DEFAULT_FIXED = Fixed.GREEN;
-
-    static final String PREFERENCE_KEY = "accent_color";
 
     private static final Pattern HEX_PRESET = Pattern.compile("#[0-9a-fA-F]{6}");
 
     private AccentPalette() {
     }
 
-    static String getPreset(Context context) {
+    public static String getPreset(Context context) {
         String preset;
         try {
             preset = PatchSettings.preferences(context).getString(PREFERENCE_KEY, defaultPreset());
@@ -59,7 +61,7 @@ final class AccentPalette {
         return normalized(preset);
     }
 
-    static boolean setPreset(Context context, String preset) {
+    public static boolean setPreset(Context context, String preset) {
         if (!valid(preset)) {
             return false;
         }
@@ -70,11 +72,11 @@ final class AccentPalette {
         return isSystemAvailable() ? SYSTEM : DEFAULT_FIXED.preset;
     }
 
-    static boolean isSystemAvailable() {
+    public static boolean isSystemAvailable() {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
     }
 
-    static boolean isHex(String preset) {
+    public static boolean isHex(String preset) {
         return HEX_PRESET.matcher(preset).matches();
     }
 
@@ -82,11 +84,11 @@ final class AccentPalette {
         return isHex(preset) ? preset.toUpperCase(Locale.ROOT) : preset;
     }
 
-    static boolean isCustom(String preset) {
+    public static boolean isCustom(String preset) {
         return isHex(preset) && findFixed(preset) == null;
     }
 
-    static String label(String preset) {
+    public static String label(String preset) {
         if (STOCK.equals(preset)) {
             return "ReadEra";
         }
@@ -97,7 +99,7 @@ final class AccentPalette {
         return (fixed != null) ? fixed.label : "Custom";
     }
 
-    static int color(Context context, String preset) {
+    public static int color(Context context, String preset) {
         return SYSTEM.equals(preset) ? systemColor(context) : Color.parseColor(preset);
     }
 
@@ -121,18 +123,18 @@ final class AccentPalette {
         return STOCK.equals(preset) || SYSTEM.equals(preset) || isHex(preset);
     }
 
-    enum Fixed {
+    public enum Fixed {
 
         RED("Red", 0xFFEF9A9A), ORANGE("Orange", 0xFFFFCC80), GREEN("Green", 0xFFA5D6A7), TEAL("Teal", 0xFF80CBC4),
         CYAN("Cyan", 0xFF80DEEA), BLUE("Blue", 0xFF90CAF9), PURPLE("Purple", 0xFFCE93D8), PINK("Pink", 0xFFF48FB1);
 
         private static final int RGB_MASK = 0x00FFFFFF;
 
-        final String label;
+        public final String label;
 
-        final int color;
+        public final int color;
 
-        final String preset;
+        public final String preset;
 
         Fixed(String label, int color) {
             this.label = label;

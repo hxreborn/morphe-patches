@@ -30,7 +30,7 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import app.hxreborn.extension.readera.SpeechScreenLock;
+import app.hxreborn.extension.readera.speech.screenlock.SpeechScreenLock;
 
 @SuppressWarnings("unused")
 public final class ChapterSpeech {

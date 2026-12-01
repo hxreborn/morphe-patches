@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.settings;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,6 +42,9 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import app.hxreborn.extension.readera.theme.AccentColor;
+import app.hxreborn.extension.readera.theme.AccentPalette;
 
 final class AccentColorDialog {
 

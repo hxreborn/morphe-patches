@@ -25,7 +25,7 @@ import app.morphe.util.childElementsSequence
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import org.w3c.dom.Element
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/AppTheme;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/theme/AppTheme;"
 private const val AMOLED_QUALIFIER = "wheel"
 private const val CARD_VIEW = "androidx.cardview.widget.CardView"
 private const val NAVIGATION_VIEW = "com.google.android.material.navigation.NavigationView"

@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.readera;
+package app.hxreborn.extension.readera.settings;
 
 import java.util.Map;
 import java.util.TreeMap;
@@ -36,7 +36,14 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.readera.settings.PatchIcons;
+import app.hxreborn.extension.readera.BuildConfig;
+import app.hxreborn.extension.readera.PatchSettings;
+import app.hxreborn.extension.readera.speech.filter.SpeechFilterSettings;
+import app.hxreborn.extension.readera.speech.filter.SpeechTextFilter;
+import app.hxreborn.extension.readera.speech.screenlock.SpeechScreenLock;
+import app.hxreborn.extension.readera.theme.AccentColor;
+import app.hxreborn.extension.readera.theme.AccentPalette;
+import app.hxreborn.extension.readera.theme.AppTheme;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;

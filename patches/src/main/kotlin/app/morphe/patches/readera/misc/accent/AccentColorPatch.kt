@@ -34,7 +34,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/AccentColor;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/theme/AccentColor;"
 private const val MENU_SWITCH_TRACK = "res/drawable/hx_readera_switch_track.xml"
 private const val COLOR_REFERENCE_PREFIX = "@color/"
 private const val MENU_TRACK_CHECKED_FILL = "android:color=\"#ffc107\""
