@@ -38,9 +38,9 @@ final class NavigationBarPreview implements TabRowFactory {
         selectedTab = FloatingNavigationView.selectedTab(view.getRootView());
     }
 
-    static GlassPreview create(Activity activity, SettingsStyle style) {
+    static GlassPreview create(Activity activity) {
         int barHeight = activity.getResources().getDimensionPixelSize(bottomMenuHeight());
-        return new GlassPreview(activity, selectedTab, new NavigationBarPreview(), barHeight, style.cardSurface);
+        return new GlassPreview(activity, selectedTab, new NavigationBarPreview(), barHeight);
     }
 
     @Override

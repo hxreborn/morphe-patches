@@ -92,8 +92,7 @@ public final class NavigationBarSection {
 
     private void openNavigationBar() {
         new NavigationBarPage.Builder(this.menu).style(this.style)
-            .rows(this.rows)
-            .preview(NavigationBarPreview.create(this.activity, this.style))
+            .preview(NavigationBarPreview.create(this.activity))
             .glassSettings(List.of(NavigationBarSetting.values()))
             .open();
     }

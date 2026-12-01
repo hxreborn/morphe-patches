@@ -130,8 +130,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private void openNavigationBar() {
         new NavigationBarPage.Builder(this).style(this.style)
-            .rows(this.rows)
-            .preview(NavigationBarPreview.create(this, this.style))
+            .preview(NavigationBarPreview.create(this))
             .glassSettings(List.of(NavigationBarSetting.values()))
             .open();
     }

@@ -36,7 +36,6 @@ import android.widget.TextView;
 import app.hxreborn.extension.shared.glass.FloatingNavigationView;
 import app.hxreborn.extension.shared.glass.GlassPreview;
 import app.hxreborn.extension.shared.glass.TabRowFactory;
-import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 final class NavigationPreview implements TabRowFactory {
 
@@ -48,11 +47,11 @@ final class NavigationPreview implements TabRowFactory {
         this.visibility = visibility;
     }
 
-    static GlassPreview create(Activity activity, SettingsStyle style) {
+    static GlassPreview create(Activity activity) {
         int barHeight = activity.getResources().getDimensionPixelSize(FloatingNavigationBar.barHeightId());
         View decor = activity.getWindow().getDecorView();
         return new GlassPreview(activity, FloatingNavigationView.selectedTab(decor),
-                new NavigationPreview(FloatingNavigationView.tabVisibility(decor)), barHeight, style.cardSurface);
+                new NavigationPreview(FloatingNavigationView.tabVisibility(decor)), barHeight);
     }
 
     @Override

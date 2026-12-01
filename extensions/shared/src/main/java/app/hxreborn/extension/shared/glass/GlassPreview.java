@@ -36,7 +36,7 @@ public final class GlassPreview extends FrameLayout {
 
     private static final int PREVIEW_HEIGHT_DP = 136;
 
-    private static final int PREVIEW_RADIUS_DP = 12;
+    private static final int PREVIEW_RADIUS_DP = 28;
 
     private static final int BAR_SIDE_MARGIN_DP = 24;
 
@@ -67,13 +67,14 @@ public final class GlassPreview extends FrameLayout {
 
     private final int selectedTab;
 
-    public GlassPreview(Context context, int selectedTab, TabRowFactory tabs, int barHeight, int surfaceColor) {
+    private final GradientDrawable outline = new GradientDrawable();
+
+    public GlassPreview(Context context, int selectedTab, TabRowFactory tabs, int barHeight) {
         super(context);
         this.tabs = tabs;
         this.barHeight = barHeight;
         this.selectedTab = selectedTab;
         this.content = new FrameLayout(context);
-        this.content.setBackgroundColor(surfaceColor);
         this.content.addView(placeholderPage(context));
         this.screen = new FrameLayout(context);
         this.screen.setPivotX(0);
@@ -81,13 +82,16 @@ public final class GlassPreview extends FrameLayout {
         this.screen.addView(this.content,
                 new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         addView(this.screen);
-        final GradientDrawable outline = new GradientDrawable();
-        outline.setColor(surfaceColor);
-        outline.setCornerRadius(dp(PREVIEW_RADIUS_DP));
-        setBackground(outline);
+        this.outline.setCornerRadius(dp(PREVIEW_RADIUS_DP));
+        setBackground(this.outline);
         setClipToOutline(true);
         setContentDescription("Navigation bar preview");
         update();
+    }
+
+    void setSurfaceColor(int color) {
+        this.outline.setColor(color);
+        this.content.setBackgroundColor(color);
     }
 
     public void update() {

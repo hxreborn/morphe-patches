@@ -30,7 +30,6 @@ import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
@@ -38,7 +37,6 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
-import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
 
@@ -60,20 +58,13 @@ public final class NavigationBarPage {
 
     private static final String SIZE_GROUP = "Size";
 
-    private static final String DEFAULTS_GROUP = "Defaults";
-
     private static final String RESET_TITLE = "Reset navigation bar";
-
-    private static final String RESET_DESCRIPTION = "Restores blur, opacity, border, labels and size to their "
-            + "defaults. Other patches keep their settings.";
 
     private static final String RESET_QUESTION = "Reset navigation bar settings?";
 
-    private static final String RESET_ICON_SUFFIX = "reset";
+    private static final int NOTE_TOP_MARGIN_DP = 8;
 
-    private static final int NOTE_START_PADDING_DP = 4;
-
-    private static final int NOTE_TOP_PADDING_DP = 8;
+    private static final int RESET_TOP_MARGIN_DP = 24;
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
@@ -87,7 +78,7 @@ public final class NavigationBarPage {
 
     private final SettingsStyle style;
 
-    private final SettingsRows rows;
+    private final NavigationBarRows rows;
 
     private final GlassPreview preview;
 
@@ -101,8 +92,9 @@ public final class NavigationBarPage {
         this.context = builder.preview.getContext();
         this.menu = builder.menu;
         this.style = builder.style;
-        this.rows = builder.rows;
+        this.rows = new NavigationBarRows(this.context, builder.style);
         this.preview = builder.preview;
+        this.preview.setSurfaceColor(this.rows.surfaceContainer());
         this.glassSettings.addAll(builder.glassSettings);
         this.glassSettings.add(FloatingBarSetting.EDGE);
         this.settingsColumn = MenuLayout.createColumn(this.context);
@@ -131,35 +123,37 @@ public final class NavigationBarPage {
 
     private void showSettings() {
         this.settingsColumn.removeAllViews();
-        TextView note = this.style.text(NOTE, SettingsStyle.BODY_SP, this.style.secondaryText, null);
-        note.setPadding(this.style.dp(NOTE_START_PADDING_DP), this.style.dp(NOTE_TOP_PADDING_DP), 0, 0);
-        this.settingsColumn.addView(note);
+        this.settingsColumn.addView(this.rows.note(NOTE), spaced(NOTE_TOP_MARGIN_DP));
         addSliders(GLASS_GROUP, this.glassSettings);
-        LinearLayout labelsCard = this.rows.card();
-        this.rows.switchRow(labelsCard, LabelsSetting.iconName(), LABELS_TITLE, LABELS_DESCRIPTION,
-                LabelsSetting.isShown(this.context),
-                setting(LabelsSetting.key(), () -> LabelsSetting.isShown(this.context)), (shown) -> {
+        RestartSetting labels = setting(LabelsSetting.key(), () -> LabelsSetting.isShown(this.context));
+        LinearLayout labelsGroup = this.rows.group();
+        this.rows.switchRow(labelsGroup, LabelsSetting.iconName(), LABELS_TITLE, LABELS_DESCRIPTION,
+                LabelsSetting.isShown(this.context), (shown) -> {
                     LabelsSetting.setShown(this.context, shown);
                     this.preview.update();
+                    labels.changed();
                 });
-        this.settingsColumn.addView(this.rows.sectionHeader(LABELS_GROUP));
-        this.settingsColumn.addView(labelsCard);
+        this.settingsColumn.addView(this.rows.header(LABELS_GROUP));
+        this.settingsColumn.addView(labelsGroup);
         addSliders(SIZE_GROUP, this.sizeSettings);
-        LinearLayout defaults = this.rows.card();
-        this.rows.actionRow(defaults, FloatingBarSetting.iconPrefix() + RESET_ICON_SUFFIX, RESET_TITLE,
-                RESET_DESCRIPTION, this::confirmReset);
-        this.settingsColumn.addView(this.rows.sectionHeader(DEFAULTS_GROUP));
-        this.settingsColumn.addView(defaults);
+        this.settingsColumn.addView(this.rows.button(RESET_TITLE, this::confirmReset), spaced(RESET_TOP_MARGIN_DP));
     }
 
-    private void addSliders(String group, List<? extends SliderSetting> sliders) {
-        LinearLayout card = this.rows.card();
+    private void addSliders(String title, List<? extends SliderSetting> sliders) {
+        LinearLayout group = this.rows.group();
         for (SliderSetting slider : sliders) {
-            this.rows.sliderRow(card, slider, setting(slider.key(), () -> slider.read(this.context)),
+            this.rows.sliderRow(group, slider, setting(slider.key(), () -> slider.read(this.context)),
                     this.preview::update);
         }
-        this.settingsColumn.addView(this.rows.sectionHeader(group));
-        this.settingsColumn.addView(card);
+        this.settingsColumn.addView(this.rows.header(title));
+        this.settingsColumn.addView(group);
+    }
+
+    private LinearLayout.LayoutParams spaced(int topMarginDp) {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = this.style.dp(topMarginDp);
+        return params;
     }
 
     private RestartSetting setting(String key, SettingValue value) {
@@ -197,8 +191,6 @@ public final class NavigationBarPage {
 
         SettingsStyle style;
 
-        SettingsRows rows;
-
         GlassPreview preview;
 
         public Builder(SettingsMenu menu) {
@@ -207,11 +199,6 @@ public final class NavigationBarPage {
 
         public Builder style(SettingsStyle style) {
             this.style = style;
-            return this;
-        }
-
-        public Builder rows(SettingsRows rows) {
-            this.rows = rows;
             return this;
         }
 
@@ -227,7 +214,6 @@ public final class NavigationBarPage {
 
         public void open() {
             Objects.requireNonNull(this.style, "style");
-            Objects.requireNonNull(this.rows, "rows");
             Objects.requireNonNull(this.preview, "preview");
             this.menu.openPage(new NavigationBarPage(this).create());
         }

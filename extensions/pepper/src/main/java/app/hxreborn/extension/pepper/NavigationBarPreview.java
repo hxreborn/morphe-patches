@@ -32,10 +32,10 @@ import app.hxreborn.extension.shared.glass.TabRowFactory;
 
 final class NavigationBarPreview implements TabRowFactory {
 
-    static GlassPreview create(Activity activity, PatchesSettingsStyle style) {
+    static GlassPreview create(Activity activity) {
         int selectedTab = FloatingNavigationView.selectedTab(activity.getWindow().getDecorView());
         int barHeight = activity.getResources().getDimensionPixelSize(barHeightId());
-        return new GlassPreview(activity, selectedTab, new NavigationBarPreview(), barHeight, style.cardSurface);
+        return new GlassPreview(activity, selectedTab, new NavigationBarPreview(), barHeight);
     }
 
     @Override

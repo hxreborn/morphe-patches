@@ -7,6 +7,9 @@ app/hxreborn/extension/shared/glass/LabelsMode
 app/hxreborn/extension/shared/glass/LabelsSetting
 app/hxreborn/extension/shared/glass/NavigationBarPage
 app/hxreborn/extension/shared/glass/NavigationBarPage$Builder
+app/hxreborn/extension/shared/glass/NavigationBarRows
+app/hxreborn/extension/shared/glass/NavigationBarRows$1
 app/hxreborn/extension/shared/glass/NavigationTabs
+app/hxreborn/extension/shared/glass/SliderTrack
 app/hxreborn/extension/shared/glass/TabIndicator
 app/hxreborn/extension/shared/glass/TabRowFactory

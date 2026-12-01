@@ -26,7 +26,6 @@ import java.util.List;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.view.View;
@@ -44,10 +43,8 @@ import app.hxreborn.extension.shared.patchesmenu.RestartReminder;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
-import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
-import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 28, 30 })
@@ -73,7 +70,6 @@ public class NavigationBarPageTest {
         RecordingSettingsMenu menu = new RecordingSettingsMenu();
         SettingsStyle style = style(activity);
         new NavigationBarPage.Builder(menu).style(style)
-            .rows(rows(activity, style))
             .preview(preview(activity))
             .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
             .open();
@@ -96,7 +92,6 @@ public class NavigationBarPageTest {
         SettingsStyle style = style(activity);
 
         new NavigationBarPage.Builder(menu).style(style)
-            .rows(rows(activity, style))
             .preview(preview(activity))
             .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
             .open();
@@ -112,7 +107,6 @@ public class NavigationBarPageTest {
         SettingsStyle style = style(activity);
 
         new NavigationBarPage.Builder(menu).style(style)
-            .rows(rows(activity, style))
             .preview(preview(activity))
             .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
             .open();
@@ -121,8 +115,29 @@ public class NavigationBarPageTest {
         Assertions.assertThat(viewsWithText(menu.page, "Selected")).isEmpty();
     }
 
+    @Test
+    public void rowResetRestoresItsDefaultWithoutAskingAndThenDisables() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = activity.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
+        preferences.edit().putInt(BLUR_KEY, CHANGED_BLUR).commit();
+        RecordingSettingsMenu menu = new RecordingSettingsMenu();
+        SettingsStyle style = style(activity);
+        new NavigationBarPage.Builder(menu).style(style)
+            .preview(preview(activity))
+            .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
+            .open();
+        View reset = viewWithDescription(menu.page, "Reset Blur radius");
+        Assertions.assertThat(reset.isEnabled()).isTrue();
+
+        reset.performClick();
+
+        Assertions.assertThat(preferences.getInt(BLUR_KEY, 0)).isEqualTo(BLUR_DEFAULT);
+        Assertions.assertThat(reset.isEnabled()).isFalse();
+        Assertions.assertThat(menu.confirmations).isEmpty();
+    }
+
     private static GlassPreview preview(Activity activity) {
-        return new GlassPreview(activity, 0, LinearLayout::new, BAR_HEIGHT, Color.WHITE);
+        return new GlassPreview(activity, 0, LinearLayout::new, BAR_HEIGHT);
     }
 
     private static SettingsStyle style(Activity activity) {
@@ -140,16 +155,6 @@ public class NavigationBarPageTest {
         };
     }
 
-    private static SettingsRows rows(Activity activity, SettingsStyle style) {
-        return new SettingsRows(activity, style) {
-            @Override
-            protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
-                    LinearLayout.LayoutParams params) {
-                row.addView(new View(activity), params);
-            }
-        };
-    }
-
     private static View viewWithText(View root, String text) {
         List<View> found = viewsWithText(root, text);
         Assertions.assertThat(found).hasSize(1);
@@ -160,6 +165,13 @@ public class NavigationBarPageTest {
         ArrayList<View> found = new ArrayList<>();
         root.findViewsWithText(found, text, View.FIND_VIEWS_WITH_TEXT);
         return found;
+    }
+
+    private static View viewWithDescription(View root, String description) {
+        ArrayList<View> found = new ArrayList<>();
+        root.findViewsWithText(found, description, View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
+        Assertions.assertThat(found).hasSize(1);
+        return found.get(0);
     }
 
     private static View clickableParent(View view) {
