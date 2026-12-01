@@ -21,6 +21,7 @@
 package app.hxreborn.extension.tradingview.settings;
 
 import android.content.Context;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -59,6 +60,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
             LinearLayout.LayoutParams params) {
         Switch toggle = new Switch(this.context, null, 0, SettingsStyle.appSwitchStyle());
         toggle.setShowText(false);
+        toggle.setGravity(Gravity.CENTER_VERTICAL);
         toggle.setMinWidth(this.style.dp(CONTROL_TOUCH_TARGET_DP));
         toggle.setMinHeight(this.style.dp(CONTROL_TOUCH_TARGET_DP));
         toggle.setChecked(checked);
