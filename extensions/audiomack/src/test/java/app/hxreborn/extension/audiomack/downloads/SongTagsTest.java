@@ -18,25 +18,31 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.audiomack;
+package app.hxreborn.extension.audiomack.downloads;
 
-public final class ExportRow {
+import org.junit.Assert;
+import org.junit.Test;
 
-    final Object music;
+public final class SongTagsTest {
 
-    final boolean share;
-
-    ExportRow(int icon, Object music, boolean share) {
-        this.music = music;
-        this.share = share;
+    @Test
+    public void namesTheFileArtistThenTitle() {
+        Assert.assertEquals("Rema - Corny", new SongTags("5967145", "Corny", "Rema", null, null).fileName());
     }
 
-    public int label() {
-        return ExportActions.labelResource(this.share);
+    @Test
+    public void replacesCharactersFileSystemsReject() {
+        Assert.assertEquals("AC_DC - What_ Why_", new SongTags("1", "What? Why/", "AC/DC", null, null).fileName());
     }
 
-    public boolean disabled() {
-        return false;
+    @Test
+    public void namesTheFileByTitleWhenTheArtistIsMissing() {
+        Assert.assertEquals("Corny", new SongTags("5967145", "Corny", " ", null, null).fileName());
+    }
+
+    @Test
+    public void namesTheFileByIdWhenTheTitleIsMissing() {
+        Assert.assertEquals("5967145", new SongTags("5967145", null, "Rema", null, null).fileName());
     }
 
 }
