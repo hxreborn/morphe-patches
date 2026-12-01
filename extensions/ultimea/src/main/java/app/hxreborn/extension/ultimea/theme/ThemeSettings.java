@@ -107,7 +107,7 @@ public final class ThemeSettings {
     }
 
     public static void addAppliedNames(List<String> names) {
-        names.add("Dark theme");
+        names.add(PatchesSettingsActivity.DARK_THEME_NAME);
     }
 
     static int getMode(Context context) {

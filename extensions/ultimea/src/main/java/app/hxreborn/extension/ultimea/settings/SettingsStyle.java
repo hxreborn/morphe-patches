@@ -21,17 +21,9 @@
 package app.hxreborn.extension.ultimea.settings;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
-import android.graphics.PorterDuff;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.DrawableWrapper;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.LayerDrawable;
-import android.graphics.drawable.StateListDrawable;
-import android.widget.Switch;
 
 import app.hxreborn.extension.ultimea.theme.AccentColor;
 
@@ -40,6 +32,8 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
     private static final int DARK_SCREEN_BACKGROUND = 0xFF121212;
 
     private static final int DARK_CARD_SURFACE = 0xFF1E1E1E;
+
+    private static final int LIGHT_CARD_SURFACE = 0xFFEBEBEE;
 
     private static final int DARK_DIVIDER = 0xFF2C2C2C;
 
@@ -50,8 +44,6 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
     private static final int DARK_SECONDARY_TEXT = 0xFFBFBFBF;
 
     private static final int LIGHT_SECONDARY_TEXT = 0xFF5C5C5C;
-
-    private static final int OPAQUE_ALPHA = 255;
 
     private static final int DARK_RIPPLE = 0x33FFFFFF;
 
@@ -66,7 +58,7 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
     }
 
     private SettingsStyle(Context context, boolean dark) {
-        super(context, dark, pageBackground(dark), dark ? DARK_CARD_SURFACE : Color.WHITE,
+        super(context, dark, pageBackground(dark), dark ? DARK_CARD_SURFACE : LIGHT_CARD_SURFACE,
                 dark ? DARK_DIVIDER : LIGHT_DIVIDER, dark ? Color.WHITE : LIGHT_PRIMARY_TEXT,
                 dark ? DARK_SECONDARY_TEXT : LIGHT_SECONDARY_TEXT, AccentColor.primary(context, dark),
                 dark ? DARK_RIPPLE : LIGHT_RIPPLE, Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -97,47 +89,6 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
     protected int backIconResource() {
         return this.context.getResources()
             .getIdentifier("hx_ultimea_ic_back", "drawable", this.context.getPackageName());
-    }
-
-    void styleSwitch(Switch control) {
-        SwitchColors colors = new SwitchColors(AccentColor.primary(this.context, this.dark), this.cardSurface,
-                this.dark);
-        control.setThumbTintMode(PorterDuff.Mode.SRC_IN);
-        control.setThumbTintList(ColorStateList.valueOf(colors.thumb));
-        control.setTrackDrawable(switchTrack(control.getTrackDrawable(), colors));
-    }
-
-    private Drawable switchTrack(Drawable stock, SwitchColors colors) {
-        StateListDrawable track = new StateListDrawable();
-        track.addState(new int[] { android.R.attr.state_checked }, coloredTrack(stock, colors.checkedTrack));
-        track.addState(new int[] {}, coloredTrack(stock, colors.uncheckedTrack));
-        return track;
-    }
-
-    @SuppressWarnings("DataFlowIssue")
-    private Drawable coloredTrack(Drawable stock, int color) {
-        Drawable track = stock.getConstantState().newDrawable(this.context.getResources()).mutate();
-        setTrackColor(track, color);
-        return track;
-    }
-
-    private static void setTrackColor(Drawable drawable, int color) {
-        drawable.setTintList(null);
-        drawable.setAlpha(OPAQUE_ALPHA);
-        if (drawable instanceof LayerDrawable layers) {
-            for (int index = 0; index < layers.getNumberOfLayers(); index++) {
-                setTrackColor(layers.getDrawable(index), color);
-            }
-        } else if (drawable instanceof DrawableWrapper wrapper) {
-            Drawable wrapped = wrapper.getDrawable();
-            if (wrapped != null) {
-                setTrackColor(wrapped, color);
-            }
-        } else if (drawable instanceof GradientDrawable) {
-            ((GradientDrawable) drawable).setColor(color);
-        } else {
-            drawable.setTint(color);
-        }
     }
 
 }

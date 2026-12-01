@@ -50,6 +50,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.ultimea.PatchSettings;
 import app.hxreborn.extension.ultimea.settings.SettingsStyle;
@@ -153,11 +154,7 @@ public final class AccentColorDialog {
             .setPositiveButton("Apply", null)
             .create();
         this.dialog.setOnShowListener((dialog) -> {
-            this.dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
-            this.dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
-            this.dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(this.style.secondaryText);
-            this.dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                .setTextColor(AccentPalette.primary(this.activity, this.style.dark));
+            MaterialDialogStyle.apply(this.dialog, this.style);
             this.dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener((view) -> apply());
         });
         updateSelection();

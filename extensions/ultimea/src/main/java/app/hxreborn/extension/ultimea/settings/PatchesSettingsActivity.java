@@ -22,7 +22,9 @@ package app.hxreborn.extension.ultimea.settings;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
@@ -40,7 +42,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
-import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -54,6 +55,8 @@ import app.hxreborn.extension.ultimea.theme.AccentPalette;
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
+    public static final String DARK_THEME_NAME = "Dark theme";
+
     private static final int APP_BAR_START_PADDING_DP = 4;
 
     private static final int BACK_ICON_INSET_DP = 12;
@@ -61,6 +64,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static final int TITLE_START_PADDING_DP = 12;
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+
+    private static final String DARK_THEME_ICON = "hx_ultimea_ic_theme";
 
     private SettingsStyle style;
 
@@ -149,7 +154,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
         LinearLayout app = this.rows.card();
         if (AppliedPatches.accentColor()) {
-            this.rows.choiceRow(app, "hx_ultimea_ic_patches", "Accent color", AccentPalette.label(this),
+            this.rows.choiceRow(app, "hx_ultimea_ic_accent", "Accent color", null, AccentPalette.label(this),
                     setting(AccentPalette.PREFERENCE_KEY, RestartPolicy.LIVE, () -> AccentPalette.getPreset(this)),
                     (change) -> AccentColorDialog.show(this, change));
         }
@@ -175,45 +180,45 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         addSection(column, "App", app);
 
+        column.addView(this.rows.resetButton(this::confirmReset));
+
         LinearLayout about = this.rows.card();
-        this.rows.actionRow(about, "hx_ultimea_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmReset);
-        this.rows.valueRow(about, "hx_ultimea_ic_info", "App version", appVersion());
-        this.rows.valueRow(about, "hx_ultimea_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
+        this.rows.versionRows(about, "hx_ultimea_ic_info", "hx_ultimea_ic_patches", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
 
-        LinearLayout applied = this.rows.card();
+        Map<String, String> icons = appliedIcons();
         List<String> names = new ArrayList<>();
-        if (AppliedPatches.disableTracking()) {
-            names.add(AppliedPatches.disableTrackingName());
-        }
-        if (AppliedPatches.removeDistractions()) {
-            names.add(AppliedPatches.removeDistractionsName());
-        }
-        if (AppliedPatches.removePopups()) {
-            names.add(AppliedPatches.removePopupsName());
-        }
-        if (AppliedPatches.stopFirmwareReminders()) {
-            names.add(AppliedPatches.stopFirmwareRemindersName());
-        }
-        if (AppliedPatches.xupmix()) {
-            names.add(AppliedPatches.xupmixName());
-        }
-        if (AppliedPatches.fineEqualizer()) {
-            names.add(AppliedPatches.fineEqualizerName());
-        }
-        if (AppliedPatches.localEqualizerPresets()) {
-            names.add(AppliedPatches.localEqualizerPresetsName());
-        }
-        if (AppliedPatches.accentColor()) {
-            names.add(AppliedPatches.accentColorName());
-        }
+        names.addAll(icons.keySet());
+        LinearLayout applied = this.rows.card();
         Collections.sort(names);
         for (String name : names) {
-            this.rows.textRow(applied, name);
+            this.rows.patchRow(applied, appliedIcon(icons, name), name, null);
         }
         addSection(column, "Applied patches", applied);
         return column;
+    }
+
+    private static Map<String, String> appliedIcons() {
+        Map<String, String> icons = new HashMap<>();
+        putApplied(icons, AppliedPatches.disableTrackingName(), "hx_ultimea_ic_tracking");
+        putApplied(icons, AppliedPatches.removeDistractionsName(), "hx_ultimea_ic_distractions");
+        putApplied(icons, AppliedPatches.removePopupsName(), "hx_ultimea_ic_popups");
+        putApplied(icons, AppliedPatches.stopFirmwareRemindersName(), "hx_ultimea_ic_firmware");
+        putApplied(icons, AppliedPatches.xupmixName(), "hx_ultimea_ic_xupmix");
+        putApplied(icons, AppliedPatches.fineEqualizerName(), "hx_ultimea_ic_equalizer");
+        putApplied(icons, AppliedPatches.localEqualizerPresetsName(), "hx_ultimea_ic_presets");
+        putApplied(icons, AppliedPatches.accentColorName(), "hx_ultimea_ic_accent");
+        return icons;
+    }
+
+    private static void putApplied(Map<String, String> icons, String name, String icon) {
+        if (name != null) {
+            icons.put(name, icon);
+        }
+    }
+
+    private static String appliedIcon(Map<String, String> icons, String name) {
+        return DARK_THEME_NAME.equals(name) ? DARK_THEME_ICON : icons.get(name);
     }
 
     public SettingsRows menuRows() {
@@ -276,12 +281,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
     }
 
-    @Override
-    protected AlertDialog showDialog(AlertDialog.Builder builder) {
-        AlertDialog dialog = builder.show();
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
-        return dialog;
+    public void showMenuDialog(AlertDialog.Builder builder) {
+        showDialog(builder);
     }
 
 }

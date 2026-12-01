@@ -18,7 +18,6 @@ app/hxreborn/extension/ultimea/settings/PatchesMenu$1
 app/hxreborn/extension/ultimea/settings/PatchesSettingsActivity
 app/hxreborn/extension/ultimea/settings/SettingsRows
 app/hxreborn/extension/ultimea/settings/SettingsStyle
-app/hxreborn/extension/ultimea/settings/SwitchColors
 app/hxreborn/extension/ultimea/UltimeaApplication
 app/hxreborn/extension/ultimea/controls/ReadbackCallbacks
 app/hxreborn/extension/ultimea/controls/XupmixFrames

@@ -43,6 +43,12 @@ private val icons = listOf(
     "hx_ultimea_ic_distractions",
     "hx_ultimea_ic_popups",
     "hx_ultimea_ic_firmware",
+    "hx_ultimea_ic_accent",
+    "hx_ultimea_ic_theme",
+    "hx_ultimea_ic_tracking",
+    "hx_ultimea_ic_equalizer",
+    "hx_ultimea_ic_presets",
+    "hx_ultimea_ic_xupmix",
 )
 
 internal fun markPatchApplied(methodName: String, patch: Patch) =
