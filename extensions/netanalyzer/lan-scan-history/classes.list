@@ -1,2 +1,2 @@
-app/hxreborn/extension/netanalyzer/LanHistoryActivity
-app/hxreborn/extension/netanalyzer/LanScanResultsActivity
+app/hxreborn/extension/netanalyzer/lanhistory/LanHistoryActivity
+app/hxreborn/extension/netanalyzer/lanhistory/LanScanResultsActivity

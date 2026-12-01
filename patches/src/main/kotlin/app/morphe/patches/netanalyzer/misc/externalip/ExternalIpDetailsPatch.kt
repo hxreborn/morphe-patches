@@ -8,6 +8,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
 import app.morphe.patches.netanalyzer.shared.composableParameters
@@ -34,7 +35,7 @@ val externalIpDetailsPatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
-        addFeatureActivity("ExternalIpActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.externalip.ExternalIpActivity")
 
         val buttonRowMatch = ButtonRowFingerprint.match()
         val buttonRow = buttonRowMatch.originalMethod

@@ -25,10 +25,12 @@ import java.lang.ref.WeakReference;
 import android.app.Activity;
 import android.content.Intent;
 
+import app.hxreborn.extension.netanalyzer.lan.LanNames;
+import app.hxreborn.extension.netanalyzer.toolshistory.ToolsHistory;
 import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.HostedComponents;
 
-final class HostActivity {
+public final class HostActivity {
 
     private static WeakReference<Activity> hostActivity = new WeakReference<>(null);
 
@@ -49,15 +51,15 @@ final class HostActivity {
         }
     }
 
-    static void refreshHostOnResume() {
+    public static void refreshHostOnResume() {
         hostRefreshPending = true;
     }
 
-    static Activity current() {
+    public static Activity current() {
         return hostActivity.get();
     }
 
-    static void open(String activityClass, Intent extras) {
+    public static void open(String activityClass, Intent extras) {
         final Activity activity = hostActivity.get();
         if (activity == null || activity.isFinishing()) {
             return;

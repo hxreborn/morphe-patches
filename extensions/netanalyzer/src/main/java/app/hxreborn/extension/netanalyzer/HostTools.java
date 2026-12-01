@@ -28,7 +28,7 @@ import java.util.List;
 
 import android.util.Log;
 
-final class HostTools {
+public final class HostTools {
 
     private static final String TAG = "hxNetAnalyzer";
 
@@ -77,11 +77,11 @@ final class HostTools {
         lastTracerouteStart = arguments;
     }
 
-    static String pingHost() {
+    public static String pingHost() {
         return host(lastPingStart);
     }
 
-    static String tracerouteHost() {
+    public static String tracerouteHost() {
         return host(lastTracerouteStart);
     }
 
@@ -89,27 +89,27 @@ final class HostTools {
         return (startArguments != null) ? (String) startArguments[HOST_ARGUMENT] : "";
     }
 
-    static boolean canRestartPing() {
+    public static boolean canRestartPing() {
         return lastPingStart != null;
     }
 
-    static boolean canRestartTraceroute() {
+    public static boolean canRestartTraceroute() {
         return lastTracerouteStart != null;
     }
 
-    static void restartPing() {
+    public static void restartPing() {
         invoke(pingTool, runMethods[PING_START], lastPingStart);
     }
 
-    static void stopPing() {
+    public static void stopPing() {
         invoke(pingTool, runMethods[PING_STOP], new Object[0]);
     }
 
-    static void restartTraceroute() {
+    public static void restartTraceroute() {
         invoke(tracerouteTool, runMethods[TRACEROUTE_START], lastTracerouteStart);
     }
 
-    static void stopTraceroute() {
+    public static void stopTraceroute() {
         invoke(tracerouteTool, runMethods[TRACEROUTE_STOP], new Object[0]);
     }
 
@@ -132,11 +132,11 @@ final class HostTools {
         }
     }
 
-    static Snapshot ping() {
+    public static Snapshot ping() {
         return snapshot(pingTool);
     }
 
-    static Snapshot traceroute() {
+    public static Snapshot traceroute() {
         return snapshot(tracerouteTool);
     }
 
@@ -160,11 +160,11 @@ final class HostTools {
         return new Snapshot(probes, active);
     }
 
-    static final class Snapshot {
+    public static final class Snapshot {
 
-        final List<Probe> probes;
+        public final List<Probe> probes;
 
-        final boolean active;
+        public final boolean active;
 
         Snapshot(List<Probe> probes, boolean active) {
             this.probes = new ArrayList<>(probes);

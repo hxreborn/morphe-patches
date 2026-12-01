@@ -31,7 +31,7 @@ META-INF/third-party/licenses/):
   Apache-2.0 header.
 - Material Symbols, https://github.com/google/material-design-icons, Copyright Google LLC. Icon path data in
   patches/src/main/kotlin/app/morphe/patches/netanalyzer/shared/MaterialIcons.kt,
-  extensions/netanalyzer/src/main/java/app/hxreborn/extension/netanalyzer/MaterialIcons.java, and
+  extensions/netanalyzer/src/main/java/app/hxreborn/extension/netanalyzer/ui/MaterialIcons.java, and
   the Viber and TradingView settings drawables in patches/src/main/resources/viber/drawable/ and
   patches/src/main/resources/tradingview/drawable/.
 - Material Components for Android, https://github.com/material-components/material-components-android,

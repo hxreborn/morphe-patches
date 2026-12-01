@@ -28,7 +28,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-final class FieldLayout {
+public final class FieldLayout {
 
     private static final Comparator<Field> BY_OBFUSCATED_NAME = (first, second) -> {
         final int byLength = Integer.compare(first.getName().length(), second.getName().length());
@@ -38,7 +38,7 @@ final class FieldLayout {
     private FieldLayout() {
     }
 
-    static Field[] instance(Class<?> type, Class<?>... layout) {
+    public static Field[] instance(Class<?> type, Class<?>... layout) {
         final List<Field> found = new ArrayList<>();
         for (Field field : type.getDeclaredFields()) {
             if (!Modifier.isStatic(field.getModifiers()) && !field.isSynthetic()) {
@@ -61,7 +61,7 @@ final class FieldLayout {
     }
 
     @SuppressWarnings("ComparatorCombinators")
-    static List<Field> instanceFieldsByName(Object object) {
+    public static List<Field> instanceFieldsByName(Object object) {
         final List<Field> fields = new ArrayList<>();
         for (Field field : object.getClass().getDeclaredFields()) {
             if (!Modifier.isStatic(field.getModifiers())) {
@@ -73,7 +73,7 @@ final class FieldLayout {
         return fields;
     }
 
-    static Object get(Field field, Object owner) {
+    public static Object get(Field field, Object owner) {
         try {
             return field.get(owner);
         } catch (IllegalAccessException ex) {

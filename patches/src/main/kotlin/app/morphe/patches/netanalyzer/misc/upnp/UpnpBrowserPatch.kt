@@ -5,6 +5,7 @@
 package app.morphe.patches.netanalyzer.misc.upnp
 
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.MenuSection
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
 import app.morphe.patches.netanalyzer.shared.addMenuEntry
@@ -23,7 +24,7 @@ val upnpBrowserPatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
-        addMenuEntry(MenuSection.NETWORK, "UPnP Browser", "UpnpActivity")
-        addFeatureActivity("UpnpServicesActivity")
+        addMenuEntry(MenuSection.NETWORK, "UPnP Browser", "$EXTENSION_PACKAGE.upnp.UpnpActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.upnp.UpnpServicesActivity")
     }
 }

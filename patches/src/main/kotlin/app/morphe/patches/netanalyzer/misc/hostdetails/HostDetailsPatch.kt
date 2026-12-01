@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.netanalyzer.shared.ClickableModifierFingerprint
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.PING_RESULT_ROW
 import app.morphe.patches.netanalyzer.shared.PING_RESULT_ROW_PROBE
@@ -50,7 +51,7 @@ val hostDetailsPatch = patch(
     dependsOn(patchesMenuPatch, toolbarActionsPatch)
 
     execute {
-        addFeatureActivity("ProbeDetailsActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.hostdetails.ProbeDetailsActivity")
 
         val spacer = PingResultRowSpacerFingerprint.match()
         val (_, _, _, spacerCall) = spacer.instructionMatches

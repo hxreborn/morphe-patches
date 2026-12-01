@@ -27,14 +27,14 @@ import android.util.Log;
 
 import app.hxreborn.extension.shared.ProxyHandler;
 
-final class HostCallbacks {
+public final class HostCallbacks {
 
     private static final String TAG = "hxNetAnalyzer";
 
     private HostCallbacks() {
     }
 
-    static void invoke(Object callback) {
+    public static void invoke(Object callback) {
         try {
             for (Class<?> callbackType : callback.getClass().getInterfaces()) {
                 for (Method method : callbackType.getMethods()) {
@@ -49,11 +49,11 @@ final class HostCallbacks {
         }
     }
 
-    static Object create(Class<?> onClickType, Runnable action) {
+    public static Object create(Class<?> onClickType, Runnable action) {
         return create(new Class<?>[] { onClickType }, action);
     }
 
-    static Object create(Class<?>[] interfaces, Runnable action) {
+    public static Object create(Class<?>[] interfaces, Runnable action) {
         return Proxy.newProxyInstance(HostCallbacks.class.getClassLoader(), interfaces, new ClickHandler(action));
     }
 

@@ -29,33 +29,33 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-final class Probe {
+public final class Probe {
 
     private static final String FIELD_SEPARATOR = ",";
 
     private static final String NAME_SEPARATOR = "=";
 
-    final InetAddress address;
+    public final InetAddress address;
 
-    final String hostname;
+    public final String hostname;
 
-    final ExternalIp location;
+    public final ExternalIp location;
 
-    final List<Double> delays;
+    public final List<Double> delays;
 
-    final double delay;
+    public final double delay;
 
-    final boolean pingable;
+    public final boolean pingable;
 
-    final int sequenceNumber;
+    public final int sequenceNumber;
 
-    final boolean destination;
+    public final boolean destination;
 
-    final int ttl;
+    public final int ttl;
 
-    final boolean inFlight;
+    public final boolean inFlight;
 
-    final Date time;
+    public final Date time;
 
     @SuppressWarnings("DataFlowIssue")
     private Probe(Object probe, Map<String, Field> fields) throws ReflectiveOperationException {

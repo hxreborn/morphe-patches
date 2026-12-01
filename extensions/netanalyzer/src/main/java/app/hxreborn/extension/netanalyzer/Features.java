@@ -30,6 +30,20 @@ import android.app.Activity;
 import android.content.Intent;
 import android.util.Log;
 
+import app.hxreborn.extension.netanalyzer.externalip.ExternalIpActivity;
+import app.hxreborn.extension.netanalyzer.hostdetails.ProbeDetailsActivity;
+import app.hxreborn.extension.netanalyzer.lan.LanDeviceActivity;
+import app.hxreborn.extension.netanalyzer.lan.LanNames;
+import app.hxreborn.extension.netanalyzer.lan.LanRecord;
+import app.hxreborn.extension.netanalyzer.lan.LanScan;
+import app.hxreborn.extension.netanalyzer.lan.LiveLanScan;
+import app.hxreborn.extension.netanalyzer.lanhistory.LanHistory;
+import app.hxreborn.extension.netanalyzer.patchesmenu.PatchesMenuActivity;
+import app.hxreborn.extension.netanalyzer.tooloptions.ToolOptions;
+import app.hxreborn.extension.netanalyzer.toolshistory.ToolsHistory;
+import app.hxreborn.extension.netanalyzer.wifidetails.Hotspot;
+import app.hxreborn.extension.netanalyzer.wifidetails.WifiDetailsActivity;
+
 @SuppressWarnings("unused")
 public final class Features {
 

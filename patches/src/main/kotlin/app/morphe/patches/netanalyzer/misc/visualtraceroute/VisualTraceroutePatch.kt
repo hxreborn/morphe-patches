@@ -5,6 +5,7 @@
 package app.morphe.patches.netanalyzer.misc.visualtraceroute
 
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.MaterialIcons
 import app.morphe.patches.netanalyzer.shared.MenuSection
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
@@ -16,6 +17,8 @@ import app.morphe.patches.netanalyzer.shared.toolbarActionsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.extension.netanalyzerVisualTracerouteExtensionPatch
+
+private const val VISUAL_TRACEROUTE_ACTIVITY = "$EXTENSION_PACKAGE.visualtraceroute.VisualTracerouteActivity"
 
 @Suppress("unused")
 val visualTraceroutePatch = patch(
@@ -29,8 +32,8 @@ val visualTraceroutePatch = patch(
     dependsOn(toolbarActionsPatch, hostToolsPatch)
 
     execute {
-        addToolbarIcon(emptyGroupSlot("ToolsTracerouteMenu"), "map", MaterialIcons.MAP, "Visual", "VisualTracerouteActivity")
-        addMenuEntry(MenuSection.TOOLS, "Visual Traceroute", "VisualTracerouteActivity")
-        addFeatureActivity("ProbeDetailsActivity")
+        addToolbarIcon(emptyGroupSlot("ToolsTracerouteMenu"), "map", MaterialIcons.MAP, "Visual", VISUAL_TRACEROUTE_ACTIVITY)
+        addMenuEntry(MenuSection.TOOLS, "Visual Traceroute", VISUAL_TRACEROUTE_ACTIVITY)
+        addFeatureActivity("$EXTENSION_PACKAGE.hostdetails.ProbeDetailsActivity")
     }
 }

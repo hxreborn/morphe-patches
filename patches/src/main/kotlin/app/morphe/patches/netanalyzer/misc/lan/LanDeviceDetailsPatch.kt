@@ -8,6 +8,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
 import app.morphe.patches.netanalyzer.shared.patchesMenuPatch
@@ -28,12 +29,12 @@ val lanDeviceDetailsPatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
-        addFeatureActivity("LanDeviceActivity")
-        addFeatureActivity("WakeOnLanActivity")
-        addFeatureActivity("BonjourActivity")
-        addFeatureActivity("BonjourServiceActivity")
-        addFeatureActivity("UpnpActivity")
-        addFeatureActivity("UpnpServicesActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.lan.LanDeviceActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.lan.WakeOnLanActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.bonjour.BonjourActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.bonjour.BonjourServiceActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.upnp.UpnpActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.upnp.UpnpServicesActivity")
 
         val screen = LanScanScreenFingerprint.method
         val callbackIndex = screen.parameterTypes.indexOfFirst { type ->

@@ -26,14 +26,14 @@ import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
 
-final class StaticStates {
+public final class StaticStates {
 
     private static final String VALUE_GETTER = "getValue";
 
     private StaticStates() {
     }
 
-    static Object value(Object state) throws ReflectiveOperationException {
+    public static Object value(Object state) throws ReflectiveOperationException {
         if (state == null) {
             return null;
         }
@@ -46,7 +46,7 @@ final class StaticStates {
         return null;
     }
 
-    static List<Object> values(Class<?> owner) throws ReflectiveOperationException {
+    public static List<Object> values(Class<?> owner) throws ReflectiveOperationException {
         final List<Object> values = new ArrayList<>();
         for (Field field : owner.getDeclaredFields()) {
             if (!Modifier.isStatic(field.getModifiers()) || field.getType().isPrimitive()) {
@@ -61,7 +61,7 @@ final class StaticStates {
         return values;
     }
 
-    static List<?> listOf(Class<?> owner, Class<?> elementType) throws ReflectiveOperationException {
+    public static List<?> listOf(Class<?> owner, Class<?> elementType) throws ReflectiveOperationException {
         for (Object value : values(owner)) {
             if (value instanceof List && !((List<?>) value).isEmpty()
                     && elementType.isInstance(((List<?>) value).get(0))) {

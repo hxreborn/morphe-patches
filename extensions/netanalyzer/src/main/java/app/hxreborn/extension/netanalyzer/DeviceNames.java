@@ -29,7 +29,7 @@ import android.util.Log;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-final class DeviceNames {
+public final class DeviceNames {
 
     private static final String TAG = "hxNetAnalyzer";
 
@@ -52,12 +52,12 @@ final class DeviceNames {
         liveMap = field;
     }
 
-    static String get(String key) {
+    public static String get(String key) {
         final Map<String, String> map = map();
         return (map != null && key != null) ? map.get(key) : null;
     }
 
-    static void put(Context context, String key, String name) {
+    public static void put(Context context, String key, String name) {
         final Map<String, String> map = map();
         if (map == null || key == null) {
             return;

@@ -9,6 +9,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.MaterialIcons
 import app.morphe.patches.netanalyzer.shared.MenuSection
@@ -24,6 +25,8 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.netanalyzerToolOptionsExtensionPatch
+
+private const val TOOL_OPTIONS_ACTIVITY = "$EXTENSION_PACKAGE.tooloptions.ToolOptionsActivity"
 
 private val TOOL_OPTION_PROPERTIES = listOf(
     "pingDelay", "pingProtocol", "pingTcpPort", "maxDelay", "minDelay", "tracerouteUdp", "payloadSize",
@@ -42,8 +45,8 @@ val toolOptionsPatch = patch(
     dependsOn(toolbarActionsPatch, patchesMenuPatch)
 
     execute {
-        addToolbarIcon(textButtonSlot("ToolsQueryMenu"), "settings", MaterialIcons.SETTINGS, "Options", "ToolOptionsActivity")
-        addMenuEntry(MenuSection.SETTINGS, "Tool Options", "ToolOptionsActivity")
+        addToolbarIcon(textButtonSlot("ToolsQueryMenu"), "settings", MaterialIcons.SETTINGS, "Options", TOOL_OPTIONS_ACTIVITY)
+        addMenuEntry(MenuSection.SETTINGS, "Tool Options", TOOL_OPTIONS_ACTIVITY)
 
         val normaliser = ToolItemNormaliserFingerprint.match()
         val itemType = normaliser.originalMethod.returnType

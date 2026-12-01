@@ -34,7 +34,7 @@ internal const val EXTENSION_PACKAGE = "app.hxreborn.extension.netanalyzer"
 private const val SERVICE_NAMES_CLASS = "Lapp/hxreborn/extension/netanalyzer/ServiceNames;"
 private const val ACTIVITY_THEME = "@android:style/Theme.DeviceDefault.DayNight"
 private const val ACTIVITY_STYLE = "hx_netanalyzer_screen"
-private const val HOST_SCREEN_ACTIVITY = "Lapp/hxreborn/extension/netanalyzer/HostScreenActivity;"
+private const val HOST_SCREEN_ACTIVITY = "Lapp/hxreborn/extension/netanalyzer/ui/HostScreenActivity;"
 private val screenHostActivity = ComponentHost(
     "activity",
     "com.google.android.gms.ads.OutOfContextTestingActivity",
@@ -43,7 +43,7 @@ private val screenHostActivity = ComponentHost(
 private const val PATCHES_SECTION_METHOD = "hxPatchesSection"
 private const val PATCHES_SECTION_HEADER = "Patches"
 private const val PATCHES_MENU_TITLE = "hxreborn patches"
-private const val PATCHES_MENU_ACTIVITY = "PatchesMenuActivity"
+private const val PATCHES_MENU_ACTIVITY = "$EXTENSION_PACKAGE.patchesmenu.PatchesMenuActivity"
 private const val MENU_ENTRY_SEPARATOR = ";"
 private const val MENU_FIELD_SEPARATOR = "|"
 private const val ABOUT_SECTION_BELOW = "Support"
@@ -70,15 +70,15 @@ private val menuEntries = mutableListOf<MenuEntry>()
 private val featureActivities = mutableListOf<String>()
 
 internal fun addMenuEntry(section: MenuSection, title: String, activity: String) {
-    menuEntries += MenuEntry(section, title, "$EXTENSION_PACKAGE.$activity")
+    menuEntries += MenuEntry(section, title, activity)
     addFeatureActivity(activity)
 }
 
 internal fun addFeatureActivity(activity: String) {
-    featureActivities += "$EXTENSION_PACKAGE.$activity"
+    featureActivities += activity
 }
 
-private const val EXPORT_FILE_PROVIDER = "ExportFileProvider"
+private const val EXPORT_FILE_PROVIDER = "$EXTENSION_PACKAGE.export.ExportFileProvider"
 private const val EXPORT_PROVIDER_AUTHORITY_SUFFIX = ".netanalyzer-an.provider"
 
 private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
@@ -98,7 +98,7 @@ private val featureActivitiesPatch = patch {
                 application.appendChild(activity)
             }
             val provider = document.createElement("provider")
-            provider.setAttribute("android:name", "$EXTENSION_PACKAGE.$EXPORT_FILE_PROVIDER")
+            provider.setAttribute("android:name", EXPORT_FILE_PROVIDER)
             provider.setAttribute("android:authorities", document.documentElement.getAttribute("package") + EXPORT_PROVIDER_AUTHORITY_SUFFIX)
             provider.setAttribute("android:exported", "false")
             provider.setAttribute("android:grantUriPermissions", "true")

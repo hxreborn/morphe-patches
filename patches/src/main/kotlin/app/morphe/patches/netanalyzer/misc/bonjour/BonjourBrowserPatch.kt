@@ -5,6 +5,7 @@
 package app.morphe.patches.netanalyzer.misc.bonjour
 
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.MenuSection
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
 import app.morphe.patches.netanalyzer.shared.addMenuEntry
@@ -23,7 +24,7 @@ val bonjourBrowserPatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
-        addMenuEntry(MenuSection.NETWORK, "Bonjour Browser", "BonjourActivity")
-        addFeatureActivity("BonjourServiceActivity")
+        addMenuEntry(MenuSection.NETWORK, "Bonjour Browser", "$EXTENSION_PACKAGE.bonjour.BonjourActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.bonjour.BonjourServiceActivity")
     }
 }

@@ -31,7 +31,7 @@ import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
-final class ServiceNames {
+public final class ServiceNames {
 
     private static final String CACHE_PREFIX = "port_database";
 
@@ -47,7 +47,7 @@ final class ServiceNames {
         return 0;
     }
 
-    static ServiceNames open(Context context) {
+    public static ServiceNames open(Context context) {
         try {
             final int id = portDatabase();
             final long stamp = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
@@ -61,7 +61,7 @@ final class ServiceNames {
         }
     }
 
-    String application(int port) {
+    public String application(int port) {
         if (this.database == null) {
             return null;
         }
@@ -73,7 +73,7 @@ final class ServiceNames {
         }
     }
 
-    String describe(String application) {
+    public String describe(String application) {
         if (this.database == null) {
             return "";
         }
@@ -85,7 +85,7 @@ final class ServiceNames {
         }
     }
 
-    void close() {
+    public void close() {
         if (this.database != null) {
             this.database.close();
         }

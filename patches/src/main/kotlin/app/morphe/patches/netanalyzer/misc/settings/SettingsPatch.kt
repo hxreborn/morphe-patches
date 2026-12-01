@@ -5,6 +5,7 @@
 package app.morphe.patches.netanalyzer.misc.settings
 
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.MenuSection
 import app.morphe.patches.netanalyzer.shared.addMenuEntry
 import app.morphe.patches.netanalyzer.shared.patchesMenuPatch
@@ -23,6 +24,6 @@ val settingsPatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
-        addMenuEntry(MenuSection.SETTINGS, "Settings", "SettingsActivity")
+        addMenuEntry(MenuSection.SETTINGS, "Settings", "$EXTENSION_PACKAGE.settings.SettingsActivity")
     }
 }

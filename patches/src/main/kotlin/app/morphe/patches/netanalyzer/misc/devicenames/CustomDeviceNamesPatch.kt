@@ -9,6 +9,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
 import app.morphe.patches.netanalyzer.shared.lanScanObserverPatch
@@ -29,7 +30,7 @@ val customDeviceNamesPatch = patch(
     dependsOn(lanScanObserverPatch)
 
     execute {
-        addFeatureActivity("LanCustomNameActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.lan.LanCustomNameActivity")
 
         val deviceName = LanDeviceNameFingerprint.match()
         val (nameMapRead) = deviceName.instructionMatches

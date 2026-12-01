@@ -11,6 +11,7 @@ import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
 import app.morphe.patches.netanalyzer.shared.composableParameters
@@ -35,7 +36,7 @@ val wifiDetailsPatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
-        addFeatureActivity("WifiDetailsActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.wifidetails.WifiDetailsActivity")
 
         val rowMatch = WifiSignalRowFingerprint.match()
         val row = rowMatch.originalMethod

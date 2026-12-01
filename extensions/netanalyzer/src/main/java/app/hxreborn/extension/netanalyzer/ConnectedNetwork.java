@@ -28,7 +28,7 @@ import android.net.NetworkCapabilities;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 
-final class ConnectedNetwork {
+public final class ConnectedNetwork {
 
     private static final String WIFI = "Wi-Fi";
 
@@ -40,7 +40,7 @@ final class ConnectedNetwork {
     }
 
     @SuppressLint("MissingPermission")
-    static String transportLabel(Context context) {
+    public static String transportLabel(Context context) {
         try {
             final ConnectivityManager connectivity = (ConnectivityManager) context
                 .getSystemService(Context.CONNECTIVITY_SERVICE);
@@ -66,7 +66,7 @@ final class ConnectedNetwork {
     }
 
     @SuppressWarnings("deprecation")
-    static String ssid(Context context) {
+    public static String ssid(Context context) {
         if (!WIFI.equals(transportLabel(context))) {
             return "";
         }

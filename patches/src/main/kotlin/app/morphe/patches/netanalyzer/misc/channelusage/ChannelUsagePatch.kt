@@ -31,7 +31,7 @@ import app.morphe.patches.shared.misc.extension.netanalyzerChartViewExtensionPat
 
 private const val HAS_USAGE_PAGE = "hasUsagePage"
 private const val SHOW_USAGE_PAGE = 1
-private const val CHANNEL_USAGE_ACTIVITY = "ChannelUsageActivity"
+private const val CHANNEL_USAGE_ACTIVITY = "$EXTENSION_PACKAGE.channelusage.ChannelUsageActivity"
 
 @Suppress("unused")
 val channelUsagePatch = patch(
@@ -70,7 +70,7 @@ val channelUsagePatch = patch(
         requireNibbleRegisters(register)
         selection.method.replaceInstruction(
             pageLiteral.index,
-            "const-string v$register, \"$EXTENSION_PACKAGE.$CHANNEL_USAGE_ACTIVITY\"",
+            "const-string v$register, \"$CHANNEL_USAGE_ACTIVITY\"",
         )
         selection.method.replaceInstruction(selectPage.index, "invoke-static { v$register }, $FEATURES_CLASS->open(Ljava/lang/String;)V")
         selection.method.replaceInstruction(savePage.index, "nop")

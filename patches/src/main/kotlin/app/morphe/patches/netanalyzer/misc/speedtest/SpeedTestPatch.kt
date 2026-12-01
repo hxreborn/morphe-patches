@@ -5,6 +5,7 @@
 package app.morphe.patches.netanalyzer.misc.speedtest
 
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.MenuSection
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
 import app.morphe.patches.netanalyzer.shared.addMenuEntry
@@ -26,7 +27,7 @@ val speedTestPatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
-        addMenuEntry(MenuSection.TOOLS, "Speed Test", "SpeedTestActivity")
-        addFeatureActivity("SpeedHistoryActivity")
+        addMenuEntry(MenuSection.TOOLS, "Speed Test", "$EXTENSION_PACKAGE.speedtest.SpeedTestActivity")
+        addFeatureActivity("$EXTENSION_PACKAGE.speedtest.SpeedHistoryActivity")
     }
 }

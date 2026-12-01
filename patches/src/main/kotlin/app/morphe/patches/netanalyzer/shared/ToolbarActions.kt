@@ -44,7 +44,7 @@ private const val DOUBLE_TYPE = "D"
 private const val INT_TYPE = "I"
 private const val BOOLEAN_TYPE = "Z"
 private const val OPEN_ACTIVITY_CLICK = "$FEATURES_CLASS->onToolbarAction"
-private const val EXPORT_MENU_CLICK = "Lapp/hxreborn/extension/netanalyzer/ExportMenu;->onExportMenu"
+private const val EXPORT_MENU_CLICK = "Lapp/hxreborn/extension/netanalyzer/export/ExportMenu;->onExportMenu"
 private const val MORE_VERT_ICON = "more_vert"
 private const val MORE_OPTIONS = "More Options"
 
@@ -143,7 +143,7 @@ internal fun rowChevronMethod(classDef: MutableClass): Method =
     }
 
 internal fun addToolbarIcon(slot: ToolbarSlot, iconName: String, pathData: String, description: String, activity: String) =
-    addIconButton(slot, iconName, pathData, description, OPEN_ACTIVITY_CLICK, "$EXTENSION_PACKAGE.$activity")
+    addIconButton(slot, iconName, pathData, description, OPEN_ACTIVITY_CLICK, activity)
 
 internal fun addExportMenu(slot: ToolbarSlot, screen: String) =
     addIconButton(slot, MORE_VERT_ICON, MaterialIcons.MORE_VERT, MORE_OPTIONS, EXPORT_MENU_CLICK, screen)
@@ -222,7 +222,7 @@ internal fun afterTextButtonSlot(composableName: String): ToolbarSlot = textButt
 }
 
 internal fun addToolbarAction(slot: ToolbarSlot, label: String, activity: String) {
-    val actionMethod = toolbarActionMethod(slot.classDef, label, "$EXTENSION_PACKAGE.$activity")
+    val actionMethod = toolbarActionMethod(slot.classDef, label, activity)
     slot.method.addInstructions(
         slot.index,
         "invoke-static/range { v${slot.composerRegister} .. v${slot.composerRegister} }, ${descriptor(actionMethod)}",
