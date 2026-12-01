@@ -24,7 +24,9 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.text.InputType;
+import android.util.TypedValue;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 
 import app.hxreborn.extension.readera.PatchSettings;
 
@@ -75,13 +77,24 @@ public final class SpeechFilterSettings {
         new AlertDialog.Builder(this.context).setTitle(TITLE)
             .setMessage("One word, phrase or symbol per line. A word matches only as a whole word, in any case. "
                     + "An empty list reads everything.")
-            .setView(editor)
+            .setView(inset(editor))
             .setPositiveButton("Save", (dialog, which) -> {
                 this.preferences.edit().putString(OMITTED_TEXT, editor.getText().toString()).apply();
                 saved.run();
             })
             .setNegativeButton(android.R.string.cancel, null)
             .show();
+    }
+
+    private FrameLayout inset(EditText editor) {
+        TypedValue padding = new TypedValue();
+        int horizontal = this.context.getTheme().resolveAttribute(android.R.attr.dialogPreferredPadding, padding, true)
+                ? TypedValue.complexToDimensionPixelSize(padding.data, this.context.getResources().getDisplayMetrics())
+                : 0;
+        FrameLayout container = new FrameLayout(this.context);
+        container.setPadding(horizontal, 0, horizontal, 0);
+        container.addView(editor);
+        return container;
     }
 
 }
