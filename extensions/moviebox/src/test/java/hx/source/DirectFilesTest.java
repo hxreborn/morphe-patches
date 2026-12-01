@@ -340,26 +340,6 @@ public final class DirectFilesTest {
     }
 
     @Test
-    public void readsTheV1ListingWhenV2CarriesTheUpgradeNotice() throws JSONException {
-        // given
-        putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
-        this.server.put(LISTING, ("{\"data\":{\"list\":[{\"se\":1,\"ep\":2,\"resolution\":720,\"resourceId\":\"r1\","
-                + "\"resourceLink\":\"https:\\/\\/macdn.aoneroom.com\\/other\\/notice.mp4\",\"size\":\"824720\"}]}}")
-            .getBytes(StandardCharsets.UTF_8));
-        this.server.put(V1_LISTING,
-                ("{\"data\":{\"list\":[{\"se\":1,\"ep\":2,\"resolution\":720,\"resourceId\":\"r1\","
-                        + "\"resourceLink\":\"" + ORIGIN + "\",\"size\":\"2048\"}]}}")
-                    .getBytes(StandardCharsets.UTF_8));
-
-        // when
-        String playInfo = this.directFiles.playInfoFor("{\"data\":{\"streams\":[]}}", "77", 1, 2);
-
-        // then
-        JSONObject stream = new JSONObject(playInfo).getJSONObject("data").getJSONArray("streams").getJSONObject(0);
-        Assertions.assertThat(stream.getString("size")).isEqualTo("2048");
-    }
-
-    @Test
     public void givesNoPlayInfoWhenThereIsNoDirectFile() {
         // given
         putPosition("{\"data\":{\"list\":[]}}");

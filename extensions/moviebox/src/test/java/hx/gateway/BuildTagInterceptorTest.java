@@ -238,6 +238,35 @@ public final class BuildTagInterceptorTest {
     }
 
     @Test
+    public void tagsAnApiRequestThatLacksTheBuildHeader() throws NoSuchAlgorithmException, IOException, JSONException {
+        // given
+        Chain chain = new Chain(untaggedResourceListRequest());
+
+        // when
+        intercept(chain);
+
+        // then
+        String tag = chain.proceeded.header(BuildTag.HEADER);
+        Assertions.assertThat(isSignedWithTheCertificate(tag)).isTrue();
+        Assertions.assertThat(new JSONObject(chain.proceeded.header("X-Client-Info")).getString(BuildTag.HEADER))
+            .isEqualTo(tag);
+    }
+
+    @Test
+    public void retriesAnUntaggedResourceListThatCarriesTheUpgradeNotice() throws IOException {
+        // given
+        Chain chain = new Chain(untaggedResourceListRequest());
+        chain.bodies.add(UPGRADE_NOTICE);
+        chain.bodies.add(STREAM);
+
+        // when
+        intercept(chain);
+
+        // then
+        Assertions.assertThat(chain.sent).hasSize(2);
+    }
+
+    @Test
     public void tagsARequestFromAnotherClientThatCopiesTheSharedHeaders() throws NoSuchAlgorithmException, IOException {
         // given
         this.sharedHeaders.put(BuildTag.HEADER, "own-certificate-tag");
@@ -306,6 +335,12 @@ public final class BuildTagInterceptorTest {
 
     private Request request(String url, String tag, String clientInfo) {
         return new Request.Builder().url(url).header(BuildTag.HEADER, tag).header("X-Client-Info", clientInfo).build();
+    }
+
+    private static Request untaggedResourceListRequest() {
+        return new Request.Builder().url("https://example.com/wefeed-mobile-bff/subject-api/resource/v2?subjectId=1")
+            .header("X-Client-Info", "{}")
+            .build();
     }
 
     private Request playInfoRequest() {

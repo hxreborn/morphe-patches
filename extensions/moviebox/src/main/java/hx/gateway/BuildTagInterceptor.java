@@ -38,10 +38,6 @@ public final class BuildTagInterceptor extends ChainInterceptor {
 
     private static final String DIRECT_FILE_CARRIER = "21403";
 
-    private static final String UPGRADE_NOTICE_PATH = "aoneroom.com/other/";
-
-    private static final String ESCAPED_UPGRADE_NOTICE_PATH = "aoneroom.com\\/other\\/";
-
     private static final long PEEKED_BYTES = 256 * 1024;
 
     private final BuildTag buildTag;
@@ -87,7 +83,7 @@ public final class BuildTagInterceptor extends ChainInterceptor {
     }
 
     private Object withStockCertificateTag(Object request) throws ReflectiveOperationException {
-        if (header(request, BuildTag.HEADER) == null) {
+        if (header(request, BuildTag.HEADER) == null && !Endpoints.isApi(path(request))) {
             return request;
         }
         String tag = this.buildTag.next();
@@ -105,18 +101,15 @@ public final class BuildTagInterceptor extends ChainInterceptor {
     }
 
     private static boolean carriesUpgradeNotice(Object request, Object response) throws ReflectiveOperationException {
-        if (header(request, BuildTag.HEADER) == null || header(request, INFO_HEADER) == null || !isStreamList(request)
-                || Reflect.call(response, "body") == null) {
+        if (header(request, INFO_HEADER) == null || !isStreamList(request) || Reflect.call(response, "body") == null) {
             return false;
         }
         Object peeked = Reflect.call(response, "peekBody", new Class<?>[] { long.class }, PEEKED_BYTES);
-        String body = (String) Reflect.call(peeked, "string");
-        return body.contains(UPGRADE_NOTICE_PATH) || body.contains(ESCAPED_UPGRADE_NOTICE_PATH);
+        return Endpoints.carriesUpgradeNotice((String) Reflect.call(peeked, "string"));
     }
 
     private static boolean isDirectFileLookup(Object request) throws ReflectiveOperationException {
-        String path = (String) Reflect.call(Reflect.call(request, "url"), "encodedPath");
-        return Endpoints.isResourcePosition(path);
+        return Endpoints.isResourcePosition(path(request));
     }
 
     private static String withDirectFileCarrier(String clientInfo) {
@@ -129,7 +122,7 @@ public final class BuildTagInterceptor extends ChainInterceptor {
     }
 
     private static boolean isStreamList(Object request) throws ReflectiveOperationException {
-        String path = (String) Reflect.call(Reflect.call(request, "url"), "encodedPath");
+        String path = path(request);
         return Endpoints.isPlayInfo(path) || Endpoints.isResourceList(path);
     }
 
