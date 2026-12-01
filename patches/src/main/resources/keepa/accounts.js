@@ -1,5 +1,5 @@
 const hxAccountsRuntime = (() => {
-  const BRIDGE_CLASS = "app.hxreborn.extension.keepa.AccountBridge";
+  const BRIDGE_CLASS = "app.hxreborn.extension.keepa.accounts.AccountBridge";
   const SESSION_TOKEN_LENGTH = 64;
   const SIGNED_IN_ACCOUNT_TYPE = 2;
   const ANONYMOUS_ACCOUNT_TYPE = 0;

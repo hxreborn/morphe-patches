@@ -21,8 +21,8 @@ import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.keepaMultipleAccountsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
 
-private const val ACCOUNTS_ACTIVITY_CLASS = "app.hxreborn.extension.keepa.AccountsActivity"
-private const val ACCOUNTS_ACTIVITY_TYPE = "Lapp/hxreborn/extension/keepa/AccountsActivity;"
+private const val ACCOUNTS_ACTIVITY_CLASS = "app.hxreborn.extension.keepa.accounts.AccountsActivity"
+private const val ACCOUNTS_ACTIVITY_TYPE = "Lapp/hxreborn/extension/keepa/accounts/AccountsActivity;"
 private const val ACCOUNTS_ACTIVITY_THEME_NAME = "AppTheme"
 private const val ACCOUNTS_ACTIVITY_THEME = "@style/$ACCOUNTS_ACTIVITY_THEME_NAME"
 private const val BUNDLE = "assets/app/bundle.mjs"

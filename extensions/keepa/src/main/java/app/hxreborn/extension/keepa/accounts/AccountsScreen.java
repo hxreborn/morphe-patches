@@ -18,25 +18,36 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.keepa;
+package app.hxreborn.extension.keepa.accounts;
 
-enum AccountState {
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 
-    OK("ok"), THROTTLED("throttled"), INVALID("invalid");
+import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanelBase;
 
-    final String wireValue;
+final class AccountsScreen extends PatchesSettingsPanelBase {
 
-    AccountState(String wireValue) {
-        this.wireValue = wireValue;
+    private final View header;
+
+    private final ScrollView accounts;
+
+    private final View addAccount;
+
+    AccountsScreen(AccountsActivity activity, View header, ScrollView accounts, View addAccount) {
+        super(activity);
+        this.header = header;
+        this.accounts = accounts;
+        this.addAccount = addAccount;
     }
 
-    static AccountState fromWireValue(String value) {
-        for (AccountState state : values()) {
-            if (state.wireValue.equals(value)) {
-                return state;
-            }
-        }
-        return INVALID;
+    @Override
+    public View createContent() {
+        LinearLayout screen = createColumn();
+        screen.addView(this.header);
+        addWeightedContent(screen, this.accounts);
+        screen.addView(this.addAccount);
+        return screen;
     }
 
 }

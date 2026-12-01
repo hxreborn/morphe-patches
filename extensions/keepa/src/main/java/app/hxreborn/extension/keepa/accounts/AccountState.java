@@ -18,12 +18,25 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.keepa;
+package app.hxreborn.extension.keepa.accounts;
 
-import org.json.JSONException;
+enum AccountState {
 
-interface ChoiceListener {
+    OK("ok"), THROTTLED("throttled"), INVALID("invalid");
 
-    void chosen(int which) throws JSONException;
+    final String wireValue;
+
+    AccountState(String wireValue) {
+        this.wireValue = wireValue;
+    }
+
+    static AccountState fromWireValue(String value) {
+        for (AccountState state : values()) {
+            if (state.wireValue.equals(value)) {
+                return state;
+            }
+        }
+        return INVALID;
+    }
 
 }
