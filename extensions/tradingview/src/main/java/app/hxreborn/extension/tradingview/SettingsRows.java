@@ -32,6 +32,8 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
 
     private static final int CONTROL_TOUCH_TARGET_DP = 48;
 
+    private static final String RESET_ICON = "hx_tradingview_ic_reset";
+
     private final Context context;
 
     private final SettingsStyle style;
@@ -40,6 +42,11 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         super(context, style);
         this.context = context;
         this.style = style;
+    }
+
+    @Override
+    protected int resetIconResource() {
+        return this.style.iconResource(RESET_ICON);
     }
 
     @Override
@@ -68,14 +75,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         row.getChildAt(1).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         row.getChildAt(row.getChildCount() - 1).setContentDescription(title + ". " + description);
         return row;
-    }
-
-    @Override
-    public void actionRow(LinearLayout card, String icon, String title, String description, Runnable action) {
-        super.actionRow(card, icon, title, description, action);
-        LinearLayout row = (LinearLayout) card.getChildAt(card.getChildCount() - 1);
-        row.setContentDescription(title + ". " + description);
-        row.getChildAt(1).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
     }
 
 }

@@ -22,12 +22,12 @@ package app.hxreborn.extension.tradingview;
 
 import java.util.List;
 
+import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
-import android.content.pm.PackageManager;
 import android.graphics.drawable.ColorDrawable;
-import android.util.Log;
+import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -39,13 +39,26 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
-import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+
+    private static final String COMMUNITY_ICON = "hx_tradingview_ic_community";
+
+    private static final String BROKERS_ICON = "hx_tradingview_ic_brokers";
+
+    private static final String IDEAS_ICON = "hx_tradingview_ic_ideas";
+
+    private static final String FLOATING_NAVIGATION_BAR_ICON = "hx_tradingview_ic_navigation";
+
+    private static final String NAVIGATION_BAR_ICON = "hx_tradingview_ic_tune";
+
+    private static final String REFER_ICON = "hx_tradingview_ic_refer";
+
+    private static final String RATE_ICON = "hx_tradingview_ic_rate";
 
     private static final int CONFIRMATION_MAX_WIDTH_DP = 360;
 
@@ -61,8 +74,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private final ScrollView scroll;
 
-    private final String appVersion;
-
     PatchesSettingsDialog(Activity activity) {
         this(activity, new SettingsStyle(activity));
     }
@@ -72,7 +83,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     private PatchesSettingsDialog(Activity activity, SettingsStyle style, SettingsRows rows) {
-        super(activity, createMenuDialog(activity, 0));
+        super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
         configureRestart(activity.getApplicationInfo().loadLabel(activity.getPackageManager())
                 + " must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
@@ -81,7 +92,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         this.dialog = dialog();
         this.dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         this.scroll = new ScrollView(activity);
-        this.appVersion = appVersion(activity);
     }
 
     void show() {
@@ -108,43 +118,71 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
         LinearLayout interfaceCard = this.rows.card();
-        addSwitch(interfaceCard, "hx_tradingview_ic_community", AppliedPatches.HIDE_COMMUNITY_TAB,
-                PatchSettings.HIDE_COMMUNITY_TAB);
-        addSwitch(interfaceCard, "hx_tradingview_ic_brokers", AppliedPatches.HIDE_BROKER_UI,
-                PatchSettings.HIDE_BROKER_UI);
-        addSwitch(interfaceCard, "hx_tradingview_ic_ideas", AppliedPatches.HIDE_MINDS_IDEAS_TABS,
-                PatchSettings.HIDE_MINDS_IDEAS_TABS);
-        addSwitch(interfaceCard, "hx_tradingview_ic_navigation", AppliedPatches.FLOATING_NAVIGATION_BAR,
+        addSwitch(interfaceCard, COMMUNITY_ICON, AppliedPatches.HIDE_COMMUNITY_TAB, PatchSettings.HIDE_COMMUNITY_TAB);
+        addSwitch(interfaceCard, BROKERS_ICON, AppliedPatches.HIDE_BROKER_UI, PatchSettings.HIDE_BROKER_UI);
+        addSwitch(interfaceCard, IDEAS_ICON, AppliedPatches.HIDE_MINDS_IDEAS_TABS, PatchSettings.HIDE_MINDS_IDEAS_TABS);
+        addSwitch(interfaceCard, FLOATING_NAVIGATION_BAR_ICON, AppliedPatches.FLOATING_NAVIGATION_BAR,
                 PatchSettings.FLOATING_NAVIGATION_BAR);
         if (AppliedPatches.isApplied(AppliedPatches.FLOATING_NAVIGATION_BAR)
                 && PatchSettings.isEnabled(this.activity, PatchSettings.FLOATING_NAVIGATION_BAR)) {
-            this.rows.pageRow(interfaceCard, NavigationBarSetting.BLUR_RADIUS.iconName(), NavigationBarPage.TITLE,
-                    NavigationBarPage.SUMMARY, this::openNavigationBar);
+            this.rows.pageRow(interfaceCard, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
+                    this::openNavigationBar);
         }
         addSection(column, "Interface", interfaceCard);
         LinearLayout menuCard = this.rows.card();
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_MENU_ROWS)) {
-            addSwitch(menuCard, "hx_tradingview_ic_refer", "Hide Refer a friend", "Removes the Refer a friend row.",
+            addSwitch(menuCard, REFER_ICON, "Hide Refer a friend", "Removes the Refer a friend row.",
                     PatchSettings.HIDE_REFER_FRIEND);
-            addSwitch(menuCard, "hx_tradingview_ic_rate", "Hide Rate us", "Removes the Rate us row.",
-                    PatchSettings.HIDE_RATE_US);
+            addSwitch(menuCard, RATE_ICON, "Hide Rate us", "Removes the Rate us row.", PatchSettings.HIDE_RATE_US);
         }
         addSection(column, "Menu tab", menuCard);
+        column.addView(this.rows.resetButton(() -> confirmReset(() -> PatchSettings.resetToDefaults(this.activity),
+                () -> refreshContent(this.scroll), this::requestRestart)));
         LinearLayout about = this.rows.card();
-        this.rows.actionRow(about, "hx_tradingview_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                () -> confirmReset(() -> PatchSettings.resetToDefaults(this.activity),
-                        () -> refreshContent(this.scroll), this::requestRestart));
-        this.rows.valueRow(about, "hx_tradingview_ic_info", "App version", this.appVersion);
-        this.rows.valueRow(about, "hx_tradingview_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
+        this.rows.versionRows(about, "hx_tradingview_ic_info", "hx_tradingview_ic_patches", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
         LinearLayout applied = this.rows.card();
         for (String key : AppliedPatches.keys()) {
             if (AppliedPatches.isApplied(key)) {
-                this.rows.patchRow(applied, AppliedPatches.name(key), AppliedPatches.description(key));
+                this.rows.patchRow(applied, appliedIcon(key), AppliedPatches.name(key),
+                        AppliedPatches.description(key));
             }
         }
         addSection(column, "Applied patches", applied);
         return column;
+    }
+
+    private static String appliedIcon(String key) {
+        switch (key) {
+            case "disableAnalytics":
+                return "hx_tradingview_ic_analytics";
+            case "fixGoogleSignIn":
+                return "hx_tradingview_ic_login";
+            case AppliedPatches.FLOATING_NAVIGATION_BAR:
+                return FLOATING_NAVIGATION_BAR_ICON;
+            case "gmsCoreSupport":
+                return "hx_tradingview_ic_gms";
+            case "hideAds":
+                return "hx_tradingview_ic_ads";
+            case AppliedPatches.HIDE_BROKER_UI:
+                return BROKERS_ICON;
+            case AppliedPatches.HIDE_COMMUNITY_TAB:
+                return COMMUNITY_ICON;
+            case AppliedPatches.HIDE_MENU_ROWS:
+                return REFER_ICON;
+            case AppliedPatches.HIDE_MINDS_IDEAS_TABS:
+                return IDEAS_ICON;
+            case "hideUpgradePromotions":
+                return "hx_tradingview_ic_promotions";
+            case "skipChartTour":
+                return "hx_tradingview_ic_skip_tour";
+            case "skipSignUp":
+                return "hx_tradingview_ic_sign_up";
+            case "unlockChartFeatures":
+                return "hx_tradingview_ic_chart";
+            default:
+                throw new IllegalArgumentException("No icon for applied patch " + key);
+        }
     }
 
     private void openNavigationBar() {
@@ -185,16 +223,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         column.addView(card);
     }
 
-    private static String appVersion(Activity activity) {
-        try {
-            String version = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
-            return (version != null) ? version : "";
-        } catch (PackageManager.NameNotFoundException ex) {
-            Log.w(PatchSettings.LOG_TAG, "Package info lookup failed for " + activity.getPackageName(), ex);
-            return "";
-        }
-    }
-
     @Override
     protected void styleConfirmation(AlertDialog confirmation) {
         super.styleConfirmation(confirmation);
@@ -231,6 +259,15 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         window.setStatusBarColor(this.style.screenBackground);
         window.setNavigationBarColor(this.style.screenBackground);
         window.getDecorView().setSystemUiVisibility(this.activity.getWindow().getDecorView().getSystemUiVisibility());
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            disableBarContrastScrims(window);
+        }
+    }
+
+    @TargetApi(Build.VERSION_CODES.Q)
+    private static void disableBarContrastScrims(Window window) {
+        window.setStatusBarContrastEnforced(false);
+        window.setNavigationBarContrastEnforced(false);
     }
 
     @SuppressWarnings("deprecation")
