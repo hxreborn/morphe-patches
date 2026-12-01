@@ -28,7 +28,7 @@ import android.graphics.Rect;
 import android.view.View;
 import android.view.ViewGroup;
 
-final class CameraScreenState {
+public final class CameraScreenState {
 
     private static final String LIFECYCLE_STATE = "androidx.lifecycle.Lifecycle$State";
 
@@ -41,7 +41,7 @@ final class CameraScreenState {
     private CameraScreenState() {
     }
 
-    static boolean lifecycleActive(Object owner) {
+    public static boolean lifecycleActive(Object owner) {
         if (owner == null) {
             return true;
         }
@@ -49,7 +49,7 @@ final class CameraScreenState {
         return "STARTED".equals(state) || "RESUMED".equals(state);
     }
 
-    static boolean lifecycleDestroyed(Object owner) {
+    public static boolean lifecycleDestroyed(Object owner) {
         return "DESTROYED".equals(lifecycleState(owner));
     }
 
@@ -75,7 +75,7 @@ final class CameraScreenState {
         return null;
     }
 
-    static boolean hasVisibleViewfinder(View view) {
+    public static boolean hasVisibleViewfinder(View view) {
         if (view.getClass().getName().startsWith(VIEWFINDER_PACKAGE)) {
             return view.isShown() && view.getGlobalVisibleRect(new Rect());
         }
@@ -89,7 +89,7 @@ final class CameraScreenState {
         return false;
     }
 
-    static boolean previewLive(Object cameraViewModel) {
+    public static boolean previewLive(Object cameraViewModel) {
         if (cameraViewModel == null) {
             return true;
         }

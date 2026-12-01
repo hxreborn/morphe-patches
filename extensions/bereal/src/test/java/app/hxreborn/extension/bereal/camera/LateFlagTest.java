@@ -22,7 +22,9 @@ package app.hxreborn.extension.bereal.camera;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 
+import java.lang.reflect.Field;
 import java.time.Instant;
 
 import app.hxreborn.extension.bereal.PatchSettings;
@@ -52,9 +54,123 @@ public final class LateFlagTest {
     }
 
     @After
-    public void restoreDefaults() {
+    public void restoreDefaults() throws ReflectiveOperationException {
         LateFlag.onMoment(null);
+        final Field timer = LateFlag.class.getDeclaredField("timerWindow");
+        timer.setAccessible(true);
+        timer.set(null, null);
+        OnTimeToggle.newCapture();
         PatchSettings.REMOVE_LATE_FLAG.save(false);
+        RuntimeEnvironment.getApplication().getSharedPreferences("hxreborn_bereal_late_flag", 0).edit().clear()
+                .commit();
+    }
+
+    @Test
+    public void keepsTheCaptureTimeWhenThisPostIsSetToLate() {
+        // given
+        LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
+        OnTimeToggle.choose(false);
+        final Timestamp late = new Timestamp(END.plusSeconds(3600));
+
+        // when
+        final Object sent = LateFlag.takenAt(late, true);
+
+        // then
+        assertSame(late, sent);
+    }
+
+    @Test
+    public void keepsTheCaptureTimeWithTheSettingOffEvenIfOnTimeWasChosen() {
+        // given
+        PatchSettings.REMOVE_LATE_FLAG.save(false);
+        LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
+        OnTimeToggle.choose(true);
+        final Timestamp late = new Timestamp(END.plusSeconds(3600));
+
+        // when
+        final Object sent = LateFlag.takenAt(late, true);
+
+        // then
+        assertSame(late, sent);
+    }
+
+    @Test
+    public void startsEachPhotoAsOnTime() {
+        // given
+        OnTimeToggle.choose(false);
+
+        // when
+        OnTimeToggle.newCapture();
+
+        // then
+        assertTrue(OnTimeToggle.sendsOnTime());
+    }
+
+    @Test
+    public void offersTheChoiceOnlyAfterTheWindow() {
+        // given
+        LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
+
+        // then
+        assertFalse(LateFlag.lateForMainPost(START.plusSeconds(30)));
+        assertTrue(LateFlag.lateForMainPost(END.plusSeconds(3600)));
+    }
+
+    @Test
+    public void offersTheChoiceFromTheTimerBeforeSend() {
+        // given
+        LateFlag.onTimer(START.toEpochMilli(), END.toEpochMilli());
+
+        // then
+        assertFalse(LateFlag.lateForMainPost(START.plusSeconds(30)));
+        assertTrue(LateFlag.lateForMainPost(END.plusSeconds(3600)));
+    }
+
+    @Test
+    public void followsTheTimerWhenItShowsANewerMoment() {
+        // given
+        LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
+        LateFlag.takenAt(new Timestamp(END.plusSeconds(3600)), true);
+        final Instant nextStart = START.plusSeconds(86400);
+
+        // when
+        LateFlag.onTimer(nextStart.toEpochMilli(), nextStart.plusSeconds(120).toEpochMilli());
+
+        // then
+        assertTrue(LateFlag.lateForMainPost(nextStart.plusSeconds(3600)));
+    }
+
+    @Test
+    public void ignoresATimerWithoutAWindow() {
+        // when
+        LateFlag.onTimer(END.toEpochMilli(), START.toEpochMilli());
+
+        // then
+        assertFalse(LateFlag.lateForMainPost(END.plusSeconds(3600)));
+    }
+
+    @Test
+    public void stopsOfferingTheChoiceAfterTheMainPost() {
+        // given
+        LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
+        LateFlag.takenAt(new Timestamp(END.plusSeconds(3600)), true);
+
+        // then
+        assertFalse(LateFlag.lateForMainPost(END.plusSeconds(7200)));
+    }
+
+    @Test
+    public void offersTheChoiceAgainForTheNextMoment() {
+        // given
+        LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
+        LateFlag.takenAt(new Timestamp(END.plusSeconds(3600)), true);
+        final Instant nextStart = START.plusSeconds(86400);
+
+        // when
+        LateFlag.onMoment(new Moment(new Timestamp(nextStart), new Timestamp(nextStart.plusSeconds(120))));
+
+        // then
+        assertTrue(LateFlag.lateForMainPost(nextStart.plusSeconds(3600)));
     }
 
     @Test

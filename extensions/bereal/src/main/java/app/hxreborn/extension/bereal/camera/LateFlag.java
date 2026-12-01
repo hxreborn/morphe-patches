@@ -25,9 +25,10 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Build;
-
-import app.hxreborn.extension.bereal.PatchSettings;
+import app.morphe.extension.shared.Utils;
 
 @TargetApi(Build.VERSION_CODES.O)
 @SuppressWarnings("unused")
@@ -40,7 +41,14 @@ public final class LateFlag {
 
     private static final long ON_TIME_MAX_DELAY_SECONDS = 105;
 
+    private static final String PREFERENCES = "hxreborn_bereal_late_flag";
+
+    private static final String MAIN_POST_MOMENT = "main_post_moment_start";
+
     private static volatile MomentWindow window;
+
+    /** The moment as BeReal's countdown timer knows it, before the late check runs at send. */
+    private static volatile MomentWindow timerWindow;
 
     private LateFlag() {
     }
@@ -79,12 +87,15 @@ public final class LateFlag {
     }
 
     public static Object takenAt(Object original, boolean isMain) {
-        if (original == null || !isMain || Build.VERSION.SDK_INT < Build.VERSION_CODES.O
-                || !PatchSettings.REMOVE_LATE_FLAG.get()) {
+        if (original == null || !isMain || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             return original;
         }
         final MomentWindow current = window;
         if (current == null) {
+            return original;
+        }
+        rememberMainPost(current);
+        if (!OnTimeToggle.sendsOnTime()) {
             return original;
         }
         final Instant takenAt = instantValue(original);
@@ -101,6 +112,57 @@ public final class LateFlag {
             onTime = current.end;
         }
         return timestampOf(onTime);
+    }
+
+    /** True when a main BeReal taken now would be late, so the on-time choice matters for it. */
+    static boolean lateForMainPost(Instant now) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return false;
+        }
+        final MomentWindow current = newer(window, timerWindow);
+        if (current == null || !now.isAfter(current.end.plusSeconds(LATE_GRACE_SECONDS))) {
+            return false;
+        }
+        final SharedPreferences preferences = preferences();
+        return preferences == null
+                || preferences.getLong(MAIN_POST_MOMENT, Long.MIN_VALUE) != current.start.toEpochMilli();
+    }
+
+    /**
+     * Called each time BeReal's countdown timer is built for the current moment (about once a second while the app
+     * shows it), with the moment's creation and expiry in epoch milliseconds.
+     */
+    public static void onTimer(long createdAtMillis, long expiresAtMillis) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || createdAtMillis <= 0
+                || expiresAtMillis <= createdAtMillis) {
+            return;
+        }
+        final MomentWindow current = timerWindow;
+        if (current != null && current.start.toEpochMilli() == createdAtMillis
+                && current.end.toEpochMilli() == expiresAtMillis) {
+            return;
+        }
+        timerWindow = new MomentWindow(Instant.ofEpochMilli(createdAtMillis), Instant.ofEpochMilli(expiresAtMillis));
+    }
+
+    /** The window seen last at send can be an older moment than the timer's while the app stays open overnight. */
+    private static MomentWindow newer(MomentWindow first, MomentWindow second) {
+        if (first == null || second == null) {
+            return (first != null) ? first : second;
+        }
+        return second.start.isAfter(first.start) ? second : first;
+    }
+
+    private static void rememberMainPost(MomentWindow current) {
+        final SharedPreferences preferences = preferences();
+        if (preferences != null) {
+            preferences.edit().putLong(MAIN_POST_MOMENT, current.start.toEpochMilli()).apply();
+        }
+    }
+
+    private static SharedPreferences preferences() {
+        final Context context = Utils.getContext();
+        return (context != null) ? context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE) : null;
     }
 
     private static Instant instantOf(Object timestamp) {

@@ -122,3 +122,10 @@ internal fun sendPostContinuationConstructionFingerprint(continuationType: Strin
         methodCall(opcode = Opcode.INVOKE_DIRECT, definingClass = continuationType, name = "<init>"),
     ),
 )
+
+internal object TimerInfoToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    strings = listOf("TimerInfo(momentCreatedAt=", ", momentExpiredAt="),
+)

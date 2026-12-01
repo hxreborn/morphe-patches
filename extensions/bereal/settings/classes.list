@@ -27,6 +27,7 @@ app/hxreborn/extension/bereal/location/MapPickerListener
 app/hxreborn/extension/bereal/location/MapPickerView
 app/hxreborn/extension/bereal/location/MapPickerView$1
 app/hxreborn/extension/bereal/location/MapPickerView$2
+app/hxreborn/extension/bereal/camera/OnTimeToggle
 app/hxreborn/extension/bereal/location/OsmTileLoadListener
 app/hxreborn/extension/bereal/location/OsmTiles
 app/hxreborn/extension/bereal/location/OsmTiles$1

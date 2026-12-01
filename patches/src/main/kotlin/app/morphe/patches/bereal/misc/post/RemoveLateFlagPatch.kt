@@ -10,13 +10,18 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getFreeRegisterProvider
+import app.morphe.patches.bereal.misc.gallery.CameraViewModelFingerprint
+import app.morphe.patches.bereal.misc.gallery.CapturedPhotoTransformFingerprint
+import app.morphe.patches.bereal.misc.gallery.cameraBindFingerprint
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
 import app.morphe.patches.bereal.misc.settings.settingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.addFieldReader
 import app.morphe.patches.shared.misc.smali.descriptor
+import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -27,6 +32,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 private const val CREATION_DATE_FIELD = "creationDate"
 private const val EXPIRATION_DATE_FIELD = "expirationDate"
 private const val JAVA_INSTANT_TYPE = "Ljava/time/Instant;"
+private const val ON_TIME_TOGGLE_CLASS = "${BEREAL_EXTENSION_PACKAGE}camera/OnTimeToggle;"
 
 private fun readFieldSmali(ownerType: String, reader: String) = """
     check-cast p0, $ownerType
@@ -35,16 +41,42 @@ private fun readFieldSmali(ownerType: String, reader: String) = """
     return-object p0
 """
 
+private fun addOnTimeToggle() {
+    mutableClassDefBy(ON_TIME_TOGGLE_CLASS).replaceResourceIdStubs(
+        ResourceType.DRAWABLE,
+        mapOf("clockIconId" to "ic_clock"),
+    )
+    val cameraViewModel = CameraViewModelFingerprint.match().classDef
+    cameraBindFingerprint(cameraViewModel.type).method.addInstruction(
+        0,
+        "invoke-static/range { p0 .. p2 }, $ON_TIME_TOGGLE_CLASS->cameraOpened(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V",
+    )
+    CapturedPhotoTransformFingerprint.method.addInstruction(
+        0,
+        "invoke-static { }, $ON_TIME_TOGGLE_CLASS->photoCaptured()V",
+    )
+    // The late check only runs at send, so the toggle learns the moment from BeReal's countdown timer.
+    val timerInfo = TimerInfoToStringFingerprint.match().classDef
+    mutableClassDefBy(timerInfo.type).methods.single { method ->
+        method.name == "<init>" && method.parameterTypes.map { it.toString() } == listOf("J", "J", "Z")
+    }.addInstruction(
+        0,
+        "invoke-static/range { p1 .. p4 }, ${BEREAL_EXTENSION_PACKAGE}camera/LateFlag;->onTimer(JJ)V",
+    )
+}
+
 @Suppress("unused")
 val removeLateFlagPatch: Patch = patch(
     name = "Remove late flag",
-    description = "Sends BeReals you take after the moment's window as on time.",
+    description = "Sends BeReals you take after the moment's window as on time. After you take a late BeReal, " +
+        "a toggle on the photo lets you send that post as late instead.",
 ) {
     compatibleWith(AppCompatibilities.BEREAL)
     dependsOn(settingsPatch)
 
     execute {
         markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}camera/LateFlag;", removeLateFlagPatch)
+        addOnTimeToggle()
         val moment = MomentToStringFingerprint.match().classDef
         val creationDate = moment.fields.single { it.name == CREATION_DATE_FIELD }
         val expirationDate = moment.fields.single { it.name == EXPIRATION_DATE_FIELD }
