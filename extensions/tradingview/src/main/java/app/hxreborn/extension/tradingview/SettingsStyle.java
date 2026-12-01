@@ -25,7 +25,6 @@ import android.annotation.TargetApi;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.util.TypedValue;
 
@@ -101,10 +100,6 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
 
     static int appSwitchStyle() {
         return 0;
-    }
-
-    Drawable backIcon() {
-        return backIcon(this.primaryText);
     }
 
     private static boolean isDark(Context context) {

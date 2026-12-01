@@ -20,39 +20,30 @@
  */
 package app.hxreborn.extension.tradingview;
 
+import java.util.List;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.ColorDrawable;
 import android.util.Log;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowManager;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
-
-    private static final int APP_BAR_HEIGHT_DP = 64;
-
-    private static final int APP_BAR_START_PADDING_DP = 4;
-
-    private static final int BACK_TOUCH_TARGET_DP = 48;
-
-    private static final int BACK_ICON_INSET_DP = 12;
-
-    private static final int TITLE_START_PADDING_DP = 12;
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
@@ -94,7 +85,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     void show() {
-        View screen = createScreen(appBar(), this.scroll);
+        View screen = createScreen(this.style.appBar(PatchesMenu.SETTINGS_ROW_TITLE, this.dialog::dismiss),
+                this.scroll);
         screen.setBackgroundColor(this.style.screenBackground);
         screen.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applySystemBarInsets);
         refreshContent(this.scroll);
@@ -107,29 +99,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             styleWindow(window);
         }
         this.dialog.show();
-    }
-
-    private View appBar() {
-        LinearLayout bar = new LinearLayout(this.activity);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(this.style.dp(APP_BAR_START_PADDING_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0);
-        bar.setMinimumHeight(this.style.dp(APP_BAR_HEIGHT_DP));
-        ImageView back = new ImageView(this.activity);
-        back.setImageDrawable(this.style.backIcon());
-        back.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int inset = this.style.dp(BACK_ICON_INSET_DP);
-        back.setPadding(inset, inset, inset, inset);
-        back.setContentDescription("Back");
-        back.setBackground(this.style.ripple(BACK_TOUCH_TARGET_DP / 2));
-        back.setOnClickListener((view) -> this.dialog.dismiss());
-        bar.addView(back, new LinearLayout.LayoutParams(this.style.dp(BACK_TOUCH_TARGET_DP),
-                this.style.dp(BACK_TOUCH_TARGET_DP)));
-        TextView title = this.style.text(PatchesMenu.SETTINGS_ROW_TITLE, SettingsStyle.BAR_TITLE_SP,
-                this.style.primaryText, this.style.medium);
-        title.setPadding(this.style.dp(TITLE_START_PADDING_DP), 0, 0, 0);
-        SettingsStyle.markHeading(title);
-        bar.addView(title);
-        return bar;
     }
 
     @Override
@@ -145,6 +114,13 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 PatchSettings.HIDE_BROKER_UI);
         addSwitch(interfaceCard, "hx_tradingview_ic_ideas", AppliedPatches.HIDE_MINDS_IDEAS_TABS,
                 PatchSettings.HIDE_MINDS_IDEAS_TABS);
+        addSwitch(interfaceCard, "hx_tradingview_ic_navigation", AppliedPatches.FLOATING_NAVIGATION_BAR,
+                PatchSettings.FLOATING_NAVIGATION_BAR);
+        if (AppliedPatches.isApplied(AppliedPatches.FLOATING_NAVIGATION_BAR)
+                && PatchSettings.isEnabled(this.activity, PatchSettings.FLOATING_NAVIGATION_BAR)) {
+            this.rows.pageRow(interfaceCard, NavigationBarSetting.BLUR_RADIUS.iconName(), NavigationBarPage.TITLE,
+                    NavigationBarPage.SUMMARY, this::openNavigationBar);
+        }
         addSection(column, "Interface", interfaceCard);
         LinearLayout menuCard = this.rows.card();
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_MENU_ROWS)) {
@@ -171,6 +147,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         return column;
     }
 
+    private void openNavigationBar() {
+        new NavigationBarPage.Builder(this).style(this.style)
+            .rows(this.rows)
+            .preview(NavigationPreview.create(this.activity, this.style))
+            .glassSettings(List.of(NavigationBarSetting.values()))
+            .open();
+    }
+
     private void addSwitch(LinearLayout card, String icon, String patchKey, String settingKey) {
         if (AppliedPatches.isApplied(patchKey)) {
             addSwitch(card, icon, AppliedPatches.name(patchKey), AppliedPatches.description(patchKey), settingKey);
@@ -180,7 +164,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private void addSwitch(LinearLayout card, String icon, String title, String description, String settingKey) {
         this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(this.activity, settingKey),
                 setting(settingKey, RestartPolicy.REQUIRED, () -> PatchSettings.isEnabled(this.activity, settingKey)),
-                (enabled) -> PatchSettings.setEnabled(this.activity, settingKey, enabled));
+                (enabled) -> {
+                    PatchSettings.setEnabled(this.activity, settingKey, enabled);
+                    if (PatchSettings.FLOATING_NAVIGATION_BAR.equals(settingKey)) {
+                        refreshContent(this.scroll);
+                    }
+                });
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {

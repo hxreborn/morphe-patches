@@ -1,7 +1,11 @@
+app/hxreborn/extension/tradingview/BottomSpace
 app/hxreborn/extension/tradingview/CommunityTab
+app/hxreborn/extension/tradingview/FloatingNavigationBar
+app/hxreborn/extension/tradingview/NavigationBarSetting
+app/hxreborn/extension/tradingview/NavigationPreview
 app/hxreborn/extension/tradingview/PatchSettings
-app/hxreborn/extension/tradingview/PatchesMenu
 app/hxreborn/extension/tradingview/PatchSwitch
+app/hxreborn/extension/tradingview/PatchesMenu
 app/hxreborn/extension/tradingview/PatchesSettingsDialog
 app/hxreborn/extension/tradingview/SettingsRows
 app/hxreborn/extension/tradingview/SettingsStyle

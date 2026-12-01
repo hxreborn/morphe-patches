@@ -19,6 +19,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.extension.tradingviewSettingsExtensionPatch
+import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
 import app.morphe.util.asSequence
@@ -43,6 +44,10 @@ private val ICON_RESOURCES = arrayOf(
     "hx_tradingview_ic_refer.xml",
     "hx_tradingview_ic_rate.xml",
     "hx_tradingview_ic_ideas.xml",
+    "hx_tradingview_ic_navigation.xml",
+    "hx_tradingview_ic_blur.xml",
+    "hx_tradingview_ic_opacity.xml",
+    "hx_tradingview_ic_labels.xml",
 )
 
 private val logger = Logger.getLogger("app.morphe.patches.tradingview.misc.settings")
@@ -90,7 +95,10 @@ internal val patchesSettingsPatch = patch {
             anchor.parentNode.insertBefore(entry, anchor.nextSibling)
             identifier
         }
-        copyResources("tradingview", ResourceGroup("drawable", *ICON_RESOURCES))
+        copyResources(
+            "tradingview",
+            ResourceGroup("drawable", *ICON_RESOURCES, *FLOATING_BAR_ICONS.map { "hx_tradingview_ic_$it.xml" }.toTypedArray()),
+        )
 
         mutableClassDefBy(PATCHES_MENU_CLASS).methods.single { it.name == "settingsItemId" }
             .returnEarly(settingsItemId.toInt())
@@ -118,7 +126,7 @@ internal val patchesSettingsPatch = patch {
                     "cardAttr" to "colorBackgroundChip",
                     "textAttr" to "colorText",
                     "secondaryTextAttr" to "colorContentDescription",
-                    "accentAttr" to "colorPrimary",
+                    "accentAttr" to "colorText",
                     "rippleAttr" to "colorControlHighlight",
                     "regularFontAttr" to "fontRegular",
                     "mediumFontAttr" to "fontMedium",

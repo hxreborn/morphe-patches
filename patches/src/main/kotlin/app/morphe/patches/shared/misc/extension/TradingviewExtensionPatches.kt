@@ -11,7 +11,12 @@ internal val tradingviewAppliedPatchesExtensionPatch = patch {
 }
 
 internal val tradingviewSettingsExtensionPatch = patch {
-    dependsOn(tradingviewAppliedPatchesExtensionPatch, sharedPatchesMenuExtensionPatch, sharedHostedComponentsExtensionPatch)
+    dependsOn(
+        tradingviewAppliedPatchesExtensionPatch,
+        sharedPatchesMenuExtensionPatch,
+        sharedHostedComponentsExtensionPatch,
+        sharedGlassNavigationExtensionPatch,
+    )
     extendWith("extensions/hxreborn/tradingview-settings.mpe")
 }
 

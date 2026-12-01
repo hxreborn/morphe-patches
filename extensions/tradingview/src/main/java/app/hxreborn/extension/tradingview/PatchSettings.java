@@ -41,6 +41,8 @@ final class PatchSettings {
 
     static final String HIDE_MINDS_IDEAS_TABS = "hide_minds_ideas_tabs";
 
+    static final String FLOATING_NAVIGATION_BAR = "floating_navigation_bar";
+
     private PatchSettings() {
     }
 
