@@ -1,3 +1,13 @@
+## [1.94.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.2...v1.94.0-dev.3) (2026-12-01)
+
+### New Features
+
+* **Pepper - Floating navigation bar:** show the tabs in a glass bar ([d49316e](https://github.com/hxreborn/morphe-patches/commit/d49316e1c92491006687468e8ea3c53c3fd1cb5f))
+* **Pepper:** list applied patches in the patches menu ([3a11382](https://github.com/hxreborn/morphe-patches/commit/3a11382ea7b0ee7774d00da9d3f62c377ed2e442))
+* **Shared - Floating navigation bar:** add a settings page and preview ([c518365](https://github.com/hxreborn/morphe-patches/commit/c51836586f3196d1384f1917be77aece9fc2a52d))
+* **Showly - Floating navigation bar:** add label and size settings ([0b2810a](https://github.com/hxreborn/morphe-patches/commit/0b2810a12cd378a3569ba7068dca0ce00cbfb8b5))
+* **TradingView - Floating navigation bar:** add glass and size settings ([12ae21d](https://github.com/hxreborn/morphe-patches/commit/12ae21d21808f9c65ec271ad45df47d29d20e3fb))
+
 ## [1.94.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.1...v1.94.0-dev.2) (2026-12-01)
 
 ### Bug Fixes

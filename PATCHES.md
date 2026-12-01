@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.94.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**688 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.94.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**689 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -732,6 +732,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="chollometro-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="chollometro-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="chollometro-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier. |
 | <a id="chollometro-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="chollometro-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
 | <a id="chollometro-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
@@ -931,6 +932,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="dealabs-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="dealabs-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="dealabs-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier. |
 | <a id="dealabs-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="dealabs-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
 | <a id="dealabs-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
@@ -1367,6 +1369,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="hotukdeals-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="hotukdeals-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="hotukdeals-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier. |
 | <a id="hotukdeals-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="hotukdeals-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
 | <a id="hotukdeals-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
@@ -2060,6 +2063,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="mydealz-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="mydealz-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="mydealz-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier. |
 | <a id="mydealz-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="mydealz-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
 | <a id="mydealz-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
@@ -2439,6 +2443,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="pepper-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier. |
 | <a id="pepper-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
 | <a id="pepper-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
@@ -2472,6 +2477,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="pepper-nl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-nl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-nl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier. |
 | <a id="pepper-nl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-nl-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
 | <a id="pepper-nl-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
@@ -2505,6 +2511,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="pepper-pl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-pl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-pl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier. |
 | <a id="pepper-pl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-pl-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
 | <a id="pepper-pl-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
@@ -2538,6 +2545,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="pepper-se-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-se-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-se-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier. |
 | <a id="pepper-se-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-se-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
 | <a id="pepper-se-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
@@ -2752,6 +2760,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="preisj-ger-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="preisj-ger-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="preisj-ger-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier. |
 | <a id="preisj-ger-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="preisj-ger-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
 | <a id="preisj-ger-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
@@ -2800,6 +2809,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="promodescuentos-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="promodescuentos-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="promodescuentos-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier. |
 | <a id="promodescuentos-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="promodescuentos-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
 | <a id="promodescuentos-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
@@ -3366,7 +3376,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="showly-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/showly/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
-| <a id="showly-glass-navigation-bar"></a>[**Glass navigation bar**](patches/src/main/kotlin/app/morphe/patches/showly/layout/glass/GlassNavigationBarPatch.kt) | Adds a translucent blurred navigation bar. Uses translucency on Android 11 and earlier. |
+| <a id="showly-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/showly/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier. |
 | <a id="showly-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/showly/misc/premium/UnlockPremiumPatch.kt) | Unlocks ad removal, light theme, custom images, list view types, quick ratings, transparent widgets, and the News feed. |
 
 ---
@@ -3526,7 +3536,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="tradingview-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/analytics/DisableAnalyticsPatch.kt) | Disables Firebase Analytics and Sessions, Snowplow, network telemetry and the advertising ID. |
 | <a id="tradingview-fix-google-sign-in"></a>[**Fix Google sign-in**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/signin/FixGoogleSignInPatch.kt) | Signs in with Google through a web page. |
-| <a id="tradingview-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating rounded bar. |
+| <a id="tradingview-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier. |
 | <a id="tradingview-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="tradingview-hide-community-tab"></a>[**Hide Community tab**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/community/HideCommunityTabPatch.kt) | Hides the Community tab from the bottom bar. |
 | <a id="tradingview-hide-minds-and-ideas-tabs"></a>[**Hide Minds and Ideas tabs**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/symbol/HideMindsIdeasTabsPatch.kt) | Hides the Minds and Ideas tabs on symbol pages. |
