@@ -5,6 +5,7 @@
 package app.morphe.patches.protonvpn.misc.navigationbar
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterAnywhere
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.anyInstruction
@@ -18,6 +19,13 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
+internal object MainActivityOnCreateFingerprint : Fingerprint(
+    definingClass = "Lcom/protonvpn/android/redesign/app/ui/MainActivity;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+)
+
 internal object MainBottomBarFingerprint : Fingerprint(
     strings = listOf("mainBottomBar"),
     filters = listOf(
@@ -26,20 +34,6 @@ internal object MainBottomBarFingerprint : Fingerprint(
             parameters = listOf("L", "Z", "Z", "L", "Ljava/util/Set;", "L", "L", "I", "I"),
         ),
     ),
-)
-
-internal fun mainScaffoldFingerprint(bottomBarType: String) = Fingerprint(
-    filters = listOf(methodCall(
-        parameters = listOf("L", "L", "L", "L", "L", "I", "J", "J", "L", "L", "L", "I", "I"),
-        returnType = "V",
-    )),
-    custom = { method, _ ->
-        method.implementation?.instructions?.any {
-            it.getReference<MethodReference>()?.let { reference ->
-                reference.definingClass == bottomBarType && reference.name == "<init>"
-            } == true
-        } == true
-    },
 )
 
 internal fun navigationBarFingerprint(bar: MethodReference) = Fingerprint(
@@ -78,33 +72,6 @@ internal fun navigationInsetSidesFingerprint(bar: MethodReference, constructor: 
             name = constructor.name,
             parameters = constructor.parameterTypes.map(CharSequence::toString),
         ),
-    ),
-)
-
-internal fun navigationIndicatorFingerprint(bar: MethodReference) = Fingerprint(
-    definingClass = bar.definingClass,
-    name = bar.name,
-    parameters = bar.parameterTypes.map(CharSequence::toString),
-    filters = listOf(
-        methodCall(parameters = listOf("J", "F"), returnType = "J"),
-        opcode(Opcode.MOVE_RESULT_WIDE, MatchAfterImmediately()),
-        methodCall(parameters = listOf("J", "J"), returnType = "J", location = MatchAfterImmediately()),
-        opcode(Opcode.MOVE_RESULT_WIDE, MatchAfterImmediately()),
-    ),
-)
-
-private val NAVIGATION_ITEM_PARAMETERS = listOf("L", "Z", "L", "L", "L", "Z", "L", "Z", "L", "L", "I")
-
-internal fun MethodReference.isNavigationItemCall() = returnType == "V" &&
-    parameterTypes.size == NAVIGATION_ITEM_PARAMETERS.size &&
-    parameterTypes.zip(NAVIGATION_ITEM_PARAMETERS).all { (type, shape) ->
-        if (shape == "L") type.startsWith("L") else type == shape
-    }
-
-internal fun navigationItemsFingerprint(itemsType: String) = Fingerprint(
-    definingClass = itemsType,
-    filters = listOf(
-        methodCall(returnType = "V", parameters = NAVIGATION_ITEM_PARAMETERS),
     ),
 )
 
@@ -171,4 +138,20 @@ internal fun countriesListFingerprint(modifier: String, padding: String) = Finge
 internal fun recentsListFingerprint(list: MethodReference) = Fingerprint(
     strings = listOf("item IDs"),
     filters = listOf(methodCall(definingClass = list.definingClass, name = list.name, parameters = list.parameterTypes.map(CharSequence::toString))),
+)
+
+internal fun recentsMaxHeightFingerprint(recentsList: MethodReference) = Fingerprint(
+    filters = listOf(
+        methodCall(parameters = listOf("F"), returnType = "F"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        methodCall(parameters = listOf("F"), returnType = "I", location = MatchAfterWithin(2)),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        methodCall(parameters = listOf("I"), returnType = "V", location = MatchAfterWithin(2)),
+        methodCall(
+            definingClass = recentsList.definingClass,
+            name = recentsList.name,
+            parameters = recentsList.parameterTypes.map(CharSequence::toString),
+            location = MatchAfterAnywhere(),
+        ),
+    ),
 )

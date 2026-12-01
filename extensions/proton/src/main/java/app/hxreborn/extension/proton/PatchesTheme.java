@@ -128,7 +128,7 @@ public final class PatchesTheme {
         return (id != 0) ? context.getDrawable(id) : null;
     }
 
-    private static int resolveColorAttribute(Context context, int attribute, int fallbackColor) {
+    public static int resolveColorAttribute(Context context, int attribute, int fallbackColor) {
         try {
             final TypedValue value = new TypedValue();
             if (!context.getTheme().resolveAttribute(attribute, value, true)) {

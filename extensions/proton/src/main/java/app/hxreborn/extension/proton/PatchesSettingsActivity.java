@@ -331,6 +331,16 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         return this;
     }
 
+    public View pageRow(String iconName, String title, String summary, Runnable open) {
+        final LinearLayout scratch = rows().card();
+        rows().pageRow(scratch, iconName, title, summary, open);
+        return detach(scratch);
+    }
+
+    public app.hxreborn.extension.shared.patchesmenu.SettingsStyle menuStyle() {
+        return style();
+    }
+
     public int dp(int value) {
         return PatchesTheme.dpToPx(this, value);
     }

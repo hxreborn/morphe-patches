@@ -83,9 +83,13 @@ internal fun markLoadingIndicatorPatched() {
 
 internal fun markFloatingNavigationBarPatched() {
     markFeaturePatched(FLOATING_NAVIGATION_BAR_CLASS)
-    returnTrueFrom(APPLIED_PATCHES_CLASS, "floatingNavigationBar")
-    showSettingsRows("addNavigationRows", "${PROTON_EXTENSION_PACKAGE}navigationbar/NavigationBarRows;")
+    markFloatingNavigationBarRows("${PROTON_EXTENSION_PACKAGE}navigationbar/NavigationBarRows;")
     watchActivities("${PROTON_EXTENSION_PACKAGE}navigationbar/NavigationBarBackdrop;")
+}
+
+internal fun markFloatingNavigationBarRows(rowsClass: String) {
+    returnTrueFrom(APPLIED_PATCHES_CLASS, "floatingNavigationBar")
+    showSettingsRows("addNavigationRows", rowsClass)
 }
 
 internal fun watchActivities(targetClass: String) =
