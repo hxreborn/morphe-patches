@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.photoeditorpro;
+package app.hxreborn.extension.photoeditorpro.trace;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -39,7 +39,9 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-final class RequestLog {
+import app.hxreborn.extension.photoeditorpro.settings.PatchPanel;
+
+public final class RequestLog {
 
     private static final float FEATURE_SP = 15f;
 
@@ -83,7 +85,7 @@ final class RequestLog {
     private RequestLog() {
     }
 
-    static String summary() {
+    public static String summary() {
         if (!AiTrace.sessions().isEmpty()) {
             return AiTrace.headline();
         }
@@ -93,7 +95,7 @@ final class RequestLog {
         return AiTrace.headline();
     }
 
-    static void show(Activity activity) {
+    public static void show(Activity activity) {
         LinearLayout body = PatchPanel.logBody(activity);
         List<AiTrace.Session> sessions = AiTrace.sessions();
 

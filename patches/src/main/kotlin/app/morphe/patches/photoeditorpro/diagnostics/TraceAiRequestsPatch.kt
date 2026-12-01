@@ -24,8 +24,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.photoeditorproInspectAiRequestsExtensionPatch
 
-private const val AI_TRACE_CLASS = "$EXTENSION_PACKAGE/AiTrace;"
-private const val AI_TRACE_INTERCEPTOR_CLASS = "$EXTENSION_PACKAGE/AiTraceInterceptor;"
+private const val AI_TRACE_CLASS = "$EXTENSION_PACKAGE/trace/AiTrace;"
+private const val AI_TRACE_INTERCEPTOR_CLASS = "$EXTENSION_PACKAGE/trace/AiTraceInterceptor;"
 private const val OBJECT = "Ljava/lang/Object;"
 
 @Suppress("unused")

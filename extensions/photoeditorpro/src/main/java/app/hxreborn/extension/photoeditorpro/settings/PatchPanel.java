@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.photoeditorpro;
+package app.hxreborn.extension.photoeditorpro.settings;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -56,8 +56,10 @@ import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.Setting;
 
-import app.hxreborn.extension.photoeditorpro.settings.PatchesSettingsRows;
-import app.hxreborn.extension.photoeditorpro.settings.PatchesSettingsStyle;
+import app.hxreborn.extension.photoeditorpro.BuildConfig;
+import app.hxreborn.extension.photoeditorpro.PatchSettings;
+import app.hxreborn.extension.photoeditorpro.trace.HttpStatus;
+import app.hxreborn.extension.photoeditorpro.trace.RequestLog;
 import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.Dimensions;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
@@ -67,16 +69,17 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 @SuppressWarnings("unused")
 public final class PatchPanel extends PatchesSettingsDialogBase {
 
-    static final int FG = Color.parseColor("#FFFFFF");
-    static final int DIM = Color.parseColor("#8E8E93");
+    public static final int FG = Color.parseColor("#FFFFFF");
+    public static final int DIM = Color.parseColor("#8E8E93");
+    public static final int NEUTRAL = Color.parseColor("#2C2C30");
+    public static final int SURFACE = Color.parseColor("#1E1E22");
+    public static final int MUTED = Color.parseColor("#6E6E73");
+
     static final int ACCENT = Color.parseColor("#FA2A80");
     static final int HAIRLINE = Color.parseColor("#26262A");
     static final int OK = Color.parseColor("#7EE787");
     static final int PENDING = Color.parseColor("#E3B341");
     static final int FAILED = Color.parseColor("#FF7B72");
-    static final int NEUTRAL = Color.parseColor("#2C2C30");
-    static final int SURFACE = Color.parseColor("#1E1E22");
-    static final int MUTED = Color.parseColor("#6E6E73");
 
     private static final String TITLE = "hxreborn patches";
 
@@ -288,7 +291,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         INSTALLED.add(key);
     }
 
-    static int dp(Context c, float v) {
+    public static int dp(Context c, float v) {
         return Dimensions.dp(c, v);
     }
 
@@ -299,7 +302,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
     }
 
     @SuppressWarnings("deprecation")
-    static int bottomInset(WindowInsets insets) {
+    public static int bottomInset(WindowInsets insets) {
         return (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
                 ? insets.getInsets(WindowInsets.Type.systemBars()).bottom : insets.getSystemWindowInsetBottom();
     }
@@ -655,14 +658,14 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         row.setAlpha((enabled) ? 1f : DISABLED_ALPHA);
     }
 
-    static LinearLayout logBody(Activity activity) {
+    public static LinearLayout logBody(Activity activity) {
         LinearLayout body = new LinearLayout(activity);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(activity, 16), dp(activity, 8), dp(activity, 16), dp(activity, 24));
         return body;
     }
 
-    static TextView logLine(Activity activity, String text, int colour) {
+    public static TextView logLine(Activity activity, String text, int colour) {
         TextView view = new TextView(activity);
         view.setText(text);
         view.setTextColor(colour);
@@ -671,7 +674,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         return view;
     }
 
-    static int statusColour(int code) {
+    public static int statusColour(int code) {
         if (code == HttpStatus.NONE) {
             return NEUTRAL;
         }
@@ -681,14 +684,14 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         return (HttpStatus.isPending(code)) ? PENDING : FAILED;
     }
 
-    static Drawable card(Context context) {
+    public static Drawable card(Context context) {
         GradientDrawable shape = new GradientDrawable();
         shape.setColor(CARD_BG);
         shape.setCornerRadius(dp(context, CARD_RADIUS_DP));
         return shape;
     }
 
-    static View chip(Context context, String text, int background) {
+    public static View chip(Context context, String text, int background) {
         TextView view = new TextView(context);
         view.setText(text);
         view.setTextColor(chipTextColour(background));
@@ -703,7 +706,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         return view;
     }
 
-    static int chipTextColour(int background) {
+    public static int chipTextColour(int background) {
         return (luminance(background) > EQUAL_CONTRAST_LUMINANCE) ? BG : FG;
     }
 
@@ -717,16 +720,16 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         return (value < 0.03928f) ? value / 12.92f : (float) Math.pow((value + 0.055f) / 1.055f, 2.4);
     }
 
-    static boolean isHttpMethod(String method) {
+    public static boolean isHttpMethod(String method) {
         return HTTP_METHODS.contains(method.toUpperCase(Locale.US));
     }
 
-    static int methodColour(String method) {
+    public static int methodColour(String method) {
         return (SAFE_METHODS.contains(method.toUpperCase(Locale.US))) ? NEUTRAL : ACCENT;
     }
 
     @SuppressWarnings({ "deprecation", "SameParameterValue" })
-    static void showLog(Activity activity, String heading, View body) {
+    public static void showLog(Activity activity, String heading, View body) {
         Dialog dialog = new Dialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 
@@ -752,7 +755,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         dialog.show();
     }
 
-    static Drawable ripple(Context context) {
+    public static Drawable ripple(Context context) {
         TypedValue value = new TypedValue();
         context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, value, true);
         Drawable drawable = (value.resourceId != 0) ? context.getDrawable(value.resourceId) : null;

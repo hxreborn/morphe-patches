@@ -20,7 +20,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.analytics.putApplicationMetaData
 import app.morphe.patches.shared.misc.extension.photoeditorproDisablePushNotificationsExtensionPatch
 
-private const val PUSH_NOTIFICATIONS_CLASS = "$EXTENSION_PACKAGE/PushNotifications;"
+private const val PUSH_NOTIFICATIONS_CLASS = "$EXTENSION_PACKAGE/notifications/PushNotifications;"
 
 private val disableNotificationDelegationPatch = patch {
     execute {

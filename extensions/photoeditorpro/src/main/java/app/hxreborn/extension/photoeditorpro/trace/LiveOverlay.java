@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.photoeditorpro;
+package app.hxreborn.extension.photoeditorpro.trace;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
@@ -42,9 +42,11 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.photoeditorpro.AiTrace.LiveRow;
+import app.hxreborn.extension.photoeditorpro.PatchSettings;
+import app.hxreborn.extension.photoeditorpro.settings.PatchPanel;
+import app.hxreborn.extension.photoeditorpro.trace.AiTrace.LiveRow;
 
-final class LiveOverlay {
+public final class LiveOverlay {
 
     private static final String TAG = "hxreborn/overlay";
 
@@ -418,7 +420,7 @@ final class LiveOverlay {
         return shape;
     }
 
-    enum Position {
+    public enum Position {
 
         TOP(Gravity.TOP, "Top"), MIDDLE(Gravity.CENTER_VERTICAL, "Middle"), BOTTOM(Gravity.BOTTOM, "Bottom");
 
@@ -439,7 +441,7 @@ final class LiveOverlay {
 
     }
 
-    enum Linger {
+    public enum Linger {
 
         BRIEF(1500, "1.5 seconds"), NORMAL(3000, "3 seconds"), LONG(6000, "6 seconds"), EXTENDED(12000, "12 seconds");
 

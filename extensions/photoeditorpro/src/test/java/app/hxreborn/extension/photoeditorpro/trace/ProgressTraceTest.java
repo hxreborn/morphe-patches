@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.photoeditorpro;
+package app.hxreborn.extension.photoeditorpro.trace;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -37,6 +37,7 @@ import android.text.style.RelativeSizeSpan;
 import android.util.TypedValue;
 import android.widget.TextView;
 import app.morphe.extension.shared.Utils;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -45,6 +46,8 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.shadows.ShadowLog;
 import org.robolectric.shadows.ShadowSystemClock;
+
+import app.hxreborn.extension.photoeditorpro.PatchSettings;
 
 @SuppressWarnings("DataFlowIssue")
 @RunWith(RobolectricTestRunner.class)

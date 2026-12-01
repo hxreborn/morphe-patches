@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.photoeditorpro;
+package app.hxreborn.extension.photoeditorpro.trace;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.Map;
 
 import android.util.Log;
+
+import app.hxreborn.extension.photoeditorpro.PatchSettings;
 
 public final class RunHistory {
 

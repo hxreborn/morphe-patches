@@ -18,11 +18,13 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.photoeditorpro;
+package app.hxreborn.extension.photoeditorpro.share;
 
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
+import app.hxreborn.extension.photoeditorpro.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class ResultScreen {

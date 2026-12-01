@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.photoeditorpro;
+package app.hxreborn.extension.photoeditorpro.trace;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -32,6 +32,7 @@ import android.text.style.RelativeSizeSpan;
 import android.util.Log;
 import android.widget.TextView;
 
+import app.hxreborn.extension.photoeditorpro.PatchSettings;
 import app.hxreborn.extension.shared.Dimensions;
 
 public final class ProgressTrace {

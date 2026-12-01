@@ -18,24 +18,24 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.photoeditorpro;
+package app.hxreborn.extension.photoeditorpro.trace;
 
 import java.net.HttpURLConnection;
 
-final class HttpStatus {
+public final class HttpStatus {
 
-    static final int NONE = -1;
+    public static final int NONE = -1;
 
     private static final int HTTP_TOO_MANY_REQUESTS = 429;
 
     private HttpStatus() {
     }
 
-    static boolean isSuccess(int code) {
+    public static boolean isSuccess(int code) {
         return code >= HttpURLConnection.HTTP_OK && code < HttpURLConnection.HTTP_MULT_CHOICE;
     }
 
-    static boolean isPending(int code) {
+    public static boolean isPending(int code) {
         return code == HttpURLConnection.HTTP_NOT_FOUND;
     }
 

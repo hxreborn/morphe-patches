@@ -18,10 +18,28 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.photoeditorpro;
+package app.hxreborn.extension.photoeditorpro.notifications;
 
-interface ChainProceed {
+import android.app.NotificationManager;
+import android.content.Context;
+import android.os.Build;
 
-    Object call();
+@SuppressWarnings("unused")
+public final class PushNotifications {
+
+    private static final String PLAY_SERVICES_PACKAGE = "com.google.android.gms";
+
+    private PushNotifications() {
+    }
+
+    public static void clearPlayServicesDelegate(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return;
+        }
+        NotificationManager manager = context.getSystemService(NotificationManager.class);
+        if (PLAY_SERVICES_PACKAGE.equals(manager.getNotificationDelegate())) {
+            manager.setNotificationDelegate(null);
+        }
+    }
 
 }

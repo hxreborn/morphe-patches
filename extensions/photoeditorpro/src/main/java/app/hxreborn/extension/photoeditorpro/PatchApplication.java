@@ -23,6 +23,7 @@ package app.hxreborn.extension.photoeditorpro;
 import android.content.Context;
 import app.morphe.extension.shared.Utils;
 
+import app.hxreborn.extension.photoeditorpro.settings.PatchPanel;
 import app.hxreborn.extension.shared.SpoofSignature;
 
 @SuppressWarnings("unused")

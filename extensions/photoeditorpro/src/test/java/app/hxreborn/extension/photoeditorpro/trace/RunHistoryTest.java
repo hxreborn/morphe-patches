@@ -18,19 +18,22 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.photoeditorpro;
+package app.hxreborn.extension.photoeditorpro.trace;
 
 import static org.junit.Assert.assertEquals;
 
 import java.lang.reflect.Field;
 
 import app.morphe.extension.shared.Utils;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+
+import app.hxreborn.extension.photoeditorpro.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
 public final class RunHistoryTest {
