@@ -39,6 +39,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import app.morphe.extension.shared.Utils;
+
 import okhttp3.FormBody;
 import okhttp3.Interceptor;
 import okhttp3.MediaType;
@@ -62,10 +63,11 @@ import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowSystemClock;
 
 import app.hxreborn.extension.photoeditorpro.PatchSettings;
+import app.hxreborn.extension.photoeditorpro.settings.FakeHostAccent;
 
 @SuppressWarnings({ "DataFlowIssue", "resource", "SameParameterValue", "PrimitiveArrayArgumentToVarargsMethod" })
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 28)
+@Config(sdk = 28, shadows = FakeHostAccent.class)
 public final class RequestLogTest {
 
     private static final String ENHANCE = "https://h/enhance";

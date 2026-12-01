@@ -131,7 +131,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
 
     private static final String ICON_OVERLAY_LINGER = ICON_PREFIX + "timer";
 
-    private static final String ICON_AI_REQUESTS = ICON_PREFIX + "requests";
+    public static final String ICON_AI_REQUESTS = ICON_PREFIX + "requests";
 
     private static final String ICON_SPOOF_SIGNATURE = ICON_PREFIX + "signature";
 
@@ -156,6 +156,8 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
     private static final String DIAGNOSTICS = "Diagnostics";
 
     private static final String TRACE_ROW_TITLE = "AI requests";
+
+    private static final String CANCEL = "Cancel";
 
     private static final Set<String> INSTALLED = new HashSet<>();
 
@@ -483,6 +485,10 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         if (installed(PatchSettings.SHOW_AI_PROGRESS) || installed(PatchSettings.LOG_ENDPOINTS)) {
             this.rows.pageRow(card, ICON_AI_REQUESTS, TRACE_ROW_TITLE, RequestLog.summary(),
                     () -> RequestLog.show(this.activity));
+            LinearLayout traceRow = (LinearLayout) card.getChildAt(card.getChildCount() - 1);
+            LinearLayout traceLabels = (LinearLayout) traceRow.getChildAt(traceRow.getChildCount() - 2);
+            TextView traceSummary = (TextView) traceLabels.getChildAt(1);
+            dependants.add(() -> traceSummary.setText(RequestLog.summary()));
         }
     }
 
@@ -525,37 +531,6 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         holder.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         parent.addView(holder, index, original);
-    }
-
-    private static View toolbar(Activity activity, Dialog dialog, String heading) {
-        LinearLayout bar = new LinearLayout(activity);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackgroundColor(BG);
-        bar.setPadding(dp(activity, 10), dp(activity, 14), dp(activity, SIDE_PAD_DP), dp(activity, 14));
-
-        TextView back = new TextView(activity);
-        back.setText("‹");
-        back.setTextColor(FG);
-        back.setTextSize(TypedValue.COMPLEX_UNIT_SP, 30);
-        back.setGravity(Gravity.CENTER);
-        back.setBackground(ripple(activity));
-        int size = dp(activity, 48);
-        back.setLayoutParams(new LinearLayout.LayoutParams(size, size));
-        back.setOnClickListener((v) -> dialog.dismiss());
-        bar.addView(back);
-
-        TextView title = new TextView(activity);
-        title.setText(heading);
-        title.setTextColor(FG);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        params.leftMargin = dp(activity, 12);
-        title.setLayoutParams(params);
-        bar.addView(title);
-
-        return bar;
     }
 
     private static TextView title(Activity activity, String text) {
@@ -637,7 +612,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         int index = card.getChildCount();
         this.rows.choiceRow(card, entry.icon, entry.title, entry.summary, setting.get().toString(),
                 setting(setting.key, RestartPolicy.LIVE, setting::get),
-                (restart) -> showChoices(entry.title, items, (dialog, which) -> {
+                (restart) -> showChoices(entry.title, items, setting.get().ordinal(), (dialog, which) -> {
                     setting.save(choices[which]);
                     LinearLayout row = (LinearLayout) card.getChildAt(index);
                     ((TextView) row.getChildAt(row.getChildCount() - 1)).setText(items[which]);
@@ -645,10 +620,14 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
                 }));
     }
 
-    private void showChoices(String title, String[] items, DialogInterface.OnClickListener onPick) {
+    private void showChoices(String title, String[] items, int checked, DialogInterface.OnClickListener onPick) {
         AlertDialog dialog = new AlertDialog.Builder(this.activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle(title)
-            .setItems(items, onPick)
+            .setSingleChoiceItems(items, checked, (choice, which) -> {
+                onPick.onClick(choice, which);
+                choice.dismiss();
+            })
+            .setNegativeButton(CANCEL, null)
             .show();
         styleConfirmation(dialog);
     }
@@ -737,7 +716,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
         fitSystemBars(root);
-        root.addView(toolbar(activity, dialog, heading));
+        root.addView(new PatchesSettingsStyle(activity).appBar(heading, dialog::dismiss));
 
         ScrollView scroll = new ScrollView(activity);
         scroll.setFillViewport(true);

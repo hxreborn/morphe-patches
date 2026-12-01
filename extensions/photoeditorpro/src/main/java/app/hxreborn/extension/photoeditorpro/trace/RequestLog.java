@@ -40,6 +40,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.hxreborn.extension.photoeditorpro.settings.PatchPanel;
+import app.hxreborn.extension.photoeditorpro.settings.PatchesSettingsRows;
+import app.hxreborn.extension.photoeditorpro.settings.PatchesSettingsStyle;
 
 public final class RequestLog {
 
@@ -107,17 +109,24 @@ public final class RequestLog {
             return;
         }
 
-        LinearLayout card = card(activity);
         List<String> stages = ProgressTrace.stages();
-        if (!stages.isEmpty()) {
+        if (stages.isEmpty()) {
+            body.addView(emptyState(activity));
+        } else {
+            LinearLayout card = card(activity);
             for (String stage : stages) {
                 card.addView(PatchPanel.logLine(activity, stage, PatchPanel.FG));
             }
-        } else {
-            card.addView(PatchPanel.logLine(activity, summary(), PatchPanel.DIM));
+            body.addView(card);
         }
-        body.addView(card);
         PatchPanel.showLog(activity, "AI requests", body);
+    }
+
+    private static View emptyState(Activity activity) {
+        PatchesSettingsRows rows = new PatchesSettingsRows(activity, new PatchesSettingsStyle(activity));
+        LinearLayout card = rows.card();
+        rows.patchRow(card, PatchPanel.ICON_AI_REQUESTS, summary(), null);
+        return card;
     }
 
     private static LinearLayout card(Activity activity) {
