@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.aliexpress;
+package app.hxreborn.extension.aliexpress.images;
 
 import android.app.Activity;
 import android.content.res.ColorStateList;
@@ -39,6 +39,8 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowLooper;
+
+import app.hxreborn.extension.aliexpress.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = Build.VERSION_CODES.Q, manifest = Config.NONE,

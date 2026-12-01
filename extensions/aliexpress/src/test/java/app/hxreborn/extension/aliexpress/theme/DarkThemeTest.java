@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.aliexpress;
+package app.hxreborn.extension.aliexpress.theme;
 
 import android.app.Activity;
 import android.content.Context;
@@ -37,7 +37,6 @@ import android.widget.TextView;
 
 import com.ahe.android.hybridengine.widget.AHEWidgetNode;
 import com.aliexpress.android.aehome.ahe.ahenode.HomeAHEAEImageViewWidgetNode;
-
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
@@ -50,6 +49,9 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowLooper;
+
+import app.hxreborn.extension.aliexpress.AppliedPatches;
+import app.hxreborn.extension.aliexpress.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = Build.VERSION_CODES.Q, manifest = Config.NONE,

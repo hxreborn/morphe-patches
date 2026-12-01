@@ -18,11 +18,13 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.aliexpress;
+package app.hxreborn.extension.aliexpress.ads;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import app.hxreborn.extension.aliexpress.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class SponsoredProducts {

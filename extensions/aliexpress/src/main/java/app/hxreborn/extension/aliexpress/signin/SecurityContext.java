@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.aliexpress;
+package app.hxreborn.extension.aliexpress.signin;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -29,6 +29,8 @@ import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.pm.ApplicationInfo;
 import android.util.Log;
+
+import app.hxreborn.extension.aliexpress.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class SecurityContext extends ContextWrapper {

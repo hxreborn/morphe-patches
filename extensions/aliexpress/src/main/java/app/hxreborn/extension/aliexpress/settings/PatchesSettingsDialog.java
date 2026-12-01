@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.aliexpress;
+package app.hxreborn.extension.aliexpress.settings;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -37,7 +37,10 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.aliexpress.AppliedPatches;
 import app.hxreborn.extension.aliexpress.AppliedPatches.AppliedPatch;
+import app.hxreborn.extension.aliexpress.BuildConfig;
+import app.hxreborn.extension.aliexpress.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;

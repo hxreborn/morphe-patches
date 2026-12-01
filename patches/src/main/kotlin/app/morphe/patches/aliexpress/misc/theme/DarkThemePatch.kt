@@ -32,8 +32,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
 private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/aliexpress/PatchSettings;"
-private const val DARK_THEME_CLASS = "Lapp/hxreborn/extension/aliexpress/DarkTheme;"
-private const val TEMPLATE_NODES_CLASS = "Lapp/hxreborn/extension/aliexpress/TemplateNodes;"
+private const val DARK_THEME_CLASS = "Lapp/hxreborn/extension/aliexpress/theme/DarkTheme;"
+private const val TEMPLATE_NODES_CLASS = "Lapp/hxreborn/extension/aliexpress/theme/TemplateNodes;"
 private const val LIGHT_THEME_PARENT_PREFIX = "@android:style/Theme.Material.Light"
 private const val LIGHT_MARKER = ".Light"
 

@@ -19,7 +19,7 @@
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
 
-package app.hxreborn.extension.aliexpress;
+package app.hxreborn.extension.aliexpress.theme;
 
 import org.junit.Assert;
 import org.junit.Test;

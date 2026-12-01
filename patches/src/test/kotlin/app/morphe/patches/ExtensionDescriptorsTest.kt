@@ -86,7 +86,7 @@ internal class ExtensionDescriptorsTest {
     fun `exclude private constants from cross-file resolution`() {
         val constants = exportedClassConstants(
             """
-                private const val MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/PatchesMenu;"
+                private const val MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/PatchesMenu;"
                 internal const val PUBLIC_CLASS = "Lapp/hxreborn/extension/aliexpress/PatchSettings;"
             """.trimIndent(),
         )

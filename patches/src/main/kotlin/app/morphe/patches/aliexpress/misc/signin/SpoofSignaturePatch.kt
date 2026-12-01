@@ -30,7 +30,7 @@ val spoofSignaturePatch: Patch = patch(
         SecurityContextInitializerFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, Lapp/hxreborn/extension/aliexpress/SecurityContext;->wrap(Landroid/content/Context;)Landroid/content/Context;
+                invoke-static/range { p1 .. p1 }, Lapp/hxreborn/extension/aliexpress/signin/SecurityContext;->wrap(Landroid/content/Context;)Landroid/content/Context;
                 move-result-object p1
             """.trimIndent(),
         )

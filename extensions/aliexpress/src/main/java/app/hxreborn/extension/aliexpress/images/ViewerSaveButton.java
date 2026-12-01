@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.aliexpress;
+package app.hxreborn.extension.aliexpress.images;
 
 import java.io.File;
 import java.io.IOException;
@@ -38,6 +38,8 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.Toast;
+
+import app.hxreborn.extension.aliexpress.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class ViewerSaveButton {

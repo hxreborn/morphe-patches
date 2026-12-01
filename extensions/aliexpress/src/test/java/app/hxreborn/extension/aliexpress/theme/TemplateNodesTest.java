@@ -19,11 +19,10 @@
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
 
-package app.hxreborn.extension.aliexpress;
+package app.hxreborn.extension.aliexpress.theme;
 
 import com.ahe.android.hybridengine.widget.AHEWidgetNode;
 import com.aliexpress.android.aehome.ahe.ahenode.HomeAHEAEImageViewWidgetNode;
-
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;

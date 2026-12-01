@@ -19,7 +19,7 @@
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
 
-package app.hxreborn.extension.aliexpress;
+package app.hxreborn.extension.aliexpress.theme;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -37,6 +37,8 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import app.hxreborn.extension.aliexpress.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class DarkTheme {

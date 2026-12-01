@@ -18,27 +18,38 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.aliexpress;
 
+package app.hxreborn.extension.aliexpress.theme;
+
+import java.util.List;
+
+import com.ahe.android.hybridengine.widget.AHEWidgetNode;
+import com.aliexpress.android.aehome.ahe.ahenode.HomeAHEAEImageViewWidgetNode;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 
-@Implements(value = SettingsStyle.class, isInAndroidSdk = false)
-public final class FakeHostColors {
+@Implements(value = TemplateNodes.class, isInAndroidSdk = false)
+@SuppressWarnings("unused")
+public final class FakeTemplateNodes {
 
     @Implementation
-    public static int whiteColor() {
-        return android.R.color.white;
+    public static boolean isHomeImageNode(Object node) {
+        return node instanceof HomeAHEAEImageViewWidgetNode;
     }
 
     @Implementation
-    public static int lightGrayColor() {
-        return android.R.color.darker_gray;
+    public static Object parentOf(Object node) {
+        return ((AHEWidgetNode) node).getParentWidget();
     }
 
     @Implementation
-    public static int brandColor() {
-        return android.R.color.holo_red_light;
+    public static List<?> childrenOf(Object node) {
+        return ((AHEWidgetNode) node).getChildren();
+    }
+
+    @Implementation
+    public static int backgroundColorOf(Object node) {
+        return ((AHEWidgetNode) node).getBackGroundColor();
     }
 
 }

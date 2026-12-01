@@ -24,12 +24,14 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
 
+import app.hxreborn.extension.aliexpress.theme.DarkTheme;
+
 @SuppressWarnings("unused")
 public final class PatchSettings {
 
-    static final String LOG_TAG = "hxAliExpress";
+    public static final String LOG_TAG = "hxAliExpress";
 
-    static final String PREFERENCES_NAME = "hx_aliexpress_patches";
+    public static final String PREFERENCES_NAME = "hx_aliexpress_patches";
 
     private static volatile SharedPreferences preferences;
 
@@ -38,7 +40,7 @@ public final class PatchSettings {
     private PatchSettings() {
     }
 
-    static Context applicationContext() {
+    public static Context applicationContext() {
         return applicationContext;
     }
 
@@ -101,12 +103,12 @@ public final class PatchSettings {
         return applied && isEnabled(key);
     }
 
-    static boolean isEnabled(String key) {
+    public static boolean isEnabled(String key) {
         SharedPreferences stored = preferences;
         return stored == null || stored.getBoolean(key, true);
     }
 
-    static void setEnabled(String key, boolean enabled) {
+    public static void setEnabled(String key, boolean enabled) {
         SharedPreferences stored = preferences;
         if (stored != null) {
             stored.edit().putBoolean(key, enabled).apply();
@@ -114,7 +116,7 @@ public final class PatchSettings {
         applyLive(key);
     }
 
-    static void resetToDefaults() {
+    public static void resetToDefaults() {
         SharedPreferences stored = preferences;
         if (stored == null) {
             return;
