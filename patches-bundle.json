@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T21:21:10",
-  "description": "## [1.94.0-dev.10](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.9...v1.94.0-dev.10) (2026-12-01)\n\n### New Features\n\n* **Proton Pass - Floating navigation bar:** use the shared glass bar ([1ac6587](https://github.com/hxreborn/morphe-patches/commit/1ac658711b6c8a996949e1bea2c911c3bee0c657))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.94.0-dev.10/patches-1.94.0-dev.10.mpp",
+  "created_at": "2026-12-01T22:06:42",
+  "description": "## [1.94.0-dev.11](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.10...v1.94.0-dev.11) (2026-12-01)\n\n### Bug Fixes\n\n* **Pepper - Patches menu:** skip the restart prompt after an empty reset ([393c9d1](https://github.com/hxreborn/morphe-patches/commit/393c9d1ec8c49a9566142d8dccef8be2586b18fd))\n\n### New Features\n\n* **Pepper - Patches menu:** brighten the dark Reset to defaults button ([90a02bd](https://github.com/hxreborn/morphe-patches/commit/90a02bd0fa76fc3c77c8b651b57e900f04921fd4))\n* **Pepper - Patches menu:** scroll the list under the navigation bar ([f7bafa6](https://github.com/hxreborn/morphe-patches/commit/f7bafa606fcc962d75225587ac862df997506c4b))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.94.0-dev.11/patches-1.94.0-dev.11.mpp",
   "signature_download_url": "",
-  "version": "1.94.0-dev.10"
+  "version": "1.94.0-dev.11"
 }
