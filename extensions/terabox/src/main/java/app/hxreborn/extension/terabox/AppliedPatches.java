@@ -48,26 +48,32 @@ public final class AppliedPatches {
 
     public static List<AppliedPatch> applied() {
         List<AppliedPatch> applied = new ArrayList<>();
-        add(applied, cloneApp(), cloneAppName(), cloneAppDescription());
-        add(applied, fixGoogleLogin(), fixGoogleLoginName(), fixGoogleLoginDescription());
-        add(applied, fixTransfersOverVpn(), fixTransfersOverVpnName(), fixTransfersOverVpnDescription());
-        add(applied, gmsCoreSupport(), gmsCoreSupportName(), gmsCoreSupportDescription());
-        add(applied, hideAds(), hideAdsName(), hideAdsDescription());
-        add(applied, hideConsentForm(), hideConsentFormName(), hideConsentFormDescription());
-        add(applied, hideHomeShortcuts(), hideHomeShortcutsName(), hideHomeShortcutsDescription());
-        add(applied, hidePromotions(), hidePromotionsName(), hidePromotionsDescription());
-        add(applied, hideVideoRecommendations(), hideVideoRecommendationsName(), hideVideoRecommendationsDescription());
-        add(applied, removeRecentPanel(), removeRecentPanelName(), removeRecentPanelDescription());
-        add(applied, showBackupCount(), showBackupCountName(), showBackupCountDescription());
-        add(applied, sortByOriginalDate(), sortByOriginalDateName(), sortByOriginalDateDescription());
-        add(applied, unlockPremium(), unlockPremiumName(), unlockPremiumDescription());
+        add(applied, cloneApp(), cloneAppName(), cloneAppDescription(), "hx_terabox_ic_clone");
+        add(applied, fixGoogleLogin(), fixGoogleLoginName(), fixGoogleLoginDescription(), "hx_terabox_ic_login");
+        add(applied, fixTransfersOverVpn(), fixTransfersOverVpnName(), fixTransfersOverVpnDescription(),
+                "hx_terabox_ic_vpn");
+        add(applied, gmsCoreSupport(), gmsCoreSupportName(), gmsCoreSupportDescription(), "hx_terabox_ic_gms");
+        add(applied, hideAds(), hideAdsName(), hideAdsDescription(), "hx_terabox_ic_ads");
+        add(applied, hideConsentForm(), hideConsentFormName(), hideConsentFormDescription(), "hx_terabox_ic_consent");
+        add(applied, hideHomeShortcuts(), hideHomeShortcutsName(), hideHomeShortcutsDescription(),
+                "hx_terabox_ic_shortcuts");
+        add(applied, hidePromotions(), hidePromotionsName(), hidePromotionsDescription(), "hx_terabox_ic_promotions");
+        add(applied, hideVideoRecommendations(), hideVideoRecommendationsName(), hideVideoRecommendationsDescription(),
+                "hx_terabox_ic_video");
+        add(applied, removeRecentPanel(), removeRecentPanelName(), removeRecentPanelDescription(),
+                "hx_terabox_ic_recent");
+        add(applied, showBackupCount(), showBackupCountName(), showBackupCountDescription(), "hx_terabox_ic_backup");
+        add(applied, sortByOriginalDate(), sortByOriginalDateName(), sortByOriginalDateDescription(),
+                "hx_terabox_ic_sort");
+        add(applied, unlockPremium(), unlockPremiumName(), unlockPremiumDescription(), "hx_terabox_ic_premium");
         Collections.sort(applied, (first, second) -> first.name.compareToIgnoreCase(second.name));
         return applied;
     }
 
-    private static void add(List<AppliedPatch> applied, boolean patchApplied, String name, String description) {
+    private static void add(List<AppliedPatch> applied, boolean patchApplied, String name, String description,
+            String icon) {
         if (patchApplied) {
-            applied.add(new AppliedPatch(name, description));
+            applied.add(new AppliedPatch(name, description, icon));
         }
     }
 
@@ -249,9 +255,12 @@ public final class AppliedPatches {
 
         public final String description;
 
-        AppliedPatch(String name, String description) {
+        public final String icon;
+
+        AppliedPatch(String name, String description, String icon) {
             this.name = name;
             this.description = description;
+            this.icon = icon;
         }
 
     }

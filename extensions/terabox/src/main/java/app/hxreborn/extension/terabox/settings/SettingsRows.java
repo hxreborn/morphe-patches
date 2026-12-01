@@ -32,6 +32,10 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
 
     private static final int CONTROL_TOUCH_TARGET_DP = 48;
 
+    private static final String RESET_ICON = "hx_terabox_ic_reset";
+
+    private static final String EXPAND_ICON = "hx_terabox_ic_expand";
+
     private final Context context;
 
     private final SettingsStyle style;
@@ -71,9 +75,8 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     @Override
-    public void actionRow(LinearLayout card, String icon, String title, String description, Runnable action) {
-        super.actionRow(card, icon, title, description, action);
-        describeRow((LinearLayout) card.getChildAt(card.getChildCount() - 1), title, description);
+    protected int resetIconResource() {
+        return this.style.iconResource(RESET_ICON);
     }
 
     private void describeRow(LinearLayout row, String title, String description) {
@@ -81,8 +84,8 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         row.getChildAt(1).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
     }
 
-    void expandableRow(LinearLayout card, String title, String description) {
-        expandableRow(card, title, description, this.style.iconResource("hx_terabox_ic_expand"));
+    void expandableRow(LinearLayout card, String iconName, String title, String description) {
+        expandableRow(card, iconName, title, description, this.style.iconResource(EXPAND_ICON));
     }
 
 }

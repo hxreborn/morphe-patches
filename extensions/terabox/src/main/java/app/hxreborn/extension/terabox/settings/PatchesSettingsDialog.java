@@ -23,9 +23,7 @@ package app.hxreborn.extension.terabox.settings;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
-import android.content.pm.PackageManager;
 import android.graphics.drawable.ColorDrawable;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -38,7 +36,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
-import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.terabox.AppliedPatches;
@@ -175,16 +172,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 AppliedPatches.HIDE_PROMOTIONS, AppliedPatches.hidePromotionsDescription(), "hx_terabox_ic_promotions",
                 RestartPolicy.LIVE);
         addSection(column, "Ads", ads);
+        column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
+                () -> refreshContent(this.scroll), this::requestRestart)));
         LinearLayout about = this.rows.card();
-        this.rows.actionRow(about, "hx_terabox_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                () -> confirmReset(PatchSettings::resetToDefaults, () -> refreshContent(this.scroll),
-                        this::requestRestart));
-        this.rows.valueRow(about, "hx_terabox_ic_info", "App version", appVersion());
-        this.rows.valueRow(about, "hx_terabox_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
+        this.rows.versionRows(about, "hx_terabox_ic_info", "hx_terabox_ic_patches", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
         LinearLayout applied = this.rows.card();
         for (AppliedPatch patch : AppliedPatches.applied()) {
-            this.rows.expandableRow(applied, patch.name, patch.description);
+            this.rows.expandableRow(applied, patch.icon, patch.name, patch.description);
         }
         addSection(column, "Applied patches", applied);
         return column;
@@ -206,17 +201,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         column.addView(this.rows.sectionHeader(title));
         column.addView(card);
-    }
-
-    private String appVersion() {
-        try {
-            String version = this.activity.getPackageManager()
-                .getPackageInfo(this.activity.getPackageName(), 0).versionName;
-            return (version != null) ? version : "";
-        } catch (PackageManager.NameNotFoundException ex) {
-            Log.w(PatchSettings.LOG_TAG, "Package info lookup failed", ex);
-            return "";
-        }
     }
 
     @Override

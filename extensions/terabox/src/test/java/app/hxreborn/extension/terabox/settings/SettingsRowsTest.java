@@ -76,7 +76,7 @@ public final class SettingsRowsTest {
         Context context = RuntimeEnvironment.getApplication();
         SettingsRows rows = new SettingsRows(context, new SettingsStyle(context));
         LinearLayout card = rows.card();
-        rows.expandableRow(card, TITLE, DESCRIPTION);
+        rows.expandableRow(card, "", TITLE, DESCRIPTION);
         LinearLayout row = (LinearLayout) card.getChildAt(0);
         LinearLayout labels = (LinearLayout) row.getChildAt(row.getChildCount() - 2);
         TextView description = (TextView) labels.getChildAt(1);
@@ -95,8 +95,8 @@ public final class SettingsRowsTest {
         Context context = RuntimeEnvironment.getApplication();
         SettingsRows rows = new SettingsRows(context, new SettingsStyle(context));
         LinearLayout card = rows.card();
-        rows.expandableRow(card, TITLE, DESCRIPTION);
-        rows.expandableRow(card, "Hide ads", "Removes ads.");
+        rows.expandableRow(card, "", TITLE, DESCRIPTION);
+        rows.expandableRow(card, "", "Hide ads", "Removes ads.");
 
         Assert.assertEquals(2, card.getChildCount());
     }
