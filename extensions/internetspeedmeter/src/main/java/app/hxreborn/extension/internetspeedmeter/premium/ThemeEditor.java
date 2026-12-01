@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.internetspeedmeter;
+package app.hxreborn.extension.internetspeedmeter.premium;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -34,6 +34,8 @@ import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.SeekBar;
 import android.widget.Spinner;
+
+import app.hxreborn.extension.internetspeedmeter.AppResources;
 
 final class ThemeEditor {
 

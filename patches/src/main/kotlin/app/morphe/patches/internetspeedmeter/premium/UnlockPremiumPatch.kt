@@ -39,14 +39,14 @@ import app.morphe.patches.shared.misc.extension.internetspeedmeterAdPreferenceEx
 import app.morphe.patches.shared.misc.extension.internetspeedmeterUnlockPremiumExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
 
-private const val EXTENSION_PACKAGE = "Lapp/hxreborn/extension/internetspeedmeter"
+private const val EXTENSION_PACKAGE = "Lapp/hxreborn/extension/internetspeedmeter/premium"
 private const val SETTINGS_CLASS_DESCRIPTOR = "$EXTENSION_PACKAGE/PremiumSettings;"
 private const val HOST_RESOURCES_CLASS_DESCRIPTOR = "$EXTENSION_PACKAGE/HostResources;"
 private const val NOTIFICATION_CLASS_DESCRIPTOR = "$EXTENSION_PACKAGE/NotificationSettings;"
 private const val SMART_NOTIFICATION_CLASS_DESCRIPTOR = "$EXTENSION_PACKAGE/SmartNotification;"
 
-private const val OVERVIEW_ACTIVITY = "app.hxreborn.extension.internetspeedmeter.QuickOverviewActivity"
-private const val NETWORK_RECEIVER = "app.hxreborn.extension.internetspeedmeter.NetworkAvailableReceiver"
+private const val OVERVIEW_ACTIVITY = "app.hxreborn.extension.internetspeedmeter.premium.QuickOverviewActivity"
+private const val NETWORK_RECEIVER = "app.hxreborn.extension.internetspeedmeter.premium.NetworkAvailableReceiver"
 private const val USAGE_STATS_PERMISSION = "android.permission.PACKAGE_USAGE_STATS"
 private const val OVERVIEW_STYLE = "hx_internetspeedmeter_overview"
 private const val OVERVIEW_THEME = "@android:style/Theme.Material.Light.Dialog.NoActionBar"

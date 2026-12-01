@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.internetspeedmeter;
+package app.hxreborn.extension.internetspeedmeter.premium;
 
 import android.app.Notification;
 import android.app.PendingIntent;
@@ -28,6 +28,7 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Build;
 
+import app.hxreborn.extension.internetspeedmeter.AppResources;
 import app.hxreborn.extension.shared.HostedComponents;
 
 @SuppressWarnings("unused")

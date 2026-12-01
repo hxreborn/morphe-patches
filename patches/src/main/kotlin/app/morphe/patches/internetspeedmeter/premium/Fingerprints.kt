@@ -44,6 +44,6 @@ internal object SessionReferenceFingerprint : Fingerprint(
 )
 
 internal object OverviewSessionCounterFingerprint : Fingerprint(
-    definingClass = "Lapp/hxreborn/extension/internetspeedmeter/QuickOverviewActivity;",
+    definingClass = "Lapp/hxreborn/extension/internetspeedmeter/premium/QuickOverviewActivity;",
     name = "sessionCounter",
 )

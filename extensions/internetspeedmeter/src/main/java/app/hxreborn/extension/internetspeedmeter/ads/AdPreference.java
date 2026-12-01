@@ -18,9 +18,11 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.internetspeedmeter;
+package app.hxreborn.extension.internetspeedmeter.ads;
 
 import android.content.Context;
+
+import app.hxreborn.extension.internetspeedmeter.AppResources;
 
 @SuppressWarnings("unused")
 public final class AdPreference {

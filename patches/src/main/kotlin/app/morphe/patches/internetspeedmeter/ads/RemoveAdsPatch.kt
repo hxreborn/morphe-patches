@@ -21,7 +21,7 @@ import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.internetspeedmeterAdPreferenceExtensionPatch
 
 private const val PROMPT_ATTEMPTS_PAST_LIMIT = 6
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/internetspeedmeter/AdPreference;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/internetspeedmeter/ads/AdPreference;"
 
 private const val APPLOVIN_INIT_PROVIDER = "com.applovin.sdk.AppLovinInitProvider"
 private const val AUDIENCE_NETWORK_PROVIDER = "com.facebook.ads.AudienceNetworkContentProvider"

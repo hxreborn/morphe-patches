@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.internetspeedmeter;
+package app.hxreborn.extension.internetspeedmeter.premium;
 
 import java.util.AbstractMap;
 import java.util.ArrayList;
@@ -57,6 +57,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.internetspeedmeter.AppResources;
 import app.hxreborn.extension.shared.Dimensions;
 import app.hxreborn.extension.shared.ManifestDeclarations;
 
