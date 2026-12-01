@@ -34,6 +34,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 public abstract class SettingsStyle {
@@ -53,6 +54,8 @@ public abstract class SettingsStyle {
     public static final int ICON_DP = 24;
 
     public static final int APP_BAR_HEIGHT_DP = 64;
+
+    public static final int SCROLL_FADE_EDGE_DP = 24;
 
     public static final int BACK_TOUCH_TARGET_DP = 48;
 
@@ -141,6 +144,11 @@ public abstract class SettingsStyle {
     public int dp(float value) {
         return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
                 this.context.getResources().getDisplayMetrics()));
+    }
+
+    public void fadeScrollEdges(ScrollView scroll) {
+        scroll.setVerticalFadingEdgeEnabled(true);
+        scroll.setFadingEdgeLength(dp(SCROLL_FADE_EDGE_DP));
     }
 
     public TextView text(String value, float sizeSp, int color, Typeface typeface) {

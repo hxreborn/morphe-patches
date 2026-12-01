@@ -167,6 +167,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         screen.setPadding(0, systemBarHeight("status_bar_height", 24), 0, systemBarHeight("navigation_bar_height", 0));
         screen.addView(style().appBar(PatchesMenu.SETTINGS_ROW_TITLE, this::finish));
         this.content = new ScrollView(this);
+        style().fadeScrollEdges(this.content);
         return this.content;
     }
 
