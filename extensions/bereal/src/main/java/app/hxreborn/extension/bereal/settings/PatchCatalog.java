@@ -136,7 +136,7 @@ final class PatchCatalog {
                     RestartPolicy.LIVE);
         }
         if (MemoriesBackup.isPatchIncluded()) {
-            group.addAction("ic_square_and_arrow_down", MemoriesBackup.patchName(), MemoriesBackup.summary(),
+            group.addAction("ic_tray_fill", MemoriesBackup.patchName(), MemoriesBackup.summary(),
                     MemoriesBackup::start);
         }
         return group;

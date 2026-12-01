@@ -35,7 +35,6 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.bereal.BuildConfig;
 import app.hxreborn.extension.bereal.PatchSettings;
-import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 final class SettingsPages {
@@ -50,18 +49,14 @@ final class SettingsPages {
 
     private final PageHost host;
 
-    private final String hostVersion;
-
     private TextView status;
 
-    SettingsPages(Activity activity, SettingsStyle style, SettingsRows rows, PatchCatalog catalog, PageHost host,
-            String hostVersion) {
+    SettingsPages(Activity activity, SettingsStyle style, SettingsRows rows, PatchCatalog catalog, PageHost host) {
         this.activity = activity;
         this.style = style;
         this.rows = rows;
         this.catalog = catalog;
         this.host = host;
-        this.hostVersion = hostVersion;
     }
 
     void page(LinearLayout content) {
@@ -72,18 +67,16 @@ final class SettingsPages {
         for (PatchGroup group : this.catalog.groups) {
             content.addView(this.rows.sectionHeader(group.title));
             final LinearLayout card = this.rows.card();
-            addCard(content, card);
+            content.addView(card);
             for (PatchGroup.Row spec : group.rows) {
                 addRow(card, spec);
             }
         }
+        content.addView(this.rows.resetButton(this.host::requestReset));
         content.addView(this.rows.sectionHeader("About"));
-        final LinearLayout card = this.rows.card();
-        this.rows.action(card, "ic_arrow_counterclockwise", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this.host::requestReset);
-        this.rows.value(card, "ic_info_circle", "App version", this.hostVersion);
-        this.rows.value(card, "ic_hammer_circle", "Patch bundle", BuildConfig.BUNDLE_VERSION);
-        addCard(content, card);
+        final LinearLayout about = this.rows.card();
+        this.rows.versionRows(about, "ic_info_circle", "ic_hammer_circle", BuildConfig.BUNDLE_VERSION);
+        content.addView(about);
     }
 
     private TextView statusLine() {
@@ -150,21 +143,14 @@ final class SettingsPages {
                     refreshStatus();
                     location.refresh();
                 });
-        card.addView(location.build(row));
+        this.rows.addRow(card, location.build(row));
         card.post(() -> card.setLayoutTransition(new LayoutTransition()));
     }
 
     private void folderRow(LinearLayout card, PatchGroup.Row spec) {
         this.rows.textRow(card, spec.iconName, spec.title, spec.description);
-        card.addView(new FolderMenu(this.activity, this.style, this.host).build(this.host
+        this.rows.addRow(card, new FolderMenu(this.activity, this.style, this.host).build(this.host
             .setting(PatchSettings.DOWNLOAD_FOLDER.key, spec.restartPolicy, PatchSettings.DOWNLOAD_FOLDER::get)));
-    }
-
-    private void addCard(LinearLayout content, LinearLayout card) {
-        final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.topMargin = this.style.dp(12);
-        content.addView(card, params);
     }
 
 }

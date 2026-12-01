@@ -26,6 +26,7 @@ import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
@@ -90,6 +91,11 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
                 fonts.medium);
         this.context = context;
         this.fonts = fonts;
+    }
+
+    @Override
+    protected Typeface regularTypeface() {
+        return this.fonts.regular;
     }
 
     @Override

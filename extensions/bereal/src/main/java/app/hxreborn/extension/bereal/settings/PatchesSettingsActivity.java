@@ -24,7 +24,6 @@ import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -91,7 +90,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         // Hosted on mount installs by an activity that uses BeReal's theme.
         setTheme(android.R.style.Theme_DeviceDefault_NoActionBar);
         super.onCreate(savedInstanceState);
-        this.pages = new SettingsPages(this, this.style, (SettingsRows) rows(), this.catalog, this, hostVersion());
+        this.pages = new SettingsPages(this, this.style, (SettingsRows) rows(), this.catalog, this);
 
         setContentView(new SettingsPanel().createContent());
 
@@ -289,16 +288,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
             this.undoSnapshot.restore(getContentResolver());
             this.undoSnapshot = null;
             showPage();
-        }
-    }
-
-    private String hostVersion() {
-        try {
-            final String versionName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            return (versionName != null) ? versionName : "";
-        } catch (PackageManager.NameNotFoundException ex) {
-            Log.e(TAG, "Host version not read", ex);
-            return "";
         }
     }
 
