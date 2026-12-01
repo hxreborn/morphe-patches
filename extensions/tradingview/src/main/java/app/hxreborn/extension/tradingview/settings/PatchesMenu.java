@@ -18,13 +18,15 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.tradingview;
+package app.hxreborn.extension.tradingview.settings;
 
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.util.Log;
 import android.view.MenuItem;
+
+import app.hxreborn.extension.tradingview.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class PatchesMenu {

@@ -18,14 +18,15 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.tradingview;
+package app.hxreborn.extension.tradingview.navigation;
 
 import android.content.Context;
 
 import app.hxreborn.extension.shared.glass.GlassBackdrop;
 import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
+import app.hxreborn.extension.tradingview.PatchSettings;
 
-enum NavigationBarSetting implements SliderSetting {
+public enum NavigationBarSetting implements SliderSetting {
 
     BLUR_RADIUS("hx_tradingview_ic_blur", "Blur radius", "Sets how strongly the page behind the bar blurs.",
             "floating_navigation_bar_blur_radius", 7, 25),

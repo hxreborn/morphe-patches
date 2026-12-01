@@ -22,7 +22,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstructio
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
-private const val KEEP_TABS = "Lapp/hxreborn/extension/tradingview/SymbolTabs;->keepOverviewAndNews(Ljava/util/List;)Ljava/util/List;"
+private const val KEEP_TABS = "Lapp/hxreborn/extension/tradingview/symbol/SymbolTabs;->keepOverviewAndNews(Ljava/util/List;)Ljava/util/List;"
 private val SHOWN_TABS = listOf("OVERVIEW", "NEWS")
 
 private fun keepTabs(register: Int) =

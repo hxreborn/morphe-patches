@@ -12,7 +12,7 @@ import app.morphe.patches.shared.misc.extension.tradingviewUnlockChartFeaturesEx
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/ChartPlanLimits;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/chart/ChartPlanLimits;"
 
 @Suppress("unused")
 val unlockChartFeaturesPatch: Patch = patch(

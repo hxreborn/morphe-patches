@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.tradingview;
+package app.hxreborn.extension.tradingview.settings;
 
 import java.util.List;
 
@@ -41,6 +41,11 @@ import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.tradingview.AppliedPatches;
+import app.hxreborn.extension.tradingview.BuildConfig;
+import app.hxreborn.extension.tradingview.PatchSettings;
+import app.hxreborn.extension.tradingview.navigation.NavigationBarSetting;
+import app.hxreborn.extension.tradingview.navigation.NavigationPreview;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 

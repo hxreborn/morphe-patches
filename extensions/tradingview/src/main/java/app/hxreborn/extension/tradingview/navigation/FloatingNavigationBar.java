@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.tradingview;
+package app.hxreborn.extension.tradingview.navigation;
 
 import java.util.Collections;
 import java.util.Set;
@@ -32,6 +32,8 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
 import app.hxreborn.extension.shared.glass.LabelsSetting;
+import app.hxreborn.extension.tradingview.PatchSettings;
+import app.hxreborn.extension.tradingview.PatchSwitch;
 
 @SuppressWarnings("unused")
 public final class FloatingNavigationBar {

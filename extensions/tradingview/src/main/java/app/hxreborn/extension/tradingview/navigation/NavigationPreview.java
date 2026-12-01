@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.tradingview;
+package app.hxreborn.extension.tradingview.navigation;
 
 import java.util.List;
 
@@ -37,7 +37,7 @@ import app.hxreborn.extension.shared.glass.FloatingNavigationView;
 import app.hxreborn.extension.shared.glass.GlassPreview;
 import app.hxreborn.extension.shared.glass.TabRowFactory;
 
-final class NavigationPreview implements TabRowFactory {
+public final class NavigationPreview implements TabRowFactory {
 
     private final List<Boolean> visibility;
 
@@ -47,7 +47,7 @@ final class NavigationPreview implements TabRowFactory {
         this.visibility = visibility;
     }
 
-    static GlassPreview create(Activity activity) {
+    public static GlassPreview create(Activity activity) {
         int barHeight = activity.getResources().getDimensionPixelSize(FloatingNavigationBar.barHeightId());
         View decor = activity.getWindow().getDecorView();
         return new GlassPreview(activity, FloatingNavigationView.selectedTab(decor),

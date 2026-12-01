@@ -25,38 +25,38 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 
-final class PatchSettings {
+public final class PatchSettings {
 
-    static final String LOG_TAG = "hxTradingView";
+    public static final String LOG_TAG = "hxTradingView";
+
+    public static final String HIDE_COMMUNITY_TAB = "hide_community_tab";
+
+    public static final String HIDE_BROKER_UI = "hide_broker_ui";
+
+    public static final String HIDE_REFER_FRIEND = "hide_refer_friend";
+
+    public static final String HIDE_RATE_US = "hide_rate_us";
+
+    public static final String HIDE_MINDS_IDEAS_TABS = "hide_minds_ideas_tabs";
+
+    public static final String FLOATING_NAVIGATION_BAR = "floating_navigation_bar";
 
     static final String PREFERENCES_NAME = "hx_tradingview_patches";
-
-    static final String HIDE_COMMUNITY_TAB = "hide_community_tab";
-
-    static final String HIDE_BROKER_UI = "hide_broker_ui";
-
-    static final String HIDE_REFER_FRIEND = "hide_refer_friend";
-
-    static final String HIDE_RATE_US = "hide_rate_us";
-
-    static final String HIDE_MINDS_IDEAS_TABS = "hide_minds_ideas_tabs";
-
-    static final String FLOATING_NAVIGATION_BAR = "floating_navigation_bar";
 
     private PatchSettings() {
     }
 
-    static boolean isEnabled(Context context, String key) {
+    public static boolean isEnabled(Context context, String key) {
         return preferences(context).getBoolean(key, true);
     }
 
     @SuppressLint("ApplySharedPref")
-    static void setEnabled(Context context, String key, boolean enabled) {
+    public static void setEnabled(Context context, String key, boolean enabled) {
         preferences(context).edit().putBoolean(key, enabled).commit();
     }
 
     @SuppressLint("ApplySharedPref")
-    static void resetToDefaults(Context context) {
+    public static void resetToDefaults(Context context) {
         preferences(context).edit().clear().commit();
     }
 
@@ -70,7 +70,7 @@ final class PatchSettings {
         }
     }
 
-    static SharedPreferences preferences(Context context) {
+    public static SharedPreferences preferences(Context context) {
         return context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 

@@ -18,33 +18,35 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.tradingview;
+package app.hxreborn.extension.tradingview.chart;
 
-import java.net.HttpURLConnection;
 import java.util.Collections;
+import java.util.Set;
 
-import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
+import android.util.Log;
+import android.webkit.WebView;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+
+import app.hxreborn.extension.tradingview.WebAssets;
 
 @SuppressWarnings("unused")
-public final class AnalyticsRequest {
+public final class ChartPlanLimits {
 
-    private static final String TELEMETRY_HOST = "telemetry.tradingview.com";
+    private static final String TAG = "hxTradingView";
 
-    private static final String SNOWPLOW_HOST = "snowplow-pixel.tradingview.com";
+    private static final Set<String> ANY_ORIGIN_RULES = Collections.singleton("*");
 
-    private static final String NO_CONTENT_REASON = "No Content";
-
-    private AnalyticsRequest() {
+    private ChartPlanLimits() {
     }
 
-    public static WebResourceResponse intercept(WebResourceRequest request) {
-        String host = request.getUrl().getHost();
-        if (!TELEMETRY_HOST.equalsIgnoreCase(host) && !SNOWPLOW_HOST.equalsIgnoreCase(host)) {
-            return null;
+    public static void addPlanLimitsScript(WebView view) {
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            WebViewCompat.addDocumentStartJavaScript(view, WebAssets.TRADINGVIEW_PLAN_LIMITS_WEBVIEW,
+                    ANY_ORIGIN_RULES);
+            return;
         }
-        return new WebResourceResponse(null, null, HttpURLConnection.HTTP_NO_CONTENT, NO_CONTENT_REASON,
-                Collections.emptyMap(), null);
+        Log.w(TAG, "WebView cannot run document start scripts, chart plan limits unchanged");
     }
 
 }

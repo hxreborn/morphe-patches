@@ -27,7 +27,7 @@ import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
 import com.android.tools.smali.dexlib2.AccessFlags
 
-private const val ANALYTICS_REQUEST_DESCRIPTOR = "Lapp/hxreborn/extension/tradingview/AnalyticsRequest;"
+private const val ANALYTICS_REQUEST_DESCRIPTOR = "Lapp/hxreborn/extension/tradingview/analytics/AnalyticsRequest;"
 private const val WEB_VIEW_CLIENT_DESCRIPTOR = "Landroid/webkit/WebViewClient;"
 private const val WEB_VIEW_DESCRIPTOR = "Landroid/webkit/WebView;"
 private const val WEB_RESOURCE_REQUEST_DESCRIPTOR = "Landroid/webkit/WebResourceRequest;"
