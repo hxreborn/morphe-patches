@@ -74,6 +74,8 @@ public abstract class SettingsStyle {
 
     private static final float SECONDARY_CONTAINER_TONE = 0.14f;
 
+    private static final float DARK_SECONDARY_CONTAINER_TONE = 0.24f;
+
     private static final float SURFACE_CONTAINER_TONE = 0.5f;
 
     public final boolean dark;
@@ -115,7 +117,7 @@ public abstract class SettingsStyle {
         this.secondaryText = color(labelId);
         this.accent = color(accentId);
         this.primaryContainer = blend(this.cardSurface, this.accent, PRIMARY_CONTAINER_TONE);
-        this.secondaryContainer = blend(this.screenBackground, this.accent, SECONDARY_CONTAINER_TONE);
+        this.secondaryContainer = secondaryContainer(this.dark, this.screenBackground, this.cardSurface, this.accent);
         this.surfaceContainer = blend(this.screenBackground, this.cardSurface, SURFACE_CONTAINER_TONE);
     }
 
@@ -132,7 +134,7 @@ public abstract class SettingsStyle {
         this.rippleColor = rippleColor;
         this.medium = medium;
         this.primaryContainer = blend(cardSurface, accent, PRIMARY_CONTAINER_TONE);
-        this.secondaryContainer = blend(screenBackground, accent, SECONDARY_CONTAINER_TONE);
+        this.secondaryContainer = secondaryContainer(dark, screenBackground, cardSurface, accent);
         this.surfaceContainer = blend(screenBackground, cardSurface, SURFACE_CONTAINER_TONE);
     }
 
@@ -232,6 +234,11 @@ public abstract class SettingsStyle {
     }
 
     protected abstract int backIconResource();
+
+    private static int secondaryContainer(boolean dark, int screenBackground, int cardSurface, int accent) {
+        return dark ? blend(cardSurface, accent, DARK_SECONDARY_CONTAINER_TONE)
+                : blend(screenBackground, accent, SECONDARY_CONTAINER_TONE);
+    }
 
     private static int blend(int from, int to, float amount) {
         return Color.rgb(mix(Color.red(from), Color.red(to), amount), mix(Color.green(from), Color.green(to), amount),
