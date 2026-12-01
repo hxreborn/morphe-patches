@@ -18,6 +18,8 @@ import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import org.w3c.dom.Element
@@ -29,6 +31,15 @@ private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.redreader.PatchesS
 private const val SETTINGS_ACTIVITY_TYPE = "Lapp/hxreborn/extension/redreader/PatchesSettingsActivity;"
 private const val SETTINGS_THEME = "RR.Settings"
 private const val PREFERENCES_ACTIVITY = ".settings.SettingsActivity"
+private val ICON_RESOURCES = arrayOf(
+    "hx_redreader_ic_filter.xml",
+    "hx_redreader_ic_forum.xml",
+    "hx_redreader_ic_info.xml",
+    "hx_redreader_ic_label.xml",
+    "hx_redreader_ic_patches.xml",
+    "hx_redreader_ic_reset.xml",
+    "hx_redreader_ic_title.xml",
+)
 private val settingsHostActivity = ComponentHost(
     "activity",
     ".activities.ChangelogActivity",
@@ -41,6 +52,7 @@ private val filterResourcesPatch = patch {
     dependsOn(redreaderSettingsExtensionPatch, hostedComponents.patch)
     execute {
         hostedComponents.host(SETTINGS_ACTIVITY, settingsHostActivity)
+        copyResources("redreader", ResourceGroup("drawable", *ICON_RESOURCES))
         hostedComponents.routeLaunchesFrom(PREFERENCES_ACTIVITY)
         mutableClassDefBy(SETTINGS_ACTIVITY_TYPE).replaceResourceIdStubs(
             ResourceType.STYLE,
@@ -79,9 +91,10 @@ val filterPostsPatch = patch(
     dependsOn(filterResourcesPatch)
 
     execute {
-        mutableClassDefBy("Lapp/hxreborn/extension/redreader/SettingsStyle;").replaceResourceIdStubs(
-            ResourceType.DRAWABLE, mapOf("backIconDrawable" to "ic_action_back_dark"),
-        )
+        mutableClassDefBy("Lapp/hxreborn/extension/redreader/SettingsStyle;").apply {
+            replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("backIconDrawable" to "ic_action_back_dark"))
+            replaceResourceIdStubs(ResourceType.ATTR, mapOf("accentAttribute" to "colorAccent"))
+        }
         val listing = PostListingFingerprint
         val (_, postId, _, addResult) = listing.instructionMatches
         listing.method.apply {

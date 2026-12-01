@@ -21,60 +21,33 @@
 package app.hxreborn.extension.redreader;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
+import android.graphics.Typeface;
+import android.util.Log;
 import android.util.TypedValue;
-import android.widget.TextView;
 
 final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
-    static final int INSET_DP = 16;
-
-    static final int ROW_HEIGHT_DP = 72;
-
-    static final int TOUCH_TARGET_DP = 48;
-
-    static final int CARD_RADIUS_DP = 12;
-
-    static final float TITLE_SP = 20;
-
-    static final float BODY_SP = 16;
-
-    static final float SUMMARY_SP = 14;
-
     private static final int SURFACE_BRIGHTNESS_THRESHOLD = 384;
 
-    private static final int SURFACE_CHANNEL_OFFSET = 12;
+    private static final float SURFACE_TONE = 0.10f;
 
     private static final int RIPPLE_ALPHA_MASK = 0x33FFFFFF;
 
-    private static final int MAX_CHANNEL = 255;
-
-    final int text;
-
-    final int secondary;
-
-    final int background;
-
-    private final Context context;
+    private static final String MEDIUM_FONT_FAMILY = "sans-serif-medium";
 
     SettingsStyle(Context context) {
-        this(context, color(context, android.R.attr.textColorPrimary),
-                color(context, android.R.attr.textColorSecondary), color(context, android.R.attr.colorBackground));
+        this(context, color(context, android.R.attr.textColorPrimary, Color.WHITE),
+                color(context, android.R.attr.textColorSecondary, Color.GRAY),
+                color(context, android.R.attr.colorBackground, Color.BLACK));
     }
 
     private SettingsStyle(Context context, int text, int secondary, int background) {
         super(context,
                 Color.red(background) + Color.green(background) + Color.blue(background) < SURFACE_BRIGHTNESS_THRESHOLD,
-                background, background, secondary & RIPPLE_ALPHA_MASK, text, secondary, text,
-                secondary & RIPPLE_ALPHA_MASK, android.graphics.Typeface.DEFAULT);
-        this.context = context;
-        this.text = text;
-        this.secondary = secondary;
-        this.background = background;
+                background, tonalSurface(background, text), secondary & RIPPLE_ALPHA_MASK, text, secondary,
+                color(context, accentAttribute(), text), secondary & RIPPLE_ALPHA_MASK,
+                Typeface.create(MEDIUM_FONT_FAMILY, Typeface.NORMAL));
     }
 
     @Override
@@ -86,43 +59,27 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
         return 0;
     }
 
-    Drawable backIcon() {
-        return backIcon(this.text);
-    }
-
-    TextView text(String value, float size, int color) {
-        TextView view = new TextView(this.context);
-        view.setText(value);
-        view.setTextSize(size);
-        view.setTextColor(color);
-        return view;
-    }
-
-    GradientDrawable surface() {
-        GradientDrawable drawable = new GradientDrawable();
-        int channelOffset = (Color.red(this.background) + Color.green(this.background)
-                + Color.blue(this.background) < SURFACE_BRIGHTNESS_THRESHOLD) ? SURFACE_CHANNEL_OFFSET
-                        : -SURFACE_CHANNEL_OFFSET;
-        drawable.setColor(Color.rgb(channel(Color.red(this.background) + channelOffset),
-                channel(Color.green(this.background) + channelOffset),
-                channel(Color.blue(this.background) + channelOffset)));
-        drawable.setCornerRadius(dp(CARD_RADIUS_DP));
-        return drawable;
-    }
-
-    RippleDrawable ripple() {
-        return new RippleDrawable(ColorStateList.valueOf(this.secondary & RIPPLE_ALPHA_MASK), null, surface());
+    static int accentAttribute() {
+        return 0;
     }
 
     @SuppressWarnings("deprecation")
-    private static int color(Context context, int attribute) {
+    private static int color(Context context, int attribute, int fallback) {
         TypedValue value = new TypedValue();
-        context.getTheme().resolveAttribute(attribute, value, true);
+        if (!context.getTheme().resolveAttribute(attribute, value, true)) {
+            Log.w(PatchSettings.LOG_TAG, "Theme colour attribute is missing");
+            return fallback;
+        }
         return (value.resourceId != 0) ? context.getResources().getColor(value.resourceId) : value.data;
     }
 
-    private static int channel(int value) {
-        return Math.max(0, Math.min(MAX_CHANNEL, value));
+    private static int tonalSurface(int background, int text) {
+        return Color.rgb(mix(Color.red(background), Color.red(text)), mix(Color.green(background), Color.green(text)),
+                mix(Color.blue(background), Color.blue(text)));
+    }
+
+    private static int mix(int from, int to) {
+        return Math.round(from + (to - from) * SURFACE_TONE);
     }
 
 }
