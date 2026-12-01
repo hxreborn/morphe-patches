@@ -89,7 +89,7 @@ public final class AppliedPatchRowsTest {
         Context context = RuntimeEnvironment.getApplication();
         SettingsRows rows = new SettingsRows(context, new SettingsStyle(context, new TextView(context)));
         LinearLayout card = rows.card();
-        rows.expandableRow(card, TITLE, description);
+        rows.expandableRow(card, "hx_aliexpress_ic_analytics", TITLE, description);
         return (LinearLayout) card.getChildAt(0);
     }
 

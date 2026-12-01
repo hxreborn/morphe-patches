@@ -89,7 +89,7 @@ public class PatchSettingsTest {
         View menu = ShadowDialog.getLatestDialog().getWindow().getDecorView();
         TextView resetAction = findText(menu, "Reset to defaults");
         Assert.assertNotNull(resetAction);
-        View resetRow = (View) resetAction.getParent().getParent();
+        View resetRow = (View) resetAction.getParent();
         Assert.assertTrue(resetRow.isClickable());
         resetRow.performClick();
         AlertDialog reset = ShadowAlertDialog.getLatestAlertDialog();

@@ -32,7 +32,7 @@ private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/aliexpress/Pat
 private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/aliexpress/AppliedPatches;"
 private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/PatchesMenu;"
 
-private val ICON_NAMES = listOf("promotions", "splash", "sponsored", "images", "analytics", "updates", "reset", "info", "bundle", "expand", "back")
+private val ICON_NAMES = listOf("promotions", "splash", "sponsored", "images", "analytics", "updates", "reset", "info", "bundle", "expand", "back", "dark_mode", "cloud_sync", "verified")
 
 internal fun markPatchApplied(key: String, patch: Patch) =
     addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)
