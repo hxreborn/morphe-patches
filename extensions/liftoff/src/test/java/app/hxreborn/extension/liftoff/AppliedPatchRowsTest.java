@@ -47,8 +47,8 @@ public final class AppliedPatchRowsTest {
     @Test
     public void expandDescriptionWithAccessibleState() {
         LinearLayout row = row(DESCRIPTION);
-        TextView details = (TextView) ((LinearLayout) row.getChildAt(0)).getChildAt(1);
-        ImageView chevron = (ImageView) row.getChildAt(1);
+        TextView details = (TextView) labels(row).getChildAt(1);
+        ImageView chevron = chevron(row);
         Assert.assertEquals(View.GONE, details.getVisibility());
         Assert.assertEquals(0f, chevron.getRotation(), 0f);
         Assert.assertEquals(TITLE + ". Collapsed.", row.getContentDescription());
@@ -69,8 +69,8 @@ public final class AppliedPatchRowsTest {
 
         row.performClick();
 
-        Assert.assertEquals(View.GONE, ((LinearLayout) row.getChildAt(0)).getChildAt(1).getVisibility());
-        Assert.assertEquals(0f, row.getChildAt(1).getRotation(), 0f);
+        Assert.assertEquals(View.GONE, labels(row).getChildAt(1).getVisibility());
+        Assert.assertEquals(0f, chevron(row).getRotation(), 0f);
         Assert.assertEquals(TITLE + ". Collapsed.", row.getContentDescription());
     }
 
@@ -80,7 +80,7 @@ public final class AppliedPatchRowsTest {
             LinearLayout row = row(description);
             Assert.assertFalse(row.isClickable());
             Assert.assertFalse(row.performClick());
-            Assert.assertEquals(View.GONE, row.getChildAt(1).getVisibility());
+            Assert.assertEquals(View.GONE, chevron(row).getVisibility());
             Assert.assertEquals(TITLE, row.getContentDescription());
         }
     }
@@ -91,6 +91,14 @@ public final class AppliedPatchRowsTest {
         LinearLayout card = rows.card();
         rows.expandableRow(card, TITLE, description);
         return (LinearLayout) card.getChildAt(0);
+    }
+
+    private static LinearLayout labels(LinearLayout row) {
+        return (LinearLayout) row.getChildAt(row.getChildCount() - 2);
+    }
+
+    private static ImageView chevron(LinearLayout row) {
+        return (ImageView) row.getChildAt(row.getChildCount() - 1);
     }
 
 }

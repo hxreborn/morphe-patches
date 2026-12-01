@@ -78,7 +78,7 @@ public final class SettingsRowsTest {
         LinearLayout card = rows.card();
         rows.expandableRow(card, TITLE, DESCRIPTION);
         LinearLayout row = (LinearLayout) card.getChildAt(0);
-        LinearLayout labels = (LinearLayout) row.getChildAt(0);
+        LinearLayout labels = (LinearLayout) row.getChildAt(row.getChildCount() - 2);
         TextView description = (TextView) labels.getChildAt(1);
 
         Assert.assertEquals(TITLE, ((TextView) labels.getChildAt(0)).getText().toString());
@@ -91,14 +91,14 @@ public final class SettingsRowsTest {
     }
 
     @Test
-    public void separatesExpandableRowsWithADivider() {
+    public void addsOneRowPerExpandableRow() {
         Context context = RuntimeEnvironment.getApplication();
         SettingsRows rows = new SettingsRows(context, new SettingsStyle(context));
         LinearLayout card = rows.card();
         rows.expandableRow(card, TITLE, DESCRIPTION);
         rows.expandableRow(card, "Hide ads", "Removes ads.");
 
-        Assert.assertEquals(3, card.getChildCount());
+        Assert.assertEquals(2, card.getChildCount());
     }
 
 }
