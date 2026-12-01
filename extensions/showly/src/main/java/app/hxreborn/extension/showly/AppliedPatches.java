@@ -28,7 +28,7 @@ import java.util.List;
 public final class AppliedPatches {
 
     private static final List<String> KEYS = Collections
-        .unmodifiableList(Arrays.asList("amoledDarkTheme", "glassNavigationBar", "unlockPremium"));
+        .unmodifiableList(Arrays.asList("amoledDarkTheme", "floatingNavigationBar", "unlockPremium"));
 
     private AppliedPatches() {
     }

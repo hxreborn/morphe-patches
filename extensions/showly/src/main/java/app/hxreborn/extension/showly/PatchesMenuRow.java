@@ -29,7 +29,10 @@ public final class PatchesMenuRow extends LinearLayout {
 
     public PatchesMenuRow(Context context, AttributeSet attributes) {
         super(context, attributes);
-        setOnClickListener((view) -> PatchesSettingsActivity.open(view.getContext()));
+        setOnClickListener((view) -> {
+            NavigationBarPreview.captureSelectedTab(view);
+            PatchesSettingsActivity.open(view.getContext());
+        });
     }
 
 }

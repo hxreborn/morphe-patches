@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.extension.showlySettingsExtensionPatch
+import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
@@ -26,16 +27,19 @@ private const val SHOWLY_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/showly/"
 private const val APPLIED_PATCHES_CLASS = "${SHOWLY_EXTENSION_PACKAGE}AppliedPatches;"
 private const val SETTINGS_STYLE_CLASS = "${SHOWLY_EXTENSION_PACKAGE}SettingsStyle;"
 private const val SETTINGS_ACTIVITY_CLASS = "${SHOWLY_EXTENSION_PACKAGE}PatchesSettingsActivity;"
-private const val GLASS_PREVIEW_CLASS = "${SHOWLY_EXTENSION_PACKAGE}GlassBarPreview;"
+private const val NAVIGATION_PREVIEW_CLASS = "${SHOWLY_EXTENSION_PACKAGE}NavigationBarPreview;"
 private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.showly.PatchesSettingsActivity"
 private const val SETTINGS_ROW = "app.hxreborn.extension.showly.PatchesMenuRow"
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
+private const val SETTINGS_ROW_SUMMARY = "Settings and details of the applied patches."
 private const val SETTINGS_THEME = "AppTheme"
 private const val MISC_SETTINGS_LAYOUT = "res/layout/fragment_settings_misc.xml"
 private const val ANCHOR_ROW_ID = "@id/settingsDeleteCache"
 private val ICON_RESOURCES = arrayOf(
     "hx_showly_ic_blur.xml",
     "hx_showly_ic_info.xml",
+    "hx_showly_ic_labels.xml",
+    "hx_showly_ic_navigation.xml",
     "hx_showly_ic_opacity.xml",
     "hx_showly_ic_patches.xml",
     "hx_showly_ic_reset.xml",
@@ -56,24 +60,19 @@ internal val patchesSettingsPatch = patch {
 
     execute {
         hostedComponents.host(SETTINGS_ACTIVITY, settingsHostActivity)
-        copyResources("showly", ResourceGroup("drawable", *ICON_RESOURCES))
+        copyResources(
+            "showly",
+            ResourceGroup("drawable", *ICON_RESOURCES, *FLOATING_BAR_ICONS.map { "hx_showly_ic_$it.xml" }.toTypedArray()),
+        )
         mutableClassDefBy(SETTINGS_STYLE_CLASS).apply {
             replaceResourceIdStubs(ResourceType.COLOR, mapOf("accentColor" to "colorAccent"))
             replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("backIconDrawable" to "ic_arrow_back"))
         }
         mutableClassDefBy(SETTINGS_ACTIVITY_CLASS)
             .replaceResourceIdStubs(ResourceType.STYLE, mapOf("settingsThemeStyle" to SETTINGS_THEME))
-        mutableClassDefBy(GLASS_PREVIEW_CLASS).apply {
-            replaceResourceIdStubs(ResourceType.LAYOUT, mapOf("bottomMenuLayout" to "view_bottom_menu"))
+        mutableClassDefBy(NAVIGATION_PREVIEW_CLASS).apply {
             replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("bottomMenuBackground" to "bg_bottom_menu"))
-            replaceResourceIdStubs(
-                ResourceType.DIMEN,
-                mapOf(
-                    "bottomMenuHeight" to "bottomNavigationHeight",
-                    "bottomMenuSideMargin" to "bottomMenuHorizontalPadding",
-                    "bottomMenuBottomMargin" to "spaceMedium",
-                ),
-            )
+            replaceResourceIdStubs(ResourceType.DIMEN, mapOf("bottomMenuHeight" to "bottomNavigationHeight"))
         }
 
         document("AndroidManifest.xml").use { manifest ->
@@ -99,6 +98,10 @@ internal val patchesSettingsPatch = patch {
             title.setAttribute("android:text", SETTINGS_ROW_TITLE)
             title.setAttribute("style", "@style/Settings.Title")
             row.appendChild(title)
+            val summary = layout.createElement("TextView")
+            summary.setAttribute("android:text", SETTINGS_ROW_SUMMARY)
+            summary.setAttribute("style", "@style/Settings.Summary")
+            row.appendChild(summary)
             anchor.parentNode.insertBefore(row, anchor.nextSibling)
         }
     }

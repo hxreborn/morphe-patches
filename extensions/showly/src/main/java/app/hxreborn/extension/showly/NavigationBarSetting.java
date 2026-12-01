@@ -21,31 +21,33 @@
 package app.hxreborn.extension.showly;
 
 import android.content.Context;
-import android.os.Build;
 
-enum GlassSetting {
+import app.hxreborn.extension.shared.glass.GlassBackdrop;
+import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
 
-    BLUR_STRENGTH("hx_showly_ic_blur", "Blur strength", "Sets how strongly the content behind the bar blurs.",
+enum NavigationBarSetting implements SliderSetting {
+
+    BLUR_RADIUS("hx_showly_ic_blur", "Blur radius", "Sets how strongly the page behind the bar blurs.",
             "glass_navigation_bar_blur_strength", 7, 25),
 
-    OPACITY("hx_showly_ic_opacity", "Bar opacity", "Sets how much of the bar color covers the blur.",
+    OPACITY("hx_showly_ic_opacity", "Bar opacity", "Sets how solid the bar is. Lower values show more of the page.",
             "glass_navigation_bar_opacity", 59, 100);
 
-    private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 12 or later.";
+    private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 14 or later.";
 
-    final String iconName;
+    private final String iconName;
 
-    final String title;
+    private final String title;
 
-    final String key;
+    private final int max;
 
-    final int max;
+    private final String key;
 
     private final String description;
 
     private final int defaultValue;
 
-    GlassSetting(String iconName, String title, String description, String key, int defaultValue, int max) {
+    NavigationBarSetting(String iconName, String title, String description, String key, int defaultValue, int max) {
         this.iconName = iconName;
         this.title = title;
         this.description = description;
@@ -54,31 +56,61 @@ enum GlassSetting {
         this.max = max;
     }
 
-    int read(Context context) {
+    @Override
+    public String key() {
+        return this.key;
+    }
+
+    @Override
+    public String iconName() {
+        return this.iconName;
+    }
+
+    @Override
+    public String title() {
+        return this.title;
+    }
+
+    @Override
+    public int max() {
+        return this.max;
+    }
+
+    @Override
+    public int defaultValue() {
+        return this.defaultValue;
+    }
+
+    @Override
+    public int read(Context context) {
         int value = PatchSettings.preferences(context).getInt(this.key, this.defaultValue);
         return Math.max(0, Math.min(this.max, value));
     }
 
-    void write(Context context, int value) {
+    @Override
+    public void write(Context context, int value) {
         PatchSettings.preferences(context).edit().putInt(this.key, value).apply();
     }
 
-    boolean isSupported() {
-        return this != BLUR_STRENGTH || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+    @Override
+    public boolean isSupported() {
+        return this != BLUR_RADIUS || GlassBackdrop.isSupported();
     }
 
-    String description() {
+    @Override
+    public String description() {
         return isSupported() ? this.description : BLUR_UNSUPPORTED_DESCRIPTION;
     }
 
-    String label(int value) {
+    @Override
+    public String label(int value) {
         switch (this) {
-            case BLUR_STRENGTH:
+            case BLUR_RADIUS:
                 return (value == 0) ? "Off" : value + " / " + this.max;
             case OPACITY:
                 return value + "%";
             default:
-                throw new IllegalStateException("Unknown glass setting " + this);
+                throw new IllegalStateException("Unknown navigation bar setting " + this);
         }
     }
 

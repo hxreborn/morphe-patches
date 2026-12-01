@@ -30,11 +30,21 @@ final class PatchSettings {
 
     static final String PREFERENCES_NAME = "hx_showly_patches";
 
+    static final String FLOATING_NAVIGATION_BAR = "floating_navigation_bar";
+
     private PatchSettings() {
     }
 
     static SharedPreferences preferences(Context context) {
         return context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+    }
+
+    static boolean isFloatingNavigationBarEnabled(Context context) {
+        return preferences(context).getBoolean(FLOATING_NAVIGATION_BAR, true);
+    }
+
+    static void setFloatingNavigationBarEnabled(Context context, boolean enabled) {
+        preferences(context).edit().putBoolean(FLOATING_NAVIGATION_BAR, enabled).apply();
     }
 
     @SuppressLint("ApplySharedPref")

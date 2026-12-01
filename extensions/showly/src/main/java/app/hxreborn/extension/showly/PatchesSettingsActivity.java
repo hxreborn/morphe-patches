@@ -20,15 +20,17 @@
  */
 package app.hxreborn.extension.showly;
 
+import java.util.List;
+
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -37,6 +39,8 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+
+    private static final String FLOATING_NAVIGATION_BAR_PATCH = "floatingNavigationBar";
 
     private static volatile int hostNightMode = Configuration.UI_MODE_NIGHT_UNDEFINED;
 
@@ -83,18 +87,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 this.style.dp(CONTENT_BOTTOM_PADDING_DP));
 
         LinearLayout navigation = this.rows.card();
-        GlassBarPreview preview = new GlassBarPreview(this, this.style);
-        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        int previewMargin = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
-        previewParams.setMargins(previewMargin, previewMargin, previewMargin, previewMargin);
-        navigation.addView(preview, previewParams);
-        for (GlassSetting glassSetting : GlassSetting.values()) {
-            this.rows.sliderRow(navigation, glassSetting,
-                    setting(glassSetting.key, RestartPolicy.REQUIRED, () -> glassSetting.read(this)),
-                    preview::updateAppearance);
-        }
-        addSection(column, "Navigation bar", navigation);
+        addFloatingNavigationBarRows(navigation);
+        addSection(column, "Interface", navigation);
 
         LinearLayout about = this.rows.card();
         this.rows.actionRow(about, "hx_showly_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
@@ -112,6 +106,34 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         addSection(column, "Applied patches", applied);
         return column;
+    }
+
+    private void addFloatingNavigationBarRows(LinearLayout card) {
+        String name = AppliedPatches.name(FLOATING_NAVIGATION_BAR_PATCH);
+        if (name == null) {
+            return;
+        }
+        boolean enabled = PatchSettings.isFloatingNavigationBarEnabled(this);
+        this.rows.switchRow(card, "hx_showly_ic_navigation", name,
+                AppliedPatches.description(FLOATING_NAVIGATION_BAR_PATCH), enabled,
+                setting(PatchSettings.FLOATING_NAVIGATION_BAR, RestartPolicy.REQUIRED,
+                        () -> PatchSettings.isFloatingNavigationBarEnabled(this)),
+                (checked) -> {
+                    PatchSettings.setFloatingNavigationBarEnabled(this, checked);
+                    refreshContent();
+                });
+        if (enabled) {
+            this.rows.pageRow(card, NavigationBarSetting.BLUR_RADIUS.iconName(), NavigationBarPage.TITLE,
+                    NavigationBarPage.SUMMARY, this::openNavigationBar);
+        }
+    }
+
+    private void openNavigationBar() {
+        new NavigationBarPage.Builder(this).style(this.style)
+            .rows(this.rows)
+            .preview(NavigationBarPreview.create(this, this.style))
+            .glassSettings(List.of(NavigationBarSetting.values()))
+            .open();
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {
