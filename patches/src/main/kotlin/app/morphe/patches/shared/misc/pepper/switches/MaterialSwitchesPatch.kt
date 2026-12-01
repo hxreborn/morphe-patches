@@ -18,8 +18,13 @@ import org.w3c.dom.Element
 private const val THUMB = "hx_pepper_switch_thumb"
 private const val TRACK = "hx_pepper_switch_track"
 private const val ANDROID = "http://schemas.android.com/apk/res/android"
-private const val CHECK = "M8,12l2.5,2.5L16,9"
-private const val CLOSE = "M9,9l6,6M15,9l-6,6"
+private const val ON_THUMB = "@color/static_graphic_neutral_inverted_primary"
+private const val ACCENT = "@color/static_bg_accent_brand_primary"
+private const val OUTLINE = "@color/graphic_neutral_secondary"
+private const val OFF_TRACK = "@color/bg_neutral_secondary"
+private const val SWITCH_DRAWABLE_PADDING = "7dp"
+private const val CHECK = "M12,16l2.5,2.5L20,13"
+private const val CLOSE = "M13,13l6,6M19,13l-6,6"
 
 @Suppress("unused")
 val materialSwitchesPatch: Patch = patch(
@@ -30,14 +35,16 @@ val materialSwitchesPatch: Patch = patch(
     dependsOn(patchesSettingsPatch)
 
     execute {
-        writeDrawable(THUMB, switchSelector(THUMB))
-        writeDrawable("${THUMB}_on", thumb("@color/static_text_neutral_inverted_primary", "@color/static_bg_accent_brand_primary", CHECK))
-        writeDrawable("${THUMB}_off", thumb("@color/graphic_neutral_secondary", "@color/text_neutral_inverted_primary", CLOSE))
-        writeDrawable("${THUMB}_disabled", thumb("@color/graphic_neutral_secondary", null, null, alpha = "0.38"))
+        writeDrawable(THUMB, switchSelector(THUMB, pressed = true))
+        writeDrawable("${THUMB}_on", thumb(checked = true))
+        writeDrawable("${THUMB}_off", thumb(checked = false))
+        writeDrawable("${THUMB}_pressed_on", thumb(checked = true, pressed = true))
+        writeDrawable("${THUMB}_pressed_off", thumb(checked = false, pressed = true))
+        writeDrawable("${THUMB}_disabled", thumb(checked = false, enabled = false))
         writeDrawable(TRACK, switchSelector(TRACK))
-        writeDrawable("${TRACK}_on", track("@color/static_bg_accent_brand_primary"))
-        writeDrawable("${TRACK}_off", track("@color/bg_neutral_secondary", "@color/graphic_neutral_secondary"))
-        writeDrawable("${TRACK}_disabled", track("@color/bg_neutral_secondary", "@color/border_neutral_primary"))
+        writeDrawable("${TRACK}_on", track(ACCENT))
+        writeDrawable("${TRACK}_off", track(OFF_TRACK, OUTLINE))
+        writeDrawable("${TRACK}_disabled", track(OFF_TRACK, "@color/border_neutral_primary"))
 
         document("res/values/styles.xml").use { document ->
             val style = document.getElementsByTagName("style").findElementByAttributeValueOrThrow("name", "Pepper.Switch")
@@ -46,7 +53,7 @@ val materialSwitchesPatch: Patch = patch(
                 "track" to "@drawable/$TRACK",
                 "thumbTint" to "@null",
                 "trackTint" to "@null",
-                "switchMinWidth" to "52dp",
+                "switchMinWidth" to "@dimen/mtrl_switch_track_width",
                 "splitTrack" to "false",
                 "showText" to "false",
             )
@@ -72,6 +79,7 @@ val materialSwitchesPatch: Patch = patch(
                     it.item(0) as Element
                 }
                 switch.setAttribute("style", "@style/Pepper.Switch")
+                switch.setAttributeNS(ANDROID, "android:background", "@null")
             }
         }
         markPatchApplied("material3Switches", materialSwitchesPatch)
@@ -82,30 +90,51 @@ private fun writeDrawable(name: String, xml: String) {
     resourceFile("res/drawable/$name.xml").writeText(xml.trimIndent())
 }
 
-private fun switchSelector(name: String) = """
-    <selector xmlns:android="$ANDROID">
-        <item android:state_enabled="false" android:drawable="@drawable/${name}_disabled" />
-        <item android:state_checked="true" android:drawable="@drawable/${name}_on" />
-        <item android:drawable="@drawable/${name}_off" />
-    </selector>
+private fun switchSelector(name: String, pressed: Boolean = false) = """
+    <layer-list xmlns:android="$ANDROID"
+        android:paddingLeft="$SWITCH_DRAWABLE_PADDING" android:paddingRight="$SWITCH_DRAWABLE_PADDING">
+        <item>
+            <selector>
+                <item android:state_enabled="false" android:drawable="@drawable/${name}_disabled" />
+                ${if (pressed) """
+                <item android:state_pressed="true" android:state_checked="true" android:drawable="@drawable/${name}_pressed_on" />
+                <item android:state_pressed="true" android:drawable="@drawable/${name}_pressed_off" />
+                """ else ""}
+                <item android:state_checked="true" android:drawable="@drawable/${name}_on" />
+                <item android:drawable="@drawable/${name}_off" />
+            </selector>
+        </item>
+    </layer-list>
 """
 
-private fun thumb(fill: String, ink: String?, icon: String?, alpha: String = "1") = """
-    <vector xmlns:android="$ANDROID" android:width="24dp" android:height="24dp"
-        android:viewportWidth="24" android:viewportHeight="24" android:alpha="$alpha">
-        <path android:fillColor="$fill" android:pathData="M12,1a11,11 0,1 0,0 22a11,11 0,1 0,0 -22" />
-        ${if (ink != null && icon != null) """
-        <path android:strokeColor="$ink" android:strokeWidth="2" android:strokeLineCap="round"
-            android:strokeLineJoin="round" android:pathData="$icon" />
-        """ else ""}
-    </vector>
-"""
+private fun thumb(checked: Boolean, pressed: Boolean = false, enabled: Boolean = true): String {
+    val shape = when {
+        pressed -> "pressed"
+        checked -> "checked"
+        else -> "unchecked"
+    }
+    val fill = if (checked) ON_THUMB else OUTLINE
+    val iconColor = if (checked) ACCENT else OFF_TRACK
+    val iconPath = if (checked) CHECK else CLOSE
+    return """
+        <vector xmlns:android="$ANDROID" android:width="@dimen/mtrl_switch_thumb_size"
+            android:height="@dimen/mtrl_switch_thumb_size"
+            android:viewportWidth="@integer/mtrl_switch_thumb_viewport_size"
+            android:viewportHeight="@integer/mtrl_switch_thumb_viewport_size"
+            android:alpha="${if (enabled) "1" else "0.38"}">
+            <path android:fillColor="$fill" android:pathData="@string/mtrl_switch_thumb_path_$shape" />
+            ${if (enabled) """
+            <path android:strokeColor="$iconColor" android:strokeWidth="2" android:strokeLineCap="round"
+                android:strokeLineJoin="round" android:pathData="$iconPath" />
+            """ else ""}
+        </vector>
+    """
+}
 
 private fun track(fill: String, border: String? = null) = """
     <shape xmlns:android="$ANDROID" android:shape="rectangle">
-        <size android:width="52dp" android:height="32dp" />
+        <size android:width="@dimen/mtrl_switch_track_width" android:height="@dimen/mtrl_switch_track_height" />
         <corners android:radius="16dp" />
-        <padding android:left="2dp" android:right="2dp" />
         <solid android:color="$fill" />
         ${border?.let { """<stroke android:width="2dp" android:color="$it" />""" }.orEmpty()}
     </shape>
