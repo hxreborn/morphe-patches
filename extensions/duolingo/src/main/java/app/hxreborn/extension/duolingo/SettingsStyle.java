@@ -217,12 +217,6 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
         return new RippleDrawable(ColorStateList.valueOf(this.swan), null, new ColorDrawable(Color.WHITE));
     }
 
-    View divider() {
-        View divider = new View(this.context);
-        divider.setBackgroundColor(this.swan);
-        return divider;
-    }
-
     private LayerDrawable lippedBackground(int face, int lip, int border) {
         GradientDrawable lipLayer = outlined(lip, lip, CARD_RADIUS_DP);
         GradientDrawable faceLayer = outlined(face, border, CARD_RADIUS_DP);

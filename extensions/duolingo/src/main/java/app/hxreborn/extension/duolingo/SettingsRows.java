@@ -31,11 +31,18 @@ import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
+    private static final String RESET_ICON = "hx_duolingo_ic_reset";
+
     private final SettingsStyle style;
 
     SettingsRows(SettingsStyle style) {
         super(style.context, style);
         this.style = style;
+    }
+
+    @Override
+    protected int resetIconResource() {
+        return this.style.iconResource(RESET_ICON);
     }
 
     @Override
@@ -91,12 +98,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
                 info.setClassName(Button.class.getName());
             }
         });
-    }
-
-    @Override
-    public void valueRow(LinearLayout card, String iconName, String label, String value) {
-        super.valueRow(card, iconName, label, value);
-        card.getChildAt(card.getChildCount() - 1).setContentDescription(label + ", " + value);
     }
 
 }

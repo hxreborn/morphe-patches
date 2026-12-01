@@ -89,14 +89,13 @@ public final class SettingsRowsTest {
     }
 
     @Test
-    public void appendsValueRowAfterSwitchRow() {
+    public void appendsAppVersionAndPatchBundleRowsAfterSwitchRow() {
         LinearLayout card = this.rows.card();
 
         addSwitchRow(card);
-        this.rows.valueRow(card, "hx_duolingo_ic_info", "Patch bundle", "1.70.0");
+        this.rows.versionRows(card, "hx_duolingo_ic_info", "hx_duolingo_ic_patches", "1.70.0");
 
-        assertEquals(2, card.getChildCount());
-        assertEquals("Patch bundle, 1.70.0", card.getChildAt(1).getContentDescription());
+        assertEquals(3, card.getChildCount());
     }
 
 }
