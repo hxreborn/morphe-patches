@@ -50,7 +50,7 @@ public final class GlassBackdrop {
         this.blur.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP));
     }
 
-    public void draw(Canvas canvas, View source, View bar) {
+    public void draw(Canvas canvas, View source, View bar, int backdropColor) {
         final int width = bar.getWidth();
         final int height = bar.getHeight();
         source.getLocationOnScreen(this.sourcePosition);
@@ -59,6 +59,7 @@ public final class GlassBackdrop {
         final RecordingCanvas recording = this.blur.beginRecording(width, height);
         try {
             final float scale = scaleOf(bar);
+            recording.drawColor(backdropColor);
             recording.translate((this.sourcePosition[0] - this.barPosition[0]) / scale,
                     (this.sourcePosition[1] - this.barPosition[1]) / scale);
             source.draw(recording);

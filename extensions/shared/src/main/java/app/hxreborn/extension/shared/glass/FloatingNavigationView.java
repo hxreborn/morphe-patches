@@ -194,6 +194,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         if (getParent() instanceof ViewGroup parent) {
             parent.setClipChildren(false);
         }
+        this.surface.resolveBackdropColor(this);
         getViewTreeObserver().addOnScrollChangedListener(this.scrollListener);
         getViewTreeObserver().addOnPreDrawListener(this);
     }

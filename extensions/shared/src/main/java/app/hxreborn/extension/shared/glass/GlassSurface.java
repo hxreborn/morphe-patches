@@ -21,6 +21,7 @@
 package app.hxreborn.extension.shared.glass;
 
 import android.content.Context;
+import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
@@ -28,6 +29,7 @@ import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Shader;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.view.View;
@@ -62,6 +64,10 @@ public final class GlassSurface extends ViewOutlineProvider {
 
     private static final int LIGHT_INDICATOR_INK = 0x17000000;
 
+    private static final int OPAQUE_ALPHA = 0xFF000000;
+
+    private static final int[] BACKGROUND_ATTRIBUTE = { android.R.attr.colorBackground };
+
     private final Context context;
 
     private final boolean dark;
@@ -83,6 +89,8 @@ public final class GlassSurface extends ViewOutlineProvider {
     private Drawable tint;
 
     private int tintAlpha;
+
+    private int backdropColor;
 
     private boolean blurRequested;
 
@@ -127,6 +135,10 @@ public final class GlassSurface extends ViewOutlineProvider {
     public void setTint(Drawable background) {
         this.tint = background.mutate();
         this.tint.setBounds(0, 0, this.width, this.height);
+    }
+
+    void resolveBackdropColor(View view) {
+        this.backdropColor = windowColor(view) | OPAQUE_ALPHA;
     }
 
     boolean blursBackdrop() {
@@ -179,7 +191,7 @@ public final class GlassSurface extends ViewOutlineProvider {
         canvas.clipPath(this.capsule);
         final boolean blurred = this.backdrop != null && source != null && canvas.isHardwareAccelerated();
         if (blurred) {
-            this.backdrop.draw(canvas, source, bar);
+            this.backdrop.draw(canvas, source, bar, this.backdropColor);
         }
         if (this.tint != null) {
             this.tint.setAlpha(
@@ -196,6 +208,19 @@ public final class GlassSurface extends ViewOutlineProvider {
     private int scaleAlpha(int color) {
         return Color.argb(Math.round(Color.alpha(color) * this.edgeStrength), Color.red(color), Color.green(color),
                 Color.blue(color));
+    }
+
+    private int windowColor(View view) {
+        final Drawable windowBackground = view.getRootView().getBackground();
+        if (windowBackground instanceof ColorDrawable color) {
+            return color.getColor();
+        }
+        final TypedArray attributes = this.context.obtainStyledAttributes(BACKGROUND_ATTRIBUTE);
+        try {
+            return attributes.getColor(0, this.dark ? Color.BLACK : Color.WHITE);
+        } finally {
+            attributes.recycle();
+        }
     }
 
     private float radius(int height) {
