@@ -1,5 +1,6 @@
 app/hxreborn/extension/outlook/settings/PatchContext
 app/hxreborn/extension/outlook/settings/PatchContext$1
+app/hxreborn/extension/outlook/settings/PatchIcons
 app/hxreborn/extension/outlook/settings/PatchSettings
 app/hxreborn/extension/outlook/settings/PatchesMenu
 app/hxreborn/extension/outlook/settings/PatchesMenu$RowTitleHandler

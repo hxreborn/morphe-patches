@@ -21,41 +21,22 @@
 package app.hxreborn.extension.outlook.settings;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.widget.LinearLayout;
-import android.widget.Switch;
-
-import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
-    private static final int SWITCH_TRACK_ALPHA = 0x80;
-
     private static final float DISABLED_ROW_ALPHA = 0.38f;
-
-    private final Context context;
 
     private final SettingsStyle style;
 
     SettingsRows(Context context, SettingsStyle style) {
         super(context, style);
-        this.context = context;
         this.style = style;
     }
 
     @Override
-    protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
-            LinearLayout.LayoutParams params) {
-        Switch toggle = new Switch(this.context);
-        toggle.setChecked(checked);
-        toggle.setThumbTintList(switchColors(accent, this.style.secondaryText));
-        toggle.setTrackTintList(switchColors(SettingsStyle.withAlpha(accent, SWITCH_TRACK_ALPHA),
-                SettingsStyle.withAlpha(this.style.secondaryText, SWITCH_TRACK_ALPHA)));
-        toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
-        params.width = LinearLayout.LayoutParams.WRAP_CONTENT;
-        params.height = LinearLayout.LayoutParams.WRAP_CONTENT;
-        row.addView(toggle, params);
-        row.setOnClickListener((view) -> toggle.toggle());
+    protected int resetIconResource() {
+        return this.style.iconResource(PatchIcons.RESET);
     }
 
     void setRowEnabled(LinearLayout row, boolean enabled) {
@@ -64,11 +45,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         for (int index = 0; index < row.getChildCount(); index++) {
             row.getChildAt(index).setEnabled(enabled);
         }
-    }
-
-    private static ColorStateList switchColors(int checked, int unchecked) {
-        return new ColorStateList(new int[][] { { android.R.attr.state_checked }, {} },
-                new int[] { checked, unchecked });
     }
 
 }
