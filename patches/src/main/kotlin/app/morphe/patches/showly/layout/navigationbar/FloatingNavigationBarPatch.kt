@@ -32,6 +32,7 @@ private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/
 private val NAVIGATION_VIEW_TAG = NAVIGATION_VIEW_CLASS.toJavaClassName()
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/showly/FloatingNavigationBar;"
 private const val GLASS_MENU_LAYOUT = "hx_showly_view_bottom_menu_glass"
+private const val UNLABELED_GLASS_MENU_LAYOUT = "hx_showly_view_bottom_menu_glass_unlabeled"
 private const val GLASS_MENU_TINT = "hx_showly_selector_bottom_menu_glass"
 private val SETTING_STUBS = mapOf(
     "blurStrengthDp" to "$EXTENSION_CLASS->blurStrengthDp(Landroid/content/Context;)I",
@@ -109,18 +110,34 @@ val floatingNavigationBarPatch: Patch = patch(
                 navigation.setAttributeNS(APP_NAMESPACE, attribute, "@drawable/$GLASS_MENU_TINT")
             }
         }
-        val glassMenuLayoutId = PublicXmlManager(resourceFile("res/values/public.xml")).use { publicIds ->
-            publicIds.createPublicId("layout", GLASS_MENU_LAYOUT)
-            publicIds.getDefinedIds().getValue("layout" to GLASS_MENU_LAYOUT)
+        resourceFile("res/layout/$GLASS_MENU_LAYOUT.xml")
+            .copyTo(resourceFile("res/layout/$UNLABELED_GLASS_MENU_LAYOUT.xml", false), overwrite = true)
+        document("res/layout/$UNLABELED_GLASS_MENU_LAYOUT.xml").use { document ->
+            document.getElementsByTagName("*")
+                .findElementByAttributeValueOrThrow("android:id", "@id/bottomNavigationView")
+                .setAttributeNS(APP_NAMESPACE, "app:labelVisibilityMode", "unlabeled")
         }
-        mutableClassDefBy(EXTENSION_CLASS).replaceStub(
-            "glassMenuLayoutId",
-            1,
-            """
-                const v0, $glassMenuLayoutId
-                return v0
-            """,
+        val layoutStubs = mapOf(
+            "glassMenuLayoutId" to GLASS_MENU_LAYOUT,
+            "unlabeledGlassMenuLayoutId" to UNLABELED_GLASS_MENU_LAYOUT,
         )
+        val ids = PublicXmlManager(resourceFile("res/values/public.xml")).use { publicIds ->
+            layoutStubs.values.forEach { layout -> publicIds.createPublicId("layout", layout) }
+            publicIds.getDefinedIds()
+        }
+        mutableClassDefBy(EXTENSION_CLASS).apply {
+            layoutStubs.forEach { (stub, layout) ->
+                val layoutId = ids.getValue("layout" to layout)
+                replaceStub(
+                    stub,
+                    1,
+                    """
+                        const v0, $layoutId
+                        return v0
+                    """,
+                )
+            }
+        }
         BottomMenuViewConstructorFingerprint.method.apply {
             val layoutIndex = indexOfFirstLiteralInstructionOrThrow(resourceId(ResourceType.LAYOUT, BOTTOM_MENU_LAYOUT))
             val layout = getInstruction<OneRegisterInstruction>(layoutIndex).registerA

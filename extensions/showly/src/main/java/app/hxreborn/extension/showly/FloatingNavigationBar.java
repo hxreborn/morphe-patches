@@ -40,6 +40,10 @@ public final class FloatingNavigationBar {
         return 0;
     }
 
+    private static int unlabeledGlassMenuLayoutId() {
+        return 0;
+    }
+
     public static boolean isEnabled(Context context) {
         Boolean enabled = enabledAtLaunch;
         if (enabled == null) {
@@ -50,7 +54,11 @@ public final class FloatingNavigationBar {
     }
 
     public static int bottomMenuLayout(View menu, int stockLayout) {
-        return isEnabled(menu.getContext()) ? glassMenuLayoutId() : stockLayout;
+        final Context context = menu.getContext();
+        if (!isEnabled(context)) {
+            return stockLayout;
+        }
+        return LabelsSetting.isShown(context) ? glassMenuLayoutId() : unlabeledGlassMenuLayoutId();
     }
 
     public static int blurStrengthDp(Context context) {
