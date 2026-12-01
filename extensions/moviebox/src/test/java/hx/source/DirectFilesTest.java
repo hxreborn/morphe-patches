@@ -51,6 +51,11 @@ public final class DirectFilesTest {
 
     private static final String ORIGIN = "https://origin.example.com/o.mp4";
 
+    private static final String UPGRADE_NOTICE = "https://macdn.aoneroom.com/other/2026/10/10/notice.mp4";
+
+    private static final String UPGRADE_NOTICE_POSITION = "{\"data\":{\"list\":[{\"resourceLink\":\"" + UPGRADE_NOTICE
+            + "\",\"size\":824720}]}}";
+
     private static final String PREVIEW_PLAY_INFO = "{\"data\":{\"streams\":[{\"url\":"
             + "\"https://cdn.example.com/preview/20684872/v1/116943/index.mpd\",\"duration\":900}]}}";
 
@@ -300,6 +305,31 @@ public final class DirectFilesTest {
         Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("url"))
             .isEqualTo(this.server.url("/f.mp4"));
         Assertions.assertThat(data.getString("displayResolutions")).isEqualTo("1080");
+    }
+
+    @Test
+    public void keepsALowStreamWhenTheDirectFileIsTheUpgradeNotice() {
+        // given
+        putPosition(UPGRADE_NOTICE_POSITION);
+        this.server.put(LISTING, episodeListing(2981, 1080).getBytes(StandardCharsets.UTF_8));
+
+        // when
+        String playInfo = this.directFiles.playInfoTallerThanLowStream(LOW_PLAY_INFO, "77", 1, 2);
+
+        // then
+        Assertions.assertThat(playInfo).isNull();
+    }
+
+    @Test
+    public void givesNoDirectFileWhenThePositionIsTheUpgradeNotice() {
+        // given
+        putPosition(UPGRADE_NOTICE_POSITION);
+
+        // when
+        String url = this.directFiles.resolveUrl("77", "r1", ORIGIN);
+
+        // then
+        Assertions.assertThat(url).isNull();
     }
 
     @Test

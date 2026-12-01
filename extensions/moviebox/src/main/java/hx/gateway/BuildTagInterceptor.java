@@ -34,6 +34,8 @@ public final class BuildTagInterceptor extends ChainInterceptor {
 
     private static final String INFO_HEADER = "X-Client-Info";
 
+    private static final String ACCOUNT_HEADER = "Authorization";
+
     private static final String CARRIER_FIELD = "sp_code";
 
     private static final String DIRECT_FILE_CARRIER = "21403";
@@ -79,7 +81,19 @@ public final class BuildTagInterceptor extends ChainInterceptor {
         }
         this.clientIdentity.replaceDeviceId(deviceId);
         Reflect.call(response, "close");
-        return proceed(chain, withStockCertificateTag(request));
+        response = proceed(chain, withStockCertificateTag(request));
+        if (header(request, ACCOUNT_HEADER) == null || !carriesUpgradeNotice(request, response)) {
+            return response;
+        }
+        Log.w(Logs.TAG, "upgrade notice for the signed-in account, requesting the stream list without it");
+        Reflect.call(response, "close");
+        return proceed(chain, withStockCertificateTag(withoutAccount(request)));
+    }
+
+    private static Object withoutAccount(Object request) throws ReflectiveOperationException {
+        Object builder = Reflect.call(request, "newBuilder");
+        removeHeader(builder, ACCOUNT_HEADER);
+        return Reflect.call(builder, "build");
     }
 
     private Object withStockCertificateTag(Object request) throws ReflectiveOperationException {
@@ -101,7 +115,8 @@ public final class BuildTagInterceptor extends ChainInterceptor {
     }
 
     private static boolean carriesUpgradeNotice(Object request, Object response) throws ReflectiveOperationException {
-        if (header(request, INFO_HEADER) == null || !isStreamList(request) || Reflect.call(response, "body") == null) {
+        if (header(request, INFO_HEADER) == null || !Endpoints.limitsStreamsByLocation(path(request))
+                || Reflect.call(response, "body") == null) {
             return false;
         }
         Object peeked = Reflect.call(response, "peekBody", new Class<?>[] { long.class }, PEEKED_BYTES);
@@ -121,17 +136,16 @@ public final class BuildTagInterceptor extends ChainInterceptor {
         }
     }
 
-    private static boolean isStreamList(Object request) throws ReflectiveOperationException {
-        String path = path(request);
-        return Endpoints.isPlayInfo(path) || Endpoints.isResourceList(path);
-    }
-
     private static String header(Object request, String name) throws ReflectiveOperationException {
         return (String) Reflect.call(request, "header", new Class<?>[] { String.class }, name);
     }
 
     private static void setHeader(Object builder, String name, String value) throws ReflectiveOperationException {
         Reflect.call(builder, "header", new Class<?>[] { String.class, String.class }, name, value);
+    }
+
+    private static void removeHeader(Object builder, String name) throws ReflectiveOperationException {
+        Reflect.call(builder, "removeHeader", new Class<?>[] { String.class }, name);
     }
 
 }

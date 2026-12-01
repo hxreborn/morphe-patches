@@ -183,10 +183,58 @@ public final class BuildTagInterceptorTest {
     }
 
     @Test
+    public void requestsTheStreamListWithoutTheAccountWhenTheNewDeviceIdGetsTheUpgradeNotice() throws IOException {
+        // given
+        Chain chain = new Chain(signedInResourceListRequest());
+        chain.bodies.add(UPGRADE_NOTICE);
+        chain.bodies.add(UPGRADE_NOTICE);
+        chain.bodies.add(STREAM);
+
+        // when
+        Response response = intercept(chain);
+
+        // then
+        Assertions.assertThat(chain.sent).hasSize(3);
+        Assertions.assertThat(chain.sent.get(1).header("Authorization")).isEqualTo("Bearer account");
+        Assertions.assertThat(chain.sent.get(2).header("Authorization")).isNull();
+        Assertions.assertThat(response.body().string()).isEqualTo(STREAM);
+    }
+
+    @Test
+    public void keepsTheAccountWhenTheNewDeviceIdGetsTheStreamList() throws IOException {
+        // given
+        Chain chain = new Chain(signedInResourceListRequest());
+        chain.bodies.add(UPGRADE_NOTICE);
+        chain.bodies.add(STREAM);
+
+        // when
+        intercept(chain);
+
+        // then
+        Assertions.assertThat(chain.sent).hasSize(2);
+        Assertions.assertThat(chain.sent.get(1).header("Authorization")).isEqualTo("Bearer account");
+    }
+
+    @Test
     public void retriesAResourceListThatCarriesTheUpgradeNotice() throws IOException {
         // given
         Chain chain = new Chain(
                 request("https://example.com/wefeed-mobile-bff/subject-api/resource?subjectId=1", "stock-tag", "{}"));
+        chain.bodies.add(UPGRADE_NOTICE);
+        chain.bodies.add(STREAM);
+
+        // when
+        intercept(chain);
+
+        // then
+        Assertions.assertThat(chain.sent).hasSize(2);
+    }
+
+    @Test
+    public void retriesADirectFileLookupThatCarriesTheUpgradeNotice() throws IOException {
+        // given
+        Chain chain = new Chain(request("https://example.com/wefeed-mobile-bff/subject-api/resource-position/v2?r=1",
+                "stock-tag", "{}"));
         chain.bodies.add(UPGRADE_NOTICE);
         chain.bodies.add(STREAM);
 
@@ -340,6 +388,13 @@ public final class BuildTagInterceptorTest {
     private static Request untaggedResourceListRequest() {
         return new Request.Builder().url("https://example.com/wefeed-mobile-bff/subject-api/resource/v2?subjectId=1")
             .header("X-Client-Info", "{}")
+            .build();
+    }
+
+    private Request signedInResourceListRequest() {
+        return request("https://example.com/wefeed-mobile-bff/subject-api/resource/v2?subjectId=1", "stock-tag", "{}")
+            .newBuilder()
+            .header("Authorization", "Bearer account")
             .build();
     }
 

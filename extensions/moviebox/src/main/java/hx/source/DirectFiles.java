@@ -342,7 +342,15 @@ final class DirectFiles {
     private JSONObject fetchFirstPosition(String pathAndQuery) throws IOException, JSONException {
         JSONArray list = new JSONObject(this.api.get(this.api.url(pathAndQuery))).getJSONObject("data")
             .optJSONArray("list");
-        return (list == null || list.length() == 0) ? null : list.getJSONObject(0);
+        if (list == null || list.length() == 0) {
+            return null;
+        }
+        JSONObject first = list.getJSONObject(0);
+        if (Endpoints.carriesUpgradeNotice(first.optString("resourceLink", ""))) {
+            Log.w(Logs.TAG, "direct file lookup answered the upgrade notice");
+            return null;
+        }
+        return first;
     }
 
     private List<Callable<Boolean>> sizeLookupsFor(String subjectId, JSONArray list) {
