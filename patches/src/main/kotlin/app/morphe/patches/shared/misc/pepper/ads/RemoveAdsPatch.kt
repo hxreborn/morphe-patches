@@ -4,12 +4,15 @@
  */
 package app.morphe.patches.shared.misc.pepper.ads
 
+import app.morphe.patcher.StringComparisonType.CONTAINS
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.replaceStrings
+import app.morphe.patcher.string
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -27,6 +30,8 @@ private const val APPLICATION_CLASS = "Lcom/pepper/apps/android/app/PepperApplic
 private const val DETAIL_PRIMARY_AD_PARAMETER_INDEX = 17
 private const val DETAIL_SECONDARY_AD_PARAMETER_INDEX = 18
 private const val SOURCE_LIST_MOVE_WINDOW = 4
+private const val FEED_BANNER_VISIBILITY_FILTER = "AND banners_display_type != ?\n            " +
+    "AND (list_banners_metadata_hidden IS NULL OR list_banners_metadata_hidden != 1)"
 
 @Suppress("unused")
 val removeAdsPatch = patch(
@@ -50,6 +55,13 @@ val removeAdsPatch = patch(
         OpenWrapBannerLoadFingerprint.method.returnEarly(null)
         AatKitBannerLoadFingerprint.method.returnEarly(null)
         AatKitBannerPrefetchFingerprint.method.returnEarly()
+
+        val filteredFeedQueries = replaceStrings(
+            string(FEED_BANNER_VISIBILITY_FILTER, CONTAINS) to
+                "$FEED_BANNER_VISIBILITY_FILTER\n            " +
+                "AND NOT (banners_display_type = 'regular' AND criteria_list_banners_can_be_hidden = 1)",
+        )
+        check(filteredFeedQueries == 1) { "Expected one feed banner query, found $filteredFeedQueries" }
 
         val sponsoredItemType = ExplorationSponsoredItemFingerprint.match().classDef.type
         val adItemType = ExplorationAdItemFingerprint.match().classDef.type
