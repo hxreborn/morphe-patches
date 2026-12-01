@@ -18,9 +18,11 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.bittorrent;
+package app.hxreborn.extension.bittorrent.settings;
 
 import android.content.Context;
+
+import app.hxreborn.extension.bittorrent.PatchSettings;
 
 final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 

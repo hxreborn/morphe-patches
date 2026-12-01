@@ -14,7 +14,7 @@ import app.morphe.patches.shared.misc.torrent.removeProtectionPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.bittorrentFixScreenInsetsExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/bittorrent/ScreenInsets;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/bittorrent/insets/ScreenInsets;"
 
 @Suppress("unused")
 val fixScreenInsetsPatch = patch(

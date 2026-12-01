@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.bittorrent;
+package app.hxreborn.extension.bittorrent.settings;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -27,6 +27,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.bittorrent.PatchSettings;
 import app.hxreborn.extension.shared.HostedComponents;
 
 @SuppressWarnings("unused")

@@ -32,11 +32,11 @@ import app.morphe.patches.shared.misc.extension.bittorrentSettingsMenuAndAmoledT
 import app.morphe.patches.shared.misc.extension.bittorrentSettingsExtensionPatch
 
 private const val EXTENSION_PACKAGE = "Lapp/hxreborn/extension/bittorrent/"
-private const val THEME_CLASS = "${EXTENSION_PACKAGE}AmoledTheme;"
+private const val THEME_CLASS = "${EXTENSION_PACKAGE}theme/AmoledTheme;"
 private const val SETTINGS_CLASS = "${EXTENSION_PACKAGE}PatchSettings;"
-private const val MENU_CLASS = "${EXTENSION_PACKAGE}PatchesMenu;"
-private const val SWITCH_CLASS = "${EXTENSION_PACKAGE}HostSwitch;"
-private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.bittorrent.PatchesSettingsActivity"
+private const val MENU_CLASS = "${EXTENSION_PACKAGE}settings/PatchesMenu;"
+private const val SWITCH_CLASS = "${EXTENSION_PACKAGE}settings/HostSwitch;"
+private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.bittorrent.settings.PatchesSettingsActivity"
 private const val HOST_SWITCH_CLASS = "Lcom/bittorrent/base/view/CustomSwitch;"
 private val DARK_DRAWABLES = mapOf(
     "bg_dialog_body_dark" to 4,
@@ -58,7 +58,7 @@ private val amoledResourcesPatch = patch {
     execute {
         copyResources("bittorrent", ResourceGroup("drawable", *ICON_RESOURCES))
         amoledResourceIds = addAmoledResources(DARK_DRAWABLES.keys, SETTINGS_ACTIVITY)
-        mutableClassDefBy("${EXTENSION_PACKAGE}PatchesSettingsActivity;")
+        mutableClassDefBy("${EXTENSION_PACKAGE}settings/PatchesSettingsActivity;")
             .replaceThemeStub("menuTheme", addStyle(SETTINGS_STYLE, SETTINGS_THEME))
         hostedComponents.host(SETTINGS_ACTIVITY, licenseCheckActivityHost)
     }
@@ -130,7 +130,7 @@ val amoledThemePatch = patch(
             "invoke-static/range { p0 .. p0 }, $MENU_CLASS->attach(Landroid/app/Activity;)V",
         )
         mutableClassDefBy(MENU_CLASS).replaceResourceIdStubs(ResourceType.ID, mapOf("incomingPortTitleId" to ANCHOR_ROW_ID))
-        mutableClassDefBy("${EXTENSION_PACKAGE}SettingsStyle;").apply {
+        mutableClassDefBy("${EXTENSION_PACKAGE}settings/SettingsStyle;").apply {
             replaceResourceIdStubs(ResourceType.COLOR, mapOf(
                 "darkBackgroundId" to "color_000000",
                 "darkDividerId" to "color_dialog_line_dark", "lightDividerId" to "color_dialog_line",
