@@ -96,31 +96,34 @@ internal val patchesSettingsPatch = patch {
             mapOf(
                 "remove_chat_payments" to "money_off",
                 "remove_deleted_message_notices" to "speaker_notes_off",
-                "keep_deleted_messages" to "download",
-                "hide_image_remix" to "auto_awesome",
+                "keep_deleted_messages" to "restore_from_trash",
+                "hide_image_remix" to "wand_stars",
                 "remove_list_gaps" to "vertical_align_center",
-                "remove_typing_privacy_banner" to "speaker_notes_off",
+                "remove_typing_privacy_banner" to "keyboard",
                 "disable_ai_features" to "auto_awesome",
-                "hide_ads" to "ad_off", "hide_more_items" to "more_items",
-                "hide_navigation_buttons" to "home_tab", "disable_analytics" to "tracking",
-                "unlock_viber_plus" to "premium",
+                "hide_ads" to "ad_off", "hide_more_items" to "more_horiz",
+                "hide_navigation_buttons" to "bottom_navigation", "disable_analytics" to "shield",
+                "unlock_viber_plus" to "workspace_premium",
                 "unfiled_chats" to "folder_off",
-                "filter_business_chats" to "business_messages",
-                "ignore_accents_in_contact_search" to "search",
-                "select_business_chats" to "checklist",
-                "remove_online_status_limit" to "timer_off",
-                "hide_promotions" to "promotions",
+                "filter_business_chats" to "filter_alt",
+                "ignore_accents_in_contact_search" to "match_case",
+                "select_business_chats" to "business_messages",
+                "remove_online_status_limit" to "visibility",
+                "hide_promotions" to "campaign",
                 "link_as_secondary_device" to "devices",
                 "raise_folder_limit" to "create_new_folder",
                 "start_folder" to "drive_file_move",
-                "save_disappearing_media" to "download",
-                "disappearing_media_privacy" to "tracking",
-                "reset" to "reset", "info" to "info", "patches" to "patches", "back" to "arrow_back",
-                "expand" to "expand_more",
+                "save_disappearing_media" to "timer_off",
+                "disappearing_media_privacy" to "hourglass_disabled",
+                "disable_update_prompts" to "system_update_alt",
+                "explain_drive_errors" to "cloud_off",
+                "gms_core_support" to "cloud_sync",
+                "spoof_signature" to "verified",
+                "reset" to "restart_alt", "info" to "info", "bundle" to "extension", "patches" to "patches",
+                "back" to "arrow_back", "expand" to "expand_more",
             ).forEach { (target, source) ->
                 val stream = SettingsResources::class.java.getResourceAsStream("/viber/drawable/hx_viber_ic_$source.xml")
-                    ?: SettingsResources::class.java.getResourceAsStream("/patreon/drawable/hx_patreon_ic_$source.xml")
-                    ?: throw PatchException("No hx_viber_ic_$source or hx_patreon_ic_$source drawable in the bundle")
+                    ?: throw PatchException("No hx_viber_ic_$source drawable in the bundle")
                 stream.use { resourceFile("res/drawable/hx_viber_ic_$target.xml").outputStream().use(it::copyTo) }
             }
         }

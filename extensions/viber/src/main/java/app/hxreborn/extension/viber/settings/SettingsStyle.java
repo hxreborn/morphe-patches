@@ -20,14 +20,9 @@
  */
 package app.hxreborn.extension.viber.settings;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.util.TypedValue;
 import android.widget.TextView;
 
@@ -41,7 +36,7 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
         super(context, isDarknightTheme(), color(context, mainBackgroundAttribute()),
                 color(context, secondaryBackgroundAttribute()), divider(context),
                 color(context, textPrimaryAttribute()), color(context, textSecondaryAttribute()),
-                color(context, textPrimaryAttribute()), divider(context),
+                color(context, android.R.attr.colorAccent), divider(context),
                 Typeface.create(new TextView(context).getTypeface(), Typeface.BOLD));
         this.context = context;
     }
@@ -90,11 +85,6 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
     }
 
     @Override
-    public int dp(float value) {
-        return Math.round(value * this.context.getResources().getDisplayMetrics().density);
-    }
-
-    @Override
     public TextView text(String value, float size, int color, Typeface typeface) {
         TextView text = new TextView(this.context);
         text.setText(value);
@@ -107,36 +97,8 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
     }
 
     @Override
-    public GradientDrawable rounded(int color, int radius) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        drawable.setCornerRadius(dp(radius));
-        return drawable;
-    }
-
-    @Override
-    public Drawable ripple(int radius) {
-        return new RippleDrawable(ColorStateList.valueOf(this.divider), null, rounded(this.primaryText, radius));
-    }
-
-    @Override
-    @SuppressLint("DiscouragedApi")
-    @SuppressWarnings("DataFlowIssue")
-    public Drawable hostIcon(String name, int tint) {
-        int id = this.context.getResources().getIdentifier(name, "drawable", this.context.getPackageName());
-        Drawable drawable = this.context.getDrawable(id).mutate();
-        drawable.setTint(tint);
-        return drawable;
-    }
-
-    @Override
-    public Drawable backIcon(int tint) {
-        return hostIcon("hx_viber_ic_back", tint);
-    }
-
-    @Override
     protected int backIconResource() {
-        return this.context.getResources().getIdentifier("hx_viber_ic_back", "drawable", this.context.getPackageName());
+        return iconResource("hx_viber_ic_back");
     }
 
 }

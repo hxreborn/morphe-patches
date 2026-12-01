@@ -31,7 +31,6 @@ import android.view.WindowInsets;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
-import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
@@ -147,15 +146,14 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (card != null) {
             addSection(column, section, card);
         }
+        column.addView(this.rows.resetButton(this::confirmReset));
         LinearLayout about = this.rows.card();
-        this.rows.actionRow(about, "hx_viber_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmReset);
-        this.rows.valueRow(about, "hx_viber_ic_info", "App version", appVersion());
-        this.rows.valueRow(about, "hx_viber_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
+        this.rows.versionRows(about, "hx_viber_ic_info", "hx_viber_ic_bundle", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
         LinearLayout applied = this.rows.card();
+        int chevron = this.style.iconResource("hx_viber_ic_expand");
         for (AppliedPatch patch : AppliedPatches.applied()) {
-            this.rows.plainRow(applied, patch.name, patch.description);
+            this.rows.expandableRow(applied, patch.icon, patch.name, patch.description, chevron);
         }
         addSection(column, "Applied patches", applied);
         return column;
@@ -168,10 +166,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     (change) -> showStartFolderSelection(setting, change));
             return;
         }
-        this.rows.switchRow(card, setting, PatchSettings.isEnabled(setting.key),
+        this.rows.switchRow(card, setting.icon(), setting.title(), setting.description(),
+                PatchSettings.isEnabled(setting.key),
                 setting(PatchSettings.DISABLED_KEY_PREFIX + setting.key, setting.restartPolicy,
                         () -> PatchSettings.isEnabled(setting.key)),
-                (button, enabled) -> PatchSettings.setEnabled(setting.key, enabled));
+                (enabled) -> PatchSettings.setEnabled(setting.key, enabled));
         if (setting == PatchSetting.FILTER_BUSINESS_CHATS) {
             this.rows.choiceRow(card, "hx_viber_ic_select_business_chats", "Business chats",
                     "Choose chats to filter after reading.", setting(PatchSettings.SELECTED_BUSINESS_CHATS,

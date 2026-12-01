@@ -65,10 +65,11 @@ public final class AppliedPatchRowsTest {
         LinearLayout card = rows.card();
         app.hxreborn.extension.shared.patchesmenu.RestartReminder reminder = new app.hxreborn.extension.shared.patchesmenu.RestartReminder(
                 (prompt) -> Assert.fail("Unexpected reminder"), () -> Assert.fail("Unexpected app restart"));
-        rows.switchRow(card, PatchSetting.REMOVE_CHAT_PAYMENTS, true,
+        rows.switchRow(card, PatchSetting.REMOVE_CHAT_PAYMENTS.icon(), PatchSetting.REMOVE_CHAT_PAYMENTS.title(),
+                PatchSetting.REMOVE_CHAT_PAYMENTS.description(), true,
                 reminder.setting(PatchSetting.REMOVE_CHAT_PAYMENTS.key, PatchSetting.REMOVE_CHAT_PAYMENTS.restartPolicy,
                         () -> true),
-                (button, checked) -> {
+                (checked) -> {
                 });
         LinearLayout row = (LinearLayout) card.getChildAt(0);
         LinearLayout labels = (LinearLayout) row.getChildAt(1);
@@ -91,8 +92,8 @@ public final class AppliedPatchRowsTest {
     @Test
     public void expandDescriptionWithAccessibleState() {
         LinearLayout row = row(DESCRIPTION);
-        TextView details = (TextView) row.getChildAt(1);
-        ImageView chevron = (ImageView) ((LinearLayout) row.getChildAt(0)).getChildAt(1);
+        TextView details = (TextView) ((LinearLayout) row.getChildAt(1)).getChildAt(1);
+        ImageView chevron = (ImageView) row.getChildAt(2);
         Assert.assertEquals(View.GONE, details.getVisibility());
         Assert.assertEquals(0f, chevron.getRotation(), 0f);
         Assert.assertEquals(TITLE + ". Collapsed.", row.getContentDescription());
@@ -113,8 +114,8 @@ public final class AppliedPatchRowsTest {
 
         row.performClick();
 
-        Assert.assertEquals(View.GONE, row.getChildAt(1).getVisibility());
-        Assert.assertEquals(0f, ((LinearLayout) row.getChildAt(0)).getChildAt(1).getRotation(), 0f);
+        Assert.assertEquals(View.GONE, ((LinearLayout) row.getChildAt(1)).getChildAt(1).getVisibility());
+        Assert.assertEquals(0f, row.getChildAt(2).getRotation(), 0f);
         Assert.assertEquals(TITLE + ". Collapsed.", row.getContentDescription());
     }
 
@@ -124,7 +125,7 @@ public final class AppliedPatchRowsTest {
             LinearLayout row = row(description);
             Assert.assertFalse(row.isClickable());
             Assert.assertFalse(row.performClick());
-            Assert.assertEquals(View.GONE, ((LinearLayout) row.getChildAt(0)).getChildAt(1).getVisibility());
+            Assert.assertEquals(View.GONE, row.getChildAt(2).getVisibility());
             Assert.assertEquals(TITLE, row.getContentDescription());
         }
     }
@@ -133,7 +134,7 @@ public final class AppliedPatchRowsTest {
         Context context = RuntimeEnvironment.getApplication();
         SettingsRows rows = new SettingsRows(context, new SettingsStyle(context));
         LinearLayout card = rows.card();
-        rows.plainRow(card, TITLE, description);
+        rows.expandableRow(card, "hx_viber_ic_remove_chat_payments", TITLE, description, 0);
         return (LinearLayout) card.getChildAt(0);
     }
 
