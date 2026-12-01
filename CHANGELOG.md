@@ -1,3 +1,10 @@
+## [1.94.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.4...v1.94.0-dev.5) (2026-12-01)
+
+### Bug Fixes
+
+* **BeReal - Custom retake count:** add missing icon in settings ([05509fa](https://github.com/hxreborn/morphe-patches/commit/05509fa9b95209427bcd0062df2ceb32de511088))
+* **Pepper - Material 3 switches:** keep thumbs inside tracks ([eedcc13](https://github.com/hxreborn/morphe-patches/commit/eedcc13c8a31930cfaf1ba961e2acb3bb959363a))
+
 ## [1.94.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.3...v1.94.0-dev.4) (2026-12-01)
 
 ### Bug Fixes
