@@ -57,8 +57,13 @@ internal val protonFloatingNavigationBarExtensionPatch = patch {
     extendWith("extensions/hxreborn/proton-floating-navigation-bar.mpe")
 }
 
-internal val protonVpnFloatingNavigationBarExtensionPatch = patch {
+internal val protonFloatingBarExtensionPatch = patch {
     dependsOn(protonSettingsExtensionPatch, sharedGlassNavigationExtensionPatch)
+    extendWith("extensions/hxreborn/proton-floatingbar.mpe")
+}
+
+internal val protonVpnFloatingNavigationBarExtensionPatch = patch {
+    dependsOn(protonFloatingBarExtensionPatch)
     extendWith("extensions/hxreborn/proton-vpn-floating-navigation-bar.mpe")
 }
 

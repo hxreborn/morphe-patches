@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.protonvpn.navigationbar;
+package app.hxreborn.extension.proton.floatingbar;
 
 import android.app.Activity;
 import android.view.Gravity;
@@ -33,7 +33,7 @@ import android.widget.LinearLayout;
 import app.hxreborn.extension.shared.Dimensions;
 import app.hxreborn.extension.shared.glass.GlassPreview;
 
-final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener, TabSelection {
+final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
 
     private static final int SIDE_MARGIN_DP = 24;
 
@@ -49,9 +49,7 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener, Tab
 
     private final int bottomGap;
 
-    private Object navigate;
-
-    private NavigationOverlay(Activity activity, ViewGroup content, BottomTabs tabs) {
+    private NavigationOverlay(Activity activity, ViewGroup content, BarTabs tabs) {
         this.shield = new FrameLayout(activity);
         this.shield.setClickable(true);
         this.shield.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -60,7 +58,7 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener, Tab
         this.bottomGap = Dimensions.dp(activity, BOTTOM_GAP_DP);
         this.bar = LayoutInflater.from(activity).inflate(layoutId(), this.shield, false);
         LinearLayout row = (LinearLayout) ((ViewGroup) this.bar).getChildAt(0);
-        this.tabRow = new NavigationTabRow(tabs, this);
+        this.tabRow = new NavigationTabRow(tabs, true);
         this.tabRow.fill(row);
         row.getLayoutParams().height = this.tabRow.barHeight(activity);
         this.shield.addView(this.bar);
@@ -69,7 +67,7 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener, Tab
         this.shield.getViewTreeObserver().addOnPreDrawListener(this);
     }
 
-    static NavigationOverlay attach(Activity activity, BottomTabs tabs) {
+    static NavigationOverlay attach(Activity activity, BarTabs tabs) {
         if (!(activity.findViewById(android.R.id.content) instanceof ViewGroup content)
                 || content.getChildCount() == 0) {
             return null;
@@ -83,8 +81,8 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener, Tab
     }
 
     static GlassPreview preview(Activity activity) {
-        BottomTabs tabs = FloatingNavigationBar.tabs();
-        NavigationTabRow row = new NavigationTabRow(tabs, null);
+        BarTabs tabs = FloatingNavigationBar.tabs();
+        NavigationTabRow row = new NavigationTabRow(tabs, false);
         row.createRow(activity);
         return new GlassPreview(activity, Math.max(0, tabs.selectedIndex()), row, row.barHeight(activity));
     }
@@ -97,17 +95,9 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener, Tab
         return this.bar.getMeasuredHeight() / density + BOTTOM_GAP_DP;
     }
 
-    void show(BottomTabs tabs, Object navigate) {
-        this.navigate = navigate;
+    void show(BarTabs tabs) {
         this.tabRow.show(tabs);
         this.bar.invalidate();
-    }
-
-    @Override
-    public void select(VpnTab tab) {
-        if (this.navigate != null) {
-            FloatingNavigationBar.navigate(this.navigate, tab);
-        }
     }
 
     @Override

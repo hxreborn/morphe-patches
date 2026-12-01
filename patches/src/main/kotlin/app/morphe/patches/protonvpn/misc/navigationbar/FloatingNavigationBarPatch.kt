@@ -14,8 +14,6 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourceFile
-import app.morphe.patcher.resource.PublicXmlManager
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addPatchInterface
@@ -24,25 +22,20 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutab
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.protonVpnFloatingNavigationBarExtensionPatch
-import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
-import app.morphe.patches.shared.misc.glass.FLOATING_BAR_SETTING_CLASS
-import app.morphe.patches.shared.misc.glass.fillFloatingBarSettings
 import app.morphe.patches.shared.misc.proton.GraphicsLayerElementFingerprint
-import app.morphe.patches.shared.misc.proton.markFloatingNavigationBarRows
+import app.morphe.patches.shared.misc.proton.FLOATING_BAR_CLASS
+import app.morphe.patches.shared.misc.proton.FLOATING_BAR_TABS_CLASS
+import app.morphe.patches.shared.misc.proton.attachFloatingBar
+import app.morphe.patches.shared.misc.proton.installFloatingBar
+import app.morphe.patches.shared.misc.proton.installFloatingBarPlaceholder
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
-import app.morphe.patches.shared.misc.proton.resolveBackdropHooks
-import app.morphe.patches.shared.misc.proton.resolveRoundedLayer
-import app.morphe.patches.shared.misc.proton.resolveSizeElement
 import app.morphe.patches.shared.misc.proton.paddingElementFingerprint
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.makePublic
-import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
-import app.morphe.util.ResourceGroup
 import app.morphe.util.addInstructionsAtControlFlowLabel
-import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -61,18 +54,10 @@ import java.util.logging.Logger
 
 private val logger = Logger.getLogger("app.morphe.patches.protonvpn.misc.navigationbar")
 private const val EXTENSION_PACKAGE = "Lapp/hxreborn/extension/protonvpn/navigationbar/"
-private const val BAR_CLASS = "${EXTENSION_PACKAGE}FloatingNavigationBar;"
+private const val VPN_BAR_CLASS = "${EXTENSION_PACKAGE}VpnNavigationBar;"
 private const val CONTENT_PADDING_CLASS = "${EXTENSION_PACKAGE}ContentPadding;"
-private const val PROBE_CLASS = "${EXTENSION_PACKAGE}PlaceholderProbe;"
-private const val TAB_ROW_CLASS = "${EXTENSION_PACKAGE}NavigationTabRow;"
-private const val OVERLAY_CLASS = "${EXTENSION_PACKAGE}NavigationOverlay;"
-private const val ROWS_CLASS = "${EXTENSION_PACKAGE}NavigationBarRows;"
-private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
-private const val CONTEXT = "Landroid/content/Context;"
+private const val TABS_CLASS = "${EXTENSION_PACKAGE}BottomTabs;"
 private const val OBJECT = "Ljava/lang/Object;"
-private const val BAR_LAYOUT = "hx_protonvpn_navigation_bar"
-private const val ICON_PREFIX = "hx_protonvpn_ic_"
-private val SETTING_ICONS = FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "reset")
 private const val SCAFFOLD_BOTTOM_BAR_ARGUMENT = 3
 private const val NAVIGATE_ARGUMENT = 5
 private const val BOTTOM_INSET_SIDE = 0x20
@@ -83,7 +68,6 @@ private const val CALLBACK_ARGUMENT = 1
 private const val LIST_CONTENT_PADDING_ARGUMENT = 2
 private const val PROFILE_BUTTON_COUNT = 2
 private const val CLEAR_DEFAULT_CONTENT_PADDING = -5
-private const val PLACEHOLDER_REGISTERS = 18
 private const val MAX_NARROW_REGISTER = 15
 
 private class NavigationTab(val target: String, val icon: String, val selectedIcon: String, val label: String)
@@ -96,17 +80,6 @@ private val TABS = listOf(
     NavigationTab("Settings", "ic_proton_cog_wheel", "ic_proton_cog_wheel_filled", "botton_nav_settings"),
 )
 
-private val SETTING_STUBS = mapOf(
-    "blurStrengthDp" to "$BAR_CLASS->blurStrengthDp($CONTEXT)I",
-    "tintAlpha" to "$BAR_CLASS->tintAlpha($CONTEXT)I",
-    "labelsMode" to "$BAR_CLASS->labelsMode($CONTEXT)I",
-)
-
-private val ID_STUBS = mapOf(
-    "sourceId" to "$BAR_CLASS->sourceId()I",
-    "iconId" to "$BAR_CLASS->iconId()I",
-    "labelId" to "$BAR_CLASS->labelId()I",
-)
 
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
@@ -119,8 +92,8 @@ val floatingNavigationBarPatch: Patch = patch(
 
     execute {
         markPatchMetadata("floatingNavigationBar", floatingNavigationBarPatch)
-        markFloatingNavigationBarRows(ROWS_CLASS)
-        installSettings()
+        installFloatingBar("$VPN_BAR_CLASS->defaultTabs()$FLOATING_BAR_TABS_CLASS", enabledByDefault = true)
+        installTabResources()
         val mainBar = MainBottomBarFingerprint.match()
         val (barCall) = mainBar.instructionMatches
         val bar = barCall.methodReference
@@ -163,9 +136,9 @@ val floatingNavigationBarPatch: Patch = patch(
             invoke-static { v14, v0 }, ${descriptor(padding)}
             move-result-object v14
         """
-        installPlaceholder(modifierType, insets)
+        installFloatingBarPlaceholder(modifierType, insets)
         bridgeBottomBar(mainBar, bar)
-        attachToMainActivity()
+        attachFloatingBar(MainActivityOnCreateFingerprint.method)
         val navType = mainBar.originalClassDef.methods.filter { it.name == "<init>" }.flatMap { it.parameterTypes }
             .map(CharSequence::toString).distinct().single { type ->
                 classDefByOrNull(type)?.methods?.any {
@@ -176,62 +149,7 @@ val floatingNavigationBarPatch: Patch = patch(
     }
 }
 
-private fun installSettings() {
-    copyResources(
-        "protonvpn",
-        ResourceGroup("drawable", *SETTING_ICONS.map { "$ICON_PREFIX$it.xml" }.toTypedArray()),
-        ResourceGroup("layout", "$BAR_LAYOUT.xml"),
-    )
-    val layoutIds = PublicXmlManager(resourceFile("res/values/public.xml")).use { publicIds ->
-        publicIds.createPublicId("layout", BAR_LAYOUT)
-        publicIds.getDefinedIds()
-    }
-    mutableClassDefBy(OVERLAY_CLASS).replaceStub(
-        "layoutId",
-        1,
-        """
-            const v0, ${layoutIds.getValue("layout" to BAR_LAYOUT)}
-            return v0
-        """,
-    )
-    mutableClassDefBy(FLOATING_BAR_SETTING_CLASS).fillFloatingBarSettings(
-        "$BAR_CLASS->preferences($CONTEXT)Landroid/content/SharedPreferences;",
-        "floating_navigation_bar_",
-        ICON_PREFIX,
-    )
-    mutableClassDefBy(NAVIGATION_VIEW_CLASS).apply {
-        replaceStub(
-            "isEnabled",
-            2,
-            """
-                invoke-static { }, $BAR_CLASS->isEnabled()Z
-                move-result v0
-                return v0
-            """,
-        )
-        ID_STUBS.forEach { (stub, source) ->
-            replaceStub(
-                stub,
-                1,
-                """
-                    invoke-static { }, $source
-                    move-result v0
-                    return v0
-                """,
-            )
-        }
-        SETTING_STUBS.forEach { (stub, setting) ->
-            replaceStub(
-                stub,
-                2,
-                """
-                    invoke-static { p0 }, $setting
-                    move-result v0
-                    return v0
-                """,
-            )
-        }
-    }
+private fun installTabResources() {
     val resources = TABS.flatMap { tab ->
         listOf(
             resourceId(ResourceType.DRAWABLE, tab.icon),
@@ -239,60 +157,19 @@ private fun installSettings() {
             resourceId(ResourceType.STRING, tab.label),
         )
     }
-    mutableClassDefBy(TAB_ROW_CLASS).apply {
-        replaceStub(
-            "resourceIds",
-            3,
-            buildString {
-                appendLine("const/16 v0, ${resources.size}")
-                appendLine("new-array v0, v0, [I")
-                resources.forEachIndexed { index, id ->
-                    appendLine("const v1, $id")
-                    appendLine("const/16 v2, $index")
-                    appendLine("aput v1, v0, v2")
-                }
-                appendLine("return-object v0")
-            },
-        )
-        replaceResourceIdStubs(
-            ResourceType.ATTR,
-            mapOf("accentAttribute" to "proton_text_accent", "dotAttribute" to "proton_notification_error"),
-        )
-    }
-}
-
-private fun installPlaceholder(modifierType: String, insets: String) {
-    val then = classDefBy(modifierType).methods.single {
-        it.parameterTypes == listOf(modifierType) && it.returnType == modifierType
-    }
-    val layer = resolveRoundedLayer()
-    val size = resolveSizeElement(layer.elementSuperclass)
-    val probe = resolveBackdropHooks()
-    with(probe) {
-        mutableClassDefBy(PROBE_CLASS).apply {
-            fillCoordinateStubs()
-            acceptDrawCallbacks()
-        }
-    }
-    mutableClassDefBy(BAR_CLASS).replaceStub(
-        "placeholderModifier",
-        PLACEHOLDER_REGISTERS,
-        """
-            move-object/from16 v14, p0
-            check-cast v14, $modifierType
-            sget-object v1, $PROBE_CLASS->INSTANCE:$PROBE_CLASS
-            ${probe.newElement(0, 1)}
-            invoke-interface { v14, v0 }, ${descriptor(then)}
-            move-result-object v14
-            $insets
-            ${size.newHeight("move/from16 v2, p2")}
-            invoke-interface { v14, v0 }, ${descriptor(then)}
-            move-result-object v14
-            ${layer.newLayer(cornerRadiusDp = 0f, alpha = 0f, clip = false)}
-            invoke-interface { v14, v0 }, ${descriptor(then)}
-            move-result-object v14
-            return-object v14
-        """,
+    mutableClassDefBy(TABS_CLASS).replaceStub(
+        "resourceIds",
+        3,
+        buildString {
+            appendLine("const/16 v0, ${resources.size}")
+            appendLine("new-array v0, v0, [I")
+            resources.forEachIndexed { index, id ->
+                appendLine("const v1, $id")
+                appendLine("const/16 v2, $index")
+                appendLine("aput v1, v0, v2")
+            }
+            appendLine("return-object v0")
+        },
     )
 }
 
@@ -305,14 +182,14 @@ private fun bridgeBottomBar(mainBar: Match, bar: MethodReference) {
         throw PatchException("Unexpected wide bottom bar parameter in ${descriptor(bar)}")
     }
     val composerRegister = parameters.dropLastWhile { it == "I" }.lastIndex
-    val bridge = mutableClassDefBy(BAR_CLASS).addStaticMethod(
+    val bridge = mutableClassDefBy(VPN_BAR_CLASS).addStaticMethod(
         "bottomBar",
         parameters,
         "V",
         parameters.size,
         """
-            invoke-static { p1, p2, p3, p4, p5 }, $BAR_CLASS->showTabs(ZZ${OBJECT}Ljava/util/Set;$OBJECT)V
-            invoke-static { p0, p$composerRegister }, $BAR_CLASS->placeholder($OBJECT$OBJECT)$OBJECT
+            invoke-static { p1, p2, p3, p4, p5 }, $VPN_BAR_CLASS->showTabs(ZZ${OBJECT}Ljava/util/Set;$OBJECT)V
+            invoke-static { p0, p$composerRegister }, $FLOATING_BAR_CLASS->placeholder($OBJECT$OBJECT)$OBJECT
             move-result-object p0
             check-cast p0, ${parameters.first()}
             invoke-static/range { p0 .. p${parameters.lastIndex} }, ${descriptor(bar)}
@@ -351,7 +228,7 @@ private fun installTargets(targetType: String, navigateType: String) {
             else -> {}
         }
     }
-    mutableClassDefBy(BAR_CLASS).replaceStub(
+    mutableClassDefBy(VPN_BAR_CLASS).replaceStub(
         "targets",
         3,
         buildString {
@@ -369,7 +246,7 @@ private fun installTargets(targetType: String, navigateType: String) {
     val invoke = classDefBy(navigateType).methods.single {
         it.parameterTypes.map(CharSequence::toString) == listOf(OBJECT) && it.returnType == OBJECT
     }
-    mutableClassDefBy(BAR_CLASS).replaceStub(
+    mutableClassDefBy(VPN_BAR_CLASS).replaceStub(
         "invokeNavigate",
         2,
         """
@@ -378,23 +255,6 @@ private fun installTargets(targetType: String, navigateType: String) {
             return-void
         """,
     )
-}
-
-private fun attachToMainActivity() {
-    val onCreate = MainActivityOnCreateFingerprint.method
-    val activityRegister = onCreate.implementation!!.registerCount - onCreate.parameters.size - 1
-    onCreate.instructions.forEach { instruction ->
-        if (instruction.opcode.setsRegister() && (instruction as? OneRegisterInstruction)?.registerA == activityRegister) {
-            throw PatchException("MainActivity.onCreate reuses its activity register")
-        }
-    }
-    onCreate.instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_VOID }.map { it.index }.reversed()
-        .forEach { index ->
-            onCreate.addInstructionsAtControlFlowLabel(
-                index,
-                "invoke-static { p0 }, $BAR_CLASS->attach(Landroid/app/Activity;)V",
-            )
-        }
 }
 
 private fun installFloatingContentPadding(navType: String, modifierType: String) {
@@ -465,7 +325,7 @@ private fun installFloatingContentPadding(navType: String, modifierType: String)
     val wrapper = extension.addStaticMethod(
         "floatingContentPadding", listOf(paddingType), paddingType, 3,
         """
-            invoke-static {}, $BAR_CLASS->isEnabled()Z
+            invoke-static {}, $FLOATING_BAR_CLASS->isEnabled()Z
             move-result v0
             if-eqz v0, :original
             if-eqz p0, :original
@@ -500,7 +360,7 @@ private fun installContentClearance(modifier: String, padding: String, footprint
     val values = PaddingValuesFingerprint.match().originalClassDef
     val valuesConstructor = values.methods.single { it.name == "<init>" && it.parameterTypes == List(4) { "F" } }
     val reserve = extension.addStaticMethod("reserveContentPadding", listOf(padding), padding, 3, """
-        invoke-static {}, $BAR_CLASS->isEnabled()Z
+        invoke-static {}, $FLOATING_BAR_CLASS->isEnabled()Z
         move-result v0
         if-eqz v0, :original
         if-nez p0, :wrap
@@ -521,7 +381,7 @@ private fun installContentClearance(modifier: String, padding: String, footprint
     listOf(values.type, element.type).forEach { mutableClassDefBy(it).makePublic() }
     val then = classDefBy(modifier).methods.single { it.parameterTypes == listOf(modifier) && it.returnType == modifier }
     val append = extension.addStaticMethod("appendContentClearance", listOf(modifier), modifier, 6, """
-        invoke-static {}, $BAR_CLASS->isEnabled()Z
+        invoke-static {}, $FLOATING_BAR_CLASS->isEnabled()Z
         move-result v0
         if-eqz v0, :original
         new-instance v0, ${element.type}
@@ -591,7 +451,7 @@ private fun installContentClearance(modifier: String, padding: String, footprint
         "V",
         listParameters.size + 1,
         """
-            invoke-static {}, $BAR_CLASS->isEnabled()Z
+            invoke-static {}, $FLOATING_BAR_CLASS->isEnabled()Z
             move-result v0
             if-eqz v0, :original
             invoke-static/range { p$LIST_CONTENT_PADDING_ARGUMENT .. p$LIST_CONTENT_PADDING_ARGUMENT }, $reserve
@@ -630,7 +490,7 @@ private fun reserveRecentsHeight(recentsList: MethodReference, footprintHeight: 
         "I",
         3,
         """
-            invoke-static {}, $BAR_CLASS->isEnabled()Z
+            invoke-static {}, $FLOATING_BAR_CLASS->isEnabled()Z
             move-result v0
             if-eqz v0, :original
             invoke-static {}, $footprintHeight

@@ -18,11 +18,9 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.protonvpn.navigationbar;
+package app.hxreborn.extension.proton.floatingbar;
 
 import java.lang.ref.WeakReference;
-import java.util.EnumSet;
-import java.util.Set;
 
 import android.app.Activity;
 import android.content.Context;
@@ -55,9 +53,7 @@ public final class FloatingNavigationBar {
 
     private static volatile int sourceId = View.NO_ID;
 
-    private static volatile BottomTabs tabs = BottomTabs.DEFAULT;
-
-    private static volatile Object[] targets;
+    private static volatile BarTabs tabs;
 
     private static volatile WeakReference<NavigationOverlay> overlay = new WeakReference<>(null);
 
@@ -65,7 +61,7 @@ public final class FloatingNavigationBar {
     }
 
     static boolean isEnabledInSettings(Context context) {
-        return preferences(context).getBoolean(ENABLED_KEY, true);
+        return preferences(context).getBoolean(ENABLED_KEY, enabledByDefault());
     }
 
     static void setEnabledInSettings(Context context, boolean enabled) {
@@ -75,7 +71,7 @@ public final class FloatingNavigationBar {
     public static boolean isEnabled() {
         Boolean enabled = enabledAtLaunch;
         if (enabled == null) {
-            enabled = PatchSettings.isEnabled(ENABLED_KEY, true);
+            enabled = PatchSettings.isEnabled(ENABLED_KEY, enabledByDefault());
             enabledAtLaunch = enabled;
         }
         return enabled;
@@ -132,8 +128,9 @@ public final class FloatingNavigationBar {
         sourceId = id;
     }
 
-    static BottomTabs tabs() {
-        return tabs;
+    static BarTabs tabs() {
+        BarTabs shown = tabs;
+        return (shown != null) ? shown : defaultTabs();
     }
 
     public static void attach(Activity activity) {
@@ -141,30 +138,21 @@ public final class FloatingNavigationBar {
         if (!enabledAtLaunch) {
             return;
         }
-        NavigationOverlay attached = NavigationOverlay.attach(activity, tabs);
+        NavigationOverlay attached = NavigationOverlay.attach(activity, tabs());
         if (attached != null) {
             overlay = new WeakReference<>(attached);
             placeholderHeightDp = attached.footprintDp();
         }
     }
 
-    public static void showTabs(boolean showCountries, boolean showGateways, Object selected, Set<?> dots,
-            Object navigate) {
+    public static void show(BarTabs shown) {
         if (!isEnabled()) {
             return;
         }
-        Set<VpnTab> dotTabs = EnumSet.noneOf(VpnTab.class);
-        for (Object dot : dots) {
-            VpnTab tab = tabOf(dot);
-            if (tab != null) {
-                dotTabs.add(tab);
-            }
-        }
-        BottomTabs shown = BottomTabs.of(showCountries, showGateways, tabOf(selected), dotTabs);
         tabs = shown;
         NavigationOverlay current = overlay.get();
         if (current != null) {
-            current.show(shown, navigate);
+            current.show(shown);
         }
     }
 
@@ -172,34 +160,12 @@ public final class FloatingNavigationBar {
         return isEnabled() ? placeholderModifier(modifier, composer, placeholderHeightDp) : modifier;
     }
 
-    static void navigate(Object navigate, VpnTab tab) {
-        invokeNavigate(navigate, hostTargets()[tab.ordinal()]);
+    private static boolean enabledByDefault() {
+        return false;
     }
 
-    private static VpnTab tabOf(Object target) {
-        Object[] hostTargets = hostTargets();
-        for (int index = 0; index < hostTargets.length; index++) {
-            if (hostTargets[index] == target) {
-                return VpnTab.values()[index];
-            }
-        }
+    private static BarTabs defaultTabs() {
         return null;
-    }
-
-    private static Object[] hostTargets() {
-        Object[] cached = targets;
-        if (cached == null) {
-            cached = targets();
-            targets = cached;
-        }
-        return cached;
-    }
-
-    private static Object[] targets() {
-        return new Object[0];
-    }
-
-    private static void invokeNavigate(Object navigate, Object target) {
     }
 
     private static Object placeholderModifier(Object original, Object composer, float heightDp) {

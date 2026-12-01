@@ -26,9 +26,20 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-final class BottomTabs {
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+
+import app.hxreborn.extension.proton.floatingbar.BarTabs;
+
+final class BottomTabs implements BarTabs {
 
     static final BottomTabs DEFAULT = of(true, false, VpnTab.HOME, EnumSet.noneOf(VpnTab.class));
+
+    private static final int RESOURCES_PER_TAB = 3;
+
+    private static final int SELECTED_ICON_OFFSET = 1;
+
+    private static final int LABEL_OFFSET = 2;
 
     private final List<VpnTab> tabs;
 
@@ -58,20 +69,58 @@ final class BottomTabs {
         return this.tabs;
     }
 
-    int selectedIndex() {
+    @Override
+    public int count() {
+        return this.tabs.size();
+    }
+
+    @Override
+    public int selectedIndex() {
         return this.tabs.indexOf(this.selected);
     }
 
-    boolean isSelected(VpnTab tab) {
-        return tab == this.selected;
+    @Override
+    public boolean hasSameTabs(BarTabs other) {
+        return other instanceof BottomTabs shown && this.tabs.equals(shown.tabs);
     }
 
-    boolean hasDot(VpnTab tab) {
-        return this.dots.contains(tab);
+    @Override
+    public Drawable icon(Context context, int index, boolean selected, int color) {
+        Drawable drawable = context.getDrawable(resource(index, selected ? SELECTED_ICON_OFFSET : 0));
+        if (drawable == null) {
+            return null;
+        }
+        Drawable tinted = drawable.mutate();
+        tinted.setTint(color);
+        return tinted;
     }
 
-    BottomTabs select(VpnTab tab) {
-        return new BottomTabs(this.tabs, tab, this.dots);
+    @Override
+    public String label(Context context, int index) {
+        return context.getString(resource(index, LABEL_OFFSET));
+    }
+
+    @Override
+    public boolean hasDot(int index) {
+        return this.dots.contains(this.tabs.get(index));
+    }
+
+    @Override
+    public BarTabs select(int index) {
+        return new BottomTabs(this.tabs, this.tabs.get(index), this.dots);
+    }
+
+    @Override
+    public void open(int index) {
+        VpnNavigationBar.navigate(this.tabs.get(index));
+    }
+
+    private int resource(int index, int offset) {
+        return resourceIds()[this.tabs.get(index).ordinal() * RESOURCES_PER_TAB + offset];
+    }
+
+    private static int[] resourceIds() {
+        return new int[0];
     }
 
     @Override

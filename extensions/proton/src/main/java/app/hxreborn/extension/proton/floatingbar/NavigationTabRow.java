@@ -18,12 +18,11 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.protonvpn.navigationbar;
+package app.hxreborn.extension.proton.floatingbar;
 
 import android.content.Context;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -62,25 +61,19 @@ final class NavigationTabRow implements TabRowFactory {
 
     private static final int DOT_BORDER_DP = 2;
 
-    private static final int RESOURCES_PER_TAB = 3;
-
-    private static final int SELECTED_ICON_OFFSET = 1;
-
-    private static final int LABEL_OFFSET = 2;
-
     private static final int FALLBACK_ACCENT = 0xFF8A6EFF;
 
     private static final int FALLBACK_DOT = 0xFFF5385A;
 
-    private final TabSelection selection;
+    private final boolean opensTabs;
 
-    private BottomTabs tabs;
+    private BarTabs tabs;
 
     private LinearLayout row;
 
-    NavigationTabRow(BottomTabs tabs, TabSelection selection) {
+    NavigationTabRow(BarTabs tabs, boolean opensTabs) {
         this.tabs = tabs;
-        this.selection = selection;
+        this.opensTabs = opensTabs;
     }
 
     @Override
@@ -97,11 +90,11 @@ final class NavigationTabRow implements TabRowFactory {
         addItems();
     }
 
-    void show(BottomTabs tabs) {
+    void show(BarTabs tabs) {
         if (tabs.equals(this.tabs)) {
             return;
         }
-        final boolean sameTabs = tabs.tabs().equals(this.tabs.tabs());
+        final boolean sameTabs = tabs.hasSameTabs(this.tabs);
         this.tabs = tabs;
         if (this.row == null) {
             return;
@@ -112,15 +105,15 @@ final class NavigationTabRow implements TabRowFactory {
             return;
         }
         for (int index = 0; index < this.row.getChildCount(); index++) {
-            bindItem(this.row.getChildAt(index), tabs.tabs().get(index));
+            bindItem(this.row.getChildAt(index), index);
         }
     }
 
-    private void select(VpnTab tab) {
-        if (this.selection != null) {
-            this.selection.select(tab);
+    private void select(int index) {
+        if (this.opensTabs) {
+            this.tabs.open(index);
         } else {
-            show(this.tabs.select(tab));
+            show(this.tabs.select(index));
         }
     }
 
@@ -136,22 +129,22 @@ final class NavigationTabRow implements TabRowFactory {
     }
 
     private void addItems() {
-        for (VpnTab tab : this.tabs.tabs()) {
-            View item = createItem(this.row.getContext(), tab);
-            bindItem(item, tab);
+        for (int index = 0; index < this.tabs.count(); index++) {
+            View item = createItem(this.row.getContext(), index);
+            bindItem(item, index);
             this.row.addView(item, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         }
     }
 
-    private View createItem(Context context, VpnTab tab) {
+    private View createItem(Context context, int index) {
         FrameLayout item = new FrameLayout(context);
         int padding = Dimensions.dp(context, ITEM_VERTICAL_PADDING_DP);
         item.setPadding(0, padding, 0, padding);
-        item.setOnClickListener((view) -> select(tab));
+        item.setOnClickListener((view) -> select(index));
 
         TextView label = new TextView(context);
         label.setId(LABEL_ID);
-        label.setText(context.getString(resource(tab, LABEL_OFFSET)));
+        label.setText(this.tabs.label(context, index));
         label.setTextSize(TypedValue.COMPLEX_UNIT_SP, LABEL_SP);
         label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         label.setSingleLine(true);
@@ -184,22 +177,17 @@ final class NavigationTabRow implements TabRowFactory {
         return item;
     }
 
-    private void bindItem(View item, VpnTab tab) {
+    private void bindItem(View item, int index) {
         Context context = item.getContext();
-        boolean selected = this.tabs.isSelected(tab);
+        boolean selected = index == this.tabs.selectedIndex();
         int color = selected ? PatchesTheme.resolveColorAttribute(context, accentAttribute(), FALLBACK_ACCENT)
                 : PatchesTheme.textWeak(context);
         item.setSelected(selected);
         ImageView icon = item.findViewById(ICON_ID);
-        Drawable drawable = context.getDrawable(resource(tab, selected ? SELECTED_ICON_OFFSET : 0));
-        if (drawable != null) {
-            drawable = drawable.mutate();
-            drawable.setTint(color);
-        }
-        icon.setImageDrawable(drawable);
+        icon.setImageDrawable(this.tabs.icon(context, index, selected, color));
         ((TextView) item.findViewById(LABEL_ID)).setTextColor(color);
         ViewGroup slot = (ViewGroup) icon.getParent();
-        slot.getChildAt(1).setVisibility(this.tabs.hasDot(tab) ? View.VISIBLE : View.GONE);
+        slot.getChildAt(1).setVisibility(this.tabs.hasDot(index) ? View.VISIBLE : View.GONE);
     }
 
     private static View createDot(Context context) {
@@ -219,14 +207,6 @@ final class NavigationTabRow implements TabRowFactory {
         params.topMargin = -Dimensions.dp(context, DOT_BORDER_DP);
         params.rightMargin = -Dimensions.dp(context, DOT_BORDER_DP);
         return params;
-    }
-
-    private static int resource(VpnTab tab, int offset) {
-        return resourceIds()[tab.ordinal() * RESOURCES_PER_TAB + offset];
-    }
-
-    private static int[] resourceIds() {
-        return new int[0];
     }
 
     private static int accentAttribute() {

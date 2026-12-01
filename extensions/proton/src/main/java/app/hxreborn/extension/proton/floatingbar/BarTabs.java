@@ -18,10 +18,27 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.protonvpn.navigationbar;
+package app.hxreborn.extension.proton.floatingbar;
 
-interface TabSelection {
+import android.content.Context;
+import android.graphics.drawable.Drawable;
 
-    void select(VpnTab tab);
+public interface BarTabs {
+
+    int count();
+
+    int selectedIndex();
+
+    boolean hasSameTabs(BarTabs other);
+
+    Drawable icon(Context context, int index, boolean selected, int color);
+
+    String label(Context context, int index);
+
+    boolean hasDot(int index);
+
+    BarTabs select(int index);
+
+    void open(int index);
 
 }

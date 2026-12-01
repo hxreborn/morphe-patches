@@ -1,9 +1,4 @@
 app/hxreborn/extension/protonvpn/navigationbar/BottomTabs
 app/hxreborn/extension/protonvpn/navigationbar/ContentPadding
-app/hxreborn/extension/protonvpn/navigationbar/FloatingNavigationBar
-app/hxreborn/extension/protonvpn/navigationbar/NavigationBarRows
-app/hxreborn/extension/protonvpn/navigationbar/NavigationOverlay
-app/hxreborn/extension/protonvpn/navigationbar/NavigationTabRow
-app/hxreborn/extension/protonvpn/navigationbar/PlaceholderProbe
-app/hxreborn/extension/protonvpn/navigationbar/TabSelection
+app/hxreborn/extension/protonvpn/navigationbar/VpnNavigationBar
 app/hxreborn/extension/protonvpn/navigationbar/VpnTab
