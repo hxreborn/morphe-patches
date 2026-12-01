@@ -23,13 +23,13 @@ import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val EXTENSION_PACKAGE = "Lapp/hxreborn/extension/pepper/"
+private const val EXTENSION_PACKAGE = "Lapp/hxreborn/extension/pepper/loading/"
 private const val LOADING_DRAWABLE = "${EXTENSION_PACKAGE}ExpressiveLoadingDrawable;"
 private const val REFRESH_DRAWABLE = "${EXTENSION_PACKAGE}RefreshLoadingDrawable;"
 private const val COMPOSE_INDICATOR = "${EXTENSION_PACKAGE}ComposeLoadingIndicator;"
 private const val STOCK_LIST_INDICATOR = "com.google.android.material.progressindicator.CircularProgressIndicator"
-private const val LIST_INDICATOR = "app.hxreborn.extension.pepper.ExpressiveProgressBar"
-private const val GALLERY_PLACEHOLDER = "app.hxreborn.extension.pepper.LoadingPlaceholderImageView"
+private const val LIST_INDICATOR = "app.hxreborn.extension.pepper.loading.ExpressiveProgressBar"
+private const val GALLERY_PLACEHOLDER = "app.hxreborn.extension.pepper.loading.LoadingPlaceholderImageView"
 
 private val loadingIndicatorExtensionPatch = patch {
     dependsOn(sharedLoadingIndicatorShapesExtensionPatch)

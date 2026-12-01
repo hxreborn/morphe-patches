@@ -18,7 +18,7 @@ import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.smali.replaceStub
 
-private const val MATERIAL_YOU_ACCENT = "Lapp/hxreborn/extension/pepper/MaterialYouAccent;"
+private const val MATERIAL_YOU_ACCENT = "Lapp/hxreborn/extension/pepper/accent/MaterialYouAccent;"
 
 private val brandSurfaces = mapOf(
     "bg_accent_brand_muted" to listOf(50 to 900, 100 to 800, 200 to 700),

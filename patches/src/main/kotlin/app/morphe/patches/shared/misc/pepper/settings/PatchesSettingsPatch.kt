@@ -23,10 +23,10 @@ import app.morphe.util.copyResources
 import app.morphe.util.findElementByAttributeValueOrThrow
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
-private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/pepper/AppliedPatches;"
-private const val PATCHES_MENU = "Lapp/hxreborn/extension/pepper/PatchesMenu;"
-internal const val PATCHES_SETTINGS = "Lapp/hxreborn/extension/pepper/PatchesSettingsDialog;"
-private const val PATCHES_SETTINGS_STYLE = "Lapp/hxreborn/extension/pepper/PatchesSettingsStyle;"
+private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/pepper/settings/AppliedPatches;"
+private const val PATCHES_MENU = "Lapp/hxreborn/extension/pepper/settings/PatchesMenu;"
+internal const val PATCHES_SETTINGS = "Lapp/hxreborn/extension/pepper/settings/PatchesSettingsDialog;"
+private const val PATCHES_SETTINGS_STYLE = "Lapp/hxreborn/extension/pepper/settings/PatchesSettingsStyle;"
 private const val PREFERENCE_KEY = "hx_pepper_patches"
 private const val ANDROID = "http://schemas.android.com/apk/res/android"
 

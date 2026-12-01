@@ -33,10 +33,10 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
 
-private const val LOCAL_ALERTS = "Lapp/hxreborn/extension/pepper/LocalAlerts;"
-private const val SCREEN_STYLE = "Lapp/hxreborn/extension/pepper/AlertsScreenStyle;"
-private const val ALERT_JOB_SERVICE = "app.hxreborn.extension.pepper.AlertJobService"
-private const val ALERTS_ACTIVITY = "app.hxreborn.extension.pepper.LocalAlertsActivity"
+private const val LOCAL_ALERTS = "Lapp/hxreborn/extension/pepper/alerts/LocalAlerts;"
+private const val SCREEN_STYLE = "Lapp/hxreborn/extension/pepper/alerts/AlertsScreenStyle;"
+private const val ALERT_JOB_SERVICE = "app.hxreborn.extension.pepper.alerts.AlertJobService"
+private const val ALERTS_ACTIVITY = "app.hxreborn.extension.pepper.alerts.LocalAlertsActivity"
 private const val KEYWORD_PAYLOAD = "Lcom/pepper/presentation/keywordalert/onboarding/KeywordAlertSubscriptionPayload\$Keyword;"
 private const val CARD_PAYLOAD = "Lcom/pepper/presentation/thread/KeywordAlertSubscriptionPayload\$Card;"
 private const val EMPTY_SEARCH_PAYLOAD = "Lcom/pepper/presentation/thread/KeywordAlertSubscriptionPayload\$EmptySearchResult;"

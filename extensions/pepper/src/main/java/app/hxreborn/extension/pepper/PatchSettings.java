@@ -24,26 +24,26 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-final class PatchSettings {
+public final class PatchSettings {
 
-    static final String LOG_TAG = "hxPepper";
+    public static final String LOG_TAG = "hxPepper";
 
-    static final String MATERIAL_YOU = "material_you";
+    public static final String MATERIAL_YOU = "material_you";
 
     private static final String PREFERENCES = "hx_pepper_settings";
 
     private PatchSettings() {
     }
 
-    static SharedPreferences preferences(Context context) {
+    public static SharedPreferences preferences(Context context) {
         return context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
     }
 
-    static boolean materialYou(Context context) {
+    public static boolean materialYou(Context context) {
         return preferences(context).getBoolean(MATERIAL_YOU, false);
     }
 
-    static boolean setMaterialYou(Context context, boolean enabled) {
+    public static boolean setMaterialYou(Context context, boolean enabled) {
         SharedPreferences.Editor editor = preferences(context).edit();
         if (enabled) {
             editor.putBoolean(MATERIAL_YOU, true);
@@ -54,7 +54,7 @@ final class PatchSettings {
     }
 
     @SuppressLint("ApplySharedPref")
-    static boolean resetToDefaults(Context context) {
+    public static boolean resetToDefaults(Context context) {
         return preferences(context).edit().clear().commit();
     }
 

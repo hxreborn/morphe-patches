@@ -1,5 +1,5 @@
-app/hxreborn/extension/pepper/ComposeLoadingIndicator
-app/hxreborn/extension/pepper/ExpressiveLoadingDrawable
-app/hxreborn/extension/pepper/ExpressiveProgressBar
-app/hxreborn/extension/pepper/LoadingPlaceholderImageView
-app/hxreborn/extension/pepper/RefreshLoadingDrawable
+app/hxreborn/extension/pepper/loading/ComposeLoadingIndicator
+app/hxreborn/extension/pepper/loading/ExpressiveLoadingDrawable
+app/hxreborn/extension/pepper/loading/ExpressiveProgressBar
+app/hxreborn/extension/pepper/loading/LoadingPlaceholderImageView
+app/hxreborn/extension/pepper/loading/RefreshLoadingDrawable

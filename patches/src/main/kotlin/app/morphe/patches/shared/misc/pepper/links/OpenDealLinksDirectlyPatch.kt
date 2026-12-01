@@ -14,7 +14,7 @@ import app.morphe.patches.shared.misc.extension.pepperDealLinksExtensionPatch
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/pepper/DealLinkResolver;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/pepper/links/DealLinkResolver;"
 private const val FIRST_PARTY_DOMAINS = "pepperdeals.com,chollometro.com"
 
 @Suppress("unused")

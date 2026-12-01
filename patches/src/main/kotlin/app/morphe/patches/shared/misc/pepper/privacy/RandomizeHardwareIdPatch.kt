@@ -23,7 +23,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
-private const val HARDWARE_ID_EXTENSION = "Lapp/hxreborn/extension/pepper/HardwareId;"
+private const val HARDWARE_ID_EXTENSION = "Lapp/hxreborn/extension/pepper/privacy/HardwareId;"
 
 @Suppress("unused")
 val randomizeHardwareIdPatch: Patch = patch(

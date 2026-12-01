@@ -41,11 +41,11 @@ import org.w3c.dom.Element
 
 private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
 private val NAVIGATION_VIEW_TAG = NAVIGATION_VIEW_CLASS.toJavaClassName()
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/pepper/FloatingNavigationBar;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/pepper/navigation/FloatingNavigationBar;"
 private const val VIEW = "Landroid/view/View;"
 private const val SIDE_MARGIN = "24.0dp"
-private const val PREVIEW_CLASS = "Lapp/hxreborn/extension/pepper/NavigationBarPreview;"
-private const val SECTION_CLASS = "Lapp/hxreborn/extension/pepper/NavigationBarSection;"
+private const val PREVIEW_CLASS = "Lapp/hxreborn/extension/pepper/navigation/NavigationBarPreview;"
+private const val SECTION_CLASS = "Lapp/hxreborn/extension/pepper/navigation/NavigationBarSection;"
 private const val MENU_BASE_CLASS = "Lapp/hxreborn/extension/shared/patchesmenu/PatchesSettingsDialogBase;"
 private const val VIEW_GROUP = "Landroid/view/ViewGroup;"
 private const val PREVIEW_LAYOUT = "hx_pepper_navigation_preview"
