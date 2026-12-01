@@ -103,7 +103,7 @@ final class PatchCatalog {
                     PatchSettings.CUSTOM_LOCATION, RestartPolicy.LIVE);
         }
         if (RetakeCount.isPatchIncluded()) {
-            group.addToggle("ic_retake", RetakeCount.patchName(), RetakeCount.patchDescription(),
+            group.addToggle(retakeIconId(), RetakeCount.patchName(), RetakeCount.patchDescription(),
                     PatchSettings.CUSTOM_RETAKE_COUNT, RestartPolicy.LIVE);
         }
         if (LateFlag.isPatchIncluded()) {
@@ -111,6 +111,10 @@ final class PatchCatalog {
                     PatchSettings.REMOVE_LATE_FLAG, RestartPolicy.LIVE);
         }
         return group;
+    }
+
+    private static int retakeIconId() {
+        return 0;
     }
 
     private static PatchGroup friends() {

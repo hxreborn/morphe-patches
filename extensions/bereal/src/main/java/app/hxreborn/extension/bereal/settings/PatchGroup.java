@@ -45,6 +45,10 @@ final class PatchGroup {
         this.rows.add(new Row(Kind.TOGGLE, iconName, title, description, setting, policy, null));
     }
 
+    void addToggle(int iconId, String title, String description, BooleanSetting setting, RestartPolicy policy) {
+        this.rows.add(new Row(Kind.TOGGLE, null, iconId, title, description, setting, policy, null));
+    }
+
     void addLocation(String iconName, String title, String description, BooleanSetting setting, RestartPolicy policy) {
         this.rows.add(new Row(Kind.LOCATION, iconName, title, description, setting, policy, null));
     }
@@ -101,15 +105,27 @@ final class PatchGroup {
 
         final Consumer<Context> action;
 
+        private final int iconId;
+
         private Row(Kind kind, String iconName, String title, String description, BooleanSetting setting,
+                RestartPolicy policy, Consumer<Context> action) {
+            this(kind, iconName, 0, title, description, setting, policy, action);
+        }
+
+        private Row(Kind kind, String iconName, int iconId, String title, String description, BooleanSetting setting,
                 RestartPolicy policy, Consumer<Context> action) {
             this.kind = kind;
             this.iconName = iconName;
+            this.iconId = iconId;
             this.title = title;
             this.description = description;
             this.setting = setting;
             this.restartPolicy = policy;
             this.action = action;
+        }
+
+        int iconResource(SettingsStyle style) {
+            return (this.iconName == null) ? this.iconId : style.iconResource(this.iconName);
         }
 
     }

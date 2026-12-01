@@ -96,10 +96,10 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         card.addView(divider, params);
     }
 
-    Row switchRow(LinearLayout card, String iconName, String title, String description, BooleanSetting setting,
+    Row switchRow(LinearLayout card, int iconId, String title, String description, BooleanSetting setting,
             RestartSetting change, Runnable onChanged) {
         final HostToggle toggle = displayToggle(setting.get());
-        final Row row = baseRow(card, iconName, title, description, null, toggle);
+        final Row row = baseRow(card, iconId, title, description, null, toggle);
         toggle.setOnCheckedChangeListener((button, checked) -> {
             setting.save(checked);
             onChanged.run();
@@ -157,10 +157,15 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
 
     private Row baseRow(LinearLayout card, String iconName, String title, String description, String spokenState,
             View trailing) {
+        return baseRow(card, this.style.iconResource(iconName), title, description, spokenState, trailing);
+    }
+
+    private Row baseRow(LinearLayout card, int iconId, String title, String description, String spokenState,
+            View trailing) {
         if (card.getChildCount() > 0) {
             divider(card);
         }
-        final LinearLayout row = createRowContainer(this.style.iconResource(iconName));
+        final LinearLayout row = createRowContainer(iconId);
 
         final LinearLayout labels = new LinearLayout(this.context);
         labels.setOrientation(LinearLayout.VERTICAL);
