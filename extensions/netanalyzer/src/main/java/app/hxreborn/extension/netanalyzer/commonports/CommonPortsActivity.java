@@ -25,7 +25,6 @@ import java.util.List;
 
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
-import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.text.InputType;
@@ -149,11 +148,8 @@ public final class CommonPortsActivity extends HostScreenActivity {
     }
 
     private void confirmReset() {
-        new AlertDialog.Builder(this).setTitle("Warning")
-            .setMessage("Do you want to reset the port list to the default value?")
-            .setPositiveButton("OK", (dialog, which) -> this.ports.setText(DEFAULT_PORTS))
-            .setNegativeButton("Cancel", null)
-            .show();
+        confirmWarning("Do you want to reset the port list to the default value?",
+                () -> this.ports.setText(DEFAULT_PORTS));
     }
 
     private SharedPreferences preferences() {
