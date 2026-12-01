@@ -86,6 +86,12 @@ public abstract class PatchesSettingsDialogBase implements SettingsMenu {
         this.restartReminder.requestRestart();
     }
 
+    protected final void requestRestartIfPending() {
+        if (this.restartReminder.requiresRestart()) {
+            requestRestart();
+        }
+    }
+
     private void showRestartPrompt(RestartPrompt prompt) {
         if (this.activity.isFinishing() || this.activity.isDestroyed()) {
             prompt.dismissed();

@@ -215,7 +215,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             return;
         }
         refreshContent(this.scroll);
-        requestRestart();
+        requestRestartIfPending();
     }
 
     private void addAccentRow(LinearLayout card) {
