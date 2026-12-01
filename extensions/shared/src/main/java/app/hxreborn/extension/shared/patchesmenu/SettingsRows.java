@@ -29,6 +29,7 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -631,7 +632,9 @@ public abstract class SettingsRows {
             return;
         }
         clipboard.setPrimaryClip(ClipData.newPlainText(VERSION_CLIP_LABEL, versionInfo));
-        showToast(VERSION_COPIED);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            showToast(VERSION_COPIED);
+        }
     }
 
     private void showToast(String text) {
