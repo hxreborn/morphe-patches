@@ -662,12 +662,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.94.0"
         - "1.94.0-dev.12"
         - "1.94.0-dev.11"
         - "1.94.0-dev.10"
         - "1.94.0-dev.9"
         - "1.94.0-dev.8"
-        - "1.93.0"
         - "Older than these"
         # /generated
     validations:
