@@ -5,36 +5,20 @@
 package app.morphe.patches.shared.misc.pepper.accent
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.addFreeRegisters
-import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedColorResourceTableExtensionPatch
-import app.morphe.patches.shared.misc.extension.sharedPatchesMenuExtensionPatch
 import app.morphe.patches.shared.misc.pepper.privacy.PepperApplicationOnCreateFingerprint
-import app.morphe.patches.shared.misc.smali.descriptor
-import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.smali.replaceStub
-import app.morphe.util.ResourceGroup
-import app.morphe.util.copyResources
-import app.morphe.util.findElementByAttributeValueOrThrow
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val MATERIAL_YOU_ACCENT = "Lapp/hxreborn/extension/pepper/MaterialYouAccent;"
-private const val PATCHES_MENU = "Lapp/hxreborn/extension/pepper/PatchesMenu;"
-private const val PATCHES_SETTINGS = "Lapp/hxreborn/extension/pepper/PatchesSettingsDialog;"
-private const val PATCHES_SETTINGS_STYLE = "Lapp/hxreborn/extension/pepper/PatchesSettingsStyle;"
-private const val ACCENT_ICON = "hx_pepper_ic_accent.xml"
-private const val PREFERENCE_KEY = "hx_pepper_patches"
-private const val ANDROID = "http://schemas.android.com/apk/res/android"
 
 private val brandSurfaces = mapOf(
     "bg_accent_brand_muted" to listOf(50 to 900, 100 to 800, 200 to 700),
@@ -53,88 +37,27 @@ private val colorRoles = brandSurfaces +
         listOf("brand", "price", "link").map { accent -> "${role}_accent_$accent" to foregroundRoles }
     }
 
-internal val pepperAccentExtensionPatch = patch {
-    dependsOn(sharedPatchesMenuExtensionPatch, sharedColorResourceTableExtensionPatch,
-        sharedActivityCallbacksAdapterExtensionPatch)
+private val pepperAccentExtensionPatch = patch {
+    dependsOn(sharedColorResourceTableExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch)
     extendWith("extensions/hxreborn/pepper-accent.mpe")
 }
 
 @Suppress("unused")
-val materialYouAccentPatch = patch(
+val materialYouAccentPatch: Patch = patch(
     name = "Material You accent",
     description = "Adds an accent colour setting to use your system palette on Android 12 and later.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
-    dependsOn(pepperAccentExtensionPatch)
+    dependsOn(patchesSettingsPatch, pepperAccentExtensionPatch)
 
     execute {
-        addSettingsEntry()
-        hookPreferenceClick()
-        resolveMenuResources()
         resolvePalette()
         PepperApplicationOnCreateFingerprint.method.addInstructions(
             0,
             "invoke-static/range { p0 .. p0 }, $MATERIAL_YOU_ACCENT->initialize(Landroid/app/Application;)V",
         )
+        markPatchApplied("materialYouAccent", materialYouAccentPatch)
     }
-}
-
-private fun addSettingsEntry() {
-    document("res/xml/preferences_dark_mode.xml").use { document ->
-        val darkMode = document.getElementsByTagName("androidx.preference.ListPreference")
-            .findElementByAttributeValueOrThrow("android:key", "@string/preferences_application_default_night_mode_key")
-        val item = document.createElement("Preference").apply {
-            setAttributeNS(ANDROID, "android:key", PREFERENCE_KEY)
-            setAttributeNS(ANDROID, "android:title", "hxreborn patches")
-            setAttributeNS(ANDROID, "android:icon", "@drawable/ic_settings")
-            setAttributeNS(ANDROID, "android:layout", darkMode.getAttributeNS(ANDROID, "layout"))
-            setAttributeNS(ANDROID, "android:persistent", "false")
-        }
-        darkMode.parentNode.insertBefore(item, darkMode.nextSibling)
-    }
-}
-
-private fun hookPreferenceClick() {
-    val key = PreferenceKeyFingerprint.instructionMatches.first().instruction.getReference<FieldReference>()!!
-    val match = PreferenceClickFingerprint.match()
-    val context = match.classDef.fields.single { it.type == CONTEXT }
-    val (click, registerCopies) = match.method.addFreeRegisters(2)
-    val afterClick = match.instructionMatches.first().index + 1 + registerCopies
-    click.addInstructionsWithLabels(
-        afterClick,
-        """
-            move-object/from16 v0, p0
-            iget-object v1, v0, ${descriptor(key)}
-            iget-object v0, v0, ${descriptor(context)}
-            invoke-static { v1, v0 }, $PATCHES_MENU->openPreference(Ljava/lang/String;$CONTEXT)Z
-            move-result v0
-            if-eqz v0, :stock
-            return-void
-        """,
-        ExternalLabel("stock", click.getInstruction(afterClick)),
-    )
-}
-
-private fun resolveMenuResources() {
-    copyResources("pepper", ResourceGroup("drawable", ACCENT_ICON))
-    mutableClassDefBy(PATCHES_SETTINGS_STYLE).apply {
-        replaceResourceIdStubs(
-            ResourceType.COLOR,
-            mapOf(
-                "pageColorId" to "bg_base_secondary",
-                "cardColorId" to "bg_neutral_primary",
-                "dividerColorId" to "border_neutral_primary",
-                "textColorId" to "text_neutral_primary",
-                "summaryColorId" to "text_neutral_secondary",
-                "accentColorId" to "graphic_accent_brand",
-            ),
-        )
-        replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("backIconId" to "ic_arrow_back_black_24"))
-    }
-    mutableClassDefBy(PATCHES_SETTINGS).replaceResourceIdStubs(
-        ResourceType.STRING,
-        mapOf("navigateUpId" to "abc_action_bar_up_description"),
-    )
 }
 
 private fun resolvePalette() {

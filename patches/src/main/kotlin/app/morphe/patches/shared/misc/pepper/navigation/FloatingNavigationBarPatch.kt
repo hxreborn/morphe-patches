@@ -10,22 +10,20 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.PublicXmlManager
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.pepperNavigationBarExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedGlassNavigationExtensionPatch
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_SETTING_CLASS
 import app.morphe.patches.shared.misc.glass.fillFloatingBarSettings
-import app.morphe.patches.shared.misc.pepper.accent.pepperAccentExtensionPatch
-import app.morphe.patches.shared.misc.smali.addMethod
+import app.morphe.patches.shared.misc.pepper.settings.PATCHES_SETTINGS
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.misc.smali.toJavaClassName
@@ -34,13 +32,11 @@ import app.morphe.util.copyResources
 import app.morphe.util.findElementByAttributeValueOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import org.w3c.dom.Element
 
 private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
@@ -50,15 +46,13 @@ private const val VIEW = "Landroid/view/View;"
 private const val SIDE_MARGIN = "24.0dp"
 private const val PREVIEW_CLASS = "Lapp/hxreborn/extension/pepper/NavigationBarPreview;"
 private const val SECTION_CLASS = "Lapp/hxreborn/extension/pepper/NavigationBarSection;"
-private const val PATCHES_SETTINGS_CLASS = "Lapp/hxreborn/extension/pepper/PatchesSettingsDialog;"
 private const val MENU_BASE_CLASS = "Lapp/hxreborn/extension/shared/patchesmenu/PatchesSettingsDialogBase;"
 private const val VIEW_GROUP = "Landroid/view/ViewGroup;"
-private const val CONTENT_METHOD = "createContent"
-private const val DIALOG_CONTENT_METHOD = "createDialogContent"
 private const val PREVIEW_LAYOUT = "hx_pepper_navigation_preview"
 private const val MAIN_LAYOUT = "activity_main_v2"
 private const val GLASS_MAIN_LAYOUT = "hx_pepper_activity_main_glass"
-private val SETTING_ICONS = FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "navigation", "reset")
+private val SETTING_ICONS = FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "navigation")
+
 private val SETTING_STUBS = mapOf(
     "blurStrengthDp" to "$EXTENSION_CLASS->blurStrengthDp(Landroid/content/Context;)I",
     "tintAlpha" to "$EXTENSION_CLASS->tintAlpha(Landroid/content/Context;)I",
@@ -72,9 +66,17 @@ val floatingNavigationBarPatch: Patch = patch(
     default = false,
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
-    dependsOn(sharedGlassNavigationExtensionPatch, pepperNavigationBarExtensionPatch, pepperAccentExtensionPatch)
+    dependsOn(patchesSettingsPatch, sharedGlassNavigationExtensionPatch, pepperNavigationBarExtensionPatch)
 
     execute {
+        mutableClassDefBy(PATCHES_SETTINGS).replaceStub(
+            "addNavigationSection",
+            2,
+            """
+                invoke-static { p0, p1 }, $SECTION_CLASS->addTo($VIEW_GROUP$MENU_BASE_CLASS)V
+                return-void
+            """,
+        )
         mutableClassDefBy(FLOATING_BAR_SETTING_CLASS).fillFloatingBarSettings(
             "$EXTENSION_CLASS->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;",
             "floating_navigation_bar_",
@@ -174,40 +176,6 @@ val floatingNavigationBarPatch: Patch = patch(
             val view = getInstruction<FiveRegisterInstruction>(insetsIndex).registerC
             addInstruction(insetsIndex + 1, "invoke-static { v$view }, $EXTENSION_CLASS->attach($VIEW)V")
         }
+        markPatchApplied("floatingNavigationBar", floatingNavigationBarPatch)
     }
-    finalize {
-        mutableClassDefByOrNull(PATCHES_SETTINGS_CLASS)?.let(::addNavigationSection)
-    }
-}
-
-private fun addNavigationSection(menu: MutableClass) {
-    val content = menu.methods.single { it.name == CONTENT_METHOD && it.parameterTypes.isEmpty() }
-    menu.methods.remove(content)
-    menu.methods.add(
-        ImmutableMethod(
-            menu.type,
-            DIALOG_CONTENT_METHOD,
-            content.parameters,
-            content.returnType,
-            AccessFlags.PRIVATE.value,
-            content.annotations,
-            content.hiddenApiRestrictions,
-            content.implementation,
-        ).toMutable(),
-    )
-    menu.addMethod(
-        CONTENT_METHOD,
-        emptyList(),
-        content.returnType,
-        content.accessFlags,
-        3,
-        """
-            invoke-direct { p0 }, ${menu.type}->$DIALOG_CONTENT_METHOD()${content.returnType}
-            move-result-object v0
-            move-object v1, v0
-            check-cast v1, $VIEW_GROUP
-            invoke-static { v1, p0 }, $SECTION_CLASS->addTo($VIEW_GROUP$MENU_BASE_CLASS)V
-            return-object v0
-        """,
-    )
 }

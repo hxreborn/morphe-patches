@@ -8,6 +8,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -22,6 +23,8 @@ import app.morphe.patches.shared.misc.pepper.field
 import app.morphe.patches.shared.misc.pepper.isStringConstant
 import app.morphe.patches.shared.misc.pepper.parameterIndexAnnotatedWith
 import app.morphe.patches.shared.misc.pepper.replaceStringConstants
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -68,14 +71,13 @@ private val optionalServiceNames = setOf(
 )
 
 @Suppress("unused")
-val disableTrackingVendorsPatch = patch(
+val disableTrackingVendorsPatch: Patch = patch(
     name = "Disable tracking vendors",
     description = "Blocks optional tracking vendors and SDKs, keeps their privacy switches off and " +
         "withholds the advertising ID.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
-
-    dependsOn(disableAnalyticsPatch)
+    dependsOn(patchesSettingsPatch, disableAnalyticsPatch)
 
     execute {
         val serviceInitializer = ConsentServiceInitializerFingerprint.method
@@ -102,6 +104,7 @@ val disableTrackingVendorsPatch = patch(
                 val request = match.method
                 blankRequestArgument(request, request.parameterIndexAnnotatedWith(ADVERTISING_ID_PARAMETER))
             }
+        markPatchApplied("disableTrackingVendors", disableTrackingVendorsPatch)
     }
 }
 

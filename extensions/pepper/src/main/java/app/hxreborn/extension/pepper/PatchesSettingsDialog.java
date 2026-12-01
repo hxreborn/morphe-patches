@@ -22,8 +22,10 @@ package app.hxreborn.extension.pepper;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.os.Build;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -35,6 +37,9 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
+import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
@@ -67,12 +72,19 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private final PatchesSettingsRows rows;
 
+    private final ScrollView scroll;
+
+    private final String appVersion;
+
     PatchesSettingsDialog(Activity activity) {
         super(activity, createMenuDialog(activity, menuTheme(activity)));
         this.activity = activity;
         this.style = new PatchesSettingsStyle(activity);
         this.rows = new PatchesSettingsRows(activity, this.style);
-        configureRestart(null, PatchSettings.LOG_TAG, null);
+        this.scroll = new ScrollView(activity);
+        this.appVersion = appVersion(activity);
+        configureRestart(null, PatchSettings.LOG_TAG,
+                () -> MenuRestart.restart(activity, PatchSettings.preferences(activity), PatchSettings.LOG_TAG));
     }
 
     private static int menuTheme(Activity activity) {
@@ -87,9 +99,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     void show() {
         Dialog dialog = dialog();
-        ScrollView scroll = new ScrollView(this.activity);
-        refreshContent(scroll);
-        View screen = createScreen(toolbar(), scroll);
+        refreshContent(this.scroll);
+        View screen = createScreen(toolbar(), this.scroll);
         int pageColor = this.style.screenBackground;
         screen.setBackgroundColor(pageColor);
         screen.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applyInsets);
@@ -138,11 +149,56 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         column.setOrientation(LinearLayout.VERTICAL);
         int inset = this.style.dp(SCREEN_INSET_DP);
         column.setPaddingRelative(inset, 0, inset, inset);
-        column.addView(this.rows.sectionHeader(SECTION_TITLE));
-        LinearLayout card = this.rows.card();
-        addAccentRow(card);
-        column.addView(card);
+        if (AppliedPatches.name(AppliedPatches.MATERIAL_YOU_ACCENT) != null) {
+            LinearLayout appearance = this.rows.card();
+            addAccentRow(appearance);
+            addSection(column, SECTION_TITLE, appearance);
+        }
+        addNavigationSection(column, this);
+        LinearLayout about = this.rows.card();
+        this.rows.actionRow(about, "hx_pepper_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
+                () -> confirm(MenuConfirmation.reset(PatchesMenuText.RESET_DESCRIPTION, this::resetToDefaults)));
+        this.rows.valueRow(about, "hx_pepper_ic_info", "App version", this.appVersion);
+        this.rows.valueRow(about, "hx_pepper_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
+        addSection(column, "About", about);
+        LinearLayout applied = this.rows.card();
+        for (String key : AppliedPatches.keys()) {
+            String name = AppliedPatches.name(key);
+            if (name != null) {
+                this.rows.patchRow(applied, name, AppliedPatches.description(key));
+            }
+        }
+        addSection(column, "Applied patches", applied);
         return column;
+    }
+
+    private void addSection(LinearLayout column, String title, LinearLayout card) {
+        if (card.getChildCount() != 0) {
+            column.addView(this.rows.sectionHeader(title));
+            column.addView(card);
+        }
+    }
+
+    private static void addNavigationSection(LinearLayout column, PatchesSettingsDialogBase menu) {
+    }
+
+    private static String appVersion(Activity activity) {
+        try {
+            String version = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
+            return (version != null) ? version : "";
+        } catch (PackageManager.NameNotFoundException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Package info lookup failed for " + activity.getPackageName(), ex);
+            return "";
+        }
+    }
+
+    private void resetToDefaults() {
+        if (!PatchSettings.resetToDefaults(this.activity)) {
+            Toast.makeText(this.activity, "Couldn't save settings. Try again.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        refreshContent(this.scroll);
+        requestRestart();
     }
 
     private void addAccentRow(LinearLayout card) {

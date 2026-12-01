@@ -5,18 +5,22 @@
 package app.morphe.patches.shared.misc.pepper.icons
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
 @Suppress("unused")
-val showEventIconsPatch = patch(
+val showEventIconsPatch: Patch = patch(
     name = "Show event icons",
     description = "Shows event icons in the app icon picker.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
+    dependsOn(patchesSettingsPatch)
 
     execute {
         val match = EventIconVisibilityFingerprint.match()
@@ -31,5 +35,6 @@ val showEventIconsPatch = patch(
             )
         }
         match.method.replaceInstruction(eventFlag.index, "const/16 v$flagRegister, 0x0")
+        markPatchApplied("showEventIcons", showEventIconsPatch)
     }
 }

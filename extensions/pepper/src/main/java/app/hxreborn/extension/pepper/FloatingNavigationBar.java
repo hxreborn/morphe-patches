@@ -32,8 +32,6 @@ public final class FloatingNavigationBar {
 
     static final String ENABLED_KEY = "floating_navigation_bar";
 
-    private static final String PREFERENCES = "hx_pepper_settings";
-
     private static final int OPAQUE_ALPHA = 255;
 
     private static final int BOTTOM_GAP_DP = 8;
@@ -73,7 +71,7 @@ public final class FloatingNavigationBar {
     }
 
     public static SharedPreferences preferences(Context context) {
-        return context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
+        return PatchSettings.preferences(context);
     }
 
     public static int blurStrengthDp(Context context) {

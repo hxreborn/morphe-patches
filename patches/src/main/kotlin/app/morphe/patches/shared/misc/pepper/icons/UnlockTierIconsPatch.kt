@@ -5,10 +5,13 @@
 package app.morphe.patches.shared.misc.pepper.icons
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pepper.field
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -16,11 +19,12 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 private const val TIER_LOAD_COUNT = 4
 
 @Suppress("unused")
-val unlockTierIconsPatch = patch(
+val unlockTierIconsPatch: Patch = patch(
     name = "Unlock tier icons",
     description = "Unlocks membership tier icons in the app icon picker.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
+    dependsOn(patchesSettingsPatch)
 
     execute {
         val match = CustomIconModelsFingerprint.match()
@@ -45,5 +49,6 @@ val unlockTierIconsPatch = patch(
             val register = (load.instruction as OneRegisterInstruction).registerA
             match.method.replaceInstruction(load.index, "sget-object v$register, ${descriptor(defaultTier)}")
         }
+        markPatchApplied("unlockTierIcons", unlockTierIconsPatch)
     }
 }

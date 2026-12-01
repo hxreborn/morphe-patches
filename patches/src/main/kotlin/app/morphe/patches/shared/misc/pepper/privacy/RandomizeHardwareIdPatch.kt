@@ -5,6 +5,7 @@
 package app.morphe.patches.shared.misc.pepper.privacy
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.p0Register
@@ -12,6 +13,8 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.pepperPrivacyExtensionPatch
 import app.morphe.patches.shared.misc.pepper.constructorStoring
 import app.morphe.patches.shared.misc.pepper.field
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.parameterPosition
 import app.morphe.patches.shared.misc.smali.parameterRegister
@@ -23,14 +26,13 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 private const val HARDWARE_ID_EXTENSION = "Lapp/hxreborn/extension/pepper/HardwareId;"
 
 @Suppress("unused")
-val randomizeHardwareIdPatch = patch(
+val randomizeHardwareIdPatch: Patch = patch(
     name = "Randomize hardware ID",
     description = "Replaces the device-derived Pepper ID with one random ID per app installation.",
     default = false,
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
-
-    dependsOn(pepperPrivacyExtensionPatch)
+    dependsOn(patchesSettingsPatch, pepperPrivacyExtensionPatch)
 
     execute {
         PepperApplicationOnCreateFingerprint.method.addInstructions(
@@ -39,6 +41,7 @@ val randomizeHardwareIdPatch = patch(
         )
         randomizeRegisteredHardwareId()
         randomizeHeaderHardwareId()
+        markPatchApplied("randomizeHardwareId", randomizeHardwareIdPatch)
     }
 }
 

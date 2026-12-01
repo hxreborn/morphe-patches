@@ -4,11 +4,14 @@
  */
 package app.morphe.patches.shared.misc.pepper.switches
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.util.findElementByAttributeValueOrThrow
 import org.w3c.dom.Element
 
@@ -19,11 +22,12 @@ private const val CHECK = "M8,12l2.5,2.5L16,9"
 private const val CLOSE = "M9,9l6,6M15,9l-6,6"
 
 @Suppress("unused")
-val materialSwitchesPatch = patch(
+val materialSwitchesPatch: Patch = patch(
     name = "Material 3 switches",
     description = "Styles settings switches with a Material 3 track and check and close icons.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
+    dependsOn(patchesSettingsPatch)
 
     execute {
         writeDrawable(THUMB, switchSelector(THUMB))
@@ -70,6 +74,7 @@ val materialSwitchesPatch = patch(
                 switch.setAttribute("style", "@style/Pepper.Switch")
             }
         }
+        markPatchApplied("material3Switches", materialSwitchesPatch)
     }
 }
 

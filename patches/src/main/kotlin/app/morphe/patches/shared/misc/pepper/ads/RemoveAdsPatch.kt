@@ -8,6 +8,7 @@ import app.morphe.patcher.StringComparisonType.CONTAINS
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
@@ -20,6 +21,8 @@ import app.morphe.patches.shared.misc.ads.failAdMobLoadsPatch
 import app.morphe.patches.shared.misc.extension.sharedSignatureExtensionPatch
 import app.morphe.patches.shared.misc.kotlin.returnUnitEarly
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.signature.spoofSignature
 import app.morphe.patches.shared.misc.smali.parameterRegister
 import com.android.tools.smali.dexlib2.Opcode
@@ -34,13 +37,12 @@ private const val FEED_BANNER_VISIBILITY_FILTER = "AND banners_display_type != ?
     "AND (list_banners_metadata_hidden IS NULL OR list_banners_metadata_hidden != 1)"
 
 @Suppress("unused")
-val removeAdsPatch = patch(
+val removeAdsPatch: Patch = patch(
     name = "Remove ads",
     description = "Removes ad placements and sponsored deals.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
-
-    dependsOn(failAdMobLoadsPatch, removePairipProtectionPatch, sharedSignatureExtensionPatch)
+    dependsOn(patchesSettingsPatch, failAdMobLoadsPatch, removePairipProtectionPatch, sharedSignatureExtensionPatch)
 
     execute {
         if (packageMetadata.packageName == AppCompatibilities.CHOLLOMETRO.packageName) {
@@ -133,5 +135,6 @@ val removeAdsPatch = patch(
                 const/16 ${detailAdSlotsMethod.parameterRegister(DETAIL_SECONDARY_AD_PARAMETER_INDEX)}, 0x0
             """,
         )
+        markPatchApplied("removeAds", removeAdsPatch)
     }
 }

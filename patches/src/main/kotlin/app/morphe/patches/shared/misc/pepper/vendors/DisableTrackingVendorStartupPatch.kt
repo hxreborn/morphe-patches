@@ -4,11 +4,14 @@
  */
 package app.morphe.patches.shared.misc.pepper.vendors
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 
 private const val JOB_PARAMETERS = "Landroid/app/job/JobParameters;"
 private const val CONTEXT = "Landroid/content/Context;"
@@ -37,12 +40,13 @@ private val startupEntryPoints = listOf(
 )
 
 @Suppress("unused")
-val disableTrackingVendorStartupPatch = patch(
+val disableTrackingVendorStartupPatch: Patch = patch(
     name = "Disable tracking vendor startup",
     description = "Stops the Vungle, Adjust and Facebook Audience Network startup providers and " +
         "Google's background event upload jobs from running.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
+    dependsOn(patchesSettingsPatch)
 
     execute {
         val presentEntryPoints = startupEntryPoints.mapNotNull { entryPoint ->
@@ -62,5 +66,6 @@ val disableTrackingVendorStartupPatch = patch(
             )
             if (entryPoint.returnType == "Z") method.returnEarly(false) else method.returnEarly()
         }
+        markPatchApplied("disableTrackingVendorStartup", disableTrackingVendorStartupPatch)
     }
 }

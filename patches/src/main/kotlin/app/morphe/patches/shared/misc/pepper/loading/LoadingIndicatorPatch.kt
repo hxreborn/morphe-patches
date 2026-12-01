@@ -6,6 +6,7 @@ package app.morphe.patches.shared.misc.pepper.loading
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.Match
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -13,6 +14,8 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.sharedLoadingIndicatorShapesExtensionPatch
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceMethod
@@ -34,12 +37,12 @@ private val loadingIndicatorExtensionPatch = patch {
 }
 
 @Suppress("unused")
-val loadingIndicatorPatch = patch(
+val loadingIndicatorPatch: Patch = patch(
     name = "Material 3 loading indicator",
     description = "Shows morphing Material 3 Expressive shapes while pages and lists load.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
-    dependsOn(loadingIndicatorExtensionPatch)
+    dependsOn(patchesSettingsPatch, loadingIndicatorExtensionPatch)
 
     execute {
         mutableClassDefBy(LOADING_DRAWABLE).replaceResourceIdStubs(
@@ -79,6 +82,7 @@ val loadingIndicatorPatch = patch(
         }
 
         replaceComposeSpinners()
+        markPatchApplied("material3LoadingIndicator", loadingIndicatorPatch)
     }
 }
 

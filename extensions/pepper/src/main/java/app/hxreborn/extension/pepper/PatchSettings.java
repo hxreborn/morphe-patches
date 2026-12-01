@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.pepper;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 
@@ -50,6 +51,11 @@ final class PatchSettings {
             editor.remove(MATERIAL_YOU);
         }
         return editor.commit();
+    }
+
+    @SuppressLint("ApplySharedPref")
+    static boolean resetToDefaults(Context context) {
+        return preferences(context).edit().clear().commit();
     }
 
 }

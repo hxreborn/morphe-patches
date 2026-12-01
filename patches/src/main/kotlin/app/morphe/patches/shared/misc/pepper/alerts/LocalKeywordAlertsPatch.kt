@@ -7,6 +7,7 @@ package app.morphe.patches.shared.misc.pepper.alerts
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -19,6 +20,8 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.pepperLocalAlertsExtensionPatch
 import app.morphe.patches.shared.misc.pepper.field
 import app.morphe.patches.shared.misc.pepper.privacy.PepperApplicationOnCreateFingerprint
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.requireStandardInstall
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
@@ -62,13 +65,14 @@ private val registerComponentsPatch = patch {
 }
 
 @Suppress("unused")
-val localKeywordAlertsPatch = patch(
+val localKeywordAlertsPatch: Patch = patch(
     name = "Local keyword alerts",
     description = "Saves keyword alerts on the device while signed out, notifies you about new matching deals " +
         "and lists them in the main screen menu. " +
         "Requires a standard install.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
+    dependsOn(patchesSettingsPatch)
     availability(requireStandardInstall)
 
     dependsOn(pepperLocalAlertsExtensionPatch, registerComponentsPatch)
@@ -85,6 +89,7 @@ val localKeywordAlertsPatch = patch(
             0,
             "invoke-static/range { p0 .. p0 }, $LOCAL_ALERTS->initialize(Landroid/app/Application;)V",
         )
+        markPatchApplied("localKeywordAlerts", localKeywordAlertsPatch)
     }
 }
 

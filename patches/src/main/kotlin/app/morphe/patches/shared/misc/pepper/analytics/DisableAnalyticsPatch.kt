@@ -5,6 +5,7 @@
 package app.morphe.patches.shared.misc.pepper.analytics
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.encodedValue.MutableStringEncodedValue
@@ -15,6 +16,8 @@ import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
 import app.morphe.patches.shared.misc.pepper.replaceStringConstants
+import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
+import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 
 private const val BLOCKED_ANALYTICS_REPORT_URL = "http://127.0.0.1:1/pepper-analytics"
 private const val BLOCKED_ITERABLE_ENDPOINT = "http://127.0.0.1:1/iterable-api/"
@@ -41,13 +44,13 @@ internal fun MutableMethod.returnWorkSuccess(successType: String) {
 }
 
 @Suppress("unused")
-val disableAnalyticsPatch = patch(
+val disableAnalyticsPatch: Patch = patch(
     name = "Disable analytics",
     description = "Stops usage, crash and engagement reports.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
-
     dependsOn(
+        patchesSettingsPatch,
         disableAnalyticsCollectionPatch,
         deactivateFirebaseAnalyticsPatch,
         disableCrashlyticsCollectionPatch,
@@ -84,5 +87,6 @@ val disableAnalyticsPatch = patch(
             listOf(USERCENTRICS_EVENTS_ENDPOINT, USERCENTRICS_EVENTS_ENDPOINT_EU),
             BLOCKED_USERCENTRICS_EVENTS_ENDPOINT,
         )
+        markPatchApplied("disableAnalytics", disableAnalyticsPatch)
     }
 }
