@@ -42,6 +42,8 @@ public final class AppliedPatchRowsTest {
 
     private static final String DESCRIPTION = "Explains the selected feature. Includes its full caveat on another line. Needs no shortened text.";
 
+    private static final String ICON = "hx_liftoff_ic_premium";
+
     private static final float EXPANDED_ROTATION = 180f;
 
     @Test
@@ -89,7 +91,7 @@ public final class AppliedPatchRowsTest {
         Context context = RuntimeEnvironment.getApplication();
         SettingsRows rows = new SettingsRows(context, new SettingsStyle(context, new TextView(context)));
         LinearLayout card = rows.card();
-        rows.expandableRow(card, TITLE, description);
+        rows.expandableRow(card, ICON, TITLE, description);
         return (LinearLayout) card.getChildAt(0);
     }
 
