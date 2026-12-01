@@ -40,11 +40,14 @@ final class BottomSpace implements ViewTreeObserver.OnGlobalLayoutListener {
 
     private final PageEdgeFill edgeFill;
 
+    private final int barGap;
+
     private int reserved;
 
-    BottomSpace(View bar, ViewGroup content) {
+    BottomSpace(View bar, ViewGroup content, int barGap) {
         this.bar = bar;
         this.content = content;
+        this.barGap = barGap;
         this.contentPadding = content.getPaddingBottom();
         this.edgeFill = (content.getForeground() == null) ? new PageEdgeFill(content, this.contentPadding) : null;
         if (this.edgeFill != null) {
@@ -65,7 +68,7 @@ final class BottomSpace implements ViewTreeObserver.OnGlobalLayoutListener {
         for (int index = 0; index < this.content.getChildCount(); index++) {
             scrolls |= reserve(this.content.getChildAt(index));
         }
-        final int bottom = this.contentPadding + (scrolls ? 0 : this.reserved);
+        final int bottom = this.contentPadding + (scrolls ? 0 : this.reserved - this.barGap);
         if (this.content.getPaddingBottom() != bottom) {
             this.content.setPadding(this.content.getPaddingLeft(), this.content.getPaddingTop(),
                     this.content.getPaddingRight(), bottom);

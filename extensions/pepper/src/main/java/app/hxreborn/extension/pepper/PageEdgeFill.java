@@ -20,13 +20,11 @@
  */
 package app.hxreborn.extension.pepper;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
 import android.annotation.TargetApi;
-import android.app.Activity;
-import android.content.Context;
-import android.content.ContextWrapper;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
@@ -36,6 +34,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.PixelCopy;
 import android.view.View;
@@ -49,6 +48,8 @@ final class PageEdgeFill extends Drawable {
     private static final int SAMPLE_ABOVE_DP = 16;
 
     private static final long SAMPLE_DELAY_MS = 120;
+
+    private static final long RESAMPLE_INTERVAL_MS = 1000;
 
     private final ViewGroup content;
 
@@ -68,7 +69,9 @@ final class PageEdgeFill extends Drawable {
 
     private Bitmap fill;
 
-    private boolean scheduled;
+    private int[] fillColors;
+
+    private long sampleAt;
 
     private boolean copying;
 
@@ -79,11 +82,20 @@ final class PageEdgeFill extends Drawable {
     }
 
     void refresh() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || this.scheduled || reserved() <= 0) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || reserved() <= 0) {
             return;
         }
-        this.scheduled = true;
-        this.content.postDelayed(this.sample, SAMPLE_DELAY_MS);
+        scheduleSample(SAMPLE_DELAY_MS);
+    }
+
+    private void scheduleSample(long delayMs) {
+        final long sampleAt = SystemClock.uptimeMillis() + delayMs;
+        if (this.sampleAt != 0 && this.sampleAt <= sampleAt) {
+            return;
+        }
+        this.content.removeCallbacks(this.sample);
+        this.sampleAt = sampleAt;
+        this.content.postDelayed(this.sample, delayMs);
     }
 
     @Override
@@ -103,8 +115,8 @@ final class PageEdgeFill extends Drawable {
 
     @TargetApi(Build.VERSION_CODES.O)
     private void copyRow() {
-        this.scheduled = false;
-        final Window window = windowOf(this.content.getContext());
+        this.sampleAt = 0;
+        final Window window = FloatingNavigationBar.windowOf(this.content.getContext());
         final int width = this.content.getWidth();
         final int reserved = reserved();
         if (this.copying || window == null || width <= 0 || reserved <= 0 || !this.content.isAttachedToWindow()
@@ -126,9 +138,9 @@ final class PageEdgeFill extends Drawable {
             PixelCopy.request(window, this.source, target, (result) -> {
                 this.copying = false;
                 if (result == PixelCopy.SUCCESS) {
-                    this.fill = backgroundRow(target);
-                    this.content.invalidate();
+                    showRow(backgroundColors(target));
                 }
+                scheduleSample(RESAMPLE_INTERVAL_MS);
             }, new Handler(Looper.getMainLooper()));
         } catch (IllegalArgumentException ex) {
             this.copying = false;
@@ -136,7 +148,16 @@ final class PageEdgeFill extends Drawable {
         }
     }
 
-    private static Bitmap backgroundRow(Bitmap row) {
+    private void showRow(int[] colors) {
+        if (Arrays.equals(colors, this.fillColors)) {
+            return;
+        }
+        this.fillColors = colors;
+        this.fill = Bitmap.createBitmap(colors, colors.length, 1, Bitmap.Config.ARGB_8888);
+        this.content.invalidate();
+    }
+
+    private static int[] backgroundColors(Bitmap row) {
         final int width = row.getWidth();
         final int[] colors = new int[width];
         row.getPixels(colors, 0, width, 0, 0, width, 1);
@@ -152,7 +173,7 @@ final class PageEdgeFill extends Drawable {
         for (int index = leftEnd; index <= rightStart; index++) {
             colors[index] = dominant;
         }
-        return Bitmap.createBitmap(colors, width, 1, Bitmap.Config.ARGB_8888);
+        return colors;
     }
 
     private static int dominantColor(int[] colors) {
@@ -169,17 +190,6 @@ final class PageEdgeFill extends Drawable {
             }
         }
         return dominant;
-    }
-
-    private static Window windowOf(Context context) {
-        Context current = context;
-        while (current instanceof ContextWrapper wrapper) {
-            if (current instanceof Activity activity) {
-                return activity.getWindow();
-            }
-            current = wrapper.getBaseContext();
-        }
-        return null;
     }
 
     @Override

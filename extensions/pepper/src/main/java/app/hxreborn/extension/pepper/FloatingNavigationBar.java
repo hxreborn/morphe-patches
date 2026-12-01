@@ -20,10 +20,14 @@
  */
 package app.hxreborn.extension.pepper;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 
 import app.hxreborn.extension.shared.glass.LabelsSetting;
 
@@ -95,6 +99,7 @@ public final class FloatingNavigationBar {
                 || !(bar.getLayoutParams() instanceof ViewGroup.MarginLayoutParams baseMargins)) {
             return;
         }
+        enforceNavigationBarContrast(navigation.getContext());
         final int paddingBottom = navigation.getPaddingBottom();
         final int sideMargin = baseMargins.getMarginStart();
         final int gap = Math.round(BOTTOM_GAP_DP * navigation.getResources().getDisplayMetrics().density);
@@ -115,8 +120,26 @@ public final class FloatingNavigationBar {
         });
         navigation.requestApplyInsets();
         if (navigation.getRootView().findViewById(contentId()) instanceof ViewGroup content) {
-            navigation.getViewTreeObserver().addOnGlobalLayoutListener(new BottomSpace(bar, content));
+            navigation.getViewTreeObserver().addOnGlobalLayoutListener(new BottomSpace(bar, content, gap));
         }
+    }
+
+    private static void enforceNavigationBarContrast(Context context) {
+        final Window window = windowOf(context);
+        if (window != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.setNavigationBarContrastEnforced(true);
+        }
+    }
+
+    static Window windowOf(Context context) {
+        Context current = context;
+        while (current instanceof ContextWrapper wrapper) {
+            if (current instanceof Activity activity) {
+                return activity.getWindow();
+            }
+            current = wrapper.getBaseContext();
+        }
+        return null;
     }
 
 }

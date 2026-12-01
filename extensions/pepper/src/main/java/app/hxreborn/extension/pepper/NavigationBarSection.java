@@ -77,7 +77,7 @@ public final class NavigationBarSection {
     private void addRows(LinearLayout card) {
         boolean enabled = FloatingNavigationBar.isEnabledInSettings(this.activity);
         this.rows.switchRow(card, SWITCH_ICON, SWITCH_TITLE, SWITCH_DESCRIPTION, enabled,
-                this.menu.setting(FloatingNavigationBar.ENABLED_KEY, RestartPolicy.REQUIRED,
+                this.menu.setting(FloatingNavigationBar.ENABLED_KEY, RestartPolicy.ON_LEAVE,
                         () -> FloatingNavigationBar.isEnabledInSettings(this.activity)),
                 (checked) -> {
                     FloatingNavigationBar.setEnabledInSettings(this.activity, checked);
