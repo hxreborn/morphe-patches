@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.theme;
 
 import android.app.AlertDialog;
 import android.widget.LinearLayout;
@@ -26,6 +26,7 @@ import android.widget.Toast;
 
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.ultimea.settings.PatchesSettingsActivity;
 
 final class ThemeChoice {
 

@@ -28,7 +28,6 @@ import android.bluetooth.BluetoothGatt;
 import android.bluetooth.BluetoothGattCharacteristic;
 import android.bluetooth.BluetoothProfile;
 import android.os.Looper;
-
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Test;

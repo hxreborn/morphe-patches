@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.settings;
 
 import java.lang.ref.WeakReference;
 
@@ -29,6 +29,7 @@ import android.content.Intent;
 
 import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.ultimea.AppliedPatches;
 
 @SuppressWarnings("unused")
 public final class PatchesMenu {
@@ -40,7 +41,7 @@ public final class PatchesMenu {
     private PatchesMenu() {
     }
 
-    static void attach(Application application) {
+    public static void attach(Application application) {
         application.registerActivityLifecycleCallbacks(new ActivityCallbacksAdapter() {
             @Override
             public void onActivityResumed(Activity activity) {

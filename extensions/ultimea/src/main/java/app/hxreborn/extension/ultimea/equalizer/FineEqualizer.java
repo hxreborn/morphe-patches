@@ -53,8 +53,6 @@ import org.json.JSONObject;
 
 import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
 import app.hxreborn.extension.ultimea.AppliedPatches;
-import app.hxreborn.extension.ultimea.EqualizerStyle;
-import app.hxreborn.extension.ultimea.HostStyle;
 
 @SuppressWarnings("unused")
 public final class FineEqualizer extends ActivityCallbacksAdapter {

@@ -20,8 +20,8 @@
  */
 package app.hxreborn.extension.ultimea.equalizer;
 
-import org.junit.Test;
 import org.junit.Assert;
+import org.junit.Test;
 
 public class EqualizerHistoryTest {
 

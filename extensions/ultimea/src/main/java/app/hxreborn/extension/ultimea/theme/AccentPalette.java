@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.theme;
 
 import java.util.Locale;
 import java.util.regex.Pattern;
@@ -33,8 +33,12 @@ import android.graphics.ColorSpace;
 import android.os.Build;
 import android.util.Log;
 
+import app.hxreborn.extension.ultimea.PatchSettings;
+
 @SuppressLint("UseRequiresApi")
-final class AccentPalette {
+public final class AccentPalette {
+
+    public static final String PREFERENCE_KEY = "accent_color";
 
     static final String STOCK = "";
 
@@ -47,8 +51,6 @@ final class AccentPalette {
     static final int STOCK_LIGHT_SURFACE = 0xffeee5f7;
 
     static final int STOCK_DARK_SURFACE = 0xff332343;
-
-    static final String PREFERENCE_KEY = "accent_color";
 
     private static final int RGB_MASK = 0x00ffffff;
 
@@ -67,7 +69,7 @@ final class AccentPalette {
     private AccentPalette() {
     }
 
-    static String getPreset(Context context) {
+    public static String getPreset(Context context) {
         if (context == null) {
             return STOCK;
         }
@@ -130,7 +132,7 @@ final class AccentPalette {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
     }
 
-    static String label(Context context) {
+    public static String label(Context context) {
         String preset = getPreset(context);
         if (STOCK.equals(preset)) {
             return "ULTIMEA purple";

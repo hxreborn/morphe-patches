@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.settings;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -33,7 +33,9 @@ import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.widget.Switch;
 
-final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
+import app.hxreborn.extension.ultimea.theme.AccentColor;
+
+public final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
     private static final int DARK_SCREEN_BACKGROUND = 0xFF121212;
 
@@ -59,7 +61,7 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
 
     private final Context context;
 
-    SettingsStyle(Context context) {
+    public SettingsStyle(Context context) {
         this(context, isDark(context));
     }
 

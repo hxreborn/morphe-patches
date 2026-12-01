@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.theme;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -36,6 +36,9 @@ import android.view.Window;
 import android.widget.LinearLayout;
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import app.hxreborn.extension.ultimea.PatchSettings;
+import app.hxreborn.extension.ultimea.settings.PatchesSettingsActivity;
 
 @SuppressWarnings("unused")
 public final class ThemeSettings {

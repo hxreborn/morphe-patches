@@ -18,11 +18,10 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.equalizer;
 
 import android.content.Context;
 import android.content.res.Configuration;
-
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Test;
@@ -32,6 +31,11 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
+
+import app.hxreborn.extension.ultimea.AppliedPatches;
+import app.hxreborn.extension.ultimea.PatchSettings;
+import app.hxreborn.extension.ultimea.theme.AccentColor;
+import app.hxreborn.extension.ultimea.theme.AccentPaletteFixtures;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 31, shadows = EqualizerStyleTest.AppliedFlagsShadow.class)
@@ -51,16 +55,15 @@ public class EqualizerStyleTest {
     public void followsCustomAccentInLightAndDark() {
         Assert.assertTrue(AccentColor.isPatched());
         Context context = RuntimeEnvironment.getApplication();
-        Assert.assertTrue(AccentPalette.setPreset(context, AccentPalette.Fixed.BLUE.preset));
+        Assert.assertTrue(AccentPaletteFixtures.selectBlue(context));
         for (int night : new int[] { Configuration.UI_MODE_NIGHT_NO, Configuration.UI_MODE_NIGHT_YES }) {
             Configuration configuration = new Configuration(context.getResources().getConfiguration());
             configuration.uiMode = (configuration.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | night;
             Context themed = context.createConfigurationContext(configuration);
             boolean dark = night == Configuration.UI_MODE_NIGHT_YES;
             EqualizerStyle style = new EqualizerStyle(themed);
-            Assert.assertEquals(AccentPalette.primary(themed, dark), style.buttonText);
-            Assert.assertNotEquals(dark ? AccentPalette.STOCK_DARK_PRIMARY : AccentPalette.STOCK_LIGHT_PRIMARY,
-                    style.buttonText);
+            Assert.assertEquals(AccentPaletteFixtures.primary(themed, dark), style.buttonText);
+            Assert.assertNotEquals(AccentPaletteFixtures.stockPrimary(dark), style.buttonText);
         }
     }
 

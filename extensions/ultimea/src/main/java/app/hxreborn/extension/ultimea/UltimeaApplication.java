@@ -22,6 +22,8 @@ package app.hxreborn.extension.ultimea;
 
 import android.app.Application;
 
+import app.hxreborn.extension.ultimea.settings.PatchesMenu;
+
 @SuppressWarnings("unused")
 public final class UltimeaApplication extends Application {
 

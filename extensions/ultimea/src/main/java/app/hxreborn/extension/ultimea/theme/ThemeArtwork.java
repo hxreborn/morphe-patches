@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.theme;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -29,6 +29,8 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.util.Base64;
 import android.util.Log;
+
+import app.hxreborn.extension.ultimea.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class ThemeArtwork {

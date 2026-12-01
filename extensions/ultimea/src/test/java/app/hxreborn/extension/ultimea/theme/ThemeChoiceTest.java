@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.theme;
 
 import android.app.AlertDialog;
 import android.os.Looper;
@@ -32,6 +32,9 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowAlertDialog;
+
+import app.hxreborn.extension.ultimea.PatchSettings;
+import app.hxreborn.extension.ultimea.settings.PatchesSettingsActivity;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 28, 30 })

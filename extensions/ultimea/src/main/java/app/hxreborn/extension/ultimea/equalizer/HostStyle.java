@@ -18,48 +18,51 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.equalizer;
 
 import android.content.Context;
 import android.graphics.Color;
 
-public final class HostStyle {
+import app.hxreborn.extension.ultimea.settings.SettingsStyle;
+import app.hxreborn.extension.ultimea.theme.AccentColor;
 
-    public static final int INSET_DP = 16;
+final class HostStyle {
 
-    public static final int DIALOG_INSET_DP = 24;
+    static final int INSET_DP = 16;
 
-    public static final int GAP_DP = 12;
+    static final int DIALOG_INSET_DP = 24;
 
-    public static final int CARD_RADIUS_DP = 16;
+    static final int GAP_DP = 12;
 
-    public static final int TOUCH_DP = 48;
+    static final int CARD_RADIUS_DP = 16;
 
-    public static final int PILL_WIDTH_DP = 80;
+    static final int TOUCH_DP = 48;
 
-    public static final int PILL_HEIGHT_DP = 36;
+    static final int PILL_WIDTH_DP = 80;
 
-    public static final int PILL_GAP_DP = 12;
+    static final int PILL_HEIGHT_DP = 36;
 
-    public static final float POWER_TILE_HEIGHT_RATIO = 64f / 300f;
+    static final int PILL_GAP_DP = 12;
 
-    public static final int VOLUME_ROW_DP = 96;
+    static final float POWER_TILE_HEIGHT_RATIO = 64f / 300f;
 
-    public static final int TITLE_SP = 24;
+    static final int VOLUME_ROW_DP = 96;
 
-    public static final int CARD_TITLE_SP = 20;
+    static final int TITLE_SP = 24;
 
-    public static final int PRESET_HEIGHT_DP = 80;
+    static final int CARD_TITLE_SP = 20;
 
-    public static final int BODY_SP = 17;
+    static final int PRESET_HEIGHT_DP = 80;
 
-    public static final int CAPTION_SP = 14;
+    static final int BODY_SP = 17;
 
-    public static final int TAB_SP = 24;
+    static final int CAPTION_SP = 14;
 
-    public static final int GRAPH_HEIGHT_DP = 360;
+    static final int TAB_SP = 24;
 
-    public static final float DISABLED_OPACITY = .38f;
+    static final int GRAPH_HEIGHT_DP = 360;
+
+    static final float DISABLED_OPACITY = .38f;
 
     private static final int DARK_PAGE = 0xff111111;
 
@@ -89,35 +92,35 @@ public final class HostStyle {
 
     private static final int PILL_INK = 0xff525252;
 
-    public final boolean dark;
+    final boolean dark;
 
-    public final int background;
+    final int background;
 
-    public final int surface;
+    final int surface;
 
-    public final int inactiveCard;
+    final int inactiveCard;
 
-    public final int barTrack;
+    final int barTrack;
 
-    public final int barFill;
+    final int barFill;
 
-    public final int text;
+    final int text;
 
-    public final int secondaryText;
+    final int secondaryText;
 
-    public final int accent;
+    final int accent;
 
-    public final int selectedSurface;
+    final int selectedSurface;
 
-    public final int ripple;
+    final int ripple;
 
-    public final int dialogTheme;
+    final int dialogTheme;
 
-    public final int pill = PILL;
+    final int pill = PILL;
 
-    public final int pillInk = PILL_INK;
+    final int pillInk = PILL_INK;
 
-    public HostStyle(Context context) {
+    HostStyle(Context context) {
         SettingsStyle settings = new SettingsStyle(context);
         EqualizerStyle controls = new EqualizerStyle(context);
         this.dark = settings.dark;

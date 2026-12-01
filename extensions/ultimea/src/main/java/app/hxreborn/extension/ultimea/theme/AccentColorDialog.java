@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.theme;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,8 +51,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.ultimea.PatchSettings;
+import app.hxreborn.extension.ultimea.settings.SettingsStyle;
 
-final class AccentColorDialog {
+public final class AccentColorDialog {
 
     private static final int COLUMNS = 4;
 
@@ -120,7 +122,7 @@ final class AccentColorDialog {
         this.custom = new EditText(activity);
     }
 
-    static void show(Activity activity, RestartSetting change) {
+    public static void show(Activity activity, RestartSetting change) {
         if (!activity.isFinishing() && !activity.isDestroyed()) {
             new AccentColorDialog(activity, change).show();
         }

@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.theme;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -32,6 +32,9 @@ import java.nio.ByteOrder;
 import android.app.Activity;
 import android.content.Context;
 import android.util.Log;
+
+import app.hxreborn.extension.ultimea.AppliedPatches;
+import app.hxreborn.extension.ultimea.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class AccentColor {

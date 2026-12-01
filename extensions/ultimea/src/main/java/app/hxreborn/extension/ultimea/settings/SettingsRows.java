@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.settings;
 
 import android.content.Context;
 import android.view.View;
@@ -29,7 +29,7 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
-final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
+public final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
     private static final int ROW_VERTICAL_PADDING_DP = 14;
 

@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea;
+package app.hxreborn.extension.ultimea.settings;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -44,6 +44,11 @@ import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.ultimea.AppliedPatches;
+import app.hxreborn.extension.ultimea.BuildConfig;
+import app.hxreborn.extension.ultimea.PatchSettings;
+import app.hxreborn.extension.ultimea.theme.AccentColorDialog;
+import app.hxreborn.extension.ultimea.theme.AccentPalette;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
@@ -211,11 +216,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return column;
     }
 
-    SettingsRows menuRows() {
+    public SettingsRows menuRows() {
         return this.rows;
     }
 
-    void refreshSettings() {
+    public void refreshSettings() {
         refreshContent();
     }
 

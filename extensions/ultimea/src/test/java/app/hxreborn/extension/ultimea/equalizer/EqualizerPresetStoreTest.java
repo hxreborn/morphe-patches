@@ -26,8 +26,8 @@ import java.util.Collections;
 import java.util.List;
 
 import android.app.Application;
-import org.json.JSONException;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Assert;
