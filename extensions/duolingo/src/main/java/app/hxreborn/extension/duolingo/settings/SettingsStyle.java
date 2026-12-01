@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.duolingo;
+package app.hxreborn.extension.duolingo.settings;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -44,6 +44,8 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Checkable;
 import android.widget.Switch;
 import android.widget.TextView;
+
+import app.hxreborn.extension.duolingo.PatchSettings;
 
 final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 

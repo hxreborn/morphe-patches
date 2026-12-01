@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.duolingo;
+package app.hxreborn.extension.duolingo.settings;
 
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,6 +26,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
+import app.hxreborn.extension.duolingo.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 

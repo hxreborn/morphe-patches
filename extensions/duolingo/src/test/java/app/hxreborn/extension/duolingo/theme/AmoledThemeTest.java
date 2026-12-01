@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.duolingo;
+package app.hxreborn.extension.duolingo.theme;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotSame;
@@ -34,6 +34,10 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+
+import app.hxreborn.extension.duolingo.AppliedPatches;
+import app.hxreborn.extension.duolingo.EveryPatchApplied;
+import app.hxreborn.extension.duolingo.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
 public final class AmoledThemeTest {

@@ -18,10 +18,12 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.duolingo;
+package app.hxreborn.extension.duolingo.theme;
 
 import android.content.Context;
 import android.content.res.Configuration;
+
+import app.hxreborn.extension.duolingo.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class AmoledTheme {
