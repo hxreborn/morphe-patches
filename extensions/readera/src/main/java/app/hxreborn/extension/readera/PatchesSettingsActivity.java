@@ -36,6 +36,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.readera.settings.PatchIcons;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
@@ -58,6 +59,14 @@ public final class PatchesSettingsActivity
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
     private static final int DIALOG_THEME = android.R.style.Theme_DeviceDefault_Dialog_Alert;
+
+    private static final int RESET_TOP_MARGIN_DP = 24;
+
+    private static final String RESET_TITLE = "Reset to defaults";
+
+    private static final String APP_THEME_TITLE = "App theme";
+
+    private static final String LIBRARY_FULL_SCREEN_TITLE = "Library full screen";
 
     private static final String RESET_DESCRIPTION = "Turns footnotes and header skipping back on, the screen lock "
             + "off, and the theme and accent back to their defaults.";
@@ -140,15 +149,15 @@ public final class PatchesSettingsActivity
             }
         }
         LinearLayout appearance = this.rows.card();
-        if (explanations.containsKey("App theme")) {
-            this.rows.choiceRow(appearance, "theme", "App theme", explanations.get("App theme"),
-                    AppTheme.amoledSelected(this) ? "AMOLED ▾" : "Stock ▾",
+        if (explanations.containsKey(APP_THEME_TITLE)) {
+            this.rows.choiceRow(appearance, PatchIcons.of(APP_THEME_TITLE), APP_THEME_TITLE,
+                    explanations.get(APP_THEME_TITLE), AppTheme.amoledSelected(this) ? "AMOLED ▾" : "Stock ▾",
                     setting(AppTheme.THEME, RestartPolicy.REQUIRED, () -> AppTheme.amoledSelected(this)),
                     this::showThemeMenu);
         }
         if (explanations.containsKey(AccentColor.TITLE)) {
-            this.rows.choiceRow(appearance, "palette", AccentColor.TITLE, explanations.get(AccentColor.TITLE),
-                    AccentPalette.label(AccentPalette.getPreset(this)) + " ▾",
+            this.rows.choiceRow(appearance, PatchIcons.of(AccentColor.TITLE), AccentColor.TITLE,
+                    explanations.get(AccentColor.TITLE), AccentPalette.label(AccentPalette.getPreset(this)) + " ▾",
                     setting(AccentPalette.PREFERENCE_KEY, RestartPolicy.REQUIRED, () -> AccentPalette.getPreset(this)),
                     (view, change) -> new AccentColorDialog(this, this.style, DIALOG_THEME, () -> onAccentSaved(change))
                         .show());
@@ -157,17 +166,15 @@ public final class PatchesSettingsActivity
 
         LinearLayout speech = this.rows.card();
         if (explanations.containsKey(SpeechScreenLock.TITLE)) {
-            this.rows.switchRow(speech, "lock", SpeechScreenLock.TITLE, explanations.get(SpeechScreenLock.TITLE),
-                    SpeechScreenLock.active(this),
+            this.rows.switchRow(speech, PatchIcons.of(SpeechScreenLock.TITLE), SpeechScreenLock.TITLE,
+                    explanations.get(SpeechScreenLock.TITLE), SpeechScreenLock.active(this),
                     setting(SpeechScreenLock.PREFERENCE, RestartPolicy.LIVE, () -> SpeechScreenLock.enabled(this)),
-                    (button, enabled) -> SpeechScreenLock.onSwitchToggled(this, enabled));
+                    (enabled) -> SpeechScreenLock.onSwitchToggled(this, enabled));
         }
-        addMirror(speech, explanations, "footnote", "Read footnotes aloud", PatchSettings.FOOTNOTES,
-                RestartPolicy.LIVE);
-        addMirror(speech, explanations, "headers", "Skip headers and footers", PatchSettings.SKIP_HEADERS,
-                RestartPolicy.LIVE);
+        addMirror(speech, explanations, "Read footnotes aloud", PatchSettings.FOOTNOTES, RestartPolicy.LIVE);
+        addMirror(speech, explanations, "Skip headers and footers", PatchSettings.SKIP_HEADERS, RestartPolicy.LIVE);
         if (explanations.containsKey(SpeechFilterSettings.TITLE)) {
-            this.rows.choiceRow(speech, "omit", SpeechFilterSettings.TITLE,
+            this.rows.choiceRow(speech, PatchIcons.of(SpeechFilterSettings.TITLE), SpeechFilterSettings.TITLE,
                     explanations.get(SpeechFilterSettings.TITLE), SpeechFilterSettings.count(this) + " ›",
                     setting(SpeechFilterSettings.OMITTED_TEXT, RestartPolicy.LIVE,
                             () -> PatchSettings.speechPreferences(this)
@@ -180,8 +187,9 @@ public final class PatchesSettingsActivity
         addSection(column, "Read aloud", speech);
 
         LinearLayout library = this.rows.card();
-        if (explanations.containsKey("Library full screen")) {
-            this.rows.choiceRow(library, "fullscreen", "Library full screen", explanations.get("Library full screen"),
+        if (explanations.containsKey(LIBRARY_FULL_SCREEN_TITLE)) {
+            this.rows.choiceRow(library, PatchIcons.of(LIBRARY_FULL_SCREEN_TITLE), LIBRARY_FULL_SCREEN_TITLE,
+                    explanations.get(LIBRARY_FULL_SCREEN_TITLE),
                     PatchSettings.nativeEnabled(PatchSettings.FULL_LIBRARY, false) ? "Always ▾" : "Never ▾",
                     setting(PatchSettings.FULL_LIBRARY, RestartPolicy.LIVE,
                             () -> PatchSettings.nativeEnabled(PatchSettings.FULL_LIBRARY, false)),
@@ -189,15 +197,18 @@ public final class PatchesSettingsActivity
         }
         addSection(column, "Library", library);
 
+        LinearLayout.LayoutParams resetParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        resetParams.topMargin = this.style.dp(RESET_TOP_MARGIN_DP);
+        column.addView(this.rows.resetButton(RESET_TITLE, this::confirmReset), resetParams);
+
         LinearLayout about = this.rows.card();
-        this.rows.actionRow(about, "reset", "Reset to defaults", RESET_DESCRIPTION, this::confirmReset);
-        this.rows.valueRow(about, "info", "App version", appVersion());
-        this.rows.valueRow(about, "bundle", "Patch bundle", BuildConfig.BUNDLE_VERSION);
+        this.rows.versionRows(about, "info", "extension", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
 
         LinearLayout applied = this.rows.card();
         for (Map.Entry<String, String> patch : explanations.entrySet()) {
-            this.rows.appliedRow(applied, patch.getKey(), patch.getValue());
+            this.rows.patchRow(applied, PatchIcons.of(patch.getKey()), patch.getKey(), patch.getValue());
         }
         addSection(column, "Applied patches", applied);
         return column;
@@ -229,8 +240,9 @@ public final class PatchesSettingsActivity
     private void showFullScreenMenu(View anchor, RestartSetting change) {
         boolean enabled = PatchSettings.nativeEnabled(PatchSettings.FULL_LIBRARY, false);
         new MaterialMenu(this, this.style).show(anchor,
-                new MaterialMenu.Item("Never", "fullscreenExit", !enabled, () -> setLibraryFullScreen(false, change)),
-                new MaterialMenu.Item("Always", "fullscreen", enabled, () -> setLibraryFullScreen(true, change)));
+                new MaterialMenu.Item("Never", "ic_fullscreen_exit", !enabled,
+                        () -> setLibraryFullScreen(false, change)),
+                new MaterialMenu.Item("Always", "ic_fullscreen", enabled, () -> setLibraryFullScreen(true, change)));
     }
 
     private void setLibraryFullScreen(boolean enabled, RestartSetting change) {
@@ -245,12 +257,13 @@ public final class PatchesSettingsActivity
         this.scroll.post(() -> this.scroll.scrollTo(0, position));
     }
 
-    private void addMirror(LinearLayout card, Map<String, String> applied, String icon, String title, String key,
+    private void addMirror(LinearLayout card, Map<String, String> applied, String title, String key,
             RestartPolicy policy) {
         if (applied.containsKey(title)) {
-            this.rows.switchRow(card, icon, title, applied.get(title), PatchSettings.nativeEnabled(key, true),
+            this.rows.switchRow(card, PatchIcons.of(title), title, applied.get(title),
+                    PatchSettings.nativeEnabled(key, true),
                     setting(key, policy, () -> PatchSettings.nativeEnabled(key, true)),
-                    (button, enabled) -> PatchSettings.setNativeEnabled(key, enabled));
+                    (enabled) -> PatchSettings.setNativeEnabled(key, enabled));
         }
     }
 

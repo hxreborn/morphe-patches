@@ -45,7 +45,7 @@ final class ContentsRowMenu implements View.OnLongClickListener {
             return false;
         }
         new MaterialMenu(this.row.getContext(), new SettingsStyle(this.row.getContext())).show(this.row,
-                new MaterialMenu.Item(ChapterSpeech.TITLE, "headphones", () -> readChapter(entry)));
+                new MaterialMenu.Item(ChapterSpeech.TITLE, "ic_headphones", () -> readChapter(entry)));
         return true;
     }
 

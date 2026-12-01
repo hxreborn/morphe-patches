@@ -35,7 +35,7 @@ private const val DRAWER_THEME = "hx_readera_drawer"
 private const val CARD_FILL = "hx_readera_card_fill"
 private const val OUTLINE = "hx_readera_outline"
 private const val BAR_FOREGROUND = "hx_readera_bar_foreground"
-private val themeIcons = listOf("theme", "stock", "amoled")
+private val themeIcons = listOf("stock", "amoled")
 private val amoledControlColors = mapOf(
     "hx_readera_control_outline" to "#777777",
     "hx_readera_control_outline_disabled" to "#61777777",

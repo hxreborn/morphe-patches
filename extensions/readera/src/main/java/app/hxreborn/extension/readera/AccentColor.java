@@ -52,6 +52,8 @@ public final class AccentColor {
 
     private static final int NO_RESOURCE = 0;
 
+    private static final int FALLBACK_MENU_ACCENT = 0xFFFFC107;
+
     private static File tableApk;
 
     private static int accent;
@@ -106,6 +108,13 @@ public final class AccentColor {
 
     static int stockAccent() {
         return stockAccent;
+    }
+
+    static int menuAccent() {
+        if (tableApk != null) {
+            return accent;
+        }
+        return (stockAccent != 0) ? stockAccent : FALLBACK_MENU_ACCENT;
     }
 
     private static int accentColorId() {

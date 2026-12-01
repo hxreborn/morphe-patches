@@ -19,3 +19,4 @@ app/hxreborn/extension/readera/SettingsStyle
 app/hxreborn/extension/readera/SpeechFilterSettings
 app/hxreborn/extension/readera/SpeechScreenLock
 app/hxreborn/extension/readera/SpeechTextFilter
+app/hxreborn/extension/readera/settings/PatchIcons

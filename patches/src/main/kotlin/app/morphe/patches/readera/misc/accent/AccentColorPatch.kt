@@ -25,9 +25,7 @@ import app.morphe.patches.readera.shared.registerReadEraPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
-import app.morphe.util.ResourceGroup
 import app.morphe.util.asSequence
-import app.morphe.util.copyResources
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -67,8 +65,6 @@ private val accentColorResourcesPatch = patch {
             throw PatchException("Expected one $MENU_TRACK_CHECKED_FILL in $MENU_SWITCH_TRACK, found $checkedFillCount")
         }
         trackFile.writeText(track.replace(MENU_TRACK_CHECKED_FILL, "android:color=\"$accent\""))
-
-        copyResources("readera", ResourceGroup("drawable", "hx_readera_palette.xml"))
     }
 }
 

@@ -39,6 +39,8 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
 
     static final int CARD_RADIUS_DP = 8;
 
+    private static final String ICON_PREFIX = "hx_readera_ic_";
+
     private static final int SWITCH_WIDTH_DP = 52;
 
     private static final int TOUCH_TARGET_DP = 48;
@@ -80,11 +82,17 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
     private SettingsStyle(Context context, boolean amoled) {
         super(context, true, amoled ? AMOLED_SCREEN_BACKGROUND : SCREEN_BACKGROUND,
                 amoled ? AMOLED_CARD_SURFACE : CARD_SURFACE, DIVIDER, Color.WHITE,
-                amoled ? AMOLED_SECONDARY_TEXT : SECONDARY_TEXT, Color.WHITE, RIPPLE,
+                amoled ? AMOLED_SECONDARY_TEXT : SECONDARY_TEXT, AccentColor.menuAccent(), RIPPLE,
                 Typeface.create("sans-serif-medium", Typeface.NORMAL));
         this.context = context;
         this.appBarBackground = amoled ? AMOLED_APP_BAR_BACKGROUND : APP_BAR_BACKGROUND;
         this.menuSurface = amoled ? AMOLED_MENU_SURFACE : MENU_SURFACE;
+    }
+
+    @Override
+    @SuppressLint("DiscouragedApi")
+    public int iconResource(String name) {
+        return this.context.getResources().getIdentifier(ICON_PREFIX + name, "drawable", this.context.getPackageName());
     }
 
     Drawable icon(String name, int tint) {
