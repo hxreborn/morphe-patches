@@ -28,8 +28,8 @@ import app.morphe.extension.shared.Utils;
 @SuppressWarnings("unused")
 public final class PatchSettings {
 
-    static final String LOG_TAG = "hxLiftoff";
-    static final String PREFERENCES_NAME = "hx_liftoff_patches";
+    public static final String LOG_TAG = "hxLiftoff";
+    public static final String PREFERENCES_NAME = "hx_liftoff_patches";
 
     private PatchSettings() {
     }
@@ -46,13 +46,13 @@ public final class PatchSettings {
         return patched && isEnabled(key);
     }
 
-    static boolean isEnabled(String key) {
+    public static boolean isEnabled(String key) {
         SharedPreferences preferences = preferences();
         return preferences == null || preferences.getBoolean(key, true);
     }
 
     @SuppressLint("ApplySharedPref")
-    static void setEnabled(String key, boolean enabled) {
+    public static void setEnabled(String key, boolean enabled) {
         SharedPreferences preferences = preferences();
         if (preferences != null) {
             preferences.edit().putBoolean(key, enabled).commit();
@@ -63,7 +63,7 @@ public final class PatchSettings {
     }
 
     @SuppressLint("ApplySharedPref")
-    static void resetToDefaults() {
+    public static void resetToDefaults() {
         SharedPreferences preferences = preferences();
         if (preferences != null) {
             preferences.edit()

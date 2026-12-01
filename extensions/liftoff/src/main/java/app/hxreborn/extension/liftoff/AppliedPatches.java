@@ -27,9 +27,9 @@ import java.util.List;
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
-    static final String UNLOCK_CUSTOMIZATIONS = "Unlock customizations";
+    public static final String UNLOCK_CUSTOMIZATIONS = "Unlock customizations";
 
-    static final String UNLOCK_PREMIUM = "Unlock premium";
+    public static final String UNLOCK_PREMIUM = "Unlock premium";
 
     private AppliedPatches() {
     }
@@ -50,7 +50,7 @@ public final class AppliedPatches {
         return metadata(key, true);
     }
 
-    static List<AppliedPatch> applied() {
+    public static List<AppliedPatch> applied() {
         List<AppliedPatch> applied = new ArrayList<>();
         add(applied, unlockPremium(), unlockPremiumName(), unlockPremiumDescription());
         add(applied, unlockCustomizations(), unlockCustomizationsName(), unlockCustomizationsDescription());
@@ -88,11 +88,11 @@ public final class AppliedPatches {
         return description("unlockCustomizations");
     }
 
-    static final class AppliedPatch {
+    public static final class AppliedPatch {
 
-        final String name;
+        public final String name;
 
-        final String description;
+        public final String description;
 
         AppliedPatch(String name, String description) {
             this.name = name;

@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.liftoff;
+package app.hxreborn.extension.liftoff.customizations;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -31,6 +31,8 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONTokener;
+
+import app.hxreborn.extension.liftoff.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class Customizations {

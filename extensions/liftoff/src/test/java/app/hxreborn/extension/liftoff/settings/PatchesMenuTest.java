@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.liftoff;
+package app.hxreborn.extension.liftoff.settings;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -45,6 +45,11 @@ import org.robolectric.annotation.Config;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
+
+import app.hxreborn.extension.liftoff.AppliedPatches;
+import app.hxreborn.extension.liftoff.EveryPatchApplied;
+import app.hxreborn.extension.liftoff.PatchContext;
+import app.hxreborn.extension.liftoff.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(shadows = EveryPatchApplied.class, sdk = { 23, 36 })

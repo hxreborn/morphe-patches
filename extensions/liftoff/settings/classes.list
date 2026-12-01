@@ -3,10 +3,10 @@ app/hxreborn/extension/liftoff/AppliedPatches$AppliedPatch
 app/hxreborn/extension/liftoff/PatchContext
 app/hxreborn/extension/liftoff/PatchContext$1
 app/hxreborn/extension/liftoff/PatchSettings
-app/hxreborn/extension/liftoff/PatchesMenu
-app/hxreborn/extension/liftoff/PatchesEntryRow
-app/hxreborn/extension/liftoff/PatchesEntryRow$1
-app/hxreborn/extension/liftoff/PatchesSettingsDialog
-app/hxreborn/extension/liftoff/SettingsColors
-app/hxreborn/extension/liftoff/SettingsRows
-app/hxreborn/extension/liftoff/SettingsStyle
+app/hxreborn/extension/liftoff/settings/PatchesMenu
+app/hxreborn/extension/liftoff/settings/PatchesEntryRow
+app/hxreborn/extension/liftoff/settings/PatchesEntryRow$1
+app/hxreborn/extension/liftoff/settings/PatchesSettingsDialog
+app/hxreborn/extension/liftoff/settings/SettingsColors
+app/hxreborn/extension/liftoff/settings/SettingsRows
+app/hxreborn/extension/liftoff/settings/SettingsStyle

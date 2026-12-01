@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.liftoff;
+package app.hxreborn.extension.liftoff.customizations;
 
 import java.nio.charset.StandardCharsets;
 
@@ -35,6 +35,10 @@ import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+
+import app.hxreborn.extension.liftoff.AppliedPatches;
+import app.hxreborn.extension.liftoff.EveryPatchApplied;
+import app.hxreborn.extension.liftoff.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(shadows = EveryPatchApplied.class)

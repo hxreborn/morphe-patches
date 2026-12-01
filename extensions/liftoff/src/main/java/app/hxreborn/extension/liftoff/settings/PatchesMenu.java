@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.liftoff;
+package app.hxreborn.extension.liftoff.settings;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -29,6 +29,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
+
+import app.hxreborn.extension.liftoff.PatchContext;
 
 @SuppressWarnings("unused")
 public final class PatchesMenu {
