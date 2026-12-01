@@ -29,7 +29,7 @@ import android.graphics.Color;
 import android.os.Build;
 
 import app.hxreborn.extension.internetspeedmeter.AppResources;
-import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 
 @SuppressWarnings("unused")
 public final class NotificationSettings {

@@ -31,7 +31,7 @@ import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
 import android.os.Build;
 
-import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 
 @SuppressWarnings("unused")
 public final class SmartNotification {

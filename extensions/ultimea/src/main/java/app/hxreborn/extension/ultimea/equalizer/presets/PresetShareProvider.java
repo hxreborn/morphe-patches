@@ -45,7 +45,7 @@ import android.provider.OpenableColumns;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import app.hxreborn.extension.shared.ManifestDeclarations;
+import app.hxreborn.extension.shared.hostedcomponents.ManifestDeclarations;
 import app.hxreborn.extension.ultimea.equalizer.EqualizerPreset;
 import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetFile;
 

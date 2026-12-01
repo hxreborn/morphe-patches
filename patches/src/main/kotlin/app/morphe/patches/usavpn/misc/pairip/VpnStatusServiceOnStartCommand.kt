@@ -6,8 +6,8 @@ package app.morphe.patches.usavpn.misc.pairip
 
 import app.morphe.patcher.resource.ResourceType
 
-private const val FOREGROUND_SERVICE = "Lapp/hxreborn/extension/shared/ForegroundService;"
-private const val NETWORK_INTERFACES = "Lapp/hxreborn/extension/shared/NetworkInterfaces;"
+private const val FOREGROUND_SERVICE = "Lapp/hxreborn/extension/shared/vpn/ForegroundService;"
+private const val NETWORK_INTERFACES = "Lapp/hxreborn/extension/shared/vpn/NetworkInterfaces;"
 
 internal fun statusServiceOnStartCommand() = """
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;

@@ -27,7 +27,7 @@ val spoofSignaturePatch = patch {
         initializer.addInstructions(
             0,
             """
-                invoke-static/range { $contextRegister .. $contextRegister }, Lapp/hxreborn/extension/shared/SecurityContext;->wrap(Landroid/content/Context;)Landroid/content/Context;
+                invoke-static/range { $contextRegister .. $contextRegister }, Lapp/hxreborn/extension/shared/signature/SecurityContext;->wrap(Landroid/content/Context;)Landroid/content/Context;
                 move-result-object $contextRegister
             """,
         )

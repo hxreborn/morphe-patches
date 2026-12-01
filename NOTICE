@@ -65,4 +65,4 @@ Code ported from other projects keeps the copyright and source lines in its file
   brokers block, More menu trading button and chart panel hooks in
   patches/src/main/kotlin/app/morphe/patches/tradingview/misc/brokers/.
 - L-JINBIN/ApkSignatureKillerEx, https://github.com/L-JINBIN/ApkSignatureKillerEx: the signature check in
-  extensions/shared/src/main/java/app/hxreborn/extension/shared/SpoofSignature.java is adapted from it.
+  extensions/shared/src/main/java/app/hxreborn/extension/shared/signature/SpoofSignature.java is adapted from it.

@@ -32,7 +32,7 @@ import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 import android.provider.OpenableColumns;
 
-import app.hxreborn.extension.shared.ManifestDeclarations;
+import app.hxreborn.extension.shared.hostedcomponents.ManifestDeclarations;
 
 @SuppressWarnings("unused")
 public final class ExportFileProvider extends ContentProvider {

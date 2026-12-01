@@ -1,2 +1,2 @@
-app/hxreborn/extension/shared/GmsCoreSignIn
-app/hxreborn/extension/shared/GmsCoreSignIn$TokenCallback
+app/hxreborn/extension/shared/gms/GmsCoreSignIn
+app/hxreborn/extension/shared/gms/GmsCoreSignIn$TokenCallback

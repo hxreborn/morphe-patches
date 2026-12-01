@@ -23,7 +23,7 @@ import java.time.Instant
 import java.util.Base64
 import app.morphe.patches.shared.misc.extension.sharedSignInTokenExtensionPatch
 
-internal const val TOKEN_SEED_CLASS = "Lapp/hxreborn/extension/shared/AppCheckTokenSeed;"
+internal const val TOKEN_SEED_CLASS = "Lapp/hxreborn/extension/shared/signin/AppCheckTokenSeed;"
 
 private val APP_CHECK_TOKEN_FORMAT = Regex("^[\\w-]+\\.[\\w-]+\\.[\\w-]+$")
 

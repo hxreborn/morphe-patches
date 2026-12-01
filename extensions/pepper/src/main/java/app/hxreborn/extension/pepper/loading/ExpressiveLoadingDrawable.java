@@ -33,7 +33,7 @@ import android.os.Build;
 import android.os.SystemClock;
 import android.widget.ImageView;
 
-import app.hxreborn.extension.shared.LoadingIndicatorShape;
+import app.hxreborn.extension.shared.loading.LoadingIndicatorShape;
 
 @SuppressWarnings("unused")
 public final class ExpressiveLoadingDrawable extends Drawable implements Animatable {

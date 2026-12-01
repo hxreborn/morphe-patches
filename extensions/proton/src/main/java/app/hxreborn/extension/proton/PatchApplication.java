@@ -23,7 +23,7 @@ package app.hxreborn.extension.proton;
 import android.content.Context;
 import app.morphe.extension.shared.Utils;
 
-import app.hxreborn.extension.shared.SpoofSignature;
+import app.hxreborn.extension.shared.signature.SpoofSignature;
 
 @SuppressWarnings("unused")
 public class PatchApplication extends SpoofSignature {

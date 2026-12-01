@@ -9,7 +9,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.sharedInstalledCertificateExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/shared/InstalledCertificate;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/shared/signature/InstalledCertificate;"
 
 val trustInstalledCertificatePatch = patch {
     dependsOn(sharedInstalledCertificateExtensionPatch)

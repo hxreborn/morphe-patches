@@ -30,8 +30,8 @@ import android.os.Looper;
 import android.util.Log;
 
 import app.hxreborn.extension.patreon.PatchSettings;
-import app.hxreborn.extension.shared.HostedComponents;
 import app.hxreborn.extension.shared.ProxyHandler;
+import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 
 @SuppressWarnings("unused")
 public final class PatchesMenu {

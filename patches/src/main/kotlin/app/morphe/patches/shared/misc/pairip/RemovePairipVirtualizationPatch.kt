@@ -52,7 +52,7 @@ import java.security.MessageDigest
 import java.util.function.Supplier
 
 private const val PAIRIP_APPLICATION_CLASS = "Lcom/pairip/application/Application;"
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/shared/PairipMethods;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/shared/pairip/PairipMethods;"
 private const val STRING_TYPE = "Ljava/lang/String;"
 private const val METHOD_TYPE = "Ljava/lang/reflect/Method;"
 private const val HASHED_ENCODING = "hash"

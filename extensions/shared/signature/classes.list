@@ -1,3 +1,3 @@
-app/hxreborn/extension/shared/SpoofSignature
-app/hxreborn/extension/shared/SpoofSignature$1
-app/hxreborn/extension/shared/SpoofSignature$PackageManagerBinder
+app/hxreborn/extension/shared/signature/SpoofSignature
+app/hxreborn/extension/shared/signature/SpoofSignature$1
+app/hxreborn/extension/shared/signature/SpoofSignature$PackageManagerBinder

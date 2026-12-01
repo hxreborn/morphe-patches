@@ -29,8 +29,8 @@ import android.content.res.Configuration;
 import android.view.View;
 import android.widget.LinearLayout;
 
-import app.hxreborn.extension.shared.HostedComponents;
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
+import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.showly.BuildConfig;

@@ -19,6 +19,8 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 
+import app.hxreborn.extension.shared.loading.LoadingIndicatorShape;
+
 public final class LoadingIndicatorView extends View {
 
     private static final long DURATION_PER_SHAPE_MS = 650;

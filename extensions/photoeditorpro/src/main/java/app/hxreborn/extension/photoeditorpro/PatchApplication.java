@@ -24,7 +24,7 @@ import android.content.Context;
 import app.morphe.extension.shared.Utils;
 
 import app.hxreborn.extension.photoeditorpro.settings.PatchPanel;
-import app.hxreborn.extension.shared.SpoofSignature;
+import app.hxreborn.extension.shared.signature.SpoofSignature;
 
 @SuppressWarnings("unused")
 public class PatchApplication extends SpoofSignature {
