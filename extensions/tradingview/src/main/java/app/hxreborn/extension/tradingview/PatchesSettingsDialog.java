@@ -161,14 +161,20 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     private void addSwitch(LinearLayout card, String icon, String title, String description, String settingKey) {
-        this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(this.activity, settingKey),
-                setting(settingKey, RestartPolicy.REQUIRED, () -> PatchSettings.isEnabled(this.activity, settingKey)),
+        this.rows.switchRow(
+                card, icon, title, description, PatchSettings.isEnabled(this.activity, settingKey), setting(settingKey,
+                        restartPolicy(settingKey), () -> PatchSettings.isEnabled(this.activity, settingKey)),
                 (enabled) -> {
                     PatchSettings.setEnabled(this.activity, settingKey, enabled);
                     if (PatchSettings.FLOATING_NAVIGATION_BAR.equals(settingKey)) {
                         refreshContent(this.scroll);
                     }
                 });
+    }
+
+    private static RestartPolicy restartPolicy(String settingKey) {
+        return PatchSettings.FLOATING_NAVIGATION_BAR.equals(settingKey) ? RestartPolicy.ON_LEAVE
+                : RestartPolicy.REQUIRED;
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {
