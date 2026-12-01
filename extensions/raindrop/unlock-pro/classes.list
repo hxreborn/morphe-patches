@@ -1,7 +1,7 @@
-app/hxreborn/extension/raindrop/Backups
-app/hxreborn/extension/raindrop/BookmarkIndex
-app/hxreborn/extension/raindrop/LinkChecker
-app/hxreborn/extension/raindrop/LinkStore
-app/hxreborn/extension/raindrop/ProUnlock
-app/hxreborn/extension/raindrop/RaindropApi
-app/hxreborn/extension/raindrop/Suggestions
+app/hxreborn/extension/raindrop/premium/Backups
+app/hxreborn/extension/raindrop/premium/BookmarkIndex
+app/hxreborn/extension/raindrop/premium/LinkChecker
+app/hxreborn/extension/raindrop/premium/LinkStore
+app/hxreborn/extension/raindrop/premium/ProUnlock
+app/hxreborn/extension/raindrop/premium/RaindropApi
+app/hxreborn/extension/raindrop/premium/Suggestions

@@ -15,7 +15,7 @@ import app.morphe.patches.shared.misc.extension.raindropUnlockProExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedStreamsExtensionPatch
 
 private const val REACT_CONTEXT_TYPE = "Lcom/facebook/react/bridge/ReactApplicationContext;"
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/raindrop/ProUnlock;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/raindrop/premium/ProUnlock;"
 
 @Suppress("unused")
 val unlockProPatch = patch(
