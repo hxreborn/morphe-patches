@@ -234,7 +234,7 @@ final class SplitTunnelingRuleEditor {
     private LinearLayout actionRow() {
         final LinearLayout actions = PatchesDialog.createButtonRow(this.activity);
         actions.addView(PatchesDialog.configureActionButton(this.activity,
-                PatchesDialog.createTextView(this.activity, "Cancel", BODY_TEXT_SP, this.textWeakColor),
+                PatchesDialog.createTextView(this.activity, "Cancel", BODY_TEXT_SP, this.accentColor),
                 this::dismissDialog));
         actions.addView(PatchesDialog.configureActionButton(this.activity,
                 PatchesDialog.createTextView(this.activity, "Save", BODY_TEXT_SP, this.accentColor), this::save));

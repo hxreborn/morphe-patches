@@ -166,6 +166,8 @@ final class AccentColorDialog {
 
         private final TextView applyButton;
 
+        private final TextView cancelButton;
+
         private final SeekBar hueSlider;
 
         private final SeekBar saturationSlider;
@@ -193,6 +195,7 @@ final class AccentColorDialog {
             this.hueValueLabel = createTextView("", LABEL_SP, this.textWeakColor);
             this.saturationValueLabel = createTextView("", LABEL_SP, this.textWeakColor);
             this.applyButton = createTextView("Apply", LABEL_SP, this.textNormColor);
+            this.cancelButton = createTextView("Cancel", LABEL_SP, this.textNormColor);
             this.hueSlider = createSlider(HUE_DEGREES - 1, createHueGradient());
             this.saturationSlider = createSlider(PERCENT - MIN_SATURATION, this.saturationTrack);
         }
@@ -315,8 +318,7 @@ final class AccentColorDialog {
 
         private View createActionButtons(Dialog dialog) {
             final LinearLayout buttons = PatchesDialog.createButtonRow(this.activity);
-            buttons.addView(PatchesDialog.configureActionButton(this.activity,
-                    createTextView("Cancel", LABEL_SP, this.textWeakColor), dialog::dismiss));
+            buttons.addView(PatchesDialog.configureActionButton(this.activity, this.cancelButton, dialog::dismiss));
             buttons.addView(PatchesDialog.configureActionButton(this.activity, this.applyButton, () -> {
                 dialog.dismiss();
                 if (this.selectedPreset.equals(AccentColor.getPreset())) {
@@ -360,6 +362,7 @@ final class AccentColorDialog {
             this.previewLink.setTextColor(accent);
             SwitchStyle.apply(this.previewSwitch, accent);
             this.applyButton.setTextColor(accent);
+            this.cancelButton.setTextColor(accent);
 
             this.hueSlider.setThumbTintList(ColorStateList.valueOf(accent));
             this.saturationSlider.setThumbTintList(ColorStateList.valueOf(accent));
