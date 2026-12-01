@@ -45,6 +45,11 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     @Override
+    protected int resetIconResource() {
+        return SettingsStyle.resetIconId();
+    }
+
+    @Override
     protected void attachSwitch(LinearLayout row, boolean checked, int accent,
             app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener listener, LinearLayout.LayoutParams params) {
         HostSwitch toggle = new HostSwitch(this.context, checked, accent, listener);
