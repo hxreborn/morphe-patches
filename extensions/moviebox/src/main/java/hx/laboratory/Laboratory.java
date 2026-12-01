@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package hx;
+package hx.laboratory;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -27,7 +27,7 @@ import android.content.SharedPreferences;
 import android.util.Log;
 import hx.util.Logs;
 
-final class Laboratory {
+public final class Laboratory {
 
     private static final String MMKV_CLASS = "com.tencent.mmkv.MMKV";
 
@@ -38,7 +38,7 @@ final class Laboratory {
     private Laboratory() {
     }
 
-    static void unlock(ClassLoader loader) {
+    public static void unlock(ClassLoader loader) {
         try {
             SharedPreferences.Editor store = (SharedPreferences.Editor) openStore(loader, MMKV_APP_ID);
             store.putLong(PASSWORD_TIME_KEY, Long.MAX_VALUE);

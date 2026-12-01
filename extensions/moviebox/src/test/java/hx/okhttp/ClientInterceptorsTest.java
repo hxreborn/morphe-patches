@@ -18,14 +18,13 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package hx;
+package hx.okhttp;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 import hx.gateway.ClientAddressInterceptor;
-import hx.okhttp.ChainInterceptor;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.Protocol;

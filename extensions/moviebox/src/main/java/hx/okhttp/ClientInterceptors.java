@@ -18,32 +18,32 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package hx;
+package hx.okhttp;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Proxy;
 
 import hx.util.Reflect;
 
-final class ClientInterceptors {
+public final class ClientInterceptors {
 
     private static final String INTERCEPTOR = "okhttp3.Interceptor";
 
     private ClientInterceptors() {
     }
 
-    static Object proxy(ClassLoader loader, InvocationHandler handler) throws ClassNotFoundException {
+    public static Object proxy(ClassLoader loader, InvocationHandler handler) throws ClassNotFoundException {
         Class<?> interceptorClass = Class.forName(INTERCEPTOR, false, loader);
         return Proxy.newProxyInstance(loader, new Class<?>[] { interceptorClass }, handler);
     }
 
-    static Object addFirst(Object client, Object interceptor) throws ReflectiveOperationException {
+    public static Object addFirst(Object client, Object interceptor) throws ReflectiveOperationException {
         Object builder = Reflect.call(client, "newBuilder");
         insert(Reflect.call(builder, "interceptors"), 0, interceptor);
         return Reflect.call(builder, "build");
     }
 
-    static Object addBeforeTerminal(Object client, Object interceptor) throws ReflectiveOperationException {
+    public static Object addBeforeTerminal(Object client, Object interceptor) throws ReflectiveOperationException {
         Object builder = Reflect.call(client, "newBuilder");
         Object interceptors = Reflect.call(builder, "interceptors");
         int terminal = (Integer) Reflect.call(interceptors, "size") - 1;

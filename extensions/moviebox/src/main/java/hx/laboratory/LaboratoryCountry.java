@@ -18,14 +18,14 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package hx;
+package hx.laboratory;
 
 import android.content.SharedPreferences;
 import android.util.Log;
 import hx.gateway.ChosenCountry;
 import hx.util.Logs;
 
-final class LaboratoryCountry implements ChosenCountry {
+public final class LaboratoryCountry implements ChosenCountry {
 
     private static final String COUNTRY_STORE_ID = "vshow";
 
@@ -39,7 +39,7 @@ final class LaboratoryCountry implements ChosenCountry {
 
     private boolean unreadable;
 
-    LaboratoryCountry(ClassLoader loader) {
+  public   LaboratoryCountry(ClassLoader loader) {
         this.loader = loader;
     }
 

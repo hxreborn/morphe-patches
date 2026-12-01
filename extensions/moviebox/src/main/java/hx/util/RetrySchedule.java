@@ -18,11 +18,11 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package hx;
+package hx.util;
 
-final class RetrySchedule {
+public final class RetrySchedule {
 
-    static final long STOP = -1L;
+    public static final long STOP = -1L;
 
     private final int fastAttempts;
 
@@ -32,21 +32,21 @@ final class RetrySchedule {
 
     private final long slowDelayMs;
 
-    RetrySchedule(int fastAttempts, long fastDelayMs, int slowAttempts, long slowDelayMs) {
+  public   RetrySchedule(int fastAttempts, long fastDelayMs, int slowAttempts, long slowDelayMs) {
         this.fastAttempts = fastAttempts;
         this.fastDelayMs = fastDelayMs;
         this.slowAttempts = slowAttempts;
         this.slowDelayMs = slowDelayMs;
     }
 
-    long delayAfter(int failedAttempts) {
+    public long delayAfter(int failedAttempts) {
         if (failedAttempts < this.fastAttempts) {
             return this.fastDelayMs;
         }
         return (failedAttempts < this.fastAttempts + this.slowAttempts) ? this.slowDelayMs : STOP;
     }
 
-    boolean reportsAfter(int failedAttempts) {
+    public boolean reportsAfter(int failedAttempts) {
         return failedAttempts == this.fastAttempts;
     }
 

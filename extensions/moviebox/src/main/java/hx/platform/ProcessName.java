@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package hx;
+package hx.platform;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -30,14 +30,14 @@ import android.util.Log;
 import hx.util.Logs;
 import hx.util.Streams;
 
-final class ProcessName {
+public final class ProcessName {
 
     private static final String COMMAND_LINE = "/proc/self/cmdline";
 
     private ProcessName() {
     }
 
-    static String current() {
+    public static String current() {
         return read(new File(COMMAND_LINE));
     }
 
@@ -53,7 +53,7 @@ final class ProcessName {
         }
     }
 
-    static boolean isMain(String processName) {
+    public static boolean isMain(String processName) {
         return processName != null && !processName.contains(":");
     }
 

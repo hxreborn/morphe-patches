@@ -18,13 +18,13 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package hx;
+package hx.okhttp;
 
 import java.lang.reflect.Field;
 
 import hx.util.Reflect;
 
-final class AppNetwork {
+public final class AppNetwork {
 
     private static final String OKHTTP_CLIENT = "okhttp3.OkHttpClient";
 
@@ -32,11 +32,11 @@ final class AppNetwork {
 
     private static final String RETROFIT_PACKAGE = "retrofit2.";
 
-    final ClassLoader loader;
+    public final ClassLoader loader;
 
-    final Object client;
+    public final Object client;
 
-    final String apiBase;
+    public final String apiBase;
 
     private final Object instance;
 
@@ -57,7 +57,7 @@ final class AppNetwork {
         this.apiBase = apiBase;
     }
 
-    static AppNetwork locate(Class<?> manager) throws ReflectiveOperationException {
+    public static AppNetwork locate(Class<?> manager) throws ReflectiveOperationException {
         Object instance = singleton(manager);
         if (instance == null) {
             throw new IllegalStateException("no network manager singleton");
@@ -88,7 +88,7 @@ final class AppNetwork {
                 String.valueOf(baseUrl.get(retrofit)));
     }
 
-    void useClient(Object replacement) throws IllegalAccessException {
+    public void useClient(Object replacement) throws IllegalAccessException {
         this.clientField.set(this.instance, replacement);
         try {
             this.callFactoryField.set(this.retrofit, replacement);
