@@ -67,10 +67,6 @@ public final class PatchesSettingsActivity
 
     private static final int DIALOG_THEME = android.R.style.Theme_DeviceDefault_Dialog_Alert;
 
-    private static final int RESET_TOP_MARGIN_DP = 24;
-
-    private static final String RESET_TITLE = "Reset to defaults";
-
     private static final String APP_THEME_TITLE = "App theme";
 
     private static final String LIBRARY_FULL_SCREEN_TITLE = "Library full screen";
@@ -204,10 +200,7 @@ public final class PatchesSettingsActivity
         }
         addSection(column, "Library", library);
 
-        LinearLayout.LayoutParams resetParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        resetParams.topMargin = this.style.dp(RESET_TOP_MARGIN_DP);
-        column.addView(this.rows.resetButton(RESET_TITLE, this::confirmReset), resetParams);
+        column.addView(this.rows.resetButton(this::confirmReset));
 
         LinearLayout about = this.rows.card();
         this.rows.versionRows(about, "info", "extension", BuildConfig.BUNDLE_VERSION);
