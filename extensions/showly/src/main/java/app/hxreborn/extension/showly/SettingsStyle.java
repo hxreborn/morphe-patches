@@ -21,7 +21,6 @@
 package app.hxreborn.extension.showly;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.util.TypedValue;
 
@@ -30,6 +29,8 @@ import app.hxreborn.extension.shared.NightMode;
 final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
     private static final int DARK_CARD_SURFACE = 0xFF1C1C1E;
+
+    private static final int LIGHT_CARD_SURFACE = 0xFFE9ECF0;
 
     private static final int DARK_RIPPLE = 0x33FFFFFF;
 
@@ -43,7 +44,7 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
 
     private SettingsStyle(Context context, boolean dark, int secondaryText) {
         super(context, dark, themeColor(context, android.R.attr.windowBackground),
-                dark ? DARK_CARD_SURFACE : Color.WHITE, secondaryText & DIVIDER_ALPHA_MASK,
+                dark ? DARK_CARD_SURFACE : LIGHT_CARD_SURFACE, secondaryText & DIVIDER_ALPHA_MASK,
                 themeColor(context, android.R.attr.textColorPrimary), secondaryText, context.getColor(accentColor()),
                 dark ? DARK_RIPPLE : LIGHT_RIPPLE, Typeface.create("sans-serif-medium", Typeface.NORMAL));
     }

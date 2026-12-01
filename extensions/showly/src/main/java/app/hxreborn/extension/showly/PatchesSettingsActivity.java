@@ -31,7 +31,6 @@ import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.HostedComponents;
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
-import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
@@ -41,6 +40,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
     private static final String FLOATING_NAVIGATION_BAR_PATCH = "floatingNavigationBar";
+
+    private static final String NAVIGATION_BAR_ICON = "hx_showly_ic_tune";
 
     private static volatile int hostNightMode = Configuration.UI_MODE_NIGHT_UNDEFINED;
 
@@ -90,18 +91,17 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         addFloatingNavigationBarRows(navigation);
         addSection(column, "Interface", navigation);
 
+        column.addView(this.rows.resetButton(this::confirmReset));
+
         LinearLayout about = this.rows.card();
-        this.rows.actionRow(about, "hx_showly_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmReset);
-        this.rows.valueRow(about, "hx_showly_ic_info", "App version", appVersion());
-        this.rows.valueRow(about, "hx_showly_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
+        this.rows.versionRows(about, "hx_showly_ic_info", "hx_showly_ic_patches", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
 
         LinearLayout applied = this.rows.card();
         for (String key : AppliedPatches.keys()) {
             String name = AppliedPatches.name(key);
             if (name != null) {
-                this.rows.patchRow(applied, name, AppliedPatches.description(key));
+                this.rows.patchRow(applied, AppliedPatches.icon(key), name, AppliedPatches.description(key));
             }
         }
         addSection(column, "Applied patches", applied);
@@ -114,7 +114,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             return;
         }
         boolean enabled = PatchSettings.isFloatingNavigationBarEnabled(this);
-        this.rows.switchRow(card, "hx_showly_ic_navigation", name,
+        this.rows.switchRow(card, AppliedPatches.icon(FLOATING_NAVIGATION_BAR_PATCH), name,
                 AppliedPatches.description(FLOATING_NAVIGATION_BAR_PATCH), enabled,
                 setting(PatchSettings.FLOATING_NAVIGATION_BAR, RestartPolicy.ON_LEAVE,
                         () -> PatchSettings.isFloatingNavigationBarEnabled(this)),
@@ -123,8 +123,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     refreshContent();
                 });
         if (enabled) {
-            this.rows.pageRow(card, NavigationBarSetting.BLUR_RADIUS.iconName(), NavigationBarPage.TITLE,
-                    NavigationBarPage.SUMMARY, this::openNavigationBar);
+            this.rows.pageRow(card, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
+                    this::openNavigationBar);
         }
     }
 

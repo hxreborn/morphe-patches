@@ -37,12 +37,15 @@ private const val MISC_SETTINGS_LAYOUT = "res/layout/fragment_settings_misc.xml"
 private const val ANCHOR_ROW_ID = "@id/settingsDeleteCache"
 private val ICON_RESOURCES = arrayOf(
     "hx_showly_ic_blur.xml",
+    "hx_showly_ic_bottom_navigation.xml",
+    "hx_showly_ic_dark_mode.xml",
     "hx_showly_ic_info.xml",
     "hx_showly_ic_labels.xml",
-    "hx_showly_ic_navigation.xml",
     "hx_showly_ic_opacity.xml",
     "hx_showly_ic_patches.xml",
+    "hx_showly_ic_premium.xml",
     "hx_showly_ic_reset.xml",
+    "hx_showly_ic_tune.xml",
 )
 private val settingsHostActivity = ComponentHost(
     "activity",

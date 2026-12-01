@@ -21,37 +21,21 @@
 package app.hxreborn.extension.showly;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-
-import app.hxreborn.extension.shared.patchesmenu.MaterialSwitch;
-import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
-    private final Context context;
+    private static final String RESET_ICON = "hx_showly_ic_reset";
 
     private final SettingsStyle style;
 
     SettingsRows(Context context, SettingsStyle style) {
         super(context, style);
-        this.context = context;
         this.style = style;
     }
 
     @Override
-    protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
-            LinearLayout.LayoutParams params) {
-        MaterialSwitch toggle = new MaterialSwitch(this.context, this.style);
-        toggle.setChecked(checked);
-        toggle.setListener(listener);
-        row.addView(toggle, params);
-        row.setOnClickListener((view) -> toggle.toggle());
-    }
-
-    @Override
-    protected LinearLayout.LayoutParams switchLayoutParams() {
-        return new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
+    protected int resetIconResource() {
+        return this.style.iconResource(RESET_ICON);
     }
 
 }
