@@ -29,6 +29,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.assertj.core.api.Assertions;
 import org.junit.Test;
@@ -145,6 +146,24 @@ public class PatchesSettingsActivityBaseTest {
         AlertDialog reset = (AlertDialog) ShadowAlertDialog.getLatestAlertDialog();
         Assertions.assertThat(findText(reset.getWindow().getDecorView(), activity.resetMessage)).isNotNull();
         Assertions.assertThat(activity.themeRequests).isEqualTo(1);
+    }
+
+    @Test
+    public void showChoiceValueAtRowEndAndOpenChoice() {
+        TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class)
+            .setup()
+            .get();
+        LinearLayout card = activity.rows().card();
+        RestartSetting setting = activity.setting("choice", RestartPolicy.LIVE, () -> "Dark");
+        RestartSetting[] shown = new RestartSetting[1];
+
+        activity.rows().choiceRow(card, 0, "Theme", null, "Dark", setting, (change) -> shown[0] = change);
+        View row = card.getChildAt(0);
+        TextView value = (TextView) findText(row, "Dark");
+        row.performClick();
+
+        Assertions.assertThat(value.getCurrentTextColor()).isEqualTo(activity.style().accent);
+        Assertions.assertThat(shown[0]).isSameAs(setting);
     }
 
     @Test

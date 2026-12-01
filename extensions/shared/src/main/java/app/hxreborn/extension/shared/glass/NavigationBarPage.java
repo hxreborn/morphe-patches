@@ -64,8 +64,6 @@ public final class NavigationBarPage {
 
     private static final int NOTE_TOP_MARGIN_DP = 8;
 
-    private static final int RESET_TOP_MARGIN_DP = 24;
-
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
     private static final int PREVIEW_BOTTOM_GAP_DP = 8;
@@ -136,8 +134,7 @@ public final class NavigationBarPage {
         this.settingsColumn.addView(this.rows.sectionHeader(LABELS_GROUP));
         this.settingsColumn.addView(labelsGroup);
         addSliders(SIZE_GROUP, this.sizeSettings);
-        this.settingsColumn.addView(this.rows.resetButton(RESET_TITLE, this::confirmReset),
-                spaced(RESET_TOP_MARGIN_DP));
+        this.settingsColumn.addView(this.rows.resetButton(RESET_TITLE, this::confirmReset));
     }
 
     private void addSliders(String title, List<? extends SliderSetting> sliders) {

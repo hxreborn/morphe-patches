@@ -105,6 +105,10 @@ public abstract class SettingsRows {
 
     private static final int BUTTON_ICON_GAP_DP = 8;
 
+    private static final int RESET_BUTTON_TOP_MARGIN_DP = 24;
+
+    private static final float VALUE_MAX_WIDTH_FRACTION = 0.3f;
+
     private static final int PRESSED_ALPHA = 0x1F;
 
     private static final int DISABLED_ICON_ALPHA = 97;
@@ -202,6 +206,19 @@ public abstract class SettingsRows {
     public void choiceRow(LinearLayout card, String iconName, String title, String description, RestartSetting setting,
             ChoiceAction action) {
         actionRow(card, iconName, title, description, () -> action.show(setting));
+    }
+
+    public void choiceRow(LinearLayout card, int iconId, String title, String description, String value,
+            RestartSetting setting, ChoiceAction action) {
+        LinearLayout row = baseRow(card, iconId);
+        addTitleAndDescription(row, title, description);
+        addTrailingValue(row).setText(value);
+        row.setOnClickListener((view) -> action.show(setting));
+    }
+
+    public void choiceRow(LinearLayout card, String iconName, String title, String description, String value,
+            RestartSetting setting, ChoiceAction action) {
+        choiceRow(card, this.style.iconResource(iconName), title, description, value, setting, action);
     }
 
     public static SeekBar.OnSeekBarChangeListener sliderListener(RestartSetting setting,
@@ -351,11 +368,7 @@ public abstract class SettingsRows {
         heading.setGravity(Gravity.CENTER_VERTICAL);
         addLeadingIcon(heading, this.style.iconResource(slider.iconName()));
         addTitleAndDescription(heading, slider.title(), slider.description());
-        TextView value = this.style.text("", LABEL_SP, this.style.accent, this.style.medium);
-        LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        valueParams.setMarginStart(this.style.dp(TRAILING_START_MARGIN_DP));
-        heading.addView(value, valueParams);
+        TextView value = addTrailingValue(heading);
         row.addView(heading);
 
         LinearLayout controls = new LinearLayout(this.context);
@@ -441,7 +454,15 @@ public abstract class SettingsRows {
         button.addView(icon(this.style.hostIcon(resetIconResource(), this.style.primaryText)), iconParams);
         button.addView(this.style.text(label, LABEL_SP, this.style.primaryText, this.style.medium));
         button.setOnClickListener((view) -> action.run());
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = this.style.dp(RESET_BUTTON_TOP_MARGIN_DP);
+        button.setLayoutParams(params);
         return button;
+    }
+
+    public View resetButton(Runnable action) {
+        return resetButton(PatchesMenuText.RESET_TITLE, action);
     }
 
     protected int resetIconResource() {
@@ -521,6 +542,18 @@ public abstract class SettingsRows {
         if (hasText(text)) {
             labels.addView(this.style.text(text, textSizeSp, this.style.secondaryText, null));
         }
+    }
+
+    protected TextView addTrailingValue(LinearLayout row) {
+        TextView value = this.style.text("", LABEL_SP, this.style.accent, this.style.medium);
+        value.setGravity(Gravity.END);
+        value.setMaxWidth(
+                Math.round(this.context.getResources().getDisplayMetrics().widthPixels * VALUE_MAX_WIDTH_FRACTION));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.setMarginStart(this.style.dp(TRAILING_START_MARGIN_DP));
+        row.addView(value, params);
+        return value;
     }
 
     private ImageView addTrailingIcon(LinearLayout row, Drawable drawable) {
