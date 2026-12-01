@@ -39,6 +39,12 @@ private const val ICON_PREFIX = "hx_proton_ic_"
 private val SETTING_ICONS = FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "reset")
 private const val PLACEHOLDER_REGISTERS = 18
 private const val SCRIM_VISIBLE_REGISTER = 3
+private const val NAVIGATION_INSET_HEIGHT = """
+    invoke-static { }, $FLOATING_BAR_CLASS->navigationInsetDp()F
+    move-result v2
+    move/from16 v3, p2
+    add-float/2addr v2, v3
+"""
 
 private val SETTING_STUBS = mapOf(
     "blurStrengthDp" to "$FLOATING_BAR_CLASS->blurStrengthDp($CONTEXT)I",
@@ -141,7 +147,7 @@ internal fun installFloatingBar(defaultTabs: String, enabledByDefault: Boolean) 
     )
 }
 
-internal fun installFloatingBarPlaceholder(modifierType: String, insets: String = "") {
+internal fun installFloatingBarPlaceholder(modifierType: String, insets: String = "", addNavigationInset: Boolean = false) {
     val then = classDefBy(modifierType).methods.single {
         it.parameterTypes == listOf(modifierType) && it.returnType == modifierType
     }
@@ -165,7 +171,7 @@ internal fun installFloatingBarPlaceholder(modifierType: String, insets: String 
             invoke-interface { v14, v0 }, ${descriptor(then)}
             move-result-object v14
             $insets
-            ${size.newHeight("move/from16 v2, p2")}
+            ${size.newHeight(if (addNavigationInset) NAVIGATION_INSET_HEIGHT else "move/from16 v2, p2")}
             invoke-interface { v14, v0 }, ${descriptor(then)}
             move-result-object v14
             ${layer.newLayer(cornerRadiusDp = 0f, alpha = 0f, clip = false)}

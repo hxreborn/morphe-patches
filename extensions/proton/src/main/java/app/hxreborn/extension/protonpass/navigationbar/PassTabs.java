@@ -57,8 +57,8 @@ final class PassTabs implements BarTabs {
     }
 
     PassTabs show(boolean showExplore, PassTab selected) {
-        return new PassTabs(showExplore ? WITH_EXPLORE : WITHOUT_EXPLORE, selected, this.securityIcon,
-                this.securityBadge, this.paidProfile);
+        return new PassTabs(showExplore ? WITH_EXPLORE : WITHOUT_EXPLORE, (selected != null) ? selected : this.selected,
+                this.securityIcon, this.securityBadge, this.paidProfile);
     }
 
     PassTabs select(PassTab tab) {

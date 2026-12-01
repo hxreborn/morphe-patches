@@ -78,7 +78,7 @@ private fun bridgeBottomNavigation(homeBottomBar: Match) {
     val parameters = navigation.parameterTypes.map(CharSequence::toString)
     val sizes = parameters.map { it.registerWidth() }
     val composerRegister = sizes.take(parameters.dropLastWhile { it == "I" }.lastIndex).sum()
-    installFloatingBarPlaceholder(parameters.first())
+    installFloatingBarPlaceholder(parameters.first(), addNavigationInset = true)
     val bridge = mutableClassDefBy(PASS_NAVIGATION_BAR_CLASS).addStaticMethod(
         "bottomNavigation",
         parameters,

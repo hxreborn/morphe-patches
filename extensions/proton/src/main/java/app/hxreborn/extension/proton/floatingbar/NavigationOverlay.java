@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.proton.floatingbar;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Context;
 import android.view.Gravity;
@@ -28,6 +29,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
+import android.view.animation.PathInterpolator;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
@@ -41,6 +43,10 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
 
     private static final int BOTTOM_GAP_DP = 8;
 
+    private static final long SLIDE_IN_DURATION_MS = 225;
+
+    private static final long SLIDE_OUT_DURATION_MS = 175;
+
     private final FrameLayout shield;
 
     private final int sideMargin;
@@ -52,6 +58,12 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
     private NavigationTabRow tabRow;
 
     private int nightMode;
+
+    private float slideOutFraction;
+
+    private float slideTarget;
+
+    private ValueAnimator slide;
 
     private NavigationOverlay(Activity activity, ViewGroup content, BarTabs tabs) {
         this.shield = new FrameLayout(activity);
@@ -113,12 +125,38 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
         if (this.shield.getVisibility() != visibility) {
             this.shield.setVisibility(visibility);
         }
-        float hidden = FloatingNavigationBar.hiddenFraction() * this.shield.getHeight();
+        slideTo(FloatingNavigationBar.isOnTabRoute() ? 0f : 1f);
+        applyTranslation();
+        applyInsets(this.shield.getRootWindowInsets());
+        return true;
+    }
+
+    private void slideTo(float target) {
+        if (target == this.slideTarget) {
+            return;
+        }
+        this.slideTarget = target;
+        if (this.slide != null) {
+            this.slide.cancel();
+        }
+        boolean slidingIn = target < this.slideOutFraction;
+        this.slide = ValueAnimator.ofFloat(this.slideOutFraction, target);
+        this.slide.setDuration(slidingIn ? SLIDE_IN_DURATION_MS : SLIDE_OUT_DURATION_MS);
+        this.slide.setInterpolator(
+                slidingIn ? new PathInterpolator(0f, 0f, 0.2f, 1f) : new PathInterpolator(0.4f, 0f, 1f, 1f));
+        this.slide.addUpdateListener((animator) -> {
+            this.slideOutFraction = (float) animator.getAnimatedValue();
+            applyTranslation();
+        });
+        this.slide.start();
+    }
+
+    private void applyTranslation() {
+        float fraction = Math.max(FloatingNavigationBar.hiddenFraction(), this.slideOutFraction);
+        float hidden = fraction * this.shield.getHeight();
         if (this.shield.getTranslationY() != hidden) {
             this.shield.setTranslationY(hidden);
         }
-        applyInsets(this.shield.getRootWindowInsets());
-        return true;
     }
 
     private void inflateBar(BarTabs tabs) {
@@ -130,6 +168,15 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
         this.tabRow.fill(row);
         row.getLayoutParams().height = this.tabRow.barHeight(themed);
         this.shield.addView(this.bar);
+    }
+
+    @SuppressWarnings("deprecation")
+    float bottomInsetDp() {
+        WindowInsets insets = this.shield.getRootWindowInsets();
+        if (insets == null) {
+            return 0f;
+        }
+        return insets.getStableInsetBottom() / this.shield.getResources().getDisplayMetrics().density;
     }
 
     @SuppressWarnings("deprecation")

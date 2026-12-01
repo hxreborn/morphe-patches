@@ -55,13 +55,13 @@ public class PassTabsTest {
     }
 
     @Test
-    public void unknownSelectionSelectsNoTab() {
-        PassTabs tabs = PassTabs.DEFAULT.show(true, null);
+    public void unknownSelectionKeepsTheSelectedTab() {
+        PassTabs profile = PassTabs.DEFAULT.show(true, PassTab.PROFILE);
 
-        Assert.assertEquals(-1, tabs.selectedIndex());
-        for (PassTab tab : tabs.tabs()) {
-            Assert.assertFalse(tabs.isSelected(tab));
-        }
+        PassTabs tabs = profile.show(true, null);
+
+        Assert.assertTrue(tabs.isSelected(PassTab.PROFILE));
+        Assert.assertEquals(profile, tabs);
     }
 
     @Test

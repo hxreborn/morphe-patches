@@ -46,7 +46,9 @@ public final class PassNavigationBar {
             return;
         }
         PassNavigationBar.onEvent = new WeakReference<>(onEvent);
-        show(tabs.show(showExplore, tabOf(selection)));
+        PassTab tab = tabOf(selection);
+        FloatingNavigationBar.setOnTabRoute(tab != null);
+        show(tabs.show(showExplore, tab));
     }
 
     public static void showSecurityIcon(int icon) {

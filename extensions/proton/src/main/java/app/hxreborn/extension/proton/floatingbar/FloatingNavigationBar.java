@@ -52,6 +52,8 @@ public final class FloatingNavigationBar {
 
     private static volatile boolean sheetVisible;
 
+    private static volatile boolean onTabRoute = true;
+
     private static volatile WeakReference<NavigationOverlay> overlay = new WeakReference<>(null);
 
     private FloatingNavigationBar() {
@@ -140,8 +142,21 @@ public final class FloatingNavigationBar {
         }
     }
 
+    public static float navigationInsetDp() {
+        NavigationOverlay current = overlay.get();
+        return (current != null) ? current.bottomInsetDp() : 0f;
+    }
+
     public static void setSheetVisible(boolean visible) {
         sheetVisible = visible;
+    }
+
+    public static void setOnTabRoute(boolean onTab) {
+        onTabRoute = onTab;
+    }
+
+    static boolean isOnTabRoute() {
+        return onTabRoute;
     }
 
     static boolean isSheetVisible() {
