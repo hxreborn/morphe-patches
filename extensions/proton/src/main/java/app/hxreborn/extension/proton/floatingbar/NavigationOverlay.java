@@ -111,6 +111,10 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
         if (this.shield.getVisibility() != visibility) {
             this.shield.setVisibility(visibility);
         }
+        float hidden = FloatingNavigationBar.hiddenFraction() * this.shield.getHeight();
+        if (this.shield.getTranslationY() != hidden) {
+            this.shield.setTranslationY(hidden);
+        }
         applyInsets(this.shield.getRootWindowInsets());
         return true;
     }

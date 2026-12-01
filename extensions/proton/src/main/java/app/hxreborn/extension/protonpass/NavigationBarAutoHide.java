@@ -108,6 +108,10 @@ public final class NavigationBarAutoHide {
         return (isEnabled()) ? floatValue(HiddenOffset.hiddenDp) : 0f;
     }
 
+    public static float hiddenFraction() {
+        return (isEnabled() && barHeightDp > 0f) ? Math.min(hiddenDpValue / barHeightDp, 1f) : 0f;
+    }
+
     public static float snackbarOffsetDp() {
         return (barHeightDp > 0f) ? Math.min(barOffsetDp(), BOTTOM_NAVIGATION_HEIGHT_DP) : 0f;
     }

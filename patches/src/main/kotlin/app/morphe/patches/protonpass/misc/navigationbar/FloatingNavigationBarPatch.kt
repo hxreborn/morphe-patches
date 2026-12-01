@@ -23,6 +23,7 @@ import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.registerWidth
+import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
@@ -51,6 +52,15 @@ val floatingNavigationBarPatch: Patch = patch(
         installPassTabIcons()
         attachFloatingBar(MainActivityOnCreateFingerprint.method)
         hideFloatingBarUnderModalSheets()
+        mutableClassDefBy(FLOATING_BAR_CLASS).replaceStub(
+            "hiddenFraction",
+            1,
+            """
+                invoke-static { }, $AUTO_HIDE->hiddenFraction()F
+                move-result v0
+                return v0
+            """,
+        )
     }
     finalize {
         installFloatingContentPadding(checkNotNull(contentPadding))

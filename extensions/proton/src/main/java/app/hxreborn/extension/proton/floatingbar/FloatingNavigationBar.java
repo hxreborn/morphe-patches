@@ -148,6 +148,10 @@ public final class FloatingNavigationBar {
         return sheetVisible;
     }
 
+    static float hiddenFraction() {
+        return 0f;
+    }
+
     public static Object placeholder(Object modifier, Object composer) {
         return isEnabled() ? placeholderModifier(modifier, composer, placeholderHeightDp) : modifier;
     }
