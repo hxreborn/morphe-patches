@@ -30,12 +30,14 @@ import android.graphics.RectF;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
+import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
 import app.hxreborn.extension.shared.Dimensions;
@@ -114,6 +116,8 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     private final float minimumTouch;
 
+    private boolean hiddenByBar;
+
     public FloatingNavigationView(Context context, AttributeSet attributes) {
         this(context, attributes, isEnabled(context));
     }
@@ -145,7 +149,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     private void loadSettings(Context context) {
         this.labelsMode = LabelsMode.of(labelsMode(context));
         this.heightFraction = FloatingBarSetting.fraction(FloatingBarSetting.HEIGHT.value(context));
-        this.widthFraction = FloatingBarSetting.fraction(FloatingBarSetting.WIDTH.value(context));
+        this.widthFraction = FloatingBarSetting.WIDTH.fractionOfRange(FloatingBarSetting.WIDTH.value(context));
         this.bottomMargin = Math.round(Dimensions.dpExact(context, FloatingBarSetting.BOTTOM_MARGIN.value(context)));
         this.buttonSpacing = Dimensions.dpExact(context, FloatingBarSetting.BUTTON_SPACING.value(context));
         this.surface.setBlurStrengthDp(blurStrengthDp(context));
@@ -229,6 +233,9 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             return true;
         }
         moveBackgroundToTint(navigation);
+        if (hideWithNavigation(navigation)) {
+            return true;
+        }
         final View selected = this.tabs.refresh(navigation);
         if (this.tabs.showSelection(this.labelsMode, selected)) {
             return false;
@@ -244,6 +251,30 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             invalidate();
         }
         return true;
+    }
+
+    private boolean hideWithNavigation(View navigation) {
+        final boolean hide = navigation.getVisibility() != View.VISIBLE || isKeyboardVisible();
+        if (hide && getVisibility() == View.VISIBLE) {
+            this.hiddenByBar = true;
+            setVisibility(View.INVISIBLE);
+        } else if (!hide && this.hiddenByBar) {
+            this.hiddenByBar = false;
+            setVisibility(View.VISIBLE);
+        }
+        return hide;
+    }
+
+    @SuppressWarnings("deprecation")
+    private boolean isKeyboardVisible() {
+        final WindowInsets insets = getRootWindowInsets();
+        if (insets == null) {
+            return false;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            return insets.isVisible(WindowInsets.Type.ime());
+        }
+        return insets.getSystemWindowInsetBottom() > insets.getStableInsetBottom();
     }
 
     public static int selectedTab(View root) {
@@ -312,12 +343,13 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         final int width = MeasureSpec.getSize(widthMeasureSpec);
         this.tabs.refresh(navigation);
         final int count = this.tabs.items().size();
-        int barWidth = Math.min(Math.round(width * this.widthFraction), Math.round(this.maxBarWidth));
+        final int minimumWidth = Math.min(width,
+                Math.round(count * Math.max(this.minimumTouch, widestItem() + this.itemGap) + 2 * this.indicatorInset));
+        final int fullWidth = Math.max(minimumWidth, Math.min(width, Math.round(this.maxBarWidth)));
+        int barWidth = minimumWidth + Math.round((fullWidth - minimumWidth) * this.widthFraction);
         if (this.buttonSpacing > 0 && count > 0) {
             barWidth = Math.min(barWidth, Math.round(count * (this.buttonSlot + this.buttonSpacing)));
         }
-        final int minimumWidth = Math.min(width,
-                Math.round(count * Math.max(this.minimumTouch, widestItem() + this.itemGap) + 2 * this.indicatorInset));
         barWidth = Math.max(barWidth, minimumWidth);
         navigation.measure(MeasureSpec.makeMeasureSpec(barWidth, MeasureSpec.EXACTLY),
                 MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));

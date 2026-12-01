@@ -29,15 +29,16 @@ import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
 
 public enum FloatingBarSetting implements SliderSetting {
 
-    HEIGHT("height", "Height", "Sets the bar height relative to the app's own bar.", 40, 100, 60),
+    HEIGHT("height", "Height", "Sets the bar height relative to the app's own bar.", 40, 40, 100, 60),
 
-    WIDTH("width", "Width", "Sets how much of the screen width the bar spans.", 50, 50, 50),
+    WIDTH("width", "Width", "Sets the bar width, from the narrowest fit for its buttons to the full width.", 50, 0, 50,
+            0),
 
-    BUTTON_SPACING("spacing", "Button spacing", "Sets the space each button takes. Auto fills the width.", 0, 96, 0),
+    BUTTON_SPACING("spacing", "Button spacing", "Sets the space each button takes. Auto fills the width.", 0, 0, 96, 0),
 
-    BOTTOM_MARGIN("margin", "Bottom margin", "Lifts the bar above the bottom edge.", 0, 48, 0),
+    BOTTOM_MARGIN("margin", "Bottom margin", "Lifts the bar above the bottom edge.", 0, 0, 48, 0),
 
-    EDGE("edge", "Border", "Sets how visible the thin edge around the bar is.", 100, 100, 0);
+    EDGE("edge", "Border", "Sets how visible the thin edge around the bar is.", 100, 0, 100, 0);
 
     private static final int FULL_PERCENT = 100;
 
@@ -49,15 +50,19 @@ public enum FloatingBarSetting implements SliderSetting {
 
     private final int defaultValue;
 
+    private final int min;
+
     private final int max;
 
     private final int offset;
 
-    FloatingBarSetting(String suffix, String title, String description, int defaultValue, int max, int offset) {
+    FloatingBarSetting(String suffix, String title, String description, int defaultValue, int min, int max,
+            int offset) {
         this.suffix = suffix;
         this.title = title;
         this.description = description;
         this.defaultValue = defaultValue;
+        this.min = min;
         this.max = max;
         this.offset = offset;
     }
@@ -84,7 +89,7 @@ public enum FloatingBarSetting implements SliderSetting {
     }
 
     public int value(Context context) {
-        return ((isEnabled()) ? read(context) : this.defaultValue) + this.offset;
+        return ((isEnabled()) ? read(context) : defaultValue()) + this.min + this.offset;
     }
 
     @Override
@@ -104,39 +109,40 @@ public enum FloatingBarSetting implements SliderSetting {
 
     @Override
     public int max() {
-        return this.max;
+        return this.max - this.min;
     }
 
     @Override
     public int defaultValue() {
-        return this.defaultValue;
+        return this.defaultValue - this.min;
     }
 
     @Override
     public int read(Context context) {
         final SharedPreferences preferences = preferences(context);
         if (preferences == null) {
-            return this.defaultValue;
+            return defaultValue();
         }
-        return Math.max(0, Math.min(this.max, preferences.getInt(key(), this.defaultValue)));
+        return Math.max(this.min, Math.min(this.max, preferences.getInt(key(), this.defaultValue))) - this.min;
     }
 
     @Override
     public void write(Context context, int value) {
         final SharedPreferences preferences = preferences(context);
         if (preferences != null) {
-            preferences.edit().putInt(key(), value).apply();
+            preferences.edit().putInt(key(), value + this.min).apply();
         }
     }
 
     @Override
     public String label(int value) {
-        final int shown = value + this.offset;
+        final int shown = value + this.min + this.offset;
         switch (this) {
             case HEIGHT:
-            case WIDTH:
             case EDGE:
                 return shown + "%";
+            case WIDTH:
+                return Math.round(fractionOfRange(shown) * FULL_PERCENT) + "%";
             case BUTTON_SPACING:
                 return (shown == 0) ? "Auto" : shown + " dp";
             case BOTTOM_MARGIN:
@@ -153,6 +159,10 @@ public enum FloatingBarSetting implements SliderSetting {
 
     public static List<FloatingBarSetting> sizeSettings() {
         return List.of(HEIGHT, WIDTH, BUTTON_SPACING, BOTTOM_MARGIN);
+    }
+
+    float fractionOfRange(int value) {
+        return value / (float) max();
     }
 
     static float fraction(int percent) {

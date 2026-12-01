@@ -332,4 +332,101 @@ public class RestartReminderTest {
         Assertions.assertThat(prompts).hasSize(2);
     }
 
+    @Test
+    public void reopeningAfterLaterAndRevertingToTheRunningValueLeavesWithoutAPrompt() {
+        List<RestartPrompt> prompts = new ArrayList<>();
+        int[] value = { 0 };
+        int[] closed = { 0 };
+        RunningValues running = new RunningValues();
+        RestartReminder first = new RestartReminder(prompts::add, () -> value[0]++);
+        first.trackRunningValues(running);
+        RestartSetting setting = first.setting("opacity", RestartPolicy.ON_LEAVE, () -> value[0]);
+        value[0] = 1;
+        setting.changed();
+        first.leave(() -> closed[0]++);
+        prompts.get(0).later();
+
+        RestartReminder reopened = new RestartReminder(prompts::add, () -> value[0]++);
+        reopened.trackRunningValues(running);
+        RestartSetting reopenedSetting = reopened.setting("opacity", RestartPolicy.ON_LEAVE, () -> value[0]);
+        value[0] = 0;
+        reopenedSetting.changed();
+        reopened.leave(() -> closed[0]++);
+
+        Assertions.assertThat(prompts).hasSize(1);
+        Assertions.assertThat(closed[0]).isEqualTo(2);
+    }
+
+    @Test
+    public void reopeningAfterLaterWithoutChangesLeavesWithoutAPrompt() {
+        List<RestartPrompt> prompts = new ArrayList<>();
+        int[] value = { 0 };
+        int[] closed = { 0 };
+        RunningValues running = new RunningValues();
+        RestartReminder first = new RestartReminder(prompts::add, () -> value[0]++);
+        first.trackRunningValues(running);
+        RestartSetting setting = first.setting("enabled", RestartPolicy.ON_LEAVE, () -> value[0]);
+        value[0] = 1;
+        setting.changed();
+        first.leave(() -> closed[0]++);
+        prompts.get(0).later();
+
+        RestartReminder reopened = new RestartReminder(prompts::add, () -> value[0]++);
+        reopened.trackRunningValues(running);
+        reopened.setting("enabled", RestartPolicy.ON_LEAVE, () -> value[0]);
+        reopened.leave(() -> closed[0]++);
+
+        Assertions.assertThat(prompts).hasSize(1);
+        Assertions.assertThat(reopened.requiresRestart()).isTrue();
+        Assertions.assertThat(closed[0]).isEqualTo(2);
+    }
+
+    @Test
+    public void reopeningAfterLaterWithANewValueAsksAgain() {
+        List<RestartPrompt> prompts = new ArrayList<>();
+        int[] value = { 0 };
+        int[] closed = { 0 };
+        RunningValues running = new RunningValues();
+        RestartReminder first = new RestartReminder(prompts::add, () -> value[0]++);
+        first.trackRunningValues(running);
+        RestartSetting setting = first.setting("width", RestartPolicy.ON_LEAVE, () -> value[0]);
+        value[0] = 1;
+        setting.changed();
+        first.leave(() -> closed[0]++);
+        prompts.get(0).later();
+
+        RestartReminder reopened = new RestartReminder(prompts::add, () -> value[0]++);
+        reopened.trackRunningValues(running);
+        RestartSetting reopenedSetting = reopened.setting("width", RestartPolicy.ON_LEAVE, () -> value[0]);
+        value[0] = 2;
+        reopenedSetting.changed();
+        reopened.leave(() -> closed[0]++);
+
+        Assertions.assertThat(prompts).hasSize(2);
+        Assertions.assertThat(closed[0]).isEqualTo(1);
+    }
+
+    @Test
+    public void cancellingALeavePromptAcknowledgesNothing() {
+        List<RestartPrompt> prompts = new ArrayList<>();
+        int[] value = { 0 };
+        RunningValues running = new RunningValues();
+        RestartReminder first = new RestartReminder(prompts::add, () -> value[0]++);
+        first.trackRunningValues(running);
+        RestartSetting setting = first.setting("enabled", RestartPolicy.ON_LEAVE, () -> value[0]);
+        value[0] = 1;
+        setting.changed();
+        first.leave(() -> {
+        });
+        prompts.get(0).dismissed();
+
+        RestartReminder reopened = new RestartReminder(prompts::add, () -> value[0]++);
+        reopened.trackRunningValues(running);
+        reopened.setting("enabled", RestartPolicy.ON_LEAVE, () -> value[0]);
+        reopened.leave(() -> {
+        });
+
+        Assertions.assertThat(prompts).hasSize(2);
+    }
+
 }

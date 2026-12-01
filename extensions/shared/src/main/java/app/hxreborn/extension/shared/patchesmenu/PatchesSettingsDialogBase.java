@@ -46,6 +46,7 @@ public abstract class PatchesSettingsDialogBase implements SettingsMenu {
     protected PatchesSettingsDialogBase(Activity activity, Dialog dialog) {
         this.activity = activity;
         this.dialog = dialog;
+        this.restartReminder.trackRunningValues(RunningValues.of(activity));
         if (dialog instanceof PatchesMenuDialog) {
             ((PatchesMenuDialog) dialog).attach(this.restartReminder, this.pages);
         }

@@ -21,6 +21,7 @@
 package app.hxreborn.extension.shared.glass;
 
 import android.content.Context;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -44,6 +45,18 @@ public class NavigationTabsTest {
     private static final int CHECKED_TOP_MARGIN_PX = 20;
 
     private static final String[] TITLES = { "Watchlist", "Chart" };
+
+    private static final float LARGE_FONT_SCALE = 2f;
+
+    private static final int LABEL_TEXT_SP = 12;
+
+    private static final int TAB_WIDTH_PX = 200;
+
+    private static final int TAB_HEIGHT_PX = 132;
+
+    private static final int ICON_HEIGHT_PX = 36;
+
+    private static final int LABEL_HEIGHT_SP = 16;
 
     @Test
     public void hiddenLabelKeepsTabName() {
@@ -88,6 +101,44 @@ public class NavigationTabsTest {
             .getLayoutParams();
         Assert.assertEquals(HOST_TOP_MARGIN_PX, params.topMargin);
         Assert.assertEquals(Gravity.TOP, params.gravity);
+    }
+
+    @Test
+    public void fixedHeightLabelShrinksWithText() {
+        RuntimeEnvironment.setFontScale(LARGE_FONT_SCALE);
+        LinearLayout row = fixedLabelTabRow();
+        NavigationTabs tabs = new NavigationTabs(ICON_ID, LABEL_ID);
+        TextView label = row.getChildAt(0).findViewById(LABEL_ID);
+        float textSize = label.getTextSize();
+        int labelHeight = label.getLayoutParams().height;
+        tabs.showSelection(LabelsMode.ALWAYS, tabs.refresh(row));
+        Assert.assertTrue(label.getTextSize() < textSize);
+        Assert.assertEquals(labelHeight * label.getTextSize() / textSize, label.getLayoutParams().height, 1f);
+    }
+
+    private static LinearLayout fixedLabelTabRow() {
+        Context context = RuntimeEnvironment.getApplication();
+        LinearLayout row = new LinearLayout(context);
+        int labelHeight = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, LABEL_HEIGHT_SP,
+                context.getResources().getDisplayMetrics()));
+        for (String title : TITLES) {
+            FrameLayout tab = new FrameLayout(context);
+            View icon = new View(context);
+            icon.setId(ICON_ID);
+            tab.addView(icon, new FrameLayout.LayoutParams(TAB_WIDTH_PX, ICON_HEIGHT_PX, Gravity.TOP));
+            TextView label = new TextView(context);
+            label.setId(LABEL_ID);
+            label.setText(title);
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, LABEL_TEXT_SP);
+            tab.addView(label, new FrameLayout.LayoutParams(TAB_WIDTH_PX, labelHeight, Gravity.BOTTOM));
+            tab.setOnClickListener((view) -> {
+            });
+            row.addView(tab, new LinearLayout.LayoutParams(TAB_WIDTH_PX, TAB_HEIGHT_PX));
+        }
+        row.measure(View.MeasureSpec.makeMeasureSpec(TAB_WIDTH_PX * TITLES.length, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(TAB_HEIGHT_PX, View.MeasureSpec.EXACTLY));
+        row.layout(0, 0, TAB_WIDTH_PX * TITLES.length, TAB_HEIGHT_PX);
+        return row;
     }
 
     private static LinearLayout tabRow() {

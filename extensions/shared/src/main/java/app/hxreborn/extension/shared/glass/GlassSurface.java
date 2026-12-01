@@ -66,8 +66,6 @@ public final class GlassSurface extends ViewOutlineProvider {
 
     private static final int OPAQUE_ALPHA = 0xFF000000;
 
-    private static final int[] BACKGROUND_ATTRIBUTE = { android.R.attr.colorBackground };
-
     private final Context context;
 
     private final boolean dark;
@@ -194,8 +192,8 @@ public final class GlassSurface extends ViewOutlineProvider {
             this.backdrop.draw(canvas, source, bar, this.backdropColor);
         }
         if (this.tint != null) {
-            this.tint.setAlpha(
-                    (blurred || !this.blurRequested) ? this.tintAlpha : Math.max(this.tintAlpha, FALLBACK_TINT_ALPHA));
+            final boolean translucent = blurred || (GlassBackdrop.isSupported() && !this.blurRequested);
+            this.tint.setAlpha(translucent ? this.tintAlpha : Math.max(this.tintAlpha, FALLBACK_TINT_ALPHA));
             this.tint.draw(canvas);
         }
         canvas.restoreToCount(save);
@@ -215,7 +213,7 @@ public final class GlassSurface extends ViewOutlineProvider {
         if (windowBackground instanceof ColorDrawable color) {
             return color.getColor();
         }
-        final TypedArray attributes = this.context.obtainStyledAttributes(BACKGROUND_ATTRIBUTE);
+        final TypedArray attributes = this.context.obtainStyledAttributes(new int[] { android.R.attr.colorBackground });
         try {
             return attributes.getColor(0, this.dark ? Color.BLACK : Color.WHITE);
         } finally {

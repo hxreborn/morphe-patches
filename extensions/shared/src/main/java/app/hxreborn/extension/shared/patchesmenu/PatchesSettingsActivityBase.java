@@ -59,6 +59,7 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Se
             setTheme(theme);
         }
         super.onCreate(savedInstanceState);
+        this.restartReminder.trackRunningValues(RunningValues.of(this));
         this.restartReminder.restore(savedInstanceState);
         initializeSettings();
         this.style = createStyle();

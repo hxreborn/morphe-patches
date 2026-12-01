@@ -14,6 +14,7 @@ app/hxreborn/extension/shared/patchesmenu/RestartPresenter
 app/hxreborn/extension/shared/patchesmenu/RestartPrompt
 app/hxreborn/extension/shared/patchesmenu/RestartReminder
 app/hxreborn/extension/shared/patchesmenu/RestartSetting
+app/hxreborn/extension/shared/patchesmenu/RunningValues
 app/hxreborn/extension/shared/patchesmenu/SettingValue
 app/hxreborn/extension/shared/patchesmenu/SettingsMenu
 app/hxreborn/extension/shared/patchesmenu/SettingsRows

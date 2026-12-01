@@ -52,6 +52,7 @@ public final class RestartPrompt {
         }
         this.resolved = true;
         this.reminder.dismissed(this);
+        this.reminder.acknowledge();
         if (this.leave != null) {
             this.reminder.close(this.leave);
         }

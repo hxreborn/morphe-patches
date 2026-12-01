@@ -50,8 +50,14 @@ public class FloatingNavigationViewTest {
     }
 
     @Test
+    @Config(sdk = 34)
     public void keepTintWhenBlurIsOff() {
         Assert.assertEquals(TINT_ALPHA, drawnTintAlpha(0));
+    }
+
+    @Test
+    public void raiseTintBelowAndroid14WhenBlurIsOff() {
+        Assert.assertEquals(FALLBACK_ALPHA, drawnTintAlpha(0));
     }
 
     private static int drawnTintAlpha(int blurDp) {

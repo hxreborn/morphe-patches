@@ -21,6 +21,7 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import java.io.Serializable;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -35,6 +36,10 @@ public final class RestartReminder {
 
     private final Runnable restart;
 
+    private RunningValues runningValues = new RunningValues();
+
+    private Map<String, Serializable> acknowledged = new HashMap<>();
+
     private final Map<String, Serializable> originals = new LinkedHashMap<>();
 
     private final Map<String, RestartSetting> settings = new LinkedHashMap<>();
@@ -48,6 +53,11 @@ public final class RestartReminder {
     public RestartReminder(RestartPresenter presenter, Runnable restart) {
         this.presenter = Objects.requireNonNull(presenter);
         this.restart = Objects.requireNonNull(restart);
+    }
+
+    void trackRunningValues(RunningValues runningValues) {
+        this.runningValues = runningValues;
+        this.acknowledged = runningValues.acknowledged();
     }
 
     public RestartSetting setting(String key, RestartPolicy policy, SettingValue value) {
@@ -65,7 +75,7 @@ public final class RestartReminder {
             return existing;
         }
         if (!this.originals.containsKey(key)) {
-            this.originals.put(key, value.read());
+            this.originals.put(key, this.runningValues.running(key, value.read()));
         }
         RestartSetting setting = new RestartSetting(this, policy, this.originals.get(key), value);
         this.settings.put(key, setting);
@@ -79,6 +89,25 @@ public final class RestartReminder {
             }
         }
         return false;
+    }
+
+    private boolean remindsOnLeave() {
+        for (Map.Entry<String, RestartSetting> entry : this.settings.entrySet()) {
+            RestartSetting setting = entry.getValue();
+            if (setting.pending() && !(this.acknowledged.containsKey(entry.getKey())
+                    && Objects.equals(this.acknowledged.get(entry.getKey()), setting.current()))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void acknowledge() {
+        for (Map.Entry<String, RestartSetting> entry : this.settings.entrySet()) {
+            if (entry.getValue().pending()) {
+                this.runningValues.acknowledge(entry.getKey(), entry.getValue().current());
+            }
+        }
     }
 
     void changed() {
@@ -95,7 +124,7 @@ public final class RestartReminder {
     }
 
     public void leave(Runnable leave) {
-        if (bypassLeave() || !requiresRestart()) {
+        if (bypassLeave() || !remindsOnLeave()) {
             close(leave);
             return;
         }

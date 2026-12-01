@@ -55,6 +55,10 @@ public final class RestartSetting {
         this.observed = this.value.read();
     }
 
+    Serializable current() {
+        return this.value.read();
+    }
+
     boolean pending() {
         return this.policy.tracksChanges() && !Objects.equals(this.original, this.value.read());
     }
