@@ -1,3 +1,13 @@
+## [1.94.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.3...v1.94.0-dev.4) (2026-12-01)
+
+### Bug Fixes
+
+* **Showly - Floating navigation bar:** stop icon jumps with labels off ([f3a8dca](https://github.com/hxreborn/morphe-patches/commit/f3a8dcafbaf7e91071e592308f350db5b319e180))
+
+### New Features
+
+* **Shared - Floating navigation bar:** restyle settings in Material 3 ([a8aa554](https://github.com/hxreborn/morphe-patches/commit/a8aa554a5aaba8dc221cf4aba4db65b41e3824b0))
+
 ## [1.94.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.2...v1.94.0-dev.3) (2026-12-01)
 
 ### New Features
