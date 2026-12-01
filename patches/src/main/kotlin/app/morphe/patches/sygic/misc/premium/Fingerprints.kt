@@ -100,3 +100,16 @@ internal object PromoWebViewActivityOnCreateFingerprint : Fingerprint(
         ),
     ),
 )
+
+internal object What3WordsInterceptorConstructorFingerprint : Fingerprint(
+    definingClass = "Lcom/what3words/androidwrapper/datasource/text/api/retrofit/What3WordsV3Interceptor;",
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(
+            definingClass = "this",
+            name = "userAgent",
+            type = "Ljava/lang/String;",
+            opcode = Opcode.IPUT_OBJECT,
+        ),
+    ),
+)

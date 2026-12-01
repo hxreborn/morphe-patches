@@ -14,8 +14,10 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val PREMIUM_VALID_UNTIL_MILLIS = "4102444800000"
+private const val NON_PRINTABLE_ASCII_PATTERN = "[^ -~]"
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -47,6 +49,28 @@ val unlockPremiumPatch = patch(
                 promoActivity.instructionMatches.last().index + 1,
                 "invoke-virtual { p0 }, Landroid/app/Activity;->finish()V",
             )
+        }
+
+        What3WordsInterceptorConstructorFingerprint.match().let { match ->
+            val userAgentStore = match.instructionMatches.last()
+            val userAgentIndex = userAgentStore.index
+            match.method.apply {
+                val userAgentRegisters = userAgentStore.getInstruction<TwoRegisterInstruction>()
+                val userAgentRegister = userAgentRegisters.registerA
+                val registers = getFreeRegisterProvider(userAgentIndex, 2, userAgentRegister, userAgentRegisters.registerB)
+                val patternRegister = registers.getFreeRegister4Bit()
+                val replacementRegister = registers.getFreeRegister4Bit()
+
+                addInstructions(
+                    userAgentIndex,
+                    """
+                        const-string v$patternRegister, "$NON_PRINTABLE_ASCII_PATTERN"
+                        const-string v$replacementRegister, ""
+                        invoke-virtual { v$userAgentRegister, v$patternRegister, v$replacementRegister }, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+                        move-result-object v$userAgentRegister
+                    """,
+                )
+            }
         }
 
         LicenseParserFingerprint.match().let { match ->
