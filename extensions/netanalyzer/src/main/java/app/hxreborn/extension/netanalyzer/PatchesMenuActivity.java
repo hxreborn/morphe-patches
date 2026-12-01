@@ -60,17 +60,22 @@ public final class PatchesMenuActivity extends PatchesSettingsActivityBase {
 
     private static final int FIELDS = 3;
 
+    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+
     private int nightMode;
 
     @Override
     protected View createContent() {
         LinearLayout column = MenuLayout.createColumn(this);
+        column.setPaddingRelative(style().dp(SettingsStyle.SCREEN_INSET_DP), 0,
+                style().dp(SettingsStyle.SCREEN_INSET_DP), style().dp(CONTENT_BOTTOM_PADDING_DP));
         final String entries = getIntent().getStringExtra(EXTRA_ENTRIES);
         if (entries == null || entries.isEmpty()) {
             finish();
             return column;
         }
         String currentSection = null;
+        LinearLayout card = null;
         for (String entry : entries.split(ENTRY_SEPARATOR)) {
             final String[] fields = entry.split(FIELD_SEPARATOR, FIELDS);
             if (fields.length != FIELDS) {
@@ -79,9 +84,11 @@ public final class PatchesMenuActivity extends PatchesSettingsActivityBase {
             if (!fields[SECTION].equals(currentSection)) {
                 currentSection = fields[SECTION];
                 column.addView(rows().sectionHeader(currentSection));
+                card = rows().card();
+                column.addView(card);
             }
             final String activity = fields[ACTIVITY];
-            rows().actionRow(column, 0, fields[TITLE], "",
+            rows().pageRow(card, fields[TITLE], fields[TITLE], "",
                     () -> startActivity(new Intent().setClassName(this, activity)));
         }
         return column;

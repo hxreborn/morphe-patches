@@ -20,6 +20,12 @@
  */
 package app.hxreborn.extension.netanalyzer;
 
+import java.util.AbstractMap;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
 import android.annotation.TargetApi;
 import android.app.Activity;
 import android.content.Context;
@@ -43,13 +49,48 @@ final class PatchesMenuStyle extends SettingsStyle {
 
     private static final int TOOLBAR_INSET_DP = 4;
 
+    private static final float TITLE_SIZE_SP = 16f;
+
+    private static final List<Map.Entry<String, String>> MENU_ICONS = Collections
+        .unmodifiableList(Arrays.asList(icon("Bonjour Browser", MaterialIcons.LAN),
+                icon("Channel Usage", MaterialIcons.WIFI_CHANNEL), icon("LAN Scan History", MaterialIcons.HISTORY),
+                icon("UPnP Browser", MaterialIcons.ROUTER), icon("Ping Statistics", MaterialIcons.NETWORK_PING),
+                icon("Speed Test", MaterialIcons.SPEED), icon("Tools History", MaterialIcons.MANAGE_HISTORY),
+                icon("Visual Traceroute", MaterialIcons.ROUTE), icon("Common Ports", MaterialIcons.SETTINGS_ETHERNET),
+                icon("Settings", MaterialIcons.SETTINGS_OUTLINED), icon("Tool Options", MaterialIcons.TUNE)));
+
     final HostPalette palette;
+
+    private final Context context;
 
     PatchesMenuStyle(Context context, HostPalette palette) {
         super(context, palette.dark, palette.bar, palette.background, palette.divider, palette.keyText,
                 palette.onSurfaceVariant, palette.accent, HostScreenActivity.withAlpha(palette.keyText, 0.12f),
                 Typeface.DEFAULT);
+        this.context = context;
         this.palette = palette;
+    }
+
+    @Override
+    public TextView text(String value, float sizeSp, int color, Typeface typeface) {
+        HostScreenActivity.TextStyle textStyle = (sizeSp >= TITLE_SIZE_SP) ? HostScreenActivity.BODY_LARGE
+                : (typeface != null) ? HostScreenActivity.TITLE_SMALL : HostScreenActivity.BODY_MEDIUM;
+        return hostText(this.context, value, textStyle, color);
+    }
+
+    @Override
+    public int iconResource(String title) {
+        for (int index = 0; index < MENU_ICONS.size(); index++) {
+            if (MENU_ICONS.get(index).getKey().equals(title)) {
+                return index + 1;
+            }
+        }
+        return 0;
+    }
+
+    @Override
+    public Drawable hostIcon(int identifier, int tint) {
+        return (identifier != 0) ? new VectorIcon(MENU_ICONS.get(identifier - 1).getValue(), tint) : null;
     }
 
     @Override
@@ -60,6 +101,10 @@ final class PatchesMenuStyle extends SettingsStyle {
     @Override
     protected int backIconResource() {
         return android.R.drawable.ic_media_previous;
+    }
+
+    private static Map.Entry<String, String> icon(String title, String pathData) {
+        return new AbstractMap.SimpleImmutableEntry<>(title, pathData);
     }
 
     TextView hostText(Context context, String label, HostScreenActivity.TextStyle textStyle, int color) {
