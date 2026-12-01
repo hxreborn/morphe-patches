@@ -25,11 +25,23 @@ import android.widget.LinearLayout;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
+    private static final int SWITCH_WIDTH_DP = 40;
+
+    private static final int SWITCH_HEIGHT_DP = 21;
+
     private final Context context;
+
+    private final SettingsStyle style;
 
     SettingsRows(Context context, SettingsStyle style) {
         super(context, style);
         this.context = context;
+        this.style = style;
+    }
+
+    @Override
+    protected LinearLayout.LayoutParams switchLayoutParams() {
+        return new LinearLayout.LayoutParams(this.style.dp(SWITCH_WIDTH_DP), this.style.dp(SWITCH_HEIGHT_DP));
     }
 
     @Override
