@@ -24,12 +24,12 @@ import org.w3c.dom.Element
 import java.util.logging.Logger
 
 private const val SHOWLY_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/showly/"
-private const val APPLIED_PATCHES_CLASS = "${SHOWLY_EXTENSION_PACKAGE}AppliedPatches;"
-private const val SETTINGS_STYLE_CLASS = "${SHOWLY_EXTENSION_PACKAGE}SettingsStyle;"
-private const val SETTINGS_ACTIVITY_CLASS = "${SHOWLY_EXTENSION_PACKAGE}PatchesSettingsActivity;"
-private const val NAVIGATION_PREVIEW_CLASS = "${SHOWLY_EXTENSION_PACKAGE}NavigationBarPreview;"
-private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.showly.PatchesSettingsActivity"
-private const val SETTINGS_ROW = "app.hxreborn.extension.showly.PatchesMenuRow"
+private const val APPLIED_PATCHES_CLASS = "${SHOWLY_EXTENSION_PACKAGE}settings/AppliedPatches;"
+private const val SETTINGS_STYLE_CLASS = "${SHOWLY_EXTENSION_PACKAGE}settings/SettingsStyle;"
+private const val SETTINGS_ACTIVITY_CLASS = "${SHOWLY_EXTENSION_PACKAGE}settings/PatchesSettingsActivity;"
+private const val NAVIGATION_PREVIEW_CLASS = "${SHOWLY_EXTENSION_PACKAGE}navigation/NavigationBarPreview;"
+private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.showly.settings.PatchesSettingsActivity"
+private const val SETTINGS_ROW = "app.hxreborn.extension.showly.settings.PatchesMenuRow"
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
 private const val SETTINGS_ROW_SUMMARY = "Settings and details of the applied patches."
 private const val SETTINGS_THEME = "AppTheme"

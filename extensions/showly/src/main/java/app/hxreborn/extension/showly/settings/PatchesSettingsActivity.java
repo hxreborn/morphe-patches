@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.showly;
+package app.hxreborn.extension.showly.settings;
 
 import java.util.List;
 
@@ -33,6 +33,10 @@ import app.hxreborn.extension.shared.HostedComponents;
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.showly.BuildConfig;
+import app.hxreborn.extension.showly.PatchSettings;
+import app.hxreborn.extension.showly.navigation.NavigationBarPreview;
+import app.hxreborn.extension.showly.navigation.NavigationBarSetting;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {

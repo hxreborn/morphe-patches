@@ -18,13 +18,14 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.showly;
+package app.hxreborn.extension.showly.navigation;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.view.View;
 
 import app.hxreborn.extension.shared.glass.LabelsSetting;
+import app.hxreborn.extension.showly.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class FloatingNavigationBar {

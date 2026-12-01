@@ -18,24 +18,23 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.showly;
+package app.hxreborn.extension.showly.settings;
 
 import android.content.Context;
+import android.util.AttributeSet;
+import android.widget.LinearLayout;
 
-final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
+import app.hxreborn.extension.showly.navigation.NavigationBarPreview;
 
-    private static final String RESET_ICON = "hx_showly_ic_reset";
+@SuppressWarnings("unused")
+public final class PatchesMenuRow extends LinearLayout {
 
-    private final SettingsStyle style;
-
-    SettingsRows(Context context, SettingsStyle style) {
-        super(context, style);
-        this.style = style;
-    }
-
-    @Override
-    protected int resetIconResource() {
-        return this.style.iconResource(RESET_ICON);
+    public PatchesMenuRow(Context context, AttributeSet attributes) {
+        super(context, attributes);
+        setOnClickListener((view) -> {
+            NavigationBarPreview.captureSelectedTab(view);
+            PatchesSettingsActivity.open(view.getContext());
+        });
     }
 
 }

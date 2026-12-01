@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.showly;
+package app.hxreborn.extension.showly.navigation;
 
 import android.app.Activity;
 import android.content.Context;
@@ -30,15 +30,15 @@ import app.hxreborn.extension.shared.glass.FloatingNavigationView;
 import app.hxreborn.extension.shared.glass.GlassPreview;
 import app.hxreborn.extension.shared.glass.TabRowFactory;
 
-final class NavigationBarPreview implements TabRowFactory {
+public final class NavigationBarPreview implements TabRowFactory {
 
     private static int selectedTab = -1;
 
-    static void captureSelectedTab(View view) {
+    public static void captureSelectedTab(View view) {
         selectedTab = FloatingNavigationView.selectedTab(view.getRootView());
     }
 
-    static GlassPreview create(Activity activity) {
+    public static GlassPreview create(Activity activity) {
         int barHeight = activity.getResources().getDimensionPixelSize(bottomMenuHeight());
         return new GlassPreview(activity, selectedTab, new NavigationBarPreview(), barHeight);
     }

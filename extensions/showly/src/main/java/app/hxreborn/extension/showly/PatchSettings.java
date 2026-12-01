@@ -24,31 +24,31 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-final class PatchSettings {
+public final class PatchSettings {
 
-    static final String LOG_TAG = "hxShowly";
+    public static final String LOG_TAG = "hxShowly";
+
+    public static final String FLOATING_NAVIGATION_BAR = "floating_navigation_bar";
 
     static final String PREFERENCES_NAME = "hx_showly_patches";
-
-    static final String FLOATING_NAVIGATION_BAR = "floating_navigation_bar";
 
     private PatchSettings() {
     }
 
-    static SharedPreferences preferences(Context context) {
+    public static SharedPreferences preferences(Context context) {
         return context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
-    static boolean isFloatingNavigationBarEnabled(Context context) {
+    public static boolean isFloatingNavigationBarEnabled(Context context) {
         return preferences(context).getBoolean(FLOATING_NAVIGATION_BAR, true);
     }
 
-    static void setFloatingNavigationBarEnabled(Context context, boolean enabled) {
+    public static void setFloatingNavigationBarEnabled(Context context, boolean enabled) {
         preferences(context).edit().putBoolean(FLOATING_NAVIGATION_BAR, enabled).apply();
     }
 
     @SuppressLint("ApplySharedPref")
-    static boolean resetToDefaults(Context context) {
+    public static boolean resetToDefaults(Context context) {
         return preferences(context).edit().clear().commit();
     }
 

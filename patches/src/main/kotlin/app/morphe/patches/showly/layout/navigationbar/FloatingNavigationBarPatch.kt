@@ -30,7 +30,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 private const val APP_NAMESPACE = "http://schemas.android.com/apk/res-auto"
 private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
 private val NAVIGATION_VIEW_TAG = NAVIGATION_VIEW_CLASS.toJavaClassName()
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/showly/FloatingNavigationBar;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/showly/navigation/FloatingNavigationBar;"
 private const val GLASS_MENU_LAYOUT = "hx_showly_view_bottom_menu_glass"
 private const val UNLABELED_GLASS_MENU_LAYOUT = "hx_showly_view_bottom_menu_glass_unlabeled"
 private const val GLASS_MENU_TINT = "hx_showly_selector_bottom_menu_glass"
