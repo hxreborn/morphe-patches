@@ -17,7 +17,6 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.view.View;
 
 public final class LoadingIndicatorView extends View {
@@ -46,21 +45,9 @@ public final class LoadingIndicatorView extends View {
 
     private static final float FULL_TURN_DEGREES = 360f;
 
-    private static final int START_ANCHOR = 0;
-
-    private static final int FIRST_CONTROL = 1;
-
-    private static final int SECOND_CONTROL = 2;
-
-    private static final int END_ANCHOR = 3;
-
-    private static final int AXES = 2;
-
-    private static float[][] morphs;
-
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-    private final Path path = new Path();
+    private final LoadingIndicatorShape shape = new LoadingIndicatorShape();
 
     private final ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
 
@@ -130,29 +117,22 @@ public final class LoadingIndicatorView extends View {
     @Override
     @SuppressWarnings("NullableProblems")
     protected void onDraw(Canvas canvas) {
-        if (morphs == null) {
-            morphs = LoadingIndicatorShapes.decodeMorphs();
-        }
-        final float[] morph;
-        final float morphFraction;
+        final float radius = Math.min(getWidth(), getHeight()) / 2f * INDICATOR_SIZE_RATIO;
         final float rotation;
         if (this.indeterminate) {
             final int shapeIndex = (int) Math.floor(this.morphFactor);
-            final int shapeCount = LoadingIndicatorShapes.INDETERMINATE_CUBIC_COUNTS.length;
-            morph = morphs[((shapeIndex % shapeCount) + shapeCount) % shapeCount];
-            morphFraction = this.morphFactor - shapeIndex;
+            final int shapeCount = LoadingIndicatorShape.indeterminateShapeCount();
+            this.shape.interpolate(((shapeIndex % shapeCount) + shapeCount) % shapeCount, this.morphFactor - shapeIndex,
+                    radius);
             rotation = this.rotationDegrees;
         } else {
-            morph = morphs[LoadingIndicatorShapes.DETERMINATE_MORPH_INDEX];
-            morphFraction = Math.max(0f, Math.min(1f, this.progress));
+            this.shape.interpolateProgress(Math.max(0f, Math.min(1f, this.progress)), radius);
             rotation = this.progress * DETERMINATE_DEGREES_PER_PROGRESS;
         }
-        final float radius = Math.min(getWidth(), getHeight()) / 2f * INDICATOR_SIZE_RATIO;
-        buildPath(morph, morphFraction, radius);
         canvas.save();
         canvas.translate(getWidth() / 2f, getHeight() / 2f);
         canvas.rotate(START_ANGLE_DEGREES + rotation);
-        canvas.drawPath(this.path, this.paint);
+        canvas.drawPath(this.shape.path(), this.paint);
         canvas.restore();
     }
 
@@ -201,32 +181,6 @@ public final class LoadingIndicatorView extends View {
         }
         this.morphFactor = (float) (this.morphTarget + nextDisplacement);
         this.morphVelocity = nextVelocity;
-    }
-
-    private void buildPath(float[] morph, float fraction, float scale) {
-        this.path.rewind();
-        final int cubics = morph.length / LoadingIndicatorShapes.FLOATS_PER_CUBIC;
-        this.path.moveTo(coordinate(morph, 0, START_ANCHOR, 0, fraction, scale),
-                coordinate(morph, 0, START_ANCHOR, 1, fraction, scale));
-        for (int cubic = 0; cubic < cubics; cubic++) {
-            final boolean last = cubic == cubics - 1;
-            final int endCubic = (last) ? 0 : cubic;
-            final int endAnchor = (last) ? START_ANCHOR : END_ANCHOR;
-            this.path.cubicTo(coordinate(morph, cubic, FIRST_CONTROL, 0, fraction, scale),
-                    coordinate(morph, cubic, FIRST_CONTROL, 1, fraction, scale),
-                    coordinate(morph, cubic, SECOND_CONTROL, 0, fraction, scale),
-                    coordinate(morph, cubic, SECOND_CONTROL, 1, fraction, scale),
-                    coordinate(morph, endCubic, endAnchor, 0, fraction, scale),
-                    coordinate(morph, endCubic, endAnchor, 1, fraction, scale));
-        }
-        this.path.close();
-    }
-
-    private static float coordinate(float[] morph, int cubic, int point, int axis, float fraction, float scale) {
-        final int index = cubic * LoadingIndicatorShapes.FLOATS_PER_CUBIC + (point * AXES + axis) * 2;
-        final float from = morph[index];
-        final float to = morph[index + 1];
-        return (from + (to - from) * fraction) * scale;
     }
 
 }

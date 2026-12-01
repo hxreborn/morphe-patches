@@ -88,3 +88,7 @@ internal val sharedPatchesMenuExtensionPatch = patch {
     dependsOn(sharedPatchesMenuLayoutExtensionPatch)
     extendWith("extensions/hxreborn/shared-patches-menu.mpe")
 }
+
+internal val sharedLoadingIndicatorShapesExtensionPatch = patch {
+    extendWith("extensions/hxreborn/shared-loading-indicator-shapes.mpe")
+}

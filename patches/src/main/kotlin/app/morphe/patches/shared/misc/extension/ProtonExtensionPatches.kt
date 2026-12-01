@@ -43,7 +43,7 @@ internal val protonAccentColorPickerExtensionPatch = patch {
 }
 
 internal val protonLoadingIndicatorExtensionPatch = patch {
-    dependsOn(protonSettingsExtensionPatch)
+    dependsOn(protonSettingsExtensionPatch, sharedLoadingIndicatorShapesExtensionPatch)
     extendWith("extensions/hxreborn/proton-loading-indicator.mpe")
 }
 
