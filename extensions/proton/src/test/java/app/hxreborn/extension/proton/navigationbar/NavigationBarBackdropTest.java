@@ -205,15 +205,15 @@ public final class NavigationBarBackdropTest {
         View content = activity.findViewById(android.R.id.content);
         SeekBar slider = findSlider(content);
         Assert.assertNotNull(slider);
-        Assert.assertEquals(1, slider.getMin());
-        Assert.assertEquals(25, slider.getMax());
-        Assert.assertEquals(7, slider.getProgress());
+        Assert.assertEquals(0, slider.getMin());
+        Assert.assertEquals(24, slider.getMax());
+        Assert.assertEquals(6, slider.getProgress());
         AccessibilityNodeInfo.RangeInfo range = slider.createAccessibilityNodeInfo().getRangeInfo();
         Assert.assertNotNull(range);
-        Assert.assertEquals(1f, range.getMin(), 0f);
-        Assert.assertEquals(25f, range.getMax(), 0f);
-        Assert.assertEquals(7f, range.getCurrent(), 0f);
-        changeStrength(slider, 20);
+        Assert.assertEquals(0f, range.getMin(), 0f);
+        Assert.assertEquals(24f, range.getMax(), 0f);
+        Assert.assertEquals(6f, range.getCurrent(), 0f);
+        changeStrength(slider, 19);
         Assert.assertEquals(20, NavigationBarBackdrop.blurStrengthDp());
         Assert.assertTrue(containsText(content, "20 / 25"));
         Assert.assertEquals("Navigation bar preview. Blur strength 20 of 25. Glass on.",
@@ -231,8 +231,8 @@ public final class NavigationBarBackdropTest {
         Assert.assertTrue(PatchSettings.isEnabled(NavigationBarBackdrop.GLASS_KEY, false));
         Assert.assertTrue(containsText(blurStrengthRow(activity), "7 / 25"));
         SeekBar slider = findSlider(activity.findViewById(android.R.id.content));
-        Assert.assertEquals(1, slider.getMin());
-        Assert.assertEquals(7, slider.getProgress());
+        Assert.assertEquals(0, slider.getMin());
+        Assert.assertEquals(6, slider.getProgress());
         Assert.assertEquals("Navigation bar preview. Blur strength 7 of 25. Glass on.",
                 findPreview(activity.findViewById(android.R.id.content)).getContentDescription());
     }

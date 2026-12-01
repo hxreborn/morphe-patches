@@ -23,6 +23,7 @@ package app.hxreborn.extension.protonpass;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import org.junit.Test;
@@ -32,6 +33,7 @@ import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.proton.PatchedBuild;
 import app.hxreborn.extension.proton.RecordingSettingsScreen;
+import app.hxreborn.extension.proton.settings.PatchesIcons;
 
 @RunWith(RobolectricTestRunner.class)
 public final class PassSettingsTest {
@@ -43,14 +45,14 @@ public final class PassSettingsTest {
         final PassSettings settings = new PassSettings();
 
         assertTrue(this.screen.rowsFrom(settings, "layout").isEmpty());
-        assertTrue(settings.appliedPatchNames().isEmpty());
+        assertTrue(settings.appliedPatchIcons().isEmpty());
     }
 
     @Test
     @Config(shadows = { PatchedBuild.Pass.class })
     public void patchedBuildListsThePromotionAndAccountPatches() {
         assertEquals(Arrays.asList("Hide promotional messages", "Remove free accounts limit"),
-                new PassSettings().appliedPatchNames());
+                new ArrayList<>(new PassSettings().appliedPatchIcons().keySet()));
     }
 
     @Test
@@ -60,8 +62,8 @@ public final class PassSettingsTest {
 
         this.screen.rowsFrom(settings, "layout");
 
-        assertEquals(Arrays.asList("Hide Help center", "Hide Spread the word", "Hide About"),
-                this.screen.titles());
+        assertEquals(Arrays.asList("Hide Help center", "Hide Spread the word", "Hide About"), this.screen.titles());
+        assertEquals(Arrays.asList(PatchesIcons.HELP, PatchesIcons.SHARE, PatchesIcons.POLICY), this.screen.icons());
         assertTrue(settings.hasLayoutComponents());
     }
 

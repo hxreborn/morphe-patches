@@ -25,6 +25,7 @@ import java.util.List;
 import android.view.View;
 
 import app.hxreborn.extension.proton.SettingsScreen;
+import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
@@ -34,14 +35,15 @@ public final class AccountSwipeRows {
     }
 
     public static void add(SettingsScreen screen, List<View> rows) {
-        rows.add(screen.choiceRow(AvatarSwitchStyleDialog.TITLE, AccountAvatarSwipe.getSwitchStyle().getLabel(),
+        rows.add(screen.choiceRow(PatchesIcons.SWIPE, AvatarSwitchStyleDialog.TITLE,
+                AccountAvatarSwipe.getSwitchStyle().getLabel(),
                 screen.setting(AccountAvatarSwipe.SWITCH_STYLE_KEY, RestartPolicy.LIVE,
                         AccountAvatarSwipe::getSwitchStyle),
                 (change) -> AvatarSwitchStyleDialog.show(screen.activity(), () -> {
                     screen.recreateContent();
                     change.changed();
                 })));
-        rows.add(screen.switchRow("Vibrate on switch", "Vibrates when the account changes.",
+        rows.add(screen.switchRow(PatchesIcons.VIBRATE, "Vibrate on switch", "Vibrates when the account changes.",
                 AccountAvatarSwipe.isHapticFeedbackEnabled(), screen.setting(AccountAvatarSwipe.HAPTIC_FEEDBACK_KEY,
                         RestartPolicy.LIVE, AccountAvatarSwipe::isHapticFeedbackEnabled),
                 AccountAvatarSwipe::setHapticFeedbackEnabled));

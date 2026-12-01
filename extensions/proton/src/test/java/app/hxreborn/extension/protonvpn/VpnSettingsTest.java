@@ -23,6 +23,7 @@ package app.hxreborn.extension.protonvpn;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import org.junit.Test;
@@ -40,7 +41,7 @@ public final class VpnSettingsTest {
 
     @Test
     public void unpatchedBuildListsNoPatch() {
-        assertTrue(new VpnSettings().appliedPatchNames().isEmpty());
+        assertTrue(new VpnSettings().appliedPatchIcons().isEmpty());
     }
 
     @Test
@@ -49,7 +50,7 @@ public final class VpnSettingsTest {
         assertEquals(Arrays.asList("Remove server change delay", "Unlock split tunneling", "Split tunneling rules",
                 "Unlock LAN connections", "Unlock custom DNS", "Unlock NetShield", "Unlock connection preferences",
                 "Unlock profiles", "Show free server locations", "Disable telemetry"),
-                new VpnSettings().appliedPatchNames());
+                new ArrayList<>(new VpnSettings().appliedPatchIcons().keySet()));
     }
 
     @Test

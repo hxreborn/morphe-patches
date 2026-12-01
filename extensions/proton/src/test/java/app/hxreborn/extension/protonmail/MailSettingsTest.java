@@ -23,6 +23,7 @@ package app.hxreborn.extension.protonmail;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 
@@ -33,6 +34,7 @@ import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.proton.PatchedBuild;
 import app.hxreborn.extension.proton.RecordingSettingsScreen;
+import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.protonmail.accountswipe.AccountSwipeRows;
 import app.hxreborn.extension.protonmail.accountswipe.AvatarSwitchStyleDialog;
 
@@ -48,7 +50,7 @@ public final class MailSettingsTest {
         assertTrue(this.screen.rowsFrom(settings, "account").isEmpty());
         assertTrue(this.screen.rowsFrom(settings, "general").isEmpty());
         assertTrue(this.screen.rowsFrom(settings, "layout").isEmpty());
-        assertTrue(settings.appliedPatchNames().isEmpty());
+        assertTrue(settings.appliedPatchIcons().isEmpty());
     }
 
     @Test
@@ -56,6 +58,7 @@ public final class MailSettingsTest {
         AccountSwipeRows.add(this.screen, this.screen.views());
 
         assertEquals(Arrays.asList(AvatarSwitchStyleDialog.TITLE, "Vibrate on switch"), this.screen.titles());
+        assertEquals(Arrays.asList(PatchesIcons.SWIPE, PatchesIcons.VIBRATE), this.screen.icons());
         assertEquals(2, this.screen.views().size());
     }
 
@@ -72,7 +75,7 @@ public final class MailSettingsTest {
     public void patchedBuildListsTheMailPatchesInDisplayOrder() {
         assertEquals(Arrays.asList("Remove 'Sent from' signature", "Remove free accounts limit",
                 "Scheduled Trash and Spam deletion", "Unlock custom time picker", "Swipe to switch accounts",
-                "Per-account notifications"), new MailSettings().appliedPatchNames());
+                "Per-account notifications"), new ArrayList<>(new MailSettings().appliedPatchIcons().keySet()));
     }
 
     @Test
@@ -83,6 +86,7 @@ public final class MailSettingsTest {
         this.screen.rowsFrom(settings, "layout");
 
         assertEquals(Arrays.asList("Hide Subscription", "Hide Report a problem"), this.screen.titles());
+        assertEquals(Arrays.asList(PatchesIcons.CREDIT_CARD_OFF, PatchesIcons.BUG_REPORT), this.screen.icons());
         assertTrue(settings.hasLayoutComponents());
     }
 

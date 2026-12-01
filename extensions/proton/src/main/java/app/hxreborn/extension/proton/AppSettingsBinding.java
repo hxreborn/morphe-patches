@@ -22,6 +22,7 @@ package app.hxreborn.extension.proton;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import android.view.View;
 
@@ -48,8 +49,8 @@ public final class AppSettingsBinding {
         }
 
         @Override
-        public List<String> appliedPatchNames() {
-            return Collections.emptyList();
+        public Map<String, String> appliedPatchIcons() {
+            return Collections.emptyMap();
         }
 
     };

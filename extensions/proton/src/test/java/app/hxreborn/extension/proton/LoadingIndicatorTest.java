@@ -105,7 +105,7 @@ public final class LoadingIndicatorTest {
     @Test
     @Config(shadows = { PatchedBuild.Indicator.class, PatchedBuild.Applied.class })
     public void listsItselfAmongAppliedPatches() {
-        assertTrue(AppliedPatches.names().contains("M3E loading indicator"));
+        assertTrue(AppliedPatches.iconsByName().containsKey("M3E loading indicator"));
     }
 
 }

@@ -34,8 +34,6 @@ import android.view.Window;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
-
 public final class PatchesDialog {
 
     static final int BACKGROUND_RADIUS_DP = 32;
@@ -44,8 +42,6 @@ public final class PatchesDialog {
     static final int GAP_DP = 12;
     static final int TITLE_SP = 24;
     static final int LABEL_SP = 14;
-
-    private static final int BODY_SP = 14;
 
     private static final int TOUCH_TARGET_DP = 48;
 
@@ -113,44 +109,6 @@ public final class PatchesDialog {
         }
 
         return dialog;
-    }
-
-    @SuppressWarnings("SameParameterValue")
-    static void showConfirmation(Activity activity, MenuConfirmation confirmation) {
-        if (activity.isFinishing() || activity.isDestroyed()) {
-            return;
-        }
-
-        final int textWeakColor = PatchesTheme.textWeak(activity);
-        final LinearLayout contentLayout = createContentLayout(activity);
-        contentLayout.addView(createTitle(activity, confirmation.title));
-
-        final TextView body = createTextView(activity, confirmation.message, BODY_SP, textWeakColor);
-        final LinearLayout.LayoutParams bodyParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        bodyParams.topMargin = dp(activity, GAP_DP);
-        bodyParams.bottomMargin = dp(activity, GAP_DP);
-        contentLayout.addView(body, bodyParams);
-
-        final LinearLayout actions = createButtonRow(activity);
-        final Dialog dialog = createDialog(activity, contentLayout);
-        actions.addView(configureActionButton(activity,
-                createTextView(activity, confirmation.cancelLabel, LABEL_SP, textWeakColor), () -> {
-                    dialog.dismiss();
-                    confirmation.cancel();
-                }));
-        actions.addView(configureActionButton(activity,
-                createTextView(activity, confirmation.confirmLabel, LABEL_SP,
-                        AccentColor.getAccentColor(PatchesTheme.isDark(PatchesTheme.backgroundSecondary(activity)))),
-                () -> {
-                    dialog.dismiss();
-                    confirmation.confirm();
-                }));
-        contentLayout.addView(actions, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        dialog.setOnDismissListener((ignored) -> confirmation.dismissed());
-        dialog.show();
     }
 
     private static int dialogWidthPx(Activity activity) {

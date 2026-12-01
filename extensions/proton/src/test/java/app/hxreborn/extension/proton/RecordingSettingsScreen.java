@@ -28,6 +28,7 @@ import android.view.View;
 
 import org.robolectric.Robolectric;
 
+import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartReminder;
@@ -43,6 +44,8 @@ public final class RecordingSettingsScreen implements SettingsScreen {
 
     private final List<View> views = new ArrayList<>();
 
+    private final List<String> icons = new ArrayList<>();
+
     public List<String> titles() {
         return this.titles;
     }
@@ -51,9 +54,14 @@ public final class RecordingSettingsScreen implements SettingsScreen {
         return this.views;
     }
 
+    public List<String> icons() {
+        return this.icons;
+    }
+
     public List<View> rowsFrom(AppSettings settings, String section) {
         this.views.clear();
         this.titles.clear();
+        this.icons.clear();
         if ("account".equals(section)) {
             settings.accountRows(this, this.views);
         } else if ("general".equals(section)) {
@@ -74,8 +82,8 @@ public final class RecordingSettingsScreen implements SettingsScreen {
     }
 
     @Override
-    public View choiceRow(String title, String summary, RestartSetting change, ChoiceAction action) {
-        return record(title);
+    public View choiceRow(String iconName, String title, String value, RestartSetting change, ChoiceAction action) {
+        return record(iconName, title);
     }
 
     @Override
@@ -84,19 +92,14 @@ public final class RecordingSettingsScreen implements SettingsScreen {
     }
 
     @Override
-    public View row(String title, String summary, Runnable onClick) {
-        return record(title);
-    }
-
-    @Override
-    public View switchRow(String title, String summary, boolean checked, RestartSetting change,
+    public View switchRow(String iconName, String title, String summary, boolean checked, RestartSetting change,
             CheckedChangeListener onChange) {
-        return record(title);
+        return record(iconName, title);
     }
 
     @Override
-    public View layoutSwitchRow(String title, String summary, String key, RestartPolicy policy) {
-        return record(title);
+    public View layoutSwitchRow(String iconName, String title, String summary, String key, RestartPolicy policy) {
+        return record(iconName, title);
     }
 
     @Override
@@ -106,15 +109,11 @@ public final class RecordingSettingsScreen implements SettingsScreen {
     @Override
     public View sliderRow(String title, int min, int max, int value, boolean enabled, RestartSetting change,
             ValueChangeListener onChange) {
-        return record(title);
+        return record(PatchesIcons.BLUR_MEDIUM, title);
     }
 
-    @Override
-    public View restartRow() {
-        return record("Restart");
-    }
-
-    private View record(String title) {
+    private View record(String iconName, String title) {
+        this.icons.add(iconName);
         this.titles.add(title);
         return new View(this.activity);
     }

@@ -26,6 +26,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -51,7 +52,7 @@ public final class AppliedPatchesTest {
 
     @Test
     public void unpatchedBuildListsNoAppliedPatch() {
-        assertTrue(AppliedPatches.names().isEmpty());
+        assertTrue(AppliedPatches.iconsByName().isEmpty());
     }
 
     @Test
@@ -64,7 +65,7 @@ public final class AppliedPatchesTest {
             PatchedBuild.Applied.class })
     public void patchedBuildListsTheSharedPatchesInDisplayOrder() {
         // when
-        List<String> names = AppliedPatches.names();
+        List<String> names = new ArrayList<>(AppliedPatches.iconsByName().keySet());
 
         // then
         assertEquals(Arrays.asList("Custom accent color", "AMOLED dark theme", "Hide upgrade promotions",
@@ -85,7 +86,7 @@ public final class AppliedPatchesTest {
         assertTrue(AppliedPatches.accentColor());
         assertTrue(AppliedPatches.amoledDarkTheme());
         assertTrue(AppliedPatches.hideUpgradePromotions());
-        assertFalse(AppliedPatches.names().isEmpty());
+        assertFalse(AppliedPatches.iconsByName().isEmpty());
     }
 
 }

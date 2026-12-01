@@ -25,6 +25,7 @@ import java.util.List;
 import android.view.View;
 
 import app.hxreborn.extension.proton.SettingsScreen;
+import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
@@ -36,9 +37,11 @@ public final class AccountNotificationRows {
     }
 
     public static void add(SettingsScreen screen, List<View> rows) {
+        int index = 0;
         for (SignedInAccount account : AccountNotifications.cachedAccounts()) {
             final String userId = account.userId();
-            rows.add(screen.switchRow(account.email(), SUMMARY, AccountNotifications.isEnabled(userId),
+            rows.add(screen.switchRow(PatchesIcons.account(index++), account.email(), SUMMARY,
+                    AccountNotifications.isEnabled(userId),
                     screen.setting(AccountNotifications.enabledKey(userId), RestartPolicy.LIVE,
                             () -> AccountNotifications.isEnabled(userId)),
                     (checked) -> AccountNotifications.setEnabled(userId, checked)));

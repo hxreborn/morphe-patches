@@ -20,13 +20,15 @@
  */
 package app.hxreborn.extension.protonvpn;
 
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import android.view.View;
 
 import app.hxreborn.extension.proton.AppSettings;
 import app.hxreborn.extension.proton.SettingsScreen;
+import app.hxreborn.extension.proton.settings.PatchesIcons;
 
 @SuppressWarnings("unused")
 public final class VpnSettings implements AppSettings {
@@ -135,39 +137,39 @@ public final class VpnSettings implements AppSettings {
     }
 
     @Override
-    public List<String> appliedPatchNames() {
-        final List<String> names = new ArrayList<>();
+    public Map<String, String> appliedPatchIcons() {
+        final Map<String, String> icons = new LinkedHashMap<>();
         if (removeServerChangeDelay()) {
-            names.add(removeServerChangeDelayName());
+            icons.put(removeServerChangeDelayName(), PatchesIcons.FAST_FORWARD);
         }
         if (unlockSplitTunneling()) {
-            names.add(unlockSplitTunnelingName());
+            icons.put(unlockSplitTunnelingName(), PatchesIcons.CALL_SPLIT);
         }
         if (splitTunnelingRules()) {
-            names.add(splitTunnelingRulesName());
+            icons.put(splitTunnelingRulesName(), PatchesIcons.ALT_ROUTE);
         }
         if (unlockLanConnections()) {
-            names.add(unlockLanConnectionsName());
+            icons.put(unlockLanConnectionsName(), PatchesIcons.LAN);
         }
         if (unlockCustomDns()) {
-            names.add(unlockCustomDnsName());
+            icons.put(unlockCustomDnsName(), PatchesIcons.DNS);
         }
         if (unlockNetShield()) {
-            names.add(unlockNetShieldName());
+            icons.put(unlockNetShieldName(), PatchesIcons.SHIELD);
         }
         if (unlockConnectionPreferences()) {
-            names.add(unlockConnectionPreferencesName());
+            icons.put(unlockConnectionPreferencesName(), PatchesIcons.SETTINGS_ETHERNET);
         }
         if (unlockProfiles()) {
-            names.add(unlockProfilesName());
+            icons.put(unlockProfilesName(), PatchesIcons.FOLDER_SPECIAL);
         }
         if (showFreeServerLocations()) {
-            names.add(showFreeServerLocationsName());
+            icons.put(showFreeServerLocationsName(), PatchesIcons.PUBLIC);
         }
         if (disableTelemetry()) {
-            names.add(disableTelemetryName());
+            icons.put(disableTelemetryName(), PatchesIcons.PRIVACY_TIP);
         }
-        return names;
+        return icons;
     }
 
 }
