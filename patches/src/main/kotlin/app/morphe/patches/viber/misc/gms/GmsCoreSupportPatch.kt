@@ -21,8 +21,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.viberGmsCoreSupportExtensionPatch
 import app.morphe.patches.shared.misc.extension.viberSettingsExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/viber/ChooseAccountIntent;"
-private const val ACCOUNT_REQUEST_CLASS = "Lapp/hxreborn/extension/viber/GmsCoreAccountRequest;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/viber/gms/ChooseAccountIntent;"
+private const val ACCOUNT_REQUEST_CLASS = "Lapp/hxreborn/extension/viber/gms/GmsCoreAccountRequest;"
 
 private fun Match.redirectAccountsByType() {
     val (accountsByTypeCall) = instructionMatches

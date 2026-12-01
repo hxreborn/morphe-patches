@@ -35,15 +35,15 @@ import android.view.MenuItem;
 @SuppressWarnings("unused")
 public final class PatchSettings {
 
-    static final String LOG_TAG = "hxViber";
+    public static final String LOG_TAG = "hxViber";
 
-    static final String PREFERENCES_NAME = "hx_viber_patches";
+    public static final String PREFERENCES_NAME = "hx_viber_patches";
 
-    static final String DISABLED_KEY_PREFIX = "hx_disabled_";
+    public static final String DISABLED_KEY_PREFIX = "hx_disabled_";
 
-    static final String START_FOLDER = "start_folder";
+    public static final String START_FOLDER = "start_folder";
 
-    static final String SELECTED_BUSINESS_CHATS = "selected_business_chats";
+    public static final String SELECTED_BUSINESS_CHATS = "selected_business_chats";
 
     private static final int SILENT_DELETED_MESSAGE_MIME = 1007;
 
@@ -62,24 +62,24 @@ public final class PatchSettings {
         applicationContext = (application != null) ? application : context;
     }
 
-    static Context applicationContext() {
+    public static Context applicationContext() {
         return applicationContext;
     }
 
-    static boolean isEnabled(String key) {
+    public static boolean isEnabled(String key) {
         boolean defaultValue = !PatchSetting.DISAPPEARING_MEDIA_PRIVACY.key.equals(key);
         return (preferences != null) ? preferences.getBoolean(key, defaultValue) : defaultValue;
     }
 
     @SuppressLint("ApplySharedPref")
-    static void setEnabled(String key, boolean enabled) {
+    public static void setEnabled(String key, boolean enabled) {
         if (preferences != null) {
             preferences.edit().putBoolean(key, enabled).commit();
         }
     }
 
     @SuppressLint("ApplySharedPref")
-    static boolean resetToDefaults() {
+    public static boolean resetToDefaults() {
         return (preferences != null) && preferences.edit().clear().commit();
     }
 
@@ -222,25 +222,25 @@ public final class PatchSettings {
         return raiseFolderLimit() ? Math.max(limit, RAISED_FOLDER_LIMIT) : limit;
     }
 
-    static String startFolder() {
+    public static String startFolder() {
         return (preferences != null) ? preferences.getString(START_FOLDER, "") : "";
     }
 
     @SuppressLint("ApplySharedPref")
-    static void setStartFolder(String folderId) {
+    public static void setStartFolder(String folderId) {
         if (preferences != null) {
             preferences.edit().putString(START_FOLDER, folderId).commit();
         }
     }
 
-    static HashSet<String> selectedBusinessChats() {
+    public static HashSet<String> selectedBusinessChats() {
         return (preferences != null)
                 ? new HashSet<>(preferences.getStringSet(SELECTED_BUSINESS_CHATS, Collections.emptySet()))
                 : new HashSet<>();
     }
 
     @SuppressLint("ApplySharedPref")
-    static void setSelectedBusinessChats(Set<String> selected) {
+    public static void setSelectedBusinessChats(Set<String> selected) {
         if (preferences != null) {
             preferences.edit().putStringSet(SELECTED_BUSINESS_CHATS, selected).commit();
         }

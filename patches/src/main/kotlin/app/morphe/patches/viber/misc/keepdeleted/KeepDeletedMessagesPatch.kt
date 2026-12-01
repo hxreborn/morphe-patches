@@ -30,7 +30,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/viber/KeptDeletedMessages;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/viber/chats/KeptDeletedMessages;"
 private const val KEEP_REGISTERS = 6
 private const val LABEL_REGISTERS = 8
 private const val KEEP_METHOD = "hxKeepDeletedMessage"

@@ -32,13 +32,13 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.viberSettingsExtensionPatch
 
-private const val PATCHES_MENU = "Lapp/hxreborn/extension/viber/PatchesMenu;"
+private const val PATCHES_MENU = "Lapp/hxreborn/extension/viber/settings/PatchesMenu;"
 
-private const val PLUS_AD_ROW = "Lapp/hxreborn/extension/viber/PlusAdRow;"
+private const val PLUS_AD_ROW = "Lapp/hxreborn/extension/viber/settings/PlusAdRow;"
 
-private const val SETTINGS_STYLE = "Lapp/hxreborn/extension/viber/SettingsStyle;"
+private const val SETTINGS_STYLE = "Lapp/hxreborn/extension/viber/settings/SettingsStyle;"
 
-private const val ACTIVITY = "app.hxreborn.extension.viber.PatchesSettingsActivity"
+private const val ACTIVITY = "app.hxreborn.extension.viber.settings.PatchesSettingsActivity"
 
 private const val ACTIVITY_THEME = "@style/Theme.Viber.NoActionBar"
 

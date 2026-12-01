@@ -17,7 +17,7 @@ import app.morphe.patches.viber.shared.redirectPreferences
 import app.morphe.patches.viber.shared.returnWhenEnabled
 import app.morphe.patches.shared.misc.extension.viberDisableAiFeaturesExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/AiPreferences;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/chats/AiPreferences;"
 private const val PREFERENCE_KEY_OVERRIDE = "$EXTENSION_CLASS_DESCRIPTOR->preferenceKey(Ljava/lang/String;)Ljava/lang/String;"
 private val AI_FEATURES_BANNER_PREFERENCE_SITES = 2..2
 

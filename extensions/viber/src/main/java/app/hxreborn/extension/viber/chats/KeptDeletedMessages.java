@@ -1,0 +1,70 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+package app.hxreborn.extension.viber.chats;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.widget.TextView;
+
+import app.hxreborn.extension.viber.PatchSettings;
+
+@SuppressWarnings("unused")
+public final class KeptDeletedMessages {
+
+    private static final String PREFERENCES_NAME = "hx_viber_kept_deleted_messages";
+
+    private static final String KEY_PREFIX = "kept_";
+
+    private static CharSequence editedLabel;
+
+    private KeptDeletedMessages() {
+    }
+
+    static int deletedLabelId() {
+        return 0;
+    }
+
+    public static boolean keep(boolean incoming, long token) {
+        if (!incoming || !PatchSettings.keepDeletedMessages()) {
+            return false;
+        }
+        remember(token);
+        return true;
+    }
+
+    public static boolean updateLabel(TextView label, boolean edited, long token) {
+        CharSequence current = label.getText();
+        if (isKept(token)) {
+            String deleted = label.getContext().getString(deletedLabelId());
+            if (!deleted.contentEquals(current)) {
+                editedLabel = current;
+                label.setText(deleted);
+            }
+            return true;
+        }
+        if (editedLabel != null && label.getContext().getString(deletedLabelId()).contentEquals(current)) {
+            label.setText(editedLabel);
+        }
+        return edited;
+    }
+
+    private static void remember(long token) {
+        SharedPreferences preferences = preferences();
+        if (preferences != null) {
+            preferences.edit().putBoolean(KEY_PREFIX + token, true).apply();
+        }
+    }
+
+    private static boolean isKept(long token) {
+        SharedPreferences preferences = preferences();
+        return preferences != null && preferences.getBoolean(KEY_PREFIX + token, false);
+    }
+
+    private static SharedPreferences preferences() {
+        Context context = PatchSettings.applicationContext();
+        return (context != null) ? context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE) : null;
+    }
+
+}
