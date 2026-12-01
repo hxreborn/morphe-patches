@@ -196,9 +196,14 @@ public final class ToolOptionsActivity extends HostScreenActivity {
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         sliderParams.setMarginStart(dp(CONTROL_GAP_DP));
         row.addView(slider, sliderParams);
-        final TextView label = text(value.describe(position), BODY_MEDIUM, this.palette.valueText);
+        final TextView label = text(value.describe(position), BODY_MEDIUM, this.palette.accent);
         label.setGravity(Gravity.END);
-        row.addView(label, new LinearLayout.LayoutParams(dp(VALUE_WIDTH_DP), ViewGroup.LayoutParams.WRAP_CONTENT));
+        label.setSingleLine(true);
+        label.setMinWidth(dp(VALUE_WIDTH_DP));
+        final LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        labelParams.setMarginStart(dp(CONTROL_GAP_DP));
+        row.addView(label, labelParams);
         slider.setListener((next) -> label.setText(value.describe(next)));
     }
 

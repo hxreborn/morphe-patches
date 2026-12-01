@@ -7,8 +7,10 @@ package app.morphe.patches.netanalyzer.misc.tooloptions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.MaterialIcons
@@ -34,7 +36,7 @@ private val TOOL_OPTION_PROPERTIES = listOf(
 )
 
 @Suppress("unused")
-val toolOptionsPatch = patch(
+val toolOptionsPatch: Patch = patch(
     name = "Tool options",
     description = "Adds ping protocol, TCP ping, probe delay, payload size, don't fragment and audible ping, " +
         "traceroute and port scan delays, whois and RDAP servers, and DNS flags.",
@@ -45,6 +47,7 @@ val toolOptionsPatch = patch(
     dependsOn(toolbarActionsPatch, patchesMenuPatch)
 
     execute {
+        addAppliedPatch(toolOptionsPatch)
         addToolbarIcon(textButtonSlot("ToolsQueryMenu"), "settings", MaterialIcons.SETTINGS, "Options", TOOL_OPTIONS_ACTIVITY)
         addMenuEntry(MenuSection.SETTINGS, "Tool Options", TOOL_OPTIONS_ACTIVITY)
 

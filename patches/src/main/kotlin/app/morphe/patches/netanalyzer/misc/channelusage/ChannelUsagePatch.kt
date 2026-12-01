@@ -8,8 +8,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.MenuSection
@@ -34,7 +36,7 @@ private const val SHOW_USAGE_PAGE = 1
 private const val CHANNEL_USAGE_ACTIVITY = "$EXTENSION_PACKAGE.channelusage.ChannelUsageActivity"
 
 @Suppress("unused")
-val channelUsagePatch = patch(
+val channelUsagePatch: Patch = patch(
     name = "Wi-Fi channel usage",
     description = "Adds a chart of how busy each Wi-Fi channel is, stacking the networks that share it.",
 ) {
@@ -44,6 +46,7 @@ val channelUsagePatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
+        addAppliedPatch(channelUsagePatch)
         addMenuEntry(MenuSection.NETWORK, "Channel Usage", CHANNEL_USAGE_ACTIVITY)
 
         val menu = composableFingerprint(WIFI_PAGER_MENU).match()

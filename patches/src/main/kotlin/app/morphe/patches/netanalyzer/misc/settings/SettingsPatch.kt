@@ -4,7 +4,9 @@
  */
 package app.morphe.patches.netanalyzer.misc.settings
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.MenuSection
 import app.morphe.patches.netanalyzer.shared.addMenuEntry
@@ -14,7 +16,7 @@ import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.extension.netanalyzerSettingsExtensionPatch
 
 @Suppress("unused")
-val settingsPatch = patch(
+val settingsPatch: Patch = patch(
     name = "Settings",
     description = "Adds a Settings screen with the theme, Wi-Fi scan frequency and 6 GHz scan options.",
 ) {
@@ -24,6 +26,7 @@ val settingsPatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
+        addAppliedPatch(settingsPatch)
         addMenuEntry(MenuSection.SETTINGS, "Settings", "$EXTENSION_PACKAGE.settings.SettingsActivity")
     }
 }

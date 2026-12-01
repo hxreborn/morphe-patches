@@ -10,7 +10,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
@@ -26,7 +28,7 @@ private const val ROW_ON_CLICK = "onClick"
 private const val ROW_DATA = "data"
 
 @Suppress("unused")
-val wifiDetailsPatch = patch(
+val wifiDetailsPatch: Patch = patch(
     name = "Wi-Fi network details",
     description = "Adds a details page for each network in the Signal list with its channel range, " +
         "utilization, beamforming support, maximum speed and modulation.",
@@ -36,6 +38,7 @@ val wifiDetailsPatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
+        addAppliedPatch(wifiDetailsPatch)
         addFeatureActivity("$EXTENSION_PACKAGE.wifidetails.WifiDetailsActivity")
 
         val rowMatch = WifiSignalRowFingerprint.match()

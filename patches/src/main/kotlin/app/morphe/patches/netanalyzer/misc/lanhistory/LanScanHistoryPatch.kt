@@ -5,7 +5,9 @@
 package app.morphe.patches.netanalyzer.misc.lanhistory
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.MainActivityOnCreateFingerprint
@@ -25,7 +27,7 @@ import app.morphe.patches.shared.misc.extension.netanalyzerLanScanHistoryExtensi
 private const val LAN_HISTORY_ACTIVITY = "$EXTENSION_PACKAGE.lanhistory.LanHistoryActivity"
 
 @Suppress("unused")
-val lanScanHistoryPatch = patch(
+val lanScanHistoryPatch: Patch = patch(
     name = "LAN scan history",
     description = "Saves each finished LAN scan and its devices, lets you star, delete or clear saved scans, " +
         "and scans a custom IP range.",
@@ -36,6 +38,7 @@ val lanScanHistoryPatch = patch(
     dependsOn(toolbarActionsPatch, lanScanObserverPatch)
 
     execute {
+        addAppliedPatch(lanScanHistoryPatch)
         addToolbarIcon(emptyGroupSlot("LanScanMenu"), "history", MaterialIcons.HISTORY, "History", LAN_HISTORY_ACTIVITY)
         addMenuEntry(MenuSection.NETWORK, "LAN Scan History", LAN_HISTORY_ACTIVITY)
         addFeatureActivity("$EXTENSION_PACKAGE.lanhistory.LanScanResultsActivity")

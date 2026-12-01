@@ -4,7 +4,9 @@
  */
 package app.morphe.patches.netanalyzer.misc.upnp
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.MenuSection
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
@@ -14,7 +16,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 
 @Suppress("unused")
-val upnpBrowserPatch = patch(
+val upnpBrowserPatch: Patch = patch(
     name = "UPnP browser",
     description = "Lists the UPnP devices on the Wi-Fi network with their model, manufacturer, embedded " +
         "devices and services.",
@@ -24,6 +26,7 @@ val upnpBrowserPatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
+        addAppliedPatch(upnpBrowserPatch)
         addMenuEntry(MenuSection.NETWORK, "UPnP Browser", "$EXTENSION_PACKAGE.upnp.UpnpActivity")
         addFeatureActivity("$EXTENSION_PACKAGE.upnp.UpnpServicesActivity")
     }

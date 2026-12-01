@@ -152,6 +152,20 @@ public abstract class HostScreenActivity extends Activity {
         return 0;
     }
 
+    public static void padForSystemBars(ViewGroup root) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            return;
+        }
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
+            view.setPadding(bars.left, bars.top, bars.right, 0);
+            View content = root.getChildAt(root.getChildCount() - 1);
+            content.setPadding(content.getPaddingLeft(), content.getPaddingTop(), content.getPaddingRight(),
+                    bars.bottom);
+            return WindowInsets.CONSUMED;
+        });
+    }
+
     @Override
     public void startActivityForResult(Intent intent, int requestCode, Bundle options) {
         Intent routed = HostedComponents.routeOrShowUnreachableMessage(this, intent);
@@ -178,20 +192,15 @@ public abstract class HostScreenActivity extends Activity {
 
         this.scroll = new ScrollView(this);
         this.scroll.setBackgroundColor(this.palette.header);
+        this.scroll.setClipToPadding(false);
         this.list = MenuLayout.createColumn(this);
         this.scroll.addView(this.list,
                 new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         MenuLayout.addWeightedContent(root, this.scroll);
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            root.setOnApplyWindowInsetsListener((view, insets) -> {
-                final Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
-                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-                return WindowInsets.CONSUMED;
-            });
-        }
+        padForSystemBars(root);
         getWindow().setStatusBarColor(this.palette.bar);
-        getWindow().setNavigationBarColor(this.palette.bar);
+        getWindow().setNavigationBarColor(this.palette.header);
         final int lightBars = this.palette.dark ? 0
                 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
         getWindow().getDecorView().setSystemUiVisibility(lightBars);
@@ -221,6 +230,7 @@ public abstract class HostScreenActivity extends Activity {
         root.removeView(this.scroll);
         body.setBackgroundColor(this.palette.background);
         root.addView(body, index, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        root.requestApplyInsets();
     }
 
     protected final void section(String title) {

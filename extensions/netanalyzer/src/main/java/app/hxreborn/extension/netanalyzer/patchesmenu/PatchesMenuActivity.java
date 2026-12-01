@@ -24,17 +24,16 @@ import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.content.Intent;
 import android.content.res.Configuration;
-import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
+import app.hxreborn.extension.netanalyzer.BuildConfig;
 import app.hxreborn.extension.netanalyzer.ui.HostPalette;
 import app.hxreborn.extension.netanalyzer.ui.HostScreenActivity;
 import app.hxreborn.extension.shared.HostedComponents;
@@ -92,6 +91,16 @@ public final class PatchesMenuActivity extends PatchesSettingsActivityBase {
             final String activity = fields[ACTIVITY];
             rows().pageRow(card, fields[TITLE], fields[TITLE], "",
                     () -> startActivity(new Intent().setClassName(this, activity)));
+        }
+        LinearLayout about = rows().card();
+        rows().versionRows(about, "info", "extension", BuildConfig.BUNDLE_VERSION);
+        column.addView(rows().sectionHeader("About"));
+        column.addView(about);
+        LinearLayout applied = rows().card();
+        AppliedPatches.addRows(rows(), applied);
+        if (applied.getChildCount() > 0) {
+            column.addView(rows().sectionHeader("Applied patches"));
+            column.addView(applied);
         }
         return column;
     }
@@ -162,16 +171,11 @@ public final class PatchesMenuActivity extends PatchesSettingsActivityBase {
                 style.dp(SettingsStyle.APP_BAR_HEIGHT_DP)));
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(style.palette.header);
+        scroll.setClipToPadding(false);
         scroll.addView(createContent(),
                 new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         MenuLayout.addWeightedContent(root, scroll);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            root.setOnApplyWindowInsetsListener((view, insets) -> {
-                Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
-                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-                return WindowInsets.CONSUMED;
-            });
-        }
+        HostScreenActivity.padForSystemBars(root);
         return root;
     }
 
@@ -180,7 +184,7 @@ public final class PatchesMenuActivity extends PatchesSettingsActivityBase {
     protected void styleSystemBars(Window window) {
         PatchesMenuStyle style = (PatchesMenuStyle) style();
         window.setStatusBarColor(style.palette.bar);
-        window.setNavigationBarColor(style.palette.bar);
+        window.setNavigationBarColor(style.palette.header);
         window.getDecorView()
             .setSystemUiVisibility(
                     style.dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);

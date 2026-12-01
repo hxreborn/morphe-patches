@@ -9,8 +9,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.ClickableModifierFingerprint
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
@@ -41,7 +43,7 @@ private const val CLICKABLE_ROW_LOCALS = 5
 private const val CLICKABLE_ON_CLICK_PARAMETER = 3
 
 @Suppress("unused")
-val hostDetailsPatch = patch(
+val hostDetailsPatch: Patch = patch(
     name = "Host details",
     description = "Adds a details page for each ping reply and traceroute hop with its address, hostname, " +
         "round-trip times, TTL, AS and location.",
@@ -51,6 +53,7 @@ val hostDetailsPatch = patch(
     dependsOn(patchesMenuPatch, toolbarActionsPatch)
 
     execute {
+        addAppliedPatch(hostDetailsPatch)
         addFeatureActivity("$EXTENSION_PACKAGE.hostdetails.ProbeDetailsActivity")
 
         val spacer = PingResultRowSpacerFingerprint.match()

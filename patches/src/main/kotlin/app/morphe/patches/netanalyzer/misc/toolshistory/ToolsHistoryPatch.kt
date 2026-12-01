@@ -7,9 +7,11 @@ package app.morphe.patches.netanalyzer.misc.toolshistory
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.p0Register
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.MaterialIcons
@@ -40,7 +42,7 @@ private const val CONSTRUCTOR = "<init>"
 private const val REGISTRATION_SEPARATOR = ";"
 
 @Suppress("unused")
-val toolsHistoryPatch = patch(
+val toolsHistoryPatch: Patch = patch(
     name = "Tools history",
     description = "Lists the hosts queried in Tools with their last options, and lets you star or delete them. " +
         "Tapping an entry opens it in Tools.",
@@ -51,6 +53,7 @@ val toolsHistoryPatch = patch(
     dependsOn(toolbarActionsPatch, patchesMenuPatch)
 
     execute {
+        addAppliedPatch(toolsHistoryPatch)
         addToolbarIcon(textButtonSlot("ToolsQueryMenu"), "history", MaterialIcons.HISTORY, "History", TOOLS_HISTORY_ACTIVITY)
         addMenuEntry(MenuSection.TOOLS, "Tools History", TOOLS_HISTORY_ACTIVITY)
 

@@ -54,6 +54,7 @@ app/hxreborn/extension/netanalyzer/bonjour/MdnsBrowser$Record
 app/hxreborn/extension/netanalyzer/bonjour/MdnsChangeListener
 app/hxreborn/extension/netanalyzer/OuiDatabase
 app/hxreborn/extension/netanalyzer/ui/PaletteRoles
+app/hxreborn/extension/netanalyzer/patchesmenu/AppliedPatches
 app/hxreborn/extension/netanalyzer/patchesmenu/PatchesMenuActivity
 app/hxreborn/extension/netanalyzer/patchesmenu/PatchesMenuRows
 app/hxreborn/extension/netanalyzer/patchesmenu/PatchesMenuStyle

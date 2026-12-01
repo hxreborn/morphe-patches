@@ -55,13 +55,21 @@ final class PatchesMenuStyle extends SettingsStyle {
 
     private static final float TITLE_SIZE_SP = 16f;
 
-    private static final List<Map.Entry<String, String>> MENU_ICONS = Collections
-        .unmodifiableList(Arrays.asList(icon("Bonjour Browser", MaterialIcons.LAN),
-                icon("Channel Usage", MaterialIcons.WIFI_CHANNEL), icon("LAN Scan History", MaterialIcons.HISTORY),
-                icon("UPnP Browser", MaterialIcons.ROUTER), icon("Ping Statistics", MaterialIcons.NETWORK_PING),
-                icon("Speed Test", MaterialIcons.SPEED), icon("Tools History", MaterialIcons.MANAGE_HISTORY),
-                icon("Visual Traceroute", MaterialIcons.ROUTE), icon("Common Ports", MaterialIcons.SETTINGS_ETHERNET),
-                icon("Settings", MaterialIcons.SETTINGS_OUTLINED), icon("Tool Options", MaterialIcons.TUNE)));
+    private static final List<Map.Entry<String, String>> MENU_ICONS = Collections.unmodifiableList(Arrays.asList(
+            icon("Bonjour Browser", MaterialIcons.LAN), icon("Channel Usage", MaterialIcons.WIFI_CHANNEL),
+            icon("LAN Scan History", MaterialIcons.HISTORY), icon("UPnP Browser", MaterialIcons.ROUTER),
+            icon("Ping Statistics", MaterialIcons.NETWORK_PING), icon("Speed Test", MaterialIcons.SPEED),
+            icon("Tools History", MaterialIcons.MANAGE_HISTORY), icon("Visual Traceroute", MaterialIcons.ROUTE),
+            icon("Common Ports", MaterialIcons.SETTINGS_ETHERNET), icon("Settings", MaterialIcons.SETTINGS_OUTLINED),
+            icon("Tool Options", MaterialIcons.TUNE), icon("lan", MaterialIcons.LAN),
+            icon("wifi_channel", MaterialIcons.WIFI_CHANNEL), icon("history", MaterialIcons.HISTORY),
+            icon("router", MaterialIcons.ROUTER), icon("network_ping", MaterialIcons.NETWORK_PING),
+            icon("speed", MaterialIcons.SPEED), icon("manage_history", MaterialIcons.MANAGE_HISTORY),
+            icon("route", MaterialIcons.ROUTE), icon("settings_ethernet", MaterialIcons.SETTINGS_ETHERNET),
+            icon("settings", MaterialIcons.SETTINGS_OUTLINED), icon("tune", MaterialIcons.TUNE),
+            icon("share", MaterialIcons.SHARE), icon("dns", MaterialIcons.DNS), icon("public", MaterialIcons.PUBLIC),
+            icon("info", MaterialIcons.INFO), icon("extension", MaterialIcons.EXTENSION),
+            icon("label", MaterialIcons.LABEL), icon("graphic_eq", MaterialIcons.GRAPHIC_EQ)));
 
     final HostPalette palette;
 

@@ -6,9 +6,11 @@ package app.morphe.patches.netanalyzer.misc.devicenames
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
@@ -21,7 +23,7 @@ import app.morphe.patches.shared.misc.smali.toJavaClassName
 private const val REGISTRATION_SEPARATOR = ";"
 
 @Suppress("unused")
-val customDeviceNamesPatch = patch(
+val customDeviceNamesPatch: Patch = patch(
     name = "Custom device names",
     description = "Adds custom names for Wi-Fi networks and LAN devices, shown in the Wi-Fi and LAN lists.",
 ) {
@@ -30,6 +32,7 @@ val customDeviceNamesPatch = patch(
     dependsOn(lanScanObserverPatch)
 
     execute {
+        addAppliedPatch(customDeviceNamesPatch)
         addFeatureActivity("$EXTENSION_PACKAGE.lan.LanCustomNameActivity")
 
         val deviceName = LanDeviceNameFingerprint.match()

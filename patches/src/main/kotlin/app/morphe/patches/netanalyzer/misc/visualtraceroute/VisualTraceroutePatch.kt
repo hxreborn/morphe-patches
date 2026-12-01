@@ -4,7 +4,9 @@
  */
 package app.morphe.patches.netanalyzer.misc.visualtraceroute
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.MaterialIcons
 import app.morphe.patches.netanalyzer.shared.MenuSection
@@ -21,7 +23,7 @@ import app.morphe.patches.shared.misc.extension.netanalyzerVisualTracerouteExten
 private const val VISUAL_TRACEROUTE_ACTIVITY = "$EXTENSION_PACKAGE.visualtraceroute.VisualTracerouteActivity"
 
 @Suppress("unused")
-val visualTraceroutePatch = patch(
+val visualTraceroutePatch: Patch = patch(
     name = "Visual traceroute",
     description = "Shows the hops of the current or last traceroute on an OpenStreetMap map. " +
         "Map tiles load from tile.openstreetmap.org.",
@@ -32,6 +34,7 @@ val visualTraceroutePatch = patch(
     dependsOn(toolbarActionsPatch, hostToolsPatch)
 
     execute {
+        addAppliedPatch(visualTraceroutePatch)
         addToolbarIcon(emptyGroupSlot("ToolsTracerouteMenu"), "map", MaterialIcons.MAP, "Visual", VISUAL_TRACEROUTE_ACTIVITY)
         addMenuEntry(MenuSection.TOOLS, "Visual Traceroute", VISUAL_TRACEROUTE_ACTIVITY)
         addFeatureActivity("$EXTENSION_PACKAGE.hostdetails.ProbeDetailsActivity")

@@ -4,7 +4,9 @@
  */
 package app.morphe.patches.netanalyzer.misc.speedtest
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.MenuSection
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
@@ -17,7 +19,7 @@ import app.morphe.patches.shared.misc.extension.netanalyzerChartViewExtensionPat
 import app.morphe.patches.shared.misc.extension.netanalyzerSpeedTestExtensionPatch
 
 @Suppress("unused")
-val speedTestPatch = patch(
+val speedTestPatch: Patch = patch(
     name = "Speed test",
     description = "Adds an internet speed test with download and upload charts and a test history.",
 ) {
@@ -27,6 +29,7 @@ val speedTestPatch = patch(
     dependsOn(patchesMenuPatch)
 
     execute {
+        addAppliedPatch(speedTestPatch)
         addMenuEntry(MenuSection.TOOLS, "Speed Test", "$EXTENSION_PACKAGE.speedtest.SpeedTestActivity")
         addFeatureActivity("$EXTENSION_PACKAGE.speedtest.SpeedHistoryActivity")
     }
