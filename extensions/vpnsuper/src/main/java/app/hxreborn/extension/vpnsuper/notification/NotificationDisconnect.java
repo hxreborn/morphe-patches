@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.vpnsuper;
+package app.hxreborn.extension.vpnsuper.notification;
 
 import android.app.PendingIntent;
 import android.content.Context;
@@ -26,6 +26,7 @@ import android.content.Intent;
 import android.util.Log;
 
 import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.vpnsuper.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class NotificationDisconnect {

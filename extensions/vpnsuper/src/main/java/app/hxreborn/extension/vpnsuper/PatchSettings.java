@@ -24,33 +24,33 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-final class PatchSettings {
+public final class PatchSettings {
 
-    static final String LOG_TAG = "hxVpnSuper";
+    public static final String LOG_TAG = "hxVpnSuper";
 
-    static final String DISCONNECT_FROM_NOTIFICATION = "disconnect_from_notification";
+    public static final String DISCONNECT_FROM_NOTIFICATION = "disconnect_from_notification";
 
-    static final String PREFERENCES_NAME = "hx_vpnsuper_patches";
+    public static final String PREFERENCES_NAME = "hx_vpnsuper_patches";
 
     private PatchSettings() {
     }
 
-    static boolean isDisconnectFromNotificationEnabled(Context context) {
+    public static boolean isDisconnectFromNotificationEnabled(Context context) {
         return AppliedPatches.disconnectFromNotification() && isEnabled(context, DISCONNECT_FROM_NOTIFICATION);
     }
 
     @SuppressWarnings("SameParameterValue")
-    static boolean isEnabled(Context context, String key) {
+    public static boolean isEnabled(Context context, String key) {
         return preferences(context).getBoolean(key, true);
     }
 
     @SuppressLint("ApplySharedPref")
-    static void setEnabled(Context context, String key, boolean enabled) {
+    public static void setEnabled(Context context, String key, boolean enabled) {
         preferences(context).edit().putBoolean(key, enabled).commit();
     }
 
     @SuppressLint("ApplySharedPref")
-    static void resetToDefaults(Context context) {
+    public static void resetToDefaults(Context context) {
         preferences(context).edit().clear().commit();
     }
 

@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.vpnsuper;
+package app.hxreborn.extension.vpnsuper.settings;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -41,6 +41,9 @@ import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.vpnsuper.AppliedPatches;
+import app.hxreborn.extension.vpnsuper.BuildConfig;
+import app.hxreborn.extension.vpnsuper.PatchSettings;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 

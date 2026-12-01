@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.vpnsuper;
+package app.hxreborn.extension.vpnsuper.settings;
 
 import android.content.Context;
 import android.view.View;

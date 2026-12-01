@@ -29,9 +29,9 @@ import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.vpnsuperAppliedPatchesExtensionPatch
 import app.morphe.patches.shared.misc.extension.vpnsuperSettingsExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/vpnsuper/NotificationDisconnect;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/vpnsuper/notification/NotificationDisconnect;"
 private const val CONNECTION_SERVICE_CLASS = "Lcom/superunlimited/feature/vpn/connection/presentation/VpnControlService;"
-private const val DISCONNECT_RECEIVER_CLASS_NAME = "app.hxreborn.extension.vpnsuper.NotificationDisconnectReceiver"
+private const val DISCONNECT_RECEIVER_CLASS_NAME = "app.hxreborn.extension.vpnsuper.notification.NotificationDisconnectReceiver"
 
 private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
 
