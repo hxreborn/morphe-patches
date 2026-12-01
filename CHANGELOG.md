@@ -1,3 +1,15 @@
+## [1.94.0-dev.12](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.11...v1.94.0-dev.12) (2026-12-01)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** play titles instead of the upgrade clip ([c4f0174](https://github.com/hxreborn/morphe-patches/commit/c4f0174899a27af7bc6caadc1de6241902451d23)), closes [#1271](https://github.com/hxreborn/morphe-patches/issues/1271)
+* **Shared - Patches menu:** skip the copy toast Android already shows ([6d28827](https://github.com/hxreborn/morphe-patches/commit/6d28827516ada492eb13968144f9f4c0a9598cdc))
+
+### New Features
+
+* **Network Analyzer - Patches menu:** add About and applied patches ([b740ab5](https://github.com/hxreborn/morphe-patches/commit/b740ab57bd4cd0acde8c93f15b0fdc3a06134eef))
+* **ReadEra - Patches menu:** align the Omit words field ([f1902f6](https://github.com/hxreborn/morphe-patches/commit/f1902f625a9b3939a1656531428af6fdf815e813))
+
 ## [1.94.0-dev.11](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.10...v1.94.0-dev.11) (2026-12-01)
 
 ### Bug Fixes
