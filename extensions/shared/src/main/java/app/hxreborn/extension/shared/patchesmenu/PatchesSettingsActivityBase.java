@@ -27,7 +27,6 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Insets;
-import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -263,17 +262,8 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Se
 
     protected AlertDialog showDialog(AlertDialog.Builder builder) {
         AlertDialog dialog = builder.show();
-        styleDialog(dialog);
+        MaterialDialogStyle.apply(dialog, this.style);
         return dialog;
-    }
-
-    @SuppressWarnings("DataFlowIssue")
-    private void styleDialog(AlertDialog dialog) {
-        dialog.getWindow().setBackgroundDrawable(new ColorDrawable(this.style.screenBackground));
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(this.style.accent);
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(this.style.accent);
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
     }
 
     protected abstract void initializeSettings();

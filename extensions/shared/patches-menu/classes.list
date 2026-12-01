@@ -1,5 +1,6 @@
 app/hxreborn/extension/shared/patchesmenu/ChevronDrawable
 app/hxreborn/extension/shared/patchesmenu/ChoiceAction
+app/hxreborn/extension/shared/patchesmenu/MaterialDialogStyle
 app/hxreborn/extension/shared/patchesmenu/MaterialSwitch
 app/hxreborn/extension/shared/patchesmenu/MenuConfirmation
 app/hxreborn/extension/shared/patchesmenu/MenuPages
