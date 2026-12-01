@@ -1,3 +1,9 @@
+## [1.94.0-dev.10](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.9...v1.94.0-dev.10) (2026-12-01)
+
+### New Features
+
+* **Proton Pass - Floating navigation bar:** use the shared glass bar ([1ac6587](https://github.com/hxreborn/morphe-patches/commit/1ac658711b6c8a996949e1bea2c911c3bee0c657))
+
 ## [1.94.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.8...v1.94.0-dev.9) (2026-12-01)
 
 ### New Features
