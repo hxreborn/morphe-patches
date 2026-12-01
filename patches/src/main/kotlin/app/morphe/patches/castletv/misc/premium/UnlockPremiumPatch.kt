@@ -23,8 +23,8 @@ import app.morphe.patches.shared.misc.extension.castletvUnlockPremiumExtensionPa
 
 private const val PREMIUM_VIP_INFO_CLASS = "Lapp/hxreborn/extension/castletv/PremiumVipInfo;"
 private const val VIP_INFO_CLASS = "Lcom/gxgx/base/bean/VipInfo;"
-private const val PREVIEW_PLAYLIST_CLASS = "Lapp/hxreborn/extension/castle/PreviewPlaylist;"
-private const val FULL_HD_PLAYLIST_CLASS = "Lapp/hxreborn/extension/castle/FullHdPlaylist;"
+private const val PREVIEW_PLAYLIST_CLASS = "Lapp/hxreborn/extension/castle/playlist/PreviewPlaylist;"
+private const val FULL_HD_PLAYLIST_CLASS = "Lapp/hxreborn/extension/castle/playlist/FullHdPlaylist;"
 
 private fun Method.indexOfFreeUserCheck(vipHelperType: String, startIndex: Int = 0) =
     indexOfFirstInstruction(startIndex) {

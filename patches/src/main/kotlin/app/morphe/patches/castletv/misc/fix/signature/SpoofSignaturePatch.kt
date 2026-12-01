@@ -27,7 +27,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.formats.PackedSwitchPay
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.castleDeviceGuidExtensionPatch
 
-private const val DEVICE_GUID_CLASS = "Lapp/hxreborn/extension/castle/DeviceGuid;"
+private const val DEVICE_GUID_CLASS = "Lapp/hxreborn/extension/castle/device/DeviceGuid;"
 
 private const val USE_SWITCHED_GUID = """
     invoke-static { }, $DEVICE_GUID_CLASS->switchedGuid()Ljava/lang/String;

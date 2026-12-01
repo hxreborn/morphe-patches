@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.castle;
+package app.hxreborn.extension.castle.device;
 
 import java.lang.reflect.Method;
 import java.security.SecureRandom;
