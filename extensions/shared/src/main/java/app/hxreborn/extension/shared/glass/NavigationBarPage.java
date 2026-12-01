@@ -94,7 +94,7 @@ public final class NavigationBarPage {
         this.style = builder.style;
         this.rows = new NavigationBarRows(this.context, builder.style);
         this.preview = builder.preview;
-        this.preview.setSurfaceColor(this.rows.surfaceContainer());
+        this.preview.setSurfaceColor(builder.style.surfaceContainer);
         this.glassSettings.addAll(builder.glassSettings);
         this.glassSettings.add(FloatingBarSetting.EDGE);
         this.settingsColumn = MenuLayout.createColumn(this.context);
@@ -126,26 +126,27 @@ public final class NavigationBarPage {
         this.settingsColumn.addView(this.rows.note(NOTE), spaced(NOTE_TOP_MARGIN_DP));
         addSliders(GLASS_GROUP, this.glassSettings);
         RestartSetting labels = setting(LabelsSetting.key(), () -> LabelsSetting.isShown(this.context));
-        LinearLayout labelsGroup = this.rows.group();
+        LinearLayout labelsGroup = this.rows.card();
         this.rows.switchRow(labelsGroup, LabelsSetting.iconName(), LABELS_TITLE, LABELS_DESCRIPTION,
                 LabelsSetting.isShown(this.context), (shown) -> {
                     LabelsSetting.setShown(this.context, shown);
                     this.preview.update();
                     labels.changed();
                 });
-        this.settingsColumn.addView(this.rows.header(LABELS_GROUP));
+        this.settingsColumn.addView(this.rows.sectionHeader(LABELS_GROUP));
         this.settingsColumn.addView(labelsGroup);
         addSliders(SIZE_GROUP, this.sizeSettings);
-        this.settingsColumn.addView(this.rows.button(RESET_TITLE, this::confirmReset), spaced(RESET_TOP_MARGIN_DP));
+        this.settingsColumn.addView(this.rows.resetButton(RESET_TITLE, this::confirmReset),
+                spaced(RESET_TOP_MARGIN_DP));
     }
 
     private void addSliders(String title, List<? extends SliderSetting> sliders) {
-        LinearLayout group = this.rows.group();
+        LinearLayout group = this.rows.card();
         for (SliderSetting slider : sliders) {
             this.rows.sliderRow(group, slider, setting(slider.key(), () -> slider.read(this.context)),
                     this.preview::update);
         }
-        this.settingsColumn.addView(this.rows.header(title));
+        this.settingsColumn.addView(this.rows.sectionHeader(title));
         this.settingsColumn.addView(group);
     }
 

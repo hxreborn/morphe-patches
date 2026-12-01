@@ -70,6 +70,12 @@ public abstract class SettingsStyle {
 
     private static final int DARK_CARD_SURFACE = 0xFF1C1C1E;
 
+    private static final float PRIMARY_CONTAINER_TONE = 0.24f;
+
+    private static final float SECONDARY_CONTAINER_TONE = 0.14f;
+
+    private static final float SURFACE_CONTAINER_TONE = 0.5f;
+
     public final boolean dark;
 
     public final int screenBackground;
@@ -83,6 +89,12 @@ public abstract class SettingsStyle {
     public final int secondaryText;
 
     public final int accent;
+
+    public final int primaryContainer;
+
+    public final int secondaryContainer;
+
+    public final int surfaceContainer;
 
     public final Typeface medium;
 
@@ -102,6 +114,9 @@ public abstract class SettingsStyle {
         this.primaryText = color(titleId);
         this.secondaryText = color(labelId);
         this.accent = color(accentId);
+        this.primaryContainer = blend(this.cardSurface, this.accent, PRIMARY_CONTAINER_TONE);
+        this.secondaryContainer = blend(this.screenBackground, this.accent, SECONDARY_CONTAINER_TONE);
+        this.surfaceContainer = blend(this.screenBackground, this.cardSurface, SURFACE_CONTAINER_TONE);
     }
 
     protected SettingsStyle(Context context, boolean dark, int screenBackground, int cardSurface, int divider,
@@ -116,6 +131,9 @@ public abstract class SettingsStyle {
         this.accent = accent;
         this.rippleColor = rippleColor;
         this.medium = medium;
+        this.primaryContainer = blend(cardSurface, accent, PRIMARY_CONTAINER_TONE);
+        this.secondaryContainer = blend(screenBackground, accent, SECONDARY_CONTAINER_TONE);
+        this.surfaceContainer = blend(screenBackground, cardSurface, SURFACE_CONTAINER_TONE);
     }
 
     public int dp(float value) {
@@ -214,5 +232,14 @@ public abstract class SettingsStyle {
     }
 
     protected abstract int backIconResource();
+
+    private static int blend(int from, int to, float amount) {
+        return Color.rgb(mix(Color.red(from), Color.red(to), amount), mix(Color.green(from), Color.green(to), amount),
+                mix(Color.blue(from), Color.blue(to), amount));
+    }
+
+    private static int mix(int from, int to, float amount) {
+        return Math.round(from + (to - from) * amount);
+    }
 
 }

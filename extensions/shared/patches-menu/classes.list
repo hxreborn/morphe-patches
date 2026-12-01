@@ -19,5 +19,7 @@ app/hxreborn/extension/shared/patchesmenu/SettingValue
 app/hxreborn/extension/shared/patchesmenu/SettingsMenu
 app/hxreborn/extension/shared/patchesmenu/SettingsRows
 app/hxreborn/extension/shared/patchesmenu/SettingsRows$1
+app/hxreborn/extension/shared/patchesmenu/SettingsRows$2
 app/hxreborn/extension/shared/patchesmenu/SettingsStyle
 app/hxreborn/extension/shared/patchesmenu/SliderSetting
+app/hxreborn/extension/shared/patchesmenu/SliderTrack
