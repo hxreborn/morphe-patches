@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.94.0-dev.6",
+  "version": "1.94.0-dev.7",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -11121,12 +11121,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.99.423",
+              "version": "2.99.426",
               "versionCodes": {
-                "ARM64_V8A": 687,
-                "ARMEABI_V7A": 687,
-                "X86_64": 687,
-                "X86": 687
+                "ARM64_V8A": 690,
+                "ARMEABI_V7A": 690,
+                "X86_64": 690,
+                "X86": 690
               },
               "isExperimental": false,
               "minSdk": 26,
@@ -27377,12 +27377,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.99.423",
+              "version": "2.99.426",
               "versionCodes": {
-                "ARM64_V8A": 687,
-                "ARMEABI_V7A": 687,
-                "X86_64": 687,
-                "X86": 687
+                "ARM64_V8A": 690,
+                "ARMEABI_V7A": 690,
+                "X86_64": 690,
+                "X86": 690
               },
               "isExperimental": false,
               "minSdk": 26,
@@ -32748,12 +32748,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.99.423",
+              "version": "2.99.426",
               "versionCodes": {
-                "ARM64_V8A": 687,
-                "ARMEABI_V7A": 687,
-                "X86_64": 687,
-                "X86": 687
+                "ARM64_V8A": 690,
+                "ARMEABI_V7A": 690,
+                "X86_64": 690,
+                "X86": 690
               },
               "isExperimental": false,
               "minSdk": 26,

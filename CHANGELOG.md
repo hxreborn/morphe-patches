@@ -1,3 +1,27 @@
+## [1.94.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.6...v1.94.0-dev.7) (2026-12-01)
+
+### Bug Fixes
+
+* **BitTorrent - Patches menu:** keep the host switch size ([e8e79c4](https://github.com/hxreborn/morphe-patches/commit/e8e79c4f95d7cb99c4e4b0f00fb9c13aae020f56))
+* **µTorrent - Patches menu:** keep the host switch size ([06e2085](https://github.com/hxreborn/morphe-patches/commit/06e20856f1abe726341bcc77649d71e3047bb66e))
+
+### New Features
+
+* **Network Analyzer - Patches menu:** group rows with icons ([0222161](https://github.com/hxreborn/morphe-patches/commit/022216172c2d134948ddecadff6f3c34b6bc6edc))
+* **Outlook - Patches menu:** restyle the menu in Material 3 ([0678ed5](https://github.com/hxreborn/morphe-patches/commit/0678ed558aef5799f6ae353261a1ebb344806a7c))
+* **Patreon - Patches menu:** restyle rows and add icons to every row ([6ff768e](https://github.com/hxreborn/morphe-patches/commit/6ff768e9c64be377de32c9b543faae90dcf25bb5))
+* **Pepper - Patches menu:** restyle the patches menu in Material 3 ([a1945de](https://github.com/hxreborn/morphe-patches/commit/a1945def9d0e8e4aeeef63d2a62bbab4dd68a11c))
+* **Photo Editor Pro - Patches menu:** restyle menu in Material 3 ([18866fd](https://github.com/hxreborn/morphe-patches/commit/18866fd7689ec378efd61ed7966e409e51e8d745))
+* **Proton - Patches menu:** restyle the menu in Material 3 ([06adfef](https://github.com/hxreborn/morphe-patches/commit/06adfef490b5da75fbff483dbfacabaf854426c3))
+* **ReadEra - Patches menu:** group rows with icons and a reset button ([0146a87](https://github.com/hxreborn/morphe-patches/commit/0146a87a6b84a641076fdcc66780805daa4120f3))
+* **Shared - Patches menu:** restyle rows, switch and slider as M3 ([21a8dcb](https://github.com/hxreborn/morphe-patches/commit/21a8dcb02c265ff8f6fc413eb7fb082cf6236f6e))
+* **Shared - Patches menu:** show choice values and space reset button ([3abc9eb](https://github.com/hxreborn/morphe-patches/commit/3abc9eb510301f635188143c4ae6ac4a27363c6d))
+* **Shared - Patches menu:** style confirmation dialogs as Material 3 ([bb6a97d](https://github.com/hxreborn/morphe-patches/commit/bb6a97dc2550a711bcf5e26b119262ea5726f65e))
+
+### Updated App Support
+
+* **LingoDeer:** add support for 2.99.426 ([1885a0d](https://github.com/hxreborn/morphe-patches/commit/1885a0d178ea8bff0791fb0e1c44252f1f7ce16d)), closes [#1262](https://github.com/hxreborn/morphe-patches/issues/1262)
+
 ## [1.94.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.94.0-dev.5...v1.94.0-dev.6) (2026-12-01)
 
 ### Bug Fixes

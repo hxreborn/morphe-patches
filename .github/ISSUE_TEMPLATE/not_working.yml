@@ -306,7 +306,7 @@ body:
         - "Liftoff 2.18.0"
         - "Liftoff 2.18.4"
         - "Liftoff (another version, type it below)"
-        - "LingoDeer 2.99.423"
+        - "LingoDeer 2.99.426"
         - "LingoDeer (another version, type it below)"
         - "Magic Earth 7.1.26.26.21DB1F1B.3C81F7001"
         - "Magic Earth 7.1.26.38.B4684D03.6207A61BA"
@@ -662,11 +662,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.94.0-dev.7"
         - "1.94.0-dev.6"
         - "1.94.0-dev.5"
         - "1.94.0-dev.4"
         - "1.94.0-dev.3"
-        - "1.94.0-dev.2"
         - "1.93.0"
         - "Older than these"
         # /generated

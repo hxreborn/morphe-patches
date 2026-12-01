@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.94.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.94.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**690 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.94.0-dev.7](https://github.com/hxreborn/morphe-patches/releases/tag/v1.94.0-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**690 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Featured apps
 
@@ -48,12 +48,12 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>20&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>20&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>13&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>6&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>5&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#patreon-compatreonandroid"><img src="https://publicmetadata.co.uk/com.patreon.android" width="40" height="40" align="top" alt=""><br>Patreon</a><br><sub>2&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#patreon-compatreonandroid"><img src="https://publicmetadata.co.uk/com.patreon.android" width="40" height="40" align="top" alt=""><br>Patreon</a><br><sub>3&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#showly-commichaldrabikshowly2"><img src="https://publicmetadata.co.uk/com.michaldrabik.showly2" width="40" height="40" align="top" alt=""><br>Showly</a><br><sub>1&nbsp;new&nbsp;patch<br>3&nbsp;improved<br>2&nbsp;fixed</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#terabox-comduboxdrive"><img src="https://publicmetadata.co.uk/com.dubox.drive" width="40" height="40" align="top" alt=""><br>TeraBox</a><br><sub>2&nbsp;improved<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
@@ -164,7 +164,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 96 | <img src="https://www.launchbox-app.com/apple-touch-icon-120x120.png" width="24" height="24" align="top" alt=""> [**LaunchBox**](PATCHES.md#launchbox-comunbrokensoftwarelaunchbox) | 1 | `1.23` | [`com.unbrokensoftware.la…`](https://play.google.com/store/apps/details?id=com.unbrokensoftware.launchbox "com.unbrokensoftware.launchbox") |
 | 97 | <img src="https://publicmetadata.co.uk/com.ledblinker" width="24" height="24" align="top" alt=""> [**LED Blinker**](PATCHES.md#led-blinker-comledblinker) | 1 | `26.01.08` | [`com.ledblinker`](https://play.google.com/store/apps/details?id=com.ledblinker) |
 | 98 | <img src="https://publicmetadata.co.uk/com.gymbros.app" width="24" height="24" align="top" alt=""> [**Liftoff**](PATCHES.md#liftoff-comgymbrosapp) | 2 | `2.17.5`, `2.18.0`&nbsp;+1 | [`com.gymbros.app`](https://play.google.com/store/apps/details?id=com.gymbros.app) |
-| 99 | <img src="https://publicmetadata.co.uk/com.lingodeer" width="24" height="24" align="top" alt=""> [**LingoDeer**](PATCHES.md#lingodeer-comlingodeer) | 3 | `2.99.423` | [`com.lingodeer`](https://play.google.com/store/apps/details?id=com.lingodeer) |
+| 99 | <img src="https://publicmetadata.co.uk/com.lingodeer" width="24" height="24" align="top" alt=""> [**LingoDeer**](PATCHES.md#lingodeer-comlingodeer) | 3 | `2.99.426` | [`com.lingodeer`](https://play.google.com/store/apps/details?id=com.lingodeer) |
 | 100 | <img src="https://publicmetadata.co.uk/com.generalmagic.magicearth" width="24" height="24" align="top" alt=""> [**Magic Earth**](PATCHES.md#magic-earth-comgeneralmagicmagicearth) | 1 | `7.1.26.26.21DB1…`&nbsp;+2 | [`com.generalmagic.magice…`](https://play.google.com/store/apps/details?id=com.generalmagic.magicearth "com.generalmagic.magicearth") |
 | 101 | <img src="https://publicmetadata.co.uk/com.magicposernew" width="24" height="24" align="top" alt=""> [**Magic Poser**](PATCHES.md#magic-poser-commagicposernew) | 2 | `3.1` | [`com.magicposernew`](https://play.google.com/store/apps/details?id=com.magicposernew) |
 | 102 | <img src="https://publicmetadata.co.uk/net.mangatime.app" width="24" height="24" align="top" alt=""> [**MangaTime**](PATCHES.md#mangatime-netmangatimeapp) | 2 | `1.24.5`, `1.25.3`&nbsp;+1 | [`net.mangatime.app`](https://play.google.com/store/apps/details?id=net.mangatime.app) |
