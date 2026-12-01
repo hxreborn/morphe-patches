@@ -10,7 +10,10 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.util.getReference
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -65,10 +68,15 @@ internal fun backdropElementFingerprint(nodeType: String) = Fingerprint(
     filters = listOf(newInstance(nodeType)),
 )
 
-internal fun backdropCanvasFingerprint(canvasType: String) = Fingerprint(
-    name = "<init>",
-    parameters = emptyList(),
-    custom = { _, classDef ->
-        classDef.interfaces.contains(canvasType) && classDef.fields.count { it.type == "Landroid/graphics/Canvas;" } == 1
-    },
+internal object ModalSheetStringsFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/String;",
+    filters = listOf(resourceLiteral(ResourceType.STRING, "close_sheet")),
+)
+
+internal fun modalSheetScrimFingerprint(strings: MethodReference) = Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("J", "L", "Z", "L", "I"),
+    filters = listOf(methodCall(definingClass = strings.definingClass, name = strings.name, returnType = strings.returnType)),
 )

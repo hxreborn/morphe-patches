@@ -48,7 +48,6 @@ private val ICON_RESOURCES = arrayOf(
     "hx_proton_ic_apps.xml",
     "hx_proton_ic_auto_delete.xml",
     "hx_proton_ic_badge.xml",
-    "hx_proton_ic_blur_medium.xml",
     "hx_proton_ic_blur_on.xml",
     "hx_proton_ic_bottom_navigation.xml",
     "hx_proton_ic_brightness_medium.xml",

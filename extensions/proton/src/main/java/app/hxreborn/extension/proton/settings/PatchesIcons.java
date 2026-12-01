@@ -20,10 +20,6 @@
  */
 package app.hxreborn.extension.proton.settings;
 
-import java.util.Objects;
-
-import app.hxreborn.extension.proton.AppliedPatches;
-
 public final class PatchesIcons {
 
     public static final String PREFIX = "hx_proton_ic_";
@@ -72,8 +68,6 @@ public final class PatchesIcons {
 
     public static final String BLUR_ON = PREFIX + "blur_on";
 
-    public static final String BLUR_MEDIUM = PREFIX + "blur_medium";
-
     public static final String PALETTE = PREFIX + "palette";
 
     public static final String DARK_MODE = PREFIX + "dark_mode";
@@ -116,28 +110,11 @@ public final class PatchesIcons {
 
     private static final String[] ACCOUNT_ICONS = { ACCOUNT_CIRCLE, FACE, PERSON, BADGE, SUPERVISOR_ACCOUNT };
 
-    private static final String GLASS_NAVIGATION_BAR = "Glass navigation bar";
-
-    private static final String BLUR_STRENGTH = "Blur strength";
-
     private PatchesIcons() {
     }
 
     public static String account(int index) {
         return ACCOUNT_ICONS[index % ACCOUNT_ICONS.length];
-    }
-
-    public static String navigationRow(String title) {
-        if (Objects.equals(title, AppliedPatches.floatingNavigationBarName())) {
-            return BOTTOM_NAVIGATION;
-        }
-        if (GLASS_NAVIGATION_BAR.equals(title)) {
-            return BLUR_ON;
-        }
-        if (BLUR_STRENGTH.equals(title)) {
-            return BLUR_MEDIUM;
-        }
-        throw new IllegalArgumentException("No icon for the navigation bar row " + title);
     }
 
 }

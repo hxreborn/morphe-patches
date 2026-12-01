@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.shared.misc.proton
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
@@ -37,6 +38,7 @@ private const val BAR_LAYOUT = "hx_proton_navigation_bar"
 private const val ICON_PREFIX = "hx_proton_ic_"
 private val SETTING_ICONS = FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "reset")
 private const val PLACEHOLDER_REGISTERS = 18
+private const val SCRIM_VISIBLE_REGISTER = 3
 
 private val SETTING_STUBS = mapOf(
     "blurStrengthDp" to "$FLOATING_BAR_CLASS->blurStrengthDp($CONTEXT)I",
@@ -49,6 +51,13 @@ private val ID_STUBS = mapOf(
     "iconId" to "$FLOATING_BAR_CLASS->iconId()I",
     "labelId" to "$FLOATING_BAR_CLASS->labelId()I",
 )
+
+internal fun hideFloatingBarUnderModalSheets() {
+    modalSheetScrimFingerprint(ModalSheetStringsFingerprint.method).method.addInstruction(
+        0,
+        "invoke-static/range { p$SCRIM_VISIBLE_REGISTER .. p$SCRIM_VISIBLE_REGISTER }, $FLOATING_BAR_CLASS->setSheetVisible(Z)V",
+    )
+}
 
 internal fun installFloatingBar(defaultTabs: String, enabledByDefault: Boolean) {
     markFloatingNavigationBarRows(ROWS_CLASS)

@@ -21,6 +21,7 @@
 package app.hxreborn.extension.proton.floatingbar;
 
 import android.app.Activity;
+import android.content.Context;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -30,6 +31,7 @@ import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
+import app.hxreborn.extension.proton.PatchesTheme;
 import app.hxreborn.extension.shared.Dimensions;
 import app.hxreborn.extension.shared.glass.GlassPreview;
 
@@ -41,13 +43,15 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
 
     private final FrameLayout shield;
 
-    private final View bar;
-
-    private final NavigationTabRow tabRow;
-
     private final int sideMargin;
 
     private final int bottomGap;
+
+    private View bar;
+
+    private NavigationTabRow tabRow;
+
+    private int nightMode;
 
     private NavigationOverlay(Activity activity, ViewGroup content, BarTabs tabs) {
         this.shield = new FrameLayout(activity);
@@ -56,12 +60,7 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
         this.shield.setVisibility(View.GONE);
         this.sideMargin = Dimensions.dp(activity, SIDE_MARGIN_DP);
         this.bottomGap = Dimensions.dp(activity, BOTTOM_GAP_DP);
-        this.bar = LayoutInflater.from(activity).inflate(layoutId(), this.shield, false);
-        LinearLayout row = (LinearLayout) ((ViewGroup) this.bar).getChildAt(0);
-        this.tabRow = new NavigationTabRow(tabs, true);
-        this.tabRow.fill(row);
-        row.getLayoutParams().height = this.tabRow.barHeight(activity);
-        this.shield.addView(this.bar);
+        inflateBar(tabs);
         content.addView(this.shield, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
         this.shield.getViewTreeObserver().addOnPreDrawListener(this);
@@ -102,12 +101,29 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
 
     @Override
     public boolean onPreDraw() {
-        int visibility = PlaceholderProbe.isPlaceholderAttached() ? View.VISIBLE : View.GONE;
+        if (PatchesTheme.uiNightMode() != this.nightMode) {
+            this.shield.removeView(this.bar);
+            inflateBar(FloatingNavigationBar.tabs());
+            return false;
+        }
+        boolean shown = PlaceholderProbe.isPlaceholderAttached() && !FloatingNavigationBar.isSheetVisible();
+        int visibility = shown ? View.VISIBLE : View.GONE;
         if (this.shield.getVisibility() != visibility) {
             this.shield.setVisibility(visibility);
         }
         applyInsets(this.shield.getRootWindowInsets());
         return true;
+    }
+
+    private void inflateBar(BarTabs tabs) {
+        this.nightMode = PatchesTheme.uiNightMode();
+        Context themed = PatchesTheme.withAppNightTheme(this.shield.getContext());
+        this.bar = LayoutInflater.from(themed).inflate(layoutId(), this.shield, false);
+        LinearLayout row = (LinearLayout) ((ViewGroup) this.bar).getChildAt(0);
+        this.tabRow = new NavigationTabRow(tabs, true);
+        this.tabRow.fill(row);
+        row.getLayoutParams().height = this.tabRow.barHeight(themed);
+        this.shield.addView(this.bar);
     }
 
     @SuppressWarnings("deprecation")

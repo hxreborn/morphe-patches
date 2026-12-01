@@ -15,7 +15,5 @@ app/hxreborn/extension/proton/PatchesSettingsActivity
 app/hxreborn/extension/proton/PatchesSettingsPanel
 app/hxreborn/extension/proton/SettingsScreen
 app/hxreborn/extension/proton/SettingsStyle
-app/hxreborn/extension/proton/ValueChangeListener
 app/hxreborn/extension/proton/settings/PatchesIcons
 app/hxreborn/extension/proton/settings/PatchesSettingsRows
-app/hxreborn/extension/proton/settings/ValueSlider

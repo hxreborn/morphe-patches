@@ -36,10 +36,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Toast;
 
-import app.hxreborn.extension.proton.navigationbar.NavigationBarBackdrop;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.PatchesSettingsRows;
-import app.hxreborn.extension.proton.settings.ValueSlider;
 import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -66,8 +64,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     private static final int SWATCH_SIZE_DP = 26;
 
     private static final int SWATCH_START_MARGIN_DP = 16;
-
-    private static final int DEFAULT_SLIDER_VALUE = NavigationBarBackdrop.DEFAULT_BLUR_STRENGTH_DP;
 
     private static final int BLACK_CARD_CHANNEL_SUM = 48;
 
@@ -249,20 +245,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     }
 
     @Override
-    public View sliderRow(String title, int min, int max, int value, boolean enabled, RestartSetting change,
-            ValueChangeListener onChange) {
-        final LinearLayout scratch = rows().card();
-        rows().sliderRow(scratch, new ValueSlider(PatchesIcons.navigationRow(title), title, min, max,
-                DEFAULT_SLIDER_VALUE, value, enabled, onChange), change, () -> {
-                });
-        final View row = detach(scratch);
-        if (!enabled) {
-            disable(row);
-        }
-        return row;
-    }
-
-    @Override
     public View layoutSwitchRow(String iconName, String title, String summary, final String key, RestartPolicy policy) {
         return switchRow(iconName, title, summary, PatchSettings.isEnabled(key, false),
                 setting(key, policy, () -> PatchSettings.isEnabled(key, false)),
@@ -273,11 +255,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     public View switchRow(String iconName, String title, String summary, boolean checked, RestartSetting change,
             final CheckedChangeListener onChange) {
         return switchRow(iconName, title, summary, checked, change, onChange, true);
-    }
-
-    public View switchRow(String title, String summary, boolean checked, RestartSetting change,
-            final CheckedChangeListener onChange, boolean enabled) {
-        return switchRow(PatchesIcons.navigationRow(title), title, summary, checked, change, onChange, enabled);
     }
 
     private View switchRow(String iconName, String title, String summary, boolean checked, RestartSetting change,

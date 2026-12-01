@@ -7,100 +7,50 @@ package app.morphe.patches.protonpass.misc.navigationbar
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patches.shared.misc.extension.protonFloatingNavigationBarExtensionPatch
-import app.morphe.patches.shared.misc.smali.addStaticMethod
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patches.shared.misc.proton.installMeasuredBottomInsets
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import app.morphe.patches.protonpass.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.proton.FLOATING_NAVIGATION_BAR_CLASS
-import app.morphe.patches.shared.misc.proton.bindNavigationBarPreview
-import app.morphe.patches.shared.misc.proton.injectFloatingNavigationBar
-import app.morphe.patches.shared.misc.proton.markFloatingNavigationBarPatched
+import app.morphe.patches.shared.misc.extension.protonPassFloatingNavigationBarExtensionPatch
+import app.morphe.patches.shared.misc.proton.FLOATING_BAR_CLASS
+import app.morphe.patches.shared.misc.proton.FLOATING_BAR_TABS_CLASS
+import app.morphe.patches.shared.misc.proton.attachFloatingBar
+import app.morphe.patches.shared.misc.proton.hideFloatingBarUnderModalSheets
+import app.morphe.patches.shared.misc.proton.installFloatingBar
+import app.morphe.patches.shared.misc.proton.installFloatingBarPlaceholder
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
+import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
-import app.morphe.patches.shared.misc.smali.replaceStub
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
-import app.morphe.patcher.util.getReference
+import app.morphe.patches.shared.misc.smali.registerWidth
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
-private const val SELECTED_ITEM_ARGUMENT = 1
+private const val OBJECT = "Ljava/lang/Object;"
 
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
-    description = "Adds optional floating navigation with adjustable blur and glass.",
+    description = "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_PASS, AppCompatibilities.PROTON_PASS_FDROID)
-    dependsOn(protonFloatingNavigationBarExtensionPatch)
-    dependsOn(patchesSettingsPatch)
+    dependsOn(protonPassFloatingNavigationBarExtensionPatch, patchesSettingsPatch)
 
     var contentPadding: Match? = null
 
     execute {
-        bindNavigationBarPreview(
-            icons = listOf(
-                "ic_proton_list_bullets",
-                "ic_proton_plus",
-                "ic_shield_monitor_ok",
-                "ic_proton_user",
-            ),
-            labels = listOf(
-                "bottom_bar_list_items_icon_content_description",
-                "bottom_bar_add_item_icon_content_description",
-                "bottom_bar_security_center_icon_content_description",
-                "bottom_bar_profile_icon_content_description",
-            ),
-            showLabels = false,
-        )
-        trackNavigationItems()
+        markPatchMetadata("floatingNavigationBar", floatingNavigationBarPatch)
+        installFloatingBar("$PASS_NAVIGATION_BAR_CLASS->defaultTabs()$FLOATING_BAR_TABS_CLASS", enabledByDefault = false)
         AppContentPaddingFingerprint.clearMatch()
         contentPadding = AppContentPaddingFingerprint.match()
-        markPatchMetadata("floatingNavigationBar", floatingNavigationBarPatch)
-        markFloatingNavigationBarPatched()
-        installMeasuredBottomInsets(
-            contentPadding!!.instructionMatches.single { it.filter === contentPaddingCall }.methodReference.returnType,
-        )
         matchHomeBottomBar().let { match ->
-            val (navigationCall) = match.instructionMatches
-            val outer = navigationCall.methodReference
-            val nativeNavigation = nativeBottomNavigationFingerprint(outer).match()
-            val (nativeCall) = nativeNavigation.instructionMatches
-            val native = nativeCall.methodReference
-            val parameters = native.parameterTypes.map(CharSequence::toString)
-            check(parameters.count { it == "F" } == 1)
-            val elevationRegister = parameters.take(parameters.indexOf("F")).sumOf { if (it == "J" || it == "D") 2 else 1 }
-            val registers = parameters.sumOf { if (it == "J" || it == "D") 2 else 1 }
-            val bridge = mutableClassDefBy(FLOATING_NAVIGATION_BAR_CLASS).addStaticMethod(
-                "nativeBottomNavigation", parameters, "V", registers,
-                """
-                    invoke-static/range { p$elevationRegister .. p$elevationRegister }, $FLOATING_NAVIGATION_BAR_CLASS->elevation(F)F
-                    move-result p$elevationRegister
-                    invoke-static/range { p0 .. p${registers - 1} }, ${descriptor(native)}
-                    return-void
-                """,
-            )
-            val nativeRange = nativeCall.getInstruction<RegisterRangeInstruction>()
-            nativeNavigation.method.replaceInstruction(
-                nativeCall.index,
-                "invoke-static/range { v${nativeRange.startRegister} .. v${nativeRange.startRegister + nativeRange.registerCount - 1} }, $bridge",
-            )
-            injectFloatingNavigationBar(match.method, navigationCall.index)
-            val animation = navigationInsetAnimationFingerprint(match.method).match()
-            val (animationCall) = animation.instructionMatches
-            val register = animationCall.getInstruction<RegisterRangeInstruction>().startRegister
-            match.method.addInstructions(
-                animationCall.index,
-                """
-                    invoke-static { v$register }, $FLOATING_NAVIGATION_BAR_CLASS->itemBottomPadding(F)F
-                    move-result v$register
-                """,
-            )
+            bridgeBottomNavigation(match)
+            installPassTabSource(match)
         }
+        installPassIconRecorders()
+        installPassTabIcons()
+        attachFloatingBar(MainActivityOnCreateFingerprint.method)
+        hideFloatingBarUnderModalSheets()
     }
     finalize {
         installFloatingContentPadding(checkNotNull(contentPadding))
@@ -108,41 +58,32 @@ val floatingNavigationBarPatch: Patch = patch(
 
 }
 
-private fun trackNavigationItems() {
-    val home = bottomBarSelectionHome()
-    val selection = homeBottomBarSelection(home)
-    val items = homeBottomBarItemsFingerprint(home).match()
-    val method = items.method
-    val instructions = method.instructions.toList()
-    val calls = instructions.indices.filter { bottomNavigationItemCall.matches(method, instructions[it]) }
-    check(calls.isNotEmpty())
-    val item = instructions[calls.first()].getReference<MethodReference>()!!
-    val parameters = item.parameterTypes.map(CharSequence::toString)
-    val registers = parameters.sumOf { if (it == "J" || it == "D") 2L else 1L }.toInt()
-    val bridge = mutableClassDefBy(FLOATING_NAVIGATION_BAR_CLASS).addStaticMethod(
-        "navigationItem",
+private fun bridgeBottomNavigation(homeBottomBar: Match) {
+    val (navigationCall) = homeBottomBar.instructionMatches
+    val navigation = navigationCall.methodReference
+    val call = navigationCall.getInstruction<RegisterRangeInstruction>()
+    if (call.opcode != Opcode.INVOKE_STATIC_RANGE) {
+        throw PatchException("Expected a static range call to the bottom navigation in ${descriptor(homeBottomBar.method)}")
+    }
+    val parameters = navigation.parameterTypes.map(CharSequence::toString)
+    val sizes = parameters.map { it.registerWidth() }
+    val composerRegister = sizes.take(parameters.dropLastWhile { it == "I" }.lastIndex).sum()
+    installFloatingBarPlaceholder(parameters.first())
+    val bridge = mutableClassDefBy(PASS_NAVIGATION_BAR_CLASS).addStaticMethod(
+        "bottomNavigation",
         parameters,
         "V",
-        registers,
+        sizes.sum(),
         """
-            invoke-static { p$SELECTED_ITEM_ARGUMENT }, $FLOATING_NAVIGATION_BAR_CLASS->addItem(Z)V
-            invoke-static/range { p0 .. p${registers - 1} }, ${descriptor(item)}
+            invoke-static { p0, p$composerRegister }, $FLOATING_BAR_CLASS->placeholder($OBJECT$OBJECT)$OBJECT
+            move-result-object p0
+            check-cast p0, ${parameters.first()}
+            invoke-static/range { p0 .. p${sizes.sum() - 1} }, ${descriptor(navigation)}
             return-void
         """,
     )
-    val firstItems = calls.filterIndexed { position, index ->
-        val start = if (position == 0) 0 else calls[position - 1] + 1
-        (start until index).any { selection.matches(method, instructions[it]) }
-    }
-    check(firstItems.isNotEmpty())
-    calls.asReversed().forEach { index ->
-        val range = instructions[index] as RegisterRangeInstruction
-        method.replaceInstruction(
-            index,
-            "invoke-static/range { v${range.startRegister} .. v${range.startRegister + range.registerCount - 1} }, $bridge",
-        )
-        if (index in firstItems) {
-            method.addInstructions(index, "invoke-static {}, $FLOATING_NAVIGATION_BAR_CLASS->beginAdjacentItems()V")
-        }
-    }
+    homeBottomBar.method.replaceInstruction(
+        navigationCall.index,
+        "invoke-static/range { v${call.startRegister} .. v${call.startRegister + call.registerCount - 1} }, $bridge",
+    )
 }

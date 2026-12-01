@@ -18,10 +18,10 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.proton;
+package app.hxreborn.extension.protonpass.navigationbar;
 
-public interface ValueChangeListener {
+enum PassTab {
 
-    void onValueChanged(int value);
+    HOME, SECURITY_CENTER, ITEM_CREATE, EXPLORE, PROFILE
 
 }

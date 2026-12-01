@@ -25,7 +25,6 @@ import java.lang.ref.WeakReference;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.util.Log;
 import android.view.View;
 
 import app.hxreborn.extension.proton.PatchSettings;
@@ -36,10 +35,6 @@ import app.hxreborn.extension.shared.glass.LabelsSetting;
 public final class FloatingNavigationBar {
 
     public static final String ENABLED_KEY = "floating_navigation_bar";
-
-    private static final String LEGACY_BLUR_STRENGTH_KEY = "floating_navigation_bar_blur_strength";
-
-    private static final String LOG_TAG = "hxProton";
 
     private static final int OPAQUE_ALPHA = 255;
 
@@ -54,6 +49,8 @@ public final class FloatingNavigationBar {
     private static volatile int sourceId = View.NO_ID;
 
     private static volatile BarTabs tabs;
+
+    private static volatile boolean sheetVisible;
 
     private static volatile WeakReference<NavigationOverlay> overlay = new WeakReference<>(null);
 
@@ -81,23 +78,10 @@ public final class FloatingNavigationBar {
         SharedPreferences preferences = context.getSharedPreferences(PatchSettings.PREFERENCES_NAME,
                 Context.MODE_PRIVATE);
         if (!blurStrengthMigrated) {
-            migrateBlurStrength(preferences);
+            LegacyBlurStrength.migrate(preferences, GlassSetting.BLUR_RADIUS.key(), GlassSetting.BLUR_RADIUS.max());
             blurStrengthMigrated = true;
         }
         return preferences;
-    }
-
-    static void migrateBlurStrength(SharedPreferences preferences) {
-        if (preferences.contains(GlassSetting.BLUR_RADIUS.key()) || !preferences.contains(LEGACY_BLUR_STRENGTH_KEY)) {
-            return;
-        }
-        try {
-            int strength = Integer.parseInt(preferences.getString(LEGACY_BLUR_STRENGTH_KEY, ""));
-            int radius = Math.max(0, Math.min(GlassSetting.BLUR_RADIUS.max(), strength));
-            preferences.edit().putInt(GlassSetting.BLUR_RADIUS.key(), radius).apply();
-        } catch (NumberFormatException | ClassCastException ex) {
-            Log.w(LOG_TAG, "Legacy navigation blur strength is invalid, keeping the default", ex);
-        }
     }
 
     public static int blurStrengthDp(Context context) {
@@ -154,6 +138,14 @@ public final class FloatingNavigationBar {
         if (current != null) {
             current.show(shown);
         }
+    }
+
+    public static void setSheetVisible(boolean visible) {
+        sheetVisible = visible;
+    }
+
+    static boolean isSheetVisible() {
+        return sheetVisible;
     }
 
     public static Object placeholder(Object modifier, Object composer) {

@@ -47,16 +47,6 @@ internal val protonLoadingIndicatorExtensionPatch = patch {
     extendWith("extensions/hxreborn/proton-loading-indicator.mpe")
 }
 
-internal val protonGlassExtensionPatch = patch {
-    dependsOn(morpheLibraryCoreExtensionPatch, protonSettingsThemeExtensionPatch)
-    extendWith("extensions/hxreborn/proton-glass.mpe")
-}
-
-internal val protonFloatingNavigationBarExtensionPatch = patch {
-    dependsOn(protonSettingsExtensionPatch, protonGlassExtensionPatch)
-    extendWith("extensions/hxreborn/proton-floating-navigation-bar.mpe")
-}
-
 internal val protonFloatingBarExtensionPatch = patch {
     dependsOn(protonSettingsExtensionPatch, sharedGlassNavigationExtensionPatch)
     extendWith("extensions/hxreborn/proton-floatingbar.mpe")
@@ -129,6 +119,11 @@ internal val protonWebSettingsThemeExtensionPatch = patch {
 internal val protonPassSettingsExtensionPatch = patch {
     dependsOn(protonSettingsThemeExtensionPatch, protonSettingsExtensionPatch, sharedProxyHandlerExtensionPatch)
     extendWith("extensions/hxreborn/proton-pass-settings.mpe")
+}
+
+internal val protonPassFloatingNavigationBarExtensionPatch = patch {
+    dependsOn(protonFloatingBarExtensionPatch, sharedDimensionsExtensionPatch)
+    extendWith("extensions/hxreborn/proton-pass-floating-navigation-bar.mpe")
 }
 
 internal val protonUnlockConnectionPreferencesExtensionPatch = patch {

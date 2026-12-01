@@ -96,7 +96,7 @@ public final class PatchesTheme {
         return APP_COMPAT_MODE_NIGHT_UNSPECIFIED;
     }
 
-    static int uiNightMode() {
+    public static int uiNightMode() {
         return switch (appCompatDefaultNightMode()) {
             case APP_COMPAT_MODE_NIGHT_NO -> Configuration.UI_MODE_NIGHT_NO;
             case APP_COMPAT_MODE_NIGHT_YES -> Configuration.UI_MODE_NIGHT_YES;
@@ -214,7 +214,7 @@ public final class PatchesTheme {
         return new ContextThemeWrapper(withNightMode(context), context.getApplicationInfo().theme);
     }
 
-    static Context withAppNightTheme(Context context) {
+    public static Context withAppNightTheme(Context context) {
         final Context nightContext = withNightMode(context);
         return (nightContext == context) ? context
                 : new ContextThemeWrapper(nightContext, context.getApplicationInfo().theme);

@@ -43,7 +43,4 @@ public interface SettingsScreen {
 
     void recreateContent();
 
-    View sliderRow(String title, int min, int max, int value, boolean enabled, RestartSetting change,
-            ValueChangeListener onChange);
-
 }
