@@ -16,9 +16,9 @@ import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
 import app.morphe.patches.shared.misc.smali.replaceStub
 
-private const val MAP_PICKER_CLASS = "Lapp/hxreborn/extension/exiftool/MapPickerScreen;"
+private const val MAP_PICKER_CLASS = "Lapp/hxreborn/extension/exiftool/map/MapPickerScreen;"
 private const val LAT_LNG_ITEM_CLASS = "Lcom/exiftool/free/model/LatLngItem;"
-private const val PHOTO_MAP_CLASS = "Lapp/hxreborn/extension/exiftool/PhotoMapScreen;"
+private const val PHOTO_MAP_CLASS = "Lapp/hxreborn/extension/exiftool/map/PhotoMapScreen;"
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(

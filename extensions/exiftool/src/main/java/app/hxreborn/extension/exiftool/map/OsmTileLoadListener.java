@@ -18,10 +18,10 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.exiftool;
+package app.hxreborn.extension.exiftool.map;
 
-interface MapPickerListener {
+interface OsmTileLoadListener {
 
-    void onChosen(double latitude, double longitude);
+    void onTileLoaded();
 
 }
