@@ -25,9 +25,9 @@ import java.util.Map;
 
 import android.content.Context;
 
-import app.hxreborn.extension.netanalyzer.ConnectedNetwork;
 import app.hxreborn.extension.netanalyzer.export.ExportOutline;
 import app.hxreborn.extension.netanalyzer.export.ExportSource;
+import app.hxreborn.extension.netanalyzer.network.ConnectedNetwork;
 
 final class UpnpExport implements ExportSource {
 

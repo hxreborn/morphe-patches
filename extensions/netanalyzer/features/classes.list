@@ -4,8 +4,8 @@ app/hxreborn/extension/netanalyzer/bonjour/BonjourExport
 app/hxreborn/extension/netanalyzer/bonjour/BonjourService
 app/hxreborn/extension/netanalyzer/bonjour/BonjourServiceActivity
 app/hxreborn/extension/netanalyzer/ui/BrowserScreenActivity
-app/hxreborn/extension/netanalyzer/ConnectedNetwork
-app/hxreborn/extension/netanalyzer/DeviceNames
+app/hxreborn/extension/netanalyzer/network/ConnectedNetwork
+app/hxreborn/extension/netanalyzer/devicenames/DeviceNames
 app/hxreborn/extension/netanalyzer/export/DnsExport
 app/hxreborn/extension/netanalyzer/export/DnsExport$DnsRecord
 app/hxreborn/extension/netanalyzer/ui/DropdownMenu
@@ -52,7 +52,7 @@ app/hxreborn/extension/netanalyzer/bonjour/MdnsBrowser
 app/hxreborn/extension/netanalyzer/bonjour/MdnsBrowser$Instance
 app/hxreborn/extension/netanalyzer/bonjour/MdnsBrowser$Record
 app/hxreborn/extension/netanalyzer/bonjour/MdnsChangeListener
-app/hxreborn/extension/netanalyzer/OuiDatabase
+app/hxreborn/extension/netanalyzer/network/OuiDatabase
 app/hxreborn/extension/netanalyzer/ui/PaletteRoles
 app/hxreborn/extension/netanalyzer/patchesmenu/AppliedPatches
 app/hxreborn/extension/netanalyzer/patchesmenu/PatchesMenuActivity
@@ -67,7 +67,7 @@ app/hxreborn/extension/netanalyzer/export/ProbeExport
 app/hxreborn/extension/netanalyzer/ui/ScreenArguments
 app/hxreborn/extension/netanalyzer/ui/ScreenArguments$1
 app/hxreborn/extension/netanalyzer/ui/SegmentSelectionListener
-app/hxreborn/extension/netanalyzer/ServiceNames
+app/hxreborn/extension/netanalyzer/network/ServiceNames
 app/hxreborn/extension/netanalyzer/upnp/SsdpBrowser
 app/hxreborn/extension/netanalyzer/upnp/SsdpBrowser$DeviceOrder
 app/hxreborn/extension/netanalyzer/upnp/SsdpChangeListener

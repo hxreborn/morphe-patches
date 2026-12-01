@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.netanalyzer;
+package app.hxreborn.extension.netanalyzer.devicenames;
 
 import java.lang.reflect.Field;
 import java.util.Map;
@@ -44,7 +44,7 @@ public final class DeviceNames {
     private DeviceNames() {
     }
 
-    static void register(String registration) throws ReflectiveOperationException {
+    public static void register(String registration) throws ReflectiveOperationException {
         final String[] parts = registration.split(REGISTRATION_SEPARATOR, 2);
         final Field field = Class.forName(parts[0], true, DeviceNames.class.getClassLoader())
             .getDeclaredField(parts[1]);

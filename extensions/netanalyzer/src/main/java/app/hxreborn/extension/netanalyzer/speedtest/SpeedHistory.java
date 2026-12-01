@@ -30,7 +30,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import app.hxreborn.extension.netanalyzer.ConnectedNetwork;
+import app.hxreborn.extension.netanalyzer.network.ConnectedNetwork;
 
 final class SpeedHistory {
 

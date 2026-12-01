@@ -35,9 +35,9 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
-import app.hxreborn.extension.netanalyzer.DeviceNames;
 import app.hxreborn.extension.netanalyzer.HostActivity;
-import app.hxreborn.extension.netanalyzer.OuiDatabase;
+import app.hxreborn.extension.netanalyzer.devicenames.DeviceNames;
+import app.hxreborn.extension.netanalyzer.network.OuiDatabase;
 import app.hxreborn.extension.netanalyzer.ui.AfterTextChanged;
 import app.hxreborn.extension.netanalyzer.ui.HostScreenActivity;
 import app.hxreborn.extension.netanalyzer.ui.MaterialIcons;

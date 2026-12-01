@@ -41,8 +41,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.netanalyzer.ServiceNames;
 import app.hxreborn.extension.netanalyzer.export.ExportMenu;
+import app.hxreborn.extension.netanalyzer.network.ServiceNames;
 import app.hxreborn.extension.netanalyzer.ui.BrowserScreenActivity;
 import app.hxreborn.extension.netanalyzer.ui.MaterialIcons;
 import app.hxreborn.extension.netanalyzer.ui.ScreenArguments;

@@ -27,10 +27,10 @@ import java.util.TreeMap;
 
 import android.content.Context;
 
-import app.hxreborn.extension.netanalyzer.ConnectedNetwork;
-import app.hxreborn.extension.netanalyzer.ServiceNames;
 import app.hxreborn.extension.netanalyzer.export.ExportTable;
 import app.hxreborn.extension.netanalyzer.export.TableExport;
+import app.hxreborn.extension.netanalyzer.network.ConnectedNetwork;
+import app.hxreborn.extension.netanalyzer.network.ServiceNames;
 
 final class BonjourExport extends TableExport {
 
