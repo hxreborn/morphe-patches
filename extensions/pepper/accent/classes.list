@@ -3,3 +3,5 @@ app/hxreborn/extension/pepper/MaterialYouAccent
 app/hxreborn/extension/pepper/PatchSettings
 app/hxreborn/extension/pepper/PatchesMenu
 app/hxreborn/extension/pepper/PatchesSettingsDialog
+app/hxreborn/extension/pepper/PatchesSettingsRows
+app/hxreborn/extension/pepper/PatchesSettingsStyle

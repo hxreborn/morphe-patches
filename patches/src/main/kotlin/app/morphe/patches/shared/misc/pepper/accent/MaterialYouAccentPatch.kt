@@ -23,12 +23,16 @@ import app.morphe.patches.shared.misc.pepper.privacy.PepperApplicationOnCreateFi
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import app.morphe.util.findElementByAttributeValueOrThrow
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val MATERIAL_YOU_ACCENT = "Lapp/hxreborn/extension/pepper/MaterialYouAccent;"
 private const val PATCHES_MENU = "Lapp/hxreborn/extension/pepper/PatchesMenu;"
 private const val PATCHES_SETTINGS = "Lapp/hxreborn/extension/pepper/PatchesSettingsDialog;"
+private const val PATCHES_SETTINGS_STYLE = "Lapp/hxreborn/extension/pepper/PatchesSettingsStyle;"
+private const val ACCENT_ICON = "hx_pepper_ic_accent.xml"
 private const val PREFERENCE_KEY = "hx_pepper_patches"
 private const val ANDROID = "http://schemas.android.com/apk/res/android"
 
@@ -49,7 +53,7 @@ private val colorRoles = brandSurfaces +
         listOf("brand", "price", "link").map { accent -> "${role}_accent_$accent" to foregroundRoles }
     }
 
-private val pepperAccentExtensionPatch = patch {
+internal val pepperAccentExtensionPatch = patch {
     dependsOn(sharedPatchesMenuExtensionPatch, sharedColorResourceTableExtensionPatch,
         sharedActivityCallbacksAdapterExtensionPatch)
     extendWith("extensions/hxreborn/pepper-accent.mpe")
@@ -112,16 +116,25 @@ private fun hookPreferenceClick() {
 }
 
 private fun resolveMenuResources() {
-    val menu = mutableClassDefBy(PATCHES_SETTINGS)
-    menu.replaceResourceIdStubs(
-        ResourceType.COLOR,
-        mapOf("pageColorId" to "bg_base_secondary", "cardColorId" to "bg_neutral_primary",
-            "textColorId" to "text_neutral_primary",
-            "summaryColorId" to "text_neutral_secondary"),
+    copyResources("pepper", ResourceGroup("drawable", ACCENT_ICON))
+    mutableClassDefBy(PATCHES_SETTINGS_STYLE).apply {
+        replaceResourceIdStubs(
+            ResourceType.COLOR,
+            mapOf(
+                "pageColorId" to "bg_base_secondary",
+                "cardColorId" to "bg_neutral_primary",
+                "dividerColorId" to "border_neutral_primary",
+                "textColorId" to "text_neutral_primary",
+                "summaryColorId" to "text_neutral_secondary",
+                "accentColorId" to "graphic_accent_brand",
+            ),
+        )
+        replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("backIconId" to "ic_arrow_back_black_24"))
+    }
+    mutableClassDefBy(PATCHES_SETTINGS).replaceResourceIdStubs(
+        ResourceType.STRING,
+        mapOf("navigateUpId" to "abc_action_bar_up_description"),
     )
-    menu.replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("backIconId" to "ic_arrow_back_black_24"))
-    menu.replaceResourceIdStubs(ResourceType.STRING, mapOf("navigateUpId" to "abc_action_bar_up_description"))
-    menu.replaceResourceIdStubs(ResourceType.STYLE, mapOf("switchStyleId" to "Pepper.Switch"))
 }
 
 private fun resolvePalette() {

@@ -23,13 +23,7 @@ package app.hxreborn.extension.pepper;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.res.Configuration;
-import android.content.res.TypedArray;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.RelativeSizeSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -38,22 +32,24 @@ import android.view.WindowInsets;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
-import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
+    private static final String SECTION_TITLE = "Appearance";
+
+    private static final String ACCENT_ICON = "hx_pepper_ic_accent";
+
     private static final String ACCENT_TITLE = "Accent colour";
 
-    private static final String APP_DEFAULT = "App default";
+    private static final String ACCENT_DESCRIPTION = "Uses your system palette for the app accent.";
 
-    private static final String MATERIAL_YOU = "Material You";
+    private static final String ACCENT_UNSUPPORTED = "Requires Android 12 or later";
 
     private static final int SCREEN_INSET_DP = 16;
 
@@ -61,21 +57,21 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final int BACK_TARGET_DP = 48;
 
-    private static final int ROW_HEIGHT_DP = 64;
-
-    private static final int CARD_RADIUS_DP = 8;
-
     private static final int TITLE_SP = 20;
 
-    private static final int LABEL_SP = 16;
-
-    private static final float SUMMARY_SCALE = 0.875f;
+    private static final float DISABLED_ALPHA = 0.5f;
 
     private final Activity activity;
+
+    private final PatchesSettingsStyle style;
+
+    private final PatchesSettingsRows rows;
 
     PatchesSettingsDialog(Activity activity) {
         super(activity, createMenuDialog(activity, menuTheme(activity)));
         this.activity = activity;
+        this.style = new PatchesSettingsStyle(activity);
+        this.rows = new PatchesSettingsRows(activity, this.style);
         configureRestart(null, PatchSettings.LOG_TAG, null);
     }
 
@@ -94,14 +90,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         ScrollView scroll = new ScrollView(this.activity);
         refreshContent(scroll);
         View screen = createScreen(toolbar(), scroll);
-        int pageColor = color(pageColorId());
+        int pageColor = this.style.screenBackground;
         screen.setBackgroundColor(pageColor);
         screen.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applyInsets);
         dialog.setContentView(screen);
         Window window = dialog.getWindow();
         window.setStatusBarColor(pageColor);
         window.setNavigationBarColor(pageColor);
-        if (!isNight(this.activity)) {
+        if (!this.style.dark) {
             int flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
@@ -120,17 +116,16 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private LinearLayout toolbar() {
         LinearLayout bar = new LinearLayout(this.activity);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setMinimumHeight(dp(BAR_HEIGHT_DP));
+        bar.setMinimumHeight(this.style.dp(BAR_HEIGHT_DP));
         ImageButton back = new ImageButton(this.activity);
-        back.setImageResource(backIconId());
-        back.setColorFilter(color(textColorId()));
+        back.setImageDrawable(this.style.backIcon(this.style.primaryText));
         back.setContentDescription(this.activity.getString(navigateUpId()));
         back.setBackgroundResource(selectableBackground());
         back.setOnClickListener((view) -> dialog().dismiss());
-        bar.addView(back, new LinearLayout.LayoutParams(dp(BACK_TARGET_DP), dp(BACK_TARGET_DP)));
+        bar.addView(back, new LinearLayout.LayoutParams(this.style.dp(BACK_TARGET_DP), this.style.dp(BACK_TARGET_DP)));
         TextView title = new TextView(this.activity);
         title.setText(PatchesMenu.TITLE);
-        title.setTextColor(color(textColorId()));
+        title.setTextColor(this.style.primaryText);
         title.setTextSize(TITLE_SP);
         SettingsStyle.markHeading(title);
         bar.addView(title);
@@ -141,63 +136,37 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     protected View createContent() {
         LinearLayout column = new LinearLayout(this.activity);
         column.setOrientation(LinearLayout.VERTICAL);
-        int inset = dp(SCREEN_INSET_DP);
+        int inset = this.style.dp(SCREEN_INSET_DP);
         column.setPaddingRelative(inset, 0, inset, inset);
-        Switch accent = accentSwitch();
-        accent.setShowText(false);
-        accent.setTextSize(LABEL_SP);
-        accent.setTextColor(color(textColorId()));
-        accent.setGravity(Gravity.CENTER_VERTICAL);
-        accent.setMinimumHeight(dp(ROW_HEIGHT_DP));
-        accent.setPaddingRelative(inset, 0, inset, 0);
-        GradientDrawable card = new GradientDrawable();
-        card.setColor(color(cardColorId()));
-        card.setCornerRadius(dp(CARD_RADIUS_DP));
-        accent.setBackground(card);
-        accent.setForeground(this.activity.getDrawable(selectableBackground()));
-        boolean supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
-        accent.setEnabled(supported);
-        accent.setChecked(supported && PatchSettings.materialYou(this.activity));
-        setAccentLabel(accent);
-        RestartSetting restart = setting(PatchSettings.MATERIAL_YOU, RestartPolicy.REQUIRED,
-                () -> PatchSettings.materialYou(this.activity));
-        accent.setOnCheckedChangeListener((control, checked) -> {
-            if (PatchSettings.setMaterialYou(this.activity, checked)) {
-                setAccentLabel(accent);
-                restart.changed();
-            } else {
-                accent.setChecked(!checked);
-                Toast.makeText(this.activity, "Couldn't save settings. Try again.", Toast.LENGTH_SHORT).show();
-            }
-        });
-        column.addView(accent, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT));
+        column.addView(this.rows.sectionHeader(SECTION_TITLE));
+        LinearLayout card = this.rows.card();
+        addAccentRow(card);
+        column.addView(card);
         return column;
     }
 
-    private Switch accentSwitch() {
-        int style = switchStyleId();
-        TypedArray attributes = this.activity.obtainStyledAttributes(style, new int[] { android.R.attr.track });
-        try {
-            if (attributes.hasValue(0)) {
-                return new Switch(this.activity, null, 0, style);
+    private void addAccentRow(LinearLayout card) {
+        boolean supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+        LinearLayout row = this.rows.switchRow(card, ACCENT_ICON, ACCENT_TITLE,
+                supported ? ACCENT_DESCRIPTION : ACCENT_UNSUPPORTED,
+                supported && PatchSettings.materialYou(this.activity), setting(PatchSettings.MATERIAL_YOU,
+                        RestartPolicy.REQUIRED, () -> PatchSettings.materialYou(this.activity)),
+                (checked) -> {
+                    boolean previous = PatchSettings.materialYou(this.activity);
+                    if (!PatchSettings.setMaterialYou(this.activity, checked)) {
+                        PatchSettings.setMaterialYou(this.activity, previous);
+                        Toast.makeText(this.activity, "Couldn't save settings. Try again.", Toast.LENGTH_SHORT).show();
+                        card.removeAllViews();
+                        addAccentRow(card);
+                    }
+                });
+        if (!supported) {
+            row.setEnabled(false);
+            row.setAlpha(DISABLED_ALPHA);
+            for (int index = 0; index < row.getChildCount(); index++) {
+                row.getChildAt(index).setEnabled(false);
             }
-        } finally {
-            attributes.recycle();
         }
-        return new Switch(this.activity);
-    }
-
-    private void setAccentLabel(Switch accent) {
-        String value = accent.isEnabled() ? (accent.isChecked() ? MATERIAL_YOU : APP_DEFAULT)
-                : "Requires Android 12 or later";
-        String label = ACCENT_TITLE + "\n" + value;
-        SpannableString text = new SpannableString(label);
-        int start = ACCENT_TITLE.length() + 1;
-        text.setSpan(new ForegroundColorSpan(color(summaryColorId())), start, label.length(),
-                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        text.setSpan(new RelativeSizeSpan(SUMMARY_SCALE), start, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        accent.setText(text);
     }
 
     private int selectableBackground() {
@@ -206,39 +175,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         return value.resourceId;
     }
 
-    private int dp(int value) {
-        return Math.round(value * this.activity.getResources().getDisplayMetrics().density);
-    }
-
-    private int color(int resourceId) {
-        return this.activity.getColor(resourceId);
-    }
-
-    private static int pageColorId() {
-        return 0;
-    }
-
-    private static int cardColorId() {
-        return 0;
-    }
-
-    private static int textColorId() {
-        return 0;
-    }
-
-    private static int summaryColorId() {
-        return 0;
-    }
-
-    private static int backIconId() {
-        return 0;
-    }
-
     private static int navigateUpId() {
-        return 0;
-    }
-
-    private static int switchStyleId() {
         return 0;
     }
 
