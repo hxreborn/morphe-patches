@@ -21,11 +21,10 @@
 package app.hxreborn.extension.pepper;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
-import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.os.Build;
-import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -37,6 +36,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
@@ -56,6 +56,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String ACCENT_UNSUPPORTED = "Requires Android 12 or later";
 
+    private static final String ABOUT_TITLE = "About";
+
+    private static final String APPLIED_TITLE = "Applied patches";
+
+    private static final String INFO_ICON = "hx_pepper_ic_info";
+
+    private static final String BUNDLE_ICON = "hx_pepper_ic_extension";
+
     private static final int SCREEN_INSET_DP = 16;
 
     private static final int BAR_HEIGHT_DP = 64;
@@ -74,15 +82,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private final ScrollView scroll;
 
-    private final String appVersion;
-
     PatchesSettingsDialog(Activity activity) {
         super(activity, createMenuDialog(activity, menuTheme(activity)));
         this.activity = activity;
         this.style = new PatchesSettingsStyle(activity);
         this.rows = new PatchesSettingsRows(activity, this.style);
         this.scroll = new ScrollView(activity);
-        this.appVersion = appVersion(activity);
         configureRestart(null, PatchSettings.LOG_TAG,
                 () -> MenuRestart.restart(activity, PatchSettings.preferences(activity), PatchSettings.LOG_TAG));
     }
@@ -155,20 +160,20 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             addSection(column, SECTION_TITLE, appearance);
         }
         addNavigationSection(column, this);
+        if (column.getChildCount() > 0) {
+            addResetButton(column);
+        }
         LinearLayout about = this.rows.card();
-        this.rows.actionRow(about, "hx_pepper_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                () -> confirm(MenuConfirmation.reset(PatchesMenuText.RESET_DESCRIPTION, this::resetToDefaults)));
-        this.rows.valueRow(about, "hx_pepper_ic_info", "App version", this.appVersion);
-        this.rows.valueRow(about, "hx_pepper_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
-        addSection(column, "About", about);
+        this.rows.versionRows(about, INFO_ICON, BUNDLE_ICON, BuildConfig.BUNDLE_VERSION);
+        addSection(column, ABOUT_TITLE, about);
         LinearLayout applied = this.rows.card();
         for (String key : AppliedPatches.keys()) {
             String name = AppliedPatches.name(key);
             if (name != null) {
-                this.rows.patchRow(applied, name, AppliedPatches.description(key));
+                this.rows.patchRow(applied, AppliedPatches.icon(key), name, AppliedPatches.description(key));
             }
         }
-        addSection(column, "Applied patches", applied);
+        addSection(column, APPLIED_TITLE, applied);
         return column;
     }
 
@@ -182,14 +187,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static void addNavigationSection(LinearLayout column, PatchesSettingsDialogBase menu) {
     }
 
-    private static String appVersion(Activity activity) {
-        try {
-            String version = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
-            return (version != null) ? version : "";
-        } catch (PackageManager.NameNotFoundException ex) {
-            Log.w(PatchSettings.LOG_TAG, "Package info lookup failed for " + activity.getPackageName(), ex);
-            return "";
-        }
+    private void addResetButton(LinearLayout column) {
+        column.addView(this.rows.resetButton(
+                () -> confirm(MenuConfirmation.reset(PatchesMenuText.RESET_DESCRIPTION, this::resetToDefaults))));
+    }
+
+    @Override
+    protected void styleConfirmation(AlertDialog confirmation) {
+        MaterialDialogStyle.apply(confirmation, this.style);
     }
 
     private void resetToDefaults() {

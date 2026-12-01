@@ -51,7 +51,7 @@ private const val VIEW_GROUP = "Landroid/view/ViewGroup;"
 private const val PREVIEW_LAYOUT = "hx_pepper_navigation_preview"
 private const val MAIN_LAYOUT = "activity_main_v2"
 private const val GLASS_MAIN_LAYOUT = "hx_pepper_activity_main_glass"
-private val SETTING_ICONS = FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "navigation")
+private val SETTING_ICONS = FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "bottom_navigation", "tune")
 
 private val SETTING_STUBS = mapOf(
     "blurStrengthDp" to "$EXTENSION_CLASS->blurStrengthDp(Landroid/content/Context;)I",

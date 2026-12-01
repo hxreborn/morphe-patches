@@ -46,6 +46,53 @@ final class AppliedPatches {
         return KEYS;
     }
 
+    static String icon(String key) {
+        switch (key) {
+            case "amoledDarkTheme":
+                return "hx_pepper_ic_dark_mode";
+            case "compactDealCards":
+                return "hx_pepper_ic_view_agenda";
+            case "disableAnalytics":
+                return "hx_pepper_ic_analytics";
+            case "disableBrowsingHistory":
+                return "hx_pepper_ic_history_toggle_off";
+            case "disableTrackingVendorStartup":
+                return "hx_pepper_ic_rocket_launch";
+            case "disableTrackingVendors":
+                return "hx_pepper_ic_block";
+            case "enableDebugMenu":
+                return "hx_pepper_ic_bug_report";
+            case "floatingNavigationBar":
+                return "hx_pepper_ic_bottom_navigation";
+            case "keepEventIcon":
+                return "hx_pepper_ic_event";
+            case "localKeywordAlerts":
+                return "hx_pepper_ic_notifications";
+            case "material3LoadingIndicator":
+                return "hx_pepper_ic_progress_activity";
+            case "material3Switches":
+                return "hx_pepper_ic_toggle_on";
+            case MATERIAL_YOU_ACCENT:
+                return "hx_pepper_ic_accent";
+            case "openDealLinksDirectly":
+                return "hx_pepper_ic_open_in_new";
+            case "randomizeHardwareId":
+                return "hx_pepper_ic_shuffle";
+            case "removeAds":
+                return "hx_pepper_ic_ad_off";
+            case "removeDealLinkIdentifiers":
+                return "hx_pepper_ic_link_off";
+            case "showEventIcons":
+                return "hx_pepper_ic_calendar_month";
+            case "skipConsentScreen":
+                return "hx_pepper_ic_skip_next";
+            case "unlockTierIcons":
+                return "hx_pepper_ic_workspace_premium";
+            default:
+                throw new IllegalArgumentException("Unknown applied patch " + key);
+        }
+    }
+
     static String name(String key) {
         return metadata(key, false);
     }

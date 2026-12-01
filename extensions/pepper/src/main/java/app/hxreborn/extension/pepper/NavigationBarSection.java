@@ -36,7 +36,9 @@ public final class NavigationBarSection {
 
     private static final String SECTION_TITLE = "Interface";
 
-    private static final String SWITCH_ICON = "hx_pepper_ic_navigation";
+    private static final String SWITCH_ICON = "hx_pepper_ic_bottom_navigation";
+
+    private static final String PAGE_ICON = "hx_pepper_ic_tune";
 
     private static final String SWITCH_TITLE = "Floating navigation bar";
 
@@ -85,8 +87,8 @@ public final class NavigationBarSection {
                     addRows(card);
                 });
         if (enabled) {
-            this.rows.pageRow(card, NavigationBarSetting.BLUR_RADIUS.iconName(), NavigationBarPage.TITLE,
-                    NavigationBarPage.SUMMARY, this::openNavigationBar);
+            this.rows.pageRow(card, PAGE_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
+                    this::openNavigationBar);
         }
     }
 

@@ -30,7 +30,33 @@ private const val PATCHES_SETTINGS_STYLE = "Lapp/hxreborn/extension/pepper/Patch
 private const val PREFERENCE_KEY = "hx_pepper_patches"
 private const val ANDROID = "http://schemas.android.com/apk/res/android"
 
-internal fun markPatchApplied(key: String, patch: Patch) = addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)
+private val APPLIED_PATCH_ICONS = mapOf(
+    "amoledDarkTheme" to "dark_mode",
+    "compactDealCards" to "view_agenda",
+    "disableAnalytics" to "analytics",
+    "disableBrowsingHistory" to "history_toggle_off",
+    "disableTrackingVendorStartup" to "rocket_launch",
+    "disableTrackingVendors" to "block",
+    "enableDebugMenu" to "bug_report",
+    "floatingNavigationBar" to "bottom_navigation",
+    "keepEventIcon" to "event",
+    "localKeywordAlerts" to "notifications",
+    "material3LoadingIndicator" to "progress_activity",
+    "material3Switches" to "toggle_on",
+    "materialYouAccent" to "accent",
+    "openDealLinksDirectly" to "open_in_new",
+    "randomizeHardwareId" to "shuffle",
+    "removeAds" to "ad_off",
+    "removeDealLinkIdentifiers" to "link_off",
+    "showEventIcons" to "calendar_month",
+    "skipConsentScreen" to "skip_next",
+    "unlockTierIcons" to "workspace_premium",
+)
+
+internal fun markPatchApplied(key: String, patch: Patch) {
+    copyResources("pepper", ResourceGroup("drawable", "hx_pepper_ic_${APPLIED_PATCH_ICONS.getValue(key)}.xml"))
+    addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)
+}
 
 internal val patchesSettingsPatch = patch {
     dependsOn(sharedPatchesMenuExtensionPatch)
@@ -84,9 +110,8 @@ private fun resolveMenuResources() {
         "pepper",
         ResourceGroup(
             "drawable",
-            "hx_pepper_ic_accent.xml",
+            "hx_pepper_ic_extension.xml",
             "hx_pepper_ic_info.xml",
-            "hx_pepper_ic_patches.xml",
             "hx_pepper_ic_reset.xml",
         ),
     )
