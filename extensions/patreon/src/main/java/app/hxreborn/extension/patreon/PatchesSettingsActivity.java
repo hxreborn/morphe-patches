@@ -20,10 +20,6 @@
  */
 package app.hxreborn.extension.patreon;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.view.Gravity;
@@ -35,7 +31,6 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
@@ -55,6 +50,22 @@ public final class PatchesSettingsActivity
     private static final int TITLE_START_PADDING_DP = 12;
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+
+    private static final String QUIPS_ICON = "hx_patreon_ic_quips";
+
+    private static final String TRACKING_ICON = "hx_patreon_ic_tracking";
+
+    private static final String HOME_TAB_ICON = "hx_patreon_ic_home_tab";
+
+    private static final String NAVIGATION_BUTTONS_ICON = "hx_patreon_ic_bottom_navigation";
+
+    private static final String RECOMMENDED_ICON = "hx_patreon_ic_recommended";
+
+    private static final String SEARCH_ICON = "hx_patreon_ic_search";
+
+    private static final String PROMOTIONS_ICON = "hx_patreon_ic_promotions";
+
+    private static final String PROMPTS_ICON = "hx_patreon_ic_prompts";
 
     private SettingsStyle style;
 
@@ -114,21 +125,21 @@ public final class PatchesSettingsActivity
 
         LinearLayout feed = this.rows.card();
         if (HomeFeedFilter.isPatched()) {
-            this.rows.switchRow(feed, "hx_patreon_ic_recommended", HomeFeedFilter.patchName(),
-                    HomeFeedFilter.patchDescription(), HomeFeedFilter.isEnabled(),
+            this.rows.switchRow(feed, RECOMMENDED_ICON, HomeFeedFilter.patchName(), HomeFeedFilter.patchDescription(),
+                    HomeFeedFilter.isEnabled(),
                     setting(HomeFeedFilter.HIDE_RECOMMENDED_CREATORS, RestartPolicy.LIVE,
                             () -> HomeFeedFilter.isEnabled()),
                     (enabled) -> PatchSettings.setEnabled(HomeFeedFilter.HIDE_RECOMMENDED_CREATORS, enabled));
         }
         if (HomeTab.isPatched()) {
-            this.rows.switchRow(feed, "hx_patreon_ic_home_tab", HomeTab.patchName(), HomeTab.patchDescription(),
+            this.rows.switchRow(feed, HOME_TAB_ICON, HomeTab.patchName(), HomeTab.patchDescription(),
                     HomeTab.isHidden(),
                     setting(HomeTab.HIDE_HOME_TAB, RestartPolicy.REQUIRED, () -> HomeTab.isHidden()),
                     (hidden) -> PatchSettings.setEnabled(HomeTab.HIDE_HOME_TAB, hidden));
         }
         if (QuipsAndAutoplay.isPatched()) {
-            this.rows.switchRow(feed, "hx_patreon_ic_quips", QuipsAndAutoplay.patchName(),
-                    QuipsAndAutoplay.patchDescription(), QuipsAndAutoplay.isDisabled(),
+            this.rows.switchRow(feed, QUIPS_ICON, QuipsAndAutoplay.patchName(), QuipsAndAutoplay.patchDescription(),
+                    QuipsAndAutoplay.isDisabled(),
                     setting(QuipsAndAutoplay.DISABLE_QUIPS_AND_AUTOPLAY, RestartPolicy.REQUIRED,
                             () -> QuipsAndAutoplay.isDisabled()),
                     (disabled) -> PatchSettings.setEnabled(QuipsAndAutoplay.DISABLE_QUIPS_AND_AUTOPLAY, disabled));
@@ -137,7 +148,7 @@ public final class PatchesSettingsActivity
 
         LinearLayout search = this.rows.card();
         if (SearchSuggestions.isPatched()) {
-            this.rows.switchRow(search, "hx_patreon_ic_search", SearchSuggestions.patchName(),
+            this.rows.switchRow(search, SEARCH_ICON, SearchSuggestions.patchName(),
                     SearchSuggestions.patchDescription(), SearchSuggestions.isEnabled(),
                     setting(SearchSuggestions.HIDE_SEARCH_SUGGESTIONS, RestartPolicy.LIVE,
                             () -> SearchSuggestions.isEnabled()),
@@ -161,62 +172,59 @@ public final class PatchesSettingsActivity
 
         LinearLayout app = this.rows.card();
         if (UpgradePromotions.isPatched()) {
-            this.rows.switchRow(app, "hx_patreon_ic_promotions", UpgradePromotions.patchName(),
+            this.rows.switchRow(app, PROMOTIONS_ICON, UpgradePromotions.patchName(),
                     UpgradePromotions.patchDescription(), UpgradePromotions.isHidden(),
                     setting(UpgradePromotions.HIDE_UPGRADE_PROMOTIONS, RestartPolicy.LIVE,
                             () -> UpgradePromotions.isHidden()),
                     (hidden) -> PatchSettings.setEnabled(UpgradePromotions.HIDE_UPGRADE_PROMOTIONS, hidden));
         }
         if (AppPrompts.isPatched()) {
-            this.rows.switchRow(app, "hx_patreon_ic_prompts", AppPrompts.patchName(), AppPrompts.patchDescription(),
+            this.rows.switchRow(app, PROMPTS_ICON, AppPrompts.patchName(), AppPrompts.patchDescription(),
                     AppPrompts.isRemoved(),
                     setting(AppPrompts.REMOVE_APP_PROMPTS, RestartPolicy.LIVE, () -> AppPrompts.isRemoved()),
                     (removed) -> PatchSettings.setEnabled(AppPrompts.REMOVE_APP_PROMPTS, removed));
         }
         if (Tracking.isPatched()) {
-            this.rows.switchRow(app, "hx_patreon_ic_tracking", Tracking.patchName(), Tracking.patchDescription(),
+            this.rows.switchRow(app, TRACKING_ICON, Tracking.patchName(), Tracking.patchDescription(),
                     Tracking.isDisabled(),
                     setting(Tracking.DISABLE_TRACKING, RestartPolicy.REQUIRED, () -> Tracking.isDisabled()),
                     (disabled) -> PatchSettings.setEnabled(Tracking.DISABLE_TRACKING, disabled));
         }
         addSection(column, "App", app);
 
+        column.addView(this.rows.resetButton(this::confirmReset));
+
         LinearLayout about = this.rows.card();
-        this.rows.actionRow(about, "hx_patreon_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
-                this::confirmReset);
-        this.rows.valueRow(about, "hx_patreon_ic_info", "App version", appVersion());
-        this.rows.valueRow(about, "hx_patreon_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
+        this.rows.versionRows(about, "hx_patreon_ic_info", "hx_patreon_ic_patches", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
 
         LinearLayout applied = this.rows.card();
-        List<String> names = new ArrayList<>();
         if (QuipsAndAutoplay.isPatched()) {
-            names.add(QuipsAndAutoplay.patchName());
+            this.rows.patchRow(applied, QUIPS_ICON, QuipsAndAutoplay.patchName(), QuipsAndAutoplay.patchDescription());
         }
         if (Tracking.isPatched()) {
-            names.add(Tracking.patchName());
+            this.rows.patchRow(applied, TRACKING_ICON, Tracking.patchName(), Tracking.patchDescription());
         }
         if (HomeTab.isPatched()) {
-            names.add(HomeTab.patchName());
+            this.rows.patchRow(applied, HOME_TAB_ICON, HomeTab.patchName(), HomeTab.patchDescription());
         }
         if (NavigationButtons.isPatched()) {
-            names.add(NavigationButtons.patchName());
+            this.rows.patchRow(applied, NAVIGATION_BUTTONS_ICON, NavigationButtons.patchName(), null);
         }
         if (HomeFeedFilter.isPatched()) {
-            names.add(HomeFeedFilter.patchName());
+            this.rows.patchRow(applied, RECOMMENDED_ICON, HomeFeedFilter.patchName(),
+                    HomeFeedFilter.patchDescription());
         }
         if (SearchSuggestions.isPatched()) {
-            names.add(SearchSuggestions.patchName());
+            this.rows.patchRow(applied, SEARCH_ICON, SearchSuggestions.patchName(),
+                    SearchSuggestions.patchDescription());
         }
         if (UpgradePromotions.isPatched()) {
-            names.add(UpgradePromotions.patchName());
+            this.rows.patchRow(applied, PROMOTIONS_ICON, UpgradePromotions.patchName(),
+                    UpgradePromotions.patchDescription());
         }
         if (AppPrompts.isPatched()) {
-            names.add(AppPrompts.patchName());
-        }
-        Collections.sort(names);
-        for (String name : names) {
-            this.rows.textRow(applied, name);
+            this.rows.patchRow(applied, PROMPTS_ICON, AppPrompts.patchName(), AppPrompts.patchDescription());
         }
         addSection(column, "Applied patches", applied);
         return column;

@@ -49,6 +49,7 @@ private val ICON_RESOURCES = listOf(
     "hx_patreon_ic_library", "hx_patreon_ic_quip", "hx_patreon_ic_community", "hx_patreon_ic_notifications",
     "hx_patreon_ic_info", "hx_patreon_ic_reset", "hx_patreon_ic_promotions",
     "hx_patreon_ic_prompts", "hx_patreon_ic_tracking", "hx_patreon_ic_quips", "hx_patreon_ic_search",
+    "hx_patreon_ic_bottom_navigation",
 )
 private val settingsHostActivity = ComponentHost(
     "activity",
