@@ -24,6 +24,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.res.Configuration;
+import android.graphics.Color;
 import android.os.Build;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -74,6 +75,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final int TITLE_SP = 20;
 
+    private static final int LIST_FADE_EDGE_DP = 24;
+
     private static final float DISABLED_ALPHA = 0.5f;
 
     private final Activity activity;
@@ -90,6 +93,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         this.style = new PatchesSettingsStyle(activity);
         this.rows = new PatchesSettingsRows(activity, this.style);
         this.scroll = new ScrollView(activity);
+        this.scroll.setClipToPadding(false);
+        this.scroll.setVerticalFadingEdgeEnabled(true);
+        this.scroll.setFadingEdgeLength(this.style.dp(LIST_FADE_EDGE_DP));
         configureRestart(null, PatchSettings.LOG_TAG,
                 () -> MenuRestart.restart(activity, PatchSettings.preferences(activity), PatchSettings.LOG_TAG));
     }
@@ -110,11 +116,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         View screen = createScreen(toolbar(), this.scroll);
         int pageColor = this.style.screenBackground;
         screen.setBackgroundColor(pageColor);
-        screen.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applyInsets);
+        screen.setOnApplyWindowInsetsListener(this::applyInsets);
         dialog.setContentView(screen);
         Window window = dialog.getWindow();
         window.setStatusBarColor(pageColor);
-        window.setNavigationBarColor(pageColor);
+        window.setNavigationBarColor(Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.setNavigationBarContrastEnforced(false);
+        }
         if (!this.style.dark) {
             int flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -125,9 +134,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         dialog.show();
     }
 
-    private static WindowInsets applyInsets(View screen, WindowInsets insets) {
+    private WindowInsets applyInsets(View screen, WindowInsets insets) {
         screen.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+                insets.getSystemWindowInsetRight(), 0);
+        this.scroll.setPadding(0, 0, 0, insets.getSystemWindowInsetBottom());
         return insets;
     }
 
