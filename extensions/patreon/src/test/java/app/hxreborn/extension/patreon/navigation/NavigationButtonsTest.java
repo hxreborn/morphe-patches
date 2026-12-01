@@ -1,4 +1,4 @@
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.navigation;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -12,6 +12,8 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+
+import app.hxreborn.extension.patreon.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
 public final class NavigationButtonsTest {

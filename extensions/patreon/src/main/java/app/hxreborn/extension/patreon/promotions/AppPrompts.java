@@ -18,12 +18,14 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.promotions;
+
+import app.hxreborn.extension.patreon.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class AppPrompts {
 
-    static final String REMOVE_APP_PROMPTS = "remove_app_prompts";
+    public static final String REMOVE_APP_PROMPTS = "remove_app_prompts";
 
     private AppPrompts() {
     }

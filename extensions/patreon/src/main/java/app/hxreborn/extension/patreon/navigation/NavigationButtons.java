@@ -18,36 +18,38 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.navigation;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import app.hxreborn.extension.patreon.PatchSettings;
+
 @SuppressWarnings("unused")
 public final class NavigationButtons {
 
-    static final String FEED = "MemberModeHomeTab";
+    public static final String FEED = "MemberModeHomeTab";
 
-    static final String LIBRARY = "MemberModeLibraryTab";
+    public static final String LIBRARY = "MemberModeLibraryTab";
 
-    static final String QUIP = "MemberModeCreateQuickPostTab";
+    public static final String QUIP = "MemberModeCreateQuickPostTab";
 
-    static final String COMMUNITY = "MemberModeChatTab";
+    public static final String COMMUNITY = "MemberModeChatTab";
 
-    static final String NOTIFICATIONS = "MemberModeNotificationsTab";
+    public static final String NOTIFICATIONS = "MemberModeNotificationsTab";
 
-    static final String[] TABS = { FEED, LIBRARY, QUIP, COMMUNITY, NOTIFICATIONS };
+    public static final String[] TABS = { FEED, LIBRARY, QUIP, COMMUNITY, NOTIFICATIONS };
 
-    static final String[] TAB_LABELS = { "Feed", "Library", "Quip", "Community", "Notifications" };
+    public static final String[] TAB_LABELS = { "Feed", "Library", "Quip", "Community", "Notifications" };
 
-    static final String[] TAB_DESCRIPTIONS = { feedDescription(), libraryDescription(), quipDescription(),
+    public static final String[] TAB_DESCRIPTIONS = { feedDescription(), libraryDescription(), quipDescription(),
             communityDescription(), notificationsDescription() };
 
-    static final String[] TAB_ICONS = { "hx_patreon_ic_feed", "hx_patreon_ic_library", "hx_patreon_ic_quip",
+    public static final String[] TAB_ICONS = { "hx_patreon_ic_feed", "hx_patreon_ic_library", "hx_patreon_ic_quip",
             "hx_patreon_ic_community", "hx_patreon_ic_notifications" };
 
-    static final String HIDE_TAB_KEY_PREFIX = "hide_navigation_tab_";
+    public static final String HIDE_TAB_KEY_PREFIX = "hide_navigation_tab_";
 
     private NavigationButtons() {
     }
@@ -105,11 +107,11 @@ public final class NavigationButtons {
         return isHiddenByUser(tab);
     }
 
-    static boolean isHiddenByUser(String tab) {
+    public static boolean isHiddenByUser(String tab) {
         return PatchSettings.isEnabled(HIDE_TAB_KEY_PREFIX + tab, defaultHidden().contains(tab));
     }
 
-    static void setHiddenByUser(String tab, boolean hidden) {
+    public static void setHiddenByUser(String tab, boolean hidden) {
         PatchSettings.setEnabled(HIDE_TAB_KEY_PREFIX + tab, hidden);
     }
 

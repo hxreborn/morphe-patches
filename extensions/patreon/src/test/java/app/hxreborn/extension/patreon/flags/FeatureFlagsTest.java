@@ -1,4 +1,4 @@
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.flags;
 
 import static org.junit.Assert.assertFalse;
 

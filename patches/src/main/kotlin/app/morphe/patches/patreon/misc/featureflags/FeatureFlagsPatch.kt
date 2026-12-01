@@ -12,7 +12,7 @@ import app.morphe.patches.patreon.misc.settings.PATREON_EXTENSION_PACKAGE
 import app.morphe.patches.shared.misc.extension.patreonFeatureFlagsExtensionPatch
 import app.morphe.patches.shared.misc.extension.patreonSettingsExtensionPatch
 
-private const val FEATURE_FLAGS_CLASS = "${PATREON_EXTENSION_PACKAGE}FeatureFlags;"
+private const val FEATURE_FLAGS_CLASS = "${PATREON_EXTENSION_PACKAGE}flags/FeatureFlags;"
 
 internal val featureFlagsPatch = patch {
     dependsOn(patreonFeatureFlagsExtensionPatch, patreonSettingsExtensionPatch)

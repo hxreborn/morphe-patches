@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.settings;
 
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
@@ -31,6 +31,16 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.patreon.BuildConfig;
+import app.hxreborn.extension.patreon.PatchSettings;
+import app.hxreborn.extension.patreon.feed.HomeFeedFilter;
+import app.hxreborn.extension.patreon.feed.QuipsAndAutoplay;
+import app.hxreborn.extension.patreon.navigation.HomeTab;
+import app.hxreborn.extension.patreon.navigation.NavigationButtons;
+import app.hxreborn.extension.patreon.promotions.AppPrompts;
+import app.hxreborn.extension.patreon.promotions.UpgradePromotions;
+import app.hxreborn.extension.patreon.search.SearchSuggestions;
+import app.hxreborn.extension.patreon.tracking.Tracking;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 

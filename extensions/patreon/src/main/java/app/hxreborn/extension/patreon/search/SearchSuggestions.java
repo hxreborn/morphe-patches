@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.search;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -26,10 +26,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import app.hxreborn.extension.patreon.PatchSettings;
+
 @SuppressWarnings("unused")
 public final class SearchSuggestions {
 
-    static final String HIDE_SEARCH_SUGGESTIONS = "hide_search_suggestions";
+    public static final String HIDE_SEARCH_SUGGESTIONS = "hide_search_suggestions";
 
     private static final Set<String> SUGGESTION_TYPES = Collections
         .unmodifiableSet(new HashSet<>(Arrays.asList("SUGGESTED_CAMPAIGNS", "TRENDING_CAMPAIGNS", "POPULAR_CAMPAIGNS",
@@ -45,7 +47,7 @@ public final class SearchSuggestions {
         return false;
     }
 
-    static boolean isEnabled() {
+    public static boolean isEnabled() {
         return PatchSettings.isEnabled(HIDE_SEARCH_SUGGESTIONS, true);
     }
 

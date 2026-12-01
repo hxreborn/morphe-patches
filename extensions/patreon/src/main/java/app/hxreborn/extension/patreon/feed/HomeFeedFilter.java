@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.feed;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -35,10 +35,12 @@ import android.database.sqlite.SQLiteDatabase;
 import android.text.TextUtils;
 import android.util.Log;
 
+import app.hxreborn.extension.patreon.PatchSettings;
+
 @SuppressWarnings("unused")
 public final class HomeFeedFilter {
 
-    static final String HIDE_RECOMMENDED_CREATORS = "hide_recommended_creators";
+    public static final String HIDE_RECOMMENDED_CREATORS = "hide_recommended_creators";
 
     private static final String EXPLORE_SECTION_TYPE = "chunked_explore";
 
@@ -116,7 +118,7 @@ public final class HomeFeedFilter {
         return null;
     }
 
-    static boolean isEnabled() {
+    public static boolean isEnabled() {
         return PatchSettings.isEnabled(HIDE_RECOMMENDED_CREATORS, true);
     }
 

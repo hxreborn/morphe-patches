@@ -18,14 +18,16 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.tracking;
+
+import app.hxreborn.extension.patreon.PatchSettings;
 
 @SuppressWarnings("unused")
-public final class QuipsAndAutoplay {
+public final class Tracking {
 
-    static final String DISABLE_QUIPS_AND_AUTOPLAY = "disable_quips_and_autoplay";
+    public static final String DISABLE_TRACKING = "disable_tracking";
 
-    private QuipsAndAutoplay() {
+    private Tracking() {
     }
 
     public static boolean isPatched() {
@@ -33,7 +35,11 @@ public final class QuipsAndAutoplay {
     }
 
     public static boolean isDisabled() {
-        return PatchSettings.isEnabled(DISABLE_QUIPS_AND_AUTOPLAY, true);
+        return PatchSettings.isEnabled(DISABLE_TRACKING, true);
+    }
+
+    public static String sentryDsn(String dsn) {
+        return isDisabled() ? "" : dsn;
     }
 
     public static String patchName() {

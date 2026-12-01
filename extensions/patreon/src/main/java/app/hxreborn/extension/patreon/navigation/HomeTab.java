@@ -18,14 +18,16 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.navigation;
+
+import app.hxreborn.extension.patreon.PatchSettings;
 
 @SuppressWarnings("unused")
-public final class UpgradePromotions {
+public final class HomeTab {
 
-    static final String HIDE_UPGRADE_PROMOTIONS = "hide_upgrade_promotions";
+    public static final String HIDE_HOME_TAB = "hide_home_tab";
 
-    private UpgradePromotions() {
+    private HomeTab() {
     }
 
     public static boolean isPatched() {
@@ -33,14 +35,14 @@ public final class UpgradePromotions {
     }
 
     public static boolean isHidden() {
-        return PatchSettings.isEnabled(HIDE_UPGRADE_PROMOTIONS, true);
-    }
-
-    public static String patchName() {
-        return null;
+        return PatchSettings.isEnabled(HIDE_HOME_TAB, true);
     }
 
     public static String patchDescription() {
+        return null;
+    }
+
+    public static String patchName() {
         return null;
     }
 

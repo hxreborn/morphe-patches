@@ -18,29 +18,31 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.feed;
+
+import app.hxreborn.extension.patreon.PatchSettings;
 
 @SuppressWarnings("unused")
-public final class HomeTab {
+public final class QuipsAndAutoplay {
 
-    static final String HIDE_HOME_TAB = "hide_home_tab";
+    public static final String DISABLE_QUIPS_AND_AUTOPLAY = "disable_quips_and_autoplay";
 
-    private HomeTab() {
+    private QuipsAndAutoplay() {
     }
 
     public static boolean isPatched() {
         return false;
     }
 
-    public static boolean isHidden() {
-        return PatchSettings.isEnabled(HIDE_HOME_TAB, true);
-    }
-
-    public static String patchDescription() {
-        return null;
+    public static boolean isDisabled() {
+        return PatchSettings.isEnabled(DISABLE_QUIPS_AND_AUTOPLAY, true);
     }
 
     public static String patchName() {
+        return null;
+    }
+
+    public static String patchDescription() {
         return null;
     }
 

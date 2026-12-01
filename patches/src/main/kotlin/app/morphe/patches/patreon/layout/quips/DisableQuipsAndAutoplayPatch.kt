@@ -19,8 +19,8 @@ import app.morphe.patches.patreon.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val QUIPS_AND_AUTOPLAY_CLASS = "${PATREON_EXTENSION_PACKAGE}QuipsAndAutoplay;"
-private const val HOME_FEED_FILTER_CLASS = "${PATREON_EXTENSION_PACKAGE}HomeFeedFilter;"
+private const val QUIPS_AND_AUTOPLAY_CLASS = "${PATREON_EXTENSION_PACKAGE}feed/QuipsAndAutoplay;"
+private const val HOME_FEED_FILTER_CLASS = "${PATREON_EXTENSION_PACKAGE}feed/HomeFeedFilter;"
 
 @Suppress("unused")
 val disableQuipsAndAutoplayPatch: Patch = patch(

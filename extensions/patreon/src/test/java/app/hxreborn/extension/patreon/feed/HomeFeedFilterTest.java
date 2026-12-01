@@ -1,4 +1,4 @@
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.feed;
 
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
@@ -13,6 +13,8 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+
+import app.hxreborn.extension.patreon.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
 public final class HomeFeedFilterTest {

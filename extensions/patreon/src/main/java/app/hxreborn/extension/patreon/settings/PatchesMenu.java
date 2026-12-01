@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.settings;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
@@ -29,6 +29,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import app.hxreborn.extension.patreon.PatchSettings;
 import app.hxreborn.extension.shared.HostedComponents;
 import app.hxreborn.extension.shared.ProxyHandler;
 

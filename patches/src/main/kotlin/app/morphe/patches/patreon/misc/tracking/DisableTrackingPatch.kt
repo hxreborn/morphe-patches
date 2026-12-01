@@ -23,7 +23,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
-private const val TRACKING_CLASS = "${PATREON_EXTENSION_PACKAGE}Tracking;"
+private const val TRACKING_CLASS = "${PATREON_EXTENSION_PACKAGE}tracking/Tracking;"
 
 private fun MutableMethod.skipWhenTrackingDisabled(returnInstructions: String) = addInstructionsWithLabels(
     0,

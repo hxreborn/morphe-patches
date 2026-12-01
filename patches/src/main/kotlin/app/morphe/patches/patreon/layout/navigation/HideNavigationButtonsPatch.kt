@@ -35,7 +35,7 @@ private enum class NavigationTab(val label: String, val tabName: String, val opt
     NOTIFICATIONS("Notifications", "MemberModeNotificationsTab"),
 }
 
-private const val NAVIGATION_BUTTONS_CLASS = "${PATREON_EXTENSION_PACKAGE}NavigationButtons;"
+private const val NAVIGATION_BUTTONS_CLASS = "${PATREON_EXTENSION_PACKAGE}navigation/NavigationButtons;"
 
 @Suppress("unused")
 val hideNavigationButtonsPatch: Patch = patch(

@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.patreon;
+package app.hxreborn.extension.patreon.settings;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -32,6 +32,8 @@ import android.graphics.drawable.StateListDrawable;
 import android.util.Log;
 import android.view.Gravity;
 import android.widget.Switch;
+
+import app.hxreborn.extension.patreon.PatchSettings;
 
 final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
