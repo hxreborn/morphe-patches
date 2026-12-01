@@ -18,32 +18,33 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.biwenger;
+package app.hxreborn.extension.biwenger.premium;
 
-import android.util.Log;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.webkit.WebView;
+
+import app.hxreborn.extension.biwenger.fetch.FetchRewrite;
 
 @SuppressWarnings("unused")
-public final class AdRequest {
+public final class PremiumLeagues {
 
-    private static final String TAG = "hxBiwenger";
+    private static final String ROUTE = "/\\/api\\/v\\d+\\/(account|league(\\/[^/?]+)?)(\\?|$)/";
 
-    private static final String ADMOB_EVENT = "AdMob";
+    private static final String REWRITE = """
+            function (body) {
+              var data = body.data || {};
+              [].concat(data, data.leagues || []).forEach(function (league) {
+                if (league.type === 'normal') {
+                  league.type = 'premium';
+                }
+              });
+            }
+            """;
 
-    private static final String AD_MANAGER_EVENT = "AdManager";
-
-    private AdRequest() {
+    private PremiumLeagues() {
     }
 
-    public static boolean matches(String message) {
-        try {
-            String event = new JSONObject(message).getString("event");
-            return ADMOB_EVENT.equals(event) || AD_MANAGER_EVENT.equals(event);
-        } catch (JSONException ex) {
-            Log.w(TAG, "Bridge message has no readable event");
-            return false;
-        }
+    public static void install(WebView view) {
+        FetchRewrite.install(view, "premiumLeagues", ROUTE, REWRITE);
     }
 
 }

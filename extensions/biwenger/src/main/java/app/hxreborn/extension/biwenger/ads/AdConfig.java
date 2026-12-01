@@ -18,36 +18,31 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.biwenger;
+package app.hxreborn.extension.biwenger.ads;
 
-import static org.junit.Assert.assertTrue;
-
-import android.app.Activity;
 import android.webkit.WebView;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.robolectric.Robolectric;
-import org.robolectric.RobolectricTestRunner;
-import org.robolectric.Shadows;
+import app.hxreborn.extension.biwenger.fetch.FetchRewrite;
 
-@RunWith(RobolectricTestRunner.class)
-public final class PremiumLeaguesTest {
+@SuppressWarnings("unused")
+public final class AdConfig {
 
-    @Test
-    @SuppressWarnings("resource")
-    public void installsAScriptThatRewritesLeagueResponses() {
-        // given
-        final WebView view = new WebView(Robolectric.buildActivity(Activity.class).get());
+    private static final String ROUTE = "/\\/api\\/v\\d+\\/competitions(\\/|\\?|$)/";
 
-        // when
-        PremiumLeagues.install(view);
+    private static final String REWRITE = """
+            function (body) {
+              var config = (body.meta || {}).config;
+              if (config) {
+                delete config.ads;
+              }
+            }
+            """;
 
-        // then
-        final String script = Shadows.shadowOf(view).getLastEvaluatedJavascript();
-        assertTrue(script.contains("account|league"));
-        assertTrue(script.contains("league.type = 'premium'"));
-        assertTrue(script.contains("hxRewrites"));
+    private AdConfig() {
+    }
+
+    public static void install(WebView view) {
+        FetchRewrite.install(view, "adConfig", ROUTE, REWRITE);
     }
 
 }

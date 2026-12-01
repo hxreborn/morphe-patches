@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.biwenger;
+package app.hxreborn.extension.biwenger.fetch;
 
 import android.webkit.WebView;
 
@@ -62,7 +62,7 @@ public final class FetchRewrite {
     private FetchRewrite() {
     }
 
-    static void install(WebView view, String name, String routePattern, String rewriteFunction) {
+    public static void install(WebView view, String name, String routePattern, String rewriteFunction) {
         view.evaluateJavascript(String.format(SCRIPT, name, routePattern, rewriteFunction), null);
     }
 

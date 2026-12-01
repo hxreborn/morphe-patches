@@ -11,7 +11,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.biwengerFetchRewriteExtensionPatch
 import app.morphe.patches.shared.misc.extension.biwengerUnlockPremiumExtensionPatch
 
-private const val INSTALL = "Lapp/hxreborn/extension/biwenger/PremiumLeagues;->install(Landroid/webkit/WebView;)V"
+private const val INSTALL = "Lapp/hxreborn/extension/biwenger/premium/PremiumLeagues;->install(Landroid/webkit/WebView;)V"
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(

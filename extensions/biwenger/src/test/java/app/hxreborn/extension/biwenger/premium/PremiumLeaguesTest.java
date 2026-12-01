@@ -18,31 +18,36 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.biwenger;
+package app.hxreborn.extension.biwenger.premium;
 
+import static org.junit.Assert.assertTrue;
+
+import android.app.Activity;
 import android.webkit.WebView;
 
-@SuppressWarnings("unused")
-public final class PremiumLeagues {
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.Shadows;
 
-    private static final String ROUTE = "/\\/api\\/v\\d+\\/(account|league(\\/[^/?]+)?)(\\?|$)/";
+@RunWith(RobolectricTestRunner.class)
+public final class PremiumLeaguesTest {
 
-    private static final String REWRITE = """
-            function (body) {
-              var data = body.data || {};
-              [].concat(data, data.leagues || []).forEach(function (league) {
-                if (league.type === 'normal') {
-                  league.type = 'premium';
-                }
-              });
-            }
-            """;
+    @Test
+    @SuppressWarnings("resource")
+    public void installsAScriptThatRewritesLeagueResponses() {
+        // given
+        final WebView view = new WebView(Robolectric.buildActivity(Activity.class).get());
 
-    private PremiumLeagues() {
-    }
+        // when
+        PremiumLeagues.install(view);
 
-    public static void install(WebView view) {
-        FetchRewrite.install(view, "premiumLeagues", ROUTE, REWRITE);
+        // then
+        final String script = Shadows.shadowOf(view).getLastEvaluatedJavascript();
+        assertTrue(script.contains("account|league"));
+        assertTrue(script.contains("league.type = 'premium'"));
+        assertTrue(script.contains("hxRewrites"));
     }
 
 }

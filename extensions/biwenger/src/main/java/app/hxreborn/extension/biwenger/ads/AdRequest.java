@@ -18,29 +18,32 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.biwenger;
+package app.hxreborn.extension.biwenger.ads;
 
-import android.webkit.WebView;
+import android.util.Log;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 @SuppressWarnings("unused")
-public final class AdConfig {
+public final class AdRequest {
 
-    private static final String ROUTE = "/\\/api\\/v\\d+\\/competitions(\\/|\\?|$)/";
+    private static final String TAG = "hxBiwenger";
 
-    private static final String REWRITE = """
-            function (body) {
-              var config = (body.meta || {}).config;
-              if (config) {
-                delete config.ads;
-              }
-            }
-            """;
+    private static final String ADMOB_EVENT = "AdMob";
 
-    private AdConfig() {
+    private static final String AD_MANAGER_EVENT = "AdManager";
+
+    private AdRequest() {
     }
 
-    public static void install(WebView view) {
-        FetchRewrite.install(view, "adConfig", ROUTE, REWRITE);
+    public static boolean matches(String message) {
+        try {
+            String event = new JSONObject(message).getString("event");
+            return ADMOB_EVENT.equals(event) || AD_MANAGER_EVENT.equals(event);
+        } catch (JSONException ex) {
+            Log.w(TAG, "Bridge message has no readable event");
+            return false;
+        }
     }
 
 }
