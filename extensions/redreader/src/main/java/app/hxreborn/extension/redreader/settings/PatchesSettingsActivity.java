@@ -20,6 +20,9 @@
  */
 package app.hxreborn.extension.redreader.settings;
 
+import java.util.Arrays;
+import java.util.Collection;
+
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.text.InputType;
@@ -29,7 +32,6 @@ import android.view.Window;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 
-import app.hxreborn.extension.redreader.BuildConfig;
 import app.hxreborn.extension.redreader.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
@@ -50,12 +52,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static final String SUBREDDIT_ICON = "hx_redreader_ic_forum";
 
     private static final String FLAIR_ICON = "hx_redreader_ic_label";
-
-    private static final String APP_VERSION_ICON = "hx_redreader_ic_info";
-
-    private static final String PATCH_BUNDLE_ICON = "hx_redreader_ic_patches";
-
-    private static final String FILTER_POSTS_ICON = "hx_redreader_ic_filter";
 
     private SettingsStyle style;
 
@@ -161,15 +157,21 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         column.addView(this.rows.sectionHeader("Feed"));
         column.addView(filters);
         column.addView(this.rows.resetButton(this::confirmReset));
-        LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, APP_VERSION_ICON, PATCH_BUNDLE_ICON, BuildConfig.BUNDLE_VERSION);
-        column.addView(this.rows.sectionHeader("About"));
-        column.addView(about);
-        LinearLayout applied = this.rows.card();
-        this.rows.patchRow(applied, FILTER_POSTS_ICON, "Filter posts", "Filters posts by title, subreddit or flair.");
-        column.addView(this.rows.sectionHeader("Applied patches"));
-        column.addView(applied);
+        this.rows.addAboutSection(column, aboutRows());
         return column;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return Arrays.asList(filterPostsName(), fixLoginName());
+    }
+
+    private static String filterPostsName() {
+        return null;
+    }
+
+    private static String fixLoginName() {
+        return null;
     }
 
     private void addFilterRow(LinearLayout card, String iconName, String title, String description, String key) {
