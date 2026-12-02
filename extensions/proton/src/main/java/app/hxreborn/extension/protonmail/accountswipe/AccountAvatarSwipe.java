@@ -37,8 +37,8 @@ import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import app.morphe.extension.shared.Utils;
 
-import app.hxreborn.extension.proton.PatchContext;
 import app.hxreborn.extension.proton.PatchSettings;
+import app.hxreborn.extension.proton.settings.PatchContext;
 import app.hxreborn.extension.protonmail.uniffi.UniffiCalls;
 
 @SuppressWarnings("unused")

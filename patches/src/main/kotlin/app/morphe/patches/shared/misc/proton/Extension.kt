@@ -37,7 +37,7 @@ internal const val PASS_SETTINGS_CLASS = "Lapp/hxreborn/extension/protonpass/set
 internal const val VPN_SETTINGS_CLASS = "Lapp/hxreborn/extension/protonvpn/settings/VpnSettings;"
 internal const val AUTHENTICATOR_SETTINGS_CLASS = "Lapp/hxreborn/extension/protonauthenticator/settings/AuthenticatorSettings;"
 private const val APP_SETTINGS_BINDING_CLASS = "${PROTON_EXTENSION_PACKAGE}settings/AppSettingsBinding;"
-private const val PATCH_CONTEXT_CLASS = "${PROTON_EXTENSION_PACKAGE}PatchContext;"
+private const val PATCH_CONTEXT_CLASS = "${PROTON_EXTENSION_PACKAGE}settings/PatchContext;"
 private const val APPLIED_PATCHES_CLASS = "${PROTON_EXTENSION_PACKAGE}settings/AppliedPatches;"
 private const val PATCHES_SETTINGS_ACTIVITY_CLASS = "${PROTON_EXTENSION_PACKAGE}settings/PatchesSettingsActivity;"
 

@@ -26,7 +26,7 @@ import android.app.Activity;
 import android.os.Handler;
 import android.os.Looper;
 
-import app.hxreborn.extension.proton.PatchContext;
+import app.hxreborn.extension.proton.settings.PatchContext;
 import app.hxreborn.extension.shared.proxy.ProxyHandler;
 
 final class SplitTunnelingRulesRowClick extends ProxyHandler {

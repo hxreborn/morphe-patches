@@ -6,8 +6,8 @@ app/hxreborn/extension/proton/settings/AppSettingsBinding
 app/hxreborn/extension/proton/settings/AppSettingsBinding$1
 app/hxreborn/extension/proton/settings/AppliedPatches
 app/hxreborn/extension/proton/settings/CheckedChangeListener
-app/hxreborn/extension/proton/PatchContext
-app/hxreborn/extension/proton/PatchContext$1
+app/hxreborn/extension/proton/settings/PatchContext
+app/hxreborn/extension/proton/settings/PatchContext$1
 app/hxreborn/extension/proton/settings/PatchesDialog
 app/hxreborn/extension/proton/settings/PatchesMenu
 app/hxreborn/extension/proton/settings/PatchesMenu$RowClickHandler

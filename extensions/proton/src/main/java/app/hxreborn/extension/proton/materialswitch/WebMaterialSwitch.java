@@ -25,7 +25,6 @@ import app.morphe.extension.shared.Logger;
 
 import app.hxreborn.extension.proton.WebAssets;
 
-
 @SuppressWarnings("unused")
 public final class WebMaterialSwitch {
 
