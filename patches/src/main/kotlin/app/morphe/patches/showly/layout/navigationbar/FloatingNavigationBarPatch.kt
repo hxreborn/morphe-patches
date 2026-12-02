@@ -45,7 +45,7 @@ private val SETTING_STUBS = mapOf(
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
     description = "Shows the bottom tabs in a floating glass bar over the page, with an option for a glass search bar. " +
-        "Uses translucency on Android 13 and earlier.",
+        "Uses translucency on Android 11 and earlier.",
 ) {
     compatibleWith(AppCompatibilities.SHOWLY)
     dependsOn(sharedGlassNavigationExtensionPatch, patchesSettingsPatch)
