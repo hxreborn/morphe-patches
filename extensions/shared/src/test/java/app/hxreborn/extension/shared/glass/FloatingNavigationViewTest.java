@@ -20,10 +20,16 @@
  */
 package app.hxreborn.extension.shared.glass;
 
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.os.Looper;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -33,6 +39,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
 @RunWith(RobolectricTestRunner.class)
@@ -58,6 +65,8 @@ public class FloatingNavigationViewTest {
     private static final int GAP_PX = 60;
 
     private static final long GESTURE_MS = 300;
+
+    private static final long RETRY_WAIT_MS = 300;
 
     @Test
     public void raiseTintWhenRequestedBlurCannotDraw() {
@@ -102,35 +111,35 @@ public class FloatingNavigationViewTest {
     public void dragReleasedAboveBarOpensTabUnderFinger() {
         Bar bar = bar();
         bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(2), -DRIFT_PX);
-        Assert.assertArrayEquals(new int[] { 0, 0, 1, 0 }, bar.clicks);
+        bar.assertOpened(2);
     }
 
     @Test
     public void dragReleasedBelowBarOpensTabUnderFinger() {
         Bar bar = bar();
         bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(2), BAR_HEIGHT_PX + DRIFT_PX);
-        Assert.assertArrayEquals(new int[] { 0, 0, 1, 0 }, bar.clicks);
+        bar.assertOpened(2);
     }
 
     @Test
     public void dragReleasedInsideBarOpensTabUnderFinger() {
         Bar bar = bar();
         bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(3), bar.centerY());
-        Assert.assertArrayEquals(new int[] { 0, 0, 0, 1 }, bar.clicks);
+        bar.assertOpened(3);
     }
 
     @Test
     public void dragReleasedBeyondRightEdgeOpensLastTab() {
         Bar bar = bar();
         bar.drag(0, bar.centerX(0), bar.centerY(), BAR_WIDTH_PX + DRIFT_PX, -DRIFT_PX);
-        Assert.assertArrayEquals(new int[] { 0, 0, 0, 1 }, bar.clicks);
+        bar.assertOpened(3);
     }
 
     @Test
     public void dragReleasedBeyondLeftEdgeOpensFirstTab() {
         Bar bar = bar();
         bar.drag(3, bar.centerX(3), bar.centerY(), -DRIFT_PX, BAR_HEIGHT_PX + DRIFT_PX);
-        Assert.assertArrayEquals(new int[] { 1, 0, 0, 0 }, bar.clicks);
+        bar.assertOpened(0);
     }
 
     @Test
@@ -139,7 +148,70 @@ public class FloatingNavigationViewTest {
         bar.row.setPadding(GAP_PX, 0, GAP_PX, 0);
         bar.layoutAgain();
         bar.drag(0, bar.row.getLeft() + GAP_PX / 2f, bar.centerY(), bar.centerX(2), -DRIFT_PX);
-        Assert.assertArrayEquals(new int[] { 0, 0, 1, 0 }, bar.clicks);
+        bar.assertOpened(2);
+    }
+
+    @Test
+    public void slowDragOpensEachTabItCrosses() {
+        Bar bar = bar();
+        bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(3), bar.centerY());
+        Assert.assertEquals(List.of(1, 2, 3), bar.opened);
+    }
+
+    @Test
+    public void dragOpensTabBeforeRelease() {
+        Bar bar = bar();
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(0), bar.centerY());
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1), -DRIFT_PX);
+        Assert.assertEquals(List.of(1), bar.opened);
+    }
+
+    @Test
+    public void dragBackToPressedTabOpensItAgain() {
+        Bar bar = bar();
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(0), bar.centerY());
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1), bar.centerY());
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS * 2, bar.centerX(0), bar.centerY());
+        bar.send(MotionEvent.ACTION_UP, GESTURE_MS * 3, bar.centerX(0), bar.centerY());
+        Assert.assertEquals(List.of(1, 0), bar.opened);
+    }
+
+    @Test
+    public void dragAcrossActionItemSkipsIt() {
+        Bar bar = bar();
+        FloatingNavigationView.markAction(bar.row.getChildAt(1), true);
+        bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(3), bar.centerY());
+        Assert.assertEquals(List.of(2, 3), bar.opened);
+    }
+
+    @Test
+    public void dragReleasedOnActionItemOpensIt() {
+        Bar bar = bar();
+        FloatingNavigationView.markAction(bar.row.getChildAt(1), true);
+        bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(1), -DRIFT_PX);
+        Assert.assertEquals(List.of(1), bar.opened);
+    }
+
+    @Test
+    public void releaseOpensTabTheHostIgnoredDuringDrag() {
+        Bar bar = bar();
+        bar.ignored.add(2);
+        bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(2), bar.centerY());
+        Assert.assertEquals(List.of(1, 2, 2), bar.opened);
+        Assert.assertTrue(bar.row.getChildAt(2).isSelected());
+    }
+
+    @Test
+    public void dragRetriesTabTheHostIgnoredAfterDelay() {
+        Bar bar = bar();
+        bar.ignored.add(1);
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(0), bar.centerY());
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1), bar.centerY());
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1) + 1, bar.centerY());
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(RETRY_WAIT_MS));
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1) + 2, bar.centerY());
+        Assert.assertEquals(List.of(1, 1), bar.opened);
+        Assert.assertTrue(bar.row.getChildAt(1).isSelected());
     }
 
     private static Bar bar() {
@@ -152,14 +224,16 @@ public class FloatingNavigationViewTest {
 
         final LinearLayout row = new LinearLayout(RuntimeEnvironment.getApplication());
 
-        final int[] clicks = new int[TAB_COUNT];
+        final List<Integer> opened = new ArrayList<>();
+
+        final List<Integer> ignored = new ArrayList<>();
 
         Bar() {
             this.row.setOrientation(LinearLayout.HORIZONTAL);
             for (int index = 0; index < TAB_COUNT; index++) {
                 final int tab = index;
                 final FrameLayout item = new FrameLayout(RuntimeEnvironment.getApplication());
-                item.setOnClickListener((clicked) -> this.clicks[tab]++);
+                item.setOnClickListener((clicked) -> open(tab));
                 this.row.addView(item, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
             }
             this.view.addView(this.row);
@@ -182,6 +256,21 @@ public class FloatingNavigationViewTest {
             return this.row.getTop() + this.row.getHeight() / 2f;
         }
 
+        void open(int tab) {
+            this.opened.add(tab);
+            if (this.ignored.remove(Integer.valueOf(tab))) {
+                return;
+            }
+            for (int index = 0; index < TAB_COUNT; index++) {
+                this.row.getChildAt(index).setSelected(index == tab);
+            }
+        }
+
+        void assertOpened(int tab) {
+            Assert.assertEquals(tab, (int) this.opened.get(this.opened.size() - 1));
+            Assert.assertEquals(1, Collections.frequency(this.opened, tab));
+        }
+
         void drag(int fromTab, float fromX, float fromY, float toX, float toY) {
             send(MotionEvent.ACTION_DOWN, 0, fromX, fromY);
             final int steps = 5;
@@ -193,7 +282,7 @@ public class FloatingNavigationViewTest {
             send(MotionEvent.ACTION_UP, GESTURE_MS * 2, toX, toY);
         }
 
-        private void send(int action, long time, float x, float y) {
+        void send(int action, long time, float x, float y) {
             final MotionEvent event = MotionEvent.obtain(0, time, action, x, y, 0);
             this.view.dispatchTouchEvent(event);
             event.recycle();

@@ -101,4 +101,11 @@ public class PassTabsTest {
         Assert.assertNotEquals(first, second.select(PassTab.PROFILE));
     }
 
+    @Test
+    public void itemCreateOpensNoPage() {
+        PassTabs tabs = PassTabs.DEFAULT;
+        Assert.assertFalse(tabs.opensPage(tabs.tabs().indexOf(PassTab.ITEM_CREATE)));
+        Assert.assertTrue(tabs.opensPage(tabs.tabs().indexOf(PassTab.PROFILE)));
+    }
+
 }

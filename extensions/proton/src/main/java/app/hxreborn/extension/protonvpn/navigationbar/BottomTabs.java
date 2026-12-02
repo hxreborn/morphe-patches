@@ -106,6 +106,11 @@ final class BottomTabs implements BarTabs {
     }
 
     @Override
+    public boolean opensPage(int index) {
+        return true;
+    }
+
+    @Override
     public BarTabs select(int index) {
         return new BottomTabs(this.tabs, this.tabs.get(index), this.dots);
     }

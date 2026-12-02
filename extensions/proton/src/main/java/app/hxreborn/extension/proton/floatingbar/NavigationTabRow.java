@@ -36,6 +36,7 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.proton.theme.PatchesTheme;
 import app.hxreborn.extension.shared.dimensions.Dimensions;
+import app.hxreborn.extension.shared.glass.FloatingNavigationView;
 import app.hxreborn.extension.shared.glass.LabelsSetting;
 import app.hxreborn.extension.shared.glass.TabRowFactory;
 
@@ -183,6 +184,7 @@ final class NavigationTabRow implements TabRowFactory {
         int color = selected ? PatchesTheme.resolveColorAttribute(context, accentAttribute(), FALLBACK_ACCENT)
                 : PatchesTheme.textWeak(context);
         item.setSelected(selected);
+        FloatingNavigationView.markAction(item, !this.tabs.opensPage(index));
         ImageView icon = item.findViewById(ICON_ID);
         icon.setImageDrawable(this.tabs.icon(context, index, selected, color));
         ((TextView) item.findViewById(LABEL_ID)).setTextColor(color);

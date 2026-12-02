@@ -37,6 +37,8 @@ public interface BarTabs {
 
     boolean hasDot(int index);
 
+    boolean opensPage(int index);
+
     BarTabs select(int index);
 
     void open(int index);

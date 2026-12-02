@@ -31,6 +31,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
+import android.os.SystemClock;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
@@ -61,6 +62,10 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     private static final int MAX_BAR_WIDTH_DP = 480;
 
     private static final float MIN_INDICATOR_ASPECT = 1.6f;
+
+    private static final Object ACTION_ITEM = new Object();
+
+    private static final long SWITCH_RETRY_MS = 250;
 
     private final GlassSurface surface;
 
@@ -107,6 +112,12 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     private boolean pressed;
 
     private boolean dragging;
+
+    private View pressedItem;
+
+    private View switchedItem;
+
+    private long switchedAt;
 
     private int activePointer = MotionEvent.INVALID_POINTER_ID;
 
@@ -292,6 +303,10 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         return -1;
     }
 
+    public static void markAction(View item, boolean action) {
+        item.setTag(action ? ACTION_ITEM : null);
+    }
+
     public static List<Boolean> tabVisibility(View root) {
         if (root instanceof FloatingNavigationView bar) {
             final View navigation = bar.getChildAt(0);
@@ -469,8 +484,9 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             case MotionEvent.ACTION_UP:
                 final boolean tracked = event.getPointerId(event.getActionIndex()) == this.activePointer;
                 final View item = tracked ? releasedItem(event.getX(), event.getY()) : null;
+                final boolean shown = item != null && item == this.switchedItem && item == selectedItem();
                 release();
-                if (item != null) {
+                if (item != null && !shown) {
                     item.performClick();
                 }
                 return true;
@@ -499,7 +515,9 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         this.downX = x;
         this.pressed = true;
         this.dragging = false;
+        this.switchedItem = null;
         final View item = itemAt(x);
+        this.pressedItem = item;
         if (item != null) {
             this.indicator.slideTo(boundsOf(item));
         }
@@ -513,12 +531,38 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
                 Math.min(navigation.getRight() - this.indicatorInset - half, x));
         this.indicatorBounds.set(center - half, target.top, center + half, target.bottom);
         this.indicator.jumpTo(this.indicatorBounds);
+        if (this.dragging) {
+            switchTo(nearestItem(x));
+        }
+    }
+
+    private void switchTo(View item) {
+        if (item == null || item.getTag() == ACTION_ITEM || item == selectedItem()) {
+            return;
+        }
+        if (this.switchedItem == null && item == this.pressedItem) {
+            return;
+        }
+        final long now = SystemClock.uptimeMillis();
+        if (item == this.switchedItem && now - this.switchedAt < SWITCH_RETRY_MS) {
+            return;
+        }
+        this.switchedItem = item;
+        this.switchedAt = now;
+        item.performClick();
+    }
+
+    private View selectedItem() {
+        final View navigation = getChildAt(0);
+        return (navigation != null) ? this.tabs.refresh(navigation) : null;
     }
 
     private void release() {
         this.activePointer = MotionEvent.INVALID_POINTER_ID;
         this.pressed = false;
         this.dragging = false;
+        this.pressedItem = null;
+        this.switchedItem = null;
         invalidate();
     }
 
