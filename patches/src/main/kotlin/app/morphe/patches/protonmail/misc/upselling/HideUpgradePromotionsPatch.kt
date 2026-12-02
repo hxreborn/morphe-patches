@@ -51,9 +51,7 @@ private val unhandledSidebarUpsellingPatch = patch {
 @Suppress("unused")
 val hideUpgradePromotionsPatch: Patch = patch(
     name = "Hide upgrade promotions",
-    description = "Hides the top-bar upgrade button, promotional sidebar rows and the auto-delete " +
-        "upgrade banner in Trash and Spam, and skips the seasonal sale screens shown at launch. " +
-        "Keeps the Empty trash and Empty spam buttons.",
+    description = "Hides upgrade buttons, sidebar promotions, upgrade banners and sale screens.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_MAIL)
     dependsOn(protonUpgradePromotionRowsExtensionPatch)
