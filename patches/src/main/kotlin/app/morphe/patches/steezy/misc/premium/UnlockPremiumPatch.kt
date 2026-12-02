@@ -13,7 +13,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.steezyUnlockPremiumExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/steezy/PremiumInterceptor;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/steezy/premium/PremiumInterceptor;"
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
