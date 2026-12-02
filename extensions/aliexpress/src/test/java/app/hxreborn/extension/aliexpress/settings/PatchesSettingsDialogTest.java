@@ -41,7 +41,6 @@ import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowDialog;
 
-import app.hxreborn.extension.aliexpress.AppliedPatches;
 import app.hxreborn.extension.aliexpress.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)

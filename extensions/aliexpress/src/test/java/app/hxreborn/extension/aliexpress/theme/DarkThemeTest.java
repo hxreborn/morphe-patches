@@ -50,8 +50,8 @@ import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowLooper;
 
-import app.hxreborn.extension.aliexpress.AppliedPatches;
 import app.hxreborn.extension.aliexpress.PatchSettings;
+import app.hxreborn.extension.aliexpress.settings.AppliedPatches;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = Build.VERSION_CODES.Q, manifest = Config.NONE,

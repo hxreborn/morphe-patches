@@ -24,6 +24,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
 
+import app.hxreborn.extension.aliexpress.settings.AppliedPatches;
 import app.hxreborn.extension.aliexpress.theme.DarkTheme;
 
 @SuppressWarnings("unused")

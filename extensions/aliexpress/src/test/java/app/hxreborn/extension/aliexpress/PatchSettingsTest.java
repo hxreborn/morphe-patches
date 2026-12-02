@@ -31,6 +31,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
+import app.hxreborn.extension.aliexpress.settings.AppliedPatches;
 import app.hxreborn.extension.aliexpress.settings.FakeHostColors;
 
 @RunWith(RobolectricTestRunner.class)

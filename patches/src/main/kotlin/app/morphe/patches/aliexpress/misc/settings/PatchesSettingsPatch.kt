@@ -29,7 +29,7 @@ import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
 
 private const val SWITCH_FACTORY_REGISTERS = 3
 private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/aliexpress/PatchSettings;"
-private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/aliexpress/AppliedPatches;"
+private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/AppliedPatches;"
 private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/PatchesMenu;"
 
 private val ICON_NAMES = listOf("promotions", "splash", "sponsored", "images", "analytics", "updates", "reset", "info", "bundle", "expand", "back", "dark_mode", "cloud_sync", "verified")
