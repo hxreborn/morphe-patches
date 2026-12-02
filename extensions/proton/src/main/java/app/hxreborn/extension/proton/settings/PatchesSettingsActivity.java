@@ -212,7 +212,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
                     }));
             if (AmoledTheme.isEnabled()) {
                 appearanceRows.add(switchRow(PatchesIcons.BRIGHTNESS_MEDIUM, "Dim raised surfaces",
-                        "Dims bars, cards, buttons and sheets.", AmoledTheme.isDimRaisedSurfacesEnabled(),
+                        "Dims bars, cards, banners and sheets.", AmoledTheme.isDimRaisedSurfacesEnabled(),
                         setting(AmoledTheme.DIM_RAISED_SURFACES_KEY, RestartPolicy.REQUIRED,
                                 () -> PatchSettings.isEnabled(AmoledTheme.DIM_RAISED_SURFACES_KEY, false)),
                         (enabled) -> AmoledTheme.setDimRaisedSurfacesEnabled(enabled)));
