@@ -1,3 +1,9 @@
+## [1.96.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.6...v1.96.0-dev.7) (2026-12-02)
+
+### Bug Fixes
+
+* **Proton Pass - Floating navigation bar:** slide out for the add sheet ([0cf1e98](https://github.com/hxreborn/morphe-patches/commit/0cf1e98d4e04d6c1f259dbbb633cee03effc5a3e))
+
 ## [1.96.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.5...v1.96.0-dev.6) (2026-12-02)
 
 ### Bug Fixes
