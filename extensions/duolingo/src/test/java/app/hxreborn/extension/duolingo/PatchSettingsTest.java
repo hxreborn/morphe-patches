@@ -34,6 +34,9 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
+import app.hxreborn.extension.duolingo.settings.AppliedPatches;
+import app.hxreborn.extension.duolingo.settings.EveryPatchApplied;
+
 @RunWith(RobolectricTestRunner.class)
 public final class PatchSettingsTest {
 

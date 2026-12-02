@@ -28,7 +28,6 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
 import android.widget.Switch;
-import app.hxreborn.extension.duolingo.AppliedPatches;
 import app.hxreborn.extension.duolingo.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartReminder;

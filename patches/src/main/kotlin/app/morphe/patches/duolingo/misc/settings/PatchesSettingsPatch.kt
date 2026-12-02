@@ -37,8 +37,8 @@ import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterEx
 
 internal const val DUOLINGO_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/duolingo/"
 internal const val PATCH_SETTINGS_CLASS = "${DUOLINGO_EXTENSION_PACKAGE}PatchSettings;"
-private const val APPLIED_PATCHES_CLASS = "${DUOLINGO_EXTENSION_PACKAGE}AppliedPatches;"
-private const val PATCH_CONTEXT_CLASS = "${DUOLINGO_EXTENSION_PACKAGE}PatchContext;"
+private const val APPLIED_PATCHES_CLASS = "${DUOLINGO_EXTENSION_PACKAGE}settings/AppliedPatches;"
+private const val PATCH_CONTEXT_CLASS = "${DUOLINGO_EXTENSION_PACKAGE}settings/PatchContext;"
 private const val PATCHES_MENU_CLASS = "${DUOLINGO_EXTENSION_PACKAGE}settings/PatchesMenu;"
 private const val SETTINGS_STYLE_CLASS = "${DUOLINGO_EXTENSION_PACKAGE}settings/SettingsStyle;"
 private const val APPLICATION_CLASS = "Lcom/duolingo/core/DuoApp;"

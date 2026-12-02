@@ -23,8 +23,6 @@ package app.hxreborn.extension.duolingo.settings;
 import android.app.Activity;
 import kotlin.jvm.functions.Function0;
 
-import app.hxreborn.extension.duolingo.PatchContext;
-
 @SuppressWarnings("unused")
 public final class PatchesMenu implements Function0<Object> {
 

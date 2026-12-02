@@ -42,8 +42,6 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowDialog;
 
-import app.hxreborn.extension.duolingo.AppliedPatches;
-import app.hxreborn.extension.duolingo.EveryPatchApplied;
 import app.hxreborn.extension.duolingo.PatchSettings;
 
 @SuppressWarnings({ "resource", "DataFlowIssue" })

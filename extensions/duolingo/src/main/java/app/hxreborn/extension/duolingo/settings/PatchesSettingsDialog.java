@@ -37,7 +37,6 @@ import android.widget.RadioButton;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.duolingo.AppliedPatches;
 import app.hxreborn.extension.duolingo.BuildConfig;
 import app.hxreborn.extension.duolingo.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
