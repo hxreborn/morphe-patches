@@ -22,9 +22,9 @@ import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterEx
 import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
 
 internal const val LIFTOFF_PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/liftoff/PatchSettings;"
-private const val LIFTOFF_PATCH_CONTEXT_CLASS = "Lapp/hxreborn/extension/liftoff/PatchContext;"
+private const val LIFTOFF_PATCH_CONTEXT_CLASS = "Lapp/hxreborn/extension/liftoff/settings/PatchContext;"
 private const val LIFTOFF_PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/liftoff/settings/PatchesMenu;"
-private const val LIFTOFF_APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/liftoff/AppliedPatches;"
+private const val LIFTOFF_APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/liftoff/settings/AppliedPatches;"
 private const val CACHE_INVALIDATION_REGISTERS = 0
 private val ICON_NAMES = listOf("back", "premium", "customizations", "reset", "info", "patches", "entry", "expand")
 

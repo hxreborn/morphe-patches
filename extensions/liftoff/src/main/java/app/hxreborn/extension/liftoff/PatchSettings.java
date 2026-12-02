@@ -25,6 +25,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import app.morphe.extension.shared.Utils;
 
+import app.hxreborn.extension.liftoff.settings.AppliedPatches;
+
 @SuppressWarnings("unused")
 public final class PatchSettings {
 

@@ -35,10 +35,9 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.liftoff.AppliedPatches;
-import app.hxreborn.extension.liftoff.AppliedPatches.AppliedPatch;
 import app.hxreborn.extension.liftoff.BuildConfig;
 import app.hxreborn.extension.liftoff.PatchSettings;
+import app.hxreborn.extension.liftoff.settings.AppliedPatches.AppliedPatch;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;

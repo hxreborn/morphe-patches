@@ -46,9 +46,6 @@ import org.robolectric.android.controller.ActivityController;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
 
-import app.hxreborn.extension.liftoff.AppliedPatches;
-import app.hxreborn.extension.liftoff.EveryPatchApplied;
-import app.hxreborn.extension.liftoff.PatchContext;
 import app.hxreborn.extension.liftoff.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)

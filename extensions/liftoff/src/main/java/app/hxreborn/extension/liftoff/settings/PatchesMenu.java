@@ -30,8 +30,6 @@ import android.view.ViewGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.liftoff.PatchContext;
-
 @SuppressWarnings("unused")
 public final class PatchesMenu {
 

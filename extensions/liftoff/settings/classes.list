@@ -1,7 +1,7 @@
-app/hxreborn/extension/liftoff/AppliedPatches
-app/hxreborn/extension/liftoff/AppliedPatches$AppliedPatch
-app/hxreborn/extension/liftoff/PatchContext
-app/hxreborn/extension/liftoff/PatchContext$1
+app/hxreborn/extension/liftoff/settings/AppliedPatches
+app/hxreborn/extension/liftoff/settings/AppliedPatches$AppliedPatch
+app/hxreborn/extension/liftoff/settings/PatchContext
+app/hxreborn/extension/liftoff/settings/PatchContext$1
 app/hxreborn/extension/liftoff/PatchSettings
 app/hxreborn/extension/liftoff/settings/PatchesMenu
 app/hxreborn/extension/liftoff/settings/PatchesEntryRow
