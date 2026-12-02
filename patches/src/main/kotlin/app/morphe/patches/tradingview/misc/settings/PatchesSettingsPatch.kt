@@ -17,9 +17,12 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.tradingviewSettingsExtensionPatch
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
 import app.morphe.util.asSequence
@@ -39,7 +42,6 @@ private val ICON_RESOURCES = arrayOf(
     "hx_tradingview_ic_patches.xml",
     "hx_tradingview_ic_community.xml",
     "hx_tradingview_ic_reset.xml",
-    "hx_tradingview_ic_info.xml",
     "hx_tradingview_ic_brokers.xml",
     "hx_tradingview_ic_refer.xml",
     "hx_tradingview_ic_rate.xml",
@@ -48,14 +50,6 @@ private val ICON_RESOURCES = arrayOf(
     "hx_tradingview_ic_blur.xml",
     "hx_tradingview_ic_opacity.xml",
     "hx_tradingview_ic_labels.xml",
-    "hx_tradingview_ic_analytics.xml",
-    "hx_tradingview_ic_login.xml",
-    "hx_tradingview_ic_gms.xml",
-    "hx_tradingview_ic_ads.xml",
-    "hx_tradingview_ic_promotions.xml",
-    "hx_tradingview_ic_skip_tour.xml",
-    "hx_tradingview_ic_sign_up.xml",
-    "hx_tradingview_ic_chart.xml",
     "hx_tradingview_ic_tune.xml",
 )
 
@@ -71,7 +65,7 @@ internal fun isSwitchOn(register: Int, settingKey: String) =
     """
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(tradingviewSettingsExtensionPatch)
+    dependsOn(tradingviewSettingsExtensionPatch, sharedPatchesAboutExtensionPatch)
 
     execute {
         val match = SettingsMenuSelectionFingerprint.matchOrNull()
@@ -104,6 +98,7 @@ internal val patchesSettingsPatch = patch {
             anchor.parentNode.insertBefore(entry, anchor.nextSibling)
             identifier
         }
+        addAboutRow(AppCompatibilities.TRADINGVIEW)
         copyResources(
             "tradingview",
             ResourceGroup("drawable", *ICON_RESOURCES, *FLOATING_BAR_ICONS.map { "hx_tradingview_ic_$it.xml" }.toTypedArray()),
