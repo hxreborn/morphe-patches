@@ -32,9 +32,9 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import java.util.logging.Logger
 
-private const val SPLIT_TUNNELING_RULES = "Lapp/hxreborn/extension/protonvpn/SplitTunnelingRules;"
-private const val SPLIT_TUNNELING_RULE_ROWS = "Lapp/hxreborn/extension/protonvpn/SplitTunnelingRuleRows;"
-private const val SPLIT_TUNNELING_RECONNECT = "Lapp/hxreborn/extension/protonvpn/SplitTunnelingReconnect;"
+private const val SPLIT_TUNNELING_RULES = "Lapp/hxreborn/extension/protonvpn/splittunneling/SplitTunnelingRules;"
+private const val SPLIT_TUNNELING_RULE_ROWS = "Lapp/hxreborn/extension/protonvpn/splittunneling/SplitTunnelingRuleRows;"
+private const val SPLIT_TUNNELING_RECONNECT = "Lapp/hxreborn/extension/protonvpn/splittunneling/SplitTunnelingReconnect;"
 private const val CAPTURE_RESULT_HANDLER = "$SPLIT_TUNNELING_RECONNECT->captureResultHandler(Ljava/lang/Object;)V"
 private const val WITH_MATCHING_APPS =
     "${SPLIT_TUNNELING_RULES}->withMatchingApps(Ljava/util/List;)Ljava/util/List;"

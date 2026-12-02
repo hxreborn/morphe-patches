@@ -9,7 +9,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.protonmail.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.extension.protonWebSettingsThemeExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/protonmail/WebSettingsTheme;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/protonmail/theme/webview/WebSettingsTheme;"
 
 internal val webSettingsThemePatch = patch {
     dependsOn(protonWebSettingsThemeExtensionPatch)

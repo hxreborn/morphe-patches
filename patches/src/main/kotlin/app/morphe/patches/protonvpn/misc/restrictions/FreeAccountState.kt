@@ -27,9 +27,9 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import app.morphe.patches.shared.misc.extension.protonFreeServerLocationsExtensionPatch
 import app.morphe.patches.shared.misc.extension.protonMembersExtensionPatch
 
-private const val FREE_ACCOUNT = "Lapp/hxreborn/extension/protonvpn/FreeAccount;"
-private const val USER_INFO_BRIDGE = "Lapp/hxreborn/extension/protonvpn/FreeAccountUserInfo;"
-private const val VPN_USER_BRIDGE = "Lapp/hxreborn/extension/protonvpn/FreeAccountVpnUser;"
+private const val FREE_ACCOUNT = "Lapp/hxreborn/extension/protonvpn/restrictions/FreeAccount;"
+private const val USER_INFO_BRIDGE = "Lapp/hxreborn/extension/protonvpn/restrictions/FreeAccountUserInfo;"
+private const val VPN_USER_BRIDGE = "Lapp/hxreborn/extension/protonvpn/restrictions/FreeAccountVpnUser;"
 
 private val stateFlowInvokes = listOf(Opcode.INVOKE_INTERFACE, Opcode.INVOKE_VIRTUAL)
 

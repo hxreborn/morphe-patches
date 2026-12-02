@@ -24,8 +24,8 @@ import java.util.List;
 
 import android.view.View;
 
-import app.hxreborn.extension.proton.SettingsScreen;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
+import app.hxreborn.extension.proton.settings.SettingsScreen;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")

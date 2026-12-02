@@ -30,7 +30,7 @@ private const val CONTAINER_AND_INDICATOR_COLOR_REGISTERS = 4
 private const val TONE_WITH_MAX_CHROMA_REGISTERS = 5
 private const val TONE_WITH_MAX_CHROMA_STUB_REGISTERS = 3
 private const val LOADING_INDICATOR_CONTAINER_CLASS =
-    "Lapp/hxreborn/extension/protonauthenticator/LoadingIndicatorContainer;"
+    "Lapp/hxreborn/extension/protonauthenticator/loading/LoadingIndicatorContainer;"
 
 @Suppress("unused")
 val loadingIndicatorPatch: Patch = patch(

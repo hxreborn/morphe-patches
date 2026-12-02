@@ -88,5 +88,5 @@ internal fun transformBrandColors(colors: Collection<Long>) {
     }
 
     markFeaturePatched(ACCENT_COLOR_CLASS)
-    showSettingsRows("addAccentColorRows", "${PROTON_EXTENSION_PACKAGE}AccentColorRows;")
+    showSettingsRows("addAccentColorRows", "${PROTON_EXTENSION_PACKAGE}accent/AccentColorRows;")
 }

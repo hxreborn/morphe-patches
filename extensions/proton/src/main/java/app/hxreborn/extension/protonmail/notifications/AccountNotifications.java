@@ -30,7 +30,7 @@ import android.util.Log;
 import app.morphe.extension.shared.Utils;
 
 import app.hxreborn.extension.proton.PatchSettings;
-import app.hxreborn.extension.protonmail.UniffiCalls;
+import app.hxreborn.extension.protonmail.uniffi.UniffiCalls;
 
 @SuppressWarnings("unused")
 public final class AccountNotifications {

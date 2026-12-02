@@ -38,8 +38,8 @@ import org.robolectric.RobolectricTestRunner;
 
 import app.hxreborn.extension.proton.PatchSettings;
 import app.hxreborn.extension.proton.PatchedBuild;
-import app.hxreborn.extension.proton.RecordingSettingsScreen;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
+import app.hxreborn.extension.proton.settings.RecordingSettingsScreen;
 
 @RunWith(RobolectricTestRunner.class)
 public final class AccountNotificationsTest {

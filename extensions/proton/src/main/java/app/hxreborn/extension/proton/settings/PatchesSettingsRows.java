@@ -24,7 +24,7 @@ import android.content.Context;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 
-import app.hxreborn.extension.proton.SwitchStyle;
+import app.hxreborn.extension.proton.materialswitch.SwitchStyle;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;

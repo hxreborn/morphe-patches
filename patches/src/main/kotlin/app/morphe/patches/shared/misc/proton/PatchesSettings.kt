@@ -37,9 +37,9 @@ import org.w3c.dom.Element
 private val logger = Logger.getLogger("PatchesSettings")
 
 internal const val SETTINGS_ROW_TITLE = "hxreborn patches"
-private const val SETTINGS_ACTIVITY_CLASS = "app.hxreborn.extension.proton.PatchesSettingsActivity"
+private const val SETTINGS_ACTIVITY_CLASS = "app.hxreborn.extension.proton.settings.PatchesSettingsActivity"
 private const val BUNDLE_VERSION_RESOURCE = "/proton-bundle-version.txt"
-private const val PATCHES_THEME_CLASS = "${PROTON_EXTENSION_PACKAGE}PatchesTheme;"
+private const val PATCHES_THEME_CLASS = "${PROTON_EXTENSION_PACKAGE}theme/PatchesTheme;"
 private const val APP_COMPAT_MODE_NIGHT_NO = 1
 private const val APP_COMPAT_MODE_NIGHT_YES = 2
 private val ICON_RESOURCES = arrayOf(

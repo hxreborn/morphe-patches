@@ -40,8 +40,8 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import app.morphe.patches.shared.misc.extension.protonMaterial3SwitchesExtensionPatch
 
-private const val SWITCH_THUMB_ICON_CLASS = "Lapp/hxreborn/extension/protonvpn/SwitchThumbIcon;"
-private const val VIEW_SWITCH_STYLE_CLASS = "Lapp/hxreborn/extension/protonvpn/ViewSwitchStyle;"
+private const val SWITCH_THUMB_ICON_CLASS = "Lapp/hxreborn/extension/protonvpn/theme/SwitchThumbIcon;"
+private const val VIEW_SWITCH_STYLE_CLASS = "Lapp/hxreborn/extension/protonvpn/theme/ViewSwitchStyle;"
 private const val THUMB_CONTENT_PARAMETER = 3
 private const val SWITCH_COLORS_PARAMETER = 5
 private const val THUMB_CONTENT_DEFAULT_BIT = 0x8

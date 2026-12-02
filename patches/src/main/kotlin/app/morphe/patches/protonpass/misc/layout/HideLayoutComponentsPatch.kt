@@ -15,7 +15,7 @@ import app.morphe.patches.shared.misc.proton.markFeaturePatched
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.proton.returnVoidWhen
 
-private const val LAYOUT_COMPONENTS_CLASS = "Lapp/hxreborn/extension/protonpass/LayoutComponents;"
+private const val LAYOUT_COMPONENTS_CLASS = "Lapp/hxreborn/extension/protonpass/layout/LayoutComponents;"
 
 @Suppress("unused")
 val hideLayoutComponentsPatch: Patch = patch(

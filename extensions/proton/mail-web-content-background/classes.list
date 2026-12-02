@@ -1,2 +1,2 @@
-app/hxreborn/extension/protonmail/WebContentBackground
-app/hxreborn/extension/protonmail/WebContentBackground$BackgroundReplacingInputStream
+app/hxreborn/extension/protonmail/theme/webview/WebContentBackground
+app/hxreborn/extension/protonmail/theme/webview/WebContentBackground$BackgroundReplacingInputStream

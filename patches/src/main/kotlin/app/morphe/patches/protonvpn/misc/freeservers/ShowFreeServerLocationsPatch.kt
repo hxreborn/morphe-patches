@@ -35,7 +35,7 @@ import app.morphe.patches.shared.misc.extension.protonFreeServerLocationsExtensi
 import java.util.logging.Logger
 
 private val logger = Logger.getLogger("app.morphe.patches.protonvpn.misc.freeservers")
-private const val FREE_SERVER_LOCATIONS = "Lapp/hxreborn/extension/protonvpn/FreeServerLocations;"
+private const val FREE_SERVER_LOCATIONS = "Lapp/hxreborn/extension/protonvpn/freeservers/FreeServerLocations;"
 
 @Suppress("unused")
 val showFreeServerLocationsPatch: Patch = patch(

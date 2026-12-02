@@ -33,7 +33,7 @@ import android.view.animation.PathInterpolator;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
-import app.hxreborn.extension.proton.PatchesTheme;
+import app.hxreborn.extension.proton.theme.PatchesTheme;
 import app.hxreborn.extension.shared.Dimensions;
 import app.hxreborn.extension.shared.glass.GlassPreview;
 

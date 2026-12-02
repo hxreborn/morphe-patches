@@ -32,7 +32,7 @@ public final class PatchSettings {
 
     }
 
-    static boolean isFeatureEnabled(boolean patched, String key) {
+    public static boolean isFeatureEnabled(boolean patched, String key) {
         return patched && isEnabled(key, true);
     }
 

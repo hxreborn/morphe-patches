@@ -1,6 +1,6 @@
-app/hxreborn/extension/protonmail/LabelFirstPageSync
-app/hxreborn/extension/protonmail/ScheduledDeletion
-app/hxreborn/extension/protonmail/ScheduledDeletionBanner
-app/hxreborn/extension/protonmail/ScheduledDeletionEditor
-app/hxreborn/extension/protonmail/ScheduledDeletionEditor$LabelSection
-app/hxreborn/extension/protonmail/ScheduledDeletionSettings
+app/hxreborn/extension/protonmail/scheduleddeletion/LabelFirstPageSync
+app/hxreborn/extension/protonmail/scheduleddeletion/ScheduledDeletion
+app/hxreborn/extension/protonmail/scheduleddeletion/ScheduledDeletionBanner
+app/hxreborn/extension/protonmail/scheduleddeletion/ScheduledDeletionEditor
+app/hxreborn/extension/protonmail/scheduleddeletion/ScheduledDeletionEditor$LabelSection
+app/hxreborn/extension/protonmail/scheduleddeletion/ScheduledDeletionSettings

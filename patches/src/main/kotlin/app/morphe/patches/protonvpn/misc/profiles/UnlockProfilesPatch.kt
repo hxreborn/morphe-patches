@@ -23,7 +23,7 @@ import app.morphe.patches.shared.misc.proton.markPatchApplied
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.protonFreeServerLocationsExtensionPatch
 
-private const val FREE_SERVER_LOCATIONS = "Lapp/hxreborn/extension/protonvpn/FreeServerLocations;"
+private const val FREE_SERVER_LOCATIONS = "Lapp/hxreborn/extension/protonvpn/freeservers/FreeServerLocations;"
 
 @Suppress("unused")
 val unlockProfilesPatch: Patch = patch(

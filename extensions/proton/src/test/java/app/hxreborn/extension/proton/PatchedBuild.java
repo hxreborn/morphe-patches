@@ -21,9 +21,15 @@
 package app.hxreborn.extension.proton;
 
 import android.content.Context;
-import app.hxreborn.extension.protonmail.MailSettings;
-import app.hxreborn.extension.protonpass.PassSettings;
-import app.hxreborn.extension.protonvpn.VpnSettings;
+import app.hxreborn.extension.proton.accent.AccentColor;
+import app.hxreborn.extension.proton.loading.LoadingIndicator;
+import app.hxreborn.extension.proton.materialswitch.MaterialSwitches;
+import app.hxreborn.extension.proton.settings.AppliedPatches;
+import app.hxreborn.extension.proton.theme.AmoledTheme;
+import app.hxreborn.extension.proton.upselling.UpsellingVisibility;
+import app.hxreborn.extension.protonmail.settings.MailSettings;
+import app.hxreborn.extension.protonpass.settings.PassSettings;
+import app.hxreborn.extension.protonvpn.settings.VpnSettings;
 import app.morphe.extension.shared.Utils;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Implementation;

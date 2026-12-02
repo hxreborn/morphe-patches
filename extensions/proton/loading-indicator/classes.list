@@ -1,6 +1,6 @@
-app/hxreborn/extension/proton/LoadingIndicator
-app/hxreborn/extension/proton/LoadingIndicator$FactoryHandler
-app/hxreborn/extension/proton/LoadingIndicator$UpdateHandler
-app/hxreborn/extension/proton/LoadingIndicatorRows
-app/hxreborn/extension/shared/LoadingIndicatorView
-app/hxreborn/extension/shared/LoadingIndicatorView$1
+app/hxreborn/extension/proton/loading/LoadingIndicator
+app/hxreborn/extension/proton/loading/LoadingIndicator$FactoryHandler
+app/hxreborn/extension/proton/loading/LoadingIndicator$UpdateHandler
+app/hxreborn/extension/proton/loading/LoadingIndicatorRows
+app/hxreborn/extension/proton/loading/LoadingIndicatorView
+app/hxreborn/extension/proton/loading/LoadingIndicatorView$1

@@ -34,7 +34,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.proton.PatchesTheme;
+import app.hxreborn.extension.proton.theme.PatchesTheme;
 import app.hxreborn.extension.shared.Dimensions;
 import app.hxreborn.extension.shared.glass.LabelsSetting;
 import app.hxreborn.extension.shared.glass.TabRowFactory;

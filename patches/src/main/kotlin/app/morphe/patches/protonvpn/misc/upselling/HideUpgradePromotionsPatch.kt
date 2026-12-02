@@ -36,7 +36,7 @@ import app.morphe.patches.shared.misc.extension.protonMembersExtensionPatch
 import java.util.logging.Logger
 
 private val logger = Logger.getLogger("app.morphe.patches.protonvpn.misc.upselling")
-private const val PROMOTIONS_CLASS = "Lapp/hxreborn/extension/protonvpn/Promotions;"
+private const val PROMOTIONS_CLASS = "Lapp/hxreborn/extension/protonvpn/upselling/Promotions;"
 private const val IS_HIDDEN = "$UPSELLING_VISIBILITY_CLASS->isHidden()Z"
 
 @Suppress("unused")

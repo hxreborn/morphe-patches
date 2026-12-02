@@ -27,7 +27,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstructio
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-internal const val LOADING_INDICATOR_CLASS = "${PROTON_EXTENSION_PACKAGE}LoadingIndicator;"
+internal const val LOADING_INDICATOR_CLASS = "${PROTON_EXTENSION_PACKAGE}loading/LoadingIndicator;"
 internal const val SHOW_LOADING_INDICATOR = "$LOADING_INDICATOR_CLASS->show(Ljava/lang/Object;ZF)V"
 private const val SHOW_LOADING_PROGRESS = "$LOADING_INDICATOR_CLASS->showProgress(Ljava/lang/Object;F)V"
 private const val CONTAINER_SIZE = "$LOADING_INDICATOR_CLASS->containerSize(F)F"

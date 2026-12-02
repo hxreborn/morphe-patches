@@ -44,7 +44,7 @@ import app.morphe.patches.shared.misc.extension.protonUnlockConnectionPreference
 import java.util.logging.Logger
 
 private val logger = Logger.getLogger("app.morphe.patches.protonvpn.misc.connectionpreferences")
-private const val EXCLUDED_LOCATIONS_CLASS = "Lapp/hxreborn/extension/protonvpn/ExcludedLocations;"
+private const val EXCLUDED_LOCATIONS_CLASS = "Lapp/hxreborn/extension/protonvpn/connectionpreferences/ExcludedLocations;"
 private const val WRAPPED_VPN_USER_ARGUMENT = 2
 private const val WRAPPED_EXCLUDED_LOCATIONS_ARGUMENT = 5
 private const val SELECTOR_VPN_USER_ARGUMENT = 2

@@ -23,8 +23,8 @@ import app.morphe.patches.shared.misc.proton.markPatchApplied
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val BANNER_CLASS = "Lapp/hxreborn/extension/protonmail/ScheduledDeletionBanner;"
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/protonmail/ScheduledDeletion;"
+private const val BANNER_CLASS = "Lapp/hxreborn/extension/protonmail/scheduleddeletion/ScheduledDeletionBanner;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/protonmail/scheduleddeletion/ScheduledDeletion;"
 
 private val scheduledDeletionStringsPatch = patch {
     execute {
@@ -64,7 +64,7 @@ val scheduledDeletionPatch: Patch = patch(
 
     execute {
         markPatchApplied(MAIL_SETTINGS_CLASS, "scheduledDeletion", scheduledDeletionPatch)
-        forwardStub(MAIL_SETTINGS_CLASS, "addScheduledDeletionRows", "Lapp/hxreborn/extension/protonmail/ScheduledDeletionRows;")
+        forwardStub(MAIL_SETTINGS_CLASS, "addScheduledDeletionRows", "Lapp/hxreborn/extension/protonmail/scheduleddeletion/ScheduledDeletionRows;")
         answerAutoDeleteBannerCheck("isScheduled", "$BANNER_CLASS->isScheduled()Z")
 
         AutoDeleteBannerTextFingerprint.match().let { match ->

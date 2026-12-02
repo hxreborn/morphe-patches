@@ -18,7 +18,7 @@ import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.extension.protonMaterialSwitchViewExtensionPatch
 import app.morphe.patches.shared.misc.extension.protonWebMaterialSwitchExtensionPatch
 
-private const val EXTENSION_CLASS = "${PROTON_EXTENSION_PACKAGE}WebMaterialSwitch;"
+private const val EXTENSION_CLASS = "${PROTON_EXTENSION_PACKAGE}materialswitch/WebMaterialSwitch;"
 private const val COMPOSER_PARAMETER = 4
 
 private fun drawNativeSwitchesAsViews() {

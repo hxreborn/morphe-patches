@@ -39,9 +39,9 @@ import android.widget.RadioButton;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.proton.AccentColor;
-import app.hxreborn.extension.proton.PatchesDialog;
-import app.hxreborn.extension.proton.PatchesTheme;
+import app.hxreborn.extension.proton.accent.AccentColor;
+import app.hxreborn.extension.proton.settings.PatchesDialog;
+import app.hxreborn.extension.proton.theme.PatchesTheme;
 
 public final class AvatarSwitchStyleDialog {
 
