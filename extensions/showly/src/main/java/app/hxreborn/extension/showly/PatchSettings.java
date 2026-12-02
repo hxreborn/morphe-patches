@@ -30,6 +30,8 @@ public final class PatchSettings {
 
     public static final String FLOATING_NAVIGATION_BAR = "floating_navigation_bar";
 
+    public static final String GLASS_SEARCH_BAR = "glass_search_bar";
+
     static final String PREFERENCES_NAME = "hx_showly_patches";
 
     private PatchSettings() {
@@ -45,6 +47,14 @@ public final class PatchSettings {
 
     public static void setFloatingNavigationBarEnabled(Context context, boolean enabled) {
         preferences(context).edit().putBoolean(FLOATING_NAVIGATION_BAR, enabled).apply();
+    }
+
+    public static boolean isGlassSearchBarEnabled(Context context) {
+        return preferences(context).getBoolean(GLASS_SEARCH_BAR, true);
+    }
+
+    public static void setGlassSearchBarEnabled(Context context, boolean enabled) {
+        preferences(context).edit().putBoolean(GLASS_SEARCH_BAR, enabled).apply();
     }
 
     @SuppressLint("ApplySharedPref")

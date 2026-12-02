@@ -47,6 +47,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String NAVIGATION_BAR_ICON = "hx_showly_ic_tune";
 
+    private static final String GLASS_SEARCH_BAR_ICON = "hx_showly_ic_search";
+
+    private static final String GLASS_SEARCH_BAR_TITLE = "Glass search bar";
+
+    private static final String GLASS_SEARCH_BAR_DESCRIPTION = "Uses the navigation bar glass for the search bar.";
+
     private static volatile int hostNightMode = Configuration.UI_MODE_NIGHT_UNDEFINED;
 
     private SettingsStyle style;
@@ -130,6 +136,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             this.rows.pageRow(card, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
                     this::openNavigationBar);
         }
+        this.rows.switchRow(card, GLASS_SEARCH_BAR_ICON, GLASS_SEARCH_BAR_TITLE, GLASS_SEARCH_BAR_DESCRIPTION,
+                PatchSettings.isGlassSearchBarEnabled(this),
+                setting(PatchSettings.GLASS_SEARCH_BAR, RestartPolicy.ON_LEAVE,
+                        () -> PatchSettings.isGlassSearchBarEnabled(this)),
+                (checked) -> PatchSettings.setGlassSearchBarEnabled(this, checked));
     }
 
     private void openNavigationBar() {

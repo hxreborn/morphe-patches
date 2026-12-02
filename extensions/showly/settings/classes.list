@@ -1,4 +1,5 @@
 app/hxreborn/extension/showly/navigation/FloatingNavigationBar
+app/hxreborn/extension/showly/navigation/GlassSearchBar
 app/hxreborn/extension/showly/navigation/NavigationBarPreview
 app/hxreborn/extension/showly/navigation/NavigationBarSetting
 app/hxreborn/extension/showly/PatchSettings

@@ -45,6 +45,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_showly_ic_patches.xml",
     "hx_showly_ic_premium.xml",
     "hx_showly_ic_reset.xml",
+    "hx_showly_ic_search.xml",
     "hx_showly_ic_tune.xml",
 )
 private val settingsHostActivity = ComponentHost(
