@@ -11,7 +11,7 @@ import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.ultimateguitar.misc.pairip.restoreVirtualizedMethodsPatch
 import app.morphe.patches.shared.misc.extension.ultimateguitarUnlockPremiumExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/ultimateguitar/ApiResponseRewriter;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/ultimateguitar/premium/ApiResponseRewriter;"
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(

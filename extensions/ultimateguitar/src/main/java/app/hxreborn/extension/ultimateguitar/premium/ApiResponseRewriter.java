@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimateguitar;
+package app.hxreborn.extension.ultimateguitar.premium;
 
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
