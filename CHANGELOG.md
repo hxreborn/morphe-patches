@@ -1,3 +1,9 @@
+## [1.95.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.2...v1.95.0-dev.3) (2026-12-02)
+
+### Bug Fixes
+
+* **Proton - Floating navigation bar:** pass side taps to the page ([65ee00d](https://github.com/hxreborn/morphe-patches/commit/65ee00d623ee83a57ef5e08d35e1c6d0c4d37cf3))
+
 ## [1.95.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.1...v1.95.0-dev.2) (2026-12-02)
 
 ### New Features
