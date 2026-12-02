@@ -1,3 +1,10 @@
+## [1.95.0-dev.14](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.13...v1.95.0-dev.14) (2026-12-02)
+
+### New Features
+
+* **TeraBox - Hide navigation buttons:** hide Home, Tera AI or Discover ([bf562fe](https://github.com/hxreborn/morphe-patches/commit/bf562fe2edea08914247a583b52f87a6fd2a25c3)), closes [#1282](https://github.com/hxreborn/morphe-patches/issues/1282)
+* **TeraBox - Start page:** open on Files instead of Home ([444b772](https://github.com/hxreborn/morphe-patches/commit/444b772e300bcbbf259d3b63bd346a2798c56239))
+
 ## [1.95.0-dev.13](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.12...v1.95.0-dev.13) (2026-12-02)
 
 ### Bug Fixes

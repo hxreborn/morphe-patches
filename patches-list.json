@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.95.0-dev.13",
+  "version": "1.95.0-dev.14",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -15026,6 +15026,80 @@
     },
     {
       "name": "Hide navigation buttons",
+      "description": "Removes Home, Tera AI or Discover from the bottom bar. Without Home, TeraBox opens on Files.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.dubox.drive",
+          "name": "TeraBox",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#226DF6",
+          "signatures": [
+            "b75fd2b70084d7e0813b8f74dd74b62ab79b2aa0ce1372331a1841bd88eed993"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.29.0",
+              "versionCodes": {
+                "ARM64_V8A": 710,
+                "ARMEABI_V7A": 710,
+                "X86_64": 710,
+                "X86": 710
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.0",
+              "versionCodes": {
+                "ARM64_V8A": 712,
+                "ARMEABI_V7A": 712,
+                "X86_64": 712,
+                "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hideHome",
+          "title": "Hide Home",
+          "description": "Removes Home from the bottom bar.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hideTeraAi",
+          "title": "Hide Tera AI",
+          "description": "Removes Tera AI from the bottom bar.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideDiscover",
+          "title": "Hide Discover",
+          "description": "Removes Discover from the bottom bar.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Hide navigation buttons",
       "description": "Hides the selected tabs from the bottom navigation bar.",
       "default": true,
       "category": null,
@@ -28200,6 +28274,65 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Start page",
+      "description": "Opens TeraBox on Home or Files.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.dubox.drive",
+          "name": "TeraBox",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#226DF6",
+          "signatures": [
+            "b75fd2b70084d7e0813b8f74dd74b62ab79b2aa0ce1372331a1841bd88eed993"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.29.0",
+              "versionCodes": {
+                "ARM64_V8A": 710,
+                "ARMEABI_V7A": 710,
+                "X86_64": 710,
+                "X86": 710
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.0",
+              "versionCodes": {
+                "ARM64_V8A": 712,
+                "ARMEABI_V7A": 712,
+                "X86_64": 712,
+                "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "startPage",
+          "title": "Start page",
+          "description": "The tab shown at launch until another is chosen in the patches menu.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "HOME",
+          "values": {
+            "Home": "HOME",
+            "Files": "FILES"
+          }
+        }
+      ]
     },
     {
       "name": "Stop firmware reminders",

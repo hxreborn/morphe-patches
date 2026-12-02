@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.95.0-dev.13](https://github.com/hxreborn/morphe-patches/releases/tag/v1.95.0-dev.13)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**690 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.95.0-dev.14](https://github.com/hxreborn/morphe-patches/releases/tag/v1.95.0-dev.14)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**692 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Featured apps
 
@@ -55,7 +55,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#showly-commichaldrabikshowly2"><img src="https://publicmetadata.co.uk/com.michaldrabik.showly2" width="40" height="40" align="top" alt=""><br>Showly</a><br><sub>1&nbsp;new&nbsp;patch<br>4&nbsp;improved<br>2&nbsp;fixed</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#patreon-compatreonandroid"><img src="https://publicmetadata.co.uk/com.patreon.android" width="40" height="40" align="top" alt=""><br>Patreon</a><br><sub>3&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#terabox-comduboxdrive"><img src="https://publicmetadata.co.uk/com.dubox.drive" width="40" height="40" align="top" alt=""><br>TeraBox</a><br><sub>3&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#terabox-comduboxdrive"><img src="https://publicmetadata.co.uk/com.dubox.drive" width="40" height="40" align="top" alt=""><br>TeraBox</a><br><sub>2&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 </table>
 
@@ -258,7 +258,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 190 | <img src="https://publicmetadata.co.uk/com.storywise.storywise" width="24" height="24" align="top" alt=""> [**Storywise**](PATCHES.md#storywise-comstorywisestorywise) | 3 | `1.0.3`, `1.0.5` | [`com.storywise.storywise`](https://play.google.com/store/apps/details?id=com.storywise.storywise) |
 | 191 | <img src="https://publicmetadata.co.uk/com.sygic.aura" width="24" height="24" align="top" alt=""> [**Sygic**](PATCHES.md#sygic-comsygicaura) | 2 | `26.6.1-120585`&nbsp;+2 | [`com.sygic.aura`](https://play.google.com/store/apps/details?id=com.sygic.aura) |
 | 192 | <img src="https://publicmetadata.co.uk/app.symfonik.music.player" width="24" height="24" align="top" alt=""> [**Symfonium**](PATCHES.md#symfonium-appsymfonikmusicplayer) | 1 | `14.0.0`, `14.1.0`&nbsp;+4 | [`app.symfonik.music.play…`](https://play.google.com/store/apps/details?id=app.symfonik.music.player "app.symfonik.music.player") |
-| 193 | <img src="https://publicmetadata.co.uk/com.dubox.drive" width="24" height="24" align="top" alt=""> [**TeraBox**](PATCHES.md#terabox-comduboxdrive) | 14 | `4.29.0`, `4.30.0` | [`com.dubox.drive`](https://play.google.com/store/apps/details?id=com.dubox.drive) |
+| 193 | <img src="https://publicmetadata.co.uk/com.dubox.drive" width="24" height="24" align="top" alt=""> [**TeraBox**](PATCHES.md#terabox-comduboxdrive) | 16 | `4.29.0`, `4.30.0` | [`com.dubox.drive`](https://play.google.com/store/apps/details?id=com.dubox.drive) |
 | 194 | <img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="24" height="24" align="top" alt=""> [**TradingView**](PATCHES.md#tradingview-comtradingviewtradingviewapp) | 13 | `1.20.86.0.10025…`&nbsp;+1 | [`com.tradingview.trading…`](https://play.google.com/store/apps/details?id=com.tradingview.tradingviewapp "com.tradingview.tradingviewapp") |
 | 195 | <img src="https://publicmetadata.co.uk/com.thetrainline" width="24" height="24" align="top" alt=""> [**Trainline**](PATCHES.md#trainline-comthetrainline) | 1 | `441.0.0.185329`&nbsp;+1 | [`com.thetrainline`](https://play.google.com/store/apps/details?id=com.thetrainline) |
 | 196 | <img src="https://publicmetadata.co.uk/com.droid27.transparentclockweather" width="24" height="24" align="top" alt=""> [**Transparent clock…**](PATCHES.md#transparent-clock--weather-comdroid27transparentclockweather "Transparent clock &amp; weather") | 2 | `9.19.0` | [`com.droid27.transparent…`](https://play.google.com/store/apps/details?id=com.droid27.transparentclockweather "com.droid27.transparentclockweather") |
