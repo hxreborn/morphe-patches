@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.liftoff.settings;
+package app.hxreborn.extension.shared.patchesmenu;
 
 import android.content.Context;
 import android.view.View;
@@ -35,21 +35,23 @@ import org.robolectric.annotation.Config;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 36 }, manifest = Config.NONE)
-@SuppressWarnings("deprecation")
-public final class AppliedPatchRowsTest {
+public final class SettingsRowsTest {
 
     private static final String TITLE = "Applied feature";
 
     private static final String DESCRIPTION = "Explains the selected feature. Includes its full caveat on another line. Needs no shortened text.";
 
-    private static final String ICON = "hx_liftoff_ic_premium";
-
     private static final float EXPANDED_ROTATION = 180f;
+
+    private static final int CHEVRON_ICON = android.R.drawable.arrow_down_float;
+
+    private static final int TEXT_COLOR = android.R.color.black;
 
     @Test
     public void expandDescriptionWithAccessibleState() {
-        LinearLayout row = row(DESCRIPTION);
+        LinearLayout row = expandableRow(DESCRIPTION);
         TextView details = (TextView) labels(row).getChildAt(1);
+        Assert.assertEquals(TITLE, ((TextView) labels(row).getChildAt(0)).getText().toString());
         ImageView chevron = chevron(row);
         Assert.assertEquals(View.GONE, details.getVisibility());
         Assert.assertEquals(0f, chevron.getRotation(), 0f);
@@ -66,7 +68,7 @@ public final class AppliedPatchRowsTest {
 
     @Test
     public void collapseDescriptionWithAccessibleState() {
-        LinearLayout row = row(DESCRIPTION);
+        LinearLayout row = expandableRow(DESCRIPTION);
         row.performClick();
 
         row.performClick();
@@ -79,7 +81,7 @@ public final class AppliedPatchRowsTest {
     @Test
     public void omitExpansionWhenDescriptionIsMissing() {
         for (String description : new String[] { null, "" }) {
-            LinearLayout row = row(description);
+            LinearLayout row = expandableRow(description);
             Assert.assertFalse(row.isClickable());
             Assert.assertFalse(row.performClick());
             Assert.assertEquals(View.GONE, chevron(row).getVisibility());
@@ -87,12 +89,24 @@ public final class AppliedPatchRowsTest {
         }
     }
 
-    private LinearLayout row(String description) {
-        Context context = RuntimeEnvironment.getApplication();
-        SettingsRows rows = new SettingsRows(context, new SettingsStyle(context, new TextView(context)));
+    private static LinearLayout expandableRow(String description) {
+        SettingsRows rows = rows();
         LinearLayout card = rows.card();
-        rows.expandableRow(card, ICON, TITLE, description);
+        rows.expandableRow(card, TITLE, description, CHEVRON_ICON);
         return (LinearLayout) card.getChildAt(0);
+    }
+
+    private static SettingsRows rows() {
+        Context context = RuntimeEnvironment.getApplication();
+        SettingsStyle style = new SettingsStyle(context, false, TEXT_COLOR, TEXT_COLOR, TEXT_COLOR, TEXT_COLOR,
+                TEXT_COLOR) {
+            @Override
+            protected int backIconResource() {
+                return 0;
+            }
+        };
+        return new SettingsRows(context, style) {
+        };
     }
 
     private static LinearLayout labels(LinearLayout row) {

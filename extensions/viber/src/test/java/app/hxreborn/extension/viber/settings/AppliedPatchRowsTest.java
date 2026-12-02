@@ -24,7 +24,6 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.ColorDrawable;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -46,11 +45,7 @@ import app.hxreborn.extension.viber.PatchSetting;
 @SuppressWarnings("deprecation")
 public final class AppliedPatchRowsTest {
 
-    private static final String TITLE = "Applied feature";
-
     private static final String DESCRIPTION = "Explains the selected feature. Includes its full caveat on another line. Needs no shortened text.";
-
-    private static final float EXPANDED_ROTATION = 180f;
 
     private static final int NARROW_ROW_WIDTH_PX = 320;
 
@@ -87,55 +82,6 @@ public final class AppliedPatchRowsTest {
             Assert.assertEquals(0, description.getLayout().getEllipsisCount(line));
         }
         Assert.assertTrue(description.getHeight() >= description.getLayout().getHeight());
-    }
-
-    @Test
-    public void expandDescriptionWithAccessibleState() {
-        LinearLayout row = row(DESCRIPTION);
-        TextView details = (TextView) ((LinearLayout) row.getChildAt(1)).getChildAt(1);
-        ImageView chevron = (ImageView) row.getChildAt(2);
-        Assert.assertEquals(View.GONE, details.getVisibility());
-        Assert.assertEquals(0f, chevron.getRotation(), 0f);
-        Assert.assertEquals(TITLE + ". Collapsed.", row.getContentDescription());
-
-        row.performClick();
-
-        Assert.assertEquals(View.VISIBLE, details.getVisibility());
-        Assert.assertEquals(DESCRIPTION, details.getText().toString());
-        Assert.assertNull(details.getEllipsize());
-        Assert.assertEquals(EXPANDED_ROTATION, chevron.getRotation(), 0f);
-        Assert.assertEquals(TITLE + ". Expanded. " + DESCRIPTION, row.getContentDescription());
-    }
-
-    @Test
-    public void collapseDescriptionWithAccessibleState() {
-        LinearLayout row = row(DESCRIPTION);
-        row.performClick();
-
-        row.performClick();
-
-        Assert.assertEquals(View.GONE, ((LinearLayout) row.getChildAt(1)).getChildAt(1).getVisibility());
-        Assert.assertEquals(0f, row.getChildAt(2).getRotation(), 0f);
-        Assert.assertEquals(TITLE + ". Collapsed.", row.getContentDescription());
-    }
-
-    @Test
-    public void omitExpansionWhenDescriptionIsMissing() {
-        for (String description : new String[] { null, "" }) {
-            LinearLayout row = row(description);
-            Assert.assertFalse(row.isClickable());
-            Assert.assertFalse(row.performClick());
-            Assert.assertEquals(View.GONE, row.getChildAt(2).getVisibility());
-            Assert.assertEquals(TITLE, row.getContentDescription());
-        }
-    }
-
-    private LinearLayout row(String description) {
-        Context context = RuntimeEnvironment.getApplication();
-        SettingsRows rows = new SettingsRows(context, new SettingsStyle(context));
-        LinearLayout card = rows.card();
-        rows.expandableRow(card, "hx_viber_ic_remove_chat_payments", TITLE, description, 0);
-        return (LinearLayout) card.getChildAt(0);
     }
 
     @Implements(value = SettingsStyle.class, isInAndroidSdk = false)
