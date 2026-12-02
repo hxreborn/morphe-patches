@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-02T03:23:06",
-  "description": "## [1.95.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.6...v1.95.0-dev.7) (2026-12-02)\n\n### Bug Fixes\n\n* **Liftoff - Patches menu:** skip restart prompt after empty reset ([26c6b78](https://github.com/hxreborn/morphe-patches/commit/26c6b785d90ba172b89fe7b24e069f3a6aa6edd8))\n* **TeraBox - Patches menu:** skip restart prompt after empty reset ([88022e3](https://github.com/hxreborn/morphe-patches/commit/88022e3e609e4fa5c506f2139eb8447dbc383e70))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.95.0-dev.7/patches-1.95.0-dev.7.mpp",
+  "created_at": "2026-12-02T03:41:00",
+  "description": "## [1.95.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.7...v1.95.0-dev.8) (2026-12-02)\n\n### Bug Fixes\n\n* **Pepper - Disable analytics:** apply on older app versions ([b891812](https://github.com/hxreborn/morphe-patches/commit/b8918122ee3076a564ea8fc621e3ea2c5d5e81d2))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.95.0-dev.8/patches-1.95.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "1.95.0-dev.7"
+  "version": "1.95.0-dev.8"
 }
