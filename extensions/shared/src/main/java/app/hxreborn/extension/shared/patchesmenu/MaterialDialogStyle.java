@@ -22,12 +22,15 @@ package app.hxreborn.extension.shared.patchesmenu;
 
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
+import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.Button;
+import android.widget.CheckedTextView;
+import android.widget.ListView;
 import android.widget.TextView;
 
 public final class MaterialDialogStyle {
@@ -73,6 +76,36 @@ public final class MaterialDialogStyle {
         }
         styleAction(dialog.getButton(AlertDialog.BUTTON_POSITIVE), style);
         styleAction(dialog.getButton(AlertDialog.BUTTON_NEGATIVE), style);
+        tintChoices(dialog, style);
+    }
+
+    public static void tintChoices(AlertDialog dialog, SettingsStyle style) {
+        ListView list = dialog.getListView();
+        if (list == null) {
+            return;
+        }
+        ColorStateList tint = new ColorStateList(new int[][] { { android.R.attr.state_checked }, {} },
+                new int[] { style.accent, style.secondaryText });
+        for (int index = 0; index < list.getChildCount(); index++) {
+            tintChoice(list.getChildAt(index), tint);
+        }
+        list.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener() {
+            @Override
+            public void onChildViewAdded(View parent, View child) {
+                tintChoice(child, tint);
+            }
+
+            @Override
+            public void onChildViewRemoved(View parent, View child) {
+            }
+        });
+    }
+
+    private static void tintChoice(View child, ColorStateList tint) {
+        if (child instanceof CheckedTextView choice) {
+            choice.setCompoundDrawableTintList(tint);
+            choice.setCheckMarkTintList(tint);
+        }
     }
 
     private static void styleAction(Button action, SettingsStyle style) {
