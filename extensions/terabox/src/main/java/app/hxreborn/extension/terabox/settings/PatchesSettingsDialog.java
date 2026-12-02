@@ -173,7 +173,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 RestartPolicy.LIVE);
         addSection(column, "Ads", ads);
         column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
-                () -> refreshContent(this.scroll), this::requestRestart)));
+                () -> refreshContent(this.scroll), this::requestRestartIfPending)));
         LinearLayout about = this.rows.card();
         this.rows.versionRows(about, "hx_terabox_ic_info", "hx_terabox_ic_patches", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);

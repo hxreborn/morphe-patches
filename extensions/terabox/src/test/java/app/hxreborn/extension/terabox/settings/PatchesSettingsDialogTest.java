@@ -201,14 +201,25 @@ public final class PatchesSettingsDialogTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void resetsSwitchesAndRequestsRestart() {
-        PatchSettings.setEnabled(AppliedPatches.REMOVE_RECENT_PANEL, false);
+        PatchSettings.setEnabled(AppliedPatches.HIDE_HOME_SHORTCUTS, false);
         showDialog();
         clickText("Reset to defaults");
         Assert.assertTrue(latestDialogTexts().contains("Reset to defaults?"));
         Assert.assertTrue(latestDialogTexts().contains("Restores every switch to its default."));
         clickText("Reset");
-        Assert.assertTrue(PatchSettings.isRecentPanelRemoved());
+        Assert.assertTrue(PatchSettings.isHomeShortcutsHidden());
         Assert.assertTrue(latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void skipsRestartPromptWhenResetChangesOnlyLiveSwitches() {
+        PatchSettings.setEnabled(AppliedPatches.REMOVE_RECENT_PANEL, false);
+        showDialog();
+        clickText("Reset to defaults");
+        clickText("Reset");
+        Assert.assertTrue(PatchSettings.isRecentPanelRemoved());
+        Assert.assertFalse(latestDialogTexts().contains("Restart required"));
     }
 
     @Test
