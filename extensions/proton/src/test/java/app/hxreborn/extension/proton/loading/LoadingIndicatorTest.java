@@ -35,6 +35,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.proton.PatchedBuild;
+import app.hxreborn.extension.shared.loading.LoadingIndicatorView;
 
 @RunWith(RobolectricTestRunner.class)
 public final class LoadingIndicatorTest {

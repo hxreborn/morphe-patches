@@ -89,6 +89,11 @@ internal val sharedLoadingIndicatorShapesExtensionPatch = patch {
     extendWith("extensions/hxreborn/shared-loading-indicator-shapes.mpe")
 }
 
+internal val sharedLoadingIndicatorViewExtensionPatch = patch {
+    dependsOn(sharedLoadingIndicatorShapesExtensionPatch)
+    extendWith("extensions/hxreborn/shared-loading-indicator-view.mpe")
+}
+
 internal val sharedGlassNavigationExtensionPatch = patch {
     dependsOn(sharedDimensionsExtensionPatch, sharedNightModeExtensionPatch, sharedPatchesMenuExtensionPatch)
     extendWith("extensions/hxreborn/shared-glass-navigation.mpe")

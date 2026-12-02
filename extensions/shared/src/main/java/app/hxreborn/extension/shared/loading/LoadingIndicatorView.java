@@ -9,7 +9,7 @@
  * lib/java/com/google/android/material/loadingindicator/LoadingIndicatorAnimatorDelegate.java and
  * lib/java/com/google/android/material/loadingindicator/LoadingIndicatorDrawingDelegate.java
  */
-package app.hxreborn.extension.proton.loading;
+package app.hxreborn.extension.shared.loading;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -18,8 +18,6 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
-
-import app.hxreborn.extension.shared.loading.LoadingIndicatorShape;
 
 public final class LoadingIndicatorView extends View {
 
