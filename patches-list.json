@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.95.0-dev.16",
+  "version": "1.95.0-dev.17",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -9616,7 +9616,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier.",
+      "description": "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -9747,7 +9747,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier.",
+      "description": "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -9818,7 +9818,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier.",
+      "description": "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -10089,7 +10089,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating glass bar over the page, with an option for a glass search bar. Uses translucency on Android 13 and earlier.",
+      "description": "Shows the bottom tabs in a floating glass bar over the page, with an option for a glass search bar. Uses translucency on Android 11 and earlier.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -10133,7 +10133,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier.",
+      "description": "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier.",
       "default": false,
       "category": null,
       "compatiblePackages": [

@@ -1,3 +1,13 @@
+## [1.95.0-dev.17](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.16...v1.95.0-dev.17) (2026-12-02)
+
+### Bug Fixes
+
+* **Pepper - Floating navigation bar:** say blur needs Android 12 ([54194ed](https://github.com/hxreborn/morphe-patches/commit/54194ed51715288bf36569951640cc431cda3bf9))
+* **Proton - Floating navigation bar:** say blur needs Android 12 ([5f2bf98](https://github.com/hxreborn/morphe-patches/commit/5f2bf982a393d10e82cf8f62b9695e97ac1f9b49))
+* **Shared - Floating navigation bar:** blur the bar on Android 12 and 13 ([7d24e34](https://github.com/hxreborn/morphe-patches/commit/7d24e34682c6f4a11897023f7e077f062f123c90)), closes [#1283](https://github.com/hxreborn/morphe-patches/issues/1283)
+* **Showly - Floating navigation bar:** say blur needs Android 12 ([955c892](https://github.com/hxreborn/morphe-patches/commit/955c8920768fa6770641240abffd8bd5120f5f7d))
+* **TradingView - Floating navigation bar:** say blur needs Android 12 ([e1ca07c](https://github.com/hxreborn/morphe-patches/commit/e1ca07cdf8ea882deb9761d589a391a24fcef349))
+
 ## [1.95.0-dev.16](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.15...v1.95.0-dev.16) (2026-12-02)
 
 ### New Features
