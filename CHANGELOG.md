@@ -1,3 +1,9 @@
+## [1.96.0-dev.10](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.9...v1.96.0-dev.10) (2026-12-02)
+
+### Bug Fixes
+
+* **Proton Pass - Floating navigation bar:** remove the tab animation ([b54d27c](https://github.com/hxreborn/morphe-patches/commit/b54d27c194a7295524b3b2a313222e10a3191a7b)), closes [#1293](https://github.com/hxreborn/morphe-patches/issues/1293)
+
 ## [1.96.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.8...v1.96.0-dev.9) (2026-12-02)
 
 ### Bug Fixes
