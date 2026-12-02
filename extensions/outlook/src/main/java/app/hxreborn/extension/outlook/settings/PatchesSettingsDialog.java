@@ -20,9 +20,7 @@
  */
 package app.hxreborn.extension.outlook.settings;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.Collection;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -39,7 +37,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.outlook.BuildConfig;
+import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
@@ -161,22 +159,21 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
         LinearLayout mail = this.rows.card();
         if (AppliedPatches.isApplied(AppliedPatches.KEEP_MESSAGES_UNREAD)) {
-            this.rows.switchRow(mail, PatchIcons.UNREAD,
-                    AppliedPatches.name(AppliedPatches.KEEP_MESSAGES_UNREAD), KEEP_MESSAGES_UNREAD_SUMMARY,
-                    PatchSettings.isEnabled(PatchSettings.KEEP_MESSAGES_UNREAD),
+            this.rows.patchSwitchRow(mail, PatchIcons.UNREAD, AppliedPatches.name(AppliedPatches.KEEP_MESSAGES_UNREAD),
+                    KEEP_MESSAGES_UNREAD_SUMMARY, PatchSettings.isEnabled(PatchSettings.KEEP_MESSAGES_UNREAD),
                     setting(PatchSettings.KEEP_MESSAGES_UNREAD, RestartPolicy.LIVE,
                             () -> PatchSettings.isEnabled(PatchSettings.KEEP_MESSAGES_UNREAD)),
                     (enabled) -> PatchSettings.setEnabled(PatchSettings.KEEP_MESSAGES_UNREAD, enabled));
         }
         if (AppliedPatches.isApplied(AppliedPatches.REMOVE_INBOX_ADS)) {
-            this.rows.switchRow(mail, PatchIcons.ADS, AppliedPatches.name(AppliedPatches.REMOVE_INBOX_ADS),
+            this.rows.patchSwitchRow(mail, PatchIcons.ADS, AppliedPatches.name(AppliedPatches.REMOVE_INBOX_ADS),
                     REMOVE_INBOX_ADS_SUMMARY, PatchSettings.isEnabled(PatchSettings.REMOVE_INBOX_ADS),
                     setting(PatchSettings.REMOVE_INBOX_ADS, RestartPolicy.REQUIRED,
                             () -> PatchSettings.isEnabled(PatchSettings.REMOVE_INBOX_ADS)),
                     (enabled) -> saveOrRestore(PatchSettings.REMOVE_INBOX_ADS, enabled));
         }
         if (AppliedPatches.isApplied(AppliedPatches.OPEN_EMAIL_TEMPLATES)) {
-            this.rows.switchRow(mail, PatchIcons.TEMPLATES,
+            this.rows.patchSwitchRow(mail, PatchIcons.TEMPLATES,
                     AppliedPatches.name(AppliedPatches.OPEN_EMAIL_TEMPLATES), OPEN_EMAIL_TEMPLATES_SUMMARY,
                     PatchSettings.isEnabled(PatchSettings.OPEN_EMAIL_TEMPLATES),
                     setting(PatchSettings.OPEN_EMAIL_TEMPLATES, RestartPolicy.LIVE,
@@ -187,7 +184,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
         LinearLayout search = this.rows.card();
         if (AppliedPatches.isApplied(AppliedPatches.SELECT_MULTIPLE_SEARCH_RESULTS)) {
-            this.rows.switchRow(search, PatchIcons.SEARCH,
+            this.rows.patchSwitchRow(search, PatchIcons.SEARCH,
                     AppliedPatches.name(AppliedPatches.SELECT_MULTIPLE_SEARCH_RESULTS),
                     SELECT_MULTIPLE_SEARCH_RESULTS_SUMMARY,
                     PatchSettings.isEnabled(PatchSettings.SELECT_MULTIPLE_SEARCH_RESULTS),
@@ -199,16 +196,15 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
         LinearLayout app = this.rows.card();
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_COPILOT)) {
-            this.rows.switchRow(app, PatchIcons.COPILOT, AppliedPatches.name(AppliedPatches.HIDE_COPILOT),
+            this.rows.patchSwitchRow(app, PatchIcons.COPILOT, AppliedPatches.name(AppliedPatches.HIDE_COPILOT),
                     HIDE_COPILOT_SUMMARY, PatchSettings.isEnabled(PatchSettings.HIDE_COPILOT),
                     setting(PatchSettings.HIDE_COPILOT, RestartPolicy.REQUIRED,
                             () -> PatchSettings.isEnabled(PatchSettings.HIDE_COPILOT)),
                     (enabled) -> saveOrRestore(PatchSettings.HIDE_COPILOT, enabled));
         }
         if (AppliedPatches.isApplied(AppliedPatches.ADD_UNREAD_SHORTCUT)) {
-            this.rows.switchRow(app, PatchIcons.SHORTCUT,
-                    AppliedPatches.name(AppliedPatches.ADD_UNREAD_SHORTCUT), ADD_UNREAD_SHORTCUT_SUMMARY,
-                    PatchSettings.isEnabled(PatchSettings.ADD_UNREAD_SHORTCUT),
+            this.rows.patchSwitchRow(app, PatchIcons.SHORTCUT, AppliedPatches.name(AppliedPatches.ADD_UNREAD_SHORTCUT),
+                    ADD_UNREAD_SHORTCUT_SUMMARY, PatchSettings.isEnabled(PatchSettings.ADD_UNREAD_SHORTCUT),
                     setting(PatchSettings.ADD_UNREAD_SHORTCUT, RestartPolicy.LIVE,
                             () -> PatchSettings.isEnabled(PatchSettings.ADD_UNREAD_SHORTCUT)),
                     (enabled) -> {
@@ -220,8 +216,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
         LinearLayout navigation = this.rows.card();
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_NAVIGATION_BUTTONS)) {
-            LinearLayout calendarRow = this.rows.switchRow(navigation, PatchIcons.CALENDAR,
-                    HIDE_CALENDAR_TAB_TITLE, HIDE_CALENDAR_TAB_SUMMARY, PatchSettings.hideCalendarTab(),
+            LinearLayout calendarRow = this.rows.switchRow(navigation, PatchIcons.CALENDAR, HIDE_CALENDAR_TAB_TITLE,
+                    HIDE_CALENDAR_TAB_SUMMARY, PatchSettings.hideCalendarTab(),
                     setting(PatchSettings.HIDE_CALENDAR_TAB, RestartPolicy.REQUIRED,
                             () -> PatchSettings.isEnabled(PatchSettings.HIDE_CALENDAR_TAB)),
                     (enabled) -> saveOrRestore(PatchSettings.HIDE_CALENDAR_TAB, enabled));
@@ -246,29 +242,23 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
         column.addView(this.rows.resetButton(this::confirmReset));
 
-        LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, PatchIcons.INFO, PatchIcons.PATCHES, BuildConfig.BUNDLE_VERSION);
-        addSection(column, "About", about);
-
-        LinearLayout applied = this.rows.card();
-        for (String key : appliedKeys()) {
-            this.rows.patchRow(applied, PatchIcons.forApplied(key), AppliedPatches.name(key),
-                    AppliedPatches.description(key));
-        }
-        addSection(column, "Applied patches", applied);
+        this.rows.addAboutSection(column, aboutRows());
         return column;
     }
 
-    private static List<String> appliedKeys() {
-        List<String> keys = new ArrayList<>();
-        for (String key : AppliedPatches.keys()) {
-            if (AppliedPatches.isApplied(key)) {
-                keys.add(key);
-            }
-        }
-        Collections.sort(keys,
-                (first, second) -> AppliedPatches.name(first).compareToIgnoreCase(AppliedPatches.name(second)));
-        return keys;
+    @Override
+    public SettingsStyle style() {
+        return this.style;
+    }
+
+    @Override
+    public SettingsRows rows() {
+        return this.rows;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {

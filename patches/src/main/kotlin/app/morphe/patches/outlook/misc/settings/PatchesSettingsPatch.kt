@@ -17,8 +17,11 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegisters
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.extension.outlookSettingsExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.registerWidth
 import app.morphe.patches.shared.misc.smali.replaceStub
@@ -46,16 +49,11 @@ private val ICON_RESOURCES = arrayOf(
     "hx_outlook_ic_back.xml",
     "hx_outlook_ic_calendar.xml",
     "hx_outlook_ic_copilot.xml",
-    "hx_outlook_ic_gms.xml",
-    "hx_outlook_ic_info.xml",
     "hx_outlook_ic_navigation.xml",
-    "hx_outlook_ic_patches.xml",
     "hx_outlook_ic_reset.xml",
     "hx_outlook_ic_search.xml",
     "hx_outlook_ic_shortcut.xml",
-    "hx_outlook_ic_sign_in.xml",
     "hx_outlook_ic_templates.xml",
-    "hx_outlook_ic_themes.xml",
     "hx_outlook_ic_unread.xml",
 )
 
@@ -70,7 +68,7 @@ private const val COMPOSABLE_TRAILING_PARAMETERS = 3
 private val logger = Logger.getLogger("app.morphe.patches.outlook.misc.settings")
 
 internal fun markPatchApplied(key: String, patch: Patch) =
-    addAppliedPatchMetadata(OUTLOOK_APPLIED_PATCHES_CLASS, key, patch, withDescription = true)
+    addAppliedPatchMetadata(OUTLOOK_APPLIED_PATCHES_CLASS, key, patch, withDescription = false)
 
 private fun MethodReference.parameter(index: Int) = parameterTypes[index].toString()
 
@@ -207,9 +205,10 @@ private fun settingsRowIconSmali(iconCall: MethodReference): Pair<Int, String> {
 }
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(outlookSettingsExtensionPatch)
+    dependsOn(outlookSettingsExtensionPatch, sharedPatchesAboutExtensionPatch)
 
     execute {
+        addAboutRow(AppCompatibilities.OUTLOOK)
         OutlookApplicationCreateFingerprint.method.addInstruction(
             0,
             "invoke-static/range { p0 .. p0 }, $PATCH_CONTEXT_CLASS->attach(Landroid/app/Application;)V",

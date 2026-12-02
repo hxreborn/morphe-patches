@@ -43,10 +43,9 @@ public final class AppliedPatches {
 
     public static final String ADD_CUSTOM_THEMES = "addCustomThemes";
 
-    private static final List<String> KEYS = Collections
-        .unmodifiableList(Arrays.asList("fixSignIn", REMOVE_INBOX_ADS, KEEP_MESSAGES_UNREAD, ADD_UNREAD_SHORTCUT,
-                OPEN_EMAIL_TEMPLATES, HIDE_COPILOT, SELECT_MULTIPLE_SEARCH_RESULTS, HIDE_NAVIGATION_BUTTONS,
-                ADD_CUSTOM_THEMES, "gmsCoreSupport"));
+    private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList("fixSignIn", REMOVE_INBOX_ADS,
+            KEEP_MESSAGES_UNREAD, ADD_UNREAD_SHORTCUT, OPEN_EMAIL_TEMPLATES, HIDE_COPILOT,
+            SELECT_MULTIPLE_SEARCH_RESULTS, HIDE_NAVIGATION_BUTTONS, ADD_CUSTOM_THEMES, "gmsCoreSupport"));
 
     private AppliedPatches() {
     }
@@ -65,10 +64,6 @@ public final class AppliedPatches {
 
     public static String name(String key) {
         return metadata(key, false);
-    }
-
-    public static String description(String key) {
-        return metadata(key, true);
     }
 
 }
