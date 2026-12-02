@@ -1,3 +1,15 @@
+## [1.95.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.5...v1.95.0-dev.6) (2026-12-02)
+
+### Bug Fixes
+
+* **AliExpress - Patches menu:** skip restart prompt after empty reset ([332c2b2](https://github.com/hxreborn/morphe-patches/commit/332c2b2b6eb927faf7c4fef42ba1bd6238975ccb))
+* **Duolingo - Patches menu:** skip restart prompt after empty reset ([372c90e](https://github.com/hxreborn/morphe-patches/commit/372c90ef922f816c893bc7858822cc9d9ba50fa4))
+* **Outlook - Patches menu:** skip restart prompt after empty reset ([2081a45](https://github.com/hxreborn/morphe-patches/commit/2081a4503e0e23d8db1f6a68ef9a177a189f441c))
+* **Proton - Patches menu:** skip restart prompt after empty reset ([eb5570e](https://github.com/hxreborn/morphe-patches/commit/eb5570e7307c15be2d22bafb6c6beea2bc8d36eb))
+* **Proton Lumo - Fix input spacing:** remove black bar with large fonts ([31dad97](https://github.com/hxreborn/morphe-patches/commit/31dad979f0b9762b67bab6e1c70a0d475a70f899)), closes [#1112](https://github.com/hxreborn/morphe-patches/issues/1112)
+* **Shared - Patches menu:** skip the restart prompt after an empty reset ([15257e2](https://github.com/hxreborn/morphe-patches/commit/15257e225d30128424754446409c074d9942e5e6))
+* **TradingView - Patches menu:** skip restart prompt after empty reset ([e7cdb7d](https://github.com/hxreborn/morphe-patches/commit/e7cdb7d616ecf4f3a8e3f4d1ff04180bf81423c5))
+
 ## [1.95.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.4...v1.95.0-dev.5) (2026-12-02)
 
 ### Bug Fixes
