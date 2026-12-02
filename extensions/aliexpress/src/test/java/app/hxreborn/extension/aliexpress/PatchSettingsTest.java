@@ -32,10 +32,10 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.aliexpress.settings.AppliedPatches;
-import app.hxreborn.extension.aliexpress.settings.FakeHostColors;
+import app.hxreborn.extension.aliexpress.settings.FakeHostStyle;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 28, manifest = Config.NONE, shadows = FakeHostColors.class)
+@Config(sdk = 28, manifest = Config.NONE, shadows = FakeHostStyle.class)
 @SuppressWarnings({ "deprecation", "resource" })
 public class PatchSettingsTest {
 

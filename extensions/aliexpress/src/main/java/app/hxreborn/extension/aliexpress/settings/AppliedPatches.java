@@ -20,7 +20,6 @@
  */
 package app.hxreborn.extension.aliexpress.settings;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -47,33 +46,10 @@ public final class AppliedPatches {
     private AppliedPatches() {
     }
 
-    public static List<AppliedPatch> applied() {
-        List<AppliedPatch> applied = new ArrayList<>();
-        add(applied, disableAnalytics(), "hx_aliexpress_ic_analytics", disableAnalyticsName(),
-                disableAnalyticsDescription());
-        add(applied, disableUpdatePrompts(), "hx_aliexpress_ic_updates", disableUpdatePromptsName(),
-                disableUpdatePromptsDescription());
-        add(applied, enableImageSaving(), "hx_aliexpress_ic_images", enableImageSavingName(),
-                enableImageSavingDescription());
-        add(applied, darkTheme(), "hx_aliexpress_ic_dark_mode", darkThemeName(), darkThemeDescription());
-        add(applied, gmsCoreSupport(), "hx_aliexpress_ic_cloud_sync", gmsCoreSupportName(),
-                gmsCoreSupportDescription());
-        add(applied, removePromotionalPopups(), "hx_aliexpress_ic_promotions", removePromotionalPopupsName(),
-                removePromotionalPopupsDescription());
-        add(applied, removeSponsoredItems(), "hx_aliexpress_ic_sponsored", removeSponsoredItemsName(),
-                removeSponsoredItemsDescription());
-        add(applied, skipSplashPromotions(), "hx_aliexpress_ic_splash", skipSplashPromotionsName(),
-                skipSplashPromotionsDescription());
-        add(applied, spoofSignature(), "hx_aliexpress_ic_verified", spoofSignatureName(), spoofSignatureDescription());
-        Collections.sort(applied, (first, second) -> first.name.compareToIgnoreCase(second.name));
-        return applied;
-    }
-
-    private static void add(List<AppliedPatch> applied, boolean patchApplied, String icon, String name,
-            String description) {
-        if (patchApplied) {
-            applied.add(new AppliedPatch(icon, name, description));
-        }
+    static List<String> patchNames() {
+        return Arrays.asList(disableAnalyticsName(), disableUpdatePromptsName(), enableImageSavingName(),
+                darkThemeName(), gmsCoreSupportName(), removePromotionalPopupsName(), removeSponsoredItemsName(),
+                skipSplashPromotionsName(), spoofSignatureName());
     }
 
     private static String metadata(String key, boolean description) {
@@ -140,16 +116,8 @@ public final class AppliedPatches {
         return description("darkTheme");
     }
 
-    public static boolean gmsCoreSupport() {
-        return isApplied("gmsCoreSupport");
-    }
-
     public static String gmsCoreSupportName() {
         return name("gmsCoreSupport");
-    }
-
-    public static String gmsCoreSupportDescription() {
-        return description("gmsCoreSupport");
     }
 
     public static boolean removePromotionalPopups() {
@@ -188,32 +156,8 @@ public final class AppliedPatches {
         return description("skipSplashPromotions");
     }
 
-    public static boolean spoofSignature() {
-        return isApplied("spoofSignature");
-    }
-
     public static String spoofSignatureName() {
         return name("spoofSignature");
-    }
-
-    public static String spoofSignatureDescription() {
-        return description("spoofSignature");
-    }
-
-    public static final class AppliedPatch {
-
-        public final String icon;
-
-        public final String name;
-
-        public final String description;
-
-        AppliedPatch(String icon, String name, String description) {
-            this.icon = icon;
-            this.name = name;
-            this.description = description;
-        }
-
     }
 
 }

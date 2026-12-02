@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.aliexpress.settings;
 
+import java.util.Collection;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -37,9 +39,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.aliexpress.BuildConfig;
 import app.hxreborn.extension.aliexpress.PatchSettings;
-import app.hxreborn.extension.aliexpress.settings.AppliedPatches.AppliedPatch;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -174,21 +174,28 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSection(column, "Privacy", privacy);
         column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
                 () -> refreshContent(this.scroll), this::requestRestartIfPending)));
-        LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, "hx_aliexpress_ic_info", "hx_aliexpress_ic_bundle", BuildConfig.BUNDLE_VERSION);
-        column.addView(this.rows.sectionHeader("About"));
-        column.addView(about);
-        LinearLayout applied = this.rows.card();
-        for (AppliedPatch patch : AppliedPatches.applied()) {
-            this.rows.expandableRow(applied, patch.icon, patch.name, patch.description);
-        }
-        addSection(column, "Applied patches", applied);
+        this.rows.addAboutSection(column, aboutRows());
         return column;
+    }
+
+    @Override
+    public SettingsStyle style() {
+        return this.style;
+    }
+
+    @Override
+    public SettingsRows rows() {
+        return this.rows;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return AppliedPatches.patchNames();
     }
 
     private void addSwitch(LinearLayout card, String icon, String title, String description, String key,
             RestartPolicy policy) {
-        this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(key),
+        this.rows.patchSwitchRow(card, icon, title, description, PatchSettings.isEnabled(key),
                 setting(key, policy, () -> PatchSettings.isEnabled(key)),
                 (checked) -> PatchSettings.setEnabled(key, checked));
     }

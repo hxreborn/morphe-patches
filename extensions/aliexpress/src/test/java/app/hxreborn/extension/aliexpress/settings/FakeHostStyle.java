@@ -20,11 +20,14 @@
  */
 package app.hxreborn.extension.aliexpress.settings;
 
+import android.content.Context;
+import android.widget.CompoundButton;
+import android.widget.Switch;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 
 @Implements(value = SettingsStyle.class, isInAndroidSdk = false)
-public final class FakeHostColors {
+public final class FakeHostStyle {
 
     @Implementation
     public static int whiteColor() {
@@ -39,6 +42,11 @@ public final class FakeHostColors {
     @Implementation
     public static int brandColor() {
         return android.R.color.holo_red_light;
+    }
+
+    @Implementation
+    public static CompoundButton createSwitch(Context context) {
+        return new Switch(context);
     }
 
 }
