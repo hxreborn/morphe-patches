@@ -39,7 +39,7 @@ import app.morphe.patches.shared.misc.extension.iiecAmoledDarkThemeExtensionPatc
 import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/iiec/AmoledTheme;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/iiec/theme/AmoledTheme;"
 private const val ON_CREATE_METHOD = "onCreate"
 
 private const val AMOLED_VALUE = "amoled"
