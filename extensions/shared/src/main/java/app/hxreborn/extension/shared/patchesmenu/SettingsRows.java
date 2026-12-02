@@ -223,13 +223,6 @@ public abstract class SettingsRows {
         choiceRow(card, this.style.iconResource(iconName), title, description, value, setting, action);
     }
 
-    public void patchChoiceRow(LinearLayout card, String iconName, String patchName, String description, String value,
-            RestartSetting setting, ChoiceAction action) {
-        this.patchStates.trackSwitch(patchName, setting);
-        this.patchStates.report(patchName, true);
-        choiceRow(card, iconName, patchName, description, value, setting, action);
-    }
-
     public static SeekBar.OnSeekBarChangeListener sliderListener(RestartSetting setting,
             SeekBar.OnSeekBarChangeListener listener) {
         return new SeekBar.OnSeekBarChangeListener() {

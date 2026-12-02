@@ -47,8 +47,6 @@ public final class MenuAboutHostTest {
 
     private static final String SWITCH_TITLE = "Prefer AMOLED in dark mode";
 
-    private static final String START_PAGE = "Home";
-
     private final TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class)
         .setup()
         .get();
@@ -104,27 +102,6 @@ public final class MenuAboutHostTest {
 
         Assertions.assertThat(this.host.switchState(SWITCH_PATCH)).isEqualTo(SwitchState.OFF);
         Assertions.assertThat(this.host.switchState(SWITCH_TITLE)).isEqualTo(SwitchState.NONE);
-    }
-
-    @Test
-    public void patchChoiceRowFollowsABooleanSetting() {
-        this.activity.rows()
-            .patchChoiceRow(this.activity.rows().card(), "", CHOICE_PATCH, "", "",
-                    this.activity.setting("choice_key", RestartPolicy.LIVE, () -> false), (setting) -> {
-                    });
-
-        Assertions.assertThat(this.host.switchState(CHOICE_PATCH)).isEqualTo(SwitchState.OFF);
-    }
-
-    @Test
-    public void patchChoiceRowReportsActiveForAValueSetting() {
-        this.activity.rows()
-            .patchChoiceRow(this.activity.rows().card(), "", CHOICE_PATCH, "", START_PAGE,
-                    this.activity.setting("choice_key", RestartPolicy.LIVE, () -> START_PAGE), (setting) -> {
-                    });
-
-        Assertions.assertThat(this.host.switchState(CHOICE_PATCH)).isEqualTo(SwitchState.ON);
-        Assertions.assertThat(this.host.appliedPatchNames()).containsExactly(CHOICE_PATCH);
     }
 
     @Test
