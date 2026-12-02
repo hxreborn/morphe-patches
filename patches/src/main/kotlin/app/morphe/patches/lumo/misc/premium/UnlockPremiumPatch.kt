@@ -15,7 +15,7 @@ import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.extension.lumoUnlockPremiumExtensionPatch
 import app.morphe.patches.shared.misc.extension.morpheLibraryCoreExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/lumo/LumoPlus;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/lumo/premium/LumoPlus;"
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(

@@ -18,11 +18,12 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.lumo;
+package app.hxreborn.extension.lumo.premium;
 
 import android.webkit.WebView;
 import app.morphe.extension.shared.Logger;
 
+import app.hxreborn.extension.lumo.WebAssets;
 
 @SuppressWarnings("unused")
 public final class LumoPlus {
