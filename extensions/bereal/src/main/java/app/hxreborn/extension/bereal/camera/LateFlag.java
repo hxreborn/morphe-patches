@@ -85,7 +85,7 @@ public final class LateFlag {
                 || !PatchSettings.REMOVE_LATE_FLAG.get()) {
             return original;
         }
-        final MomentWindow current = window;
+        final MomentWindow current = newer(window, timerWindow);
         if (current == null) {
             return original;
         }
