@@ -35,6 +35,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -254,6 +255,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     ViewGroup.LayoutParams.WRAP_CONTENT);
             styleConfirmationText(window.getDecorView());
         }
+        MaterialDialogStyle.tintChoices(confirmation, this.style);
     }
 
     private void styleConfirmationText(View view) {
