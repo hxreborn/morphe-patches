@@ -20,30 +20,29 @@
  */
 package app.hxreborn.extension.bereal.settings;
 
-import android.annotation.SuppressLint;
+import java.util.Arrays;
+import java.util.Collection;
+
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.window.OnBackInvokedDispatcher;
 
 import app.hxreborn.extension.bereal.PatchSettings;
+import app.hxreborn.extension.bereal.backup.MemoriesBackup;
 import app.hxreborn.extension.bereal.download.DownloadFolder;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
@@ -54,10 +53,6 @@ import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase implements PageHost {
 
     private static final String TAG = "PatchesSettingsActivity";
-
-    private static final int BAR_HEIGHT_DP = 52;
-
-    private static final String BACK_ICON_NAME = "ic_arrow_left";
 
     private static final long UNDO_WINDOW_MS = 5000;
 
@@ -93,11 +88,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         this.pages = new SettingsPages(this, this.style, (SettingsRows) rows(), this.catalog, this);
 
         setContentView(new SettingsPanel().createContent());
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT,
-                    this::handleBack);
-        }
         showPage();
         restoreUndo(savedInstanceState);
     }
@@ -119,12 +109,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
             expireUndo();
         }
         super.onDestroy();
-    }
-
-    @Override
-    @SuppressLint("GestureBackNavigation")
-    public void onBackPressed() {
-        handleBack();
     }
 
     @Override
@@ -181,6 +165,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     @Override
     protected SharedPreferences preferencesForRestart() {
         return app.morphe.extension.shared.settings.Setting.preferences.preferences;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return Arrays.asList(MemoriesBackup.patchName(), DownloadFolder.patchName());
     }
 
     @Override
@@ -264,13 +253,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         this.handler.postDelayed(this.undoTimeout, remaining);
     }
 
-    private void handleBack() {
-        finish();
-    }
-
     private void showPage() {
         this.content.removeAllViews();
         this.pages.page(this.content);
+        rows().addAboutSection(this.content, aboutRows());
     }
 
     private void expireUndo() {
@@ -289,47 +275,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
             this.undoSnapshot = null;
             showPage();
         }
-    }
-
-    private View toolbar() {
-        final FrameLayout bar = new FrameLayout(this);
-        bar.setMinimumHeight(this.style.dp(BAR_HEIGHT_DP));
-
-        final FrameLayout.LayoutParams backParams = new FrameLayout.LayoutParams(this.style.dp(48), this.style.dp(48),
-                Gravity.START | Gravity.CENTER_VERTICAL);
-        backParams.leftMargin = this.style.dp(4);
-        bar.addView(backButton(), backParams);
-
-        final TextView title = this.style.text("hxreborn patches", SettingsStyle.BAR_TITLE_SP,
-                SettingsStyle.PRIMARY_TEXT, this.style.fonts.semibold);
-        title.setSingleLine(true);
-        title.setEllipsize(TextUtils.TruncateAt.END);
-        final FrameLayout.LayoutParams titleParams = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER);
-        titleParams.leftMargin = this.style.dp(56);
-        titleParams.rightMargin = this.style.dp(56);
-        bar.addView(title, titleParams);
-        return bar;
-    }
-
-    private View backButton() {
-        final ImageView image = this.style.hostIconView(BACK_ICON_NAME);
-        final View back;
-        if (image != null) {
-            image.setPadding(this.style.dp(12), this.style.dp(12), this.style.dp(12), this.style.dp(12));
-            back = image;
-        } else {
-            final TextView glyph = this.style.text("←", SettingsStyle.TITLE_SP, SettingsStyle.PRIMARY_TEXT,
-                    this.style.fonts.medium);
-            glyph.setGravity(Gravity.CENTER);
-            back = glyph;
-        }
-        back.setBackground(this.style.ripple(Color.TRANSPARENT, 24));
-        back.setContentDescription("Back");
-        back.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
-        back.setClickable(true);
-        back.setOnClickListener((view) -> handleBack());
-        return back;
     }
 
     private View undoBar() {
@@ -381,12 +326,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
                     style.dp(SettingsStyle.CONTENT_MAX_DP));
             PatchesSettingsActivity.this.content.setPadding(inset, 0, inset, style.dp(88));
             final ScrollView scroll = new ScrollView(PatchesSettingsActivity.this);
-            scroll.addView(PatchesSettingsActivity.this.content,
-                    new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL));
-
             final LinearLayout page = createColumn();
-            page.addView(toolbar());
+            final LinearLayout titledContent = addLargeTopAppBar(page, scroll)
+                .wrapWithLargeTitle(PatchesSettingsActivity.this.content);
+            titledContent.setGravity(Gravity.CENTER_HORIZONTAL);
+            scroll.addView(titledContent, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
             addWeightedContent(page, scroll);
             final FrameLayout root = new FrameLayout(PatchesSettingsActivity.this);
             root.setBackgroundColor(SettingsStyle.SCREEN_BACKGROUND);

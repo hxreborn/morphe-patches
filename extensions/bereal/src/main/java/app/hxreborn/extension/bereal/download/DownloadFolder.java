@@ -79,6 +79,10 @@ public final class DownloadFolder {
         return false;
     }
 
+    public static String patchName() {
+        return null;
+    }
+
     public static boolean isCustom() {
         return chosenTree() != null;
     }

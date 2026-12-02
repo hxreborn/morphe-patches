@@ -16,11 +16,13 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.bereal.misc.base.beRealBasePatch
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.fillPatchDetails
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.hostedcomponents.googleSignInActivityHost
 import app.morphe.patches.shared.misc.hostedcomponents.licenseCheckActivityHost
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.returnTrueFrom
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import com.android.tools.smali.dexlib2.Opcode
@@ -35,6 +37,7 @@ import app.morphe.patches.shared.misc.extension.berealSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.berealSponsoredPostsExtensionPatch
 import app.morphe.patches.shared.misc.extension.berealUpdatePromptsExtensionPatch
 import app.morphe.patches.shared.misc.extension.morpheLibraryCoreExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
 
@@ -97,7 +100,7 @@ private fun addSettingsRow() {
 }
 
 internal val settingsPatch = patch {
-    dependsOn(berealContactsPermissionExtensionPatch, berealDataCollectionExtensionPatch, berealSettingsExtensionPatch, berealSponsoredPostsExtensionPatch, berealUpdatePromptsExtensionPatch, morpheLibraryCoreExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch, sharedDimensionsExtensionPatch)
+    dependsOn(berealContactsPermissionExtensionPatch, berealDataCollectionExtensionPatch, berealSettingsExtensionPatch, berealSponsoredPostsExtensionPatch, berealUpdatePromptsExtensionPatch, morpheLibraryCoreExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch, sharedDimensionsExtensionPatch, sharedPatchesAboutExtensionPatch)
     dependsOn(
         beRealBasePatch,
         berealHostedComponents.patch,
@@ -146,6 +149,7 @@ internal val settingsPatch = patch {
             ),
         )
         addSettingsRow()
+        addAboutRow(AppCompatibilities.BEREAL)
     }
 }
 

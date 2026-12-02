@@ -22,17 +22,12 @@ package app.hxreborn.extension.shared.patchesmenu;
 
 import java.util.List;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
-import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,7 +35,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 public abstract class SettingsRows {
 
@@ -122,29 +116,11 @@ public abstract class SettingsRows {
 
     private static final String RESET_PREFIX = "Reset ";
 
-    private static final String APP_VERSION_TITLE = "App version";
-
-    private static final String BUNDLE_TITLE = "Patch bundle";
-
-    private static final String VERSION_CLIP_LABEL = "Version info";
-
-    private static final String VERSION_COPIED = "Copied version info";
-
-    private static final String BUNDLE_MESSAGE = "Hi from hxreborn. Thanks for patching!";
-
-    private static final int BUNDLE_MESSAGE_TAPS = 7;
-
-    private static final int BUNDLE_COUNTDOWN_TAPS = 4;
-
     private final Context context;
 
     private final SettingsStyle style;
 
     private final int pressed;
-
-    private int bundleTaps;
-
-    private Toast toast;
 
     private final PatchStates patchStates = new PatchStates();
 
@@ -337,26 +313,6 @@ public abstract class SettingsRows {
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         params.topMargin = this.style.dp(ABOUT_CARD_TOP_MARGIN_DP);
         column.addView(about, params);
-    }
-
-    public void versionRows(LinearLayout card, int infoIconId, int bundleIconId, String bundleVersion) {
-        String appVersion = appVersion();
-        String versionInfo = this.context.getApplicationInfo().loadLabel(this.context.getPackageManager()) + " "
-                + appVersion + ", patches " + bundleVersion;
-        LinearLayout version = baseRow(card, infoIconId);
-        addTitleAndText(version, APP_VERSION_TITLE, appVersion, valueSizeSp());
-        version.setOnClickListener((view) -> {
-            this.bundleTaps = 0;
-            copyVersionInfo(versionInfo);
-        });
-        LinearLayout bundle = baseRow(card, bundleIconId);
-        addTitleAndText(bundle, BUNDLE_TITLE, bundleVersion, valueSizeSp());
-        bundle.setOnClickListener((view) -> countBundleTap(versionInfo));
-    }
-
-    public void versionRows(LinearLayout card, String infoIconName, String bundleIconName, String bundleVersion) {
-        versionRows(card, this.style.iconResource(infoIconName), this.style.iconResource(bundleIconName),
-                bundleVersion);
     }
 
     public void patchRow(LinearLayout card, String title, String description) {
@@ -610,50 +566,6 @@ public abstract class SettingsRows {
         boolean changed = slider.isSupported() && progress != slider.defaultValue();
         reset.setEnabled(changed);
         reset.setImageAlpha(changed ? ENABLED_ICON_ALPHA : DISABLED_ICON_ALPHA);
-    }
-
-    private String appVersion() {
-        try {
-            String name = this.context.getPackageManager().getPackageInfo(this.context.getPackageName(), 0).versionName;
-            return (name != null) ? name : "";
-        } catch (PackageManager.NameNotFoundException ex) {
-            Log.w(LOG_TAG, "Package info lookup failed", ex);
-            return "";
-        }
-    }
-
-    private void countBundleTap(String versionInfo) {
-        this.bundleTaps++;
-        if (this.bundleTaps >= BUNDLE_MESSAGE_TAPS) {
-            this.bundleTaps = 0;
-            showToast(BUNDLE_MESSAGE);
-            return;
-        }
-        if (this.bundleTaps >= BUNDLE_COUNTDOWN_TAPS) {
-            int remaining = BUNDLE_MESSAGE_TAPS - this.bundleTaps;
-            showToast(remaining + ((remaining == 1) ? " more tap" : " more taps"));
-            return;
-        }
-        copyVersionInfo(versionInfo);
-    }
-
-    private void copyVersionInfo(String versionInfo) {
-        ClipboardManager clipboard = this.context.getSystemService(ClipboardManager.class);
-        if (clipboard == null) {
-            return;
-        }
-        clipboard.setPrimaryClip(ClipData.newPlainText(VERSION_CLIP_LABEL, versionInfo));
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            showToast(VERSION_COPIED);
-        }
-    }
-
-    private void showToast(String text) {
-        if (this.toast != null) {
-            this.toast.cancel();
-        }
-        this.toast = Toast.makeText(this.context, text, Toast.LENGTH_SHORT);
-        this.toast.show();
     }
 
     private static boolean hasText(String value) {

@@ -69,8 +69,9 @@ public final class SettingsRows extends app.hxreborn.extension.shared.patchesmen
         return false;
     }
 
-    Row switchRow(LinearLayout card, int iconId, String title, String description, BooleanSetting setting,
+    Row patchSwitchRow(LinearLayout card, int iconId, String title, String description, BooleanSetting setting,
             RestartSetting change, Runnable onChanged) {
+        patchStates().trackSwitch(title, change);
         final HostToggle toggle = displayToggle(setting.get());
         final Row row = baseRow(card, iconId, title, description, null, toggle);
         toggle.setOnCheckedChangeListener((button, checked) -> {
@@ -94,6 +95,7 @@ public final class SettingsRows extends app.hxreborn.extension.shared.patchesmen
     }
 
     Row alwaysOnRow(LinearLayout card, String iconName, String title, String description) {
+        patchStates().report(title, true);
         final HostToggle toggle = displayToggle(true);
         toggle.setEnabled(false);
         final Row row = baseRow(card, iconName, title, description, "always on", toggle);

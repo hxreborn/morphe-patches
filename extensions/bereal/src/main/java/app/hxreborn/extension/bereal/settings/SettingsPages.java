@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.bereal.settings;
 
+
 import android.animation.LayoutTransition;
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
@@ -33,7 +34,6 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.bereal.BuildConfig;
 import app.hxreborn.extension.bereal.PatchSettings;
 import app.hxreborn.extension.bereal.download.FolderMenu;
 import app.hxreborn.extension.bereal.location.LocationRows;
@@ -75,10 +75,6 @@ final class SettingsPages {
             }
         }
         content.addView(this.rows.resetButton(this.host::requestReset));
-        content.addView(this.rows.sectionHeader("About"));
-        final LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, "ic_info_circle", "ic_hammer_circle", BuildConfig.BUNDLE_VERSION);
-        content.addView(about);
     }
 
     private TextView statusLine() {
@@ -127,8 +123,8 @@ final class SettingsPages {
                 this.rows.alwaysOnRow(card, spec.iconName, spec.title, spec.description);
                 break;
             default:
-                this.rows.switchRow(card, spec.iconResource(this.style), spec.title, spec.description, spec.setting,
-                        this.host.setting(spec.setting.key, spec.restartPolicy, spec.setting::get),
+                this.rows.patchSwitchRow(card, spec.iconResource(this.style), spec.title, spec.description,
+                        spec.setting, this.host.setting(spec.setting.key, spec.restartPolicy, spec.setting::get),
                         this::refreshStatus);
                 break;
         }
@@ -139,7 +135,7 @@ final class SettingsPages {
                 this.host.setting(PatchSettings.LOCATION_LATITUDE.key, RestartPolicy.LIVE,
                         () -> new java.util.ArrayList<>(java.util.Arrays.asList(PatchSettings.LOCATION_LATITUDE.get(),
                                 PatchSettings.LOCATION_LONGITUDE.get(), PatchSettings.LOCATION_LABEL.get()))));
-        final SettingsRows.Row row = this.rows.switchRow(card, spec.iconResource(this.style), spec.title,
+        final SettingsRows.Row row = this.rows.patchSwitchRow(card, spec.iconResource(this.style), spec.title,
                 spec.description, spec.setting,
                 this.host.setting(spec.setting.key, spec.restartPolicy, spec.setting::get), () -> {
                     refreshStatus();

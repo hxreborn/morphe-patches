@@ -68,8 +68,6 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
 
     static final int DIVIDER = 0xFF2C2C2E;
 
-    static final float BAR_TITLE_SP = 17f;
-
     static final float SECTION_SP = 13f;
 
     static final int CARD_RADIUS_DP = 16;
