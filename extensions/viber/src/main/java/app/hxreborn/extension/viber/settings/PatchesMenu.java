@@ -25,7 +25,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 
-import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 
 @SuppressWarnings("unused")
 public final class PatchesMenu {

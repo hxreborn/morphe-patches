@@ -14,7 +14,7 @@ import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import app.morphe.patches.shared.misc.extension.uptclRemoveForcedUpdateExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/uptcl/AppVersionCheck;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/uptcl/update/AppVersionCheck;"
 
 @Suppress("unused")
 val removeForcedUpdatePatch = patch(

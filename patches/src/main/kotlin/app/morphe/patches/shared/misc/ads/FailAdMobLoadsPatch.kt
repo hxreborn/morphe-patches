@@ -11,7 +11,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.extension.sharedAdmobExtensionPatch
 
 private const val REPORT_LOAD_FAILURE =
-    "Lapp/hxreborn/extension/shared/AdMobLoadFailure;->report(Ljava/lang/Object;)V"
+    "Lapp/hxreborn/extension/shared/ads/AdMobLoadFailure;->report(Ljava/lang/Object;)V"
 
 val failAdMobLoadsPatch = patch {
     dependsOn(sharedAdmobExtensionPatch)

@@ -23,7 +23,7 @@ package hx.rewrite;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-interface JsonObjectRewrite {
+public interface JsonObjectRewrite {
 
     boolean apply(JSONObject node) throws JSONException;
 

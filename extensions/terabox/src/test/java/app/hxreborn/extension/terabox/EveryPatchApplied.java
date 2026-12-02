@@ -118,6 +118,21 @@ public final class EveryPatchApplied {
     }
 
     @Implementation
+    public static boolean hideNavigationButtons() {
+        return true;
+    }
+
+    @Implementation
+    public static String hideNavigationButtonsName() {
+        return "Hide navigation buttons";
+    }
+
+    @Implementation
+    public static String hideNavigationButtonsDescription() {
+        return "Removes Home, Tera AI or Discover from the bottom bar.";
+    }
+
+    @Implementation
     public static boolean hidePromotions() {
         return true;
     }
@@ -190,6 +205,21 @@ public final class EveryPatchApplied {
     @Implementation
     public static String sortByOriginalDateDescription() {
         return "Sorts and displays files by their original modification dates.";
+    }
+
+    @Implementation
+    public static boolean startPage() {
+        return true;
+    }
+
+    @Implementation
+    public static String startPageName() {
+        return "Start page";
+    }
+
+    @Implementation
+    public static String startPageDescription() {
+        return "Opens TeraBox on Home or Files.";
     }
 
     @Implementation

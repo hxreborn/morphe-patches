@@ -34,7 +34,7 @@ import org.w3c.dom.Element
 
 internal const val FEATURES_CLASS = "Lapp/hxreborn/extension/netanalyzer/Features;"
 internal const val EXTENSION_PACKAGE = "app.hxreborn.extension.netanalyzer"
-private const val SERVICE_NAMES_CLASS = "Lapp/hxreborn/extension/netanalyzer/ServiceNames;"
+private const val SERVICE_NAMES_CLASS = "Lapp/hxreborn/extension/netanalyzer/network/ServiceNames;"
 private const val ACTIVITY_THEME = "@android:style/Theme.DeviceDefault.DayNight"
 private const val ACTIVITY_STYLE = "hx_netanalyzer_screen"
 private const val HOST_SCREEN_ACTIVITY = "Lapp/hxreborn/extension/netanalyzer/ui/HostScreenActivity;"

@@ -27,7 +27,7 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
 import java.security.MessageDigest
 
-internal const val GMS_CORE_SIGN_IN_CLASS = "Lapp/hxreborn/extension/shared/GmsCoreSignIn;"
+internal const val GMS_CORE_SIGN_IN_CLASS = "Lapp/hxreborn/extension/shared/gms/GmsCoreSignIn;"
 
 private const val GMS_PACKAGE_NAME = "com.google.android.gms"
 

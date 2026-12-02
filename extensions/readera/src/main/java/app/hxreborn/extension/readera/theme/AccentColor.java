@@ -37,8 +37,8 @@ import android.os.ParcelFileDescriptor;
 import android.util.Log;
 
 import app.hxreborn.extension.readera.PatchSettings;
-import app.hxreborn.extension.shared.ColorEntries;
-import app.hxreborn.extension.shared.ColorResourceTable;
+import app.hxreborn.extension.shared.colors.ColorEntries;
+import app.hxreborn.extension.shared.colors.ColorResourceTable;
 
 @SuppressWarnings("unused")
 public final class AccentColor {

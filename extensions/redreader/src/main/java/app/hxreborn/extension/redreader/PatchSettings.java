@@ -24,18 +24,20 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 
+import app.hxreborn.extension.redreader.filter.FilterRules;
+
 @SuppressWarnings("unused")
 public final class PatchSettings {
 
-    static final String LOG_TAG = "hxRedReader";
+    public static final String LOG_TAG = "hxRedReader";
+
+    public static final String TITLES_KEY = "titles";
+
+    public static final String SUBREDDITS_KEY = "subreddits";
+
+    public static final String FLAIRS_KEY = "flairs";
 
     static final String PREFERENCES_NAME = "hx_redreader_patches";
-
-    static final String TITLES_KEY = "titles";
-
-    static final String SUBREDDITS_KEY = "subreddits";
-
-    static final String FLAIRS_KEY = "flairs";
 
     private static SharedPreferences preferences;
 
@@ -56,11 +58,11 @@ public final class PatchSettings {
         }
     }
 
-    static synchronized String value(String key) {
+    public static synchronized String value(String key) {
         return (preferences != null) ? preferences.getString(key, "") : "";
     }
 
-    static synchronized void save(String titles, String subreddits, String flairs) {
+    public static synchronized void save(String titles, String subreddits, String flairs) {
         FilterRules updated = new FilterRules(titles, subreddits, flairs);
         if (preferences == null) {
             throw new IllegalStateException("Post filter preferences are not initialized");
@@ -73,11 +75,11 @@ public final class PatchSettings {
         rules = updated;
     }
 
-    static boolean isFiltered(String title, String subreddit, String flair) {
+    public static boolean isFiltered(String title, String subreddit, String flair) {
         return rules.matches(title, subreddit, flair);
     }
 
-    static void resetToDefaults() {
+    public static void resetToDefaults() {
         save("", "", "");
     }
 

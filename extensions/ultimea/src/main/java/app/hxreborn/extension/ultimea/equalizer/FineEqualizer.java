@@ -53,6 +53,15 @@ import org.json.JSONObject;
 
 import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
 import app.hxreborn.extension.ultimea.AppliedPatches;
+import app.hxreborn.extension.ultimea.equalizer.presets.LocalPresets;
+import app.hxreborn.extension.ultimea.equalizer.presets.PresetShareProvider;
+import app.hxreborn.extension.ultimea.equalizer.ui.EqualizerBandListener;
+import app.hxreborn.extension.ultimea.equalizer.ui.EqualizerGraph;
+import app.hxreborn.extension.ultimea.equalizer.ui.EqualizerIcon;
+import app.hxreborn.extension.ultimea.equalizer.ui.EqualizerStyle;
+import app.hxreborn.extension.ultimea.equalizer.ui.HostStyle;
+import app.hxreborn.extension.ultimea.equalizer.ui.HostViews;
+import app.hxreborn.extension.ultimea.equalizer.ui.RemoteControls;
 
 @SuppressWarnings("unused")
 public final class FineEqualizer extends ActivityCallbacksAdapter {
@@ -246,7 +255,7 @@ public final class FineEqualizer extends ActivityCallbacksAdapter {
         }
     }
 
-    static void refreshPresets(Activity activity) {
+    public static void refreshPresets(Activity activity) {
         FineEqualizer owner = current.get();
         if (owner != null && owner.activity == activity && owner.session != null) {
             owner.session.refreshPresets();

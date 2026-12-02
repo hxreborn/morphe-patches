@@ -40,11 +40,14 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowDialog;
 
 import app.hxreborn.extension.terabox.AppliedPatches;
 import app.hxreborn.extension.terabox.EveryPatchApplied;
 import app.hxreborn.extension.terabox.PatchSettings;
+import app.hxreborn.extension.terabox.navigation.NavigationTab;
+import app.hxreborn.extension.terabox.navigation.StartPage;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 36 }, shadows = FakeHostResources.class)
@@ -182,6 +185,33 @@ public final class PatchesSettingsDialogTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
+    public void listsNavigationSettingsFirst() {
+        assertInOrder(shownTexts(), "Navigation", "Start page", StartPage.HOME.label, NavigationTab.HOME.title(),
+                NavigationTab.TERA_AI.title(), NavigationTab.DISCOVER.title(), AppliedPatches.HIDE_HOME_SHORTCUTS);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesChosenStartPageAndRequestsRestart() {
+        showDialog();
+        clickText("Start page");
+        Shadows.shadowOf(ShadowAlertDialog.getLatestAlertDialog()).clickOnItem(StartPage.FILES.ordinal());
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        Assert.assertEquals(StartPage.FILES, StartPage.saved());
+        Assert.assertTrue(latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void hidesHomeTabAndRequestsRestart() {
+        showDialog();
+        clickText(NavigationTab.HOME.title());
+        Assert.assertTrue(NavigationTab.HOME.isHidden());
+        Assert.assertTrue(latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
     public void requestsRestartAfterDisablingBackupCount() {
         showDialog();
         clickText(AppliedPatches.SHOW_BACKUP_COUNT);
@@ -201,14 +231,25 @@ public final class PatchesSettingsDialogTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void resetsSwitchesAndRequestsRestart() {
-        PatchSettings.setEnabled(AppliedPatches.REMOVE_RECENT_PANEL, false);
+        PatchSettings.setEnabled(AppliedPatches.HIDE_HOME_SHORTCUTS, false);
         showDialog();
         clickText("Reset to defaults");
         Assert.assertTrue(latestDialogTexts().contains("Reset to defaults?"));
         Assert.assertTrue(latestDialogTexts().contains("Restores every switch to its default."));
         clickText("Reset");
-        Assert.assertTrue(PatchSettings.isRecentPanelRemoved());
+        Assert.assertTrue(PatchSettings.isHomeShortcutsHidden());
         Assert.assertTrue(latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void skipsRestartPromptWhenResetChangesOnlyLiveSwitches() {
+        PatchSettings.setEnabled(AppliedPatches.REMOVE_RECENT_PANEL, false);
+        showDialog();
+        clickText("Reset to defaults");
+        clickText("Reset");
+        Assert.assertTrue(PatchSettings.isRecentPanelRemoved());
+        Assert.assertFalse(latestDialogTexts().contains("Restart required"));
     }
 
     @Test

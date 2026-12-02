@@ -18,7 +18,7 @@ import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.proton.returnVoidWhen
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val SETTINGS_SECTIONS_CLASS = "Lapp/hxreborn/extension/protonauthenticator/SettingsSections;"
+private const val SETTINGS_SECTIONS_CLASS = "Lapp/hxreborn/extension/protonauthenticator/layout/SettingsSections;"
 private const val NEXT_INSTRUCTION = 1
 
 @Suppress("unused")

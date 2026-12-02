@@ -15,7 +15,7 @@ import app.morphe.patches.patreon.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/patreon/HomeFeedFilter;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/patreon/feed/HomeFeedFilter;"
 
 @Suppress("unused")
 val hideRecommendedCreatorsPatch: Patch = patch(

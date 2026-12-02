@@ -1,6 +1,7 @@
 app/hxreborn/extension/shared/glass/FloatingBarSetting
 app/hxreborn/extension/shared/glass/FloatingNavigationView
 app/hxreborn/extension/shared/glass/GlassBackdrop
+app/hxreborn/extension/shared/glass/GlassBackground
 app/hxreborn/extension/shared/glass/GlassPreview
 app/hxreborn/extension/shared/glass/GlassSetting
 app/hxreborn/extension/shared/glass/GlassSurface

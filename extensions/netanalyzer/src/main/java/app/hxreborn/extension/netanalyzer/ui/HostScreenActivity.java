@@ -55,7 +55,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.shared.Dimensions;
-import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
@@ -432,12 +432,15 @@ public abstract class HostScreenActivity extends Activity {
 
     protected final void addClearHistoryIcon(boolean keepsStarred, Runnable clear) {
         final String message = (keepsStarred) ? CLEAR_HISTORY_MESSAGE + KEEP_STARRED_NOTICE : CLEAR_HISTORY_MESSAGE;
-        addToolbarIcon(MaterialIcons.DELETE, "Clear History",
-                (view) -> new AlertDialog.Builder(this).setTitle("Warning")
-                    .setMessage(message)
-                    .setPositiveButton("OK", (dialog, which) -> clear.run())
-                    .setNegativeButton("Cancel", null)
-                    .show());
+        addToolbarIcon(MaterialIcons.DELETE, "Clear History", (view) -> confirmWarning(message, clear));
+    }
+
+    protected final void confirmWarning(String message, Runnable confirm) {
+        new AlertDialog.Builder(this).setTitle("Warning")
+            .setMessage(message)
+            .setPositiveButton("OK", (dialog, which) -> confirm.run())
+            .setNegativeButton("Cancel", null)
+            .show();
     }
 
     public final TextView text(String value, TextStyle style, int color) {

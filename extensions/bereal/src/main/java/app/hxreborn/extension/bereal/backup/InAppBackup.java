@@ -28,7 +28,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.widget.Toast;
 
-import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 
 @SuppressLint("NotificationPermission")
 final class InAppBackup implements BackupHost {

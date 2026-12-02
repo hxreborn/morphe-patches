@@ -28,6 +28,9 @@ import android.os.Build;
 import android.os.Bundle;
 import app.morphe.extension.shared.Utils;
 
+import app.hxreborn.extension.proton.accent.AccentOverlay;
+import app.hxreborn.extension.proton.theme.AmoledBackgroundOverlay;
+
 @SuppressWarnings("unused")
 public final class PatchContext {
 

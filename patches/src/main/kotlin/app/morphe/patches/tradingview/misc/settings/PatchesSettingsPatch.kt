@@ -28,8 +28,8 @@ import org.w3c.dom.Element
 import java.util.logging.Logger
 
 private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/tradingview/AppliedPatches;"
-private const val SETTINGS_STYLE_CLASS = "Lapp/hxreborn/extension/tradingview/SettingsStyle;"
-private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/tradingview/PatchesMenu;"
+private const val SETTINGS_STYLE_CLASS = "Lapp/hxreborn/extension/tradingview/settings/SettingsStyle;"
+private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/tradingview/settings/PatchesMenu;"
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
 private const val SETTINGS_MENU = "res/menu/menu_settings.xml"
 private const val ANCHOR_ITEM_ID = "@id/menu_languages"

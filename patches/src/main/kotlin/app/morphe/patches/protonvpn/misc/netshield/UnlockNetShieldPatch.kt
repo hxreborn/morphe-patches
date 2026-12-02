@@ -25,5 +25,6 @@ val unlockNetShieldPatch: Patch = patch(
         markPatchApplied(VPN_SETTINGS_CLASS, "unlockNetShield", unlockNetShieldPatch)
         clearFreeUserChecks(netShieldAvailabilityFingerprint())
         clearFreeUserCheck(netShieldResetFingerprint())
+        clearFreeUserCheck(netShieldStatsPollFingerprint())
     }
 }

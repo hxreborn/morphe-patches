@@ -24,26 +24,26 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 
-final class AppResources {
+public final class AppResources {
+
+    public static final String MAIN_ACTIVITY = "com.internet.speed.meter.lite.MainActivity";
 
     static final String PREFERENCES = "net";
-
-    static final String MAIN_ACTIVITY = "com.internet.speed.meter.lite.MainActivity";
 
     private AppResources() {
 
     }
 
-    static SharedPreferences preferences(Context context) {
+    public static SharedPreferences preferences(Context context) {
         return context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
     }
 
-    static float[] headerHsv(SharedPreferences preferences) {
+    public static float[] headerHsv(SharedPreferences preferences) {
         return new float[] { preferences.getFloat("global_hue", 215f), preferences.getFloat("header_saturation", 0.7f),
                 preferences.getFloat("header_value", 0.93f) };
     }
 
-    static int headerColor(SharedPreferences preferences) {
+    public static int headerColor(SharedPreferences preferences) {
         return Color.HSVToColor(headerHsv(preferences));
     }
 

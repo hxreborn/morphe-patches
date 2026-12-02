@@ -23,7 +23,7 @@ import java.security.MessageDigest
 import java.security.cert.X509Certificate
 import java.util.Base64
 
-internal const val SPOOF_SIGNATURE_CLASS = "Lapp/hxreborn/extension/shared/SpoofSignature;"
+internal const val SPOOF_SIGNATURE_CLASS = "Lapp/hxreborn/extension/shared/signature/SpoofSignature;"
 
 private const val ANDROID_APPLICATION_CLASS = "Landroid/app/Application;"
 private const val PACKAGE_NAME_PLACEHOLDER = "<package-name>"

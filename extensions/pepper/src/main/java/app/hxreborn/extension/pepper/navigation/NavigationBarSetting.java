@@ -33,7 +33,7 @@ enum NavigationBarSetting implements SliderSetting {
     OPACITY("hx_pepper_ic_opacity", "Bar opacity", "Sets how solid the bar is. Lower values show more of the page.",
             "floating_navigation_bar_surface_tint", 60, 100);
 
-    private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 14 or later.";
+    private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 12 or later.";
 
     private final String key;
 

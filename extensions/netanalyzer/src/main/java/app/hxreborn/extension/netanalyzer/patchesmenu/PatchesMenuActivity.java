@@ -36,7 +36,7 @@ import android.widget.ScrollView;
 import app.hxreborn.extension.netanalyzer.BuildConfig;
 import app.hxreborn.extension.netanalyzer.ui.HostPalette;
 import app.hxreborn.extension.netanalyzer.ui.HostScreenActivity;
-import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;

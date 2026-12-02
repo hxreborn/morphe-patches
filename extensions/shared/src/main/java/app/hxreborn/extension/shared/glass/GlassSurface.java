@@ -187,7 +187,8 @@ public final class GlassSurface extends ViewOutlineProvider {
         }
         final int save = canvas.save();
         canvas.clipPath(this.capsule);
-        final boolean blurred = this.backdrop != null && source != null && canvas.isHardwareAccelerated();
+        final boolean blurred = this.backdrop != null && source != null && canvas.isHardwareAccelerated()
+                && GlassBackdrop.canBlur(source);
         if (blurred) {
             this.backdrop.draw(canvas, source, bar, this.backdropColor);
         }

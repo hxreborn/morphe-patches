@@ -360,52 +360,75 @@ public final class AppliedPatches {
 
     public static List<AppliedPatch> applied() {
         List<AppliedPatch> applied = new ArrayList<>();
-        add(applied, removeListGaps(), removeListGapsName(), removeListGapsDescription());
-        add(applied, removeTypingPrivacyBanner(), removeTypingPrivacyBannerName(),
-                removeTypingPrivacyBannerDescription());
-        add(applied, disableAiFeatures(), disableAiFeaturesName(), disableAiFeaturesDescription());
-        add(applied, removeChatPayments(), removeChatPaymentsName(), removeChatPaymentsDescription());
-        add(applied, removeDeletedMessageNotices(), removeDeletedMessageNoticesName(),
-                removeDeletedMessageNoticesDescription());
-        add(applied, keepDeletedMessages(), keepDeletedMessagesName(), keepDeletedMessagesDescription());
-        add(applied, hideImageRemix(), hideImageRemixName(), hideImageRemixDescription());
-        add(applied, hideAds(), hideAdsName(), hideAdsDescription());
-        add(applied, hidePromotions(), hidePromotionsName(), hidePromotionsDescription());
-        add(applied, hideMoreItems(), hideMoreItemsName(), hideMoreItemsDescription());
-        add(applied, hideNavigationButtons(), hideNavigationButtonsName(), hideNavigationButtonsDescription());
-        add(applied, startFolder(), startFolderName(), startFolderDescription());
-        add(applied, unfiledChats(), unfiledChatsName(), unfiledChatsDescription());
-        add(applied, raiseFolderLimit(), raiseFolderLimitName(), raiseFolderLimitDescription());
-        add(applied, disappearingMediaPrivacy(), disappearingMediaPrivacyName(), disappearingMediaPrivacyDescription());
-        add(applied, saveDisappearingMedia(), saveDisappearingMediaName(), saveDisappearingMediaDescription());
-        add(applied, filterBusinessChats(), filterBusinessChatsName(), filterBusinessChatsDescription());
-        add(applied, ignoreAccentsInContactSearch(), ignoreAccentsInContactSearchName(),
-                ignoreAccentsInContactSearchDescription());
-        add(applied, removeOnlineStatusLimit(), removeOnlineStatusLimitName(), removeOnlineStatusLimitDescription());
-        add(applied, disableAnalytics(), disableAnalyticsName(), disableAnalyticsDescription());
-        add(applied, disableUpdatePrompts(), disableUpdatePromptsName(), disableUpdatePromptsDescription());
-        add(applied, linkAsSecondaryDevice(), linkAsSecondaryDeviceName(), linkAsSecondaryDeviceDescription());
-        add(applied, spoofSignature(), spoofSignatureName(), spoofSignatureDescription());
-        add(applied, gmsCoreSupport(), gmsCoreSupportName(), gmsCoreSupportDescription());
-        add(applied, explainDriveErrors(), explainDriveErrorsName(), explainDriveErrorsDescription());
-        add(applied, unlockViberPlus(), unlockViberPlusName(), unlockViberPlusDescription());
+        add(applied, removeListGaps(), "hx_viber_ic_remove_list_gaps", removeListGapsName(),
+                removeListGapsDescription());
+        add(applied, removeTypingPrivacyBanner(), "hx_viber_ic_remove_typing_privacy_banner",
+                removeTypingPrivacyBannerName(), removeTypingPrivacyBannerDescription());
+        add(applied, disableAiFeatures(), "hx_viber_ic_disable_ai_features", disableAiFeaturesName(),
+                disableAiFeaturesDescription());
+        add(applied, removeChatPayments(), "hx_viber_ic_remove_chat_payments", removeChatPaymentsName(),
+                removeChatPaymentsDescription());
+        add(applied, removeDeletedMessageNotices(), "hx_viber_ic_remove_deleted_message_notices",
+                removeDeletedMessageNoticesName(), removeDeletedMessageNoticesDescription());
+        add(applied, keepDeletedMessages(), "hx_viber_ic_keep_deleted_messages", keepDeletedMessagesName(),
+                keepDeletedMessagesDescription());
+        add(applied, hideImageRemix(), "hx_viber_ic_hide_image_remix", hideImageRemixName(),
+                hideImageRemixDescription());
+        add(applied, hideAds(), "hx_viber_ic_hide_ads", hideAdsName(), hideAdsDescription());
+        add(applied, hidePromotions(), "hx_viber_ic_hide_promotions", hidePromotionsName(),
+                hidePromotionsDescription());
+        add(applied, hideMoreItems(), "hx_viber_ic_hide_more_items", hideMoreItemsName(), hideMoreItemsDescription());
+        add(applied, hideNavigationButtons(), "hx_viber_ic_hide_navigation_buttons", hideNavigationButtonsName(),
+                hideNavigationButtonsDescription());
+        add(applied, startFolder(), "hx_viber_ic_start_folder", startFolderName(), startFolderDescription());
+        add(applied, unfiledChats(), "hx_viber_ic_unfiled_chats", unfiledChatsName(), unfiledChatsDescription());
+        add(applied, raiseFolderLimit(), "hx_viber_ic_raise_folder_limit", raiseFolderLimitName(),
+                raiseFolderLimitDescription());
+        add(applied, disappearingMediaPrivacy(), "hx_viber_ic_disappearing_media_privacy",
+                disappearingMediaPrivacyName(), disappearingMediaPrivacyDescription());
+        add(applied, saveDisappearingMedia(), "hx_viber_ic_save_disappearing_media", saveDisappearingMediaName(),
+                saveDisappearingMediaDescription());
+        add(applied, filterBusinessChats(), "hx_viber_ic_filter_business_chats", filterBusinessChatsName(),
+                filterBusinessChatsDescription());
+        add(applied, ignoreAccentsInContactSearch(), "hx_viber_ic_ignore_accents_in_contact_search",
+                ignoreAccentsInContactSearchName(), ignoreAccentsInContactSearchDescription());
+        add(applied, removeOnlineStatusLimit(), "hx_viber_ic_remove_online_status_limit", removeOnlineStatusLimitName(),
+                removeOnlineStatusLimitDescription());
+        add(applied, disableAnalytics(), "hx_viber_ic_disable_analytics", disableAnalyticsName(),
+                disableAnalyticsDescription());
+        add(applied, disableUpdatePrompts(), "hx_viber_ic_disable_update_prompts", disableUpdatePromptsName(),
+                disableUpdatePromptsDescription());
+        add(applied, linkAsSecondaryDevice(), "hx_viber_ic_link_as_secondary_device", linkAsSecondaryDeviceName(),
+                linkAsSecondaryDeviceDescription());
+        add(applied, spoofSignature(), "hx_viber_ic_spoof_signature", spoofSignatureName(),
+                spoofSignatureDescription());
+        add(applied, gmsCoreSupport(), "hx_viber_ic_gms_core_support", gmsCoreSupportName(),
+                gmsCoreSupportDescription());
+        add(applied, explainDriveErrors(), "hx_viber_ic_explain_drive_errors", explainDriveErrorsName(),
+                explainDriveErrorsDescription());
+        add(applied, unlockViberPlus(), "hx_viber_ic_unlock_viber_plus", unlockViberPlusName(),
+                unlockViberPlusDescription());
         Collections.sort(applied, (first, second) -> first.name.compareToIgnoreCase(second.name));
         return applied;
     }
 
-    private static void add(List<AppliedPatch> applied, boolean patchApplied, String name, String description) {
+    private static void add(List<AppliedPatch> applied, boolean patchApplied, String icon, String name,
+            String description) {
         if (patchApplied) {
-            applied.add(new AppliedPatch(name, description));
+            applied.add(new AppliedPatch(icon, name, description));
         }
     }
 
     public static final class AppliedPatch {
 
+        public final String icon;
+
         public final String name;
 
         public final String description;
 
-        AppliedPatch(String name, String description) {
+        AppliedPatch(String icon, String name, String description) {
+            this.icon = icon;
             this.name = name;
             this.description = description;
         }

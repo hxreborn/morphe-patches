@@ -13,7 +13,7 @@ import app.morphe.patches.patreon.misc.settings.markFeaturePatched
 import app.morphe.patches.patreon.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/patreon/SearchSuggestions;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/patreon/search/SearchSuggestions;"
 
 @Suppress("unused")
 val hideSearchSuggestionsPatch: Patch = patch(

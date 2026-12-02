@@ -27,7 +27,7 @@ val unlockPremiumPatch = patch(
     dependsOn(removeAdsPatch)
 
     execute {
-        returnTrueFrom("Lapp/hxreborn/extension/bittorrent/PatchesSettingsActivity;", "hasPremiumPatch")
+        returnTrueFrom("Lapp/hxreborn/extension/bittorrent/settings/PatchesSettingsActivity;", "hasPremiumPatch")
         val (_, paidStatusAssignment) = ProStatusFingerprint.match().instructionMatches
         val paidStatus = paidStatusAssignment.fieldReference
         val (_, restoredStatusAssignment) = RestoreProStatusFingerprint.match().instructionMatches

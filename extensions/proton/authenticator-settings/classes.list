@@ -1,2 +1,2 @@
-app/hxreborn/extension/protonauthenticator/AuthenticatorSettings
-app/hxreborn/extension/protonauthenticator/SettingsSections
+app/hxreborn/extension/protonauthenticator/settings/AuthenticatorSettings
+app/hxreborn/extension/protonauthenticator/layout/SettingsSections

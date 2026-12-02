@@ -30,8 +30,8 @@ import org.w3c.dom.Document
 import org.w3c.dom.Element
 
 internal const val CORE_COMPONENT_FACTORY = "androidx.core.app.CoreComponentFactory"
-private const val HOSTED_COMPONENTS_CLASS = "Lapp/hxreborn/extension/shared/HostedComponents;"
-private const val HOSTED_COMPONENT_FACTORY_CLASS = "Lapp/hxreborn/extension/shared/HostedComponentFactory;"
+private const val HOSTED_COMPONENTS_CLASS = "Lapp/hxreborn/extension/shared/hostedcomponents/HostedComponents;"
+private const val HOSTED_COMPONENT_FACTORY_CLASS = "Lapp/hxreborn/extension/shared/hostedcomponents/HostedComponentFactory;"
 private const val APP_COMPONENT_FACTORY_CLASS = "Landroid/app/AppComponentFactory;"
 private const val ROUTE_METHOD =
     "$HOSTED_COMPONENTS_CLASS->routeOrShowUnreachableMessage(Landroid/content/Context;Landroid/content/Intent;)Landroid/content/Intent;"

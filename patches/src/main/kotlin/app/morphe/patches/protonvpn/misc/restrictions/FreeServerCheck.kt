@@ -43,7 +43,7 @@ internal fun invertFreeServerCheckForFreeAccount(check: Fingerprint) {
         method.addInstructions(
             isFreeServerResult.index + 1,
             """
-                invoke-static { v$register }, Lapp/hxreborn/extension/protonvpn/FreeServerLocations;->shouldExcludeServer(Z)Z
+                invoke-static { v$register }, Lapp/hxreborn/extension/protonvpn/freeservers/FreeServerLocations;->shouldExcludeServer(Z)Z
                 move-result v$register
             """,
         )

@@ -24,9 +24,9 @@ import java.util.List;
 
 import android.view.View;
 
-import app.hxreborn.extension.proton.AppliedPatches;
-import app.hxreborn.extension.proton.PatchesSettingsActivity;
+import app.hxreborn.extension.proton.settings.AppliedPatches;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
+import app.hxreborn.extension.proton.settings.PatchesSettingsActivity;
 import app.hxreborn.extension.shared.glass.GlassSetting;
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -35,7 +35,7 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 public final class NavigationBarRows {
 
     private static final String SWITCH_DESCRIPTION = "Shows the bottom tabs in a floating glass bar over the page. "
-            + "Uses translucency on Android 13 and earlier.";
+            + "Uses translucency on Android 11 and earlier.";
 
     private NavigationBarRows() {
     }

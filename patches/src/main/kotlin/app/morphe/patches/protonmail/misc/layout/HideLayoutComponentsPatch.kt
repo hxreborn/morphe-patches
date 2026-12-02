@@ -12,7 +12,7 @@ import app.morphe.patches.shared.misc.proton.markFeaturePatched
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.proton.returnVoidWhen
 
-private const val SIDEBAR_ENTRIES_CLASS = "Lapp/hxreborn/extension/protonmail/SidebarEntries;"
+private const val SIDEBAR_ENTRIES_CLASS = "Lapp/hxreborn/extension/protonmail/layout/SidebarEntries;"
 
 @Suppress("unused")
 val hideLayoutComponentsPatch: Patch = patch(

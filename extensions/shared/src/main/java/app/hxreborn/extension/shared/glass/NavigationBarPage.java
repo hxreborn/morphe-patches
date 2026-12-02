@@ -68,8 +68,6 @@ public final class NavigationBarPage {
 
     private static final int PREVIEW_BOTTOM_GAP_DP = 8;
 
-    private static final int LIST_FADE_EDGE_DP = 24;
-
     private final Context context;
 
     private final SettingsMenu menu;
@@ -111,8 +109,7 @@ public final class NavigationBarPage {
         this.settingsColumn.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
         showSettings();
         ScrollView scroll = new ScrollView(this.context);
-        scroll.setVerticalFadingEdgeEnabled(true);
-        scroll.setFadingEdgeLength(this.style.dp(LIST_FADE_EDGE_DP));
+        this.style.fadeScrollEdges(scroll);
         scroll.addView(this.settingsColumn,
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         MenuLayout.addWeightedContent(page, scroll);

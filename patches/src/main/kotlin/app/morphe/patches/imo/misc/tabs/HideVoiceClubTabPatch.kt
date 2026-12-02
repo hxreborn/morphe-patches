@@ -13,7 +13,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.imoHideVoiceClubTabExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/imo/HomeTabs;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/imo/tabs/HomeTabs;"
 
 @Suppress("unused")
 val hideVoiceClubTabPatch = patch(

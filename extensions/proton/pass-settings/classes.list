@@ -1,5 +1,5 @@
-app/hxreborn/extension/protonpass/LayoutComponents
-app/hxreborn/extension/protonpass/NavigationBarAutoHide
-app/hxreborn/extension/protonpass/NavigationBarAutoHide$HiddenOffset
-app/hxreborn/extension/protonpass/NavigationBarAutoHide$ScrollHandler
-app/hxreborn/extension/protonpass/PassSettings
+app/hxreborn/extension/protonpass/layout/LayoutComponents
+app/hxreborn/extension/protonpass/navigationbar/NavigationBarAutoHide
+app/hxreborn/extension/protonpass/navigationbar/NavigationBarAutoHide$HiddenOffset
+app/hxreborn/extension/protonpass/navigationbar/NavigationBarAutoHide$ScrollHandler
+app/hxreborn/extension/protonpass/settings/PassSettings

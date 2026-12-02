@@ -74,7 +74,7 @@ internal fun isFreeUserCall(
     location: InstructionLocation = InstructionLocation.MatchAfterAnywhere(),
 ) = methodCall(VpnUserIsFreeUserFingerprint.originalMethod, location)
 
-private const val EXTENSION_MEMBERS_CLASS = "Lapp/hxreborn/extension/protonvpn/Members;"
+private const val EXTENSION_MEMBERS_CLASS = "Lapp/hxreborn/extension/protonvpn/anchors/Members;"
 
 internal fun setExtensionMember(member: String, value: String) =
     mutableClassDefBy(EXTENSION_MEMBERS_CLASS).methods.single { it.name == member }.returnEarly(value)

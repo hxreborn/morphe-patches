@@ -30,7 +30,7 @@ import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
 private const val SWITCH_FACTORY_REGISTERS = 3
 private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/aliexpress/PatchSettings;"
 private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/aliexpress/AppliedPatches;"
-private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/PatchesMenu;"
+private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/PatchesMenu;"
 
 private val ICON_NAMES = listOf("promotions", "splash", "sponsored", "images", "analytics", "updates", "reset", "info", "bundle", "expand", "back", "dark_mode", "cloud_sync", "verified")
 
@@ -75,7 +75,7 @@ internal val patchesSettingsPatch = patch {
             ResourceType.ID,
             mapOf("versionRowId" to "rl_version_settings", "versionTitleId" to "tv_version_title"),
         )
-        with(mutableClassDefBy("Lapp/hxreborn/extension/aliexpress/SettingsStyle;")) {
+        with(mutableClassDefBy("Lapp/hxreborn/extension/aliexpress/settings/SettingsStyle;")) {
             replaceResourceIdStubs(
                 ResourceType.COLOR,
                 mapOf(

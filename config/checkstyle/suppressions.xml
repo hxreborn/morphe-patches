@@ -3,6 +3,6 @@
     "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
     "https://checkstyle.org/dtds/suppressions_1_2.dtd">
 <suppressions>
-    <suppress files="protonvpn[\\/]FreeServerLocations\.java" checks=".*"/>
+    <suppress files="protonvpn[\\/]freeservers[\\/]FreeServerLocations\.java" checks=".*"/>
     <suppress files="terabox[\\/]login[\\/]GoogleLoginChromeClient\.java" checks="LineLength"/>
 </suppressions>

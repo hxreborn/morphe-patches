@@ -15,7 +15,7 @@ import app.morphe.patches.shared.misc.ads.removeMobileAdsInitProviderPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 
 private const val REPORT_LOAD_FAILURE =
-    "Lapp/hxreborn/extension/shared/AdMobLoadFailure;->report(Ljava/lang/Object;)V"
+    "Lapp/hxreborn/extension/shared/ads/AdMobLoadFailure;->report(Ljava/lang/Object;)V"
 
 @Suppress("unused")
 val removeAdsPatch = patch(

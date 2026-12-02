@@ -9,6 +9,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.protonauthenticator.misc.settings.patchesSettingsPatch
 import app.morphe.patches.protonauthenticator.shared.themeColorReadInstructions
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -25,13 +26,14 @@ import app.morphe.util.findElementByAttributeValueOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import app.morphe.patches.shared.misc.extension.protonAmoledDarkThemeExtensionPatch
 
 private const val THEME_PALETTE_COUNT = 2
 private const val EMPTY_STATE_COLOR_FILTER_METHOD = "placeholderColorFilter"
 private const val COLOR_FILTER_PARAMETER = 6
 private const val COMPOSER_PARAMETER = 7
-private const val AMOLED_PLACEHOLDER_CLASS = "Lapp/hxreborn/extension/protonauthenticator/AmoledPlaceholder;"
+private const val AMOLED_PLACEHOLDER_CLASS = "Lapp/hxreborn/extension/protonauthenticator/theme/AmoledPlaceholder;"
 private const val COMPOSE_COLOR_FILTER_TYPE = "Landroidx/compose/ui/graphics/ColorFilter;"
 private const val COLOR_FILTER_COMPANION_TYPE = "Landroidx/compose/ui/graphics/ColorFilter\$Companion;"
 private const val SRC_IN_BLEND_MODE = 5
@@ -133,10 +135,15 @@ val amoledThemePatch: Patch = patch(
         ThemeColorsInitializerFingerprint.matchAll(THEME_PALETTE_COUNT..THEME_PALETTE_COUNT).forEach { match ->
             match.instructionMatches.reversed().forEach { write ->
                 val register = write.getInstruction<OneRegisterInstruction>().registerA
+                val transform = if (write.instruction.getReference<FieldReference>()?.name in RAISED_SURFACE_FIELDS) {
+                    "transformPackedRaisedSurface"
+                } else {
+                    "transformPackedBackground"
+                }
                 match.method.addInstructions(
                     write.index,
                     """
-                        invoke-static/range { v$register .. v${register + 1} }, $AMOLED_THEME_CLASS->transformPackedBackground(J)J
+                        invoke-static/range { v$register .. v${register + 1} }, $AMOLED_THEME_CLASS->$transform(J)J
                         move-result-wide v$register
                     """,
                 )

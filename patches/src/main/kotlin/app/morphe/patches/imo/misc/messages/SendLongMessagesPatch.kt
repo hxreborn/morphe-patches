@@ -16,7 +16,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import app.morphe.patches.shared.misc.extension.imoSendLongMessagesExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/imo/LongTextMessages;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/imo/messages/LongTextMessages;"
 
 private fun MutableMethod.freeRegisters(count: Int): List<Int> {
     val registerCount = implementation!!.registerCount

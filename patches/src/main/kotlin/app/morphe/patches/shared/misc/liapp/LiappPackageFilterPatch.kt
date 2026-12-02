@@ -9,7 +9,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedLiappPackageFilterExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/shared/LiappPackageFilter;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/shared/liapp/LiappPackageFilter;"
 
 val liappPackageFilterPatch = patch {
     dependsOn(sharedProxyHandlerExtensionPatch, sharedLiappPackageFilterExtensionPatch)

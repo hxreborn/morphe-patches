@@ -35,8 +35,8 @@ import android.os.ParcelFileDescriptor;
 import android.util.Log;
 
 import app.hxreborn.extension.outlook.settings.PatchSettings;
-import app.hxreborn.extension.shared.ColorEntries;
-import app.hxreborn.extension.shared.ColorResourceTable;
+import app.hxreborn.extension.shared.colors.ColorEntries;
+import app.hxreborn.extension.shared.colors.ColorResourceTable;
 
 @TargetApi(Build.VERSION_CODES.R)
 final class ThemeResources {

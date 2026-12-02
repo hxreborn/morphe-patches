@@ -80,7 +80,7 @@ public class PatchesSettingsActivityBaseTest {
         reset.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         Assertions.assertThat(activity.enabled).isTrue();
-        Assertions.assertThat(ShadowAlertDialog.getLatestAlertDialog().isShowing()).isTrue();
+        Assertions.assertThat(ShadowAlertDialog.getLatestAlertDialog()).isSameAs(reset);
     }
 
     @Test
@@ -110,6 +110,18 @@ public class PatchesSettingsActivityBaseTest {
         Assertions.assertThat(installedScreen(activity)).isNotSameAs(screen);
         Assertions.assertThat(ShadowAlertDialog.getLatestAlertDialog()).isSameAs(reset);
         Assertions.assertThat(ShadowToast.getTextOfLatestToast()).isEqualTo("Couldn't reset. Try again.");
+    }
+
+    @Test
+    public void skipRestartPromptWhenResetChangesNothing() {
+        TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class)
+            .setup()
+            .get();
+
+        AlertDialog reset = confirmReset(activity);
+
+        Assertions.assertThat(activity.enabled).isTrue();
+        Assertions.assertThat(ShadowAlertDialog.getLatestAlertDialog()).isSameAs(reset);
     }
 
     @Test

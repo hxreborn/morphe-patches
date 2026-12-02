@@ -15,7 +15,7 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import app.morphe.patches.shared.misc.extension.internetspeedmeterInterfaceCountersExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/internetspeedmeter/InterfaceCounters;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/internetspeedmeter/counters/InterfaceCounters;"
 private const val COUNTERS_LIBRARY = "libtraffic_interface1.so"
 
 private val REPLACEMENTS = mapOf(

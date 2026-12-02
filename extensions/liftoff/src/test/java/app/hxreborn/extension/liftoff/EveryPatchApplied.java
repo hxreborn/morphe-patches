@@ -27,9 +27,9 @@ import org.robolectric.annotation.Implements;
 @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
 public final class EveryPatchApplied {
 
-    static final String PREMIUM_DESCRIPTION = "Unlocks rank analysis, bodygraph and nutrition tools. Requires an account.";
+    public static final String PREMIUM_DESCRIPTION = "Unlocks rank analysis, bodygraph and nutrition tools. Requires an account.";
 
-    static final String CUSTOMIZATIONS_DESCRIPTION = "Unlocks every theme, border and banner.";
+    public static final String CUSTOMIZATIONS_DESCRIPTION = "Unlocks every theme, border and banner.";
 
     @Implementation
     protected static boolean unlockPremium() {

@@ -115,11 +115,16 @@ public final class ToolOptionsActivity extends HostScreenActivity {
     @Override
     protected void buildContent() {
         this.preferences = ToolOptions.preferences(this);
-        addToolbarIcon(MaterialIcons.MORE, "More", (view) -> new DropdownMenu(this).add("Reset", null, () -> {
+        addToolbarIcon(MaterialIcons.MORE, "More",
+                (view) -> new DropdownMenu(this).add("Reset", null, this::confirmReset).show(view));
+        populate();
+    }
+
+    private void confirmReset() {
+        confirmWarning("Do you want to reset the tool options to the default values?", () -> {
             this.preferences.edit().clear().apply();
             rebuild();
-        }).show(view));
-        populate();
+        });
     }
 
     private void rebuild() {

@@ -20,7 +20,7 @@
  */
 package app.hxreborn.extension.ultimea.equalizer;
 
-final class SoundState {
+public final class SoundState {
 
     final EqualizerCurve curve;
 

@@ -20,26 +20,18 @@
  */
 package app.hxreborn.extension.aliexpress;
 
-import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
-import android.os.Looper;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
 
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
-import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
-import org.robolectric.shadows.ShadowAlertDialog;
-import org.robolectric.shadows.ShadowDialog;
+
+import app.hxreborn.extension.aliexpress.settings.FakeHostColors;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28, manifest = Config.NONE, shadows = FakeHostColors.class)
@@ -76,51 +68,6 @@ public class PatchSettingsTest {
 
         Assert.assertFalse(PatchSettings.isFeatureEnabled(true, AppliedPatches.REMOVE_PROMOTIONAL_POPUPS));
         Assert.assertTrue(PatchSettings.isFeatureEnabled(true, AppliedPatches.SKIP_SPLASH_PROMOTIONS));
-    }
-
-    @Test
-    @SuppressWarnings("DataFlowIssue")
-    public void restoreDefaultsFromResetDialog() {
-        PatchSettings.setEnabled(AppliedPatches.REMOVE_PROMOTIONAL_POPUPS, false);
-        PatchSettings.setEnabled(AppliedPatches.SKIP_SPLASH_PROMOTIONS, false);
-        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
-        TextView nativeTitle = new TextView(activity);
-        new PatchesSettingsDialog(activity, nativeTitle).show();
-        View menu = ShadowDialog.getLatestDialog().getWindow().getDecorView();
-        TextView resetAction = findText(menu, "Reset to defaults");
-        Assert.assertNotNull(resetAction);
-        View resetRow = (View) resetAction.getParent();
-        Assert.assertTrue(resetRow.isClickable());
-        resetRow.performClick();
-        AlertDialog reset = ShadowAlertDialog.getLatestAlertDialog();
-        Assert.assertEquals("Cancel", reset.getButton(AlertDialog.BUTTON_NEGATIVE).getText().toString());
-        Assert.assertEquals("Reset", reset.getButton(AlertDialog.BUTTON_POSITIVE).getText().toString());
-        reset.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
-        Shadows.shadowOf(Looper.getMainLooper()).idle();
-
-        Assert.assertTrue(PatchSettings.isFeatureEnabled(true, AppliedPatches.REMOVE_PROMOTIONAL_POPUPS));
-        Assert.assertTrue(PatchSettings.isFeatureEnabled(true, AppliedPatches.SKIP_SPLASH_PROMOTIONS));
-        AlertDialog restart = ShadowAlertDialog.getLatestAlertDialog();
-        Assert.assertNotSame(reset, restart);
-        Assert.assertEquals("Later", restart.getButton(AlertDialog.BUTTON_NEGATIVE).getText().toString());
-        Assert.assertEquals("Restart", restart.getButton(AlertDialog.BUTTON_POSITIVE).getText().toString());
-        Assert.assertTrue(restart.isShowing());
-    }
-
-    private static TextView findText(View view, String text) {
-        if (view instanceof TextView && text.contentEquals(((TextView) view).getText())) {
-            return (TextView) view;
-        }
-        if (!(view instanceof ViewGroup group)) {
-            return null;
-        }
-        for (int index = 0; index < group.getChildCount(); index++) {
-            TextView found = findText(group.getChildAt(index), text);
-            if (found != null) {
-                return found;
-            }
-        }
-        return null;
     }
 
 }

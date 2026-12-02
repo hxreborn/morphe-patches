@@ -64,7 +64,7 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.readera.PatchSettings;
 import app.hxreborn.extension.shared.Dimensions;
-import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 
 @SuppressWarnings("unused")
 public final class NotesActivity extends Activity {

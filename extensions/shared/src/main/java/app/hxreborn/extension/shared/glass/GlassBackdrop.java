@@ -27,7 +27,10 @@ import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
 import android.os.Build;
+import android.view.SurfaceView;
+import android.view.TextureView;
 import android.view.View;
+import android.view.ViewGroup;
 
 @TargetApi(Build.VERSION_CODES.S)
 public final class GlassBackdrop {
@@ -38,16 +41,27 @@ public final class GlassBackdrop {
 
     private final RenderNode blur = new RenderNode("navigation blur");
 
+    private RenderEffect effect;
+
+    private RenderEffect alternateEffect;
+
     public GlassBackdrop(float radius) {
         setRadius(radius);
     }
 
     public static boolean isSupported() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE;
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+    }
+
+    public static boolean canBlur(View source) {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE || !(source instanceof ViewGroup group)
+                || !holdsSurface(group);
     }
 
     public void setRadius(float radius) {
-        this.blur.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP));
+        this.effect = blurEffect(radius);
+        this.alternateEffect = reusesFilteredSnapshot() ? blurEffect(radius) : null;
+        this.blur.setRenderEffect(this.effect);
     }
 
     public void draw(Canvas canvas, View source, View bar, int backdropColor) {
@@ -66,7 +80,36 @@ public final class GlassBackdrop {
         } finally {
             this.blur.endRecording();
         }
+        if (reusesFilteredSnapshot()) {
+            swapEffect();
+        }
         canvas.drawRenderNode(this.blur);
+    }
+
+    private static RenderEffect blurEffect(float radius) {
+        return RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP);
+    }
+
+    private static boolean holdsSurface(ViewGroup group) {
+        for (int index = 0; index < group.getChildCount(); index++) {
+            final View child = group.getChildAt(index);
+            if (child instanceof SurfaceView || child instanceof TextureView
+                    || (child instanceof ViewGroup childGroup && holdsSurface(childGroup))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean reusesFilteredSnapshot() {
+        return Build.VERSION.SDK_INT == Build.VERSION_CODES.S;
+    }
+
+    private void swapEffect() {
+        final RenderEffect next = this.alternateEffect;
+        this.alternateEffect = this.effect;
+        this.effect = next;
+        this.blur.setRenderEffect(next);
     }
 
     private static float scaleOf(View view) {

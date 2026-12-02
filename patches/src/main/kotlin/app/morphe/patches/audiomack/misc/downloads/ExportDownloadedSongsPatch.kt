@@ -30,8 +30,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/audiomack/ExportActions;"
-private const val ROW_CLASS = "Lapp/hxreborn/extension/audiomack/ExportRow;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/audiomack/downloads/ExportActions;"
+private const val ROW_CLASS = "Lapp/hxreborn/extension/audiomack/downloads/ExportRow;"
 private const val MAX_INVOKE_REGISTER = 15
 
 private val exportRowLabelsPatch = patch {

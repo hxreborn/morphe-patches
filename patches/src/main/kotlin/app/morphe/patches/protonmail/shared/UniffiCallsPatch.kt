@@ -13,8 +13,8 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import app.morphe.patches.shared.misc.extension.protonUniffiCallsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 
-private const val UNIFFI_CALLS_CLASS = "Lapp/hxreborn/extension/protonmail/UniffiCalls;"
-private const val KOTLIN_RESULTS_CLASS = "Lapp/hxreborn/extension/protonmail/KotlinResults;"
+private const val UNIFFI_CALLS_CLASS = "Lapp/hxreborn/extension/protonmail/uniffi/UniffiCalls;"
+private const val KOTLIN_RESULTS_CLASS = "Lapp/hxreborn/extension/protonmail/uniffi/KotlinResults;"
 private const val THROWABLE_TYPE = "Ljava/lang/Throwable;"
 private const val BUNDLED_COROUTINE_SINGLETONS = "Lkotlin/coroutines/intrinsics/CoroutineSingletons;"
 private const val BUNDLED_RESULT_FAILURE = "Lkotlin/Result\$Failure;"

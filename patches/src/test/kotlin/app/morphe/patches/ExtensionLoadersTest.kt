@@ -69,7 +69,7 @@ internal class ExtensionLoadersTest {
             "hideHomeTabPatch",
         )
 
-        assertTrue("app/hxreborn/extension/patreon/HomeTab" in coverage.calledBy(member))
+        assertTrue("app/hxreborn/extension/patreon/navigation/HomeTab" in coverage.calledBy(member))
     }
 
     @Test

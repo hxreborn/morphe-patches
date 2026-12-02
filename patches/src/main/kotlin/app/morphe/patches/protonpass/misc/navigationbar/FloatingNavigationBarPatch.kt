@@ -23,6 +23,7 @@ import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.registerWidth
+import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
@@ -31,7 +32,7 @@ private const val OBJECT = "Ljava/lang/Object;"
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
-    description = "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier.",
+    description = "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_PASS, AppCompatibilities.PROTON_PASS_FDROID)
     dependsOn(protonPassFloatingNavigationBarExtensionPatch, patchesSettingsPatch)
@@ -51,6 +52,15 @@ val floatingNavigationBarPatch: Patch = patch(
         installPassTabIcons()
         attachFloatingBar(MainActivityOnCreateFingerprint.method)
         hideFloatingBarUnderModalSheets()
+        mutableClassDefBy(FLOATING_BAR_CLASS).replaceStub(
+            "hiddenFraction",
+            1,
+            """
+                invoke-static { }, $AUTO_HIDE->hiddenFraction()F
+                move-result v0
+                return v0
+            """,
+        )
     }
     finalize {
         installFloatingContentPadding(checkNotNull(contentPadding))
@@ -68,7 +78,7 @@ private fun bridgeBottomNavigation(homeBottomBar: Match) {
     val parameters = navigation.parameterTypes.map(CharSequence::toString)
     val sizes = parameters.map { it.registerWidth() }
     val composerRegister = sizes.take(parameters.dropLastWhile { it == "I" }.lastIndex).sum()
-    installFloatingBarPlaceholder(parameters.first())
+    installFloatingBarPlaceholder(parameters.first(), addNavigationInset = true)
     val bridge = mutableClassDefBy(PASS_NAVIGATION_BAR_CLASS).addStaticMethod(
         "bottomNavigation",
         parameters,

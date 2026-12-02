@@ -24,6 +24,8 @@ import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.StringSetting;
 
+import app.hxreborn.extension.photoeditorpro.trace.LiveOverlay;
+
 public final class PatchSettings {
 
     public static final BooleanSetting HIDE_ADS = new BooleanSetting("pep_hide_ads", true, true);

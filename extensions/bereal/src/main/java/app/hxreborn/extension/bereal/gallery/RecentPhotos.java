@@ -37,7 +37,7 @@ import android.provider.MediaStore;
 import android.util.Log;
 import android.util.Size;
 
-import app.hxreborn.extension.shared.ManifestDeclarations;
+import app.hxreborn.extension.shared.hostedcomponents.ManifestDeclarations;
 
 final class RecentPhotos {
 

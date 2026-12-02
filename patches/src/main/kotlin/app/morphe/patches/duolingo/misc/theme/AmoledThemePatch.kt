@@ -20,7 +20,7 @@ import app.morphe.util.childElementsSequence
 import app.morphe.util.getNode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val AMOLED_THEME_CLASS = "${DUOLINGO_EXTENSION_PACKAGE}AmoledTheme;"
+private const val AMOLED_THEME_CLASS = "${DUOLINGO_EXTENSION_PACKAGE}theme/AmoledTheme;"
 private const val NIGHT_COLORS = "res/values-night/colors.xml"
 private const val BLACK_PAGE_COLORS = "res/values-night-wheel/colors.xml"
 private const val PAGE_SITE_COUNT = 2

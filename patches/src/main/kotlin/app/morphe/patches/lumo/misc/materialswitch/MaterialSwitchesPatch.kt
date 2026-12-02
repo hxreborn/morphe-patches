@@ -25,8 +25,8 @@ import app.morphe.patches.shared.misc.extension.protonWebMaterialSwitchExtension
 import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 
-private const val WEB_SWITCH_CLASS = "Lapp/hxreborn/extension/proton/WebMaterialSwitch;"
-private const val SWITCH_VIEW_CLASS = "Lapp/hxreborn/extension/proton/MaterialSwitchView;"
+private const val WEB_SWITCH_CLASS = "Lapp/hxreborn/extension/proton/materialswitch/WebMaterialSwitch;"
+private const val SWITCH_VIEW_CLASS = "Lapp/hxreborn/extension/proton/materialswitch/MaterialSwitchView;"
 private const val MODIFIER_PARAMETER = 1
 private const val COMPOSER_PARAMETER = 4
 

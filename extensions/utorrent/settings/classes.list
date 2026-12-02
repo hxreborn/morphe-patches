@@ -1,6 +1,6 @@
-app/hxreborn/extension/utorrent/AmoledTheme
-app/hxreborn/extension/utorrent/HostSwitch
+app/hxreborn/extension/utorrent/theme/AmoledTheme
+app/hxreborn/extension/utorrent/settings/HostSwitch
 app/hxreborn/extension/utorrent/PatchSettings
-app/hxreborn/extension/utorrent/PatchesSettingsActivity
-app/hxreborn/extension/utorrent/SettingsRows
-app/hxreborn/extension/utorrent/SettingsStyle
+app/hxreborn/extension/utorrent/settings/PatchesSettingsActivity
+app/hxreborn/extension/utorrent/settings/SettingsRows
+app/hxreborn/extension/utorrent/settings/SettingsStyle

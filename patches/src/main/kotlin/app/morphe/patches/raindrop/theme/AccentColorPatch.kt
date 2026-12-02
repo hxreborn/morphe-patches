@@ -17,7 +17,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.raindropAccentColorExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/raindrop/AccentColor;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/raindrop/theme/AccentColor;"
 
 private const val LIGHT_ACCENT_ENTRY = "52 88 07 3E 07"
 private const val LIGHT_ACCENT_ENTRY_TO_SILVER = "52 8F 08 3E 07"

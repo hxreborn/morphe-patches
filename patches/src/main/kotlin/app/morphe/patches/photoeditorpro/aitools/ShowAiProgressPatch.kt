@@ -38,7 +38,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
-private const val PROGRESS_TRACE_CLASS = "$EXTENSION_PACKAGE/ProgressTrace;"
+private const val PROGRESS_TRACE_CLASS = "$EXTENSION_PACKAGE/trace/ProgressTrace;"
 
 private const val LOADING_FRAGMENT_PACKAGE =
     "Lcom/camerasideas/collagemaker/activity/fragment/loading"

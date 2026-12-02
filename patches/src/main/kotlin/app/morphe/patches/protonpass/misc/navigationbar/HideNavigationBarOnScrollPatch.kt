@@ -38,7 +38,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-private const val NAVIGATION_BAR_CLASS = "Lapp/hxreborn/extension/protonpass/NavigationBarAutoHide;"
+private const val NAVIGATION_BAR_CLASS = "Lapp/hxreborn/extension/protonpass/navigationbar/NavigationBarAutoHide;"
 private const val FIRST_PARAMETER_STABILITY_BITS = 0b1110L
 private const val LAST_FIVE_REGISTER_INVOKE_REGISTER = 15
 private const val PADDING_BOTTOM_ARGUMENT = 4

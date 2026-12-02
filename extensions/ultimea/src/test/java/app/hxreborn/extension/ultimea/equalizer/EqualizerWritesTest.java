@@ -34,6 +34,8 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
+import app.hxreborn.extension.ultimea.equalizer.ui.EqualizerGraph;
+
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 23, shadows = FineEqualizerTest.BasesShadow.class)
 @SuppressWarnings("DataFlowIssue")

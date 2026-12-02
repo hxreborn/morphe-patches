@@ -18,7 +18,7 @@ import com.android.tools.smali.dexlib2.Opcode
 
 private const val BOTTOM_TABS_CLASS = "Lcom/tradingview/tradingviewapp/core/base/model/BottomTabs;"
 private const val COMMUNITY_TAB = "COMMUNITY"
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/CommunityTab;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/community/CommunityTab;"
 
 @Suppress("unused")
 val hideCommunityTabPatch: Patch = patch(

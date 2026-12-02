@@ -13,7 +13,7 @@ import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 @Suppress("unused")
 val unlockPremiumPatch = patch(
     name = "Unlock premium",
-    description = "Unlocks Pro features and removes the notebook limit. AI and cloud sync are not included.",
+    description = "Unlocks Pro features and removes the notebook limit. AI is not included.",
 ) {
     compatibleWith(AppCompatibilities.NOTEIN)
     dependsOn(removePairipProtectionPatch, disablePlayIntegrityDialogPatch)

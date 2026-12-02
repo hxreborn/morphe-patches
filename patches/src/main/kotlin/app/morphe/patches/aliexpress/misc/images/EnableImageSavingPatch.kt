@@ -33,7 +33,7 @@ import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.aliexpressEnableImageSavingExtensionPatch
 
 private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/aliexpress/PatchSettings;"
-private const val VIEWER_SAVE_BUTTON_CLASS = "Lapp/hxreborn/extension/aliexpress/ViewerSaveButton;"
+private const val VIEWER_SAVE_BUTTON_CLASS = "Lapp/hxreborn/extension/aliexpress/images/ViewerSaveButton;"
 private const val SAVE_BUTTON_ID = "@id/rl_save"
 private const val DRAWABLE_PREFIX = "@drawable/"
 private const val IMAGE_URL_REGISTERS = 2

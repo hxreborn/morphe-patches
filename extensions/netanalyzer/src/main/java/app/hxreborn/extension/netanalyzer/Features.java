@@ -30,6 +30,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.util.Log;
 
+import app.hxreborn.extension.netanalyzer.devicenames.DeviceNames;
 import app.hxreborn.extension.netanalyzer.externalip.ExternalIpActivity;
 import app.hxreborn.extension.netanalyzer.hostdetails.ProbeDetailsActivity;
 import app.hxreborn.extension.netanalyzer.lan.LanDeviceActivity;

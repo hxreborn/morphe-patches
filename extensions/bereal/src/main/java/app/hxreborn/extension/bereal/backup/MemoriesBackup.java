@@ -33,7 +33,7 @@ import android.os.Build;
 import android.widget.Toast;
 
 import app.hxreborn.extension.bereal.PatchSettings;
-import app.hxreborn.extension.shared.ManifestDeclarations;
+import app.hxreborn.extension.shared.hostedcomponents.ManifestDeclarations;
 
 @SuppressWarnings("unused")
 public final class MemoriesBackup {

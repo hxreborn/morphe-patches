@@ -34,8 +34,6 @@ public final class BuildTagInterceptor extends ChainInterceptor {
 
     private static final String INFO_HEADER = "X-Client-Info";
 
-    private static final String ACCOUNT_HEADER = "Authorization";
-
     private static final String CARRIER_FIELD = "sp_code";
 
     private static final String DIRECT_FILE_CARRIER = "21403";
@@ -81,19 +79,7 @@ public final class BuildTagInterceptor extends ChainInterceptor {
         }
         this.clientIdentity.replaceDeviceId(deviceId);
         Reflect.call(response, "close");
-        response = proceed(chain, withStockCertificateTag(request));
-        if (header(request, ACCOUNT_HEADER) == null || !carriesUpgradeNotice(request, response)) {
-            return response;
-        }
-        Log.w(Logs.TAG, "upgrade notice for the signed-in account, requesting the stream list without it");
-        Reflect.call(response, "close");
-        return proceed(chain, withStockCertificateTag(withoutAccount(request)));
-    }
-
-    private static Object withoutAccount(Object request) throws ReflectiveOperationException {
-        Object builder = Reflect.call(request, "newBuilder");
-        removeHeader(builder, ACCOUNT_HEADER);
-        return Reflect.call(builder, "build");
+        return proceed(chain, withStockCertificateTag(request));
     }
 
     private Object withStockCertificateTag(Object request) throws ReflectiveOperationException {
@@ -142,10 +128,6 @@ public final class BuildTagInterceptor extends ChainInterceptor {
 
     private static void setHeader(Object builder, String name, String value) throws ReflectiveOperationException {
         Reflect.call(builder, "header", new Class<?>[] { String.class, String.class }, name, value);
-    }
-
-    private static void removeHeader(Object builder, String name) throws ReflectiveOperationException {
-        Reflect.call(builder, "removeHeader", new Class<?>[] { String.class }, name);
     }
 
 }

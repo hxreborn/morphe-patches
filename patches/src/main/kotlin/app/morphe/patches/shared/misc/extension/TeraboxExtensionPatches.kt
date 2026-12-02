@@ -45,6 +45,11 @@ internal val teraboxRemoveRecentPanelExtensionPatch = patch {
     extendWith("extensions/hxreborn/terabox-remove-recent-panel.mpe")
 }
 
+internal val teraboxHideNavigationButtonsExtensionPatch = patch {
+    dependsOn(teraboxSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/terabox-hide-navigation-buttons.mpe")
+}
+
 internal val teraboxDownloadAiFilesExtensionPatch = patch {
     extendWith("extensions/hxreborn/terabox-download-ai-files.mpe")
 }

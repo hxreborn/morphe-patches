@@ -13,6 +13,10 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 
+import app.hxreborn.extension.patreon.feed.HomeFeedFilter;
+import app.hxreborn.extension.patreon.navigation.HomeTab;
+import app.hxreborn.extension.patreon.navigation.NavigationButtons;
+
 @RunWith(RobolectricTestRunner.class)
 public final class PatchSettingsTest {
 

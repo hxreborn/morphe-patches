@@ -15,13 +15,15 @@ import com.android.tools.smali.dexlib2.Opcode
 internal const val BACKGROUND_GRADIENT_TOP_FIELD = "backgroundGradientTop"
 private const val BACKGROUND_GRADIENT_BOTTOM_FIELD = "backgroundGradientBottom"
 private const val BACKGROUND_TOP_BAR_FIELD = "backgroundTopBar"
+internal val RAISED_SURFACE_FIELDS = listOf("iconBackground", "menuListBackground", "surfaceContainerHigh")
 private const val BUTTON_SHADOW_COLOR = 0x40995EFF
 
 internal object ThemeColorsInitializerFingerprint : Fingerprint(
     name = "<clinit>",
-    filters = listOf(BACKGROUND_GRADIENT_TOP_FIELD, BACKGROUND_GRADIENT_BOTTOM_FIELD, BACKGROUND_TOP_BAR_FIELD).map {
-        fieldAccess(name = it, type = "J", opcode = Opcode.SPUT_WIDE)
-    },
+    filters = (
+        listOf(BACKGROUND_GRADIENT_TOP_FIELD, BACKGROUND_GRADIENT_BOTTOM_FIELD, BACKGROUND_TOP_BAR_FIELD) +
+            RAISED_SURFACE_FIELDS
+        ).map { fieldAccess(name = it, type = "J", opcode = Opcode.SPUT_WIDE) },
 )
 
 internal object EmptyStateImageFingerprint : Fingerprint(

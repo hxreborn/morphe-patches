@@ -80,6 +80,22 @@ internal class SizeElement(private val type: String, private val constructor: Me
     """
 }
 
+internal class OffsetElement(private val type: String, private val constructor: Method) {
+    fun newVerticalOffset(offsetDp: Float) = """
+        new-instance v0, $type
+        const/4 v1, 0x0
+        const v2, ${offsetDp.toRawBits()}
+        invoke-direct { v0, v1, v2 }, ${descriptor(constructor)}
+    """
+}
+
+internal fun resolveOffsetElement(): OffsetElement {
+    val offset = OffsetElementFingerprint.match().originalClassDef
+    mutableClassDefBy(offset.type).makePublic()
+    val constructor = offset.methods.single { it.name == "<init>" && it.parameterTypes == listOf("F", "F") }
+    return OffsetElement(offset.type, constructor)
+}
+
 internal fun resolveSizeElement(elementSuperclass: String): SizeElement {
     val size = sizeElementFingerprint(elementSuperclass).match().originalClassDef
     mutableClassDefBy(size.type).makePublic()

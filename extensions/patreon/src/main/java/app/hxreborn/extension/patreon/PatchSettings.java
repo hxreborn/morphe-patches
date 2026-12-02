@@ -27,19 +27,19 @@ import android.util.Log;
 
 public final class PatchSettings {
 
-    static final String LOG_TAG = "hxPatreon";
+    public static final String LOG_TAG = "hxPatreon";
 
-    static final String PREFERENCES_NAME = "hx_patreon_patches";
+    public static final String PREFERENCES_NAME = "hx_patreon_patches";
 
     private PatchSettings() {
     }
 
-    static boolean isEnabled(String key, boolean fallback) {
+    public static boolean isEnabled(String key, boolean fallback) {
         SharedPreferences preferences = preferences();
         return (preferences != null) ? preferences.getBoolean(key, fallback) : fallback;
     }
 
-    static void setEnabled(String key, boolean enabled) {
+    public static void setEnabled(String key, boolean enabled) {
         SharedPreferences preferences = preferences();
         if (preferences != null) {
             preferences.edit().putBoolean(key, enabled).apply();
@@ -47,7 +47,7 @@ public final class PatchSettings {
     }
 
     @SuppressLint("ApplySharedPref")
-    static void resetToDefaults() {
+    public static void resetToDefaults() {
         SharedPreferences preferences = preferences();
         if (preferences != null) {
             preferences.edit().clear().commit();
@@ -55,7 +55,7 @@ public final class PatchSettings {
     }
 
     @SuppressLint({ "PrivateApi", "DiscouragedPrivateApi" })
-    static Context application() {
+    public static Context application() {
         try {
             return (Context) Class.forName("android.app.ActivityThread").getMethod("currentApplication").invoke(null);
         } catch (ReflectiveOperationException ex) {

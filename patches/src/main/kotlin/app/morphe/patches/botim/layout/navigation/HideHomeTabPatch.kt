@@ -18,7 +18,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import app.morphe.patches.shared.misc.extension.botimMainTabsExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/botim/MainTabs;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/botim/navigation/MainTabs;"
 
 @Suppress("unused")
 val hideHomeTabPatch = patch(

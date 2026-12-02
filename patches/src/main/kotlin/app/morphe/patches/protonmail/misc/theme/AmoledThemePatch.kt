@@ -47,7 +47,7 @@ import app.morphe.patches.shared.misc.extension.protonSettingsThemeExtensionPatc
 import app.morphe.patches.shared.misc.extension.protonSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedStreamsExtensionPatch
 
-private const val WEB_CONTENT_BACKGROUND_CLASS = "Lapp/hxreborn/extension/protonmail/WebContentBackground;"
+private const val WEB_CONTENT_BACKGROUND_CLASS = "Lapp/hxreborn/extension/protonmail/theme/webview/WebContentBackground;"
 private const val SIDEBAR_COLORS_REGISTER_OFFSET = 18
 private const val SIDEBAR_INTERACTION_PRESSED = 1
 private const val SIDEBAR_SEPARATOR = 2

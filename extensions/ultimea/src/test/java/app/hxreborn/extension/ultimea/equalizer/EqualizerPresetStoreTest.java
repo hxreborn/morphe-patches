@@ -37,6 +37,8 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
+import app.hxreborn.extension.ultimea.equalizer.presets.PresetBundleFixtures;
+
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 23)
 public class EqualizerPresetStoreTest {
@@ -91,8 +93,8 @@ public class EqualizerPresetStoreTest {
         EqualizerPreset first = EqualizerPreset.create(original.name, new SoundState(base.curve, 0), "Movie", base);
         SoundState custom = new SoundState(base.curve.withGain(2, 17), 0);
         EqualizerPreset second = EqualizerPreset.create(original.name, custom, "Movie", base);
-        List<EqualizerPreset> added = this.store.addAll(EqualizerPresetBundleFile
-            .read(EqualizerPresetBundleFile.json(Arrays.asList(first, second)).toString()));
+        List<EqualizerPreset> added = this.store
+            .addAll(PresetBundleFixtures.read(PresetBundleFixtures.json(Arrays.asList(first, second)).toString()));
         Assert.assertEquals(2, added.size());
         List<EqualizerPreset> restored = new EqualizerPresetStore(this.application).load();
         Assert.assertEquals(3, restored.size());
@@ -113,10 +115,10 @@ public class EqualizerPresetStoreTest {
         EqualizerPreset original = this.store.add("Original", this.curve);
         this.store.setCurrent(original.id);
         EqualizerPreset imported = EqualizerPreset.create("Imported", this.curve);
-        JSONObject json = EqualizerPresetBundleFile.json(Arrays.asList(imported, imported));
+        JSONObject json = PresetBundleFixtures.json(Arrays.asList(imported, imported));
         json.getJSONArray("presets").getJSONObject(1).put("gainsTenthsDb", new JSONArray(new int[9]));
         try {
-            this.store.addAll(EqualizerPresetBundleFile.read(json.toString()));
+            this.store.addAll(PresetBundleFixtures.read(json.toString()));
             Assert.fail("Expected malformed bundle rejection");
         } catch (JSONException ex) {
             Assert.assertEquals(1, this.store.load().size());

@@ -15,7 +15,7 @@ import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val SUBSCRIPTION_CARDS_CLASS = "Lapp/hxreborn/extension/narababy/SubscriptionCards;"
+private const val SUBSCRIPTION_CARDS_CLASS = "Lapp/hxreborn/extension/narababy/premium/SubscriptionCards;"
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(

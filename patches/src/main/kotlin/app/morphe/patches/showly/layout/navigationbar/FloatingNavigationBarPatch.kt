@@ -30,7 +30,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 private const val APP_NAMESPACE = "http://schemas.android.com/apk/res-auto"
 private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
 private val NAVIGATION_VIEW_TAG = NAVIGATION_VIEW_CLASS.toJavaClassName()
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/showly/FloatingNavigationBar;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/showly/navigation/FloatingNavigationBar;"
+private const val SEARCH_BAR_CLASS = "Lapp/hxreborn/extension/showly/navigation/GlassSearchBar;"
 private const val GLASS_MENU_LAYOUT = "hx_showly_view_bottom_menu_glass"
 private const val UNLABELED_GLASS_MENU_LAYOUT = "hx_showly_view_bottom_menu_glass_unlabeled"
 private const val GLASS_MENU_TINT = "hx_showly_selector_bottom_menu_glass"
@@ -43,7 +44,8 @@ private val SETTING_STUBS = mapOf(
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
-    description = "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier.",
+    description = "Shows the bottom tabs in a floating glass bar over the page, with an option for a glass search bar. " +
+        "Uses translucency on Android 11 and earlier.",
 ) {
     compatibleWith(AppCompatibilities.SHOWLY)
     dependsOn(sharedGlassNavigationExtensionPatch, patchesSettingsPatch)
@@ -147,6 +149,14 @@ val floatingNavigationBarPatch: Patch = patch(
                     invoke-static { p0, v$layout }, $EXTENSION_CLASS->bottomMenuLayout(Landroid/view/View;I)I
                     move-result v$layout
                 """,
+            )
+        }
+        SearchViewConstructorFingerprint.match().apply {
+            val inflate = instructionMatches.last()
+            val card = method.getInstruction<OneRegisterInstruction>(inflate.index + 1).registerA
+            method.addInstructions(
+                inflate.index + 2,
+                "invoke-static { p0, v$card }, $SEARCH_BAR_CLASS->apply(Landroid/view/View;Landroid/view/View;)V",
             )
         }
         document("res/layout/activity_main.xml").use { document ->

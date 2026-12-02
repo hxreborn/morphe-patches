@@ -28,17 +28,17 @@ import java.util.List;
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
-    static final String DISABLE_ANALYTICS = "Disable analytics";
+    public static final String DISABLE_ANALYTICS = "Disable analytics";
 
-    static final String DISABLE_UPDATE_PROMPTS = "Disable update prompts";
+    public static final String DISABLE_UPDATE_PROMPTS = "Disable update prompts";
 
-    static final String ENABLE_IMAGE_SAVING = "Enable image saving";
+    public static final String ENABLE_IMAGE_SAVING = "Enable image saving";
 
-    static final String REMOVE_PROMOTIONAL_POPUPS = "Remove promotional popups";
+    public static final String REMOVE_PROMOTIONAL_POPUPS = "Remove promotional popups";
 
-    static final String REMOVE_SPONSORED_ITEMS = "Remove sponsored items";
+    public static final String REMOVE_SPONSORED_ITEMS = "Remove sponsored items";
 
-    static final String SKIP_SPLASH_PROMOTIONS = "Skip splash promotions";
+    public static final String SKIP_SPLASH_PROMOTIONS = "Skip splash promotions";
 
     static final List<String> SWITCH_KEYS = Collections
         .unmodifiableList(Arrays.asList(REMOVE_SPONSORED_ITEMS, DISABLE_ANALYTICS, DISABLE_UPDATE_PROMPTS,
@@ -47,7 +47,7 @@ public final class AppliedPatches {
     private AppliedPatches() {
     }
 
-    static List<AppliedPatch> applied() {
+    public static List<AppliedPatch> applied() {
         List<AppliedPatch> applied = new ArrayList<>();
         add(applied, disableAnalytics(), "hx_aliexpress_ic_analytics", disableAnalyticsName(),
                 disableAnalyticsDescription());
@@ -200,13 +200,13 @@ public final class AppliedPatches {
         return description("spoofSignature");
     }
 
-    static final class AppliedPatch {
+    public static final class AppliedPatch {
 
-        final String icon;
+        public final String icon;
 
-        final String name;
+        public final String name;
 
-        final String description;
+        public final String description;
 
         AppliedPatch(String icon, String name, String description) {
             this.icon = icon;

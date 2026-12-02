@@ -12,7 +12,7 @@ import app.morphe.patches.patreon.misc.settings.markFeaturePatched
 import app.morphe.patches.patreon.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
-private const val APP_PROMPTS_CLASS = "${PATREON_EXTENSION_PACKAGE}AppPrompts;"
+private const val APP_PROMPTS_CLASS = "${PATREON_EXTENSION_PACKAGE}promotions/AppPrompts;"
 
 @Suppress("unused")
 val removeAppPromptsPatch: Patch = patch(

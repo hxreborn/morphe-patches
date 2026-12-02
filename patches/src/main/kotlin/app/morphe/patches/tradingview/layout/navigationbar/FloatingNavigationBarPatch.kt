@@ -39,7 +39,7 @@ private const val ANDROID_ICON_ID = "0x01020006"
 private const val ANDROID_TEXT1_ID = "0x01020014"
 private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
 private val NAVIGATION_VIEW_TAG = NAVIGATION_VIEW_CLASS.toJavaClassName()
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/FloatingNavigationBar;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/navigation/FloatingNavigationBar;"
 private const val RESERVE_SPACE = "$EXTENSION_CLASS->reserveSpace(Landroid/view/View;)V"
 private const val DIVIDER_VIEW = "com.tradingview.tradingviewapp.core.view.custom.DividerView"
 private const val DIVIDER_ID = "hx_tradingview_navigation_divider"
@@ -55,7 +55,7 @@ private val SETTING_STUBS = mapOf(
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
-    description = "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier.",
+    description = "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier.",
     default = false,
 ) {
     compatibleWith(AppCompatibilities.TRADINGVIEW)

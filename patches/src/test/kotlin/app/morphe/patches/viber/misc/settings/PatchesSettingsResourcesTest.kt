@@ -25,11 +25,7 @@ internal class PatchesSettingsResourcesTest {
             .associate { it.groupValues[1] to it.groupValues[2] }
         for (icon in icons) {
             val source = assertNotNull(copies[icon], "No resource copied for hx_viber_ic_$icon")
-            val resource = assertNotNull(
-                javaClass.getResourceAsStream("/viber/drawable/hx_viber_ic_$source.xml")
-                    ?: javaClass.getResourceAsStream("/patreon/drawable/hx_patreon_ic_$source.xml"),
-                source,
-            )
+            val resource = assertNotNull(javaClass.getResourceAsStream("/viber/drawable/hx_viber_ic_$source.xml"), source)
             val vector = resource.use { DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(it) }
             assertEquals("vector", vector.documentElement.tagName, icon)
             assertEquals("24dp", vector.documentElement.getAttribute("android:width"), icon)

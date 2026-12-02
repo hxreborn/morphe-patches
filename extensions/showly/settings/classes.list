@@ -1,8 +1,9 @@
-app/hxreborn/extension/showly/FloatingNavigationBar
-app/hxreborn/extension/showly/NavigationBarPreview
-app/hxreborn/extension/showly/NavigationBarSetting
+app/hxreborn/extension/showly/navigation/FloatingNavigationBar
+app/hxreborn/extension/showly/navigation/GlassSearchBar
+app/hxreborn/extension/showly/navigation/NavigationBarPreview
+app/hxreborn/extension/showly/navigation/NavigationBarSetting
 app/hxreborn/extension/showly/PatchSettings
-app/hxreborn/extension/showly/PatchesMenuRow
-app/hxreborn/extension/showly/PatchesSettingsActivity
-app/hxreborn/extension/showly/SettingsRows
-app/hxreborn/extension/showly/SettingsStyle
+app/hxreborn/extension/showly/settings/PatchesMenuRow
+app/hxreborn/extension/showly/settings/PatchesSettingsActivity
+app/hxreborn/extension/showly/settings/SettingsRows
+app/hxreborn/extension/showly/settings/SettingsStyle

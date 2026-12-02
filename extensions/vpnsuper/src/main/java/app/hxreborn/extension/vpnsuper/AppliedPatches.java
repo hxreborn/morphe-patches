@@ -30,7 +30,7 @@ public final class AppliedPatches {
     private AppliedPatches() {
     }
 
-    static List<String> appliedNames() {
+    public static List<String> appliedNames() {
         List<String> names = new ArrayList<>();
         if (disconnectFromNotification()) {
             names.add(disconnectFromNotificationName());

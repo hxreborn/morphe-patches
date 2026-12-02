@@ -30,7 +30,7 @@ import app.morphe.patches.shared.misc.extension.protonSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 
 internal const val AUTO_DELETE_BANNER_EXTENSION_CLASS =
-    "Lapp/hxreborn/extension/protonmail/AutoDeleteBanner;"
+    "Lapp/hxreborn/extension/protonmail/banner/AutoDeleteBanner;"
 
 internal fun answerAutoDeleteBannerCheck(stubName: String, check: String) =
     mutableClassDefBy(AUTO_DELETE_BANNER_EXTENSION_CLASS).replaceStub(

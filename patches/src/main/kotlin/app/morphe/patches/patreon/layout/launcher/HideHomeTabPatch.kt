@@ -22,7 +22,7 @@ import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val HOME_TAB_CLASS = "${PATREON_EXTENSION_PACKAGE}HomeTab;"
+private const val HOME_TAB_CLASS = "${PATREON_EXTENSION_PACKAGE}navigation/HomeTab;"
 
 @Suppress("unused")
 val hideHomeTabPatch: Patch = patch(

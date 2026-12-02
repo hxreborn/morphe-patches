@@ -62,7 +62,7 @@ private val SETTING_STUBS = mapOf(
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
-    description = "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier.",
+    description = "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier.",
     default = false,
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)

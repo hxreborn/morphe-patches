@@ -13,7 +13,7 @@ import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
 
 internal const val AMOLED_BACKGROUND_OVERLAY_STYLE = "ThemeOverlay.Patches.AmoledBackground"
 private const val BACKGROUND_ATTRIBUTE = "proton_background_norm"
-private const val AMOLED_BACKGROUND_OVERLAY_CLASS = "${PROTON_EXTENSION_PACKAGE}AmoledBackgroundOverlay;"
+private const val AMOLED_BACKGROUND_OVERLAY_CLASS = "${PROTON_EXTENSION_PACKAGE}theme/AmoledBackgroundOverlay;"
 
 private val amoledBackgroundOverlayStylePatch = patch {
     execute {

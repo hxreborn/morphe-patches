@@ -29,7 +29,7 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import java.util.logging.Logger
 
 private val logger = Logger.getLogger("app.morphe.patches.protonpass.misc.navigationbar")
-private const val AUTO_HIDE = "Lapp/hxreborn/extension/protonpass/NavigationBarAutoHide;"
+internal const val AUTO_HIDE = "Lapp/hxreborn/extension/protonpass/navigationbar/NavigationBarAutoHide;"
 private const val DEFAULT_LIST_PADDING = 0x4
 private const val DEFAULT_SCROLL_SIDE_PADDING = 0x7
 private const val LIST_PADDING_STABILITY = 0x380

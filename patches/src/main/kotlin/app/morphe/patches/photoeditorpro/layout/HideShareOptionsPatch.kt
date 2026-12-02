@@ -15,7 +15,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import app.morphe.patches.shared.misc.extension.photoeditorproHideShareOptionsExtensionPatch
 
-private const val RESULT_SCREEN_CLASS = "$EXTENSION_PACKAGE/ResultScreen;"
+private const val RESULT_SCREEN_CLASS = "$EXTENSION_PACKAGE/share/ResultScreen;"
 
 @Suppress("unused")
 val hideShareOptionsPatch: Patch = patch(

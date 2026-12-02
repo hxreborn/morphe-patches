@@ -61,7 +61,7 @@ import android.widget.Toast;
 
 import app.hxreborn.extension.bereal.settings.SettingsStyle;
 import app.hxreborn.extension.shared.Dimensions;
-import app.hxreborn.extension.shared.HostedComponents;
+import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 
 @SuppressLint("StaticFieldLeak")
 final class GalleryButton {

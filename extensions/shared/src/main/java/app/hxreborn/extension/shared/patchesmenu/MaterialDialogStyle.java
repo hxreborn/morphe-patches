@@ -22,15 +22,22 @@ package app.hxreborn.extension.shared.patchesmenu;
 
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
+import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.util.TypedValue;
+import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.Button;
+import android.widget.CheckedTextView;
+import android.widget.ListView;
 import android.widget.TextView;
 
 public final class MaterialDialogStyle {
 
     private static final int CORNER_DP = 28;
+
+    private static final int MAX_WIDTH_DP = 560;
 
     private static final float HEADLINE_SP = 24f;
 
@@ -47,8 +54,16 @@ public final class MaterialDialogStyle {
         Window window = dialog.getWindow();
         if (window != null) {
             window.setBackgroundDrawable(style.rounded(style.cardSurface, CORNER_DP));
+            int maxWidth = style.dp(MAX_WIDTH_DP);
+            if (window.getDecorView().getResources().getDisplayMetrics().widthPixels > maxWidth) {
+                window.setLayout(maxWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
+            }
         }
-        TextView headline = dialog.findViewById(alertTitleId());
+        View content = dialog.findViewById(systemId("contentPanel"));
+        if (content != null) {
+            content.setMinimumHeight(0);
+        }
+        TextView headline = dialog.findViewById(systemId("alertTitle"));
         if (headline != null) {
             headline.setTextSize(TypedValue.COMPLEX_UNIT_SP, HEADLINE_SP);
             headline.setTextColor(style.primaryText);
@@ -61,6 +76,36 @@ public final class MaterialDialogStyle {
         }
         styleAction(dialog.getButton(AlertDialog.BUTTON_POSITIVE), style);
         styleAction(dialog.getButton(AlertDialog.BUTTON_NEGATIVE), style);
+        tintChoices(dialog, style);
+    }
+
+    public static void tintChoices(AlertDialog dialog, SettingsStyle style) {
+        ListView list = dialog.getListView();
+        if (list == null) {
+            return;
+        }
+        ColorStateList tint = new ColorStateList(new int[][] { { android.R.attr.state_checked }, {} },
+                new int[] { style.accent, style.secondaryText });
+        for (int index = 0; index < list.getChildCount(); index++) {
+            tintChoice(list.getChildAt(index), tint);
+        }
+        list.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener() {
+            @Override
+            public void onChildViewAdded(View parent, View child) {
+                tintChoice(child, tint);
+            }
+
+            @Override
+            public void onChildViewRemoved(View parent, View child) {
+            }
+        });
+    }
+
+    private static void tintChoice(View child, ColorStateList tint) {
+        if (child instanceof CheckedTextView choice) {
+            choice.setCompoundDrawableTintList(tint);
+            choice.setCheckMarkTintList(tint);
+        }
     }
 
     private static void styleAction(Button action, SettingsStyle style) {
@@ -75,8 +120,8 @@ public final class MaterialDialogStyle {
     }
 
     @SuppressLint("DiscouragedApi")
-    private static int alertTitleId() {
-        return Resources.getSystem().getIdentifier("alertTitle", "id", "android");
+    private static int systemId(String name) {
+        return Resources.getSystem().getIdentifier(name, "id", "android");
     }
 
 }

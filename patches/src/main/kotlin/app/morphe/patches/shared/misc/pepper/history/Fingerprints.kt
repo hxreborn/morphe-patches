@@ -22,8 +22,7 @@ internal object SeenTrackedRequestFingerprint : Fingerprint(
     },
 )
 
-internal fun historyWorkerFingerprint(workerType: String) = Fingerprint(
-    definingClass = workerType,
+internal fun historyWorkerFingerprint() = Fingerprint(
     returnType = "Ljava/lang/Object;",
     parameters = listOf("L"),
 )

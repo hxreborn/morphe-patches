@@ -15,7 +15,7 @@ import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
-private const val SWITCH_VIEW_CLASS = "${PROTON_EXTENSION_PACKAGE}MaterialSwitchView;"
+private const val SWITCH_VIEW_CLASS = "${PROTON_EXTENSION_PACKAGE}materialswitch/MaterialSwitchView;"
 private const val ON_CHECKED_CHANGE_PARAMETER = 1
 private const val MODIFIER_PARAMETER = 2
 private const val ENABLED_PARAMETER = 3

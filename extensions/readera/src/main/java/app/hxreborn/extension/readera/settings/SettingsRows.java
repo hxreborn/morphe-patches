@@ -21,21 +21,14 @@
 package app.hxreborn.extension.readera.settings;
 
 import android.content.Context;
-import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.Switch;
-import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
-
-    private static final int VALUE_START_MARGIN_DP = 16;
-
-    private static final float VALUE_MAX_WIDTH_FRACTION = 0.3f;
 
     private static final String RESET_ICON = "restart_alt";
 
@@ -53,16 +46,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
             RestartSetting change, ChoiceSelection action) {
         int position = card.getChildCount();
         actionRow(card, iconName, title, description, () -> action.show(card.getChildAt(position), change));
-        LinearLayout row = (LinearLayout) card.getChildAt(position);
-        TextView selected = this.style.text(value, valueSizeSp(), this.style.accent, this.style.medium);
-        selected.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        int rowWidth = this.context.getResources().getDisplayMetrics().widthPixels
-                - 2 * this.style.dp(SettingsStyle.SCREEN_INSET_DP);
-        selected.setMaxWidth((int) (rowWidth * VALUE_MAX_WIDTH_FRACTION));
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.setMarginStart(this.style.dp(VALUE_START_MARGIN_DP));
-        row.addView(selected, params);
+        addTrailingValue((LinearLayout) card.getChildAt(position)).setText(value);
     }
 
     @Override

@@ -17,7 +17,7 @@ import app.morphe.patches.shared.misc.reactnative.TextResponseReceivedFingerprin
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.liftoffUnlockCustomizationsExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/liftoff/Customizations;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/liftoff/customizations/Customizations;"
 @Suppress("unused")
 val unlockCustomizationsPatch: Patch = patch(
     name = "Unlock customizations",

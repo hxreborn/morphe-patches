@@ -14,7 +14,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import app.morphe.patches.shared.misc.extension.sharedRemoveScreenshotRestrictionExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/shared/WindowFlags;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/shared/screenshot/WindowFlags;"
 
 @Suppress("unused")
 val removeScreenshotRestrictionPatch = patch(

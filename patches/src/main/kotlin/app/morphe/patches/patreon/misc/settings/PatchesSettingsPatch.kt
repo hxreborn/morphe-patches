@@ -39,9 +39,9 @@ import app.morphe.patches.shared.misc.extension.patreonSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 
 internal const val PATREON_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/patreon/"
-private const val PATCHES_MENU_CLASS = "${PATREON_EXTENSION_PACKAGE}PatchesMenu;"
-private const val SETTINGS_STYLE_CLASS = "${PATREON_EXTENSION_PACKAGE}SettingsStyle;"
-private const val SETTINGS_ACTIVITY_CLASS = "app.hxreborn.extension.patreon.PatchesSettingsActivity"
+private const val PATCHES_MENU_CLASS = "${PATREON_EXTENSION_PACKAGE}settings/PatchesMenu;"
+private const val SETTINGS_STYLE_CLASS = "${PATREON_EXTENSION_PACKAGE}settings/SettingsStyle;"
+private const val SETTINGS_ACTIVITY_CLASS = "app.hxreborn.extension.patreon.settings.PatchesSettingsActivity"
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
 private const val SETTINGS_ROW_METHOD = "patchesSettingsRow"
 private val ICON_RESOURCES = listOf(

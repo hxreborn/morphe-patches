@@ -24,7 +24,6 @@ import android.content.Context;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartReminder;
@@ -69,36 +68,6 @@ public final class SettingsRowsTest {
         Assert.assertFalse(control.isChecked());
         Assert.assertFalse(value[0]);
         Assert.assertFalse(reminder.requiresRestart());
-    }
-
-    @Test
-    public void expandsAndCollapsesDescriptionOnRowClick() {
-        Context context = RuntimeEnvironment.getApplication();
-        SettingsRows rows = new SettingsRows(context, new SettingsStyle(context));
-        LinearLayout card = rows.card();
-        rows.expandableRow(card, TITLE, DESCRIPTION);
-        LinearLayout row = (LinearLayout) card.getChildAt(0);
-        LinearLayout labels = (LinearLayout) row.getChildAt(row.getChildCount() - 2);
-        TextView description = (TextView) labels.getChildAt(1);
-
-        Assert.assertEquals(TITLE, ((TextView) labels.getChildAt(0)).getText().toString());
-        Assert.assertEquals(DESCRIPTION, description.getText().toString());
-        Assert.assertEquals(View.GONE, description.getVisibility());
-        row.performClick();
-        Assert.assertEquals(View.VISIBLE, description.getVisibility());
-        row.performClick();
-        Assert.assertEquals(View.GONE, description.getVisibility());
-    }
-
-    @Test
-    public void addsOneRowPerExpandableRow() {
-        Context context = RuntimeEnvironment.getApplication();
-        SettingsRows rows = new SettingsRows(context, new SettingsStyle(context));
-        LinearLayout card = rows.card();
-        rows.expandableRow(card, TITLE, DESCRIPTION);
-        rows.expandableRow(card, "Hide ads", "Removes ads.");
-
-        Assert.assertEquals(2, card.getChildCount());
     }
 
 }

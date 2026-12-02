@@ -22,15 +22,15 @@ package app.hxreborn.extension.ultimea.equalizer;
 
 import java.util.UUID;
 
-final class EqualizerPreset {
+public final class EqualizerPreset {
 
-    static final int MAX_NAME_LENGTH = 80;
+    public static final int MAX_NAME_LENGTH = 80;
 
     static final int MAX_MODE = 8;
 
-    final String id;
+    public final String id;
 
-    final String name;
+    public final String name;
 
     final EqualizerCurve curve;
 

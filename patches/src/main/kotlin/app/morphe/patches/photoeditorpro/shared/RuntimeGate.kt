@@ -18,7 +18,7 @@ import app.morphe.patches.shared.misc.fillPatchMetadata
 internal const val STRING = "Ljava/lang/String;"
 internal const val EXTENSION_PACKAGE = "Lapp/hxreborn/extension/photoeditorpro"
 internal const val PATCH_GATES_CLASS = "$EXTENSION_PACKAGE/PatchGates;"
-internal const val PATCH_PANEL_CLASS = "$EXTENSION_PACKAGE/PatchPanel;"
+internal const val PATCH_PANEL_CLASS = "$EXTENSION_PACKAGE/settings/PatchPanel;"
 internal const val PATCH_APPLICATION_CLASS = "$EXTENSION_PACKAGE/PatchApplication;"
 internal const val RESULT_CALLBACK_CLASS =
     "Lcom/camerasideas/collagemaker/network/OkHttpUtils\$ResultCallback;"

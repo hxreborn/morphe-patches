@@ -16,7 +16,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.botimUnlockVipExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/botim/SduiCollections;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/botim/premium/SduiCollections;"
 
 @Suppress("unused")
 val unlockVipPatch = patch(

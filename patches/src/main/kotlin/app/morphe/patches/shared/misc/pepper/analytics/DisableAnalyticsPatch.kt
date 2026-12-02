@@ -4,10 +4,8 @@
  */
 package app.morphe.patches.shared.misc.pepper.analytics
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.encodedValue.MutableStringEncodedValue
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -16,6 +14,7 @@ import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
 import app.morphe.patches.shared.misc.pepper.replaceStringConstants
+import app.morphe.patches.shared.misc.pepper.returnSuccessFromWorkers
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 
@@ -25,23 +24,13 @@ private const val BLOCKED_USERCENTRICS_SESSION_PIXEL = "http://127.0.0.1:1/userc
 private const val BLOCKED_USERCENTRICS_EVENTS_ENDPOINT = "http://127.0.0.1:1/usercentrics-events"
 private const val EXPECTED_ANALYTICS_REPORT_COUNT = 4
 
-private val analyticsWorkerTypes = listOf(
-    "Lcom/pepper/analytics/backgroundjob/AnalyticsEventTransmissionWorker;",
-    "Lcom/pepper/analytics/backgroundjob/ExternalTrackingPixelTransmissionWorker;",
-    "Lcom/pepper/analytics/backgroundjob/RecombeeEventTransmissionWorker;",
-    "Lcom/pepper/apps/android/backgroundjob/worker/LeafletTrackingTransmissionWorker;",
+private val analyticsWorkerTypeSuffixes = listOf(
+    "/AnalyticsEventTransmissionWorker;",
+    "/DeprecatedAnalyticsEventTransmissionWorker;",
+    "/ExternalTrackingPixelTransmissionWorker;",
+    "/RecombeeEventTransmissionWorker;",
+    "/LeafletTrackingTransmissionWorker;",
 )
-
-internal fun MutableMethod.returnWorkSuccess(successType: String) {
-    addInstructions(
-        0,
-        """
-            new-instance v0, $successType
-            invoke-direct { v0 }, $successType-><init>()V
-            return-object v0
-        """,
-    )
-}
 
 @Suppress("unused")
 val disableAnalyticsPatch: Patch = patch(
@@ -60,10 +49,7 @@ val disableAnalyticsPatch: Patch = patch(
     execute {
         AdjustInitFingerprint.method.returnEarly()
 
-        val successType = WorkSuccessFingerprint.match().classDef.type
-        val analyticsWorkerMethods = analyticsWorkerTypes.map { analyticsWorkerFingerprint(it, successType).match().method } +
-            deprecatedAnalyticsWorkerFingerprint(successType).match().method
-        analyticsWorkerMethods.forEach { it.returnWorkSuccess(successType) }
+        returnSuccessFromWorkers(analyticsWorkerTypeSuffixes, ::analyticsWorkerFingerprint)
 
         AnalyticsReportFingerprint.matchAll(
             EXPECTED_ANALYTICS_REPORT_COUNT..EXPECTED_ANALYTICS_REPORT_COUNT,

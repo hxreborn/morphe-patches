@@ -30,9 +30,9 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-final class EqualizerPresetFile {
+public final class EqualizerPresetFile {
 
-    static final int MAX_BYTES = 65536;
+    public static final int MAX_BYTES = 65536;
 
     private static final String FORMAT = "ultimea-equalizer";
 
@@ -47,17 +47,17 @@ final class EqualizerPresetFile {
             Arrays.asList("format", "formatVersion", "name", "frequenciesHz", "gainsTenthsDb", "mode", "xupmix",
                     "baseName", "baseGainsTenthsDb", "baseMode", "baseXupmix"));
 
-    final String name;
+    public final String name;
+
+    public final SoundState state;
+
+    public final SoundState base;
+
+    public final int ignoredFields;
 
     final EqualizerCurve curve;
 
-    final SoundState state;
-
     final String baseName;
-
-    final SoundState base;
-
-    final int ignoredFields;
 
     private EqualizerPresetFile(String name, SoundState state, String baseName, SoundState base, int ignoredFields) {
         this.name = name;
@@ -68,7 +68,7 @@ final class EqualizerPresetFile {
         this.ignoredFields = ignoredFields;
     }
 
-    static EqualizerPresetFile parse(String document) throws JSONException {
+    public static EqualizerPresetFile parse(String document) throws JSONException {
         if (document.length() > MAX_BYTES || document.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) {
             throw new JSONException("Preset file exceeds size limit");
         }
@@ -113,7 +113,7 @@ final class EqualizerPresetFile {
         }
     }
 
-    EqualizerPresetFile playable() {
+    public EqualizerPresetFile playable() {
         return new EqualizerPresetFile(this.name, EqualizerBases.playable(this.state), this.baseName,
                 EqualizerBases.playable(this.base), this.ignoredFields);
     }
@@ -132,11 +132,11 @@ final class EqualizerPresetFile {
         return json;
     }
 
-    static JSONObject json(EqualizerPreset preset) throws JSONException {
+    public static JSONObject json(EqualizerPreset preset) throws JSONException {
         return json(preset.name, preset.state, preset.baseName, preset.base);
     }
 
-    JSONObject json() throws JSONException {
+    public JSONObject json() throws JSONException {
         return json(this.name, this.state, this.baseName, this.base);
     }
 
