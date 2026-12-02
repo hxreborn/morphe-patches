@@ -193,6 +193,21 @@ public final class EveryPatchApplied {
     }
 
     @Implementation
+    public static boolean startPage() {
+        return true;
+    }
+
+    @Implementation
+    public static String startPageName() {
+        return "Start page";
+    }
+
+    @Implementation
+    public static String startPageDescription() {
+        return "Opens TeraBox on Home or Files.";
+    }
+
+    @Implementation
     public static boolean unlockPremium() {
         return true;
     }

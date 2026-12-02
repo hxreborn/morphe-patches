@@ -38,10 +38,12 @@ import android.widget.TextView;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.terabox.AppliedPatches;
 import app.hxreborn.extension.terabox.AppliedPatches.AppliedPatch;
 import app.hxreborn.extension.terabox.BuildConfig;
 import app.hxreborn.extension.terabox.PatchSettings;
+import app.hxreborn.extension.terabox.navigation.StartPage;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
@@ -60,6 +62,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final int CONFIRMATION_MAX_WIDTH_DP = 360;
 
     private static final int CONFIRMATION_SIDE_MARGIN_DP = 24;
+
+    private static final String START_PAGE_DESCRIPTION = "Chooses the tab shown at launch.";
 
     private final Activity activity;
 
@@ -139,6 +143,13 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         column.setOrientation(LinearLayout.VERTICAL);
         int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
+        LinearLayout navigation = this.rows.card();
+        if (AppliedPatches.startPage()) {
+            this.rows.choiceRow(navigation, "hx_terabox_ic_start_page", AppliedPatches.startPageName(),
+                    START_PAGE_DESCRIPTION, StartPage.saved().label,
+                    setting(StartPage.KEY, RestartPolicy.REQUIRED, StartPage::saved), this::chooseStartPage);
+        }
+        addSection(column, "Navigation", navigation);
         LinearLayout home = this.rows.card();
         addSwitch(home, AppliedPatches.hideHomeShortcuts(), AppliedPatches.hideHomeShortcutsName(),
                 AppliedPatches.HIDE_HOME_SHORTCUTS, AppliedPatches.hideHomeShortcutsDescription(),
@@ -193,6 +204,27 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(key),
                 setting(key, policy, () -> PatchSettings.isEnabled(key)),
                 (enabled) -> PatchSettings.setEnabled(key, enabled));
+    }
+
+    private void chooseStartPage(RestartSetting setting) {
+        StartPage current = StartPage.saved();
+        StartPage[] pages = StartPage.values();
+        String[] labels = new String[pages.length];
+        for (int index = 0; index < pages.length; index++) {
+            labels[index] = pages[index].label;
+        }
+        AlertDialog chooser = new AlertDialog.Builder(this.activity).setTitle(AppliedPatches.startPageName())
+            .setSingleChoiceItems(labels, current.ordinal(), (dialog, which) -> {
+                dialog.dismiss();
+                if (pages[which] != current) {
+                    StartPage.save(pages[which]);
+                    refreshContent(this.scroll);
+                    setting.changed();
+                }
+            })
+            .setNegativeButton("Cancel", null)
+            .show();
+        styleConfirmation(chooser);
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {

@@ -40,11 +40,13 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowDialog;
 
 import app.hxreborn.extension.terabox.AppliedPatches;
 import app.hxreborn.extension.terabox.EveryPatchApplied;
 import app.hxreborn.extension.terabox.PatchSettings;
+import app.hxreborn.extension.terabox.navigation.StartPage;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 36 }, shadows = FakeHostResources.class)
@@ -178,6 +180,24 @@ public final class PatchesSettingsDialogTest {
         Assert.assertTrue(latestDialogTexts().contains("TeraBox must restart to apply the change."));
         Assert.assertTrue(latestDialogTexts().contains("Later"));
         Assert.assertTrue(latestDialogTexts().contains("Restart"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void listsNavigationSettingsFirst() {
+        assertInOrder(shownTexts(), "Navigation", "Start page", StartPage.HOME.label,
+                AppliedPatches.HIDE_HOME_SHORTCUTS);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesChosenStartPageAndRequestsRestart() {
+        showDialog();
+        clickText("Start page");
+        Shadows.shadowOf(ShadowAlertDialog.getLatestAlertDialog()).clickOnItem(StartPage.FILES.ordinal());
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        Assert.assertEquals(StartPage.FILES, StartPage.saved());
+        Assert.assertTrue(latestDialogTexts().contains("Restart required"));
     }
 
     @Test

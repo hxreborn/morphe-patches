@@ -65,6 +65,7 @@ public final class AppliedPatches {
         add(applied, showBackupCount(), showBackupCountName(), showBackupCountDescription(), "hx_terabox_ic_backup");
         add(applied, sortByOriginalDate(), sortByOriginalDateName(), sortByOriginalDateDescription(),
                 "hx_terabox_ic_sort");
+        add(applied, startPage(), startPageName(), startPageDescription(), "hx_terabox_ic_start_page");
         add(applied, unlockPremium(), unlockPremiumName(), unlockPremiumDescription(), "hx_terabox_ic_premium");
         Collections.sort(applied, (first, second) -> first.name.compareToIgnoreCase(second.name));
         return applied;
@@ -235,6 +236,18 @@ public final class AppliedPatches {
 
     public static String sortByOriginalDateDescription() {
         return description("sortByOriginalDate");
+    }
+
+    public static boolean startPage() {
+        return isApplied("startPage");
+    }
+
+    public static String startPageName() {
+        return name("startPage");
+    }
+
+    public static String startPageDescription() {
+        return description("startPage");
     }
 
     public static boolean unlockPremium() {

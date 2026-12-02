@@ -20,9 +20,6 @@
  */
 package app.hxreborn.extension.terabox;
 
-import java.util.Arrays;
-import java.util.List;
-
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
@@ -35,11 +32,6 @@ public final class PatchSettings {
     public static final String LOG_TAG = "hxTeraBox";
 
     public static final String PREFERENCES_NAME = "hx_terabox_patches";
-
-    private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.HIDE_ADS,
-            AppliedPatches.HIDE_PROMOTIONS, AppliedPatches.HIDE_HOME_SHORTCUTS,
-            AppliedPatches.HIDE_VIDEO_RECOMMENDATIONS, AppliedPatches.UNLOCK_PREMIUM,
-            AppliedPatches.REMOVE_RECENT_PANEL, AppliedPatches.SHOW_BACKUP_COUNT, AppliedPatches.SORT_BY_ORIGINAL_DATE);
 
     private PatchSettings() {
     }
@@ -96,6 +88,19 @@ public final class PatchSettings {
         return preferences == null || preferences.getBoolean(key, true);
     }
 
+    public static String getString(String key, String defaultValue) {
+        SharedPreferences preferences = preferences();
+        return (preferences != null) ? preferences.getString(key, defaultValue) : defaultValue;
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static void setString(String key, String value) {
+        SharedPreferences preferences = preferences();
+        if (preferences != null) {
+            preferences.edit().putString(key, value).commit();
+        }
+    }
+
     @SuppressLint("ApplySharedPref")
     public static void setEnabled(String key, boolean enabled) {
         SharedPreferences preferences = preferences();
@@ -108,11 +113,7 @@ public final class PatchSettings {
     public static void resetToDefaults() {
         SharedPreferences preferences = preferences();
         if (preferences != null) {
-            SharedPreferences.Editor editor = preferences.edit();
-            for (String key : SWITCH_KEYS) {
-                editor.putBoolean(key, true);
-            }
-            editor.commit();
+            preferences.edit().clear().commit();
         }
     }
 
