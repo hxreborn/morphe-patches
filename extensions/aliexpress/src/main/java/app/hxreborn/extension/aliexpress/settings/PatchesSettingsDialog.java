@@ -174,7 +174,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         addSection(column, "Privacy", privacy);
         column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
-                () -> refreshContent(this.scroll), this::requestRestart)));
+                () -> refreshContent(this.scroll), this::requestRestartIfPending)));
         LinearLayout about = this.rows.card();
         this.rows.versionRows(about, "hx_aliexpress_ic_info", "hx_aliexpress_ic_bundle", BuildConfig.BUNDLE_VERSION);
         column.addView(this.rows.sectionHeader("About"));

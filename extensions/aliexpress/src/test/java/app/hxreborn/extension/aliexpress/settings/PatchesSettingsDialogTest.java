@@ -67,7 +67,7 @@ public class PatchesSettingsDialogTest {
 
     @Test
     @SuppressWarnings("DataFlowIssue")
-    public void restoreDefaultsFromResetDialog() {
+    public void restoreDefaultsFromResetDialogWithoutRestartPrompt() {
         PatchSettings.setEnabled(AppliedPatches.REMOVE_PROMOTIONAL_POPUPS, false);
         PatchSettings.setEnabled(AppliedPatches.SKIP_SPLASH_PROMOTIONS, false);
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
@@ -87,11 +87,7 @@ public class PatchesSettingsDialogTest {
 
         Assert.assertTrue(PatchSettings.isEnabled(AppliedPatches.REMOVE_PROMOTIONAL_POPUPS));
         Assert.assertTrue(PatchSettings.isEnabled(AppliedPatches.SKIP_SPLASH_PROMOTIONS));
-        AlertDialog restart = ShadowAlertDialog.getLatestAlertDialog();
-        Assert.assertNotSame(reset, restart);
-        Assert.assertEquals("Later", restart.getButton(AlertDialog.BUTTON_NEGATIVE).getText().toString());
-        Assert.assertEquals("Restart", restart.getButton(AlertDialog.BUTTON_POSITIVE).getText().toString());
-        Assert.assertTrue(restart.isShowing());
+        Assert.assertSame(reset, ShadowAlertDialog.getLatestAlertDialog());
     }
 
     private static TextView findText(View view, String text) {
