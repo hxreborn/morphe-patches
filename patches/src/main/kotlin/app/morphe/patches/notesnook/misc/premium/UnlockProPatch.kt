@@ -10,7 +10,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import app.morphe.patches.shared.misc.extension.notesnookUnlockProExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/notesnook/ProUnlock;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/notesnook/premium/ProUnlock;"
 
 @Suppress("unused")
 val unlockProPatch = patch(

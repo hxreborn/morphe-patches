@@ -10,7 +10,7 @@ import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.notesnookMaterialYouThemeExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/notesnook/MaterialYouTheme;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/notesnook/theme/MaterialYouTheme;"
 
 @Suppress("unused")
 val materialYouThemePatch = patch(
