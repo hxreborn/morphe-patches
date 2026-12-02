@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,6 +41,12 @@ import org.robolectric.shadows.ShadowAlertDialog;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 28, 30 })
 public class RestartExitTest {
+
+    private static final long TRANSITION_SETTLE_MS = 400L;
+
+    private static void settleTransition() {
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(TRANSITION_SETTLE_MS));
+    }
 
     @Test
     public void backKeepsChangedActivityOpenUntilLater() {
@@ -81,6 +88,7 @@ public class RestartExitTest {
         activity.openPage(page);
 
         activity.onBackPressed();
+        settleTransition();
 
         Assertions.assertThat(activity.isFinishing()).isFalse();
         Assertions.assertThat(content.getChildAt(0)).isSameAs(screen);
@@ -108,6 +116,7 @@ public class RestartExitTest {
         setting.changed();
 
         dialog.onBackPressed();
+        settleTransition();
 
         Assertions.assertThat(dialog.isShowing()).isTrue();
         Assertions.assertThat(prompts).isEmpty();
@@ -132,10 +141,12 @@ public class RestartExitTest {
         activity.openPage(second);
 
         activity.onBackPressed();
+        settleTransition();
 
         Assertions.assertThat(activity.isFinishing()).isFalse();
         Assertions.assertThat(content.getChildAt(0)).isSameAs(first);
         activity.onBackPressed();
+        settleTransition();
         Assertions.assertThat(activity.isFinishing()).isFalse();
         Assertions.assertThat(content.getChildAt(0)).isSameAs(screen);
         activity.onBackPressed();
@@ -164,11 +175,13 @@ public class RestartExitTest {
         setting.changed();
 
         dialog.onBackPressed();
+        settleTransition();
 
         Assertions.assertThat(dialog.isShowing()).isTrue();
         Assertions.assertThat(prompts).isEmpty();
         Assertions.assertThat(content.getChildAt(0)).isSameAs(first);
         dialog.onBackPressed();
+        settleTransition();
         Assertions.assertThat(prompts).isEmpty();
         Assertions.assertThat(content.getChildAt(0)).isSameAs(screen);
         dialog.onBackPressed();

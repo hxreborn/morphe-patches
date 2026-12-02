@@ -23,36 +23,179 @@ package app.hxreborn.extension.shared.patchesmenu;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
+import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.PathInterpolator;
 
 final class MenuPages {
 
+    private static final float SLIDE_DISTANCE_DP = 30f;
+
+    private static final float DEFAULT_DURATION_SCALE = 1f;
+
+    private static final float OPAQUE_ALPHA = 1f;
+
+    private static final float TRANSPARENT_ALPHA = 0f;
+
+    private static final float NO_TRANSLATION_PX = 0f;
+
+    private static final int FORWARD = 1;
+
+    private static final int BACKWARD = -1;
+
+    private static final int END_SIDE_LEFT_TO_RIGHT = 1;
+
+    private static final int END_SIDE_RIGHT_TO_LEFT = -1;
+
     private final Deque<View> covered = new ArrayDeque<>();
+
+    private final PathInterpolator interpolator = MenuMotion.standardEasing();
 
     private ViewGroup container;
 
+    private View leaving;
+
+    private View arriving;
+
     void open(ViewGroup container, View page) {
-        View shown = container.getChildAt(0);
+        long durationMs = transitionDurationMs(container);
+        View shown = settleTransition(container, page, durationMs);
         if (shown == null) {
             throw new IllegalStateException("Patches menu has no screen to replace with a page");
         }
         this.container = container;
         this.covered.push(shown);
-        this.container.removeAllViews();
-        this.container.addView(page,
-                new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        this.container.requestApplyInsets();
+        boolean attached = durationMs > 0 && page.getParent() == container;
+        if (durationMs == 0) {
+            container.removeAllViews();
+        }
+        if (!attached) {
+            container.addView(page, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        if (durationMs > 0) {
+            slide(shown, page, FORWARD, durationMs, !attached);
+        }
+        container.requestApplyInsets();
     }
 
     boolean close() {
         if (this.covered.isEmpty()) {
             return false;
         }
-        this.container.removeAllViews();
-        this.container.addView(this.covered.pop());
+        View restored = this.covered.pop();
+        long durationMs = transitionDurationMs(this.container);
+        View shown = settleTransition(this.container, restored, durationMs);
+        boolean attached = durationMs > 0 && restored.getParent() == this.container;
+        if (durationMs == 0) {
+            this.container.removeAllViews();
+        }
+        if (!attached) {
+            this.container.addView(restored);
+        }
+        if (durationMs > 0) {
+            slide(shown, restored, BACKWARD, durationMs, !attached);
+        }
         this.container.requestApplyInsets();
         return true;
+    }
+
+    private static long transitionDurationMs(ViewGroup container) {
+        if (!container.isAttachedToWindow()) {
+            return 0;
+        }
+        float scale = Settings.Global.getFloat(container.getContext().getContentResolver(),
+                Settings.Global.ANIMATOR_DURATION_SCALE, DEFAULT_DURATION_SCALE);
+        if (scale <= 0) {
+            return 0;
+        }
+        return MenuMotion.STANDARD_DURATION_MS;
+    }
+
+    private View settleTransition(ViewGroup container, View incoming, long durationMs) {
+        View arrivingPage = this.arriving;
+        if (arrivingPage == null) {
+            return container.getChildAt(0);
+        }
+        View leavingPage = this.leaving;
+        leavingPage.animate().cancel();
+        arrivingPage.animate().cancel();
+        this.leaving = null;
+        this.arriving = null;
+        if (durationMs == 0) {
+            resetPosition(leavingPage);
+            resetPosition(arrivingPage);
+            container.removeView(leavingPage);
+            return container.getChildAt(0);
+        }
+        if (leavingPage != incoming) {
+            resetPosition(leavingPage);
+            container.removeView(leavingPage);
+        }
+        return arrivingPage;
+    }
+
+    private void slide(View leavingPage, View arrivingPage, int direction, long durationMs, boolean fresh) {
+        float distancePx = SLIDE_DISTANCE_DP * this.container.getResources().getDisplayMetrics().density;
+        int endSide = (this.container.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) ? END_SIDE_RIGHT_TO_LEFT
+                : END_SIDE_LEFT_TO_RIGHT;
+        float arrivingStartPx = direction * endSide * distancePx;
+        this.leaving = leavingPage;
+        this.arriving = arrivingPage;
+        restoreInteraction(arrivingPage);
+        blockInteraction(leavingPage);
+        if (fresh) {
+            arrivingPage.setTranslationX(arrivingStartPx);
+            arrivingPage.setAlpha(TRANSPARENT_ALPHA);
+        }
+        arrivingPage.animate()
+            .translationX(NO_TRANSLATION_PX)
+            .alpha(OPAQUE_ALPHA)
+            .setDuration(durationMs)
+            .setInterpolator(this.interpolator)
+            .withLayer()
+            .start();
+        leavingPage.animate()
+            .translationX(-arrivingStartPx)
+            .alpha(TRANSPARENT_ALPHA)
+            .setDuration(durationMs)
+            .setInterpolator(this.interpolator)
+            .withLayer()
+            .withEndAction(() -> completeTransition(leavingPage))
+            .start();
+    }
+
+    private void completeTransition(View leavingPage) {
+        if (leavingPage != this.leaving) {
+            return;
+        }
+        View arrivingPage = this.arriving;
+        this.leaving = null;
+        this.arriving = null;
+        resetPosition(leavingPage);
+        resetPosition(arrivingPage);
+        this.container.removeView(leavingPage);
+    }
+
+    private static void resetPosition(View page) {
+        page.setTranslationX(NO_TRANSLATION_PX);
+        page.setAlpha(OPAQUE_ALPHA);
+        restoreInteraction(page);
+    }
+
+    private static void blockInteraction(View page) {
+        page.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        if (page instanceof ViewGroup) {
+            ((ViewGroup) page).setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+        }
+    }
+
+    private static void restoreInteraction(View page) {
+        page.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+        if (page instanceof ViewGroup) {
+            ((ViewGroup) page).setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+        }
     }
 
 }
