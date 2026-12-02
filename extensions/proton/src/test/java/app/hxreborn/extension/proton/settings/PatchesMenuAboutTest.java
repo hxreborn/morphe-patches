@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.proton.about;
+package app.hxreborn.extension.proton.settings;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -39,10 +39,9 @@ import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowActivity;
 
 import app.hxreborn.extension.proton.PatchedBuild;
-import app.hxreborn.extension.proton.settings.PatchesIcons;
-import app.hxreborn.extension.proton.settings.PatchesMenu;
-import app.hxreborn.extension.proton.settings.PatchesSettingsActivity;
+import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.about.MenuAboutHost;
 import app.hxreborn.extension.shared.patchesmenu.about.SwitchState;
 
 import static org.junit.Assert.assertEquals;
@@ -51,7 +50,7 @@ import static org.junit.Assert.assertTrue;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 30)
-public final class AboutRowsTest {
+public final class PatchesMenuAboutTest {
 
     private static final String ABOUT_SECTION_TITLE = "About";
 
@@ -76,7 +75,7 @@ public final class AboutRowsTest {
     @Config(shadows = { PatchedBuild.Applied.class, PatchedBuild.Amoled.class })
     public void unfilledStubKeepsTheAboutAndAppliedPatchesSections() {
         // when
-        final List<String> texts = texts(settings());
+        final List<String> texts = texts(activity());
 
         // then
         assertTrue(texts.contains(ABOUT_SECTION_TITLE));
@@ -88,7 +87,7 @@ public final class AboutRowsTest {
     @Config(shadows = { PatchedBuild.Applied.class, PatchedBuild.Amoled.class, FilledAboutStub.class })
     public void filledStubReplacesTheOldSectionsWithTheAboutRow() {
         // when
-        final List<String> texts = texts(settings());
+        final List<String> texts = texts(activity());
 
         // then
         assertTrue(containsPrefix(texts, ABOUT_ROW_VERSION_PREFIX));
@@ -100,7 +99,7 @@ public final class AboutRowsTest {
     @Config(shadows = { PatchedBuild.Applied.class, PatchedBuild.Amoled.class, FilledAboutStub.class })
     public void filledStubGivesTheMainMenuTheLargeTopAppBar() {
         // when
-        final List<String> texts = texts(settings());
+        final List<String> texts = texts(activity());
 
         // then
         assertEquals(2, Collections.frequency(texts, MENU_TITLE));
@@ -110,64 +109,46 @@ public final class AboutRowsTest {
     @Config(shadows = { PatchedBuild.Applied.class, PatchedBuild.Amoled.class })
     public void unfilledStubKeepsTheSmallTopAppBar() {
         // when
-        final List<String> texts = texts(settings());
+        final List<String> texts = texts(activity());
 
         // then
         assertEquals(1, Collections.frequency(texts, MENU_TITLE));
     }
 
     @Test
-    @SuppressWarnings("resource")
-    @Config(shadows = { PatchedBuild.Applied.class })
-    public void addPutsExactlyOneRow() {
-        // given
-        final PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
-        final List<View> rows = new ArrayList<>();
-
-        // when
-        AboutRows.add(activity, rows);
-
-        // then
-        assertEquals(1, rows.size());
-    }
-
-    @Test
-    @SuppressWarnings("resource")
     @Config(shadows = { PatchedBuild.Applied.class, PatchedBuild.Amoled.class, PatchedBuild.Switches.class })
     public void switchStateFollowsTheSingleSwitchOfEachPatch() {
         // given
-        final AboutRows host = host();
+        final PatchesSettingsActivity activity = activity();
 
         // when
         PatchedBuild.setAmoledEnabled(true);
         PatchedBuild.setMaterialSwitchesEnabled(false);
 
         // then
-        assertEquals(SwitchState.ON, host.switchState("AMOLED dark theme"));
-        assertEquals(SwitchState.OFF, host.switchState("Material 3 switches"));
-        assertEquals(SwitchState.NONE, host.switchState("M3E loading indicator"));
-        assertEquals(SwitchState.NONE, host.switchState("Floating navigation bar"));
+        assertEquals(SwitchState.ON, switchState(activity, "AMOLED dark theme"));
+        assertEquals(SwitchState.OFF, switchState(activity, "Material 3 switches"));
+        assertEquals(SwitchState.NONE, switchState(activity, "M3E loading indicator"));
+        assertEquals(SwitchState.NONE, switchState(activity, "Floating navigation bar"));
     }
 
     @Test
     @Config(shadows = { PatchedBuild.Applied.class })
     public void switchStateIsNoneWithoutASingleSwitch() {
         // given
-        final AboutRows host = host();
+        final PatchesSettingsActivity activity = activity();
 
         // then
-        assertEquals(SwitchState.NONE, host.switchState("Hide upgrade promotions"));
-        assertEquals(SwitchState.NONE, host.switchState(UNLISTED_PATCH));
-        assertEquals(SwitchState.NONE, host.switchState(null));
+        assertEquals(SwitchState.NONE, switchState(activity, "Hide upgrade promotions"));
+        assertEquals(SwitchState.NONE, switchState(activity, UNLISTED_PATCH));
+        assertEquals(SwitchState.NONE, switchState(activity, null));
     }
 
     @Test
-    @SuppressWarnings("resource")
     @Config(shadows = { PatchedBuild.Applied.class })
     public void switchStateIgnoresAccountAndLayoutRows() {
         // given
-        final PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
-        final AboutRows host = new AboutRows(activity);
+        final PatchesSettingsActivity activity = activity();
 
         // when
         activity.switchRow(PatchesIcons.account(0), ACCOUNT_EMAIL, "Notifies about new mail.", true,
@@ -177,17 +158,15 @@ public final class AboutRowsTest {
                 RestartPolicy.LIVE);
 
         // then
-        assertEquals(SwitchState.NONE, host.switchState(ACCOUNT_EMAIL));
-        assertEquals(SwitchState.NONE, host.switchState(UNLISTED_PATCH));
+        assertEquals(SwitchState.NONE, switchState(activity, ACCOUNT_EMAIL));
+        assertEquals(SwitchState.NONE, switchState(activity, UNLISTED_PATCH));
     }
 
     @Test
-    @SuppressWarnings("resource")
     @Config(shadows = { PatchedBuild.Applied.class })
     public void switchStateFollowsAPatchSwitchRowByItsPatchName() {
         // given
-        final PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
-        final AboutRows host = new AboutRows(activity);
+        final PatchesSettingsActivity activity = activity();
 
         // when
         activity.patchSwitchRow(PatchesIcons.TOGGLE_ON, UNLISTED_PATCH, "A patch switch.", false,
@@ -195,35 +174,31 @@ public final class AboutRowsTest {
                 });
 
         // then
-        assertEquals(SwitchState.OFF, host.switchState(UNLISTED_PATCH));
+        assertEquals(SwitchState.OFF, switchState(activity, UNLISTED_PATCH));
     }
 
     @Test
-    @SuppressWarnings("resource")
     @Config(shadows = { PatchedBuild.Applied.class })
     public void switchStateShowsTheStateAChoiceRowReports() {
         // given
-        final PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
-        final AboutRows host = new AboutRows(activity);
+        final PatchesSettingsActivity activity = activity();
 
         // when
         activity.reportPatchState("Scheduled Trash and Spam deletion", true);
         activity.reportPatchState("Swipe to switch accounts", false);
 
         // then
-        assertEquals(SwitchState.ON, host.switchState("Scheduled Trash and Spam deletion"));
-        assertEquals(SwitchState.OFF, host.switchState("Swipe to switch accounts"));
+        assertEquals(SwitchState.ON, switchState(activity, "Scheduled Trash and Spam deletion"));
+        assertEquals(SwitchState.OFF, switchState(activity, "Swipe to switch accounts"));
     }
 
     @SuppressWarnings("resource")
-    private static AboutRows host() {
-        final PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
-        return new AboutRows(activity);
-    }
-
-    @SuppressWarnings("resource")
-    private static Activity settings() {
+    private static PatchesSettingsActivity activity() {
         return Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
+    }
+
+    private static SwitchState switchState(PatchesSettingsActivity activity, String patchName) {
+        return SwitchState.of(activity.rows().patchStates().state(patchName));
     }
 
     private static List<String> texts(Activity activity) {
@@ -252,13 +227,13 @@ public final class AboutRowsTest {
         }
     }
 
-    @Implements(PatchesSettingsActivity.class)
+    @Implements(PatchesSettingsActivityBase.class)
     @SuppressWarnings("unused")
     public static final class FilledAboutStub extends ShadowActivity {
 
         @Implementation
-        public static void addAboutRows(PatchesSettingsActivity activity, List<View> rows) {
-            AboutRows.add(activity, rows);
+        public static void addAboutRows(PatchesSettingsActivityBase activity, List<View> rows) {
+            MenuAboutHost.add(activity, rows);
         }
 
     }

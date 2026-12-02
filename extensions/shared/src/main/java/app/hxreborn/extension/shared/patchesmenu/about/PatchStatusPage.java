@@ -20,7 +20,9 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.about;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -164,13 +166,24 @@ final class PatchStatusPage {
         return (state == SwitchState.OFF) ? OFF : null;
     }
 
+    private Map<String, String> stateLabels() {
+        Map<String, String> labels = new HashMap<>();
+        for (CatalogEntry entry : this.content.catalog.applied()) {
+            String state = stateLabel(entry);
+            if (state != null) {
+                labels.put(entry.name, state);
+            }
+        }
+        return labels;
+    }
+
     private void copy() {
         ClipboardManager clipboard = this.content.host.activity().getSystemService(ClipboardManager.class);
         if (clipboard == null) {
             return;
         }
         clipboard.setPrimaryClip(ClipData.newPlainText(CLIP_LABEL,
-                this.content.catalog.copyText(this.content.appLabel(), this.content.bundleVersion)));
+                this.content.catalog.copyText(this.content.appLabel(), this.content.bundleVersion, stateLabels())));
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             Toast.makeText(this.content.host.activity(), COPIED, Toast.LENGTH_SHORT).show();
         }

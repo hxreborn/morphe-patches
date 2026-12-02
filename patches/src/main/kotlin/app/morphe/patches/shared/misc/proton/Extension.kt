@@ -18,7 +18,7 @@ import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.fillAppliedPatch
 import app.morphe.patches.shared.misc.fillPatchMetadata
 import app.morphe.patches.shared.misc.returnTrueFrom
-import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.patches.shared.misc.smali.forwardStub
 import app.morphe.patches.shared.misc.extension.morpheLibraryCoreExtensionPatch
 import app.morphe.patches.shared.misc.extension.protonPatchApplicationExtensionPatch
 import app.morphe.patches.shared.misc.extension.protonSettingsThemeExtensionPatch
@@ -27,6 +27,7 @@ import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 
 internal const val PROTON_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/proton/"
+internal const val PROTON_SCOPE = "Proton"
 internal const val ACCENT_COLOR_CLASS = "${PROTON_EXTENSION_PACKAGE}accent/AccentColor;"
 internal const val AMOLED_THEME_CLASS = "${PROTON_EXTENSION_PACKAGE}theme/AmoledTheme;"
 internal const val MATERIAL_SWITCHES_CLASS = "${PROTON_EXTENSION_PACKAGE}materialswitch/MaterialSwitches;"
@@ -50,20 +51,6 @@ internal fun attachPatchContext(applicationClass: String) =
         )
 
 internal fun markFeaturePatched(featureClass: String) = returnTrueFrom(featureClass, "isPatched")
-
-internal fun forwardStub(stubClass: String, stubName: String, targetClass: String) {
-    val stubs = mutableClassDefBy(stubClass)
-    val parameterTypes = stubs.methods.single { it.name == stubName }.parameterTypes
-    val registers = parameterTypes.indices.joinToString { "p$it" }
-    stubs.replaceStub(
-        stubName,
-        parameterTypes.size,
-        """
-            invoke-static { $registers }, $targetClass->add(${parameterTypes.joinToString("")})V
-            return-void
-        """,
-    )
-}
 
 internal fun showSettingsRows(stubName: String, rowsClass: String) =
     forwardStub(PATCHES_SETTINGS_ACTIVITY_CLASS, stubName, rowsClass)

@@ -21,7 +21,10 @@
 package app.hxreborn.extension.shared.patchesmenu.about;
 
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 
 import org.assertj.core.api.Assertions;
 import org.junit.Test;
@@ -66,7 +69,7 @@ public final class PatchCatalogTest {
 
     @Test
     public void copyTextListsBothSections() {
-        String text = catalog().copyText("Pepper 8.22.05", "1.94.0-dev.9");
+        String text = catalog().copyText("Pepper 8.22.05", "1.94.0-dev.9", Collections.emptyMap());
 
         Assertions.assertThat(text)
             .isEqualTo("Pepper 8.22.05\nhxreborn patches 1.94.0-dev.9\nApplied (2)\n"
@@ -75,10 +78,21 @@ public final class PatchCatalogTest {
     }
 
     @Test
+    public void copyTextAddsTheSwitchState() {
+        Map<String, String> stateLabels = new HashMap<>();
+        stateLabels.put("AMOLED dark theme", "On");
+        stateLabels.put("Show event icons", "Off");
+
+        String text = catalog().copyText("Pepper 8.22.05", "1.94.0-dev.9", stateLabels);
+
+        Assertions.assertThat(text).contains("\n- AMOLED dark theme: On\n- Show event icons: Off\n");
+    }
+
+    @Test
     public void copyTextOmitsEmptySection() {
         PatchCatalog catalog = PatchCatalog.parse("One\tfirst", new HashSet<>(Arrays.asList("One")));
 
-        Assertions.assertThat(catalog.copyText("App 1", "2.0"))
+        Assertions.assertThat(catalog.copyText("App 1", "2.0", Collections.emptyMap()))
             .isEqualTo("App 1\nhxreborn patches 2.0\nApplied (1)\n- One");
     }
 

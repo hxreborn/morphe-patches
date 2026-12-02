@@ -23,6 +23,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
+import app.morphe.patches.shared.misc.patchesmenu.patchesBundleVersion
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
@@ -38,7 +39,6 @@ private val logger = Logger.getLogger("PatchesSettings")
 
 internal const val SETTINGS_ROW_TITLE = "hxreborn patches"
 private const val SETTINGS_ACTIVITY_CLASS = "app.hxreborn.extension.proton.settings.PatchesSettingsActivity"
-private const val BUNDLE_VERSION_RESOURCE = "/proton-bundle-version.txt"
 private const val PATCHES_THEME_CLASS = "${PROTON_EXTENSION_PACKAGE}theme/PatchesTheme;"
 private const val APP_COMPAT_MODE_NIGHT_NO = 1
 private const val APP_COMPAT_MODE_NIGHT_YES = 2
@@ -174,13 +174,8 @@ private fun replacePatchesThemeStubs() {
 }
 
 internal fun injectBundleVersion() {
-    val bundleVersion = PatchesSettingsVersion::class.java
-        .getResourceAsStream(BUNDLE_VERSION_RESOURCE)?.bufferedReader()?.use {
-            it.readText().trim()
-        } ?: throw PatchException("Patch bundle version resource $BUNDLE_VERSION_RESOURCE is unavailable")
-
     mutableClassDefBy(PATCHES_MENU_CLASS).methods.single { it.name == "bundleVersion" }
-        .returnEarly(bundleVersion)
+        .returnEarly(patchesBundleVersion())
 }
 
 internal fun injectAppCompatDefaultNightMode() {
@@ -207,5 +202,3 @@ internal fun injectAppCompatDefaultNightMode() {
         """,
     )
 }
-
-private object PatchesSettingsVersion

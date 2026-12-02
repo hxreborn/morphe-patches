@@ -9,6 +9,7 @@ app/hxreborn/extension/shared/patchesmenu/MenuMotion
 app/hxreborn/extension/shared/patchesmenu/MenuConfirmation
 app/hxreborn/extension/shared/patchesmenu/MenuPages
 app/hxreborn/extension/shared/patchesmenu/MenuRestart
+app/hxreborn/extension/shared/patchesmenu/PatchStates
 app/hxreborn/extension/shared/patchesmenu/PatchesMenuDialog
 app/hxreborn/extension/shared/patchesmenu/PatchesMenuText
 app/hxreborn/extension/shared/patchesmenu/PatchesSettingsActivityBase

@@ -21,9 +21,9 @@
 package app.hxreborn.extension.proton.settings;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -88,10 +88,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     private int textNormColor;
 
     private int textWeakColor;
-
-    private final Map<String, RestartSetting> switchSettings = new HashMap<>();
-
-    private final Map<String, Boolean> reportedStates = new HashMap<>();
 
     private ScrollView content;
 
@@ -193,8 +189,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         }
 
         this.content.removeAllViews();
-        this.switchSettings.clear();
-        this.reportedStates.clear();
+        rows().patchStates().clear();
         final LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(dp(SCREEN_INSET_DP), dp(SCREEN_TOP_PADDING_DP), dp(SCREEN_INSET_DP),
@@ -243,12 +238,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
         column.addView(rows().resetButton(this::confirmSettingsReset));
 
-        final List<View> aboutRows = new ArrayList<>();
-        addAboutRows(this, aboutRows);
+        final List<View> aboutRows = aboutRows();
         if (aboutRows.isEmpty()) {
             addAbout(column);
             addAppliedPatches(column);
         } else {
+            switchToLargeTopAppBar();
             addCard(column, aboutRows, this.dp(ABOUT_CARD_TOP_MARGIN_DP));
         }
 
@@ -256,7 +251,17 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
-    public void switchToLargeTopAppBar() {
+    @Override
+    public boolean usesLargeTopAppBar() {
+        return true;
+    }
+
+    @Override
+    public Set<String> appliedPatchNames() {
+        return AppliedPatches.appliedNames();
+    }
+
+    private void switchToLargeTopAppBar() {
         if (this.largeTopAppBar != null) {
             return;
         }
@@ -279,9 +284,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     public static void addLoadingIndicatorRows(PatchesSettingsActivity activity, List<View> rows) {
     }
 
-    public static void addAboutRows(PatchesSettingsActivity activity, List<View> rows) {
-    }
-
     @Override
     public View layoutSwitchRow(String iconName, String title, String summary, final String key, RestartPolicy policy) {
         return switchRow(iconName, title, summary, PatchSettings.isEnabled(key, false),
@@ -298,10 +300,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     @Override
     public View patchSwitchRow(String iconName, String patchName, String summary, boolean checked,
             RestartSetting change, CheckedChangeListener onChange) {
-        if (change != null) {
-            this.switchSettings.put(patchName, change);
-        }
-        return switchRow(iconName, patchName, summary, checked, change, onChange, true);
+        final LinearLayout scratch = rows().card();
+        rows().patchSwitchRow(scratch, iconName, patchName, summary, checked, change, onChange::onCheckedChanged);
+        return detach(scratch);
     }
 
     private View switchRow(String iconName, String title, String summary, boolean checked, RestartSetting change,
@@ -319,18 +320,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     @Override
     public void reportPatchState(String patchName, boolean active) {
-        if (patchName != null) {
-            this.reportedStates.put(patchName, active);
-        }
-    }
-
-    public Boolean patchState(String patchName) {
-        RestartSetting setting = this.switchSettings.get(patchName);
-        Object value = (setting != null) ? setting.current() : null;
-        if (value instanceof Boolean) {
-            return (Boolean) value;
-        }
-        return this.reportedStates.get(patchName);
+        rows().patchStates().report(patchName, active);
     }
 
     public int textNormColor() {
@@ -375,14 +365,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         final LinearLayout scratch = rows().card();
         rows().pageRow(scratch, iconName, title, summary, open);
         return detach(scratch);
-    }
-
-    public app.hxreborn.extension.shared.patchesmenu.SettingsStyle menuStyle() {
-        return style();
-    }
-
-    public app.hxreborn.extension.shared.patchesmenu.SettingsRows menuRows() {
-        return rows();
     }
 
     public int dp(int value) {

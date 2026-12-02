@@ -23,6 +23,7 @@ package app.hxreborn.extension.shared.patchesmenu.about;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 final class PatchCatalog {
@@ -34,6 +35,8 @@ final class PatchCatalog {
     private static final int FIELD_COUNT = 2;
 
     private static final String LIST_MARK = "- ";
+
+    private static final String STATE_SEPARATOR = ": ";
 
     private final List<CatalogEntry> applied;
 
@@ -81,22 +84,27 @@ final class PatchCatalog {
         return this.applied.size() + " of " + total() + " applied";
     }
 
-    String copyText(String appLabel, String bundleVersion) {
+    String copyText(String appLabel, String bundleVersion, Map<String, String> stateLabels) {
         StringBuilder text = new StringBuilder();
         text.append(appLabel).append('\n');
         text.append("hxreborn patches ").append(bundleVersion);
-        appendSection(text, "Applied", this.applied);
-        appendSection(text, "Not applied", this.notApplied);
+        appendSection(text, "Applied", this.applied, stateLabels);
+        appendSection(text, "Not applied", this.notApplied, stateLabels);
         return text.toString();
     }
 
-    private static void appendSection(StringBuilder text, String title, List<CatalogEntry> entries) {
+    private static void appendSection(StringBuilder text, String title, List<CatalogEntry> entries,
+            Map<String, String> stateLabels) {
         if (entries.isEmpty()) {
             return;
         }
         text.append('\n').append(title).append(" (").append(entries.size()).append(')');
         for (CatalogEntry entry : entries) {
             text.append('\n').append(LIST_MARK).append(entry.name);
+            String state = stateLabels.get(entry.name);
+            if (state != null) {
+                text.append(STATE_SEPARATOR).append(state);
+            }
         }
     }
 

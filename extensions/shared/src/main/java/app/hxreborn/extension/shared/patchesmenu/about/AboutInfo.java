@@ -30,6 +30,10 @@ public final class AboutInfo {
         return null;
     }
 
+    public static String bundleVersion() {
+        return null;
+    }
+
     public static String supportState() {
         return null;
     }

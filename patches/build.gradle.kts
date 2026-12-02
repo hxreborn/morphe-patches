@@ -46,6 +46,7 @@ dependencies {
     testImplementation(libs.asm)
     testImplementation(libs.arsclib)
     testImplementation("app.morphe:morphe-patcher:${libs.versions.morphe.patcher.get()}")
+    add("toolsImplementation", "app.morphe:morphe-patcher:${libs.versions.morphe.patcher.get()}")
 
     signature(libs.android.api.signature) { artifact { type = "signature" } }
 }
@@ -88,7 +89,7 @@ tasks {
 
     processResources {
         inputs.property("version", project.version)
-        filesMatching("proton-bundle-version.txt") {
+        filesMatching("bundle-version.txt") {
             expand("version" to project.version)
         }
     }
@@ -119,7 +120,23 @@ tasks {
         }
     }
 
+    val patchCatalogDirectory = layout.buildDirectory.dir("patchCatalog")
+    val generatePatchCatalog = register<JavaExec>("generatePatchCatalog") {
+        description = "Writes every named patch with its compatible package names to patch-catalog.tsv"
+        classpath = sourceSets["tools"].runtimeClasspath
+        mainClass.set("app.hxreborn.patchcatalog.PatchCatalogWriter")
+        val patchClasses = sourceSets["main"].output.classesDirs
+        inputs.files(patchClasses).withPropertyName("patchClasses")
+        outputs.dir(patchCatalogDirectory).withPropertyName("patchCatalog")
+        doFirst {
+            delete(patchCatalogDirectory)
+            args(listOf(patchCatalogDirectory.get().file("patch-catalog.tsv").asFile.absolutePath) +
+                patchClasses.files.map { it.absolutePath })
+        }
+    }
+
     jar {
+        from(generatePatchCatalog)
         from(stripPayloadClasses)
         eachFile {
             if (name.endsWith(".mpe") && !file.startsWith(strippedPayloadsDirectory.get().asFile)) exclude()
@@ -127,8 +144,8 @@ tasks {
     }
 
     test {
-        dependsOn(stripPayloadClasses)
-        classpath = files(strippedPayloadsDirectory) + classpath
+        dependsOn(stripPayloadClasses, generatePatchCatalog)
+        classpath = files(strippedPayloadsDirectory, patchCatalogDirectory) + classpath
     }
 
     register<JavaExec>("generatePatchesList") {

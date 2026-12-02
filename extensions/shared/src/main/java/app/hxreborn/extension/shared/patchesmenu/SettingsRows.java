@@ -142,6 +142,8 @@ public abstract class SettingsRows {
 
     private Toast toast;
 
+    private final PatchStates patchStates = new PatchStates();
+
     protected SettingsRows(Context context, SettingsStyle style) {
         this.context = context;
         this.style = style;
@@ -195,6 +197,22 @@ public abstract class SettingsRows {
             listener.onChanged(enabled);
             setting.changed();
         });
+    }
+
+    public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String description,
+            boolean checked, RestartSetting setting, SwitchChangeListener listener) {
+        this.patchStates.trackSwitch(patchName, setting);
+        return switchRow(card, iconId, patchName, description, checked, setting, listener);
+    }
+
+    public LinearLayout patchSwitchRow(LinearLayout card, String iconName, String patchName, String description,
+            boolean checked, RestartSetting setting, SwitchChangeListener listener) {
+        this.patchStates.trackSwitch(patchName, setting);
+        return switchRow(card, iconName, patchName, description, checked, setting, listener);
+    }
+
+    public PatchStates patchStates() {
+        return this.patchStates;
     }
 
     public void choiceRow(LinearLayout card, int iconId, String title, String description, RestartSetting setting,

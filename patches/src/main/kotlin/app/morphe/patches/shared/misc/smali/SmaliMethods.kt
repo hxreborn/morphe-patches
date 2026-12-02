@@ -6,6 +6,7 @@ package app.morphe.patches.shared.misc.smali
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
@@ -109,6 +110,20 @@ internal fun MutableClass.replaceStub(name: String, registers: Int, smali: Strin
     val stub = methods.single { it.name == name }
     methods.remove(stub)
     addStaticMethod(name, stub.parameterTypes.map(CharSequence::toString), stub.returnType, registers, smali)
+}
+
+internal fun forwardStub(stubClass: String, stubName: String, targetClass: String) {
+    val stubs = mutableClassDefBy(stubClass)
+    val parameterTypes = stubs.methods.single { it.name == stubName }.parameterTypes
+    val registers = parameterTypes.indices.joinToString { "p$it" }
+    stubs.replaceStub(
+        stubName,
+        parameterTypes.size,
+        """
+            invoke-static { $registers }, $targetClass->add(${parameterTypes.joinToString("")})V
+            return-void
+        """,
+    )
 }
 
 internal fun MutableClass.addFieldReader(field: FieldReference): String {

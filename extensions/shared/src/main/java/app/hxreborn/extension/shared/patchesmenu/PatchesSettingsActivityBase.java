@@ -20,6 +20,10 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -181,12 +185,29 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Se
         return insets.consumeSystemWindowInsets();
     }
 
-    protected final SettingsStyle style() {
+    public final SettingsStyle style() {
         return this.style;
     }
 
-    protected final SettingsRows rows() {
+    public final SettingsRows rows() {
         return this.rows;
+    }
+
+    public Set<String> appliedPatchNames() {
+        return this.rows.patchStates().names();
+    }
+
+    public boolean usesLargeTopAppBar() {
+        return false;
+    }
+
+    protected final List<View> aboutRows() {
+        List<View> rows = new ArrayList<>();
+        addAboutRows(this, rows);
+        return rows;
+    }
+
+    public static void addAboutRows(PatchesSettingsActivityBase activity, List<View> rows) {
     }
 
     protected final void refreshContent() {

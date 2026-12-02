@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.proton.about;
+package app.hxreborn.extension.shared.patchesmenu.about;
 
 import java.util.List;
 import java.util.Set;
@@ -26,28 +26,22 @@ import java.util.Set;
 import android.app.Activity;
 import android.view.View;
 
-import app.hxreborn.extension.proton.settings.AppliedPatches;
-import app.hxreborn.extension.proton.settings.PatchesMenu;
-import app.hxreborn.extension.proton.settings.PatchesSettingsActivity;
+import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
-import app.hxreborn.extension.shared.patchesmenu.about.AboutHost;
-import app.hxreborn.extension.shared.patchesmenu.about.AboutMenuRow;
-import app.hxreborn.extension.shared.patchesmenu.about.SwitchState;
 
 @SuppressWarnings("unused")
-public final class AboutRows implements AboutHost {
+public final class MenuAboutHost implements AboutHost {
 
-    private final PatchesSettingsActivity activity;
+    private final PatchesSettingsActivityBase activity;
 
-    AboutRows(PatchesSettingsActivity activity) {
+    MenuAboutHost(PatchesSettingsActivityBase activity) {
         this.activity = activity;
     }
 
-    public static void add(PatchesSettingsActivity activity, List<View> rows) {
-        activity.switchToLargeTopAppBar();
-        rows.add(AboutMenuRow.row(new AboutRows(activity)));
+    public static void add(PatchesSettingsActivityBase activity, List<View> rows) {
+        rows.add(AboutMenuRow.row(new MenuAboutHost(activity)));
     }
 
     @Override
@@ -62,39 +56,32 @@ public final class AboutRows implements AboutHost {
 
     @Override
     public SettingsStyle style() {
-        return this.activity.menuStyle();
+        return this.activity.style();
     }
 
     @Override
     public SettingsRows rows() {
-        return this.activity.menuRows();
+        return this.activity.rows();
     }
 
     @Override
     public String bundleVersion() {
-        return PatchesMenu.bundleVersion();
+        return AboutInfo.bundleVersion();
     }
 
     @Override
     public Set<String> appliedPatchNames() {
-        return AppliedPatches.appliedNames();
-    }
-
-    @Override
-    public boolean usesLargeTopAppBar() {
-        return true;
+        return this.activity.appliedPatchNames();
     }
 
     @Override
     public SwitchState switchState(String patchName) {
-        if (patchName == null) {
-            return SwitchState.NONE;
-        }
-        Boolean value = this.activity.patchState(patchName);
-        if (value == null) {
-            return SwitchState.NONE;
-        }
-        return value ? SwitchState.ON : SwitchState.OFF;
+        return SwitchState.of(this.activity.rows().patchStates().state(patchName));
+    }
+
+    @Override
+    public boolean usesLargeTopAppBar() {
+        return this.activity.usesLargeTopAppBar();
     }
 
 }

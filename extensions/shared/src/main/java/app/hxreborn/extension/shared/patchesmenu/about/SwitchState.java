@@ -22,6 +22,13 @@ package app.hxreborn.extension.shared.patchesmenu.about;
 
 public enum SwitchState {
 
-    NONE, ON, OFF
+    NONE, ON, OFF;
+
+    public static SwitchState of(Boolean value) {
+        if (value == null) {
+            return NONE;
+        }
+        return value ? ON : OFF;
+    }
 
 }

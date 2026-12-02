@@ -112,6 +112,19 @@ public final class PatchStatusPageTest {
     }
 
     @Test
+    public void copyKeepsTheOffStateOfAnAppliedPatch() {
+        FakeAboutHost host = host("Material You accent");
+        host.states.put("Material You accent", SwitchState.OFF);
+        View page = page(host);
+
+        AboutFixtures.withDescription(page, "Copy patch status").performClick();
+
+        ClipboardManager clipboard = this.activity.getSystemService(ClipboardManager.class);
+        Assertions.assertThat(clipboard.getPrimaryClip().getItemAt(0).getText().toString())
+            .contains("\n- Material You accent: Off\n");
+    }
+
+    @Test
     public void copyPutsPlainTextOnTheClipboard() {
         View page = page(host("AMOLED dark theme"));
 
