@@ -18,39 +18,30 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.botim;
+package app.hxreborn.extension.botim.premium;
 
-import java.util.Iterator;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 @SuppressWarnings("unused")
-public final class MainTabs {
+public final class SduiCollections {
 
-    private MainTabs() {
+    private static final String VIP_UPSELL_ITEM_ID = "screen_vip.root";
+
+    private SduiCollections() {
 
     }
 
-    public static Map<Object, Object> withoutTab(Map<Object, Object> tabs, Object tab) {
-        tabs.values().remove(tab);
-        return tabs;
-    }
-
-    public static Map<Object, Object> withoutAllTab(Map<Object, Object> tabs) {
-        return withoutTabsOfType(tabs, allTabType());
-    }
-
-    static Map<Object, Object> withoutTabsOfType(Map<Object, Object> tabs, Class<?> tabType) {
-        Iterator<Object> values = tabs.values().iterator();
-        while (values.hasNext()) {
-            if (tabType.isInstance(values.next())) {
-                values.remove();
+    public static List<Object> withoutVipUpsell(List<Object> items) {
+        List<Object> visible = new ArrayList<>(items.size());
+        for (Object item : items) {
+            if (item instanceof Map && VIP_UPSELL_ITEM_ID.equals(((Map<?, ?>) item).get("id"))) {
+                continue;
             }
+            visible.add(item);
         }
-        return tabs;
-    }
-
-    static Class<?> allTabType() {
-        return Void.class;
+        return visible;
     }
 
 }

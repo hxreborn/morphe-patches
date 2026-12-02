@@ -18,30 +18,38 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.botim;
+package app.hxreborn.extension.botim.home;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 @SuppressWarnings("unused")
-public final class SduiCollections {
+public final class HomeSections {
 
-    private static final String VIP_UPSELL_ITEM_ID = "screen_vip.root";
+    private static final String SERVICES_ITEM_ID = "services.root";
 
-    private SduiCollections() {
+    private static final String DISCOVER_ITEM_ID = "discover.root";
+
+    private static final String ITEM_ID_KEY = "id";
+
+    private HomeSections() {
 
     }
 
-    public static List<Object> withoutVipUpsell(List<Object> items) {
+    public static List<Object> withoutServicesAndDiscover(List<Object> items) {
         List<Object> visible = new ArrayList<>(items.size());
         for (Object item : items) {
-            if (item instanceof Map && VIP_UPSELL_ITEM_ID.equals(((Map<?, ?>) item).get("id"))) {
+            if (item instanceof Map && isRemoved(((Map<?, ?>) item).get(ITEM_ID_KEY))) {
                 continue;
             }
             visible.add(item);
         }
         return visible;
+    }
+
+    private static boolean isRemoved(Object id) {
+        return SERVICES_ITEM_ID.equals(id) || DISCOVER_ITEM_ID.equals(id);
     }
 
 }

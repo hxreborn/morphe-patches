@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.botim;
+package app.hxreborn.extension.botim.navigation;
 
 import static org.junit.Assert.assertEquals;
 

@@ -17,7 +17,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.botimRemoveHomeSectionsExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/botim/HomeSections;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/botim/home/HomeSections;"
 
 @Suppress("unused")
 val removeHomeSectionsPatch = patch(

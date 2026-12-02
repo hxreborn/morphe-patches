@@ -18,38 +18,39 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.botim;
+package app.hxreborn.extension.botim.navigation;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Iterator;
 import java.util.Map;
 
 @SuppressWarnings("unused")
-public final class HomeSections {
+public final class MainTabs {
 
-    private static final String SERVICES_ITEM_ID = "services.root";
-
-    private static final String DISCOVER_ITEM_ID = "discover.root";
-
-    private static final String ITEM_ID_KEY = "id";
-
-    private HomeSections() {
+    private MainTabs() {
 
     }
 
-    public static List<Object> withoutServicesAndDiscover(List<Object> items) {
-        List<Object> visible = new ArrayList<>(items.size());
-        for (Object item : items) {
-            if (item instanceof Map && isRemoved(((Map<?, ?>) item).get(ITEM_ID_KEY))) {
-                continue;
+    public static Map<Object, Object> withoutTab(Map<Object, Object> tabs, Object tab) {
+        tabs.values().remove(tab);
+        return tabs;
+    }
+
+    public static Map<Object, Object> withoutAllTab(Map<Object, Object> tabs) {
+        return withoutTabsOfType(tabs, allTabType());
+    }
+
+    static Map<Object, Object> withoutTabsOfType(Map<Object, Object> tabs, Class<?> tabType) {
+        Iterator<Object> values = tabs.values().iterator();
+        while (values.hasNext()) {
+            if (tabType.isInstance(values.next())) {
+                values.remove();
             }
-            visible.add(item);
         }
-        return visible;
+        return tabs;
     }
 
-    private static boolean isRemoved(Object id) {
-        return SERVICES_ITEM_ID.equals(id) || DISCOVER_ITEM_ID.equals(id);
+    static Class<?> allTabType() {
+        return Void.class;
     }
 
 }
