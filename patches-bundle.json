@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-02T03:08:57",
-  "description": "## [1.95.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.5...v1.95.0-dev.6) (2026-12-02)\n\n### Bug Fixes\n\n* **AliExpress - Patches menu:** skip restart prompt after empty reset ([332c2b2](https://github.com/hxreborn/morphe-patches/commit/332c2b2b6eb927faf7c4fef42ba1bd6238975ccb))\n* **Duolingo - Patches menu:** skip restart prompt after empty reset ([372c90e](https://github.com/hxreborn/morphe-patches/commit/372c90ef922f816c893bc7858822cc9d9ba50fa4))\n* **Outlook - Patches menu:** skip restart prompt after empty reset ([2081a45](https://github.com/hxreborn/morphe-patches/commit/2081a4503e0e23d8db1f6a68ef9a177a189f441c))\n* **Proton - Patches menu:** skip restart prompt after empty reset ([eb5570e](https://github.com/hxreborn/morphe-patches/commit/eb5570e7307c15be2d22bafb6c6beea2bc8d36eb))\n* **Proton Lumo - Fix input spacing:** remove black bar with large fonts ([31dad97](https://github.com/hxreborn/morphe-patches/commit/31dad979f0b9762b67bab6e1c70a0d475a70f899)), closes [#1112](https://github.com/hxreborn/morphe-patches/issues/1112)\n* **Shared - Patches menu:** skip the restart prompt after an empty reset ([15257e2](https://github.com/hxreborn/morphe-patches/commit/15257e225d30128424754446409c074d9942e5e6))\n* **TradingView - Patches menu:** skip restart prompt after empty reset ([e7cdb7d](https://github.com/hxreborn/morphe-patches/commit/e7cdb7d616ecf4f3a8e3f4d1ff04180bf81423c5))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.95.0-dev.6/patches-1.95.0-dev.6.mpp",
+  "created_at": "2026-12-02T03:23:06",
+  "description": "## [1.95.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.6...v1.95.0-dev.7) (2026-12-02)\n\n### Bug Fixes\n\n* **Liftoff - Patches menu:** skip restart prompt after empty reset ([26c6b78](https://github.com/hxreborn/morphe-patches/commit/26c6b785d90ba172b89fe7b24e069f3a6aa6edd8))\n* **TeraBox - Patches menu:** skip restart prompt after empty reset ([88022e3](https://github.com/hxreborn/morphe-patches/commit/88022e3e609e4fa5c506f2139eb8447dbc383e70))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.95.0-dev.7/patches-1.95.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.95.0-dev.6"
+  "version": "1.95.0-dev.7"
 }
