@@ -1,3 +1,11 @@
+## [1.95.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.1...v1.95.0-dev.2) (2026-12-02)
+
+### New Features
+
+* **Liftoff - Patches menu:** add row icons and grouped rows ([2d448cc](https://github.com/hxreborn/morphe-patches/commit/2d448cca4f2044a72a0205bd47cde7b7dbe066c9))
+* **TeraBox - Patches menu:** restyle rows and add icons to every row ([38c6fcf](https://github.com/hxreborn/morphe-patches/commit/38c6fcfd10057ae305668e9b6a56cb116784df7a))
+* **Viber - Patches menu:** add row icons and Material 3 row groups ([b76b791](https://github.com/hxreborn/morphe-patches/commit/b76b7917032ef51a6274c9f883022f610d3d9646))
+
 ## [1.95.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.94.0...v1.95.0-dev.1) (2026-12-02)
 
 ### Bug Fixes
