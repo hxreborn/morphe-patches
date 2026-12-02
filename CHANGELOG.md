@@ -1,3 +1,9 @@
+## [1.95.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.7...v1.95.0-dev.8) (2026-12-02)
+
+### Bug Fixes
+
+* **Pepper - Disable analytics:** apply on older app versions ([b891812](https://github.com/hxreborn/morphe-patches/commit/b8918122ee3076a564ea8fc621e3ea2c5d5e81d2))
+
 ## [1.95.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.6...v1.95.0-dev.7) (2026-12-02)
 
 ### Bug Fixes
