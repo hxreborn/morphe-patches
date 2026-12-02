@@ -24,8 +24,6 @@ import java.util.List;
 
 import android.Manifest;
 import android.app.Activity;
-import android.content.Context;
-import android.os.SystemClock;
 import android.view.View;
 import android.widget.FrameLayout;
 import org.assertj.core.api.Assertions;
@@ -36,6 +34,8 @@ import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowLooper;
 
+import app.hxreborn.extension.shared.patchesmenu.update.StoredUpdateResult;
+
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 28, 30 })
 public final class AboutPageTest {
@@ -44,8 +44,6 @@ public final class AboutPageTest {
 
     private final FakeAboutHost host = AboutFixtures.host(this.activity, AboutFixtures.BUNDLE, "AMOLED dark theme",
             "Disable analytics");
-
-    private static final String CACHE_FILE = "hx_patches_about";
 
     private View page() {
         return AboutPage.create(AboutFixtures.content(this.host, "SUPPORTED", "8.22.05", true));
@@ -103,7 +101,7 @@ public final class AboutPageTest {
         Shadows.shadowOf(this.activity.getApplication()).grantPermissions(Manifest.permission.INTERNET);
         View page = page();
         Assertions.assertThat(AboutFixtures.visibleTexts(page)).doesNotContain("Up to date");
-        storeUpToDate();
+        StoredUpdateResult.storeUpToDate(this.activity, AboutFixtures.BUNDLE);
 
         FrameLayout root = new FrameLayout(this.activity);
         this.activity.setContentView(root);
@@ -111,19 +109,6 @@ public final class AboutPageTest {
         ShadowLooper.idleMainLooper();
 
         Assertions.assertThat(AboutFixtures.visibleTexts(page)).contains("Up to date");
-    }
-
-    private void storeUpToDate() {
-        this.activity.getApplicationContext()
-            .getSharedPreferences(CACHE_FILE, Context.MODE_PRIVATE)
-            .edit()
-            .putString("key", "dev|" + AboutFixtures.BUNDLE)
-            .putString("status", "UP_TO_DATE")
-            .putString("live", AboutFixtures.BUNDLE)
-            .putString("changes_v2", "[]")
-            .putLong("checked_wall", System.currentTimeMillis())
-            .putLong("attempt_elapsed", SystemClock.elapsedRealtime())
-            .commit();
     }
 
     private String openedBy(View page, String label) {

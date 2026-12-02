@@ -35,19 +35,7 @@ final class RepositoryFiles {
 
     static final String WORKER_NAME = "hxPatchesUpdate";
 
-    static final String BUNDLE_PATH = "/patches-bundle.json";
-
-    static final String CHANGELOG_PATH = "/CHANGELOG.md";
-
     static final long REQUEST_DEADLINE_MS = 30_000L;
-
-    static final long BUNDLE_LIMIT_BYTES = 64L * BYTES_PER_KIBIBYTE;
-
-    static final long CHANGELOG_LIMIT_BYTES = 2L * BYTES_PER_KIBIBYTE * BYTES_PER_KIBIBYTE;
-
-    static final List<String> BUNDLE_CONTENT_TYPES = List.of("text/plain", "application/json");
-
-    static final List<String> CHANGELOG_CONTENT_TYPES = List.of("text/plain", "text/markdown");
 
     static final Transport TRANSPORT = new HttpsTransport();
 

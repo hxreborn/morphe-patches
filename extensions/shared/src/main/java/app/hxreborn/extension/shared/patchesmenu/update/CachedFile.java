@@ -21,30 +21,25 @@
 
 package app.hxreborn.extension.shared.patchesmenu.update;
 
-import java.util.concurrent.Executor;
+final class CachedFile {
 
-final class ChangelogCollaborators {
+    final String etag;
 
-    final ChangelogHistoryCache cache;
+    final String payload;
 
-    final Transport transport;
+    final CheckAttempts record;
 
-    final CheckClock clock;
+    final long serverBlockedUntilWallMs;
 
-    final Executor background;
+    CachedFile(String etag, String payload, CheckAttempts record, long serverBlockedUntilWallMs) {
+        this.etag = etag;
+        this.payload = payload;
+        this.record = record;
+        this.serverBlockedUntilWallMs = serverBlockedUntilWallMs;
+    }
 
-    final Executor delivery;
-
-    final RunningRequest<ChangelogLoader> runningChangelog;
-
-    ChangelogCollaborators(ChangelogHistoryCache cache, Transport transport, CheckClock clock, Executor background,
-            Executor delivery, RunningRequest<ChangelogLoader> runningChangelog) {
-        this.cache = cache;
-        this.transport = transport;
-        this.clock = clock;
-        this.background = background;
-        this.delivery = delivery;
-        this.runningChangelog = runningChangelog;
+    static CachedFile empty() {
+        return new CachedFile(null, null, CheckAttempts.never(), CheckAttempts.NEVER_MS);
     }
 
 }

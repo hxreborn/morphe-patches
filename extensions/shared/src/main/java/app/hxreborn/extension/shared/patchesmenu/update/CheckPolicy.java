@@ -33,6 +33,8 @@ final class CheckPolicy {
 
     static final long AUTOMATIC_INTERVAL_MS = DAY_MS;
 
+    static final long CHANGELOG_INTERVAL_MS = 5L * MINUTE_MS;
+
     static final long MANUAL_INTERVAL_MS = 30L * MILLIS_PER_SECOND;
 
     static final long BURST_FLOOR_MS = MANUAL_INTERVAL_MS;
@@ -46,8 +48,8 @@ final class CheckPolicy {
     private CheckPolicy() {
     }
 
-    static CheckDecision decide(CheckTrigger trigger, CheckAttempts record, long serverBlockedUntilWallMs,
-            long nowWallMs, long nowElapsedMs) {
+    static CheckDecision decide(PublishedFile file, CheckTrigger trigger, CheckAttempts record,
+            long serverBlockedUntilWallMs, long nowWallMs, long nowElapsedMs) {
         long untilBlocked = blockedFor(trigger, record, serverBlockedUntilWallMs, nowWallMs);
         if (untilBlocked > 0 && untilBlocked <= MAX_BACKOFF_MS) {
             return CheckDecision.BACKED_OFF;
@@ -60,12 +62,12 @@ final class CheckPolicy {
         if (record.checkedWallMs < 0 || sinceCheck < 0) {
             return CheckDecision.ALLOW;
         }
-        long interval = (trigger == CheckTrigger.MANUAL) ? MANUAL_INTERVAL_MS : AUTOMATIC_INTERVAL_MS;
+        long interval = intervalMs(file, trigger);
         return (sinceCheck >= interval) ? CheckDecision.ALLOW : CheckDecision.THROTTLED;
     }
 
-    static long remainingMs(CheckTrigger trigger, CheckAttempts record, long serverBlockedUntilWallMs, long nowWallMs,
-            long nowElapsedMs) {
+    static long remainingMs(PublishedFile file, CheckTrigger trigger, CheckAttempts record,
+            long serverBlockedUntilWallMs, long nowWallMs, long nowElapsedMs) {
         long untilBlocked = blockedFor(trigger, record, serverBlockedUntilWallMs, nowWallMs);
         if (untilBlocked > 0 && untilBlocked <= MAX_BACKOFF_MS) {
             return untilBlocked;
@@ -77,10 +79,14 @@ final class CheckPolicy {
         }
         long sinceCheck = nowWallMs - record.checkedWallMs;
         if (record.checkedWallMs >= 0 && sinceCheck >= 0) {
-            long interval = (trigger == CheckTrigger.MANUAL) ? MANUAL_INTERVAL_MS : AUTOMATIC_INTERVAL_MS;
+            long interval = intervalMs(file, trigger);
             remaining = Math.max(remaining, interval - sinceCheck);
         }
         return remaining;
+    }
+
+    private static long intervalMs(PublishedFile file, CheckTrigger trigger) {
+        return (trigger == CheckTrigger.MANUAL) ? MANUAL_INTERVAL_MS : file.automaticIntervalMs;
     }
 
     private static long blockedFor(CheckTrigger trigger, CheckAttempts record, long serverBlockedUntilWallMs,

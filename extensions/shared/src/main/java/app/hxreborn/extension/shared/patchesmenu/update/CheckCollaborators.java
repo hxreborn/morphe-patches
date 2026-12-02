@@ -25,7 +25,7 @@ import java.util.concurrent.Executor;
 
 final class CheckCollaborators {
 
-    final CheckCache cache;
+    final RepositoryCache cache;
 
     final Transport transport;
 
@@ -35,16 +35,20 @@ final class CheckCollaborators {
 
     final Executor delivery;
 
-    final RunningRequest<UpdateCheck> runningCheck;
+    final RunningRequest<ListenerSlot<CheckResult>> runningBundle;
 
-    CheckCollaborators(CheckCache cache, Transport transport, CheckClock clock, Executor background, Executor delivery,
-            RunningRequest<UpdateCheck> runningCheck) {
+    final RunningRequest<ListenerSlot<ChangelogResult>> runningChangelog;
+
+    CheckCollaborators(RepositoryCache cache, Transport transport, CheckClock clock, Executor background,
+            Executor delivery, RunningRequest<ListenerSlot<CheckResult>> runningBundle,
+            RunningRequest<ListenerSlot<ChangelogResult>> runningChangelog) {
         this.cache = cache;
         this.transport = transport;
         this.clock = clock;
         this.background = background;
         this.delivery = delivery;
-        this.runningCheck = runningCheck;
+        this.runningBundle = runningBundle;
+        this.runningChangelog = runningChangelog;
     }
 
 }

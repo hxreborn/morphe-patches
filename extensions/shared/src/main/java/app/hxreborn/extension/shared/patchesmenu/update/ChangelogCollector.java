@@ -21,27 +21,12 @@
 
 package app.hxreborn.extension.shared.patchesmenu.update;
 
-import java.util.List;
+interface ChangelogCollector {
 
-final class StoredChangelog {
+    boolean onHeading(BundleVersion version, String headingVersion, String date);
 
-    final String etag;
+    void onEntry(ChangeType type, EntryLine entry);
 
-    final List<ChangelogRelease> releases;
-
-    final CheckAttempts record;
-
-    final long serverBlockedUntilWallMs;
-
-    StoredChangelog(String etag, List<ChangelogRelease> releases, CheckAttempts record, long serverBlockedUntilWallMs) {
-        this.etag = etag;
-        this.releases = releases;
-        this.record = record;
-        this.serverBlockedUntilWallMs = serverBlockedUntilWallMs;
-    }
-
-    static StoredChangelog empty() {
-        return new StoredChangelog(null, null, CheckAttempts.never(), CheckAttempts.NEVER_MS);
-    }
+    void onReadLimit();
 
 }

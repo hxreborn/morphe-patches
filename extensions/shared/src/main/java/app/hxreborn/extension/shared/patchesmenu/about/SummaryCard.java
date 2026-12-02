@@ -23,7 +23,6 @@ package app.hxreborn.extension.shared.patchesmenu.about;
 import java.util.Collections;
 
 import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
 import android.transition.ChangeBounds;
 import android.transition.Fade;
 import android.transition.TransitionManager;
@@ -46,7 +45,7 @@ import app.hxreborn.extension.shared.patchesmenu.update.CheckResult;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckTrigger;
 import app.hxreborn.extension.shared.patchesmenu.update.UpdateStatus;
 
-final class SummaryCard extends LinearLayout implements CheckListener {
+final class SummaryCard extends LinearLayout implements CheckListener<CheckResult> {
 
     static final String NAME = PatchesMenuText.MENU_TITLE;
 
@@ -71,8 +70,6 @@ final class SummaryCard extends LinearLayout implements CheckListener {
     static final String UPDATES_OTHER_APPS = " updates other apps";
 
     static final String MATCHES_YOUR_BUILD = " matches your build";
-
-    static final long MIN_CHECKING_MS = 600L;
 
     static final String MANAGER_BUTTON = "Open Morphe Manager";
 
@@ -128,13 +125,9 @@ final class SummaryCard extends LinearLayout implements CheckListener {
 
     private final LinearLayout updateSection;
 
-    private final Runnable showDelayedResult = this::showDelayedResult;
+    private final ManualResultDelay<CheckResult> manualCheck = new ManualResultDelay<>(this, this::show);
 
     private boolean unfolded;
-
-    private long manualCheckStartMs = -1;
-
-    private CheckResult delayedResult;
 
     private CheckResult shownResult;
 
@@ -207,14 +200,11 @@ final class SummaryCard extends LinearLayout implements CheckListener {
 
     @Override
     public void onCheckResult(CheckResult result) {
-        if (this.manualCheckStartMs < 0 || result.status == UpdateStatus.CHECKING) {
+        if (!this.manualCheck.isWaiting() || result.status == UpdateStatus.CHECKING) {
             show(result);
             return;
         }
-        this.delayedResult = new CheckResult(result.status, result.liveVersion, result.changes, true);
-        removeCallbacks(this.showDelayedResult);
-        long waitMs = this.manualCheckStartMs + MIN_CHECKING_MS - SystemClock.uptimeMillis();
-        postDelayed(this.showDelayedResult, Math.max(0, waitMs));
+        this.manualCheck.hold(new CheckResult(result.status, result.liveVersion, result.changes, true));
     }
 
     @Override
@@ -226,9 +216,7 @@ final class SummaryCard extends LinearLayout implements CheckListener {
 
     @Override
     protected void onDetachedFromWindow() {
-        removeCallbacks(this.showDelayedResult);
-        this.manualCheckStartMs = -1;
-        this.delayedResult = null;
+        this.manualCheck.cancel();
         this.content.check.clearListener(this);
         super.onDetachedFromWindow();
     }
@@ -422,20 +410,9 @@ final class SummaryCard extends LinearLayout implements CheckListener {
     }
 
     private void checkAgain() {
-        removeCallbacks(this.showDelayedResult);
-        this.delayedResult = null;
-        this.manualCheckStartMs = SystemClock.uptimeMillis();
+        this.manualCheck.start();
         show(new CheckResult(UpdateStatus.CHECKING, null, Collections.emptyList(), false));
         this.content.check.request(CheckTrigger.MANUAL);
-    }
-
-    private void showDelayedResult() {
-        CheckResult result = this.delayedResult;
-        this.delayedResult = null;
-        this.manualCheckStartMs = -1;
-        if (result != null) {
-            show(result);
-        }
     }
 
 }

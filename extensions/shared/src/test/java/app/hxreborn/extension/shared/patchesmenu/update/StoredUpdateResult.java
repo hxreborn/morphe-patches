@@ -21,25 +21,22 @@
 
 package app.hxreborn.extension.shared.patchesmenu.update;
 
-final class CachedCheck {
+import java.util.Collections;
 
-    final String etag;
+import android.content.Context;
+import android.os.SystemClock;
 
-    final CheckResult result;
+public final class StoredUpdateResult {
 
-    final CheckAttempts record;
-
-    final long serverBlockedUntilWallMs;
-
-    CachedCheck(String etag, CheckResult result, CheckAttempts record, long serverBlockedUntilWallMs) {
-        this.etag = etag;
-        this.result = result;
-        this.record = record;
-        this.serverBlockedUntilWallMs = serverBlockedUntilWallMs;
+    private StoredUpdateResult() {
     }
 
-    static CachedCheck empty() {
-        return new CachedCheck(null, null, CheckAttempts.never(), CheckAttempts.NEVER_MS);
+    public static void storeUpToDate(Context context, String installedVersion) {
+        BundleVersion installed = BundleVersion.parse(installedVersion);
+        CheckResult result = new CheckResult(UpdateStatus.UP_TO_DATE, installedVersion, Collections.emptyList(), false);
+        RepositoryCache.of(context)
+            .writeSuccess(PublishedFile.BUNDLE, installed.channel() + "|" + installed, null,
+                    CacheJson.encodeResult(result), System.currentTimeMillis(), SystemClock.elapsedRealtime());
     }
 
 }

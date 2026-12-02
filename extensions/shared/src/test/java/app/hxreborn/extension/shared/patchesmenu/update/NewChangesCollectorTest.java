@@ -35,7 +35,7 @@ import java.util.Set;
 import org.junit.Assert;
 import org.junit.Test;
 
-public class ChangelogReaderTest {
+public class NewChangesCollectorTest {
 
     private static final String REPOSITORY = "https://github.com/hxreborn/morphe-patches";
 
@@ -351,8 +351,8 @@ public class ChangelogReaderTest {
         }
         CountingStream stream = new CountingStream(text.toString());
 
-        List<ChangeEntry> changes = ChangelogReader.read(stream, BundleVersion.parse("1.1.0"),
-                BundleVersion.parse("1.2.0"), checkScope("Mail")).appChanges;
+        List<ChangeEntry> changes = read(stream, BundleVersion.parse("1.1.0"), BundleVersion.parse("1.2.0"),
+                checkScope("Mail")).appChanges;
 
         Assert.assertEquals(1, changes.size());
         Assert.assertTrue(stream.closed);
@@ -396,8 +396,7 @@ public class ChangelogReaderTest {
         };
 
         try {
-            ChangelogReader.read(broken, BundleVersion.parse("1.1.0"), BundleVersion.parse("1.2.0"),
-                    checkScope("Mail"));
+            read(broken, BundleVersion.parse("1.1.0"), BundleVersion.parse("1.2.0"), checkScope("Mail"));
             Assert.fail("expected an IOException");
         } catch (IOException ex) {
             Assert.assertEquals("connection reset", ex.getMessage());
@@ -414,12 +413,17 @@ public class ChangelogReaderTest {
                 new FakeClock(), Long.MAX_VALUE);
 
         try {
-            ChangelogReader.read(capped, BundleVersion.parse("1.1.0"), BundleVersion.parse("1.2.0"),
-                    checkScope("Mail"));
+            read(capped, BundleVersion.parse("1.1.0"), BundleVersion.parse("1.2.0"), checkScope("Mail"));
             Assert.fail("expected an IOException");
         } catch (IOException ex) {
             Assert.assertNotNull(ex.getMessage());
         }
+    }
+
+    private static NewChanges read(InputStream stream, BundleVersion installed, BundleVersion live,
+            CheckScope checkScope) throws IOException {
+        NewChangesCollector collector = new NewChangesCollector(installed, live, checkScope);
+        return ChangelogParser.parse(stream, collector) ? collector.result() : null;
     }
 
     private static CheckScope checkScope(String appScope) {
@@ -440,16 +444,15 @@ public class ChangelogReaderTest {
 
     private static NewChanges readChanges(String text, String installed, String live, CheckScope checkScope)
             throws IOException {
-        return ChangelogReader.read(new ByteArrayInputStream(bytes(text)), BundleVersion.parse(installed),
-                BundleVersion.parse(live), checkScope);
+        return read(new ByteArrayInputStream(bytes(text)), BundleVersion.parse(installed), BundleVersion.parse(live),
+                checkScope);
     }
 
     private static NewChanges readResource(String name, String installed, String live, CheckScope checkScope)
             throws IOException {
-        InputStream stream = ChangelogReaderTest.class.getResourceAsStream(name);
+        InputStream stream = NewChangesCollectorTest.class.getResourceAsStream(name);
         Assert.assertNotNull(stream);
-        NewChanges changes = ChangelogReader.read(stream, BundleVersion.parse(installed), BundleVersion.parse(live),
-                checkScope);
+        NewChanges changes = read(stream, BundleVersion.parse(installed), BundleVersion.parse(live), checkScope);
         Assert.assertNotNull(changes);
         return changes;
     }

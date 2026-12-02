@@ -49,13 +49,15 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 36 })
-public class ChangelogLoaderTest {
+public class ChangelogRequestTest {
 
     private static final String INTERNET = "android.permission.INTERNET";
 
     private static final String INSTALLED = "1.95.0-dev.10";
 
     private static final String CACHE_KEY = "dev|" + INSTALLED;
+
+    private static final String LIVE = "1.95.0-dev.18";
 
     private static final String NEWER_INSTALLED = "1.95.0-dev.11";
 
@@ -80,7 +82,7 @@ public class ChangelogLoaderTest {
 
     private static final long MINUTES_TO_ADVANCE_PAST_BACKOFF = 16L;
 
-    private final RunningRequest<ChangelogLoader> sharedFlight = new RunningRequest<>();
+    private final RunningRequest<ListenerSlot<ChangelogResult>> sharedFlight = new RunningRequest<>();
 
     private final FakeTransport transport = new FakeTransport();
 
@@ -92,22 +94,22 @@ public class ChangelogLoaderTest {
 
     private Application application;
 
-    private ChangelogHistoryCache cache;
+    private RepositoryCache cache;
 
     @Before
     public void setUp() {
         this.application = RuntimeEnvironment.getApplication();
         Shadows.shadowOf(this.application).grantPermissions(INTERNET);
-        this.cache = ChangelogHistoryCache.of(this.application);
+        this.cache = RepositoryCache.of(this.application);
         ShadowLog.clear();
     }
 
     @Test
     public void firstRequestLoadsGroupedReleases() throws IOException {
         scriptChangelog(ETAG, resourceText());
-        ChangelogLoader loader = immediateLoader(INSTALLED);
+        UpdateCheck check = immediateCheck(INSTALLED);
 
-        loader.request();
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(Arrays.asList(ChangelogStatus.LOADING, ChangelogStatus.LOADED), statuses());
         ChangelogResult result = lastResult();
@@ -121,11 +123,11 @@ public class ChangelogLoaderTest {
 
     @Test
     public void cachedReadReturnsTheStoredReleasesOnly() throws IOException {
-        Assert.assertNull(immediateLoader(INSTALLED).cached());
+        Assert.assertNull(immediateCheck(INSTALLED).cachedChangelog());
         scriptChangelog(ETAG, resourceText());
-        immediateLoader(INSTALLED).request();
+        immediateCheck(INSTALLED).requestChangelog(CheckTrigger.AUTOMATIC);
 
-        ChangelogResult cached = immediateLoader(INSTALLED).cached();
+        ChangelogResult cached = immediateCheck(INSTALLED).cachedChangelog();
 
         Assert.assertEquals(ChangelogStatus.LOADED, cached.status);
         Assert.assertEquals(2, cached.releases.size());
@@ -135,12 +137,12 @@ public class ChangelogLoaderTest {
     @Test
     public void resultYoungerThanFiveMinutesIsShownWithoutARequest() throws IOException {
         scriptChangelog(ETAG, resourceText());
-        ChangelogLoader loader = immediateLoader(INSTALLED);
-        loader.request();
+        UpdateCheck check = immediateCheck(INSTALLED);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
         this.results.clear();
-        this.clock.advance(ChangelogLoader.FRESH_MS - 1);
+        this.clock.advance(CheckPolicy.CHANGELOG_INTERVAL_MS - 1);
 
-        loader.request();
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(1, this.transport.requests.size());
         Assert.assertEquals(Collections.singletonList(ChangelogStatus.LOADED), statuses());
@@ -150,90 +152,104 @@ public class ChangelogLoaderTest {
     @Test
     public void olderResultSendsOneConditionalRequestAndReusesTheParseOn304() throws IOException {
         scriptChangelog(ETAG, resourceText());
-        ChangelogLoader loader = immediateLoader(INSTALLED);
-        loader.request();
-        this.clock.advance(ChangelogLoader.FRESH_MS);
+        UpdateCheck check = immediateCheck(INSTALLED);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
+        this.clock.advance(CheckPolicy.CHANGELOG_INTERVAL_MS);
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG, FakeTransport.status(304));
         this.results.clear();
 
-        loader.request();
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(2, this.transport.requests.size());
         Assert.assertEquals(FakeTransport.DEV_CHANGELOG + " " + ETAG, this.transport.requests.get(1));
         Assert.assertEquals(Arrays.asList(ChangelogStatus.LOADING, ChangelogStatus.LOADED), statuses());
         Assert.assertEquals(2, lastResult().releases.size());
-        this.clock.advance(ChangelogLoader.FRESH_MS - 1);
-        loader.request();
+        this.clock.advance(CheckPolicy.CHANGELOG_INTERVAL_MS - 1);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
         Assert.assertEquals(2, this.transport.requests.size());
+    }
+
+    @Test
+    public void resultOlderThanFiveMinutesIsRequestedAgainWithinTheDay() throws IOException {
+        scriptChangelog(ETAG, resourceText());
+        UpdateCheck check = immediateCheck(INSTALLED);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
+        this.clock.advance(2 * CheckPolicy.HOUR_MS);
+        scriptChangelog("\"changelog-etag-2\"", OTHER_APP_CHANGELOG);
+
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
+
+        Assert.assertEquals(2, this.transport.requests.size());
+        Assert.assertTrue(lastResult().releases.isEmpty());
     }
 
     @Test
     public void olderResultIsReplacedByAChangedFile() throws IOException {
         scriptChangelog(ETAG, resourceText());
-        ChangelogLoader loader = immediateLoader(INSTALLED);
-        loader.request();
-        this.clock.advance(ChangelogLoader.FRESH_MS);
+        UpdateCheck check = immediateCheck(INSTALLED);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
+        this.clock.advance(CheckPolicy.CHANGELOG_INTERVAL_MS);
         scriptChangelog("\"changelog-etag-2\"", OTHER_APP_CHANGELOG);
 
-        loader.request();
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertTrue(lastResult().releases.isEmpty());
         Assert.assertEquals(ChangelogStatus.LOADED, lastResult().status);
-        Assert.assertEquals("\"changelog-etag-2\"", this.cache.read(CACHE_KEY).etag);
+        Assert.assertEquals("\"changelog-etag-2\"", this.cache.read(PublishedFile.CHANGELOG, CACHE_KEY).etag);
     }
 
     @Test
     public void fileWithoutChangesForTheAppLoadsAnEmptyList() {
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG, FakeTransport.markdown(OTHER_APP_CHANGELOG));
-        ChangelogLoader loader = immediateLoader(INSTALLED);
+        UpdateCheck check = immediateCheck(INSTALLED);
 
-        loader.request();
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(ChangelogStatus.LOADED, lastResult().status);
         Assert.assertTrue(lastResult().releases.isEmpty());
-        Assert.assertNotNull(loader.cached());
+        Assert.assertNotNull(check.cachedChangelog());
     }
 
     @Test
     public void offlineFailsAndBacksOffTheNextRequests() {
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG, new IOException("offline"));
-        ChangelogLoader loader = immediateLoader(INSTALLED);
+        UpdateCheck check = immediateCheck(INSTALLED);
 
-        loader.request();
-        loader.request();
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(ChangelogStatus.FAILED, lastResult().status);
         Assert.assertEquals(1, this.transport.requests.size());
         Assert.assertEquals(Arrays.asList(ChangelogStatus.LOADING, ChangelogStatus.FAILED, ChangelogStatus.FAILED),
                 statuses());
-        Assert.assertEquals(1, logged("Changelog request refused: backed off"));
+        Assert.assertEquals(1, logged("Changelog request refused: BACKED_OFF"));
     }
 
     @Test
     public void installedVersionChangeSendsAFullRequestInsteadOfAConditionalOne() throws IOException {
         scriptChangelog(ETAG, resourceText());
-        immediateLoader(INSTALLED).request();
-        this.clock.advance(ChangelogLoader.FRESH_MS);
+        immediateCheck(INSTALLED).requestChangelog(CheckTrigger.AUTOMATIC);
+        this.clock.advance(CheckPolicy.CHANGELOG_INTERVAL_MS);
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG, FakeTransport.markdown(OTHER_APP_CHANGELOG));
         this.results.clear();
 
-        immediateLoader(NEWER_INSTALLED).request();
+        immediateCheck(NEWER_INSTALLED).requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(FakeTransport.DEV_CHANGELOG + " null", this.transport.requests.get(1));
         Assert.assertEquals(ChangelogStatus.LOADED, lastResult().status);
         Assert.assertTrue(lastResult().releases.isEmpty());
-        Assert.assertNull(immediateLoader(INSTALLED).cached());
+        Assert.assertNull(immediateCheck(INSTALLED).cachedChangelog());
     }
 
     @Test
     public void manualRequestSkipsTheFailureBackoffOutsideTheFloor() throws IOException {
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG, FakeTransport.status(500));
-        ChangelogLoader loader = immediateLoader(INSTALLED);
-        loader.request();
+        UpdateCheck check = immediateCheck(INSTALLED);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
         this.clock.advance(SECONDS_PAST_MANUAL_FLOOR * CheckPolicy.MILLIS_PER_SECOND);
         scriptChangelog(ETAG, resourceText());
 
-        loader.requestManual();
+        check.requestChangelog(CheckTrigger.MANUAL);
 
         Assert.assertEquals(2, this.transport.requests.size());
         Assert.assertEquals(ChangelogStatus.LOADED, lastResult().status);
@@ -242,11 +258,11 @@ public class ChangelogLoaderTest {
     @Test
     public void manualRequestInsideTheFloorReturnsTheStoredFailure() {
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG, FakeTransport.status(500));
-        ChangelogLoader loader = immediateLoader(INSTALLED);
-        loader.request();
+        UpdateCheck check = immediateCheck(INSTALLED);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
         this.clock.advance(SECONDS_INSIDE_MANUAL_FLOOR * CheckPolicy.MILLIS_PER_SECOND);
 
-        loader.requestManual();
+        check.requestChangelog(CheckTrigger.MANUAL);
 
         Assert.assertEquals(1, this.transport.requests.size());
         Assert.assertEquals(ChangelogStatus.FAILED, lastResult().status);
@@ -255,18 +271,18 @@ public class ChangelogLoaderTest {
     @Test
     public void manualRequestHonoursARetryAfterBlock() throws IOException {
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG, FakeTransport.status(429, RETRY_AFTER_SECONDS));
-        ChangelogLoader loader = immediateLoader(INSTALLED);
-        loader.request();
+        UpdateCheck check = immediateCheck(INSTALLED);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
         this.clock.advance(SECONDS_PAST_MANUAL_FLOOR * CheckPolicy.MILLIS_PER_SECOND);
 
-        loader.requestManual();
+        check.requestChangelog(CheckTrigger.MANUAL);
 
         Assert.assertEquals(1, this.transport.requests.size());
         Assert.assertEquals(ChangelogStatus.FAILED, lastResult().status);
         this.clock.advance(RETRY_AFTER_SECONDS * CheckPolicy.MILLIS_PER_SECOND);
         scriptChangelog(ETAG, resourceText());
 
-        loader.requestManual();
+        check.requestChangelog(CheckTrigger.MANUAL);
 
         Assert.assertEquals(2, this.transport.requests.size());
         Assert.assertEquals(ChangelogStatus.LOADED, lastResult().status);
@@ -275,12 +291,12 @@ public class ChangelogLoaderTest {
     @Test
     public void requestIsAllowedAgainWhenTheBackoffEnds() throws IOException {
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG, FakeTransport.status(500));
-        ChangelogLoader loader = immediateLoader(INSTALLED);
-        loader.request();
+        UpdateCheck check = immediateCheck(INSTALLED);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
         this.clock.advance(MINUTES_TO_ADVANCE_PAST_BACKOFF * CheckPolicy.MINUTE_MS);
         scriptChangelog(ETAG, resourceText());
 
-        loader.request();
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(ChangelogStatus.LOADED, lastResult().status);
         Assert.assertEquals(2, this.transport.requests.size());
@@ -289,41 +305,41 @@ public class ChangelogLoaderTest {
     @Test
     public void failureKeepsTheCachedReleases() throws IOException {
         scriptChangelog(ETAG, resourceText());
-        ChangelogLoader loader = immediateLoader(INSTALLED);
-        loader.request();
-        this.clock.advance(ChangelogLoader.FRESH_MS);
+        UpdateCheck check = immediateCheck(INSTALLED);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
+        this.clock.advance(CheckPolicy.CHANGELOG_INTERVAL_MS);
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG, new IOException("offline"));
 
-        loader.request();
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(ChangelogStatus.FAILED, lastResult().status);
-        Assert.assertEquals(2, loader.cached().releases.size());
-        Assert.assertEquals(ETAG, this.cache.read(CACHE_KEY).etag);
+        Assert.assertEquals(2, check.cachedChangelog().releases.size());
+        Assert.assertEquals(ETAG, this.cache.read(PublishedFile.CHANGELOG, CACHE_KEY).etag);
     }
 
     @Test
     public void unexpectedStatusOrContentTypeFails() {
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG, FakeTransport.status(404));
-        ChangelogLoader loader = immediateLoader(INSTALLED);
-        loader.request();
+        UpdateCheck check = immediateCheck(INSTALLED);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
         Assert.assertEquals(ChangelogStatus.FAILED, lastResult().status);
         assertLogged("Changelog request answered with status 404");
 
         this.clock.advance(MINUTES_TO_ADVANCE_PAST_BACKOFF * CheckPolicy.MINUTE_MS);
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG,
                 FakeTransport.typed(200, "text/html", null, OTHER_APP_CHANGELOG));
-        loader.request();
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(ChangelogStatus.FAILED, lastResult().status);
-        assertLogged("Changelog answer has an unexpected content type");
+        assertLogged("Changelog answer has an unexpected content type, status 200, content type text/html");
     }
 
     @Test
     public void bodyWithoutAVersionHeadingFailsWithoutLoggingTheBody() {
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG, FakeTransport.markdown("secret-marker not a changelog\n"));
-        ChangelogLoader loader = immediateLoader(INSTALLED);
+        UpdateCheck check = immediateCheck(INSTALLED);
 
-        loader.request();
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(ChangelogStatus.FAILED, lastResult().status);
         assertLogged("Changelog does not start with a version heading");
@@ -336,9 +352,9 @@ public class ChangelogLoaderTest {
     public void slowBodyFailsAtTheRequestDeadline() {
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG,
                 FakeTransport.withBody(200, FakeTransport.PLAIN, new DrippingStream(this.clock, DRIP_INTERVAL_MS)));
-        ChangelogLoader loader = immediateLoader(INSTALLED);
+        UpdateCheck check = immediateCheck(INSTALLED);
 
-        loader.request();
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(ChangelogStatus.FAILED, lastResult().status);
         assertLogged("Changelog read failed");
@@ -347,10 +363,10 @@ public class ChangelogLoaderTest {
     @Test
     public void stableBundleReadsTheMainChannelWithItsOwnCache() throws IOException {
         scriptChangelog(ETAG, resourceText());
-        immediateLoader(INSTALLED).request();
+        immediateCheck(INSTALLED).requestChangelog(CheckTrigger.AUTOMATIC);
         this.transport.enqueue(FakeTransport.MAIN_CHANGELOG, FakeTransport.markdown(resourceText()));
 
-        immediateLoader("1.95.0").request();
+        immediateCheck("1.95.0").requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(FakeTransport.MAIN_CHANGELOG + " null", this.transport.requests.get(1));
         Assert.assertEquals(ChangelogStatus.LOADED, lastResult().status);
@@ -359,27 +375,27 @@ public class ChangelogLoaderTest {
 
     @Test
     public void disabledCheckOrMissingPermissionNeverRequests() {
-        ChangelogLoader disabled = immediateLoader(INSTALLED, false);
-        Assert.assertFalse(disabled.available());
-        disabled.request();
+        UpdateCheck disabled = immediateCheck(INSTALLED, false);
+        Assert.assertFalse(disabled.isEnabled());
+        disabled.requestChangelog(CheckTrigger.AUTOMATIC);
         Assert.assertEquals(ChangelogStatus.FAILED, lastResult().status);
         Assert.assertTrue(this.transport.requests.isEmpty());
 
         Shadows.shadowOf(this.application).denyPermissions(INTERNET);
-        Assert.assertFalse(immediateLoader(INSTALLED).available());
-        Assert.assertFalse(immediateLoader("not a version").available());
+        Assert.assertFalse(immediateCheck(INSTALLED).isEnabled());
+        Assert.assertFalse(immediateCheck("not a version").isEnabled());
     }
 
     @Test
     public void onlyOneRequestIsInFlightAndEveryWaitingLoaderGetsTheResult() throws IOException {
         scriptChangelog(ETAG, resourceText());
         List<ChangelogResult> otherResults = new ArrayList<>();
-        ChangelogLoader first = queuedLoader(INSTALLED);
-        ChangelogLoader second = queuedLoader(INSTALLED);
-        second.setListener(otherResults::add);
+        UpdateCheck first = queuedCheck(INSTALLED);
+        UpdateCheck second = queuedCheck(INSTALLED);
+        second.setChangelogListener(otherResults::add);
 
-        first.request();
-        second.request();
+        first.requestChangelog(CheckTrigger.AUTOMATIC);
+        second.requestChangelog(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(1, this.queued.size());
         runQueued();
@@ -389,44 +405,61 @@ public class ChangelogLoaderTest {
     }
 
     @Test
-    public void updateCheckKeysSurviveAChangelogWrite() throws IOException {
-        CheckCache updateCache = CheckCache.of(this.application);
-        updateCache.writeSuccess("dev|" + INSTALLED, ETAG,
-                new CheckResult(UpdateStatus.UP_TO_DATE, INSTALLED, Collections.<ChangeEntry>emptyList(), false),
-                this.clock.wallMs(), this.clock.elapsedMs());
+    public void changelogReadByTheUpdateCheckOpensWithoutASecondDownload() throws IOException {
+        this.transport.enqueue(FakeTransport.DEV_BUNDLE, FakeTransport.bundle(LIVE, ETAG));
         scriptChangelog(ETAG, resourceText());
+        UpdateCheck check = immediateCheck(INSTALLED);
+        check.request(CheckTrigger.AUTOMATIC);
 
-        immediateLoader(INSTALLED).request();
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
 
-        Assert.assertEquals(UpdateStatus.UP_TO_DATE, updateCache.read("dev|" + INSTALLED).result.status);
+        Assert.assertEquals(2, this.transport.requests.size());
+        Assert.assertEquals(Collections.singletonList(ChangelogStatus.LOADED), statuses());
+        Assert.assertEquals(2, lastResult().releases.size());
+        Assert.assertEquals(ETAG, this.cache.read(PublishedFile.CHANGELOG, CACHE_KEY).etag);
+    }
+
+    @Test
+    public void changelogRequestQueuedBehindTheUpdateCheckReusesItsDownload() throws IOException {
+        this.transport.enqueue(FakeTransport.DEV_BUNDLE, FakeTransport.bundle(LIVE, ETAG));
+        scriptChangelog(ETAG, resourceText());
+        UpdateCheck check = queuedCheck(INSTALLED);
+        check.request(CheckTrigger.AUTOMATIC);
+        check.requestChangelog(CheckTrigger.AUTOMATIC);
+
+        runQueued();
+
+        Assert.assertEquals(2, this.transport.requests.size());
+        Assert.assertEquals(Arrays.asList(ChangelogStatus.LOADING, ChangelogStatus.LOADED), statuses());
+        Assert.assertEquals(2, lastResult().releases.size());
     }
 
     private void scriptChangelog(String etag, String body) {
         this.transport.enqueue(FakeTransport.DEV_CHANGELOG, FakeTransport.typed(200, FakeTransport.PLAIN, etag, body));
     }
 
-    private ChangelogLoader immediateLoader(String installed) {
-        return immediateLoader(installed, true);
+    private UpdateCheck immediateCheck(String installed) {
+        return immediateCheck(installed, true);
     }
 
-    private ChangelogLoader immediateLoader(String installed, boolean enabled) {
-        ChangelogLoader loader = new ChangelogLoader(this.application, checkScope(installed, enabled),
+    private UpdateCheck immediateCheck(String installed, boolean enabled) {
+        UpdateCheck check = new UpdateCheck(this.application, checkScope(installed, enabled),
                 collaborators(Runnable::run, new RunningRequest<>()));
-        loader.setListener(this.results::add);
-        return loader;
+        check.setChangelogListener(this.results::add);
+        return check;
     }
 
-    private ChangelogLoader queuedLoader(String installed) {
-        ChangelogLoader loader = new ChangelogLoader(this.application, checkScope(installed, true),
+    private UpdateCheck queuedCheck(String installed) {
+        UpdateCheck check = new UpdateCheck(this.application, checkScope(installed, true),
                 collaborators(this.queued::add, this.sharedFlight));
-        loader.setListener(this.results::add);
-        return loader;
+        check.setChangelogListener(this.results::add);
+        return check;
     }
 
-    private ChangelogCollaborators collaborators(Executor background,
-            RunningRequest<ChangelogLoader> runningChangelog) {
-        return new ChangelogCollaborators(this.cache, this.transport, this.clock, background, Runnable::run,
-                runningChangelog);
+    private CheckCollaborators collaborators(Executor background,
+            RunningRequest<ListenerSlot<ChangelogResult>> runningChangelog) {
+        return new CheckCollaborators(this.cache, this.transport, this.clock, background, Runnable::run,
+                new RunningRequest<>(), runningChangelog);
     }
 
     private void runQueued() {
@@ -441,7 +474,7 @@ public class ChangelogLoaderTest {
     }
 
     private static String resourceText() throws IOException {
-        try (InputStream stream = ChangelogLoaderTest.class.getResourceAsStream(RESOURCE)) {
+        try (InputStream stream = ChangelogRequestTest.class.getResourceAsStream(RESOURCE)) {
             Assert.assertNotNull(stream);
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             byte[] buffer = new byte[4096];

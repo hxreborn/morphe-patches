@@ -76,7 +76,7 @@ public class UpdateCheckTest {
     private static final String CHANGELOG_WITHOUT_NEW_LINES = "## [1.95.0-dev.18](x) (d)\n\n"
             + "## [1.95.0-dev.9](x) (d)\n";
 
-    private final RunningRequest<UpdateCheck> sharedFlight = new RunningRequest<>();
+    private final RunningRequest<ListenerSlot<CheckResult>> sharedFlight = new RunningRequest<>();
 
     private final FakeTransport transport = new FakeTransport();
 
@@ -88,13 +88,13 @@ public class UpdateCheckTest {
 
     private Application application;
 
-    private CheckCache cache;
+    private RepositoryCache cache;
 
     @Before
     public void setUp() {
         this.application = RuntimeEnvironment.getApplication();
         Shadows.shadowOf(this.application).grantPermissions(INTERNET);
-        this.cache = CheckCache.of(this.application);
+        this.cache = RepositoryCache.of(this.application);
         ShadowLog.clear();
     }
 
@@ -195,7 +195,7 @@ public class UpdateCheckTest {
         Assert.assertEquals(UpdateStatus.FAILED, lastResult().status);
         Assert.assertFalse(lastResult().checkedNow);
         Assert.assertEquals(UpdateStatus.AVAILABLE, check.cached().status);
-        assertLogged("Update failure stored: failures 1, blocked for 15 minutes");
+        assertLogged("Bundle failure stored: failures 1, blocked for 15 minutes");
         assertLogged(
                 "Update check finished: status FAILED, channel dev, installed 1.95.0-dev.10, live none, changes 0, not modified false");
     }
@@ -209,7 +209,7 @@ public class UpdateCheckTest {
         check.request(CheckTrigger.AUTOMATIC);
         check.request(CheckTrigger.MANUAL);
 
-        Assert.assertEquals(1, logged("Update check refused: BACKED_OFF"));
+        Assert.assertEquals(1, logged("Bundle request refused: BACKED_OFF"));
     }
 
     @Test
@@ -262,13 +262,13 @@ public class UpdateCheckTest {
         check.request(CheckTrigger.AUTOMATIC);
         Assert.assertEquals(1, this.transport.requests.size());
         Assert.assertEquals(UpdateStatus.FAILED, lastResult().status);
-        assertLogged("Update check refused: BACKED_OFF, trigger AUTOMATIC, 1 minutes left");
+        assertLogged("Bundle request refused: BACKED_OFF, trigger AUTOMATIC, 1 minutes left");
 
         this.clock.advance(1);
         this.transport.enqueue(FakeTransport.DEV_BUNDLE, FakeTransport.status(500));
         check.request(CheckTrigger.AUTOMATIC);
         Assert.assertEquals(2, this.transport.requests.size());
-        assertLogged("Update failure stored: failures 2, blocked for 30 minutes");
+        assertLogged("Bundle failure stored: failures 2, blocked for 30 minutes");
 
         this.clock.advance(2 * CheckPolicy.BASE_BACKOFF_MS - 1);
         check.request(CheckTrigger.AUTOMATIC);
@@ -296,7 +296,7 @@ public class UpdateCheckTest {
     }
 
     @Test
-    public void manualTapInsideTheFloorAfterAFailureIsThrottled() {
+    public void manualTapInsideTheFloorAfterAFailureShowsTheFailure() {
         UpdateCheck check = immediateCheck(DEV_INSTALLED);
         this.transport.enqueue(FakeTransport.DEV_BUNDLE, FakeTransport.status(500));
         check.request(CheckTrigger.AUTOMATIC);
@@ -305,8 +305,8 @@ public class UpdateCheckTest {
         check.request(CheckTrigger.MANUAL);
 
         Assert.assertEquals(1, this.transport.requests.size());
-        Assert.assertEquals(UpdateStatus.NONE, lastResult().status);
-        assertLogged("Update check refused: THROTTLED, trigger MANUAL, 1 minutes left");
+        Assert.assertEquals(UpdateStatus.FAILED, lastResult().status);
+        assertLogged("Bundle request refused: THROTTLED, trigger MANUAL, 1 minutes left");
     }
 
     @Test
@@ -320,7 +320,7 @@ public class UpdateCheckTest {
 
         Assert.assertEquals(1, this.transport.requests.size());
         Assert.assertEquals(UpdateStatus.FAILED, lastResult().status);
-        assertLogged("Update check refused: BACKED_OFF, trigger MANUAL, 60 minutes left");
+        assertLogged("Bundle request refused: BACKED_OFF, trigger MANUAL, 60 minutes left");
     }
 
     @Test
@@ -379,8 +379,8 @@ public class UpdateCheckTest {
         this.transport.enqueue(FakeTransport.DEV_BUNDLE, FakeTransport.status(429, 2 * 60 * 60));
         check.request(CheckTrigger.MANUAL);
         Assert.assertEquals(UpdateStatus.FAILED, lastResult().status);
-        assertLogged("Update request answered with status 429");
-        assertLogged("Update failure stored: failures 1, blocked for 120 minutes");
+        assertLogged("Bundle request answered with status 429");
+        assertLogged("Bundle failure stored: failures 1, blocked for 120 minutes");
 
         this.clock.advance(2 * CheckPolicy.HOUR_MS - 1);
         check.request(CheckTrigger.MANUAL);
@@ -499,7 +499,7 @@ public class UpdateCheckTest {
         check.request(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(UpdateStatus.FAILED, lastResult().status);
-        assertLogged("Changelog request was not accepted, status 200, content type text/html");
+        assertLogged("Changelog answer has an unexpected content type, status 200, content type text/html");
     }
 
     @Test
@@ -511,8 +511,8 @@ public class UpdateCheckTest {
         check.request(CheckTrigger.AUTOMATIC);
 
         Assert.assertEquals(UpdateStatus.FAILED, lastResult().status);
-        assertLogged("Changelog request was not accepted, status 500");
-        Assert.assertEquals(0, logged("Changelog request was not accepted, status 500, content type"));
+        assertLogged("Changelog request answered with status 500");
+        Assert.assertEquals(0, logged("Changelog answer has an unexpected content type"));
     }
 
     @Test
@@ -665,11 +665,11 @@ public class UpdateCheckTest {
 
         this.clock.advance(CheckPolicy.MANUAL_INTERVAL_MS / 2);
         check.request(CheckTrigger.MANUAL);
-        assertLogged("Update check refused: THROTTLED, trigger MANUAL, 1 minutes left");
+        assertLogged("Bundle request refused: THROTTLED, trigger MANUAL, 1 minutes left");
 
         this.clock.advance(2 * CheckPolicy.HOUR_MS);
         immediateCheck(DEV_INSTALLED).request(CheckTrigger.AUTOMATIC);
-        assertLogged("Update check refused: THROTTLED, trigger AUTOMATIC, 1320 minutes left");
+        assertLogged("Bundle request refused: THROTTLED, trigger AUTOMATIC, 1320 minutes left");
     }
 
     @Test
@@ -824,7 +824,7 @@ public class UpdateCheckTest {
     public void listenerIsDeliveredOnTheMainThread() {
         this.transport.enqueue(FakeTransport.DEV_BUNDLE, FakeTransport.bundle(DEV_INSTALLED, ETAG));
         CheckCollaborators collaborators = new CheckCollaborators(this.cache, this.transport, this.clock, Runnable::run,
-                new MainThreadExecutor(), new RunningRequest<>());
+                new MainThreadExecutor(), new RunningRequest<>(), new RunningRequest<>());
         UpdateCheck check = new UpdateCheck(this.application, checkScope(DEV_INSTALLED, true), collaborators);
         check.setListener(this.results::add);
 
@@ -871,8 +871,10 @@ public class UpdateCheckTest {
         return this.queued::add;
     }
 
-    private CheckCollaborators collaborators(Executor background, RunningRequest<UpdateCheck> runningCheck) {
-        return new CheckCollaborators(this.cache, this.transport, this.clock, background, Runnable::run, runningCheck);
+    private CheckCollaborators collaborators(Executor background,
+            RunningRequest<ListenerSlot<CheckResult>> runningBundle) {
+        return new CheckCollaborators(this.cache, this.transport, this.clock, background, Runnable::run, runningBundle,
+                new RunningRequest<>());
     }
 
     private void runQueued() {

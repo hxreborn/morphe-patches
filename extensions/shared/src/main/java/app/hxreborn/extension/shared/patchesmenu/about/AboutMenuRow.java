@@ -30,7 +30,7 @@ import app.hxreborn.extension.shared.patchesmenu.update.CheckResult;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckTrigger;
 import app.hxreborn.extension.shared.patchesmenu.update.UpdateStatus;
 
-public final class AboutMenuRow implements CheckListener, View.OnAttachStateChangeListener {
+public final class AboutMenuRow implements CheckListener<CheckResult>, View.OnAttachStateChangeListener {
 
     static final String TITLE = "About";
 

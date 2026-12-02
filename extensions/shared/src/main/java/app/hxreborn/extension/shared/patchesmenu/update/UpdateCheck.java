@@ -26,7 +26,8 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
-import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import android.content.Context;
@@ -43,7 +44,9 @@ public final class UpdateCheck {
 
     private static final String KEY_SEPARATOR = "|";
 
-    private static final RunningRequest<UpdateCheck> RUNNING_CHECK = new RunningRequest<>();
+    private static final RunningRequest<ListenerSlot<CheckResult>> RUNNING_BUNDLE = new RunningRequest<>();
+
+    private static final RunningRequest<ListenerSlot<ChangelogResult>> RUNNING_CHANGELOG = new RunningRequest<>();
 
     private final Context context;
 
@@ -51,70 +54,121 @@ public final class UpdateCheck {
 
     private final CheckCollaborators collaborators;
 
-    private volatile CheckListener listener;
+    private final BundleVersion installedVersion;
+
+    private final ListenerSlot<CheckResult> updateListener = new ListenerSlot<>();
+
+    private final ListenerSlot<ChangelogResult> changelogListener = new ListenerSlot<>();
+
+    private final Set<String> loggedRefusals = new HashSet<>();
 
     private volatile boolean disabledLogged;
-
-    private final Set<CheckDecision> loggedRefusals = EnumSet.noneOf(CheckDecision.class);
 
     UpdateCheck(Context context, CheckScope checkScope, CheckCollaborators collaborators) {
         this.context = context;
         this.checkScope = checkScope;
         this.collaborators = collaborators;
+        this.installedVersion = BundleVersion.parse(checkScope.installedVersion);
     }
 
     public static UpdateCheck of(Context context, CheckScope checkScope) {
         Context application = context.getApplicationContext();
-        CheckCollaborators collaborators = new CheckCollaborators(CheckCache.of(application), RepositoryFiles.TRANSPORT,
-                RepositoryFiles.CLOCK, RepositoryFiles.BACKGROUND, new MainThreadExecutor(), RUNNING_CHECK);
+        CheckCollaborators collaborators = new CheckCollaborators(RepositoryCache.of(application),
+                RepositoryFiles.TRANSPORT, RepositoryFiles.CLOCK, RepositoryFiles.BACKGROUND, new MainThreadExecutor(),
+                RUNNING_BUNDLE, RUNNING_CHANGELOG);
         return new UpdateCheck(application, checkScope, collaborators);
     }
 
+    public boolean isEnabled() {
+        return disabledReason(this.installedVersion) == null;
+    }
+
     public CheckResult cached() {
-        BundleVersion installed = BundleVersion.parse(this.checkScope.installedVersion);
-        if (disabledReason(installed) != null) {
+        if (disabledReason(this.installedVersion) != null) {
             return statusOnly(UpdateStatus.DISABLED);
         }
-        CachedCheck stored = this.collaborators.cache.read(cacheKey(installed));
-        return (stored.result != null) ? stored.result : statusOnly(UpdateStatus.NONE);
+        CheckResult stored = CacheJson.decodeResult(read(PublishedFile.BUNDLE, this.installedVersion).payload);
+        return (stored != null) ? stored : statusOnly(UpdateStatus.NONE);
+    }
+
+    public ChangelogResult cachedChangelog() {
+        if (disabledReason(this.installedVersion) != null) {
+            return null;
+        }
+        List<ChangelogRelease> releases = CacheJson
+            .decodeReleases(read(PublishedFile.CHANGELOG, this.installedVersion).payload);
+        return (releases != null) ? ChangelogResult.loaded(releases, this.installedVersion) : null;
     }
 
     public void request(CheckTrigger trigger) {
-        BundleVersion installed = BundleVersion.parse(this.checkScope.installedVersion);
-        String disabledReason = disabledReason(installed);
-        if (disabledReason != null) {
-            logDisabledOnce(disabledReason);
-            deliver(this, statusOnly(UpdateStatus.DISABLED));
+        BundleVersion installed = installedVersionIfEnabled();
+        if (installed == null) {
+            deliver(this.updateListener, statusOnly(UpdateStatus.DISABLED));
             return;
         }
-        if (this.collaborators.runningCheck.joinRunning(this)) {
-            deliver(this, statusOnly(UpdateStatus.CHECKING));
+        RunningRequest<ListenerSlot<CheckResult>> running = this.collaborators.runningBundle;
+        if (running.joinRunning(this.updateListener)) {
+            deliver(this.updateListener, statusOnly(UpdateStatus.CHECKING));
             return;
         }
         String key = cacheKey(installed);
-        CachedCheck stored = this.collaborators.cache.read(key);
-        long nowWallMs = this.collaborators.clock.wallMs();
-        long nowElapsedMs = this.collaborators.clock.elapsedMs();
-        CheckDecision verdict = CheckPolicy.decide(trigger, stored.record, stored.serverBlockedUntilWallMs, nowWallMs,
-                nowElapsedMs);
+        CachedFile stored = this.collaborators.cache.read(PublishedFile.BUNDLE, key);
+        CheckDecision verdict = decide(PublishedFile.BUNDLE, trigger, stored);
         if (verdict != CheckDecision.ALLOW) {
-            logRefusalOnce(verdict, trigger, CheckPolicy.remainingMs(trigger, stored.record,
-                    stored.serverBlockedUntilWallMs, nowWallMs, nowElapsedMs));
-            deliverToWaitingChecks(refusedResult(verdict, stored));
+            deliverToWaiting(running, refusedResult(verdict, stored));
             return;
         }
-        deliver(this, statusOnly(UpdateStatus.CHECKING));
-        this.collaborators.background.execute(() -> checkOnWorker(installed, key, stored));
+        deliver(this.updateListener, statusOnly(UpdateStatus.CHECKING));
+        runOnWorker(PublishedFile.BUNDLE, running, statusOnly(UpdateStatus.FAILED),
+                () -> check(installed, key, stored));
     }
 
-    public void setListener(CheckListener listener) {
-        this.listener = listener;
-    }
-
-    public void clearListener(CheckListener owner) {
-        if (this.listener == owner) {
-            this.listener = null;
+    public void requestChangelog(CheckTrigger trigger) {
+        BundleVersion installed = installedVersionIfEnabled();
+        if (installed == null) {
+            deliver(this.changelogListener, ChangelogResult.failed());
+            return;
         }
+        RunningRequest<ListenerSlot<ChangelogResult>> running = this.collaborators.runningChangelog;
+        if (running.joinRunning(this.changelogListener)) {
+            deliver(this.changelogListener, ChangelogResult.loading());
+            return;
+        }
+        String key = cacheKey(installed);
+        CachedFile stored = this.collaborators.cache.read(PublishedFile.CHANGELOG, key);
+        CheckDecision verdict = decide(PublishedFile.CHANGELOG, trigger, stored);
+        if (verdict != CheckDecision.ALLOW) {
+            deliverToWaiting(running, refusedChangelog(verdict, stored, installed));
+            return;
+        }
+        deliver(this.changelogListener, ChangelogResult.loading());
+        runOnWorker(PublishedFile.CHANGELOG, running, ChangelogResult.failed(),
+                () -> loadChangelog(installed, key, stored.record.checkedWallMs));
+    }
+
+    public void setListener(CheckListener<CheckResult> listener) {
+        this.updateListener.set(listener);
+    }
+
+    public void clearListener(CheckListener<CheckResult> owner) {
+        this.updateListener.clear(owner);
+    }
+
+    public void setChangelogListener(CheckListener<ChangelogResult> listener) {
+        this.changelogListener.set(listener);
+    }
+
+    public void clearChangelogListener(CheckListener<ChangelogResult> owner) {
+        this.changelogListener.clear(owner);
+    }
+
+    private BundleVersion installedVersionIfEnabled() {
+        String disabledReason = disabledReason(this.installedVersion);
+        if (disabledReason == null) {
+            return this.installedVersion;
+        }
+        logDisabledOnce(disabledReason);
+        return null;
     }
 
     private String disabledReason(BundleVersion installed) {
@@ -138,12 +192,23 @@ public final class UpdateCheck {
         Log.i(SettingsRows.LOG_TAG, "Update check disabled: " + reason);
     }
 
-    private void logRefusalOnce(CheckDecision verdict, CheckTrigger trigger, long remainingMs) {
-        if (!this.loggedRefusals.add(verdict)) {
-            return;
+    private CachedFile read(PublishedFile file, BundleVersion installed) {
+        return this.collaborators.cache.read(file, cacheKey(installed));
+    }
+
+    private CheckDecision decide(PublishedFile file, CheckTrigger trigger, CachedFile stored) {
+        long nowWallMs = this.collaborators.clock.wallMs();
+        long nowElapsedMs = this.collaborators.clock.elapsedMs();
+        CheckDecision verdict = CheckPolicy.decide(file, trigger, stored.record, stored.serverBlockedUntilWallMs,
+                nowWallMs, nowElapsedMs);
+        if (verdict != CheckDecision.ALLOW && this.loggedRefusals.add(file.name + verdict)) {
+            Log.i(SettingsRows.LOG_TAG,
+                    file.name + " request refused: " + verdict + ", trigger " + trigger + ", "
+                            + minutesRoundedUp(CheckPolicy.remainingMs(file, trigger, stored.record,
+                                    stored.serverBlockedUntilWallMs, nowWallMs, nowElapsedMs))
+                            + " minutes left");
         }
-        Log.i(SettingsRows.LOG_TAG, "Update check refused: " + verdict + ", trigger " + trigger + ", "
-                + minutesRoundedUp(remainingMs) + " minutes left");
+        return verdict;
     }
 
     private static long minutesRoundedUp(long millis) {
@@ -165,132 +230,188 @@ public final class UpdateCheck {
         return new CheckResult(status, null, Collections.emptyList(), false);
     }
 
-    private static CheckResult refusedResult(CheckDecision verdict, CachedCheck stored) {
-        if (verdict == CheckDecision.BACKED_OFF && stored.record.failures > 0) {
+    private CheckResult refusedResult(CheckDecision verdict, CachedFile stored) {
+        if (isRefusedAfterFailure(verdict, stored)) {
             return statusOnly(UpdateStatus.FAILED);
         }
-        return (stored.result != null) ? stored.result : statusOnly(UpdateStatus.NONE);
+        CheckResult result = CacheJson.decodeResult(stored.payload);
+        return (result != null) ? result : statusOnly(UpdateStatus.NONE);
     }
 
-    private void checkOnWorker(BundleVersion installed, String key, CachedCheck stored) {
-        CheckResult result = statusOnly(UpdateStatus.FAILED);
-        try {
-            result = check(installed, key, stored);
-        } catch (RuntimeException ex) {
-            Log.e(SettingsRows.LOG_TAG, "Update check crashed", ex);
-        } finally {
-            deliverToWaitingChecks(result);
+    private ChangelogResult refusedChangelog(CheckDecision verdict, CachedFile stored, BundleVersion installed) {
+        List<ChangelogRelease> releases = CacheJson.decodeReleases(stored.payload);
+        if (isRefusedAfterFailure(verdict, stored) || releases == null) {
+            return ChangelogResult.failed();
         }
+        return ChangelogResult.loaded(releases, installed);
     }
 
-    private void deliverToWaitingChecks(CheckResult result) {
-        for (UpdateCheck recipient : this.collaborators.runningCheck.complete()) {
-            deliver(recipient, result);
-        }
+    private static boolean isRefusedAfterFailure(CheckDecision verdict, CachedFile stored) {
+        return (verdict == CheckDecision.BACKED_OFF || verdict == CheckDecision.THROTTLED)
+                && stored.record.failures > 0;
     }
 
-    private void deliver(UpdateCheck recipient, CheckResult result) {
-        this.collaborators.delivery.execute(() -> {
-            CheckListener current = recipient.listener;
-            if (current != null) {
-                current.onCheckResult(result);
+    private <T> void runOnWorker(PublishedFile file, RunningRequest<ListenerSlot<T>> running, T failedResult,
+            FileLoad<T> load) {
+        this.collaborators.background.execute(() -> {
+            T result = failedResult;
+            try {
+                result = load.load();
+            } catch (RuntimeException ex) {
+                Log.e(SettingsRows.LOG_TAG, file.name + " request crashed", ex);
+            } finally {
+                deliverToWaiting(running, result);
             }
         });
     }
 
-    private CheckResult check(BundleVersion installed, String key, CachedCheck stored) {
-        String etag = (stored.result != null) ? stored.etag : null;
+    private <T> void deliverToWaiting(RunningRequest<ListenerSlot<T>> running, T result) {
+        for (ListenerSlot<T> recipient : running.complete()) {
+            deliver(recipient, result);
+        }
+    }
+
+    private <T> void deliver(ListenerSlot<T> recipient, T result) {
+        this.collaborators.delivery.execute(() -> recipient.deliver(result));
+    }
+
+    private CheckResult check(BundleVersion installed, String key, CachedFile stored) {
+        CheckResult storedResult = CacheJson.decodeResult(stored.payload);
         long deadlineMs = requestDeadline();
-        TransportResponse response;
-        try {
-            response = this.collaborators.transport
-                .get(RepositoryFiles.url(installed.channel(), RepositoryFiles.BUNDLE_PATH), etag);
-        } catch (IOException ex) {
-            Log.w(SettingsRows.LOG_TAG, "Update request failed", ex);
-            return storeFailure(installed, key, stored, TransportResponse.NO_RETRY_AFTER);
+        TransportResponse response = fetch(PublishedFile.BUNDLE, installed,
+                (storedResult != null) ? stored.etag : null);
+        if (response == null) {
+            return storeUpdateFailure(installed, key, stored, TransportResponse.NO_RETRY_AFTER);
         }
         try {
-            return checkBundle(installed, key, stored, response, deadlineMs);
+            if (response.status == HttpURLConnection.HTTP_NOT_MODIFIED && storedResult != null) {
+                return storeResult(installed, key, stored.etag, storedResult, true);
+            }
+            if (!isAccepted(PublishedFile.BUNDLE, response)) {
+                return storeUpdateFailure(installed, key, stored, RepositoryFiles.retryAfter(response));
+            }
+            BundleVersion live = readLiveVersion(response, deadlineMs);
+            if (live == null) {
+                return storeUpdateFailure(installed, key, stored, TransportResponse.NO_RETRY_AFTER);
+            }
+            if (live.compareTo(installed) <= 0) {
+                return storeResult(installed, key, response.etag,
+                        new CheckResult(UpdateStatus.UP_TO_DATE, live.toString(), Collections.emptyList(), false),
+                        false);
+            }
+            return checkChangelog(installed, live, key, stored, response.etag);
         } finally {
             response.close();
         }
     }
 
-    private CheckResult checkBundle(BundleVersion installed, String key, CachedCheck stored, TransportResponse response,
-            long deadlineMs) {
-        if (response.status == HttpURLConnection.HTTP_NOT_MODIFIED && stored.result != null) {
-            return storeSuccess(installed, key, stored.etag, stored.result, true);
-        }
-        if (response.status != HttpURLConnection.HTTP_OK) {
-            Log.w(SettingsRows.LOG_TAG, "Update request answered with status " + response.status);
-            return storeFailure(installed, key, stored, RepositoryFiles.retryAfter(response));
-        }
-        BundleVersion live = readLiveVersion(response, deadlineMs);
-        if (live == null) {
-            return storeFailure(installed, key, stored, TransportResponse.NO_RETRY_AFTER);
-        }
-        if (live.compareTo(installed) <= 0) {
-            return storeSuccess(installed, key, response.etag,
-                    new CheckResult(UpdateStatus.UP_TO_DATE, live.toString(), Collections.emptyList(), false), false);
-        }
-        return checkChangelog(installed, live, key, stored, response.etag);
-    }
-
-    private CheckResult checkChangelog(BundleVersion installed, BundleVersion live, String key, CachedCheck stored,
+    private CheckResult checkChangelog(BundleVersion installed, BundleVersion live, String key, CachedFile stored,
             String bundleEtag) {
         long deadlineMs = requestDeadline();
-        TransportResponse response;
-        try {
-            response = this.collaborators.transport
-                .get(RepositoryFiles.url(installed.channel(), RepositoryFiles.CHANGELOG_PATH), null);
-        } catch (IOException ex) {
-            Log.w(SettingsRows.LOG_TAG, "Changelog request failed", ex);
-            return storeFailure(installed, key, stored, TransportResponse.NO_RETRY_AFTER);
+        TransportResponse response = fetch(PublishedFile.CHANGELOG, installed, null);
+        if (response == null) {
+            return storeUpdateFailure(installed, key, stored, TransportResponse.NO_RETRY_AFTER);
         }
         try {
-            if (response.status != HttpURLConnection.HTTP_OK) {
-                Log.w(SettingsRows.LOG_TAG, "Changelog request was not accepted, status " + response.status);
-                return storeFailure(installed, key, stored, RepositoryFiles.retryAfter(response));
+            if (!isAccepted(PublishedFile.CHANGELOG, response)) {
+                return storeUpdateFailure(installed, key, stored, RepositoryFiles.retryAfter(response));
             }
-            if (!RepositoryFiles.hasContentType(response, RepositoryFiles.CHANGELOG_CONTENT_TYPES)) {
-                Log.w(SettingsRows.LOG_TAG, "Changelog request was not accepted, status " + response.status
-                        + ", content type " + response.contentType);
-                return storeFailure(installed, key, stored, TransportResponse.NO_RETRY_AFTER);
+            NewChangesCollector newChanges = new NewChangesCollector(installed, live, this.checkScope);
+            ReleaseHistoryCollector history = new ReleaseHistoryCollector(this.checkScope);
+            if (!parseChangelog(response, deadlineMs, newChanges, history)) {
+                return storeUpdateFailure(installed, key, stored, TransportResponse.NO_RETRY_AFTER);
             }
-            NewChanges changes = ChangelogReader.read(
-                    limited(response, RepositoryFiles.CHANGELOG_LIMIT_BYTES, deadlineMs), installed, live,
-                    this.checkScope);
+            NewChanges changes = newChanges.result();
             if (changes == null) {
-                Log.w(SettingsRows.LOG_TAG, "Changelog does not start with a version heading");
-                return storeFailure(installed, key, stored, TransportResponse.NO_RETRY_AFTER);
+                Log.w(SettingsRows.LOG_TAG, "Changelog read limit reached before the installed version");
+                return storeUpdateFailure(installed, key, stored, TransportResponse.NO_RETRY_AFTER);
             }
-            return storeSuccess(installed, key, bundleEtag,
+            storeReleases(key, response.etag, history.releases());
+            return storeResult(installed, key, bundleEtag,
                     new CheckResult(statusOf(changes), live.toString(), changes.appChanges, false), false);
-        } catch (IOException ex) {
-            Log.w(SettingsRows.LOG_TAG, "Changelog read failed", ex);
-            return storeFailure(installed, key, stored, TransportResponse.NO_RETRY_AFTER);
         } finally {
             response.close();
         }
+    }
+
+    private ChangelogResult loadChangelog(BundleVersion installed, String key, long checkedWallMsAtRequest) {
+        CachedFile stored = this.collaborators.cache.read(PublishedFile.CHANGELOG, key);
+        List<ChangelogRelease> storedReleases = CacheJson.decodeReleases(stored.payload);
+        if (storedReleases != null && stored.record.checkedWallMs != checkedWallMsAtRequest) {
+            return ChangelogResult.loaded(storedReleases, installed);
+        }
+        long deadlineMs = requestDeadline();
+        TransportResponse response = fetch(PublishedFile.CHANGELOG, installed,
+                (storedReleases != null) ? stored.etag : null);
+        if (response == null) {
+            return storeChangelogFailure(key, stored, TransportResponse.NO_RETRY_AFTER);
+        }
+        try {
+            if (response.status == HttpURLConnection.HTTP_NOT_MODIFIED && storedReleases != null) {
+                storeReleases(key, stored.etag, storedReleases);
+                return ChangelogResult.loaded(storedReleases, installed);
+            }
+            if (!isAccepted(PublishedFile.CHANGELOG, response)) {
+                return storeChangelogFailure(key, stored, RepositoryFiles.retryAfter(response));
+            }
+            ReleaseHistoryCollector history = new ReleaseHistoryCollector(this.checkScope);
+            if (!parseChangelog(response, deadlineMs, history)) {
+                return storeChangelogFailure(key, stored, TransportResponse.NO_RETRY_AFTER);
+            }
+            List<ChangelogRelease> releases = history.releases();
+            storeReleases(key, response.etag, releases);
+            return ChangelogResult.loaded(releases, installed);
+        } finally {
+            response.close();
+        }
+    }
+
+    private TransportResponse fetch(PublishedFile file, BundleVersion installed, String etag) {
+        try {
+            return this.collaborators.transport.get(RepositoryFiles.url(installed.channel(), file.path), etag);
+        } catch (IOException ex) {
+            Log.w(SettingsRows.LOG_TAG, file.name + " request failed", ex);
+            return null;
+        }
+    }
+
+    private static boolean isAccepted(PublishedFile file, TransportResponse response) {
+        if (response.status != HttpURLConnection.HTTP_OK) {
+            Log.w(SettingsRows.LOG_TAG, file.name + " request answered with status " + response.status);
+            return false;
+        }
+        if (!RepositoryFiles.hasContentType(response, file.contentTypes)) {
+            Log.w(SettingsRows.LOG_TAG, file.name + " answer has an unexpected content type, status " + response.status
+                    + ", content type " + response.contentType);
+            return false;
+        }
+        return true;
+    }
+
+    private boolean parseChangelog(TransportResponse response, long deadlineMs, ChangelogCollector... collectors) {
+        try {
+            if (ChangelogParser.parse(limited(response, PublishedFile.CHANGELOG, deadlineMs), collectors)) {
+                return true;
+            }
+            Log.w(SettingsRows.LOG_TAG, "Changelog does not start with a version heading");
+        } catch (IOException ex) {
+            Log.w(SettingsRows.LOG_TAG, "Changelog read failed", ex);
+        }
+        return false;
     }
 
     private long requestDeadline() {
         return this.collaborators.clock.elapsedMs() + RepositoryFiles.REQUEST_DEADLINE_MS;
     }
 
-    private InputStream limited(TransportResponse response, long limitBytes, long deadlineMs) {
-        return new CappedInputStream(response.body, limitBytes, this.collaborators.clock, deadlineMs);
+    private InputStream limited(TransportResponse response, PublishedFile file, long deadlineMs) {
+        return new CappedInputStream(response.body, file.limitBytes, this.collaborators.clock, deadlineMs);
     }
 
     private BundleVersion readLiveVersion(TransportResponse response, long deadlineMs) {
-        if (!RepositoryFiles.hasContentType(response, RepositoryFiles.BUNDLE_CONTENT_TYPES)) {
-            Log.w(SettingsRows.LOG_TAG, "Bundle answer has an unexpected content type, status " + response.status
-                    + ", content type " + response.contentType);
-            return null;
-        }
         String body;
         try {
-            body = new String(Streams.readAll(limited(response, RepositoryFiles.BUNDLE_LIMIT_BYTES, deadlineMs)),
+            body = new String(Streams.readAll(limited(response, PublishedFile.BUNDLE, deadlineMs)),
                     StandardCharsets.UTF_8);
         } catch (IOException ex) {
             Log.w(SettingsRows.LOG_TAG, "Bundle read failed", ex);
@@ -308,31 +429,48 @@ public final class UpdateCheck {
         }
     }
 
-    private CheckResult storeSuccess(BundleVersion installed, String key, String etag, CheckResult result,
+    private CheckResult storeResult(BundleVersion installed, String key, String etag, CheckResult result,
             boolean notModified) {
-        boolean written = this.collaborators.cache.writeSuccess(key, etag, result, this.collaborators.clock.wallMs(),
-                this.collaborators.clock.elapsedMs());
-        if (!written) {
-            Log.w(SettingsRows.LOG_TAG, "Update result could not be stored");
-        }
+        storeSuccess(PublishedFile.BUNDLE, key, etag, CacheJson.encodeResult(result));
         logFinished(installed, result.status, result.liveVersion, result.changes.size(), notModified);
         return new CheckResult(result.status, result.liveVersion, result.changes, true);
     }
 
-    private CheckResult storeFailure(BundleVersion installed, String key, CachedCheck stored, long retryAfterSeconds) {
+    private void storeReleases(String key, String etag, List<ChangelogRelease> releases) {
+        storeSuccess(PublishedFile.CHANGELOG, key, etag, CacheJson.encodeReleases(releases));
+    }
+
+    private void storeSuccess(PublishedFile file, String key, String etag, String payload) {
+        boolean written = payload != null && this.collaborators.cache.writeSuccess(file, key, etag, payload,
+                this.collaborators.clock.wallMs(), this.collaborators.clock.elapsedMs());
+        if (!written) {
+            Log.w(SettingsRows.LOG_TAG, file.name + " result could not be stored");
+        }
+    }
+
+    private CheckResult storeUpdateFailure(BundleVersion installed, String key, CachedFile stored,
+            long retryAfterSeconds) {
+        storeFailure(PublishedFile.BUNDLE, key, stored, retryAfterSeconds);
+        logFinished(installed, UpdateStatus.FAILED, null, 0, false);
+        return statusOnly(UpdateStatus.FAILED);
+    }
+
+    private ChangelogResult storeChangelogFailure(String key, CachedFile stored, long retryAfterSeconds) {
+        storeFailure(PublishedFile.CHANGELOG, key, stored, retryAfterSeconds);
+        return ChangelogResult.failed();
+    }
+
+    private void storeFailure(PublishedFile file, String key, CachedFile stored, long retryAfterSeconds) {
         int failures = stored.record.failures + 1;
         long nowWallMs = this.collaborators.clock.wallMs();
         long blockedUntil = CheckPolicy.blockedUntil(nowWallMs, failures, retryAfterSeconds);
-        long serverBlockedUntil = CheckPolicy.retryAfterUntil(nowWallMs, retryAfterSeconds);
-        boolean written = this.collaborators.cache.writeFailure(key, failures, blockedUntil, serverBlockedUntil,
-                this.collaborators.clock.elapsedMs());
+        boolean written = this.collaborators.cache.writeFailure(file, key, failures, blockedUntil,
+                CheckPolicy.retryAfterUntil(nowWallMs, retryAfterSeconds), this.collaborators.clock.elapsedMs());
         if (!written) {
-            Log.w(SettingsRows.LOG_TAG, "Update failure could not be stored");
+            Log.w(SettingsRows.LOG_TAG, file.name + " failure could not be stored");
         }
-        Log.w(SettingsRows.LOG_TAG, "Update failure stored: failures " + failures + ", blocked for "
+        Log.w(SettingsRows.LOG_TAG, file.name + " failure stored: failures " + failures + ", blocked for "
                 + minutesRoundedUp(blockedUntil - nowWallMs) + " minutes");
-        logFinished(installed, UpdateStatus.FAILED, null, 0, false);
-        return statusOnly(UpdateStatus.FAILED);
     }
 
     private static void logFinished(BundleVersion installed, UpdateStatus status, String liveVersion, int changeCount,

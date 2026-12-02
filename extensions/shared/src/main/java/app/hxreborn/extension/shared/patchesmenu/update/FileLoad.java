@@ -21,8 +21,8 @@
 
 package app.hxreborn.extension.shared.patchesmenu.update;
 
-public interface ChangelogListener {
+interface FileLoad<T> {
 
-    void onChangelogResult(ChangelogResult result);
+    T load();
 
 }

@@ -21,8 +21,8 @@
 
 package app.hxreborn.extension.shared.patchesmenu.update;
 
-public interface CheckListener {
+public interface CheckListener<T> {
 
-    void onCheckResult(CheckResult result);
+    void onCheckResult(T result);
 
 }

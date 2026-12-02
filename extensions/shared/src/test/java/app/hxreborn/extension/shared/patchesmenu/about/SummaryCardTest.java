@@ -28,7 +28,6 @@ import java.util.List;
 
 import android.Manifest;
 import android.app.Activity;
-import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -47,6 +46,7 @@ import app.hxreborn.extension.shared.loading.LoadingIndicatorView;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckResult;
+import app.hxreborn.extension.shared.patchesmenu.update.StoredUpdateResult;
 import app.hxreborn.extension.shared.patchesmenu.update.UpdateStatus;
 
 @RunWith(RobolectricTestRunner.class)
@@ -308,7 +308,7 @@ public final class SummaryCardTest {
     public void manualTapShowsTheIndicatorForTheMinimumTime() {
         Activity activity = AboutFixtures.activity();
         Shadows.shadowOf(activity.getApplication()).grantPermissions(Manifest.permission.INTERNET);
-        storeUpToDate(activity);
+        StoredUpdateResult.storeUpToDate(activity, AboutFixtures.BUNDLE);
         SummaryCard card = new SummaryCard(AboutFixtures.content(AboutFixtures.host(activity, AboutFixtures.BUNDLE),
                 "SUPPORTED", "8.22.05", true));
         FrameLayout root = new FrameLayout(activity);
@@ -320,31 +320,18 @@ public final class SummaryCardTest {
         AboutFixtures.clickableWithText(card, "Up to date").performClick();
 
         Assertions.assertThat(AboutFixtures.visibleTexts(card)).contains("Checking for updates");
-        idle(tappedMs + SummaryCard.MIN_CHECKING_MS - 1 - SystemClock.uptimeMillis());
+        idle(tappedMs + ManualResultDelay.MIN_INDICATOR_MS - 1 - SystemClock.uptimeMillis());
         Assertions.assertThat(AboutFixtures.visibleTexts(card))
             .contains("Checking for updates")
             .doesNotContain(SummaryCard.CHECKED_NOW);
-        idle(SummaryCard.MIN_CHECKING_MS);
+        idle(ManualResultDelay.MIN_INDICATOR_MS);
         Assertions.assertThat(AboutFixtures.visibleTexts(card)).contains("Up to date", SummaryCard.CHECKED_NOW);
         Assertions.assertThat(SystemClock.uptimeMillis() - tappedMs)
-            .isGreaterThanOrEqualTo(SummaryCard.MIN_CHECKING_MS);
+            .isGreaterThanOrEqualTo(ManualResultDelay.MIN_INDICATOR_MS);
     }
 
     private static void idle(long millis) {
         Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(millis));
-    }
-
-    private static void storeUpToDate(Activity activity) {
-        activity.getApplicationContext()
-            .getSharedPreferences("hx_patches_about", Context.MODE_PRIVATE)
-            .edit()
-            .putString("key", "dev|" + AboutFixtures.BUNDLE)
-            .putString("status", "UP_TO_DATE")
-            .putString("live", AboutFixtures.BUNDLE)
-            .putString("changes_v2", "[]")
-            .putLong("checked_wall", System.currentTimeMillis())
-            .putLong("attempt_elapsed", SystemClock.elapsedRealtime())
-            .commit();
     }
 
     private static List<Drawable> drawables(View view) {

@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -37,13 +36,14 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
-import app.hxreborn.extension.shared.patchesmenu.update.ChangelogListener;
-import app.hxreborn.extension.shared.patchesmenu.update.ChangelogLoader;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangelogRelease;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangelogResult;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangelogStatus;
+import app.hxreborn.extension.shared.patchesmenu.update.CheckListener;
+import app.hxreborn.extension.shared.patchesmenu.update.CheckTrigger;
+import app.hxreborn.extension.shared.patchesmenu.update.UpdateCheck;
 
-final class ChangelogPage extends LinearLayout implements ChangelogListener {
+final class ChangelogPage extends LinearLayout implements CheckListener<ChangelogResult> {
 
     static final String TITLE = "Changelog";
 
@@ -88,42 +88,37 @@ final class ChangelogPage extends LinearLayout implements ChangelogListener {
 
     private final SettingsRows rows;
 
-    private final ChangelogLoader loader;
+    private final UpdateCheck check;
 
-    private final Runnable showDelayedResult = this::showDelayedResult;
+    private final ManualResultDelay<ChangelogResult> manualRetry = new ManualResultDelay<>(this, this::show);
 
     private boolean contentShown;
 
     private ChangelogResult shown;
 
-    private long retryStartMs = -1;
-
-    private ChangelogResult delayedResult;
-
-    ChangelogPage(AboutContent content, ChangelogLoader loader) {
+    ChangelogPage(AboutContent content, UpdateCheck check) {
         super(content.host.activity());
         this.content = content;
         this.style = content.host.style();
         this.rows = content.host.rows();
-        this.loader = loader;
+        this.check = check;
         setOrientation(VERTICAL);
         int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-        ChangelogResult cached = loader.cached();
+        ChangelogResult cached = check.cachedChangelog();
         show((cached != null) ? cached : ChangelogResult.loading());
     }
 
     static void open(AboutContent content) {
-        ChangelogLoader loader = ChangelogLoader.of(content.host.activity(), content.checkScope);
-        if (!loader.available()) {
+        if (!content.check.isEnabled()) {
             AboutLinks.openUrl(content.host.activity(), AboutLinks.CHANGELOG_URL);
             return;
         }
-        content.host.menu().openPage(create(content, loader));
+        content.host.menu().openPage(create(content, content.check));
     }
 
-    static View create(AboutContent content, ChangelogLoader loader) {
-        return PageFrame.create(content.host, TITLE, null, new ChangelogPage(content, loader));
+    static View create(AboutContent content, UpdateCheck check) {
+        return PageFrame.create(content.host, TITLE, null, new ChangelogPage(content, check));
     }
 
     void show(ChangelogResult result) {
@@ -157,30 +152,25 @@ final class ChangelogPage extends LinearLayout implements ChangelogListener {
     }
 
     @Override
-    public void onChangelogResult(ChangelogResult result) {
-        if (this.retryStartMs < 0 || result.status == ChangelogStatus.LOADING) {
+    public void onCheckResult(ChangelogResult result) {
+        if (!this.manualRetry.isWaiting() || result.status == ChangelogStatus.LOADING) {
             show(result);
             return;
         }
-        this.delayedResult = result;
-        removeCallbacks(this.showDelayedResult);
-        long waitMs = this.retryStartMs + SummaryCard.MIN_CHECKING_MS - SystemClock.uptimeMillis();
-        postDelayed(this.showDelayedResult, Math.max(0, waitMs));
+        this.manualRetry.hold(result);
     }
 
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.loader.setListener(this);
-        this.loader.request();
+        this.check.setChangelogListener(this);
+        this.check.requestChangelog(CheckTrigger.AUTOMATIC);
     }
 
     @Override
     protected void onDetachedFromWindow() {
-        removeCallbacks(this.showDelayedResult);
-        this.retryStartMs = -1;
-        this.delayedResult = null;
-        this.loader.clearListener(this);
+        this.manualRetry.cancel();
+        this.check.clearChangelogListener(this);
         super.onDetachedFromWindow();
     }
 
@@ -285,20 +275,9 @@ final class ChangelogPage extends LinearLayout implements ChangelogListener {
     }
 
     private void retry() {
-        removeCallbacks(this.showDelayedResult);
-        this.delayedResult = null;
-        this.retryStartMs = SystemClock.uptimeMillis();
+        this.manualRetry.start();
         show(ChangelogResult.loading());
-        this.loader.requestManual();
-    }
-
-    private void showDelayedResult() {
-        ChangelogResult result = this.delayedResult;
-        this.delayedResult = null;
-        this.retryStartMs = -1;
-        if (result != null) {
-            show(result);
-        }
+        this.check.requestChangelog(CheckTrigger.MANUAL);
     }
 
     private View footer() {

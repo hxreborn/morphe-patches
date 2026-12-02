@@ -32,7 +32,7 @@ import java.util.Set;
 import org.junit.Assert;
 import org.junit.Test;
 
-public class ChangelogHistoryReaderTest {
+public class ReleaseHistoryCollectorTest {
 
     private static final String REPOSITORY = "https://github.com/hxreborn/morphe-patches";
 
@@ -124,7 +124,7 @@ public class ChangelogHistoryReaderTest {
     public void readingStopsOnceFiveVersionsWithChangesAreCollected() throws IOException {
         TrackedStream stream = new TrackedStream(changelog(20, 1, 20));
 
-        List<ChangelogRelease> releases = ChangelogHistoryReader.read(stream, pepperScope());
+        List<ChangelogRelease> releases = read(stream, pepperScope());
 
         Assert.assertEquals(5, releases.size());
         Assert.assertEquals("1.20.0", releases.get(0).baseVersion);
@@ -137,7 +137,7 @@ public class ChangelogHistoryReaderTest {
     public void readingStopsAfterFifteenVersionsWithoutEnoughChanges() throws IOException {
         TrackedStream stream = new TrackedStream(changelog(60, 1, 0));
 
-        List<ChangelogRelease> releases = ChangelogHistoryReader.read(stream, pepperScope());
+        List<ChangelogRelease> releases = read(stream, pepperScope());
 
         Assert.assertTrue(releases.isEmpty());
         Assert.assertTrue(stream.isClosed());
@@ -148,7 +148,7 @@ public class ChangelogHistoryReaderTest {
     public void versionsBeyondTheFifteenthAreNotListedEvenWithChanges() throws IOException {
         TrackedStream stream = new TrackedStream(changelogWithChangesIn(30, 12, 15, 16));
 
-        List<ChangelogRelease> releases = ChangelogHistoryReader.read(stream, pepperScope());
+        List<ChangelogRelease> releases = read(stream, pepperScope());
 
         Assert.assertEquals(2, releases.size());
         Assert.assertEquals("1.19.0", releases.get(0).baseVersion);
@@ -157,8 +157,7 @@ public class ChangelogHistoryReaderTest {
 
     @Test
     public void fewerVersionsThanTheStopRulesReadTheWholeFile() throws IOException {
-        List<ChangelogRelease> releases = ChangelogHistoryReader.read(new TrackedStream(changelog(3, 1, 3)),
-                pepperScope());
+        List<ChangelogRelease> releases = read(new TrackedStream(changelog(3, 1, 3)), pepperScope());
 
         Assert.assertEquals(3, releases.size());
     }
@@ -173,8 +172,7 @@ public class ChangelogHistoryReaderTest {
         }
         text.append(versionBlock(0, 99));
 
-        List<ChangelogRelease> releases = ChangelogHistoryReader.read(new TrackedStream(text.toString()),
-                pepperScope());
+        List<ChangelogRelease> releases = read(new TrackedStream(text.toString()), pepperScope());
 
         Assert.assertEquals(1, releases.size());
         Assert.assertEquals("1.3.0", releases.get(0).baseVersion);
@@ -185,7 +183,7 @@ public class ChangelogHistoryReaderTest {
         String text = block("1.2.0", "* **Pepper - Menu:** same (" + commit(1) + ")\n")
                 + block("1.1.0", "* **Pepper - Menu:** same (" + commit(1) + ")\n");
 
-        List<ChangelogRelease> releases = ChangelogHistoryReader.read(new TrackedStream(text), pepperScope());
+        List<ChangelogRelease> releases = read(new TrackedStream(text), pepperScope());
 
         Assert.assertEquals(1, releases.size());
         Assert.assertEquals("1.2.0", releases.get(0).baseVersion);
@@ -195,7 +193,7 @@ public class ChangelogHistoryReaderTest {
     public void everyEntryKeepsItsCommit() throws IOException {
         String text = block("1.2.0", pepperLine(7) + "* **Pepper - Menu:** no link\n");
 
-        List<ChangelogRelease> releases = ChangelogHistoryReader.read(new TrackedStream(text), pepperScope());
+        List<ChangelogRelease> releases = read(new TrackedStream(text), pepperScope());
 
         Assert.assertEquals(sha(7), releases.get(0).changes.get(0).sha);
         Assert.assertNull(releases.get(0).changes.get(1).sha);
@@ -207,7 +205,7 @@ public class ChangelogHistoryReaderTest {
                 + ")\n" + "* **Pepper - Menu:** ours (" + commit(2) + ")\n\n"
                 + "### Reverts\n\n* **Pepper - Menu:** reverted (" + commit(3) + ")\n";
 
-        List<ChangelogRelease> releases = ChangelogHistoryReader.read(new TrackedStream(text), pepperScope());
+        List<ChangelogRelease> releases = read(new TrackedStream(text), pepperScope());
 
         Assert.assertEquals(1, releases.get(0).changes.size());
         Assert.assertEquals("Menu", releases.get(0).changes.get(0).scope);
@@ -219,7 +217,7 @@ public class ChangelogHistoryReaderTest {
     public void headingWithoutADateKeepsTheVersion() throws IOException {
         String text = "## [1.2.0](x)\n\n### Bug Fixes\n\n* **Pepper - Menu:** ours\n";
 
-        List<ChangelogRelease> releases = ChangelogHistoryReader.read(new TrackedStream(text), pepperScope());
+        List<ChangelogRelease> releases = read(new TrackedStream(text), pepperScope());
 
         Assert.assertNull(releases.get(0).date);
         Assert.assertEquals("1.2.0", releases.get(0).baseVersion);
@@ -227,14 +225,18 @@ public class ChangelogHistoryReaderTest {
 
     @Test
     public void fileWithoutALeadingVersionHeadingIsRejected() throws IOException {
-        Assert.assertNull(
-                ChangelogHistoryReader.read(new TrackedStream("<html>not a changelog</html>\n"), pepperScope()));
-        Assert.assertNull(ChangelogHistoryReader.read(new TrackedStream("## [Unreleased](x)\n"), pepperScope()));
+        Assert.assertNull(read(new TrackedStream("<html>not a changelog</html>\n"), pepperScope()));
+        Assert.assertNull(read(new TrackedStream("## [Unreleased](x)\n"), pepperScope()));
     }
 
     @Test
     public void emptyFileIsRejected() throws IOException {
-        Assert.assertNull(ChangelogHistoryReader.read(new TrackedStream(""), pepperScope()));
+        Assert.assertNull(read(new TrackedStream(""), pepperScope()));
+    }
+
+    private static List<ChangelogRelease> read(InputStream stream, CheckScope checkScope) throws IOException {
+        ReleaseHistoryCollector collector = new ReleaseHistoryCollector(checkScope);
+        return ChangelogParser.parse(stream, collector) ? collector.releases() : null;
     }
 
     private static ChangelogRelease marked(ChangelogRelease release, String installed) {
@@ -242,9 +244,9 @@ public class ChangelogHistoryReaderTest {
     }
 
     private static List<ChangelogRelease> readResource(String name, CheckScope checkScope) throws IOException {
-        InputStream stream = ChangelogHistoryReaderTest.class.getResourceAsStream(name);
+        InputStream stream = ReleaseHistoryCollectorTest.class.getResourceAsStream(name);
         Assert.assertNotNull(stream);
-        List<ChangelogRelease> releases = ChangelogHistoryReader.read(stream, checkScope);
+        List<ChangelogRelease> releases = read(stream, checkScope);
         Assert.assertNotNull(releases);
         return releases;
     }

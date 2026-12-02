@@ -45,10 +45,10 @@ import org.robolectric.annotation.Config;
 import app.hxreborn.extension.shared.loading.LoadingIndicatorView;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
-import app.hxreborn.extension.shared.patchesmenu.update.ChangelogLoader;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangelogRelease;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangelogResult;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangelogStatus;
+import app.hxreborn.extension.shared.patchesmenu.update.CheckTrigger;
 import app.hxreborn.extension.shared.patchesmenu.update.ScriptedChangelog;
 
 @RunWith(RobolectricTestRunner.class)
@@ -80,7 +80,7 @@ public final class ChangelogPageTest {
 
     private ChangelogPage page() {
         AboutContent content = content(true);
-        return new ChangelogPage(content, ChangelogLoader.of(this.activity, content.checkScope));
+        return new ChangelogPage(content, content.check);
     }
 
     private static ChangelogResult loaded(List<ChangelogRelease> releases) {
@@ -250,7 +250,7 @@ public final class ChangelogPageTest {
         AboutContent content = content(true);
         ScriptedChangelog changelog = new ScriptedChangelog(this.activity, content.checkScope);
         changelog.failNext();
-        ChangelogPage page = new ChangelogPage(content, changelog.loader);
+        ChangelogPage page = new ChangelogPage(content, changelog.check);
         attach(page);
         Assertions.assertThat(AboutFixtures.visibleTexts(page)).contains(ChangelogPage.FAILED);
         changelog.advance(AFTER_MANUAL_FLOOR_MS);
@@ -260,7 +260,7 @@ public final class ChangelogPageTest {
 
         Assertions.assertThat(changelog.requestCount()).isEqualTo(2);
         Assertions.assertThat(findIndicator(page)).isNotNull();
-        idle(SummaryCard.MIN_CHECKING_MS - 1);
+        idle(ManualResultDelay.MIN_INDICATOR_MS - 1);
         Assertions.assertThat(findIndicator(page)).isNotNull();
         Assertions.assertThat(AboutFixtures.visibleTexts(page)).doesNotContain("Fade the scroll edges");
         idle(1);
@@ -274,8 +274,8 @@ public final class ChangelogPageTest {
         AboutContent content = content(true);
         ScriptedChangelog changelog = new ScriptedChangelog(this.activity, content.checkScope);
         changelog.answerNext(CHANGELOG_BODY);
-        changelog.loader.request();
-        ChangelogPage page = new ChangelogPage(content, changelog.loader);
+        changelog.check.requestChangelog(CheckTrigger.AUTOMATIC);
+        ChangelogPage page = new ChangelogPage(content, changelog.check);
         View firstChild = page.getChildAt(0);
 
         attach(page);
@@ -383,7 +383,7 @@ public final class ChangelogPageTest {
     @Test
     public void backArrowClosesThePage() {
         AboutContent content = content(true);
-        View frame = ChangelogPage.create(content, ChangelogLoader.of(this.activity, content.checkScope));
+        View frame = ChangelogPage.create(content, content.check);
 
         AboutFixtures.withDescription(frame, "Back").performClick();
 

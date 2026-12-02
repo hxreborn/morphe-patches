@@ -27,16 +27,16 @@ import android.content.Context;
 
 public final class ScriptedChangelog {
 
-    public final ChangelogLoader loader;
+    public final UpdateCheck check;
 
     private final FakeTransport transport = new FakeTransport();
 
     private final FakeClock clock = new FakeClock();
 
     public ScriptedChangelog(Context context, CheckScope checkScope) {
-        ChangelogCollaborators collaborators = new ChangelogCollaborators(ChangelogHistoryCache.of(context),
-                this.transport, this.clock, Runnable::run, Runnable::run, new RunningRequest<ChangelogLoader>());
-        this.loader = new ChangelogLoader(context, checkScope, collaborators);
+        CheckCollaborators collaborators = new CheckCollaborators(RepositoryCache.of(context), this.transport,
+                this.clock, Runnable::run, Runnable::run, new RunningRequest<>(), new RunningRequest<>());
+        this.check = new UpdateCheck(context, checkScope, collaborators);
     }
 
     public void failNext() {

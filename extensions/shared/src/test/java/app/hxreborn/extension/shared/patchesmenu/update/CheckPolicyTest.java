@@ -45,6 +45,18 @@ public class CheckPolicyTest {
     }
 
     @Test
+    public void automaticChangelogCheckWaitsFiveMinutes() {
+        CheckAttempts record = new CheckAttempts(NOW_WALL_MS - CheckPolicy.CHANGELOG_INTERVAL_MS + 1,
+                CheckAttempts.NEVER_MS, 0, CheckAttempts.NEVER_MS);
+        Assert.assertEquals(CheckDecision.THROTTLED, CheckPolicy.decide(PublishedFile.CHANGELOG, CheckTrigger.AUTOMATIC,
+                record, CheckAttempts.NEVER_MS, NOW_WALL_MS, NOW_ELAPSED_MS));
+        record = new CheckAttempts(NOW_WALL_MS - CheckPolicy.CHANGELOG_INTERVAL_MS, CheckAttempts.NEVER_MS, 0,
+                CheckAttempts.NEVER_MS);
+        Assert.assertEquals(CheckDecision.ALLOW, CheckPolicy.decide(PublishedFile.CHANGELOG, CheckTrigger.AUTOMATIC,
+                record, CheckAttempts.NEVER_MS, NOW_WALL_MS, NOW_ELAPSED_MS));
+    }
+
+    @Test
     public void manualCheckWaitsFiveMinutes() {
         CheckAttempts record = checkedAgo(CheckPolicy.MANUAL_INTERVAL_MS - 1, CheckPolicy.MANUAL_INTERVAL_MS - 1);
         Assert.assertEquals(CheckDecision.THROTTLED, decide(CheckTrigger.MANUAL, record, 0, 0));
@@ -97,17 +109,17 @@ public class CheckPolicyTest {
     public void serverBlockRefusesManualChecks() {
         CheckAttempts record = failedAgo(CheckPolicy.BURST_FLOOR_MS + 1_000L);
         long serverBlockedUntil = NOW_WALL_MS + CheckPolicy.HOUR_MS;
-        Assert.assertEquals(CheckDecision.BACKED_OFF,
-                CheckPolicy.decide(CheckTrigger.MANUAL, record, serverBlockedUntil, NOW_WALL_MS, NOW_ELAPSED_MS));
-        Assert.assertEquals(CheckPolicy.HOUR_MS,
-                CheckPolicy.remainingMs(CheckTrigger.MANUAL, record, serverBlockedUntil, NOW_WALL_MS, NOW_ELAPSED_MS));
+        Assert.assertEquals(CheckDecision.BACKED_OFF, CheckPolicy.decide(PublishedFile.BUNDLE, CheckTrigger.MANUAL,
+                record, serverBlockedUntil, NOW_WALL_MS, NOW_ELAPSED_MS));
+        Assert.assertEquals(CheckPolicy.HOUR_MS, CheckPolicy.remainingMs(PublishedFile.BUNDLE, CheckTrigger.MANUAL,
+                record, serverBlockedUntil, NOW_WALL_MS, NOW_ELAPSED_MS));
     }
 
     @Test
     public void manualRemainingTimeIgnoresTheBackoff() {
         CheckAttempts record = failedAgo(CheckPolicy.BURST_FLOOR_MS - 1_000L);
-        Assert.assertEquals(1_000L, CheckPolicy.remainingMs(CheckTrigger.MANUAL, record, CheckAttempts.NEVER_MS,
-                NOW_WALL_MS, NOW_ELAPSED_MS));
+        Assert.assertEquals(1_000L, CheckPolicy.remainingMs(PublishedFile.BUNDLE, CheckTrigger.MANUAL, record,
+                CheckAttempts.NEVER_MS, NOW_WALL_MS, NOW_ELAPSED_MS));
     }
 
     @Test
@@ -159,7 +171,8 @@ public class CheckPolicyTest {
 
     private static CheckDecision decide(CheckTrigger trigger, CheckAttempts record, long wallOffsetMs,
             long elapsedOffsetMs) {
-        return CheckPolicy.decide(trigger, record, CheckAttempts.NEVER_MS, NOW_WALL_MS + wallOffsetMs, NOW_ELAPSED_MS + elapsedOffsetMs);
+        return CheckPolicy.decide(PublishedFile.BUNDLE, trigger, record, CheckAttempts.NEVER_MS,
+                NOW_WALL_MS + wallOffsetMs, NOW_ELAPSED_MS + elapsedOffsetMs);
     }
 
 }
