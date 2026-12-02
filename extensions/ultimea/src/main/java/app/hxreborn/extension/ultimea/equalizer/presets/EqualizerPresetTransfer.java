@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.presets;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -27,6 +27,10 @@ import java.util.List;
 
 import android.content.Context;
 import org.json.JSONException;
+
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPreset;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetFile;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetStore;
 
 final class EqualizerPresetTransfer {
 

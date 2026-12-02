@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.ui;
 
 import java.util.Locale;
 
@@ -41,8 +41,10 @@ import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.SeekBar;
 
+import app.hxreborn.extension.ultimea.equalizer.EqualizerCurve;
+
 @SuppressLint("ViewConstructor")
-final class EqualizerGraph extends ViewGroup {
+public final class EqualizerGraph extends ViewGroup {
 
     private static final int AXIS_DP = 32;
 
@@ -108,7 +110,7 @@ final class EqualizerGraph extends ViewGroup {
 
     private boolean hasCurve;
 
-    EqualizerGraph(Context context, HostStyle style, EqualizerBandListener listener) {
+    public EqualizerGraph(Context context, HostStyle style, EqualizerBandListener listener) {
         super(context);
         this.style = style;
         this.listener = listener;
@@ -120,7 +122,7 @@ final class EqualizerGraph extends ViewGroup {
         }
     }
 
-    void show(EqualizerCurve curve, boolean enabled) {
+    public void show(EqualizerCurve curve, boolean enabled) {
         this.hasCurve = curve != null;
         for (int band = 0; band < getChildCount(); band++) {
             Band slider = (Band) getChildAt(band);
@@ -134,11 +136,11 @@ final class EqualizerGraph extends ViewGroup {
         invalidate();
     }
 
-    int selectedBand() {
+    public int selectedBand() {
         return this.selected;
     }
 
-    void select(int band) {
+    public void select(int band) {
         this.selected = Math.max(0, Math.min(EqualizerCurve.BAND_COUNT - 1, band));
         this.listener.onSelected(this.selected);
         for (int index = 0; index < getChildCount(); index++) {
@@ -207,7 +209,7 @@ final class EqualizerGraph extends ViewGroup {
         canvas.drawText("|", start + available * MIDRANGE_END, groupY, this.paint);
     }
 
-    static String gainLabel(int gain) {
+    public static String gainLabel(int gain) {
         return (gain != 0) ? String.format(Locale.ROOT, "%+.1f", gain / (double) TENTHS_PER_DB).replace("-", "−")
                 : "0.0";
     }

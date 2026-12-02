@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.presets;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -28,6 +28,9 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPreset;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetFile;
 
 final class EqualizerPresetBundleFile {
 

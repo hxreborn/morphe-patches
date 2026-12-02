@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.ui;
 
 import android.content.Context;
 import android.content.res.Configuration;

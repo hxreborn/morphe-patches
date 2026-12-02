@@ -51,7 +51,7 @@ val fineEqualizerPatch: Patch = patch(
         document("AndroidManifest.xml").use { document ->
             val application = document.getElementsByTagName("application").item(0) as Element
             val provider = document.createElement("provider")
-            provider.setAttribute("android:name", "app.hxreborn.extension.ultimea.equalizer.PresetShareProvider")
+            provider.setAttribute("android:name", "app.hxreborn.extension.ultimea.equalizer.presets.PresetShareProvider")
             provider.setAttribute("android:authorities", document.documentElement.getAttribute("package") + ".hx_equalizer_presets")
             provider.setAttribute("android:exported", "false")
             provider.setAttribute("android:grantUriPermissions", "true")

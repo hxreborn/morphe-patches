@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.ui;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -32,6 +32,8 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
+
+import app.hxreborn.extension.ultimea.equalizer.EqualizerFixtures;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35, qualifiers = "mdpi")
@@ -58,7 +60,7 @@ public class EqualizerGraphTest {
             public void onFinished() {
             }
         });
-        graph.show(new EqualizerCurve(EqualizerCurve.CUSTOM_MODE, new int[10]), true);
+        graph.show(EqualizerFixtures.curve(EqualizerFixtures.CUSTOM_MODE, new int[10]), true);
         graph.select(5);
         graph.measure(View.MeasureSpec.makeMeasureSpec(440, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(360, View.MeasureSpec.EXACTLY));

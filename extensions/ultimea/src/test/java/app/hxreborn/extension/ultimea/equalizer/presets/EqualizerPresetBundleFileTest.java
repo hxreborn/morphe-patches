@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.presets;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -33,6 +33,12 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
+import app.hxreborn.extension.ultimea.equalizer.EqualizerCurve;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerFixtures;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPreset;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetFile;
+import app.hxreborn.extension.ultimea.equalizer.SoundState;
+
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 23)
 public class EqualizerPresetBundleFileTest {
@@ -40,9 +46,11 @@ public class EqualizerPresetBundleFileTest {
     @Test
     public void roundTripWholeSoundStatesWithoutLocalIdentity() throws JSONException {
         SoundState movie = movie();
-        SoundState custom = new SoundState(movie.curve.withGain(5, -1), 0);
-        EqualizerPreset first = EqualizerPreset.create("Movie custom", new SoundState(movie.curve, 0), "Movie", movie);
-        EqualizerPreset second = EqualizerPreset.create("Dialogue", custom, "Movie", movie);
+        SoundState custom = EqualizerFixtures.state(EqualizerFixtures.withGain(EqualizerFixtures.curve(movie), 5, -1),
+                0);
+        EqualizerPreset first = EqualizerFixtures.preset("Movie custom",
+                EqualizerFixtures.state(EqualizerFixtures.curve(movie), 0), "Movie", movie);
+        EqualizerPreset second = EqualizerFixtures.preset("Dialogue", custom, "Movie", movie);
         JSONObject json = EqualizerPresetBundleFile.json(Arrays.asList(first, second));
         Assert.assertEquals("ultimea-equalizer-presets", json.getString("format"));
         Assert.assertEquals(1, json.getInt("formatVersion"));
@@ -54,22 +62,23 @@ public class EqualizerPresetBundleFileTest {
         List<EqualizerPresetFile> files = EqualizerPresetBundleFile.read(json.toString());
         Assert.assertEquals(2, files.size());
         Assert.assertEquals("Movie custom", files.get(0).name);
-        Assert.assertEquals(new SoundState(movie.curve, 0), files.get(0).state);
+        Assert.assertEquals(EqualizerFixtures.state(EqualizerFixtures.curve(movie), 0), files.get(0).state);
         Assert.assertEquals(movie, files.get(0).base);
         Assert.assertEquals("Dialogue", files.get(1).name);
         Assert.assertEquals(custom, files.get(1).state);
         Assert.assertEquals(movie, files.get(1).base);
-        Assert.assertEquals("Movie", files.get(1).baseName);
+        Assert.assertEquals("Movie", EqualizerFixtures.baseName(files.get(1)));
     }
 
     @Test
     public void readLegacySinglePresetWithoutInventingXupmix() throws JSONException {
-        JSONObject single = EqualizerPresetFile.json("Legacy", movie().curve);
+        JSONObject single = EqualizerFixtures.legacyJson("Legacy", EqualizerFixtures.curve(movie()));
         List<EqualizerPresetFile> files = EqualizerPresetBundleFile.read(single.toString());
         Assert.assertEquals(1, files.size());
         Assert.assertEquals("Legacy", files.get(0).name);
-        Assert.assertEquals(EqualizerCurve.CUSTOM_MODE, files.get(0).state.curve.mode());
-        Assert.assertEquals(-1, files.get(0).state.xupmix);
+        Assert.assertEquals(EqualizerFixtures.CUSTOM_MODE,
+                EqualizerFixtures.mode(EqualizerFixtures.curve(files.get(0).state)));
+        Assert.assertEquals(-1, EqualizerFixtures.xupmix(files.get(0).state));
     }
 
     @Test
@@ -77,8 +86,8 @@ public class EqualizerPresetBundleFileTest {
         EqualizerPreset preset = preset();
         List<EqualizerPresetFile> files = EqualizerPresetBundleFile.read(EqualizerPresetFile.json(preset).toString());
         Assert.assertEquals(1, files.size());
-        Assert.assertEquals(preset.state, files.get(0).state);
-        Assert.assertEquals(preset.base, files.get(0).base);
+        Assert.assertEquals(EqualizerFixtures.state(preset), files.get(0).state);
+        Assert.assertEquals(EqualizerFixtures.base(preset), files.get(0).base);
     }
 
     @Test(expected = JSONException.class)
@@ -109,7 +118,7 @@ public class EqualizerPresetBundleFileTest {
     @Test(expected = JSONException.class)
     public void rejectLegacyEntryInsideWholeStateBundle() throws JSONException {
         JSONObject json = fixture();
-        json.getJSONArray("presets").put(EqualizerPresetFile.json("Legacy", movie().curve));
+        json.getJSONArray("presets").put(EqualizerFixtures.legacyJson("Legacy", EqualizerFixtures.curve(movie())));
         EqualizerPresetBundleFile.read(json.toString());
     }
 
@@ -152,11 +161,12 @@ public class EqualizerPresetBundleFileTest {
 
     private static EqualizerPreset preset() {
         SoundState movie = movie();
-        return EqualizerPreset.create("Movie custom", movie, "Movie", movie);
+        return EqualizerFixtures.preset("Movie custom", movie, "Movie", movie);
     }
 
     private static SoundState movie() {
-        return new SoundState(new EqualizerCurve(1, new int[] { 30, 40, 20, 10, 0, 10, 10, 0, -20, -20 }), 1);
+        return EqualizerFixtures.state(EqualizerFixtures.curve(1, new int[] { 30, 40, 20, 10, 0, 10, 10, 0, -20, -20 }),
+                1);
     }
 
 }

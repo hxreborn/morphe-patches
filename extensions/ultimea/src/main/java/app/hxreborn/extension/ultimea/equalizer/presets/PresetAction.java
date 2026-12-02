@@ -18,16 +18,16 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.presets;
 
-interface EqualizerBandListener {
+enum PresetAction {
 
-    void onSelected(int band);
+    USE("Use curve"), DUPLICATE("Duplicate"), RENAME("Rename"), EXPORT("Export"), DELETE("Delete");
 
-    void onStarted();
+    final String title;
 
-    void onChanged(int band, int gain);
-
-    void onFinished();
+    PresetAction(String title) {
+        this.title = title;
+    }
 
 }

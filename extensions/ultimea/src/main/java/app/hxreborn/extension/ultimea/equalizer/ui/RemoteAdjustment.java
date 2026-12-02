@@ -18,10 +18,12 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.ui;
 
-interface PresetSelection {
+import app.hxreborn.extension.ultimea.equalizer.EqualizerGroup;
 
-    void selected(EqualizerPreset preset);
+public interface RemoteAdjustment {
+
+    void step(EqualizerGroup group, int direction);
 
 }

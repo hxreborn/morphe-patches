@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.presets;
 
 import java.io.IOException;
 import java.util.List;
@@ -41,8 +41,16 @@ import org.robolectric.annotation.Config;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.shadows.ShadowAlertDialog;
 
+import app.hxreborn.extension.ultimea.equalizer.EqualizerCurve;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerBasesShadow;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerFixtures;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPreset;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetFile;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetStore;
+import app.hxreborn.extension.ultimea.equalizer.SoundState;
+
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 33, shadows = { EqualizerPresetTransferTest.BasesShadow.class, LocalPresetsTest.PollShadow.class })
+@Config(sdk = 33, shadows = { EqualizerBasesShadow.class, LocalPresetsTest.PollShadow.class })
 public class LocalPresetsTest {
 
     private ActivityController<Activity> controller;
@@ -51,7 +59,7 @@ public class LocalPresetsTest {
 
     private EqualizerPresetStore store;
 
-    private final EqualizerCurve curve = new EqualizerCurve(8, new int[10]);
+    private final EqualizerCurve curve = EqualizerFixtures.curve(8, new int[10]);
 
     @Before
     public void createActivity() {
@@ -69,9 +77,9 @@ public class LocalPresetsTest {
 
     @Test
     public void importsCompleteVersionTwoPreset() throws Exception {
-        SoundState state = new SoundState(new EqualizerCurve(3, new int[10]), 1);
-        SoundState base = new SoundState(new EqualizerCurve(5, new int[10]), 0);
-        EqualizerPreset original = EqualizerPreset.create("Imported", state, "Night", base);
+        SoundState state = EqualizerFixtures.state(EqualizerFixtures.curve(3, new int[10]), 1);
+        SoundState base = EqualizerFixtures.state(EqualizerFixtures.curve(5, new int[10]), 0);
+        EqualizerPreset original = EqualizerFixtures.preset("Imported", state, "Night", base);
         java.io.File file = java.io.File.createTempFile("preset", ".json", this.activity.getCacheDir());
         try {
             try (java.io.FileOutputStream output = new java.io.FileOutputStream(file)) {
@@ -93,18 +101,26 @@ public class LocalPresetsTest {
             }
             List<EqualizerPreset> saved = this.store.load();
             Assert.assertEquals(1, saved.size());
-            Assert.assertEquals(state.withCurve(state.curve.asCustom()), saved.get(0).state);
-            Assert.assertEquals(base.withCurve(base.curve.asCustom()), saved.get(0).base);
-            Assert.assertEquals("Night", saved.get(0).baseName);
+            Assert.assertEquals(
+                    EqualizerFixtures.withCurve(state, EqualizerFixtures.asCustom(EqualizerFixtures.curve(state))),
+                    EqualizerFixtures.state(saved.get(0)));
+            Assert.assertEquals(
+                    EqualizerFixtures.withCurve(base, EqualizerFixtures.asCustom(EqualizerFixtures.curve(base))),
+                    EqualizerFixtures.base(saved.get(0)));
+            Assert.assertEquals("Night", EqualizerFixtures.baseName(saved.get(0)));
             Object[] selected = { null };
             LocalPresets.open(this.activity, this.curve, (preset) -> selected[0] = preset);
             choose("Imported");
             choose("Use curve");
             Assert.assertTrue(selected[0] instanceof EqualizerPreset);
             EqualizerPreset used = (EqualizerPreset) selected[0];
-            Assert.assertEquals(state.withCurve(state.curve.asCustom()), used.state);
-            Assert.assertEquals(base.withCurve(base.curve.asCustom()), used.base);
-            Assert.assertEquals("Night", used.baseName);
+            Assert.assertEquals(
+                    EqualizerFixtures.withCurve(state, EqualizerFixtures.asCustom(EqualizerFixtures.curve(state))),
+                    EqualizerFixtures.state(used));
+            Assert.assertEquals(
+                    EqualizerFixtures.withCurve(base, EqualizerFixtures.asCustom(EqualizerFixtures.curve(base))),
+                    EqualizerFixtures.base(used));
+            Assert.assertEquals("Night", EqualizerFixtures.baseName(used));
         } finally {
             Assert.assertTrue(file.delete());
         }
@@ -160,7 +176,7 @@ public class LocalPresetsTest {
             this.controller = Robolectric.buildActivity(Activity.class).setup();
             this.activity = this.controller.get();
             try (java.io.FileOutputStream output = new java.io.FileOutputStream(file)) {
-                output.write(EqualizerPresetFile.json("Retry", this.curve)
+                output.write(EqualizerFixtures.legacyJson("Retry", this.curve)
                     .toString()
                     .getBytes(java.nio.charset.StandardCharsets.UTF_8));
             }
@@ -185,7 +201,7 @@ public class LocalPresetsTest {
     public void deleteSelectedPresetThroughConfirmation() throws JSONException, IOException {
         // given
         EqualizerPreset retained = this.store.add("Retain", this.curve);
-        this.store.add("Delete target", this.curve.withGain(5, -1));
+        this.store.add("Delete target", EqualizerFixtures.withGain(this.curve, 5, -1));
         LocalPresets.open(this.activity, this.curve, (curve) -> Assert.fail("Delete must not select a curve"));
 
         // when
@@ -200,7 +216,7 @@ public class LocalPresetsTest {
         List<EqualizerPreset> saved = this.store.load();
         Assert.assertEquals(1, saved.size());
         Assert.assertEquals(retained.id, saved.get(0).id);
-        Assert.assertEquals(retained.curve, saved.get(0).curve);
+        Assert.assertEquals(EqualizerFixtures.curve(retained), EqualizerFixtures.curve(saved.get(0)));
     }
 
     @Test
@@ -219,15 +235,15 @@ public class LocalPresetsTest {
         List<EqualizerPreset> saved = this.store.load();
         Assert.assertEquals(1, saved.size());
         Assert.assertEquals(original.id, saved.get(0).id);
-        Assert.assertEquals(original.curve, saved.get(0).curve);
+        Assert.assertEquals(EqualizerFixtures.curve(original), EqualizerFixtures.curve(saved.get(0)));
     }
 
     @Test
     public void duplicatesCompletePresetThroughDialog() throws Exception {
-        SoundState state = new SoundState(new EqualizerCurve(3, new int[10]), 1);
-        SoundState base = new SoundState(new EqualizerCurve(5, new int[10]), 0);
+        SoundState state = EqualizerFixtures.state(EqualizerFixtures.curve(3, new int[10]), 1);
+        SoundState base = EqualizerFixtures.state(EqualizerFixtures.curve(5, new int[10]), 0);
         EqualizerPreset original = this.store.add(EqualizerPresetFile
-            .parse(EqualizerPresetFile.json(EqualizerPreset.create("Original", state, "Night", base)).toString()));
+            .parse(EqualizerPresetFile.json(EqualizerFixtures.preset("Original", state, "Night", base)).toString()));
         LocalPresets.open(this.activity, this.curve, (curve) -> Assert.fail());
         choose("Original");
         choose("Duplicate");
@@ -236,17 +252,17 @@ public class LocalPresetsTest {
         List<EqualizerPreset> saved = this.store.load();
         Assert.assertEquals(2, saved.size());
         EqualizerPreset duplicate = saved.stream().filter(preset -> !preset.id.equals(original.id)).findFirst().get();
-        Assert.assertEquals(state, duplicate.state);
-        Assert.assertEquals(base, duplicate.base);
-        Assert.assertEquals("Night", duplicate.baseName);
+        Assert.assertEquals(state, EqualizerFixtures.state(duplicate));
+        Assert.assertEquals(base, EqualizerFixtures.base(duplicate));
+        Assert.assertEquals("Night", EqualizerFixtures.baseName(duplicate));
     }
 
     @Test
     public void exportsCompletePresetThroughDocumentPicker() throws Exception {
-        SoundState state = new SoundState(new EqualizerCurve(3, new int[10]), 1);
-        SoundState base = new SoundState(new EqualizerCurve(5, new int[10]), 0);
+        SoundState state = EqualizerFixtures.state(EqualizerFixtures.curve(3, new int[10]), 1);
+        SoundState base = EqualizerFixtures.state(EqualizerFixtures.curve(5, new int[10]), 0);
         this.store.add(EqualizerPresetFile
-            .parse(EqualizerPresetFile.json(EqualizerPreset.create("Exported", state, "Night", base)).toString()));
+            .parse(EqualizerPresetFile.json(EqualizerFixtures.preset("Exported", state, "Night", base)).toString()));
         java.io.File file = java.io.File.createTempFile("preset-export", ".json", this.activity.getCacheDir());
         try {
             LocalPresets.open(this.activity, this.curve, (curve) -> Assert.fail());
@@ -268,7 +284,7 @@ public class LocalPresetsTest {
                     java.nio.file.Files.readAllBytes(file.toPath()), java.nio.charset.StandardCharsets.UTF_8));
             Assert.assertEquals(state, exported.state);
             Assert.assertEquals(base, exported.base);
-            Assert.assertEquals("Night", exported.baseName);
+            Assert.assertEquals("Night", EqualizerFixtures.baseName(exported));
         } finally {
             Assert.assertTrue(file.delete());
         }

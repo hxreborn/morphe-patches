@@ -55,9 +55,13 @@ import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowPopupMenu;
 
+import app.hxreborn.extension.ultimea.equalizer.ui.HostStyle;
+import app.hxreborn.extension.ultimea.equalizer.ui.HostViews;
+
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 33, qualifiers = "mdpi", shadows = { FineEqualizerTest.ConnectionShadow.class,
-        FineEqualizerTest.AppliedFlagsShadow.class, FineEqualizerTest.BasesShadow.class })
+@Config(sdk = 33, qualifiers = "mdpi",
+        shadows = { FineEqualizerTest.ConnectionShadow.class, FineEqualizerTest.AppliedFlagsShadow.class,
+                FineEqualizerTest.BasesShadow.class })
 @SuppressWarnings({ "deprecation", "DataFlowIssue" })
 public class FineEqualizerTest {
 
@@ -333,8 +337,7 @@ public class FineEqualizerTest {
         Assert.assertEquals(TextUtils.TruncateAt.END, preset.getEllipsize());
         Assert.assertNull(text(root(), "Untitled 2"));
         TextView saved = text(root(), "Saved");
-        Assert.assertEquals(new HostStyle(this.activity).secondaryText,
-                saved.getCurrentTextColor());
+        Assert.assertEquals(new HostViews(this.activity).style.secondaryText, saved.getCurrentTextColor());
         Assert.assertEquals(14f, saved.getTextSize(), 0f);
         Assert.assertTrue("Caption height " + saved.getHeight(), saved.getHeight() < 48);
         ViewGroup body = (ViewGroup) saved.getParent();
@@ -407,7 +410,7 @@ public class FineEqualizerTest {
     @Test
     @Config(qualifiers = "notnight")
     public void keepSelectedLabelsReadableOnLightSurface() {
-        HostStyle style = new HostStyle(this.activity);
+        HostStyle style = new HostViews(this.activity).style;
         Assert.assertFalse(style.dark);
         FineEqualizer.open(this.activity);
         Assert.assertEquals(style.accent, button(root(), "MOVIE").getCurrentTextColor());
@@ -422,7 +425,7 @@ public class FineEqualizerTest {
     @Test
     @Config(qualifiers = "night")
     public void retainWhiteSelectedLabelsOnDarkSurface() {
-        Assert.assertTrue(new HostStyle(this.activity).dark);
+        Assert.assertTrue(new HostViews(this.activity).style.dark);
         FineEqualizer.open(this.activity);
         Assert.assertEquals(android.graphics.Color.WHITE, button(root(), "MOVIE").getCurrentTextColor());
     }

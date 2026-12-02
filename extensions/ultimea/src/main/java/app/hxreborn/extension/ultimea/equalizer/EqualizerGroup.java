@@ -20,11 +20,11 @@
  */
 package app.hxreborn.extension.ultimea.equalizer;
 
-enum EqualizerGroup {
+public enum EqualizerGroup {
 
     BASS("Bass EQ", 0, 3), MIDRANGE("Midrange EQ", 4, 6), TREBLE("Treble EQ", 7, 9);
 
-    final String title;
+    public final String title;
 
     private final int first;
 

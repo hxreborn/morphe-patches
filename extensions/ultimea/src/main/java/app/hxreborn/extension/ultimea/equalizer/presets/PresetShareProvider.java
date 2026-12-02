@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.presets;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -46,6 +46,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import app.hxreborn.extension.shared.ManifestDeclarations;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPreset;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetFile;
 
 @SuppressWarnings("NullableProblems")
 public final class PresetShareProvider extends ContentProvider {
@@ -64,7 +66,7 @@ public final class PresetShareProvider extends ContentProvider {
 
     private static final String COLLECTION_FILENAME = "ULTIMEA presets.json";
 
-    static void share(Activity activity, EqualizerPreset preset) throws IOException, JSONException {
+    public static void share(Activity activity, EqualizerPreset preset) throws IOException, JSONException {
         shareDocument(activity, EqualizerPresetFile.json(preset).toString(2), "Share preset");
     }
 

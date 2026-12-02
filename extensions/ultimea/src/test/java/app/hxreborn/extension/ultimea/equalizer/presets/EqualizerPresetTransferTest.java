@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.presets;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -35,11 +35,17 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
-import org.robolectric.annotation.Implementation;
-import org.robolectric.annotation.Implements;
+
+import app.hxreborn.extension.ultimea.equalizer.EqualizerBasesShadow;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerCurve;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerFixtures;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPreset;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetFile;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetStore;
+import app.hxreborn.extension.ultimea.equalizer.SoundState;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 23, shadows = EqualizerPresetTransferTest.BasesShadow.class)
+@Config(sdk = 23, shadows = EqualizerBasesShadow.class)
 public class EqualizerPresetTransferTest {
 
     private final Application application = RuntimeEnvironment.getApplication();
@@ -56,65 +62,73 @@ public class EqualizerPresetTransferTest {
     @Test
     public void importsCompleteCollectionWithoutChangingCurrentSelection() throws Exception {
         SoundState base = movie();
-        EqualizerPreset original = this.store.createCustom("Movie", base, base);
-        SoundState custom = base.withCurve(base.curve.withGain(4, 14).asCustom()).withXupmix(0);
-        EqualizerPreset first = EqualizerPreset.create(original.name, custom, "Movie", base);
-        EqualizerPreset second = EqualizerPreset.create("Second", base, "Movie", base);
+        EqualizerPreset original = EqualizerFixtures.createCustom(this.store, "Movie", base, base);
+        SoundState custom = EqualizerFixtures.withXupmix(
+                EqualizerFixtures.withCurve(base,
+                        EqualizerFixtures.asCustom(EqualizerFixtures.withGain(EqualizerFixtures.curve(base), 4, 14))),
+                0);
+        EqualizerPreset first = EqualizerFixtures.preset(original.name, custom, "Movie", base);
+        EqualizerPreset second = EqualizerFixtures.preset("Second", base, "Movie", base);
         List<EqualizerPreset> imported = this.transfer
             .importDocument(EqualizerPresetBundleFile.json(Arrays.asList(first, second)).toString());
         Assert.assertEquals(2, imported.size());
         Assert.assertEquals("Untitled (2)", imported.get(0).name);
-        Assert.assertEquals(custom, imported.get(0).state);
-        Assert.assertEquals(base, imported.get(0).base);
-        Assert.assertEquals("Movie", imported.get(0).baseName);
-        Assert.assertEquals(base, imported.get(1).state);
-        Assert.assertEquals(original.id, this.store.current());
+        Assert.assertEquals(custom, EqualizerFixtures.state(imported.get(0)));
+        Assert.assertEquals(base, EqualizerFixtures.base(imported.get(0)));
+        Assert.assertEquals("Movie", EqualizerFixtures.baseName(imported.get(0)));
+        Assert.assertEquals(base, EqualizerFixtures.state(imported.get(1)));
+        Assert.assertEquals(original.id, EqualizerFixtures.current(this.store));
         Assert.assertEquals(3, this.store.load().size());
         Assert.assertNotEquals(first.id, imported.get(0).id);
     }
 
     @Test
     public void normalizesMismatchedNativeStateAndBaseBeforeSaving() throws Exception {
-        SoundState mismatched = new SoundState(new EqualizerCurve(1, new int[10]), 1);
-        EqualizerPreset preset = EqualizerPreset.create("Changed Movie", mismatched, "Movie", mismatched);
+        SoundState mismatched = EqualizerFixtures.state(EqualizerFixtures.curve(1, new int[10]), 1);
+        EqualizerPreset preset = EqualizerFixtures.preset("Changed Movie", mismatched, "Movie", mismatched);
         EqualizerPreset imported = this.transfer.importDocument(EqualizerPresetFile.json(preset).toString()).get(0);
-        Assert.assertEquals(EqualizerCurve.CUSTOM_MODE, imported.state.curve.mode());
-        Assert.assertEquals(EqualizerCurve.CUSTOM_MODE, imported.base.curve.mode());
-        Assert.assertEquals(1, imported.state.xupmix);
-        Assert.assertEquals(1, imported.base.xupmix);
-        Assert.assertEquals(mismatched.curve.asCustom(), imported.state.curve);
-        Assert.assertEquals(imported.state, this.store.load().get(0).state);
+        Assert.assertEquals(EqualizerFixtures.CUSTOM_MODE,
+                EqualizerFixtures.mode(EqualizerFixtures.curve(EqualizerFixtures.state(imported))));
+        Assert.assertEquals(EqualizerFixtures.CUSTOM_MODE,
+                EqualizerFixtures.mode(EqualizerFixtures.curve(EqualizerFixtures.base(imported))));
+        Assert.assertEquals(1, EqualizerFixtures.xupmix(EqualizerFixtures.state(imported)));
+        Assert.assertEquals(1, EqualizerFixtures.xupmix(EqualizerFixtures.base(imported)));
+        Assert.assertEquals(EqualizerFixtures.asCustom(EqualizerFixtures.curve(mismatched)),
+                EqualizerFixtures.curve(EqualizerFixtures.state(imported)));
+        Assert.assertEquals(EqualizerFixtures.state(imported), EqualizerFixtures.state(this.store.load().get(0)));
     }
 
     @Test
     public void importsLegacySinglePresetWithoutInventingXupmix() throws Exception {
-        EqualizerCurve curve = movie().curve.withGain(4, 14);
-        EqualizerPreset imported = this.transfer.importDocument(EqualizerPresetFile.json("Legacy", curve).toString())
+        EqualizerCurve curve = EqualizerFixtures.withGain(EqualizerFixtures.curve(movie()), 4, 14);
+        EqualizerPreset imported = this.transfer
+            .importDocument(EqualizerFixtures.legacyJson("Legacy", curve).toString())
             .get(0);
-        Assert.assertEquals(EqualizerCurve.CUSTOM_MODE, imported.state.curve.mode());
-        Assert.assertEquals(-1, imported.state.xupmix);
-        Assert.assertEquals(-1, imported.base.xupmix);
+        Assert.assertEquals(EqualizerFixtures.CUSTOM_MODE,
+                EqualizerFixtures.mode(EqualizerFixtures.curve(EqualizerFixtures.state(imported))));
+        Assert.assertEquals(-1, EqualizerFixtures.xupmix(EqualizerFixtures.state(imported)));
+        Assert.assertEquals(-1, EqualizerFixtures.xupmix(EqualizerFixtures.base(imported)));
     }
 
     @Test
     public void exportsEveryPresetWithoutLocalSelectionOrIds() throws Exception {
         SoundState base = movie();
-        EqualizerPreset first = this.store.createCustom("Movie", base, base);
-        this.store.createCustom("Movie", base, base.withXupmix(0));
-        this.store.setCurrent(first.id);
+        EqualizerPreset first = EqualizerFixtures.createCustom(this.store, "Movie", base, base);
+        EqualizerFixtures.createCustom(this.store, "Movie", base, EqualizerFixtures.withXupmix(base, 0));
+        EqualizerFixtures.setCurrent(this.store, first.id);
         String document = this.transfer.exportDocument();
         List<EqualizerPresetFile> exported = EqualizerPresetBundleFile.read(document);
         Assert.assertEquals(2, exported.size());
         Assert.assertEquals(base, exported.get(0).state);
-        Assert.assertEquals(base.withXupmix(0), exported.get(1).state);
+        Assert.assertEquals(EqualizerFixtures.withXupmix(base, 0), exported.get(1).state);
         Assert.assertFalse(document.contains(first.id));
         Assert.assertFalse(new JSONObject(document).has("current"));
     }
 
     @Test
     public void reportsRejectedPresetWhileImportingValidPresetAtomically() throws Exception {
-        EqualizerPreset original = this.store.createCustom("Movie", movie(), movie());
-        EqualizerPreset preset = EqualizerPreset.create("Imported", movie(), "Movie", movie());
+        EqualizerPreset original = EqualizerFixtures.createCustom(this.store, "Movie", movie(), movie());
+        EqualizerPreset preset = EqualizerFixtures.preset("Imported", movie(), "Movie", movie());
         JSONObject document = EqualizerPresetBundleFile.json(Arrays.asList(preset, preset));
         document.getJSONArray("presets").put(1, new JSONObject().put("name", "Rejected"));
         EqualizerPresetTransfer.ImportResult result = this.transfer.importDocumentWithReport(document.toString());
@@ -123,12 +137,12 @@ public class EqualizerPresetTransferTest {
         Assert.assertEquals(2, result.rejected.get(0).position);
         Assert.assertEquals("Rejected", result.rejected.get(0).name);
         Assert.assertEquals(2, this.store.load().size());
-        Assert.assertEquals(original.id, this.store.current());
+        Assert.assertEquals(original.id, EqualizerFixtures.current(this.store));
     }
 
     @Test
     public void reportsInvalidSinglePresetWithoutWriting() throws Exception {
-        JSONObject document = EqualizerPresetFile.json("Broken", movie().curve);
+        JSONObject document = EqualizerFixtures.legacyJson("Broken", EqualizerFixtures.curve(movie()));
         document.getJSONArray("gainsTenthsDb").put(4, 99);
         EqualizerPresetTransfer.ImportResult result = this.transfer.importDocumentWithReport(document.toString());
         Assert.assertTrue(result.imported.isEmpty());
@@ -141,7 +155,7 @@ public class EqualizerPresetTransferTest {
 
     @Test(expected = JSONException.class)
     public void rejectsWrongFileMarker() throws Exception {
-        JSONObject document = EqualizerPresetFile.json("Other", movie().curve);
+        JSONObject document = EqualizerFixtures.legacyJson("Other", EqualizerFixtures.curve(movie()));
         document.put("format", "other-presets");
         this.transfer.importDocumentWithReport(document.toString());
     }
@@ -149,14 +163,14 @@ public class EqualizerPresetTransferTest {
     @Test(expected = JSONException.class)
     public void rejectsNewerFileVersion() throws Exception {
         JSONObject document = EqualizerPresetBundleFile
-            .json(Collections.singletonList(EqualizerPreset.create("Imported", movie(), "Movie", movie())));
+            .json(Collections.singletonList(EqualizerFixtures.preset("Imported", movie(), "Movie", movie())));
         document.put("formatVersion", 2);
         this.transfer.importDocumentWithReport(document.toString());
     }
 
     @Test
     public void countsIgnoredFieldsFromBundleAndAcceptedPresets() throws Exception {
-        EqualizerPreset preset = EqualizerPreset.create("Imported", movie(), "Movie", movie());
+        EqualizerPreset preset = EqualizerFixtures.preset("Imported", movie(), "Movie", movie());
         JSONObject document = EqualizerPresetBundleFile.json(Collections.singletonList(preset));
         document.put("future", true);
         document.getJSONArray("presets").getJSONObject(0).put("futureSound", true);
@@ -168,21 +182,21 @@ public class EqualizerPresetTransferTest {
 
     @Test
     public void keepsStoreWhenEveryPresetIsRejected() throws Exception {
-        EqualizerPreset original = this.store.createCustom("Movie", movie(), movie());
-        EqualizerPreset preset = EqualizerPreset.create("Imported", movie(), "Movie", movie());
+        EqualizerPreset original = EqualizerFixtures.createCustom(this.store, "Movie", movie(), movie());
+        EqualizerPreset preset = EqualizerFixtures.preset("Imported", movie(), "Movie", movie());
         JSONObject document = EqualizerPresetBundleFile.json(Collections.singletonList(preset));
         document.getJSONArray("presets").put(0, new JSONObject());
         EqualizerPresetTransfer.ImportResult result = this.transfer.importDocumentWithReport(document.toString());
         Assert.assertTrue(result.imported.isEmpty());
         Assert.assertEquals(1, result.rejected.size());
         Assert.assertEquals(1, this.store.load().size());
-        Assert.assertEquals(original.id, this.store.current());
+        Assert.assertEquals(original.id, EqualizerFixtures.current(this.store));
     }
 
     @Test
     public void rejectsCollectionBeyondRemainingCapacityAtomically() throws Exception {
-        EqualizerPreset original = this.store.createCustom("Movie", movie(), movie());
-        EqualizerPreset preset = EqualizerPreset.create("Imported", movie(), "Movie", movie());
+        EqualizerPreset original = EqualizerFixtures.createCustom(this.store, "Movie", movie(), movie());
+        EqualizerPreset preset = EqualizerFixtures.preset("Imported", movie(), "Movie", movie());
         EqualizerPreset[] imports = new EqualizerPreset[64];
         Arrays.fill(imports, preset);
         String document = EqualizerPresetBundleFile.json(Arrays.asList(imports)).toString();
@@ -192,22 +206,13 @@ public class EqualizerPresetTransferTest {
         } catch (IOException ex) {
             Assert.assertEquals(1, this.store.load().size());
             Assert.assertEquals(original.id, this.store.load().get(0).id);
-            Assert.assertEquals(original.id, this.store.current());
+            Assert.assertEquals(original.id, EqualizerFixtures.current(this.store));
         }
     }
 
     private static SoundState movie() {
-        return new SoundState(new EqualizerCurve(1, new int[] { 30, 40, 20, 10, 0, 10, 10, 0, -20, -20 }), 1);
-    }
-
-    @Implements(EqualizerBases.class)
-    public static class BasesShadow {
-
-        @Implementation
-        protected static String definitions() {
-            return "{\"default_mode\":[{\"name\":\"movie\",\"db\":[3,4,2,1,0,1,1,0,-2,-2]}]}";
-        }
-
+        return EqualizerFixtures.state(EqualizerFixtures.curve(1, new int[] { 30, 40, 20, 10, 0, 10, 10, 0, -20, -20 }),
+                1);
     }
 
 }

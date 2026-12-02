@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.presets;
 
 import java.io.ByteArrayOutputStream;
 import java.io.FileInputStream;
@@ -58,6 +58,12 @@ import android.widget.Toast;
 import org.json.JSONException;
 
 import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerCurve;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPreset;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetFile;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetStore;
+import app.hxreborn.extension.ultimea.equalizer.FineEqualizer;
+import app.hxreborn.extension.ultimea.equalizer.ui.EqualizerStyle;
 
 @SuppressWarnings("unused")
 public final class LocalPresets extends ActivityCallbacksAdapter {
@@ -123,7 +129,7 @@ public final class LocalPresets extends ActivityCallbacksAdapter {
         new LocalPresets(activity, curve, selection).showList();
     }
 
-    static void importPreset(Activity activity) {
+    public static void importPreset(Activity activity) {
         LocalPresets previous = current.get();
         if (previous != null && previous.fileRequest) {
             previous.message("Finish choosing the preset file first");

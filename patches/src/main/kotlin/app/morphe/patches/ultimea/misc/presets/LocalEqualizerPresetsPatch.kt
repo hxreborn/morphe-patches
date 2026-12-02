@@ -14,7 +14,7 @@ import app.morphe.patches.ultimea.misc.equalizer.DeviceActivityFingerprint
 import app.morphe.patches.ultimea.misc.equalizer.fineEqualizerPatch
 import app.morphe.patches.ultimea.misc.settings.markPatchApplied
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/ultimea/equalizer/LocalPresets;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/ultimea/equalizer/presets/LocalPresets;"
 
 @Suppress("unused")
 val localEqualizerPresetsPatch: Patch = patch(

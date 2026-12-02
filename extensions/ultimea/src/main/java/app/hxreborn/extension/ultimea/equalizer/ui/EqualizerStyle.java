@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.ui;
 
 import android.app.AlertDialog;
 import android.content.Context;
@@ -28,11 +28,13 @@ import android.widget.EditText;
 import app.hxreborn.extension.ultimea.settings.SettingsStyle;
 import app.hxreborn.extension.ultimea.theme.AccentColor;
 
-final class EqualizerStyle {
+public final class EqualizerStyle {
 
     private static final int RIPPLE_ALPHA = 0x22000000;
 
     private static final int RGB_MASK = 0x00ffffff;
+
+    public final int dialogTheme;
 
     final int background;
 
@@ -40,11 +42,9 @@ final class EqualizerStyle {
 
     final int buttonText;
 
-    final int dialogTheme;
-
     final int ripple;
 
-    EqualizerStyle(Context context) {
+    public EqualizerStyle(Context context) {
         SettingsStyle style = new SettingsStyle(context);
         this.background = style.screenBackground;
         this.text = style.primaryText;
@@ -54,7 +54,7 @@ final class EqualizerStyle {
                 : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
     }
 
-    void tint(AlertDialog dialog) {
+    public void tint(AlertDialog dialog) {
         for (int button : new int[] { AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE,
                 AlertDialog.BUTTON_NEUTRAL }) {
             if (dialog.getButton(button) != null) {
@@ -63,7 +63,7 @@ final class EqualizerStyle {
         }
     }
 
-    void tint(EditText input) {
+    public void tint(EditText input) {
         input.setBackgroundTintList(ColorStateList.valueOf(this.buttonText));
     }
 

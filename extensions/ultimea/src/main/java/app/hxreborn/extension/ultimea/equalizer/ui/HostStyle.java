@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.ui;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -26,43 +26,43 @@ import android.graphics.Color;
 import app.hxreborn.extension.ultimea.settings.SettingsStyle;
 import app.hxreborn.extension.ultimea.theme.AccentColor;
 
-final class HostStyle {
+public final class HostStyle {
 
-    static final int INSET_DP = 16;
+    public static final int INSET_DP = 16;
 
-    static final int DIALOG_INSET_DP = 24;
+    public static final int DIALOG_INSET_DP = 24;
 
-    static final int GAP_DP = 12;
+    public static final int GAP_DP = 12;
 
-    static final int CARD_RADIUS_DP = 16;
+    public static final int CARD_RADIUS_DP = 16;
 
-    static final int TOUCH_DP = 48;
+    public static final int TOUCH_DP = 48;
+
+    public static final int PILL_GAP_DP = 12;
+
+    public static final float POWER_TILE_HEIGHT_RATIO = 64f / 300f;
+
+    public static final int TITLE_SP = 24;
+
+    public static final int CARD_TITLE_SP = 20;
+
+    public static final int PRESET_HEIGHT_DP = 80;
+
+    public static final int CAPTION_SP = 14;
+
+    public static final int TAB_SP = 24;
+
+    public static final int GRAPH_HEIGHT_DP = 360;
+
+    public static final float DISABLED_OPACITY = .38f;
 
     static final int PILL_WIDTH_DP = 80;
 
     static final int PILL_HEIGHT_DP = 36;
 
-    static final int PILL_GAP_DP = 12;
-
-    static final float POWER_TILE_HEIGHT_RATIO = 64f / 300f;
-
     static final int VOLUME_ROW_DP = 96;
 
-    static final int TITLE_SP = 24;
-
-    static final int CARD_TITLE_SP = 20;
-
-    static final int PRESET_HEIGHT_DP = 80;
-
     static final int BODY_SP = 17;
-
-    static final int CAPTION_SP = 14;
-
-    static final int TAB_SP = 24;
-
-    static final int GRAPH_HEIGHT_DP = 360;
-
-    static final float DISABLED_OPACITY = .38f;
 
     private static final int DARK_PAGE = 0xff111111;
 
@@ -92,13 +92,21 @@ final class HostStyle {
 
     private static final int PILL_INK = 0xff525252;
 
-    final boolean dark;
+    public final boolean dark;
 
-    final int background;
+    public final int background;
+
+    public final int inactiveCard;
+
+    public final int secondaryText;
+
+    public final int accent;
+
+    public final int selectedSurface;
+
+    public final int dialogTheme;
 
     final int surface;
-
-    final int inactiveCard;
 
     final int barTrack;
 
@@ -106,15 +114,7 @@ final class HostStyle {
 
     final int text;
 
-    final int secondaryText;
-
-    final int accent;
-
-    final int selectedSurface;
-
     final int ripple;
-
-    final int dialogTheme;
 
     final int pill = PILL;
 

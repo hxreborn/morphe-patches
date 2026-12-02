@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.ui;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -36,7 +36,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.Log;
 
-final class EqualizerIcon extends Drawable {
+public final class EqualizerIcon extends Drawable {
 
     private static final float VIEWPORT = 24f;
 
@@ -52,7 +52,7 @@ final class EqualizerIcon extends Drawable {
 
     private Drawable stock;
 
-    EqualizerIcon(Glyph glyph, int color) {
+    public EqualizerIcon(Glyph glyph, int color) {
         this.glyph = glyph;
         this.paint.setColor(color);
         this.paint.setStrokeWidth(STROKE);
@@ -140,7 +140,7 @@ final class EqualizerIcon extends Drawable {
         return PixelFormat.TRANSLUCENT;
     }
 
-    enum Glyph {
+    public enum Glyph {
 
         MOVIE(new float[] { 3, 10, 15, 10, 15, 21, 3, 21, 3, 10, Float.NaN, 0, 15, 13, 21, 10, 21, 21, 15, 18 },
                 new float[] { 6, 6, 3, 12, 6, 3 }),

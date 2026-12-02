@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.ui;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -40,7 +40,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-final class HostViews {
+public final class HostViews {
 
     private static final int HOLD_DELAY_MS = 400;
 
@@ -50,16 +50,16 @@ final class HostViews {
 
     private static final int TAB_LINE_HEIGHT_DP = 2;
 
-    final HostStyle style;
+    public final HostStyle style;
 
     private final Context context;
 
-    HostViews(Context context) {
+    public HostViews(Context context) {
         this.context = context;
         this.style = new HostStyle(context);
     }
 
-    int dp(float value) {
+    public int dp(float value) {
         return Math.round(value * this.context.getResources().getDisplayMetrics().density);
     }
 
@@ -71,37 +71,37 @@ final class HostViews {
     }
 
     @SuppressWarnings("SameParameterValue")
-    RippleDrawable surface(int color, int radiusDp) {
+    public RippleDrawable surface(int color, int radiusDp) {
         return new RippleDrawable(ColorStateList.valueOf(this.style.ripple), rounded(color, radiusDp),
                 rounded(Color.WHITE, radiusDp));
     }
 
-    static void setEnabled(View view, boolean enabled) {
+    public static void setEnabled(View view, boolean enabled) {
         view.setEnabled(enabled);
         view.setAlpha(enabled ? 1f : HostStyle.DISABLED_OPACITY);
     }
 
-    LinearLayout column() {
+    public LinearLayout column() {
         LinearLayout layout = new LinearLayout(this.context);
         layout.setOrientation(LinearLayout.VERTICAL);
         return layout;
     }
 
-    LinearLayout row() {
+    public LinearLayout row() {
         LinearLayout layout = new LinearLayout(this.context);
         layout.setGravity(Gravity.CENTER_VERTICAL);
         layout.setBaselineAligned(false);
         return layout;
     }
 
-    LinearLayout card() {
+    public LinearLayout card() {
         LinearLayout card = column();
         card.setPadding(dp(HostStyle.INSET_DP), dp(HostStyle.GAP_DP), dp(HostStyle.INSET_DP), dp(HostStyle.GAP_DP));
         card.setBackground(rounded(this.style.surface, HostStyle.CARD_RADIUS_DP));
         return card;
     }
 
-    TextView text(String value, int size) {
+    public TextView text(String value, int size) {
         TextView text = new TextView(this.context);
         text.setText(value);
         text.setTextColor(this.style.text);
@@ -110,7 +110,7 @@ final class HostViews {
         return text;
     }
 
-    TextView heading(String value) {
+    public TextView heading(String value) {
         TextView heading = text(value, HostStyle.TITLE_SP);
         heading.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
@@ -119,7 +119,7 @@ final class HostViews {
         return heading;
     }
 
-    Button button(String label) {
+    public Button button(String label) {
         Button button = new Button(this.context);
         button.setText(label);
         button.setAllCaps(false);
@@ -134,7 +134,7 @@ final class HostViews {
         return button;
     }
 
-    Button icon(String label, EqualizerIcon.Glyph glyph) {
+    public Button icon(String label, EqualizerIcon.Glyph glyph) {
         Button button = button("");
         button.setContentDescription(label);
         button.setTextSize(TypedValue.COMPLEX_UNIT_SP, 0);
@@ -148,7 +148,7 @@ final class HostViews {
         return button;
     }
 
-    Button mode(String label, EqualizerIcon.Glyph glyph) {
+    public Button mode(String label, EqualizerIcon.Glyph glyph) {
         Drawable icon = new EqualizerIcon(this.context, glyph, this.style.accent);
         Button button = new Button(this.context) {
             @Override
@@ -181,7 +181,7 @@ final class HostViews {
         return button;
     }
 
-    Button pill(String label) {
+    public Button pill(String label) {
         Button button = button(label);
         button.setTextColor(this.style.pillInk);
         int inset = dp((HostStyle.TOUCH_DP - HostStyle.PILL_HEIGHT_DP) / 2f);
@@ -191,7 +191,7 @@ final class HostViews {
         return button;
     }
 
-    void tab(Button tab, boolean selected) {
+    public void tab(Button tab, boolean selected) {
         tab.setSelected(selected);
         tab.setTextColor(selected ? this.style.accent : this.style.text);
         android.graphics.drawable.LayerDrawable underline = new android.graphics.drawable.LayerDrawable(
@@ -204,7 +204,7 @@ final class HostViews {
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    void repeat(Button button, Runnable change) {
+    public void repeat(Button button, Runnable change) {
         Runnable repeat = new Runnable() {
             @Override
             public void run() {
@@ -234,7 +234,7 @@ final class HostViews {
         });
     }
 
-    void addCard(LinearLayout parent, View card) {
+    public void addCard(LinearLayout parent, View card) {
         LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         layout.bottomMargin = dp(HostStyle.GAP_DP);

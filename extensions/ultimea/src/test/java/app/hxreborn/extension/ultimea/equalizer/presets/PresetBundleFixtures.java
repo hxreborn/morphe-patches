@@ -18,10 +18,27 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.presets;
 
-interface RemoteAdjustment {
+import java.util.List;
 
-    void step(EqualizerGroup group, int direction);
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPreset;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetFile;
+
+public final class PresetBundleFixtures {
+
+    private PresetBundleFixtures() {
+    }
+
+    public static JSONObject json(List<EqualizerPreset> presets) throws JSONException {
+        return EqualizerPresetBundleFile.json(presets);
+    }
+
+    public static List<EqualizerPresetFile> read(String document) throws JSONException {
+        return EqualizerPresetBundleFile.read(document);
+    }
 
 }

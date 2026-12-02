@@ -32,7 +32,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-final class EqualizerPresetStore {
+public final class EqualizerPresetStore {
 
     private static final String LOG_TAG = "hxUltimea";
 
@@ -54,11 +54,11 @@ final class EqualizerPresetStore {
 
     private final SharedPreferences preferences;
 
-    EqualizerPresetStore(Context context) {
+    public EqualizerPresetStore(Context context) {
         this.preferences = context.getApplicationContext().getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
     }
 
-    List<EqualizerPreset> load() throws JSONException {
+    public List<EqualizerPreset> load() throws JSONException {
         synchronized (this.preferences) {
             String original = this.preferences.getString(PRESETS, "[]");
             JSONArray json = new JSONArray(original);
@@ -113,7 +113,7 @@ final class EqualizerPresetStore {
         }
     }
 
-    int recover() throws JSONException, IOException {
+    public int recover() throws JSONException, IOException {
         synchronized (this.preferences) {
             String original = this.preferences.getString(PRESETS, "[]");
             JSONArray entries;
@@ -156,20 +156,20 @@ final class EqualizerPresetStore {
         }
     }
 
-    EqualizerPreset add(String name, EqualizerCurve curve) throws JSONException, IOException {
+    public EqualizerPreset add(String name, EqualizerCurve curve) throws JSONException, IOException {
         return add(EqualizerPreset.create(name, curve));
     }
 
     @SuppressWarnings("UnusedReturnValue")
-    EqualizerPreset duplicate(EqualizerPreset source, String name) throws JSONException, IOException {
+    public EqualizerPreset duplicate(EqualizerPreset source, String name) throws JSONException, IOException {
         return add(EqualizerPreset.create(name, source.state, source.baseName, source.base));
     }
 
-    EqualizerPreset add(EqualizerPresetFile file) throws JSONException, IOException {
+    public EqualizerPreset add(EqualizerPresetFile file) throws JSONException, IOException {
         return add(EqualizerPreset.create(file.name, file.state, file.baseName, file.base));
     }
 
-    List<EqualizerPreset> addAll(List<EqualizerPresetFile> files) throws JSONException, IOException {
+    public List<EqualizerPreset> addAll(List<EqualizerPresetFile> files) throws JSONException, IOException {
         synchronized (this.preferences) {
             List<EqualizerPreset> presets = new ArrayList<>(load());
             if (files.isEmpty()) {
@@ -260,7 +260,7 @@ final class EqualizerPresetStore {
         }
     }
 
-    void rename(String id, String name) throws JSONException, IOException {
+    public void rename(String id, String name) throws JSONException, IOException {
         synchronized (this.preferences) {
             List<EqualizerPreset> presets = new ArrayList<>(load());
             String valid = EqualizerPreset.validName(name);
@@ -281,7 +281,7 @@ final class EqualizerPresetStore {
         }
     }
 
-    void remove(String id) throws JSONException, IOException {
+    public void remove(String id) throws JSONException, IOException {
         synchronized (this.preferences) {
             List<EqualizerPreset> presets = new ArrayList<>(load());
             for (int index = 0; index < presets.size(); index++) {
@@ -295,7 +295,7 @@ final class EqualizerPresetStore {
         }
     }
 
-    void prepareExport(EqualizerPreset preset) throws JSONException, IOException {
+    public void prepareExport(EqualizerPreset preset) throws JSONException, IOException {
         synchronized (this.preferences) {
             String document = EqualizerPresetFile.json(preset).toString(2);
             if (!this.preferences.edit().putString(PENDING_EXPORT, document).commit()) {
@@ -304,7 +304,7 @@ final class EqualizerPresetStore {
         }
     }
 
-    EqualizerPresetFile takeExport() throws JSONException, IOException {
+    public EqualizerPresetFile takeExport() throws JSONException, IOException {
         synchronized (this.preferences) {
             String document = this.preferences.getString(PENDING_EXPORT, null);
             if (!this.preferences.edit().remove(PENDING_EXPORT).commit()) {

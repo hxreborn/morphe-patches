@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.ui;
 
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,14 +26,16 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-final class RemoteControls {
+import app.hxreborn.extension.ultimea.equalizer.EqualizerGroup;
+
+public final class RemoteControls {
 
     private static final String CONTROL_TAG = "hx_ultimea_remote_control";
 
     private RemoteControls() {
     }
 
-    static LinearLayout card(HostViews views) {
+    public static LinearLayout card(HostViews views) {
         LinearLayout card = views.card();
         card.setGravity(android.view.Gravity.CENTER_VERTICAL);
         TextView label = views.text("Remote controls", HostStyle.BODY_SP);
@@ -51,7 +53,7 @@ final class RemoteControls {
         return card;
     }
 
-    static void addRows(LinearLayout content, HostViews views, RemoteAdjustment adjustment) {
+    public static void addRows(LinearLayout content, HostViews views, RemoteAdjustment adjustment) {
         TextView note = views.text("Bass, Midrange and Treble each move their whole band group by 0.1 dB per press.",
                 HostStyle.CAPTION_SP);
         note.setTextColor(views.style.secondaryText);
@@ -82,7 +84,7 @@ final class RemoteControls {
         }
     }
 
-    static void setEnabled(View view, boolean enabled) {
+    public static void setEnabled(View view, boolean enabled) {
         if (CONTROL_TAG.equals(view.getTag())) {
             view.setEnabled(enabled);
             view.setAlpha(enabled ? 1f : HostStyle.DISABLED_OPACITY);

@@ -20,14 +20,15 @@
  */
 package app.hxreborn.extension.ultimea.equalizer;
 
-enum PresetAction {
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
 
-    USE("Use curve"), DUPLICATE("Duplicate"), RENAME("Rename"), EXPORT("Export"), DELETE("Delete");
+@Implements(EqualizerBases.class)
+public final class EqualizerBasesShadow {
 
-    final String title;
-
-    PresetAction(String title) {
-        this.title = title;
+    @Implementation
+    protected static String definitions() {
+        return "{\"default_mode\":[{\"name\":\"movie\",\"db\":[3,4,2,1,0,1,1,0,-2,-2]}]}";
     }
 
 }

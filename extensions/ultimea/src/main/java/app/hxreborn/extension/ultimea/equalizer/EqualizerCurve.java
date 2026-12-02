@@ -22,15 +22,15 @@ package app.hxreborn.extension.ultimea.equalizer;
 
 import java.util.Arrays;
 
-final class EqualizerCurve {
+public final class EqualizerCurve {
 
-    static final int BAND_COUNT = 10;
+    public static final int BAND_COUNT = 10;
+
+    public static final int MIN_GAIN_TENTHS = -60;
+
+    public static final int MAX_GAIN_TENTHS = 60;
 
     static final int CUSTOM_MODE = 7;
-
-    static final int MIN_GAIN_TENTHS = -60;
-
-    static final int MAX_GAIN_TENTHS = 60;
 
     private static final int[] FREQUENCIES = { 31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000 };
 
@@ -94,7 +94,7 @@ final class EqualizerCurve {
         return new EqualizerCurve(CUSTOM_MODE, changed);
     }
 
-    static int frequency(int band) {
+    public static int frequency(int band) {
         return FREQUENCIES[band];
     }
 
@@ -102,7 +102,7 @@ final class EqualizerCurve {
         return this.mode;
     }
 
-    int gain(int band) {
+    public int gain(int band) {
         return this.gains[band];
     }
 

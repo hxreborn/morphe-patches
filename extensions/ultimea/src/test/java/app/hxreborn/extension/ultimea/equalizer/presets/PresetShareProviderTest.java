@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.ultimea.equalizer;
+package app.hxreborn.extension.ultimea.equalizer.presets;
 
 import java.io.FileNotFoundException;
 import java.io.InputStream;
@@ -45,6 +45,12 @@ import org.robolectric.Shadows;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 
+import app.hxreborn.extension.ultimea.equalizer.EqualizerCurve;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerFixtures;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPreset;
+import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetFile;
+import app.hxreborn.extension.ultimea.equalizer.SoundState;
+
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 23)
 @SuppressWarnings({ "deprecation", "DataFlowIssue" })
@@ -69,8 +75,8 @@ public class PresetShareProviderTest {
             .removeProvider(new ComponentName(application.getPackageName(), PresetShareProvider.class.getName()));
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             Activity activity = controller.get();
-            SoundState state = new SoundState(new EqualizerCurve(7, new int[10]), 1);
-            PresetShareProvider.share(activity, EqualizerPreset.create("Movie custom", state, "Movie", state));
+            SoundState state = EqualizerFixtures.state(EqualizerFixtures.curve(7, new int[10]), 1);
+            PresetShareProvider.share(activity, EqualizerFixtures.preset("Movie custom", state, "Movie", state));
             Intent chooser = Shadows.shadowOf(activity).getNextStartedActivity();
             Intent send = chooser.getParcelableExtra(Intent.EXTRA_INTENT);
             Assert.assertEquals("text/plain", send.getType());
@@ -84,9 +90,10 @@ public class PresetShareProviderTest {
     public void sharesCompleteSoundStateWithReadGrant() throws Exception {
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             Activity activity = controller.get();
-            SoundState state = new SoundState(new EqualizerCurve(7, new int[10]).withGain(5, -1), 1);
-            SoundState base = new SoundState(new EqualizerCurve(1, new int[10]), 0);
-            EqualizerPreset preset = EqualizerPreset.create("Movie custom", state, "Movie", base);
+            SoundState state = EqualizerFixtures
+                .state(EqualizerFixtures.withGain(EqualizerFixtures.curve(7, new int[10]), 5, -1), 1);
+            SoundState base = EqualizerFixtures.state(EqualizerFixtures.curve(1, new int[10]), 0);
+            EqualizerPreset preset = EqualizerFixtures.preset("Movie custom", state, "Movie", base);
             PresetShareProvider.share(activity, preset);
             Intent chooser = Shadows.shadowOf(activity).getNextStartedActivity();
             Assert.assertEquals(Intent.ACTION_CHOOSER, chooser.getAction());
@@ -119,7 +126,7 @@ public class PresetShareProviderTest {
                 EqualizerPresetFile shared = EqualizerPresetFile.parse(bytes.toString(StandardCharsets.UTF_8));
                 Assert.assertEquals(state, shared.state);
                 Assert.assertEquals(base, shared.base);
-                Assert.assertEquals("Movie", shared.baseName);
+                Assert.assertEquals("Movie", EqualizerFixtures.baseName(shared));
             }
         }
     }
@@ -128,10 +135,11 @@ public class PresetShareProviderTest {
     public void sharesCollectionWithWholeStateAndCollectionFilename() throws Exception {
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             Activity activity = controller.get();
-            SoundState base = new SoundState(new EqualizerCurve(1, new int[10]), 1);
-            SoundState state = new SoundState(new EqualizerCurve(7, new int[10]).withGain(4, 16), 0);
-            EqualizerPreset first = EqualizerPreset.create("Movie custom", state, "Movie", base);
-            EqualizerPreset second = EqualizerPreset.create("Movie custom 2", base, "Movie", base);
+            SoundState base = EqualizerFixtures.state(EqualizerFixtures.curve(1, new int[10]), 1);
+            SoundState state = EqualizerFixtures
+                .state(EqualizerFixtures.withGain(EqualizerFixtures.curve(7, new int[10]), 4, 16), 0);
+            EqualizerPreset first = EqualizerFixtures.preset("Movie custom", state, "Movie", base);
+            EqualizerPreset second = EqualizerFixtures.preset("Movie custom 2", base, "Movie", base);
             PresetShareProvider.shareAll(activity, Arrays.asList(first, second));
             Intent chooser = Shadows.shadowOf(activity).getNextStartedActivity();
             Assert.assertEquals("Share presets", chooser.getCharSequenceExtra(Intent.EXTRA_TITLE));
@@ -160,7 +168,7 @@ public class PresetShareProviderTest {
                 Assert.assertEquals(2, shared.size());
                 Assert.assertEquals(state, shared.get(0).state);
                 Assert.assertEquals(base, shared.get(0).base);
-                Assert.assertEquals("Movie", shared.get(0).baseName);
+                Assert.assertEquals("Movie", EqualizerFixtures.baseName(shared.get(0)));
                 Assert.assertEquals(base, shared.get(1).state);
             }
         }
@@ -170,7 +178,7 @@ public class PresetShareProviderTest {
     public void givesSingleEntryCollectionCollectionFilename() throws Exception {
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             Activity activity = controller.get();
-            EqualizerPreset preset = EqualizerPreset.create("Single", new EqualizerCurve(7, new int[10]));
+            EqualizerPreset preset = EqualizerFixtures.preset("Single", EqualizerFixtures.curve(7, new int[10]));
             PresetShareProvider.shareAll(activity, Collections.singletonList(preset));
             Intent chooser = Shadows.shadowOf(activity).getNextStartedActivity();
             Intent send = chooser.getParcelableExtra(Intent.EXTRA_INTENT);
@@ -192,8 +200,8 @@ public class PresetShareProviderTest {
             Activity activity = controller.get();
             char[] characters = new char[EqualizerPreset.MAX_NAME_LENGTH];
             Arrays.fill(characters, '音');
-            SoundState state = new SoundState(new EqualizerCurve(7, new int[10]), 1);
-            EqualizerPreset preset = EqualizerPreset.create(new String(characters), state, new String(characters),
+            SoundState state = EqualizerFixtures.state(EqualizerFixtures.curve(7, new int[10]), 1);
+            EqualizerPreset preset = EqualizerFixtures.preset(new String(characters), state, new String(characters),
                     state);
             EqualizerPreset[] presets = new EqualizerPreset[64];
             Arrays.fill(presets, preset);
@@ -219,8 +227,8 @@ public class PresetShareProviderTest {
     public void rejectsCollectionWriteAccess() throws Exception {
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             Activity activity = controller.get();
-            PresetShareProvider.shareAll(activity,
-                    Collections.singletonList(EqualizerPreset.create("Single", new EqualizerCurve(7, new int[10]))));
+            PresetShareProvider.shareAll(activity, Collections
+                .singletonList(EqualizerFixtures.preset("Single", EqualizerFixtures.curve(7, new int[10]))));
             Intent chooser = Shadows.shadowOf(activity).getNextStartedActivity();
             Intent send = chooser.getParcelableExtra(Intent.EXTRA_INTENT);
             Uri uri = send.getParcelableExtra(Intent.EXTRA_STREAM);
