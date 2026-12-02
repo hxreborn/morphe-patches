@@ -185,6 +185,22 @@ public final class LateFlagTest {
     }
 
     @Test
+    public void movesALateCaptureIntoTheMomentWindowWhenItIsNewerThanTheTimer() {
+        // given
+        LateFlag.onTimer(START.toEpochMilli(), END.toEpochMilli());
+        final Instant nextStart = START.plusSeconds(86400);
+        final Instant nextEnd = nextStart.plusSeconds(120);
+        LateFlag.onMoment(new Moment(new Timestamp(nextStart), new Timestamp(nextEnd)));
+
+        // when
+        final Timestamp sent = (Timestamp) LateFlag.takenAt(new Timestamp(nextEnd.plusSeconds(3600)), true);
+
+        // then
+        assertFalse(sent.value.isBefore(nextStart));
+        assertFalse(sent.value.isAfter(nextEnd));
+    }
+
+    @Test
     public void keepsTheCaptureTimeAfterAMissingMoment() {
         // given
         LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));

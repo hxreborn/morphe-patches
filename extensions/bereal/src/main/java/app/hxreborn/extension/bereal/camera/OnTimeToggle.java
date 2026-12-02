@@ -146,7 +146,7 @@ public final class OnTimeToggle {
     }
 
     public static void cameraOpened(Object cameraViewModel, Object hostContext, Object lifecycleOwner) {
-        if (!PatchSettings.REMOVE_LATE_FLAG.get()) {
+        if (!PatchSettings.REMOVE_LATE_FLAG.get() || lifecycleOwner == null) {
             return;
         }
         final Activity activity = PatchContext.activityFor(hostContext);
@@ -160,8 +160,7 @@ public final class OnTimeToggle {
             }
             final OnTimeToggle current = active.get();
             if (current != null && current.content == content && current.cameraViewModel == cameraViewModel
-                    && (lifecycleOwner == null || current.lifecycleOwner == lifecycleOwner)
-                    && content.findViewWithTag(VIEW_TAG) != null) {
+                    && current.lifecycleOwner == lifecycleOwner && content.findViewWithTag(VIEW_TAG) != null) {
                 return;
             }
             if (current != null) {
@@ -226,9 +225,9 @@ public final class OnTimeToggle {
 
     private boolean offersChoice() {
         return PatchSettings.REMOVE_LATE_FLAG.get() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                && CameraScreenState.reviewing(this.cameraViewModel)
+                && this.activity.hasWindowFocus() && CameraScreenState.reviewing(this.cameraViewModel)
                 && CameraScreenState.displaysLateBy(this.cameraViewModel) && LateFlag.isLate(Instant.now())
-                && CameraScreenState.lifecycleActive(this.lifecycleOwner);
+                && CameraScreenState.lifecycleResumed(this.lifecycleOwner);
     }
 
     private void flip() {

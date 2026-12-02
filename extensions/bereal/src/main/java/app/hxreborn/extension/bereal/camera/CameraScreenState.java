@@ -57,6 +57,10 @@ public final class CameraScreenState {
         return "STARTED".equals(state) || "RESUMED".equals(state);
     }
 
+    static boolean lifecycleResumed(Object owner) {
+        return "RESUMED".equals(lifecycleState(owner));
+    }
+
     public static boolean lifecycleDestroyed(Object owner) {
         return "DESTROYED".equals(lifecycleState(owner));
     }
