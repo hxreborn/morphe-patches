@@ -664,11 +664,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.96.0-dev.3"
         - "1.96.0-dev.2"
         - "1.96.0-dev.1"
         - "1.95.1-dev.1"
         - "1.95.0-dev.18"
-        - "1.95.0-dev.17"
         - "1.95.0"
         - "Older than these"
         # /generated
@@ -1175,6 +1175,7 @@ body:
         - "NetworkFlow \u00b7 Unlock pro"
         - "Nextdoor \u00b7 GmsCore support"
         - "Nextdoor \u00b7 Remove sponsored posts"
+        - "Notein \u00b7 GmsCore support"
         - "Notein \u00b7 Remove Google Play services prompt"
         - "Notein \u00b7 Unlock premium"
         - "Notesnook \u00b7 Material You theme"

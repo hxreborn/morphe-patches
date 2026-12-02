@@ -1,3 +1,9 @@
+## [1.96.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.2...v1.96.0-dev.3) (2026-12-02)
+
+### New Features
+
+* **Notein - GmsCore support:** sync notes to Google Drive ([ee8ba52](https://github.com/hxreborn/morphe-patches/commit/ee8ba520edf138d4cf7b1b9073985869d1b99871)), closes [#951](https://github.com/hxreborn/morphe-patches/issues/951)
+
 ## [1.96.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.1...v1.96.0-dev.2) (2026-12-02)
 
 ### Bug Fixes
