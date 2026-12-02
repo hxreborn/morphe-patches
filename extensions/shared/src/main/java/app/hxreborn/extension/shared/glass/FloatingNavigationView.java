@@ -457,6 +457,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             case MotionEvent.ACTION_MOVE:
                 final int index = event.findPointerIndex(this.activePointer);
                 if (index >= 0) {
+                    this.dragging |= Math.abs(event.getX(index) - this.downX) > this.touchSlop;
                     follow(event.getX(index));
                 }
                 return true;
@@ -467,7 +468,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
                 return true;
             case MotionEvent.ACTION_UP:
                 final boolean tracked = event.getPointerId(event.getActionIndex()) == this.activePointer;
-                final View item = (tracked && insideBar(event.getX(), event.getY())) ? itemAt(event.getX()) : null;
+                final View item = tracked ? releasedItem(event.getX(), event.getY()) : null;
                 release();
                 if (item != null) {
                     item.performClick();
@@ -479,6 +480,13 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             default:
                 return super.onTouchEvent(event);
         }
+    }
+
+    private View releasedItem(float x, float y) {
+        if (this.dragging) {
+            return nearestItem(x);
+        }
+        return insideBar(x, y) ? itemAt(x) : null;
     }
 
     private boolean insideBar(float x, float y) {
@@ -522,6 +530,20 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             }
         }
         return null;
+    }
+
+    private View nearestItem(float x) {
+        View nearest = null;
+        float nearestDistance = Float.MAX_VALUE;
+        for (View item : this.tabs.items()) {
+            final Rect bounds = itemRect(item);
+            final float distance = Math.max(0f, Math.max(bounds.left - x, x - (bounds.right - 1)));
+            if (distance < nearestDistance) {
+                nearest = item;
+                nearestDistance = distance;
+            }
+        }
+        return nearest;
     }
 
     private RectF boundsOf(View item) {
