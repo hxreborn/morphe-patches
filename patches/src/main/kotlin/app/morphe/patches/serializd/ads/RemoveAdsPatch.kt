@@ -10,7 +10,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.playwire.stopPlaywireSdkPatch
 import app.morphe.patches.shared.misc.extension.serializdRemoveAdsExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/serializd/AdFlags;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/serializd/ads/AdFlags;"
 
 @Suppress("unused")
 val removeAdsPatch = patch(
