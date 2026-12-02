@@ -194,8 +194,10 @@ public final class PatchesSettingsDialogTest {
     }
 
     @Test
+    @Config(shadows = EveryPatchApplied.class)
     public void showsRestartAndLaterLabelsInMixedCaseAfterReset() {
         // given
+        PatchSettings.setEnabled(AppliedPatches.AMOLED_DARK_THEME, false);
         showDialog();
         clickText("Reset to defaults");
 

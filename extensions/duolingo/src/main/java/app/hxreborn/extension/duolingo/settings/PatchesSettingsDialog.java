@@ -165,7 +165,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSection(column, "App", app);
 
         column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
-                () -> refreshContent(this.scroll), this::requestRestart)));
+                () -> refreshContent(this.scroll), this::requestRestartIfPending)));
 
         LinearLayout about = this.rows.card();
         this.rows.versionRows(about, "hx_duolingo_ic_info", "hx_duolingo_ic_patches", BuildConfig.BUNDLE_VERSION);
