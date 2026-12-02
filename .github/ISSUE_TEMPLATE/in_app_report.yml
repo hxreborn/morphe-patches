@@ -1,0 +1,183 @@
+name: 🐞 Report a bug from the app
+description: Opened by the "Report a bug" button in a patched app's patches menu, which fills in the app, patches version and device.
+title: "bug(App): "
+labels: ["bug"]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App and version
+      description: Filled in by the app. Correct it if it is wrong.
+      placeholder: Proton Mail 7.12.11
+    validations:
+      required: true
+  - type: input
+    id: patches-version
+    attributes:
+      label: Patches version
+      description: Filled in by the app.
+      placeholder: 1.95.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      description: Filled in by the app.
+      placeholder: Pixel 8, Android 15
+    validations:
+      required: true
+  - type: input
+    id: architecture
+    attributes:
+      label: Architecture
+      description: Filled in by the app.
+      placeholder: arm64-v8a
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Write a short summary after the colon in the title.
+
+        Before you file:
+
+        - Repatch on the newest release.
+        - Install the unpatched APK and repeat the steps.
+        - Search open and closed reports [here](https://github.com/hxreborn/morphe-patches/issues?q=is%3Aissue).
+  - type: dropdown
+    id: what-does-not-work
+    attributes:
+      label: What does not work
+      options:
+        - The app will not open at all
+        - The app opens, then crashes
+        - The patched feature is still locked or still shows ads
+        - The patch has no visible effect
+        - A patch does the wrong thing
+        - A patch is missing from the list in Manager
+        - Something else the app used to do stopped working
+    validations:
+      required: true
+  - type: dropdown
+    id: worked-before
+    attributes:
+      label: Did this work before
+      options:
+        - Yes, with an older patches release on the same app version
+        - No, it has never worked for me
+        - I have not checked
+    validations:
+      required: true
+  - type: dropdown
+    id: unpatched-app
+    attributes:
+      label: Does the unpatched app do the same thing
+      description: |
+        Install the stock APK and try the same steps.
+      options:
+        - The unpatched app works fine, only the patched one fails
+        - The unpatched app fails the same way
+        - I have not tried the unpatched app
+    validations:
+      required: true
+  - type: input
+    id: apk-source
+    attributes:
+      label: APK source
+      description: |
+        Link to the download if you have it. APKMirror, APKPure, Uptodown, APKCombo or APKCube. Not
+        apkmod, Softonic, HappyMod or anything else that repackages APKs.
+      placeholder: APKMirror, https://www.apkmirror.com/...
+    validations:
+      required: true
+  - type: dropdown
+    id: patched-with
+    attributes:
+      label: Patched with
+      options:
+        - Morphe Manager
+        - Morphe desktop
+        - morphe-cli
+        - A pre-patched APK from somewhere else
+    validations:
+      required: true
+  - type: input
+    id: patcher-version
+    attributes:
+      label: Manager, desktop or CLI version
+      description: |
+        The version of the tool you patched with. Manager shows it in Settings > About. Desktop and
+        CLI show it in the file name.
+      placeholder: "2.5.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: optimize-architecture
+    attributes:
+      label: "\"Optimize for device architecture\" in Manager's Advanced settings"
+      description: |
+        Turn it off and repatch before reporting.
+      options:
+        - "Off"
+        - "On"
+        - I do not know
+    validations:
+      required: true
+  - type: input
+    id: other-bundles
+    attributes:
+      label: Other bundles enabled
+      description: |
+        Other patch sources you had enabled. Blank if none.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from opening the app. Please name the screen and any patch setting you changed.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. The app's entry in Morphe Manager with its selected patches, and the problem on screen when you can see it.
+    validations:
+      required: false
+  - type: textarea
+    id: error-logs
+    attributes:
+      label: Error logs
+      description: |
+        For a crash or an app that will not open, run `adb logcat -d > log.txt` right after the problem and attach the file. Without a PC, record it with [LogFox](https://github.com/F0x1d/LogFox) and attach the export.
+        Logs are optional for other problems. Describe what happens in the fields above.
+      placeholder: Drag the log file here, or paste a link to it (Pastebin, GitHub Gist).
+    validations:
+      required: false
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: I repatched with the newest release of this bundle and it still happens.
+          required: true
+        - label: I uninstalled the app before installing the patched build.
+          required: true
+        - label: Nothing personal in my screenshots or logs.
+          required: true
