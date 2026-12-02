@@ -380,7 +380,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
                 Toast.makeText(this, RESET_FAILED, Toast.LENGTH_SHORT).show();
                 return;
             }
-            confirmRestart();
+            confirmRestartIfPending();
         });
     }
 
