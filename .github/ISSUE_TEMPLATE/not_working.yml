@@ -1,5 +1,5 @@
-name: 🔌 Patched app broken
-description: The app patched fine, but it will not open, crashes, or the patch changed nothing.
+name: 🐞 Patch misbehaves or app crashes
+description: A patch does nothing or the wrong thing, or the patched app crashes or will not open.
 title: "bug(App): "
 labels: ["bug"]
 body:
@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         Write a short summary after the colon. Triage fills in the app name from your report.
+
+        Use this one when patching finished and a patch does nothing or the wrong thing, or the app crashes or won't open.
 
         Before you file:
 
@@ -339,7 +341,6 @@ body:
         - "Moon+ Reader 10.8"
         - "Moon+ Reader (another version, type it below)"
         - "MovieBox 4.0.03.1020.03"
-        - "MovieBox 4.0.04.1127.03"
         - "MovieBox (another version, type it below)"
         - "MovieBox TV 1.2.3.1113.03"
         - "MovieBox TV (another version, type it below)"
@@ -662,12 +663,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.96.0-dev.8"
+        - "1.96.0-dev.7"
+        - "1.96.0-dev.6"
+        - "1.96.0-dev.5"
+        - "1.96.0-dev.4"
         - "1.95.0"
-        - "1.95.0-dev.18"
-        - "1.95.0-dev.17"
-        - "1.95.0-dev.16"
-        - "1.95.0-dev.15"
-        - "1.95.0-dev.14"
         - "Older than these"
         # /generated
     validations:
@@ -681,6 +682,7 @@ body:
         - The app opens, then crashes
         - The patched feature is still locked or still shows ads
         - The patch has no visible effect
+        - A patch does the wrong thing
         - A patch is missing from the list in Manager
         - Something else the app used to do stopped working
     validations:
@@ -1103,7 +1105,9 @@ body:
         - "MovieBox \u00b7 Hide BuzzBox"
         - "MovieBox \u00b7 Hide Midnight tab"
         - "MovieBox \u00b7 Hide permanent notification"
+        - "MovieBox \u00b7 Reduce background activity"
         - "MovieBox \u00b7 Remove ads"
+        - "MovieBox \u00b7 Save downloads to phone"
         - "MovieBox \u00b7 Unlock premium"
         - "MuscleWiki \u00b7 Clone app"
         - "MuscleWiki \u00b7 Clone routines"
@@ -1172,6 +1176,7 @@ body:
         - "NetworkFlow \u00b7 Unlock pro"
         - "Nextdoor \u00b7 GmsCore support"
         - "Nextdoor \u00b7 Remove sponsored posts"
+        - "Notein \u00b7 GmsCore support"
         - "Notein \u00b7 Remove Google Play services prompt"
         - "Notein \u00b7 Unlock premium"
         - "Notesnook \u00b7 Material You theme"

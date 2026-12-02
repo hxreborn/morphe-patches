@@ -1378,6 +1378,19 @@ ok = placeholder["verdict"] == blank["verdict"] == "pass" and placeholder["comme
 record(ok)
 print(f"{'ok  ' if ok else 'FAIL'} a placeholder in Steps to reproduce passes when the rest describes the problem")
 
+for version in ("2.9.0", "v1.94.0"):
+    versioned = triage(report("Showly 3.70.0").replace("### Steps to reproduce",
+                                                       f"### Manager, desktop or CLI version\n\n{version}\n\n### Steps to reproduce"))
+    ok = versioned["verdict"] == "pass" and versioned["comment"] == ""
+    record(ok)
+    print(f"{'ok  ' if ok else 'FAIL'} a dotted version {version} in the Manager version field is an answer, got {versioned['verdict']}")
+
+lone = triage(report("Showly 3.70.0").replace("### Steps to reproduce",
+                                              "### Manager, desktop or CLI version\n\n290\n\n### Steps to reproduce"))
+ok = "- The Manager, desktop or CLI version field says `290`, which isn't an answer." in lone["comment"]
+record(ok)
+print(f"{'ok  ' if ok else 'FAIL'} a bare number in the Manager version field is still a placeholder")
+
 digit = triage(report("Showly 3.70.0").replace("The paywall shows", "1"))
 letter = triage(terse("a"))
 ok = digit["verdict"] == "pass" and letter["verdict"] == "flag" and letter["labels"] == ["needs info"] \

@@ -71,6 +71,7 @@ OPTION_NOT_TRIED = "ihavenottried"
 OPTIONS_PATCH_INEFFECTIVE = (
     "thepatchedfeatureisstilllocked",
     "thepatchhasnovisibleeffect",
+    "apatchdoesthewrongthing",
     "apatchismissingfromthelistinmanager",
 )
 

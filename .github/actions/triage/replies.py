@@ -13,7 +13,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY") or os.environ.get("REPO") or "hxrebor
 NEW_ISSUE = f"https://github.com/{REPO}/issues/new?template="
 FORMS = {
     "bug_report": ("Patching failed", "patching won't start, stops with an error or the APK won't install"),
-    "not_working": ("Patched app broken", "the app crashes or a patch does nothing"),
+    "not_working": ("Patch misbehaves or app crashes", "a patch does nothing or the wrong thing, or the app crashes"),
     "feature_request": ("Feature request", "another patch for this app"),
     "app_update": ("App update request", "a newer app version"),
 }

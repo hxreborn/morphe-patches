@@ -61,6 +61,7 @@ def field(fields, *names):
 
 MIN_ANSWER_LETTERS = 8
 MIN_ANSWER_WORDS = 2
+DOTTED_VERSION = re.compile(r"v?\d+(?:\.\d+)+", re.I)
 IMAGE = re.compile(r"user-attachments/|!\[|<img\b|https?://\S+", re.I)
 MEDIA = re.compile(r"user-attachments/assets/|!\[|<img\b|<video\b|\.(?:png|jpe?g|gif|webp|mp4|mov|webm)\b", re.I)
 WORD = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]|[^\W_]+")
@@ -86,6 +87,8 @@ def asks_for_additional_feature(text):
 
 
 def is_placeholder(value):
+    if DOTTED_VERSION.fullmatch(value.strip()):
+        return False
     letters = re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", value).casefold())
     return letters in PLACEHOLDERS or letters.isdigit() or len(letters) < 2
 

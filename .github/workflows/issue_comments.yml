@@ -77,6 +77,7 @@ jobs:
           ISSUE: ${{ github.event.issue.number }}
           REPO: ${{ github.repository }}
           STATE: ${{ github.event.issue.state }}
+          CLOSED_AT: ${{ github.event.issue.closed_at }}
         run: |
           unreleased=
           fixed=
@@ -86,6 +87,9 @@ jobs:
             reviewed=$(gh api "repos/$REPO/issues/$ISSUE/comments" --paginate \
               --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- issue-triage:closed"))) | .id')
             if [ "$closer" = "github-actions[bot]" ] && [ -n "$reviewed" ]; then exit 0; fi
+            followed=$(gh api "repos/$REPO/issues/$ISSUE/comments" --paginate \
+              --jq ".[] | select((.author_association | IN(\"OWNER\", \"MEMBER\", \"COLLABORATOR\")) and .created_at > \"$CLOSED_AT\") | .id")
+            if [ -n "$followed" ]; then exit 0; fi
             closing=$(gh api "repos/$REPO/issues/$ISSUE/timeline" --paginate \
               --jq '.[] | select(.event == "closed") | (.commit_id // "-")')
             commit=$(printf '%s\n' "$closing" | tail -n 1)

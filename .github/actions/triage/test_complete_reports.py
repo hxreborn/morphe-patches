@@ -45,7 +45,7 @@ def verdict(body):
 class CompleteReports(unittest.TestCase):
     def test_accept_non_crashing_reports_without_logs(self):
         for failure in ('The patch has no visible effect', 'The patched feature is still locked or still shows ads',
-                        'A patch is missing from the list in Manager',
+                        'A patch does the wrong thing', 'A patch is missing from the list in Manager',
                         'Something else the app used to do stopped working'):
             for logs in ('None', '.', '', 'Error', 'No crash. Location exclusion does not work.',
                          'LogFox recording requires access I have not configured.'):

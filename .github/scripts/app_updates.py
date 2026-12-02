@@ -42,6 +42,7 @@ NON_DEX_PACKAGES = {
 }
 UNCHECKED_PACKAGES = {
     "com.biobird.exvee",
+    "com.community.oneroom",
     "com.darinsoft.vimo",
     "com.fengeon.resprite_desktop",
     "com.lingodeer",
