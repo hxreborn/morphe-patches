@@ -26,6 +26,7 @@ import android.view.View;
 
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
+import app.hxreborn.extension.protonmail.settings.MailSettings;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
@@ -35,6 +36,8 @@ public final class ScheduledDeletionRows {
     }
 
     public static void add(SettingsScreen screen, List<View> rows) {
+        screen.reportPatchState(MailSettings.scheduledDeletionName(),
+                ScheduledDeletionSettings.isActive(screen.activity()));
         rows.add(screen.choiceRow(PatchesIcons.AUTO_DELETE, ScheduledDeletionEditor.SETTINGS_ROW_TITLE,
                 ScheduledDeletionEditor.summary(screen.activity()),
                 screen.setting("interval_seconds", RestartPolicy.LIVE,

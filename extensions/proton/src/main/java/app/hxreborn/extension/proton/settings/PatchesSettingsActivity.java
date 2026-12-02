@@ -21,6 +21,7 @@
 package app.hxreborn.extension.proton.settings;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -63,6 +64,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     private static final int SCREEN_BOTTOM_PADDING_DP = 24;
 
+    private static final int ABOUT_CARD_TOP_MARGIN_DP = 24;
+
     private static final int SWATCH_SIZE_DP = 26;
 
     private static final int SWATCH_START_MARGIN_DP = 16;
@@ -84,6 +87,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     private int textNormColor;
 
     private int textWeakColor;
+
+    private final Map<String, RestartSetting> switchSettings = new HashMap<>();
+
+    private final Map<String, Boolean> reportedStates = new HashMap<>();
 
     private ScrollView content;
 
@@ -180,6 +187,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         }
 
         this.content.removeAllViews();
+        this.switchSettings.clear();
+        this.reportedStates.clear();
         final LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(dp(SCREEN_INSET_DP), dp(SCREEN_TOP_PADDING_DP), dp(SCREEN_INSET_DP),
@@ -203,7 +212,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         final List<View> appearanceRows = new ArrayList<>();
         addAccentColorRows(this, appearanceRows);
         if (AmoledTheme.isPatched()) {
-            appearanceRows.add(switchRow(PatchesIcons.DARK_MODE, AppliedPatches.amoledDarkThemeName(),
+            appearanceRows.add(patchSwitchRow(PatchesIcons.DARK_MODE, AppliedPatches.amoledDarkThemeName(),
                     AppliedPatches.amoledDarkThemeDescription(), AmoledTheme.isEnabled(),
                     setting(AmoledTheme.KEY, RestartPolicy.REQUIRED, AmoledTheme::isEnabled), (enabled) -> {
                         AmoledTheme.setEnabled(enabled);
@@ -218,7 +227,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
             }
         }
         if (MaterialSwitches.isPatched()) {
-            appearanceRows.add(switchRow(PatchesIcons.TOGGLE_ON, AppliedPatches.materialSwitchesName(),
+            appearanceRows.add(patchSwitchRow(PatchesIcons.TOGGLE_ON, AppliedPatches.materialSwitchesName(),
                     AppliedPatches.materialSwitchesDescription(), MaterialSwitches.isEnabled(),
                     setting(MaterialSwitches.KEY, RestartPolicy.REQUIRED, MaterialSwitches::isEnabled),
                     (enabled) -> MaterialSwitches.setEnabled(enabled)));
@@ -228,8 +237,14 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
         column.addView(rows().resetButton(this::confirmSettingsReset));
 
-        addAbout(column);
-        addAppliedPatches(column);
+        final List<View> aboutRows = new ArrayList<>();
+        addAboutRows(this, aboutRows);
+        if (aboutRows.isEmpty()) {
+            addAbout(column);
+            addAppliedPatches(column);
+        } else {
+            addCard(column, aboutRows, this.dp(ABOUT_CARD_TOP_MARGIN_DP));
+        }
 
         this.content.addView(column,
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -247,6 +262,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     public static void addLoadingIndicatorRows(PatchesSettingsActivity activity, List<View> rows) {
     }
 
+    public static void addAboutRows(PatchesSettingsActivity activity, List<View> rows) {
+    }
+
     @Override
     public View layoutSwitchRow(String iconName, String title, String summary, final String key, RestartPolicy policy) {
         return switchRow(iconName, title, summary, PatchSettings.isEnabled(key, false),
@@ -260,6 +278,15 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         return switchRow(iconName, title, summary, checked, change, onChange, true);
     }
 
+    @Override
+    public View patchSwitchRow(String iconName, String patchName, String summary, boolean checked,
+            RestartSetting change, CheckedChangeListener onChange) {
+        if (change != null) {
+            this.switchSettings.put(patchName, change);
+        }
+        return switchRow(iconName, patchName, summary, checked, change, onChange, true);
+    }
+
     private View switchRow(String iconName, String title, String summary, boolean checked, RestartSetting change,
             final CheckedChangeListener onChange, boolean enabled) {
         final LinearLayout scratch = rows().card();
@@ -271,6 +298,22 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
             disable(row);
         }
         return row;
+    }
+
+    @Override
+    public void reportPatchState(String patchName, boolean active) {
+        if (patchName != null) {
+            this.reportedStates.put(patchName, active);
+        }
+    }
+
+    public Boolean patchState(String patchName) {
+        RestartSetting setting = this.switchSettings.get(patchName);
+        Object value = (setting != null) ? setting.current() : null;
+        if (value instanceof Boolean) {
+            return (Boolean) value;
+        }
+        return this.reportedStates.get(patchName);
     }
 
     public int textNormColor() {
@@ -321,6 +364,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         return style();
     }
 
+    public app.hxreborn.extension.shared.patchesmenu.SettingsRows menuRows() {
+        return rows();
+    }
+
     public int dp(int value) {
         return PatchesTheme.dpToPx(this, value);
     }
@@ -346,11 +393,22 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         }
 
         column.addView(rows().sectionHeader(title));
+        addCard(column, sectionRows);
+    }
+
+    private void addCard(LinearLayout column, List<View> cardRows) {
+        addCard(column, cardRows, 0);
+    }
+
+    private void addCard(LinearLayout column, List<View> cardRows, int topMargin) {
         final LinearLayout group = rows().card();
-        for (View row : sectionRows) {
+        for (View row : cardRows) {
             rows().addRow(group, row);
         }
-        column.addView(group);
+        final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = topMargin;
+        column.addView(group, params);
     }
 
     private void addAbout(LinearLayout column) {

@@ -1,0 +1,121 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Additional term under GPLv3 Section 7(b): When conveying this material
+ * or modified versions, preserve this notice and credit hxreborn for this
+ * material in any Appropriate Legal Notices displayed by works containing it.
+ */
+package app.hxreborn.extension.shared.patchesmenu.about;
+
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+
+import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
+import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
+
+final class ChangeChip {
+
+    private static final String NEW = "New";
+
+    private static final String FIX = "Fix";
+
+    private static final String BUMP = "Bump";
+
+    private static final float LABEL_SP = 12f;
+
+    private static final int HEIGHT_DP = 24;
+
+    private static final int MIN_WIDTH_DP = 64;
+
+    private static final int START_PADDING_DP = 6;
+
+    private static final int END_PADDING_DP = 8;
+
+    private static final int ICON_DP = 14;
+
+    private static final int ICON_GAP_DP = 4;
+
+    private static final int RADIUS_DP = 8;
+
+    private static final float TONE = 0.18f;
+
+    private static final float SCOPE_SP = 13f;
+
+    private static final int TEXT_GAP_DP = 10;
+
+    private ChangeChip() {
+    }
+
+    static LinearLayout item(Context context, SettingsStyle style, ChangeEntry change) {
+        LinearLayout item = new LinearLayout(context);
+        item.setGravity(Gravity.CENTER_VERTICAL);
+        item.addView(create(context, style, change.type));
+        LinearLayout block = new LinearLayout(context);
+        block.setOrientation(LinearLayout.VERTICAL);
+        if (change.scope != null) {
+            block.addView(style.text(change.scope, SCOPE_SP, style.secondaryText, null));
+        }
+        block.addView(style.text(change.text, SettingsStyle.BODY_SP, style.primaryText, null));
+        LinearLayout.LayoutParams blockParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT,
+                1f);
+        blockParams.setMarginStart(style.dp(TEXT_GAP_DP));
+        item.addView(block, blockParams);
+        return item;
+    }
+
+    private static View create(Context context, SettingsStyle style, ChangeType type) {
+        Drawable icon;
+        String label;
+        switch (type) {
+            case NEW:
+                icon = AboutIcons.sparkle(style.primaryText);
+                label = NEW;
+                break;
+            case FIX:
+                icon = AboutIcons.wrench(style.primaryText);
+                label = FIX;
+                break;
+            default:
+                icon = AboutIcons.upArrow(style.primaryText);
+                label = BUMP;
+                break;
+        }
+        LinearLayout chip = new LinearLayout(context);
+        chip.setGravity(Gravity.CENTER_VERTICAL);
+        chip.setMinimumWidth(style.dp(MIN_WIDTH_DP));
+        chip.setPadding(style.dp(START_PADDING_DP), 0, style.dp(END_PADDING_DP), 0);
+        chip.setBackground(
+                style.rounded(SettingsStyle.blend(style.primaryContainer, style.primaryText, TONE), RADIUS_DP));
+        ImageView image = new ImageView(context);
+        image.setImageDrawable(icon);
+        image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        chip.addView(image, new LinearLayout.LayoutParams(style.dp(ICON_DP), style.dp(ICON_DP)));
+        LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        labelParams.setMarginStart(style.dp(ICON_GAP_DP));
+        chip.addView(style.text(label, LABEL_SP, style.primaryText, style.medium), labelParams);
+        chip.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, style.dp(HEIGHT_DP)));
+        return chip;
+    }
+
+}

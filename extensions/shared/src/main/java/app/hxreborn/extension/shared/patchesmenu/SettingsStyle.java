@@ -32,6 +32,7 @@ import android.os.Build;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -53,6 +54,8 @@ public abstract class SettingsStyle {
 
     public static final int ICON_DP = 24;
 
+    public static final int PRESSED_ALPHA = 0x1F;
+
     public static final int APP_BAR_HEIGHT_DP = 64;
 
     public static final int SCROLL_FADE_EDGE_DP = 24;
@@ -64,6 +67,8 @@ public abstract class SettingsStyle {
     private static final int BACK_ICON_INSET_DP = 12;
 
     private static final int TITLE_START_PADDING_DP = 12;
+
+    private static final int ACTION_END_PADDING_DP = 4;
 
     private static final int DARK_RIPPLE = 0x33FFFFFF;
 
@@ -80,6 +85,16 @@ public abstract class SettingsStyle {
     private static final float DARK_SECONDARY_CONTAINER_TONE = 0.24f;
 
     private static final float SURFACE_CONTAINER_TONE = 0.5f;
+
+    private static final float RED_WEIGHT = 0.299f;
+
+    private static final float GREEN_WEIGHT = 0.587f;
+
+    private static final float BLUE_WEIGHT = 0.114f;
+
+    private static final float CHANNEL_MAX = 255f;
+
+    private static final float LIGHT_BACKGROUND_LUMINANCE = 0.5f;
 
     public final boolean dark;
 
@@ -161,24 +176,39 @@ public abstract class SettingsStyle {
     }
 
     public LinearLayout appBar(String title, Runnable back) {
+        return appBar(title, back, null);
+    }
+
+    public LinearLayout appBar(String title, Runnable back, View action) {
         LinearLayout bar = new LinearLayout(this.context);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(dp(APP_BAR_START_PADDING_DP), 0, dp(SCREEN_INSET_DP), 0);
+        bar.setPadding(dp(APP_BAR_START_PADDING_DP), 0, dp((action != null) ? ACTION_END_PADDING_DP : SCREEN_INSET_DP),
+                0);
         bar.setMinimumHeight(dp(APP_BAR_HEIGHT_DP));
-        ImageView backButton = new ImageView(this.context);
-        backButton.setImageDrawable(backIcon(this.primaryText));
-        backButton.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int inset = dp(BACK_ICON_INSET_DP);
-        backButton.setPadding(inset, inset, inset, inset);
-        backButton.setContentDescription("Back");
-        backButton.setBackground(ripple(BACK_TOUCH_TARGET_DP / 2));
-        backButton.setOnClickListener((view) -> back.run());
-        bar.addView(backButton, new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP), dp(BACK_TOUCH_TARGET_DP)));
+        bar.addView(appBarAction(backIcon(this.primaryText), "Back", back),
+                new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP), dp(BACK_TOUCH_TARGET_DP)));
         TextView heading = text(title, BAR_TITLE_SP, this.primaryText, this.medium);
         heading.setPadding(dp(TITLE_START_PADDING_DP), 0, 0, 0);
         markHeading(heading);
-        bar.addView(heading);
+        if (action == null) {
+            bar.addView(heading);
+        } else {
+            bar.addView(heading, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            bar.addView(action, new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP), dp(BACK_TOUCH_TARGET_DP)));
+        }
         return bar;
+    }
+
+    public View appBarAction(Drawable icon, String description, Runnable action) {
+        ImageView button = new ImageView(this.context);
+        button.setImageDrawable(icon);
+        button.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        int inset = dp(BACK_ICON_INSET_DP);
+        button.setPadding(inset, inset, inset, inset);
+        button.setContentDescription(description);
+        button.setBackground(ripple(BACK_TOUCH_TARGET_DP / 2));
+        button.setOnClickListener((view) -> action.run());
+        return button;
     }
 
     public GradientDrawable rounded(int color, int radiusDp) {
@@ -248,13 +278,23 @@ public abstract class SettingsStyle {
                 : blend(screenBackground, accent, SECONDARY_CONTAINER_TONE);
     }
 
-    private static int blend(int from, int to, float amount) {
+    public static int blend(int from, int to, float amount) {
         return Color.rgb(mix(Color.red(from), Color.red(to), amount), mix(Color.green(from), Color.green(to), amount),
                 mix(Color.blue(from), Color.blue(to), amount));
     }
 
     private static int mix(int from, int to, float amount) {
         return Math.round(from + (to - from) * amount);
+    }
+
+    public static int colorWithAlpha(int color, int alpha) {
+        return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color));
+    }
+
+    public static int contentColorOn(int background) {
+        float luminance = (RED_WEIGHT * Color.red(background) + GREEN_WEIGHT * Color.green(background)
+                + BLUE_WEIGHT * Color.blue(background)) / CHANNEL_MAX;
+        return (luminance > LIGHT_BACKGROUND_LUMINANCE) ? Color.BLACK : Color.WHITE;
     }
 
 }

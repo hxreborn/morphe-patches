@@ -97,8 +97,18 @@ public final class RecordingSettingsScreen implements SettingsScreen {
     }
 
     @Override
+    public View patchSwitchRow(String iconName, String patchName, String summary, boolean checked,
+            RestartSetting change, CheckedChangeListener onChange) {
+        return record(iconName, patchName);
+    }
+
+    @Override
     public View layoutSwitchRow(String iconName, String title, String summary, String key, RestartPolicy policy) {
         return record(iconName, title);
+    }
+
+    @Override
+    public void reportPatchState(String patchName, boolean active) {
     }
 
     @Override

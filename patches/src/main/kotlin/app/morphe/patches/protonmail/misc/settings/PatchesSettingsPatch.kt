@@ -22,6 +22,7 @@ import app.morphe.patches.shared.misc.proton.injectBundleVersion
 import app.morphe.patches.shared.misc.proton.literalWrittenTo
 import app.morphe.patches.shared.misc.proton.MAIL_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.patchesSettingsActivityPatch
+import app.morphe.patches.shared.misc.proton.showSettingsRows
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -31,6 +32,9 @@ import com.android.tools.smali.dexlib2.builder.BuilderSwitchPayload
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import app.morphe.patches.shared.misc.extension.protonAboutExtensionPatch
+import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.patchesmenu.fillAboutInfo
 import app.morphe.patches.shared.misc.extension.protonPatchApplicationExtensionPatch
 import app.morphe.patches.shared.misc.extension.protonSettingsThemeExtensionPatch
 import app.morphe.patches.shared.misc.extension.protonSettingsExtensionPatch
@@ -68,7 +72,7 @@ private fun BuilderInstruction.branchTargets() = when {
 }
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(protonPatchApplicationExtensionPatch, protonSettingsThemeExtensionPatch, protonSettingsExtensionPatch, sharedProxyHandlerExtensionPatch)
+    dependsOn(protonPatchApplicationExtensionPatch, protonSettingsThemeExtensionPatch, protonSettingsExtensionPatch, sharedProxyHandlerExtensionPatch, protonAboutExtensionPatch)
     dependsOn(
         spoofSignaturePatch,
         patchesSettingsActivityPatch("@style/ProtonTheme.Mail", HOST_ACTIVITY, MAIL_SETTINGS_CLASS),
@@ -78,6 +82,8 @@ internal val patchesSettingsPatch = patch {
     execute {
         injectBundleVersion()
         injectAppCompatDefaultNightMode()
+        showSettingsRows("addAboutRows", "Lapp/hxreborn/extension/proton/about/AboutRows;")
+        fillAboutInfo(AppCompatibilities.PROTON_MAIL, mailCatalog(), MAIL_CHANGELOG_SCOPES, MAIL_FAMILY_SCOPES)
 
         val iconId = resourceId(ResourceType.DRAWABLE, "ic_proton_wrench")
 

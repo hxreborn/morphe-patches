@@ -1,0 +1,110 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Additional term under GPLv3 Section 7(b): When conveying this material
+ * or modified versions, preserve this notice and credit hxreborn for this
+ * material in any Appropriate Legal Notices displayed by works containing it.
+ */
+package app.hxreborn.extension.shared.patchesmenu.about;
+
+import java.util.Collections;
+
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
+import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+import app.hxreborn.extension.shared.patchesmenu.update.CheckResult;
+import app.hxreborn.extension.shared.patchesmenu.update.UpdateStatus;
+
+final class AboutPage {
+
+    static final String TITLE = "About";
+
+    static final String PATCH_STATUS = "Patch status";
+
+    static final String PATCHES = "Patches";
+
+    static final String LINKS = "Links";
+
+    private static final int CARD_TOP_MARGIN_DP = 8;
+
+    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+
+    private final AboutContent content;
+
+    private final SettingsStyle style;
+
+    private final SettingsRows rows;
+
+    private final SummaryCard card;
+
+    private AboutPage(AboutContent content) {
+        this.content = content;
+        this.style = content.host.style();
+        this.rows = content.host.rows();
+        this.card = new SummaryCard(content);
+    }
+
+    static void open(AboutContent content) {
+        AboutPage page = new AboutPage(content);
+        content.host.menu().openPage(page.create());
+    }
+
+    static View create(AboutContent content) {
+        return new AboutPage(content).create();
+    }
+
+    private View create() {
+        Activity activity = this.content.host.activity();
+        CheckResult cached = this.content.check.cached();
+        this.card.show((cached.status == UpdateStatus.NONE)
+                ? new CheckResult(UpdateStatus.CHECKING, null, Collections.emptyList(), false) : cached);
+        int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
+        LinearLayout column = new LinearLayout(activity);
+        column.setOrientation(LinearLayout.VERTICAL);
+        column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
+        column.addView(this.card, fullWidthWithTopMargin(CARD_TOP_MARGIN_DP));
+        column.addView(this.rows.sectionHeader(PATCHES));
+        column.addView(patchStatus());
+        column.addView(this.rows.sectionHeader(LINKS));
+        LinkTiles links = new LinkTiles(this.content);
+        column.addView(links.tiles());
+        column.addView(links.kofi());
+        return PageFrame.create(this.content.host, this.style.appBar(TITLE, this.content.host.menu()::closePage),
+                column);
+    }
+
+    private View patchStatus() {
+        LinearLayout group = this.rows.card();
+        LinearLayout row = IconRow.create(this.content.host, AboutIcons.checklist(this.style.secondaryText),
+                PATCH_STATUS, this.content.catalog.summary());
+        IconRow.addTrailingIcon(this.content.host, row, AboutIcons.chevron(this.style.secondaryText));
+        row.setOnClickListener((view) -> PatchStatusPage.open(this.content));
+        this.rows.addRow(group, row);
+        return group;
+    }
+
+    private LinearLayout.LayoutParams fullWidthWithTopMargin(int topMarginDp) {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = this.style.dp(topMarginDp);
+        return params;
+    }
+
+}

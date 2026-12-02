@@ -17,6 +17,11 @@ internal val protonSettingsExtensionPatch = patch {
     extendWith("extensions/hxreborn/proton-settings.mpe")
 }
 
+internal val protonAboutExtensionPatch = patch {
+    dependsOn(protonSettingsExtensionPatch, sharedPatchesAboutExtensionPatch)
+    extendWith("extensions/hxreborn/proton-about.mpe")
+}
+
 internal val protonMaterialSwitchViewExtensionPatch = patch {
     dependsOn(protonSettingsThemeExtensionPatch, sharedProxyHandlerExtensionPatch)
     extendWith("extensions/hxreborn/proton-material-switch-view.mpe")

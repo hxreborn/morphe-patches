@@ -3,6 +3,7 @@ app/hxreborn/extension/shared/patchesmenu/ChoiceAction
 app/hxreborn/extension/shared/patchesmenu/MaterialDialogStyle
 app/hxreborn/extension/shared/patchesmenu/MaterialDialogStyle$1
 app/hxreborn/extension/shared/patchesmenu/MaterialSwitch
+app/hxreborn/extension/shared/patchesmenu/MenuMotion
 app/hxreborn/extension/shared/patchesmenu/MenuConfirmation
 app/hxreborn/extension/shared/patchesmenu/MenuPages
 app/hxreborn/extension/shared/patchesmenu/MenuRestart

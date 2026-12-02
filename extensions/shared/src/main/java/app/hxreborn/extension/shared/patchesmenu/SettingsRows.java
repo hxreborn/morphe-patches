@@ -42,7 +42,7 @@ import android.widget.Toast;
 
 public abstract class SettingsRows {
 
-    private static final String LOG_TAG = "hxPatchesMenu";
+    public static final String LOG_TAG = "hxPatchesMenu";
 
     private static final int SECTION_HEADER_START_PADDING_DP = 16;
 
@@ -110,8 +110,6 @@ public abstract class SettingsRows {
 
     private static final float VALUE_MAX_WIDTH_FRACTION = 0.3f;
 
-    private static final int PRESSED_ALPHA = 0x1F;
-
     private static final int DISABLED_ICON_ALPHA = 97;
 
     private static final int ENABLED_ICON_ALPHA = 255;
@@ -147,7 +145,7 @@ public abstract class SettingsRows {
     protected SettingsRows(Context context, SettingsStyle style) {
         this.context = context;
         this.style = style;
-        this.pressed = (style.primaryText & 0x00FFFFFF) | (PRESSED_ALPHA << 24);
+        this.pressed = (style.primaryText & 0x00FFFFFF) | (SettingsStyle.PRESSED_ALPHA << 24);
     }
 
     public TextView sectionHeader(String title) {

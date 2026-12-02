@@ -20,10 +20,6 @@
  */
 package app.hxreborn.extension.proton.settings;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
@@ -36,6 +32,10 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.proton.PatchedBuild;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 @RunWith(RobolectricTestRunner.class)
 public final class AppliedPatchesTest {
@@ -89,6 +89,21 @@ public final class AppliedPatchesTest {
         assertTrue(AppliedPatches.amoledDarkTheme());
         assertTrue(AppliedPatches.hideUpgradePromotions());
         assertFalse(AppliedPatches.iconsByName().isEmpty());
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Amoled.class, PatchedBuild.Accent.class, PatchedBuild.Upselling.class,
+            PatchedBuild.Applied.class })
+    public void appliedNamesAreExactlyTheListedPatchNames() {
+        // then
+        assertEquals(new ArrayList<>(AppliedPatches.iconsByName().keySet()),
+                new ArrayList<>(AppliedPatches.appliedNames()));
+        assertEquals(5, AppliedPatches.appliedNames().size());
+    }
+
+    @Test
+    public void unpatchedBuildHasNoAppliedNames() {
+        assertTrue(AppliedPatches.appliedNames().isEmpty());
     }
 
     @Test

@@ -21,7 +21,9 @@
 package app.hxreborn.extension.proton.settings;
 
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.Set;
 
 import app.hxreborn.extension.proton.accent.AccentColor;
 import app.hxreborn.extension.proton.materialswitch.MaterialSwitches;
@@ -56,6 +58,16 @@ public final class AppliedPatches {
 
     public static boolean floatingNavigationBar() {
         return false;
+    }
+
+    public static Set<String> appliedNames() {
+        final Set<String> names = new LinkedHashSet<>();
+        for (String name : iconsByName().keySet()) {
+            if (name != null) {
+                names.add(name);
+            }
+        }
+        return names;
     }
 
     static Map<String, String> iconsByName() {
