@@ -117,6 +117,15 @@ public final class RepositoryCacheTest {
     }
 
     @Test
+    public void failureIsStoredOverAKeyOfTheWrongType() {
+        this.preferences.edit().putInt("changelog.key", 1).commit();
+
+        Assert.assertTrue(this.cache.writeFailure(PublishedFile.CHANGELOG, KEY, 1, 2L, CheckAttempts.NEVER_MS, 2L));
+
+        Assert.assertEquals(1, this.cache.read(PublishedFile.CHANGELOG, KEY).record.failures);
+    }
+
+    @Test
     public void successAfterAFailureClearsTheBackoff() {
         this.cache.writeFailure(PublishedFile.BUNDLE, KEY, 2, 5L, 5L, 1L);
 

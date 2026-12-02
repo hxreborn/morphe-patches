@@ -106,14 +106,14 @@ public final class UpdateCheck {
             deliver(this.updateListener, statusOnly(UpdateStatus.DISABLED));
             return;
         }
+        String key = cacheKey(installed);
+        CachedFile stored = this.collaborators.cache.read(PublishedFile.BUNDLE, key);
+        CheckDecision verdict = decide(PublishedFile.BUNDLE, trigger, stored);
         RunningRequest<ListenerSlot<CheckResult>> running = this.collaborators.runningBundle;
         if (running.joinRunning(this.updateListener)) {
             deliver(this.updateListener, statusOnly(UpdateStatus.CHECKING));
             return;
         }
-        String key = cacheKey(installed);
-        CachedFile stored = this.collaborators.cache.read(PublishedFile.BUNDLE, key);
-        CheckDecision verdict = decide(PublishedFile.BUNDLE, trigger, stored);
         if (verdict != CheckDecision.ALLOW) {
             deliverToWaiting(running, refusedResult(verdict, stored));
             return;
@@ -129,14 +129,14 @@ public final class UpdateCheck {
             deliver(this.changelogListener, ChangelogResult.failed());
             return;
         }
+        String key = cacheKey(installed);
+        CachedFile stored = this.collaborators.cache.read(PublishedFile.CHANGELOG, key);
+        CheckDecision verdict = decide(PublishedFile.CHANGELOG, trigger, stored);
         RunningRequest<ListenerSlot<ChangelogResult>> running = this.collaborators.runningChangelog;
         if (running.joinRunning(this.changelogListener)) {
             deliver(this.changelogListener, ChangelogResult.loading());
             return;
         }
-        String key = cacheKey(installed);
-        CachedFile stored = this.collaborators.cache.read(PublishedFile.CHANGELOG, key);
-        CheckDecision verdict = decide(PublishedFile.CHANGELOG, trigger, stored);
         if (verdict != CheckDecision.ALLOW) {
             deliverToWaiting(running, refusedChangelog(verdict, stored, installed));
             return;

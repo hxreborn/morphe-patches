@@ -337,6 +337,27 @@ public class UpdateCheckTest {
     }
 
     @Test
+    public void storedValueOfTheWrongTypeStillLetsEveryRequestFinish() {
+        this.application.getSharedPreferences("hx_patches_about", Context.MODE_PRIVATE)
+            .edit()
+            .putString("bundle.key", "dev|" + DEV_INSTALLED)
+            .putString("bundle.failures", "corrupt")
+            .commit();
+        this.transport.enqueue(FakeTransport.DEV_BUNDLE, FakeTransport.bundle(DEV_INSTALLED, ETAG));
+        UpdateCheck check = immediateCheck(DEV_INSTALLED);
+
+        check.request(CheckTrigger.AUTOMATIC);
+
+        Assert.assertEquals(Arrays.asList(UpdateStatus.CHECKING, UpdateStatus.UP_TO_DATE), statuses());
+        assertLogged("Bundle cache holds a value of the wrong type");
+        this.clock.advance(CheckPolicy.MANUAL_INTERVAL_MS);
+        this.transport.enqueue(FakeTransport.DEV_BUNDLE, FakeTransport.status(304));
+        check.request(CheckTrigger.MANUAL);
+        Assert.assertEquals(UpdateStatus.UP_TO_DATE, lastResult().status);
+        Assert.assertEquals(2, this.transport.requests.size());
+    }
+
+    @Test
     public void notModifiedReusesTheCachedResultAndSendsTheStoredEtag() {
         scriptLive(LIVE, CHANGELOG);
         UpdateCheck check = immediateCheck(DEV_INSTALLED);

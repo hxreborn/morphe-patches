@@ -27,6 +27,9 @@ import java.util.List;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.util.Log;
+
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 final class RepositoryCache {
 
@@ -68,13 +71,19 @@ final class RepositoryCache {
     }
 
     CachedFile read(PublishedFile file, String key) {
-        if (!key.equals(this.preferences.getString(name(file, KEY), null))) {
+        try {
+            if (!key.equals(this.preferences.getString(name(file, KEY), null))) {
+                return CachedFile.empty();
+            }
+            CheckAttempts record = new CheckAttempts(readLong(file, CHECKED_WALL), readLong(file, ATTEMPT_ELAPSED),
+                    this.preferences.getInt(name(file, FAILURES), 0), readLong(file, BLOCKED_UNTIL));
+            return new CachedFile(this.preferences.getString(name(file, ETAG), null),
+                    this.preferences.getString(name(file, PAYLOAD), null), record,
+                    readLong(file, SERVER_BLOCKED_UNTIL));
+        } catch (ClassCastException ex) {
+            Log.w(SettingsRows.LOG_TAG, file.name + " cache holds a value of the wrong type");
             return CachedFile.empty();
         }
-        CheckAttempts record = new CheckAttempts(readLong(file, CHECKED_WALL), readLong(file, ATTEMPT_ELAPSED),
-                this.preferences.getInt(name(file, FAILURES), 0), readLong(file, BLOCKED_UNTIL));
-        return new CachedFile(this.preferences.getString(name(file, ETAG), null),
-                this.preferences.getString(name(file, PAYLOAD), null), record, readLong(file, SERVER_BLOCKED_UNTIL));
     }
 
     boolean writeSuccess(PublishedFile file, String key, String etag, String payload, long wallMs, long elapsedMs) {
@@ -93,7 +102,7 @@ final class RepositoryCache {
     boolean writeFailure(PublishedFile file, String key, int failures, long blockedUntilWallMs,
             long serverBlockedUntilWallMs, long elapsedMs) {
         SharedPreferences.Editor editor = removeOldLayoutKeys(this.preferences.edit());
-        if (!key.equals(this.preferences.getString(name(file, KEY), null))) {
+        if (!key.equals(storedKey(file))) {
             removeFields(editor, file);
         }
         editor.putString(name(file, KEY), key);
@@ -102,6 +111,15 @@ final class RepositoryCache {
         editor.putLong(name(file, SERVER_BLOCKED_UNTIL), serverBlockedUntilWallMs);
         editor.putLong(name(file, ATTEMPT_ELAPSED), elapsedMs);
         return editor.commit();
+    }
+
+    private String storedKey(PublishedFile file) {
+        try {
+            return this.preferences.getString(name(file, KEY), null);
+        } catch (ClassCastException ex) {
+            Log.w(SettingsRows.LOG_TAG, file.name + " cache holds a value of the wrong type");
+            return null;
+        }
     }
 
     private long readLong(PublishedFile file, String field) {
