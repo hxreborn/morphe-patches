@@ -39,9 +39,9 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 
-import app.hxreborn.extension.terabox.AppliedPatches;
-import app.hxreborn.extension.terabox.EveryPatchApplied;
 import app.hxreborn.extension.terabox.PatchSettings;
+import app.hxreborn.extension.terabox.settings.AppliedPatches;
+import app.hxreborn.extension.terabox.settings.EveryPatchApplied;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 36 }, shadows = { EveryPatchApplied.class, BackupCountTest.PendingFilesQuery.class })

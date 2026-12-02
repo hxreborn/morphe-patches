@@ -40,12 +40,11 @@ import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
-import app.hxreborn.extension.terabox.AppliedPatches;
-import app.hxreborn.extension.terabox.AppliedPatches.AppliedPatch;
 import app.hxreborn.extension.terabox.BuildConfig;
 import app.hxreborn.extension.terabox.PatchSettings;
 import app.hxreborn.extension.terabox.navigation.NavigationTab;
 import app.hxreborn.extension.terabox.navigation.StartPage;
+import app.hxreborn.extension.terabox.settings.AppliedPatches.AppliedPatch;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 

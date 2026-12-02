@@ -20,8 +20,8 @@
  */
 package app.hxreborn.extension.terabox.navigation;
 
-import app.hxreborn.extension.terabox.AppliedPatches;
 import app.hxreborn.extension.terabox.PatchSettings;
+import app.hxreborn.extension.terabox.settings.AppliedPatches;
 
 @SuppressWarnings("unused")
 public enum StartPage {

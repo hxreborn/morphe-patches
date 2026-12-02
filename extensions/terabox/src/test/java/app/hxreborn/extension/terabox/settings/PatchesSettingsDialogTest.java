@@ -43,8 +43,6 @@ import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowDialog;
 
-import app.hxreborn.extension.terabox.AppliedPatches;
-import app.hxreborn.extension.terabox.EveryPatchApplied;
 import app.hxreborn.extension.terabox.PatchSettings;
 import app.hxreborn.extension.terabox.navigation.NavigationTab;
 import app.hxreborn.extension.terabox.navigation.StartPage;

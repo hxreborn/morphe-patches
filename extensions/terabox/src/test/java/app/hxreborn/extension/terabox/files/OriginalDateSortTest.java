@@ -38,9 +38,9 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
-import app.hxreborn.extension.terabox.AppliedPatches;
-import app.hxreborn.extension.terabox.EveryPatchApplied;
 import app.hxreborn.extension.terabox.PatchSettings;
+import app.hxreborn.extension.terabox.settings.AppliedPatches;
+import app.hxreborn.extension.terabox.settings.EveryPatchApplied;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 36 })

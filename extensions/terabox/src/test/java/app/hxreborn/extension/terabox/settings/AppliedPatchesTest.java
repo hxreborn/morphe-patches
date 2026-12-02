@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.terabox;
+package app.hxreborn.extension.terabox.settings;
 
 import java.util.ArrayList;
 import java.util.Arrays;
