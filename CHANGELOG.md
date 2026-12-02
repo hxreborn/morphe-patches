@@ -1,3 +1,10 @@
+## [1.95.0-dev.12](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.11...v1.95.0-dev.12) (2026-12-02)
+
+### Bug Fixes
+
+* **Network Analyzer:** confirm Tool Options reset before clearing it ([fc3660f](https://github.com/hxreborn/morphe-patches/commit/fc3660f1d67a88e82017115e7dd3aa8fd361d669))
+* **TradingView - Patches menu:** center switches on multi-line rows ([7364f94](https://github.com/hxreborn/morphe-patches/commit/7364f94d7df793ce7bd06159db2c6351c8fa5d83))
+
 ## [1.95.0-dev.11](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.10...v1.95.0-dev.11) (2026-12-02)
 
 ### Bug Fixes
