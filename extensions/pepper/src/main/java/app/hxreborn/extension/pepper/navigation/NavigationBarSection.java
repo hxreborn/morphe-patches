@@ -27,11 +27,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
-import app.hxreborn.extension.pepper.settings.PatchesSettingsRows;
-import app.hxreborn.extension.pepper.settings.PatchesSettingsStyle;
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
+import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 @SuppressWarnings("unused")
 public final class NavigationBarSection {
@@ -51,15 +51,15 @@ public final class NavigationBarSection {
 
     private final PatchesSettingsDialogBase menu;
 
-    private final PatchesSettingsStyle style;
+    private final SettingsStyle style;
 
-    private final PatchesSettingsRows rows;
+    private final SettingsRows rows;
 
     private NavigationBarSection(Activity activity, PatchesSettingsDialogBase menu) {
         this.activity = activity;
         this.menu = menu;
-        this.style = new PatchesSettingsStyle(activity);
-        this.rows = new PatchesSettingsRows(activity, this.style);
+        this.style = menu.style();
+        this.rows = menu.rows();
     }
 
     public static void addTo(ViewGroup column, PatchesSettingsDialogBase menu) {
@@ -80,7 +80,7 @@ public final class NavigationBarSection {
 
     private void addRows(LinearLayout card) {
         boolean enabled = FloatingNavigationBar.isEnabledInSettings(this.activity);
-        this.rows.switchRow(card, SWITCH_ICON, SWITCH_TITLE, SWITCH_DESCRIPTION, enabled,
+        this.rows.patchSwitchRow(card, SWITCH_ICON, SWITCH_TITLE, SWITCH_DESCRIPTION, enabled,
                 this.menu.setting(FloatingNavigationBar.ENABLED_KEY, RestartPolicy.ON_LEAVE,
                         () -> FloatingNavigationBar.isEnabledInSettings(this.activity)),
                 (checked) -> {
