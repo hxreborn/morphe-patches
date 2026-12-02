@@ -11,7 +11,9 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.reactnative.ScrollViewLayoutFingerprint
 import app.morphe.patches.shared.misc.revenuecat.InvalidateCustomerInfoCacheFingerprint
 import app.morphe.patches.shared.misc.smali.replaceStub
@@ -20,13 +22,14 @@ import app.morphe.patches.shared.misc.extension.liftoffSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.morpheLibraryCoreExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 
 internal const val LIFTOFF_PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/liftoff/PatchSettings;"
 private const val LIFTOFF_PATCH_CONTEXT_CLASS = "Lapp/hxreborn/extension/liftoff/settings/PatchContext;"
 private const val LIFTOFF_PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/liftoff/settings/PatchesMenu;"
 private const val LIFTOFF_APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/liftoff/settings/AppliedPatches;"
 private const val CACHE_INVALIDATION_REGISTERS = 0
-private val ICON_NAMES = listOf("back", "premium", "customizations", "reset", "info", "patches", "entry", "expand")
+private val ICON_NAMES = listOf("back", "premium", "customizations", "reset", "entry")
 
 internal fun markPatchApplied(key: String, patch: Patch) =
     addAppliedPatchMetadata(LIFTOFF_APPLIED_PATCHES_CLASS, key, patch)
@@ -34,7 +37,7 @@ internal fun markPatchApplied(key: String, patch: Patch) =
 internal val patchesSettingsPatch = run {
     lateinit var applicationType: String
     patch {
-    dependsOn(liftoffSettingsExtensionPatch, morpheLibraryCoreExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch, sharedDimensionsExtensionPatch)
+    dependsOn(liftoffSettingsExtensionPatch, morpheLibraryCoreExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch, sharedDimensionsExtensionPatch, sharedPatchesAboutExtensionPatch)
         dependsOn(
             patch {
                 execute {
@@ -61,6 +64,7 @@ internal val patchesSettingsPatch = run {
             },
         )
         execute {
+            addAboutRow(AppCompatibilities.LIFTOFF)
             applicationOnCreateFingerprint(applicationType).method.addInstruction(
                 0,
                 "invoke-static/range { p0 .. p0 }, $LIFTOFF_PATCH_CONTEXT_CLASS->attach(Landroid/app/Application;)V",

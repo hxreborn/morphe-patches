@@ -35,9 +35,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.liftoff.BuildConfig;
 import app.hxreborn.extension.liftoff.PatchSettings;
-import app.hxreborn.extension.liftoff.settings.AppliedPatches.AppliedPatch;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
@@ -138,14 +136,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
         LinearLayout features = this.rows.card();
         if (AppliedPatches.unlockPremium()) {
-            this.rows.switchRow(features, AppliedPatches.UNLOCK_PREMIUM_ICON, AppliedPatches.unlockPremiumName(),
+            this.rows.patchSwitchRow(features, AppliedPatches.UNLOCK_PREMIUM_ICON, AppliedPatches.unlockPremiumName(),
                     AppliedPatches.unlockPremiumDescription(), PatchSettings.isEnabled(AppliedPatches.UNLOCK_PREMIUM),
                     setting(AppliedPatches.UNLOCK_PREMIUM, RestartPolicy.REQUIRED,
                             () -> PatchSettings.isEnabled(AppliedPatches.UNLOCK_PREMIUM)),
                     (enabled) -> PatchSettings.setEnabled(AppliedPatches.UNLOCK_PREMIUM, enabled));
         }
         if (AppliedPatches.unlockCustomizations()) {
-            this.rows.switchRow(features, AppliedPatches.UNLOCK_CUSTOMIZATIONS_ICON,
+            this.rows.patchSwitchRow(features, AppliedPatches.UNLOCK_CUSTOMIZATIONS_ICON,
                     AppliedPatches.unlockCustomizationsName(), AppliedPatches.unlockCustomizationsDescription(),
                     PatchSettings.isEnabled(AppliedPatches.UNLOCK_CUSTOMIZATIONS),
                     setting(AppliedPatches.UNLOCK_CUSTOMIZATIONS, RestartPolicy.REQUIRED,
@@ -156,17 +154,18 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
         column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
                 () -> refreshContent(this.scroll), this::requestRestartIfPending)));
-
-        LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, "hx_liftoff_ic_info", "hx_liftoff_ic_patches", BuildConfig.BUNDLE_VERSION);
-        addSection(column, "About", about);
-
-        LinearLayout applied = this.rows.card();
-        for (AppliedPatch patch : AppliedPatches.applied()) {
-            this.rows.expandableRow(applied, patch.icon, patch.name, patch.description);
-        }
-        addSection(column, "Applied patches", applied);
+        this.rows.addAboutSection(column, aboutRows());
         return column;
+    }
+
+    @Override
+    public SettingsStyle style() {
+        return this.style;
+    }
+
+    @Override
+    public SettingsRows rows() {
+        return this.rows;
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {

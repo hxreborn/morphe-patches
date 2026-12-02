@@ -175,7 +175,7 @@ public final class PatchesMenuTest {
     }
 
     @Test
-    public void showsAppliedSwitchesAndAboutRows() {
+    public void showsAppliedSwitchesAndReset() {
         attachEntry();
         clickEntry();
         Dialog menu = ShadowDialog.getLatestDialog();
@@ -184,37 +184,6 @@ public final class PatchesMenuTest {
         Assert.assertNotNull(description(menu.getWindow().getDecorView(), AppliedPatches.UNLOCK_PREMIUM));
         Assert.assertNotNull(description(menu.getWindow().getDecorView(), AppliedPatches.UNLOCK_CUSTOMIZATIONS));
         Assert.assertNotNull(text(menu.getWindow().getDecorView(), "Reset to defaults"));
-        Assert.assertNotNull(text(menu.getWindow().getDecorView(), "App version"));
-        Assert.assertNotNull(text(menu.getWindow().getDecorView(), "Patch bundle"));
-    }
-
-    @Test
-    public void listsAppliedPatchesCollapsedAfterAbout() {
-        attachEntry();
-        clickEntry();
-        View menu = ShadowDialog.getLatestDialog().getWindow().getDecorView();
-
-        Assert.assertNotNull(text(menu, "Applied patches"));
-        Assert.assertNotNull(text(menu, AppliedPatches.UNLOCK_CUSTOMIZATIONS));
-        Assert.assertNotNull(text(menu, AppliedPatches.UNLOCK_PREMIUM));
-        Assert.assertEquals(View.GONE,
-                text(appliedCard(menu), EveryPatchApplied.CUSTOMIZATIONS_DESCRIPTION).getVisibility());
-        Assert.assertEquals(View.GONE, text(appliedCard(menu), EveryPatchApplied.PREMIUM_DESCRIPTION).getVisibility());
-    }
-
-    @Test
-    public void expandsAndCollapsesAppliedPatchDescription() {
-        attachEntry();
-        clickEntry();
-        View menu = ShadowDialog.getLatestDialog().getWindow().getDecorView();
-        TextView details = text(appliedCard(menu), EveryPatchApplied.PREMIUM_DESCRIPTION);
-        View row = (View) details.getParent().getParent();
-
-        row.performClick();
-        Assert.assertEquals(View.VISIBLE, details.getVisibility());
-
-        row.performClick();
-        Assert.assertEquals(View.GONE, details.getVisibility());
     }
 
     @Test
@@ -369,12 +338,6 @@ public final class PatchesMenuTest {
             }
         }
         return null;
-    }
-
-    private View appliedCard(View menu) {
-        View heading = text(menu, "Applied patches");
-        LinearLayout column = (LinearLayout) heading.getParent();
-        return column.getChildAt(column.indexOfChild(heading) + 1);
     }
 
 }

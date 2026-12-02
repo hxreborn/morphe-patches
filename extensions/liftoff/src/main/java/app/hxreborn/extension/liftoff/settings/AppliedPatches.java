@@ -20,10 +20,6 @@
  */
 package app.hxreborn.extension.liftoff.settings;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
@@ -54,22 +50,6 @@ public final class AppliedPatches {
         return metadata(key, true);
     }
 
-    public static List<AppliedPatch> applied() {
-        List<AppliedPatch> applied = new ArrayList<>();
-        add(applied, unlockPremium(), unlockPremiumName(), unlockPremiumDescription(), UNLOCK_PREMIUM_ICON);
-        add(applied, unlockCustomizations(), unlockCustomizationsName(), unlockCustomizationsDescription(),
-                UNLOCK_CUSTOMIZATIONS_ICON);
-        Collections.sort(applied, (first, second) -> first.name.compareToIgnoreCase(second.name));
-        return applied;
-    }
-
-    private static void add(List<AppliedPatch> applied, boolean patchApplied, String name, String description,
-            String icon) {
-        if (patchApplied) {
-            applied.add(new AppliedPatch(name, description, icon));
-        }
-    }
-
     public static boolean unlockPremium() {
         return isApplied("unlockPremium");
     }
@@ -92,22 +72,6 @@ public final class AppliedPatches {
 
     public static String unlockCustomizationsDescription() {
         return description("unlockCustomizations");
-    }
-
-    public static final class AppliedPatch {
-
-        public final String name;
-
-        public final String description;
-
-        public final String icon;
-
-        AppliedPatch(String name, String description, String icon) {
-            this.name = name;
-            this.description = description;
-            this.icon = icon;
-        }
-
     }
 
 }
