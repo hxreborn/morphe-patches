@@ -234,7 +234,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
             this.rows.switchRow(navigation, PatchIcons.NAVIGATION, HIDE_NAVIGATION_BAR_TITLE,
                     HIDE_NAVIGATION_BAR_SUMMARY, PatchSettings.hideNavigationBar(),
                     setting(PatchSettings.HIDE_NAVIGATION_BAR, RestartPolicy.REQUIRED,
-                            () -> PatchSettings.isEnabled(PatchSettings.HIDE_NAVIGATION_BAR)),
+                            PatchSettings::hideNavigationBar),
                     (enabled) -> {
                         this.rows.setRowEnabled(calendarRow, !enabled);
                         this.rows.setRowEnabled(appsRow, !enabled);
@@ -289,7 +289,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
                 PatchSettings.updateUnreadShortcut(this.activity);
                 refreshContent(this.scroll);
                 if (saved) {
-                    requestRestart();
+                    requestRestartIfPending();
                 }
             })
             .create();
