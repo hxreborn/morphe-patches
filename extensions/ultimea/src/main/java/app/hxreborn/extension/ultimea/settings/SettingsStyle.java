@@ -77,7 +77,7 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
         return dark ? DARK_SCREEN_BACKGROUND : LIGHT_SCREEN_BACKGROUND;
     }
 
-    private static boolean darkThemeApplied() {
+    static boolean darkThemeApplied() {
         return false;
     }
 

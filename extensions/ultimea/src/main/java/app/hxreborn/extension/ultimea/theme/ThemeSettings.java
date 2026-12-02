@@ -24,7 +24,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.List;
 
 import android.app.Activity;
 import android.content.Context;
@@ -104,10 +103,6 @@ public final class ThemeSettings {
 
     public static void addMenuRow(Activity activity, LinearLayout card) {
         new ThemeChoice((PatchesSettingsActivity) activity).addTo(card);
-    }
-
-    public static void addAppliedNames(List<String> names) {
-        names.add(PatchesSettingsActivity.DARK_THEME_NAME);
     }
 
     static int getMode(Context context) {

@@ -44,29 +44,29 @@ final class ThemeChoice {
 
     void addTo(LinearLayout card) {
         int mode = ThemeSettings.getMode(this.activity);
-        this.activity.menuRows()
+        this.activity.rows()
             .choiceRow(card, "hx_ultimea_ic_theme", "Theme", null, (mode == AMOLED) ? "AMOLED" : "Dark", this.activity
                 .setting(ThemeSettings.MODE, RestartPolicy.REQUIRED, () -> ThemeSettings.getMode(this.activity)),
                     this::show);
     }
 
     private void show(RestartSetting change) {
-        this.activity.showMenuDialog(new AlertDialog.Builder(this.activity, this.activity.dialogTheme())
-            .setTitle("Theme")
-            .setSingleChoiceItems(CHOICES, ThemeSettings.getMode(this.activity) - DARK, (dialog, which) -> {
-                int mode = which + DARK;
-                dialog.dismiss();
-                if (mode == ThemeSettings.getMode(this.activity)) {
-                    return;
-                }
-                if (ThemeSettings.setMode(this.activity, mode)) {
-                    this.activity.refreshSettings();
-                    change.changed();
-                } else {
-                    Toast.makeText(this.activity, "Could not save theme", Toast.LENGTH_SHORT).show();
-                }
-            })
-            .setNegativeButton("Cancel", null));
+        this.activity
+            .showMenuDialog(new AlertDialog.Builder(this.activity, this.activity.dialogTheme()).setTitle("Theme")
+                .setSingleChoiceItems(CHOICES, ThemeSettings.getMode(this.activity) - DARK, (dialog, which) -> {
+                    int mode = which + DARK;
+                    dialog.dismiss();
+                    if (mode == ThemeSettings.getMode(this.activity)) {
+                        return;
+                    }
+                    if (ThemeSettings.setMode(this.activity, mode)) {
+                        this.activity.refreshSettings();
+                        change.changed();
+                    } else {
+                        Toast.makeText(this.activity, "Could not save theme", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Cancel", null));
     }
 
 }

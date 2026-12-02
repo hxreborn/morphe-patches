@@ -20,8 +20,13 @@
  */
 package app.hxreborn.extension.ultimea.settings;
 
+import java.util.List;
+
 @SuppressWarnings("unused")
 public final class AppliedPatches {
+
+    private static final List<String> KEYS = List.of("disableTracking", "removeDistractions", "removePopups",
+            "stopFirmwareReminders", "xupmix", "fineEqualizer", "localEqualizerPresets", "accentColor", "darkTheme");
 
     private AppliedPatches() {
     }
@@ -30,12 +35,16 @@ public final class AppliedPatches {
         return null;
     }
 
-    public static boolean disableTracking() {
-        return metadata("disableTracking", false) != null;
+    static List<String> keys() {
+        return KEYS;
     }
 
-    public static String disableTrackingName() {
-        return metadata("disableTracking", false);
+    static String name(String key) {
+        return metadata(key, false);
+    }
+
+    public static boolean disableTracking() {
+        return metadata("disableTracking", false) != null;
     }
 
     public static boolean removeDistractions() {
@@ -66,32 +75,16 @@ public final class AppliedPatches {
         return metadata("xupmix", false) != null;
     }
 
-    public static String xupmixName() {
-        return metadata("xupmix", false);
-    }
-
     public static boolean fineEqualizer() {
         return metadata("fineEqualizer", false) != null;
-    }
-
-    public static String fineEqualizerName() {
-        return metadata("fineEqualizer", false);
     }
 
     public static boolean localEqualizerPresets() {
         return metadata("localEqualizerPresets", false) != null;
     }
 
-    public static String localEqualizerPresetsName() {
-        return metadata("localEqualizerPresets", false);
-    }
-
     public static boolean accentColor() {
         return metadata("accentColor", false) != null;
-    }
-
-    public static String accentColorName() {
-        return metadata("accentColor", false);
     }
 
 }

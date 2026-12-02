@@ -20,32 +20,22 @@
  */
 package app.hxreborn.extension.ultimea.settings;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.Collection;
 
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsetsController;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
-import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
-import app.hxreborn.extension.ultimea.BuildConfig;
 import app.hxreborn.extension.ultimea.PatchSettings;
 import app.hxreborn.extension.ultimea.theme.AccentColorDialog;
 import app.hxreborn.extension.ultimea.theme.AccentPalette;
@@ -54,17 +44,7 @@ import app.hxreborn.extension.ultimea.theme.AccentPalette;
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
-    public static final String DARK_THEME_NAME = "Dark theme";
-
-    private static final int APP_BAR_START_PADDING_DP = 4;
-
-    private static final int BACK_ICON_INSET_DP = 12;
-
-    private static final int TITLE_START_PADDING_DP = 12;
-
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
-
-    private static final String DARK_THEME_ICON = "hx_ultimea_ic_theme";
 
     private SettingsStyle style;
 
@@ -112,40 +92,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     @Override
-    protected View createScreen() {
-        View bar = appBar();
-        ScrollView scroll = new ScrollView(this);
-        scroll.addView(createContent(),
-                new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        return new PatchesSettingsPanel(this, this.style.screenBackground, bar, scroll).createContent();
-    }
-
-    private View appBar() {
-        LinearLayout bar = new LinearLayout(this);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(this.style.dp(APP_BAR_START_PADDING_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0);
-        bar.setMinimumHeight(this.style.dp(SettingsStyle.APP_BAR_HEIGHT_DP));
-
-        ImageView back = new ImageView(this);
-        back.setImageDrawable(this.style.backIcon(this.style.primaryText));
-        back.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int inset = this.style.dp(BACK_ICON_INSET_DP);
-        back.setPadding(inset, inset, inset, inset);
-        back.setContentDescription("Back");
-        back.setBackground(this.style.ripple(SettingsStyle.BACK_TOUCH_TARGET_DP / 2));
-        back.setOnClickListener((view) -> finish());
-        bar.addView(back, new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.BACK_TOUCH_TARGET_DP),
-                this.style.dp(SettingsStyle.BACK_TOUCH_TARGET_DP)));
-
-        TextView title = this.style.text(PatchesMenu.SETTINGS_ROW_TITLE, SettingsStyle.BAR_TITLE_SP,
-                this.style.primaryText, this.style.medium);
-        title.setPadding(this.style.dp(TITLE_START_PADDING_DP), 0, 0, 0);
-        SettingsStyle.markHeading(title);
-        bar.addView(title);
-        return bar;
-    }
-
-    @Override
     protected View createContent() {
         LinearLayout column = MenuLayout.createColumn(this);
         column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
@@ -158,20 +104,20 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     (change) -> AccentColorDialog.show(this, change));
         }
         if (AppliedPatches.removeDistractions()) {
-            this.rows.switchRow(app, "hx_ultimea_ic_distractions", AppliedPatches.removeDistractionsName(),
+            this.rows.patchSwitchRow(app, "hx_ultimea_ic_distractions", AppliedPatches.removeDistractionsName(),
                     "Removes social and support entries.", PatchSettings.removeDistractions(),
                     setting(PatchSettings.REMOVE_DISTRACTIONS, RestartPolicy.REQUIRED,
                             PatchSettings::removeDistractions),
                     (enabled) -> PatchSettings.setEnabled(PatchSettings.REMOVE_DISTRACTIONS, enabled));
         }
         if (AppliedPatches.removePopups()) {
-            this.rows.switchRow(app, "hx_ultimea_ic_popups", AppliedPatches.removePopupsName(),
+            this.rows.patchSwitchRow(app, "hx_ultimea_ic_popups", AppliedPatches.removePopupsName(),
                     "Removes promotions and ratings.", PatchSettings.removePopups(),
                     setting(PatchSettings.REMOVE_POPUPS, RestartPolicy.REQUIRED, PatchSettings::removePopups),
                     (enabled) -> PatchSettings.setEnabled(PatchSettings.REMOVE_POPUPS, enabled));
         }
         if (AppliedPatches.stopFirmwareReminders()) {
-            this.rows.switchRow(app, "hx_ultimea_ic_firmware", AppliedPatches.stopFirmwareRemindersName(),
+            this.rows.patchSwitchRow(app, "hx_ultimea_ic_firmware", AppliedPatches.stopFirmwareRemindersName(),
                     "Stops automatic update reminders.", PatchSettings.stopFirmwareReminders(),
                     setting(PatchSettings.STOP_FIRMWARE_REMINDERS, RestartPolicy.REQUIRED,
                             PatchSettings::stopFirmwareReminders),
@@ -181,47 +127,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
         column.addView(this.rows.resetButton(this::confirmReset));
 
-        LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, "hx_ultimea_ic_info", "hx_ultimea_ic_patches", BuildConfig.BUNDLE_VERSION);
-        addSection(column, "About", about);
-
-        Map<String, String> icons = appliedIcons();
-        List<String> names = new ArrayList<>();
-        names.addAll(icons.keySet());
-        LinearLayout applied = this.rows.card();
-        Collections.sort(names);
-        for (String name : names) {
-            this.rows.patchRow(applied, appliedIcon(icons, name), name, null);
-        }
-        addSection(column, "Applied patches", applied);
+        this.rows.addAboutSection(column, aboutRows());
         return column;
     }
 
-    private static Map<String, String> appliedIcons() {
-        Map<String, String> icons = new HashMap<>();
-        putApplied(icons, AppliedPatches.disableTrackingName(), "hx_ultimea_ic_tracking");
-        putApplied(icons, AppliedPatches.removeDistractionsName(), "hx_ultimea_ic_distractions");
-        putApplied(icons, AppliedPatches.removePopupsName(), "hx_ultimea_ic_popups");
-        putApplied(icons, AppliedPatches.stopFirmwareRemindersName(), "hx_ultimea_ic_firmware");
-        putApplied(icons, AppliedPatches.xupmixName(), "hx_ultimea_ic_xupmix");
-        putApplied(icons, AppliedPatches.fineEqualizerName(), "hx_ultimea_ic_equalizer");
-        putApplied(icons, AppliedPatches.localEqualizerPresetsName(), "hx_ultimea_ic_presets");
-        putApplied(icons, AppliedPatches.accentColorName(), "hx_ultimea_ic_accent");
-        return icons;
-    }
-
-    private static void putApplied(Map<String, String> icons, String name, String icon) {
-        if (name != null) {
-            icons.put(name, icon);
-        }
-    }
-
-    private static String appliedIcon(Map<String, String> icons, String name) {
-        return DARK_THEME_NAME.equals(name) ? DARK_THEME_ICON : icons.get(name);
-    }
-
-    public SettingsRows menuRows() {
-        return this.rows;
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
     }
 
     public void refreshSettings() {

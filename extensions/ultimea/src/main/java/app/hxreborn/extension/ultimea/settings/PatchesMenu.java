@@ -33,8 +33,6 @@ import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 @SuppressWarnings("unused")
 public final class PatchesMenu {
 
-    public static final String SETTINGS_ROW_TITLE = "hxreborn patches";
-
     private static WeakReference<Activity> resumedActivity = new WeakReference<>(null);
 
     private PatchesMenu() {
