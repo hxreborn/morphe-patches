@@ -21,7 +21,7 @@ import app.morphe.patches.shared.misc.extension.castleFullHdPlaylistExtensionPat
 import app.morphe.patches.shared.misc.extension.sharedStreamsExtensionPatch
 import app.morphe.patches.shared.misc.extension.castletvUnlockPremiumExtensionPatch
 
-private const val PREMIUM_VIP_INFO_CLASS = "Lapp/hxreborn/extension/castletv/PremiumVipInfo;"
+private const val PREMIUM_VIP_INFO_CLASS = "Lapp/hxreborn/extension/castletv/premium/PremiumVipInfo;"
 private const val VIP_INFO_CLASS = "Lcom/gxgx/base/bean/VipInfo;"
 private const val PREVIEW_PLAYLIST_CLASS = "Lapp/hxreborn/extension/castle/playlist/PreviewPlaylist;"
 private const val FULL_HD_PLAYLIST_CLASS = "Lapp/hxreborn/extension/castle/playlist/FullHdPlaylist;"
