@@ -183,21 +183,19 @@ public final class BuildTagInterceptorTest {
     }
 
     @Test
-    public void requestsTheStreamListWithoutTheAccountWhenTheNewDeviceIdGetsTheUpgradeNotice() throws IOException {
+    public void keepsTheAccountWhenTheNewDeviceIdAlsoGetsTheUpgradeNotice() throws IOException {
         // given
         Chain chain = new Chain(signedInResourceListRequest());
         chain.bodies.add(UPGRADE_NOTICE);
         chain.bodies.add(UPGRADE_NOTICE);
-        chain.bodies.add(STREAM);
 
         // when
-        Response response = intercept(chain);
+        intercept(chain);
 
         // then
-        Assertions.assertThat(chain.sent).hasSize(3);
-        Assertions.assertThat(chain.sent.get(1).header("Authorization")).isEqualTo("Bearer account");
-        Assertions.assertThat(chain.sent.get(2).header("Authorization")).isNull();
-        Assertions.assertThat(response.body().string()).isEqualTo(STREAM);
+        Assertions.assertThat(chain.sent).hasSize(2);
+        Assertions.assertThat(chain.sent)
+            .allSatisfy((sent) -> Assertions.assertThat(sent.header("Authorization")).isEqualTo("Bearer account"));
     }
 
     @Test
