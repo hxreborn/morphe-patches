@@ -25,7 +25,7 @@ import java.lang.ref.WeakReference;
 import android.app.Activity;
 import android.app.Application;
 
-import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
+import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 
 @SuppressWarnings("unused")
 public final class PatchContext {

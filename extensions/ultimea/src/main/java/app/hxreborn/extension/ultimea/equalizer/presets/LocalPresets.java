@@ -57,7 +57,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 import org.json.JSONException;
 
-import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
+import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 import app.hxreborn.extension.ultimea.equalizer.EqualizerCurve;
 import app.hxreborn.extension.ultimea.equalizer.EqualizerPreset;
 import app.hxreborn.extension.ultimea.equalizer.EqualizerPresetFile;

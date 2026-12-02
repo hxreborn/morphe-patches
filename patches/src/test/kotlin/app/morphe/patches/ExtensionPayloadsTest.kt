@@ -253,7 +253,7 @@ internal class ExtensionPayloadsTest {
 
     @Test
     fun `member check reports a called method its class no longer declares`() {
-        val nightModeType = "Lapp/hxreborn/extension/shared/NightMode;"
+        val nightModeType = "Lapp/hxreborn/extension/shared/nightmode/NightMode;"
         val nightMode = ExtensionPayloads.classes("extensions/hxreborn/shared-night-mode.mpe").single { it.type == nightModeType }
         val references = ExtensionPayloads.memberReferences("extensions/hxreborn/iiec-amoled-dark-theme.mpe")
         val called = references.filterIsInstance<MethodReference>().first { it.definingClass == nightModeType }
@@ -271,7 +271,7 @@ internal class ExtensionPayloadsTest {
 
     @Test
     fun `member check reports a called constructor its class no longer declares`() {
-        val adapterType = "Lapp/hxreborn/extension/shared/ActivityCallbacksAdapter;"
+        val adapterType = "Lapp/hxreborn/extension/shared/activitycallbacks/ActivityCallbacksAdapter;"
         val adapter = ExtensionPayloads.classes("extensions/hxreborn/shared-activity-callbacks-adapter.mpe")
             .single { it.type == adapterType }
         val (references, called) = ExtensionPayloads.resourceNames.filter { it.startsWith("extensions/hxreborn/bereal-") }

@@ -368,18 +368,18 @@ jint unlockSlots(JNIEnv *env, jbyteArray buildId, jstring slotType, jintArray la
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_app_hxreborn_extension_blossomblast_GameModifiers_executeGameCommand(JNIEnv *env, jclass, jbyteArray buildId,
+Java_app_hxreborn_extension_blossomblast_modifiers_GameModifiers_executeGameCommand(JNIEnv *env, jclass, jbyteArray buildId,
         jstring engineType, jstring engineReference, jstring command, jint sink) {
     return executeCommand(env, buildId, engineType, engineReference, command, sink);
 }
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_app_hxreborn_extension_blossomblast_GameModifiers_takeCapturedOutput(JNIEnv *env, jclass, jint sink) {
+Java_app_hxreborn_extension_blossomblast_modifiers_GameModifiers_takeCapturedOutput(JNIEnv *env, jclass, jint sink) {
     return takeCapturedOutput(env, sink);
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_app_hxreborn_extension_blossomblast_GameModifiers_unlockGameSlots(JNIEnv *env, jclass, jbyteArray buildId,
+Java_app_hxreborn_extension_blossomblast_modifiers_GameModifiers_unlockGameSlots(JNIEnv *env, jclass, jbyteArray buildId,
         jstring slotType, jintArray layout, jintArray types, jintArray levels) {
     return unlockSlots(env, buildId, slotType, layout, types, levels);
 }

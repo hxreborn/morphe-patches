@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import app.hxreborn.extension.netanalyzer.Probe;
+import app.hxreborn.extension.netanalyzer.network.Probe;
 
 public final class PingStatistics {
 

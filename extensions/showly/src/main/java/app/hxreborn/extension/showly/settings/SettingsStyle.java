@@ -24,7 +24,7 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.util.TypedValue;
 
-import app.hxreborn.extension.shared.NightMode;
+import app.hxreborn.extension.shared.nightmode.NightMode;
 
 final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 

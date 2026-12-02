@@ -32,7 +32,7 @@ import android.view.View;
 import android.widget.EditText;
 import androidx.annotation.RequiresApi;
 
-import app.hxreborn.extension.shared.NightMode;
+import app.hxreborn.extension.shared.nightmode.NightMode;
 
 public final class PatchesTheme {
 

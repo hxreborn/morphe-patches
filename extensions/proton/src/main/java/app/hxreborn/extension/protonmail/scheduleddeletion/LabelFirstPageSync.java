@@ -28,7 +28,7 @@ import java.util.concurrent.TimeUnit;
 import android.util.Log;
 
 import app.hxreborn.extension.protonmail.uniffi.UniffiCalls;
-import app.hxreborn.extension.shared.ProxyHandler;
+import app.hxreborn.extension.shared.proxy.ProxyHandler;
 
 final class LabelFirstPageSync extends ProxyHandler {
 

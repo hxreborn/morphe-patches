@@ -25,7 +25,7 @@ import java.lang.reflect.Field;
 import android.content.Context;
 import android.util.Log;
 
-import app.hxreborn.extension.netanalyzer.StaticStates;
+import app.hxreborn.extension.netanalyzer.reflect.StaticStates;
 
 @SuppressWarnings("unused")
 public final class WhoisExport implements ExportSource {

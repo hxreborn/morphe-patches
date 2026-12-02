@@ -25,7 +25,7 @@ import java.lang.reflect.Proxy;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
-import app.hxreborn.extension.shared.ProxyHandler;
+import app.hxreborn.extension.shared.proxy.ProxyHandler;
 
 public final class UniffiCalls {
 

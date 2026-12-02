@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import app.hxreborn.extension.shared.Streams;
+import app.hxreborn.extension.shared.streams.Streams;
 
 @SuppressWarnings("unused")
 public final class FullHdPlaylist {

@@ -36,8 +36,8 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.netanalyzer.HostTools;
 import app.hxreborn.extension.netanalyzer.chart.ChartView;
+import app.hxreborn.extension.netanalyzer.host.HostTools;
 import app.hxreborn.extension.netanalyzer.ui.HostScreenActivity;
 
 @TargetApi(Build.VERSION_CODES.Q)

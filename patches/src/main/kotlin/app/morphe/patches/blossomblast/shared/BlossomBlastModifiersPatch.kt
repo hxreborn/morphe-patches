@@ -20,7 +20,7 @@ import app.morphe.util.inputStreamFromBundledResource
 import com.android.tools.smali.dexlib2.Opcode
 import org.w3c.dom.Element
 
-internal const val MODIFIERS = "Lapp/hxreborn/extension/blossomblast/GameModifiers;"
+internal const val MODIFIERS = "Lapp/hxreborn/extension/blossomblast/modifiers/GameModifiers;"
 private const val GAME_LIBRARY = "lib/arm64-v8a/libBlossomFF.so"
 private class GameBuild(val sha256: String, val buildId: String)
 

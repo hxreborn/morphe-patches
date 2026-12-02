@@ -43,7 +43,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.json.JSONObject;
 
-import app.hxreborn.extension.shared.NightMode;
+import app.hxreborn.extension.shared.nightmode.NightMode;
 import app.hxreborn.extension.terabox.PatchSettings;
 
 @SuppressWarnings("unused")

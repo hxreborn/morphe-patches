@@ -30,7 +30,7 @@ import android.webkit.CookieManager;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import app.hxreborn.extension.shared.Streams;
+import app.hxreborn.extension.shared.streams.Streams;
 
 final class RaindropApi {
 

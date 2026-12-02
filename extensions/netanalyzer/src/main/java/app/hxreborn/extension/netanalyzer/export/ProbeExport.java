@@ -27,9 +27,9 @@ import java.util.Locale;
 
 import android.content.Context;
 
-import app.hxreborn.extension.netanalyzer.ExternalIp;
-import app.hxreborn.extension.netanalyzer.HostTools;
-import app.hxreborn.extension.netanalyzer.Probe;
+import app.hxreborn.extension.netanalyzer.externalip.ExternalIp;
+import app.hxreborn.extension.netanalyzer.host.HostTools;
+import app.hxreborn.extension.netanalyzer.network.Probe;
 import app.hxreborn.extension.netanalyzer.pingstatistics.PingStatistics;
 
 final class ProbeExport extends TableExport {

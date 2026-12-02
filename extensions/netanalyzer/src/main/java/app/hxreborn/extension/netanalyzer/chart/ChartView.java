@@ -31,7 +31,7 @@ import android.graphics.Path;
 import android.graphics.Rect;
 import android.view.View;
 
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 @SuppressLint("ViewConstructor")
 public final class ChartView extends View {

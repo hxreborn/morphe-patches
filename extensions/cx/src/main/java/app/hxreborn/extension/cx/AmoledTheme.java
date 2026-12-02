@@ -24,7 +24,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.SharedPreferences;
 
-import app.hxreborn.extension.shared.NightMode;
+import app.hxreborn.extension.shared.nightmode.NightMode;
 
 @SuppressWarnings("unused")
 public final class AmoledTheme {

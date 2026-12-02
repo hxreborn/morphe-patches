@@ -330,6 +330,6 @@ jint activate(jint features) {
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_app_hxreborn_extension_candycrushsaga_GameModifiers_activate(JNIEnv *, jclass, jint features) {
+Java_app_hxreborn_extension_candycrushsaga_modifiers_GameModifiers_activate(JNIEnv *, jclass, jint features) {
     return activate(features);
 }

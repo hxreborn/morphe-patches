@@ -40,7 +40,7 @@ import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 public final class FloatingNavigationView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener {
 
@@ -247,7 +247,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
                 this.indicator.slideTo(boundsOf(selected));
             }
         }
-        if (this.surface.blursBackdrop()) {
+        if (this.surface.backdropNeedsRedraw(source(), navigation)) {
             invalidate();
         }
         return true;

@@ -31,7 +31,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.netanalyzer.HostActivity;
+import app.hxreborn.extension.netanalyzer.host.HostActivity;
 import app.hxreborn.extension.netanalyzer.ui.FilledField;
 import app.hxreborn.extension.netanalyzer.ui.HostScreenActivity;
 

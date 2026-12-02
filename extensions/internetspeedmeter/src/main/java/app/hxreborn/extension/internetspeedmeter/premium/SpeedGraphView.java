@@ -28,7 +28,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.view.View;
 
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 @SuppressLint("ViewConstructor")
 final class SpeedGraphView extends View {

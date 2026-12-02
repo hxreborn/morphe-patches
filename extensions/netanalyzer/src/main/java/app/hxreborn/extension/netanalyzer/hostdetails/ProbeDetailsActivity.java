@@ -33,11 +33,11 @@ import android.text.TextUtils;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
-import app.hxreborn.extension.netanalyzer.ExternalIp;
-import app.hxreborn.extension.netanalyzer.HostActivity;
-import app.hxreborn.extension.netanalyzer.Probe;
+import app.hxreborn.extension.netanalyzer.externalip.ExternalIp;
+import app.hxreborn.extension.netanalyzer.host.HostActivity;
 import app.hxreborn.extension.netanalyzer.map.MapMarker;
 import app.hxreborn.extension.netanalyzer.map.TileMapView;
+import app.hxreborn.extension.netanalyzer.network.Probe;
 import app.hxreborn.extension.netanalyzer.ui.HostScreenActivity;
 
 @TargetApi(Build.VERSION_CODES.Q)

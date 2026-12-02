@@ -30,7 +30,7 @@ import android.content.res.Resources;
 import android.view.animation.PathInterpolator;
 
 import app.hxreborn.extension.proton.PatchSettings;
-import app.hxreborn.extension.shared.ProxyHandler;
+import app.hxreborn.extension.shared.proxy.ProxyHandler;
 
 @SuppressWarnings({ "unused", "KotlinInternalInJava" })
 public final class NavigationBarAutoHide {

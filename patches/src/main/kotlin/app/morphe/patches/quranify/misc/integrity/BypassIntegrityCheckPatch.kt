@@ -14,7 +14,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.quranifyUnlockPremiumExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/quranify/LocalApiServer;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/quranify/premium/LocalApiServer;"
 private const val NETWORK_SECURITY_CONFIG_ATTRIBUTE = "android:networkSecurityConfig"
 private const val NETWORK_SECURITY_CONFIG_NAME = "hx_quranify_network_security"
 private const val LOCAL_CLEARTEXT_CONFIG =

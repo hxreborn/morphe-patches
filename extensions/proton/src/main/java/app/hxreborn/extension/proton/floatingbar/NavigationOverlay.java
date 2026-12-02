@@ -34,7 +34,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.proton.theme.PatchesTheme;
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.glass.GlassPreview;
 
 final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
