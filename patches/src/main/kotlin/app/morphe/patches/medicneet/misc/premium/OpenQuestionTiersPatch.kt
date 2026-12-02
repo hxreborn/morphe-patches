@@ -18,7 +18,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import app.morphe.patches.shared.misc.extension.medicneetUnlockPremiumExtensionPatch
 
-private const val OPEN_TIER_RETRY_CLASS = "Lapp/hxreborn/extension/medicneet/OpenTierRetry;"
+private const val OPEN_TIER_RETRY_CLASS = "Lapp/hxreborn/extension/medicneet/premium/OpenTierRetry;"
 
 private const val TIER_FIELD = "tier"
 
