@@ -21,7 +21,7 @@ import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.connected2KeepDeletedMessagesExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/connected2/DeletedMessages;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/connected2/deleted/DeletedMessages;"
 
 @Suppress("unused")
 val keepDeletedMessagesPatch = patch(
