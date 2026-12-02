@@ -76,6 +76,10 @@ public final class FloatingNavigationBar {
         return enabled;
     }
 
+    public static int navigationTransitionMs(int stockMs) {
+        return isEnabled() ? 0 : stockMs;
+    }
+
     public static SharedPreferences preferences(Context context) {
         SharedPreferences preferences = context.getSharedPreferences(PatchSettings.PREFERENCES_NAME,
                 Context.MODE_PRIVATE);

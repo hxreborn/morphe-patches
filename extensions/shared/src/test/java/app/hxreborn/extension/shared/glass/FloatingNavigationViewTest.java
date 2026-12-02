@@ -20,7 +20,6 @@
  */
 package app.hxreborn.extension.shared.glass;
 
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -29,7 +28,6 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
-import android.os.Looper;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -39,7 +37,6 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
-import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
 @RunWith(RobolectricTestRunner.class)
@@ -65,8 +62,6 @@ public class FloatingNavigationViewTest {
     private static final int GAP_PX = 60;
 
     private static final long GESTURE_MS = 300;
-
-    private static final long RETRY_WAIT_MS = 300;
 
     @Test
     public void raiseTintWhenRequestedBlurCannotDraw() {
@@ -192,28 +187,6 @@ public class FloatingNavigationViewTest {
         Assert.assertEquals(List.of(1), bar.opened);
     }
 
-    @Test
-    public void releaseOpensTabTheHostIgnoredDuringDrag() {
-        Bar bar = bar();
-        bar.ignored.add(2);
-        bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(2), bar.centerY());
-        Assert.assertEquals(List.of(1, 2, 2), bar.opened);
-        Assert.assertTrue(bar.row.getChildAt(2).isSelected());
-    }
-
-    @Test
-    public void dragRetriesTabTheHostIgnoredAfterDelay() {
-        Bar bar = bar();
-        bar.ignored.add(1);
-        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(0), bar.centerY());
-        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1), bar.centerY());
-        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1) + 1, bar.centerY());
-        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(RETRY_WAIT_MS));
-        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1) + 2, bar.centerY());
-        Assert.assertEquals(List.of(1, 1), bar.opened);
-        Assert.assertTrue(bar.row.getChildAt(1).isSelected());
-    }
-
     private static Bar bar() {
         return new Bar();
     }
@@ -225,8 +198,6 @@ public class FloatingNavigationViewTest {
         final LinearLayout row = new LinearLayout(RuntimeEnvironment.getApplication());
 
         final List<Integer> opened = new ArrayList<>();
-
-        final List<Integer> ignored = new ArrayList<>();
 
         Bar() {
             this.row.setOrientation(LinearLayout.HORIZONTAL);
@@ -258,9 +229,6 @@ public class FloatingNavigationViewTest {
 
         void open(int tab) {
             this.opened.add(tab);
-            if (this.ignored.remove(Integer.valueOf(tab))) {
-                return;
-            }
             for (int index = 0; index < TAB_COUNT; index++) {
                 this.row.getChildAt(index).setSelected(index == tab);
             }

@@ -106,8 +106,8 @@ final class BottomTabs implements BarTabs {
     }
 
     @Override
-    public boolean opensPage(int index) {
-        return true;
+    public boolean isAction(int index) {
+        return false;
     }
 
     @Override

@@ -102,10 +102,10 @@ public class PassTabsTest {
     }
 
     @Test
-    public void itemCreateOpensNoPage() {
+    public void itemCreateIsAction() {
         PassTabs tabs = PassTabs.DEFAULT;
-        Assert.assertFalse(tabs.opensPage(tabs.tabs().indexOf(PassTab.ITEM_CREATE)));
-        Assert.assertTrue(tabs.opensPage(tabs.tabs().indexOf(PassTab.PROFILE)));
+        Assert.assertTrue(tabs.isAction(tabs.tabs().indexOf(PassTab.ITEM_CREATE)));
+        Assert.assertFalse(tabs.isAction(tabs.tabs().indexOf(PassTab.PROFILE)));
     }
 
 }

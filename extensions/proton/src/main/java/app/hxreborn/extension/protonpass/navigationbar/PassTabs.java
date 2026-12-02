@@ -109,8 +109,8 @@ final class PassTabs implements BarTabs {
     }
 
     @Override
-    public boolean opensPage(int index) {
-        return this.tabs.get(index) != PassTab.ITEM_CREATE;
+    public boolean isAction(int index) {
+        return this.tabs.get(index) == PassTab.ITEM_CREATE;
     }
 
     @Override

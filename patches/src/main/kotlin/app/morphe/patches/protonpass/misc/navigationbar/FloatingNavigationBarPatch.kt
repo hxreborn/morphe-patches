@@ -52,6 +52,7 @@ val floatingNavigationBarPatch: Patch = patch(
         installPassTabIcons()
         attachFloatingBar(MainActivityOnCreateFingerprint.method)
         hideFloatingBarUnderModalSheets()
+        removeNavigationTransitions()
         mutableClassDefBy(FLOATING_BAR_CLASS).replaceStub(
             "hiddenFraction",
             1,

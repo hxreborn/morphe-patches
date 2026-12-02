@@ -184,7 +184,7 @@ final class NavigationTabRow implements TabRowFactory {
         int color = selected ? PatchesTheme.resolveColorAttribute(context, accentAttribute(), FALLBACK_ACCENT)
                 : PatchesTheme.textWeak(context);
         item.setSelected(selected);
-        FloatingNavigationView.markAction(item, !this.tabs.opensPage(index));
+        FloatingNavigationView.markAction(item, this.tabs.isAction(index));
         ImageView icon = item.findViewById(ICON_ID);
         icon.setImageDrawable(this.tabs.icon(context, index, selected, color));
         ((TextView) item.findViewById(LABEL_ID)).setTextColor(color);

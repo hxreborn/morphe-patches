@@ -31,7 +31,6 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
-import android.os.SystemClock;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
@@ -64,8 +63,6 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     private static final float MIN_INDICATOR_ASPECT = 1.6f;
 
     private static final Object ACTION_ITEM = new Object();
-
-    private static final long SWITCH_RETRY_MS = 250;
 
     private final GlassSurface surface;
 
@@ -116,8 +113,6 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     private View pressedItem;
 
     private View switchedItem;
-
-    private long switchedAt;
 
     private int activePointer = MotionEvent.INVALID_POINTER_ID;
 
@@ -484,9 +479,9 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             case MotionEvent.ACTION_UP:
                 final boolean tracked = event.getPointerId(event.getActionIndex()) == this.activePointer;
                 final View item = tracked ? releasedItem(event.getX(), event.getY()) : null;
-                final boolean shown = item != null && item == this.switchedItem && item == selectedItem();
+                final View switched = this.switchedItem;
                 release();
-                if (item != null && !shown) {
+                if (item != null && item != switched) {
                     item.performClick();
                 }
                 return true;
@@ -537,24 +532,12 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     }
 
     private void switchTo(View item) {
-        if (item == null || item.getTag() == ACTION_ITEM || item == selectedItem()) {
-            return;
-        }
-        if (this.switchedItem == null && item == this.pressedItem) {
-            return;
-        }
-        final long now = SystemClock.uptimeMillis();
-        if (item == this.switchedItem && now - this.switchedAt < SWITCH_RETRY_MS) {
+        final View current = (this.switchedItem != null) ? this.switchedItem : this.pressedItem;
+        if (item == null || item == current || item.getTag() == ACTION_ITEM) {
             return;
         }
         this.switchedItem = item;
-        this.switchedAt = now;
         item.performClick();
-    }
-
-    private View selectedItem() {
-        final View navigation = getChildAt(0);
-        return (navigation != null) ? this.tabs.refresh(navigation) : null;
     }
 
     private void release() {
