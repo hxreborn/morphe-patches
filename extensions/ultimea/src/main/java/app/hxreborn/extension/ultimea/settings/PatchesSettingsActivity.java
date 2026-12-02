@@ -45,7 +45,6 @@ import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanel;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
-import app.hxreborn.extension.ultimea.AppliedPatches;
 import app.hxreborn.extension.ultimea.BuildConfig;
 import app.hxreborn.extension.ultimea.PatchSettings;
 import app.hxreborn.extension.ultimea.theme.AccentColorDialog;

@@ -17,8 +17,8 @@ import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterEx
 import app.morphe.patches.shared.misc.extension.sharedSignatureExtensionPatch
 import app.morphe.patches.shared.misc.extension.ultimeaSettingsExtensionPatch
 
-private const val APPLICATION_NAME = "app.hxreborn.extension.ultimea.UltimeaApplication"
-private const val APPLICATION_CLASS = "Lapp/hxreborn/extension/ultimea/UltimeaApplication;"
+private const val APPLICATION_NAME = "app.hxreborn.extension.ultimea.settings.UltimeaApplication"
+private const val APPLICATION_CLASS = "Lapp/hxreborn/extension/ultimea/settings/UltimeaApplication;"
 
 internal val spoofSignaturePatch = patch {
     dependsOn(sharedActivityCallbacksAdapterExtensionPatch, sharedSignatureExtensionPatch, ultimeaSettingsExtensionPatch)

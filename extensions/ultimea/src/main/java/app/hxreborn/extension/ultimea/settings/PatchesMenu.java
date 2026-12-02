@@ -29,7 +29,6 @@ import android.content.Intent;
 
 import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
-import app.hxreborn.extension.ultimea.AppliedPatches;
 
 @SuppressWarnings("unused")
 public final class PatchesMenu {

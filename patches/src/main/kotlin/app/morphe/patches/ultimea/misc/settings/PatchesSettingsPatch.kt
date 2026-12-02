@@ -52,7 +52,7 @@ private val icons = listOf(
 )
 
 internal fun markPatchApplied(methodName: String, patch: Patch) =
-    addAppliedPatchMetadata("${ULTIMEA_EXTENSION}AppliedPatches;", methodName, patch, withDescription = false)
+    addAppliedPatchMetadata("${ULTIMEA_EXTENSION}settings/AppliedPatches;", methodName, patch, withDescription = false)
 
 private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
 
@@ -131,7 +131,7 @@ internal val patchesSettingsPatch = patch {
                 invoke-interface { v0, v1 }, $resultType->${success.name}(Ljava/lang/Object;)V
                 return-void
                 :checkTracking
-                invoke-static {}, ${ULTIMEA_EXTENSION}AppliedPatches;->disableTracking()Z
+                invoke-static {}, ${ULTIMEA_EXTENSION}settings/AppliedPatches;->disableTracking()Z
                 move-result v0
                 if-eqz v0, :originalLogan
                 move-object/from16 v0, p2

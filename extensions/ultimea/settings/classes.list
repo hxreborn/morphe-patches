@@ -7,7 +7,7 @@ app/hxreborn/extension/ultimea/theme/AccentObserver
 app/hxreborn/extension/ultimea/theme/AccentObserver$WallpaperListener
 app/hxreborn/extension/ultimea/theme/AccentPalette
 app/hxreborn/extension/ultimea/theme/AccentPalette$Fixed
-app/hxreborn/extension/ultimea/AppliedPatches
+app/hxreborn/extension/ultimea/settings/AppliedPatches
 app/hxreborn/extension/ultimea/equalizer/ui/EqualizerStyle
 app/hxreborn/extension/ultimea/equalizer/ui/HostStyle
 app/hxreborn/extension/ultimea/settings/NativeEdits
@@ -18,7 +18,7 @@ app/hxreborn/extension/ultimea/settings/PatchesMenu$1
 app/hxreborn/extension/ultimea/settings/PatchesSettingsActivity
 app/hxreborn/extension/ultimea/settings/SettingsRows
 app/hxreborn/extension/ultimea/settings/SettingsStyle
-app/hxreborn/extension/ultimea/UltimeaApplication
+app/hxreborn/extension/ultimea/settings/UltimeaApplication
 app/hxreborn/extension/ultimea/controls/ReadbackCallbacks
 app/hxreborn/extension/ultimea/controls/XupmixFrames
 app/hxreborn/extension/ultimea/controls/XupmixReadback
