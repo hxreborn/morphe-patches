@@ -110,9 +110,7 @@ public final class PatchesMenuTest {
         this.scroll.addView(this.content);
         this.activity.setContentView(this.scroll);
         this.root = this.activity.findViewById(android.R.id.content);
-        this.root.measure(View.MeasureSpec.makeMeasureSpec(WINDOW_WIDTH_PX, View.MeasureSpec.EXACTLY),
-                View.MeasureSpec.makeMeasureSpec(WINDOW_HEIGHT_PX, View.MeasureSpec.EXACTLY));
-        this.root.layout(0, 0, WINDOW_WIDTH_PX, WINDOW_HEIGHT_PX);
+        layoutRoot();
     }
 
     @After
@@ -175,6 +173,22 @@ public final class PatchesMenuTest {
 
         Assert.assertNull(this.root.findViewWithTag(this.scroll));
         Assert.assertEquals(0, this.scroll.getPaddingBottom());
+    }
+
+    @Test
+    public void restoresEntryWhenNativeScreenReattaches() {
+        attachEntry();
+        this.root.removeView(this.scroll);
+        ShadowLooper.idleMainLooper();
+
+        this.root.addView(this.scroll);
+        layoutRoot();
+        ShadowLooper.idleMainLooper();
+        View entry = this.root.findViewWithTag(this.scroll);
+
+        Assert.assertSame(this.restoreCard, entry.getParent());
+        Assert.assertEquals(View.VISIBLE, entry.getVisibility());
+        Assert.assertEquals(ROW_HEIGHT_PX, this.legalCard.getTranslationY(), 0);
     }
 
     @Test
@@ -315,6 +329,12 @@ public final class PatchesMenuTest {
                     & WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS) != 0;
         }
         return (window.getDecorView().getSystemUiVisibility() & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
+    }
+
+    private void layoutRoot() {
+        this.root.measure(View.MeasureSpec.makeMeasureSpec(WINDOW_WIDTH_PX, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(WINDOW_HEIGHT_PX, View.MeasureSpec.EXACTLY));
+        this.root.layout(0, 0, WINDOW_WIDTH_PX, WINDOW_HEIGHT_PX);
     }
 
     private void attachEntry() {

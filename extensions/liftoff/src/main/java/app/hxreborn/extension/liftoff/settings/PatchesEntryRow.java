@@ -114,10 +114,14 @@ final class PatchesEntryRow implements ViewTreeObserver.OnGlobalLayoutListener, 
     }
 
     void attach() {
-        this.group.addView(this.row, new ViewGroup.LayoutParams(0, 0));
         this.scroll.addOnAttachStateChangeListener(this);
-        this.scroll.getViewTreeObserver().addOnGlobalLayoutListener(this);
+        addToHost();
         update();
+    }
+
+    private void addToHost() {
+        this.group.addView(this.row, new ViewGroup.LayoutParams(0, 0));
+        this.scroll.getViewTreeObserver().addOnGlobalLayoutListener(this);
     }
 
     @Override
@@ -245,13 +249,15 @@ final class PatchesEntryRow implements ViewTreeObserver.OnGlobalLayoutListener, 
     @Override
     @SuppressWarnings("NullableProblems")
     public void onViewAttachedToWindow(View view) {
+        if (this.row.getParent() == null) {
+            addToHost();
+        }
     }
 
     @Override
     @SuppressWarnings("NullableProblems")
     public void onViewDetachedFromWindow(View view) {
         this.scroll.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-        this.scroll.removeOnAttachStateChangeListener(this);
         shiftFollowing(this.group, this.anchor, 0);
         if (this.group != this.content) {
             shiftFollowing(this.content, this.group, 0);
