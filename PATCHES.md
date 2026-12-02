@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.95.1-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**693 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.96.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**693 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -410,7 +410,7 @@
 | <a id="bereal-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/ads/RemoveAdsPatch.kt) | Removes the full-screen ad at launch and sponsored BeReals in both feeds. Stops the ad networks from loading. |
 | <a id="bereal-remove-contacts-permission"></a>[**Remove contacts permission**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/privacy/RemoveContactsPermissionPatch.kt) | Stops BeReal from asking for or reading your phone's contacts. |
 | <a id="bereal-remove-friend-suggestions"></a>[**Remove friend suggestions**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/friends/RemoveFriendSuggestionsPatch.kt) | Removes suggested friends, Contacts on BeReal and popular accounts from the Friends screen and the feed. |
-| <a id="bereal-remove-late-flag"></a>[**Remove late flag**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/post/RemoveLateFlagPatch.kt) | Sends BeReals you take after the moment's window as on time. |
+| <a id="bereal-remove-late-flag"></a>[**Remove late flag**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/post/RemoveLateFlagPatch.kt) | Sends BeReals you take after the moment's window as on time. After you take a late BeReal, a toggle on the photo lets you send that post as late instead. |
 | <a id="bereal-remove-late-label"></a>[**Remove late label**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/late/RemoveLateLabelPatch.kt) | Replaces the late label on friends' BeReals with how long ago they posted. |
 | <a id="bereal-remove-promotions"></a>[**Remove promotions**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/promos/RemovePromotionsPatch.kt) | Removes Recap cards, the "How's BeReal?" review prompt, the profile completion card, the notifications banner and the music tooltip. |
 | <a id="bereal-remove-streak-prompts"></a>[**Remove streak prompts**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/streak/RemoveStreakPromptsPatch.kt) | Removes the offers to recover your streak and the Save your streak sheet. Your streak count doesn't change. |

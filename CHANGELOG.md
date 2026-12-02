@@ -1,3 +1,15 @@
+## [1.96.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.95.1-dev.1...v1.96.0-dev.1) (2026-12-02)
+
+### Bug Fixes
+
+* **BeReal - Remove late flag:** hide the toggle behind other screens ([07ad53e](https://github.com/hxreborn/morphe-patches/commit/07ad53e5f33bd8aecdd786dc33364b0430c96832))
+* **BeReal - Remove late flag:** show the toggle only on late main posts ([3c4122b](https://github.com/hxreborn/morphe-patches/commit/3c4122b77557d28d7c812239a0028f2bd2ad3a9d))
+* **BeReal - Remove late flag:** use the timer window for on time posts ([17d013c](https://github.com/hxreborn/morphe-patches/commit/17d013c5669f2bf8b908e1bfcbeb343477c37d98))
+
+### New Features
+
+* **BeReal - Remove late flag:** choose on time or late for each late post ([1f5b6cd](https://github.com/hxreborn/morphe-patches/commit/1f5b6cd438fe09e417ea574d6612868ee4a43ac9))
+
 ## [1.95.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.95.0...v1.95.1-dev.1) (2026-12-02)
 
 ### Bug Fixes
