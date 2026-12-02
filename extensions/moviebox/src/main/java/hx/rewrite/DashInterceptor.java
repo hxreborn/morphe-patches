@@ -26,10 +26,15 @@ import java.util.Set;
 
 import android.net.Uri;
 import android.util.Log;
+import hx.ads.PromotionRewriter;
 import hx.okhttp.ChainInterceptor;
+import hx.playback.PlayInfoRewriter;
+import hx.playback.ResourceListRewriter;
+import hx.premium.MemberInfoRewriter;
 import hx.source.Endpoints;
 import hx.source.MovieBoxSource;
 import hx.source.SignedResource;
+import hx.tabs.HomeTabs;
 import hx.util.Logs;
 import hx.util.Reflect;
 

@@ -28,12 +28,12 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-final class JsonTree {
+public final class JsonTree {
 
     private JsonTree() {
     }
 
-    static boolean rewriteObjects(JSONObject node, JsonObjectRewrite rewrite) throws JSONException {
+    public static boolean rewriteObjects(JSONObject node, JsonObjectRewrite rewrite) throws JSONException {
         boolean changed = rewrite.apply(node);
         for (String key : keysOf(node)) {
             changed |= rewriteChild(node.opt(key), rewrite);

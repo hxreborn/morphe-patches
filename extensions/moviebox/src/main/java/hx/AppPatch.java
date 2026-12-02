@@ -46,8 +46,8 @@ import hx.platform.Notices;
 import hx.platform.PremiumMarker;
 import hx.platform.ProcessName;
 import hx.rewrite.DashInterceptor;
-import hx.rewrite.HomeTabs;
 import hx.source.MovieBoxSource;
+import hx.tabs.HomeTabs;
 import hx.util.Logs;
 import hx.util.RetrySchedule;
 

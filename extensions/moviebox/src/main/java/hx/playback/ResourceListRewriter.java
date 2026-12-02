@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package hx.rewrite;
+package hx.playback;
 
 import android.util.Log;
 import hx.loopback.DashServer;
@@ -27,12 +27,12 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-final class ResourceListRewriter {
+public final class ResourceListRewriter {
 
     private ResourceListRewriter() {
     }
 
-    static String rewrite(String body) {
+    public static String rewrite(String body) {
         try {
             JSONObject root = new JSONObject(body);
             JSONObject data = root.optJSONObject("data");

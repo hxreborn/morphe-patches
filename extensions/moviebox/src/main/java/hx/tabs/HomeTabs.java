@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package hx.rewrite;
+package hx.tabs;
 
 import java.io.FileNotFoundException;
 import java.io.InputStream;
@@ -58,7 +58,7 @@ public final class HomeTabs {
         return tabCodes;
     }
 
-    static String withoutTabs(String body, Set<String> tabCodes) {
+    public static String withoutTabs(String body, Set<String> tabCodes) {
         try {
             JSONObject root = new JSONObject(body);
             JSONObject data = root.optJSONObject("data");

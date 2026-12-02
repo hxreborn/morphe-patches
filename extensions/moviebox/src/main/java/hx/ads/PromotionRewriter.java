@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package hx.rewrite;
+package hx.ads;
 
 import android.net.Uri;
 import android.util.Log;
@@ -27,7 +27,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-final class PromotionRewriter {
+public final class PromotionRewriter {
 
     private static final String BANNER_SECTION = "BANNER";
 
@@ -42,7 +42,7 @@ final class PromotionRewriter {
     private PromotionRewriter() {
     }
 
-    static String withoutFeedPromotions(String body) {
+    public static String withoutFeedPromotions(String body) {
         try {
             JSONObject root = new JSONObject(body);
             JSONArray sections = root.getJSONObject("data").getJSONArray("items");
@@ -57,7 +57,7 @@ final class PromotionRewriter {
         }
     }
 
-    static String withoutSkuPromotion(String body) {
+    public static String withoutSkuPromotion(String body) {
         try {
             JSONObject root = new JSONObject(body);
             if (root.isNull("data")) {

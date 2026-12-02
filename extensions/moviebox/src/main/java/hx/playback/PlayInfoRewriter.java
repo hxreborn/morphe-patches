@@ -18,28 +18,29 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package hx.rewrite;
+package hx.playback;
 
 import android.util.Log;
 import hx.loopback.DashServer;
+import hx.rewrite.JsonTree;
 import hx.source.SignedResource;
 import hx.util.Logs;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-final class PlayInfoRewriter {
+public final class PlayInfoRewriter {
 
     private static final String[] URL_FIELDS = { "url", "resourceLink", "downloadUrl", "playUrl" };
 
     private PlayInfoRewriter() {
     }
 
-    static String pointAtManifests(String body) {
+    public static String pointAtManifests(String body) {
         return rewrite(body, null, -1, -1);
     }
 
-    static String rewrite(String body, String subjectId, int season, int episode) {
+    public static String rewrite(String body, String subjectId, int season, int episode) {
         try {
             JSONObject root = new JSONObject(body);
             boolean changed = JsonTree.rewriteObjects(root,

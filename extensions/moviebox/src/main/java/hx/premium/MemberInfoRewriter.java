@@ -18,14 +18,15 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package hx.rewrite;
+package hx.premium;
 
 import android.util.Log;
+import hx.rewrite.JsonTree;
 import hx.util.Logs;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-final class MemberInfoRewriter {
+public final class MemberInfoRewriter {
 
     private static final int DAYS_LEFT = 9999;
 
@@ -34,7 +35,7 @@ final class MemberInfoRewriter {
     private MemberInfoRewriter() {
     }
 
-    static String rewrite(String body) {
+    public static String rewrite(String body) {
         try {
             JSONObject root = new JSONObject(body);
             return JsonTree.rewriteObjects(root, MemberInfoRewriter::extendMembership) ? root.toString() : body;

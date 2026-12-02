@@ -22,7 +22,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
-private const val PLAY_INFO_REWRITER = "Lhx/rewrite/TvPlayInfo;"
+private const val PLAY_INFO_REWRITER = "Lhx/quality/TvPlayInfo;"
 private const val CERTIFICATE_ASSET = "assets/hx.cer"
 private const val STRING = "Ljava/lang/String;"
 private const val BYTE_ARRAY = "[B"
