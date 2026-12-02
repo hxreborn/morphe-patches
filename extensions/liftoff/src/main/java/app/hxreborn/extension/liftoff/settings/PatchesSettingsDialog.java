@@ -156,7 +156,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
         addSection(column, "Features", features);
 
         column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
-                () -> refreshContent(this.scroll), this::requestRestart)));
+                () -> refreshContent(this.scroll), this::requestRestartIfPending)));
 
         LinearLayout about = this.rows.card();
         this.rows.versionRows(about, "hx_liftoff_ic_info", "hx_liftoff_ic_patches", BuildConfig.BUNDLE_VERSION);
