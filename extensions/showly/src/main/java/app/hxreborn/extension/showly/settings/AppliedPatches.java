@@ -22,25 +22,13 @@ package app.hxreborn.extension.showly.settings;
 
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
     private static final List<String> KEYS = Collections
         .unmodifiableList(Arrays.asList("amoledDarkTheme", "floatingNavigationBar", "unlockPremium"));
-
-    private static final String NO_ICON = "";
-
-    private static final Map<String, String> ICONS = new HashMap<>();
-
-    static {
-        ICONS.put("amoledDarkTheme", "hx_showly_ic_dark_mode");
-        ICONS.put("floatingNavigationBar", "hx_showly_ic_bottom_navigation");
-        ICONS.put("unlockPremium", "hx_showly_ic_premium");
-    }
 
     private AppliedPatches() {
     }
@@ -59,11 +47,6 @@ public final class AppliedPatches {
 
     static String description(String key) {
         return metadata(key, true);
-    }
-
-    static String icon(String key) {
-        String icon = ICONS.get(key);
-        return (icon != null) ? icon : NO_ICON;
     }
 
 }
