@@ -15,7 +15,7 @@ import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatchFor
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import app.morphe.patches.shared.misc.extension.imoGmsCoreSupportExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/imo/AccountChooser;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/imo/gms/AccountChooser;"
 
 private val accountChooserPatch = patch {
     dependsOn(imoGmsCoreSupportExtensionPatch)
