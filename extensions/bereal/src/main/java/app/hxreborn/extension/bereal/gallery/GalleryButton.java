@@ -59,6 +59,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import app.hxreborn.extension.bereal.camera.CameraScreenState;
 import app.hxreborn.extension.bereal.settings.SettingsStyle;
 import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
@@ -189,7 +190,8 @@ final class GalleryButton {
                 return;
             }
             if (active != null && active.content == content && active.cameraViewModel == cameraViewModel
-                    && active.lifecycleOwner == lifecycleOwner && content.findViewWithTag(VIEW_TAG) != null) {
+                    && (lifecycleOwner == null || active.lifecycleOwner == lifecycleOwner)
+                    && content.findViewWithTag(VIEW_TAG) != null) {
                 return;
             }
             if (active != null) {
@@ -284,7 +286,8 @@ final class GalleryButton {
     }
 
     private void showWhileCapturing() {
-        final boolean capturing = CameraScreenState.previewLive(this.cameraViewModel)
+        final boolean capturing = !CameraScreenState.reviewing(this.cameraViewModel)
+                && CameraScreenState.previewLive(this.cameraViewModel)
                 && CameraScreenState.hasVisibleViewfinder(this.content);
         if (!capturing) {
             this.album.dismiss();

@@ -46,7 +46,7 @@ val galleryPhotosPatch: Patch = patch(
     description = "Adds a gallery button to the camera for picking the back and front photo of your BeReal.",
 ) {
     compatibleWith(AppCompatibilities.BEREAL)
-    dependsOn(settingsPatch, addMediaPermissionsPatch)
+    dependsOn(settingsPatch, cameraScreenStatePatch, addMediaPermissionsPatch)
 
     execute {
         markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}gallery/GalleryPhotos;", galleryPhotosPatch)
