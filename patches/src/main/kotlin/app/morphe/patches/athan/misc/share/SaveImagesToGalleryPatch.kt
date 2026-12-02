@@ -21,7 +21,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.athanSaveImagesToGalleryExtensionPatch
 
-private const val SAVE_IMAGE_ACTIVITY = "app.hxreborn.extension.athan.SaveImageActivity"
+private const val SAVE_IMAGE_ACTIVITY = "app.hxreborn.extension.athan.share.SaveImageActivity"
 
 private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
 
