@@ -120,6 +120,65 @@ public class RestartExitTest {
 
     @Test
     @SuppressWarnings("deprecation")
+    public void activityBackFromASecondLevelPageWalksBackThroughEachLevel() {
+        TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class)
+            .setup()
+            .get();
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        View screen = content.getChildAt(0);
+        View first = new View(activity);
+        View second = new View(activity);
+        activity.openPage(first);
+        activity.openPage(second);
+
+        activity.onBackPressed();
+
+        Assertions.assertThat(activity.isFinishing()).isFalse();
+        Assertions.assertThat(content.getChildAt(0)).isSameAs(first);
+        activity.onBackPressed();
+        Assertions.assertThat(activity.isFinishing()).isFalse();
+        Assertions.assertThat(content.getChildAt(0)).isSameAs(screen);
+        activity.onBackPressed();
+        Assertions.assertThat(activity.isFinishing()).isTrue();
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    public void dialogBackFromASecondLevelPageWalksBackThroughEachLevelAndAsksWhenLeaving() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        List<RestartPrompt> prompts = new ArrayList<>();
+        int[] value = { 0 };
+        RestartReminder reminder = new RestartReminder(prompts::add, () -> value[0]++);
+        RestartSetting setting = reminder.setting("blur", RestartPolicy.ON_LEAVE, () -> value[0]);
+        MenuPages pages = new MenuPages();
+        PatchesMenuDialog dialog = new PatchesMenuDialog(activity, android.R.style.Theme_DeviceDefault_Dialog);
+        dialog.attach(reminder, pages);
+        View screen = new View(activity);
+        dialog.setContentView(screen);
+        dialog.show();
+        ViewGroup content = dialog.findViewById(android.R.id.content);
+        View first = new View(activity);
+        pages.open(content, first);
+        pages.open(content, new View(activity));
+        value[0] = 1;
+        setting.changed();
+
+        dialog.onBackPressed();
+
+        Assertions.assertThat(dialog.isShowing()).isTrue();
+        Assertions.assertThat(prompts).isEmpty();
+        Assertions.assertThat(content.getChildAt(0)).isSameAs(first);
+        dialog.onBackPressed();
+        Assertions.assertThat(prompts).isEmpty();
+        Assertions.assertThat(content.getChildAt(0)).isSameAs(screen);
+        dialog.onBackPressed();
+        Assertions.assertThat(prompts).hasSize(1);
+        prompts.get(0).later();
+        Assertions.assertThat(dialog.isShowing()).isFalse();
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
     public void dialogBackDefersDismissalUntilTheLeavePromptIsAccepted() {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         List<RestartPrompt> prompts = new ArrayList<>();

@@ -20,24 +20,25 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 import android.view.View;
 import android.view.ViewGroup;
 
 final class MenuPages {
 
+    private final Deque<View> covered = new ArrayDeque<>();
+
     private ViewGroup container;
 
-    private View screen;
-
     void open(ViewGroup container, View page) {
-        if (this.screen == null) {
-            View screen = container.getChildAt(0);
-            if (screen == null) {
-                throw new IllegalStateException("Patches menu has no screen to replace with a page");
-            }
-            this.container = container;
-            this.screen = screen;
+        View shown = container.getChildAt(0);
+        if (shown == null) {
+            throw new IllegalStateException("Patches menu has no screen to replace with a page");
         }
+        this.container = container;
+        this.covered.push(shown);
         this.container.removeAllViews();
         this.container.addView(page,
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -45,12 +46,11 @@ final class MenuPages {
     }
 
     boolean close() {
-        if (this.screen == null) {
+        if (this.covered.isEmpty()) {
             return false;
         }
         this.container.removeAllViews();
-        this.container.addView(this.screen);
-        this.screen = null;
+        this.container.addView(this.covered.pop());
         this.container.requestApplyInsets();
         return true;
     }
