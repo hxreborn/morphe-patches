@@ -109,6 +109,18 @@ public final class LoadingIndicatorView extends View {
     }
 
     @Override
+    protected void onVisibilityChanged(View changedView, int visibility) {
+        super.onVisibilityChanged(changedView, visibility);
+        updateAnimator();
+    }
+
+    @Override
+    public void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        updateAnimator();
+    }
+
+    @Override
     protected void onDetachedFromWindow() {
         this.animator.cancel();
         super.onDetachedFromWindow();
@@ -137,7 +149,8 @@ public final class LoadingIndicatorView extends View {
     }
 
     private void updateAnimator() {
-        final boolean running = this.indeterminate && isAttachedToWindow();
+        final boolean running = this.indeterminate && isAttachedToWindow() && getVisibility() == VISIBLE
+                && getWindowVisibility() == VISIBLE;
         if (running && !this.animator.isStarted()) {
             this.morphTarget = 1;
             this.morphFactor = 0f;
