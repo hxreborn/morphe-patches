@@ -60,7 +60,7 @@ public final class SettingsRowsTest {
     private View addSwitchRow(LinearLayout card) {
         RestartReminder reminder = new RestartReminder((prompt) -> this.changes++,
                 () -> org.junit.Assert.fail("Unexpected app restart"));
-        this.rows.switchRow(card, "hx_duolingo_ic_premium", KEY, KEY, "Unlocks Super and keeps energy full.",
+        this.rows.patchSwitchRow(card, "hx_duolingo_ic_premium", KEY, KEY, "Unlocks Super and keeps energy full.",
                 reminder.setting(KEY, RestartPolicy.REQUIRED, () -> PatchSettings.isEnabled(KEY, true)));
         return card.getChildAt(card.getChildCount() - 1);
     }
@@ -87,16 +87,6 @@ public final class SettingsRowsTest {
         assertEquals(Switch.class.getName(), info.getClassName());
         assertTrue(info.isCheckable());
         assertTrue(info.isChecked());
-    }
-
-    @Test
-    public void appendsAppVersionAndPatchBundleRowsAfterSwitchRow() {
-        LinearLayout card = this.rows.card();
-
-        addSwitchRow(card);
-        this.rows.versionRows(card, "hx_duolingo_ic_info", "hx_duolingo_ic_patches", "1.70.0");
-
-        assertEquals(3, card.getChildCount());
     }
 
 }

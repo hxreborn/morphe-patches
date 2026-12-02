@@ -37,7 +37,6 @@ import android.widget.RadioButton;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.duolingo.BuildConfig;
 import app.hxreborn.extension.duolingo.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
@@ -131,7 +130,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         LinearLayout learning = this.rows.card();
         if (AppliedPatches.unlockPremium()) {
             PatchSettings.Subscription subscription = PatchSettings.subscription();
-            this.rows.switchRow(learning, "hx_duolingo_ic_premium", AppliedPatches.UNLOCK_PREMIUM,
+            this.rows.patchSwitchRow(learning, "hx_duolingo_ic_premium", AppliedPatches.UNLOCK_PREMIUM,
                     AppliedPatches.unlockPremiumName(), AppliedPatches.unlockPremiumDescription(),
                     switchSetting(AppliedPatches.UNLOCK_PREMIUM, RestartPolicy.REQUIRED));
             this.rows.choiceRow(learning, "hx_duolingo_ic_subscription", SUBSCRIPTION_TITLE, subscription.description,
@@ -139,7 +138,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     this::chooseSubscription);
         }
         if (AppliedPatches.unlimitedRampUpTime()) {
-            this.rows.switchRow(learning, "hx_duolingo_ic_rampup", AppliedPatches.UNLIMITED_RAMPUP_TIME,
+            this.rows.patchSwitchRow(learning, "hx_duolingo_ic_rampup", AppliedPatches.UNLIMITED_RAMPUP_TIME,
                     AppliedPatches.unlimitedRampUpTimeName(), AppliedPatches.unlimitedRampUpTimeDescription(),
                     switchSetting(AppliedPatches.UNLIMITED_RAMPUP_TIME, RestartPolicy.LIVE));
         }
@@ -147,17 +146,17 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
         LinearLayout app = this.rows.card();
         if (AppliedPatches.amoledDarkTheme()) {
-            this.rows.switchRow(app, "hx_duolingo_ic_theme", AppliedPatches.AMOLED_DARK_THEME,
+            this.rows.patchSwitchRow(app, "hx_duolingo_ic_theme", AppliedPatches.AMOLED_DARK_THEME,
                     AppliedPatches.amoledDarkThemeName(), AppliedPatches.amoledDarkThemeDescription(),
                     switchSetting(AppliedPatches.AMOLED_DARK_THEME, RestartPolicy.REQUIRED));
         }
         if (AppliedPatches.disableDynamicAppIcon()) {
-            this.rows.switchRow(app, "hx_duolingo_ic_dynamic_icon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
+            this.rows.patchSwitchRow(app, "hx_duolingo_ic_dynamic_icon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
                     AppliedPatches.disableDynamicAppIconName(), AppliedPatches.disableDynamicAppIconDescription(),
                     switchSetting(AppliedPatches.DISABLE_DYNAMIC_APP_ICON, RestartPolicy.LIVE));
         }
         if (AppliedPatches.enableDebugMode()) {
-            this.rows.switchRow(app, "hx_duolingo_ic_debug", AppliedPatches.ENABLE_DEBUG_MODE,
+            this.rows.patchSwitchRow(app, "hx_duolingo_ic_debug", AppliedPatches.ENABLE_DEBUG_MODE,
                     AppliedPatches.enableDebugModeName(), AppliedPatches.enableDebugModeDescription(),
                     switchSetting(AppliedPatches.ENABLE_DEBUG_MODE, RestartPolicy.REQUIRED));
         }
@@ -166,10 +165,18 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
                 () -> refreshContent(this.scroll), this::requestRestartIfPending)));
 
-        LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, "hx_duolingo_ic_info", "hx_duolingo_ic_patches", BuildConfig.BUNDLE_VERSION);
-        addSection(column, "About", about);
+        this.rows.addAboutSection(column, aboutRows());
         return column;
+    }
+
+    @Override
+    public SettingsStyle style() {
+        return this.style;
+    }
+
+    @Override
+    public SettingsRows rows() {
+        return this.rows;
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {

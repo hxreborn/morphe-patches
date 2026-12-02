@@ -16,7 +16,9 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
@@ -34,6 +36,7 @@ import java.util.logging.Logger
 import app.morphe.patches.shared.misc.extension.duolingoSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.morpheLibraryCoreExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 
 internal const val DUOLINGO_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/duolingo/"
 internal const val PATCH_SETTINGS_CLASS = "${DUOLINGO_EXTENSION_PACKAGE}PatchSettings;"
@@ -52,7 +55,7 @@ private const val ROW_TITLE_SLOT = 0
 private const val ROW_POSITION_SLOT = 1
 private const val FUNCTION_TYPE = "Lkotlin/jvm/functions/Function0;"
 
-internal val ICON_RESOURCES = listOf("patches", "premium", "subscription", "dynamic_icon", "debug", "rampup", "theme", "reset", "info")
+internal val ICON_RESOURCES = listOf("premium", "subscription", "dynamic_icon", "debug", "rampup", "theme", "reset")
     .map { "hx_duolingo_ic_$it" }
 
 private val logger = Logger.getLogger("app.morphe.patches.duolingo.misc.settings")
@@ -160,7 +163,12 @@ private fun addPatchesSettingsSection() {
 }
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(duolingoSettingsExtensionPatch, morpheLibraryCoreExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch)
+    dependsOn(
+        duolingoSettingsExtensionPatch,
+        morpheLibraryCoreExtensionPatch,
+        sharedActivityCallbacksAdapterExtensionPatch,
+        sharedPatchesAboutExtensionPatch,
+    )
     dependsOn(
         patch {
             execute {
@@ -174,6 +182,7 @@ internal val patchesSettingsPatch = patch {
     )
     execute {
         attachPatchContext()
+        addAboutRow(AppCompatibilities.DUOLINGO)
         try {
             replaceSettingsStyleStubs()
             addPatchesSettingsSection()

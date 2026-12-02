@@ -33,6 +33,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import app.morphe.extension.shared.Utils;
+import hx.testing.ViewTexts;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -59,19 +60,11 @@ public final class PatchesSettingsDialogTest {
 
     private List<String> shownTexts() {
         showDialog();
-        return latestDialogTexts();
+        return ViewTexts.latestDialogTexts();
     }
 
     private void showDialog() {
         new PatchesSettingsDialog(this.activity).show();
-    }
-
-    private static List<String> latestDialogTexts() {
-        List<String> texts = new ArrayList<>();
-        for (TextView view : latestDialogTextViews()) {
-            texts.add(view.getText().toString());
-        }
-        return texts;
     }
 
     private static void clickText(String text) {
@@ -108,10 +101,9 @@ public final class PatchesSettingsDialogTest {
     }
 
     @Test
-    public void showsOnlyAboutSectionWhenNoPatchApplied() {
+    public void showsNoPatchSectionWhenNoPatchApplied() {
         List<String> texts = shownTexts();
 
-        assertTrue(texts.contains("About"));
         assertFalse(texts.contains("Learning"));
         assertFalse(texts.contains(AppliedPatches.UNLOCK_PREMIUM));
     }
@@ -139,7 +131,7 @@ public final class PatchesSettingsDialogTest {
 
         // then
         assertFalse(PatchSettings.isAmoledThemeEnabled());
-        assertTrue(latestDialogTexts().contains("Restart required"));
+        assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test
@@ -174,7 +166,7 @@ public final class PatchesSettingsDialogTest {
 
         // then
         assertEquals(PatchSettings.Subscription.MAX, PatchSettings.subscription());
-        assertTrue(latestDialogTexts().contains("Restart required"));
+        assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test
@@ -186,7 +178,7 @@ public final class PatchesSettingsDialogTest {
         clickText("Reset to defaults");
 
         // then
-        List<String> texts = latestDialogTexts();
+        List<String> texts = ViewTexts.latestDialogTexts();
         assertTrue(texts.contains("Reset"));
         assertTrue(texts.contains("Cancel"));
     }
@@ -203,7 +195,7 @@ public final class PatchesSettingsDialogTest {
         clickText("Reset");
 
         // then
-        List<String> texts = latestDialogTexts();
+        List<String> texts = ViewTexts.latestDialogTexts();
         assertTrue(texts.contains("Restart"));
         assertTrue(texts.contains("Later"));
     }
