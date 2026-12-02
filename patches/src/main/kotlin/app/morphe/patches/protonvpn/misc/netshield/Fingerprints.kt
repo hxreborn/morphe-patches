@@ -5,17 +5,20 @@
 package app.morphe.patches.protonvpn.misc.netshield
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patches.protonvpn.misc.restrictions.freeUserCheckFingerprint
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val NETSHIELD_AVAILABILITY_READ_DISTANCE = 3
 private const val NETSHIELD_RESET_READ_DISTANCE = 8
+private const val STATS_POLL_NEGATION_DISTANCE = 3
 private const val NETSHIELD_PROPERTY = "NetShield"
 private const val LOCAL_USER_SETTINGS = "Lcom/protonvpn/android/settings/data/LocalUserSettings;"
 
@@ -51,3 +54,21 @@ internal fun netShieldResetFingerprint(): Fingerprint {
         ),
     )
 }
+
+internal fun netShieldStatsPollFingerprint() = freeUserCheckFingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "L"),
+    followingFilters = arrayOf(
+        anyInstruction(
+            opcode(Opcode.XOR_INT_LIT8),
+            opcode(Opcode.XOR_INT_2ADDR),
+            location = MatchAfterWithin(STATS_POLL_NEGATION_DISTANCE),
+        ),
+        methodCall(
+            definingClass = "Ljava/lang/Boolean;",
+            name = "valueOf",
+            parameters = listOf("Z"),
+            location = MatchAfterImmediately(),
+        ),
+    ),
+)
