@@ -34,12 +34,10 @@ import android.widget.LinearLayout;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
-import app.hxreborn.extension.viber.AppliedPatches;
-import app.hxreborn.extension.viber.AppliedPatches.AppliedPatch;
 import app.hxreborn.extension.viber.BuildConfig;
-import app.hxreborn.extension.viber.PatchSetting;
 import app.hxreborn.extension.viber.PatchSettings;
 import app.hxreborn.extension.viber.folders.StartFolder;
+import app.hxreborn.extension.viber.settings.AppliedPatches.AppliedPatch;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")

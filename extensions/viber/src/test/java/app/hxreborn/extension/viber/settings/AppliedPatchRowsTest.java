@@ -37,9 +37,6 @@ import org.robolectric.annotation.GraphicsMode;
 import org.robolectric.annotation.Implements;
 import org.robolectric.annotation.Implementation;
 
-import app.hxreborn.extension.viber.AppliedPatches;
-import app.hxreborn.extension.viber.PatchSetting;
-
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 36 }, manifest = Config.NONE, shadows = AppliedPatchRowsTest.HostIcons.class)
 @SuppressWarnings("deprecation")

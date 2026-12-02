@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.viber;
+package app.hxreborn.extension.viber.settings;
 
 import org.junit.After;
 import org.junit.Assert;
@@ -30,6 +30,8 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
+
+import app.hxreborn.extension.viber.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 28, shadows = { HideImageRemixTest.AppliedImageRemix.class })

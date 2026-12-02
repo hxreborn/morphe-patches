@@ -49,8 +49,6 @@ import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
 
-import app.hxreborn.extension.viber.AppliedPatches;
-import app.hxreborn.extension.viber.PatchSetting;
 import app.hxreborn.extension.viber.PatchSettings;
 import app.hxreborn.extension.viber.folders.StartFolder;
 import app.hxreborn.extension.viber.folders.StartFolderTest;
