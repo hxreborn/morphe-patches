@@ -45,6 +45,16 @@ public class PatchesSettingsDialogBaseTest {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         PatchesSettingsDialogBase screen = new PatchesSettingsDialogBase(activity, new Dialog(activity)) {
             @Override
+            public SettingsStyle style() {
+                return null;
+            }
+
+            @Override
+            public SettingsRows rows() {
+                return null;
+            }
+
+            @Override
             protected View createContent() {
                 return new View(activity);
             }
@@ -65,6 +75,16 @@ public class PatchesSettingsDialogBaseTest {
         container.addView(new View(activity));
         int[] childrenDuringBuild = { -1 };
         PatchesSettingsDialogBase screen = new PatchesSettingsDialogBase(activity, new Dialog(activity)) {
+            @Override
+            public SettingsStyle style() {
+                return null;
+            }
+
+            @Override
+            public SettingsRows rows() {
+                return null;
+            }
+
             @Override
             protected View createContent() {
                 childrenDuringBuild[0] = container.getChildCount();

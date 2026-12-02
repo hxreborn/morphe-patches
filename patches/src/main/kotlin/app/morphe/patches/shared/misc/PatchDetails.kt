@@ -9,6 +9,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patcher.util.numberOfParameterRegisters
@@ -31,6 +32,11 @@ internal fun fillPatchDetails(
     if (descriptionMethod != null) {
         methods.single { it.name == descriptionMethod }.returnEarly(escapeString(checkNotNull(patch.description)))
     }
+}
+
+internal fun fillPatchNameIfPresent(extensionClass: String, nameMethod: String, patch: Patch) {
+    mutableClassDefByOrNull(extensionClass)?.methods?.single { it.name == nameMethod }
+        ?.returnEarly(escapeString(checkNotNull(patch.name)))
 }
 
 internal fun fillPatchMetadata(

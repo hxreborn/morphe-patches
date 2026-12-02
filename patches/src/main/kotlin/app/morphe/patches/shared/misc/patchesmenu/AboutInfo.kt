@@ -14,9 +14,9 @@ import app.morphe.patches.shared.misc.smali.forwardStub
 import com.android.tools.smali.util.StringUtils.escapeString
 
 private const val ABOUT_INFO_CLASS = "Lapp/hxreborn/extension/shared/patchesmenu/about/AboutInfo;"
-private const val SETTINGS_ACTIVITY_BASE_CLASS = "Lapp/hxreborn/extension/shared/patchesmenu/PatchesSettingsActivityBase;"
+private const val MENU_ABOUT_ROWS_CLASS = "Lapp/hxreborn/extension/shared/patchesmenu/MenuAboutRows;"
 private const val MENU_ABOUT_HOST_CLASS = "Lapp/hxreborn/extension/shared/patchesmenu/about/MenuAboutHost;"
-private const val ABOUT_ROWS_STUB = "addAboutRows"
+private const val ABOUT_ROWS_STUB = "add"
 private const val BUNDLE_VERSION_RESOURCE = "/bundle-version.txt"
 private const val PATCH_CATALOG_RESOURCE = "/patch-catalog.tsv"
 private const val CATALOG_FIELDS = 3
@@ -76,7 +76,19 @@ internal fun parseCatalog(lines: List<String>, packageName: String): List<Pair<S
 
 internal fun patchCatalog(packageName: String) = parseCatalog(patchCatalogLines, packageName)
 
-internal fun changelogScopes(compatibility: Compatibility) = listOfNotNull(compatibility.name)
+private val VARIANT_SUFFIX = Regex("""\s+\([^()]*\)$""")
+
+private val CHANGELOG_SCOPE_ALIASES = mapOf(
+    "BitTorrent" to listOf("Torrent menus"),
+    "RedReader Alpha" to listOf("RedReader"),
+    "VPN Super Unlimited Proxy" to listOf("VPN Super"),
+    "µTorrent" to listOf("Torrent menus"),
+)
+
+internal fun changelogScopes(compatibility: Compatibility): List<String> {
+    val appScope = compatibility.name?.replace(VARIANT_SUFFIX, "")?.takeIf { it.isNotBlank() } ?: return emptyList()
+    return listOf(appScope) + CHANGELOG_SCOPE_ALIASES[appScope].orEmpty()
+}
 
 internal fun familyScopes(family: String?) = listOfNotNull(SHARED_SCOPE, family)
 
@@ -105,12 +117,13 @@ internal fun fillAboutInfo(
 }
 
 internal fun addAboutRow(
-    compatibility: Compatibility,
+    vararg compatibilities: Compatibility,
     family: String? = null,
     updateCheckEnabled: Boolean = true,
-    stubClass: String = SETTINGS_ACTIVITY_BASE_CLASS,
-    hostClass: String = MENU_ABOUT_HOST_CLASS,
 ) {
-    forwardStub(stubClass, ABOUT_ROWS_STUB, hostClass)
+    val packageName = packageMetadata.packageName
+    val compatibility = compatibilities.firstOrNull { it.packageName == packageName }
+        ?: throw PatchException("No compatibility of ${compatibilities.map { it.name }} has package $packageName")
+    forwardStub(MENU_ABOUT_ROWS_CLASS, ABOUT_ROWS_STUB, MENU_ABOUT_HOST_CLASS)
     fillAboutInfo(compatibility, family, updateCheckEnabled)
 }

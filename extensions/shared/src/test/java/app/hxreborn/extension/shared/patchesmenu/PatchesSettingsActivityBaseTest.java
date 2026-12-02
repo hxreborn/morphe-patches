@@ -84,6 +84,28 @@ public class PatchesSettingsActivityBaseTest {
     }
 
     @Test
+    public void largeTopAppBarOptInAddsTheLargeTitleAboveTheContent() {
+        org.robolectric.android.controller.ActivityController<TestPatchesSettingsActivity> controller = Robolectric
+            .buildActivity(TestPatchesSettingsActivity.class);
+        controller.get().largeTopAppBar = true;
+
+        View root = controller.setup().get().getWindow().getDecorView();
+
+        Assertions.assertThat(countText(root, PatchesMenuText.MENU_TITLE)).isEqualTo(2);
+    }
+
+    @Test
+    public void smallTopAppBarShowsTheMenuTitleOnce() {
+        View root = Robolectric.buildActivity(TestPatchesSettingsActivity.class)
+            .setup()
+            .get()
+            .getWindow()
+            .getDecorView();
+
+        Assertions.assertThat(countText(root, PatchesMenuText.MENU_TITLE)).isEqualTo(1);
+    }
+
+    @Test
     public void omitOptionalPatchWhenNotApplied() {
         org.robolectric.android.controller.ActivityController<TestPatchesSettingsActivity> controller = Robolectric
             .buildActivity(TestPatchesSettingsActivity.class);
@@ -280,6 +302,17 @@ public class PatchesSettingsActivityBaseTest {
             }
         }
         return null;
+    }
+
+    private static int countText(View view, String text) {
+        int count = (view instanceof TextView && text.contentEquals(((TextView) view).getText())) ? 1 : 0;
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int index = 0; index < group.getChildCount(); index++) {
+                count += countText(group.getChildAt(index), text);
+            }
+        }
+        return count;
     }
 
 }

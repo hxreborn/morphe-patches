@@ -21,6 +21,8 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
@@ -45,7 +47,7 @@ import android.widget.Toast;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
-public abstract class PatchesSettingsActivityBase extends Activity implements SettingsMenu {
+public abstract class PatchesSettingsActivityBase extends Activity implements PatchesMenuScreen {
 
     private final RestartReminder restartReminder = new RestartReminder(this::showRestartPrompt, this::restartApp);
 
@@ -163,13 +165,25 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Se
         LinearLayout screen = MenuLayout.createColumn(this);
         screen.setBackgroundColor(this.style.screenBackground);
         screen.setOnApplyWindowInsetsListener(this::applySystemBarInsets);
-        screen.addView(this.style.appBar("hxreborn patches", this::finish));
-
         ScrollView scroll = new ScrollView(this);
-        scroll.addView(createContent(),
+        View content;
+        if (usesLargeTopAppBar()) {
+            content = addLargeTopAppBar(screen, scroll).wrapWithLargeTitle(createContent());
+        } else {
+            screen.addView(this.style.appBar(PatchesMenuText.MENU_TITLE, this::finish));
+            content = createContent();
+        }
+        scroll.addView(content,
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         MenuLayout.addWeightedContent(screen, scroll);
         return screen;
+    }
+
+    protected final LargeTopAppBar addLargeTopAppBar(LinearLayout screen, ScrollView scroll) {
+        LargeTopAppBar bar = this.style.largeTopAppBar(PatchesMenuText.MENU_TITLE, this::finish, null);
+        screen.addView(bar.pinnedRow());
+        bar.collapseOnScroll(scroll);
+        return bar;
     }
 
     @SuppressWarnings("deprecation")
@@ -185,29 +199,45 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Se
         return insets.consumeSystemWindowInsets();
     }
 
+    @Override
+    public Activity activity() {
+        return this;
+    }
+
+    @Override
     public final SettingsStyle style() {
         return this.style;
     }
 
+    @Override
     public final SettingsRows rows() {
         return this.rows;
     }
 
+    @Override
     public Set<String> appliedPatchNames() {
-        return this.rows.patchStates().names();
+        Set<String> names = this.rows.patchStates().names();
+        for (String name : extraAppliedPatchNames()) {
+            if (name != null) {
+                names.add(name);
+            }
+        }
+        return names;
     }
 
+    protected Collection<String> extraAppliedPatchNames() {
+        return Collections.emptyList();
+    }
+
+    @Override
     public boolean usesLargeTopAppBar() {
-        return false;
+        return true;
     }
 
     protected final List<View> aboutRows() {
         List<View> rows = new ArrayList<>();
-        addAboutRows(this, rows);
+        MenuAboutRows.add(this, rows);
         return rows;
-    }
-
-    public static void addAboutRows(PatchesSettingsActivityBase activity, List<View> rows) {
     }
 
     protected final void refreshContent() {

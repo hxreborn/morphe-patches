@@ -31,6 +31,7 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuAboutRows;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.TestPatchesSettingsActivity;
 
@@ -43,6 +44,10 @@ public final class MenuAboutHostTest {
     private static final String CHOICE_PATCH = "Material You accent";
 
     private static final String UNTRACKED_PATCH = "Disable analytics";
+
+    private static final String SWITCH_TITLE = "Prefer AMOLED in dark mode";
+
+    private static final String START_PAGE = "Home";
 
     private final TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class)
         .setup()
@@ -58,6 +63,15 @@ public final class MenuAboutHostTest {
 
         Assertions.assertThat(rows).hasSize(1);
         Assertions.assertThat(rows.get(0).getContentDescription().toString()).startsWith(AboutMenuRow.TITLE);
+    }
+
+    @Test
+    public void unpatchedStubAddsNoAboutRow() {
+        List<View> rows = new ArrayList<>();
+
+        MenuAboutRows.add(this.activity, rows);
+
+        Assertions.assertThat(rows).isEmpty();
     }
 
     @Test
@@ -79,6 +93,38 @@ public final class MenuAboutHostTest {
         Assertions.assertThat(this.host.switchState(SWITCH_PATCH)).isEqualTo(SwitchState.ON);
         enabled[0] = false;
         Assertions.assertThat(this.host.switchState(SWITCH_PATCH)).isEqualTo(SwitchState.OFF);
+    }
+
+    @Test
+    public void patchSwitchRowTracksThePatchNameBehindItsTitle() {
+        this.activity.rows()
+            .patchSwitchRow(this.activity.rows().card(), 0, SWITCH_PATCH, SWITCH_TITLE, "", false,
+                    this.activity.setting("switch_key", RestartPolicy.LIVE, () -> false), (checked) -> {
+                    });
+
+        Assertions.assertThat(this.host.switchState(SWITCH_PATCH)).isEqualTo(SwitchState.OFF);
+        Assertions.assertThat(this.host.switchState(SWITCH_TITLE)).isEqualTo(SwitchState.NONE);
+    }
+
+    @Test
+    public void patchChoiceRowFollowsABooleanSetting() {
+        this.activity.rows()
+            .patchChoiceRow(this.activity.rows().card(), "", CHOICE_PATCH, "", "",
+                    this.activity.setting("choice_key", RestartPolicy.LIVE, () -> false), (setting) -> {
+                    });
+
+        Assertions.assertThat(this.host.switchState(CHOICE_PATCH)).isEqualTo(SwitchState.OFF);
+    }
+
+    @Test
+    public void patchChoiceRowReportsActiveForAValueSetting() {
+        this.activity.rows()
+            .patchChoiceRow(this.activity.rows().card(), "", CHOICE_PATCH, "", START_PAGE,
+                    this.activity.setting("choice_key", RestartPolicy.LIVE, () -> START_PAGE), (setting) -> {
+                    });
+
+        Assertions.assertThat(this.host.switchState(CHOICE_PATCH)).isEqualTo(SwitchState.ON);
+        Assertions.assertThat(this.host.appliedPatchNames()).containsExactly(CHOICE_PATCH);
     }
 
     @Test
@@ -105,6 +151,15 @@ public final class MenuAboutHostTest {
     }
 
     @Test
+    public void appliedPatchNamesAppendTheExtraNames() {
+        this.activity.rows().patchStates().report(CHOICE_PATCH, true);
+        this.activity.extraPatchNames.add(UNTRACKED_PATCH);
+        this.activity.extraPatchNames.add(CHOICE_PATCH);
+
+        Assertions.assertThat(this.host.appliedPatchNames()).containsExactly(CHOICE_PATCH, UNTRACKED_PATCH);
+    }
+
+    @Test
     public void clearForgetsTrackedPatches() {
         this.activity.rows().patchStates().report(CHOICE_PATCH, true);
 
@@ -117,6 +172,13 @@ public final class MenuAboutHostTest {
     @Test
     public void usesTheSmallTopAppBarByDefault() {
         Assertions.assertThat(this.host.usesLargeTopAppBar()).isFalse();
+    }
+
+    @Test
+    public void followsTheLargeTopAppBarOfTheMenu() {
+        this.activity.largeTopAppBar = true;
+
+        Assertions.assertThat(this.host.usesLargeTopAppBar()).isTrue();
     }
 
     @Test

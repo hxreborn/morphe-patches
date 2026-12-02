@@ -20,6 +20,12 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -27,7 +33,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
-public abstract class PatchesSettingsDialogBase implements SettingsMenu {
+public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
 
     private final Activity activity;
 
@@ -54,6 +60,47 @@ public abstract class PatchesSettingsDialogBase implements SettingsMenu {
 
     protected static Dialog createMenuDialog(Activity activity, int theme) {
         return new PatchesMenuDialog(activity, theme);
+    }
+
+    @Override
+    public final Activity activity() {
+        return this.activity;
+    }
+
+    @Override
+    public SettingsStyle style() {
+        throw new UnsupportedOperationException("Patches menu dialog does not expose its style");
+    }
+
+    @Override
+    public SettingsRows rows() {
+        throw new UnsupportedOperationException("Patches menu dialog does not expose its rows");
+    }
+
+    @Override
+    public Set<String> appliedPatchNames() {
+        Set<String> names = rows().patchStates().names();
+        for (String name : extraAppliedPatchNames()) {
+            if (name != null) {
+                names.add(name);
+            }
+        }
+        return names;
+    }
+
+    protected Collection<String> extraAppliedPatchNames() {
+        return Collections.emptyList();
+    }
+
+    @Override
+    public boolean usesLargeTopAppBar() {
+        return false;
+    }
+
+    protected final List<View> aboutRows() {
+        List<View> rows = new ArrayList<>();
+        MenuAboutRows.add(this, rows);
+        return rows;
     }
 
     @Override

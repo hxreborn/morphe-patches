@@ -20,6 +20,10 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.view.View;
@@ -36,6 +40,10 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
     boolean resetRefreshes = true;
 
     String resetMessage = PatchesMenuText.RESET_DESCRIPTION;
+
+    public final List<String> extraPatchNames = new ArrayList<>();
+
+    public boolean largeTopAppBar;
 
     int confirmationTheme;
 
@@ -142,6 +150,16 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
     public int dialogTheme() {
         this.themeRequests++;
         return (this.confirmationTheme != 0) ? this.confirmationTheme : super.dialogTheme();
+    }
+
+    @Override
+    public boolean usesLargeTopAppBar() {
+        return this.largeTopAppBar;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return this.extraPatchNames;
     }
 
     @Override

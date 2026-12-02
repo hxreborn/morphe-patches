@@ -26,7 +26,7 @@ import java.util.Set;
 import android.app.Activity;
 import android.view.View;
 
-import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
@@ -34,34 +34,34 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 @SuppressWarnings("unused")
 public final class MenuAboutHost implements AboutHost {
 
-    private final PatchesSettingsActivityBase activity;
+    private final PatchesMenuScreen menu;
 
-    MenuAboutHost(PatchesSettingsActivityBase activity) {
-        this.activity = activity;
+    MenuAboutHost(PatchesMenuScreen menu) {
+        this.menu = menu;
     }
 
-    public static void add(PatchesSettingsActivityBase activity, List<View> rows) {
-        rows.add(AboutMenuRow.row(new MenuAboutHost(activity)));
+    public static void add(PatchesMenuScreen menu, List<View> rows) {
+        rows.add(AboutMenuRow.row(new MenuAboutHost(menu)));
     }
 
     @Override
     public Activity activity() {
-        return this.activity;
+        return this.menu.activity();
     }
 
     @Override
     public SettingsMenu menu() {
-        return this.activity;
+        return this.menu;
     }
 
     @Override
     public SettingsStyle style() {
-        return this.activity.style();
+        return this.menu.style();
     }
 
     @Override
     public SettingsRows rows() {
-        return this.activity.rows();
+        return this.menu.rows();
     }
 
     @Override
@@ -71,17 +71,17 @@ public final class MenuAboutHost implements AboutHost {
 
     @Override
     public Set<String> appliedPatchNames() {
-        return this.activity.appliedPatchNames();
+        return this.menu.appliedPatchNames();
     }
 
     @Override
     public SwitchState switchState(String patchName) {
-        return SwitchState.of(this.activity.rows().patchStates().state(patchName));
+        return SwitchState.of(this.menu.rows().patchStates().state(patchName));
     }
 
     @Override
     public boolean usesLargeTopAppBar() {
-        return this.activity.usesLargeTopAppBar();
+        return this.menu.usesLargeTopAppBar();
     }
 
 }

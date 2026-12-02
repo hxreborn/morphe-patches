@@ -18,7 +18,6 @@ import app.morphe.patches.protonmail.misc.taphighlight.removeWebTapHighlightPatc
 import app.morphe.patches.shared.misc.proton.PATCHES_MENU_CLASS
 import app.morphe.patches.shared.misc.proton.SETTINGS_ROW_TITLE
 import app.morphe.patches.shared.misc.proton.injectAppCompatDefaultNightMode
-import app.morphe.patches.shared.misc.proton.injectBundleVersion
 import app.morphe.patches.shared.misc.proton.literalWrittenTo
 import app.morphe.patches.shared.misc.proton.MAIL_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.PROTON_SCOPE
@@ -80,9 +79,8 @@ internal val patchesSettingsPatch = patch {
     )
 
     execute {
-        injectBundleVersion()
         injectAppCompatDefaultNightMode()
-        addAboutRow(AppCompatibilities.PROTON_MAIL, PROTON_SCOPE)
+        addAboutRow(AppCompatibilities.PROTON_MAIL, family = PROTON_SCOPE)
 
         val iconId = resourceId(ResourceType.DRAWABLE, "ic_proton_wrench")
 

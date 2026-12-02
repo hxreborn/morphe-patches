@@ -22,7 +22,6 @@ package app.hxreborn.extension.proton.settings;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 import android.annotation.SuppressLint;
@@ -65,8 +64,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     private static final int SCREEN_BOTTOM_PADDING_DP = 24;
 
-    private static final int ABOUT_CARD_TOP_MARGIN_DP = 24;
-
     private static final int SWATCH_SIZE_DP = 26;
 
     private static final int SWATCH_START_MARGIN_DP = 16;
@@ -77,10 +74,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     private static final String RESET_FAILED = "Couldn't reset. Try again.";
 
-    private static final String ABOUT_TITLE = "About";
-
-    private static final String APPLIED_PATCHES_TITLE = "Applied patches";
-
     private int screenBackgroundColor;
 
     private int cardBackgroundColor;
@@ -90,8 +83,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     private int textWeakColor;
 
     private ScrollView content;
-
-    private LinearLayout smallTopAppBar;
 
     private LargeTopAppBar largeTopAppBar;
 
@@ -175,10 +166,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     ScrollView prepareScreen(LinearLayout screen) {
         screen.setBackgroundColor(this.screenBackgroundColor);
         screen.setPadding(0, systemBarHeight("status_bar_height", 24), 0, systemBarHeight("navigation_bar_height", 0));
-        this.smallTopAppBar = style().appBar(PatchesMenu.SETTINGS_ROW_TITLE, this::finish);
-        screen.addView(this.smallTopAppBar);
         this.content = new ScrollView(this);
         style().fadeScrollEdges(this.content);
+        this.largeTopAppBar = addLargeTopAppBar(screen, this.content);
         return this.content;
     }
 
@@ -238,16 +228,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
         column.addView(rows().resetButton(this::confirmSettingsReset));
 
-        final List<View> aboutRows = aboutRows();
-        if (aboutRows.isEmpty()) {
-            addAbout(column);
-            addAppliedPatches(column);
-        } else {
-            switchToLargeTopAppBar();
-            addCard(column, aboutRows, this.dp(ABOUT_CARD_TOP_MARGIN_DP));
-        }
+        rows().addAboutSection(column, aboutRows());
 
-        this.content.addView((this.largeTopAppBar != null) ? this.largeTopAppBar.wrapWithLargeTitle(column) : column,
+        this.content.addView(this.largeTopAppBar.wrapWithLargeTitle(column),
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
@@ -259,17 +242,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     @Override
     public Set<String> appliedPatchNames() {
         return AppliedPatches.appliedNames();
-    }
-
-    private void switchToLargeTopAppBar() {
-        if (this.largeTopAppBar != null) {
-            return;
-        }
-        this.largeTopAppBar = style().largeTopAppBar(PatchesMenu.SETTINGS_ROW_TITLE, this::finish, null);
-        ViewGroup screen = (ViewGroup) this.smallTopAppBar.getParent();
-        screen.removeView(this.smallTopAppBar);
-        screen.addView(this.largeTopAppBar.pinnedRow(), 0);
-        this.largeTopAppBar.collapseOnScroll(this.content);
     }
 
     public static void addUpgradePromotionRows(PatchesSettingsActivity activity, List<View> rows) {
@@ -396,39 +368,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     }
 
     private void addCard(LinearLayout column, List<View> cardRows) {
-        addCard(column, cardRows, 0);
-    }
-
-    private void addCard(LinearLayout column, List<View> cardRows, int topMargin) {
         final LinearLayout group = rows().card();
         for (View row : cardRows) {
             rows().addRow(group, row);
         }
-        final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.topMargin = topMargin;
-        column.addView(group, params);
-    }
-
-    private void addAbout(LinearLayout column) {
-        column.addView(rows().sectionHeader(ABOUT_TITLE));
-        final LinearLayout group = rows().card();
-        rows().versionRows(group, PatchesIcons.INFO, PatchesIcons.EXTENSION, PatchesMenu.bundleVersion());
-        column.addView(group);
-    }
-
-    private void addAppliedPatches(LinearLayout column) {
-        final Map<String, String> applied = AppliedPatches.iconsByName();
-        if (applied.isEmpty()) {
-            return;
-        }
-
-        column.addView(rows().sectionHeader(APPLIED_PATCHES_TITLE));
-        final LinearLayout group = rows().card();
-        for (Map.Entry<String, String> patch : applied.entrySet()) {
-            rows().patchRow(group, patch.getValue(), patch.getKey(), null);
-        }
-        column.addView(group);
+        column.addView(group, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     private void confirmSettingsReset() {

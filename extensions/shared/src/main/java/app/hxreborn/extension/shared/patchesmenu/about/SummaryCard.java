@@ -38,6 +38,7 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.shared.loading.LoadingIndicatorView;
 import app.hxreborn.extension.shared.patchesmenu.MenuMotion;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckListener;
@@ -47,7 +48,7 @@ import app.hxreborn.extension.shared.patchesmenu.update.UpdateStatus;
 
 final class SummaryCard extends LinearLayout implements CheckListener {
 
-    static final String NAME = "hxreborn patches";
+    static final String NAME = PatchesMenuText.MENU_TITLE;
 
     static final String PRE_RELEASE = "Pre-release";
 

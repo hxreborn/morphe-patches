@@ -20,6 +20,9 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import java.util.Arrays;
+import java.util.Collections;
+
 import android.content.Context;
 import android.view.View;
 import android.widget.ImageView;
@@ -87,6 +90,32 @@ public final class SettingsRowsTest {
             Assert.assertEquals(View.GONE, chevron(row).getVisibility());
             Assert.assertEquals(TITLE, row.getContentDescription());
         }
+    }
+
+    @Test
+    public void addAboutSectionGroupsTheAboutRowsInOneCard() {
+        SettingsRows rows = rows();
+        Context context = RuntimeEnvironment.getApplication();
+        LinearLayout column = new LinearLayout(context);
+        View first = new View(context);
+        View second = new View(context);
+
+        rows.addAboutSection(column, Arrays.asList(first, second));
+
+        Assert.assertEquals(1, column.getChildCount());
+        LinearLayout card = (LinearLayout) column.getChildAt(0);
+        Assert.assertSame(first, card.getChildAt(0));
+        Assert.assertSame(second, card.getChildAt(1));
+        Assert.assertTrue(((LinearLayout.LayoutParams) card.getLayoutParams()).topMargin > 0);
+    }
+
+    @Test
+    public void addAboutSectionAddsNothingWithoutAboutRows() {
+        LinearLayout column = new LinearLayout(RuntimeEnvironment.getApplication());
+
+        rows().addAboutSection(column, Collections.emptyList());
+
+        Assert.assertEquals(0, column.getChildCount());
     }
 
     private static LinearLayout expandableRow(String description) {

@@ -39,14 +39,15 @@ internal class PatchCatalogTest {
     fun `every derived changelog scope matches a catalog patch or app name`() {
         compatibilities.forEach { compatibility ->
             // given
-            val names = patchCatalog(compatibility.packageName.orEmpty()).map { it.first } + listOfNotNull(compatibility.name)
+            val appName = compatibility.name?.replace(Regex("""\s+\([^()]*\)$"""), "")
+            val names = patchCatalog(compatibility.packageName.orEmpty()).map { it.first } + listOfNotNull(appName)
 
             // when
             val scopes = changelogScopes(compatibility)
 
             // then
             assertTrue(scopes.isNotEmpty(), "${compatibility.packageName} has no changelog scope")
-            assertTrue(names.containsAll(scopes), "${compatibility.packageName} scopes $scopes")
+            assertTrue(scopes.first() in names, "${compatibility.packageName} scopes $scopes")
         }
     }
 
@@ -60,6 +61,37 @@ internal class PatchCatalogTest {
         assertTrue(catalog.all { (_, description) -> description.isNotBlank() })
         assertEquals(listOf("Proton Mail"), changelogScopes(AppCompatibilities.PROTON_MAIL))
         assertEquals(listOf("Shared", "Proton"), familyScopes(PROTON_SCOPE))
+    }
+
+    @Test
+    fun `changelog scope drops the variant suffix of the app name`() {
+        // when
+        val fdroidScopes = changelogScopes(AppCompatibilities.PROTON_PASS_FDROID)
+
+        // then
+        assertEquals(listOf("Proton Pass"), fdroidScopes)
+        assertEquals(changelogScopes(AppCompatibilities.PROTON_PASS), fdroidScopes)
+        assertEquals(listOf("Film(ish)"), changelogScopes(AppCompatibilities.FILMISH))
+    }
+
+    @Test
+    fun `vpn super also reads its short changelog scope`() {
+        assertEquals(listOf("VPN Super Unlimited Proxy", "VPN Super"), changelogScopes(AppCompatibilities.VPN_SUPER))
+    }
+
+    @Test
+    fun `redreader alpha also reads the redreader changelog scope`() {
+        assertEquals(listOf("RedReader Alpha", "RedReader"), changelogScopes(AppCompatibilities.REDREADER_ALPHA))
+    }
+
+    @Test
+    fun `bittorrent also reads the torrent menus changelog scope`() {
+        assertEquals(listOf("BitTorrent", "Torrent menus"), changelogScopes(AppCompatibilities.BITTORRENT))
+    }
+
+    @Test
+    fun `utorrent also reads the torrent menus changelog scope`() {
+        assertEquals(listOf("µTorrent", "Torrent menus"), changelogScopes(AppCompatibilities.UTORRENT))
     }
 
     @Test

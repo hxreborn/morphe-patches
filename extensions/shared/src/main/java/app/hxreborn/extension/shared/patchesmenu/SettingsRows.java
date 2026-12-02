@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import java.util.List;
+
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -107,6 +109,8 @@ public abstract class SettingsRows {
     private static final int BUTTON_ICON_GAP_DP = 8;
 
     private static final int RESET_BUTTON_TOP_MARGIN_DP = 24;
+
+    private static final int ABOUT_CARD_TOP_MARGIN_DP = 24;
 
     private static final float VALUE_MAX_WIDTH_FRACTION = 0.3f;
 
@@ -201,8 +205,13 @@ public abstract class SettingsRows {
 
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String description,
             boolean checked, RestartSetting setting, SwitchChangeListener listener) {
+        return patchSwitchRow(card, iconId, patchName, patchName, description, checked, setting, listener);
+    }
+
+    public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String title,
+            String description, boolean checked, RestartSetting setting, SwitchChangeListener listener) {
         this.patchStates.trackSwitch(patchName, setting);
-        return switchRow(card, iconId, patchName, description, checked, setting, listener);
+        return switchRow(card, iconId, title, description, checked, setting, listener);
     }
 
     public LinearLayout patchSwitchRow(LinearLayout card, String iconName, String patchName, String description,
@@ -236,6 +245,13 @@ public abstract class SettingsRows {
     public void choiceRow(LinearLayout card, String iconName, String title, String description, String value,
             RestartSetting setting, ChoiceAction action) {
         choiceRow(card, this.style.iconResource(iconName), title, description, value, setting, action);
+    }
+
+    public void patchChoiceRow(LinearLayout card, String iconName, String patchName, String description, String value,
+            RestartSetting setting, ChoiceAction action) {
+        this.patchStates.trackSwitch(patchName, setting);
+        this.patchStates.report(patchName, true);
+        choiceRow(card, iconName, patchName, description, value, setting, action);
     }
 
     public static SeekBar.OnSeekBarChangeListener sliderListener(RestartSetting setting,
@@ -307,6 +323,20 @@ public abstract class SettingsRows {
 
     public void valueRow(LinearLayout card, String iconName, String label, String value) {
         valueRow(card, this.style.iconResource(iconName), label, value);
+    }
+
+    public void addAboutSection(LinearLayout column, List<View> aboutRows) {
+        if (aboutRows.isEmpty()) {
+            return;
+        }
+        LinearLayout about = card();
+        for (View row : aboutRows) {
+            addRow(about, row);
+        }
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = this.style.dp(ABOUT_CARD_TOP_MARGIN_DP);
+        column.addView(about, params);
     }
 
     public void versionRows(LinearLayout card, int infoIconId, int bundleIconId, String bundleVersion) {
