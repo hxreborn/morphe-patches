@@ -20,12 +20,18 @@
  */
 package app.hxreborn.extension.viber.settings;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 @SuppressWarnings("unused")
 public final class AppliedPatches {
+
+    private static final List<String> KEYS = List.of("removeListGaps", "removeTypingPrivacyBanner", "disableAiFeatures",
+            "removeChatPayments", "removeDeletedMessageNotices", "keepDeletedMessages", "hideImageRemix", "hideAds",
+            "hidePromotions", "hideMoreItems", "hideNavigationButtons", "startFolder", "unfiledChats",
+            "raiseFolderLimit", "disappearingMediaPrivacy", "saveDisappearingMedia", "filterBusinessChats",
+            "ignoreAccentsInContactSearch", "removeOnlineStatusLimit", "disableAnalytics", "disableUpdatePrompts",
+            "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport", "explainDriveErrors", "unlockViberPlus",
+            "hidePolishMessage", "removeCallerIdPrompts", "removeLockedPlusItems");
 
     private AppliedPatches() {
     }
@@ -230,14 +236,6 @@ public final class AppliedPatches {
         return isApplied("disableUpdatePrompts");
     }
 
-    public static String disableUpdatePromptsName() {
-        return name("disableUpdatePrompts");
-    }
-
-    public static String disableUpdatePromptsDescription() {
-        return description("disableUpdatePrompts");
-    }
-
     public static boolean linkAsSecondaryDevice() {
         return isApplied("linkAsSecondaryDevice");
     }
@@ -254,24 +252,8 @@ public final class AppliedPatches {
         return isApplied("spoofSignature");
     }
 
-    public static String spoofSignatureName() {
-        return name("spoofSignature");
-    }
-
-    public static String spoofSignatureDescription() {
-        return description("spoofSignature");
-    }
-
     public static boolean gmsCoreSupport() {
         return isApplied("gmsCoreSupport");
-    }
-
-    public static String gmsCoreSupportName() {
-        return name("gmsCoreSupport");
-    }
-
-    public static String gmsCoreSupportDescription() {
-        return description("gmsCoreSupport");
     }
 
     public static boolean unlockViberPlus() {
@@ -350,89 +332,8 @@ public final class AppliedPatches {
         return isApplied("explainDriveErrors");
     }
 
-    public static String explainDriveErrorsName() {
-        return name("explainDriveErrors");
-    }
-
-    public static String explainDriveErrorsDescription() {
-        return description("explainDriveErrors");
-    }
-
-    public static List<AppliedPatch> applied() {
-        List<AppliedPatch> applied = new ArrayList<>();
-        add(applied, removeListGaps(), "hx_viber_ic_remove_list_gaps", removeListGapsName(),
-                removeListGapsDescription());
-        add(applied, removeTypingPrivacyBanner(), "hx_viber_ic_remove_typing_privacy_banner",
-                removeTypingPrivacyBannerName(), removeTypingPrivacyBannerDescription());
-        add(applied, disableAiFeatures(), "hx_viber_ic_disable_ai_features", disableAiFeaturesName(),
-                disableAiFeaturesDescription());
-        add(applied, removeChatPayments(), "hx_viber_ic_remove_chat_payments", removeChatPaymentsName(),
-                removeChatPaymentsDescription());
-        add(applied, removeDeletedMessageNotices(), "hx_viber_ic_remove_deleted_message_notices",
-                removeDeletedMessageNoticesName(), removeDeletedMessageNoticesDescription());
-        add(applied, keepDeletedMessages(), "hx_viber_ic_keep_deleted_messages", keepDeletedMessagesName(),
-                keepDeletedMessagesDescription());
-        add(applied, hideImageRemix(), "hx_viber_ic_hide_image_remix", hideImageRemixName(),
-                hideImageRemixDescription());
-        add(applied, hideAds(), "hx_viber_ic_hide_ads", hideAdsName(), hideAdsDescription());
-        add(applied, hidePromotions(), "hx_viber_ic_hide_promotions", hidePromotionsName(),
-                hidePromotionsDescription());
-        add(applied, hideMoreItems(), "hx_viber_ic_hide_more_items", hideMoreItemsName(), hideMoreItemsDescription());
-        add(applied, hideNavigationButtons(), "hx_viber_ic_hide_navigation_buttons", hideNavigationButtonsName(),
-                hideNavigationButtonsDescription());
-        add(applied, startFolder(), "hx_viber_ic_start_folder", startFolderName(), startFolderDescription());
-        add(applied, unfiledChats(), "hx_viber_ic_unfiled_chats", unfiledChatsName(), unfiledChatsDescription());
-        add(applied, raiseFolderLimit(), "hx_viber_ic_raise_folder_limit", raiseFolderLimitName(),
-                raiseFolderLimitDescription());
-        add(applied, disappearingMediaPrivacy(), "hx_viber_ic_disappearing_media_privacy",
-                disappearingMediaPrivacyName(), disappearingMediaPrivacyDescription());
-        add(applied, saveDisappearingMedia(), "hx_viber_ic_save_disappearing_media", saveDisappearingMediaName(),
-                saveDisappearingMediaDescription());
-        add(applied, filterBusinessChats(), "hx_viber_ic_filter_business_chats", filterBusinessChatsName(),
-                filterBusinessChatsDescription());
-        add(applied, ignoreAccentsInContactSearch(), "hx_viber_ic_ignore_accents_in_contact_search",
-                ignoreAccentsInContactSearchName(), ignoreAccentsInContactSearchDescription());
-        add(applied, removeOnlineStatusLimit(), "hx_viber_ic_remove_online_status_limit", removeOnlineStatusLimitName(),
-                removeOnlineStatusLimitDescription());
-        add(applied, disableAnalytics(), "hx_viber_ic_disable_analytics", disableAnalyticsName(),
-                disableAnalyticsDescription());
-        add(applied, disableUpdatePrompts(), "hx_viber_ic_disable_update_prompts", disableUpdatePromptsName(),
-                disableUpdatePromptsDescription());
-        add(applied, linkAsSecondaryDevice(), "hx_viber_ic_link_as_secondary_device", linkAsSecondaryDeviceName(),
-                linkAsSecondaryDeviceDescription());
-        add(applied, spoofSignature(), "hx_viber_ic_spoof_signature", spoofSignatureName(),
-                spoofSignatureDescription());
-        add(applied, gmsCoreSupport(), "hx_viber_ic_gms_core_support", gmsCoreSupportName(),
-                gmsCoreSupportDescription());
-        add(applied, explainDriveErrors(), "hx_viber_ic_explain_drive_errors", explainDriveErrorsName(),
-                explainDriveErrorsDescription());
-        add(applied, unlockViberPlus(), "hx_viber_ic_unlock_viber_plus", unlockViberPlusName(),
-                unlockViberPlusDescription());
-        Collections.sort(applied, (first, second) -> first.name.compareToIgnoreCase(second.name));
-        return applied;
-    }
-
-    private static void add(List<AppliedPatch> applied, boolean patchApplied, String icon, String name,
-            String description) {
-        if (patchApplied) {
-            applied.add(new AppliedPatch(icon, name, description));
-        }
-    }
-
-    public static final class AppliedPatch {
-
-        public final String icon;
-
-        public final String name;
-
-        public final String description;
-
-        AppliedPatch(String icon, String name, String description) {
-            this.icon = icon;
-            this.name = name;
-            this.description = description;
-        }
-
+    static List<String> keys() {
+        return KEYS;
     }
 
 }

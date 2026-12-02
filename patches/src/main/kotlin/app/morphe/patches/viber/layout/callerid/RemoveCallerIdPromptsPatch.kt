@@ -9,6 +9,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
+import app.morphe.patches.viber.shared.markPatchApplied
 
 @Suppress("unused")
 val removeCallerIdPromptsPatch: Patch = patch(
@@ -19,6 +20,7 @@ val removeCallerIdPromptsPatch: Patch = patch(
     dependsOn(spoofSignaturePatch)
 
     execute {
+        markPatchApplied("removeCallerIdPrompts", removeCallerIdPromptsPatch)
         CallerIdIntroductionFingerprint.method.returnEarly()
         CallerIdCallLogIntroductionFingerprint.method.returnEarly()
         CallerIdBannerEligibilityFingerprint.method.returnEarly(false)

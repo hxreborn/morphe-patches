@@ -17,8 +17,10 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 internal const val VIBER_SETTINGS_CLASS = "Lapp/hxreborn/extension/viber/PatchSettings;"
 
+private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/viber/settings/AppliedPatches;"
+
 internal fun markPatchApplied(methodName: String, patch: Patch) =
-    addAppliedPatchMetadata("Lapp/hxreborn/extension/viber/settings/AppliedPatches;", methodName, patch)
+    addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, methodName, patch)
 
 internal fun MutableMethod.returnWhenEnabled(settingCall: String, result: ((Int) -> String)? = null) {
     val register = implementation!!.registerCount

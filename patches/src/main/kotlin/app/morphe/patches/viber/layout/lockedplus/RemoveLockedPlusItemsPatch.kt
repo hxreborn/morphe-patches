@@ -6,14 +6,16 @@ package app.morphe.patches.viber.layout.lockedplus
 
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
+import app.morphe.patches.viber.shared.markPatchApplied
 import app.morphe.util.asSequence
 import org.w3c.dom.Element
 
 @Suppress("unused")
-val removeLockedPlusItemsPatch = patch(
+val removeLockedPlusItemsPatch: Patch = patch(
     name = "Remove locked Plus items",
     description = "Removes Invisible status options, Plus badge settings and locked Plus entries.",
     default = false,
@@ -22,6 +24,7 @@ val removeLockedPlusItemsPatch = patch(
     dependsOn(spoofSignaturePatch)
 
     execute {
+        markPatchApplied("removeLockedPlusItems", removeLockedPlusItemsPatch)
         mapOf(
             "fragment_online_read_settings" to listOf(
                 "online_status_invisible_btn",
