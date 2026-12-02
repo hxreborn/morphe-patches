@@ -76,6 +76,22 @@ public final class PatchesThemeTest {
     }
 
     @Test
+    public void opaqueForegroundCoversTheBackground() {
+        assertEquals(0xFFF4F2F0, PatchesTheme.compositeOver(0xFFF4F2F0, 0xFF000000));
+    }
+
+    @Test
+    public void translucentForegroundBlendsIntoAnOpaqueBackground() {
+        assertEquals(0xFFF9F9F9, PatchesTheme.compositeOver(0x06000000, 0xFFFFFFFF));
+    }
+
+    @Test
+    public void translucentForegroundOverTransparentKeepsItsColor() {
+        assertEquals(0x7F000000, PatchesTheme.compositeOver(0x7F000000, 0x00000000));
+        assertEquals(0x00000000, PatchesTheme.compositeOver(0x00000000, 0x00000000));
+    }
+
+    @Test
     public void halfAlphaIsIdempotent() {
         // given
         final int once = PatchesTheme.withHalfAlpha(0xFF9292F9);

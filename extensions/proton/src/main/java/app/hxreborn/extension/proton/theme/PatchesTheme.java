@@ -23,6 +23,7 @@ package app.hxreborn.extension.proton.theme;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
+import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
@@ -55,6 +56,8 @@ public final class PatchesTheme {
     private static final int DARK_COLOR_THRESHOLD = 128;
 
     private static final int HALF_ALPHA = 0x80;
+
+    private static final int OPAQUE_ALPHA = 0xFF;
 
     private PatchesTheme() {
 
@@ -159,6 +162,26 @@ public final class PatchesTheme {
 
     public static boolean isDark(int color) {
         return weightedRgbBrightness(color) < DARK_COLOR_THRESHOLD;
+    }
+
+    public static int compositeOver(int foreground, int background) {
+        final int foregroundAlpha = Color.alpha(foreground);
+        final int backgroundAlpha = Color.alpha(background) * (OPAQUE_ALPHA - foregroundAlpha) / OPAQUE_ALPHA;
+        final int alpha = foregroundAlpha + backgroundAlpha;
+        if (alpha == 0) {
+            return Color.TRANSPARENT;
+        }
+        return Color.argb(alpha,
+                compositeChannel(Color.red(foreground), foregroundAlpha, Color.red(background), backgroundAlpha, alpha),
+                compositeChannel(Color.green(foreground), foregroundAlpha, Color.green(background), backgroundAlpha,
+                        alpha),
+                compositeChannel(Color.blue(foreground), foregroundAlpha, Color.blue(background), backgroundAlpha,
+                        alpha));
+    }
+
+    private static int compositeChannel(int foreground, int foregroundAlpha, int background, int backgroundAlpha,
+            int alpha) {
+        return (foreground * foregroundAlpha + background * backgroundAlpha) / alpha;
     }
 
     private static int weightedRgbBrightness(int color) {

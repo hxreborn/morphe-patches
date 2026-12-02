@@ -102,7 +102,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         final int backgroundNormColor = PatchesTheme.backgroundNorm(this);
         this.screenBackgroundColor = (AmoledTheme.isEnabled() && PatchesTheme.isDark(backgroundNormColor)) ? Color.BLACK
                 : backgroundNormColor;
-        final int secondaryColor = PatchesTheme.backgroundSecondary(this);
+        final int secondaryColor = PatchesTheme.compositeOver(PatchesTheme.backgroundSecondary(this),
+                backgroundNormColor);
         this.cardBackgroundColor = (Color.red(secondaryColor) + Color.green(secondaryColor)
                 + Color.blue(secondaryColor) < BLACK_CARD_CHANNEL_SUM) ? RAISED_DARK_SURFACE : secondaryColor;
         this.textNormColor = PatchesTheme.textNorm(this);
