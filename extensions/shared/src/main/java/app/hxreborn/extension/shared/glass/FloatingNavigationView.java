@@ -247,7 +247,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
                 this.indicator.slideTo(boundsOf(selected));
             }
         }
-        if (this.surface.blursBackdrop()) {
+        if (this.surface.backdropNeedsRedraw(source(), navigation)) {
             invalidate();
         }
         return true;

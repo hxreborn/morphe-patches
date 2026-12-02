@@ -23,6 +23,7 @@ package app.hxreborn.extension.shared.glass;
 import android.annotation.TargetApi;
 import android.graphics.Canvas;
 import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
 import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
@@ -38,6 +39,16 @@ public final class GlassBackdrop {
     private final int[] sourcePosition = new int[2];
 
     private final int[] barPosition = new int[2];
+
+    private final int[] lastOffset = new int[2];
+
+    private boolean located;
+
+    private final int[] childPosition = new int[2];
+
+    private final Rect barBounds = new Rect();
+
+    private long layoutUnderBar;
 
     private final RenderNode blur = new RenderNode("navigation blur");
 
@@ -67,8 +78,7 @@ public final class GlassBackdrop {
     public void draw(Canvas canvas, View source, View bar, int backdropColor) {
         final int width = bar.getWidth();
         final int height = bar.getHeight();
-        source.getLocationOnScreen(this.sourcePosition);
-        bar.getLocationOnScreen(this.barPosition);
+        locate(source, bar);
         this.blur.setPosition(0, 0, width, height);
         final RecordingCanvas recording = this.blur.beginRecording(width, height);
         try {
@@ -84,6 +94,69 @@ public final class GlassBackdrop {
             swapEffect();
         }
         canvas.drawRenderNode(this.blur);
+    }
+
+    boolean needsRedraw(View source, View bar) {
+        final boolean first = !this.located;
+        this.located = true;
+        locate(source, bar);
+        final int offsetX = this.sourcePosition[0] - this.barPosition[0];
+        final int offsetY = this.sourcePosition[1] - this.barPosition[1];
+        final boolean moved = !first && (offsetX != this.lastOffset[0] || offsetY != this.lastOffset[1]);
+        this.lastOffset[0] = offsetX;
+        this.lastOffset[1] = offsetY;
+        final boolean dirty = source.isDirty();
+        if (!first && !moved && !dirty) {
+            return false;
+        }
+        this.barBounds.set(this.barPosition[0], this.barPosition[1], this.barPosition[0] + bar.getWidth(),
+                this.barPosition[1] + bar.getHeight());
+        final long previousLayout = this.layoutUnderBar;
+        this.layoutUnderBar = 0;
+        final boolean contentChanged = scanUnderBar(source, dirty);
+        final boolean relaidOut = !first && this.layoutUnderBar != previousLayout;
+        return moved || contentChanged || relaidOut;
+    }
+
+    private boolean scanUnderBar(View view, boolean dirty) {
+        if (view.getVisibility() != View.VISIBLE || !overlapsBar(view)) {
+            return false;
+        }
+        addToLayout(this.childPosition[0]);
+        addToLayout(this.childPosition[1]);
+        addToLayout(view.getWidth());
+        addToLayout(view.getHeight());
+        addToLayout(Float.floatToIntBits(view.getAlpha()));
+        addToLayout(Float.floatToIntBits(view.getScaleX()));
+        addToLayout(Float.floatToIntBits(view.getScaleY()));
+        addToLayout(Float.floatToIntBits(view.getRotation()));
+        if (!(view instanceof ViewGroup group)) {
+            return dirty;
+        }
+        boolean changed = false;
+        boolean dirtyChildShown = false;
+        for (int index = 0; index < group.getChildCount(); index++) {
+            final View child = group.getChildAt(index);
+            final boolean childDirty = dirty && child.isDirty();
+            dirtyChildShown |= childDirty && child.getVisibility() == View.VISIBLE;
+            changed |= scanUnderBar(child, childDirty);
+        }
+        return changed || (dirty && !dirtyChildShown);
+    }
+
+    private void addToLayout(int value) {
+        this.layoutUnderBar = 31 * this.layoutUnderBar + value;
+    }
+
+    private boolean overlapsBar(View view) {
+        view.getLocationOnScreen(this.childPosition);
+        return this.barBounds.intersects(this.childPosition[0], this.childPosition[1],
+                this.childPosition[0] + view.getWidth(), this.childPosition[1] + view.getHeight());
+    }
+
+    private void locate(View source, View bar) {
+        source.getLocationOnScreen(this.sourcePosition);
+        bar.getLocationOnScreen(this.barPosition);
     }
 
     private static RenderEffect blurEffect(float radius) {

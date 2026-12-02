@@ -139,8 +139,9 @@ public final class GlassSurface extends ViewOutlineProvider {
         this.backdropColor = windowColor(view) | OPAQUE_ALPHA;
     }
 
-    boolean blursBackdrop() {
-        return this.backdrop != null;
+    boolean backdropNeedsRedraw(View source, View bar) {
+        return this.backdrop != null && source != null && bar.isShown() && bar.getWindowVisibility() == View.VISIBLE
+                && this.backdrop.needsRedraw(source, bar);
     }
 
     public void setTintAlpha(int tintAlpha) {

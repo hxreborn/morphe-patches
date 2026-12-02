@@ -69,7 +69,7 @@ public final class GlassBackground extends Drawable
 
     @Override
     public boolean onPreDraw() {
-        if (this.surface.blursBackdrop() && this.bar.isShown()) {
+        if (this.surface.backdropNeedsRedraw(this.source, this.bar)) {
             invalidateSelf();
         }
         return true;
