@@ -18,10 +18,30 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.blossomblast;
+package app.hxreborn.extension.blossomblast.modifiers;
 
-interface GameThread {
+interface ModifierBridge {
 
-    void post(Object application, Runnable task);
+    int INVALID = -1;
+
+    int NOT_LOADED = 0;
+
+    int NOT_READY = 1;
+
+    int DONE = 2;
+
+    int FAILED = 3;
+
+    int NO_OUTPUT_SINK = -1;
+
+    int OUTPUT_SINKS = 256;
+
+    int executeCommand(String command);
+
+    int executeCapturing(String command, int sink);
+
+    String takeOutput(int sink);
+
+    int unlockSlots();
 
 }
