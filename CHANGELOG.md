@@ -1,3 +1,9 @@
+## [1.95.0-dev.10](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.9...v1.95.0-dev.10) (2026-12-02)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** stop signing users out ([ad35b4b](https://github.com/hxreborn/morphe-patches/commit/ad35b4b8f87a368bbdef82b30be15d43b9e6745f)), closes [#1271](https://github.com/hxreborn/morphe-patches/issues/1271)
+
 ## [1.95.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.8...v1.95.0-dev.9) (2026-12-02)
 
 ### New Features
