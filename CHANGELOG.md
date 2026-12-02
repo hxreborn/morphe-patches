@@ -1,3 +1,9 @@
+## [1.96.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.4...v1.96.0-dev.5) (2026-12-02)
+
+### Bug Fixes
+
+* **Proton Pass - AMOLED dark theme:** dim cards, bars and banners ([37a68cf](https://github.com/hxreborn/morphe-patches/commit/37a68cf6337a3947a29c0bd3e127a60fc9f795e5)), closes [#1291](https://github.com/hxreborn/morphe-patches/issues/1291)
+
 ## [1.96.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.3...v1.96.0-dev.4) (2026-12-02)
 
 ### Bug Fixes
