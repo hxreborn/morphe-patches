@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.netanalyzer.patchesmenu;
 
+import java.util.Collection;
+
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.content.Intent;
@@ -27,13 +29,9 @@ import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.Window;
-import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 
-import app.hxreborn.extension.netanalyzer.BuildConfig;
 import app.hxreborn.extension.netanalyzer.ui.HostPalette;
 import app.hxreborn.extension.netanalyzer.ui.HostScreenActivity;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
@@ -92,17 +90,13 @@ public final class PatchesMenuActivity extends PatchesSettingsActivityBase {
             rows().pageRow(card, fields[TITLE], fields[TITLE], "",
                     () -> startActivity(new Intent().setClassName(this, activity)));
         }
-        LinearLayout about = rows().card();
-        rows().versionRows(about, "info", "extension", BuildConfig.BUNDLE_VERSION);
-        column.addView(rows().sectionHeader("About"));
-        column.addView(about);
-        LinearLayout applied = rows().card();
-        AppliedPatches.addRows(rows(), applied);
-        if (applied.getChildCount() > 0) {
-            column.addView(rows().sectionHeader("Applied patches"));
-            column.addView(applied);
-        }
+        rows().addAboutSection(column, aboutRows());
         return column;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return AppliedPatches.names();
     }
 
     @Override
@@ -160,23 +154,6 @@ public final class PatchesMenuActivity extends PatchesSettingsActivityBase {
     @Override
     protected String restartMessage() {
         return "Network Analyzer must restart to apply the change.";
-    }
-
-    @Override
-    protected View createScreen() {
-        PatchesMenuStyle style = (PatchesMenuStyle) style();
-        LinearLayout root = MenuLayout.createColumn(this);
-        root.setBackgroundColor(style.palette.bar);
-        root.addView(style.toolbar(this), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                style.dp(SettingsStyle.APP_BAR_HEIGHT_DP)));
-        ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(style.palette.header);
-        scroll.setClipToPadding(false);
-        scroll.addView(createContent(),
-                new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        MenuLayout.addWeightedContent(root, scroll);
-        HostScreenActivity.padForSystemBars(root);
-        return root;
     }
 
     @Override
