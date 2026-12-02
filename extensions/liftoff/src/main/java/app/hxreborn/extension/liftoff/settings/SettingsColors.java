@@ -105,7 +105,7 @@ final class SettingsColors {
         return page;
     }
 
-    private static int pageBackground(View page) {
+    static int pageBackground(View page) {
         View ancestor = page;
         while (true) {
             Drawable background = ancestor.getBackground();

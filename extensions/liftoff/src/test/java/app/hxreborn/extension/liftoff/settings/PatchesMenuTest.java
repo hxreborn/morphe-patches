@@ -86,6 +86,10 @@ public final class PatchesMenuTest {
 
     private LinearLayout content;
 
+    private LinearLayout restoreCard;
+
+    private View legalCard;
+
     @Before
     public void createSettingsScreen() {
         PatchContext.attach(RuntimeEnvironment.getApplication());
@@ -100,8 +104,9 @@ public final class PatchesMenuTest {
         this.content = new LinearLayout(this.activity);
         this.content.setOrientation(LinearLayout.VERTICAL);
         this.content.setMinimumHeight(CONTENT_HEIGHT_PX);
-        addLabel("Join Our Discord");
-        addLabel("Restore Purchases");
+        addCard("Join Our Discord");
+        this.restoreCard = addCard("Website", "Restore Purchases");
+        this.legalCard = addCard("Privacy Policy");
         this.scroll.addView(this.content);
         this.activity.setContentView(this.scroll);
         this.root = this.activity.findViewById(android.R.id.content);
@@ -137,11 +142,28 @@ public final class PatchesMenuTest {
     @Test
     public void addsOnlyOneEntryWhenLayoutRepeats() {
         attachEntry();
-        int children = this.content.getChildCount();
+        int children = this.restoreCard.getChildCount();
 
         attachEntry();
 
-        Assert.assertEquals(children, this.content.getChildCount());
+        Assert.assertEquals(children, this.restoreCard.getChildCount());
+    }
+
+    @Test
+    public void placesEntryInsideRestoreCardAfterRestoreRow() {
+        View restoreRow = this.restoreCard.getChildAt(1);
+        int cardBottom = this.restoreCard.getBottom();
+
+        attachEntry();
+        View entry = this.root.findViewWithTag(this.scroll);
+
+        Assert.assertSame(this.restoreCard, entry.getParent());
+        Assert.assertEquals(restoreRow.getBottom(), entry.getTop());
+        Assert.assertEquals(ROW_HEIGHT_PX, entry.getHeight());
+        Assert.assertEquals(cardBottom + ROW_HEIGHT_PX, this.restoreCard.getBottom());
+        Assert.assertEquals(ROW_HEIGHT_PX, this.legalCard.getTranslationY(), 0);
+        Assert.assertNotNull(text(entry, PatchesMenu.SETTINGS_ROW_TITLE));
+        Assert.assertNull(text(entry, "Restore Purchases"));
     }
 
     @Test
@@ -304,13 +326,22 @@ public final class PatchesMenuTest {
         ((View) title.getParent()).performClick();
     }
 
-    private void addLabel(String title) {
-        TextView label = new TextView(this.activity);
-        label.setText(title);
-        label.setTextColor(HOST_TEXT_COLOR);
-        FrameLayout row = new FrameLayout(this.activity);
-        row.addView(label);
-        this.content.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ROW_HEIGHT_PX));
+    private LinearLayout addCard(String... titles) {
+        LinearLayout card = new LinearLayout(this.activity);
+        card.setOrientation(LinearLayout.VERTICAL);
+        for (String title : titles) {
+            TextView label = new TextView(this.activity);
+            label.setText(title);
+            label.setTextColor(HOST_TEXT_COLOR);
+            FrameLayout row = new FrameLayout(this.activity);
+            row.addView(new View(this.activity));
+            row.addView(label);
+            row.addView(new View(this.activity));
+            card.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ROW_HEIGHT_PX));
+        }
+        this.content.addView(card, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+        return card;
     }
 
     private static TextView text(View view, String value) {

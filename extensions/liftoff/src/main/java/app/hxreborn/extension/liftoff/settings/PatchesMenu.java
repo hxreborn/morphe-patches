@@ -64,13 +64,13 @@ public final class PatchesMenu {
         if (template == null || findLabel(content, DISCORD_LABELS) == null) {
             return;
         }
-        View anchor = contentChild(content, template);
-        if (!(anchor instanceof ViewGroup)) {
+        if (!(template.getParent() instanceof ViewGroup anchor) || !(anchor.getParent() instanceof ViewGroup group)
+                || (group != content && group.getParent() != content)) {
             return;
         }
         scroll.post(() -> {
             if (scroll.isAttachedToWindow() && content.findViewWithTag(scroll) == null) {
-                new PatchesEntryRow(activity, scroll, content, template, (ViewGroup) anchor).attach();
+                new PatchesEntryRow(activity, scroll, content, template).attach();
             }
         });
     }
@@ -88,14 +88,6 @@ public final class PatchesMenu {
             }
         }
         return null;
-    }
-
-    private static View contentChild(View content, View descendant) {
-        View current = descendant;
-        while (current != null && current.getParent() != content) {
-            current = (current.getParent() instanceof View) ? (View) current.getParent() : null;
-        }
-        return current;
     }
 
 }
