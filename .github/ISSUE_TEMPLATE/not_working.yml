@@ -341,7 +341,6 @@ body:
         - "Moon+ Reader 10.8"
         - "Moon+ Reader (another version, type it below)"
         - "MovieBox 4.0.03.1020.03"
-        - "MovieBox 4.0.04.1127.03"
         - "MovieBox (another version, type it below)"
         - "MovieBox TV 1.2.3.1113.03"
         - "MovieBox TV (another version, type it below)"
@@ -664,11 +663,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.96.0-dev.4"
         - "1.96.0-dev.3"
         - "1.96.0-dev.2"
         - "1.96.0-dev.1"
         - "1.95.1-dev.1"
-        - "1.95.0-dev.18"
         - "1.95.0"
         - "Older than these"
         # /generated
@@ -1106,7 +1105,9 @@ body:
         - "MovieBox \u00b7 Hide BuzzBox"
         - "MovieBox \u00b7 Hide Midnight tab"
         - "MovieBox \u00b7 Hide permanent notification"
+        - "MovieBox \u00b7 Reduce background activity"
         - "MovieBox \u00b7 Remove ads"
+        - "MovieBox \u00b7 Save downloads to phone"
         - "MovieBox \u00b7 Unlock premium"
         - "MuscleWiki \u00b7 Clone app"
         - "MuscleWiki \u00b7 Clone routines"

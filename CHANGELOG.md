@@ -1,3 +1,42 @@
+## [1.96.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.3...v1.96.0-dev.4) (2026-12-02)
+
+### Bug Fixes
+
+* **Liftoff - Patches menu:** match status bar icons to the menu surface ([a255613](https://github.com/hxreborn/morphe-patches/commit/a255613e88146885b54c98088e86b899c02110d4))
+* **MovieBox:** remove `4.0.04.1127.03` app target ([8cacc8a](https://github.com/hxreborn/morphe-patches/commit/8cacc8a9e4bbb5d49b03abc21ec45d60342faa41))
+* **Proton Authenticator - Patches menu:** use light cards in light mode ([29717d7](https://github.com/hxreborn/morphe-patches/commit/29717d70cf7f5620aa35feb3fea84085c7770da4))
+* **Shared - Patches menu:** finish an update check after a bad value ([38fc1b5](https://github.com/hxreborn/morphe-patches/commit/38fc1b5acc9dabb0112067486429688c5dc81a79))
+* **Shared - Patches menu:** keep the About card light for a grey accent ([d951746](https://github.com/hxreborn/morphe-patches/commit/d951746b46107692b96c27cb6821308624fac448))
+* **Shared - Patches menu:** show every version a support line names ([2deb2ef](https://github.com/hxreborn/morphe-patches/commit/2deb2ef2378d2f64c4ab1c8b80bfa52b495dc040))
+* **Shared - Patches menu:** tint the bug report button with the accent ([8b5a78d](https://github.com/hxreborn/morphe-patches/commit/8b5a78d692cfd060530abe52041663850bc073dc))
+
+### New Features
+
+* **AliExpress - Patches menu:** add About page and patch status ([81671ee](https://github.com/hxreborn/morphe-patches/commit/81671ee795dcc61a5eaa987447c729cd9cfeeb3d))
+* **BeReal - Patches menu:** add About page and patch status ([022cb85](https://github.com/hxreborn/morphe-patches/commit/022cb8509e5559e2f3b3ec7212e12d9139e24d4f))
+* **BitTorrent - Patches menu:** add About page and patch status ([14691e3](https://github.com/hxreborn/morphe-patches/commit/14691e39b37e21ce240b7931e2fc1eec37d05434))
+* **Duolingo - Patches menu:** add About page and patch status ([e951360](https://github.com/hxreborn/morphe-patches/commit/e951360359cef687b09c88f03f1c6d3089eab729))
+* **Liftoff - Patches menu:** add About page and patch status ([62cdd44](https://github.com/hxreborn/morphe-patches/commit/62cdd445ceb22f805f6df525f1dd9b32f11a955b))
+* **MovieBox - Reduce background activity:** stop idle wakeups ([965332a](https://github.com/hxreborn/morphe-patches/commit/965332a63a42208597ea6a5aa8e24178d168308a))
+* **MovieBox - Save downloads to phone:** export downloads to Movies ([ab94345](https://github.com/hxreborn/morphe-patches/commit/ab9434550ea15308fce10d14c0844bb1608ec039)), closes [#1287](https://github.com/hxreborn/morphe-patches/issues/1287)
+* **Network Analyzer - Patches menu:** add About page and patch status ([c637823](https://github.com/hxreborn/morphe-patches/commit/c6378231118a461fbeac9561ad6ed9aaf10bef61))
+* **Outlook - Patches menu:** add About page and patch status ([41f7405](https://github.com/hxreborn/morphe-patches/commit/41f7405ca88fc4efbd8cf3f0e627e4192ff0a4f2))
+* **Patreon - Patches menu:** add About page and patch status ([7adb79a](https://github.com/hxreborn/morphe-patches/commit/7adb79a8edfd11f2c890d6f037dead88f10f9ec4))
+* **Pepper - Patches menu:** add About page and patch status ([69b9054](https://github.com/hxreborn/morphe-patches/commit/69b90546e8d7145f54c77d6b83cf813000c3092a))
+* **Photo Editor Pro - Patches menu:** add About page and patch status ([3d09e38](https://github.com/hxreborn/morphe-patches/commit/3d09e38dbcd0b48e512792cf71e5eeb1b3a7b2ac))
+* **Proton Authenticator - Patches menu:** add About and patch status ([238bc22](https://github.com/hxreborn/morphe-patches/commit/238bc22487b225e09321ac4628bfb794d0d46a32))
+* **Proton Pass - Patches menu:** add About page and patch status ([0127e23](https://github.com/hxreborn/morphe-patches/commit/0127e23bd282801c46e70b8a953d7650fcf95a2d))
+* **Proton VPN - Patches menu:** add About page and patch status ([12e983a](https://github.com/hxreborn/morphe-patches/commit/12e983a57614126b7bbae6b6724fc083d3a05407))
+* **ReadEra - Patches menu:** add About page and patch status ([b3ccfa3](https://github.com/hxreborn/morphe-patches/commit/b3ccfa3d7eb2f1247b9d2eb23b909f62f384b3ba))
+* **RedReader - Patches menu:** add About page and patch status ([73024c5](https://github.com/hxreborn/morphe-patches/commit/73024c5fd9afde073cee0cbb9bec327ce2508bc1))
+* **Showly - Patches menu:** add About page and patch status ([d853248](https://github.com/hxreborn/morphe-patches/commit/d85324814711ae19168dbd99f9ba7c66cb2ec02b))
+* **TeraBox - Patches menu:** add About page and patch status ([b95a8a3](https://github.com/hxreborn/morphe-patches/commit/b95a8a30d55c313076fdc9b3a2551883d77331c9))
+* **TradingView - Patches menu:** add About page and patch status ([6e89577](https://github.com/hxreborn/morphe-patches/commit/6e89577b423e2642b02ba1ba1a9d570b3ad47bed))
+* **ULTIMEA - Patches menu:** add About page and patch status ([ade2215](https://github.com/hxreborn/morphe-patches/commit/ade2215c41e893f41b50818558bc21ad17b35a4b))
+* **Viber - Patches menu:** add About page and patch status ([184512d](https://github.com/hxreborn/morphe-patches/commit/184512d8c86cdbff3918469ceef5b18b632eaa1c))
+* **VPN Super - Patches menu:** add About page and patch status ([abd1158](https://github.com/hxreborn/morphe-patches/commit/abd115857ffe8cf8d55373ebc1e86fe5a9ccf117))
+* **µTorrent - Patches menu:** add About page and patch status ([9f41270](https://github.com/hxreborn/morphe-patches/commit/9f41270930aaa5074cc18d47a85ecf72b9256b58))
+
 ## [1.96.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.2...v1.96.0-dev.3) (2026-12-02)
 
 ### New Features
