@@ -46,6 +46,7 @@ import org.robolectric.shadows.ShadowDialog;
 import app.hxreborn.extension.terabox.AppliedPatches;
 import app.hxreborn.extension.terabox.EveryPatchApplied;
 import app.hxreborn.extension.terabox.PatchSettings;
+import app.hxreborn.extension.terabox.navigation.NavigationTab;
 import app.hxreborn.extension.terabox.navigation.StartPage;
 
 @RunWith(RobolectricTestRunner.class)
@@ -185,8 +186,8 @@ public final class PatchesSettingsDialogTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void listsNavigationSettingsFirst() {
-        assertInOrder(shownTexts(), "Navigation", "Start page", StartPage.HOME.label,
-                AppliedPatches.HIDE_HOME_SHORTCUTS);
+        assertInOrder(shownTexts(), "Navigation", "Start page", StartPage.HOME.label, NavigationTab.HOME.title(),
+                NavigationTab.TERA_AI.title(), NavigationTab.DISCOVER.title(), AppliedPatches.HIDE_HOME_SHORTCUTS);
     }
 
     @Test
@@ -197,6 +198,15 @@ public final class PatchesSettingsDialogTest {
         Shadows.shadowOf(ShadowAlertDialog.getLatestAlertDialog()).clickOnItem(StartPage.FILES.ordinal());
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         Assert.assertEquals(StartPage.FILES, StartPage.saved());
+        Assert.assertTrue(latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void hidesHomeTabAndRequestsRestart() {
+        showDialog();
+        clickText(NavigationTab.HOME.title());
+        Assert.assertTrue(NavigationTab.HOME.isHidden());
         Assert.assertTrue(latestDialogTexts().contains("Restart required"));
     }
 

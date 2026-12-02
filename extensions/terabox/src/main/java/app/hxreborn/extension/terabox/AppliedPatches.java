@@ -57,6 +57,8 @@ public final class AppliedPatches {
         add(applied, hideConsentForm(), hideConsentFormName(), hideConsentFormDescription(), "hx_terabox_ic_consent");
         add(applied, hideHomeShortcuts(), hideHomeShortcutsName(), hideHomeShortcutsDescription(),
                 "hx_terabox_ic_shortcuts");
+        add(applied, hideNavigationButtons(), hideNavigationButtonsName(), hideNavigationButtonsDescription(),
+                "hx_terabox_ic_navigation");
         add(applied, hidePromotions(), hidePromotionsName(), hidePromotionsDescription(), "hx_terabox_ic_promotions");
         add(applied, hideVideoRecommendations(), hideVideoRecommendationsName(), hideVideoRecommendationsDescription(),
                 "hx_terabox_ic_video");
@@ -176,6 +178,18 @@ public final class AppliedPatches {
 
     public static String hideHomeShortcutsDescription() {
         return description("hideHomeShortcuts");
+    }
+
+    public static boolean hideNavigationButtons() {
+        return isApplied("hideNavigationButtons");
+    }
+
+    public static String hideNavigationButtonsName() {
+        return name("hideNavigationButtons");
+    }
+
+    public static String hideNavigationButtonsDescription() {
+        return description("hideNavigationButtons");
     }
 
     public static boolean hidePromotions() {

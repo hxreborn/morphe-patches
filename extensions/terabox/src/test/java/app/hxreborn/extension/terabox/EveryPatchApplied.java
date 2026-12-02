@@ -118,6 +118,21 @@ public final class EveryPatchApplied {
     }
 
     @Implementation
+    public static boolean hideNavigationButtons() {
+        return true;
+    }
+
+    @Implementation
+    public static String hideNavigationButtonsName() {
+        return "Hide navigation buttons";
+    }
+
+    @Implementation
+    public static String hideNavigationButtonsDescription() {
+        return "Removes Home, Tera AI or Discover from the bottom bar.";
+    }
+
+    @Implementation
     public static boolean hidePromotions() {
         return true;
     }

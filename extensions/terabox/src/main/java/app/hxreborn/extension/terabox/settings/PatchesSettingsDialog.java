@@ -43,6 +43,7 @@ import app.hxreborn.extension.terabox.AppliedPatches;
 import app.hxreborn.extension.terabox.AppliedPatches.AppliedPatch;
 import app.hxreborn.extension.terabox.BuildConfig;
 import app.hxreborn.extension.terabox.PatchSettings;
+import app.hxreborn.extension.terabox.navigation.NavigationTab;
 import app.hxreborn.extension.terabox.navigation.StartPage;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
@@ -148,6 +149,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             this.rows.choiceRow(navigation, "hx_terabox_ic_start_page", AppliedPatches.startPageName(),
                     START_PAGE_DESCRIPTION, StartPage.saved().label,
                     setting(StartPage.KEY, RestartPolicy.REQUIRED, StartPage::saved), this::chooseStartPage);
+        }
+        if (AppliedPatches.hideNavigationButtons()) {
+            for (NavigationTab tab : NavigationTab.values()) {
+                this.rows.switchRow(navigation, tab.icon, tab.title(), tab.description(), tab.isHidden(),
+                        setting(tab.key(), RestartPolicy.REQUIRED, tab::isHidden), tab::setHidden);
+            }
         }
         addSection(column, "Navigation", navigation);
         LinearLayout home = this.rows.card();

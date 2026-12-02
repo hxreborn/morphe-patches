@@ -84,8 +84,12 @@ public final class PatchSettings {
     }
 
     public static boolean isEnabled(String key) {
+        return isEnabled(key, true);
+    }
+
+    public static boolean isEnabled(String key, boolean defaultValue) {
         SharedPreferences preferences = preferences();
-        return preferences == null || preferences.getBoolean(key, true);
+        return (preferences != null) ? preferences.getBoolean(key, defaultValue) : defaultValue;
     }
 
     public static String getString(String key, String defaultValue) {

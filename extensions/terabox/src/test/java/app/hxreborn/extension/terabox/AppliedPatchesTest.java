@@ -56,9 +56,9 @@ public final class AppliedPatchesTest {
     @Config(shadows = EveryPatchApplied.class)
     public void listEveryAppliedPatchAlphabetically() {
         Assert.assertEquals(Arrays.asList("Clone app", "Fix Google login", "Fix transfers over VPN", "Hide ads",
-                "Hide consent form", "Hide home shortcuts", "Hide promotions", "Hide video recommendations",
-                "Remove recent panel", "Show backup count", "Sort by original date", "Start page",
-                "Unlock Premium Plus"), names());
+                "Hide consent form", "Hide home shortcuts", "Hide navigation buttons", "Hide promotions",
+                "Hide video recommendations", "Remove recent panel", "Show backup count", "Sort by original date",
+                "Start page", "Unlock Premium Plus"), names());
     }
 
     @Test
