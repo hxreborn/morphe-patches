@@ -25,9 +25,7 @@ import java.util.Collections;
 
 import android.content.Context;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import org.junit.Assert;
 import org.junit.Test;
@@ -40,57 +38,7 @@ import org.robolectric.annotation.Config;
 @Config(sdk = { 23, 36 }, manifest = Config.NONE)
 public final class SettingsRowsTest {
 
-    private static final String TITLE = "Applied feature";
-
-    private static final String DESCRIPTION = "Explains the selected feature. Includes its full caveat on another line. Needs no shortened text.";
-
-    private static final float EXPANDED_ROTATION = 180f;
-
-    private static final int CHEVRON_ICON = android.R.drawable.arrow_down_float;
-
     private static final int TEXT_COLOR = android.R.color.black;
-
-    @Test
-    public void expandDescriptionWithAccessibleState() {
-        LinearLayout row = expandableRow(DESCRIPTION);
-        TextView details = (TextView) labels(row).getChildAt(1);
-        Assert.assertEquals(TITLE, ((TextView) labels(row).getChildAt(0)).getText().toString());
-        ImageView chevron = chevron(row);
-        Assert.assertEquals(View.GONE, details.getVisibility());
-        Assert.assertEquals(0f, chevron.getRotation(), 0f);
-        Assert.assertEquals(TITLE + ". Collapsed.", row.getContentDescription());
-
-        row.performClick();
-
-        Assert.assertEquals(View.VISIBLE, details.getVisibility());
-        Assert.assertEquals(DESCRIPTION, details.getText().toString());
-        Assert.assertNull(details.getEllipsize());
-        Assert.assertEquals(EXPANDED_ROTATION, chevron.getRotation(), 0f);
-        Assert.assertEquals(TITLE + ". Expanded. " + DESCRIPTION, row.getContentDescription());
-    }
-
-    @Test
-    public void collapseDescriptionWithAccessibleState() {
-        LinearLayout row = expandableRow(DESCRIPTION);
-        row.performClick();
-
-        row.performClick();
-
-        Assert.assertEquals(View.GONE, labels(row).getChildAt(1).getVisibility());
-        Assert.assertEquals(0f, chevron(row).getRotation(), 0f);
-        Assert.assertEquals(TITLE + ". Collapsed.", row.getContentDescription());
-    }
-
-    @Test
-    public void omitExpansionWhenDescriptionIsMissing() {
-        for (String description : new String[] { null, "" }) {
-            LinearLayout row = expandableRow(description);
-            Assert.assertFalse(row.isClickable());
-            Assert.assertFalse(row.performClick());
-            Assert.assertEquals(View.GONE, chevron(row).getVisibility());
-            Assert.assertEquals(TITLE, row.getContentDescription());
-        }
-    }
 
     @Test
     public void addAboutSectionGroupsTheAboutRowsInOneCard() {
@@ -118,13 +66,6 @@ public final class SettingsRowsTest {
         Assert.assertEquals(0, column.getChildCount());
     }
 
-    private static LinearLayout expandableRow(String description) {
-        SettingsRows rows = rows();
-        LinearLayout card = rows.card();
-        rows.expandableRow(card, TITLE, description, CHEVRON_ICON);
-        return (LinearLayout) card.getChildAt(0);
-    }
-
     private static SettingsRows rows() {
         Context context = RuntimeEnvironment.getApplication();
         SettingsStyle style = new SettingsStyle(context, false, TEXT_COLOR, TEXT_COLOR, TEXT_COLOR, TEXT_COLOR,
@@ -136,14 +77,6 @@ public final class SettingsRowsTest {
         };
         return new SettingsRows(context, style) {
         };
-    }
-
-    private static LinearLayout labels(LinearLayout row) {
-        return (LinearLayout) row.getChildAt(row.getChildCount() - 2);
-    }
-
-    private static ImageView chevron(LinearLayout row) {
-        return (ImageView) row.getChildAt(row.getChildCount() - 1);
     }
 
 }

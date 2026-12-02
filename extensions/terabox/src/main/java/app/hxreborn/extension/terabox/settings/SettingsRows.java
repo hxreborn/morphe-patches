@@ -34,8 +34,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
 
     private static final String RESET_ICON = "hx_terabox_ic_reset";
 
-    private static final String EXPAND_ICON = "hx_terabox_ic_expand";
-
     private final Context context;
 
     private final SettingsStyle style;
@@ -82,10 +80,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     private void describeRow(LinearLayout row, String title, String description) {
         row.setContentDescription(title + ". " + description);
         row.getChildAt(1).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-    }
-
-    void expandableRow(LinearLayout card, String iconName, String title, String description) {
-        expandableRow(card, iconName, title, description, this.style.iconResource(EXPAND_ICON));
     }
 
 }

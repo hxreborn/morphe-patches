@@ -28,23 +28,13 @@ import org.robolectric.annotation.Implements;
 public final class EveryPatchApplied {
 
     @Implementation
-    public static boolean cloneApp() {
-        return true;
-    }
-
-    @Implementation
     public static String cloneAppName() {
         return "Clone app";
     }
 
     @Implementation
-    public static String cloneAppDescription() {
-        return "Installs a second copy.";
-    }
-
-    @Implementation
-    public static boolean fixGoogleLogin() {
-        return true;
+    public static String downloadAiFilesName() {
+        return "Download generated files";
     }
 
     @Implementation
@@ -53,23 +43,8 @@ public final class EveryPatchApplied {
     }
 
     @Implementation
-    public static String fixGoogleLoginDescription() {
-        return "Restores Google sign-in.";
-    }
-
-    @Implementation
-    public static boolean fixTransfersOverVpn() {
-        return true;
-    }
-
-    @Implementation
     public static String fixTransfersOverVpnName() {
         return "Fix transfers over VPN";
-    }
-
-    @Implementation
-    public static String fixTransfersOverVpnDescription() {
-        return "Runs transfers on a VPN.";
     }
 
     @Implementation
@@ -88,18 +63,8 @@ public final class EveryPatchApplied {
     }
 
     @Implementation
-    public static boolean hideConsentForm() {
-        return true;
-    }
-
-    @Implementation
     public static String hideConsentFormName() {
         return "Hide consent form";
-    }
-
-    @Implementation
-    public static String hideConsentFormDescription() {
-        return "Hides the consent form.";
     }
 
     @Implementation
@@ -125,11 +90,6 @@ public final class EveryPatchApplied {
     @Implementation
     public static String hideNavigationButtonsName() {
         return "Hide navigation buttons";
-    }
-
-    @Implementation
-    public static String hideNavigationButtonsDescription() {
-        return "Removes Home, Tera AI or Discover from the bottom bar.";
     }
 
     @Implementation
@@ -188,11 +148,6 @@ public final class EveryPatchApplied {
     }
 
     @Implementation
-    public static String showBackupCountDescription() {
-        return "Shows remaining backup files.";
-    }
-
-    @Implementation
     public static boolean sortByOriginalDate() {
         return true;
     }
@@ -215,11 +170,6 @@ public final class EveryPatchApplied {
     @Implementation
     public static String startPageName() {
         return "Start page";
-    }
-
-    @Implementation
-    public static String startPageDescription() {
-        return "Opens TeraBox on Home or Files.";
     }
 
     @Implementation

@@ -371,41 +371,6 @@ public abstract class SettingsRows {
         addTitleAndDescription(baseRow(card, iconId), title, description);
     }
 
-    public void expandableRow(LinearLayout card, String title, String description, int chevronIcon) {
-        expandableRow(card, 0, title, description, chevronIcon);
-    }
-
-    public void expandableRow(LinearLayout card, String iconName, String title, String description, int chevronIcon) {
-        expandableRow(card, this.style.iconResource(iconName), title, description, chevronIcon);
-    }
-
-    public void expandableRow(LinearLayout card, int iconId, String title, String description, int chevronIcon) {
-        LinearLayout row = baseRow(card, iconId);
-        LinearLayout labels = new LinearLayout(this.context);
-        labels.setOrientation(LinearLayout.VERTICAL);
-        labels.addView(this.style.text(title, TITLE_SP, this.style.primaryText, null));
-        TextView details = this.style.text(description, rowDescriptionSizeSp(), this.style.secondaryText, null);
-        details.setSingleLine(false);
-        details.setEllipsize(null);
-        details.setVisibility(View.GONE);
-        labels.addView(details);
-        row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        ImageView chevron = addTrailingIcon(row, this.style.hostIcon(chevronIcon, this.style.secondaryText));
-        boolean hasDescription = hasText(description);
-        chevron.setVisibility(hasDescription ? View.VISIBLE : View.GONE);
-        row.setContentDescription(hasDescription ? title + ". Collapsed." : title);
-        labels.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-        row.setFocusable(hasDescription);
-        if (hasDescription) {
-            row.setOnClickListener((view) -> {
-                boolean expanding = details.getVisibility() == View.GONE;
-                details.setVisibility(expanding ? View.VISIBLE : View.GONE);
-                chevron.setRotation(expanding ? 180f : 0f);
-                row.setContentDescription(expanding ? title + ". Expanded. " + description : title + ". Collapsed.");
-            });
-        }
-    }
-
     public void sliderRow(LinearLayout card, SliderSetting slider, RestartSetting setting, Runnable onChange) {
         LinearLayout row = new LinearLayout(this.context);
         row.setOrientation(LinearLayout.VERTICAL);

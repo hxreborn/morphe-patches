@@ -20,8 +20,7 @@
  */
 package app.hxreborn.extension.terabox.settings;
 
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Arrays;
 import java.util.List;
 
 @SuppressWarnings("unused")
@@ -46,38 +45,12 @@ public final class AppliedPatches {
     private AppliedPatches() {
     }
 
-    public static List<AppliedPatch> applied() {
-        List<AppliedPatch> applied = new ArrayList<>();
-        add(applied, cloneApp(), cloneAppName(), cloneAppDescription(), "hx_terabox_ic_clone");
-        add(applied, fixGoogleLogin(), fixGoogleLoginName(), fixGoogleLoginDescription(), "hx_terabox_ic_login");
-        add(applied, fixTransfersOverVpn(), fixTransfersOverVpnName(), fixTransfersOverVpnDescription(),
-                "hx_terabox_ic_vpn");
-        add(applied, gmsCoreSupport(), gmsCoreSupportName(), gmsCoreSupportDescription(), "hx_terabox_ic_gms");
-        add(applied, hideAds(), hideAdsName(), hideAdsDescription(), "hx_terabox_ic_ads");
-        add(applied, hideConsentForm(), hideConsentFormName(), hideConsentFormDescription(), "hx_terabox_ic_consent");
-        add(applied, hideHomeShortcuts(), hideHomeShortcutsName(), hideHomeShortcutsDescription(),
-                "hx_terabox_ic_shortcuts");
-        add(applied, hideNavigationButtons(), hideNavigationButtonsName(), hideNavigationButtonsDescription(),
-                "hx_terabox_ic_navigation");
-        add(applied, hidePromotions(), hidePromotionsName(), hidePromotionsDescription(), "hx_terabox_ic_promotions");
-        add(applied, hideVideoRecommendations(), hideVideoRecommendationsName(), hideVideoRecommendationsDescription(),
-                "hx_terabox_ic_video");
-        add(applied, removeRecentPanel(), removeRecentPanelName(), removeRecentPanelDescription(),
-                "hx_terabox_ic_recent");
-        add(applied, showBackupCount(), showBackupCountName(), showBackupCountDescription(), "hx_terabox_ic_backup");
-        add(applied, sortByOriginalDate(), sortByOriginalDateName(), sortByOriginalDateDescription(),
-                "hx_terabox_ic_sort");
-        add(applied, startPage(), startPageName(), startPageDescription(), "hx_terabox_ic_start_page");
-        add(applied, unlockPremium(), unlockPremiumName(), unlockPremiumDescription(), "hx_terabox_ic_premium");
-        Collections.sort(applied, (first, second) -> first.name.compareToIgnoreCase(second.name));
-        return applied;
-    }
-
-    private static void add(List<AppliedPatch> applied, boolean patchApplied, String name, String description,
-            String icon) {
-        if (patchApplied) {
-            applied.add(new AppliedPatch(name, description, icon));
-        }
+    static List<String> patchNames() {
+        return Arrays.asList(cloneAppName(), downloadAiFilesName(), fixGoogleLoginName(), fixTransfersOverVpnName(),
+                gmsCoreSupportName(), hideAdsName(), hideConsentFormName(), hideHomeShortcutsName(),
+                hideNavigationButtonsName(), hidePromotionsName(), hideVideoRecommendationsName(),
+                removeRecentPanelName(), showBackupCountName(), sortByOriginalDateName(), startPageName(),
+                unlockPremiumName());
     }
 
     private static String metadata(String key, boolean description) {
@@ -96,52 +69,24 @@ public final class AppliedPatches {
         return metadata(key, true);
     }
 
-    public static boolean cloneApp() {
-        return isApplied("cloneApp");
-    }
-
     public static String cloneAppName() {
         return name("cloneApp");
     }
 
-    public static String cloneAppDescription() {
-        return description("cloneApp");
-    }
-
-    public static boolean fixGoogleLogin() {
-        return isApplied("fixGoogleLogin");
+    public static String downloadAiFilesName() {
+        return name("downloadAiFiles");
     }
 
     public static String fixGoogleLoginName() {
         return name("fixGoogleLogin");
     }
 
-    public static String fixGoogleLoginDescription() {
-        return description("fixGoogleLogin");
-    }
-
-    public static boolean fixTransfersOverVpn() {
-        return isApplied("fixTransfersOverVpn");
-    }
-
     public static String fixTransfersOverVpnName() {
         return name("fixTransfersOverVpn");
     }
 
-    public static String fixTransfersOverVpnDescription() {
-        return description("fixTransfersOverVpn");
-    }
-
-    public static boolean gmsCoreSupport() {
-        return isApplied("gmsCoreSupport");
-    }
-
     public static String gmsCoreSupportName() {
         return name("gmsCoreSupport");
-    }
-
-    public static String gmsCoreSupportDescription() {
-        return description("gmsCoreSupport");
     }
 
     public static boolean hideAds() {
@@ -156,16 +101,8 @@ public final class AppliedPatches {
         return description("hideAds");
     }
 
-    public static boolean hideConsentForm() {
-        return isApplied("hideConsentForm");
-    }
-
     public static String hideConsentFormName() {
         return name("hideConsentForm");
-    }
-
-    public static String hideConsentFormDescription() {
-        return description("hideConsentForm");
     }
 
     public static boolean hideHomeShortcuts() {
@@ -186,10 +123,6 @@ public final class AppliedPatches {
 
     public static String hideNavigationButtonsName() {
         return name("hideNavigationButtons");
-    }
-
-    public static String hideNavigationButtonsDescription() {
-        return description("hideNavigationButtons");
     }
 
     public static boolean hidePromotions() {
@@ -236,10 +169,6 @@ public final class AppliedPatches {
         return name("showBackupCount");
     }
 
-    public static String showBackupCountDescription() {
-        return description("showBackupCount");
-    }
-
     public static boolean sortByOriginalDate() {
         return isApplied("sortByOriginalDate");
     }
@@ -260,10 +189,6 @@ public final class AppliedPatches {
         return name("startPage");
     }
 
-    public static String startPageDescription() {
-        return description("startPage");
-    }
-
     public static boolean unlockPremium() {
         return isApplied("unlockPremium");
     }
@@ -274,22 +199,6 @@ public final class AppliedPatches {
 
     public static String unlockPremiumDescription() {
         return description("unlockPremium");
-    }
-
-    public static final class AppliedPatch {
-
-        public final String name;
-
-        public final String description;
-
-        public final String icon;
-
-        AppliedPatch(String name, String description, String icon) {
-            this.name = name;
-            this.description = description;
-            this.icon = icon;
-        }
-
     }
 
 }

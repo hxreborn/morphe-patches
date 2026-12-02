@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.terabox.settings;
 
+import java.util.Collection;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -40,11 +42,9 @@ import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
-import app.hxreborn.extension.terabox.BuildConfig;
 import app.hxreborn.extension.terabox.PatchSettings;
 import app.hxreborn.extension.terabox.navigation.NavigationTab;
 import app.hxreborn.extension.terabox.navigation.StartPage;
-import app.hxreborn.extension.terabox.settings.AppliedPatches.AppliedPatch;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
@@ -192,15 +192,23 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSection(column, "Ads", ads);
         column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
                 () -> refreshContent(this.scroll), this::requestRestartIfPending)));
-        LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, "hx_terabox_ic_info", "hx_terabox_ic_patches", BuildConfig.BUNDLE_VERSION);
-        addSection(column, "About", about);
-        LinearLayout applied = this.rows.card();
-        for (AppliedPatch patch : AppliedPatches.applied()) {
-            this.rows.expandableRow(applied, patch.icon, patch.name, patch.description);
-        }
-        addSection(column, "Applied patches", applied);
+        this.rows.addAboutSection(column, aboutRows());
         return column;
+    }
+
+    @Override
+    public SettingsStyle style() {
+        return this.style;
+    }
+
+    @Override
+    public SettingsRows rows() {
+        return this.rows;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return AppliedPatches.patchNames();
     }
 
     private void addSwitch(LinearLayout card, boolean applied, String title, String key, String description,
@@ -208,7 +216,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (!applied) {
             return;
         }
-        this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(key),
+        this.rows.patchSwitchRow(card, icon, title, description, PatchSettings.isEnabled(key),
                 setting(key, policy, () -> PatchSettings.isEnabled(key)),
                 (enabled) -> PatchSettings.setEnabled(key, enabled));
     }
