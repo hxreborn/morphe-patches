@@ -19,11 +19,9 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.hasResourceId
-import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
-import app.morphe.patches.shared.misc.patchesmenu.patchesBundleVersion
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
@@ -58,13 +56,11 @@ private val ICON_RESOURCES = arrayOf(
     "hx_proton_ic_dark_mode.xml",
     "hx_proton_ic_dns.xml",
     "hx_proton_ic_draw.xml",
-    "hx_proton_ic_extension.xml",
     "hx_proton_ic_face.xml",
     "hx_proton_ic_fast_forward.xml",
     "hx_proton_ic_folder_special.xml",
     "hx_proton_ic_group_add.xml",
     "hx_proton_ic_help.xml",
-    "hx_proton_ic_info.xml",
     "hx_proton_ic_lan.xml",
     "hx_proton_ic_mobile_vibrate.xml",
     "hx_proton_ic_more_time.xml",
@@ -171,11 +167,6 @@ private fun replacePatchesThemeStubs() {
             ),
         )
     }
-}
-
-internal fun injectBundleVersion() {
-    mutableClassDefBy(PATCHES_MENU_CLASS).methods.single { it.name == "bundleVersion" }
-        .returnEarly(patchesBundleVersion())
 }
 
 internal fun injectAppCompatDefaultNightMode() {

@@ -11,12 +11,14 @@ import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.protonauthenticator.shared.themeColorReadInstructions
+import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.proton.COMPOSER_TYPE
+import app.morphe.patches.shared.misc.proton.PROTON_SCOPE
 import app.morphe.patches.shared.misc.proton.PATCHES_MENU_CLASS
 import app.morphe.patches.shared.misc.proton.SETTINGS_ROW_TITLE
 import app.morphe.patches.shared.misc.proton.attachPatchContext
 import app.morphe.patches.shared.misc.proton.injectAppCompatDefaultNightMode
-import app.morphe.patches.shared.misc.proton.injectBundleVersion
 import app.morphe.patches.shared.misc.proton.literalWrittenTo
 import app.morphe.patches.shared.misc.proton.AUTHENTICATOR_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.patchesSettingsActivityPatch
@@ -30,6 +32,7 @@ import app.morphe.patches.shared.misc.extension.protonAuthenticatorSettingsExten
 import app.morphe.patches.shared.misc.extension.protonSettingsThemeExtensionPatch
 import app.morphe.patches.shared.misc.extension.protonSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 
 private const val HOST_ACTIVITY = "me.proton.core.devicemigration.presentation.DeviceMigrationActivity"
@@ -99,12 +102,12 @@ private fun addPatchesSettingsRow() {
 }
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(morpheLibraryCoreExtensionPatch, protonAuthenticatorSettingsExtensionPatch, protonSettingsThemeExtensionPatch, protonSettingsExtensionPatch, sharedNightModeExtensionPatch, sharedProxyHandlerExtensionPatch)
+    dependsOn(morpheLibraryCoreExtensionPatch, protonAuthenticatorSettingsExtensionPatch, protonSettingsThemeExtensionPatch, protonSettingsExtensionPatch, sharedNightModeExtensionPatch, sharedProxyHandlerExtensionPatch, sharedPatchesAboutExtensionPatch)
     dependsOn(patchesSettingsActivityPatch("@style/Theme.ProtonAuthenticator", HOST_ACTIVITY, AUTHENTICATOR_SETTINGS_CLASS))
     execute {
-        injectBundleVersion()
         injectAppCompatDefaultNightMode()
         attachPatchContext(APPLICATION_CLASS)
+        addAboutRow(AppCompatibilities.PROTON_AUTHENTICATOR, family = PROTON_SCOPE)
         addPatchesSettingsRow()
     }
 }

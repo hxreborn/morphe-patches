@@ -49,10 +49,6 @@ public final class PatchesMenu {
 
     }
 
-    public static String bundleVersion() {
-        return "unknown";
-    }
-
     public static synchronized Object settingsRowOnClick(Class<?> onClickType) {
         if (settingsRowOnClickProxy == null) {
             settingsRowOnClickProxy = Proxy.newProxyInstance(PatchesMenu.class.getClassLoader(),
