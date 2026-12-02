@@ -142,7 +142,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         addSection(column, "Menu tab", menuCard);
         column.addView(this.rows.resetButton(() -> confirmReset(() -> PatchSettings.resetToDefaults(this.activity),
-                () -> refreshContent(this.scroll), this::requestRestart)));
+                () -> refreshContent(this.scroll), this::requestRestartIfPending)));
         LinearLayout about = this.rows.card();
         this.rows.versionRows(about, "hx_tradingview_ic_info", "hx_tradingview_ic_patches", BuildConfig.BUNDLE_VERSION);
         addSection(column, "About", about);
