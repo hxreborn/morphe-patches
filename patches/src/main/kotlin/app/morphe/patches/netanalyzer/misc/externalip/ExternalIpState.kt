@@ -9,7 +9,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 
-private const val EXTERNAL_IP_CLASS = "Lapp/hxreborn/extension/netanalyzer/ExternalIp;"
+private const val EXTERNAL_IP_CLASS = "Lapp/hxreborn/extension/netanalyzer/externalip/ExternalIp;"
 
 internal fun replaceExternalIpStateStub(stateRead: Match.InstructionMatch) {
     val stateValue = stateRead.methodReference

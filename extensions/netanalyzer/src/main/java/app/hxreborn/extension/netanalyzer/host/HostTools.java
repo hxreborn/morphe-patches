@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.netanalyzer;
+package app.hxreborn.extension.netanalyzer.host;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -27,6 +27,9 @@ import java.util.Collections;
 import java.util.List;
 
 import android.util.Log;
+
+import app.hxreborn.extension.netanalyzer.network.Probe;
+import app.hxreborn.extension.netanalyzer.reflect.StaticStates;
 
 public final class HostTools {
 
@@ -61,7 +64,7 @@ public final class HostTools {
     private HostTools() {
     }
 
-    static void register(Class<?> ping, Class<?> traceroute, String registration) {
+    public static void register(Class<?> ping, Class<?> traceroute, String registration) {
         final String[] parts = registration.split(REGISTRATION_SEPARATOR, 2);
         pingTool = ping;
         tracerouteTool = traceroute;
@@ -69,11 +72,11 @@ public final class HostTools {
         runMethods = parts[1].split(METHOD_SEPARATOR);
     }
 
-    static void recordPingStart(Object[] arguments) {
+    public static void recordPingStart(Object[] arguments) {
         lastPingStart = arguments;
     }
 
-    static void recordTracerouteStart(Object[] arguments) {
+    public static void recordTracerouteStart(Object[] arguments) {
         lastTracerouteStart = arguments;
     }
 

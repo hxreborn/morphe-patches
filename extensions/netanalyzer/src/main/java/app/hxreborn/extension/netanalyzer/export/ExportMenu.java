@@ -34,8 +34,8 @@ import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
-import app.hxreborn.extension.netanalyzer.HostActivity;
-import app.hxreborn.extension.netanalyzer.HostCallbacks;
+import app.hxreborn.extension.netanalyzer.host.HostActivity;
+import app.hxreborn.extension.netanalyzer.host.HostCallbacks;
 import app.hxreborn.extension.netanalyzer.lan.LanScan;
 import app.hxreborn.extension.netanalyzer.lan.LiveLanScan;
 import app.hxreborn.extension.netanalyzer.ui.DropdownMenu;

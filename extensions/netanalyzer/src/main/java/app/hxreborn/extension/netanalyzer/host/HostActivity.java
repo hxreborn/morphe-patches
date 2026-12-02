@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.netanalyzer;
+package app.hxreborn.extension.netanalyzer.host;
 
 import java.lang.ref.WeakReference;
 
@@ -41,7 +41,7 @@ public final class HostActivity {
     private HostActivity() {
     }
 
-    static void attach(Activity activity) {
+    public static void attach(Activity activity) {
         hostActivity = new WeakReference<>(activity);
         ToolsHistory.forgetNavigators();
         LanNames.load(activity);

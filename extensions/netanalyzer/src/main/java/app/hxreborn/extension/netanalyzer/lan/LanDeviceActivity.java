@@ -29,8 +29,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 
-import app.hxreborn.extension.netanalyzer.HostActivity;
 import app.hxreborn.extension.netanalyzer.bonjour.BonjourActivity;
+import app.hxreborn.extension.netanalyzer.host.HostActivity;
 import app.hxreborn.extension.netanalyzer.toolshistory.ToolsHistory;
 import app.hxreborn.extension.netanalyzer.ui.BrowserScreenActivity;
 import app.hxreborn.extension.netanalyzer.ui.HostScreenActivity;

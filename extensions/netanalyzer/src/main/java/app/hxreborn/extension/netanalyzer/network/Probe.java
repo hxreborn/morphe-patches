@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.netanalyzer;
+package app.hxreborn.extension.netanalyzer.network;
 
 import java.lang.reflect.Field;
 import java.net.InetAddress;
@@ -28,6 +28,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import app.hxreborn.extension.netanalyzer.externalip.ExternalIp;
 
 public final class Probe {
 
@@ -80,11 +82,11 @@ public final class Probe {
         this.time = (Date) fields.get("time").get(probe);
     }
 
-    static Probe read(Object probe, String fieldNames) throws ReflectiveOperationException {
+    public static Probe read(Object probe, String fieldNames) throws ReflectiveOperationException {
         return new Probe(probe, fields(probe.getClass(), fieldNames));
     }
 
-    static List<Probe> readAll(Iterable<?> probes, String fieldNames) throws ReflectiveOperationException {
+    public static List<Probe> readAll(Iterable<?> probes, String fieldNames) throws ReflectiveOperationException {
         final List<Probe> result = new ArrayList<>();
         Map<String, Field> fields = null;
         for (Object probe : probes) {

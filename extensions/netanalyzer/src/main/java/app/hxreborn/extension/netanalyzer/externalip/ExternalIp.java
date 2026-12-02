@@ -18,12 +18,14 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.netanalyzer;
+package app.hxreborn.extension.netanalyzer.externalip;
 
 import java.lang.reflect.Field;
 import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.List;
+
+import app.hxreborn.extension.netanalyzer.reflect.FieldLayout;
 
 public final class ExternalIp {
 
@@ -106,7 +108,7 @@ public final class ExternalIp {
         return of(address, hostname, location);
     }
 
-    static ExternalIp of(InetAddress address, String hostname, Object location) throws IllegalAccessException {
+    public static ExternalIp of(InetAddress address, String hostname, Object location) throws IllegalAccessException {
         final List<Object> texts = new ArrayList<>();
         final List<Object> coordinates = new ArrayList<>();
         if (location != null) {

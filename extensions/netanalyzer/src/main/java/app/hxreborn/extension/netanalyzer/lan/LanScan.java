@@ -35,8 +35,8 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import app.hxreborn.extension.netanalyzer.FieldLayout;
 import app.hxreborn.extension.netanalyzer.network.OuiDatabase;
+import app.hxreborn.extension.netanalyzer.reflect.FieldLayout;
 
 public final class LanScan {
 

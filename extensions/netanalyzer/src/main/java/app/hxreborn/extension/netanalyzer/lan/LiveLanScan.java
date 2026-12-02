@@ -32,7 +32,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
-import app.hxreborn.extension.netanalyzer.HostCallbacks;
+import app.hxreborn.extension.netanalyzer.host.HostCallbacks;
 
 public final class LiveLanScan {
 

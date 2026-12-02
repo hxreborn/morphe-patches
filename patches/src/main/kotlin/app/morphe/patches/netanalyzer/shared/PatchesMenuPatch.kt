@@ -32,7 +32,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.util.StringUtils.escapeString
 import org.w3c.dom.Element
 
-internal const val FEATURES_CLASS = "Lapp/hxreborn/extension/netanalyzer/Features;"
+internal const val FEATURES_CLASS = "Lapp/hxreborn/extension/netanalyzer/features/Features;"
 internal const val EXTENSION_PACKAGE = "app.hxreborn.extension.netanalyzer"
 private const val SERVICE_NAMES_CLASS = "Lapp/hxreborn/extension/netanalyzer/network/ServiceNames;"
 private const val ACTIVITY_THEME = "@android:style/Theme.DeviceDefault.DayNight"

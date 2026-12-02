@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.netanalyzer;
+package app.hxreborn.extension.netanalyzer.features;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
@@ -31,7 +31,11 @@ import android.content.Intent;
 import android.util.Log;
 
 import app.hxreborn.extension.netanalyzer.devicenames.DeviceNames;
+import app.hxreborn.extension.netanalyzer.externalip.ExternalIp;
 import app.hxreborn.extension.netanalyzer.externalip.ExternalIpActivity;
+import app.hxreborn.extension.netanalyzer.host.HostActivity;
+import app.hxreborn.extension.netanalyzer.host.HostCallbacks;
+import app.hxreborn.extension.netanalyzer.host.HostTools;
 import app.hxreborn.extension.netanalyzer.hostdetails.ProbeDetailsActivity;
 import app.hxreborn.extension.netanalyzer.lan.LanDeviceActivity;
 import app.hxreborn.extension.netanalyzer.lan.LanNames;
@@ -39,6 +43,7 @@ import app.hxreborn.extension.netanalyzer.lan.LanRecord;
 import app.hxreborn.extension.netanalyzer.lan.LanScan;
 import app.hxreborn.extension.netanalyzer.lan.LiveLanScan;
 import app.hxreborn.extension.netanalyzer.lanhistory.LanHistory;
+import app.hxreborn.extension.netanalyzer.network.Probe;
 import app.hxreborn.extension.netanalyzer.patchesmenu.PatchesMenuActivity;
 import app.hxreborn.extension.netanalyzer.tooloptions.ToolOptions;
 import app.hxreborn.extension.netanalyzer.toolshistory.ToolsHistory;

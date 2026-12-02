@@ -33,9 +33,9 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Build;
 
-import app.hxreborn.extension.netanalyzer.ExternalIp;
-import app.hxreborn.extension.netanalyzer.FieldLayout;
+import app.hxreborn.extension.netanalyzer.externalip.ExternalIp;
 import app.hxreborn.extension.netanalyzer.network.OuiDatabase;
+import app.hxreborn.extension.netanalyzer.reflect.FieldLayout;
 
 @SuppressWarnings("unused")
 public final class InformationExport implements ExportSource {

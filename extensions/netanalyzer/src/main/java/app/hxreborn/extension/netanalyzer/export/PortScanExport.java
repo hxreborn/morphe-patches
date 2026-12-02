@@ -27,9 +27,9 @@ import java.util.List;
 import android.content.Context;
 import android.util.Log;
 
-import app.hxreborn.extension.netanalyzer.FieldLayout;
-import app.hxreborn.extension.netanalyzer.StaticStates;
 import app.hxreborn.extension.netanalyzer.network.ServiceNames;
+import app.hxreborn.extension.netanalyzer.reflect.FieldLayout;
+import app.hxreborn.extension.netanalyzer.reflect.StaticStates;
 
 @SuppressWarnings("unused")
 public final class PortScanExport extends TableExport {
