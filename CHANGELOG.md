@@ -1,3 +1,9 @@
+## [1.96.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.5...v1.96.0-dev.6) (2026-12-02)
+
+### Bug Fixes
+
+* **Liftoff - Patches menu:** restore the settings row on return ([6ce3d57](https://github.com/hxreborn/morphe-patches/commit/6ce3d57b552212929ab0e3829fa0904768bf7031))
+
 ## [1.96.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.4...v1.96.0-dev.5) (2026-12-02)
 
 ### Bug Fixes
