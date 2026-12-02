@@ -1,3 +1,9 @@
+## [1.95.0-dev.11](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.10...v1.95.0-dev.11) (2026-12-02)
+
+### Bug Fixes
+
+* **Pepper - Disable browsing history:** keep working across app updates ([1a19e92](https://github.com/hxreborn/morphe-patches/commit/1a19e92e7b836f3be98507a6db82a9fffa748bb8))
+
 ## [1.95.0-dev.10](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.9...v1.95.0-dev.10) (2026-12-02)
 
 ### Bug Fixes
