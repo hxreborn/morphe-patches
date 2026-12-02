@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.idlefish;
+package app.hxreborn.extension.idlefish.share;
 
 import android.net.Uri;
 import android.util.Log;
