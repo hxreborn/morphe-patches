@@ -86,4 +86,5 @@ internal fun markPatchInstalled(settingKey: String) {
 internal fun markPatchMetadata(
     methodName: String,
     patch: Patch,
-) = fillPatchMetadata(PATCH_PANEL_CLASS, methodName, patch)
+    withDescription: Boolean = true,
+) = fillPatchMetadata(PATCH_PANEL_CLASS, methodName, patch, withDescription)
