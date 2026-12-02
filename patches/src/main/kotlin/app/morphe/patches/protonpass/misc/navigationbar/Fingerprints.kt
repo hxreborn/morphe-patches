@@ -18,6 +18,7 @@ import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patches.shared.misc.proton.OffsetElementFingerprint
 import app.morphe.patches.shared.misc.proton.indexOfLastWriteOrNull
 import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -149,12 +150,6 @@ internal object NestedScrollModifierFingerprint : Fingerprint(
     returnType = "L",
     parameters = listOf("L", "L", "L"),
     custom = { method, _ -> isNestedScrollConnection(method.parameterTypes[1].toString()) },
-)
-
-private object OffsetElementFingerprint : Fingerprint(
-    name = "toString",
-    returnType = "Ljava/lang/String;",
-    strings = listOf("OffsetModifierElement(x=", ", rtlAware=true)"),
 )
 
 internal fun offsetModifierFingerprint(element: String) = Fingerprint(

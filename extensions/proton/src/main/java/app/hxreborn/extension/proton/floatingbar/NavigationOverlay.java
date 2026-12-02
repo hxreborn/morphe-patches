@@ -67,7 +67,6 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
 
     private NavigationOverlay(Activity activity, ViewGroup content, BarTabs tabs) {
         this.shield = new FrameLayout(activity);
-        this.shield.setClickable(true);
         this.shield.setClipToPadding(false);
         this.shield.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         this.shield.setVisibility(View.GONE);
@@ -163,6 +162,7 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
         this.nightMode = PatchesTheme.uiNightMode();
         Context themed = PatchesTheme.withAppNightTheme(this.shield.getContext());
         this.bar = LayoutInflater.from(themed).inflate(layoutId(), this.shield, false);
+        this.bar.setClickable(true);
         LinearLayout row = (LinearLayout) ((ViewGroup) this.bar).getChildAt(0);
         this.tabRow = new NavigationTabRow(tabs, true);
         this.tabRow.fill(row);

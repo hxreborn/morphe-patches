@@ -20,6 +20,11 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 internal object RoundedShapeFingerprint : Fingerprint(strings = listOf("RoundedCornerShape(topStart = "))
 internal object DpCornerSizeFingerprint : Fingerprint(strings = listOf("CornerSize(size = ", ".dp)"))
 internal object GraphicsLayerElementFingerprint : Fingerprint(strings = listOf("GraphicsLayerElement(scaleX="))
+internal object OffsetElementFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    strings = listOf("OffsetModifierElement(x=", ", rtlAware=true)"),
+)
 
 internal fun paddingElementFingerprint(modifierElementType: String) = Fingerprint(
     name = "<init>",
