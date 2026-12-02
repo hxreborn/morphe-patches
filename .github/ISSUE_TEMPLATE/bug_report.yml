@@ -1,4 +1,4 @@
-name: 🐞 Patching failed
+name: 🛑 Patching failed
 description: Patching would not start, stopped with an error, or the patched APK would not install.
 title: "bug(App): "
 labels: ["bug"]
@@ -10,8 +10,8 @@ body:
 
         Use this one when patching wouldn't start, stopped with an error, or the APK it produced wouldn't install.
 
-        - 🚨 Patching finished and the app misbehaves: use
-          [Patched app broken](https://github.com/hxreborn/morphe-patches/issues/new?template=not_working.yml).
+        - 🚨 Patching finished and a patch or the app misbehaves: use
+          [Patch misbehaves or app crashes](https://github.com/hxreborn/morphe-patches/issues/new?template=not_working.yml).
         - Search open and closed reports [here](https://github.com/hxreborn/morphe-patches/issues?q=is%3Aissue).
         - App version newer than the ones listed below: that's an
           [app update request](https://github.com/hxreborn/morphe-patches/issues/new?template=app_update.yml), not a bug.

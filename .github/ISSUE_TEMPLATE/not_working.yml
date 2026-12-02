@@ -1,5 +1,5 @@
-name: 🔌 Patched app broken
-description: The app patched fine, but it will not open, crashes, or the patch changed nothing.
+name: 🐞 Patch misbehaves or app crashes
+description: A patch does nothing or the wrong thing, or the patched app crashes or will not open.
 title: "bug(App): "
 labels: ["bug"]
 body:
@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         Write a short summary after the colon. Triage fills in the app name from your report.
+
+        Use this one when patching finished and a patch does nothing or the wrong thing, or the app crashes or won't open.
 
         Before you file:
 
@@ -681,6 +683,7 @@ body:
         - The app opens, then crashes
         - The patched feature is still locked or still shows ads
         - The patch has no visible effect
+        - A patch does the wrong thing
         - A patch is missing from the list in Manager
         - Something else the app used to do stopped working
     validations:
