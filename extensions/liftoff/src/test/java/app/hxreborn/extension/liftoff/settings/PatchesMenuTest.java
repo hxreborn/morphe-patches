@@ -23,11 +23,14 @@ package app.hxreborn.extension.liftoff.settings;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.os.Build;
 import android.view.View;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsetsController;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -229,6 +232,30 @@ public final class PatchesMenuTest {
     }
 
     @Test
+    @Config(qualifiers = "notnight")
+    public void darkMenuUsesLightStatusBarIconsInSystemLightMode() {
+        this.activity.setTheme(android.R.style.Theme_DeviceDefault_Light_NoActionBar);
+        attachEntry();
+
+        clickEntry();
+        Window window = ShadowDialog.getLatestDialog().getWindow();
+
+        Assert.assertFalse(lightStatusBarIcons(window));
+    }
+
+    @Test
+    public void lightMenuUsesDarkStatusBarIcons() {
+        this.root.setBackgroundColor(LIGHT_HOST_BACKGROUND_COLOR);
+        text(this.root, "Restore Purchases").setTextColor(LIGHT_HOST_TEXT_COLOR);
+        attachEntry();
+
+        clickEntry();
+        Window window = ShadowDialog.getLatestDialog().getWindow();
+
+        Assert.assertTrue(lightStatusBarIcons(window));
+    }
+
+    @Test
     public void readsNativeTextSpansForEntryAndMenu() {
         TextView template = text(this.root, "Restore Purchases");
         SpannableString label = new SpannableString("Restore Purchases");
@@ -280,6 +307,14 @@ public final class PatchesMenuTest {
         Assert.assertEquals(cardColor, style.cardSurface);
         Assert.assertEquals(textColor, style.primaryText);
         Assert.assertEquals(backgroundColor, style.divider);
+    }
+
+    private static boolean lightStatusBarIcons(Window window) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            return (window.getInsetsController().getSystemBarsAppearance()
+                    & WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS) != 0;
+        }
+        return (window.getDecorView().getSystemUiVisibility() & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
     }
 
     private void attachEntry() {

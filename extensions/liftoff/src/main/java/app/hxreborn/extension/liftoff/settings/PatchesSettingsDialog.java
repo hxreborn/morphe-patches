@@ -30,6 +30,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -239,13 +240,19 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
         window.setBackgroundDrawable(new ColorDrawable(this.style.screenBackground));
         window.setStatusBarColor(this.style.screenBackground);
         window.setNavigationBarColor(this.style.screenBackground);
-        if (!this.style.dark) {
-            int lightBars = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                lightBars |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-            }
-            window.getDecorView().setSystemUiVisibility(lightBars);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            window.getInsetsController().setSystemBarsAppearance(this.style.dark ? 0 : lightBars, lightBars);
+            return;
         }
+        int lightBars = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            lightBars |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        }
+        View decor = window.getDecorView();
+        int otherFlags = decor.getSystemUiVisibility() & ~lightBars;
+        decor.setSystemUiVisibility(this.style.dark ? otherFlags : otherFlags | lightBars);
     }
 
     @Override
