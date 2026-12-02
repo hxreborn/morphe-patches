@@ -1,3 +1,10 @@
+## [1.95.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.6...v1.95.0-dev.7) (2026-12-02)
+
+### Bug Fixes
+
+* **Liftoff - Patches menu:** skip restart prompt after empty reset ([26c6b78](https://github.com/hxreborn/morphe-patches/commit/26c6b785d90ba172b89fe7b24e069f3a6aa6edd8))
+* **TeraBox - Patches menu:** skip restart prompt after empty reset ([88022e3](https://github.com/hxreborn/morphe-patches/commit/88022e3e609e4fa5c506f2139eb8447dbc383e70))
+
 ## [1.95.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.5...v1.95.0-dev.6) (2026-12-02)
 
 ### Bug Fixes
