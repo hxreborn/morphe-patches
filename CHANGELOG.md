@@ -1,3 +1,9 @@
+## [1.95.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.8...v1.95.0-dev.9) (2026-12-02)
+
+### New Features
+
+* **Showly - Floating navigation bar:** add a glass search bar option ([df5737f](https://github.com/hxreborn/morphe-patches/commit/df5737f743b747d3db6c6cc4f200ba6fb0ab37f7)), closes [#1279](https://github.com/hxreborn/morphe-patches/issues/1279)
+
 ## [1.95.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.7...v1.95.0-dev.8) (2026-12-02)
 
 ### Bug Fixes
