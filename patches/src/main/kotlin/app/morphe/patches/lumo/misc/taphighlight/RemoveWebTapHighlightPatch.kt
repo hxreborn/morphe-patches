@@ -15,7 +15,7 @@ import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.extension.morpheLibraryCoreExtensionPatch
 import app.morphe.patches.shared.misc.extension.webTapHighlightHighlightExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/shared/WebTapHighlight;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/shared/taphighlight/WebTapHighlight;"
 
 @Suppress("unused")
 val removeWebTapHighlightPatch = patch(

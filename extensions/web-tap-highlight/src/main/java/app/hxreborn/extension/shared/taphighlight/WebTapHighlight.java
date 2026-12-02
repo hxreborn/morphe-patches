@@ -18,11 +18,12 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.shared;
+package app.hxreborn.extension.shared.taphighlight;
 
 import android.webkit.WebView;
 import app.morphe.extension.shared.Logger;
 
+import app.hxreborn.extension.shared.WebAssets;
 
 @SuppressWarnings("unused")
 public final class WebTapHighlight {

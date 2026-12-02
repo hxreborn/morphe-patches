@@ -10,7 +10,7 @@ import app.morphe.patches.protonmail.misc.theme.webview.WebSettingsPageFinishedF
 import app.morphe.patches.shared.misc.extension.morpheLibraryCoreExtensionPatch
 import app.morphe.patches.shared.misc.extension.webTapHighlightHighlightExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/shared/WebTapHighlight;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/shared/taphighlight/WebTapHighlight;"
 
 internal val removeWebTapHighlightPatch = patch {
     dependsOn(morpheLibraryCoreExtensionPatch, webTapHighlightHighlightExtensionPatch)
