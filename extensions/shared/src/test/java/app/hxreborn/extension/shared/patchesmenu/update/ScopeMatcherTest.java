@@ -71,4 +71,44 @@ public final class ScopeMatcherTest {
         Assert.assertEquals("Mail 2.0.1", entry.text);
     }
 
+    @Test
+    public void bareFamilyEntryReachesEveryAppOfTheFamily() {
+        CheckScope checkScope = new CheckScope("1.1.0", Collections.singletonList("mydealz"),
+                Arrays.asList("Shared", "Pepper"), new HashSet<String>(), true);
+
+        ChangeEntry entry = ScopeMatcher.match("**Pepper:** fix the deal list crash", ChangeType.FIX, SHA, checkScope);
+
+        Assert.assertNull(entry.scope);
+        Assert.assertEquals("Fix the deal list crash", entry.text);
+    }
+
+    @Test
+    public void bareSharedEntryDoesNotMatch() {
+        ChangeEntry entry = ScopeMatcher.match("**Shared:** tidy the menu", ChangeType.FIX, SHA, checkScope());
+
+        Assert.assertNull(entry);
+    }
+
+    @Test
+    public void supportLineKeepsEveryVersionItNames() {
+        CheckScope checkScope = new CheckScope("1.1.0", Collections.singletonList("Proton Mail"),
+                Collections.<String>emptyList(), new HashSet<String>(), true);
+
+        ChangeEntry entry = ScopeMatcher.match("**Proton Mail:** add support for `7.12.4` and `7.12.11`",
+                ChangeType.BUMP, SHA, checkScope);
+
+        Assert.assertEquals("Proton Mail 7.12.4 and 7.12.11", entry.text);
+    }
+
+    @Test
+    public void supportLineWithABareCommaListKeepsEveryVersion() {
+        CheckScope checkScope = new CheckScope("1.1.0", Collections.singletonList("DWG FastView"),
+                Collections.<String>emptyList(), new HashSet<String>(), true);
+
+        ChangeEntry entry = ScopeMatcher.match("**DWG FastView:** add support for 5.19.4, 5.20.0 and 5.21.0",
+                ChangeType.BUMP, SHA, checkScope);
+
+        Assert.assertEquals("DWG FastView 5.19.4, 5.20.0 and 5.21.0", entry.text);
+    }
+
 }

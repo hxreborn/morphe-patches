@@ -28,11 +28,14 @@ final class ScopeMatcher {
 
     private static final Pattern SCOPED_ENTRY = Pattern.compile("^\\*\\*(.+?):\\*\\* (.*)$");
 
-    private static final Pattern SUPPORT_TEXT = Pattern.compile("^add support for `?([^`\\s]+)`?");
+    private static final Pattern SUPPORT_TEXT = Pattern
+        .compile("^add support for (`?[^`\\s,]+`?(?:(?:, and|,| and) `?[^`\\s,]+`?)*)");
 
     private static final String SCOPE_SEPARATOR = ", ";
 
     private static final String PATCH_SEPARATOR = " - ";
+
+    private static final String SHARED_SCOPE = "Shared";
 
     private ScopeMatcher() {
     }
@@ -64,6 +67,10 @@ final class ScopeMatcher {
             }
         }
         for (String family : checkScope.familyScopes) {
+            if (scope.equals(family) && !family.equals(SHARED_SCOPE)) {
+                String familyText = (type == ChangeType.BUMP) ? supportText(family, text) : capitalize(text);
+                return new ChangeEntry(type, null, familyText, sha);
+            }
             String patch = patchAfter(scope, family);
             if (patch != null && checkScope.patchNames.contains(patch)) {
                 return new ChangeEntry(type, patch, capitalize(text), sha);
@@ -80,7 +87,7 @@ final class ScopeMatcher {
     private static String supportText(String app, String text) {
         Matcher support = SUPPORT_TEXT.matcher(text);
         if (support.find()) {
-            return app + " " + support.group(1);
+            return app + " " + support.group(1).replace("`", "");
         }
         return capitalize(text.replace("`", ""));
     }
