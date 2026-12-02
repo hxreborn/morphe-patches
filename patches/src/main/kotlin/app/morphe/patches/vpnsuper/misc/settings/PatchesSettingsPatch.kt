@@ -21,7 +21,7 @@ import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.vpnsuperAppliedPatchesExtensionPatch
 import app.morphe.patches.shared.misc.extension.vpnsuperSettingsExtensionPatch
 
-private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/vpnsuper/AppliedPatches;"
+private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/vpnsuper/settings/AppliedPatches;"
 private const val SETTINGS_STYLE_CLASS = "Lapp/hxreborn/extension/vpnsuper/settings/SettingsStyle;"
 private const val PATCHES_MENU_ROW_VIEW = "app.hxreborn.extension.vpnsuper.settings.PatchesMenuRow"
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"

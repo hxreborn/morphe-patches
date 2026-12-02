@@ -41,7 +41,6 @@ import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
-import app.hxreborn.extension.vpnsuper.AppliedPatches;
 import app.hxreborn.extension.vpnsuper.BuildConfig;
 import app.hxreborn.extension.vpnsuper.PatchSettings;
 
