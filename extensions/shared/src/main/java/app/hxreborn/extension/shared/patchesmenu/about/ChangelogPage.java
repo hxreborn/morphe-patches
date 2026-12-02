@@ -123,8 +123,7 @@ final class ChangelogPage extends LinearLayout implements ChangelogListener {
     }
 
     static View create(AboutContent content, ChangelogLoader loader) {
-        return PageFrame.create(content.host, content.host.style().appBar(TITLE, content.host.menu()::closePage),
-                new ChangelogPage(content, loader));
+        return PageFrame.create(content.host, TITLE, null, new ChangelogPage(content, loader));
     }
 
     void show(ChangelogResult result) {

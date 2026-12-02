@@ -93,8 +93,7 @@ final class PatchStatusPage {
         addSection(column, "Applied", this.content.catalog.applied());
         addSection(column, "Not applied", this.content.catalog.notApplied());
         View copy = this.style.appBarAction(AboutIcons.copy(this.style.primaryText), COPY_DESCRIPTION, this::copy);
-        return PageFrame.create(this.content.host, this.style.appBar(TITLE, this.content.host.menu()::closePage, copy),
-                column);
+        return PageFrame.create(this.content.host, TITLE, copy, column);
     }
 
     private void addSection(LinearLayout column, String title, List<CatalogEntry> entries) {

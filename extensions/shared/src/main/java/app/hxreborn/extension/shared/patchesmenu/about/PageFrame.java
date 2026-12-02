@@ -20,13 +20,13 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.about;
 
-import android.app.Activity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
+import app.hxreborn.extension.shared.patchesmenu.LargeTopAppBar;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 
 final class PageFrame {
@@ -34,16 +34,29 @@ final class PageFrame {
     private PageFrame() {
     }
 
-    static View create(AboutHost host, LinearLayout appBar, LinearLayout content) {
-        Activity activity = host.activity();
-        LinearLayout page = MenuLayout.createColumn(activity);
-        page.setBackgroundColor(host.style().screenBackground);
-        page.setOnApplyWindowInsetsListener(PageFrame::applySystemBarInsets);
-        page.addView(appBar);
-        ScrollView scroll = new ScrollView(activity);
+    static View create(AboutHost host, String title, View action, LinearLayout content) {
+        if (!host.usesLargeTopAppBar()) {
+            return frame(host, host.style().appBar(title, host.menu()::closePage, action), scrollOf(host, content));
+        }
+        LargeTopAppBar appBar = host.style().largeTopAppBar(title, host.menu()::closePage, action);
+        ScrollView scroll = scrollOf(host, appBar.wrapWithLargeTitle(content));
+        appBar.collapseOnScroll(scroll);
+        return frame(host, appBar.pinnedRow(), scroll);
+    }
+
+    private static ScrollView scrollOf(AboutHost host, View content) {
+        ScrollView scroll = new ScrollView(host.activity());
         host.style().fadeScrollEdges(scroll);
         scroll.addView(content,
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return scroll;
+    }
+
+    private static View frame(AboutHost host, LinearLayout appBar, ScrollView scroll) {
+        LinearLayout page = MenuLayout.createColumn(host.activity());
+        page.setBackgroundColor(host.style().screenBackground);
+        page.setOnApplyWindowInsetsListener(PageFrame::applySystemBarInsets);
+        page.addView(appBar);
         MenuLayout.addWeightedContent(page, scroll);
         return page;
     }

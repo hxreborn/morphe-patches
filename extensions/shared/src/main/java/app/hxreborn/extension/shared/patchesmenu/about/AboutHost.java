@@ -44,4 +44,6 @@ public interface AboutHost {
 
     SwitchState switchState(String patchName);
 
+    boolean usesLargeTopAppBar();
+
 }

@@ -86,8 +86,7 @@ final class AboutPage {
         LinkTiles links = new LinkTiles(this.content);
         column.addView(links.tiles());
         column.addView(links.kofi());
-        return PageFrame.create(this.content.host, this.style.appBar(TITLE, this.content.host.menu()::closePage),
-                column);
+        return PageFrame.create(this.content.host, TITLE, null, column);
     }
 
     private View patchStatus() {

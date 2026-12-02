@@ -21,6 +21,7 @@
 package app.hxreborn.extension.proton.about;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import android.app.Activity;
@@ -39,6 +40,7 @@ import org.robolectric.shadows.ShadowActivity;
 
 import app.hxreborn.extension.proton.PatchedBuild;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
+import app.hxreborn.extension.proton.settings.PatchesMenu;
 import app.hxreborn.extension.proton.settings.PatchesSettingsActivity;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.about.SwitchState;
@@ -62,6 +64,8 @@ public final class AboutRowsTest {
     private static final String UNLISTED_PATCH = "Unlisted patch";
 
     private static final String ACCOUNT_EMAIL = "someone@example.com";
+
+    private static final String MENU_TITLE = PatchesMenu.SETTINGS_ROW_TITLE;
 
     @Before
     public void useApplicationContext() {
@@ -90,6 +94,26 @@ public final class AboutRowsTest {
         assertTrue(containsPrefix(texts, ABOUT_ROW_VERSION_PREFIX));
         assertFalse(texts.contains(APP_VERSION_TITLE));
         assertFalse(texts.contains(APPLIED_PATCHES_TITLE));
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Applied.class, PatchedBuild.Amoled.class, FilledAboutStub.class })
+    public void filledStubGivesTheMainMenuTheLargeTopAppBar() {
+        // when
+        final List<String> texts = texts(settings());
+
+        // then
+        assertEquals(2, Collections.frequency(texts, MENU_TITLE));
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Applied.class, PatchedBuild.Amoled.class })
+    public void unfilledStubKeepsTheSmallTopAppBar() {
+        // when
+        final List<String> texts = texts(settings());
+
+        // then
+        assertEquals(1, Collections.frequency(texts, MENU_TITLE));
     }
 
     @Test

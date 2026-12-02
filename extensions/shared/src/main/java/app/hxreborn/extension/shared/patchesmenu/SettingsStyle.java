@@ -199,6 +199,11 @@ public abstract class SettingsStyle {
         return bar;
     }
 
+    public LargeTopAppBar largeTopAppBar(String title, Runnable back, View action) {
+        return new LargeTopAppBar(this.context, this, title, appBarAction(backIcon(this.primaryText), "Back", back),
+                action);
+    }
+
     public View appBarAction(Drawable icon, String description, Runnable action) {
         ImageView button = new ImageView(this.context);
         button.setImageDrawable(icon);

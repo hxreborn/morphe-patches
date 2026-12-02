@@ -36,6 +36,8 @@ final class FakeAboutHost implements AboutHost {
 
     final Map<String, SwitchState> states = new java.util.HashMap<>();
 
+    boolean usesLargeTopAppBar;
+
     private final Activity activity;
 
     private final SettingsStyle style;
@@ -83,6 +85,11 @@ final class FakeAboutHost implements AboutHost {
     @Override
     public Set<String> appliedPatchNames() {
         return this.applied;
+    }
+
+    @Override
+    public boolean usesLargeTopAppBar() {
+        return this.usesLargeTopAppBar;
     }
 
     @Override

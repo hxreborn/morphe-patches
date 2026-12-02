@@ -46,6 +46,7 @@ public final class AboutRows implements AboutHost {
     }
 
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
+        activity.switchToLargeTopAppBar();
         rows.add(AboutMenuRow.row(new AboutRows(activity)));
     }
 
@@ -77,6 +78,11 @@ public final class AboutRows implements AboutHost {
     @Override
     public Set<String> appliedPatchNames() {
         return AppliedPatches.appliedNames();
+    }
+
+    @Override
+    public boolean usesLargeTopAppBar() {
+        return true;
     }
 
     @Override

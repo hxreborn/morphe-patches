@@ -42,6 +42,7 @@ import app.hxreborn.extension.proton.materialswitch.MaterialSwitches;
 import app.hxreborn.extension.proton.theme.AmoledTheme;
 import app.hxreborn.extension.proton.theme.PatchesTheme;
 import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
+import app.hxreborn.extension.shared.patchesmenu.LargeTopAppBar;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
@@ -93,6 +94,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     private final Map<String, Boolean> reportedStates = new HashMap<>();
 
     private ScrollView content;
+
+    private LinearLayout smallTopAppBar;
+
+    private LargeTopAppBar largeTopAppBar;
 
     @Override
     protected void attachBaseContext(Context base) {
@@ -174,7 +179,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     ScrollView prepareScreen(LinearLayout screen) {
         screen.setBackgroundColor(this.screenBackgroundColor);
         screen.setPadding(0, systemBarHeight("status_bar_height", 24), 0, systemBarHeight("navigation_bar_height", 0));
-        screen.addView(style().appBar(PatchesMenu.SETTINGS_ROW_TITLE, this::finish));
+        this.smallTopAppBar = style().appBar(PatchesMenu.SETTINGS_ROW_TITLE, this::finish);
+        screen.addView(this.smallTopAppBar);
         this.content = new ScrollView(this);
         style().fadeScrollEdges(this.content);
         return this.content;
@@ -246,8 +252,19 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
             addCard(column, aboutRows, this.dp(ABOUT_CARD_TOP_MARGIN_DP));
         }
 
-        this.content.addView(column,
+        this.content.addView((this.largeTopAppBar != null) ? this.largeTopAppBar.wrapWithLargeTitle(column) : column,
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    public void switchToLargeTopAppBar() {
+        if (this.largeTopAppBar != null) {
+            return;
+        }
+        this.largeTopAppBar = style().largeTopAppBar(PatchesMenu.SETTINGS_ROW_TITLE, this::finish, null);
+        ViewGroup screen = (ViewGroup) this.smallTopAppBar.getParent();
+        screen.removeView(this.smallTopAppBar);
+        screen.addView(this.largeTopAppBar.pinnedRow(), 0);
+        this.largeTopAppBar.collapseOnScroll(this.content);
     }
 
     public static void addUpgradePromotionRows(PatchesSettingsActivity activity, List<View> rows) {
