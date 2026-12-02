@@ -447,6 +447,9 @@ if args[:1] == ["api"]:
             finish(0, "".join(f"{login}\n" for login in state.get("closers", [])))
         finish(0, "".join(f"{commit}\n" for commit in state["closing"]))
     if re.fullmatch(r"repos/[\w.-]+/[\w.-]+/issues/\d+/comments", path):
+        if "author_association" in expression:
+            closed_at = re.search(r'created_at > "([^"]*)"', expression).group(1)
+            finish(0, "".join(f"{i}\n" for i, created in enumerate(state.get("maintainer_comments", []), 1) if created > closed_at))
         marker = re.search(r'(?:contains|startswith)\("(<!--.*?)"\)', expression)
         if not marker or "github-actions[bot]" not in expression:
             finish(1)
@@ -498,7 +501,7 @@ def run_reply(body, state="closed", closing=(), bot_comments=(), labels=("app re
         (temp / "state.json").write_text(json.dumps({"calls": [], "posted": [], "closing": list(closing), "bot_comments": list(bot_comments), **SHAS, **extra}))
         (temp / "event.json").write_text(json.dumps(event))
         env = {"PATH": f"{temp / 'bin'}:{os.environ['PATH']}", "FAKE_STATE": str(temp / "state.json"), "GITHUB_EVENT_PATH": str(temp / "event.json"),
-               "RUNNER_TEMP": str(temp), "ISSUE": "7", "REPO": "hxreborn/morphe-patches", "STATE": state}
+               "RUNNER_TEMP": str(temp), "ISSUE": "7", "REPO": "hxreborn/morphe-patches", "STATE": state, "CLOSED_AT": closed_at}
         done = subprocess.run(["bash", "-eo", "pipefail", "-c", job_script("reply")], env=env, cwd=HERE.parent.parent, capture_output=True, text=True)
         final = json.loads((temp / "state.json").read_text())
         return done.returncode, final["posted"], final["calls"]
@@ -513,6 +516,8 @@ REVIEW_CLOSED = "<!-- issue-triage:closed rechecks=0 -->\nThis issue was closed 
 BOT_LOGIN = "github-actions[bot]"
 REPLY_CASES = [
     ("an ETA question on an unreleased closed issue gets the unreleased line", dict(body=ETA, closing=[UNRELEASED_SHA]), 0, UNRELEASED_MARKER),
+    ("a maintainer comment after closing stops the closed-issue reply", dict(body=CRASHING, closing=["-"], maintainer_comments=["2026-10-19T08:00:00Z"]), 0, None),
+    ("a maintainer comment before closing keeps the closed-issue reply", dict(body=CRASHING, closing=["-"], maintainer_comments=["2026-10-18T20:00:00Z"]), 0, CLOSED_MARKER),
     ("an ETA question once the commit is tagged gets the redirect", dict(body=ETA, closing=[RELEASED_SHA]), 0, CLOSED_MARKER),
     ("a commit tagged only by a pre-release still gets the unreleased line", dict(body=ETA, closing=[PRERELEASED_SHA]), 0, UNRELEASED_MARKER),
     ("an issue closed without a commit keeps the redirect", dict(body=ETA, closing=["-"]), 0, CLOSED_MARKER),
