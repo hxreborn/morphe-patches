@@ -1,5 +1,5 @@
-app/hxreborn/extension/quranify/ApiRequest
-app/hxreborn/extension/quranify/ApiResponse
-app/hxreborn/extension/quranify/HttpExchange
-app/hxreborn/extension/quranify/LocalApiServer
-app/hxreborn/extension/quranify/WebApiSession
+app/hxreborn/extension/quranify/premium/ApiRequest
+app/hxreborn/extension/quranify/premium/ApiResponse
+app/hxreborn/extension/quranify/premium/HttpExchange
+app/hxreborn/extension/quranify/premium/LocalApiServer
+app/hxreborn/extension/quranify/premium/WebApiSession

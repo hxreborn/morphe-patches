@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.quranify;
+package app.hxreborn.extension.quranify.premium;
 
 import java.io.IOException;
 import java.net.InetAddress;
