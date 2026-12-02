@@ -22,13 +22,6 @@ internal object AdjustInitFingerprint : Fingerprint(
     parameters = listOf("Lcom/adjust/sdk/AdjustConfig;"),
 )
 
-internal object WorkSuccessFingerprint : Fingerprint(
-    name = "toString",
-    returnType = "Ljava/lang/String;",
-    parameters = emptyList(),
-    strings = listOf("Success {mOutputData="),
-)
-
 internal object AnalyticsReportFingerprint : Fingerprint(
     custom = { method, _ ->
         method.annotations.any { annotation ->

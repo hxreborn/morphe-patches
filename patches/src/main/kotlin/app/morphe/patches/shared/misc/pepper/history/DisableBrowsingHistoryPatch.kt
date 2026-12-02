@@ -7,19 +7,18 @@ package app.morphe.patches.shared.misc.pepper.history
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.pepper.analytics.WorkSuccessFingerprint
-import app.morphe.patches.shared.misc.pepper.analytics.returnWorkSuccess
 import app.morphe.patches.shared.misc.pepper.blankRequestArgument
 import app.morphe.patches.shared.misc.pepper.parameterIndexAnnotatedWith
+import app.morphe.patches.shared.misc.pepper.returnSuccessFromWorkers
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 
 private const val MINIMUM_SEEN_TRACKED_REQUEST_COUNT = 5
 
-private val historyWorkerTypes = listOf(
-    "Lcom/pepper/backroundjobs/worker/PostVisitThreadWorker;",
-    "Lcom/pepper/backroundjobs/worker/PostShareThreadWorker;",
-    "Lcom/pepper/backroundjobs/worker/SendPressedNotificationOcularEventWorker;",
+private val historyWorkerTypeSuffixes = listOf(
+    "/PostVisitThreadWorker;",
+    "/PostShareThreadWorker;",
+    "/SendPressedNotificationOcularEventWorker;",
 )
 
 @Suppress("unused")
@@ -31,10 +30,7 @@ val disableBrowsingHistoryPatch: Patch = patch(
     dependsOn(patchesSettingsPatch)
 
     execute {
-        val successType = WorkSuccessFingerprint.match().classDef.type
-        historyWorkerTypes.forEach { workerType ->
-            historyWorkerFingerprint(workerType).match().method.returnWorkSuccess(successType)
-        }
+        returnSuccessFromWorkers(historyWorkerTypeSuffixes) { historyWorkerFingerprint() }
 
         val requests = SeenTrackedRequestFingerprint.matchAll().map { it.method }
         check(requests.size >= MINIMUM_SEEN_TRACKED_REQUEST_COUNT) {
