@@ -32,7 +32,7 @@ private const val OBJECT = "Ljava/lang/Object;"
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
-    description = "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 13 and earlier.",
+    description = "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_PASS, AppCompatibilities.PROTON_PASS_FDROID)
     dependsOn(protonPassFloatingNavigationBarExtensionPatch, patchesSettingsPatch)

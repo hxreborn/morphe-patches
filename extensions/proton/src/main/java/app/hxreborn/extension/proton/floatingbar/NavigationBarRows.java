@@ -35,7 +35,7 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 public final class NavigationBarRows {
 
     private static final String SWITCH_DESCRIPTION = "Shows the bottom tabs in a floating glass bar over the page. "
-            + "Uses translucency on Android 13 and earlier.";
+            + "Uses translucency on Android 11 and earlier.";
 
     private NavigationBarRows() {
     }
