@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-02T06:27:07",
-  "description": "## [1.95.0-dev.14](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.13...v1.95.0-dev.14) (2026-12-02)\n\n### New Features\n\n* **TeraBox - Hide navigation buttons:** hide Home, Tera AI or Discover ([bf562fe](https://github.com/hxreborn/morphe-patches/commit/bf562fe2edea08914247a583b52f87a6fd2a25c3)), closes [#1282](https://github.com/hxreborn/morphe-patches/issues/1282)\n* **TeraBox - Start page:** open on Files instead of Home ([444b772](https://github.com/hxreborn/morphe-patches/commit/444b772e300bcbbf259d3b63bd346a2798c56239))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.95.0-dev.14/patches-1.95.0-dev.14.mpp",
+  "created_at": "2026-12-02T06:41:40",
+  "description": "## [1.95.0-dev.15](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.14...v1.95.0-dev.15) (2026-12-02)\n\n### Bug Fixes\n\n* **Photo Editor Pro - Patches menu:** align log page and choice dialogs ([51c74a0](https://github.com/hxreborn/morphe-patches/commit/51c74a0f26f93cc938285b35abec5e68e98cd5de))\n* **Shared - Patches menu:** tint choice dialog radios with the accent ([59277f0](https://github.com/hxreborn/morphe-patches/commit/59277f0586a49b99968faec4aa3fbd84b7b73b7c))\n* **TeraBox - Patches menu:** tint choice dialog radios with the accent ([3841ab7](https://github.com/hxreborn/morphe-patches/commit/3841ab79eec9c76654aa6bc2a0744e1e1a1cac9e))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.95.0-dev.15/patches-1.95.0-dev.15.mpp",
   "signature_download_url": "",
-  "version": "1.95.0-dev.14"
+  "version": "1.95.0-dev.15"
 }
