@@ -41,7 +41,6 @@ import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
-import app.hxreborn.extension.tradingview.AppliedPatches;
 import app.hxreborn.extension.tradingview.BuildConfig;
 import app.hxreborn.extension.tradingview.PatchSettings;
 import app.hxreborn.extension.tradingview.navigation.NavigationBarSetting;

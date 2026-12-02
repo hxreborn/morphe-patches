@@ -33,7 +33,7 @@ import android.widget.FrameLayout;
 
 import app.hxreborn.extension.shared.glass.LabelsSetting;
 import app.hxreborn.extension.tradingview.PatchSettings;
-import app.hxreborn.extension.tradingview.PatchSwitch;
+import app.hxreborn.extension.tradingview.settings.PatchSwitch;
 
 @SuppressWarnings("unused")
 public final class FloatingNavigationBar {

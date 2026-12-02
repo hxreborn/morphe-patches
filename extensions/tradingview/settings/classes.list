@@ -1,5 +1,5 @@
 app/hxreborn/extension/tradingview/PatchSettings
-app/hxreborn/extension/tradingview/PatchSwitch
+app/hxreborn/extension/tradingview/settings/PatchSwitch
 app/hxreborn/extension/tradingview/community/CommunityTab
 app/hxreborn/extension/tradingview/navigation/BottomSpace
 app/hxreborn/extension/tradingview/navigation/FloatingNavigationBar

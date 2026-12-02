@@ -61,7 +61,7 @@ public final class PatchSettings {
     }
 
     @SuppressLint({ "PrivateApi", "DiscouragedPrivateApi" })
-    static Context application() {
+    public static Context application() {
         try {
             return (Context) Class.forName("android.app.ActivityThread").getMethod("currentApplication").invoke(null);
         } catch (ReflectiveOperationException ex) {

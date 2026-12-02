@@ -27,7 +27,7 @@ import app.morphe.util.copyResources
 import org.w3c.dom.Element
 import java.util.logging.Logger
 
-private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/tradingview/AppliedPatches;"
+private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/tradingview/settings/AppliedPatches;"
 private const val SETTINGS_STYLE_CLASS = "Lapp/hxreborn/extension/tradingview/settings/SettingsStyle;"
 private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/tradingview/settings/PatchesMenu;"
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
@@ -66,7 +66,7 @@ internal fun markPatchApplied(key: String, patch: Patch) = addAppliedPatchMetada
 internal fun isSwitchOn(register: Int, settingKey: String) =
     """
         const-string v$register, "$settingKey"
-        invoke-static { v$register }, Lapp/hxreborn/extension/tradingview/PatchSwitch;->isOn(Ljava/lang/String;)Z
+        invoke-static { v$register }, Lapp/hxreborn/extension/tradingview/settings/PatchSwitch;->isOn(Ljava/lang/String;)Z
         move-result v$register
     """
 
