@@ -6,8 +6,10 @@ package app.morphe.patches.lumo.misc.inputspacing
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.lumo.misc.PageFinishedFingerprint
 import app.morphe.patches.lumo.misc.pairip.restoreVirtualizedMethodsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.lumoFixInputSpacingExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
 import app.morphe.patches.shared.misc.requireArm64
@@ -15,13 +17,20 @@ import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.parameterRegister
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/lumo/inputspacing/InputSpacing;"
+
 @Suppress("unused")
 val fixInputSpacingPatch = patch(
     name = "Fix input spacing",
     description = "Removes excess space above the text input.",
 ) {
     compatibleWith(AppCompatibilities.LUMO)
-    dependsOn(removePairipVirtualizationPatch, removePairipProtectionPatch, restoreVirtualizedMethodsPatch)
+    dependsOn(
+        lumoFixInputSpacingExtensionPatch,
+        removePairipVirtualizationPatch,
+        removePairipProtectionPatch,
+        restoreVirtualizedMethodsPatch,
+    )
     availability(requireArm64)
 
     execute {
@@ -43,6 +52,11 @@ val fixInputSpacingPatch = patch(
                 move-result-object v$receiver
                 iget-object v$receiver, v$receiver, ${descriptor(implementationField)}
             """,
+        )
+
+        PageFinishedFingerprint.method.addInstructions(
+            0,
+            "invoke-static { p1 }, $EXTENSION_CLASS->limitHiddenComposerHeight(Landroid/webkit/WebView;)V",
         )
     }
 }
