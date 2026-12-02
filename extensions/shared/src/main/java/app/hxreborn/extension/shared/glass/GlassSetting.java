@@ -32,7 +32,7 @@ public enum GlassSetting implements SliderSetting {
     OPACITY("surface_tint", "opacity", "Bar opacity", "Sets how solid the bar is. Lower values show more of the page.",
             60, 100);
 
-    private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 14 or later.";
+    private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 12 or later.";
 
     private final String keySuffix;
 

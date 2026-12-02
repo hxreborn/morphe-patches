@@ -33,7 +33,7 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = { 23, 28, 30, 33 })
+@Config(sdk = { 23, 28, 30 })
 public class FloatingNavigationViewTest {
 
     private static final int TINT_ALPHA = 150;
@@ -50,13 +50,13 @@ public class FloatingNavigationViewTest {
     }
 
     @Test
-    @Config(sdk = 34)
+    @Config(sdk = { 31, 33, 34 })
     public void keepTintWhenBlurIsOff() {
         Assert.assertEquals(TINT_ALPHA, drawnTintAlpha(0));
     }
 
     @Test
-    public void raiseTintBelowAndroid14WhenBlurIsOff() {
+    public void raiseTintBelowAndroid12WhenBlurIsOff() {
         Assert.assertEquals(FALLBACK_ALPHA, drawnTintAlpha(0));
     }
 
