@@ -1,3 +1,9 @@
+## [1.95.0-dev.18](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.17...v1.95.0-dev.18) (2026-12-02)
+
+### Bug Fixes
+
+* **Proton VPN - Unlock NetShield:** show blocked ad and tracker counts ([f020633](https://github.com/hxreborn/morphe-patches/commit/f020633a29162f9bf481dfdcfe0510c334bf29f6)), closes [#1285](https://github.com/hxreborn/morphe-patches/issues/1285)
+
 ## [1.95.0-dev.17](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.16...v1.95.0-dev.17) (2026-12-02)
 
 ### Bug Fixes
