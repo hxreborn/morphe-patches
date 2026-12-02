@@ -39,7 +39,6 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.outlook.AppliedPatches;
 import app.hxreborn.extension.outlook.BuildConfig;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;

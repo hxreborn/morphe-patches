@@ -33,7 +33,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.logging.Logger
 
 internal const val OUTLOOK_PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/outlook/settings/PatchSettings;"
-private const val OUTLOOK_APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/outlook/AppliedPatches;"
+private const val OUTLOOK_APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/outlook/settings/AppliedPatches;"
 private const val PATCH_CONTEXT_CLASS = "Lapp/hxreborn/extension/outlook/settings/PatchContext;"
 private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/outlook/settings/PatchesMenu;"
 private const val SETTINGS_ROW_TITLE_FACTORY = "$PATCHES_MENU_CLASS->settingsRowTitle(Ljava/lang/Class;)Ljava/lang/Object;"
