@@ -14,7 +14,7 @@ import app.morphe.patches.shared.misc.extension.magicposerProtectionExtensionPat
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val PROTECTION_CRASH_FILTER_CLASS = "Lapp/hxreborn/extension/magicposer/ProtectionCrashFilter;"
+private const val PROTECTION_CRASH_FILTER_CLASS = "Lapp/hxreborn/extension/magicposer/protection/ProtectionCrashFilter;"
 
 private const val UNBOX_MATCH = 1
 private const val UNBOX_RESULT_MATCH = 2
