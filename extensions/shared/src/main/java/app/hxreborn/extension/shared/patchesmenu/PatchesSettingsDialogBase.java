@@ -68,16 +68,6 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
     }
 
     @Override
-    public SettingsStyle style() {
-        throw new UnsupportedOperationException("Patches menu dialog does not expose its style");
-    }
-
-    @Override
-    public SettingsRows rows() {
-        throw new UnsupportedOperationException("Patches menu dialog does not expose its rows");
-    }
-
-    @Override
     public Set<String> appliedPatchNames() {
         Set<String> names = rows().patchStates().names();
         for (String name : extraAppliedPatchNames()) {

@@ -21,7 +21,6 @@
 package app.hxreborn.extension.vpnsuper.settings;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 @SuppressWarnings("unused")
@@ -38,7 +37,6 @@ public final class AppliedPatches {
         if (unlockPremium()) {
             names.add(unlockPremiumName());
         }
-        Collections.sort(names, String::compareToIgnoreCase);
         return names;
     }
 
