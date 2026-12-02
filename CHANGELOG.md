@@ -1,3 +1,9 @@
+## [1.95.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.3...v1.95.0-dev.4) (2026-12-02)
+
+### Bug Fixes
+
+* **Proton Authenticator - AMOLED dark theme:** dim cards and dialogs ([40617db](https://github.com/hxreborn/morphe-patches/commit/40617db14dc06f0a955c7bd46dc853dce8c80672)), closes [#1278](https://github.com/hxreborn/morphe-patches/issues/1278)
+
 ## [1.95.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.2...v1.95.0-dev.3) (2026-12-02)
 
 ### Bug Fixes
