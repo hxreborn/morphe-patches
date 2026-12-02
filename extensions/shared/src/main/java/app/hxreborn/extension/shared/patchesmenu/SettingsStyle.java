@@ -86,15 +86,25 @@ public abstract class SettingsStyle {
 
     private static final float SURFACE_CONTAINER_TONE = 0.5f;
 
-    private static final float RED_WEIGHT = 0.299f;
+    private static final double RED_WEIGHT = 0.2126;
 
-    private static final float GREEN_WEIGHT = 0.587f;
+    private static final double GREEN_WEIGHT = 0.7152;
 
-    private static final float BLUE_WEIGHT = 0.114f;
+    private static final double BLUE_WEIGHT = 0.0722;
 
-    private static final float CHANNEL_MAX = 255f;
+    private static final double CHANNEL_MAX = 255.0;
 
-    private static final float LIGHT_BACKGROUND_LUMINANCE = 0.5f;
+    private static final double LINEAR_CHANNEL_LIMIT = 0.04045;
+
+    private static final double LINEAR_CHANNEL_DIVISOR = 12.92;
+
+    private static final double GAMMA_OFFSET = 0.055;
+
+    private static final double GAMMA_DIVISOR = 1.055;
+
+    private static final double GAMMA_EXPONENT = 2.4;
+
+    private static final double CONTRAST_FLARE = 0.05;
 
     public final boolean dark;
 
@@ -297,9 +307,28 @@ public abstract class SettingsStyle {
     }
 
     public static int contentColorOn(int background) {
-        float luminance = (RED_WEIGHT * Color.red(background) + GREEN_WEIGHT * Color.green(background)
-                + BLUE_WEIGHT * Color.blue(background)) / CHANNEL_MAX;
-        return (luminance > LIGHT_BACKGROUND_LUMINANCE) ? Color.BLACK : Color.WHITE;
+        double luminance = relativeLuminance(background);
+        double blackContrast = (luminance + CONTRAST_FLARE) / CONTRAST_FLARE;
+        double whiteContrast = (1.0 + CONTRAST_FLARE) / (luminance + CONTRAST_FLARE);
+        return (blackContrast >= whiteContrast) ? Color.BLACK : Color.WHITE;
+    }
+
+    public static double contrastRatio(int first, int second) {
+        double firstLuminance = relativeLuminance(first);
+        double secondLuminance = relativeLuminance(second);
+        return (Math.max(firstLuminance, secondLuminance) + CONTRAST_FLARE)
+                / (Math.min(firstLuminance, secondLuminance) + CONTRAST_FLARE);
+    }
+
+    private static double relativeLuminance(int color) {
+        return RED_WEIGHT * linearChannel(Color.red(color)) + GREEN_WEIGHT * linearChannel(Color.green(color))
+                + BLUE_WEIGHT * linearChannel(Color.blue(color));
+    }
+
+    private static double linearChannel(int channel) {
+        double value = channel / CHANNEL_MAX;
+        return (value <= LINEAR_CHANNEL_LIMIT) ? value / LINEAR_CHANNEL_DIVISOR
+                : Math.pow((value + GAMMA_OFFSET) / GAMMA_DIVISOR, GAMMA_EXPONENT);
     }
 
 }

@@ -114,14 +114,14 @@ final class BugReportDialog {
         Button open = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
         if (open != null) {
             int inset = this.style.dp(ACTION_VERTICAL_INSET_DP);
-            open.setBackground(
-                    new InsetDrawable(
-                            new RippleDrawable(
-                                    ColorStateList.valueOf(SettingsStyle.colorWithAlpha(this.style.accent,
-                                            SettingsStyle.PRESSED_ALPHA)),
-                                    this.style.rounded(this.style.secondaryContainer, ACTION_RADIUS_DP), null),
-                            0, inset, 0, inset));
-            open.setTextColor(this.style.primaryText);
+            int label = SettingsStyle.contentColorOn(this.style.accent);
+            open.setBackgroundTintList(null);
+            open.setBackground(new InsetDrawable(
+                    new RippleDrawable(
+                            ColorStateList.valueOf(SettingsStyle.colorWithAlpha(label, SettingsStyle.PRESSED_ALPHA)),
+                            this.style.rounded(this.style.accent, ACTION_RADIUS_DP), null),
+                    0, inset, 0, inset));
+            open.setTextColor(label);
             open.setPadding(this.style.dp(ACTION_HORIZONTAL_PADDING_DP), open.getPaddingTop(),
                     this.style.dp(ACTION_HORIZONTAL_PADDING_DP), open.getPaddingBottom());
         }

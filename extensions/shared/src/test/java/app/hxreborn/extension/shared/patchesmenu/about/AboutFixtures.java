@@ -26,6 +26,8 @@ import java.util.HashSet;
 import java.util.List;
 
 import android.app.Activity;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -59,6 +61,16 @@ final class AboutFixtures {
     static SettingsStyle style(Activity activity) {
         return new SettingsStyle(activity, false, android.R.color.black, android.R.color.black, android.R.color.black,
                 android.R.color.black, android.R.color.black) {
+            @Override
+            protected int backIconResource() {
+                return 0;
+            }
+        };
+    }
+
+    static SettingsStyle style(Activity activity, boolean dark, int accent) {
+        return new SettingsStyle(activity, dark, dark ? Color.BLACK : Color.WHITE, dark ? Color.DKGRAY : Color.LTGRAY,
+                Color.GRAY, dark ? Color.WHITE : Color.BLACK, Color.GRAY, accent, Color.GRAY, Typeface.DEFAULT) {
             @Override
             protected int backIconResource() {
                 return 0;
