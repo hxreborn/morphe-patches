@@ -21,7 +21,9 @@
 package app.hxreborn.extension.proton.settings;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import android.app.Activity;
 import android.view.View;
@@ -45,6 +47,8 @@ public final class RecordingSettingsScreen implements SettingsScreen {
 
     private final List<String> icons = new ArrayList<>();
 
+    private final Map<String, Boolean> patchStates = new HashMap<>();
+
     public List<String> titles() {
         return this.titles;
     }
@@ -55,6 +59,10 @@ public final class RecordingSettingsScreen implements SettingsScreen {
 
     public List<String> icons() {
         return this.icons;
+    }
+
+    public Map<String, Boolean> patchStates() {
+        return this.patchStates;
     }
 
     public List<View> rowsFrom(AppSettings settings, String section) {
@@ -109,6 +117,7 @@ public final class RecordingSettingsScreen implements SettingsScreen {
 
     @Override
     public void reportPatchState(String patchName, boolean active) {
+        this.patchStates.put(patchName, active);
     }
 
     @Override

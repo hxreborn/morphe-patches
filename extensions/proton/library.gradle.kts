@@ -8,6 +8,7 @@ dependencies {
     add("compileOnly", catalog.findLibrary("androidx-compose-runtime").get())
     add("compileOnly", catalog.findLibrary("androidx-compose-foundation").get())
     add("testImplementation", project(":extensions:shared"))
+    add("testImplementation", testFixtures(project(":extensions:shared")))
     add("testImplementation", catalog.findLibrary("morphe-extensions-library").get())
     add("testImplementation", project(":extensions:web-tap-highlight"))
 }

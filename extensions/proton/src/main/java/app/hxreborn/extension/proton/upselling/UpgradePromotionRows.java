@@ -37,7 +37,7 @@ public final class UpgradePromotionRows {
 
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
         rows.add(
-                activity.switchRow(PatchesIcons.REMOVE_SHOPPING_CART, AppliedPatches.hideUpgradePromotionsName(),
+                activity.patchSwitchRow(PatchesIcons.REMOVE_SHOPPING_CART, AppliedPatches.hideUpgradePromotionsName(),
                         AppliedPatches.hideUpgradePromotionsDescription(), UpsellingVisibility.isHidden(), activity
                             .setting(UpsellingVisibility.KEY, RestartPolicy.REQUIRED, UpsellingVisibility::isHidden),
                         (hidden) -> UpsellingVisibility.setHidden(hidden)));

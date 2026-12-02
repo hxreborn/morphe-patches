@@ -36,7 +36,7 @@ public final class LoadingIndicatorRows {
     }
 
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
-        rows.add(activity.switchRow(PatchesIcons.PROGRESS_ACTIVITY, AppliedPatches.loadingIndicatorName(),
+        rows.add(activity.patchSwitchRow(PatchesIcons.PROGRESS_ACTIVITY, AppliedPatches.loadingIndicatorName(),
                 AppliedPatches.loadingIndicatorDescription(), LoadingIndicator.isEnabled(),
                 activity.setting(LoadingIndicator.KEY, RestartPolicy.LIVE, LoadingIndicator::isEnabled),
                 LoadingIndicator::setEnabled));

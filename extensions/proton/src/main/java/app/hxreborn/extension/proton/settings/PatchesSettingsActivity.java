@@ -235,11 +235,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     }
 
     @Override
-    public boolean usesLargeTopAppBar() {
-        return true;
-    }
-
-    @Override
     public Set<String> appliedPatchNames() {
         return AppliedPatches.appliedNames();
     }
