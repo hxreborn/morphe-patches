@@ -1,3 +1,9 @@
+## [1.95.0-dev.13](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.12...v1.95.0-dev.13) (2026-12-02)
+
+### Bug Fixes
+
+* **Proton Lumo - Fix input spacing:** remove the remaining black bar ([d9b2410](https://github.com/hxreborn/morphe-patches/commit/d9b24107d99573593e8faaad2860ff769e5c3af1)), closes [#1112](https://github.com/hxreborn/morphe-patches/issues/1112)
+
 ## [1.95.0-dev.12](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.11...v1.95.0-dev.12) (2026-12-02)
 
 ### Bug Fixes
