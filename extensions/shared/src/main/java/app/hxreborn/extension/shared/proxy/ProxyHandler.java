@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.shared;
+package app.hxreborn.extension.shared.proxy;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;

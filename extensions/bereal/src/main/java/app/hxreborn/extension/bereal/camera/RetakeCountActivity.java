@@ -43,7 +43,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.hxreborn.extension.bereal.settings.SettingsStyle;
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 @SuppressWarnings({ "unused", "deprecation" })
 public final class RetakeCountActivity extends Activity {

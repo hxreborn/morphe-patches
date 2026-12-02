@@ -32,7 +32,7 @@ import android.widget.LinearLayout;
 
 import app.hxreborn.extension.netanalyzer.ui.FilledField;
 import app.hxreborn.extension.netanalyzer.ui.HostPalette;
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 @TargetApi(Build.VERSION_CODES.Q)
 @SuppressLint("UseRequiresApi")

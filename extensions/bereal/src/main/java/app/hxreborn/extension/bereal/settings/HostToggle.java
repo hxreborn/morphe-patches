@@ -29,7 +29,7 @@ import android.graphics.RectF;
 import android.widget.CompoundButton;
 import android.widget.Switch;
 
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 final class HostToggle extends CompoundButton {
 

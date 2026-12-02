@@ -35,8 +35,8 @@ import android.os.Build;
 import android.view.View;
 import android.view.ViewOutlineProvider;
 
-import app.hxreborn.extension.shared.Dimensions;
-import app.hxreborn.extension.shared.NightMode;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
+import app.hxreborn.extension.shared.nightmode.NightMode;
 
 public final class GlassSurface extends ViewOutlineProvider {
 

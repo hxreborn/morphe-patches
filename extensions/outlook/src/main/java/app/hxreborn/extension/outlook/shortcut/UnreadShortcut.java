@@ -42,7 +42,7 @@ import android.os.Bundle;
 import android.util.Log;
 
 import app.hxreborn.extension.outlook.settings.PatchSettings;
-import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
+import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 
 @SuppressWarnings("unused")
 @TargetApi(Build.VERSION_CODES.N_MR1)

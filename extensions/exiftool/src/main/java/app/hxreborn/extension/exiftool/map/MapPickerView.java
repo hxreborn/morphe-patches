@@ -35,7 +35,7 @@ import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
 import android.view.View;
 
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 final class MapPickerView extends View implements OsmTileLoadListener {
 

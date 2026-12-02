@@ -33,7 +33,7 @@ import android.util.Log;
 import android.widget.TextView;
 
 import app.hxreborn.extension.photoeditorpro.PatchSettings;
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 public final class ProgressTrace {
 

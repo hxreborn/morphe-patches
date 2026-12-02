@@ -27,7 +27,7 @@ import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 
-import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
+import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 import app.hxreborn.extension.ultimea.AppliedPatches;
 

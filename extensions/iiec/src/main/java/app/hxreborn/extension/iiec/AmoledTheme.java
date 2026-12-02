@@ -35,8 +35,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.preference.PreferenceManager;
 
-import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
-import app.hxreborn.extension.shared.NightMode;
+import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
+import app.hxreborn.extension.shared.nightmode.NightMode;
 
 @SuppressWarnings("unused")
 public final class AmoledTheme {

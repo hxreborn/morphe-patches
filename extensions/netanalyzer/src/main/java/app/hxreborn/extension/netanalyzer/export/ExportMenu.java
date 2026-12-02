@@ -40,7 +40,7 @@ import app.hxreborn.extension.netanalyzer.lan.LanScan;
 import app.hxreborn.extension.netanalyzer.lan.LiveLanScan;
 import app.hxreborn.extension.netanalyzer.ui.DropdownMenu;
 import app.hxreborn.extension.netanalyzer.ui.MaterialIcons;
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 @TargetApi(Build.VERSION_CODES.Q)
 @SuppressLint("UseRequiresApi")

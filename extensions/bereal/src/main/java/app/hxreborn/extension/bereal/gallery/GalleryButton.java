@@ -60,7 +60,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.bereal.settings.SettingsStyle;
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 
 @SuppressLint("StaticFieldLeak")

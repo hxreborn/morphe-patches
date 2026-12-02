@@ -40,7 +40,7 @@ import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 public final class FloatingNavigationView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener {
 

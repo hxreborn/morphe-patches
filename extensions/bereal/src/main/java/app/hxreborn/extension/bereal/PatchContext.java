@@ -30,7 +30,7 @@ import android.content.Intent;
 import app.morphe.extension.shared.Utils;
 
 import app.hxreborn.extension.bereal.settings.PatchesSettingsActivity;
-import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
+import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 
 @SuppressWarnings("unused")

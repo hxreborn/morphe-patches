@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.shared;
+package app.hxreborn.extension.shared.activitycallbacks;
 
 import android.app.Activity;
 import android.app.Application;

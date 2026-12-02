@@ -25,7 +25,7 @@ import java.lang.reflect.Proxy;
 
 import android.util.Log;
 
-import app.hxreborn.extension.shared.ProxyHandler;
+import app.hxreborn.extension.shared.proxy.ProxyHandler;
 
 public final class HostCallbacks {
 

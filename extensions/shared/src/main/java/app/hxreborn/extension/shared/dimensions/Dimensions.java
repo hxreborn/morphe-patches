@@ -18,26 +18,33 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.shared;
+package app.hxreborn.extension.shared.dimensions;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import android.content.Context;
+import android.util.TypedValue;
 
-public final class Streams {
+public final class Dimensions {
 
-    private Streams() {
+    private Dimensions() {
 
     }
 
-    public static byte[] readAll(InputStream input) throws IOException {
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
-        byte[] buffer = new byte[8192];
-        int read;
-        while ((read = input.read(buffer)) != -1) {
-            output.write(buffer, 0, read);
-        }
-        return output.toByteArray();
+    public static int dp(Context context, float value) {
+        return Math.round(dpExact(context, value));
+    }
+
+    public static float dpExact(Context context, float value) {
+        return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
+                context.getResources().getDisplayMetrics());
+    }
+
+    public static int sp(Context context, float value) {
+        return Math.round(spExact(context, value));
+    }
+
+    public static float spExact(Context context, float value) {
+        return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, value,
+                context.getResources().getDisplayMetrics());
     }
 
 }

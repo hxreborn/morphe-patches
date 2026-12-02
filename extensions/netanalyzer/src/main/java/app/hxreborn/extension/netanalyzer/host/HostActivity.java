@@ -27,7 +27,7 @@ import android.content.Intent;
 
 import app.hxreborn.extension.netanalyzer.lan.LanNames;
 import app.hxreborn.extension.netanalyzer.toolshistory.ToolsHistory;
-import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
+import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 
 public final class HostActivity {

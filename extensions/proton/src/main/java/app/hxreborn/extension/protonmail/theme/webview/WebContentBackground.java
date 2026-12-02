@@ -26,7 +26,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 import app.hxreborn.extension.proton.theme.AmoledTheme;
-import app.hxreborn.extension.shared.Streams;
+import app.hxreborn.extension.shared.streams.Streams;
 
 @SuppressWarnings("unused")
 public final class WebContentBackground {

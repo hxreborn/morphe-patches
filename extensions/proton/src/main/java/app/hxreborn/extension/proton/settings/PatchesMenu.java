@@ -32,8 +32,8 @@ import android.util.Log;
 import app.morphe.extension.shared.Utils;
 
 import app.hxreborn.extension.proton.PatchContext;
-import app.hxreborn.extension.shared.ProxyHandler;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
+import app.hxreborn.extension.shared.proxy.ProxyHandler;
 
 @SuppressWarnings("unused")
 public final class PatchesMenu {

@@ -58,7 +58,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.internetspeedmeter.AppResources;
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.hostedcomponents.ManifestDeclarations;
 
 public final class QuickOverviewActivity extends Activity {

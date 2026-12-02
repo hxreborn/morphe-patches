@@ -28,7 +28,7 @@ import android.graphics.RectF;
 import android.view.View;
 import android.widget.Checkable;
 
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 @SuppressLint("ViewConstructor")
