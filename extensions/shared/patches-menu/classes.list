@@ -18,7 +18,6 @@ app/hxreborn/extension/shared/patchesmenu/PatchesMenuScreen
 app/hxreborn/extension/shared/patchesmenu/PatchesMenuText
 app/hxreborn/extension/shared/patchesmenu/PatchesSettingsActivityBase
 app/hxreborn/extension/shared/patchesmenu/PatchesSettingsDialogBase
-app/hxreborn/extension/shared/patchesmenu/PatchesSettingsPanel
 app/hxreborn/extension/shared/patchesmenu/RestartPolicy
 app/hxreborn/extension/shared/patchesmenu/RestartPresenter
 app/hxreborn/extension/shared/patchesmenu/RestartPrompt
