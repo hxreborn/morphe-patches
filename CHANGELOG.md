@@ -1,3 +1,9 @@
+## [1.95.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.4...v1.95.0-dev.5) (2026-12-02)
+
+### Bug Fixes
+
+* **Liftoff - Patches menu:** place the entry inside the Resources card ([6568a72](https://github.com/hxreborn/morphe-patches/commit/6568a72cc2ed3ce68df87a2e0b46205338711148))
+
 ## [1.95.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.3...v1.95.0-dev.4) (2026-12-02)
 
 ### Bug Fixes
