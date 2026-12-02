@@ -5,23 +5,27 @@
 package app.morphe.patches.bittorrent.layout.insets
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.fillPatchNameIfPresent
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.torrent.removeProtectionPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.bittorrentFixScreenInsetsExtensionPatch
+import app.morphe.patches.shared.misc.extension.bittorrentSettingsExtensionPatch
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/bittorrent/insets/ScreenInsets;"
+private const val SETTINGS_ACTIVITY_CLASS = "Lapp/hxreborn/extension/bittorrent/settings/PatchesSettingsActivity;"
 
 @Suppress("unused")
-val fixScreenInsetsPatch = patch(
+val fixScreenInsetsPatch: Patch = patch(
     name = "Fix screen insets",
     description = "Keeps main screens and settings clear of system bars and display cutouts on Android 17.",
 ) {
-    dependsOn(bittorrentFixScreenInsetsExtensionPatch)
+    dependsOn(bittorrentFixScreenInsetsExtensionPatch, bittorrentSettingsExtensionPatch)
     compatibleWith(AppCompatibilities.BITTORRENT)
     dependsOn(removeProtectionPatch)
 
@@ -50,5 +54,9 @@ val fixScreenInsetsPatch = patch(
             inflatedView.index + 1,
             "invoke-static/range { v$view .. v$view }, $EXTENSION_CLASS_DESCRIPTOR->attachSheet(Landroid/view/View;)V",
         )
+    }
+
+    finalize {
+        fillPatchNameIfPresent(SETTINGS_ACTIVITY_CLASS, "fixScreenInsetsName", fixScreenInsetsPatch)
     }
 }

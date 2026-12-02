@@ -25,11 +25,11 @@ import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.misc.torrent.removeProtectionPatch
-import app.morphe.util.ResourceGroup
-import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.bittorrentSettingsMenuAndAmoledThemeExtensionPatch
 import app.morphe.patches.shared.misc.extension.bittorrentSettingsExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 
 private const val EXTENSION_PACKAGE = "Lapp/hxreborn/extension/bittorrent/"
 private const val THEME_CLASS = "${EXTENSION_PACKAGE}theme/AmoledTheme;"
@@ -49,18 +49,17 @@ private val DARK_DRAWABLES = mapOf(
     "bg_mini_player_dark" to 1,
     "bg_artist_icon_dark" to 1,
 )
-private val ICON_RESOURCES = arrayOf("hx_bittorrent_ic_dark_mode.xml", "hx_bittorrent_ic_premium.xml")
 private lateinit var amoledResourceIds: AmoledResourceIds
 private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
 
 private val amoledResourcesPatch = patch {
-    dependsOn(bittorrentSettingsExtensionPatch, hostedComponents.patch)
+    dependsOn(bittorrentSettingsExtensionPatch, sharedPatchesAboutExtensionPatch, hostedComponents.patch)
     execute {
-        copyResources("bittorrent", ResourceGroup("drawable", *ICON_RESOURCES))
         amoledResourceIds = addAmoledResources(DARK_DRAWABLES.keys, SETTINGS_ACTIVITY)
         mutableClassDefBy("${EXTENSION_PACKAGE}settings/PatchesSettingsActivity;")
             .replaceThemeStub("menuTheme", addStyle(SETTINGS_STYLE, SETTINGS_THEME))
         hostedComponents.host(SETTINGS_ACTIVITY, licenseCheckActivityHost)
+        addAboutRow(AppCompatibilities.BITTORRENT)
     }
 }
 
@@ -140,7 +139,6 @@ val amoledThemePatch = patch(
             ))
             replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf(
                 "themeIconId" to "icon_theme", "resetIconId" to "ic_round_replay_24",
-                "infoIconId" to "icon_about", "patchesIconId" to "icon_setting",
                 "backIconId" to "icon_back_white"
             ))
         }
