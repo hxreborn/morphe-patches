@@ -18,7 +18,6 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.moviebox.shared.MOVIEBOX_4_0_03
-import app.morphe.patches.moviebox.shared.MOVIEBOX_4_0_04
 import app.morphe.patches.moviebox.shared.forPatchedVersion
 import app.morphe.patches.shared.misc.ijiami.editIjiamiPayload
 import app.morphe.patches.shared.misc.ijiami.ijiamiPatch
@@ -59,14 +58,6 @@ private val PLAYBACK_NAMES = mapOf(
         networkManager = "fh.c",
         sharedHeaders = "eh.b",
         buildTagFormat = "MICROS_WITH_NONCE",
-    ),
-    MOVIEBOX_4_0_04 to PlaybackNames(
-        playMode = "Luu/x;",
-        deviceInfo = "Lrv/b;",
-        deviceIdentity = "Lsp/b;",
-        networkManager = "hp.c",
-        sharedHeaders = "gp.b",
-        buildTagFormat = "MILLIS",
     ),
 )
 
