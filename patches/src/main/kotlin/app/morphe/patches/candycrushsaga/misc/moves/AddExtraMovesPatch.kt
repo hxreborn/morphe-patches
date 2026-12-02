@@ -20,7 +20,7 @@ import app.morphe.patches.shared.sha256Hex
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-private const val MODIFIERS = "Lapp/hxreborn/extension/candycrushsaga/GameModifiers;"
+private const val MODIFIERS = "Lapp/hxreborn/extension/candycrushsaga/modifiers/GameModifiers;"
 
 private const val DISPLAY_MOVES_CODE = 0x2a0103f3
 private val FINISH_DISPLAY_CODE = intArrayOf(0x7100003f, 0x1a81c273, 0xd65f03c0.toInt())

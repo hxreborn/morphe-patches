@@ -21,7 +21,7 @@ import app.morphe.util.inputStreamFromBundledResource
 import com.android.tools.smali.dexlib2.Opcode
 import app.morphe.patches.shared.misc.extension.candycrushsagaGameModifiersExtensionPatch
 
-private const val MODIFIERS = "Lapp/hxreborn/extension/candycrushsaga/GameModifiers;"
+private const val MODIFIERS = "Lapp/hxreborn/extension/candycrushsaga/modifiers/GameModifiers;"
 
 private val addModifiersLibraryPatch = patch {
     dependsOn(candyCrushNativePatch)

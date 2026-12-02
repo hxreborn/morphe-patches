@@ -490,7 +490,7 @@ jint submit(uintptr_t handle, const Item *items, size_t count) {
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_app_hxreborn_extension_candycrushsaga_Boosters_grant(JNIEnv *env, jclass, jlong nativeHandle,
+Java_app_hxreborn_extension_candycrushsaga_boosters_Boosters_grant(JNIEnv *env, jclass, jlong nativeHandle,
         jintArray itemIds, jint amount) {
     try {
         if (itemIds == nullptr || amount <= 0) return NOT_SUBMITTED;
@@ -516,7 +516,7 @@ Java_app_hxreborn_extension_candycrushsaga_Boosters_grant(JNIEnv *env, jclass, j
 }
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_app_hxreborn_extension_candycrushsaga_Boosters_libraryPath(JNIEnv *env, jclass) {
+Java_app_hxreborn_extension_candycrushsaga_boosters_Boosters_libraryPath(JNIEnv *env, jclass) {
     try {
         const ProcessMemory memory;
         const GameProfile *profilePointer = nullptr;
@@ -533,7 +533,7 @@ Java_app_hxreborn_extension_candycrushsaga_Boosters_libraryPath(JNIEnv *env, jcl
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_app_hxreborn_extension_candycrushsaga_Boosters_confirm(JNIEnv *, jclass, jint firstId) {
+Java_app_hxreborn_extension_candycrushsaga_boosters_Boosters_confirm(JNIEnv *, jclass, jint firstId) {
 #if CANDY_CRUSH_SODA
     try {
         return confirm(static_cast<uint32_t>(firstId));

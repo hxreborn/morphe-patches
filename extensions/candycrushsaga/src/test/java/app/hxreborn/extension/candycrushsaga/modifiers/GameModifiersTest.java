@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.candycrushsaga;
+package app.hxreborn.extension.candycrushsaga.modifiers;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -30,6 +30,8 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.shadows.ShadowLog;
+
+import app.hxreborn.extension.candycrushsaga.boosters.Boosters;
 
 @RunWith(RobolectricTestRunner.class)
 public class GameModifiersTest {

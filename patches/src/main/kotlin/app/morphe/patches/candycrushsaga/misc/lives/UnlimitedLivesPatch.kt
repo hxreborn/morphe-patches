@@ -11,7 +11,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
 import app.morphe.patches.shared.misc.smali.replaceStub
 
-private const val BOOSTERS = "Lapp/hxreborn/extension/candycrushsaga/Boosters;"
+private const val BOOSTERS = "Lapp/hxreborn/extension/candycrushsaga/boosters/Boosters;"
 
 @Suppress("unused")
 val unlimitedLivesPatch = patch(

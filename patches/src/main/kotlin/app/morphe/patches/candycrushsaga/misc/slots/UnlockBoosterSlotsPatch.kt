@@ -11,7 +11,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
 import app.morphe.patches.shared.misc.smali.replaceStub
 
-private const val MODIFIERS = "Lapp/hxreborn/extension/candycrushsaga/GameModifiers;"
+private const val MODIFIERS = "Lapp/hxreborn/extension/candycrushsaga/modifiers/GameModifiers;"
 
 @Suppress("unused")
 val unlockBoosterSlotsPatch = patch(

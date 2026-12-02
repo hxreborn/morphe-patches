@@ -18,12 +18,14 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.candycrushsaga;
+package app.hxreborn.extension.candycrushsaga.modifiers;
 
 import java.lang.ref.WeakReference;
 
 import android.app.Activity;
 import android.util.Log;
+
+import app.hxreborn.extension.candycrushsaga.boosters.Boosters;
 
 @SuppressWarnings("unused")
 public final class GameModifiers {
