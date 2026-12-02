@@ -227,7 +227,7 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Se
                 Toast.makeText(this, "Couldn't reset. Try again.", Toast.LENGTH_SHORT).show();
                 return;
             }
-            confirmRestart();
+            confirmRestartIfPending();
         });
     }
 
@@ -250,6 +250,12 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Se
 
     protected final void confirmRestart() {
         this.restartReminder.requestRestart();
+    }
+
+    protected final void confirmRestartIfPending() {
+        if (this.restartReminder.requiresRestart()) {
+            confirmRestart();
+        }
     }
 
     protected void showConfirmationDialog(String title, String message, String confirmLabel, String cancelLabel,
