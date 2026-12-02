@@ -33,8 +33,8 @@ app/hxreborn/extension/bereal/location/OsmTiles
 app/hxreborn/extension/bereal/location/OsmTiles$1
 app/hxreborn/extension/bereal/settings/PageHost
 app/hxreborn/extension/bereal/settings/PatchCatalog
-app/hxreborn/extension/bereal/PatchContext
-app/hxreborn/extension/bereal/PatchContext$1
+app/hxreborn/extension/bereal/settings/PatchContext
+app/hxreborn/extension/bereal/settings/PatchContext$1
 app/hxreborn/extension/bereal/settings/PatchGroup
 app/hxreborn/extension/bereal/settings/PatchGroup$Kind
 app/hxreborn/extension/bereal/settings/PatchGroup$Row

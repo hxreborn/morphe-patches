@@ -36,8 +36,8 @@ import android.net.Uri;
 import android.util.Log;
 import app.morphe.extension.shared.Utils;
 
-import app.hxreborn.extension.bereal.PatchContext;
 import app.hxreborn.extension.bereal.PatchSettings;
+import app.hxreborn.extension.bereal.settings.PatchContext;
 
 @SuppressLint("ExifInterface")
 @SuppressWarnings("unused")

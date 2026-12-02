@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.bereal;
+package app.hxreborn.extension.bereal.settings;
 
 import java.lang.ref.WeakReference;
 
@@ -29,7 +29,6 @@ import android.content.ContextWrapper;
 import android.content.Intent;
 import app.morphe.extension.shared.Utils;
 
-import app.hxreborn.extension.bereal.settings.PatchesSettingsActivity;
 import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 

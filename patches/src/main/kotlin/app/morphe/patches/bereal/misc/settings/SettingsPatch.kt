@@ -39,7 +39,7 @@ import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterEx
 import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
 
 internal const val BEREAL_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/bereal/"
-private const val PATCH_CONTEXT_CLASS = "${BEREAL_EXTENSION_PACKAGE}PatchContext;"
+private const val PATCH_CONTEXT_CLASS = "${BEREAL_EXTENSION_PACKAGE}settings/PatchContext;"
 private const val SETTINGS_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.settings.PatchesSettingsActivity"
 private const val GALLERY_PICKER_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.gallery.GalleryPickerActivity"
 private const val RETAKE_COUNT_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.camera.RetakeCountActivity"

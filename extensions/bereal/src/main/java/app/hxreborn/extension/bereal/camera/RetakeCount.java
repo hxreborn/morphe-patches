@@ -25,8 +25,8 @@ import java.util.concurrent.TimeUnit;
 
 import android.os.Looper;
 
-import app.hxreborn.extension.bereal.PatchContext;
 import app.hxreborn.extension.bereal.PatchSettings;
+import app.hxreborn.extension.bereal.settings.PatchContext;
 
 @SuppressWarnings("unused")
 public final class RetakeCount {

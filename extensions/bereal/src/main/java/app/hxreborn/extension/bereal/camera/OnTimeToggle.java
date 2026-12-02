@@ -43,8 +43,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.bereal.PatchContext;
 import app.hxreborn.extension.bereal.PatchSettings;
+import app.hxreborn.extension.bereal.settings.PatchContext;
 import app.hxreborn.extension.bereal.settings.SettingsStyle;
 import app.hxreborn.extension.shared.dimensions.Dimensions;
 
