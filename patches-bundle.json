@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-02T00:56:25",
-  "description": "## [1.95.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.94.0...v1.95.0-dev.1) (2026-12-02)\n\n### Bug Fixes\n\n* **Proton - Floating navigation bar:** unclip the glass shadow ([42e87a4](https://github.com/hxreborn/morphe-patches/commit/42e87a489afaaf33ebbfab710f589e84d806a3d3))\n* **Proton - Patches menu:** color dialog Cancel with the accent ([be7f501](https://github.com/hxreborn/morphe-patches/commit/be7f50125660914b6b9489a00e2232398fb89fcb))\n* **Proton - Patches menu:** fade the scroll edges ([389bfd6](https://github.com/hxreborn/morphe-patches/commit/389bfd68d6cf54b197c19946e6cf8627f44e551d))\n* **Proton Pass - Floating navigation bar:** clear the inset, slide out ([0200d50](https://github.com/hxreborn/morphe-patches/commit/0200d5006700c541585eab0400762173f73a7571)), closes [#1232](https://github.com/hxreborn/morphe-patches/issues/1232)\n* **Shared - Patches menu:** cap dialog width, drop content min height ([277ba7b](https://github.com/hxreborn/morphe-patches/commit/277ba7be83d312b3e88154436aa3f22ccd3bb524))\n\n### New Features\n\n* **Proton Pass - Floating navigation bar:** follow hide on scroll ([46156e9](https://github.com/hxreborn/morphe-patches/commit/46156e923c6c9ca6da752023205c5a7b99945049))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.95.0-dev.1/patches-1.95.0-dev.1.mpp",
+  "created_at": "2026-12-02T01:11:27",
+  "description": "## [1.95.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.1...v1.95.0-dev.2) (2026-12-02)\n\n### New Features\n\n* **Liftoff - Patches menu:** add row icons and grouped rows ([2d448cc](https://github.com/hxreborn/morphe-patches/commit/2d448cca4f2044a72a0205bd47cde7b7dbe066c9))\n* **TeraBox - Patches menu:** restyle rows and add icons to every row ([38c6fcf](https://github.com/hxreborn/morphe-patches/commit/38c6fcfd10057ae305668e9b6a56cb116784df7a))\n* **Viber - Patches menu:** add row icons and Material 3 row groups ([b76b791](https://github.com/hxreborn/morphe-patches/commit/b76b7917032ef51a6274c9f883022f610d3d9646))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.95.0-dev.2/patches-1.95.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.95.0-dev.1"
+  "version": "1.95.0-dev.2"
 }
