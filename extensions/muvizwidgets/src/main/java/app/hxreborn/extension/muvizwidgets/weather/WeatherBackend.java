@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.muvizwidgets;
+package app.hxreborn.extension.muvizwidgets.weather;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;

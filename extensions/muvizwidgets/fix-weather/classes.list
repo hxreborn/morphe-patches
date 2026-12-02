@@ -1,2 +1,2 @@
-app/hxreborn/extension/muvizwidgets/WeatherBackend
-app/hxreborn/extension/muvizwidgets/WeatherJson
+app/hxreborn/extension/muvizwidgets/weather/WeatherBackend
+app/hxreborn/extension/muvizwidgets/weather/WeatherJson
