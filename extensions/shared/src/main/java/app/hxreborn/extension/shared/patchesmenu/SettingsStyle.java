@@ -86,6 +86,8 @@ public abstract class SettingsStyle {
 
     private static final float SURFACE_CONTAINER_TONE = 0.5f;
 
+    private static final int NEUTRAL_ACCENT_CHROMA = 32;
+
     private static final double RED_WEIGHT = 0.2126;
 
     private static final double GREEN_WEIGHT = 0.7152;
@@ -144,8 +146,8 @@ public abstract class SettingsStyle {
         this.primaryText = color(titleId);
         this.secondaryText = color(labelId);
         this.accent = color(accentId);
-        this.primaryContainer = blend(this.cardSurface, this.accent, PRIMARY_CONTAINER_TONE);
         this.secondaryContainer = secondaryContainer(this.dark, this.screenBackground, this.cardSurface, this.accent);
+        this.primaryContainer = primaryContainer(this.dark, this.cardSurface, this.accent, this.secondaryContainer);
         this.surfaceContainer = blend(this.screenBackground, this.cardSurface, SURFACE_CONTAINER_TONE);
     }
 
@@ -161,8 +163,8 @@ public abstract class SettingsStyle {
         this.accent = accent;
         this.rippleColor = rippleColor;
         this.medium = medium;
-        this.primaryContainer = blend(cardSurface, accent, PRIMARY_CONTAINER_TONE);
         this.secondaryContainer = secondaryContainer(dark, screenBackground, cardSurface, accent);
+        this.primaryContainer = primaryContainer(dark, cardSurface, accent, this.secondaryContainer);
         this.surfaceContainer = blend(screenBackground, cardSurface, SURFACE_CONTAINER_TONE);
     }
 
@@ -287,6 +289,17 @@ public abstract class SettingsStyle {
     }
 
     protected abstract int backIconResource();
+
+    private static int primaryContainer(boolean dark, int cardSurface, int accent, int secondaryContainer) {
+        return (!dark && isNeutral(accent)) ? secondaryContainer : blend(cardSurface, accent, PRIMARY_CONTAINER_TONE);
+    }
+
+    private static boolean isNeutral(int color) {
+        int red = Color.red(color);
+        int green = Color.green(color);
+        int blue = Color.blue(color);
+        return Math.max(red, Math.max(green, blue)) - Math.min(red, Math.min(green, blue)) < NEUTRAL_ACCENT_CHROMA;
+    }
 
     private static int secondaryContainer(boolean dark, int screenBackground, int cardSurface, int accent) {
         return dark ? blend(cardSurface, accent, DARK_SECONDARY_CONTAINER_TONE)
