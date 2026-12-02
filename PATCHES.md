@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.95.0-dev.15** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**692 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.95.0-dev.16** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**693 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -2269,7 +2269,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="notein-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/notein/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro features and removes the notebook limit. AI and cloud sync are not included. |
+| <a id="notein-remove-google-play-services-prompt"></a>[**Remove Google Play services prompt**](patches/src/main/kotlin/app/morphe/patches/notein/misc/gms/RemoveGooglePlayServicesPromptPatch.kt) | Removes the prompt to enable or update Google Play services. |
+| <a id="notein-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/notein/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro features and removes the notebook limit. AI is not included. |
 
 ---
 

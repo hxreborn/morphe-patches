@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.95.0-dev.15",
+  "version": "1.95.0-dev.16",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -20892,6 +20892,76 @@
       "options": []
     },
     {
+      "name": "Remove Google Play services prompt",
+      "description": "Removes the prompt to enable or update Google Play services.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.orion.notein.global",
+          "name": "Notein",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#0088FF",
+          "signatures": [
+            "740847519c431975924d4ea55d10ef2dad77d43c6565a9b6d3218c4c00c3279d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "v2.1.37.0",
+              "versionCodes": {
+                "ARM64_V8A": 409,
+                "ARMEABI_V7A": 409,
+                "X86_64": 409,
+                "X86": 409
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "v2.1.49.0",
+              "versionCodes": {
+                "ARM64_V8A": 413,
+                "ARMEABI_V7A": 413,
+                "X86_64": 413,
+                "X86": 413
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "v2.1.56.0",
+              "versionCodes": {
+                "ARM64_V8A": 414,
+                "ARMEABI_V7A": 414,
+                "X86_64": 414,
+                "X86": 414
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "v2.1.67.0",
+              "versionCodes": {
+                "ARM64_V8A": 419,
+                "ARMEABI_V7A": 419,
+                "X86_64": 419,
+                "X86": 419
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove Home sections",
       "description": "Removes the Services grid, Discover more banners and the search bar from Home.",
       "default": false,
@@ -33771,7 +33841,7 @@
     },
     {
       "name": "Unlock premium",
-      "description": "Unlocks Pro features and removes the notebook limit. AI and cloud sync are not included.",
+      "description": "Unlocks Pro features and removes the notebook limit. AI is not included.",
       "default": true,
       "category": null,
       "compatiblePackages": [

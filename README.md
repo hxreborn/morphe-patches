@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.95.0-dev.15](https://github.com/hxreborn/morphe-patches/releases/tag/v1.95.0-dev.15)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**692 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.95.0-dev.16](https://github.com/hxreborn/morphe-patches/releases/tag/v1.95.0-dev.16)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**693 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Featured apps
 
@@ -194,7 +194,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 126 | <img src="https://publicmetadata.co.uk/com.eakteam.networkmanager.pro" width="24" height="24" align="top" alt=""> [**Network Manager**](PATCHES.md#network-manager-comeakteamnetworkmanagerpro) | 2 | `32.0.1-PRO` | [`com.eakteam.networkmana…`](https://play.google.com/store/apps/details?id=com.eakteam.networkmanager.pro "com.eakteam.networkmanager.pro") |
 | 127 | <img src="https://publicmetadata.co.uk/com.evozi.network" width="24" height="24" align="top" alt=""> [**NetworkFlow**](PATCHES.md#networkflow-comevozinetwork) | 1 | `3.1.0` | [`com.evozi.network`](https://play.google.com/store/apps/details?id=com.evozi.network) |
 | 128 | <img src="https://publicmetadata.co.uk/com.nextdoor" width="24" height="24" align="top" alt=""> [**Nextdoor**](PATCHES.md#nextdoor-comnextdoor) | 2 | `5.38.1`, `5.39.2` | [`com.nextdoor`](https://play.google.com/store/apps/details?id=com.nextdoor) |
-| 129 | <img src="https://publicmetadata.co.uk/com.orion.notein.global" width="24" height="24" align="top" alt=""> [**Notein**](PATCHES.md#notein-comorionnoteinglobal) | 1 | `v2.1.37.0`&nbsp;+3 | [`com.orion.notein.global`](https://play.google.com/store/apps/details?id=com.orion.notein.global) |
+| 129 | <img src="https://publicmetadata.co.uk/com.orion.notein.global" width="24" height="24" align="top" alt=""> [**Notein**](PATCHES.md#notein-comorionnoteinglobal) | 2 | `v2.1.37.0`&nbsp;+3 | [`com.orion.notein.global`](https://play.google.com/store/apps/details?id=com.orion.notein.global) |
 | 130 | <img src="https://publicmetadata.co.uk/com.streetwriters.notesnook" width="24" height="24" align="top" alt=""> [**Notesnook**](PATCHES.md#notesnook-comstreetwritersnotesnook) | 2 | `3.4.12`, `3.4.13`&nbsp;+3 | [`com.streetwriters.notes…`](https://play.google.com/store/apps/details?id=com.streetwriters.notesnook "com.streetwriters.notesnook") |
 | 131 | <img src="https://publicmetadata.co.uk/ru.ok.android" width="24" height="24" align="top" alt=""> [**OK**](PATCHES.md#ok-ruokandroid) | 1 | `26.10.15` | [`ru.ok.android`](https://play.google.com/store/apps/details?id=ru.ok.android) |
 | 132 | <img src="https://publicmetadata.co.uk/wtf.riedel.onesec" width="24" height="24" align="top" alt=""> [**one sec**](PATCHES.md#one-sec-wtfriedelonesec) | 1 | `3.0.1`, `3.1.0` | [`wtf.riedel.onesec`](https://play.google.com/store/apps/details?id=wtf.riedel.onesec) |

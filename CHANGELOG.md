@@ -1,3 +1,9 @@
+## [1.95.0-dev.16](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.15...v1.95.0-dev.16) (2026-12-02)
+
+### New Features
+
+* **Notein - Remove Google Play services prompt:** allow use without GMS ([1629e17](https://github.com/hxreborn/morphe-patches/commit/1629e17849cf3bbbf0a3aff4cf351a824bddca1c))
+
 ## [1.95.0-dev.15](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.14...v1.95.0-dev.15) (2026-12-02)
 
 ### Bug Fixes
