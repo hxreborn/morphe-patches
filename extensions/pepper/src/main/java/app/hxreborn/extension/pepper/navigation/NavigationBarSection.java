@@ -45,7 +45,7 @@ public final class NavigationBarSection {
     private static final String SWITCH_TITLE = "Floating navigation bar";
 
     private static final String SWITCH_DESCRIPTION = "Shows the bottom tabs in a floating glass bar over the page. "
-            + "Uses translucency on Android 13 and earlier.";
+            + "Uses translucency on Android 11 and earlier.";
 
     private final Activity activity;
 
