@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.etsy;
+package app.hxreborn.extension.etsy.ads;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotSame;
