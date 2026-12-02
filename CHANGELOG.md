@@ -1,3 +1,17 @@
+## [1.95.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.94.0...v1.95.0-dev.1) (2026-12-02)
+
+### Bug Fixes
+
+* **Proton - Floating navigation bar:** unclip the glass shadow ([42e87a4](https://github.com/hxreborn/morphe-patches/commit/42e87a489afaaf33ebbfab710f589e84d806a3d3))
+* **Proton - Patches menu:** color dialog Cancel with the accent ([be7f501](https://github.com/hxreborn/morphe-patches/commit/be7f50125660914b6b9489a00e2232398fb89fcb))
+* **Proton - Patches menu:** fade the scroll edges ([389bfd6](https://github.com/hxreborn/morphe-patches/commit/389bfd68d6cf54b197c19946e6cf8627f44e551d))
+* **Proton Pass - Floating navigation bar:** clear the inset, slide out ([0200d50](https://github.com/hxreborn/morphe-patches/commit/0200d5006700c541585eab0400762173f73a7571)), closes [#1232](https://github.com/hxreborn/morphe-patches/issues/1232)
+* **Shared - Patches menu:** cap dialog width, drop content min height ([277ba7b](https://github.com/hxreborn/morphe-patches/commit/277ba7be83d312b3e88154436aa3f22ccd3bb524))
+
+### New Features
+
+* **Proton Pass - Floating navigation bar:** follow hide on scroll ([46156e9](https://github.com/hxreborn/morphe-patches/commit/46156e923c6c9ca6da752023205c5a7b99945049))
+
 ## [1.94.0](https://github.com/hxreborn/morphe-patches/compare/v1.93.0...v1.94.0) (2026-12-01)
 
 ### Bug Fixes
