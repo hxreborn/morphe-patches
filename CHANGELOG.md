@@ -1,3 +1,9 @@
+## [1.95.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.95.0...v1.95.1-dev.1) (2026-12-02)
+
+### Bug Fixes
+
+* **Shared - Floating navigation bar:** stop idle blur redraws ([c9dc98d](https://github.com/hxreborn/morphe-patches/commit/c9dc98dd8fe436c5800a7a259aeacc2a04ee0e6a))
+
 ## [1.95.0](https://github.com/hxreborn/morphe-patches/compare/v1.94.0...v1.95.0) (2026-12-02)
 
 ### Bug Fixes
