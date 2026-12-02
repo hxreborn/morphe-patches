@@ -6,6 +6,8 @@ package app.morphe.patches.shared.misc.pepper.analytics
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.encodedValue.MutableStringEncodedValue
@@ -25,11 +27,12 @@ private const val BLOCKED_USERCENTRICS_SESSION_PIXEL = "http://127.0.0.1:1/userc
 private const val BLOCKED_USERCENTRICS_EVENTS_ENDPOINT = "http://127.0.0.1:1/usercentrics-events"
 private const val EXPECTED_ANALYTICS_REPORT_COUNT = 4
 
-private val analyticsWorkerTypes = listOf(
-    "Lcom/pepper/analytics/backgroundjob/AnalyticsEventTransmissionWorker;",
-    "Lcom/pepper/analytics/backgroundjob/ExternalTrackingPixelTransmissionWorker;",
-    "Lcom/pepper/analytics/backgroundjob/RecombeeEventTransmissionWorker;",
-    "Lcom/pepper/apps/android/backgroundjob/worker/LeafletTrackingTransmissionWorker;",
+private val analyticsWorkerTypeSuffixes = listOf(
+    "/AnalyticsEventTransmissionWorker;",
+    "/DeprecatedAnalyticsEventTransmissionWorker;",
+    "/ExternalTrackingPixelTransmissionWorker;",
+    "/RecombeeEventTransmissionWorker;",
+    "/LeafletTrackingTransmissionWorker;",
 )
 
 internal fun MutableMethod.returnWorkSuccess(successType: String) {
@@ -61,9 +64,10 @@ val disableAnalyticsPatch: Patch = patch(
         AdjustInitFingerprint.method.returnEarly()
 
         val successType = WorkSuccessFingerprint.match().classDef.type
-        val analyticsWorkerMethods = analyticsWorkerTypes.map { analyticsWorkerFingerprint(it, successType).match().method } +
-            deprecatedAnalyticsWorkerFingerprint(successType).match().method
-        analyticsWorkerMethods.forEach { it.returnWorkSuccess(successType) }
+        analyticsWorkerTypeSuffixes
+            .mapNotNull { suffix -> classDefByOrNull { it.type.endsWith(suffix) } }
+            .ifEmpty { throw PatchException("No Pepper analytics worker found") }
+            .forEach { analyticsWorkerFingerprint(successType).match(it).method.returnWorkSuccess(successType) }
 
         AnalyticsReportFingerprint.matchAll(
             EXPECTED_ANALYTICS_REPORT_COUNT..EXPECTED_ANALYTICS_REPORT_COUNT,

@@ -39,22 +39,9 @@ internal object AnalyticsReportFingerprint : Fingerprint(
     },
 )
 
-internal fun analyticsWorkerFingerprint(workerType: String, successType: String) = Fingerprint(
-    definingClass = workerType,
+internal fun analyticsWorkerFingerprint(successType: String) = Fingerprint(
     returnType = "Ljava/lang/Object;",
     parameters = listOf("L"),
-    filters = listOf(newInstance(successType)),
-)
-
-internal fun deprecatedAnalyticsWorkerFingerprint(successType: String) = Fingerprint(
-    definingClass = "Lcom/pepper/analytics/deprecated/DeprecatedAnalyticsEventTransmissionWorker;",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("L"),
-    strings = listOf(
-        "ocular_event_hash",
-        "ocular_event_time_in_seconds",
-        "Analytics event has been transmitted: ",
-    ),
     filters = listOf(newInstance(successType)),
 )
 
