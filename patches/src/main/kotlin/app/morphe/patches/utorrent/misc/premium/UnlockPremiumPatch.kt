@@ -5,18 +5,19 @@
 package app.morphe.patches.utorrent.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
-import app.morphe.patches.shared.misc.returnTrueFrom
+import app.morphe.patches.shared.misc.fillPatchNameIfPresent
 import app.morphe.patches.shared.misc.torrent.ProStatusFingerprint
 import app.morphe.patches.shared.misc.torrent.removeAdsPatch
 import app.morphe.patches.shared.misc.extension.utorrentSettingsExtensionPatch
 
 @Suppress("unused")
-val unlockPremiumPatch = patch(
+val unlockPremiumPatch: Patch = patch(
     name = "Unlock premium",
     description = "Unlocks Pro features and removes ads.",
 ) {
@@ -26,7 +27,7 @@ val unlockPremiumPatch = patch(
     dependsOn(removeAdsPatch)
 
     execute {
-        returnTrueFrom("Lapp/hxreborn/extension/utorrent/settings/PatchesSettingsActivity;", "hasPremiumPatch")
+        fillPatchNameIfPresent("Lapp/hxreborn/extension/utorrent/settings/PatchesSettingsActivity;", "premiumPatchName", unlockPremiumPatch)
         val (_, paidStatusAssignment) = ProStatusFingerprint.match().instructionMatches
         val paidStatus = paidStatusAssignment.fieldReference
         proStatusGetterFingerprint(paidStatus.type).method.addInstructions(

@@ -5,22 +5,26 @@
 package app.morphe.patches.utorrent.layout.insets
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.fillPatchNameIfPresent
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.torrent.removeProtectionPatch
 import app.morphe.patches.shared.misc.extension.utorrentFixScreenInsetsExtensionPatch
+import app.morphe.patches.shared.misc.extension.utorrentSettingsExtensionPatch
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/utorrent/insets/ScreenInsets;"
+private const val SETTINGS_ACTIVITY_CLASS = "Lapp/hxreborn/extension/utorrent/settings/PatchesSettingsActivity;"
 
 @Suppress("unused")
-val fixScreenInsetsPatch = patch(
+val fixScreenInsetsPatch: Patch = patch(
     name = "Fix screen insets",
     description = "Keeps main screens and settings clear of system bars and display cutouts on Android 17.",
 ) {
-    dependsOn(utorrentFixScreenInsetsExtensionPatch)
+    dependsOn(utorrentFixScreenInsetsExtensionPatch, utorrentSettingsExtensionPatch)
     compatibleWith(AppCompatibilities.UTORRENT)
     dependsOn(removeProtectionPatch)
 
@@ -48,5 +52,9 @@ val fixScreenInsetsPatch = patch(
             queueLayout.index + 1,
             "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS_DESCRIPTOR->attachQueue(Landroid/app/Dialog;)V",
         )
+    }
+
+    finalize {
+        fillPatchNameIfPresent(SETTINGS_ACTIVITY_CLASS, "fixScreenInsetsName", fixScreenInsetsPatch)
     }
 }

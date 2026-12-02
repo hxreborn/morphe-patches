@@ -20,23 +20,22 @@
  */
 package app.hxreborn.extension.utorrent.settings;
 
+import java.util.Arrays;
+import java.util.Collection;
+
 import android.content.SharedPreferences;
 import android.view.View;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
-import app.hxreborn.extension.utorrent.BuildConfig;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.utorrent.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
-
-    private static final String DARK_MODE_ICON = "hx_utorrent_ic_dark_mode";
-
-    private static final String PREMIUM_ICON = "hx_utorrent_ic_premium";
 
     @Override
     protected View createContent() {
@@ -47,24 +46,21 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 style().dp(CONTENT_BOTTOM_PADDING_DP));
 
         LinearLayout appearance = rows().card();
-        rows().switchRow(appearance, themeIconId(), settingTitle(), settingDescription(), isEnabled(),
-                setting(PatchSettings.AMOLED_KEY, RestartPolicy.REQUIRED, this::isEnabled), this::setEnabled);
+        RestartSetting amoled = setting(PatchSettings.AMOLED_KEY, RestartPolicy.REQUIRED, this::isEnabled);
+        rows().switchRow(appearance, themeIconId(), settingTitle(), settingDescription(), isEnabled(), amoled,
+                this::setEnabled);
+        rows().patchStates().trackSwitch(primaryPatchTitle(), amoled);
         addSection(column, "Appearance", appearance);
 
         column.addView(rows().resetButton(this::confirmReset));
 
-        LinearLayout about = rows().card();
-        rows().versionRows(about, infoIconId(), patchesIconId(), bundleVersion());
-        addSection(column, "About", about);
-
-        LinearLayout applied = rows().card();
-        rows().patchRow(applied, style().iconResource(DARK_MODE_ICON), primaryPatchTitle(), settingDescription());
-        if (optionalPatchApplied()) {
-            rows().patchRow(applied, style().iconResource(PREMIUM_ICON), optionalPatchTitle(),
-                    optionalPatchDescription());
-        }
-        addSection(column, "Applied patches", applied);
+        rows().addAboutSection(column, aboutRows());
         return column;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return Arrays.asList(premiumPatchName(), fixScreenInsetsName());
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {
@@ -122,21 +118,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return SettingsStyle.themeIconId();
     }
 
-    private int infoIconId() {
-        return SettingsStyle.infoIconId();
-    }
-
-    private int patchesIconId() {
-        return SettingsStyle.patchesIconId();
-    }
-
     @Override
     protected String logTag() {
         return PatchSettings.LOG_TAG;
-    }
-
-    private String bundleVersion() {
-        return BuildConfig.BUNDLE_VERSION;
     }
 
     private String settingTitle() {
@@ -147,16 +131,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return "AMOLED dark theme";
     }
 
-    private String optionalPatchTitle() {
-        return "Unlock premium";
-    }
-
     private String settingDescription() {
         return "Makes dark surfaces pure black.";
-    }
-
-    private String optionalPatchDescription() {
-        return "Unlocks Pro features and removes ads.";
     }
 
     @Override
@@ -164,12 +140,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return "µTorrent must restart to apply the change.";
     }
 
-    private boolean optionalPatchApplied() {
-        return hasPremiumPatch();
+    private static String premiumPatchName() {
+        return null;
     }
 
-    private static boolean hasPremiumPatch() {
-        return false;
+    private static String fixScreenInsetsName() {
+        return null;
     }
 
 }
