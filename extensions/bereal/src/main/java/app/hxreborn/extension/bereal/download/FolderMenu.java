@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.bereal.settings;
+package app.hxreborn.extension.bereal.download;
 
 import android.app.Activity;
 import android.text.TextUtils;
@@ -33,10 +33,11 @@ import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
-import app.hxreborn.extension.bereal.download.DownloadFolder;
+import app.hxreborn.extension.bereal.settings.PageHost;
+import app.hxreborn.extension.bereal.settings.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
-final class FolderMenu {
+public final class FolderMenu {
 
     private static final int ITEM_HEIGHT_DP = 56;
 
@@ -48,13 +49,13 @@ final class FolderMenu {
 
     private final PageHost host;
 
-    FolderMenu(Activity activity, SettingsStyle style, PageHost host) {
+    public FolderMenu(Activity activity, SettingsStyle style, PageHost host) {
         this.activity = activity;
         this.style = style;
         this.host = host;
     }
 
-    View build(RestartSetting change) {
+    public View build(RestartSetting change) {
         final boolean customAvailable = DownloadFolder.isCustomAvailable(this.activity.getContentResolver());
         final String title = customAvailable ? DownloadFolder.label() : DownloadFolder.presetFolder();
         final String volume = customAvailable ? DownloadFolder.volume() : DownloadFolder.INTERNAL_STORAGE;

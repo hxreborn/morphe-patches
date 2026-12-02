@@ -35,6 +35,8 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.bereal.BuildConfig;
 import app.hxreborn.extension.bereal.PatchSettings;
+import app.hxreborn.extension.bereal.download.FolderMenu;
+import app.hxreborn.extension.bereal.location.LocationRows;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 final class SettingsPages {

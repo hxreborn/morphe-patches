@@ -27,7 +27,6 @@ import android.os.Looper;
 
 import app.hxreborn.extension.bereal.PatchContext;
 import app.hxreborn.extension.bereal.PatchSettings;
-import app.hxreborn.extension.bereal.settings.RetakeCountActivity;
 
 @SuppressWarnings("unused")
 public final class RetakeCount {

@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.bereal.settings;
+package app.hxreborn.extension.bereal.camera;
 
 import android.app.Activity;
 import android.content.res.ColorStateList;
@@ -42,7 +42,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.bereal.camera.RetakeCount;
+import app.hxreborn.extension.bereal.settings.SettingsStyle;
 import app.hxreborn.extension.shared.Dimensions;
 
 @SuppressWarnings({ "unused", "deprecation" })

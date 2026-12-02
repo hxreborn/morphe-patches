@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.bereal.settings;
+package app.hxreborn.extension.bereal.location;
 
 import java.io.IOException;
 import java.util.List;
@@ -48,10 +48,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.bereal.PatchSettings;
-import app.hxreborn.extension.bereal.location.Coordinates;
-import app.hxreborn.extension.bereal.location.LocationSummary;
-import app.hxreborn.extension.bereal.location.MapPickerView;
-import app.hxreborn.extension.bereal.location.SearchIconDrawable;
+import app.hxreborn.extension.bereal.settings.SettingsRows;
+import app.hxreborn.extension.bereal.settings.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
 @SuppressLint("SetTextI18n")
@@ -87,14 +85,14 @@ public final class LocationRows {
 
     private TextView hint;
 
-    LocationRows(Activity activity, SettingsStyle style, SettingsRows rows, RestartSetting change) {
+    public LocationRows(Activity activity, SettingsStyle style, SettingsRows rows, RestartSetting change) {
         this.activity = activity;
         this.style = style;
         this.rows = rows;
         this.change = change;
     }
 
-    View build(SettingsRows.Row switchRow) {
+    public View build(SettingsRows.Row switchRow) {
         this.row = switchRow;
         this.dependents = new LinearLayout(this.activity);
         this.dependents.setOrientation(LinearLayout.VERTICAL);
@@ -113,7 +111,7 @@ public final class LocationRows {
         return this.dependents;
     }
 
-    void refresh() {
+    public void refresh() {
         final boolean enabled = PatchSettings.CUSTOM_LOCATION.get();
         this.dependents.setVisibility(enabled ? View.VISIBLE : View.GONE);
         final Coordinates coordinates = Coordinates.parse(PatchSettings.LOCATION_LATITUDE.get(),

@@ -36,7 +36,7 @@ import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 @SuppressWarnings("UnusedReturnValue")
-final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
+public final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
     private static final String RESET_ICON = "ic_arrow_counterclockwise";
 
@@ -182,7 +182,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         };
     }
 
-    static final class Row {
+    public static final class Row {
 
         final LinearLayout view;
 
@@ -203,7 +203,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
             describe();
         }
 
-        void setValue(String value) {
+        public void setValue(String value) {
             this.valueView.setText(value);
             this.valueView.setVisibility(value.isEmpty() ? View.GONE : View.VISIBLE);
             describe();

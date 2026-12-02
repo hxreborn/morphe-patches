@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.bereal.settings;
+package app.hxreborn.extension.bereal.camera;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -30,7 +30,6 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
 import app.hxreborn.extension.bereal.PatchSettings;
-import app.hxreborn.extension.bereal.camera.RetakeCount;
 import app.morphe.extension.shared.Utils;
 import org.junit.After;
 import org.junit.Before;
