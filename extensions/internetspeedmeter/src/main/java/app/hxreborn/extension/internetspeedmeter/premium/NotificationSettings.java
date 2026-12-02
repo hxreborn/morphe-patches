@@ -28,7 +28,7 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Build;
 
-import app.hxreborn.extension.internetspeedmeter.AppResources;
+import app.hxreborn.extension.internetspeedmeter.ads.AppResources;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 
 @SuppressWarnings("unused")

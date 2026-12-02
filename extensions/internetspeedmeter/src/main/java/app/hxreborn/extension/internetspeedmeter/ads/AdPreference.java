@@ -22,8 +22,6 @@ package app.hxreborn.extension.internetspeedmeter.ads;
 
 import android.content.Context;
 
-import app.hxreborn.extension.internetspeedmeter.AppResources;
-
 @SuppressWarnings("unused")
 public final class AdPreference {
 

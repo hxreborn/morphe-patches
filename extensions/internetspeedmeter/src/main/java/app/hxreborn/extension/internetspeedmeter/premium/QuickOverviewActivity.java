@@ -57,7 +57,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.internetspeedmeter.AppResources;
+import app.hxreborn.extension.internetspeedmeter.ads.AppResources;
 import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.hostedcomponents.ManifestDeclarations;
 
