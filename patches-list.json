@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.96.0-dev.1",
+  "version": "1.96.0-dev.2",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -15838,7 +15838,7 @@
     },
     {
       "name": "Hide upgrade promotions",
-      "description": "Hides the top-bar upgrade button, promotional sidebar rows and the auto-delete upgrade banner in Trash and Spam, and skips the seasonal sale screens shown at launch. Keeps the Empty trash and Empty spam buttons.",
+      "description": "Hides upgrade buttons, sidebar promotions, upgrade banners and sale screens.",
       "default": true,
       "category": null,
       "compatiblePackages": [

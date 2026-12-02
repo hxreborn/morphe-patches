@@ -1,3 +1,15 @@
+## [1.96.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.96.0-dev.1...v1.96.0-dev.2) (2026-12-02)
+
+### Bug Fixes
+
+* **Proton Mail - Hide upgrade promotions:** shorten the description ([b390bfb](https://github.com/hxreborn/morphe-patches/commit/b390bfb93c4b56a6d513664dd24920499b6154f0))
+
+### New Features
+
+* **Proton Mail - Patches menu:** add About page and patch status ([ff15a9d](https://github.com/hxreborn/morphe-patches/commit/ff15a9d8533b2d87a8e39501d2e902f165cf4214))
+* **Proton Mail - Patches menu:** use a large collapsing app bar ([8388703](https://github.com/hxreborn/morphe-patches/commit/83887039b1130ffb6d673caad879c362595f1b87))
+* **Shared - Patches menu:** animate page changes ([69b0b25](https://github.com/hxreborn/morphe-patches/commit/69b0b251d5c3ea68cd58d37fcec77b2faeb0ff32))
+
 ## [1.96.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.95.1-dev.1...v1.96.0-dev.1) (2026-12-02)
 
 ### Bug Fixes

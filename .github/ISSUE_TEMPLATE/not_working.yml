@@ -664,11 +664,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.96.0-dev.2"
         - "1.96.0-dev.1"
         - "1.95.1-dev.1"
         - "1.95.0-dev.18"
         - "1.95.0-dev.17"
-        - "1.95.0-dev.16"
         - "1.95.0"
         - "Older than these"
         # /generated
