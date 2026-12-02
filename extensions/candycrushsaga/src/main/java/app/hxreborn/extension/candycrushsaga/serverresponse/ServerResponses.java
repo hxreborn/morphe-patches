@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.candycrushsaga;
+package app.hxreborn.extension.candycrushsaga.serverresponse;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -43,6 +43,8 @@ import java.util.zip.GZIPOutputStream;
 import android.util.Log;
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import app.hxreborn.extension.candycrushsaga.Boosters;
 
 @SuppressWarnings("unused")
 public final class ServerResponses {

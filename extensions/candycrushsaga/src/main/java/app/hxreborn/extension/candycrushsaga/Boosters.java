@@ -38,7 +38,7 @@ import android.util.Log;
 @SuppressWarnings("unused")
 public final class Boosters {
 
-    static final String LOG_TAG = "hxCandyCrush";
+    public static final String LOG_TAG = "hxCandyCrush";
 
     static final int NOT_SUBMITTED = 0;
 

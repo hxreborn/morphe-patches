@@ -16,7 +16,7 @@ import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import app.morphe.patches.shared.misc.extension.candycrushsagaServerResponsesExtensionPatch
 
-internal const val SERVER_RESPONSES = "Lapp/hxreborn/extension/candycrushsaga/ServerResponses;"
+internal const val SERVER_RESPONSES = "Lapp/hxreborn/extension/candycrushsaga/serverresponse/ServerResponses;"
 
 internal val editServerResponsesPatch = patch {
     dependsOn(candycrushsagaServerResponsesExtensionPatch)
