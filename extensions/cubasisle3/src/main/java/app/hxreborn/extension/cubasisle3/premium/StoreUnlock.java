@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.cubasisle3;
+package app.hxreborn.extension.cubasisle3.premium;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;

@@ -11,7 +11,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import app.morphe.patches.shared.misc.extension.cubasisle3UnlockPremiumExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/cubasisle3/StoreUnlock;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/cubasisle3/premium/StoreUnlock;"
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
