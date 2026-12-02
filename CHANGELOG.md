@@ -1,3 +1,11 @@
+## [1.95.0-dev.15](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.14...v1.95.0-dev.15) (2026-12-02)
+
+### Bug Fixes
+
+* **Photo Editor Pro - Patches menu:** align log page and choice dialogs ([51c74a0](https://github.com/hxreborn/morphe-patches/commit/51c74a0f26f93cc938285b35abec5e68e98cd5de))
+* **Shared - Patches menu:** tint choice dialog radios with the accent ([59277f0](https://github.com/hxreborn/morphe-patches/commit/59277f0586a49b99968faec4aa3fbd84b7b73b7c))
+* **TeraBox - Patches menu:** tint choice dialog radios with the accent ([3841ab7](https://github.com/hxreborn/morphe-patches/commit/3841ab79eec9c76654aa6bc2a0744e1e1a1cac9e))
+
 ## [1.95.0-dev.14](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.13...v1.95.0-dev.14) (2026-12-02)
 
 ### New Features
