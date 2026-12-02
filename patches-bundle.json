@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-02T07:01:53",
-  "description": "## [1.95.0-dev.16](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.15...v1.95.0-dev.16) (2026-12-02)\n\n### New Features\n\n* **Notein - Remove Google Play services prompt:** allow use without GMS ([1629e17](https://github.com/hxreborn/morphe-patches/commit/1629e17849cf3bbbf0a3aff4cf351a824bddca1c))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.95.0-dev.16/patches-1.95.0-dev.16.mpp",
+  "created_at": "2026-12-02T07:38:54",
+  "description": "## [1.95.0-dev.17](https://github.com/hxreborn/morphe-patches/compare/v1.95.0-dev.16...v1.95.0-dev.17) (2026-12-02)\n\n### Bug Fixes\n\n* **Pepper - Floating navigation bar:** say blur needs Android 12 ([54194ed](https://github.com/hxreborn/morphe-patches/commit/54194ed51715288bf36569951640cc431cda3bf9))\n* **Proton - Floating navigation bar:** say blur needs Android 12 ([5f2bf98](https://github.com/hxreborn/morphe-patches/commit/5f2bf982a393d10e82cf8f62b9695e97ac1f9b49))\n* **Shared - Floating navigation bar:** blur the bar on Android 12 and 13 ([7d24e34](https://github.com/hxreborn/morphe-patches/commit/7d24e34682c6f4a11897023f7e077f062f123c90)), closes [#1283](https://github.com/hxreborn/morphe-patches/issues/1283)\n* **Showly - Floating navigation bar:** say blur needs Android 12 ([955c892](https://github.com/hxreborn/morphe-patches/commit/955c8920768fa6770641240abffd8bd5120f5f7d))\n* **TradingView - Floating navigation bar:** say blur needs Android 12 ([e1ca07c](https://github.com/hxreborn/morphe-patches/commit/e1ca07cdf8ea882deb9761d589a391a24fcef349))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.95.0-dev.17/patches-1.95.0-dev.17.mpp",
   "signature_download_url": "",
-  "version": "1.95.0-dev.16"
+  "version": "1.95.0-dev.17"
 }
