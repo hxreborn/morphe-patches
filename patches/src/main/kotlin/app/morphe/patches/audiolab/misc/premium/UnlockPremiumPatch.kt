@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -54,12 +53,11 @@ val unlockPremiumPatch = patch(
         val flagClassInitializer = mutableClassDefBy(freeProductFlag.definingClass)
             .methods.single { it.name == "<clinit>" }
         val returnIndex = flagClassInitializer.implementation!!.instructions.count() - 1
-        val register = flagClassInitializer.getFreeRegisterProvider(returnIndex, 1).getFreeRegister4Bit()
         flagClassInitializer.addInstructions(
             returnIndex,
             """
-                const/4 v$register, 0x1
-                sput-boolean v$register, ${descriptor(freeProductFlag)}
+                const/4 t0, 0x1
+                sput-boolean t0, ${descriptor(freeProductFlag)}
             """,
         )
     }
