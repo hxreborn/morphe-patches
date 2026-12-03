@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.protonauthenticator.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -36,36 +35,28 @@ val hideLayoutComponentsPatch: Patch = patch(
         PassBannerFingerprint.method
             .returnVoidWhen("$SETTINGS_SECTIONS_CLASS->isPassBannerHidden()Z")
 
-        DiscoverSectionVisibilityFingerprint.method.apply {
-            val free = getFreeRegisterProvider(0, 1).getFreeRegister()
+        DiscoverSectionVisibilityFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, $SETTINGS_SECTIONS_CLASS->isDiscoverProtonHidden()Z
+                move-result t0
+                if-eqz t0, :show
+                const/4 t0, 0x0
+                return t0
+            """,
+            ExternalLabel("show", 0),
+        )
 
-            addInstructions(
-                0,
-                """
-                    invoke-static { }, $SETTINGS_SECTIONS_CLASS->isDiscoverProtonHidden()Z
-                    move-result v$free
-                    if-eqz v$free, :show
-                    const/4 v$free, 0x0
-                    return v$free
-                """,
-                ExternalLabel("show", getInstruction(0)),
-            )
-        }
-
-        SettingsSectionFingerprint.method.apply {
-            val free = getFreeRegisterProvider(0, 1).getFreeRegister()
-
-            addInstructions(
-                0,
-                """
-                    invoke-interface/range { p1 .. p1 }, Ljava/util/List;->isEmpty()Z
-                    move-result v$free
-                    if-eqz v$free, :show
-                    return-void
-                """,
-                ExternalLabel("show", getInstruction(0)),
-            )
-        }
+        SettingsSectionFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-interface/range { p1 .. p1 }, Ljava/util/List;->isEmpty()Z
+                move-result t0
+                if-eqz t0, :show
+                return-void
+            """,
+            ExternalLabel("show", 0),
+        )
 
         SpreadTheWordRowsFingerprint.match().apply {
             val (_, _, rowsResult) = instructionMatches
