@@ -199,7 +199,7 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
         confirmation.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
     }
 
-    protected final View createScreen(View appBar, View content) {
+    private View createScreen(View appBar, View content) {
         LinearLayout screen = MenuLayout.createColumn(this.activity);
         screen.addView(appBar);
         MenuLayout.addWeightedContent(screen, content);
