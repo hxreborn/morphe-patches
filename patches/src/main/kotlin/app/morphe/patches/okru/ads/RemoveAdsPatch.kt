@@ -7,7 +7,6 @@ package app.morphe.patches.okru.ads
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -24,8 +23,8 @@ private val DISABLED_AD_FLAG_KEYS = listOf(
 
 private const val RETURN_EMPTY_LIST = """
     invoke-static { }, Ljava/util/Collections;->emptyList()Ljava/util/List;
-    move-result-object v0
-    return-object v0
+    move-result-object t0
+    return-object t0
 """
 
 @Suppress("unused")
@@ -45,9 +44,7 @@ val removeAdsPatch = patch(
         MyTargetViewLoadFingerprint.method.returnEarly()
 
         listOf(ZenLoadAdRequestFingerprint, ZenLoadAdRequestListFingerprint, GamesAdSourcesFingerprint).forEach { fingerprint ->
-            val method = fingerprint.method
-            val target = if (method.implementation!!.registerCount == 0) method.addFreeRegisters(1).first else method
-            target.addInstructions(0, RETURN_EMPTY_LIST)
+            fingerprint.method.addInstructions(0, RETURN_EMPTY_LIST)
         }
 
         VideoCatalogLoadBannersFingerprint.match().let { match ->
