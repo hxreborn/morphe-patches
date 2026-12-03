@@ -7,7 +7,6 @@ package app.morphe.patches.opal.misc.signin
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -48,13 +47,12 @@ val skipSignInPatch = patch(
             val (_, _, preferencesResult) = instructionMatches
             val storeIndex = preferencesResult.index
             val storeRegister = method.getInstruction<OneRegisterInstruction>(storeIndex).registerA
-            val idRegister = method.getFreeRegisterProvider(storeIndex + 1, 1, storeRegister).getFreeRegister4Bit()
 
             method.addInstructions(
                 storeIndex + 1,
                 """
-                    const-string v$idRegister, "$LOCAL_USER_ID"
-                    invoke-static { v$storeRegister, v$idRegister }, $EXTENSION_CLASS->seedFirebaseUser(Landroid/content/SharedPreferences;Ljava/lang/String;)V
+                    const-string t0, "$LOCAL_USER_ID"
+                    invoke-static { v$storeRegister, t0 }, $EXTENSION_CLASS->seedFirebaseUser(Landroid/content/SharedPreferences;Ljava/lang/String;)V
                 """,
             )
         }
