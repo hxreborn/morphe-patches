@@ -37,7 +37,6 @@ import android.widget.Toast;
 
 import app.hxreborn.extension.pepper.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
-import app.hxreborn.extension.shared.patchesmenu.LargeTopAppBar;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
@@ -70,8 +69,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private final ScrollView scroll;
 
-    private final LargeTopAppBar appBar;
-
     PatchesSettingsDialog(Activity activity) {
         super(activity, createMenuDialog(activity, menuTheme(activity)));
         this.activity = activity;
@@ -79,8 +76,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         this.rows = new PatchesSettingsRows(activity, this.style);
         this.scroll = new ScrollView(activity);
         this.scroll.setClipToPadding(false);
-        this.appBar = this.style.largeTopAppBar(PatchesMenu.TITLE, () -> dialog().dismiss(), null);
-        this.appBar.collapseOnScroll(this.scroll);
         configureRestart(null, PatchSettings.LOG_TAG,
                 () -> MenuRestart.restart(activity, PatchSettings.preferences(activity), PatchSettings.LOG_TAG));
     }
@@ -97,8 +92,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     void show() {
         Dialog dialog = dialog();
+        View screen = createLargeTitleScreen(PatchesMenu.TITLE, this.scroll);
         refreshContent(this.scroll);
-        View screen = createScreen(this.appBar.pinnedRow(), this.scroll);
         int pageColor = this.style.screenBackground;
         screen.setBackgroundColor(pageColor);
         screen.setOnApplyWindowInsetsListener(this::applyInsets);
@@ -146,12 +141,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             addResetButton(column);
         }
         this.rows.addAboutSection(column, aboutRows());
-        return this.appBar.wrapWithLargeTitle(column);
-    }
-
-    @Override
-    public boolean usesLargeTopAppBar() {
-        return true;
+        return column;
     }
 
     @Override

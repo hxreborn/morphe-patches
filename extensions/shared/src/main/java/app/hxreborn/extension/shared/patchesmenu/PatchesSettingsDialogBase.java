@@ -32,6 +32,7 @@ import android.app.Dialog;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 
 public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
 
@@ -48,6 +49,8 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
     private String restartLogTag;
 
     private Runnable restartAction;
+
+    private LargeTopAppBar largeTopAppBar;
 
     protected PatchesSettingsDialogBase(Activity activity, Dialog dialog) {
         this.activity = activity;
@@ -84,7 +87,7 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
 
     @Override
     public boolean usesLargeTopAppBar() {
-        return false;
+        return true;
     }
 
     protected final List<View> aboutRows() {
@@ -203,9 +206,16 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
         return screen;
     }
 
+    protected final View createLargeTitleScreen(String title, ScrollView scroll) {
+        this.largeTopAppBar = style().largeTopAppBar(title, this.dialog::dismiss, null);
+        this.largeTopAppBar.collapseOnScroll(scroll);
+        return createScreen(this.largeTopAppBar.pinnedRow(), scroll);
+    }
+
     protected final void refreshContent(ViewGroup container) {
         container.removeAllViews();
-        container.addView(createContent());
+        View content = createContent();
+        container.addView((this.largeTopAppBar != null) ? this.largeTopAppBar.wrapWithLargeTitle(content) : content);
     }
 
 }
