@@ -5,7 +5,6 @@
 package app.morphe.patches.viber.layout.more
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.booleanOption
@@ -14,6 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addFreeRegisters
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -25,7 +25,6 @@ import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
 import app.morphe.patches.viber.shared.VIBER_SETTINGS_CLASS
 import app.morphe.patches.viber.shared.addHiddenIdCheck
 import app.morphe.patches.viber.shared.markPatchApplied
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -122,7 +121,7 @@ private fun filterMoreItems(hiddenIds: List<Long>) {
     val itemsRegister = viewRegister + 1
     val (method, parameterMoves) = resumed.method.addFreeRegisters(2)
     val refreshIndex = superResume.index + parameterMoves + 1
-    method.addInstructionsWithLabels(refreshIndex, """
+    method.addInstructions(refreshIndex, """
         iget-object v$viewRegister, v$presenterRegister, ${descriptor(viewField)}
         if-eqz v$viewRegister, :original
         check-cast v$viewRegister, ${setItems.definingClass}

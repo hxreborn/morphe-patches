@@ -5,7 +5,7 @@
 package app.morphe.patches.bereal.misc.seen
 
 import app.morphe.patcher.Match
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -31,7 +31,7 @@ private fun Match.returnSuccessWhenSkipped() {
     val registers = method.getFreeRegisterProvider(0, 2)
     val result = registers.getFreeRegister4Bit()
     val value = registers.getFreeRegister4Bit()
-    method.addInstructionsWithLabels(
+    method.addInstructions(
         0,
         """
             invoke-static { }, $EXTENSION_CLASS->skipped()Z

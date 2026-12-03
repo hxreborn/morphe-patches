@@ -1,6 +1,6 @@
 package app.morphe.patches.flipboard.home
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
@@ -35,7 +35,7 @@ val disableAutomaticHomeFeedsPatch = patch(
         val loop = method.getInstruction<BuilderOffsetInstruction>(repeat.index + parameterCopies).target.location
         check(loop.index == hasNext.index + parameterCopies) { "The Home conversion loop target changed" }
         val conversion = feedSection.index + parameterCopies + 1
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             conversion,
             """
                 iget-boolean v$automatic, v$section, $dynamicFeed

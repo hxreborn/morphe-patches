@@ -11,7 +11,6 @@
 package app.morphe.patches.duolingo.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
@@ -55,7 +54,7 @@ val unlockPremiumPatch: Patch = patch(
         }
 
         LoggedInConstructorFingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 instructions.lastIndex,
                 """
                     invoke-static { }, $PATCH_SETTINGS_CLASS->isPremiumUnlocked()Z

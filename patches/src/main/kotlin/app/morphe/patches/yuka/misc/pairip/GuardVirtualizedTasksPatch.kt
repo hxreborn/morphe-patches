@@ -5,7 +5,6 @@
 package app.morphe.patches.yuka.misc.pairip
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -19,7 +18,7 @@ val guardVirtualizedTasksPatch = patch {
 
     execute {
         val offlineStorageResult = OfflineStorageResultFingerprint.method
-        offlineStorageResult.addInstructionsWithLabels(
+        offlineStorageResult.addInstructions(
             0,
             """
                 if-nez p1, :post

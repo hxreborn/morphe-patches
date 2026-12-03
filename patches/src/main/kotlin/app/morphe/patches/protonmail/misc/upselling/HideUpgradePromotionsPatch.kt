@@ -5,7 +5,7 @@
 package app.morphe.patches.protonmail.misc.upselling
 
 import app.morphe.patcher.anyInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.instanceOf
 import app.morphe.patcher.patch.Patch
@@ -94,7 +94,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
             showChecks.forEach { index ->
                 val isShown = getInstruction<TwoRegisterInstruction>(index).registerA
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index + 1,
                     """
                         if-eqz v$isShown, :checked

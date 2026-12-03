@@ -5,7 +5,7 @@
 package app.morphe.patches.graphmessenger.misc.timedmedia
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
@@ -51,7 +51,7 @@ val keepTimedMediaPatch = patch(
 
         MarkMessageContentAsReadFingerprint.method.apply {
             val messageObject = parameterTypes.first()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     iget-object v0, p1, $messageObject->messageOwner:$MESSAGE_CLASS

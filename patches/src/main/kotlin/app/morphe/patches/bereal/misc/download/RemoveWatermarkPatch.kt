@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.bereal.misc.download
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -28,7 +28,7 @@ val removeWatermarkPatch: Patch = patch(
         markFeaturePatched(EXTENSION_CLASS, removeWatermarkPatch)
 
         val method = DownloadImageFingerprint.method
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->removeLogo()Z

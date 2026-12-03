@@ -6,7 +6,6 @@ package app.morphe.patches.terabox.misc.sort
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
@@ -94,7 +93,7 @@ val sortByOriginalDatePatch: Patch = patch(
                 val compareRegister = getInstruction<ThreeRegisterInstruction>(timeCompare.index).registerA
                 val changedTarget = getInstruction<BuilderOffsetInstruction>(timeChanged.index).target.location.instruction!!
                 val afterTimeCompare = timeChanged.index + 1
-                addInstructionsWithLabels(
+                addInstructions(
                     afterTimeCompare,
                     """
                         invoke-static {}, $EXTENSION_CLASS_DESCRIPTOR->sortsByOriginalDate()Z
@@ -119,7 +118,7 @@ private fun MutableMethod.useOriginalTimeAfter(uploadTimeReadIndex: Int) {
     val fileRegister = uploadTimeRead.registerB
     val afterRead = uploadTimeReadIndex + 1
     val usesOriginalTimeRegister = getFreeRegisterProvider(afterRead, 1, timeRegister, timeRegister + 1, fileRegister).getFreeRegister()
-    addInstructionsWithLabels(
+    addInstructions(
         afterRead,
         """
             iget-wide v$timeRegister, v$fileRegister, $CLOUD_FILE_CLASS->localMTime:J

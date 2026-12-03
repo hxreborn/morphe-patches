@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.shared.misc.pepper.settings
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
@@ -70,7 +70,7 @@ private fun hookPreferenceClick() {
     val context = match.classDef.fields.single { it.type == CONTEXT }
     val (click, registerCopies) = match.method.addFreeRegisters(2)
     val afterClick = match.instructionMatches.first().index + 1 + registerCopies
-    click.addInstructionsWithLabels(
+    click.addInstructions(
         afterClick,
         """
             move-object/from16 v0, p0

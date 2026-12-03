@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.audible.startup
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -30,7 +30,7 @@ val openLibraryOnLaunchPatch = patch(
         val switchRegister = copyUnmatchedAction.getInstruction<TwoRegisterInstruction>().registerA
         val scratchRegister = libraryAction.getInstruction<OneRegisterInstruction>().registerA
 
-        match.method.addInstructionsWithLabels(
+        match.method.addInstructions(
             unmatchedActionIndex + 1,
             """
                 const-string v$scratchRegister, "android.intent.action.MAIN"

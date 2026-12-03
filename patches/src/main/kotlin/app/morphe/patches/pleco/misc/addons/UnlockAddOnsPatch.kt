@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.pleco.misc.addons
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
@@ -49,7 +49,7 @@ val unlockAddOnsPatch = patch(
                 if-eq p1, v$constantRegister, :owned
             """
         }
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             0,
             """
                 $checks

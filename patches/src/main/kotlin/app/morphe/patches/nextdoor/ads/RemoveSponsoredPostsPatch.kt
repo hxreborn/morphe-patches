@@ -6,7 +6,7 @@ package app.morphe.patches.nextdoor.ads
 
 import app.morphe.patcher.InstructionFilter
 import app.morphe.patcher.Match
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
@@ -43,7 +43,7 @@ val removeSponsoredPostsPatch = patch(
             val returnWithoutRows =
                 getInstruction<BuilderOffsetInstruction>(indexOf(missingAdBranch)).target.location.instruction!!
             listOf(adTypeBranch, adPlaceholderTypeBranch).map(::indexOf).sortedDescending().forEach { branchIndex ->
-                addInstructionsWithLabels(
+                addInstructions(
                     branchIndex + 1,
                     "goto :return_without_rows",
                     ExternalLabel("return_without_rows", returnWithoutRows),
@@ -80,7 +80,7 @@ val removeSponsoredPostsPatch = patch(
                 tileNullCheckTarget.target.location.index > tileAdd.index,
         ) { "The constructed tile does not reach the null-checked list add" }
         check(maxOf(tileRegister, adRegister) < BYTE_REGISTER_LIMIT) { "Tile registers exceed 8-bit encodings" }
-        gridRollup.method.addInstructionsWithLabels(
+        gridRollup.method.addInstructions(
             tileConstructorMatch.index + 1,
             """
                 if-eqz v$adRegister, :keep_tile
@@ -120,7 +120,7 @@ val removeSponsoredPostsPatch = patch(
                 if-eq v$itemTypeRegister, v$scratchRegister, :drop_ad_item
             """
         }
-        itemConverter.method.addInstructionsWithLabels(
+        itemConverter.method.addInstructions(
             switchMapMatch.index,
             """
                 $adItemChecks

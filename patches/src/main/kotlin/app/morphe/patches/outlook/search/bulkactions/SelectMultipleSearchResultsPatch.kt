@@ -5,7 +5,6 @@
 package app.morphe.patches.outlook.search.bulkactions
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -61,7 +60,7 @@ val selectMultipleSearchResultsPatch: Patch = patch(
             val registers = getFreeRegisterProvider(onTapCast.index, 2)
             val viewModelRegister = registers.getFreeRegister4Bit()
             val valueRegister = registers.getFreeRegister4Bit()
-            addInstructionsWithLabels(
+            addInstructions(
                 onTapCast.index,
                 """
                     invoke-static {}, $OUTLOOK_PATCH_SETTINGS_CLASS->selectMultipleSearchResults()Z

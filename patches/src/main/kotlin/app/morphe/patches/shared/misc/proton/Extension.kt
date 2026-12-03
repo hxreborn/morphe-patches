@@ -6,7 +6,6 @@ package app.morphe.patches.shared.misc.proton
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -77,7 +76,7 @@ internal fun MutableMethod.returnVoidWhenUpsellingHidden() = returnVoidWhen("$UP
 internal fun MutableMethod.returnVoidWhen(condition: String) {
     val free = getFreeRegisterProvider(0, 1).getFreeRegister()
 
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-static { }, $condition

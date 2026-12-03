@@ -6,7 +6,6 @@ package app.morphe.patches.viber.misc.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
@@ -221,7 +220,7 @@ private fun addMoreEntry() {
     val handled = click.method.implementation!!.registerCount
     val (expanded, parameterMoves) = click.method.addFreeRegisters(1)
     val index = activityResult.index + parameterMoves + 1
-    expanded.addInstructionsWithLabels(index, """
+    expanded.addInstructions(index, """
         invoke-static {v$activity, v$id}, $PATCHES_MENU->openSettings(Landroid/app/Activity;I)Z
         move-result v$handled
         if-eqz v$handled, :native_click

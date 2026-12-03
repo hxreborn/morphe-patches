@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.what3words.misc.premium
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
@@ -33,7 +33,7 @@ val unlockPremiumPatch = patch(
 
             val freeRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     sget-object v$freeRegister, $planType->$FREE_PLAN:$planType

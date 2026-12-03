@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.viber.layout.navigation
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
@@ -76,7 +76,7 @@ val hideNavigationButtonsPatch: Patch = patch(
         tabVisibility.method.apply {
             val resultRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static {}, $VIBER_SETTINGS_CLASS->hideNavigationButtons()Z

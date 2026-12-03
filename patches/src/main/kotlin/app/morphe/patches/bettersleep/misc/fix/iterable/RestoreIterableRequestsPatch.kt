@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.bettersleep.misc.fix.iterable
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -23,7 +23,7 @@ val restoreIterableRequestsPatch = patch {
         val requestField = descriptor(requestTask.instanceFields.single { it.type == requestType })
 
         requestTask.methods.single { it.name == "doInBackground" && it.returnType == "Ljava/lang/Object;" }
-            .addInstructionsWithLabels(
+            .addInstructions(
                 0,
                 """
                     if-eqz p1, :execute

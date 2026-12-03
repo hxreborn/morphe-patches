@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.blockit.misc.parachutes
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
@@ -39,7 +39,7 @@ val freeParachutesPatch = patch(
         val preferencesField = billingClass.fields.single { it.type == preferences.definingClass }
         val billingType = billingClass.type
 
-        LaunchPurchaseFingerprint.method.addInstructionsWithLabels(
+        LaunchPurchaseFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p1 }, $EXTENSION_CLASS_DESCRIPTOR->size(Ljava/lang/String;)I

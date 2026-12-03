@@ -7,7 +7,6 @@ package app.morphe.patches.castle.misc.premium
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
@@ -106,7 +105,7 @@ val unlockPremiumPatch = patch(
             replaceBody(VIDEO_CLASS, "isPreview", registers = 2, smali = NOT_PREVIEW)
             methodsUsingString(GUID_GETTER_LOG)
                 .single { it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/String;" }
-                .addInstructionsWithLabels(0, USE_SWITCHED_GUID)
+                .addInstructions(0, USE_SWITCHED_GUID)
             methodUsingString(RESPONSE_DECRYPT_LOG, firstParameter = CHAIN_CLASS).apply {
                 val bodyCreation = indexOfFirstInstructionOrThrow {
                     getReference<MethodReference>()?.let {
@@ -136,7 +135,7 @@ val unlockPremiumPatch = patch(
                     val registers = getFreeRegisterProvider(index, 2, response, call.registerC, call.registerD)
                     val chain = registers.getFreeRegister4Bit()
                     val signer = registers.getFreeRegister4Bit()
-                    addInstructionsWithLabels(
+                    addInstructions(
                         index + 2,
                         """
                             invoke-static { }, $DEVICE_GUID_CLASS->shouldRetry()Z

@@ -6,7 +6,6 @@ package app.morphe.patches.outlook.misc.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -293,7 +292,7 @@ private fun addSettingsRow() {
         """,
     )
 
-    rowClick.method.addInstructionsWithLabels(
+    rowClick.method.addInstructions(
         0,
         """
             invoke-static {p0, p1}, $PATCHES_MENU_CLASS->clickedViewModel(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;

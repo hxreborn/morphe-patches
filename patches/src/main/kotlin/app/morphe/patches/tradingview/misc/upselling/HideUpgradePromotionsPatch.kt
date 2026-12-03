@@ -5,7 +5,6 @@
 package app.morphe.patches.tradingview.misc.upselling
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -68,7 +67,7 @@ private fun MutableMethod.returnStateFlowOfNull() = addInstructions(
     """,
 )
 
-private fun MutableMethod.returnNullUnlessFirstParameterIsInstanceOf(type: String) = addInstructionsWithLabels(
+private fun MutableMethod.returnNullUnlessFirstParameterIsInstanceOf(type: String) = addInstructions(
     0,
     """
         instance-of v0, p1, $type
@@ -91,7 +90,7 @@ private fun MutableMethod.returnOnlyReferFriend(stateType: String) = addInstruct
 
 private fun MutableMethod.nullFirstParameterIfInstanceOf(vararg types: String) {
     val clearWhenMatched = types.joinToString("\n") { type -> "instance-of v0, p1, $type\nif-nez v0, :clear" }
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             $clearWhenMatched

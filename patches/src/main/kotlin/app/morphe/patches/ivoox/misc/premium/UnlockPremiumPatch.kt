@@ -6,7 +6,6 @@ package app.morphe.patches.ivoox.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
@@ -50,7 +49,7 @@ val unlockPremiumPatch = patch(
                 """
             }
 
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 insertIndex,
                 """
                     new-instance v$keysCopyRegister, Ljava/util/LinkedHashSet;

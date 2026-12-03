@@ -5,7 +5,6 @@
 package app.morphe.patches.perplexity.misc.upselling
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.PatchException
@@ -42,7 +41,7 @@ val hideUpgradePromotionsPatch = patch(
             val typeRegister = registers.getFreeRegister4Bit()
             val compareRegister = registers.getFreeRegister4Bit()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     iget-object v$typeRegister, p0, $upsellTypeField

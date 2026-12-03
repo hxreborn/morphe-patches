@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.imo.misc.messages
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
@@ -39,7 +39,7 @@ val sendLongMessagesPatch = patch(
     execute {
         SendTextMessageFingerprint.method.apply {
             val (parts, imdataParts, index, partCount) = freeRegisters(4)
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { p1 }, $EXTENSION_CLASS->splitIfOverLimit(Ljava/lang/String;)[Ljava/lang/String;
@@ -69,7 +69,7 @@ val sendLongMessagesPatch = patch(
 
         SendIntervalCheckFingerprint.method.apply {
             val (skipped) = freeRegisters(1)
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->consumeSkippedSendInterval()Z

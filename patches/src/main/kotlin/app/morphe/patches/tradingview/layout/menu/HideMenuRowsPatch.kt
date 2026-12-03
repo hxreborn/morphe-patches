@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.tradingview.layout.menu
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -30,7 +30,7 @@ val hideMenuRowsPatch: Patch = patch(
         markPatchApplied("hideMenuRows", hideMenuRowsPatch)
         MenuRowMapperFingerprint.method.apply {
             val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     instance-of v$register, p1, $REFER_FRIEND_ITEM
@@ -51,7 +51,7 @@ val hideMenuRowsPatch: Patch = patch(
         }
         ProfileMenuCardFingerprint.method.apply {
             val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-interface { p1 }, Ljava/util/List;->isEmpty()Z

@@ -5,7 +5,6 @@
 package app.morphe.patches.protonauthenticator.misc.layout
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -40,7 +39,7 @@ val hideLayoutComponentsPatch: Patch = patch(
         DiscoverSectionVisibilityFingerprint.method.apply {
             val free = getFreeRegisterProvider(0, 1).getFreeRegister()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $SETTINGS_SECTIONS_CLASS->isDiscoverProtonHidden()Z
@@ -56,7 +55,7 @@ val hideLayoutComponentsPatch: Patch = patch(
         SettingsSectionFingerprint.method.apply {
             val free = getFreeRegisterProvider(0, 1).getFreeRegister()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-interface/range { p1 .. p1 }, Ljava/util/List;->isEmpty()Z

@@ -5,7 +5,7 @@
 package app.morphe.patches.outlook.misc.copilot
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -27,7 +27,7 @@ private const val NOT_SUPPORTED_STATE = "NotSupported"
 private fun Fingerprint.returnWhenCopilotHidden(hiddenResult: (register: Int, returnType: String) -> String) {
     method.apply {
         val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-        addInstructionsWithLabels(
+        addInstructions(
             0,
             """
                 invoke-static {}, $OUTLOOK_PATCH_SETTINGS_CLASS->hideCopilot()Z
@@ -79,7 +79,7 @@ val hideCopilotPatch: Patch = patch(
             val (alwaysOnCall, requirementResult) = requirement.instructionMatches
             val factory = requirement.method.getInstruction<FiveRegisterInstruction>(alwaysOnCall.index).registerC
             val resultRegister = requirementResult.getInstruction<OneRegisterInstruction>().registerA
-            requirement.method.addInstructionsWithLabels(
+            requirement.method.addInstructions(
                 alwaysOnCall.index,
                 """
                     invoke-static {}, $OUTLOOK_PATCH_SETTINGS_CLASS->hideCopilot()Z

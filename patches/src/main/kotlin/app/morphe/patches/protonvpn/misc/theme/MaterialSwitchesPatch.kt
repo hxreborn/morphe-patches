@@ -5,7 +5,6 @@
 package app.morphe.patches.protonvpn.misc.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
@@ -210,7 +209,7 @@ private fun injectThumbContent() {
     val contentRegister = registers.getFreeRegister4Bit()
     val checkedRegister = registers.getFreeRegister4Bit()
 
-    protonSwitch.addInstructionsWithLabels(
+    protonSwitch.addInstructions(
         0,
         """
             and-int/lit8 v$contentRegister, $defaultMask, $THUMB_CONTENT_DEFAULT_BIT

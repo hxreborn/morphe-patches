@@ -5,7 +5,6 @@
 package app.morphe.patches.hypic.misc.prompt
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -34,7 +33,7 @@ val removeReinstallPromptPatch = patch(
         )
 
         val riskModalDeepLink = RiskModalDeepLinkFingerprint.method
-        riskModalDeepLink.addInstructionsWithLabels(
+        riskModalDeepLink.addInstructions(
             0,
             """
                 const-string v0, "$BUNDLE_QUERY_PARAMETER"

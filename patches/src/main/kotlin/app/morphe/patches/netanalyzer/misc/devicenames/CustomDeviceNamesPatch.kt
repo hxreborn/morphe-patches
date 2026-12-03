@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.netanalyzer.misc.devicenames
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -43,7 +43,7 @@ val customDeviceNamesPatch: Patch = patch(
 
         val method = deviceName.method
         val nameRegister = method.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             0,
             """
                 invoke-static { p0 }, $FEATURES_CLASS->lanDeviceName(Ljava/lang/Object;)Ljava/lang/String;

@@ -5,7 +5,6 @@
 package app.morphe.patches.publicvideos.misc.thumbnails
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -121,7 +120,7 @@ val loadVideosOnTapPatch = patch(
             """,
         )
 
-        load.method.addInstructionsWithLabels(
+        load.method.addInstructions(
             0,
             """
                 invoke-static/range {p0 .. p6}, $deferLoad

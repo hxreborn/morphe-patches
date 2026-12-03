@@ -5,7 +5,6 @@
 package app.morphe.patches.viber.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -31,7 +30,7 @@ internal fun MutableMethod.returnWhenEnabled(settingCall: String, result: ((Int)
         "Z" -> "const/16 v$register, 0x0\nreturn v$register"
         else -> throw PatchException("Unexpected guarded return type: $returnType")
     }
-    expanded.addInstructionsWithLabels(
+    expanded.addInstructions(
         parameterMoves,
         """
             invoke-static {}, $settingCall

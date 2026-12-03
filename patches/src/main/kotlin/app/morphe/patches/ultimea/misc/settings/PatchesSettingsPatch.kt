@@ -4,7 +4,6 @@
  */
 package app.morphe.patches.ultimea.misc.settings
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
@@ -114,7 +113,7 @@ internal val patchesSettingsPatch = patch {
         val success = mutableClassDefBy(resultType).methods.single {
             it.returnType == "V" && it.parameterTypes == listOf("Ljava/lang/Object;")
         }
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             0,
             """
                 move-object/from16 v0, p1

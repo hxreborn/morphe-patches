@@ -5,7 +5,6 @@
 package app.morphe.patches.biwenger.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.biwenger.shared.PageStartedFingerprint
@@ -34,7 +33,7 @@ val removeAdsPatch = patch(
         val method = BridgePostMessageFingerprint.method
         val resultRegister = method.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
 
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             0,
             """
                 invoke-static { p1 }, $AD_REQUEST_MATCHES

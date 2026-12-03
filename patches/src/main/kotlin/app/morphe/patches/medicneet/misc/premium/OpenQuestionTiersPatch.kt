@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.medicneet.misc.premium
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
@@ -49,7 +49,7 @@ private fun retryDeniedQuestionQueries() {
     val tier = free.getFreeRegister4Bit()
     val shouldRetry = path
 
-    method.addInstructionsWithLabels(
+    method.addInstructions(
         resumeIndex,
         """
             iget-object v$path, p0, ${descriptor(pathRead.fieldReference)}
@@ -104,7 +104,7 @@ private fun answerDeniedSegmentReads() {
     val results = metadata
     val insertIndex = flag
 
-    method.addInstructionsWithLabels(
+    method.addInstructions(
         resumeIndex,
         """
             iget-object v$path, v$thisRegister, ${descriptor(holderRead.fieldReference)}

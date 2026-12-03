@@ -5,7 +5,7 @@
 package app.morphe.patches.publicvideos.misc.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
@@ -27,7 +27,7 @@ val followSystemThemePatch = patch(
 
     execute {
         ThemeModeReadFingerprint.matchAll(THEME_MODE_READ_COUNT..THEME_MODE_READ_COUNT).forEach { match ->
-            match.method.addInstructionsWithLabels(
+            match.method.addInstructions(
                 0,
                 """
                     invoke-static {}, Landroid/content/res/Resources;->getSystem()Landroid/content/res/Resources;

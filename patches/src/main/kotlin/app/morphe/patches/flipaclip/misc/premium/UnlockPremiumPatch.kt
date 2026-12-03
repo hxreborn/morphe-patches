@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.flipaclip.misc.premium
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -47,7 +47,7 @@ val unlockPremiumPatch = patch(
         }
         ProductPurchaseFingerprint.method.apply {
             val original = getInstruction(0)
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     const-string v0, "com.vblast.flipaclip.iap.premium"

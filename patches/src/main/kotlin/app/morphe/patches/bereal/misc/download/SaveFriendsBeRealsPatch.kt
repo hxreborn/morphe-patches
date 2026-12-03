@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.bereal.misc.download
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
@@ -71,7 +71,7 @@ val saveFriendsBeRealsPatch: Patch = patch(
         val textProvider = classDefBy(method.definingClass).fields.single { it.type == resolveText.definingClass }
         val initSignature = "${menuItemInit.definingClass}-><init>(${menuItemInit.parameterTypes.joinToString("")})V"
 
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             listIndex + 1,
             """
                 invoke-static { }, $DOWNLOAD_ENABLED
@@ -103,7 +103,7 @@ val saveFriendsBeRealsPatch: Patch = patch(
         val isOwner = (ownerBranch as OneRegisterInstruction).registerA
         val enabled = reactions.getFreeRegisterProvider(ownerCheck, 1).getFreeRegister()
         reactions.replaceInstruction(ownerCheck, "invoke-static { }, $DOWNLOAD_ENABLED")
-        reactions.addInstructionsWithLabels(
+        reactions.addInstructions(
             ownerCheck + 1,
             """
                 move-result v$enabled

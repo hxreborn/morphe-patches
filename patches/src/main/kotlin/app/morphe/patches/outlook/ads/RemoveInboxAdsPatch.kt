@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.outlook.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -40,7 +40,7 @@ val removeInboxAdsPatch: Patch = patch(
                 "The ad eligibility check builds ${resultConstructor.definingClass}, expected $returnType"
             }
             val resultRegister = findFreeRegister(0)
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static {}, $OUTLOOK_PATCH_SETTINGS_CLASS->removeInboxAds()Z

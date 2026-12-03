@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.pixlr.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -26,7 +26,7 @@ val removeAdsPatch = patch(
             val returnIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_OBJECT)
             val completionIndex = indexOfFirstInstructionReversedOrThrow(returnIndex, Opcode.SGET_OBJECT)
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 "goto :completion",
                 ExternalLabel("completion", getInstruction(completionIndex)),

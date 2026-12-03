@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.raindrop.theme
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.patch
@@ -94,7 +94,7 @@ val accentColorPatch = patch(
             val loadColor = customColor?.let { "const-string v$colorRegister, \"$it\"" }
                 ?: "const/4 v$colorRegister, 0x0"
 
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 insertIndex,
                 """
                     const/4 v$materialYouRegister, ${if (materialYou == true) "0x1" else "0x0"}

@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.terabox.misc.shortcuts
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.booleanOption
@@ -93,7 +93,7 @@ val hideHomeShortcutsPatch: Patch = patch(
                     }
                 }
 
-                method.addInstructionsWithLabels(
+                method.addInstructions(
                     returnIndex,
                     """
                         invoke-static {}, $TERABOX_PATCH_SETTINGS_CLASS->isHomeShortcutsHidden()Z

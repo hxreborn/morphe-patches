@@ -5,7 +5,6 @@
 package app.morphe.patches.photoeditorpro.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefByOrNull
@@ -52,7 +51,7 @@ internal fun taskClass(callbackClass: String): MutableClass {
 internal fun MutableMethod.returnTrueWhileEnabled(gateMethod: String) {
     val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
 
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-static { }, $PATCH_GATES_CLASS->$gateMethod()Z

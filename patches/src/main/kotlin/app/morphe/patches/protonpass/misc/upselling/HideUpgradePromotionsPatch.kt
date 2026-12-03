@@ -6,7 +6,6 @@ package app.morphe.patches.protonpass.misc.upselling
 
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -122,7 +121,7 @@ private fun Match.hideAttachmentsUpsell() {
     val hiddenInstance = hidden.staticFields.single { it.type == hidden.type }
     val lastParameter = "p${method.parameterTypes.lastIndex + 1}"
     val register = method.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-    method.addInstructionsWithLabels(
+    method.addInstructions(
         0,
         """
             instance-of v$register, $lastParameter, ${upsell.type}
@@ -143,7 +142,7 @@ private fun hideDarkWebMonitoringUpsell() {
     darkWebMonitoringSectionFingerprint(state).matchOrNull()?.method?.apply {
         val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
 
-        addInstructionsWithLabels(
+        addInstructions(
             0,
             """
                 invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z
@@ -174,7 +173,7 @@ private fun hideSentinelUpsellRow() {
         val rowIndex = counterRowCall.index
         val hidden = method.getFreeRegisterProvider(rowIndex, 1).getFreeRegister()
 
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             rowIndex,
             """
                 invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z
@@ -197,7 +196,7 @@ private fun hideOnboardingUpsell() {
         val shownIndex = upsellRouteRead.index + 1
         val hidden = method.getFreeRegisterProvider(shownIndex, 1).getFreeRegister()
 
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             shownIndex,
             """
                 invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z

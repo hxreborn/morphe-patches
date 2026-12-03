@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.outlook.mail.unread
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -50,7 +50,7 @@ val keepMessagesUnreadPatch: Patch = patch(
             val actionPropertyRegister = registers.getFreeRegister4Bit()
             val enumConstantRegister = registers.getFreeRegister4Bit()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static {}, $OUTLOOK_PATCH_SETTINGS_CLASS->keepMessagesUnread()Z
@@ -78,7 +78,7 @@ val keepMessagesUnreadPatch: Patch = patch(
         readingPaneArchive.method.apply {
             val impliesMarkAsReadRegister = impliesMarkAsReadResult.getInstruction<OneRegisterInstruction>().registerA
             val afterResultIndex = impliesMarkAsReadResult.index + 1
-            addInstructionsWithLabels(
+            addInstructions(
                 afterResultIndex,
                 """
                     if-eqz v$impliesMarkAsReadRegister, :archive

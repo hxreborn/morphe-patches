@@ -5,7 +5,6 @@
 package app.morphe.patches.patreon.layout.quips
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -49,7 +48,7 @@ val disableQuipsAndAutoplayPatch: Patch = patch(
         }
 
         AutoPlaybackSettingParserFingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $QUIPS_AND_AUTOPLAY_CLASS->isDisabled()Z

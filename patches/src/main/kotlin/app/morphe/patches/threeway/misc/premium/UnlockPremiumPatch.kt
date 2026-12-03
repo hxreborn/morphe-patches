@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.threeway.misc.premium
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
@@ -36,7 +36,7 @@ val unlockPremiumPatch = patch(
             val profileRegister = getInstruction<OneRegisterInstruction>(returnIndex).registerA
             val goldRegister = getFreeRegisterProvider(returnIndex, 1).getFreeRegister4Bit()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 returnIndex,
                 """
                     if-eqz v$profileRegister, :done

@@ -6,7 +6,6 @@ package app.morphe.patches.castletv.misc.fix.signature
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
@@ -100,7 +99,7 @@ private fun MutableMethod.addSignedRequestRetry() {
         val chain = signer + 1
         val savedChain = free.firstOrNull { it != signer && it != chain }
             ?: throw PatchException("No third free register in $definingClass->$name at $index: $free")
-        addInstructionsWithLabels(
+        addInstructions(
             index + 2,
             """
                 invoke-static { }, $DEVICE_GUID_CLASS->shouldRetry()Z
@@ -142,7 +141,7 @@ val spoofSignaturePatch = patch(
         )
 
         listOf(RepositoryGuidFingerprint, ApplicationGuidFingerprint).forEach {
-            it.method.addInstructionsWithLabels(0, USE_SWITCHED_GUID)
+            it.method.addInstructions(0, USE_SWITCHED_GUID)
         }
 
         HttpInterceptorFingerprint.method.apply {

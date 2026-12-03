@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.terabox.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -31,7 +31,7 @@ val hideAdsPatch: Patch = patch(
         HasPrivilegeFingerprint.method.apply {
             val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     const/4 v$register, $PRIVILEGE_AD_FREE

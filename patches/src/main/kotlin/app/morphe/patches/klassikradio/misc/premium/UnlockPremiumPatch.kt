@@ -5,7 +5,7 @@
 package app.morphe.patches.klassikradio.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
@@ -48,7 +48,7 @@ val unlockPremiumPatch = patch(
 
         SkipToStringFingerprint.match().classDef.methods
             .single { it.name == "<init>" && it.parameterTypes == listOf("I", "Z") }
-            .addInstructionsWithLabels(
+            .addInstructions(
                 0,
                 """
                     if-gtz p1, :has_skips

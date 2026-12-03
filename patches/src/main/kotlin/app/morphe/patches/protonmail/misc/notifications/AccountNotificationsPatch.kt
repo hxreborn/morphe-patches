@@ -5,7 +5,6 @@
 package app.morphe.patches.protonmail.misc.notifications
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -42,7 +41,7 @@ val accountNotificationsPatch: Patch = patch(
 
         PostNotificationFingerprint.method.apply {
             val shouldPost = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static/range { p2 .. p2 }, $EXTENSION_CLASS->shouldPost(Landroid/app/Notification;)Z

@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.patreon.misc.featureflags
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -19,7 +19,7 @@ internal val featureFlagsPatch = patch {
     execute {
         listOfNotNull(UserFlagCheckFingerprint.match(), CampaignFlagCheckFingerprint.matchOrNull()).forEach { match ->
             match.method.apply {
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-static { p1 }, $FEATURE_FLAGS_CLASS->isForcedOff(Ljava/lang/Enum;)Z

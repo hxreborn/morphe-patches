@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.shared.misc
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -89,7 +89,7 @@ internal fun addAppliedPatchMetadata(
     } else {
         "const/4 v0, 0x0"
     }
-    method.addInstructionsWithLabels(
+    method.addInstructions(
         0,
         """
             const-string/jumbo v0, "${escapeString(key)}"

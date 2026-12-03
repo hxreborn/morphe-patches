@@ -5,7 +5,7 @@
 package app.morphe.patches.terabox.misc.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -42,7 +42,7 @@ internal fun MutableMethod.overrideWhenEnabled(settingCall: String, override: Mu
     val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
     val original = getInstruction(0)
     override()
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-static {}, $settingCall

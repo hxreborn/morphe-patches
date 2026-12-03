@@ -5,7 +5,6 @@
 package app.morphe.patches.shared.misc.pepper.loading
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.Match
@@ -67,7 +66,7 @@ val loadingIndicatorPatch: Patch = patch(
             if (implementation!!.registerCount == parameterTypes.size) {
                 throw PatchException("Expected a local register in the loading ring method")
             }
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static {}, $LOADING_INDICATOR->isEnabled()Z

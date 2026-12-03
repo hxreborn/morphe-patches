@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.athan.misc.premium
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.patch
@@ -40,7 +40,7 @@ val unlockPremiumPatch = patch(
             val gson = registers.getFreeRegister4Bit()
             val type = registers.getFreeRegister4Bit()
 
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 index,
                 """
                     if-nez v$subscription, :stored

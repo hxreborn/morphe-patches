@@ -5,7 +5,6 @@
 package app.morphe.patches.ultimea.misc.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -40,7 +39,7 @@ internal val themeSettingsPatch = patch {
         mutableClassDefBy(THEME_ARTWORK_CLASS).replaceStub("onHeader", 4,
             "invoke-static { p0, p1, p2, p3 }, $headerCallback\nreturn-void")
         val bitmapRegister = imageDecoder.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-        imageDecoder.addInstructionsWithLabels(0,
+        imageDecoder.addInstructions(0,
             "invoke-static { p0, p1, p2 }, $THEME_ARTWORK_CLASS->decodeHero(Ljava/nio/ByteBuffer;J)Landroid/graphics/Bitmap;\n" +
                 "move-result-object v$bitmapRegister\nif-eqz v$bitmapRegister, :stock_decoder\nreturn-object v$bitmapRegister",
             ExternalLabel("stock_decoder", imageDecoder.getInstruction(0)))

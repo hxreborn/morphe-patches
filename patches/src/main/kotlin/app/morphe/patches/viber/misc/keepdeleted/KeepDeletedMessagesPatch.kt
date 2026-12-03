@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.viber.misc.keepdeleted
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.Match
 import app.morphe.patcher.patch.Patch
@@ -23,7 +23,7 @@ import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
 import app.morphe.patches.viber.shared.markPatchApplied
-import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -39,7 +39,7 @@ private const val LABEL_METHOD = "hxKeepDeletedLabel"
 private fun MutableMethod.injectKeep(index: Int, lookupResult: Match.InstructionMatch, keep: String) {
     val entity = (lookupResult.instruction as OneRegisterInstruction).registerA
     val temporary = getFreeRegisterProvider(index, 1, entity).getFreeRegister4Bit()
-    addInstructionsWithLabels(
+    addInstructions(
         index,
         """
             move-object/from16 v$temporary, p0

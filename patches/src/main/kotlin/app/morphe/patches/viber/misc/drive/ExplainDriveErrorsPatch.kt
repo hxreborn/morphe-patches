@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.viber.misc.drive
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -48,7 +48,7 @@ val explainDriveErrorsPatch: Patch = patch(
                 val builderRegister = messageSetterCall.registerC
                 val messageRegister = messageSetterCall.registerD
 
-                method.addInstructionsWithLabels(
+                method.addInstructions(
                     messageSetter.index + 1,
                     """
                         invoke-static {}, $APPLIED_PATCHES_CLASS->gmsCoreSupport()Z

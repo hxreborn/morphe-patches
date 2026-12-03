@@ -5,7 +5,6 @@
 package app.morphe.patches.viber.misc.deletedmessages
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
@@ -173,7 +172,7 @@ val removeDeletedMessagesPatch: Patch = patch(
             val (_, removeItem) = instructionMatches
             val keepIndex = removeItem.index + 1
             val removing = method.getFreeRegisterProvider(keepIndex, 1).getFreeRegister4Bit()
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 keepIndex,
                 """
                     invoke-static {}, $REMOVING_NOTICES

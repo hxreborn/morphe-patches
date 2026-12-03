@@ -5,7 +5,6 @@
 package app.morphe.patches.shared.misc.pepper.alerts
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -96,7 +95,7 @@ val localKeywordAlertsPatch: Patch = patch(
 
 private fun hookGuestRegistrationPrompt() {
     val (prompt, _) = GuestRegistrationPromptFingerprint.method.addFreeRegisters(2)
-    prompt.addInstructionsWithLabels(
+    prompt.addInstructions(
         0,
         """
             move-object/from16 v1, p5
@@ -137,7 +136,7 @@ private fun hookMainMenu() {
         "invoke-static { p1 }, $LOCAL_ALERTS->addMenuItem(Landroid/view/Menu;)V",
     )
     val (selection, _) = MainActivityMenuSelectionFingerprint.method.addFreeRegisters(1)
-    selection.addInstructionsWithLabels(
+    selection.addInstructions(
         0,
         """
             invoke-static { p0, p1 }, $LOCAL_ALERTS->openFromMenu(Landroid/app/Activity;Landroid/view/MenuItem;)Z

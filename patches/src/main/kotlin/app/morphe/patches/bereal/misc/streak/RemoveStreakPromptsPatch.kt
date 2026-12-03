@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.bereal.misc.streak
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -49,7 +49,7 @@ private fun returnNotEligible(eligible: ClassDef) {
         ?: throw PatchException("${check.definingClass}->${check.name} does not read $notEligible")
 
     val result = check.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-    check.addInstructionsWithLabels(
+    check.addInstructions(
         0,
         """
             invoke-static { }, $EXTENSION_CLASS->removed()Z

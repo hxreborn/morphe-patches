@@ -5,7 +5,6 @@
 package app.morphe.patches.terabox.misc.backup
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
@@ -114,7 +113,7 @@ val showBackupCountPatch: Patch = patch(
             val titleRegister = (titleWrite.instruction as FiveRegisterInstruction).registerD
             method.apply {
                 val countRegister = getFreeRegisterProvider(titleWrite.index, 1).getFreeRegister4Bit()
-                addInstructionsWithLabels(
+                addInstructions(
                     titleWrite.index,
                     """
                         const/4 v$countRegister, 0x0
@@ -134,7 +133,7 @@ val showBackupCountPatch: Patch = patch(
             val statusField = cachedStatus.instruction.getReference<FieldReference>()!!
             method.apply {
                 val register = getFreeRegisterProvider(stateRead.index, 1).getFreeRegister4Bit()
-                addInstructionsWithLabels(
+                addInstructions(
                     stateRead.index,
                     """
                         invoke-virtual { v$stateRegister }, $pendingCount

@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.connected2.misc.deleted
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -73,7 +73,7 @@ val keepDeletedMessagesPatch = patch(
             val contentType = registers.getFreeRegister4Bit()
             val textContentType = registers.getFreeRegister4Bit()
 
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 ageCheck + 1,
                 """
                     invoke-virtual { v$message }, ${descriptor(contentTypeGetter)}

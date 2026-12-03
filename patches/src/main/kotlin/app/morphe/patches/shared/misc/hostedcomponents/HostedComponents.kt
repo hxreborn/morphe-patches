@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.shared.misc.hostedcomponents
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
@@ -171,7 +171,7 @@ private fun routeLaunches(activity: String) {
         ?.first
     if (routedClass != null) {
         val launch = mutableClassDefBy(routedClass.type).methods.single(::isLaunchMethod)
-        launch.addInstructionsWithLabels(0, routeLaunch, ExternalLabel("launch", launch.getInstruction(0)))
+        launch.addInstructions(0, routeLaunch, ExternalLabel("launch", launch.getInstruction(0)))
         return
     }
     val activityClass = mutableClassDefBy(activityType)

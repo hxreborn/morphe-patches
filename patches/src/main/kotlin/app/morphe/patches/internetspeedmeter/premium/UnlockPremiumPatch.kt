@@ -5,7 +5,7 @@
 package app.morphe.patches.internetspeedmeter.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -194,7 +194,7 @@ val unlockPremiumPatch = patch(
             val (buyDialogLayout) = PremiumRowClickFingerprint.instructionMatches
             val buyDialogIndex = buyDialogLayout.index
             val rowViewRegister = getInstruction<OneRegisterInstruction>(buyDialogIndex).registerA
-            addInstructionsWithLabels(
+            addInstructions(
                 buyDialogIndex,
                 """
                     move-object/from16 v$rowViewRegister, p2
@@ -231,7 +231,7 @@ val unlockPremiumPatch = patch(
 
         ServiceStartCommandFingerprint.method.apply {
             val stopRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { p0 }, $SMART_NOTIFICATION_CLASS_DESCRIPTOR->stopWhenOffline(Landroid/app/Service;)Z

@@ -5,7 +5,6 @@
 package app.morphe.patches.tradingview.misc.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
@@ -142,7 +141,7 @@ internal val patchesSettingsPatch = patch {
 
         match.method.apply {
             val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     iget-object v$register, p0, $contextField

@@ -5,7 +5,6 @@
 package app.morphe.patches.viber.layout.mediaprivacy
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
@@ -52,7 +51,7 @@ val disappearingMediaPrivacyPatch: Patch = patch(
         ScreenshotTakenFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disappearingMediaPrivacy()Z")
         SecretEventSendFingerprint.method.apply {
             val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static/range { $SCREENSHOT_EVENT_PARAMETER .. $SCREENSHOT_EVENT_PARAMETER }, $EXTENSION_CLASS->blockScreenshot(I)Z

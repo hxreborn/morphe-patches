@@ -5,7 +5,7 @@
 package app.morphe.patches.audiomack.misc.downloads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
@@ -179,7 +179,7 @@ val exportDownloadedSongsPatch: Patch = patch(
             if (maxOf(row, handled) > MAX_INVOKE_REGISTER) {
                 throw PatchException("Row click registers exceed the invoke-static encoding limit")
             }
-            match.method.addInstructionsWithLabels(
+            match.method.addInstructions(
                 rowRead.index + 1,
                 """
                     invoke-static {v${row}}, $EXTENSION_CLASS->onRowClick(Ljava/lang/Object;)Z

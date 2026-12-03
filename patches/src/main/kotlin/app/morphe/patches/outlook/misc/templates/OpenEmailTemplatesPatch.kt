@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.outlook.misc.templates
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -41,7 +41,7 @@ val openEmailTemplatesPatch: Patch = patch(
             val afterStatusIndex = subscriptionStatusResult.index + 1
             val switchRegister = getFreeRegisterProvider(afterStatusIndex, 1, subscriptionStatusRegister)
                 .getFreeRegister4Bit()
-            addInstructionsWithLabels(
+            addInstructions(
                 afterStatusIndex,
                 """
                     invoke-static {}, $OUTLOOK_PATCH_SETTINGS_CLASS->openEmailTemplates()Z
@@ -57,7 +57,7 @@ val openEmailTemplatesPatch: Patch = patch(
         val (_, readingPaneCheck, readingPaneBranch) = openSupportedOftFile.instructionMatches
         openSupportedOftFile.method.apply {
             val readingPaneRegister = readingPaneCheck.getInstruction<TwoRegisterInstruction>().registerA
-            addInstructionsWithLabels(
+            addInstructions(
                 readingPaneBranch.index,
                 """
                     if-nez v$readingPaneRegister, :open_as_draft

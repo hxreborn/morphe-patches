@@ -5,7 +5,6 @@
 package app.morphe.patches.patreon.layout.navigation
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -97,7 +96,7 @@ val hideNavigationButtonsPatch: Patch = patch(
         fun MutableMethod.insertStartRoute(routeIndex: Int, routeOf: (NavigationTab, Int) -> String) {
             val register = getInstruction<OneRegisterInstruction>(routeIndex).registerA
             val flag = findFreeRegister(routeIndex + 1, register)
-            addInstructionsWithLabels(
+            addInstructions(
                 routeIndex + 1,
                 """
                     invoke-static { }, $NAVIGATION_BUTTONS_CLASS->startsOnLibrary()Z

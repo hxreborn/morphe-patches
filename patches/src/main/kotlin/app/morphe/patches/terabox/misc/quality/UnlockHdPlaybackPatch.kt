@@ -5,7 +5,6 @@
 package app.morphe.patches.terabox.misc.quality
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
@@ -49,7 +48,7 @@ internal val unlockHdPlaybackPatch = patch {
 
             method.apply {
                 val requestRegister = getFreeRegisterProvider(requestIndex + 1, 1).getFreeRegister4Bit()
-                addInstructionsWithLabels(
+                addInstructions(
                     requestIndex + 1,
                     """
                         invoke-static {}, $TERABOX_PATCH_SETTINGS_CLASS->isPremiumUnlocked()Z
@@ -61,7 +60,7 @@ internal val unlockHdPlaybackPatch = patch {
                 )
 
                 val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-static {}, $TERABOX_PATCH_SETTINGS_CLASS->isPremiumUnlocked()Z
@@ -156,7 +155,7 @@ internal val unlockHdPlaybackPatch = patch {
                 val (presenterRegister, resolutionRegister) = getFreeRegisterProvider(switchIndex, 2).let {
                     it.getFreeRegister4Bit() to it.getFreeRegister4Bit()
                 }
-                addInstructionsWithLabels(
+                addInstructions(
                     switchIndex,
                     """
                         move-object/from16 v$presenterRegister, p0

@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.musicolet.misc.fix.cast
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
@@ -28,7 +28,7 @@ val castPluginAccessPatch = patch {
             val contextRegister = registers.getFreeRegister4Bit()
             val permissionRegister = registers.getFreeRegister4Bit()
 
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 insertIndex,
                 """
                     sget-object v$contextRegister, $applicationField

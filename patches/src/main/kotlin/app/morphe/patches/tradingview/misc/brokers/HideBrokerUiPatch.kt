@@ -8,7 +8,7 @@
  */
 package app.morphe.patches.tradingview.misc.brokers
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -27,7 +27,7 @@ private const val HIDE_BROKER_UI_KEY = "hide_broker_ui"
 
 private fun MutableMethod.returnWhenBrokerUiHidden(result: (register: Int) -> String) {
     val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             ${isSwitchOn(register, HIDE_BROKER_UI_KEY)}
@@ -70,7 +70,7 @@ val hideBrokerUiPatch: Patch = patch(
                 val insertIndex = viewResult.index + 1
                 val viewRegister = getInstruction<OneRegisterInstruction>(viewResult.index).registerA
                 val visibilityRegister = getFreeRegisterProvider(insertIndex, 1, viewRegister).getFreeRegister4Bit()
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         if-eqz v$viewRegister, :keep

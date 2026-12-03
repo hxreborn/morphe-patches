@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.bereal.misc.settings
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.getFreeRegisterProvider
@@ -20,7 +20,7 @@ internal fun MutableMethod.returnEarlyWhen(check: String, returnsNull: Boolean =
     } else {
         "return-void"
     }
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-static { }, $check
@@ -39,7 +39,7 @@ internal fun MutableMethod.filterRegisterAfter(index: Int, body: (register: Int,
         else -> throw PatchException("Unexpected constructor call: ${construction.opcode}")
     }
     val temp = getFreeRegisterProvider(index + 1, 1).getFreeRegister4Bit()
-    addInstructionsWithLabels(
+    addInstructions(
         index + 1,
         body(register, temp),
         ExternalLabel("keep", getInstruction(index + 1)),

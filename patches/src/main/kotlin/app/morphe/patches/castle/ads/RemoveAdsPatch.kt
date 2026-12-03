@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.castle.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
@@ -39,7 +39,7 @@ private fun SecShellPayload.completeRewardedActions() {
             completions.firstOrNull { it.definingClass == field.type }?.let { field to it }
         } ?: throw PatchException("No reward listener call in ${rewardFlow.definingClass}")
 
-    rewardFlow.addInstructionsWithLabels(
+    rewardFlow.addInstructions(
         0,
         """
             move-object/from16 v0, p0

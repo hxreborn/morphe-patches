@@ -5,7 +5,6 @@
 package app.morphe.patches.patreon.misc.tracking
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
@@ -25,7 +24,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val TRACKING_CLASS = "${PATREON_EXTENSION_PACKAGE}tracking/Tracking;"
 
-private fun MutableMethod.skipWhenTrackingDisabled(returnInstructions: String) = addInstructionsWithLabels(
+private fun MutableMethod.skipWhenTrackingDisabled(returnInstructions: String) = addInstructions(
     0,
     """
         invoke-static { }, $TRACKING_CLASS->isDisabled()Z

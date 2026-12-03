@@ -7,7 +7,6 @@ package app.morphe.patches.patreon.layout.launcher
 import app.morphe.patcher.Match.InstructionMatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
@@ -89,7 +88,7 @@ private fun MutableMethod.hideHomeRead(membershipsRead: InstructionMatch, homeRe
     val homeIndex = homeRead.index
     val homeRegister = homeRead.getInstruction<OneRegisterInstruction>().registerA
     val homeTab = homeRead.fieldReference
-    addInstructionsWithLabels(
+    addInstructions(
         homeIndex + 1,
         """
             if-eqz v$membershipsRegister, :keep_home

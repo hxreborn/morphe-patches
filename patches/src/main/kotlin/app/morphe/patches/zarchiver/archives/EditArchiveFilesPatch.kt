@@ -1,7 +1,7 @@
 package app.morphe.patches.zarchiver.archives
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
@@ -175,7 +175,7 @@ val editArchiveFilesPatch = patch(
         val pathRegister = pathInfo.getInstruction<TwoRegisterInstruction>().registerA
         val metadataRegister = metadata.getInstruction<OneRegisterInstruction>().registerA
         val entry = entryIndex.getInstruction<OneRegisterInstruction>().registerA
-        provider.method.addInstructionsWithLabels(
+        provider.method.addInstructions(
             stockReadMode.index,
             """
                 invoke-static {v$mode}, $isWriteMode

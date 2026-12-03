@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.nextdoor.misc.fix.signature
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
@@ -28,7 +28,7 @@ internal val spoofSignaturePatch = patch {
             val packageMatches = registers.getFreeRegister4Bit()
             val certificate = registers.getFreeRegister4Bit()
             val base64Flags = registers.getFreeRegister4Bit()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     const-string v$packageMatches, "${packageMetadata.packageName}"

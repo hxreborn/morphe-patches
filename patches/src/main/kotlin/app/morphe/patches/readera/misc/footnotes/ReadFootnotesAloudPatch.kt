@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.readera.misc.footnotes
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.patch
@@ -42,7 +42,7 @@ val readFootnotesAloudPatch = patch(
         val isFootnote = FootnoteUtteranceFingerprint.method
         skipFootnoteFingerprint(isFootnote.definingClass, isFootnote.name).method.apply {
             removeInstructions(0, implementation!!.instructions.count())
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-direct { p0, p1 }, $isFootnote
@@ -65,7 +65,7 @@ val readFootnotesAloudPatch = patch(
             val registers = speak.method.getFreeRegisterProvider(textIndex, 2, numberRegister)
             val textRegister = registers.getFreeRegister4Bit()
             val flagRegister = registers.getFreeRegister4Bit()
-            speak.method.addInstructionsWithLabels(
+            speak.method.addInstructions(
                 textIndex,
                 """
                     move-result-object v$textRegister

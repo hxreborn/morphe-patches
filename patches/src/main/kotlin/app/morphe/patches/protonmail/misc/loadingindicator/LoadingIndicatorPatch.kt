@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.protonmail.misc.loadingindicator
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -69,7 +69,7 @@ val loadingIndicatorPatch: Patch = patch(
             val composer = registers.getFreeRegister4Bit()
             val indeterminate = registers.getFreeRegister4Bit()
             val rotation = registers.getFreeRegister4Bit()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $LOADING_INDICATOR_CLASS->isEnabled()Z
@@ -88,7 +88,7 @@ val loadingIndicatorPatch: Patch = patch(
         val composerRegister = imageCall.startRegister + IMAGE_COMPOSER_PARAMETER
         val rotationRegister = rotateCall.registerD
         val enabledRegister = pullingIconMethod.getFreeRegisterProvider(imageIndex, 1, rotationRegister).getFreeRegister()
-        pullingIconMethod.addInstructionsWithLabels(
+        pullingIconMethod.addInstructions(
             imageIndex,
             """
                 invoke-static { }, $LOADING_INDICATOR_CLASS->isEnabled()Z
