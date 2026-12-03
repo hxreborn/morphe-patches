@@ -6,7 +6,6 @@ package app.morphe.patches.wallmaa.misc.tracking
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
@@ -18,17 +17,13 @@ val disableTrackingPatch = patch(
     compatibleWith(AppCompatibilities.WALLMAA)
 
     execute {
-        LevelPlayInitFingerprint.method.apply {
-            val nullRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-
-            addInstructions(
-                0,
-                """
-                    const/4 v$nullRegister, 0x0
-                    invoke-interface { p2, v$nullRegister }, Lio/flutter/plugin/common/MethodChannel${'$'}Result;->success(Ljava/lang/Object;)V
-                    return-void
-                """,
-            )
-        }
+        LevelPlayInitFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 t0, 0x0
+                invoke-interface { p2, t0 }, Lio/flutter/plugin/common/MethodChannel${'$'}Result;->success(Ljava/lang/Object;)V
+                return-void
+            """,
+        )
     }
 }
