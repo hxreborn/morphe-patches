@@ -211,6 +211,49 @@ public final class SplitTunnelingRuleEditorTest {
     }
 
     @Test
+    public void showsTheAppCountOfEachCategory() throws InterruptedException {
+        installBankApp();
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+
+        final TextView uncategorized = awaitText(decor, "1 app");
+
+        assertNotNull(uncategorized);
+        assertTrue(uncategorized.isEnabled());
+        assertEquals("View the 1 app in No category", uncategorized.getContentDescription());
+        final TextView games = findText(decor, "No apps");
+        assertNotNull(games);
+        assertFalse(games.isEnabled());
+    }
+
+    @Test
+    public void listsTheAppsOfACategory() throws InterruptedException {
+        installBankApp();
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+        final Dialog editor = ShadowDialog.getLatestDialog();
+
+        awaitText(editor.getWindow().getDecorView(), "1 app").performClick();
+
+        final View list = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+        assertNotNull(findText(list, "No category"));
+        assertNotNull(findText(list, "Close"));
+    }
+
+    @Test
+    public void togglesTheCategoryWhenItsLabelIsTapped() {
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+
+        ((View) findText(decor, "Games").getParent()).performClick();
+        findText(decor, "Save").performClick();
+
+        assertEquals(EnumSet.of(SplitTunnelingCategory.GAME), SplitTunnelingRuleSettings.categories());
+    }
+
+    @Test
     public void savesZeroWhenTheLookupSucceedsWithoutMatches() throws InterruptedException {
         SplitTunnelingRuleSettings.saveKeywordText("zzzzz");
         SplitTunnelingRuleSettings.saveMatchCount(SAVED_MATCH_COUNT);

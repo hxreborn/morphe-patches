@@ -40,7 +40,7 @@ final class SplitTunnelingAppList {
 
     }
 
-    static void show(Activity activity, List<SplitTunnelingApp> apps) {
+    static void show(Activity activity, String title, List<SplitTunnelingApp> apps) {
         if (activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
@@ -53,7 +53,7 @@ final class SplitTunnelingAppList {
         list.setAdapter(new SplitTunnelingAppAdapter(activity, apps));
 
         final LinearLayout surface = PatchesDialog.createContentLayout(activity);
-        surface.addView(PatchesDialog.createTitle(activity, "Matching apps"));
+        surface.addView(PatchesDialog.createTitle(activity, title));
         surface.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         final Dialog dialog = PatchesDialog.createDialog(activity, surface);
