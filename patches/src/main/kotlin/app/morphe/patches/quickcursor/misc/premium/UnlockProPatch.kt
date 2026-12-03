@@ -6,7 +6,6 @@ package app.morphe.patches.quickcursor.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 private const val LIFETIME_STATE = "lifetime"
@@ -22,20 +21,13 @@ val unlockProPatch = patch(
         val getter = ProStateFingerprint.method
         val proStateType = getter.returnType
 
-        fun loadLifetimeState(nameRegister: Int, resultRegister: String) = """
-            const-string v$nameRegister, "$LIFETIME_STATE"
-            invoke-static { v$nameRegister }, $proStateType->valueOf(Ljava/lang/String;)$proStateType
+        fun loadLifetimeState(resultRegister: String) = """
+            const-string t0, "$LIFETIME_STATE"
+            invoke-static { t0 }, $proStateType->valueOf(Ljava/lang/String;)$proStateType
             move-result-object $resultRegister
         """
 
-        getter.apply {
-            val stateRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-            addInstructions(0, loadLifetimeState(stateRegister, "v$stateRegister") + "return-object v$stateRegister")
-        }
-
-        proStateDispatchFingerprint(proStateType).method.apply {
-            val nameRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-            addInstructions(0, loadLifetimeState(nameRegister, "p1"))
-        }
+        getter.addInstructions(0, loadLifetimeState("t0") + "return-object t0")
+        proStateDispatchFingerprint(proStateType).method.addInstructions(0, loadLifetimeState("p1"))
     }
 }
