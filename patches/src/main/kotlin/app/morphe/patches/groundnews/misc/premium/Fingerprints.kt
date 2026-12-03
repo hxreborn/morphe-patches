@@ -33,3 +33,10 @@ internal object PaidFeatureLimitFingerprint : Fingerprint(
     returnType = "I",
     parameters = emptyList(),
 )
+
+internal object CoverageFilterLockedFingerprint : Fingerprint(
+    definingClass = "Lcom/ground/multiplatform/repository/dto/CoverageFilterDTO;",
+    name = "getLocked",
+    returnType = "Z",
+    parameters = emptyList(),
+)

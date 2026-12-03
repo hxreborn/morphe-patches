@@ -23,5 +23,6 @@ val unlockPremiumPatch = patch(
         ServerSubscriptionStatusFingerprint.method.returnEarly(VANTAGE_SUBSCRIPTION_STATUS)
         PaidFeatureEnabledFingerprint.method.returnEarly(true)
         PaidFeatureLimitFingerprint.method.returnEarly(UNLIMITED_FEATURE_LIMIT)
+        CoverageFilterLockedFingerprint.method.returnEarly(false)
     }
 }
