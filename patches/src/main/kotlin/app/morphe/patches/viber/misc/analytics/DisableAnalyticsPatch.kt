@@ -37,12 +37,14 @@ val disableAnalyticsPatch: Patch = patch(
         TrackerConsentFingerprint.match().apply {
             val (setEnabled, _, _) = instructionMatches
             val reference = setEnabled.instruction.getReference<MethodReference>()!!
-            val trackerRegister = method.implementation!!.registerCount - 1
-            method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disableAnalytics()Z") { register -> """
-                const/16 v$register, 0x0
-                invoke-interface { v$trackerRegister, v$register }, $reference
-                return-void
-            """ }
+            method.returnWhenEnabled(
+                "$VIBER_SETTINGS_CLASS->disableAnalytics()Z",
+                """
+                    const/4 t0, 0x0
+                    invoke-interface { p1, t0 }, $reference
+                    return-void
+                """,
+            )
         }
         val metadataReader = FirebaseMetadataFingerprint.method
         val collectionFlags = listOf(metadataFlagFingerprint(FIREBASE_ANALYTICS_KEY, metadataReader).match()) +

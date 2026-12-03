@@ -121,14 +121,12 @@ val unfiledChatsPatch: Patch = patch(
         check(dispatcher.parameterTypes.size == 2) {
             "Folder query dispatcher ${dispatcher.name} takes ${dispatcher.parameterTypes}, expected two parameters"
         }
-        val selectionRegister = dispatcher.implementation!!.registerCount + 1
-        val (queryMethod, _) = dispatcher.addFreeRegisters(2)
-        val queryRegister = queryMethod.p0Register
-        queryMethod.findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
-            val returned = queryMethod.getInstruction<OneRegisterInstruction>(index).registerA
-            queryMethod.addInstructionsAtControlFlowLabel(index, """
-                move-object/from16 v$selectionRegister, v$returned
-                invoke-static/range {v$queryRegister .. v$selectionRegister}, $EXTENSION_CLASS_DESCRIPTOR->filterSelection(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+        dispatcher.findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+            val returned = dispatcher.getInstruction<OneRegisterInstruction>(index).registerA
+            dispatcher.addInstructionsAtControlFlowLabel(index, """
+                move-object/from16 t0, p0
+                move-object/from16 t1, v$returned
+                invoke-static/range {t0 .. t1}, $EXTENSION_CLASS_DESCRIPTOR->filterSelection(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
                 move-result-object v$returned
             """)
         }

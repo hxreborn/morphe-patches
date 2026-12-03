@@ -7,7 +7,6 @@ package app.morphe.patches.viber.layout.payments
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
@@ -43,15 +42,12 @@ val removeChatPaymentsPatch: Patch = patch(
         attachmentListFingerprint(bank).match().apply {
             val (_, returnList) = instructionMatches
             val register = (returnList.instruction as OneRegisterInstruction).registerA
-            val registers = method.getFreeRegisterProvider(returnList.index, 2, register)
-            val bankRegister = registers.getFreeRegister4Bit()
-            val payRegister = registers.getFreeRegister4Bit()
             method.addInstructions(
                 returnList.index,
                 """
-                    sget-object v$bankRegister, $bank
-                    sget-object v$payRegister, $pay
-                    invoke-static { v$register, v$bankRegister, v$payRegister }, $EXTENSION_CLASS_DESCRIPTOR->filterAttachments(Ljava/util/List;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+                    sget-object t0, $bank
+                    sget-object t1, $pay
+                    invoke-static { v$register, t0, t1 }, $EXTENSION_CLASS_DESCRIPTOR->filterAttachments(Ljava/util/List;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
                     move-result-object v$register
                 """,
             )

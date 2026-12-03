@@ -5,12 +5,10 @@
 package app.morphe.patches.viber.misc.deletedmessages
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -171,16 +169,15 @@ val removeDeletedMessagesPatch: Patch = patch(
         DeleteWithoutTraceMenuItemFingerprint.match().apply {
             val (_, removeItem) = instructionMatches
             val keepIndex = removeItem.index + 1
-            val removing = method.getFreeRegisterProvider(keepIndex, 1).getFreeRegister4Bit()
             method.addInstructions(
                 keepIndex,
                 """
                     invoke-static {}, $REMOVING_NOTICES
-                    move-result v$removing
-                    if-eqz v$removing, :keep
+                    move-result t0
+                    if-eqz t0, :keep
                     return-void
                 """,
-                ExternalLabel("keep", method.getInstruction(keepIndex)),
+                ExternalLabel("keep", keepIndex),
             )
         }
         DeleteOptionsDialogConstructorFingerprint.method.addInstructions(

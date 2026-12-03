@@ -12,10 +12,8 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.descriptor
@@ -116,20 +114,16 @@ private fun filterMoreItems(hiddenIds: List<Long>) {
     val setItems = setItemsCall.instruction.getReference<MethodReference>()!!
     val resumed = moreResumeFingerprint(attached.classDef.type).match()
     val (superResume) = resumed.instructionMatches
-    val presenterRegister = resumed.method.p0Register
-    val viewRegister = resumed.method.implementation!!.registerCount
-    val itemsRegister = viewRegister + 1
-    val (method, parameterMoves) = resumed.method.addFreeRegisters(2)
-    val refreshIndex = superResume.index + parameterMoves + 1
-    method.addInstructions(refreshIndex, """
-        iget-object v$viewRegister, v$presenterRegister, ${descriptor(viewField)}
-        if-eqz v$viewRegister, :original
-        check-cast v$viewRegister, ${setItems.definingClass}
-        iget-object v$itemsRegister, v$presenterRegister, ${descriptor(repositoryField)}
-        invoke-virtual/range {v$itemsRegister .. v$itemsRegister}, ${descriptor(listItems.method)}
-        move-result-object v$itemsRegister
-        invoke-interface/range {v$viewRegister .. v$itemsRegister}, ${descriptor(setItems)}
-    """, ExternalLabel("original", method.getInstruction(refreshIndex)))
+    val refreshIndex = superResume.index + 1
+    resumed.method.addInstructions(refreshIndex, """
+        iget-object t0, p0, ${descriptor(viewField)}
+        if-eqz t0, :original
+        check-cast t0, ${setItems.definingClass}
+        iget-object t1, p0, ${descriptor(repositoryField)}
+        invoke-virtual/range {t1 .. t1}, ${descriptor(listItems.method)}
+        move-result-object t1
+        invoke-interface/range {t0 .. t1}, ${descriptor(setItems)}
+    """, ExternalLabel("original", refreshIndex))
 }
 
 private fun filterMainMenuItems(hiddenIds: List<Long>) {

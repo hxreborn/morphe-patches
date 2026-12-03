@@ -5,14 +5,12 @@
 package app.morphe.patches.viber.misc.keepdeleted
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.Match
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -38,17 +36,16 @@ private const val LABEL_METHOD = "hxKeepDeletedLabel"
 
 private fun MutableMethod.injectKeep(index: Int, lookupResult: Match.InstructionMatch, keep: String) {
     val entity = (lookupResult.instruction as OneRegisterInstruction).registerA
-    val temporary = getFreeRegisterProvider(index, 1, entity).getFreeRegister4Bit()
     addInstructions(
         index,
         """
-            move-object/from16 v$temporary, p0
-            invoke-virtual {v$temporary, v$entity}, $keep
-            move-result v$temporary
-            if-eqz v$temporary, :original
+            move-object/from16 t0, p0
+            invoke-virtual {t0, v$entity}, $keep
+            move-result t0
+            if-eqz t0, :original
             return-void
         """,
-        ExternalLabel("original", getInstruction(index)),
+        ExternalLabel("original", index),
     )
 }
 

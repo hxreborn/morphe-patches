@@ -34,9 +34,7 @@ val unlockViberPlusPatch: Patch = patch(
 
         val typingType = TypingPrivacyControllerFingerprint.match().classDef.type
         val experiment = TypingPrivacyExperimentFingerprint.method
-        experiment.returnWhenEnabled(ENABLED_SETTING) { register ->
-            "const/16 v$register, 0x1\nreturn v$register"
-        }
+        experiment.returnWhenEnabled(ENABLED_SETTING, "const/4 t0, 0x1\nreturn t0")
         val state = typingPrivacyStateFingerprint(typingType, experiment.name).match()
         val (_, _, membershipCall, membershipResult) = state.instructionMatches
         val membership = membershipCall.instruction.getReference<MethodReference>()!!

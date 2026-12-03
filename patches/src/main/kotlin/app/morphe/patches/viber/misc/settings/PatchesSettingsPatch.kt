@@ -14,9 +14,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
@@ -216,16 +214,13 @@ private fun addMoreEntry() {
     val click = MoreClickFingerprint.match()
     val (_, activityResult) = click.instructionMatches
     val activity = (activityResult.instruction as OneRegisterInstruction).registerA
-    val id = click.method.p0Register + 1
-    val handled = click.method.implementation!!.registerCount
-    val (expanded, parameterMoves) = click.method.addFreeRegisters(1)
-    val index = activityResult.index + parameterMoves + 1
-    expanded.addInstructions(index, """
-        invoke-static {v$activity, v$id}, $PATCHES_MENU->openSettings(Landroid/app/Activity;I)Z
-        move-result v$handled
-        if-eqz v$handled, :native_click
+    val index = activityResult.index + 1
+    click.method.addInstructions(index, """
+        invoke-static {v$activity, p1}, $PATCHES_MENU->openSettings(Landroid/app/Activity;I)Z
+        move-result t0
+        if-eqz t0, :native_click
         return-void
-    """, ExternalLabel("native_click", expanded.getInstruction(index)))
+    """, ExternalLabel("native_click", index))
 }
 
 private object SettingsResources

@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
@@ -21,24 +20,22 @@ private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/viber/setting
 internal fun markPatchApplied(methodName: String, patch: Patch) =
     addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, methodName, patch)
 
-internal fun MutableMethod.returnWhenEnabled(settingCall: String, result: ((Int) -> String)? = null) {
-    val register = implementation!!.registerCount
-    val (expanded, parameterMoves) = addFreeRegisters(1)
-    val returned = result?.invoke(register) ?: when (returnType) {
+internal fun MutableMethod.returnWhenEnabled(settingCall: String, result: String? = null) {
+    val returned = result ?: when (returnType) {
         "V" -> "return-void"
-        "Ljava/lang/Boolean;" -> "sget-object v$register, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\nreturn-object v$register"
-        "Z" -> "const/16 v$register, 0x0\nreturn v$register"
+        "Ljava/lang/Boolean;" -> "sget-object t0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\nreturn-object t0"
+        "Z" -> "const/4 t0, 0x0\nreturn t0"
         else -> throw PatchException("Unexpected guarded return type: $returnType")
     }
-    expanded.addInstructions(
-        parameterMoves,
+    addInstructions(
+        0,
         """
             invoke-static {}, $settingCall
-            move-result v$register
-            if-eqz v$register, :original
+            move-result t0
+            if-eqz t0, :original
             $returned
         """,
-        ExternalLabel("original", expanded.getInstruction(parameterMoves)),
+        ExternalLabel("original", 0),
     )
 }
 
