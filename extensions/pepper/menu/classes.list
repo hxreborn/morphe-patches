@@ -4,3 +4,4 @@ app/hxreborn/extension/pepper/settings/PatchesMenu
 app/hxreborn/extension/pepper/settings/PatchesSettingsDialog
 app/hxreborn/extension/pepper/settings/PatchesSettingsRows
 app/hxreborn/extension/pepper/settings/PatchesSettingsStyle
+app/hxreborn/extension/pepper/settings/RuntimePatch

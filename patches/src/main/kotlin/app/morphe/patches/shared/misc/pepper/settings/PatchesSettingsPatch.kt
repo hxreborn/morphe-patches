@@ -34,8 +34,8 @@ private const val PREFERENCE_KEY = "hx_pepper_patches"
 private const val ANDROID = "http://schemas.android.com/apk/res/android"
 private const val PEPPER_SCOPE = "Pepper"
 
-internal fun markPatchApplied(key: String, patch: Patch) =
-    addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch, withDescription = false)
+internal fun markPatchApplied(key: String, patch: Patch, withDescription: Boolean = false) =
+    addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch, withDescription)
 
 internal val patchesSettingsPatch = patch {
     dependsOn(sharedPatchesMenuExtensionPatch, sharedPatchesAboutExtensionPatch)

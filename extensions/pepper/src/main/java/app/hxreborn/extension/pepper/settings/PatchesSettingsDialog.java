@@ -161,11 +161,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         column.setOrientation(LinearLayout.VERTICAL);
         int inset = this.style.dp(SCREEN_INSET_DP);
         column.setPaddingRelative(inset, 0, inset, inset);
+        LinearLayout appearance = this.rows.card();
         if (AppliedPatches.name(AppliedPatches.MATERIAL_YOU_ACCENT) != null) {
-            LinearLayout appearance = this.rows.card();
             addAccentRow(appearance);
-            addSection(column, SECTION_TITLE, appearance);
         }
+        for (RuntimePatch patch : RuntimePatch.values()) {
+            addRuntimePatchRow(appearance, patch);
+        }
+        addSection(column, SECTION_TITLE, appearance);
         addNavigationSection(column, this);
         if (column.getChildCount() > 0) {
             addResetButton(column);
@@ -246,6 +249,23 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 row.getChildAt(index).setEnabled(false);
             }
         }
+    }
+
+    private void addRuntimePatchRow(LinearLayout card, RuntimePatch patch) {
+        String patchName = AppliedPatches.name(patch.appliedKey);
+        if (patchName == null) {
+            return;
+        }
+        boolean enabled = PatchSettings.isEnabled(this.activity, patch.preferenceKey);
+        RestartSetting setting = setting(patch.preferenceKey, RestartPolicy.REQUIRED,
+                () -> PatchSettings.isEnabled(this.activity, patch.preferenceKey));
+        this.rows.patchSwitchRow(card, patch.iconName, patchName, AppliedPatches.description(patch.appliedKey), enabled,
+                setting, (checked) -> {
+                    if (!PatchSettings.setEnabled(this.activity, patch.preferenceKey, checked)) {
+                        Toast.makeText(this.activity, "Couldn't save settings. Try again.", Toast.LENGTH_SHORT).show();
+                        refreshContent(this.scroll);
+                    }
+                });
     }
 
     private int selectableBackground() {

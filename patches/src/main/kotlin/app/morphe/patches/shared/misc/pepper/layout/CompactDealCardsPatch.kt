@@ -8,14 +8,33 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.resource.ResourceType
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.pepper.copyResourceVariant
+import app.morphe.patches.shared.misc.pepper.fillVariantStub
+import app.morphe.patches.shared.misc.pepper.initializeAtLaunch
+import app.morphe.patches.shared.misc.pepper.redirectResourceLiterals
+import app.morphe.patches.shared.misc.pepper.registerResourceVariants
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
 private const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android"
 private const val APP_NAMESPACE = "http://schemas.android.com/apk/res-auto"
+private const val COMPACT_DEAL_CARDS = "Lapp/hxreborn/extension/pepper/layout/CompactDealCards;"
+private const val CARD_CONTENT = "item_deal_thread_card_content"
+private val SMILEY_HEIGHTS = listOf("16", "18", "24")
+private val CARD_LAYOUTS = listOf("item_deal_thread_card", "product_item_deal_thread_card")
+private val PLACEHOLDER_LAYOUTS = listOf("item_deal_voucher_placeholder_card", "item_sponsored_thread_placeholder_card")
+
+private val compactDealCardsExtensionPatch = patch {
+    extendWith("extensions/hxreborn/pepper-compact-deal-cards.mpe")
+}
+
+private fun compact(name: String) = "hx_pepper_${name}_compact"
 
 @Suppress("unused")
 val compactDealCardsPatch: Patch = patch(
@@ -24,10 +43,26 @@ val compactDealCardsPatch: Patch = patch(
     default = false,
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
-    dependsOn(patchesSettingsPatch)
+    dependsOn(patchesSettingsPatch, compactDealCardsExtensionPatch)
 
     execute {
-        document("res/layout/item_deal_thread_card_content.xml").use { layout ->
+        val layouts = (CARD_LAYOUTS + PLACEHOLDER_LAYOUTS).associateWith(::compact)
+        val smileys = SMILEY_HEIGHTS.map { "smiley_placeholder_height_${it}dp" }.associateWith(::compact)
+        (layouts + (CARD_CONTENT to compact(CARD_CONTENT))).forEach { (stock, variant) ->
+            copyResourceVariant(ResourceType.LAYOUT, stock, variant)
+        }
+        smileys.forEach { (stock, variant) -> copyResourceVariant(ResourceType.DRAWABLE, stock, variant) }
+        CARD_LAYOUTS.forEach { card ->
+            document("res/layout/${compact(card)}.xml").use { layout ->
+                val include = layout.getElementsByTagName("include").let {
+                    if (it.length != 1) throw PatchException("Expected one include in $card.xml")
+                    it.item(0) as Element
+                }
+                include.setAttribute("layout", "@layout/${compact(CARD_CONTENT)}")
+            }
+        }
+
+        document("res/layout/${compact(CARD_CONTENT)}.xml").use { layout ->
             layout.update("top_barrier") { setApp("barrierMargin", "@dimen/spacing_extra_small") }
             layout.update("deal_thread_button_vote_negative") { size("32dp", "32dp") }
             layout.update("deal_thread_button_vote_positive") { size("32dp", "32dp") }
@@ -83,17 +118,21 @@ val compactDealCardsPatch: Patch = patch(
             }
         }
 
-        compactPlaceholder("res/layout/item_deal_voucher_placeholder_card.xml", false)
-        compactPlaceholder("res/layout/item_sponsored_thread_placeholder_card.xml", true)
-        normalizeSmileyPlaceholder("16")
-        normalizeSmileyPlaceholder("18")
-        normalizeSmileyPlaceholder("24")
-        markPatchApplied("compactDealCards", compactDealCardsPatch)
+        compactPlaceholder(compact("item_deal_voucher_placeholder_card"), false)
+        compactPlaceholder(compact("item_sponsored_thread_placeholder_card"), true)
+        smileys.values.zip(SMILEY_HEIGHTS).forEach { (drawable, height) -> normalizeSmileyPlaceholder(drawable, height) }
+
+        val variants = mapOf(ResourceType.LAYOUT to layouts, ResourceType.DRAWABLE to smileys)
+        redirectResourceLiterals(variants.mapValues { it.value.keys }, "$COMPACT_DEAL_CARDS->resource(I)I")
+        fillVariantStub(COMPACT_DEAL_CARDS, "compactResource", registerResourceVariants(variants))
+        initializeAtLaunch(COMPACT_DEAL_CARDS)
+        copyResources("pepper", ResourceGroup("drawable", "hx_pepper_ic_view_agenda.xml"))
+        markPatchApplied("compactDealCards", compactDealCardsPatch, withDescription = true)
     }
 }
 
-private fun compactPlaceholder(path: String, sponsored: Boolean) {
-    document(path).use { layout ->
+private fun compactPlaceholder(name: String, sponsored: Boolean) {
+    document("res/layout/$name.xml").use { layout ->
         if (sponsored) {
             layout.update("thread_header_text") { setAndroid("minHeight", "24dp") }
         }
@@ -122,8 +161,8 @@ private fun compactPlaceholder(path: String, sponsored: Boolean) {
     }
 }
 
-private fun normalizeSmileyPlaceholder(height: String) {
-    document("res/drawable/smiley_placeholder_height_${height}dp.xml").use { drawable ->
+private fun normalizeSmileyPlaceholder(name: String, height: String) {
+    document("res/drawable/$name.xml").use { drawable ->
         val inset = drawable.documentElement
         inset.removeAttributeNS(ANDROID_NAMESPACE, "drawable")
         while (inset.hasChildNodes()) inset.removeChild(inset.firstChild)
