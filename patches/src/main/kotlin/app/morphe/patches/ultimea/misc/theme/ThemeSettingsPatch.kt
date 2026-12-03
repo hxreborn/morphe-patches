@@ -9,7 +9,6 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.ultimea.misc.settings.patchesSettingsPatch
 import app.morphe.patches.ultimea.misc.settings.FlutterInitFingerprint
@@ -38,10 +37,9 @@ internal val themeSettingsPatch = patch {
         val headerCallback = ImageHeaderCallbackFingerprint.method
         mutableClassDefBy(THEME_ARTWORK_CLASS).replaceStub("onHeader", 4,
             "invoke-static { p0, p1, p2, p3 }, $headerCallback\nreturn-void")
-        val bitmapRegister = imageDecoder.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
         imageDecoder.addInstructions(0,
             "invoke-static { p0, p1, p2 }, $THEME_ARTWORK_CLASS->decodeHero(Ljava/nio/ByteBuffer;J)Landroid/graphics/Bitmap;\n" +
-                "move-result-object v$bitmapRegister\nif-eqz v$bitmapRegister, :stock_decoder\nreturn-object v$bitmapRegister",
+                "move-result-object t0\nif-eqz t0, :stock_decoder\nreturn-object t0",
             ExternalLabel("stock_decoder", imageDecoder.getInstruction(0)))
         val systemBarStyle = SystemBarStyleFingerprint.method
         val jsonParameter = systemBarStyle.parameterTypes.indexOf("Lorg/json/JSONObject;")
@@ -73,10 +71,9 @@ internal val themeSettingsPatch = patch {
         check(cardCall >= 0) { "Could not find the patches menu App card" }
         val cardResult = cardCall + 1
         val cardRegister = content.getInstruction<OneRegisterInstruction>(cardResult).registerA
-        val activityRegister = content.getFreeRegisterProvider(cardResult + 1, 1, cardRegister).getFreeRegister4Bit()
         content.addInstructions(
             cardResult + 1,
-            "move-object/from16 v$activityRegister, p0\ninvoke-static { v$activityRegister, v$cardRegister }, $THEME_SETTINGS_CLASS->addMenuRow(Landroid/app/Activity;Landroid/widget/LinearLayout;)V",
+            "move-object/from16 t0, p0\ninvoke-static { t0, v$cardRegister }, $THEME_SETTINGS_CLASS->addMenuRow(Landroid/app/Activity;Landroid/widget/LinearLayout;)V",
         )
     }
 }
