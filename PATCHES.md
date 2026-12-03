@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.97.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**698 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.97.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**698 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -28,8 +28,8 @@
 
 **Supported versions:**
 
-| 3.1.0 | 3.1.1 |
-| :---: | :---: |
+| 3.1.0 |
+| :---: |
 
 | Patch | Details |
 |---|---|

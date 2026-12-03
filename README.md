@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.97.0-dev.1](https://github.com/hxreborn/morphe-patches/releases/tag/v1.97.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**698 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.97.0-dev.2](https://github.com/hxreborn/morphe-patches/releases/tag/v1.97.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**698 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Featured apps
 
@@ -67,7 +67,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | <img src="https://publicmetadata.co.uk/com.handmark.expressweather" width="24" height="24" align="top" alt=""> [**1Weather**](PATCHES.md#1weather-comhandmarkexpressweather) | 4 | `13.1.0`, `12.9.3` | [`com.handmark.expresswea…`](https://play.google.com/store/apps/details?id=com.handmark.expressweather "com.handmark.expressweather") |
-| 2 | <img src="https://publicmetadata.co.uk/app.threesome.dating" width="24" height="24" align="top" alt=""> [**3way**](PATCHES.md#3way-appthreesomedating) | 1 | `3.1.0`, `3.1.1` | [`app.threesome.dating`](https://play.google.com/store/apps/details?id=app.threesome.dating) |
+| 2 | <img src="https://publicmetadata.co.uk/app.threesome.dating" width="24" height="24" align="top" alt=""> [**3way**](PATCHES.md#3way-appthreesomedating) | 1 | `3.1.0` | [`app.threesome.dating`](https://play.google.com/store/apps/details?id=app.threesome.dating) |
 | 3 | <img src="https://publicmetadata.co.uk/org.withouthat.acalendar" width="24" height="24" align="top" alt=""> [**aCalendar**](PATCHES.md#acalendar-orgwithouthatacalendar) | 1 | `2.9.5`, `2.9.6` | [`org.withouthat.acalendar`](https://play.google.com/store/apps/details?id=org.withouthat.acalendar) |
 | 4 | <img src="https://publicmetadata.co.uk/com.mobile.airexplorer" width="24" height="24" align="top" alt=""> [**Air Explorer**](PATCHES.md#air-explorer-commobileairexplorer) | 1 | `1.6.0` | [`com.mobile.airexplorer`](https://play.google.com/store/apps/details?id=com.mobile.airexplorer) |
 | 5 | <img src="https://publicmetadata.co.uk/com.thesortdapp.sortd" width="24" height="24" align="top" alt=""> [**Albo**](PATCHES.md#albo-comthesortdappsortd) | 4 | `1.28.2` | [`com.thesortdapp.sortd`](https://play.google.com/store/apps/details?id=com.thesortdapp.sortd) |

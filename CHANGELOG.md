@@ -1,3 +1,13 @@
+## [1.97.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.97.0-dev.1...v1.97.0-dev.2) (2026-12-03)
+
+### Bug Fixes
+
+* **3way:** drop 3.1.1, it crashes at launch ([a748de4](https://github.com/hxreborn/morphe-patches/commit/a748de42f6efbfea477d3288b29f5c83d972f647))
+
+### New Features
+
+* **Shared - Patches menu:** add large title bar to dialog menus ([de3936f](https://github.com/hxreborn/morphe-patches/commit/de3936fedd102ba0e0d6355fbc15a2f9f391df43))
+
 ## [1.97.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.96.0...v1.97.0-dev.1) (2026-12-03)
 
 ### Bug Fixes

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.97.0-dev.1",
+  "version": "1.97.0-dev.2",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -35679,18 +35679,6 @@
                 "ARMEABI_V7A": 1053,
                 "X86_64": 1053,
                 "X86": 1053
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": "3.1.1",
-              "versionCodes": {
-                "ARM64_V8A": 1143,
-                "ARMEABI_V7A": 1143,
-                "X86_64": 1143,
-                "X86": 1143
               },
               "isExperimental": false,
               "minSdk": 26,

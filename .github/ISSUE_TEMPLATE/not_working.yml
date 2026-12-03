@@ -30,7 +30,6 @@ body:
         - "1Weather 13.1.0"
         - "1Weather (another version, type it below)"
         - "3way 3.1.0"
-        - "3way 3.1.1"
         - "3way (another version, type it below)"
         - "aCalendar 2.9.5"
         - "aCalendar 2.9.6"
@@ -664,11 +663,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.97.0-dev.2"
         - "1.97.0-dev.1"
         - "1.96.0-dev.10"
         - "1.96.0-dev.9"
         - "1.96.0-dev.8"
-        - "1.96.0-dev.7"
         - "1.96.0"
         - "Older than these"
         # /generated
