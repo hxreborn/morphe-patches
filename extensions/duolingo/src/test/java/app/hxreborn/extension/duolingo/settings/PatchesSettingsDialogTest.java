@@ -117,20 +117,19 @@ public final class PatchesSettingsDialogTest {
         assertTrue(texts.contains(AppliedPatches.UNLIMITED_RAMPUP_TIME));
         assertTrue(texts.contains(AppliedPatches.DISABLE_DYNAMIC_APP_ICON));
         assertTrue(texts.contains(AppliedPatches.ENABLE_DEBUG_MODE));
-        assertTrue(texts.contains(AppliedPatches.AMOLED_DARK_THEME));
     }
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
-    public void asksToRestartWhenAmoledThemeSwitchChanges() {
+    public void asksToRestartWhenPremiumSwitchChanges() {
         // given
         showDialog();
 
         // when
-        clickText(AppliedPatches.AMOLED_DARK_THEME);
+        clickText(AppliedPatches.UNLOCK_PREMIUM);
 
         // then
-        assertFalse(PatchSettings.isAmoledThemeEnabled());
+        assertFalse(PatchSettings.isPremiumUnlocked());
         assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
@@ -187,7 +186,7 @@ public final class PatchesSettingsDialogTest {
     @Config(shadows = EveryPatchApplied.class)
     public void showsRestartAndLaterLabelsInMixedCaseAfterReset() {
         // given
-        PatchSettings.setEnabled(AppliedPatches.AMOLED_DARK_THEME, false);
+        PatchSettings.setEnabled(AppliedPatches.UNLOCK_PREMIUM, false);
         showDialog();
         clickText("Reset to defaults");
 

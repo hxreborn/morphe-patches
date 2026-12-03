@@ -55,7 +55,7 @@ private const val ROW_TITLE_SLOT = 0
 private const val ROW_POSITION_SLOT = 1
 private const val FUNCTION_TYPE = "Lkotlin/jvm/functions/Function0;"
 
-internal val ICON_RESOURCES = listOf("premium", "subscription", "dynamic_icon", "debug", "rampup", "theme", "reset")
+internal val ICON_RESOURCES = listOf("premium", "subscription", "dynamic_icon", "debug", "rampup", "reset")
     .map { "hx_duolingo_ic_$it" }
 
 private val logger = Logger.getLogger("app.morphe.patches.duolingo.misc.settings")

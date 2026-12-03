@@ -46,7 +46,7 @@ public final class PatchSettings {
 
     private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.UNLOCK_PREMIUM,
             AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.ENABLE_DEBUG_MODE,
-            AppliedPatches.UNLIMITED_RAMPUP_TIME, AppliedPatches.AMOLED_DARK_THEME);
+            AppliedPatches.UNLIMITED_RAMPUP_TIME);
 
     private static final Set<String> OFF_BY_DEFAULT = Collections.singleton(AppliedPatches.ENABLE_DEBUG_MODE);
 
@@ -69,10 +69,6 @@ public final class PatchSettings {
 
     public static boolean isDynamicAppIconDisabled() {
         return isFeatureEnabled(AppliedPatches.disableDynamicAppIcon(), AppliedPatches.DISABLE_DYNAMIC_APP_ICON);
-    }
-
-    public static boolean isAmoledThemeEnabled() {
-        return isFeatureEnabled(AppliedPatches.amoledDarkTheme(), AppliedPatches.AMOLED_DARK_THEME);
     }
 
     public static boolean isDebugModeEnabled() {

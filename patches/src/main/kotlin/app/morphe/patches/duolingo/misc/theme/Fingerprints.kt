@@ -7,8 +7,6 @@ package app.morphe.patches.duolingo.misc.theme
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.literal
-import app.morphe.patcher.opcode
-import com.android.tools.smali.dexlib2.Opcode
 
 private const val OPAQUE = 0xff000000L
 private const val SCRIM = 0xcc000000L
@@ -44,11 +42,4 @@ internal object DarkOrLightPageFingerprint : Fingerprint(
         literal((OPAQUE or DARK_PAGE_RGB).toInt()),
         literal(DAY_PAGE_ARGB.toInt(), location = MatchAfterWithin(PAGE_PAIR_WINDOW)),
     ),
-)
-
-internal object BaseActivityAttachBaseContextFingerprint : Fingerprint(
-    definingClass = "Lcom/duolingo/core/android/activity/BaseActivity;",
-    name = "attachBaseContext",
-    parameters = listOf("Landroid/content/Context;"),
-    filters = listOf(opcode(Opcode.INVOKE_SUPER)),
 )

@@ -69,15 +69,15 @@ public final class PatchesMenuAboutTest {
         PatchesSettingsDialog dialog = showDialog();
 
         // when
-        PatchSettings.setEnabled(AppliedPatches.AMOLED_DARK_THEME, false);
+        PatchSettings.setEnabled(AppliedPatches.UNLOCK_PREMIUM, false);
 
         // then
-        assertEquals(SwitchState.OFF, AboutAssertions.switchState(dialog, AppliedPatches.amoledDarkThemeName()));
+        assertEquals(SwitchState.OFF, AboutAssertions.switchState(dialog, AppliedPatches.unlockPremiumName()));
     }
 
     @Test
     public void appliedPatchNamesListEveryPatchSwitch() {
-        assertEquals(5, showDialog().appliedPatchNames().size());
+        assertEquals(4, showDialog().appliedPatchNames().size());
     }
 
     private static PatchesSettingsDialog showDialog() {
