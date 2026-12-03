@@ -132,18 +132,17 @@ val unlockPremiumPatch = patch(
                     val call = getInstruction<FiveRegisterInstruction>(index)
                     val response = getInstruction<OneRegisterInstruction>(index + 1).registerA
                     check(getInstruction(index + 1).opcode == Opcode.MOVE_RESULT_OBJECT)
-                    val registers = getFreeRegisterProvider(index, 2, response, call.registerC, call.registerD)
-                    val chain = registers.getFreeRegister4Bit()
-                    val signer = registers.getFreeRegister4Bit()
+                    val chain = getFreeRegisterProvider(index, 1, response, call.registerC, call.registerD)
+                        .getFreeRegister4Bit()
                     addInstructions(
                         index + 2,
                         """
                             invoke-static { }, $DEVICE_GUID_CLASS->shouldRetry()Z
-                            move-result v$signer
-                            if-eqz v$signer, :signed_once_$index
-                            new-instance v$signer, $definingClass
-                            invoke-direct { v$signer }, $definingClass-><init>()V
-                            invoke-virtual { v$signer, v$chain }, $definingClass->$name($CHAIN_CLASS)$RESPONSE_CLASS
+                            move-result t0
+                            if-eqz t0, :signed_once_$index
+                            new-instance t0, $definingClass
+                            invoke-direct { t0 }, $definingClass-><init>()V
+                            invoke-virtual { t0, v$chain }, $definingClass->$name($CHAIN_CLASS)$RESPONSE_CLASS
                             move-result-object v$response
                             :signed_once_$index
                             nop
