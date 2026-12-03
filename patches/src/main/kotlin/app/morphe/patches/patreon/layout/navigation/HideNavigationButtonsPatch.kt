@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -95,19 +94,18 @@ val hideNavigationButtonsPatch: Patch = patch(
 
         fun MutableMethod.insertStartRoute(routeIndex: Int, routeOf: (NavigationTab, Int) -> String) {
             val register = getInstruction<OneRegisterInstruction>(routeIndex).registerA
-            val flag = findFreeRegister(routeIndex + 1, register)
             addInstructions(
                 routeIndex + 1,
                 """
                     invoke-static { }, $NAVIGATION_BUTTONS_CLASS->startsOnLibrary()Z
-                    move-result v$flag
-                    if-eqz v$flag, :check_community
+                    move-result t0
+                    if-eqz t0, :check_community
                     ${routeOf(NavigationTab.LIBRARY, register)}
                     goto :start_route
                     :check_community
                     invoke-static { }, $NAVIGATION_BUTTONS_CLASS->startsOnCommunity()Z
-                    move-result v$flag
-                    if-eqz v$flag, :start_route
+                    move-result t0
+                    if-eqz t0, :start_route
                     ${routeOf(NavigationTab.COMMUNITY, register)}
                 """,
                 ExternalLabel("start_route", getInstruction(routeIndex + 1)),
