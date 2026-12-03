@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.athan.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -36,19 +35,15 @@ val unlockPremiumPatch = patch(
 
         returns.forEach { index ->
             val subscription = method.getInstruction<OneRegisterInstruction>(index).registerA
-            val registers = method.getFreeRegisterProvider(index, 2, listOf(subscription))
-            val gson = registers.getFreeRegister4Bit()
-            val type = registers.getFreeRegister4Bit()
-
             method.addInstructions(
                 index,
                 """
                     if-nez v$subscription, :stored
-                    new-instance v$gson, Lcom/google/gson/Gson;
-                    invoke-direct { v$gson }, Lcom/google/gson/Gson;-><init>()V
+                    new-instance t0, Lcom/google/gson/Gson;
+                    invoke-direct { t0 }, Lcom/google/gson/Gson;-><init>()V
                     const-string v$subscription, "$PREMIUM_SUBSCRIPTION_JSON"
-                    const-class v$type, $SUBSCRIPTION_CLASS
-                    invoke-virtual { v$gson, v$subscription, v$type }, Lcom/google/gson/Gson;->fromJson(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+                    const-class t1, $SUBSCRIPTION_CLASS
+                    invoke-virtual { t0, v$subscription, t1 }, Lcom/google/gson/Gson;->fromJson(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
                     move-result-object v$subscription
                     check-cast v$subscription, $SUBSCRIPTION_CLASS
                 """,
