@@ -9,7 +9,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -55,18 +54,14 @@ val unlockPremiumPatch = patch(
             val userAgentStore = match.instructionMatches.last()
             val userAgentIndex = userAgentStore.index
             match.method.apply {
-                val userAgentRegisters = userAgentStore.getInstruction<TwoRegisterInstruction>()
-                val userAgentRegister = userAgentRegisters.registerA
-                val registers = getFreeRegisterProvider(userAgentIndex, 2, userAgentRegister, userAgentRegisters.registerB)
-                val patternRegister = registers.getFreeRegister4Bit()
-                val replacementRegister = registers.getFreeRegister4Bit()
+                val userAgentRegister = userAgentStore.getInstruction<TwoRegisterInstruction>().registerA
 
                 addInstructions(
                     userAgentIndex,
                     """
-                        const-string v$patternRegister, "$NON_PRINTABLE_ASCII_PATTERN"
-                        const-string v$replacementRegister, ""
-                        invoke-virtual { v$userAgentRegister, v$patternRegister, v$replacementRegister }, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+                        const-string t0, "$NON_PRINTABLE_ASCII_PATTERN"
+                        const-string t1, ""
+                        invoke-virtual { v$userAgentRegister, t0, t1 }, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
                         move-result-object v$userAgentRegister
                     """,
                 )
@@ -78,25 +73,16 @@ val unlockPremiumPatch = patch(
             match.method.apply {
                 val constructor = getInstruction<FiveRegisterInstruction>(constructorIndex)
                 val licenseRegister = constructor.registerD
-                val registers = getFreeRegisterProvider(
-                    constructorIndex,
-                    2,
-                    constructor.registerC,
-                    licenseRegister,
-                    constructor.registerE,
-                )
-                val premiumPlusRegister = registers.getFreeRegister4Bit()
-                val validUntilRegister = registers.getFreeRegister4Bit()
 
                 addInstructions(
                     constructorIndex,
                     """
-                        const/4 v$premiumPlusRegister, 0x1
-                        const-string v$validUntilRegister, "$PREMIUM_VALID_UNTIL_MILLIS"
-                        invoke-static { v$validUntilRegister }, Ljava/lang/Long;->valueOf(Ljava/lang/String;)Ljava/lang/Long;
-                        move-result-object v$validUntilRegister
+                        const/4 t0, 0x1
+                        const-string t1, "$PREMIUM_VALID_UNTIL_MILLIS"
+                        invoke-static { t1 }, Ljava/lang/Long;->valueOf(Ljava/lang/String;)Ljava/lang/Long;
+                        move-result-object t1
                         new-instance v$licenseRegister, $PREMIUM_LICENSE_CLASS
-                        invoke-direct { v$licenseRegister, v$premiumPlusRegister, v$validUntilRegister }, $PREMIUM_LICENSE_CLASS-><init>(ZLjava/lang/Long;)V
+                        invoke-direct { v$licenseRegister, t0, t1 }, $PREMIUM_LICENSE_CLASS-><init>(ZLjava/lang/Long;)V
                     """,
                 )
             }
