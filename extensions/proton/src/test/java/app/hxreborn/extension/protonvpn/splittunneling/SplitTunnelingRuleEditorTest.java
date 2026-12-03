@@ -196,7 +196,18 @@ public final class SplitTunnelingRuleEditorTest {
 
         final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
         assertNotNull(findText(decor, "No rule set."));
-        assertTrue(findText(decor, "View apps").getVisibility() == View.GONE);
+        assertEquals(View.INVISIBLE, findText(decor, "View apps").getVisibility());
+    }
+
+    @Test
+    public void hidesViewAppsWithoutCollapsingItWhileTheAppsLoad() {
+        SplitTunnelingRuleSettings.saveKeywordText("bank");
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+        assertNull(findText(decor, "Reading installed apps..."));
+        assertEquals(View.INVISIBLE, findText(decor, "View apps").getVisibility());
     }
 
     @Test

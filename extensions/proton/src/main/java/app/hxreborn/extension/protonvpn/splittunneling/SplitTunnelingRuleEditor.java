@@ -226,6 +226,7 @@ final class SplitTunnelingRuleEditor {
         final LinearLayout row = new LinearLayout(this.activity);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(dp(TOUCH_TARGET_DP));
         row.addView(this.matchSummary, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         row.addView(this.viewAppsButton, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -271,7 +272,7 @@ final class SplitTunnelingRuleEditor {
             return;
         }
         if (this.installedApps == null) {
-            showPreview(this.installedAppsUnreadable ? "Could not read installed apps." : "Reading installed apps...");
+            showPreview(this.installedAppsUnreadable ? "Could not read installed apps." : "");
             return;
         }
 
@@ -287,7 +288,7 @@ final class SplitTunnelingRuleEditor {
 
     private void showPreview(String text) {
         this.matchSummary.setText(text);
-        this.viewAppsButton.setVisibility(this.matchedApps.isEmpty() ? View.GONE : View.VISIBLE);
+        this.viewAppsButton.setVisibility(this.matchedApps.isEmpty() ? View.INVISIBLE : View.VISIBLE);
     }
 
     private void showMatchedApps() {
