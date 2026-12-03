@@ -6,9 +6,7 @@ package app.morphe.patches.imo.misc.invite
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.returnEarly
-import app.morphe.patches.imo.shared.wideRegisterPairs
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -41,19 +39,16 @@ val hideInvitePromptsPatch = patch(
             val deleteRows = deleteRowsCall.methodReference
             val closed = entranceClosedResult.getInstruction<OneRegisterInstruction>().registerA
             val insertIndex = entranceClosedResult.index + 1
-            val wideRegisters = method.wideRegisterPairs().toIntArray()
-            val registers = method.getFreeRegisterProvider(insertIndex, 4, closed, *wideRegisters)
-            val (table, selection, selectionArgs, notify) = List(4) { registers.getFreeRegister4Bit() }
             method.addInstructions(
                 insertIndex,
                 """
-                    const-string v$table, "$CHATS_TABLE"
-                    const-string v$selection, "buid=?"
-                    const-string v$selectionArgs, "$INVITE_ENTRY_ID"
-                    filled-new-array { v$selectionArgs }, [Ljava/lang/String;
-                    move-result-object v$selectionArgs
-                    const/4 v$notify, 0x1
-                    invoke-static { v$table, v$selection, v$selectionArgs, v$notify }, $deleteRows
+                    const-string t0, "$CHATS_TABLE"
+                    const-string t1, "buid=?"
+                    const-string t2, "$INVITE_ENTRY_ID"
+                    filled-new-array { t2 }, [Ljava/lang/String;
+                    move-result-object t2
+                    const/4 t3, 0x1
+                    invoke-static { t0, t1, t2, t3 }, $deleteRows
                     const/4 v$closed, 0x1
                 """,
             )
