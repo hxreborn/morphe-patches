@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.iiec.misc.fix.signature.bypassSignatureCheckPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -30,17 +29,14 @@ val unlockPremiumPatch = patch(
         EditorNavigationFingerprint.match()
         PremiumUserFingerprint.method.returnEarly(true)
 
-        MoreIdesMenuItemFingerprint.method.apply {
-            val visibleRegister = findFreeRegister(0)
-            addInstructions(
-                0,
-                """
-                    const/4 v$visibleRegister, 0x0
-                    invoke-interface { p1, v$visibleRegister }, Landroid/view/MenuItem;->setVisible(Z)Landroid/view/MenuItem;
-                    return-void
-                """,
-            )
-        }
+        MoreIdesMenuItemFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 t0, 0x0
+                invoke-interface { p1, t0 }, Landroid/view/MenuItem;->setVisible(Z)Landroid/view/MenuItem;
+                return-void
+            """,
+        )
 
         ConsentInfoUpdateFingerprint.method.returnEarly()
 
