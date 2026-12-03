@@ -9,7 +9,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 
@@ -42,11 +41,10 @@ val unlockAddOnsPatch = patch(
 
     execute {
         val method = PurchaseOwnedFingerprint.method
-        val constantRegister = method.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
         val checks = unlockedPurchaseIds.joinToString("\n") { id ->
             """
-                const v$constantRegister, $id
-                if-eq p1, v$constantRegister, :owned
+                const t0, $id
+                if-eq p1, t0, :owned
             """
         }
         method.addInstructions(
@@ -55,8 +53,8 @@ val unlockAddOnsPatch = patch(
                 $checks
                 goto :original
                 :owned
-                const/4 v$constantRegister, 0x1
-                return v$constantRegister
+                const/4 t0, 0x1
+                return t0
             """,
             ExternalLabel("original", method.getInstruction(0)),
         )
