@@ -41,11 +41,16 @@ private fun setNightPageColorsBlack() {
     }
 }
 
-private fun Match.replacePageLiteral(color: Long, wide: Boolean) {
+private fun Match.replacePageLiteral(color: Long) {
     val (page) = instructionMatches
-    val register = page.getInstruction<OneRegisterInstruction>().registerA
-    val literal = if (wide) "const-wide v$register, ${color}L" else "const v$register, ${color.toInt()}"
-    method.replaceInstruction(page.index, literal)
+    val literal = page.getInstruction<OneRegisterInstruction>()
+    val register = literal.registerA
+    val replacement = if (literal.opcode.setsWideRegister()) {
+        "const-wide v$register, ${color}L"
+    } else {
+        "const v$register, ${color.toInt()}"
+    }
+    method.replaceInstruction(page.index, replacement)
 }
 
 @Suppress("unused")
@@ -60,9 +65,9 @@ val amoledThemePatch: Patch = patch(
     execute {
         setNightPageColorsBlack()
 
-        DarkPaletteFingerprint.match().replacePageLiteral(BLACK, wide = true)
-        DarkScrimFingerprint.match().replacePageLiteral(BLACK_SCRIM, wide = true)
+        DarkPaletteFingerprint.match().replacePageLiteral(BLACK)
+        DarkScrimFingerprint.match().replacePageLiteral(BLACK_SCRIM)
         DarkOrLightPageFingerprint.matchAll(PAGE_SITE_COUNT..PAGE_SITE_COUNT)
-            .forEach { it.replacePageLiteral(BLACK, wide = false) }
+            .forEach { it.replacePageLiteral(BLACK) }
     }
 }
