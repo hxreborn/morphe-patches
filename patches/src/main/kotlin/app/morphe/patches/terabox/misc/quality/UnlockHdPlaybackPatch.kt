@@ -9,7 +9,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -47,27 +46,25 @@ internal val unlockHdPlaybackPatch = patch {
             val waitingForMetadata = instructionMatches.last().instruction.getReference<FieldReference>()!!
 
             method.apply {
-                val requestRegister = getFreeRegisterProvider(requestIndex + 1, 1).getFreeRegister4Bit()
                 addInstructions(
                     requestIndex + 1,
                     """
                         invoke-static {}, $TERABOX_PATCH_SETTINGS_CLASS->isPremiumUnlocked()Z
-                        move-result v$requestRegister
-                        if-eqz v$requestRegister, :original_request
+                        move-result t0
+                        if-eqz t0, :original_request
                         return-void
                     """,
                     ExternalLabel("original_request", getInstruction(requestIndex + 1)),
                 )
 
-                val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
                 addInstructions(
                     0,
                     """
                         invoke-static {}, $TERABOX_PATCH_SETTINGS_CLASS->isPremiumUnlocked()Z
-                        move-result v$register
-                        if-eqz v$register, :original_metadata
-                        const/4 v$register, 0x1
-                        iput-boolean v$register, p0, ${descriptor(waitingForMetadata)}
+                        move-result t0
+                        if-eqz t0, :original_metadata
+                        const/4 t0, 0x1
+                        iput-boolean t0, p0, ${descriptor(waitingForMetadata)}
                     """,
                     ExternalLabel("original_metadata", getInstruction(0)),
                 )
@@ -152,17 +149,14 @@ internal val unlockHdPlaybackPatch = patch {
         ResolutionSwitchFingerprint.match().apply {
             val switchIndex = instructionMatches.first().index
             method.apply {
-                val (presenterRegister, resolutionRegister) = getFreeRegisterProvider(switchIndex, 2).let {
-                    it.getFreeRegister4Bit() to it.getFreeRegister4Bit()
-                }
                 addInstructions(
                     switchIndex,
                     """
-                        move-object/from16 v$presenterRegister, p0
-                        move-object/from16 v$resolutionRegister, p2
-                        invoke-direct { v$presenterRegister, v$resolutionRegister }, ${presenter.type}->$RELOAD_METHOD($VIDEO_PLAY_RESOLUTION_CLASS)Z
-                        move-result v$presenterRegister
-                        if-nez v$presenterRegister, :switched
+                        move-object/from16 t0, p0
+                        move-object/from16 t1, p2
+                        invoke-direct { t0, t1 }, ${presenter.type}->$RELOAD_METHOD($VIDEO_PLAY_RESOLUTION_CLASS)Z
+                        move-result t0
+                        if-nez t0, :switched
                     """,
                     ExternalLabel("switched", getInstruction(switchIndex + 1)),
                 )

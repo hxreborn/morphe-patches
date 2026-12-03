@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -117,14 +116,13 @@ private fun MutableMethod.useOriginalTimeAfter(uploadTimeReadIndex: Int) {
     val timeRegister = uploadTimeRead.registerA
     val fileRegister = uploadTimeRead.registerB
     val afterRead = uploadTimeReadIndex + 1
-    val usesOriginalTimeRegister = getFreeRegisterProvider(afterRead, 1, timeRegister, timeRegister + 1, fileRegister).getFreeRegister()
     addInstructions(
         afterRead,
         """
             iget-wide v$timeRegister, v$fileRegister, $CLOUD_FILE_CLASS->localMTime:J
             invoke-static/range { v$timeRegister .. v${timeRegister + 1} }, $EXTENSION_CLASS_DESCRIPTOR->usesOriginalTime(J)Z
-            move-result v$usesOriginalTimeRegister
-            if-nez v$usesOriginalTimeRegister, :original_time
+            move-result t0
+            if-nez t0, :original_time
             iget-wide v$timeRegister, v$fileRegister, $CLOUD_FILE_CLASS->serverMTime:J
         """,
         ExternalLabel("original_time", getInstruction(afterRead)),

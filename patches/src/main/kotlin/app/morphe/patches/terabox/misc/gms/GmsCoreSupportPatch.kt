@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.teraboxGmsCoreSupportExtensionPatch
@@ -39,12 +38,11 @@ val gmsCoreSupportPatch: Patch = patch(
             val match = fingerprint.match()
             val clientId = match.classDef.fields.single { it.type == "Ljava/lang/String;" }
             match.method.apply {
-                val value = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
                 addInstructions(
                     0,
                     """
-                        iget-object v$value, p0, ${clientId.definingClass}->${clientId.name}:${clientId.type}
-                        invoke-static {p1, v$value, p2}, $EXTENSION_CLASS->signIn(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/Object;)V
+                        iget-object t0, p0, ${clientId.definingClass}->${clientId.name}:${clientId.type}
+                        invoke-static {p1, t0, p2}, $EXTENSION_CLASS->signIn(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/Object;)V
                         return-void
                     """,
                 )

@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -39,15 +38,14 @@ internal fun markPatchApplied(methodName: String, patch: Patch) =
     addAppliedPatchMetadata(TERABOX_APPLIED_PATCHES_CLASS, methodName, patch)
 
 internal fun MutableMethod.overrideWhenEnabled(settingCall: String, override: MutableMethod.() -> Unit) {
-    val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
     val original = getInstruction(0)
     override()
     addInstructions(
         0,
         """
             invoke-static {}, $settingCall
-            move-result v$register
-            if-eqz v$register, :original
+            move-result t0
+            if-eqz t0, :original
         """,
         ExternalLabel("original", original),
     )

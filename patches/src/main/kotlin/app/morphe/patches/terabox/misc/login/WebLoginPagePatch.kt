@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
@@ -55,21 +54,17 @@ internal val webLoginPagePatch = patch {
         OfflinePackageManifestFingerprint.method.returnEarly(null)
 
         WebViewSetupFingerprint.method.apply {
-            val registers = getFreeRegisterProvider(0, 2)
-            val enabled = registers.getFreeRegister4Bit()
-            val receiver = registers.getFreeRegister4Bit()
-
             addInstructions(
                 0,
                 """
-                    const/4 v$enabled, 0x1
+                    const/4 t0, 0x1
                     invoke-virtual { p1 }, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;
-                    move-result-object v$receiver
-                    invoke-virtual { v$receiver, v$enabled }, Landroid/webkit/WebSettings;->setSupportMultipleWindows(Z)V
-                    invoke-virtual { v$receiver, v$enabled }, Landroid/webkit/WebSettings;->setJavaScriptCanOpenWindowsAutomatically(Z)V
+                    move-result-object t1
+                    invoke-virtual { t1, t0 }, Landroid/webkit/WebSettings;->setSupportMultipleWindows(Z)V
+                    invoke-virtual { t1, t0 }, Landroid/webkit/WebSettings;->setJavaScriptCanOpenWindowsAutomatically(Z)V
                     invoke-static { }, Landroid/webkit/CookieManager;->getInstance()Landroid/webkit/CookieManager;
-                    move-result-object v$receiver
-                    invoke-virtual { v$receiver, p1, v$enabled }, Landroid/webkit/CookieManager;->setAcceptThirdPartyCookies(Landroid/webkit/WebView;Z)V
+                    move-result-object t1
+                    invoke-virtual { t1, p1, t0 }, Landroid/webkit/CookieManager;->setAcceptThirdPartyCookies(Landroid/webkit/WebView;Z)V
                 """,
             )
         }
@@ -91,14 +86,13 @@ internal val webLoginPagePatch = patch {
 
         WebChromeClientFingerprint.match().classDef.setSuperClass(EXTENSION_CLASS)
         WebChromePromptFingerprint.method.apply {
-            val handled = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
             addInstructions(
                 0,
                 """
                     invoke-static/range { p1 .. p5 }, $EXTENSION_CLASS->onLoginPrompt(Landroid/webkit/WebView;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/webkit/JsPromptResult;)Z
-                    move-result v$handled
-                    if-eqz v$handled, :original
-                    return v$handled
+                    move-result t0
+                    if-eqz t0, :original
+                    return t0
                     :original
                     nop
                 """,
