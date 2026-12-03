@@ -7,7 +7,6 @@ package app.morphe.patches.musicolet.misc.fix.cast
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -24,18 +23,15 @@ val castPluginAccessPatch = patch {
             val applicationField = applicationRead.fieldReference
             val versionRegister = versionRead.getInstruction<TwoRegisterInstruction>().registerA
             val insertIndex = versionRead.index + 1
-            val registers = method.getFreeRegisterProvider(insertIndex, 2)
-            val contextRegister = registers.getFreeRegister4Bit()
-            val permissionRegister = registers.getFreeRegister4Bit()
 
             method.addInstructions(
                 insertIndex,
                 """
-                    sget-object v$contextRegister, $applicationField
-                    const-string v$permissionRegister, "$CAST_PLUGIN_PERMISSION"
-                    invoke-virtual { v$contextRegister, v$permissionRegister }, Landroid/content/Context;->checkSelfPermission(Ljava/lang/String;)I
-                    move-result v$contextRegister
-                    if-eqz v$contextRegister, :granted
+                    sget-object t0, $applicationField
+                    const-string t1, "$CAST_PLUGIN_PERMISSION"
+                    invoke-virtual { t0, t1 }, Landroid/content/Context;->checkSelfPermission(Ljava/lang/String;)I
+                    move-result t0
+                    if-eqz t0, :granted
                     const/4 v$versionRegister, $OUTDATED_PLUGIN_VERSION
                 """,
                 ExternalLabel("granted", method.getInstruction(insertIndex)),
