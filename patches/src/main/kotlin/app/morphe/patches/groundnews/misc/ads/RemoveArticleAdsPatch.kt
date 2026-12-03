@@ -7,7 +7,6 @@ package app.morphe.patches.groundnews.misc.ads
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 private lateinit var adHosts: String
@@ -34,20 +33,17 @@ val removeArticleAdsPatch = patch(
         val hosts = initializer.classDef.fields.single { it.type == "Ljava/util/Set;" }
         initializer.method.apply {
             val insertionIndex = implementation!!.instructions.lastIndex
-            val registers = getFreeRegisterProvider(insertionIndex, 2)
-            val hostsRegister = registers.getFreeRegister4Bit()
-            val listRegister = registers.getFreeRegister4Bit()
             addInstructions(
                 insertionIndex,
                 """
-                    const-string v$listRegister, "$adHosts"
-                    const-string v$hostsRegister, "\n"
-                    invoke-virtual {v$listRegister, v$hostsRegister}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
-                    move-result-object v$listRegister
-                    invoke-static {v$listRegister}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
-                    move-result-object v$listRegister
-                    sget-object v$hostsRegister, $hosts
-                    invoke-interface {v$hostsRegister, v$listRegister}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+                    const-string t0, "$adHosts"
+                    const-string t1, "\n"
+                    invoke-virtual {t0, t1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+                    move-result-object t0
+                    invoke-static {t0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+                    move-result-object t0
+                    sget-object t1, $hosts
+                    invoke-interface {t1, t0}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
                 """,
             )
         }
