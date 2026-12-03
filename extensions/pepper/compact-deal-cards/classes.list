@@ -1,1 +1,5 @@
+app/hxreborn/extension/pepper/layout/CardDensity
+app/hxreborn/extension/pepper/layout/CardDensityPage
+app/hxreborn/extension/pepper/layout/CardDensityPreview
 app/hxreborn/extension/pepper/layout/CompactDealCards
+app/hxreborn/extension/pepper/layout/SampleDeal

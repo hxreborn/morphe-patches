@@ -22,25 +22,37 @@ package app.hxreborn.extension.pepper.layout;
 
 import android.app.Application;
 
-import app.hxreborn.extension.pepper.PatchSettings;
-
 @SuppressWarnings("unused")
 public final class CompactDealCards {
 
-    private static boolean enabled;
+    private static CardDensity density = CardDensity.DEFAULT;
 
     private CompactDealCards() {
     }
 
     public static void initialize(Application application) {
-        enabled = PatchSettings.isEnabled(application, PatchSettings.COMPACT_DEAL_CARDS);
+        density = CardDensity.read(application);
     }
 
     public static int resource(int stockId) {
-        return enabled ? compactResource(stockId) : stockId;
+        return resource(density, stockId);
+    }
+
+    static int resource(CardDensity selected, int stockId) {
+        if (selected == CardDensity.COMPACT) {
+            return compactResource(stockId);
+        }
+        if (selected == CardDensity.DENSE) {
+            return denseResource(stockId);
+        }
+        return stockId;
     }
 
     private static int compactResource(int stockId) {
+        return stockId;
+    }
+
+    private static int denseResource(int stockId) {
         return stockId;
     }
 

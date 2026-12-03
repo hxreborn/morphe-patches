@@ -30,7 +30,7 @@ public final class PatchSettings {
 
     public static final String MATERIAL_YOU = "material_you";
 
-    public static final String COMPACT_DEAL_CARDS = "compact_deal_cards";
+    public static final String DEAL_CARD_DENSITY = "deal_card_density";
 
     public static final String MATERIAL3_SWITCHES = "material3_switches";
 

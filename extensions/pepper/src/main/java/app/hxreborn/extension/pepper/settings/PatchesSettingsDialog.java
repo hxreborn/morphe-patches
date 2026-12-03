@@ -165,6 +165,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (AppliedPatches.name(AppliedPatches.MATERIAL_YOU_ACCENT) != null) {
             addAccentRow(appearance);
         }
+        addCardDensityRow(appearance, this, () -> refreshContent(this.scroll));
         for (RuntimePatch patch : RuntimePatch.values()) {
             addRuntimePatchRow(appearance, patch);
         }
@@ -197,6 +198,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             column.addView(this.rows.sectionHeader(title));
             column.addView(card);
         }
+    }
+
+    private static void addCardDensityRow(LinearLayout card, PatchesSettingsDialogBase menu, Runnable refreshMenu) {
     }
 
     private static void addNavigationSection(LinearLayout column, PatchesSettingsDialogBase menu) {
