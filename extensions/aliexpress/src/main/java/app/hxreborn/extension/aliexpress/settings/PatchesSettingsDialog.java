@@ -154,6 +154,13 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     RestartPolicy.LIVE);
         }
         addSection(column, "Browsing", browsing);
+        LinearLayout rewards = this.rows.card();
+        if (AppliedPatches.collectDailyCoins()) {
+            addSwitch(rewards, "hx_aliexpress_ic_coins", AppliedPatches.collectDailyCoinsName(),
+                    withLastResult(AppliedPatches.collectDailyCoinsDescription(), AppliedPatches.COLLECT_DAILY_COINS),
+                    AppliedPatches.COLLECT_DAILY_COINS, RestartPolicy.LIVE);
+        }
+        addSection(column, "Rewards", rewards);
         LinearLayout launch = this.rows.card();
         if (AppliedPatches.skipSplashPromotions()) {
             addSwitch(launch, "hx_aliexpress_ic_splash", AppliedPatches.skipSplashPromotionsName(),
@@ -198,6 +205,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         this.rows.patchSwitchRow(card, icon, title, description, PatchSettings.isEnabled(key),
                 setting(key, policy, () -> PatchSettings.isEnabled(key)),
                 (checked) -> PatchSettings.setEnabled(key, checked));
+    }
+
+    private static String withLastResult(String description, String key) {
+        String result = PatchSettings.lastResult(key);
+        return (result != null) ? description + "\n" + result : description;
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {

@@ -23,6 +23,7 @@ package app.hxreborn.extension.aliexpress;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.text.format.DateUtils;
 
 import app.hxreborn.extension.aliexpress.settings.AppliedPatches;
 import app.hxreborn.extension.aliexpress.theme.DarkTheme;
@@ -33,6 +34,12 @@ public final class PatchSettings {
     public static final String LOG_TAG = "hxAliExpress";
 
     public static final String PREFERENCES_NAME = "hx_aliexpress_patches";
+
+    private static final String RESULT_SUFFIX = ".result";
+
+    private static final String RESULT_TIME_SUFFIX = ".result_time";
+
+    private static final String CONFIRMED_TIME_SUFFIX = ".confirmed_time";
 
     private static volatile SharedPreferences preferences;
 
@@ -60,6 +67,43 @@ public final class PatchSettings {
     }
 
     private static void initializeAnalytics(Context context, boolean enabled) {
+    }
+
+    public static boolean collectDailyCoins() {
+        return isFeatureEnabled(AppliedPatches.collectDailyCoins(), AppliedPatches.COLLECT_DAILY_COINS);
+    }
+
+    public static void saveLastResult(String key, String result, boolean confirmed) {
+        SharedPreferences stored = preferences;
+        if (stored == null) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        SharedPreferences.Editor editor = stored.edit()
+            .putString(key + RESULT_SUFFIX, result)
+            .putLong(key + RESULT_TIME_SUFFIX, now);
+        if (confirmed) {
+            editor.putLong(key + CONFIRMED_TIME_SUFFIX, now);
+        }
+        editor.apply();
+    }
+
+    public static boolean confirmedToday(String key) {
+        SharedPreferences stored = preferences;
+        return stored != null && DateUtils.isToday(stored.getLong(key + CONFIRMED_TIME_SUFFIX, 0));
+    }
+
+    public static String lastResult(String key) {
+        SharedPreferences stored = preferences;
+        Context context = applicationContext;
+        String result = (stored != null) ? stored.getString(key + RESULT_SUFFIX, null) : null;
+        if (result == null || context == null) {
+            return null;
+        }
+        long time = stored.getLong(key + RESULT_TIME_SUFFIX, 0);
+        int fields = DateUtils.isToday(time) ? DateUtils.FORMAT_SHOW_TIME
+                : DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_ABBREV_MONTH;
+        return "Checked " + DateUtils.formatDateTime(context, time, fields) + ": " + result;
     }
 
     public static boolean removeSponsoredItems() {

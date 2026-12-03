@@ -17,6 +17,16 @@ internal val aliexpressRemoveSponsoredItemsExtensionPatch = patch {
     extendWith("extensions/hxreborn/aliexpress-remove-sponsored-items.mpe")
 }
 
+internal val aliexpressRewardsExtensionPatch = patch {
+    dependsOn(aliexpressSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/aliexpress-rewards.mpe")
+}
+
+internal val aliexpressCollectDailyCoinsExtensionPatch = patch {
+    dependsOn(aliexpressRewardsExtensionPatch)
+    extendWith("extensions/hxreborn/aliexpress-collect-daily-coins.mpe")
+}
+
 internal val aliexpressEnableImageSavingExtensionPatch = patch {
     dependsOn(aliexpressSettingsExtensionPatch)
     extendWith("extensions/hxreborn/aliexpress-enable-image-saving.mpe")

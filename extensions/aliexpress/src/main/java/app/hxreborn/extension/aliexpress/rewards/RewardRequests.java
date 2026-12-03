@@ -1,0 +1,98 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Additional term under GPLv3 Section 7(b): When conveying this material
+ * or modified versions, preserve this notice and credit hxreborn for this
+ * material in any Appropriate Legal Notices displayed by works containing it.
+ */
+package app.hxreborn.extension.aliexpress.rewards;
+
+import java.util.HashMap;
+
+import android.os.SystemClock;
+import android.util.Log;
+
+import app.hxreborn.extension.aliexpress.PatchSettings;
+
+@SuppressWarnings("unused")
+public final class RewardRequests {
+
+    private static final int ATTEMPTS = 3;
+
+    private static final long RETRY_DELAY_MS = 3000;
+
+    private static final long SIGN_IN_WAIT_MS = 60000;
+
+    private static final long SIGN_IN_RETRY_DELAY_MS = 5000;
+
+    private RewardRequests() {
+    }
+
+    public static Object request(String api, String version, HashMap<String, String> parameters, String asac) {
+        long signInDeadline = SystemClock.elapsedRealtime() + SIGN_IN_WAIT_MS;
+        int connectionFailures = 0;
+        while (true) {
+            Object response = requestOnce(api, version, parameters, asac);
+            long delay;
+            if (response == RequestFailure.SIGN_IN_NEEDED) {
+                if (SystemClock.elapsedRealtime() >= signInDeadline) {
+                    return response;
+                }
+                delay = SIGN_IN_RETRY_DELAY_MS;
+            } else if (response == RequestFailure.CONNECTION) {
+                connectionFailures++;
+                if (connectionFailures >= ATTEMPTS) {
+                    return response;
+                }
+                delay = RETRY_DELAY_MS * connectionFailures;
+            } else {
+                return response;
+            }
+            try {
+                Thread.sleep(delay);
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+                return RequestFailure.CONNECTION;
+            }
+        }
+    }
+
+    public static Object requestOnce(String api, String version, HashMap<String, String> parameters, String asac) {
+        Object response = send(api, version, parameters, asac);
+        if (response instanceof Exception) {
+            Log.w(PatchSettings.LOG_TAG, "Request " + api + " failed with " + response.getClass().getName());
+            return signInNeeded(response) ? RequestFailure.SIGN_IN_NEEDED : RequestFailure.CONNECTION;
+        }
+        return (response != null) ? response : RequestFailure.CONNECTION;
+    }
+
+    private static Object send(String api, String version, HashMap<String, String> parameters, String asac) {
+        return null;
+    }
+
+    private static boolean signInNeeded(Object failure) {
+        return false;
+    }
+
+    public static String languageAndCountry() {
+        return null;
+    }
+
+    public static String currency() {
+        return null;
+    }
+
+}
