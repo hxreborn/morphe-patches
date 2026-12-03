@@ -40,7 +40,7 @@ public final class RefreshLoadingDrawable extends DrawableWrapper {
     }
 
     public static void install(ImageView image, Drawable stock) {
-        if (!(stock instanceof Animatable)) {
+        if (!LoadingIndicator.isEnabled() || !(stock instanceof Animatable)) {
             image.setImageDrawable(stock);
             return;
         }

@@ -34,6 +34,8 @@ public final class PatchSettings {
 
     public static final String MATERIAL3_SWITCHES = "material3_switches";
 
+    public static final String MATERIAL3_LOADING_INDICATOR = "material3_loading_indicator";
+
     private static final String PREFERENCES = "hx_pepper_settings";
 
     private PatchSettings() {
