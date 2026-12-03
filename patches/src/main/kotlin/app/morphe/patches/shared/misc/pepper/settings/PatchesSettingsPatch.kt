@@ -5,13 +5,11 @@
 package app.morphe.patches.shared.misc.pepper.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -68,20 +66,19 @@ private fun hookPreferenceClick() {
     val key = PreferenceKeyFingerprint.instructionMatches.first().instruction.getReference<FieldReference>()!!
     val match = PreferenceClickFingerprint.match()
     val context = match.classDef.fields.single { it.type == CONTEXT }
-    val (click, registerCopies) = match.method.addFreeRegisters(2)
-    val afterClick = match.instructionMatches.first().index + 1 + registerCopies
-    click.addInstructions(
+    val afterClick = match.instructionMatches.first().index + 1
+    match.method.addInstructions(
         afterClick,
         """
-            move-object/from16 v0, p0
-            iget-object v1, v0, ${descriptor(key)}
-            iget-object v0, v0, ${descriptor(context)}
-            invoke-static { v1, v0 }, $PATCHES_MENU->openPreference(Ljava/lang/String;$CONTEXT)Z
-            move-result v0
-            if-eqz v0, :stock
+            move-object/from16 t0, p0
+            iget-object t1, t0, ${descriptor(key)}
+            iget-object t0, t0, ${descriptor(context)}
+            invoke-static { t1, t0 }, $PATCHES_MENU->openPreference(Ljava/lang/String;$CONTEXT)Z
+            move-result t0
+            if-eqz t0, :stock
             return-void
         """,
-        ExternalLabel("stock", click.getInstruction(afterClick)),
+        ExternalLabel("stock", afterClick),
     )
 }
 

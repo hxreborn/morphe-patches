@@ -12,7 +12,6 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -94,32 +93,31 @@ val localKeywordAlertsPatch: Patch = patch(
 }
 
 private fun hookGuestRegistrationPrompt() {
-    val (prompt, _) = GuestRegistrationPromptFingerprint.method.addFreeRegisters(2)
-    prompt.addInstructions(
+    GuestRegistrationPromptFingerprint.method.addInstructions(
         0,
         """
-            move-object/from16 v1, p5
-            instance-of v0, v1, $CARD_PAYLOAD
-            if-eqz v0, :plain
-            const/4 v0, 0x2
+            move-object/from16 t1, p5
+            instance-of t0, t1, $CARD_PAYLOAD
+            if-eqz t0, :plain
+            const/4 t0, 0x2
             goto :decide
             :plain
-            instance-of v0, v1, $KEYWORD_PAYLOAD
-            if-nez v0, :plain_kind
-            instance-of v0, v1, $EMPTY_SEARCH_PAYLOAD
-            if-eqz v0, :unknown
+            instance-of t0, t1, $KEYWORD_PAYLOAD
+            if-nez t0, :plain_kind
+            instance-of t0, t1, $EMPTY_SEARCH_PAYLOAD
+            if-eqz t0, :unknown
             :plain_kind
-            const/4 v0, 0x1
+            const/4 t0, 0x1
             goto :decide
             :unknown
-            const/4 v0, 0x0
+            const/4 t0, 0x0
             :decide
-            invoke-static { v1, v0 }, $LOCAL_ALERTS->handleSignInPrompt(Landroid/os/Parcelable;I)Z
-            move-result v0
-            if-eqz v0, :stock
+            invoke-static { t1, t0 }, $LOCAL_ALERTS->handleSignInPrompt(Landroid/os/Parcelable;I)Z
+            move-result t0
+            if-eqz t0, :stock
             return-void
         """,
-        ExternalLabel("stock", prompt.getInstruction(0)),
+        ExternalLabel("stock", 0),
     )
 }
 
@@ -135,16 +133,15 @@ private fun hookMainMenu() {
         0,
         "invoke-static { p1 }, $LOCAL_ALERTS->addMenuItem(Landroid/view/Menu;)V",
     )
-    val (selection, _) = MainActivityMenuSelectionFingerprint.method.addFreeRegisters(1)
-    selection.addInstructions(
+    MainActivityMenuSelectionFingerprint.method.addInstructions(
         0,
         """
             invoke-static { p0, p1 }, $LOCAL_ALERTS->openFromMenu(Landroid/app/Activity;Landroid/view/MenuItem;)Z
-            move-result v0
-            if-eqz v0, :stock
-            return v0
+            move-result t0
+            if-eqz t0, :stock
+            return t0
         """,
-        ExternalLabel("stock", selection.getInstruction(0)),
+        ExternalLabel("stock", 0),
     )
 }
 
