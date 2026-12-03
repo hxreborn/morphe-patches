@@ -71,15 +71,15 @@ final class SplitTunnelingAppRow extends LinearLayout {
 
     void bind(SplitTunnelingApp app) {
         this.name.setText(app.label);
-        this.icon.setImageDrawable(iconOf(app.packageName));
+        this.icon.setImageDrawable(iconOf(this.packageManager, app.packageName));
     }
 
-    private Drawable iconOf(String packageName) {
+    static Drawable iconOf(PackageManager packageManager, String packageName) {
         try {
-            return this.packageManager.getApplicationIcon(packageName);
+            return packageManager.getApplicationIcon(packageName);
         } catch (PackageManager.NameNotFoundException ex) {
             Log.w(VpnSettings.LOG_TAG, "App icon lookup failed for " + packageName, ex);
-            return this.packageManager.getDefaultActivityIcon();
+            return packageManager.getDefaultActivityIcon();
         }
     }
 
