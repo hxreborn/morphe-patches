@@ -28,19 +28,16 @@ import android.app.Dialog;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Build;
-import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
-import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.pepper.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
+import app.hxreborn.extension.shared.patchesmenu.LargeTopAppBar;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
@@ -48,7 +45,6 @@ import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
-import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
@@ -64,14 +60,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final int SCREEN_INSET_DP = 16;
 
-    private static final int BAR_HEIGHT_DP = 64;
-
-    private static final int BACK_TARGET_DP = 48;
-
-    private static final int TITLE_SP = 20;
-
-    private static final int LIST_FADE_EDGE_DP = 24;
-
     private static final float DISABLED_ALPHA = 0.5f;
 
     private final Activity activity;
@@ -82,6 +70,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private final ScrollView scroll;
 
+    private final LargeTopAppBar appBar;
+
     PatchesSettingsDialog(Activity activity) {
         super(activity, createMenuDialog(activity, menuTheme(activity)));
         this.activity = activity;
@@ -89,8 +79,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         this.rows = new PatchesSettingsRows(activity, this.style);
         this.scroll = new ScrollView(activity);
         this.scroll.setClipToPadding(false);
-        this.scroll.setVerticalFadingEdgeEnabled(true);
-        this.scroll.setFadingEdgeLength(this.style.dp(LIST_FADE_EDGE_DP));
+        this.appBar = this.style.largeTopAppBar(PatchesMenu.TITLE, () -> dialog().dismiss(), null);
+        this.appBar.collapseOnScroll(this.scroll);
         configureRestart(null, PatchSettings.LOG_TAG,
                 () -> MenuRestart.restart(activity, PatchSettings.preferences(activity), PatchSettings.LOG_TAG));
     }
@@ -108,7 +98,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     void show() {
         Dialog dialog = dialog();
         refreshContent(this.scroll);
-        View screen = createScreen(toolbar(), this.scroll);
+        View screen = createScreen(this.appBar.pinnedRow(), this.scroll);
         int pageColor = this.style.screenBackground;
         screen.setBackgroundColor(pageColor);
         screen.setOnApplyWindowInsetsListener(this::applyInsets);
@@ -136,25 +126,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         return insets;
     }
 
-    private LinearLayout toolbar() {
-        LinearLayout bar = new LinearLayout(this.activity);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setMinimumHeight(this.style.dp(BAR_HEIGHT_DP));
-        ImageButton back = new ImageButton(this.activity);
-        back.setImageDrawable(this.style.backIcon(this.style.primaryText));
-        back.setContentDescription(this.activity.getString(navigateUpId()));
-        back.setBackgroundResource(selectableBackground());
-        back.setOnClickListener((view) -> dialog().dismiss());
-        bar.addView(back, new LinearLayout.LayoutParams(this.style.dp(BACK_TARGET_DP), this.style.dp(BACK_TARGET_DP)));
-        TextView title = new TextView(this.activity);
-        title.setText(PatchesMenu.TITLE);
-        title.setTextColor(this.style.primaryText);
-        title.setTextSize(TITLE_SP);
-        SettingsStyle.markHeading(title);
-        bar.addView(title);
-        return bar;
-    }
-
     @Override
     protected View createContent() {
         LinearLayout column = new LinearLayout(this.activity);
@@ -175,7 +146,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             addResetButton(column);
         }
         this.rows.addAboutSection(column, aboutRows());
-        return column;
+        return this.appBar.wrapWithLargeTitle(column);
+    }
+
+    @Override
+    public boolean usesLargeTopAppBar() {
+        return true;
     }
 
     @Override
@@ -270,16 +246,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                         refreshContent(this.scroll);
                     }
                 });
-    }
-
-    private int selectableBackground() {
-        TypedValue value = new TypedValue();
-        this.activity.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, value, true);
-        return value.resourceId;
-    }
-
-    private static int navigateUpId() {
-        return 0;
     }
 
 }

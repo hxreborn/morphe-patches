@@ -104,8 +104,4 @@ private fun resolveMenuResources() {
         )
         replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("backIconId" to "ic_arrow_back_black_24"))
     }
-    mutableClassDefBy(PATCHES_SETTINGS).replaceResourceIdStubs(
-        ResourceType.STRING,
-        mapOf("navigateUpId" to "abc_action_bar_up_description"),
-    )
 }
