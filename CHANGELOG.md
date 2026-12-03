@@ -2,7 +2,7 @@
 
 ### Bug Fixes
 
-* **3way:** drop 3.1.1, it crashes at launch ([a748de4](https://github.com/hxreborn/morphe-patches/commit/a748de42f6efbfea477d3288b29f5c83d972f647))
+* **3way:** remove `3.1.1` app target ([a748de4](https://github.com/hxreborn/morphe-patches/commit/a748de42f6efbfea477d3288b29f5c83d972f647))
 
 ### New Features
 
