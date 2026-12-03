@@ -1,3 +1,9 @@
+## [1.97.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.97.0-dev.2...v1.97.0-dev.3) (2026-12-03)
+
+### Bug Fixes
+
+* **AliExpress - Collect daily coins:** apply on 8.180.6 ([0d64b89](https://github.com/hxreborn/morphe-patches/commit/0d64b8971ba4ceebe3d6329e8975fffa47499144))
+
 ## [1.97.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.97.0-dev.1...v1.97.0-dev.2) (2026-12-03)
 
 ### Bug Fixes
