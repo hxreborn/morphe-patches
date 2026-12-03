@@ -7,7 +7,6 @@ package app.morphe.patches.protonpass.account
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.protonpass.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.proton.PASS_SETTINGS_CLASS
@@ -27,16 +26,12 @@ val removeFreeAccountsLimitPatch: Patch = patch(
     execute {
         markPatchApplied(PASS_SETTINGS_CLASS, "removeFreeAccountsLimit", removeFreeAccountsLimitPatch)
 
-        FreeAccountsLimitCheckFingerprint.method.apply {
-            val register = getFreeRegisterProvider(0, 1).getFreeRegister()
-
-            addInstructions(
-                0,
-                """
-                    sget-object v$register, $USER_CHECK_SUCCESS_CLASS->INSTANCE:$USER_CHECK_SUCCESS_CLASS
-                    return-object v$register
-                """,
-            )
-        }
+        FreeAccountsLimitCheckFingerprint.method.addInstructions(
+            0,
+            """
+                sget-object t0, $USER_CHECK_SUCCESS_CLASS->INSTANCE:$USER_CHECK_SUCCESS_CLASS
+                return-object t0
+            """,
+        )
     }
 }
