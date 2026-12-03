@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.95.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**693 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.96.0-dev.10** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**696 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -410,7 +410,7 @@
 | <a id="bereal-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/ads/RemoveAdsPatch.kt) | Removes the full-screen ad at launch and sponsored BeReals in both feeds. Stops the ad networks from loading. |
 | <a id="bereal-remove-contacts-permission"></a>[**Remove contacts permission**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/privacy/RemoveContactsPermissionPatch.kt) | Stops BeReal from asking for or reading your phone's contacts. |
 | <a id="bereal-remove-friend-suggestions"></a>[**Remove friend suggestions**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/friends/RemoveFriendSuggestionsPatch.kt) | Removes suggested friends, Contacts on BeReal and popular accounts from the Friends screen and the feed. |
-| <a id="bereal-remove-late-flag"></a>[**Remove late flag**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/post/RemoveLateFlagPatch.kt) | Sends BeReals you take after the moment's window as on time. |
+| <a id="bereal-remove-late-flag"></a>[**Remove late flag**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/post/RemoveLateFlagPatch.kt) | Sends BeReals you take after the moment's window as on time. After you take a late BeReal, a toggle on the photo lets you send that post as late instead. |
 | <a id="bereal-remove-late-label"></a>[**Remove late label**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/late/RemoveLateLabelPatch.kt) | Replaces the late label on friends' BeReals with how long ago they posted. |
 | <a id="bereal-remove-promotions"></a>[**Remove promotions**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/promos/RemovePromotionsPatch.kt) | Removes Recap cards, the "How's BeReal?" review prompt, the profile completion card, the notifications banner and the music tooltip. |
 | <a id="bereal-remove-streak-prompts"></a>[**Remove streak prompts**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/streak/RemoveStreakPromptsPatch.kt) | Removes the offers to recover your streak and the Save your streak sheet. Your streak count doesn't change. |
@@ -1931,8 +1931,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.0.03.1020.03 | 4.0.04.1127.03 |
-| :---: | :---: |
+| 4.0.03.1020.03 |
+| :---: |
 
 | Patch | Details |
 |---|---|
@@ -1940,7 +1940,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="moviebox-hide-buzzbox"></a>[**Hide BuzzBox**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/buzzbox/HideBuzzBoxPatch.kt) | Removes the BuzzBox tabs from the bottom navigation bar and the home screen. |
 | <a id="moviebox-hide-midnight-tab"></a>[**Hide Midnight tab**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/midnight/HideMidnightTabPatch.kt) | Removes the Midnight 18+ tab from the home screen. |
 | <a id="moviebox-hide-permanent-notification"></a>[**Hide permanent notification**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/permanentnotification/HidePermanentNotificationPatch.kt) | Hides the permanent notification. |
+| <a id="moviebox-reduce-background-activity"></a>[**Reduce background activity**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/background/ReduceBackgroundActivityPatch.kt) | Stops the push poller, the network report and the notification refresh service from waking MovieBox in the background. Downloads keep running. |
 | <a id="moviebox-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/moviebox/ads/RemoveAdsPatch.kt) | Removes ads. |
+| <a id="moviebox-save-downloads-to-phone"></a>[**Save downloads to phone**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/downloads/SaveDownloadsPatch.kt) | Adds Save to phone to Downloads. It copies finished movies and episodes to Movies/MovieBox, where any video player can open them. |
 | <a id="moviebox-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. |
 
 ---
@@ -2269,6 +2271,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="notein-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Google Drive sync works only with this patch. Requires GmsCore to be installed. |
 | <a id="notein-remove-google-play-services-prompt"></a>[**Remove Google Play services prompt**](patches/src/main/kotlin/app/morphe/patches/notein/misc/gms/RemoveGooglePlayServicesPromptPatch.kt) | Removes the prompt to enable or update Google Play services. |
 | <a id="notein-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/notein/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro features and removes the notebook limit. AI is not included. |
 
@@ -2879,7 +2882,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-mail-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
 | <a id="proton-mail-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/theme/AccentColorPatch.kt) | Changes the accent color. Choose a color in the patches menu. |
 | <a id="proton-mail-hide-layout-components"></a>[**Hide layout components**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/layout/HideLayoutComponentsPatch.kt) | Adds settings to hide the Subscription and Report a problem sidebar entries. |
-| <a id="proton-mail-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the top-bar upgrade button, promotional sidebar rows and the auto-delete upgrade banner in Trash and Spam, and skips the seasonal sale screens shown at launch. Keeps the Empty trash and Empty spam buttons. |
+| <a id="proton-mail-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides upgrade buttons, sidebar promotions, upgrade banners and sale screens. |
 | <a id="proton-mail-m3e-loading-indicator"></a>[**M3E loading indicator**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/loadingindicator/LoadingIndicatorPatch.kt) | Shows the pull to refresh indicator as the Material 3 Expressive shape-morphing loading indicator. |
 | <a id="proton-mail-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/materialswitch/MaterialSwitchesPatch.kt) | Shows switches in the Material 3 style with check and close icons. |
 | <a id="proton-mail-per-account-notifications"></a>[**Per-account notifications**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/notifications/AccountNotificationsPatch.kt) | Turns off new mail notifications for chosen signed-in accounts, with a switch for each account in the patches menu. |
@@ -2902,7 +2905,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="proton-pass-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/protonpass/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
+| <a id="proton-pass-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/protonpass/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black and can dim bars, cards, banners and sheets. |
 | <a id="proton-pass-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/protonpass/misc/theme/AccentColorPatch.kt) | Changes the accent color. Choose a color in the patches menu. |
 | <a id="proton-pass-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/protonpass/misc/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier. |
 | <a id="proton-pass-hide-layout-components"></a>[**Hide layout components**](patches/src/main/kotlin/app/morphe/patches/protonpass/misc/layout/HideLayoutComponentsPatch.kt) | Adds settings to hide the Help center, Spread the word and About sections. |
@@ -2926,7 +2929,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="proton-pass-f-droid-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
+| <a id="proton-pass-f-droid-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black and can dim bars, cards, banners and sheets. |
 | <a id="proton-pass-f-droid-custom-accent-color"></a>**Custom accent color** | Changes the accent color. Choose a color in the patches menu. |
 | <a id="proton-pass-f-droid-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier. |
 | <a id="proton-pass-f-droid-hide-layout-components"></a>**Hide layout components** | Adds settings to hide the Help center, Spread the word and About sections. |

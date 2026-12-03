@@ -23,11 +23,14 @@ package app.hxreborn.extension.liftoff.settings;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.os.Build;
 import android.view.View;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsetsController;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -46,9 +49,6 @@ import org.robolectric.android.controller.ActivityController;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
 
-import app.hxreborn.extension.liftoff.AppliedPatches;
-import app.hxreborn.extension.liftoff.EveryPatchApplied;
-import app.hxreborn.extension.liftoff.PatchContext;
 import app.hxreborn.extension.liftoff.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
@@ -110,9 +110,7 @@ public final class PatchesMenuTest {
         this.scroll.addView(this.content);
         this.activity.setContentView(this.scroll);
         this.root = this.activity.findViewById(android.R.id.content);
-        this.root.measure(View.MeasureSpec.makeMeasureSpec(WINDOW_WIDTH_PX, View.MeasureSpec.EXACTLY),
-                View.MeasureSpec.makeMeasureSpec(WINDOW_HEIGHT_PX, View.MeasureSpec.EXACTLY));
-        this.root.layout(0, 0, WINDOW_WIDTH_PX, WINDOW_HEIGHT_PX);
+        layoutRoot();
     }
 
     @After
@@ -178,7 +176,23 @@ public final class PatchesMenuTest {
     }
 
     @Test
-    public void showsAppliedSwitchesAndAboutRows() {
+    public void restoresEntryWhenNativeScreenReattaches() {
+        attachEntry();
+        this.root.removeView(this.scroll);
+        ShadowLooper.idleMainLooper();
+
+        this.root.addView(this.scroll);
+        layoutRoot();
+        ShadowLooper.idleMainLooper();
+        View entry = this.root.findViewWithTag(this.scroll);
+
+        Assert.assertSame(this.restoreCard, entry.getParent());
+        Assert.assertEquals(View.VISIBLE, entry.getVisibility());
+        Assert.assertEquals(ROW_HEIGHT_PX, this.legalCard.getTranslationY(), 0);
+    }
+
+    @Test
+    public void showsAppliedSwitchesAndReset() {
         attachEntry();
         clickEntry();
         Dialog menu = ShadowDialog.getLatestDialog();
@@ -187,37 +201,6 @@ public final class PatchesMenuTest {
         Assert.assertNotNull(description(menu.getWindow().getDecorView(), AppliedPatches.UNLOCK_PREMIUM));
         Assert.assertNotNull(description(menu.getWindow().getDecorView(), AppliedPatches.UNLOCK_CUSTOMIZATIONS));
         Assert.assertNotNull(text(menu.getWindow().getDecorView(), "Reset to defaults"));
-        Assert.assertNotNull(text(menu.getWindow().getDecorView(), "App version"));
-        Assert.assertNotNull(text(menu.getWindow().getDecorView(), "Patch bundle"));
-    }
-
-    @Test
-    public void listsAppliedPatchesCollapsedAfterAbout() {
-        attachEntry();
-        clickEntry();
-        View menu = ShadowDialog.getLatestDialog().getWindow().getDecorView();
-
-        Assert.assertNotNull(text(menu, "Applied patches"));
-        Assert.assertNotNull(text(menu, AppliedPatches.UNLOCK_CUSTOMIZATIONS));
-        Assert.assertNotNull(text(menu, AppliedPatches.UNLOCK_PREMIUM));
-        Assert.assertEquals(View.GONE,
-                text(appliedCard(menu), EveryPatchApplied.CUSTOMIZATIONS_DESCRIPTION).getVisibility());
-        Assert.assertEquals(View.GONE, text(appliedCard(menu), EveryPatchApplied.PREMIUM_DESCRIPTION).getVisibility());
-    }
-
-    @Test
-    public void expandsAndCollapsesAppliedPatchDescription() {
-        attachEntry();
-        clickEntry();
-        View menu = ShadowDialog.getLatestDialog().getWindow().getDecorView();
-        TextView details = text(appliedCard(menu), EveryPatchApplied.PREMIUM_DESCRIPTION);
-        View row = (View) details.getParent().getParent();
-
-        row.performClick();
-        Assert.assertEquals(View.VISIBLE, details.getVisibility());
-
-        row.performClick();
-        Assert.assertEquals(View.GONE, details.getVisibility());
     }
 
     @Test
@@ -260,6 +243,30 @@ public final class PatchesMenuTest {
     @Config(qualifiers = "notnight")
     public void usesDarkHostColorsInSystemLightMode() {
         assertHostColors(HOST_TEXT_COLOR, HOST_BACKGROUND_COLOR, HOST_CARD_COLOR);
+    }
+
+    @Test
+    @Config(qualifiers = "notnight")
+    public void darkMenuUsesLightStatusBarIconsInSystemLightMode() {
+        this.activity.setTheme(android.R.style.Theme_DeviceDefault_Light_NoActionBar);
+        attachEntry();
+
+        clickEntry();
+        Window window = ShadowDialog.getLatestDialog().getWindow();
+
+        Assert.assertFalse(lightStatusBarIcons(window));
+    }
+
+    @Test
+    public void lightMenuUsesDarkStatusBarIcons() {
+        this.root.setBackgroundColor(LIGHT_HOST_BACKGROUND_COLOR);
+        text(this.root, "Restore Purchases").setTextColor(LIGHT_HOST_TEXT_COLOR);
+        attachEntry();
+
+        clickEntry();
+        Window window = ShadowDialog.getLatestDialog().getWindow();
+
+        Assert.assertTrue(lightStatusBarIcons(window));
     }
 
     @Test
@@ -314,6 +321,20 @@ public final class PatchesMenuTest {
         Assert.assertEquals(cardColor, style.cardSurface);
         Assert.assertEquals(textColor, style.primaryText);
         Assert.assertEquals(backgroundColor, style.divider);
+    }
+
+    private static boolean lightStatusBarIcons(Window window) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            return (window.getInsetsController().getSystemBarsAppearance()
+                    & WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS) != 0;
+        }
+        return (window.getDecorView().getSystemUiVisibility() & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
+    }
+
+    private void layoutRoot() {
+        this.root.measure(View.MeasureSpec.makeMeasureSpec(WINDOW_WIDTH_PX, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(WINDOW_HEIGHT_PX, View.MeasureSpec.EXACTLY));
+        this.root.layout(0, 0, WINDOW_WIDTH_PX, WINDOW_HEIGHT_PX);
     }
 
     private void attachEntry() {
@@ -372,12 +393,6 @@ public final class PatchesMenuTest {
             }
         }
         return null;
-    }
-
-    private View appliedCard(View menu) {
-        View heading = text(menu, "Applied patches");
-        LinearLayout column = (LinearLayout) heading.getParent();
-        return column.getChildAt(column.indexOfChild(heading) + 1);
     }
 
 }

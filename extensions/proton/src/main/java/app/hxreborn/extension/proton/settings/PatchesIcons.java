@@ -24,10 +24,6 @@ public final class PatchesIcons {
 
     public static final String PREFIX = "hx_proton_ic_";
 
-    public static final String INFO = PREFIX + "info";
-
-    public static final String EXTENSION = PREFIX + "extension";
-
     public static final String RESTART_ALT = PREFIX + "restart_alt";
 
     public static final String ACCOUNT_CIRCLE = PREFIX + "account_circle";

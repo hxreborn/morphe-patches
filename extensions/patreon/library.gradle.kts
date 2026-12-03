@@ -14,4 +14,5 @@ dependencies {
     add("compileOnly", project(":extensions:shared"))
     add("compileOnly", catalog.findLibrary("androidx-annotation").get())
     add("testImplementation", project(":extensions:shared"))
+    add("testImplementation", testFixtures(project(":extensions:shared")))
 }

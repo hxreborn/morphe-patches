@@ -14,6 +14,7 @@ dependencies {
     add("compileOnly", project(":extensions:shared"))
     add("compileOnly", catalog.findLibrary("morphe-extensions-library").get())
     add("testImplementation", project(":extensions:shared"))
+    add("testImplementation", testFixtures(project(":extensions:shared")))
     add("testImplementation", catalog.findLibrary("morphe-extensions-library").get())
     add("testImplementation", catalog.findLibrary("okhttp").get())
 }

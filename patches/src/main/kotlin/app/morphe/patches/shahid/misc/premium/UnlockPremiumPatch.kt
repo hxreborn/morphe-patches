@@ -13,7 +13,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.shahidUnlockFullHdExtensionPatch
 
 private const val REMOVE_HEIGHT_LIMIT =
-    "Lapp/hxreborn/extension/shahid/ManifestFilter;->removeHeightLimit(Ljava/lang/String;)Ljava/lang/String;"
+    "Lapp/hxreborn/extension/shahid/premium/ManifestFilter;->removeHeightLimit(Ljava/lang/String;)Ljava/lang/String;"
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(

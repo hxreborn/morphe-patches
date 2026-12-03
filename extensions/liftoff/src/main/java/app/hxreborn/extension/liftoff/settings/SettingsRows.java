@@ -30,8 +30,6 @@ import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
-    private static final String EXPAND_ICON = "hx_liftoff_ic_expand";
-
     private static final String RESET_ICON = "hx_liftoff_ic_reset";
 
     private final Context context;
@@ -68,10 +66,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
         row.getChildAt(row.getChildCount() - 1).setContentDescription(title);
         return row;
-    }
-
-    void expandableRow(LinearLayout card, String iconName, String title, String description) {
-        expandableRow(card, iconName, title, description, this.style.iconResource(EXPAND_ICON));
     }
 
     @Override

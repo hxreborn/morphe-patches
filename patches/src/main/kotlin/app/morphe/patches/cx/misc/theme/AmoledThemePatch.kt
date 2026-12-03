@@ -20,7 +20,7 @@ import com.android.tools.smali.dexlib2.iface.ClassDef
 import app.morphe.patches.shared.misc.extension.cxAmoledDarkThemeExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/cx/AmoledTheme;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/cx/theme/AmoledTheme;"
 private const val STRING_CLASS = "Ljava/lang/String;"
 private const val APP_CLASS_PREFIX = "Lcom/alphainventor/filemanager/"
 private const val ACTIVITY_CLASS = "Landroid/app/Activity;"

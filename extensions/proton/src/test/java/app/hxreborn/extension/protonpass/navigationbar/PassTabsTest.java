@@ -101,4 +101,11 @@ public class PassTabsTest {
         Assert.assertNotEquals(first, second.select(PassTab.PROFILE));
     }
 
+    @Test
+    public void itemCreateIsAction() {
+        PassTabs tabs = PassTabs.DEFAULT;
+        Assert.assertTrue(tabs.isAction(tabs.tabs().indexOf(PassTab.ITEM_CREATE)));
+        Assert.assertFalse(tabs.isAction(tabs.tabs().indexOf(PassTab.PROFILE)));
+    }
+
 }

@@ -44,7 +44,7 @@ import android.util.Log;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import app.hxreborn.extension.candycrushsaga.Boosters;
+import app.hxreborn.extension.candycrushsaga.boosters.Boosters;
 
 @SuppressWarnings("unused")
 public final class ServerResponses {

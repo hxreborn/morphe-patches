@@ -30,6 +30,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import app.morphe.extension.shared.Utils;
+import hx.testing.ViewTexts;
 
 import org.junit.After;
 import org.junit.Assert;
@@ -43,8 +44,6 @@ import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowDialog;
 
-import app.hxreborn.extension.terabox.AppliedPatches;
-import app.hxreborn.extension.terabox.EveryPatchApplied;
 import app.hxreborn.extension.terabox.PatchSettings;
 import app.hxreborn.extension.terabox.navigation.NavigationTab;
 import app.hxreborn.extension.terabox.navigation.StartPage;
@@ -64,19 +63,11 @@ public final class PatchesSettingsDialogTest {
 
     private List<String> shownTexts() {
         showDialog();
-        return latestDialogTexts();
+        return ViewTexts.latestDialogTexts();
     }
 
     private void showDialog() {
         new PatchesSettingsDialog(this.activity).show();
-    }
-
-    private static List<String> latestDialogTexts() {
-        List<String> texts = new ArrayList<>();
-        for (TextView view : latestDialogTextViews()) {
-            texts.add(view.getText().toString());
-        }
-        return texts;
     }
 
     private static void clickText(String text) {
@@ -123,11 +114,8 @@ public final class PatchesSettingsDialogTest {
     }
 
     @Test
-    public void excludesUnappliedSwitchesAndShowsVersions() {
+    public void excludesUnappliedSwitches() {
         List<String> texts = shownTexts();
-        Assert.assertTrue(texts.contains("About"));
-        Assert.assertTrue(texts.contains("App version"));
-        Assert.assertTrue(texts.contains("Patch bundle"));
         Assert.assertFalse(texts.contains(AppliedPatches.UNLOCK_PREMIUM));
         Assert.assertFalse(texts.contains("Home"));
         Assert.assertFalse(texts.contains("Videos"));
@@ -144,7 +132,7 @@ public final class PatchesSettingsDialogTest {
         assertInOrder(texts, "Home", AppliedPatches.HIDE_HOME_SHORTCUTS, AppliedPatches.REMOVE_RECENT_PANEL, "Backup",
                 AppliedPatches.SHOW_BACKUP_COUNT, "Files", AppliedPatches.SORT_BY_ORIGINAL_DATE, "Videos",
                 AppliedPatches.HIDE_VIDEO_RECOMMENDATIONS, AppliedPatches.UNLOCK_PREMIUM, "Ads",
-                AppliedPatches.HIDE_ADS, AppliedPatches.HIDE_PROMOTIONS, "About");
+                AppliedPatches.HIDE_ADS, AppliedPatches.HIDE_PROMOTIONS);
     }
 
     private static void assertInOrder(List<String> texts, String... expected) {
@@ -177,10 +165,10 @@ public final class PatchesSettingsDialogTest {
         showDialog();
         clickText(AppliedPatches.HIDE_HOME_SHORTCUTS);
         Assert.assertFalse(PatchSettings.isHomeShortcutsHidden());
-        Assert.assertTrue(latestDialogTexts().contains("Restart required"));
-        Assert.assertTrue(latestDialogTexts().contains("TeraBox must restart to apply the change."));
-        Assert.assertTrue(latestDialogTexts().contains("Later"));
-        Assert.assertTrue(latestDialogTexts().contains("Restart"));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("TeraBox must restart to apply the change."));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Later"));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart"));
     }
 
     @Test
@@ -198,7 +186,7 @@ public final class PatchesSettingsDialogTest {
         Shadows.shadowOf(ShadowAlertDialog.getLatestAlertDialog()).clickOnItem(StartPage.FILES.ordinal());
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         Assert.assertEquals(StartPage.FILES, StartPage.saved());
-        Assert.assertTrue(latestDialogTexts().contains("Restart required"));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test
@@ -207,7 +195,7 @@ public final class PatchesSettingsDialogTest {
         showDialog();
         clickText(NavigationTab.HOME.title());
         Assert.assertTrue(NavigationTab.HOME.isHidden());
-        Assert.assertTrue(latestDialogTexts().contains("Restart required"));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test
@@ -216,7 +204,7 @@ public final class PatchesSettingsDialogTest {
         showDialog();
         clickText(AppliedPatches.SHOW_BACKUP_COUNT);
         Assert.assertFalse(PatchSettings.isBackupCountShown());
-        Assert.assertTrue(latestDialogTexts().contains("Restart required"));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test
@@ -225,7 +213,7 @@ public final class PatchesSettingsDialogTest {
         showDialog();
         clickText(AppliedPatches.REMOVE_RECENT_PANEL);
         Assert.assertFalse(PatchSettings.isRecentPanelRemoved());
-        Assert.assertFalse(latestDialogTexts().contains("Restart required"));
+        Assert.assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test
@@ -234,11 +222,11 @@ public final class PatchesSettingsDialogTest {
         PatchSettings.setEnabled(AppliedPatches.HIDE_HOME_SHORTCUTS, false);
         showDialog();
         clickText("Reset to defaults");
-        Assert.assertTrue(latestDialogTexts().contains("Reset to defaults?"));
-        Assert.assertTrue(latestDialogTexts().contains("Restores every switch to its default."));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Reset to defaults?"));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restores every switch to its default."));
         clickText("Reset");
         Assert.assertTrue(PatchSettings.isHomeShortcutsHidden());
-        Assert.assertTrue(latestDialogTexts().contains("Restart required"));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test
@@ -249,50 +237,12 @@ public final class PatchesSettingsDialogTest {
         clickText("Reset to defaults");
         clickText("Reset");
         Assert.assertTrue(PatchSettings.isRecentPanelRemoved());
-        Assert.assertFalse(latestDialogTexts().contains("Restart required"));
+        Assert.assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test
     public void omitsAppliedPatchesSectionWhenNothingIsApplied() {
         Assert.assertFalse(shownTexts().contains("Applied patches"));
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void listsEveryAppliedPatchAfterAboutWithItsDescriptionCollapsed() {
-        showDialog();
-        List<String> texts = latestDialogTexts();
-        assertInOrder(texts, "About", "Patch bundle", "Applied patches");
-        List<String> appliedRows = texts.subList(texts.indexOf("Applied patches") + 1, texts.size());
-        List<TextView> textViews = latestDialogTextViews();
-        List<AppliedPatches.AppliedPatch> applied = AppliedPatches.applied();
-        for (AppliedPatches.AppliedPatch patch : applied) {
-            Assert.assertTrue(patch.name + " is missing", appliedRows.contains(patch.name));
-            Assert.assertEquals(View.GONE, textViews.get(texts.lastIndexOf(patch.description)).getVisibility());
-        }
-        Assert.assertEquals(applied.size() * 2, appliedRows.size());
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void showsDescriptionWhenAppliedPatchRowIsClicked() {
-        showDialog();
-        String description = AppliedPatches.cloneAppDescription();
-
-        clickText(AppliedPatches.cloneAppName());
-
-        Assert.assertEquals(View.VISIBLE, latestDialogTextView(description).getVisibility());
-        Assert.assertEquals(View.GONE,
-                latestDialogTextView(AppliedPatches.hideConsentFormDescription()).getVisibility());
-    }
-
-    private static TextView latestDialogTextView(String text) {
-        for (TextView candidate : latestDialogTextViews()) {
-            if (text.equals(candidate.getText().toString())) {
-                return candidate;
-            }
-        }
-        throw new AssertionError("No view shows " + text);
     }
 
 }

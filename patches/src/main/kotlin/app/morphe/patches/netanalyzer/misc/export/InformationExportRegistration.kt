@@ -18,7 +18,7 @@ import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 
 private const val INFORMATION_EXPORT_CLASS = "Lapp/hxreborn/extension/netanalyzer/export/InformationExport;"
-private const val EXTERNAL_IP_CLASS = "Lapp/hxreborn/extension/netanalyzer/ExternalIp;"
+private const val EXTERNAL_IP_CLASS = "Lapp/hxreborn/extension/netanalyzer/externalip/ExternalIp;"
 private const val REGISTRATION_SEPARATOR = ";"
 private const val LIST_SEPARATOR = ","
 private const val CONNECTION_SLOT_FIELDS = 8

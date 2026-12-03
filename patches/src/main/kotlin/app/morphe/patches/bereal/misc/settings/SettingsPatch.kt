@@ -16,11 +16,13 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.bereal.misc.base.beRealBasePatch
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.fillPatchDetails
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.hostedcomponents.googleSignInActivityHost
 import app.morphe.patches.shared.misc.hostedcomponents.licenseCheckActivityHost
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.returnTrueFrom
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import com.android.tools.smali.dexlib2.Opcode
@@ -35,14 +37,15 @@ import app.morphe.patches.shared.misc.extension.berealSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.berealSponsoredPostsExtensionPatch
 import app.morphe.patches.shared.misc.extension.berealUpdatePromptsExtensionPatch
 import app.morphe.patches.shared.misc.extension.morpheLibraryCoreExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
 
 internal const val BEREAL_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/bereal/"
-private const val PATCH_CONTEXT_CLASS = "${BEREAL_EXTENSION_PACKAGE}PatchContext;"
+private const val PATCH_CONTEXT_CLASS = "${BEREAL_EXTENSION_PACKAGE}settings/PatchContext;"
 private const val SETTINGS_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.settings.PatchesSettingsActivity"
 private const val GALLERY_PICKER_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.gallery.GalleryPickerActivity"
-private const val RETAKE_COUNT_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.settings.RetakeCountActivity"
+private const val RETAKE_COUNT_ACTIVITY_CLASS = "app.hxreborn.extension.bereal.camera.RetakeCountActivity"
 private const val PAIRIP_APPLICATION_CLASS = "Lcom/pairip/application/Application;"
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
 private const val SETTINGS_ROW_TAG = "settingsscreen_patches_button"
@@ -97,7 +100,7 @@ private fun addSettingsRow() {
 }
 
 internal val settingsPatch = patch {
-    dependsOn(berealContactsPermissionExtensionPatch, berealDataCollectionExtensionPatch, berealSettingsExtensionPatch, berealSponsoredPostsExtensionPatch, berealUpdatePromptsExtensionPatch, morpheLibraryCoreExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch, sharedDimensionsExtensionPatch)
+    dependsOn(berealContactsPermissionExtensionPatch, berealDataCollectionExtensionPatch, berealSettingsExtensionPatch, berealSponsoredPostsExtensionPatch, berealUpdatePromptsExtensionPatch, morpheLibraryCoreExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch, sharedDimensionsExtensionPatch, sharedPatchesAboutExtensionPatch)
     dependsOn(
         beRealBasePatch,
         berealHostedComponents.patch,
@@ -146,6 +149,7 @@ internal val settingsPatch = patch {
             ),
         )
         addSettingsRow()
+        addAboutRow(AppCompatibilities.BEREAL)
     }
 }
 

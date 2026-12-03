@@ -31,7 +31,7 @@ import android.widget.CheckBox;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import app.hxreborn.extension.internetspeedmeter.AppResources;
+import app.hxreborn.extension.internetspeedmeter.ads.AppResources;
 
 @SuppressWarnings("unused")
 public final class PremiumSettings {

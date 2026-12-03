@@ -18,7 +18,7 @@ import app.morphe.patches.viber.shared.markPatchApplied
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/viber/AppliedPatches;"
+private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/viber/settings/AppliedPatches;"
 
 private const val GMS_CORE_REQUIRED_MESSAGE = "Google Drive backup and restore need the GmsCore support patch."
 

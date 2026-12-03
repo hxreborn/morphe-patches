@@ -35,7 +35,7 @@ import android.widget.CheckBox;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 
-import app.hxreborn.extension.internetspeedmeter.AppResources;
+import app.hxreborn.extension.internetspeedmeter.ads.AppResources;
 
 final class ThemeEditor {
 

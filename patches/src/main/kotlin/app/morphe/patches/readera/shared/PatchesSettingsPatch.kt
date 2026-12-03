@@ -26,6 +26,9 @@ import app.morphe.util.asSequence
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.readeraSettingsExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
+import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 
 internal const val READERA_SETTINGS = "Lapp/hxreborn/extension/readera/PatchSettings;"
 private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.readera.settings.PatchesSettingsActivity"
@@ -40,7 +43,7 @@ private val appliedExplanations = sortedMapOf<String, String>()
 private val drawables = listOf(
     "back", "check", "share", "switch_thumb", "switch_thumb_on", "switch_thumb_off", "switch_track",
     "ic_contrast", "ic_palette", "ic_lock", "ic_notes", "ic_view_agenda", "ic_format_strikethrough", "ic_fullscreen",
-    "ic_restart_alt", "ic_info", "ic_extension", "ic_headphones", "ic_format_quote", "ic_content_copy",
+    "ic_restart_alt", "ic_headphones", "ic_format_quote", "ic_content_copy",
     "ic_font_download", "ic_dictionary", "ic_format_color_text", "ic_description", "ic_view_module", "ic_toggle_on",
     "ic_bedtime", "ic_pin", "ic_photo_library", "ic_sticky_note_2", "ic_record_voice_over", "ic_notifications",
     "ic_hearing", "ic_do_not_disturb_on", "ic_search", "ic_graphic_eq", "ic_speed", "ic_fullscreen_exit",
@@ -51,7 +54,7 @@ internal fun registerReadEraPatch(name: String, explanation: String) {
 }
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(readeraSettingsExtensionPatch)
+    dependsOn(readeraSettingsExtensionPatch, sharedPatchesAboutExtensionPatch)
     dependsOn(
         disableSignatureChecksPatch,
         readEraHostedComponents.patch,
@@ -105,6 +108,7 @@ internal val patchesSettingsPatch = patch {
     )
     execute {
         appliedExplanations.clear()
+        addAboutRow(AppCompatibilities.READERA)
         readEraHostedComponents.host(SETTINGS_ACTIVITY, readEraScreenHost)
         readEraHostedComponents.routeLaunchesFrom(PREFERENCES_ACTIVITY)
         RootPreferencesFingerprint.matchAll(1..1)

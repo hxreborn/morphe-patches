@@ -37,7 +37,7 @@ private const val MINUTES_PER_HOUR = 60
 private const val SECONDS_PER_MINUTE = 60
 private const val SECONDS_PER_HOUR = 3600
 
-private const val BOOSTERS = "Lapp/hxreborn/extension/candycrushsaga/Boosters;"
+private const val BOOSTERS = "Lapp/hxreborn/extension/candycrushsaga/boosters/Boosters;"
 
 private val addBoosterLibraryPatch = patch {
     dependsOn(candyCrushNativePatch)

@@ -14,8 +14,11 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesMenuExtensionPatch
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
@@ -29,40 +32,17 @@ internal const val PATCHES_SETTINGS = "Lapp/hxreborn/extension/pepper/settings/P
 private const val PATCHES_SETTINGS_STYLE = "Lapp/hxreborn/extension/pepper/settings/PatchesSettingsStyle;"
 private const val PREFERENCE_KEY = "hx_pepper_patches"
 private const val ANDROID = "http://schemas.android.com/apk/res/android"
+private const val PEPPER_SCOPE = "Pepper"
 
-private val APPLIED_PATCH_ICONS = mapOf(
-    "amoledDarkTheme" to "dark_mode",
-    "compactDealCards" to "view_agenda",
-    "disableAnalytics" to "analytics",
-    "disableBrowsingHistory" to "history_toggle_off",
-    "disableTrackingVendorStartup" to "rocket_launch",
-    "disableTrackingVendors" to "block",
-    "enableDebugMenu" to "bug_report",
-    "floatingNavigationBar" to "bottom_navigation",
-    "keepEventIcon" to "event",
-    "localKeywordAlerts" to "notifications",
-    "material3LoadingIndicator" to "progress_activity",
-    "material3Switches" to "toggle_on",
-    "materialYouAccent" to "accent",
-    "openDealLinksDirectly" to "open_in_new",
-    "randomizeHardwareId" to "shuffle",
-    "removeAds" to "ad_off",
-    "removeDealLinkIdentifiers" to "link_off",
-    "showEventIcons" to "calendar_month",
-    "skipConsentScreen" to "skip_next",
-    "unlockTierIcons" to "workspace_premium",
-)
-
-internal fun markPatchApplied(key: String, patch: Patch) {
-    copyResources("pepper", ResourceGroup("drawable", "hx_pepper_ic_${APPLIED_PATCH_ICONS.getValue(key)}.xml"))
-    addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)
-}
+internal fun markPatchApplied(key: String, patch: Patch) =
+    addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch, withDescription = false)
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(sharedPatchesMenuExtensionPatch)
+    dependsOn(sharedPatchesMenuExtensionPatch, sharedPatchesAboutExtensionPatch)
     extendWith("extensions/hxreborn/pepper-menu.mpe")
 
     execute {
+        addAboutRow(*AppCompatibilities.PEPPER_APPS, family = PEPPER_SCOPE)
         addSettingsEntry()
         hookPreferenceClick()
         resolveMenuResources()
@@ -108,12 +88,7 @@ private fun hookPreferenceClick() {
 private fun resolveMenuResources() {
     copyResources(
         "pepper",
-        ResourceGroup(
-            "drawable",
-            "hx_pepper_ic_extension.xml",
-            "hx_pepper_ic_info.xml",
-            "hx_pepper_ic_reset.xml",
-        ),
+        ResourceGroup("drawable", "hx_pepper_ic_reset.xml"),
     )
     mutableClassDefBy(PATCHES_SETTINGS_STYLE).apply {
         replaceResourceIdStubs(

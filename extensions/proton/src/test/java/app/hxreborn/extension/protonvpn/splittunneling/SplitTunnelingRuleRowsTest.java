@@ -22,20 +22,25 @@ package app.hxreborn.extension.protonvpn.splittunneling;
 
 import static org.junit.Assert.assertEquals;
 
+import java.util.ArrayList;
 import java.util.EnumSet;
 
 import android.content.Context;
 
 import app.hxreborn.extension.proton.PatchSettings;
 import app.hxreborn.extension.proton.PatchedBuild;
+import app.hxreborn.extension.proton.settings.RecordingSettingsScreen;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
 
 @RunWith(RobolectricTestRunner.class)
 public final class SplitTunnelingRuleRowsTest {
+
+    private static final String SPLIT_TUNNELING_RULES = "Split tunneling rules";
 
     @Before
     public void createEmptyPreferences() {
@@ -107,6 +112,27 @@ public final class SplitTunnelingRuleRowsTest {
                 EnumSet.of(SplitTunnelingCategory.GAME, SplitTunnelingCategory.NEWS, SplitTunnelingCategory.BROWSER));
 
         assertEquals("3 rules", SplitTunnelingRuleRows.rulesRowSummary());
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Vpn.class })
+    public void reportsTheRulesPatchInactiveWithoutRules() {
+        final RecordingSettingsScreen screen = new RecordingSettingsScreen();
+
+        SplitTunnelingRuleRows.add(screen, new ArrayList<>());
+
+        assertEquals(Boolean.FALSE, screen.patchStates().get(SPLIT_TUNNELING_RULES));
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Vpn.class })
+    public void reportsTheRulesPatchActiveOnceAKeywordIsSaved() {
+        final RecordingSettingsScreen screen = new RecordingSettingsScreen();
+        SplitTunnelingRuleSettings.saveKeywordText("chrome");
+
+        SplitTunnelingRuleRows.add(screen, new ArrayList<>());
+
+        assertEquals(Boolean.TRUE, screen.patchStates().get(SPLIT_TUNNELING_RULES));
     }
 
 }

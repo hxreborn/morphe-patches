@@ -33,7 +33,6 @@ import android.widget.CompoundButton;
 import android.widget.TextView;
 
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
-import app.hxreborn.extension.viber.AppliedPatches;
 import app.hxreborn.extension.viber.PatchSettings;
 
 @SuppressWarnings("unused")

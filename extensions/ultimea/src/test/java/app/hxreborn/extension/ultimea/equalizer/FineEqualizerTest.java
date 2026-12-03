@@ -820,7 +820,7 @@ public class FineEqualizerTest {
 
     }
 
-    @Implements(value = app.hxreborn.extension.ultimea.AppliedPatches.class, isInAndroidSdk = false)
+    @Implements(value = app.hxreborn.extension.ultimea.settings.AppliedPatches.class, isInAndroidSdk = false)
     @SuppressWarnings("unused")
     public static class AppliedFlagsShadow {
 

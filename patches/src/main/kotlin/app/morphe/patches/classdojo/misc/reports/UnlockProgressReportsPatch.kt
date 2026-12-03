@@ -16,7 +16,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import app.morphe.patches.shared.misc.extension.classdojoUnlockProgressReportsExtensionPatch
 import java.io.RandomAccessFile
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/classdojo/ReportBundle;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/classdojo/reports/ReportBundle;"
 
 private const val REPORT_CONTENT_BY_SUBSCRIPTION_HBC_98 =
     "B0 1C 0E 5E 0B 02 09 6E 0B 03 00 0B 45 11 0B 17 3E 78 04 0B 6F 0B 13 00 11 0B AE 19 5E 11 02 08 6E 11 03 00 11 45 12 11 18 3F 78 04 11 6F 0B 13 00 12 11"

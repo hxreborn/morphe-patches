@@ -33,6 +33,9 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 
+import app.hxreborn.extension.viber.settings.AppliedPatches;
+import app.hxreborn.extension.viber.settings.PatchSetting;
+
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 28)
 @SuppressWarnings("deprecation")

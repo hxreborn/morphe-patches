@@ -55,7 +55,7 @@ public final class RestartSetting {
         this.observed = this.value.read();
     }
 
-    Serializable current() {
+    public Serializable current() {
         return this.value.read();
     }
 

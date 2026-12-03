@@ -22,6 +22,8 @@ package app.hxreborn.extension.shared.patchesmenu;
 
 public final class PatchesMenuText {
 
+    public static final String MENU_TITLE = "hxreborn patches";
+
     public static final String RESET_TITLE = "Reset to defaults";
 
     public static final String RESET_DESCRIPTION = "Restores every switch to its default.";

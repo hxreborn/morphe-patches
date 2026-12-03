@@ -13,7 +13,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.extension.blockitFreeParachutesExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/blockit/ParachutePacks;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/blockit/parachutes/ParachutePacks;"
 
 @Suppress("unused")
 val freeParachutesPatch = patch(

@@ -82,7 +82,7 @@ public final class PassSettings implements AppSettings {
                     "Hides Privacy policy and Terms of service.", LayoutComponents.ABOUT, RestartPolicy.REQUIRED));
         }
         if (NavigationBarAutoHide.isPatched()) {
-            rows.add(screen.switchRow(PatchesIcons.SWIPE_VERTICAL, hideNavigationBarOnScrollName(),
+            rows.add(screen.patchSwitchRow(PatchesIcons.SWIPE_VERTICAL, hideNavigationBarOnScrollName(),
                     hideNavigationBarOnScrollDescription(), NavigationBarAutoHide.isEnabled(),
                     screen.setting(NavigationBarAutoHide.KEY, RestartPolicy.LIVE, NavigationBarAutoHide::isEnabled),
                     NavigationBarAutoHide::setEnabled));

@@ -24,6 +24,8 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import app.hxreborn.extension.vpnsuper.settings.AppliedPatches;
+
 public final class PatchSettings {
 
     public static final String LOG_TAG = "hxVpnSuper";

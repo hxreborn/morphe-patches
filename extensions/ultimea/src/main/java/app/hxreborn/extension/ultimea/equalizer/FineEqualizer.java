@@ -51,8 +51,7 @@ import android.widget.TextView;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
-import app.hxreborn.extension.ultimea.AppliedPatches;
+import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 import app.hxreborn.extension.ultimea.equalizer.presets.LocalPresets;
 import app.hxreborn.extension.ultimea.equalizer.presets.PresetShareProvider;
 import app.hxreborn.extension.ultimea.equalizer.ui.EqualizerBandListener;
@@ -62,6 +61,7 @@ import app.hxreborn.extension.ultimea.equalizer.ui.EqualizerStyle;
 import app.hxreborn.extension.ultimea.equalizer.ui.HostStyle;
 import app.hxreborn.extension.ultimea.equalizer.ui.HostViews;
 import app.hxreborn.extension.ultimea.equalizer.ui.RemoteControls;
+import app.hxreborn.extension.ultimea.settings.AppliedPatches;
 
 @SuppressWarnings("unused")
 public final class FineEqualizer extends ActivityCallbacksAdapter {

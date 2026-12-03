@@ -75,6 +75,10 @@ public final class VpnSettings implements AppSettings {
         return false;
     }
 
+    public static boolean enableGuestMode() {
+        return false;
+    }
+
     public static String removeServerChangeDelayName() {
         return null;
     }
@@ -112,6 +116,10 @@ public final class VpnSettings implements AppSettings {
     }
 
     public static String disableTelemetryName() {
+        return null;
+    }
+
+    public static String enableGuestModeName() {
         return null;
     }
 
@@ -168,6 +176,9 @@ public final class VpnSettings implements AppSettings {
         }
         if (disableTelemetry()) {
             icons.put(disableTelemetryName(), PatchesIcons.PRIVACY_TIP);
+        }
+        if (enableGuestMode()) {
+            icons.put(enableGuestModeName(), PatchesIcons.PERSON);
         }
         return icons;
     }

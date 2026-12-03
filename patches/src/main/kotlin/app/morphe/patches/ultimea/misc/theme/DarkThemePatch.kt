@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.ultimea.misc.theme
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
@@ -11,6 +12,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.dart.dartAotLibrary
 import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.png.PngImage
+import app.morphe.patches.ultimea.misc.settings.markPatchApplied
 import app.morphe.patches.ultimea.misc.settings.nativeMethods
 
 private const val SECONDARY_INK = 0x00b8bcc2
@@ -28,7 +30,7 @@ private const val AVATAR_RED_SHIFT = 16
 private const val AVATAR_GREEN_SHIFT = 8
 
 @Suppress("unused")
-val darkThemePatch = patch(
+val darkThemePatch: Patch = patch(
     name = "Dark theme",
     description = "Adds dark and AMOLED themes with light text and controls.",
 ) {
@@ -37,6 +39,7 @@ val darkThemePatch = patch(
     dependsOn(themeSettingsPatch)
 
     execute {
+        markPatchApplied("darkTheme", darkThemePatch)
         listOf("values", "values-night").forEach { qualifier ->
             document("res/$qualifier/styles.xml").use { document ->
                 val styles = document.getElementsByTagName("style")

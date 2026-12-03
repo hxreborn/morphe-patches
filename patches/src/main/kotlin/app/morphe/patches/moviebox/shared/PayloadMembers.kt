@@ -18,7 +18,6 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.packageMetadata
 
 internal const val MOVIEBOX_4_0_03 = "4.0.03.1020.03"
-internal const val MOVIEBOX_4_0_04 = "4.0.04.1127.03"
 
 internal const val MEMBER_PROVIDER = "Lcom/transsion/member/MemberProvider;"
 internal const val PREMIUM_PROVIDER = "Lcom/transsion/member/premium/PremiumProvider;"

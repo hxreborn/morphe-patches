@@ -26,15 +26,15 @@ import android.graphics.Typeface;
 import android.os.Build;
 import android.util.Log;
 
-final class HostFonts {
+public final class HostFonts {
 
     private static final String TAG = "HostFonts";
 
-    final Typeface regular;
+    public final Typeface regular;
 
-    final Typeface medium;
+    public final Typeface medium;
 
-    final Typeface semibold;
+    public final Typeface semibold;
 
     HostFonts(Context context) {
         this.regular = load(context, interRegular(), Typeface.DEFAULT);

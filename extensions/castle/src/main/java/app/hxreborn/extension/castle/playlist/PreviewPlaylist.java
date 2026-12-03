@@ -32,7 +32,7 @@ import java.util.regex.Pattern;
 
 import android.net.Uri;
 
-import app.hxreborn.extension.shared.Streams;
+import app.hxreborn.extension.shared.streams.Streams;
 
 @SuppressWarnings("unused")
 public final class PreviewPlaylist {

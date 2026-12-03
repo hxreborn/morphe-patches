@@ -30,8 +30,8 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.util.Log;
 
-import app.hxreborn.extension.netanalyzer.StaticStates;
 import app.hxreborn.extension.netanalyzer.network.OuiDatabase;
+import app.hxreborn.extension.netanalyzer.reflect.StaticStates;
 import app.hxreborn.extension.netanalyzer.wifidetails.Hotspot;
 
 @SuppressWarnings("unused")

@@ -35,7 +35,7 @@ import android.content.pm.PackageManager;
 import android.os.Parcelable;
 import android.util.Log;
 
-import app.hxreborn.extension.shared.ProxyHandler;
+import app.hxreborn.extension.shared.proxy.ProxyHandler;
 
 @SuppressWarnings("unused")
 public final class LiappPackageFilter extends ProxyHandler {

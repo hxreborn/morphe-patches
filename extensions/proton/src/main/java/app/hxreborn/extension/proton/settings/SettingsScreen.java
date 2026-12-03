@@ -39,7 +39,12 @@ public interface SettingsScreen {
     View switchRow(String iconName, String title, String summary, boolean checked, RestartSetting change,
             CheckedChangeListener onChange);
 
+    View patchSwitchRow(String iconName, String patchName, String summary, boolean checked, RestartSetting change,
+            CheckedChangeListener onChange);
+
     View layoutSwitchRow(String iconName, String title, String summary, String key, RestartPolicy policy);
+
+    void reportPatchState(String patchName, boolean active);
 
     void recreateContent();
 

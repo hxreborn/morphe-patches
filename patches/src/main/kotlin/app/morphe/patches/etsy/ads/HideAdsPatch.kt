@@ -17,7 +17,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val BOX_DATA_CLASS =
     "Lcom/etsy/android/ui/search/component/model/BoxApiModel\$Data;"
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/etsy/EtsyAdsFilter;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/etsy/ads/EtsyAdsFilter;"
 
 @Suppress("unused")
 val hideAdsPatch = patch(

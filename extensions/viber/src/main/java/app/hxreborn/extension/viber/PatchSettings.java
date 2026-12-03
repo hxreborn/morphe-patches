@@ -32,6 +32,9 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.view.MenuItem;
 
+import app.hxreborn.extension.viber.settings.AppliedPatches;
+import app.hxreborn.extension.viber.settings.PatchSetting;
+
 @SuppressWarnings("unused")
 public final class PatchSettings {
 

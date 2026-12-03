@@ -35,9 +35,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.netanalyzer.HostActivity;
 import app.hxreborn.extension.netanalyzer.export.ExportMenu;
 import app.hxreborn.extension.netanalyzer.export.LanExport;
+import app.hxreborn.extension.netanalyzer.host.HostActivity;
 import app.hxreborn.extension.netanalyzer.lan.LanDeviceActivity;
 import app.hxreborn.extension.netanalyzer.lan.LanRecord;
 import app.hxreborn.extension.netanalyzer.lan.LanScan;

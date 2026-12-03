@@ -34,7 +34,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.proton.theme.PatchesTheme;
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.glass.GlassPreview;
 
 final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
@@ -119,12 +119,11 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
             inflateBar(FloatingNavigationBar.tabs());
             return false;
         }
-        boolean shown = PlaceholderProbe.isPlaceholderAttached() && !FloatingNavigationBar.isSheetVisible();
-        int visibility = shown ? View.VISIBLE : View.GONE;
+        int visibility = PlaceholderProbe.isPlaceholderAttached() ? View.VISIBLE : View.GONE;
         if (this.shield.getVisibility() != visibility) {
             this.shield.setVisibility(visibility);
         }
-        slideTo(FloatingNavigationBar.isOnTabRoute() ? 0f : 1f);
+        slideTo((FloatingNavigationBar.isOnTabRoute() && !FloatingNavigationBar.isSheetVisible()) ? 0f : 1f);
         applyTranslation();
         applyInsets(this.shield.getRootWindowInsets());
         return true;

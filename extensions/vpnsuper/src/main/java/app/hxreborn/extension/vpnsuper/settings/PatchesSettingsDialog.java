@@ -20,12 +20,12 @@
  */
 package app.hxreborn.extension.vpnsuper.settings;
 
+import java.util.Collection;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
-import android.content.pm.PackageManager;
 import android.graphics.drawable.ColorDrawable;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -41,8 +41,6 @@ import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
-import app.hxreborn.extension.vpnsuper.AppliedPatches;
-import app.hxreborn.extension.vpnsuper.BuildConfig;
 import app.hxreborn.extension.vpnsuper.PatchSettings;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
@@ -64,6 +62,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final int CONFIRMATION_MAX_WIDTH_DP = 360;
 
     private static final int CONFIRMATION_SIDE_MARGIN_DP = 24;
+
+    private static final int RESET_CARD_TOP_MARGIN_DP = 24;
 
     private final Activity activity;
 
@@ -145,7 +145,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
         LinearLayout notification = this.rows.card();
         if (AppliedPatches.disconnectFromNotification()) {
-            this.rows.switchRow(notification, "hx_vpnsuper_ic_notifications",
+            this.rows.patchSwitchRow(notification, "hx_vpnsuper_ic_notifications",
                     AppliedPatches.disconnectFromNotificationName(), DISCONNECT_DESCRIPTION,
                     PatchSettings.isEnabled(this.activity, PatchSettings.DISCONNECT_FROM_NOTIFICATION),
                     setting(PatchSettings.DISCONNECT_FROM_NOTIFICATION, RestartPolicy.LIVE,
@@ -154,19 +154,36 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                             enabled));
         }
         addSection(column, "Notification", notification);
-        LinearLayout about = this.rows.card();
-        this.rows.actionRow(about, "hx_vpnsuper_ic_reset", "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
+        addResetCard(column);
+        this.rows.addAboutSection(column, aboutRows());
+        return column;
+    }
+
+    private void addResetCard(LinearLayout column) {
+        LinearLayout reset = this.rows.card();
+        this.rows.actionRow(reset, "hx_vpnsuper_ic_reset", PatchesMenuText.RESET_TITLE,
+                PatchesMenuText.RESET_DESCRIPTION,
                 () -> confirmReset(() -> PatchSettings.resetToDefaults(this.activity),
                         () -> refreshContent(this.scroll), this::requestRestart));
-        this.rows.valueRow(about, "hx_vpnsuper_ic_info", "App version", appVersion());
-        this.rows.valueRow(about, "hx_vpnsuper_ic_patches", "Patch bundle", BuildConfig.BUNDLE_VERSION);
-        addSection(column, "About", about);
-        LinearLayout applied = this.rows.card();
-        for (String name : AppliedPatches.appliedNames()) {
-            this.rows.textRow(applied, name);
-        }
-        addSection(column, "Applied patches", applied);
-        return column;
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = this.style.dp(RESET_CARD_TOP_MARGIN_DP);
+        column.addView(reset, params);
+    }
+
+    @Override
+    public SettingsStyle style() {
+        return this.style;
+    }
+
+    @Override
+    public SettingsRows rows() {
+        return this.rows;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return AppliedPatches.appliedNames();
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {
@@ -175,17 +192,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         column.addView(this.rows.sectionHeader(title));
         column.addView(card);
-    }
-
-    private String appVersion() {
-        try {
-            String version = this.activity.getPackageManager()
-                .getPackageInfo(this.activity.getPackageName(), 0).versionName;
-            return (version != null) ? version : "";
-        } catch (PackageManager.NameNotFoundException ex) {
-            Log.w(PatchSettings.LOG_TAG, "Package info lookup failed for " + this.activity.getPackageName(), ex);
-            return "";
-        }
     }
 
     @Override

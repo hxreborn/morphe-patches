@@ -27,6 +27,7 @@ import android.view.View;
 
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
+import app.hxreborn.extension.protonvpn.settings.VpnSettings;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
@@ -39,6 +40,7 @@ public final class SplitTunnelingRuleRows {
     }
 
     public static void add(SettingsScreen screen, List<View> rows) {
+        screen.reportPatchState(VpnSettings.splitTunnelingRulesName(), SplitTunnelingRuleSettings.isActive());
         rows.add(screen.choiceRow(PatchesIcons.ALT_ROUTE, SplitTunnelingRuleEditor.SETTINGS_ROW_TITLE,
                 SplitTunnelingRuleEditor.summary(),
                 screen.setting(SplitTunnelingRuleSettings.CATEGORIES, RestartPolicy.LIVE,

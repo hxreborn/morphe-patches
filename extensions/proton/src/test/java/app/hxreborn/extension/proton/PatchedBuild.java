@@ -24,10 +24,13 @@ import android.content.Context;
 import app.hxreborn.extension.proton.accent.AccentColor;
 import app.hxreborn.extension.proton.loading.LoadingIndicator;
 import app.hxreborn.extension.proton.materialswitch.MaterialSwitches;
+import app.hxreborn.extension.proton.settings.AppSettings;
+import app.hxreborn.extension.proton.settings.AppSettingsBinding;
 import app.hxreborn.extension.proton.settings.AppliedPatches;
 import app.hxreborn.extension.proton.theme.AmoledTheme;
 import app.hxreborn.extension.proton.upselling.UpsellingVisibility;
 import app.hxreborn.extension.protonmail.settings.MailSettings;
+import app.hxreborn.extension.protonauthenticator.settings.AuthenticatorSettings;
 import app.hxreborn.extension.protonpass.settings.PassSettings;
 import app.hxreborn.extension.protonvpn.settings.VpnSettings;
 import app.morphe.extension.shared.Utils;
@@ -69,6 +72,39 @@ public final class PatchedBuild {
 
     public static void setLoadingIndicatorEnabled(boolean enabled) {
         LoadingIndicator.setEnabled(enabled);
+    }
+
+    @Implements(AppSettingsBinding.class)
+    @SuppressWarnings("unused")
+    public static final class PassBinding {
+
+        @Implementation
+        public static AppSettings current() {
+            return new PassSettings();
+        }
+
+    }
+
+    @Implements(AppSettingsBinding.class)
+    @SuppressWarnings("unused")
+    public static final class VpnBinding {
+
+        @Implementation
+        public static AppSettings current() {
+            return new VpnSettings();
+        }
+
+    }
+
+    @Implements(AppSettingsBinding.class)
+    @SuppressWarnings("unused")
+    public static final class AuthenticatorBinding {
+
+        @Implementation
+        public static AppSettings current() {
+            return new AuthenticatorSettings();
+        }
+
     }
 
     @Implements(AmoledTheme.class)
@@ -396,6 +432,16 @@ public final class PatchedBuild {
         @Implementation
         public static String disableTelemetryName() {
             return "Disable telemetry";
+        }
+
+        @Implementation
+        public static boolean enableGuestMode() {
+            return true;
+        }
+
+        @Implementation
+        public static String enableGuestModeName() {
+            return "Enable guest mode";
         }
 
     }

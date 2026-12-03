@@ -10,7 +10,9 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
 import app.morphe.util.asSequence
@@ -19,9 +21,10 @@ import java.util.logging.Logger
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.vpnsuperAppliedPatchesExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.vpnsuperSettingsExtensionPatch
 
-private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/vpnsuper/AppliedPatches;"
+private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/vpnsuper/settings/AppliedPatches;"
 private const val SETTINGS_STYLE_CLASS = "Lapp/hxreborn/extension/vpnsuper/settings/SettingsStyle;"
 private const val PATCHES_MENU_ROW_VIEW = "app.hxreborn.extension.vpnsuper.settings.PatchesMenuRow"
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
@@ -31,7 +34,7 @@ private const val TEMPLATE_ROW_ID = "@id/settings_always_on_vpn_container"
 private const val TEMPLATE_DIVIDER_ID = "@id/settings_divider_1"
 private const val ENTRY_ICON_NAME = "hx_vpnsuper_patches_icon"
 private const val ENTRY_ICON_TINT = "@color/connect_active_color"
-private val ICON_RESOURCES = listOf("notifications", "reset", "info", "patches").map { "hx_vpnsuper_ic_$it" }
+private val ICON_RESOURCES = listOf("notifications", "reset", "patches").map { "hx_vpnsuper_ic_$it" }
 
 private val logger = Logger.getLogger("app.morphe.patches.vpnsuper.misc.settings")
 
@@ -74,7 +77,7 @@ private fun Document.addPatchesMenuRow() {
 }
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(vpnsuperAppliedPatchesExtensionPatch, vpnsuperSettingsExtensionPatch)
+    dependsOn(vpnsuperAppliedPatchesExtensionPatch, vpnsuperSettingsExtensionPatch, sharedPatchesAboutExtensionPatch)
     dependsOn(
         patch {
             execute {
@@ -97,6 +100,7 @@ internal val patchesSettingsPatch = patch {
         },
     )
     execute {
+        addAboutRow(AppCompatibilities.VPN_SUPER)
         menuStylesResolved = false
         try {
             mutableClassDefBy(SETTINGS_STYLE_CLASS).apply {

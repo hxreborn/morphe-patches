@@ -9,7 +9,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.allvideoplayerResumeVideosOpenedFromOtherAppsExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/allvideoplayer/MediaStoreVideoUri;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/allvideoplayer/resume/MediaStoreVideoUri;"
 
 @Suppress("unused")
 val resumeExternalVideosPatch = patch(

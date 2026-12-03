@@ -39,7 +39,7 @@ import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 @TargetApi(Build.VERSION_CODES.Q)
 @SuppressLint("UseRequiresApi")

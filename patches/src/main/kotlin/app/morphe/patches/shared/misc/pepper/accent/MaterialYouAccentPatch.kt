@@ -17,6 +17,8 @@ import app.morphe.patches.shared.misc.pepper.privacy.PepperApplicationOnCreateFi
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 
 private const val MATERIAL_YOU_ACCENT = "Lapp/hxreborn/extension/pepper/accent/MaterialYouAccent;"
 
@@ -57,6 +59,7 @@ val materialYouAccentPatch: Patch = patch(
             "invoke-static/range { p0 .. p0 }, $MATERIAL_YOU_ACCENT->initialize(Landroid/app/Application;)V",
         )
         markPatchApplied("materialYouAccent", materialYouAccentPatch)
+        copyResources("pepper", ResourceGroup("drawable", "hx_pepper_ic_accent.xml"))
     }
 }
 

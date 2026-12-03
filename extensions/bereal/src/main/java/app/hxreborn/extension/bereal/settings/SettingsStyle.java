@@ -36,53 +36,51 @@ import android.widget.ImageView;
 
 public final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
+    public static final int CARD_SURFACE = 0xFF1C1C1E;
+
+    public static final int FIELD_SURFACE = 0xFF2C2C2E;
+
+    public static final int PRIMARY_TEXT = Color.WHITE;
+
+    public static final int SECONDARY_TEXT = 0xFF99999C;
+
+    public static final int ACCENT = 0xFF0A84FF;
+
+    public static final int RIPPLE = 0x33FFFFFF;
+
+    public static final int CAUTION = 0xFFFF9F0A;
+
+    public static final int MAP_CONTROL_SURFACE = 0xE61C1C1E;
+
+    public static final float TITLE_SP = 20f;
+
+    public static final float ROW_TITLE_SP = 16f;
+
+    public static final float BODY_SP = 14f;
+
+    public static final int SCREEN_INSET_DP = 16;
+
+    public static final int FIELD_RADIUS_DP = 12;
+
+    public static final int ICON_DP = 24;
+
     static final int SCREEN_BACKGROUND = Color.BLACK;
-
-    static final int CARD_SURFACE = 0xFF1C1C1E;
-
-    static final int FIELD_SURFACE = 0xFF2C2C2E;
 
     static final int DIVIDER = 0xFF2C2C2E;
 
-    static final int PRIMARY_TEXT = Color.WHITE;
-
-    static final int SECONDARY_TEXT = 0xFF99999C;
-
-    static final int ACCENT = 0xFF0A84FF;
-
-    static final int RIPPLE = 0x33FFFFFF;
-
-    static final int CAUTION = 0xFFFF9F0A;
-
-    static final int MAP_CONTROL_SURFACE = 0xE61C1C1E;
-
-    static final float BAR_TITLE_SP = 17f;
-
-    static final float TITLE_SP = 20f;
-
-    static final float ROW_TITLE_SP = 16f;
-
-    static final float BODY_SP = 14f;
-
     static final float SECTION_SP = 13f;
 
-    static final int SCREEN_INSET_DP = 16;
-
     static final int CARD_RADIUS_DP = 16;
-
-    static final int FIELD_RADIUS_DP = 12;
-
-    static final int ICON_DP = 24;
 
     static final int CONTENT_MAX_DP = 640;
 
     private static final String TAG = "SettingsStyle";
 
-    final HostFonts fonts;
+    public final HostFonts fonts;
 
     private final Context context;
 
-    SettingsStyle(Context context) {
+    public SettingsStyle(Context context) {
         this(context, new HostFonts(context));
     }
 
@@ -108,7 +106,7 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
         return ripple(Color.TRANSPARENT, radiusDp);
     }
 
-    Drawable ripple(int surface, int radiusDp) {
+    public Drawable ripple(int surface, int radiusDp) {
         final GradientDrawable mask = rounded(Color.WHITE, radiusDp);
         return new RippleDrawable(ColorStateList.valueOf(RIPPLE), rounded(surface, radiusDp), mask);
     }
@@ -144,7 +142,7 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
         }
     }
 
-    ImageView hostIconView(String name) {
+    public ImageView hostIconView(String name) {
         final Drawable icon = hostIcon(this.context, name);
         if (icon == null) {
             return null;

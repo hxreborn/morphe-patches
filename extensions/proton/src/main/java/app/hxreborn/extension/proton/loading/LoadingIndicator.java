@@ -28,7 +28,8 @@ import android.content.Context;
 import app.hxreborn.extension.proton.PatchSettings;
 import app.hxreborn.extension.proton.accent.AccentColor;
 import app.hxreborn.extension.proton.theme.PatchesTheme;
-import app.hxreborn.extension.shared.ProxyHandler;
+import app.hxreborn.extension.shared.loading.LoadingIndicatorView;
+import app.hxreborn.extension.shared.proxy.ProxyHandler;
 
 @SuppressWarnings("unused")
 public final class LoadingIndicator {

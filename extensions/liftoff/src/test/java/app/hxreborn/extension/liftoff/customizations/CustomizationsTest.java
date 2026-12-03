@@ -36,9 +36,9 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 
-import app.hxreborn.extension.liftoff.AppliedPatches;
-import app.hxreborn.extension.liftoff.EveryPatchApplied;
 import app.hxreborn.extension.liftoff.PatchSettings;
+import app.hxreborn.extension.liftoff.settings.AppliedPatches;
+import app.hxreborn.extension.liftoff.settings.EveryPatchApplied;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(shadows = EveryPatchApplied.class)

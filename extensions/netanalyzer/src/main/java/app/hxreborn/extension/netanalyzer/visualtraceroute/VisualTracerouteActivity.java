@@ -37,12 +37,12 @@ import android.os.Handler;
 import android.os.Looper;
 import android.widget.TextView;
 
-import app.hxreborn.extension.netanalyzer.ExternalIp;
-import app.hxreborn.extension.netanalyzer.HostTools;
-import app.hxreborn.extension.netanalyzer.Probe;
+import app.hxreborn.extension.netanalyzer.externalip.ExternalIp;
+import app.hxreborn.extension.netanalyzer.host.HostTools;
 import app.hxreborn.extension.netanalyzer.hostdetails.ProbeDetailsActivity;
 import app.hxreborn.extension.netanalyzer.map.MapMarker;
 import app.hxreborn.extension.netanalyzer.map.TileMapView;
+import app.hxreborn.extension.netanalyzer.network.Probe;
 import app.hxreborn.extension.netanalyzer.ui.HostScreenActivity;
 
 @TargetApi(Build.VERSION_CODES.Q)

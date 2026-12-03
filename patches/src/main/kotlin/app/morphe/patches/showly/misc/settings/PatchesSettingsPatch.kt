@@ -9,13 +9,16 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.showlySettingsExtensionPatch
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.hostedcomponents.TRANSLUCENT_THEME
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
 import app.morphe.util.asSequence
@@ -38,12 +41,8 @@ private const val ANCHOR_ROW_ID = "@id/settingsDeleteCache"
 private val ICON_RESOURCES = arrayOf(
     "hx_showly_ic_blur.xml",
     "hx_showly_ic_bottom_navigation.xml",
-    "hx_showly_ic_dark_mode.xml",
-    "hx_showly_ic_info.xml",
     "hx_showly_ic_labels.xml",
     "hx_showly_ic_opacity.xml",
-    "hx_showly_ic_patches.xml",
-    "hx_showly_ic_premium.xml",
     "hx_showly_ic_reset.xml",
     "hx_showly_ic_search.xml",
     "hx_showly_ic_tune.xml",
@@ -60,10 +59,11 @@ private val logger = Logger.getLogger("app.morphe.patches.showly.misc.settings")
 internal fun markPatchApplied(key: String, patch: Patch) = addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(showlySettingsExtensionPatch, hostedComponents.patch)
+    dependsOn(showlySettingsExtensionPatch, sharedPatchesAboutExtensionPatch, hostedComponents.patch)
 
     execute {
         hostedComponents.host(SETTINGS_ACTIVITY, settingsHostActivity)
+        addAboutRow(AppCompatibilities.SHOWLY)
         copyResources(
             "showly",
             ResourceGroup("drawable", *ICON_RESOURCES, *FLOATING_BAR_ICONS.map { "hx_showly_ic_$it.xml" }.toTypedArray()),

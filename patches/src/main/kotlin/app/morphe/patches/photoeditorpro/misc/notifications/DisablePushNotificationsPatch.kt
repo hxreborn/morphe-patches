@@ -40,7 +40,7 @@ val disablePushNotificationsPatch: Patch = patch(
     dependsOn(spoofSignaturePatch, disableNotificationDelegationPatch)
 
     execute {
-        markPatchMetadata("disablePushNotifications", disablePushNotificationsPatch)
+        markPatchMetadata("disablePushNotifications", disablePushNotificationsPatch, withDescription = false)
 
         FirebaseMessagingHandleIntentFingerprint.method.returnEarly()
 

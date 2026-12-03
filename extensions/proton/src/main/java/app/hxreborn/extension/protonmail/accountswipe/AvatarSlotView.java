@@ -33,7 +33,7 @@ import android.graphics.Typeface;
 import android.view.View;
 import android.view.animation.PathInterpolator;
 
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 @SuppressLint("ViewConstructor")
 final class AvatarSlotView extends View {

@@ -9,4 +9,5 @@ extra["extensionCheckstyleSources"] = files("src/main/java", "src/testFixtures/j
 
 dependencies {
     add("testImplementation", catalog.findLibrary("assertj-core").get())
+    add("testFixturesImplementation", catalog.findLibrary("robolectric").get())
 }

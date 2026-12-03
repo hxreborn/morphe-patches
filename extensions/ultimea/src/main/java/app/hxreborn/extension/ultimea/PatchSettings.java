@@ -25,6 +25,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 
+import app.hxreborn.extension.ultimea.settings.AppliedPatches;
+
 public final class PatchSettings {
 
     public static final String LOG_TAG = "hxUltimea";

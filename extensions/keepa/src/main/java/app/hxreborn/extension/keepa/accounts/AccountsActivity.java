@@ -50,7 +50,7 @@ import android.widget.Toast;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import app.hxreborn.extension.shared.NightMode;
+import app.hxreborn.extension.shared.nightmode.NightMode;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")

@@ -47,7 +47,7 @@ val speedUpAiToolsPatch: Patch = patch(
     dependsOn(spoofIosPlatformPatch, spoofSignaturePatch)
 
     execute {
-        markPatchMetadata("speedUpAiTools", speedUpAiToolsPatch)
+        markPatchMetadata("speedUpAiTools", speedUpAiToolsPatch, withDescription = false)
 
         AI_TASK_CALLBACK_CLASSES.forEach { callback ->
             val task = taskClass(callback)

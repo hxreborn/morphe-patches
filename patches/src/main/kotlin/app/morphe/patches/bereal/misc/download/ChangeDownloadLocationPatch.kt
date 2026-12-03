@@ -13,6 +13,7 @@ import app.morphe.patches.bereal.misc.settings.instructionMatch
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
 import app.morphe.patches.bereal.misc.settings.settingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.fillPatchDetails
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 
@@ -29,6 +30,7 @@ val changeDownloadLocationPatch: Patch = patch(
 
     execute {
         markFeaturePatched(EXTENSION_CLASS)
+        fillPatchDetails(EXTENSION_CLASS, changeDownloadLocationPatch, "patchName", null)
 
         val match = MediaStoreInsertFingerprint.match()
         val insertIndex = match.instructionMatch(Opcode.INVOKE_VIRTUAL).index

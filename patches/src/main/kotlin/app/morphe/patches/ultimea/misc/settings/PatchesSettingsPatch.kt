@@ -24,6 +24,9 @@ import app.morphe.patches.shared.misc.hostedcomponents.declarePublicStyle
 import app.morphe.patches.shared.misc.hostedcomponents.replaceThemeStub
 import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.ultimeaSettingsExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
+import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 
 internal const val ULTIMEA_EXTENSION = "Lapp/hxreborn/extension/ultimea/"
 private const val MENU = "${ULTIMEA_EXTENSION}settings/PatchesMenu;"
@@ -38,26 +41,20 @@ private val settingsHostActivity = ComponentHost(
 private val icons = listOf(
     "hx_ultimea_ic_back",
     "hx_ultimea_ic_reset",
-    "hx_ultimea_ic_info",
-    "hx_ultimea_ic_patches",
     "hx_ultimea_ic_distractions",
     "hx_ultimea_ic_popups",
     "hx_ultimea_ic_firmware",
     "hx_ultimea_ic_accent",
     "hx_ultimea_ic_theme",
-    "hx_ultimea_ic_tracking",
-    "hx_ultimea_ic_equalizer",
-    "hx_ultimea_ic_presets",
-    "hx_ultimea_ic_xupmix",
 )
 
 internal fun markPatchApplied(methodName: String, patch: Patch) =
-    addAppliedPatchMetadata("${ULTIMEA_EXTENSION}AppliedPatches;", methodName, patch, withDescription = false)
+    addAppliedPatchMetadata("${ULTIMEA_EXTENSION}settings/AppliedPatches;", methodName, patch, withDescription = false)
 
 private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(ultimeaSettingsExtensionPatch, hostedComponents.patch)
+    dependsOn(ultimeaSettingsExtensionPatch, hostedComponents.patch, sharedPatchesAboutExtensionPatch)
     dependsOn(spoofSignaturePatch, patch {
         dependsOn(nativeMethodsPatch)
         execute {
@@ -99,6 +96,7 @@ internal val patchesSettingsPatch = patch {
         }
     })
     execute {
+        addAboutRow(AppCompatibilities.ULTIMEA)
         hostedComponents.host(ACTIVITY, settingsHostActivity)
         FlutterInitFingerprint.matchAll(1..1).single().method.addInstructions(
             0,
@@ -131,7 +129,7 @@ internal val patchesSettingsPatch = patch {
                 invoke-interface { v0, v1 }, $resultType->${success.name}(Ljava/lang/Object;)V
                 return-void
                 :checkTracking
-                invoke-static {}, ${ULTIMEA_EXTENSION}AppliedPatches;->disableTracking()Z
+                invoke-static {}, ${ULTIMEA_EXTENSION}settings/AppliedPatches;->disableTracking()Z
                 move-result v0
                 if-eqz v0, :originalLogan
                 move-object/from16 v0, p2

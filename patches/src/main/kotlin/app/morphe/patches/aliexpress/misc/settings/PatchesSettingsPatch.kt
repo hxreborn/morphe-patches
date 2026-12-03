@@ -16,7 +16,9 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.hasResourceId
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
@@ -26,13 +28,14 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.aliexpressSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 
 private const val SWITCH_FACTORY_REGISTERS = 3
 private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/aliexpress/PatchSettings;"
-private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/aliexpress/AppliedPatches;"
+private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/AppliedPatches;"
 private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/PatchesMenu;"
 
-private val ICON_NAMES = listOf("promotions", "splash", "sponsored", "images", "analytics", "updates", "reset", "info", "bundle", "expand", "back", "dark_mode", "cloud_sync", "verified")
+private val ICON_NAMES = listOf("promotions", "splash", "sponsored", "images", "analytics", "updates", "reset", "back")
 
 internal fun markPatchApplied(key: String, patch: Patch) =
     addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)
@@ -56,7 +59,7 @@ internal fun MutableMethod.returnWhenEnabled(settingMethod: String) {
 }
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(aliexpressSettingsExtensionPatch, sharedDimensionsExtensionPatch)
+    dependsOn(aliexpressSettingsExtensionPatch, sharedDimensionsExtensionPatch, sharedPatchesAboutExtensionPatch)
     dependsOn(
         patch {
             execute {
@@ -70,6 +73,7 @@ internal val patchesSettingsPatch = patch {
         },
     )
     execute {
+        addAboutRow(AppCompatibilities.ALIEXPRESS)
         val switchConstructor = SwitchConstructorFingerprint.method
         mutableClassDefBy(PATCHES_MENU_CLASS).replaceResourceIdStubs(
             ResourceType.ID,

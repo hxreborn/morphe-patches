@@ -49,8 +49,6 @@ import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
 
-import app.hxreborn.extension.viber.AppliedPatches;
-import app.hxreborn.extension.viber.PatchSetting;
 import app.hxreborn.extension.viber.PatchSettings;
 import app.hxreborn.extension.viber.folders.StartFolder;
 import app.hxreborn.extension.viber.folders.StartFolderTest;
@@ -96,12 +94,12 @@ public final class PatchesSettingsActivityTest {
         }
 
         Assert.assertEquals(Arrays.asList("Remove chat payment actions", "Remove deleted message notices",
-                "Keep deleted messages", "Hide image remix", "Remove typing privacy banner", "Remove list gaps", "Disable AI features",
-                "Injected disappearing media title", "Injected business name", "Ignore accents in contact search",
-                "Injected folder title", "Injected start folder title", "Injected folder limit title", "Hide ads",
-                "Injected promotions title", "Hide navigation buttons", "Hide More screen items",
-                "Injected online status title", "Injected media privacy title", "Disable analytics",
-                "Injected secondary device title", PLUS_TITLE), titles);
+                "Keep deleted messages", "Hide image remix", "Remove typing privacy banner", "Remove list gaps",
+                "Disable AI features", "Injected disappearing media title", "Injected business name",
+                "Ignore accents in contact search", "Injected folder title", "Injected start folder title",
+                "Injected folder limit title", "Hide ads", "Injected promotions title", "Hide navigation buttons",
+                "Hide More screen items", "Injected online status title", "Injected media privacy title",
+                "Disable analytics", "Injected secondary device title", PLUS_TITLE), titles);
     }
 
     @Test
@@ -123,15 +121,14 @@ public final class PatchesSettingsActivityTest {
 
     @Test
     @Config(shadows = OnlyAdsApplied.class)
-    public void showSwitchAndAppliedRowOnlyForAppliedPatch() {
+    public void showSwitchOnlyForAppliedPatch() {
         List<String> texts = shownTexts();
 
-        Assert.assertEquals(Arrays.asList("Ads", ADS_TITLE, ADS_DESCRIPTION), texts.subList(1, 4));
+        int sectionIndex = texts.indexOf("Ads");
+        Assert.assertEquals(Arrays.asList("Ads", ADS_TITLE, ADS_DESCRIPTION),
+                texts.subList(sectionIndex, sectionIndex + 3));
         Assert.assertFalse(texts.contains("Privacy"));
         Assert.assertFalse(texts.contains("Navigation"));
-        int appliedIndex = texts.indexOf("Applied patches");
-        Assert.assertEquals(Arrays.asList(ADS_TITLE, ADS_DESCRIPTION),
-                texts.subList(appliedIndex + 1, appliedIndex + 3));
     }
 
     @Test
@@ -139,10 +136,9 @@ public final class PatchesSettingsActivityTest {
     public void showInjectedPlusMetadataInMenu() {
         List<String> texts = shownTexts();
 
-        Assert.assertEquals(Arrays.asList("App", PLUS_TITLE, PLUS_DESCRIPTION), texts.subList(1, 4));
-        int appliedIndex = texts.indexOf("Applied patches");
-        Assert.assertEquals(Arrays.asList(PLUS_TITLE, PLUS_DESCRIPTION),
-                texts.subList(appliedIndex + 1, appliedIndex + 3));
+        int sectionIndex = texts.indexOf("App");
+        Assert.assertEquals(Arrays.asList("App", PLUS_TITLE, PLUS_DESCRIPTION),
+                texts.subList(sectionIndex, sectionIndex + 3));
     }
 
     @Test
@@ -153,10 +149,9 @@ public final class PatchesSettingsActivityTest {
         Assert.assertTrue(texts.contains("Chats"));
         Assert.assertTrue(texts.contains("Business chats"));
         Assert.assertFalse(texts.contains("Ads"));
-        int appliedIndex = texts.indexOf("Applied patches");
-        Assert.assertEquals(Arrays.asList("Injected business name", "Injected business description."),
-                texts.subList(appliedIndex + 1, appliedIndex + 3));
-        Assert.assertEquals(2, Collections.frequency(texts, "Injected business name"));
+        int titleIndex = texts.indexOf("Injected business name");
+        Assert.assertEquals("Injected business description.", texts.get(titleIndex + 1));
+        Assert.assertEquals(1, Collections.frequency(texts, "Injected business name"));
     }
 
     @Test
@@ -193,13 +188,11 @@ public final class PatchesSettingsActivityTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
-    public void keepMediaPrivacyCaveatInAppliedDetails() {
+    public void showFirstSentenceOfMediaPrivacyDescriptionInSettingsRow() {
         List<String> texts = shownTexts();
 
         int titleIndex = texts.indexOf("Injected media privacy title");
         Assert.assertEquals("Injected media privacy description.", texts.get(titleIndex + 1));
-        Assert.assertTrue(
-                texts.contains("Injected media privacy description. Reports resume after a newer message is read."));
     }
 
     @Test
@@ -692,21 +685,6 @@ public final class PatchesSettingsActivityTest {
         @Implementation
         protected static String saveDisappearingMediaDescription() {
             return "Injected saveDisappearingMedia description.";
-        }
-
-        @Implementation
-        protected static boolean disableUpdatePrompts() {
-            return true;
-        }
-
-        @Implementation
-        protected static String disableUpdatePromptsName() {
-            return "Injected update prompts title";
-        }
-
-        @Implementation
-        protected static String disableUpdatePromptsDescription() {
-            return "Injected disableUpdatePrompts description.";
         }
 
         @Implementation

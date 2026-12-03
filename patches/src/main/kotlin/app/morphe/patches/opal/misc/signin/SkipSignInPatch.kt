@@ -22,7 +22,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import app.morphe.patches.shared.misc.extension.opalSkipSignInExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/opal/LocalAccount;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/opal/signin/LocalAccount;"
 private const val LOCAL_USER_ID = "local-user"
 
 private const val INSERT_LOCAL_USER = "INSERT OR IGNORE INTO `users` (`id`, `creationDateEpochMillis`) VALUES " +

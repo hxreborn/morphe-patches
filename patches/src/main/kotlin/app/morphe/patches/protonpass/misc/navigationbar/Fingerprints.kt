@@ -13,6 +13,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
@@ -69,6 +70,16 @@ private object HomeBottomBarFingerprint : Fingerprint(
             methodCall(parameters = listOf("L", "J", "J", "F", "L", "L", "I", "I"), returnType = "V"),
         ),
     ),
+)
+
+internal const val DEFAULT_NAVIGATION_FADE_MS = 700
+
+internal object NavHostTransitionFingerprint : Fingerprint(
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;"),
+    strings = listOf("null cannot be cast to non-null type androidx.navigation.compose.ComposeNavigator.Destination"),
+    filters = listOf(literal(DEFAULT_NAVIGATION_FADE_MS.toLong())),
 )
 
 internal object MainActivityOnCreateFingerprint : Fingerprint(

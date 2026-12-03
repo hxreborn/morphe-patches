@@ -10,7 +10,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.psiphonUnlockPremiumExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/psiphon/PlayPurchases;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/psiphon/premium/PlayPurchases;"
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(

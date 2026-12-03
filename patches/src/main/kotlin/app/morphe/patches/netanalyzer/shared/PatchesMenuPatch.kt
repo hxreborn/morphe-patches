@@ -14,15 +14,18 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.netanalyzerFeaturesExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedDimensionsExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.hostedcomponents.addStyle
 import app.morphe.patches.shared.misc.hostedcomponents.replaceThemeStub
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
@@ -32,7 +35,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.util.StringUtils.escapeString
 import org.w3c.dom.Element
 
-internal const val FEATURES_CLASS = "Lapp/hxreborn/extension/netanalyzer/Features;"
+internal const val FEATURES_CLASS = "Lapp/hxreborn/extension/netanalyzer/features/Features;"
 internal const val EXTENSION_PACKAGE = "app.hxreborn.extension.netanalyzer"
 private const val SERVICE_NAMES_CLASS = "Lapp/hxreborn/extension/netanalyzer/network/ServiceNames;"
 private const val ACTIVITY_THEME = "@android:style/Theme.DeviceDefault.DayNight"
@@ -52,8 +55,7 @@ private const val MENU_FIELD_SEPARATOR = "|"
 private const val ABOUT_SECTION_BELOW = "Support"
 private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/netanalyzer/patchesmenu/AppliedPatches;"
 private const val APPLIED_PATCHES_METHOD = "entries"
-private const val APPLIED_ENTRY_SEPARATOR = "\n"
-private const val APPLIED_FIELD_SEPARATOR = "\t"
+private const val APPLIED_NAME_SEPARATOR = "\n"
 
 private const val ROW_TITLE = "keyText"
 private const val ROW_VALUE = "valueText"
@@ -121,7 +123,7 @@ private val featureActivitiesPatch = patch {
 }
 
 internal val patchesMenuPatch = patch {
-    dependsOn(netanalyzerFeaturesExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch, sharedDimensionsExtensionPatch, sharedProxyHandlerExtensionPatch)
+    dependsOn(netanalyzerFeaturesExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch, sharedDimensionsExtensionPatch, sharedProxyHandlerExtensionPatch, sharedPatchesAboutExtensionPatch)
     dependsOn(
         disableTamperDetectionPatch,
         hostPalettePatch,
@@ -137,6 +139,7 @@ internal val patchesMenuPatch = patch {
             mapOf("portDatabase" to "port_database"),
         )
         addFeatureActivity(PATCHES_MENU_ACTIVITY)
+        addAboutRow(AppCompatibilities.NETWORK_ANALYZER)
         MainActivityOnCreateFingerprint.method.addInstructions(
             0,
             "invoke-static { p0 }, $FEATURES_CLASS->attach(Landroid/app/Activity;)V",
@@ -146,8 +149,7 @@ internal val patchesMenuPatch = patch {
     finalize {
         if (menuEntries.isEmpty()) return@finalize
 
-        val encodedPatches = appliedPatches.distinct().sortedBy { it.name }
-            .joinToString(APPLIED_ENTRY_SEPARATOR) { patch -> "${patch.name}$APPLIED_FIELD_SEPARATOR${patch.description}" }
+        val encodedPatches = appliedPatches.mapNotNull { it.name }.distinct().sorted().joinToString(APPLIED_NAME_SEPARATOR)
         mutableClassDefBy(APPLIED_PATCHES_CLASS).methods.single { it.name == APPLIED_PATCHES_METHOD }
             .returnEarly(escapeString(encodedPatches))
 

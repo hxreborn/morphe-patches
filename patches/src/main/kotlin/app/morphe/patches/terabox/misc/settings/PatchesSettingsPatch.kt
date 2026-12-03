@@ -14,22 +14,25 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.terabox.misc.fix.signature.spoofSignaturePatch
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import app.morphe.patches.shared.misc.extension.morpheLibraryCoreExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.teraboxSettingsExtensionPatch
 
 internal const val TERABOX_PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/terabox/PatchSettings;"
 internal const val PREMIUM_ENABLED = "$TERABOX_PATCH_SETTINGS_CLASS->isPremiumUnlocked()Z"
 internal const val PROMOTIONS_HIDDEN = "$TERABOX_PATCH_SETTINGS_CLASS->isPromotionsHidden()Z"
 internal const val VIDEO_RECOMMENDATIONS_HIDDEN = "$TERABOX_PATCH_SETTINGS_CLASS->isVideoRecommendationsHidden()Z"
-private const val TERABOX_APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/terabox/AppliedPatches;"
+private const val TERABOX_APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/terabox/settings/AppliedPatches;"
 private const val SETTINGS_STYLE_CLASS = "Lapp/hxreborn/extension/terabox/settings/SettingsStyle;"
 private const val TERABOX_PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/terabox/settings/PatchesMenu;"
-private val ICON_RESOURCES = listOf("ads", "promotions", "shortcuts", "video", "premium", "recent", "backup", "sort", "reset", "info", "patches", "expand", "clone", "login", "vpn", "gms", "consent", "start_page", "navigation", "home", "tera_ai", "discover")
+private val ICON_RESOURCES = listOf("ads", "promotions", "shortcuts", "video", "premium", "recent", "backup", "sort", "reset", "start_page", "home", "tera_ai", "discover")
     .map { "hx_terabox_ic_$it" }
 
 internal fun markPatchApplied(methodName: String, patch: Patch) =
@@ -51,7 +54,7 @@ internal fun MutableMethod.overrideWhenEnabled(settingCall: String, override: Mu
 }
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(morpheLibraryCoreExtensionPatch, teraboxSettingsExtensionPatch)
+    dependsOn(morpheLibraryCoreExtensionPatch, teraboxSettingsExtensionPatch, sharedPatchesAboutExtensionPatch)
     dependsOn(
         spoofSignaturePatch,
         patch {
@@ -61,6 +64,7 @@ internal val patchesSettingsPatch = patch {
         },
     )
     execute {
+        addAboutRow(AppCompatibilities.TERABOX)
         mutableClassDefBy(TERABOX_PATCHES_MENU_CLASS).replaceResourceIdStubs(
             ResourceType.ID,
             mapOf("templateRowId" to "setting_security"),

@@ -36,7 +36,7 @@ import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 @SuppressWarnings("UnusedReturnValue")
-final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
+public final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
     private static final String RESET_ICON = "ic_arrow_counterclockwise";
 
@@ -69,8 +69,9 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         return false;
     }
 
-    Row switchRow(LinearLayout card, int iconId, String title, String description, BooleanSetting setting,
+    Row patchSwitchRow(LinearLayout card, int iconId, String title, String description, BooleanSetting setting,
             RestartSetting change, Runnable onChanged) {
+        patchStates().trackSwitch(title, change);
         final HostToggle toggle = displayToggle(setting.get());
         final Row row = baseRow(card, iconId, title, description, null, toggle);
         toggle.setOnCheckedChangeListener((button, checked) -> {
@@ -94,6 +95,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     Row alwaysOnRow(LinearLayout card, String iconName, String title, String description) {
+        patchStates().report(title, true);
         final HostToggle toggle = displayToggle(true);
         toggle.setEnabled(false);
         final Row row = baseRow(card, iconName, title, description, "always on", toggle);
@@ -182,7 +184,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         };
     }
 
-    static final class Row {
+    public static final class Row {
 
         final LinearLayout view;
 
@@ -203,7 +205,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
             describe();
         }
 
-        void setValue(String value) {
+        public void setValue(String value) {
             this.valueView.setText(value);
             this.valueView.setVisibility(value.isEmpty() ? View.GONE : View.VISIBLE);
             describe();

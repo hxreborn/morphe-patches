@@ -11,11 +11,13 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patches.protonvpn.misc.anchors.resourceFieldsPatch
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.proton.SettingsRowIcon
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
+import app.morphe.patches.shared.misc.proton.PROTON_SCOPE
 import app.morphe.patches.shared.misc.proton.addSettingsRowMethod
 import app.morphe.patches.shared.misc.proton.attachPatchContext
 import app.morphe.patches.shared.misc.proton.injectAppCompatDefaultNightMode
-import app.morphe.patches.shared.misc.proton.injectBundleVersion
 import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.patchesSettingsActivityPatch
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
@@ -25,6 +27,7 @@ import app.morphe.patches.shared.misc.extension.protonSettingsThemeExtensionPatc
 import app.morphe.patches.shared.misc.extension.protonSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.protonVpnSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 
 private const val HOST_ACTIVITY = "me.proton.core.devicemigration.presentation.DeviceMigrationActivity"
@@ -58,11 +61,11 @@ private fun addPatchesSettingsRow() {
 }
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(morpheLibraryCoreExtensionPatch, protonSettingsThemeExtensionPatch, protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch, sharedNightModeExtensionPatch, sharedProxyHandlerExtensionPatch)
+    dependsOn(morpheLibraryCoreExtensionPatch, protonSettingsThemeExtensionPatch, protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch, sharedNightModeExtensionPatch, sharedProxyHandlerExtensionPatch, sharedPatchesAboutExtensionPatch)
     dependsOn(resourceFieldsPatch, patchesSettingsActivityPatch("@style/ProtonTheme.Vpn.Mobile", HOST_ACTIVITY, VPN_SETTINGS_CLASS))
     execute {
-        injectBundleVersion()
         attachPatchContext(APPLICATION_CLASS)
+        addAboutRow(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID, family = PROTON_SCOPE)
         try {
             injectAppCompatDefaultNightMode()
             addPatchesSettingsRow()

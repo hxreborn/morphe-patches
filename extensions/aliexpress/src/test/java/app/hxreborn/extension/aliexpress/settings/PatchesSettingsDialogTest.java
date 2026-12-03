@@ -41,11 +41,10 @@ import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowDialog;
 
-import app.hxreborn.extension.aliexpress.AppliedPatches;
 import app.hxreborn.extension.aliexpress.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 28, manifest = Config.NONE, shadows = FakeHostColors.class)
+@Config(sdk = 28, manifest = Config.NONE, shadows = FakeHostStyle.class)
 @SuppressWarnings({ "deprecation", "resource" })
 public class PatchesSettingsDialogTest {
 

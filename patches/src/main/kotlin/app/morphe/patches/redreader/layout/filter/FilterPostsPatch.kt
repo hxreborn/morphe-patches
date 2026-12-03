@@ -7,6 +7,7 @@ package app.morphe.patches.redreader.layout.filter
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -24,19 +25,19 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.redreaderSettingsExtensionPatch
+import app.morphe.patches.shared.misc.fillPatchNameIfPresent
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/redreader/filter/PostFilter;"
 private const val SETTINGS_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/redreader/PatchSettings;"
 private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.redreader.settings.PatchesSettingsActivity"
-private const val SETTINGS_ACTIVITY_TYPE = "Lapp/hxreborn/extension/redreader/settings/PatchesSettingsActivity;"
+internal const val SETTINGS_ACTIVITY_TYPE = "Lapp/hxreborn/extension/redreader/settings/PatchesSettingsActivity;"
 private const val SETTINGS_THEME = "RR.Settings"
 private const val PREFERENCES_ACTIVITY = ".settings.SettingsActivity"
 private val ICON_RESOURCES = arrayOf(
-    "hx_redreader_ic_filter.xml",
     "hx_redreader_ic_forum.xml",
-    "hx_redreader_ic_info.xml",
     "hx_redreader_ic_label.xml",
-    "hx_redreader_ic_patches.xml",
     "hx_redreader_ic_reset.xml",
     "hx_redreader_ic_title.xml",
 )
@@ -49,8 +50,13 @@ private val settingsHostActivity = ComponentHost(
 private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
 
 private val filterResourcesPatch = patch {
-    dependsOn(redreaderSettingsExtensionPatch, hostedComponents.patch)
+    dependsOn(redreaderSettingsExtensionPatch, hostedComponents.patch, sharedPatchesAboutExtensionPatch)
     execute {
+        addAboutRow(
+            AppCompatibilities.REDREADER,
+            AppCompatibilities.REDREADER_ALPHA,
+            family = AppCompatibilities.REDREADER.name,
+        )
         hostedComponents.host(SETTINGS_ACTIVITY, settingsHostActivity)
         copyResources("redreader", ResourceGroup("drawable", *ICON_RESOURCES))
         hostedComponents.routeLaunchesFrom(PREFERENCES_ACTIVITY)
@@ -82,7 +88,7 @@ private val filterResourcesPatch = patch {
 }
 
 @Suppress("unused")
-val filterPostsPatch = patch(
+val filterPostsPatch: Patch = patch(
     name = "Filter posts",
     description = "Filters posts by title keyword, subreddit name or post flair, with regular expression support.",
 ) {
@@ -91,6 +97,7 @@ val filterPostsPatch = patch(
     dependsOn(filterResourcesPatch)
 
     execute {
+        fillPatchNameIfPresent(SETTINGS_ACTIVITY_TYPE, "filterPostsName", filterPostsPatch)
         mutableClassDefBy("Lapp/hxreborn/extension/redreader/settings/SettingsStyle;").apply {
             replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("backIconDrawable" to "ic_action_back_dark"))
             replaceResourceIdStubs(ResourceType.ATTR, mapOf("accentAttribute" to "colorAccent"))

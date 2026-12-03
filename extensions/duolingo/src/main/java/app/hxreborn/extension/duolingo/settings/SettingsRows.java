@@ -78,10 +78,10 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         });
     }
 
-    void switchRow(LinearLayout card, String iconName, String key, String patchName, String description,
+    void patchSwitchRow(LinearLayout card, String iconName, String key, String patchName, String description,
             RestartSetting setting) {
         boolean enabled = PatchSettings.isEnabled(key, PatchSettings.defaultEnabled(key));
-        LinearLayout row = super.switchRow(card, iconName, patchName, description, enabled, setting,
+        LinearLayout row = super.patchSwitchRow(card, iconName, patchName, description, enabled, setting,
                 (checked) -> PatchSettings.setEnabled(key, checked));
         row.setContentDescription(null);
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);

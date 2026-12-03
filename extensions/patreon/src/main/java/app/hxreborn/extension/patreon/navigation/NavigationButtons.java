@@ -111,6 +111,15 @@ public final class NavigationButtons {
         return PatchSettings.isEnabled(HIDE_TAB_KEY_PREFIX + tab, defaultHidden().contains(tab));
     }
 
+    public static boolean isAnyTabHiddenByUser() {
+        for (String tab : TABS) {
+            if (isHiddenByUser(tab)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static void setHiddenByUser(String tab, boolean hidden) {
         PatchSettings.setEnabled(HIDE_TAB_KEY_PREFIX + tab, hidden);
     }

@@ -30,14 +30,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import app.hxreborn.extension.liftoff.AppliedPatches;
-import app.hxreborn.extension.liftoff.AppliedPatches.AppliedPatch;
-import app.hxreborn.extension.liftoff.BuildConfig;
 import app.hxreborn.extension.liftoff.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
@@ -139,14 +137,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
         LinearLayout features = this.rows.card();
         if (AppliedPatches.unlockPremium()) {
-            this.rows.switchRow(features, AppliedPatches.UNLOCK_PREMIUM_ICON, AppliedPatches.unlockPremiumName(),
+            this.rows.patchSwitchRow(features, AppliedPatches.UNLOCK_PREMIUM_ICON, AppliedPatches.unlockPremiumName(),
                     AppliedPatches.unlockPremiumDescription(), PatchSettings.isEnabled(AppliedPatches.UNLOCK_PREMIUM),
                     setting(AppliedPatches.UNLOCK_PREMIUM, RestartPolicy.REQUIRED,
                             () -> PatchSettings.isEnabled(AppliedPatches.UNLOCK_PREMIUM)),
                     (enabled) -> PatchSettings.setEnabled(AppliedPatches.UNLOCK_PREMIUM, enabled));
         }
         if (AppliedPatches.unlockCustomizations()) {
-            this.rows.switchRow(features, AppliedPatches.UNLOCK_CUSTOMIZATIONS_ICON,
+            this.rows.patchSwitchRow(features, AppliedPatches.UNLOCK_CUSTOMIZATIONS_ICON,
                     AppliedPatches.unlockCustomizationsName(), AppliedPatches.unlockCustomizationsDescription(),
                     PatchSettings.isEnabled(AppliedPatches.UNLOCK_CUSTOMIZATIONS),
                     setting(AppliedPatches.UNLOCK_CUSTOMIZATIONS, RestartPolicy.REQUIRED,
@@ -157,17 +155,18 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
         column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
                 () -> refreshContent(this.scroll), this::requestRestartIfPending)));
-
-        LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, "hx_liftoff_ic_info", "hx_liftoff_ic_patches", BuildConfig.BUNDLE_VERSION);
-        addSection(column, "About", about);
-
-        LinearLayout applied = this.rows.card();
-        for (AppliedPatch patch : AppliedPatches.applied()) {
-            this.rows.expandableRow(applied, patch.icon, patch.name, patch.description);
-        }
-        addSection(column, "Applied patches", applied);
+        this.rows.addAboutSection(column, aboutRows());
         return column;
+    }
+
+    @Override
+    public SettingsStyle style() {
+        return this.style;
+    }
+
+    @Override
+    public SettingsRows rows() {
+        return this.rows;
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {
@@ -241,13 +240,19 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
         window.setBackgroundDrawable(new ColorDrawable(this.style.screenBackground));
         window.setStatusBarColor(this.style.screenBackground);
         window.setNavigationBarColor(this.style.screenBackground);
-        if (!this.style.dark) {
-            int lightBars = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                lightBars |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-            }
-            window.getDecorView().setSystemUiVisibility(lightBars);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            window.getInsetsController().setSystemBarsAppearance(this.style.dark ? 0 : lightBars, lightBars);
+            return;
         }
+        int lightBars = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            lightBars |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        }
+        View decor = window.getDecorView();
+        int otherFlags = decor.getSystemUiVisibility() & ~lightBars;
+        decor.setSystemUiVisibility(this.style.dark ? otherFlags : otherFlags | lightBars);
     }
 
     @Override

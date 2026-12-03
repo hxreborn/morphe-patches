@@ -19,7 +19,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.cxDarkThemeExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/cx/DarkTheme;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/cx/theme/DarkTheme;"
 private const val CONTEXT_CLASS = "Landroid/content/Context;"
 
 private fun List<Instruction>.indexOfDroppedMoveResult(reference: MethodReference): Int {

@@ -18,9 +18,9 @@ import app.morphe.patches.protonmail.misc.taphighlight.removeWebTapHighlightPatc
 import app.morphe.patches.shared.misc.proton.PATCHES_MENU_CLASS
 import app.morphe.patches.shared.misc.proton.SETTINGS_ROW_TITLE
 import app.morphe.patches.shared.misc.proton.injectAppCompatDefaultNightMode
-import app.morphe.patches.shared.misc.proton.injectBundleVersion
 import app.morphe.patches.shared.misc.proton.literalWrittenTo
 import app.morphe.patches.shared.misc.proton.MAIL_SETTINGS_CLASS
+import app.morphe.patches.shared.misc.proton.PROTON_SCOPE
 import app.morphe.patches.shared.misc.proton.patchesSettingsActivityPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.util.indexOfFirstInstructionOrThrow
@@ -31,6 +31,9 @@ import com.android.tools.smali.dexlib2.builder.BuilderSwitchPayload
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
+import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.extension.protonPatchApplicationExtensionPatch
 import app.morphe.patches.shared.misc.extension.protonSettingsThemeExtensionPatch
 import app.morphe.patches.shared.misc.extension.protonSettingsExtensionPatch
@@ -68,7 +71,7 @@ private fun BuilderInstruction.branchTargets() = when {
 }
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(protonPatchApplicationExtensionPatch, protonSettingsThemeExtensionPatch, protonSettingsExtensionPatch, sharedProxyHandlerExtensionPatch)
+    dependsOn(protonPatchApplicationExtensionPatch, protonSettingsThemeExtensionPatch, protonSettingsExtensionPatch, sharedProxyHandlerExtensionPatch, sharedPatchesAboutExtensionPatch)
     dependsOn(
         spoofSignaturePatch,
         patchesSettingsActivityPatch("@style/ProtonTheme.Mail", HOST_ACTIVITY, MAIL_SETTINGS_CLASS),
@@ -76,8 +79,8 @@ internal val patchesSettingsPatch = patch {
     )
 
     execute {
-        injectBundleVersion()
         injectAppCompatDefaultNightMode()
+        addAboutRow(AppCompatibilities.PROTON_MAIL, family = PROTON_SCOPE)
 
         val iconId = resourceId(ResourceType.DRAWABLE, "ic_proton_wrench")
 

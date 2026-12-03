@@ -50,14 +50,6 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
         return 0;
     }
 
-    static int infoIconId() {
-        return 0;
-    }
-
-    static int patchesIconId() {
-        return 0;
-    }
-
     static int backIconId() {
         return 0;
     }

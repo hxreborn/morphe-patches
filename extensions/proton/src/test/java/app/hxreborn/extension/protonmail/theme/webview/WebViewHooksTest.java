@@ -32,7 +32,7 @@ import android.webkit.WebView;
 import app.hxreborn.extension.proton.PatchedBuild;
 import app.hxreborn.extension.proton.WebAssets;
 import app.hxreborn.extension.proton.materialswitch.WebMaterialSwitch;
-import app.hxreborn.extension.shared.WebTapHighlight;
+import app.hxreborn.extension.shared.taphighlight.WebTapHighlight;
 
 import org.junit.Before;
 import org.junit.Test;

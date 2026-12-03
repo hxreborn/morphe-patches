@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.tradingview.settings;
 
+import java.util.Collection;
 import java.util.List;
 
 import android.annotation.TargetApi;
@@ -38,11 +39,12 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
+import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
-import app.hxreborn.extension.tradingview.AppliedPatches;
-import app.hxreborn.extension.tradingview.BuildConfig;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 import app.hxreborn.extension.tradingview.PatchSettings;
 import app.hxreborn.extension.tradingview.navigation.NavigationBarSetting;
 import app.hxreborn.extension.tradingview.navigation.NavigationPreview;
@@ -136,58 +138,32 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSection(column, "Interface", interfaceCard);
         LinearLayout menuCard = this.rows.card();
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_MENU_ROWS)) {
-            addSwitch(menuCard, REFER_ICON, "Hide Refer a friend", "Removes the Refer a friend row.",
+            addMenuRowSwitch(menuCard, REFER_ICON, "Hide Refer a friend", "Removes the Refer a friend row.",
                     PatchSettings.HIDE_REFER_FRIEND);
-            addSwitch(menuCard, RATE_ICON, "Hide Rate us", "Removes the Rate us row.", PatchSettings.HIDE_RATE_US);
+            addMenuRowSwitch(menuCard, RATE_ICON, "Hide Rate us", "Removes the Rate us row.",
+                    PatchSettings.HIDE_RATE_US);
+            reportMenuRowsState();
         }
         addSection(column, "Menu tab", menuCard);
         column.addView(this.rows.resetButton(() -> confirmReset(() -> PatchSettings.resetToDefaults(this.activity),
                 () -> refreshContent(this.scroll), this::requestRestartIfPending)));
-        LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, "hx_tradingview_ic_info", "hx_tradingview_ic_patches", BuildConfig.BUNDLE_VERSION);
-        addSection(column, "About", about);
-        LinearLayout applied = this.rows.card();
-        for (String key : AppliedPatches.keys()) {
-            if (AppliedPatches.isApplied(key)) {
-                this.rows.patchRow(applied, appliedIcon(key), AppliedPatches.name(key),
-                        AppliedPatches.description(key));
-            }
-        }
-        addSection(column, "Applied patches", applied);
+        this.rows.addAboutSection(column, aboutRows());
         return column;
     }
 
-    private static String appliedIcon(String key) {
-        switch (key) {
-            case "disableAnalytics":
-                return "hx_tradingview_ic_analytics";
-            case "fixGoogleSignIn":
-                return "hx_tradingview_ic_login";
-            case AppliedPatches.FLOATING_NAVIGATION_BAR:
-                return FLOATING_NAVIGATION_BAR_ICON;
-            case "gmsCoreSupport":
-                return "hx_tradingview_ic_gms";
-            case "hideAds":
-                return "hx_tradingview_ic_ads";
-            case AppliedPatches.HIDE_BROKER_UI:
-                return BROKERS_ICON;
-            case AppliedPatches.HIDE_COMMUNITY_TAB:
-                return COMMUNITY_ICON;
-            case AppliedPatches.HIDE_MENU_ROWS:
-                return REFER_ICON;
-            case AppliedPatches.HIDE_MINDS_IDEAS_TABS:
-                return IDEAS_ICON;
-            case "hideUpgradePromotions":
-                return "hx_tradingview_ic_promotions";
-            case "skipChartTour":
-                return "hx_tradingview_ic_skip_tour";
-            case "skipSignUp":
-                return "hx_tradingview_ic_sign_up";
-            case "unlockChartFeatures":
-                return "hx_tradingview_ic_chart";
-            default:
-                throw new IllegalArgumentException("No icon for applied patch " + key);
-        }
+    @Override
+    public SettingsStyle style() {
+        return this.style;
+    }
+
+    @Override
+    public SettingsRows rows() {
+        return this.rows;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
     }
 
     private void openNavigationBar() {
@@ -199,20 +175,38 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private void addSwitch(LinearLayout card, String icon, String patchKey, String settingKey) {
         if (AppliedPatches.isApplied(patchKey)) {
-            addSwitch(card, icon, AppliedPatches.name(patchKey), AppliedPatches.description(patchKey), settingKey);
+            this.rows.patchSwitchRow(card, icon, AppliedPatches.name(patchKey), AppliedPatches.description(patchKey),
+                    PatchSettings.isEnabled(this.activity, settingKey), switchSetting(settingKey),
+                    switchListener(settingKey));
         }
     }
 
-    private void addSwitch(LinearLayout card, String icon, String title, String description, String settingKey) {
-        this.rows.switchRow(
-                card, icon, title, description, PatchSettings.isEnabled(this.activity, settingKey), setting(settingKey,
-                        restartPolicy(settingKey), () -> PatchSettings.isEnabled(this.activity, settingKey)),
-                (enabled) -> {
+    private void addMenuRowSwitch(LinearLayout card, String icon, String title, String description, String settingKey) {
+        this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(this.activity, settingKey),
+                switchSetting(settingKey), (enabled) -> {
                     PatchSettings.setEnabled(this.activity, settingKey, enabled);
-                    if (PatchSettings.FLOATING_NAVIGATION_BAR.equals(settingKey)) {
-                        refreshContent(this.scroll);
-                    }
+                    reportMenuRowsState();
                 });
+    }
+
+    private RestartSetting switchSetting(String settingKey) {
+        return setting(settingKey, restartPolicy(settingKey), () -> PatchSettings.isEnabled(this.activity, settingKey));
+    }
+
+    private SwitchChangeListener switchListener(String settingKey) {
+        return (enabled) -> {
+            PatchSettings.setEnabled(this.activity, settingKey, enabled);
+            if (PatchSettings.FLOATING_NAVIGATION_BAR.equals(settingKey)) {
+                refreshContent(this.scroll);
+            }
+        };
+    }
+
+    private void reportMenuRowsState() {
+        this.rows.patchStates()
+            .report(AppliedPatches.name(AppliedPatches.HIDE_MENU_ROWS),
+                    PatchSettings.isEnabled(this.activity, PatchSettings.HIDE_REFER_FRIEND)
+                            || PatchSettings.isEnabled(this.activity, PatchSettings.HIDE_RATE_US));
     }
 
     private static RestartPolicy restartPolicy(String settingKey) {

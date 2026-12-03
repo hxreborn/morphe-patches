@@ -1,8 +1,7 @@
-app/hxreborn/extension/viber/AppliedPatches
-app/hxreborn/extension/viber/AppliedPatches$AppliedPatch
+app/hxreborn/extension/viber/settings/AppliedPatches
 app/hxreborn/extension/viber/settings/BusinessChatSelection
 app/hxreborn/extension/viber/settings/BusinessChatSelection$Chat
-app/hxreborn/extension/viber/PatchSetting
+app/hxreborn/extension/viber/settings/PatchSetting
 app/hxreborn/extension/viber/PatchSettings
 app/hxreborn/extension/viber/settings/PatchesMenu
 app/hxreborn/extension/viber/settings/PatchesSettingsActivity

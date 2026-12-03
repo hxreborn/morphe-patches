@@ -8,7 +8,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.citraNoteExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/citra/AzaharNote;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/citra/ads/AzaharNote;"
 
 @Suppress("unused")
 val removeAdsPatch = patch(

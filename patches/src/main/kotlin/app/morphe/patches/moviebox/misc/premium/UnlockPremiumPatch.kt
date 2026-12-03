@@ -20,7 +20,6 @@ import app.morphe.patches.moviebox.misc.playback.playbackPatch
 import app.morphe.patches.moviebox.shared.FREE
 import app.morphe.patches.moviebox.shared.MEMBER_PROVIDER
 import app.morphe.patches.moviebox.shared.MOVIEBOX_4_0_03
-import app.morphe.patches.moviebox.shared.MOVIEBOX_4_0_04
 import app.morphe.patches.moviebox.shared.PREMIUM_PROVIDER
 import app.morphe.patches.moviebox.shared.UNLIMITED
 import app.morphe.patches.moviebox.shared.forPatchedVersion
@@ -114,28 +113,6 @@ private val PREMIUM_NAMES = mapOf(
         ),
         memberLoginHelper = "Lgy/a;",
         onLogout = "onLogout",
-    ),
-    MOVIEBOX_4_0_04 to PremiumNames(
-        memberProvider = MemberProviderNames(
-            payMemberEnabledFlag = "t",
-            skipAdFlag = "g",
-            memberEnabledFlag = "d",
-            parallelDownloadTaskCount = "r",
-            showMembershipOffer = "n",
-            memberIsActive = "a",
-        ),
-        premiumProvider = PremiumProviderNames(
-            freeDownloadCount = "f",
-            maxResolution = "G",
-            freePlayQuotas = listOf("j", "o", "A", "r"),
-            adUnlockCounts = listOf("i", "E", "B"),
-            resolutionsPerDownload = "S",
-            memberIsActive = "a",
-            vipLevelChecks = listOf("I", "v"),
-            daysLeft = "k",
-        ),
-        memberLoginHelper = "Lvc0/a;",
-        onLogout = "l",
     ),
 )
 

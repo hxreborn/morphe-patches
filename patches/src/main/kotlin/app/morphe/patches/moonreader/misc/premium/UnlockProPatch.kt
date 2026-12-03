@@ -13,7 +13,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.moonreaderUnlockProExtensionPatch
 
-private const val PRO_PACKAGE_CONTEXT = "Lapp/hxreborn/extension/moonreader/ProPackageContext;"
+private const val PRO_PACKAGE_CONTEXT = "Lapp/hxreborn/extension/moonreader/premium/ProPackageContext;"
 
 @Suppress("unused")
 val unlockProPatch = patch(

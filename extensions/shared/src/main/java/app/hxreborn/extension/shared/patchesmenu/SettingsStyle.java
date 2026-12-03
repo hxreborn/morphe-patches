@@ -32,6 +32,7 @@ import android.os.Build;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -53,6 +54,8 @@ public abstract class SettingsStyle {
 
     public static final int ICON_DP = 24;
 
+    public static final int PRESSED_ALPHA = 0x1F;
+
     public static final int APP_BAR_HEIGHT_DP = 64;
 
     public static final int SCROLL_FADE_EDGE_DP = 24;
@@ -64,6 +67,8 @@ public abstract class SettingsStyle {
     private static final int BACK_ICON_INSET_DP = 12;
 
     private static final int TITLE_START_PADDING_DP = 12;
+
+    private static final int ACTION_END_PADDING_DP = 4;
 
     private static final int DARK_RIPPLE = 0x33FFFFFF;
 
@@ -80,6 +85,28 @@ public abstract class SettingsStyle {
     private static final float DARK_SECONDARY_CONTAINER_TONE = 0.24f;
 
     private static final float SURFACE_CONTAINER_TONE = 0.5f;
+
+    private static final int NEUTRAL_ACCENT_CHROMA = 32;
+
+    private static final double RED_WEIGHT = 0.2126;
+
+    private static final double GREEN_WEIGHT = 0.7152;
+
+    private static final double BLUE_WEIGHT = 0.0722;
+
+    private static final double CHANNEL_MAX = 255.0;
+
+    private static final double LINEAR_CHANNEL_LIMIT = 0.04045;
+
+    private static final double LINEAR_CHANNEL_DIVISOR = 12.92;
+
+    private static final double GAMMA_OFFSET = 0.055;
+
+    private static final double GAMMA_DIVISOR = 1.055;
+
+    private static final double GAMMA_EXPONENT = 2.4;
+
+    private static final double CONTRAST_FLARE = 0.05;
 
     public final boolean dark;
 
@@ -119,8 +146,8 @@ public abstract class SettingsStyle {
         this.primaryText = color(titleId);
         this.secondaryText = color(labelId);
         this.accent = color(accentId);
-        this.primaryContainer = blend(this.cardSurface, this.accent, PRIMARY_CONTAINER_TONE);
         this.secondaryContainer = secondaryContainer(this.dark, this.screenBackground, this.cardSurface, this.accent);
+        this.primaryContainer = primaryContainer(this.dark, this.cardSurface, this.accent, this.secondaryContainer);
         this.surfaceContainer = blend(this.screenBackground, this.cardSurface, SURFACE_CONTAINER_TONE);
     }
 
@@ -136,8 +163,8 @@ public abstract class SettingsStyle {
         this.accent = accent;
         this.rippleColor = rippleColor;
         this.medium = medium;
-        this.primaryContainer = blend(cardSurface, accent, PRIMARY_CONTAINER_TONE);
         this.secondaryContainer = secondaryContainer(dark, screenBackground, cardSurface, accent);
+        this.primaryContainer = primaryContainer(dark, cardSurface, accent, this.secondaryContainer);
         this.surfaceContainer = blend(screenBackground, cardSurface, SURFACE_CONTAINER_TONE);
     }
 
@@ -161,24 +188,44 @@ public abstract class SettingsStyle {
     }
 
     public LinearLayout appBar(String title, Runnable back) {
+        return appBar(title, back, null);
+    }
+
+    public LinearLayout appBar(String title, Runnable back, View action) {
         LinearLayout bar = new LinearLayout(this.context);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(dp(APP_BAR_START_PADDING_DP), 0, dp(SCREEN_INSET_DP), 0);
+        bar.setPadding(dp(APP_BAR_START_PADDING_DP), 0, dp((action != null) ? ACTION_END_PADDING_DP : SCREEN_INSET_DP),
+                0);
         bar.setMinimumHeight(dp(APP_BAR_HEIGHT_DP));
-        ImageView backButton = new ImageView(this.context);
-        backButton.setImageDrawable(backIcon(this.primaryText));
-        backButton.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int inset = dp(BACK_ICON_INSET_DP);
-        backButton.setPadding(inset, inset, inset, inset);
-        backButton.setContentDescription("Back");
-        backButton.setBackground(ripple(BACK_TOUCH_TARGET_DP / 2));
-        backButton.setOnClickListener((view) -> back.run());
-        bar.addView(backButton, new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP), dp(BACK_TOUCH_TARGET_DP)));
+        bar.addView(appBarAction(backIcon(this.primaryText), "Back", back),
+                new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP), dp(BACK_TOUCH_TARGET_DP)));
         TextView heading = text(title, BAR_TITLE_SP, this.primaryText, this.medium);
         heading.setPadding(dp(TITLE_START_PADDING_DP), 0, 0, 0);
         markHeading(heading);
-        bar.addView(heading);
+        if (action == null) {
+            bar.addView(heading);
+        } else {
+            bar.addView(heading, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            bar.addView(action, new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP), dp(BACK_TOUCH_TARGET_DP)));
+        }
         return bar;
+    }
+
+    public LargeTopAppBar largeTopAppBar(String title, Runnable back, View action) {
+        return new LargeTopAppBar(this.context, this, title, appBarAction(backIcon(this.primaryText), "Back", back),
+                action);
+    }
+
+    public View appBarAction(Drawable icon, String description, Runnable action) {
+        ImageView button = new ImageView(this.context);
+        button.setImageDrawable(icon);
+        button.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        int inset = dp(BACK_ICON_INSET_DP);
+        button.setPadding(inset, inset, inset, inset);
+        button.setContentDescription(description);
+        button.setBackground(ripple(BACK_TOUCH_TARGET_DP / 2));
+        button.setOnClickListener((view) -> action.run());
+        return button;
     }
 
     public GradientDrawable rounded(int color, int radiusDp) {
@@ -243,18 +290,58 @@ public abstract class SettingsStyle {
 
     protected abstract int backIconResource();
 
+    private static int primaryContainer(boolean dark, int cardSurface, int accent, int secondaryContainer) {
+        return (!dark && isNeutral(accent)) ? secondaryContainer : blend(cardSurface, accent, PRIMARY_CONTAINER_TONE);
+    }
+
+    private static boolean isNeutral(int color) {
+        int red = Color.red(color);
+        int green = Color.green(color);
+        int blue = Color.blue(color);
+        return Math.max(red, Math.max(green, blue)) - Math.min(red, Math.min(green, blue)) < NEUTRAL_ACCENT_CHROMA;
+    }
+
     private static int secondaryContainer(boolean dark, int screenBackground, int cardSurface, int accent) {
         return dark ? blend(cardSurface, accent, DARK_SECONDARY_CONTAINER_TONE)
                 : blend(screenBackground, accent, SECONDARY_CONTAINER_TONE);
     }
 
-    private static int blend(int from, int to, float amount) {
+    public static int blend(int from, int to, float amount) {
         return Color.rgb(mix(Color.red(from), Color.red(to), amount), mix(Color.green(from), Color.green(to), amount),
                 mix(Color.blue(from), Color.blue(to), amount));
     }
 
     private static int mix(int from, int to, float amount) {
         return Math.round(from + (to - from) * amount);
+    }
+
+    public static int colorWithAlpha(int color, int alpha) {
+        return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color));
+    }
+
+    public static int contentColorOn(int background) {
+        double luminance = relativeLuminance(background);
+        double blackContrast = (luminance + CONTRAST_FLARE) / CONTRAST_FLARE;
+        double whiteContrast = (1.0 + CONTRAST_FLARE) / (luminance + CONTRAST_FLARE);
+        return (blackContrast >= whiteContrast) ? Color.BLACK : Color.WHITE;
+    }
+
+    public static double contrastRatio(int first, int second) {
+        double firstLuminance = relativeLuminance(first);
+        double secondLuminance = relativeLuminance(second);
+        return (Math.max(firstLuminance, secondLuminance) + CONTRAST_FLARE)
+                / (Math.min(firstLuminance, secondLuminance) + CONTRAST_FLARE);
+    }
+
+    private static double relativeLuminance(int color) {
+        return RED_WEIGHT * linearChannel(Color.red(color)) + GREEN_WEIGHT * linearChannel(Color.green(color))
+                + BLUE_WEIGHT * linearChannel(Color.blue(color));
+    }
+
+    private static double linearChannel(int channel) {
+        double value = channel / CHANNEL_MAX;
+        return (value <= LINEAR_CHANNEL_LIMIT) ? value / LINEAR_CHANNEL_DIVISOR
+                : Math.pow((value + GAMMA_OFFSET) / GAMMA_DIVISOR, GAMMA_EXPONENT);
     }
 
 }

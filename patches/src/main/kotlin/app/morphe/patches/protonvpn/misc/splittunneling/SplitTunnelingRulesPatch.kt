@@ -22,8 +22,8 @@ import app.morphe.patches.shared.misc.proton.SettingsRowSpec
 import app.morphe.patches.shared.misc.proton.SettingsRowSummary
 import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.addSettingsRowMethod
-import app.morphe.patches.shared.misc.proton.forwardStub
 import app.morphe.patches.shared.misc.proton.markPatchApplied
+import app.morphe.patches.shared.misc.smali.forwardStub
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction

@@ -9,6 +9,8 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.teraboxDownloadAiFilesExtensionPatch
+import app.morphe.patches.terabox.misc.settings.markPatchApplied
+import app.morphe.patches.terabox.misc.settings.patchesSettingsPatch
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/files/AiGeneratedDownload;"
 
@@ -18,9 +20,10 @@ val downloadAiFilesPatch: Patch = patch(
     description = "Downloads files generated in TeraBox chat to the Downloads folder.",
 ) {
     compatibleWith(AppCompatibilities.TERABOX)
-    dependsOn(teraboxDownloadAiFilesExtensionPatch)
+    dependsOn(teraboxDownloadAiFilesExtensionPatch, patchesSettingsPatch)
 
     execute {
+        markPatchApplied("downloadAiFiles", downloadAiFilesPatch)
         WebViewSetupFingerprint.match().method.addInstructions(
             0,
             """

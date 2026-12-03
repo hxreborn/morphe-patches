@@ -31,6 +31,8 @@ import android.content.SharedPreferences;
 import android.util.Log;
 import app.morphe.extension.shared.Utils;
 
+import app.hxreborn.extension.duolingo.settings.AppliedPatches;
+
 @SuppressWarnings("unused")
 public final class PatchSettings {
 

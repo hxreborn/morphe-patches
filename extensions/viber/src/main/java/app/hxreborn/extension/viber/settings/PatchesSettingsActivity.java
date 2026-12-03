@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.viber.settings;
 
+import java.util.Collection;
 import java.util.List;
 
 import android.annotation.SuppressLint;
@@ -31,13 +32,10 @@ import android.view.WindowInsets;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
+import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
-import app.hxreborn.extension.viber.AppliedPatches;
-import app.hxreborn.extension.viber.AppliedPatches.AppliedPatch;
-import app.hxreborn.extension.viber.BuildConfig;
-import app.hxreborn.extension.viber.PatchSetting;
 import app.hxreborn.extension.viber.PatchSettings;
 import app.hxreborn.extension.viber.folders.StartFolder;
 
@@ -147,15 +145,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addSection(column, section, card);
         }
         column.addView(this.rows.resetButton(this::confirmReset));
-        LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, "hx_viber_ic_info", "hx_viber_ic_bundle", BuildConfig.BUNDLE_VERSION);
-        addSection(column, "About", about);
-        LinearLayout applied = this.rows.card();
-        int chevron = this.style.iconResource("hx_viber_ic_expand");
-        for (AppliedPatch patch : AppliedPatches.applied()) {
-            this.rows.expandableRow(applied, patch.icon, patch.name, patch.description, chevron);
-        }
-        addSection(column, "Applied patches", applied);
+        this.rows.addAboutSection(column, aboutRows());
         return column;
     }
 
@@ -166,7 +156,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     (change) -> showStartFolderSelection(setting, change));
             return;
         }
-        this.rows.switchRow(card, setting.icon(), setting.title(), setting.description(),
+        this.rows.patchSwitchRow(card, setting.icon(), setting.title(), setting.description(),
                 PatchSettings.isEnabled(setting.key),
                 setting(PatchSettings.DISABLED_KEY_PREFIX + setting.key, setting.restartPolicy,
                         () -> PatchSettings.isEnabled(setting.key)),
@@ -177,6 +167,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                             RestartPolicy.REQUIRED, PatchSettings::selectedBusinessChats),
                     this.businessChatSelection::show);
         }
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
     }
 
     @SuppressWarnings("DataFlowIssue")

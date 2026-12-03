@@ -24,7 +24,7 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 
-interface PageHost {
+public interface PageHost {
 
     void requestReset();
 

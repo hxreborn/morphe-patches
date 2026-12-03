@@ -6,13 +6,15 @@ package app.morphe.patches.viber.layout.polish
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
+import app.morphe.patches.viber.shared.markPatchApplied
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 @Suppress("unused")
-val hidePolishMessagePatch = patch(
+val hidePolishMessagePatch: Patch = patch(
     name = "Hide Polish message",
     description = "Hides the AI Polish message button above the message input.",
     default = false,
@@ -21,6 +23,7 @@ val hidePolishMessagePatch = patch(
     dependsOn(spoofSignaturePatch)
 
     execute {
+        markPatchApplied("hidePolishMessage", hidePolishMessagePatch)
         PolishMessagesFlagFingerprint.match().apply {
             val (_, _, flagValue) = instructionMatches
             val register = method.getInstruction<OneRegisterInstruction>(flagValue.index).registerA

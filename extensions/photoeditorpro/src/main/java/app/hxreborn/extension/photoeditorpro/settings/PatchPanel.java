@@ -21,6 +21,7 @@
 package app.hxreborn.extension.photoeditorpro.settings;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -60,8 +61,8 @@ import app.hxreborn.extension.photoeditorpro.BuildConfig;
 import app.hxreborn.extension.photoeditorpro.PatchSettings;
 import app.hxreborn.extension.photoeditorpro.trace.HttpStatus;
 import app.hxreborn.extension.photoeditorpro.trace.RequestLog;
-import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -70,9 +71,13 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 public final class PatchPanel extends PatchesSettingsDialogBase {
 
     public static final int FG = Color.parseColor("#FFFFFF");
+
     public static final int DIM = Color.parseColor("#8E8E93");
+
     public static final int NEUTRAL = Color.parseColor("#2C2C30");
+
     public static final int SURFACE = Color.parseColor("#1E1E22");
+
     public static final int MUTED = Color.parseColor("#6E6E73");
 
     static final int ACCENT = Color.parseColor("#FA2A80");
@@ -133,18 +138,6 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
 
     public static final String ICON_AI_REQUESTS = ICON_PREFIX + "requests";
 
-    private static final String ICON_SPOOF_SIGNATURE = ICON_PREFIX + "signature";
-
-    private static final String ICON_SPOOF_IOS_PLATFORM = ICON_PREFIX + "ios";
-
-    private static final String ICON_DISABLE_PUSH = ICON_PREFIX + "push_off";
-
-    private static final String ICON_SPEED_UP_AI_TOOLS = ICON_PREFIX + "speed";
-
-    private static final String ICON_APP_VERSION = ICON_PREFIX + "info";
-
-    private static final String ICON_PATCH_BUNDLE = ICON_PREFIX + "bundle";
-
     private static final int CONTENT_INSET_DP = 16;
 
     private static final int CONTENT_BOTTOM_PAD_DP = 24;
@@ -169,23 +162,12 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
 
     private static final String SPEED_UP_AI_TOOLS_KEY = "pep_speed_up_ai_tools";
 
-    private static final String[][] APPLIED = {
-            { DISABLE_PUSH_KEY, ICON_DISABLE_PUSH, disablePushNotificationsName(),
-                    disablePushNotificationsDescription() },
-            { PatchSettings.HIDE_ADS.key, ICON_HIDE_ADS, hideAdsName(), hideAdsDescription() },
-            { PatchSettings.HIDE_SHARE.key, ICON_HIDE_SHARE, hideShareOptionsName(), hideShareOptionsDescription() },
-            { PatchSettings.LOG_ENDPOINTS.key, ICON_INSPECT_AI_REQUESTS, traceAiRequestsName(),
-                    traceAiRequestsDescription() },
-            { PatchSettings.SHOW_AI_PROGRESS.key, ICON_SHOW_AI_PROGRESS, showAiProgressName(),
-                    showAiProgressDescription() },
-            { SPEED_UP_AI_TOOLS_KEY, ICON_SPEED_UP_AI_TOOLS, speedUpAiToolsName(), speedUpAiToolsDescription() },
-            { SPOOF_IOS_PLATFORM_KEY, ICON_SPOOF_IOS_PLATFORM, "Spoof iOS platform",
-                    "Sends the AI requests as the iOS app, which the server accepts without a Play Integrity "
-                            + "token." },
-            { SPOOF_SIGNATURE_KEY, ICON_SPOOF_SIGNATURE, "Spoof signature",
-                    "Spoofs the original app signature and disables the pairip client-side license check." },
-            { PatchSettings.UNLOCK_PREMIUM.key, ICON_UNLOCK_PREMIUM, unlockPremiumName(),
-                    unlockPremiumDescription() }, };
+    private static final String[][] APPLIED = { { DISABLE_PUSH_KEY, disablePushNotificationsName() },
+            { PatchSettings.HIDE_ADS.key, hideAdsName() }, { PatchSettings.HIDE_SHARE.key, hideShareOptionsName() },
+            { PatchSettings.LOG_ENDPOINTS.key, traceAiRequestsName() },
+            { PatchSettings.SHOW_AI_PROGRESS.key, showAiProgressName() },
+            { SPEED_UP_AI_TOOLS_KEY, speedUpAiToolsName() }, { SPOOF_IOS_PLATFORM_KEY, "Spoof iOS platform" },
+            { SPOOF_SIGNATURE_KEY, "Spoof signature" }, { PatchSettings.UNLOCK_PREMIUM.key, unlockPremiumName() }, };
 
     private static final Set<String> SAFE_METHODS = Set.of("GET", "HEAD", "OPTIONS", "TRACE");
 
@@ -269,15 +251,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         return null;
     }
 
-    public static String speedUpAiToolsDescription() {
-        return null;
-    }
-
     public static String disablePushNotificationsName() {
-        return null;
-    }
-
-    public static String disablePushNotificationsDescription() {
         return null;
     }
 
@@ -439,9 +413,29 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         int inset = dp(this.activity, CONTENT_INSET_DP);
         content.setPaddingRelative(inset, 0, inset, dp(this.activity, CONTENT_BOTTOM_PAD_DP));
         addSettings(content);
-        addAbout(content);
-        addAppliedPatches(content);
+        this.rows.addAboutSection(content, aboutRows());
         return content;
+    }
+
+    @Override
+    public PatchesSettingsStyle style() {
+        return this.style;
+    }
+
+    @Override
+    public PatchesSettingsRows rows() {
+        return this.rows;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        List<String> names = new ArrayList<>();
+        for (String[] patch : APPLIED) {
+            if (installed(patch[0])) {
+                names.add(patch[1]);
+            }
+        }
+        return names;
     }
 
     @Override
@@ -489,26 +483,6 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
             LinearLayout traceLabels = (LinearLayout) traceRow.getChildAt(traceRow.getChildCount() - 2);
             TextView traceSummary = (TextView) traceLabels.getChildAt(1);
             dependants.add(() -> traceSummary.setText(RequestLog.summary()));
-        }
-    }
-
-    private void addAbout(LinearLayout content) {
-        LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, ICON_APP_VERSION, ICON_PATCH_BUNDLE, BUNDLE_VERSION);
-        content.addView(this.rows.sectionHeader("About"));
-        content.addView(about);
-    }
-
-    private void addAppliedPatches(LinearLayout content) {
-        LinearLayout applied = this.rows.card();
-        for (String[] patch : APPLIED) {
-            if (installed(patch[0])) {
-                this.rows.patchRow(applied, patch[1], patch[2], patch[3]);
-            }
-        }
-        if (applied.getChildCount() > 0) {
-            content.addView(this.rows.sectionHeader("Applied patches"));
-            content.addView(applied);
         }
     }
 
@@ -594,7 +568,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
     }
 
     private void addBooleanRow(LinearLayout card, Entry entry, BooleanSetting setting, Runnable onChange) {
-        this.rows.switchRow(card, entry.icon, entry.title, entry.summary, setting.get(),
+        this.rows.patchSwitchRow(card, entry.icon, entry.title, entry.summary, setting.get(),
                 setting(setting.key, RestartPolicy.LIVE, setting::get), (checked) -> {
                     setting.save(checked);
                     onChange.run();

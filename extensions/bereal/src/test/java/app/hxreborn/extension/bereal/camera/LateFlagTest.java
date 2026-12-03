@@ -22,6 +22,7 @@ package app.hxreborn.extension.bereal.camera;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 
 import java.time.Instant;
 
@@ -53,8 +54,107 @@ public final class LateFlagTest {
 
     @After
     public void restoreDefaults() {
-        LateFlag.onMoment(null);
+        LateFlag.resetWindows();
+        OnTimeToggle.photoCaptured();
         PatchSettings.REMOVE_LATE_FLAG.save(false);
+    }
+
+    @Test
+    public void keepsTheCaptureTimeWhenThisPostIsSetToLate() {
+        // given
+        LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
+        OnTimeToggle.choose(false);
+        final Timestamp late = new Timestamp(END.plusSeconds(3600));
+
+        // when
+        final Object sent = LateFlag.takenAt(late, true);
+
+        // then
+        assertSame(late, sent);
+    }
+
+    @Test
+    public void keepsTheCaptureTimeWithTheSettingOffEvenIfOnTimeWasChosen() {
+        // given
+        PatchSettings.REMOVE_LATE_FLAG.save(false);
+        LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
+        OnTimeToggle.choose(true);
+        final Timestamp late = new Timestamp(END.plusSeconds(3600));
+
+        // when
+        final Object sent = LateFlag.takenAt(late, true);
+
+        // then
+        assertSame(late, sent);
+    }
+
+    @Test
+    public void startsEachPhotoAsOnTime() {
+        // given
+        OnTimeToggle.choose(false);
+
+        // when
+        OnTimeToggle.photoCaptured();
+
+        // then
+        assertTrue(OnTimeToggle.sendsOnTime());
+    }
+
+    @Test
+    public void offersTheChoiceOnlyAfterTheWindow() {
+        // given
+        LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
+
+        // then
+        assertFalse(LateFlag.isLate(START.plusSeconds(30)));
+        assertTrue(LateFlag.isLate(END.plusSeconds(3600)));
+    }
+
+    @Test
+    public void offersTheChoiceFromTheTimerBeforeSend() {
+        // given
+        LateFlag.onTimer(START.toEpochMilli(), END.toEpochMilli());
+
+        // then
+        assertFalse(LateFlag.isLate(START.plusSeconds(30)));
+        assertTrue(LateFlag.isLate(END.plusSeconds(3600)));
+    }
+
+    @Test
+    public void followsTheTimerWhenItShowsANewerMoment() {
+        // given
+        LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
+        LateFlag.takenAt(new Timestamp(END.plusSeconds(3600)), true);
+        final Instant nextStart = START.plusSeconds(86400);
+
+        // when
+        LateFlag.onTimer(nextStart.toEpochMilli(), nextStart.plusSeconds(120).toEpochMilli());
+
+        // then
+        assertTrue(LateFlag.isLate(nextStart.plusSeconds(3600)));
+    }
+
+    @Test
+    public void ignoresATimerWithoutAWindow() {
+        // when
+        LateFlag.onTimer(END.toEpochMilli(), START.toEpochMilli());
+
+        // then
+        assertFalse(LateFlag.isLate(END.plusSeconds(3600)));
+    }
+
+    @Test
+    public void offersTheChoiceAgainForTheNextMoment() {
+        // given
+        LateFlag.onMoment(new Moment(new Timestamp(START), new Timestamp(END)));
+        LateFlag.takenAt(new Timestamp(END.plusSeconds(3600)), true);
+        final Instant nextStart = START.plusSeconds(86400);
+
+        // when
+        LateFlag.onMoment(new Moment(new Timestamp(nextStart), new Timestamp(nextStart.plusSeconds(120))));
+
+        // then
+        assertTrue(LateFlag.isLate(nextStart.plusSeconds(3600)));
     }
 
     @Test
@@ -68,6 +168,36 @@ public final class LateFlagTest {
         // then
         assertFalse(sent.value.isBefore(START));
         assertFalse(sent.value.isAfter(END));
+    }
+
+    @Test
+    public void movesALateCaptureIntoTheTimerWindowBeforeTheLateCheck() {
+        // given
+        LateFlag.onTimer(START.toEpochMilli(), END.toEpochMilli());
+        OnTimeToggle.choose(true);
+
+        // when
+        final Timestamp sent = (Timestamp) LateFlag.takenAt(new Timestamp(END.plusSeconds(3600)), true);
+
+        // then
+        assertFalse(sent.value.isBefore(START));
+        assertFalse(sent.value.isAfter(END));
+    }
+
+    @Test
+    public void movesALateCaptureIntoTheMomentWindowWhenItIsNewerThanTheTimer() {
+        // given
+        LateFlag.onTimer(START.toEpochMilli(), END.toEpochMilli());
+        final Instant nextStart = START.plusSeconds(86400);
+        final Instant nextEnd = nextStart.plusSeconds(120);
+        LateFlag.onMoment(new Moment(new Timestamp(nextStart), new Timestamp(nextEnd)));
+
+        // when
+        final Timestamp sent = (Timestamp) LateFlag.takenAt(new Timestamp(nextEnd.plusSeconds(3600)), true);
+
+        // then
+        assertFalse(sent.value.isBefore(nextStart));
+        assertFalse(sent.value.isAfter(nextEnd));
     }
 
     @Test

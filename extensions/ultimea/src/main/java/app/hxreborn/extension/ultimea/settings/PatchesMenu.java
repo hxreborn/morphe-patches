@@ -27,14 +27,11 @@ import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 
-import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
+import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
-import app.hxreborn.extension.ultimea.AppliedPatches;
 
 @SuppressWarnings("unused")
 public final class PatchesMenu {
-
-    public static final String SETTINGS_ROW_TITLE = "hxreborn patches";
 
     private static WeakReference<Activity> resumedActivity = new WeakReference<>(null);
 

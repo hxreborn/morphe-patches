@@ -33,8 +33,8 @@ import android.app.Activity;
 import android.content.Context;
 import android.util.Log;
 
-import app.hxreborn.extension.ultimea.AppliedPatches;
 import app.hxreborn.extension.ultimea.PatchSettings;
+import app.hxreborn.extension.ultimea.settings.AppliedPatches;
 
 @SuppressWarnings("unused")
 public final class AccentColor {

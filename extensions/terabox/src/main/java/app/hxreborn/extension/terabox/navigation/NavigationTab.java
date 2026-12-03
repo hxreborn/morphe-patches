@@ -23,8 +23,8 @@ package app.hxreborn.extension.terabox.navigation;
 import java.util.Arrays;
 import java.util.Locale;
 
-import app.hxreborn.extension.terabox.AppliedPatches;
 import app.hxreborn.extension.terabox.PatchSettings;
+import app.hxreborn.extension.terabox.settings.AppliedPatches;
 
 @SuppressWarnings("unused")
 public enum NavigationTab {

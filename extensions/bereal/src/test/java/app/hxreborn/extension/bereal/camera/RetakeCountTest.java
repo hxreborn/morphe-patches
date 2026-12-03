@@ -28,7 +28,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import android.content.Intent;
 import app.hxreborn.extension.bereal.PatchSettings;
-import app.hxreborn.extension.bereal.settings.RetakeCountActivity;
 import app.morphe.extension.shared.Utils;
 import org.junit.After;
 import org.junit.Before;

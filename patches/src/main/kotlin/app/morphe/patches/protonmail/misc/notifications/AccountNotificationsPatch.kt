@@ -17,8 +17,8 @@ import app.morphe.patches.protonmail.shared.uniffiCallsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.protonAccountNotificationsExtensionPatch
 import app.morphe.patches.shared.misc.proton.MAIL_SETTINGS_CLASS
-import app.morphe.patches.shared.misc.proton.forwardStub
 import app.morphe.patches.shared.misc.proton.markPatchApplied
+import app.morphe.patches.shared.misc.smali.forwardStub
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/protonmail/notifications/AccountNotifications;"
 

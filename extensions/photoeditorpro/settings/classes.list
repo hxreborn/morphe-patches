@@ -11,7 +11,7 @@ app/hxreborn/extension/photoeditorpro/trace/LiveOverlay
 app/hxreborn/extension/photoeditorpro/trace/LiveOverlay$1
 app/hxreborn/extension/photoeditorpro/trace/LiveOverlay$Linger
 app/hxreborn/extension/photoeditorpro/trace/LiveOverlay$Position
-app/hxreborn/extension/photoeditorpro/PatchApplication
+app/hxreborn/extension/photoeditorpro/settings/PatchApplication
 app/hxreborn/extension/photoeditorpro/settings/PatchPanel
 app/hxreborn/extension/photoeditorpro/settings/PatchPanel$1
 app/hxreborn/extension/photoeditorpro/settings/PatchPanel$Entry

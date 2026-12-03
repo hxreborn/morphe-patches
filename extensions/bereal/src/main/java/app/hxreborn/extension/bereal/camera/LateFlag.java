@@ -42,6 +42,8 @@ public final class LateFlag {
 
     private static volatile MomentWindow window;
 
+    private static volatile MomentWindow timerWindow;
+
     private LateFlag() {
     }
 
@@ -83,8 +85,11 @@ public final class LateFlag {
                 || !PatchSettings.REMOVE_LATE_FLAG.get()) {
             return original;
         }
-        final MomentWindow current = window;
+        final MomentWindow current = newer(window, timerWindow);
         if (current == null) {
+            return original;
+        }
+        if (!OnTimeToggle.sendsOnTime()) {
             return original;
         }
         final Instant takenAt = instantValue(original);
@@ -101,6 +106,42 @@ public final class LateFlag {
             onTime = current.end;
         }
         return timestampOf(onTime);
+    }
+
+    static boolean isLate(Instant now) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return false;
+        }
+        final MomentWindow current = newer(window, timerWindow);
+        return current != null && now.isAfter(current.end.plusSeconds(LATE_GRACE_SECONDS));
+    }
+
+    public static void onTimer(long createdAtMillis, long expiresAtMillis) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || createdAtMillis <= 0
+                || expiresAtMillis <= createdAtMillis) {
+            return;
+        }
+        final MomentWindow current = timerWindow;
+        if (current != null && current.start.toEpochMilli() == createdAtMillis
+                && current.end.toEpochMilli() == expiresAtMillis) {
+            return;
+        }
+        timerWindow = new MomentWindow(Instant.ofEpochMilli(createdAtMillis), Instant.ofEpochMilli(expiresAtMillis));
+    }
+
+    private static MomentWindow newer(MomentWindow first, MomentWindow second) {
+        if (first == null) {
+            return second;
+        }
+        if (second == null) {
+            return first;
+        }
+        return second.start.isAfter(first.start) ? second : first;
+    }
+
+    static void resetWindows() {
+        window = null;
+        timerWindow = null;
     }
 
     private static Instant instantOf(Object timestamp) {

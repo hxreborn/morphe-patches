@@ -23,8 +23,8 @@ package app.hxreborn.extension.terabox.navigation;
 import android.content.Context;
 import android.view.View;
 import android.widget.FrameLayout;
-import app.hxreborn.extension.terabox.EveryPatchApplied;
 import app.hxreborn.extension.terabox.PatchSettings;
+import app.hxreborn.extension.terabox.settings.EveryPatchApplied;
 import app.morphe.extension.shared.Utils;
 
 import org.junit.After;

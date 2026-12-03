@@ -63,7 +63,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.readera.PatchSettings;
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 
 @SuppressWarnings("unused")

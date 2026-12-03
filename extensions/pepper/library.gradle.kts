@@ -13,4 +13,6 @@ extensions.configure<com.android.build.api.dsl.LibraryExtension> {
 dependencies {
     add("compileOnly", project(":extensions:shared"))
     add("compileOnly", catalog.findLibrary("kotlin-stdlib").get())
+    add("testImplementation", project(":extensions:shared"))
+    add("testImplementation", testFixtures(project(":extensions:shared")))
 }

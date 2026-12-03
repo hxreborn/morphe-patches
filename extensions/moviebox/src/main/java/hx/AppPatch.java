@@ -28,6 +28,8 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import hx.background.StoppedWorkers;
+import hx.downloads.SaveDownloads;
 import hx.gateway.BuildTag;
 import hx.gateway.BuildTagInterceptor;
 import hx.gateway.ClientAddressInterceptor;
@@ -169,6 +171,8 @@ public final class AppPatch {
 
         private boolean hotPatchesChecked;
 
+        private boolean featuresInstalled;
+
         private HostConfig hostConfig;
 
         private BuildTag buildTag;
@@ -205,6 +209,9 @@ public final class AppPatch {
         private boolean tryInstall() {
             if (!this.hotPatchesChecked) {
                 this.hotPatchesChecked = removeHotPatches();
+            }
+            if (!this.featuresInstalled) {
+                this.featuresInstalled = installFeatures();
             }
             if (this.hostConfig == null && !readHostConfig()) {
                 return false;
@@ -259,6 +266,24 @@ public final class AppPatch {
                 return true;
             } catch (ReflectiveOperationException | RuntimeException ex) {
                 Log.w(Logs.TAG, "hot patches not checked: " + ex);
+                return false;
+            }
+        }
+
+        private boolean installFeatures() {
+            if (!isMainProcess()) {
+                return true;
+            }
+            try {
+                Context context = InstalledApp.context();
+                if (context == null) {
+                    return false;
+                }
+                SaveDownloads.installIfEnabled(context);
+                StoppedWorkers.cancelIfEnabled(context);
+                return true;
+            } catch (ReflectiveOperationException ex) {
+                Log.w(Logs.TAG, "patch features not installed: " + ex);
                 return false;
             }
         }

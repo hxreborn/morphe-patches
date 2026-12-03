@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.hxreborn.extension.tradingview.PatchSettings;
-import app.hxreborn.extension.tradingview.PatchSwitch;
+import app.hxreborn.extension.tradingview.settings.PatchSwitch;
 
 @SuppressWarnings("unused")
 public final class SymbolTabs {

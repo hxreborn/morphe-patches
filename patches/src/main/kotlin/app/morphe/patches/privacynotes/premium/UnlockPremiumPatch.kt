@@ -10,7 +10,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.morpheLibraryCoreExtensionPatch
 import app.morphe.patches.shared.misc.extension.privacynotesUnlockPremiumExtensionPatch
 
-private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/privacynotes/ProUnlock;"
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/privacynotes/premium/ProUnlock;"
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(

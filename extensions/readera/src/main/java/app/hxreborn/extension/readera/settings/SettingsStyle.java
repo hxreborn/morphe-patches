@@ -32,8 +32,6 @@ import app.hxreborn.extension.readera.theme.AppTheme;
 
 public final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
-    static final float BAR_TITLE_SP = 20f;
-
     static final float ROW_TITLE_SP = 16f;
 
     static final float BODY_SP = 13f;
@@ -48,8 +46,6 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
 
     private static final int TOUCH_TARGET_DP = 48;
 
-    private static final int APP_BAR_BACKGROUND = 0xFF005C75;
-
     private static final int SCREEN_BACKGROUND = 0xFF051E25;
 
     private static final int CARD_SURFACE = 0xFF1C3239;
@@ -62,8 +58,6 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
 
     private static final int RIPPLE = 0x33FFFFFF;
 
-    private static final int AMOLED_APP_BAR_BACKGROUND = 0xFF0B0B0B;
-
     private static final int AMOLED_SCREEN_BACKGROUND = Color.BLACK;
 
     private static final int AMOLED_CARD_SURFACE = 0xFF171717;
@@ -71,8 +65,6 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
     private static final int AMOLED_MENU_SURFACE = 0xFF262626;
 
     private static final int AMOLED_SECONDARY_TEXT = 0xFFBDBDBD;
-
-    final int appBarBackground;
 
     final int menuSurface;
 
@@ -88,7 +80,6 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
                 amoled ? AMOLED_SECONDARY_TEXT : SECONDARY_TEXT, AccentColor.menuAccent(), RIPPLE,
                 Typeface.create("sans-serif-medium", Typeface.NORMAL));
         this.context = context;
-        this.appBarBackground = amoled ? AMOLED_APP_BAR_BACKGROUND : APP_BAR_BACKGROUND;
         this.menuSurface = amoled ? AMOLED_MENU_SURFACE : MENU_SURFACE;
     }
 

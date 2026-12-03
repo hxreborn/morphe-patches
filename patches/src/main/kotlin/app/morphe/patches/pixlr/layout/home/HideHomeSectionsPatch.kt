@@ -11,7 +11,7 @@ import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.pixlrHideHomeSectionsExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/pixlr/HomeSection;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/pixlr/home/HomeSection;"
 
 private enum class HomeSection(
     val sectionName: String,

@@ -22,7 +22,7 @@ package app.hxreborn.extension.proton.settings;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -41,6 +41,7 @@ import app.hxreborn.extension.proton.materialswitch.MaterialSwitches;
 import app.hxreborn.extension.proton.theme.AmoledTheme;
 import app.hxreborn.extension.proton.theme.PatchesTheme;
 import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
+import app.hxreborn.extension.shared.patchesmenu.LargeTopAppBar;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
@@ -73,10 +74,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     private static final String RESET_FAILED = "Couldn't reset. Try again.";
 
-    private static final String ABOUT_TITLE = "About";
-
-    private static final String APPLIED_PATCHES_TITLE = "Applied patches";
-
     private int screenBackgroundColor;
 
     private int cardBackgroundColor;
@@ -86,6 +83,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     private int textWeakColor;
 
     private ScrollView content;
+
+    private LargeTopAppBar largeTopAppBar;
 
     @Override
     protected void attachBaseContext(Context base) {
@@ -103,7 +102,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         final int backgroundNormColor = PatchesTheme.backgroundNorm(this);
         this.screenBackgroundColor = (AmoledTheme.isEnabled() && PatchesTheme.isDark(backgroundNormColor)) ? Color.BLACK
                 : backgroundNormColor;
-        final int secondaryColor = PatchesTheme.backgroundSecondary(this);
+        final int secondaryColor = PatchesTheme.compositeOver(PatchesTheme.backgroundSecondary(this),
+                backgroundNormColor);
         this.cardBackgroundColor = (Color.red(secondaryColor) + Color.green(secondaryColor)
                 + Color.blue(secondaryColor) < BLACK_CARD_CHANNEL_SUM) ? RAISED_DARK_SURFACE : secondaryColor;
         this.textNormColor = PatchesTheme.textNorm(this);
@@ -167,9 +167,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     ScrollView prepareScreen(LinearLayout screen) {
         screen.setBackgroundColor(this.screenBackgroundColor);
         screen.setPadding(0, systemBarHeight("status_bar_height", 24), 0, systemBarHeight("navigation_bar_height", 0));
-        screen.addView(style().appBar(PatchesMenu.SETTINGS_ROW_TITLE, this::finish));
         this.content = new ScrollView(this);
         style().fadeScrollEdges(this.content);
+        this.largeTopAppBar = addLargeTopAppBar(screen, this.content);
         return this.content;
     }
 
@@ -180,6 +180,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         }
 
         this.content.removeAllViews();
+        rows().patchStates().clear();
         final LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(dp(SCREEN_INSET_DP), dp(SCREEN_TOP_PADDING_DP), dp(SCREEN_INSET_DP),
@@ -203,7 +204,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         final List<View> appearanceRows = new ArrayList<>();
         addAccentColorRows(this, appearanceRows);
         if (AmoledTheme.isPatched()) {
-            appearanceRows.add(switchRow(PatchesIcons.DARK_MODE, AppliedPatches.amoledDarkThemeName(),
+            appearanceRows.add(patchSwitchRow(PatchesIcons.DARK_MODE, AppliedPatches.amoledDarkThemeName(),
                     AppliedPatches.amoledDarkThemeDescription(), AmoledTheme.isEnabled(),
                     setting(AmoledTheme.KEY, RestartPolicy.REQUIRED, AmoledTheme::isEnabled), (enabled) -> {
                         AmoledTheme.setEnabled(enabled);
@@ -211,14 +212,14 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
                     }));
             if (AmoledTheme.isEnabled()) {
                 appearanceRows.add(switchRow(PatchesIcons.BRIGHTNESS_MEDIUM, "Dim raised surfaces",
-                        "Dims bars, cards, buttons and sheets.", AmoledTheme.isDimRaisedSurfacesEnabled(),
+                        "Dims bars, cards, banners and sheets.", AmoledTheme.isDimRaisedSurfacesEnabled(),
                         setting(AmoledTheme.DIM_RAISED_SURFACES_KEY, RestartPolicy.REQUIRED,
                                 () -> PatchSettings.isEnabled(AmoledTheme.DIM_RAISED_SURFACES_KEY, false)),
                         (enabled) -> AmoledTheme.setDimRaisedSurfacesEnabled(enabled)));
             }
         }
         if (MaterialSwitches.isPatched()) {
-            appearanceRows.add(switchRow(PatchesIcons.TOGGLE_ON, AppliedPatches.materialSwitchesName(),
+            appearanceRows.add(patchSwitchRow(PatchesIcons.TOGGLE_ON, AppliedPatches.materialSwitchesName(),
                     AppliedPatches.materialSwitchesDescription(), MaterialSwitches.isEnabled(),
                     setting(MaterialSwitches.KEY, RestartPolicy.REQUIRED, MaterialSwitches::isEnabled),
                     (enabled) -> MaterialSwitches.setEnabled(enabled)));
@@ -228,11 +229,15 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
         column.addView(rows().resetButton(this::confirmSettingsReset));
 
-        addAbout(column);
-        addAppliedPatches(column);
+        rows().addAboutSection(column, aboutRows());
 
-        this.content.addView(column,
+        this.content.addView(this.largeTopAppBar.wrapWithLargeTitle(column),
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    @Override
+    public Set<String> appliedPatchNames() {
+        return AppliedPatches.appliedNames();
     }
 
     public static void addUpgradePromotionRows(PatchesSettingsActivity activity, List<View> rows) {
@@ -260,6 +265,14 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         return switchRow(iconName, title, summary, checked, change, onChange, true);
     }
 
+    @Override
+    public View patchSwitchRow(String iconName, String patchName, String summary, boolean checked,
+            RestartSetting change, CheckedChangeListener onChange) {
+        final LinearLayout scratch = rows().card();
+        rows().patchSwitchRow(scratch, iconName, patchName, summary, checked, change, onChange::onCheckedChanged);
+        return detach(scratch);
+    }
+
     private View switchRow(String iconName, String title, String summary, boolean checked, RestartSetting change,
             final CheckedChangeListener onChange, boolean enabled) {
         final LinearLayout scratch = rows().card();
@@ -271,6 +284,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
             disable(row);
         }
         return row;
+    }
+
+    @Override
+    public void reportPatchState(String patchName, boolean active) {
+        rows().patchStates().report(patchName, active);
     }
 
     public int textNormColor() {
@@ -317,10 +335,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         return detach(scratch);
     }
 
-    public app.hxreborn.extension.shared.patchesmenu.SettingsStyle menuStyle() {
-        return style();
-    }
-
     public int dp(int value) {
         return PatchesTheme.dpToPx(this, value);
     }
@@ -346,32 +360,16 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         }
 
         column.addView(rows().sectionHeader(title));
+        addCard(column, sectionRows);
+    }
+
+    private void addCard(LinearLayout column, List<View> cardRows) {
         final LinearLayout group = rows().card();
-        for (View row : sectionRows) {
+        for (View row : cardRows) {
             rows().addRow(group, row);
         }
-        column.addView(group);
-    }
-
-    private void addAbout(LinearLayout column) {
-        column.addView(rows().sectionHeader(ABOUT_TITLE));
-        final LinearLayout group = rows().card();
-        rows().versionRows(group, PatchesIcons.INFO, PatchesIcons.EXTENSION, PatchesMenu.bundleVersion());
-        column.addView(group);
-    }
-
-    private void addAppliedPatches(LinearLayout column) {
-        final Map<String, String> applied = AppliedPatches.iconsByName();
-        if (applied.isEmpty()) {
-            return;
-        }
-
-        column.addView(rows().sectionHeader(APPLIED_PATCHES_TITLE));
-        final LinearLayout group = rows().card();
-        for (Map.Entry<String, String> patch : applied.entrySet()) {
-            rows().patchRow(group, patch.getValue(), patch.getKey(), null);
-        }
-        column.addView(group);
+        column.addView(group, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     private void confirmSettingsReset() {

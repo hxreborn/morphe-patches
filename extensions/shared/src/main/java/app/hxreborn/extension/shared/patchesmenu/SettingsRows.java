@@ -20,17 +20,14 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
+import java.util.List;
+
 import android.content.Context;
-import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -38,11 +35,10 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 public abstract class SettingsRows {
 
-    private static final String LOG_TAG = "hxPatchesMenu";
+    public static final String LOG_TAG = "hxPatchesMenu";
 
     private static final int SECTION_HEADER_START_PADDING_DP = 16;
 
@@ -108,9 +104,9 @@ public abstract class SettingsRows {
 
     private static final int RESET_BUTTON_TOP_MARGIN_DP = 24;
 
-    private static final float VALUE_MAX_WIDTH_FRACTION = 0.3f;
+    private static final int ABOUT_CARD_TOP_MARGIN_DP = 24;
 
-    private static final int PRESSED_ALPHA = 0x1F;
+    private static final float VALUE_MAX_WIDTH_FRACTION = 0.3f;
 
     private static final int DISABLED_ICON_ALPHA = 97;
 
@@ -120,34 +116,18 @@ public abstract class SettingsRows {
 
     private static final String RESET_PREFIX = "Reset ";
 
-    private static final String APP_VERSION_TITLE = "App version";
-
-    private static final String BUNDLE_TITLE = "Patch bundle";
-
-    private static final String VERSION_CLIP_LABEL = "Version info";
-
-    private static final String VERSION_COPIED = "Copied version info";
-
-    private static final String BUNDLE_MESSAGE = "Hi from hxreborn. Thanks for patching!";
-
-    private static final int BUNDLE_MESSAGE_TAPS = 7;
-
-    private static final int BUNDLE_COUNTDOWN_TAPS = 4;
-
     private final Context context;
 
     private final SettingsStyle style;
 
     private final int pressed;
 
-    private int bundleTaps;
-
-    private Toast toast;
+    private final PatchStates patchStates = new PatchStates();
 
     protected SettingsRows(Context context, SettingsStyle style) {
         this.context = context;
         this.style = style;
-        this.pressed = (style.primaryText & 0x00FFFFFF) | (PRESSED_ALPHA << 24);
+        this.pressed = (style.primaryText & 0x00FFFFFF) | (SettingsStyle.PRESSED_ALPHA << 24);
     }
 
     public TextView sectionHeader(String title) {
@@ -197,6 +177,27 @@ public abstract class SettingsRows {
             listener.onChanged(enabled);
             setting.changed();
         });
+    }
+
+    public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String description,
+            boolean checked, RestartSetting setting, SwitchChangeListener listener) {
+        return patchSwitchRow(card, iconId, patchName, patchName, description, checked, setting, listener);
+    }
+
+    public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String title,
+            String description, boolean checked, RestartSetting setting, SwitchChangeListener listener) {
+        this.patchStates.trackSwitch(patchName, setting);
+        return switchRow(card, iconId, title, description, checked, setting, listener);
+    }
+
+    public LinearLayout patchSwitchRow(LinearLayout card, String iconName, String patchName, String description,
+            boolean checked, RestartSetting setting, SwitchChangeListener listener) {
+        this.patchStates.trackSwitch(patchName, setting);
+        return switchRow(card, iconName, patchName, description, checked, setting, listener);
+    }
+
+    public PatchStates patchStates() {
+        return this.patchStates;
     }
 
     public void choiceRow(LinearLayout card, int iconId, String title, String description, RestartSetting setting,
@@ -293,24 +294,18 @@ public abstract class SettingsRows {
         valueRow(card, this.style.iconResource(iconName), label, value);
     }
 
-    public void versionRows(LinearLayout card, int infoIconId, int bundleIconId, String bundleVersion) {
-        String appVersion = appVersion();
-        String versionInfo = this.context.getApplicationInfo().loadLabel(this.context.getPackageManager()) + " "
-                + appVersion + ", patches " + bundleVersion;
-        LinearLayout version = baseRow(card, infoIconId);
-        addTitleAndText(version, APP_VERSION_TITLE, appVersion, valueSizeSp());
-        version.setOnClickListener((view) -> {
-            this.bundleTaps = 0;
-            copyVersionInfo(versionInfo);
-        });
-        LinearLayout bundle = baseRow(card, bundleIconId);
-        addTitleAndText(bundle, BUNDLE_TITLE, bundleVersion, valueSizeSp());
-        bundle.setOnClickListener((view) -> countBundleTap(versionInfo));
-    }
-
-    public void versionRows(LinearLayout card, String infoIconName, String bundleIconName, String bundleVersion) {
-        versionRows(card, this.style.iconResource(infoIconName), this.style.iconResource(bundleIconName),
-                bundleVersion);
+    public void addAboutSection(LinearLayout column, List<View> aboutRows) {
+        if (aboutRows.isEmpty()) {
+            return;
+        }
+        LinearLayout about = card();
+        for (View row : aboutRows) {
+            addRow(about, row);
+        }
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = this.style.dp(ABOUT_CARD_TOP_MARGIN_DP);
+        column.addView(about, params);
     }
 
     public void patchRow(LinearLayout card, String title, String description) {
@@ -323,41 +318,6 @@ public abstract class SettingsRows {
 
     public void patchRow(LinearLayout card, int iconId, String title, String description) {
         addTitleAndDescription(baseRow(card, iconId), title, description);
-    }
-
-    public void expandableRow(LinearLayout card, String title, String description, int chevronIcon) {
-        expandableRow(card, 0, title, description, chevronIcon);
-    }
-
-    public void expandableRow(LinearLayout card, String iconName, String title, String description, int chevronIcon) {
-        expandableRow(card, this.style.iconResource(iconName), title, description, chevronIcon);
-    }
-
-    public void expandableRow(LinearLayout card, int iconId, String title, String description, int chevronIcon) {
-        LinearLayout row = baseRow(card, iconId);
-        LinearLayout labels = new LinearLayout(this.context);
-        labels.setOrientation(LinearLayout.VERTICAL);
-        labels.addView(this.style.text(title, TITLE_SP, this.style.primaryText, null));
-        TextView details = this.style.text(description, rowDescriptionSizeSp(), this.style.secondaryText, null);
-        details.setSingleLine(false);
-        details.setEllipsize(null);
-        details.setVisibility(View.GONE);
-        labels.addView(details);
-        row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        ImageView chevron = addTrailingIcon(row, this.style.hostIcon(chevronIcon, this.style.secondaryText));
-        boolean hasDescription = hasText(description);
-        chevron.setVisibility(hasDescription ? View.VISIBLE : View.GONE);
-        row.setContentDescription(hasDescription ? title + ". Collapsed." : title);
-        labels.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-        row.setFocusable(hasDescription);
-        if (hasDescription) {
-            row.setOnClickListener((view) -> {
-                boolean expanding = details.getVisibility() == View.GONE;
-                details.setVisibility(expanding ? View.VISIBLE : View.GONE);
-                chevron.setRotation(expanding ? 180f : 0f);
-                row.setContentDescription(expanding ? title + ". Expanded. " + description : title + ". Collapsed.");
-            });
-        }
     }
 
     public void sliderRow(LinearLayout card, SliderSetting slider, RestartSetting setting, Runnable onChange) {
@@ -599,50 +559,6 @@ public abstract class SettingsRows {
         boolean changed = slider.isSupported() && progress != slider.defaultValue();
         reset.setEnabled(changed);
         reset.setImageAlpha(changed ? ENABLED_ICON_ALPHA : DISABLED_ICON_ALPHA);
-    }
-
-    private String appVersion() {
-        try {
-            String name = this.context.getPackageManager().getPackageInfo(this.context.getPackageName(), 0).versionName;
-            return (name != null) ? name : "";
-        } catch (PackageManager.NameNotFoundException ex) {
-            Log.w(LOG_TAG, "Package info lookup failed", ex);
-            return "";
-        }
-    }
-
-    private void countBundleTap(String versionInfo) {
-        this.bundleTaps++;
-        if (this.bundleTaps >= BUNDLE_MESSAGE_TAPS) {
-            this.bundleTaps = 0;
-            showToast(BUNDLE_MESSAGE);
-            return;
-        }
-        if (this.bundleTaps >= BUNDLE_COUNTDOWN_TAPS) {
-            int remaining = BUNDLE_MESSAGE_TAPS - this.bundleTaps;
-            showToast(remaining + ((remaining == 1) ? " more tap" : " more taps"));
-            return;
-        }
-        copyVersionInfo(versionInfo);
-    }
-
-    private void copyVersionInfo(String versionInfo) {
-        ClipboardManager clipboard = this.context.getSystemService(ClipboardManager.class);
-        if (clipboard == null) {
-            return;
-        }
-        clipboard.setPrimaryClip(ClipData.newPlainText(VERSION_CLIP_LABEL, versionInfo));
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            showToast(VERSION_COPIED);
-        }
-    }
-
-    private void showToast(String text) {
-        if (this.toast != null) {
-            this.toast.cancel();
-        }
-        this.toast = Toast.makeText(this.context, text, Toast.LENGTH_SHORT);
-        this.toast.show();
     }
 
     private static boolean hasText(String value) {

@@ -28,7 +28,7 @@ import android.os.Bundle;
 import android.util.Log;
 
 import app.hxreborn.extension.pepper.PatchSettings;
-import app.hxreborn.extension.shared.ActivityCallbacksAdapter;
+import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 
 @TargetApi(Build.VERSION_CODES.S)
 final class AccentActivities extends ActivityCallbacksAdapter {

@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.pepper.settings;
 
+import java.util.Collection;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -37,14 +39,15 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import app.hxreborn.extension.pepper.BuildConfig;
 import app.hxreborn.extension.pepper.PatchSettings;
+import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
@@ -58,14 +61,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String ACCENT_DESCRIPTION = "Uses your system palette for the app accent.";
 
     private static final String ACCENT_UNSUPPORTED = "Requires Android 12 or later";
-
-    private static final String ABOUT_TITLE = "About";
-
-    private static final String APPLIED_TITLE = "Applied patches";
-
-    private static final String INFO_ICON = "hx_pepper_ic_info";
-
-    private static final String BUNDLE_ICON = "hx_pepper_ic_extension";
 
     private static final int SCREEN_INSET_DP = 16;
 
@@ -175,18 +170,23 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (column.getChildCount() > 0) {
             addResetButton(column);
         }
-        LinearLayout about = this.rows.card();
-        this.rows.versionRows(about, INFO_ICON, BUNDLE_ICON, BuildConfig.BUNDLE_VERSION);
-        addSection(column, ABOUT_TITLE, about);
-        LinearLayout applied = this.rows.card();
-        for (String key : AppliedPatches.keys()) {
-            String name = AppliedPatches.name(key);
-            if (name != null) {
-                this.rows.patchRow(applied, AppliedPatches.icon(key), name, AppliedPatches.description(key));
-            }
-        }
-        addSection(column, APPLIED_TITLE, applied);
+        this.rows.addAboutSection(column, aboutRows());
         return column;
+    }
+
+    @Override
+    public PatchesSettingsStyle style() {
+        return this.style;
+    }
+
+    @Override
+    public PatchesSettingsRows rows() {
+        return this.rows;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {
@@ -220,11 +220,17 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private void addAccentRow(LinearLayout card) {
         boolean supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+        RestartSetting accent = setting(PatchSettings.MATERIAL_YOU, RestartPolicy.REQUIRED,
+                () -> PatchSettings.materialYou(this.activity));
+        String patchName = AppliedPatches.name(AppliedPatches.MATERIAL_YOU_ACCENT);
+        if (supported) {
+            this.rows.patchStates().trackSwitch(patchName, accent);
+        } else {
+            this.rows.patchStates().report(patchName, false);
+        }
         LinearLayout row = this.rows.switchRow(card, ACCENT_ICON, ACCENT_TITLE,
                 supported ? ACCENT_DESCRIPTION : ACCENT_UNSUPPORTED,
-                supported && PatchSettings.materialYou(this.activity), setting(PatchSettings.MATERIAL_YOU,
-                        RestartPolicy.REQUIRED, () -> PatchSettings.materialYou(this.activity)),
-                (checked) -> {
+                supported && PatchSettings.materialYou(this.activity), accent, (checked) -> {
                     boolean previous = PatchSettings.materialYou(this.activity);
                     if (!PatchSettings.setMaterialYou(this.activity, checked)) {
                         PatchSettings.setMaterialYou(this.activity, previous);

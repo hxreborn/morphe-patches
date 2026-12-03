@@ -25,15 +25,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.Switch;
-import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
     private static final int CONTROL_TOUCH_TARGET_DP = 48;
-
-    private static final int ROW_VERTICAL_PADDING_DP = 14;
 
     private final Context context;
 
@@ -82,20 +79,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     private void describeRow(LinearLayout row, String title, String description) {
         row.setContentDescription(title + ". " + description);
         row.getChildAt(1).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-    }
-
-    void textRow(LinearLayout card, String title) {
-        if (card.getChildCount() > 0) {
-            View divider = new View(this.context);
-            divider.setBackgroundColor(this.style.screenBackground);
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1);
-            params.setMarginStart(this.style.dp(SettingsStyle.SCREEN_INSET_DP));
-            card.addView(divider, params);
-        }
-        TextView text = this.style.text(title, SettingsStyle.BODY_SP, this.style.primaryText, this.style.regular);
-        text.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP),
-                this.style.dp(SettingsStyle.SCREEN_INSET_DP), this.style.dp(ROW_VERTICAL_PADDING_DP));
-        card.addView(text);
     }
 
 }

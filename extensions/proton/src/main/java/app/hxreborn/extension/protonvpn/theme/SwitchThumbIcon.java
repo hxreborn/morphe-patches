@@ -29,7 +29,7 @@ import app.morphe.extension.shared.Utils;
 
 import app.hxreborn.extension.proton.materialswitch.MaterialSwitches;
 import app.hxreborn.extension.proton.theme.PatchesTheme;
-import app.hxreborn.extension.shared.ProxyHandler;
+import app.hxreborn.extension.shared.proxy.ProxyHandler;
 
 @SuppressWarnings("unused")
 public final class SwitchThumbIcon {

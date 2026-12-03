@@ -13,7 +13,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import app.morphe.patches.shared.misc.extension.idlefishAllowSharingWithoutLoginExtensionPatch
 
-private const val SHARE_LINK = "Lapp/hxreborn/extension/idlefish/ShareLink;"
+private const val SHARE_LINK = "Lapp/hxreborn/extension/idlefish/share/ShareLink;"
 
 private const val SHARE_SYSTEM_PARAMS = "Lcom/taobao/idlefish/share/plugin/ShareSystemController${'$'}ShareSystemParams;"
 

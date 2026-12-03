@@ -20,8 +20,6 @@
  */
 package app.hxreborn.extension.outlook.settings;
 
-import java.util.Map;
-
 final class PatchIcons {
 
     static final String UNREAD = "hx_outlook_ic_unread";
@@ -44,28 +42,9 @@ final class PatchIcons {
 
     static final String RESET = "hx_outlook_ic_reset";
 
-    static final String INFO = "hx_outlook_ic_info";
-
-    static final String PATCHES = "hx_outlook_ic_patches";
-
     static final String BACK = "hx_outlook_ic_back";
 
-    private static final String THEMES = "hx_outlook_ic_themes";
-
-    private static final String SIGN_IN = "hx_outlook_ic_sign_in";
-
-    private static final String GMS = "hx_outlook_ic_gms";
-
-    private static final Map<String, String> APPLIED = Map.of("keepMessagesUnread", UNREAD, "removeInboxAds", ADS,
-            "openEmailTemplates", TEMPLATES, "selectMultipleSearchResults", SEARCH, "hideCopilot", COPILOT,
-            "addUnreadShortcut", SHORTCUT, "hideNavigationButtons", NAVIGATION, "addCustomThemes", THEMES,
-            "fixSignIn", SIGN_IN, "gmsCoreSupport", GMS);
-
     private PatchIcons() {
-    }
-
-    static String forApplied(String key) {
-        return APPLIED.get(key);
     }
 
 }

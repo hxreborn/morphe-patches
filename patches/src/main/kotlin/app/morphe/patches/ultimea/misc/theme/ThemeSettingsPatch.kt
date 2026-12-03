@@ -74,17 +74,10 @@ internal val themeSettingsPatch = patch {
         check(cardCall >= 0) { "Could not find the patches menu App card" }
         val cardResult = cardCall + 1
         val cardRegister = content.getInstruction<OneRegisterInstruction>(cardResult).registerA
-        val listConstructor = instructions.indexOfFirst { instruction ->
-            instruction is ReferenceInstruction && instruction.reference is MethodReference &&
-                instruction.getReference<MethodReference>()!!.definingClass == "Ljava/util/ArrayList;" &&
-                instruction.getReference<MethodReference>()!!.name == "<init>"
-        }
-        check(listConstructor >= 0) { "Could not find the applied patches list" }
-        val listRegister = (instructions[listConstructor] as com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction).registerC
         val activityRegister = content.getFreeRegisterProvider(cardResult + 1, 1, cardRegister).getFreeRegister4Bit()
-        listOf(
-            listConstructor + 1 to "invoke-static { v$listRegister }, $THEME_SETTINGS_CLASS->addAppliedNames(Ljava/util/List;)V",
-            cardResult + 1 to "move-object/from16 v$activityRegister, p0\ninvoke-static { v$activityRegister, v$cardRegister }, $THEME_SETTINGS_CLASS->addMenuRow(Landroid/app/Activity;Landroid/widget/LinearLayout;)V",
-        ).sortedByDescending { it.first }.forEach { (index, instructions) -> content.addInstructions(index, instructions) }
+        content.addInstructions(
+            cardResult + 1,
+            "move-object/from16 v$activityRegister, p0\ninvoke-static { v$activityRegister, v$cardRegister }, $THEME_SETTINGS_CLASS->addMenuRow(Landroid/app/Activity;Landroid/widget/LinearLayout;)V",
+        )
     }
 }

@@ -35,7 +35,7 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 28, manifest = Config.NONE, shadows = FakeHostColors.class)
+@Config(sdk = 28, manifest = Config.NONE, shadows = FakeHostStyle.class)
 @SuppressWarnings({ "deprecation", "resource" })
 public class SettingsStyleTest {
 

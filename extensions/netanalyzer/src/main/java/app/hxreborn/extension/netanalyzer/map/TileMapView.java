@@ -46,7 +46,7 @@ import android.view.ScaleGestureDetector;
 import android.view.View;
 
 import app.hxreborn.extension.netanalyzer.ui.HostPalette;
-import app.hxreborn.extension.shared.Dimensions;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 
 @SuppressLint("ViewConstructor")
 public final class TileMapView extends View {

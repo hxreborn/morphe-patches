@@ -22,7 +22,7 @@ import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedSignatureExtensionPatch
 
 private const val APPLICATION_CLASS = "Lch/protonmail/android/App;"
-private const val PATCH_APPLICATION_CLASS = "${PROTON_EXTENSION_PACKAGE}PatchApplication;"
+private const val PATCH_APPLICATION_CLASS = "${PROTON_EXTENSION_PACKAGE}settings/PatchApplication;"
 
 val spoofSignaturePatch = patch {
     dependsOn(morpheLibraryCoreExtensionPatch, protonPatchApplicationExtensionPatch, protonSettingsThemeExtensionPatch, protonSettingsExtensionPatch, sharedNightModeExtensionPatch, sharedSignatureExtensionPatch)

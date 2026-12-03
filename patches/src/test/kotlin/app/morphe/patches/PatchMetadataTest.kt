@@ -60,7 +60,7 @@ internal class PatchMetadataTest {
         selectedPatch = patch(name = "Selected feature", description = "Unused description.") {
             execute {
                 addAppliedPatchMetadata(
-                    "Lapp/hxreborn/extension/aliexpress/AppliedPatches;",
+                    "Lapp/hxreborn/extension/aliexpress/settings/AppliedPatches;",
                     "disableAnalytics",
                     selectedPatch,
                     withDescription = false,
@@ -119,7 +119,7 @@ internal class PatchMetadataTest {
         selectedPatch = patch(name = "Selected feature", description = "Unused description.") {
             execute {
                 fillAppliedPatch(
-                    "Lapp/hxreborn/extension/aliexpress/AppliedPatches;",
+                    "Lapp/hxreborn/extension/aliexpress/settings/AppliedPatches;",
                     "disableAnalytics",
                     selectedPatch,
                     withDescription = false,
@@ -143,7 +143,7 @@ internal class PatchMetadataTest {
             runBlocking { patcher().collect { assertNull(it.exception) } }
             patcher.get().dexFiles.flatMap { dex ->
                 dex.stream.use { DexBackedDexFile.fromInputStream(Opcodes.getDefault(), it.buffered()).classes }
-            }.single { it.type == "Lapp/hxreborn/extension/aliexpress/AppliedPatches;" }.methods
+            }.single { it.type == "Lapp/hxreborn/extension/aliexpress/settings/AppliedPatches;" }.methods
                 .associate { it.name to it.implementation!!.instructions.toList() }
         }
 

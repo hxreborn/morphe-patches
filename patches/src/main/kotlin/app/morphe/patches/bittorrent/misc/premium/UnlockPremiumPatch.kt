@@ -6,18 +6,19 @@ package app.morphe.patches.bittorrent.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
-import app.morphe.patches.shared.misc.returnTrueFrom
+import app.morphe.patches.shared.misc.fillPatchNameIfPresent
 import app.morphe.patches.shared.misc.torrent.ProStatusFingerprint
 import app.morphe.patches.shared.misc.torrent.removeAdsPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.bittorrentSettingsExtensionPatch
 
 @Suppress("unused")
-val unlockPremiumPatch = patch(
+val unlockPremiumPatch: Patch = patch(
     name = "Unlock premium",
     description = "Unlocks Pro settings and removes ads.",
 ) {
@@ -27,7 +28,7 @@ val unlockPremiumPatch = patch(
     dependsOn(removeAdsPatch)
 
     execute {
-        returnTrueFrom("Lapp/hxreborn/extension/bittorrent/settings/PatchesSettingsActivity;", "hasPremiumPatch")
+        fillPatchNameIfPresent("Lapp/hxreborn/extension/bittorrent/settings/PatchesSettingsActivity;", "premiumPatchName", unlockPremiumPatch)
         val (_, paidStatusAssignment) = ProStatusFingerprint.match().instructionMatches
         val paidStatus = paidStatusAssignment.fieldReference
         val (_, restoredStatusAssignment) = RestoreProStatusFingerprint.match().instructionMatches

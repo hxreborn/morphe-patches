@@ -16,10 +16,12 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.patreon.misc.fix.signature.spoofSignaturePatch
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.fillPatchDetails
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.returnTrueFrom
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
@@ -36,6 +38,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.logging.Logger
 import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.patreonSettingsExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 
 internal const val PATREON_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/patreon/"
@@ -45,11 +48,10 @@ private const val SETTINGS_ACTIVITY_CLASS = "app.hxreborn.extension.patreon.sett
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
 private const val SETTINGS_ROW_METHOD = "patchesSettingsRow"
 private val ICON_RESOURCES = listOf(
-    "hx_patreon_ic_patches", "hx_patreon_ic_recommended", "hx_patreon_ic_home_tab", "hx_patreon_ic_feed",
+    "hx_patreon_ic_recommended", "hx_patreon_ic_home_tab", "hx_patreon_ic_feed",
     "hx_patreon_ic_library", "hx_patreon_ic_quip", "hx_patreon_ic_community", "hx_patreon_ic_notifications",
-    "hx_patreon_ic_info", "hx_patreon_ic_reset", "hx_patreon_ic_promotions",
+    "hx_patreon_ic_reset", "hx_patreon_ic_promotions",
     "hx_patreon_ic_prompts", "hx_patreon_ic_tracking", "hx_patreon_ic_quips", "hx_patreon_ic_search",
-    "hx_patreon_ic_bottom_navigation",
 )
 private val settingsHostActivity = ComponentHost(
     "activity",
@@ -135,7 +137,7 @@ private fun addPatchesSettingsRow() {
 }
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(patreonSettingsExtensionPatch, sharedProxyHandlerExtensionPatch)
+    dependsOn(patreonSettingsExtensionPatch, sharedProxyHandlerExtensionPatch, sharedPatchesAboutExtensionPatch)
     dependsOn(
         spoofSignaturePatch,
         hostedComponents.patch,
@@ -161,6 +163,7 @@ internal val patchesSettingsPatch = patch {
     )
     execute {
         hostedComponents.host(SETTINGS_ACTIVITY_CLASS, settingsHostActivity)
+        addAboutRow(AppCompatibilities.PATREON)
 
         try {
             replaceSettingsStyleStubs()

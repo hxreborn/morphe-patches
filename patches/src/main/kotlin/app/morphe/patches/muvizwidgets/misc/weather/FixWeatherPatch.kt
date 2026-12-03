@@ -23,7 +23,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import app.morphe.patches.shared.misc.extension.muvizwidgetsFixWeatherExtensionPatch
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/muvizwidgets/WeatherBackend;"
+private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/muvizwidgets/weather/WeatherBackend;"
 
 private const val APP_CHECK_RESPONSE = """{\"token\":\"e30.e30.e30\",\"ttl\":\"3600s\"}"""
 

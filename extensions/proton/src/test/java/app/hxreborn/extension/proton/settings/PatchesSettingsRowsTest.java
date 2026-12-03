@@ -94,7 +94,8 @@ public final class PatchesSettingsRowsTest {
     private static List<String> texts(Activity activity) {
         final List<String> texts = new ArrayList<>();
         collectTexts(activity.findViewById(android.R.id.content), texts);
-        return texts.subList(0, texts.indexOf("About"));
+        final int aboutIndex = texts.indexOf("About");
+        return (aboutIndex < 0) ? texts : texts.subList(0, aboutIndex);
     }
 
     private static void collectTexts(View view, List<String> texts) {

@@ -31,6 +31,9 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.viberSettingsExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
+import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 
 private const val PATCHES_MENU = "Lapp/hxreborn/extension/viber/settings/PatchesMenu;"
 
@@ -55,7 +58,7 @@ private val settingsHostActivity = ComponentHost(
 private val hostedComponents = HostedComponents(COMPONENT_FACTORY)
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(viberSettingsExtensionPatch, hostedComponents.patch)
+    dependsOn(viberSettingsExtensionPatch, hostedComponents.patch, sharedPatchesAboutExtensionPatch)
     dependsOn(patch {
         execute {
             document("res/values/ids.xml").use { document ->
@@ -115,12 +118,8 @@ internal val patchesSettingsPatch = patch {
                 "start_folder" to "drive_file_move",
                 "save_disappearing_media" to "timer_off",
                 "disappearing_media_privacy" to "hourglass_disabled",
-                "disable_update_prompts" to "system_update_alt",
-                "explain_drive_errors" to "cloud_off",
-                "gms_core_support" to "cloud_sync",
-                "spoof_signature" to "verified",
-                "reset" to "restart_alt", "info" to "info", "bundle" to "extension", "patches" to "patches",
-                "back" to "arrow_back", "expand" to "expand_more",
+                "reset" to "restart_alt", "patches" to "patches",
+                "back" to "arrow_back",
             ).forEach { (target, source) ->
                 val stream = SettingsResources::class.java.getResourceAsStream("/viber/drawable/hx_viber_ic_$source.xml")
                     ?: throw PatchException("No hx_viber_ic_$source drawable in the bundle")
@@ -129,6 +128,7 @@ internal val patchesSettingsPatch = patch {
         }
     })
     execute {
+        addAboutRow(AppCompatibilities.VIBER)
         hostedComponents.host(ACTIVITY, settingsHostActivity)
         hostedComponents.routeLaunchesFrom(SETTINGS_HEADERS_ACTIVITY)
         with(mutableClassDefBy(PLUS_AD_ROW)) {
