@@ -31,7 +31,6 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -54,12 +53,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     private static final int CONFIRMATION_RADIUS_DP = 28;
 
     private static final int CONFIRMATION_BOTTOM_PADDING_DP = 12;
-
-    private static final int APP_BAR_START_PADDING_DP = 4;
-
-    private static final int BACK_ICON_INSET_DP = 12;
-
-    private static final int TITLE_START_PADDING_DP = 12;
 
     private final Activity activity;
 
@@ -92,7 +85,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
     @SuppressWarnings("DataFlowIssue")
     void show() {
-        View root = createScreen(appBar(), this.scroll);
+        View root = createLargeTitleScreen(PatchesMenu.SETTINGS_ROW_TITLE, this.scroll);
         refreshContent(this.scroll);
         root.setBackgroundColor(this.style.screenBackground);
         root.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applySystemBarInsets);
@@ -101,31 +94,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
         this.activity.getWindow().getDecorView().addOnAttachStateChangeListener(this);
         this.dialog.show();
         this.dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-    }
-
-    private View appBar() {
-        LinearLayout bar = new LinearLayout(this.activity);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(this.style.dp(APP_BAR_START_PADDING_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0);
-        bar.setMinimumHeight(this.style.dp(SettingsStyle.APP_BAR_HEIGHT_DP));
-
-        ImageView back = new ImageView(this.activity);
-        back.setImageDrawable(this.style.hostIcon("hx_liftoff_ic_back", this.style.primaryText));
-        back.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int inset = this.style.dp(BACK_ICON_INSET_DP);
-        back.setPadding(inset, inset, inset, inset);
-        back.setContentDescription("Back");
-        back.setBackground(this.style.ripple(0));
-        back.setOnClickListener((view) -> this.dialog.dismiss());
-        int touchTarget = this.style.dp(SettingsStyle.BACK_TOUCH_TARGET_DP);
-        bar.addView(back, new LinearLayout.LayoutParams(touchTarget, touchTarget));
-
-        TextView title = this.style.text(PatchesMenu.SETTINGS_ROW_TITLE, SettingsStyle.BAR_TITLE_SP,
-                this.style.primaryText, this.style.medium);
-        title.setPadding(this.style.dp(TITLE_START_PADDING_DP), 0, 0, 0);
-        SettingsStyle.markHeading(title);
-        bar.addView(title);
-        return bar;
     }
 
     @Override
