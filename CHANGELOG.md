@@ -1,3 +1,10 @@
+## [1.97.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.97.0-dev.4...v1.97.0-dev.5) (2026-12-03)
+
+### Bug Fixes
+
+* **Ground News - Unlock premium:** unlock Compare Sources filters ([e1c620f](https://github.com/hxreborn/morphe-patches/commit/e1c620f4ae6e6f103599a8abc4139a99ecec2263)), closes [#1304](https://github.com/hxreborn/morphe-patches/issues/1304)
+* **Ground News:** remove `5.0.0` and `5.1.0` app targets ([90634ab](https://github.com/hxreborn/morphe-patches/commit/90634ab92bbf509478c7e9773741f49e86a40eff))
+
 ## [1.97.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.97.0-dev.3...v1.97.0-dev.4) (2026-12-03)
 
 ### Bug Fixes

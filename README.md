@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.97.0-dev.4](https://github.com/hxreborn/morphe-patches/releases/tag/v1.97.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**699 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.97.0-dev.5](https://github.com/hxreborn/morphe-patches/releases/tag/v1.97.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**699 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Featured apps
 
@@ -139,7 +139,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 71 | <img src="https://publicmetadata.co.uk/com.folderv.file" width="24" height="24" align="top" alt=""> [**FV File Explorer**](PATCHES.md#fv-file-explorer-comfoldervfile) | 1 | `1.28.6`, `1.29.2` | [`com.folderv.file`](https://play.google.com/store/apps/details?id=com.folderv.file) |
 | 72 | <img src="https://publicmetadata.co.uk/com.jndapp.glass.widgets" width="24" height="24" align="top" alt=""> [**Glass Widgets**](PATCHES.md#glass-widgets-comjndappglasswidgets) | 1 | `1.0.10`, `1.0.2` | [`com.jndapp.glass.widgets`](https://play.google.com/store/apps/details?id=com.jndapp.glass.widgets) |
 | 73 | <img src="https://publicmetadata.co.uk/ir.ilmili.telegraph" width="24" height="24" align="top" alt=""> [**Graph Messenger**](PATCHES.md#graph-messenger-irilmilitelegraph) | 6 | `13.2.2.2` | [`ir.ilmili.telegraph`](https://play.google.com/store/apps/details?id=ir.ilmili.telegraph) |
-| 74 | <img src="https://publicmetadata.co.uk/com.checkitt" width="24" height="24" align="top" alt=""> [**Ground News**](PATCHES.md#ground-news-comcheckitt) | 4 | `5.0.0`, `5.1.0`&nbsp;+1 | [`com.checkitt`](https://play.google.com/store/apps/details?id=com.checkitt) |
+| 74 | <img src="https://publicmetadata.co.uk/com.checkitt" width="24" height="24" align="top" alt=""> [**Ground News**](PATCHES.md#ground-news-comcheckitt) | 4 | `5.2.0` | [`com.checkitt`](https://play.google.com/store/apps/details?id=com.checkitt) |
 | 75 | <img src="https://publicmetadata.co.uk/com.gsmarena.android" width="24" height="24" align="top" alt=""> [**GSMArena**](PATCHES.md#gsmarena-comgsmarenaandroid) | 1 | `1.9.1` | [`com.gsmarena.android`](https://play.google.com/store/apps/details?id=com.gsmarena.android) |
 | 76 | <img src="https://publicmetadata.co.uk/co.unstatic.habitify" width="24" height="24" align="top" alt=""> [**Habitify**](PATCHES.md#habitify-counstatichabitify) | 2 | `52.1.0`, `53.4.0`&nbsp;+1 | [`co.unstatic.habitify`](https://play.google.com/store/apps/details?id=co.unstatic.habitify) |
 | 77 | <img src="https://publicmetadata.co.uk/com.alokmandavgane.hinducalendar" width="24" height="24" align="top" alt=""> [**Hindu Calendar**](PATCHES.md#hindu-calendar-comalokmandavganehinducalendar) | 2 | `9.4.0` | [`com.alokmandavgane.hind…`](https://play.google.com/store/apps/details?id=com.alokmandavgane.hinducalendar "com.alokmandavgane.hinducalendar") |
