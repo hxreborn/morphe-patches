@@ -27,14 +27,11 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
-import android.text.TextUtils;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowManager;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -46,12 +43,6 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("deprecation")
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
-
-    private static final int APP_BAR_START_PADDING_DP = 4;
-
-    private static final int BACK_ICON_INSET_DP = 12;
-
-    private static final int TITLE_START_PADDING_DP = 12;
 
     private final Activity activity;
 
@@ -75,7 +66,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     void show() {
-        View root = createScreen(appBar(), this.scroll);
+        View root = createLargeTitleScreen(PatchesMenu.SETTINGS_ROW_TITLE, this.scroll);
         refreshContent(this.scroll);
         root.setBackgroundColor(this.style.screenBackground);
         root.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applySystemBarInsets);
@@ -104,31 +95,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
         }
         return flags;
-    }
-
-    private View appBar() {
-        LinearLayout bar = new LinearLayout(this.activity);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(this.style.dp(APP_BAR_START_PADDING_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0);
-        bar.setMinimumHeight(this.style.dp(SettingsStyle.APP_BAR_HEIGHT_DP));
-        ImageView back = new ImageView(this.activity);
-        back.setImageDrawable(this.style.hostIcon("hx_aliexpress_ic_back", this.style.primaryText));
-        back.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int inset = this.style.dp(BACK_ICON_INSET_DP);
-        back.setPadding(inset, inset, inset, inset);
-        back.setContentDescription("Back");
-        back.setBackground(this.style.ripple(0));
-        back.setOnClickListener((view) -> this.dialog.dismiss());
-        int target = this.style.dp(SettingsStyle.BACK_TOUCH_TARGET_DP);
-        bar.addView(back, new LinearLayout.LayoutParams(target, target));
-        TextView title = this.style.text(PatchesMenu.SETTINGS_ROW_TITLE, SettingsStyle.BAR_TITLE_SP,
-                this.style.primaryText, this.style.medium);
-        title.setPadding(this.style.dp(TITLE_START_PADDING_DP), 0, 0, 0);
-        SettingsStyle.markHeading(title);
-        title.setMaxLines(1);
-        title.setEllipsize(TextUtils.TruncateAt.END);
-        bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        return bar;
     }
 
     @Override
