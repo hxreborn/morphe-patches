@@ -8,7 +8,6 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
@@ -20,7 +19,6 @@ import app.morphe.patches.shared.misc.extension.readeraSelectionMenuExtensionPat
 
 private const val SELECTION_TOOLBAR = "Lapp/hxreborn/extension/readera/selection/SelectionToolbar;"
 private const val SCROLL_VIEW = "Landroid/widget/ScrollView;"
-private const val ATTACH_REGISTERS = 3
 
 internal val selectionToolbarPatch = patch {
     dependsOn(readeraSelectionMenuExtensionPatch)
@@ -93,15 +91,11 @@ internal fun addSelectionAction(actionClass: String) {
     val selectionMenu = selectionMenuWrite.instruction.getReference<FieldReference>()!!
     val quoteMenu = quoteMenuWrite.instruction.getReference<FieldReference>()!!
     menus.method.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { returnIndex ->
-        val registers = menus.method.getFreeRegisterProvider(returnIndex, ATTACH_REGISTERS)
-        val toolbar = registers.getFreeRegister4Bit()
-        val selectionList = registers.getFreeRegister4Bit()
-        val quoteList = registers.getFreeRegister4Bit()
         menus.method.addInstructionsAtControlFlowLabel(returnIndex, """
-            move-object/from16 v$toolbar, p0
-            iget-object v$selectionList, v$toolbar, ${descriptor(selectionMenu)}
-            iget-object v$quoteList, v$toolbar, ${descriptor(quoteMenu)}
-            invoke-static {v$toolbar, v$selectionList, v$quoteList}, $actionClass->attach($SELECTION_TOOLBAR$SCROLL_VIEW$SCROLL_VIEW)V
+            move-object/from16 t0, p0
+            iget-object t1, t0, ${descriptor(selectionMenu)}
+            iget-object t2, t0, ${descriptor(quoteMenu)}
+            invoke-static {t0, t1, t2}, $actionClass->attach($SELECTION_TOOLBAR$SCROLL_VIEW$SCROLL_VIEW)V
         """)
     }
 }

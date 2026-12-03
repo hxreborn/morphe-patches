@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.readera.shared.TTS_FOOTNOTE_ROW
 import app.morphe.patches.readera.shared.TTS_UPSELL_ROW
 import app.morphe.patches.readera.shared.bindTtsPreference
@@ -62,18 +61,15 @@ val readFootnotesAloudPatch = patch(
             val (_, numberResult, _, textCall, _) = speak.instructionMatches
             val numberRegister = speak.method.getInstruction<OneRegisterInstruction>(numberResult.index).registerA
             val textIndex = textCall.index + 1
-            val registers = speak.method.getFreeRegisterProvider(textIndex, 2, numberRegister)
-            val textRegister = registers.getFreeRegister4Bit()
-            val flagRegister = registers.getFreeRegister4Bit()
             speak.method.addInstructions(
                 textIndex,
                 """
-                    move-result-object v$textRegister
+                    move-result-object t0
                     invoke-static { }, ${speakFootnotes.settingsGetter}
-                    move-result-object v$flagRegister
-                    iget-boolean v$flagRegister, v$flagRegister, ${speakFootnotes.flag}
-                    if-eqz v$flagRegister, :number
-                    move-object v$numberRegister, v$textRegister
+                    move-result-object t1
+                    iget-boolean t1, t1, ${speakFootnotes.flag}
+                    if-eqz t1, :number
+                    move-object v$numberRegister, t0
                     :number
                     nop
                 """,
