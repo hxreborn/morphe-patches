@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tradingview.misc.settings.isSwitchOn
@@ -29,34 +28,32 @@ val hideMenuRowsPatch: Patch = patch(
     execute {
         markPatchApplied("hideMenuRows", hideMenuRowsPatch)
         MenuRowMapperFingerprint.method.apply {
-            val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
             addInstructions(
                 0,
                 """
-                    instance-of v$register, p1, $REFER_FRIEND_ITEM
-                    if-eqz v$register, :rate_us
-                    ${isSwitchOn(register, HIDE_REFER_FRIEND_KEY)}
-                    if-nez v$register, :hidden
+                    instance-of t0, p1, $REFER_FRIEND_ITEM
+                    if-eqz t0, :rate_us
+                    ${isSwitchOn("t0", HIDE_REFER_FRIEND_KEY)}
+                    if-nez t0, :hidden
                     :rate_us
-                    instance-of v$register, p1, $RATE_US_ITEM
-                    if-eqz v$register, :shown
-                    ${isSwitchOn(register, HIDE_RATE_US_KEY)}
-                    if-eqz v$register, :shown
+                    instance-of t0, p1, $RATE_US_ITEM
+                    if-eqz t0, :shown
+                    ${isSwitchOn("t0", HIDE_RATE_US_KEY)}
+                    if-eqz t0, :shown
                     :hidden
-                    const/4 v$register, 0x0
-                    return-object v$register
+                    const/4 t0, 0x0
+                    return-object t0
                 """,
                 ExternalLabel("shown", getInstruction(0)),
             )
         }
         ProfileMenuCardFingerprint.method.apply {
-            val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
             addInstructions(
                 0,
                 """
                     invoke-interface { p1 }, Ljava/util/List;->isEmpty()Z
-                    move-result v$register
-                    if-eqz v$register, :card
+                    move-result t0
+                    if-eqz t0, :card
                     return-void
                 """,
                 ExternalLabel("card", getInstruction(0)),

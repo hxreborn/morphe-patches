@@ -16,7 +16,6 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.PublicXmlManager
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.sharedGlassNavigationExtensionPatch
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_SETTING_CLASS
@@ -150,26 +149,24 @@ val floatingNavigationBarPatch: Patch = patch(
         }
         WatchlistInsetsFingerprint.method.apply {
             val returnIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID)
-            val register = getFreeRegisterProvider(returnIndex, 1).getFreeRegister4Bit()
             addInstructions(
                 returnIndex,
                 """
-                    const v$register, ${resourceId(ResourceType.ID, "default_rv")}
-                    invoke-virtual { p1, v$register }, Landroid/view/View;->findViewById(I)Landroid/view/View;
-                    move-result-object v$register
-                    invoke-static { v$register }, $RESERVE_SPACE
+                    const t0, ${resourceId(ResourceType.ID, "default_rv")}
+                    invoke-virtual { p1, t0 }, Landroid/view/View;->findViewById(I)Landroid/view/View;
+                    move-result-object t0
+                    invoke-static { t0 }, $RESERVE_SPACE
                 """,
             )
         }
         MarketsPageFingerprint.method.apply {
             val returnIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_OBJECT)
             val holder = getInstruction<OneRegisterInstruction>(returnIndex).registerA
-            val register = getFreeRegisterProvider(returnIndex, 1).getFreeRegister4Bit()
             addInstructions(
                 returnIndex,
                 """
-                    iget-object v$register, v$holder, $VIEW_HOLDER_ITEM
-                    invoke-static { v$register }, $RESERVE_SPACE
+                    iget-object t0, v$holder, $VIEW_HOLDER_ITEM
+                    invoke-static { t0 }, $RESERVE_SPACE
                 """,
             )
         }

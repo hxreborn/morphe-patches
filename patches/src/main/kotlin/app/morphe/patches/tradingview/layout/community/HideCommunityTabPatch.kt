@@ -9,7 +9,6 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
@@ -37,16 +36,15 @@ val hideCommunityTabPatch: Patch = patch(
         val tabView = BottomTabViewTabFingerprint.method
         BottomTabViewInitViewsFingerprint.method.apply {
             val returnIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID)
-            val register = getFreeRegisterProvider(returnIndex, 1).getFreeRegister4Bit()
             addInstructions(
                 returnIndex,
                 """
-                    sget-object v$register, $BOTTOM_TABS_CLASS->$COMMUNITY_TAB:$BOTTOM_TABS_CLASS
-                    invoke-virtual { v$register }, $BOTTOM_TABS_CLASS->getIndex()I
-                    move-result v$register
-                    invoke-direct { p0, v$register }, $tabView
-                    move-result-object v$register
-                    invoke-static { v$register }, $EXTENSION_CLASS->hide(Landroid/view/View;)V
+                    sget-object t0, $BOTTOM_TABS_CLASS->$COMMUNITY_TAB:$BOTTOM_TABS_CLASS
+                    invoke-virtual { t0 }, $BOTTOM_TABS_CLASS->getIndex()I
+                    move-result t0
+                    invoke-direct { p0, t0 }, $tabView
+                    move-result-object t0
+                    invoke-static { t0 }, $EXTENSION_CLASS->hide(Landroid/view/View;)V
                 """,
             )
         }

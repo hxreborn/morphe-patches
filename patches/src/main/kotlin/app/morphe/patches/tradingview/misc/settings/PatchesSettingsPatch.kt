@@ -13,7 +13,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.PublicXmlManager
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -56,11 +55,11 @@ private val logger = Logger.getLogger("app.morphe.patches.tradingview.misc.setti
 
 internal fun markPatchApplied(key: String, patch: Patch) = addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)
 
-internal fun isSwitchOn(register: Int, settingKey: String) =
+internal fun isSwitchOn(register: String, settingKey: String) =
     """
-        const-string v$register, "$settingKey"
-        invoke-static { v$register }, Lapp/hxreborn/extension/tradingview/settings/PatchSwitch;->isOn(Ljava/lang/String;)Z
-        move-result v$register
+        const-string $register, "$settingKey"
+        invoke-static { $register }, Lapp/hxreborn/extension/tradingview/settings/PatchSwitch;->isOn(Ljava/lang/String;)Z
+        move-result $register
     """
 
 internal val patchesSettingsPatch = patch {
@@ -106,18 +105,15 @@ internal val patchesSettingsPatch = patch {
         mutableClassDefBy(PATCHES_MENU_CLASS).methods.single { it.name == "settingsItemId" }
             .returnEarly(settingsItemId.toInt())
         forwardableMethod.apply {
-            val registers = getFreeRegisterProvider(0, 2)
-            val lengthRegister = registers.getFreeRegister4Bit()
-            val itemIdRegister = registers.getFreeRegister4Bit()
             addInstructions(
                 0,
                 """
-                    array-length v$lengthRegister, p1
-                    add-int/lit8 v$itemIdRegister, v$lengthRegister, 0x1
-                    invoke-static { p1, v$itemIdRegister }, Ljava/util/Arrays;->copyOf([II)[I
+                    array-length t0, p1
+                    add-int/lit8 t1, t0, 0x1
+                    invoke-static { p1, t1 }, Ljava/util/Arrays;->copyOf([II)[I
                     move-result-object p1
-                    const v$itemIdRegister, $settingsItemId
-                    aput v$itemIdRegister, p1, v$lengthRegister
+                    const t1, $settingsItemId
+                    aput t1, p1, t0
                 """,
             )
         }
@@ -140,16 +136,15 @@ internal val patchesSettingsPatch = patch {
         }
 
         match.method.apply {
-            val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
             addInstructions(
                 0,
                 """
-                    iget-object v$register, p0, $contextField
-                    invoke-static { p1, v$register }, $PATCHES_MENU_CLASS->openIfSelected(Landroid/view/MenuItem;$CONTEXT_TYPE)Z
-                    move-result v$register
-                    if-eqz v$register, :host
-                    const/4 v$register, 0x0
-                    return v$register
+                    iget-object t0, p0, $contextField
+                    invoke-static { p1, t0 }, $PATCHES_MENU_CLASS->openIfSelected(Landroid/view/MenuItem;$CONTEXT_TYPE)Z
+                    move-result t0
+                    if-eqz t0, :host
+                    const/4 t0, 0x0
+                    return t0
                 """,
                 ExternalLabel("host", getInstruction(0)),
             )
