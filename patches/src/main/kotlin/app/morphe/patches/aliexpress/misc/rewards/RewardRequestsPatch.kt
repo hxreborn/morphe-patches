@@ -27,6 +27,14 @@ private val SCENE_CONSTRUCTOR_PARAMETERS = listOf(STRING, STRING, STRING, "Ljava
 private const val REQUEST_REGISTERS = 10
 private const val GETTER_REGISTERS = 1
 
+private val MethodReference.parameterTypeNames get() = parameterTypes.map(CharSequence::toString)
+
+private fun <T> List<T>.singleInBridge(member: String, predicate: (T) -> Boolean): T {
+    val matches = filter(predicate)
+    return matches.singleOrNull()
+        ?: throw PatchException("Expected one $member in the WindVane mtop bridge, found ${matches.size}")
+}
+
 internal fun runOnLaunch(stubName: String, rewardMethod: String) =
     mutableClassDefBy(LAUNCH_REWARDS_CLASS).replaceStub(
         stubName,
@@ -43,21 +51,44 @@ internal val rewardRequestsPatch = patch {
     execute {
         val bridgeInstructions = MtopBridgeRequestFingerprint.method.instructions
         val methodCalls = bridgeInstructions.mapNotNull { it.getReference<MethodReference>() }
-        val sceneConstructor = methodCalls.single {
-            it.name == "<init>" && it.parameterTypes.map(CharSequence::toString) == SCENE_CONSTRUCTOR_PARAMETERS
+        val sceneConstructor = methodCalls.singleInBridge("scene constructor") {
+            it.name == "<init>" && it.parameterTypeNames == SCENE_CONSTRUCTOR_PARAMETERS
         }
-        val addHeader = methodCalls.single {
-            it.parameterTypes.map(CharSequence::toString) == listOf(STRING, STRING) && it.returnType == it.definingClass
+        val newInstanceTypes = methodCalls
+            .filter { it.name == "<init>" && it.parameterTypes.isEmpty() }
+            .map { it.definingClass }
+            .toSet()
+        val addHeader = methodCalls.singleInBridge("header builder method (String, String)") {
+            it.definingClass in newInstanceTypes && it.parameterTypeNames == listOf(STRING, STRING)
         }
-        val buildHeaders = methodCalls.single {
-            it.definingClass == addHeader.definingClass && it.name != "<init>" && it.parameterTypes.isEmpty()
+        val headerBuilder = addHeader.definingClass
+        val buildHeaders = methodCalls.singleInBridge("header build method or constructor") {
+            if (it.name == "<init>") {
+                it.parameterTypeNames == listOf(headerBuilder)
+            } else {
+                it.definingClass == headerBuilder && it.parameterTypes.isEmpty()
+            }
+        }
+        val (headersType, buildHeadersInstructions) = if (buildHeaders.name == "<init>") {
+            buildHeaders.definingClass to """
+                new-instance v2, ${buildHeaders.definingClass}
+                invoke-direct { v2, v1 }, ${descriptor(buildHeaders)}
+                move-object v1, v2
+            """.trimIndent()
+        } else {
+            buildHeaders.returnType to """
+                invoke-virtual { v1 }, ${descriptor(buildHeaders)}
+                move-result-object v1
+            """.trimIndent()
         }
         val fieldWrites = bridgeInstructions
             .filter { it.opcode == Opcode.IPUT_BOOLEAN || it.opcode == Opcode.IPUT_OBJECT }
             .mapNotNull { it.getReference<FieldReference>() }
-        val mteeHeaderFlag = fieldWrites.single { it.type == "Z" }
+        val mteeHeaderFlag = fieldWrites.singleInBridge("mtee flag field") { it.type == "Z" }
         val sceneType = mteeHeaderFlag.definingClass
-        val extraHeadersField = fieldWrites.single { it.definingClass == sceneType && it.type == buildHeaders.returnType }
+        val extraHeadersField = fieldWrites.singleInBridge("extra headers field") {
+            it.definingClass == sceneType && it.type == headersType
+        }
         if (classDefBy(NET_SCENE_CLASS).methods.none { it.name == "request" && it.parameterTypes.isEmpty() }) {
             throw PatchException("$NET_SCENE_CLASS has no request() method")
         }
@@ -78,12 +109,11 @@ internal val rewardRequestsPatch = patch {
                     const/4 v5, 0x1
                     invoke-direct/range { v0 .. v5 }, ${descriptor(sceneConstructor)}
                     iput-boolean v5, v0, ${descriptor(mteeHeaderFlag)}
-                    new-instance v1, ${addHeader.definingClass}
-                    invoke-direct { v1 }, ${addHeader.definingClass}-><init>()V
+                    new-instance v1, $headerBuilder
+                    invoke-direct { v1 }, $headerBuilder-><init>()V
                     const-string v2, "asac"
                     invoke-virtual { v1, v2, p3 }, ${descriptor(addHeader)}
-                    invoke-virtual { v1 }, ${descriptor(buildHeaders)}
-                    move-result-object v1
+                    $buildHeadersInstructions
                     iput-object v1, v0, ${descriptor(extraHeadersField)}
                     :request_start
                     invoke-virtual { v0 }, $NET_SCENE_CLASS->request()Ljava/lang/Object;
