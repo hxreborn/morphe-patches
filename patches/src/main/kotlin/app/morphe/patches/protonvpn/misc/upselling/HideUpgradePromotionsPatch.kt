@@ -13,7 +13,6 @@ import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.protonvpn.misc.anchors.ServerGroupsMainScreenStateToStringFingerprint
 import app.morphe.patches.protonvpn.misc.anchors.findPropertyField
@@ -130,17 +129,16 @@ val hideUpgradePromotionsPatch: Patch = patch(
 
         UpgradeDialogCreateFingerprint.match().run {
             val (superOnCreate) = instructionMatches
-            val register = method.getFreeRegisterProvider(superOnCreate.index + 1, 1).getFreeRegister()
             method.addInstructions(
                 superOnCreate.index + 1,
                 """
                     invoke-static/range { p0 .. p0 }, $PROMOTIONS_CLASS->hidesOnboardingUpgrade(Landroid/app/Activity;)Z
-                    move-result v$register
-                    if-eqz v$register, :shown
+                    move-result t0
+                    if-eqz t0, :shown
                     invoke-virtual/range { p0 .. p0 }, Landroid/app/Activity;->finish()V
                     return-void
                 """,
-                ExternalLabel("shown", method.getInstruction(superOnCreate.index + 1)),
+                ExternalLabel("shown", superOnCreate.index + 1),
             )
         }
 
