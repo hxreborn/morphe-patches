@@ -7,7 +7,6 @@ package app.morphe.patches.netanalyzer.shared
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val MENU_RUNNING = "running"
@@ -36,19 +35,14 @@ internal val lanScanObserverPatch = patch {
             throw PatchException("$LAN_SCAN_MENU $MENU_RUNNING is ${method.parameterTypes[runningIndex]}, expected $BOOLEAN_TYPE")
         }
         val firstParameter = method.implementation!!.registerCount - MethodUtil.getParameterRegisterCount(method)
-        val registers = method.getFreeRegisterProvider(0, observed.size)
-        val runningCopy = registers.getFreeRegister4Bit()
-        val scanInfoCopy = registers.getFreeRegister4Bit()
-        val onStartCopy = registers.getFreeRegister4Bit()
-        val onStopCopy = registers.getFreeRegister4Bit()
         method.addInstructions(
             0,
             """
-                move/from16 v$runningCopy, v${firstParameter + runningIndex}
-                move-object/from16 v$scanInfoCopy, v${firstParameter + scanInfoIndex}
-                move-object/from16 v$onStartCopy, v${firstParameter + onStartIndex}
-                move-object/from16 v$onStopCopy, v${firstParameter + onStopIndex}
-                invoke-static { v$runningCopy, v$scanInfoCopy, v$onStartCopy, v$onStopCopy }, $FEATURES_CLASS->observeLanScan(ZLjava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+                move/from16 t0, v${firstParameter + runningIndex}
+                move-object/from16 t1, v${firstParameter + scanInfoIndex}
+                move-object/from16 t2, v${firstParameter + onStartIndex}
+                move-object/from16 t3, v${firstParameter + onStopIndex}
+                invoke-static { t0, t1, t2, t3 }, $FEATURES_CLASS->observeLanScan(ZLjava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
             """,
         )
 

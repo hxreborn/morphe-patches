@@ -9,7 +9,6 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
@@ -61,14 +60,12 @@ val toolOptionsPatch: Patch = patch(
         val (_, _, itemReturn) = normaliser.instructionMatches
         val returnIndex = itemReturn.index
         val itemRegister = itemReturn.getInstruction<OneRegisterInstruction>().registerA
-        val fieldNamesRegister = normaliser.method.getFreeRegisterProvider(returnIndex, 1, itemRegister)
-            .getFreeRegister4Bit()
         requireNibbleRegisters(itemRegister)
         normaliser.method.addInstructions(
             returnIndex,
             """
-                const-string v$fieldNamesRegister, "$fieldNames"
-                invoke-static { v$itemRegister, v$fieldNamesRegister }, $FEATURES_CLASS->applyToolOptions(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+                const-string t0, "$fieldNames"
+                invoke-static { v$itemRegister, t0 }, $FEATURES_CLASS->applyToolOptions(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
                 move-result-object v$itemRegister
                 check-cast v$itemRegister, $itemType
             """,
