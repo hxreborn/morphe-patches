@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.outlook.misc.fix.signin.fixSignInPatch
 import app.morphe.patches.outlook.misc.settings.OUTLOOK_PATCH_SETTINGS_CLASS
@@ -39,14 +38,12 @@ val openEmailTemplatesPatch: Patch = patch(
 
         isSupportedOftFile.method.apply {
             val afterStatusIndex = subscriptionStatusResult.index + 1
-            val switchRegister = getFreeRegisterProvider(afterStatusIndex, 1, subscriptionStatusRegister)
-                .getFreeRegister4Bit()
             addInstructions(
                 afterStatusIndex,
                 """
                     invoke-static {}, $OUTLOOK_PATCH_SETTINGS_CLASS->openEmailTemplates()Z
-                    move-result v$switchRegister
-                    if-eqz v$switchRegister, :check_subscription
+                    move-result t0
+                    if-eqz t0, :check_subscription
                     sget-object v$subscriptionStatusRegister, $consumerPaid
                 """,
                 ExternalLabel("check_subscription", getInstruction(afterStatusIndex)),

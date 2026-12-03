@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.outlook.misc.fix.signin.fixSignInPatch
 import app.morphe.patches.outlook.misc.settings.OUTLOOK_PATCH_SETTINGS_CLASS
@@ -57,28 +56,25 @@ val selectMultipleSearchResultsPatch: Patch = patch(
         val selectionStateFlow = SelectionUiStateFingerprint.method.returnType
 
         listAction.method.apply {
-            val registers = getFreeRegisterProvider(onTapCast.index, 2)
-            val viewModelRegister = registers.getFreeRegister4Bit()
-            val valueRegister = registers.getFreeRegister4Bit()
             addInstructions(
                 onTapCast.index,
                 """
                     invoke-static {}, $OUTLOOK_PATCH_SETTINGS_CLASS->selectMultipleSearchResults()Z
-                    move-result v$valueRegister
-                    if-eqz v$valueRegister, :open_conversation
+                    move-result t1
+                    if-eqz t1, :open_conversation
                     invoke-virtual {p0}, $viewModelGetter
-                    move-result-object v$viewModelRegister
-                    invoke-virtual {v$viewModelRegister}, $SEARCH_CONVERSATIONS_VIEW_MODEL_CLASS->getSelectionUiState()$selectionStateFlow
-                    move-result-object v$valueRegister
-                    invoke-interface {v$valueRegister}, $selectionStateFlow->getValue()Ljava/lang/Object;
-                    move-result-object v$valueRegister
-                    instance-of v$valueRegister, v$valueRegister, $HAS_SELECTION_STATE_CLASS
-                    if-eqz v$valueRegister, :open_conversation
-                    move-object v$valueRegister, p1
-                    check-cast v$valueRegister, $ON_TAP_CLASS
-                    invoke-virtual {v$valueRegister}, $ON_TAP_CLASS->getConversationHeader()Lcom/microsoft/office/outlook/mail/ConversationHeader;
-                    move-result-object v$valueRegister
-                    invoke-virtual {v$viewModelRegister, v$valueRegister}, $onConversationSelected
+                    move-result-object t0
+                    invoke-virtual {t0}, $SEARCH_CONVERSATIONS_VIEW_MODEL_CLASS->getSelectionUiState()$selectionStateFlow
+                    move-result-object t1
+                    invoke-interface {t1}, $selectionStateFlow->getValue()Ljava/lang/Object;
+                    move-result-object t1
+                    instance-of t1, t1, $HAS_SELECTION_STATE_CLASS
+                    if-eqz t1, :open_conversation
+                    move-object t1, p1
+                    check-cast t1, $ON_TAP_CLASS
+                    invoke-virtual {t1}, $ON_TAP_CLASS->getConversationHeader()Lcom/microsoft/office/outlook/mail/ConversationHeader;
+                    move-result-object t1
+                    invoke-virtual {t0, t1}, $onConversationSelected
                     return-void
                 """,
                 ExternalLabel("open_conversation", getInstruction(onTapCast.index)),

@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.outlook.misc.fix.signin.fixSignInPatch
 import app.morphe.patches.outlook.misc.settings.OUTLOOK_PATCH_SETTINGS_CLASS
@@ -24,35 +23,34 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val NOT_SUPPORTED_STATE = "NotSupported"
 
-private fun Fingerprint.returnWhenCopilotHidden(hiddenResult: (register: Int, returnType: String) -> String) {
+private fun Fingerprint.returnWhenCopilotHidden(hiddenResult: (returnType: String) -> String) {
     method.apply {
-        val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
         addInstructions(
             0,
             """
                 invoke-static {}, $OUTLOOK_PATCH_SETTINGS_CLASS->hideCopilot()Z
-                move-result v$register
-                if-eqz v$register, :show_copilot
-                ${hiddenResult(register, returnType)}
+                move-result t0
+                if-eqz t0, :show_copilot
+                ${hiddenResult(returnType)}
             """,
             ExternalLabel("show_copilot", getInstruction(0)),
         )
     }
 }
 
-private val notSupported = { register: Int, stateType: String ->
+private val notSupported = { stateType: String ->
     classDefBy(stateType).fields.singleOrNull { it.name == NOT_SUPPORTED_STATE }
         ?: throw PatchException("$stateType has no $NOT_SUPPORTED_STATE constant")
     """
-        sget-object v$register, $stateType->$NOT_SUPPORTED_STATE:$stateType
-        return-object v$register
+        sget-object t0, $stateType->$NOT_SUPPORTED_STATE:$stateType
+        return-object t0
     """
 }
 
-private val unavailable = { register: Int, _: String ->
+private val unavailable = { _: String ->
     """
-        const/4 v$register, 0x0
-        return v$register
+        const/4 t0, 0x0
+        return t0
     """
 }
 

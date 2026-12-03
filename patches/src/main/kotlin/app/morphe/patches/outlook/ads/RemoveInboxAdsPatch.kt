@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.outlook.misc.fix.signin.fixSignInPatch
@@ -39,16 +38,15 @@ val removeInboxAdsPatch: Patch = patch(
             check(resultConstructor.definingClass == returnType) {
                 "The ad eligibility check builds ${resultConstructor.definingClass}, expected $returnType"
             }
-            val resultRegister = findFreeRegister(0)
             addInstructions(
                 0,
                 """
                     invoke-static {}, $OUTLOOK_PATCH_SETTINGS_CLASS->removeInboxAds()Z
-                    move-result v$resultRegister
-                    if-eqz v$resultRegister, :check_ads
-                    new-instance v$resultRegister, $returnType
-                    invoke-direct {v$resultRegister}, $resultConstructor
-                    return-object v$resultRegister
+                    move-result t0
+                    if-eqz t0, :check_ads
+                    new-instance t0, $returnType
+                    invoke-direct {t0}, $resultConstructor
+                    return-object t0
                 """,
                 ExternalLabel("check_ads", getInstruction(0)),
             )
