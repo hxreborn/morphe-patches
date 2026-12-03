@@ -9,7 +9,6 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.util.findElementByAttributeValueOrThrow
@@ -26,12 +25,11 @@ val unlockPremiumPatch = patch(
         AboutMenuFingerprint.match().apply {
             val (inflateMenu) = instructionMatches
             val insertIndex = inflateMenu.index + 1
-            val idRegister = method.getFreeRegisterProvider(insertIndex, 1).getFreeRegister4Bit()
             method.addInstructions(
                 insertIndex,
                 """
-                    const v$idRegister, ${resourceId(ResourceType.ID, "paid_features")}
-                    invoke-interface {p1, v$idRegister}, Landroid/view/Menu;->removeItem(I)V
+                    const t0, ${resourceId(ResourceType.ID, "paid_features")}
+                    invoke-interface {p1, t0}, Landroid/view/Menu;->removeItem(I)V
                 """,
             )
         }
