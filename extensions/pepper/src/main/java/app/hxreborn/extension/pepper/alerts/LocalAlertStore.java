@@ -25,6 +25,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import android.content.Context;
@@ -39,6 +40,8 @@ final class LocalAlertStore {
 
     static final int MAX_ALERTS = 20;
 
+    private static final int DEFAULT_CHECK_INTERVAL_HOURS = 1;
+
     private static final String LOG_TAG = "hxPepper";
 
     private static final String PREFERENCES_NAME = "morphe_pepper_alerts";
@@ -52,6 +55,10 @@ final class LocalAlertStore {
     private static final String CONSUMER_SECRET_KEY = "consumer_secret";
 
     private static final String CLOUDFLARE_SECRET_KEY = "cloudflare_secret";
+
+    private static final String CHECK_ON_APP_LAUNCH_KEY = "check_on_app_launch";
+
+    private static final String CHECK_INTERVAL_HOURS_KEY = "check_interval_hours";
 
     private static final int MAX_REMEMBERED_DEALS = 200;
 
@@ -71,6 +78,16 @@ final class LocalAlertStore {
 
     boolean isEmpty() {
         return alerts().isEmpty();
+    }
+
+    boolean hasKeyword(String keyword) {
+        String normalized = keyword.trim().toLowerCase(Locale.ROOT);
+        for (LocalAlert alert : alerts()) {
+            if (alert.normalizedKeyword().equals(normalized)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     LocalAlert add(LocalAlert alert) {
@@ -136,6 +153,25 @@ final class LocalAlertStore {
             }
             this.preferences.edit().putString(SEEN_KEY_PREFIX + alertId, new JSONArray(kept).toString()).commit();
         }
+    }
+
+    boolean checksOnAppLaunch() {
+        return this.preferences.getBoolean(CHECK_ON_APP_LAUNCH_KEY, false);
+    }
+
+    int checkIntervalHours() {
+        return this.preferences.getInt(CHECK_INTERVAL_HOURS_KEY, DEFAULT_CHECK_INTERVAL_HOURS);
+    }
+
+    void saveCheckOnAppLaunch() {
+        this.preferences.edit().putBoolean(CHECK_ON_APP_LAUNCH_KEY, true).commit();
+    }
+
+    void saveCheckIntervalHours(int hours) {
+        this.preferences.edit()
+            .putBoolean(CHECK_ON_APP_LAUNCH_KEY, false)
+            .putInt(CHECK_INTERVAL_HOURS_KEY, hours)
+            .commit();
     }
 
     void rememberConsumer(String key, String secret) {

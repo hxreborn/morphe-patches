@@ -67,8 +67,8 @@ private val registerComponentsPatch = patch {
 @Suppress("unused")
 val localKeywordAlertsPatch: Patch = patch(
     name = "Local keyword alerts",
-    description = "Saves keyword alerts on the device while signed out, notifies you about new matching deals " +
-        "and lists them in the main screen menu. " +
+    description = "Keeps keyword alerts on the device and notifies you about new matching deals. " +
+        "Add and manage them from the main screen menu. " +
         "Requires a standard install.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
@@ -79,6 +79,7 @@ val localKeywordAlertsPatch: Patch = patch(
 
     execute {
         hookGuestRegistrationPrompt()
+        hookMainScreenStart()
         hookMainMenu()
         hookOAuthConsumer()
         hookCloudflareSecret()
@@ -120,6 +121,13 @@ private fun hookGuestRegistrationPrompt() {
             return-void
         """,
         ExternalLabel("stock", prompt.getInstruction(0)),
+    )
+}
+
+private fun hookMainScreenStart() {
+    MainActivityCreateFingerprint.method.addInstructions(
+        0,
+        "invoke-static { p0 }, $LOCAL_ALERTS->requestAppLaunchCheck(Landroid/app/Activity;)V",
     )
 }
 
@@ -234,25 +242,13 @@ private fun resolveScreenStyle() {
     style.replaceResourceIdStubs(
         ResourceType.COLOR,
         mapOf(
-            "pageColorResourceId" to "bg_base_secondary",
-            "cardColorResourceId" to "bg_neutral_primary",
-            "strokeColorResourceId" to "border_neutral_primary",
-            "primaryTextColorResourceId" to "text_neutral_primary",
-            "secondaryTextColorResourceId" to "text_neutral_secondary",
-            "iconColorResourceId" to "graphic_neutral_secondary",
+            "outlineColorResourceId" to "border_neutral_secondary",
+            "warningContainerColorResourceId" to "bg_status_warning_muted",
             "negativeColorResourceId" to "graphic_status_negative",
-            "accentColorResourceId" to "static_bg_accent_brand_primary",
-            "onAccentColorResourceId" to "static_text_neutral_inverted_primary",
         ),
     )
     style.replaceResourceIdStubs(
         ResourceType.DRAWABLE,
-        mapOf(
-            "backIconResourceId" to "ic_arrow_back_black_24",
-            "deleteIconResourceId" to "ic_delete_24dp",
-            "addIconResourceId" to "ic_alarm_add",
-            "emptyImageResourceId" to "keyword_alert_bell_non_tintable",
-        ),
+        mapOf("deleteIconResourceId" to "ic_delete_24dp", "chevronIconResourceId" to "ic_chevron_right"),
     )
-    style.replaceResourceIdStubs(ResourceType.STRING, mapOf("navigateUpResourceId" to "abc_action_bar_up_description"))
 }

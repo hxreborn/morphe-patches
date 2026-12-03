@@ -63,6 +63,13 @@ internal object MainActivityPrepareMenuFingerprint : Fingerprint(
     parameters = listOf("Landroid/view/Menu;"),
 )
 
+internal object MainActivityCreateFingerprint : Fingerprint(
+    definingClass = MAIN_ACTIVITY,
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+)
+
 internal object MainActivityMenuSelectionFingerprint : Fingerprint(
     definingClass = MAIN_ACTIVITY,
     name = "onOptionsItemSelected",

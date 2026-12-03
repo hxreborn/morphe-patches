@@ -72,6 +72,16 @@ public final class LocalAlerts {
         return true;
     }
 
+    public static void requestAppLaunchCheck(final Activity activity) {
+        final Application context = activity.getApplication();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                AlertScheduler.requestAppLaunchCheck(context);
+            }
+        }, "hxAlertCheck").start();
+    }
+
     public static void addMenuItem(Menu menu) {
         if (menu.findItem(MENU_ITEM_ID) == null) {
             menu.add(Menu.NONE, MENU_ITEM_ID, Menu.CATEGORY_SECONDARY, MENU_TITLE)

@@ -21,6 +21,7 @@
 package app.hxreborn.extension.pepper.alerts;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -65,6 +66,40 @@ public final class LocalAlertStoreTest {
 
         assertEquals(first.getId(), second.getId());
         assertEquals(1, this.store.alerts().size());
+    }
+
+    @Test
+    public void keywordLookupIgnoresCaseAndSurroundingSpaces() {
+        this.store.add(new LocalAlert("a", "lego", null, null, 50));
+
+        assertTrue(this.store.hasKeyword(" LEGO "));
+        assertFalse(this.store.hasKeyword("duplo"));
+    }
+
+    @Test
+    public void checkScheduleDefaultsToEveryHour() {
+        assertFalse(this.store.checksOnAppLaunch());
+        assertEquals(1, this.store.checkIntervalHours());
+    }
+
+    @Test
+    public void savedIntervalReplacesAppLaunchChecks() {
+        this.store.saveCheckOnAppLaunch();
+
+        this.store.saveCheckIntervalHours(3);
+
+        assertFalse(this.store.checksOnAppLaunch());
+        assertEquals(3, this.store.checkIntervalHours());
+    }
+
+    @Test
+    public void appLaunchChecksKeepTheSavedInterval() {
+        this.store.saveCheckIntervalHours(5);
+
+        this.store.saveCheckOnAppLaunch();
+
+        assertTrue(this.store.checksOnAppLaunch());
+        assertEquals(5, this.store.checkIntervalHours());
     }
 
     @Test
