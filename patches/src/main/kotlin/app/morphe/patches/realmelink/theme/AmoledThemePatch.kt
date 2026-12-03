@@ -10,7 +10,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -82,14 +81,12 @@ val amoledThemePatch = patch(
             fingerprint.match().apply {
                 val index = instructionMatches.single().index
                 val titleRegister = method.getInstruction<FiveRegisterInstruction>(index).registerC
-                val backgroundRegister = method.getFreeRegisterProvider(index + 1, 1, titleRegister)
-                    .getFreeRegister4Bit()
 
                 method.addInstructions(
                     index + 1,
                     """
-                        const/4 v$backgroundRegister, 0x0
-                        invoke-virtual { v$titleRegister, v$backgroundRegister }, $TITLE_VIEW_CLASS->setBackground(Landroid/graphics/drawable/Drawable;)V
+                        const/4 t0, 0x0
+                        invoke-virtual { v$titleRegister, t0 }, $TITLE_VIEW_CLASS->setBackground(Landroid/graphics/drawable/Drawable;)V
                     """,
                 )
             }
@@ -104,14 +101,12 @@ val amoledThemePatch = patch(
                 val (_, settingsResult) = match.instructionMatches
                 val settingsIndex = settingsResult.index
                 val settingsRegister = getInstruction<OneRegisterInstruction>(settingsIndex).registerA
-                val allowedRegister = getFreeRegisterProvider(settingsIndex + 1, 1, settingsRegister)
-                    .getFreeRegister4Bit()
 
                 addInstructions(
                     settingsIndex + 1,
                     """
-                        const/4 v$allowedRegister, 0x1
-                        invoke-virtual { v$settingsRegister, v$allowedRegister }, $WEB_SETTINGS_CLASS->setAlgorithmicDarkeningAllowed(Z)V
+                        const/4 t0, 0x1
+                        invoke-virtual { v$settingsRegister, t0 }, $WEB_SETTINGS_CLASS->setAlgorithmicDarkeningAllowed(Z)V
                     """,
                 )
             }
@@ -125,16 +120,12 @@ val amoledThemePatch = patch(
             match.method.replaceInstruction(index, "const v$register, $OPAQUE_WHITE_ARGB")
         }
 
-        ApplicationOnCreateFingerprint.method.apply {
-            val modeRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-
-            addInstructions(
-                0,
-                """
-                    const/4 v$modeRegister, 0x${MODE_NIGHT_YES.toString(16)}
-                    invoke-static { v$modeRegister }, ${setDefaultNightMode.definingClass}->${setDefaultNightMode.name}(I)V
-                """,
-            )
-        }
+        ApplicationOnCreateFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 t0, 0x${MODE_NIGHT_YES.toString(16)}
+                invoke-static { t0 }, ${setDefaultNightMode.definingClass}->${setDefaultNightMode.name}(I)V
+            """,
+        )
     }
 }
