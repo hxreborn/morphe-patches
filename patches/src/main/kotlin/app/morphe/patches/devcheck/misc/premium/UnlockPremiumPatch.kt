@@ -7,7 +7,6 @@ package app.morphe.patches.devcheck.misc.premium
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.devcheck.misc.pairip.restoreVirtualizedMethodsPatch
@@ -46,18 +45,15 @@ val unlockPremiumPatch = patch(
         val liveDataMode = mode.getInstruction<WideLiteralInstruction>().wideLiteral
         val liveDataConstructor = liveDataConstructorFingerprint(premiumState.returnType).method
         val setValue = LiveDataSetValueFingerprint.method
-        val registers = premiumState.getFreeRegisterProvider(0, 2)
-        val liveDataRegister = registers.getFreeRegister4Bit()
-        val valueRegister = registers.getFreeRegister4Bit()
         premiumState.addInstructions(
             0,
             """
-                new-instance v$liveDataRegister, ${premiumState.returnType}
-                const/16 v$valueRegister, $liveDataMode
-                invoke-direct {v$liveDataRegister, v$valueRegister}, $liveDataConstructor
-                sget-object v$valueRegister, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-                invoke-virtual {v$liveDataRegister, v$valueRegister}, $setValue
-                return-object v$liveDataRegister
+                new-instance t0, ${premiumState.returnType}
+                const/16 t1, $liveDataMode
+                invoke-direct {t0, t1}, $liveDataConstructor
+                sget-object t1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+                invoke-virtual {t0, t1}, $setValue
+                return-object t0
             """,
         )
     }

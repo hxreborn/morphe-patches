@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 private val HIDDEN_MENU_ITEMS = listOf("action_manage_subscriptions", "action_share", "action_about")
@@ -21,15 +20,12 @@ val hideMenuItemsPatch = patch(
     compatibleWith(AppCompatibilities.DEVCHECK)
 
     execute {
-        val prepareOptionsMenu = PrepareMainOptionsMenuFingerprint.method
-        val idRegister = prepareOptionsMenu.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-
-        prepareOptionsMenu.addInstructions(
+        PrepareMainOptionsMenuFingerprint.method.addInstructions(
             0,
             HIDDEN_MENU_ITEMS.joinToString("\n") { name ->
                 """
-                    const v$idRegister, ${resourceId(ResourceType.ID, name)}
-                    invoke-interface {p1, v$idRegister}, Landroid/view/Menu;->removeItem(I)V
+                    const t0, ${resourceId(ResourceType.ID, name)}
+                    invoke-interface {p1, t0}, Landroid/view/Menu;->removeItem(I)V
                 """
             },
         )
