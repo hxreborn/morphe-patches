@@ -107,7 +107,7 @@ final class ClientIdentity {
             changed = true;
         }
         for (String field : REQUIRED_FIELDS) {
-            if (info.optString(field).isEmpty() && this.fallback.has(field)) {
+            if ((info.isNull(field) || info.optString(field).isEmpty()) && this.fallback.has(field)) {
                 put(info, field, this.fallback.opt(field));
                 reportMissing(field);
                 changed = true;
