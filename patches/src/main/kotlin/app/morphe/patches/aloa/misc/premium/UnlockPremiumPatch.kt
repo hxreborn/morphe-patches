@@ -6,7 +6,6 @@ package app.morphe.patches.aloa.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 
@@ -24,21 +23,17 @@ val unlockPremiumPatch = patch(
     dependsOn(removePairipProtectionPatch)
 
     execute {
-        SetSubscriptionStatusFingerprint.method.apply {
-            val entitlementRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-
-            addInstructions(
-                0,
-                """
-                    new-instance v$entitlementRegister, $ENTITLEMENT_CLASS
-                    const-string p1, "$ENTITLEMENT_ID"
-                    invoke-direct { v$entitlementRegister, p1 }, $ENTITLEMENT_CLASS-><init>(Ljava/lang/String;)V
-                    invoke-static { v$entitlementRegister }, Ljava/util/Collections;->singleton(Ljava/lang/Object;)Ljava/util/Set;
-                    move-result-object v$entitlementRegister
-                    new-instance p1, $ACTIVE_STATUS_CLASS
-                    invoke-direct { p1, v$entitlementRegister }, $ACTIVE_STATUS_CLASS-><init>(Ljava/util/Set;)V
-                """,
-            )
-        }
+        SetSubscriptionStatusFingerprint.method.addInstructions(
+            0,
+            """
+                new-instance t0, $ENTITLEMENT_CLASS
+                const-string p1, "$ENTITLEMENT_ID"
+                invoke-direct { t0, p1 }, $ENTITLEMENT_CLASS-><init>(Ljava/lang/String;)V
+                invoke-static { t0 }, Ljava/util/Collections;->singleton(Ljava/lang/Object;)Ljava/util/Set;
+                move-result-object t0
+                new-instance p1, $ACTIVE_STATUS_CLASS
+                invoke-direct { p1, t0 }, $ACTIVE_STATUS_CLASS-><init>(Ljava/util/Set;)V
+            """,
+        )
     }
 }
