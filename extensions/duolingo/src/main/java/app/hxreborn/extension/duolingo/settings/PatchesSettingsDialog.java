@@ -20,6 +20,9 @@
  */
 package app.hxreborn.extension.duolingo.settings;
 
+import java.util.Collection;
+import java.util.Collections;
+
 import android.app.Activity;
 import android.app.Dialog;
 import android.graphics.Color;
@@ -118,6 +121,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         SettingsStyle.markHeading(title);
         bar.addView(title);
         return bar;
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return Collections.singletonList(AppliedPatches.amoledDarkThemeName());
     }
 
     @Override

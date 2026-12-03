@@ -98,4 +98,8 @@ public final class AppliedPatches {
         return description("unlimitedRampUpTime");
     }
 
+    public static String amoledDarkThemeName() {
+        return name("amoledDarkTheme");
+    }
+
 }

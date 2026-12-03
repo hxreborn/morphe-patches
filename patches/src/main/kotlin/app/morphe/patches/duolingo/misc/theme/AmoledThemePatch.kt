@@ -11,6 +11,8 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.duolingo.misc.settings.markPatchApplied
+import app.morphe.patches.duolingo.misc.settings.patchesSettingsPatch
 import app.morphe.patches.duolingo.shared.integrity.disableLoginIntegrityPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.util.childElementsSequence
@@ -60,9 +62,11 @@ val amoledThemePatch: Patch = patch(
 ) {
     compatibleWith(AppCompatibilities.DUOLINGO)
 
-    dependsOn(disableLoginIntegrityPatch)
+    dependsOn(disableLoginIntegrityPatch, patchesSettingsPatch)
 
     execute {
+        markPatchApplied("amoledDarkTheme", amoledThemePatch)
+
         setNightPageColorsBlack()
 
         DarkPaletteFingerprint.match().replacePageLiteral(BLACK)
