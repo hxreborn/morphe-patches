@@ -34,3 +34,8 @@ internal val outlookCustomThemeExtensionPatch = patch {
     dependsOn(sharedColorResourceTableExtensionPatch)
     extendWith("extensions/hxreborn/outlook-custom-theme.mpe")
 }
+
+internal val outlookLoadingIndicatorExtensionPatch = patch {
+    dependsOn(outlookSettingsExtensionPatch, sharedLoadingIndicatorViewExtensionPatch)
+    extendWith("extensions/hxreborn/outlook-loading-indicator.mpe")
+}

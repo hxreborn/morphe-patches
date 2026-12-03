@@ -61,7 +61,7 @@ val loadingIndicatorPatch: Patch = patch(
 
         val androidView = androidViewFingerprint(modifierType, composerType, ANDROID_VIEW_PARAMETERS)
             .originalMethod
-        bindLoadingIndicatorView(androidView, null)
+        bindLoadingIndicatorView(androidView, null, LOADING_INDICATOR_CLASS)
 
         PullToRefreshSpinnerFingerprint.method.addInstructions(
             0,
@@ -104,7 +104,7 @@ val loadingIndicatorPatch: Patch = patch(
                     "Pull to refresh indicator box modifier does not come from the size call at index ${sizeCall.index} in ${descriptor(method)}",
                 )
             }
-            resizeLoadingIndicatorContainer(method, sizeCall)
+            resizeLoadingIndicatorContainer(method, sizeCall, LOADING_INDICATOR_CLASS)
         }
     }
 }

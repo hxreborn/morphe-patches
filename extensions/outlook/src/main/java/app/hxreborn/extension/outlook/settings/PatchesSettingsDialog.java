@@ -62,6 +62,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
     private static final String ADD_UNREAD_SHORTCUT_SUMMARY = "Long-press the Outlook icon, then tap Unread.";
 
+    private static final String MATERIAL3_LOADING_INDICATOR_SUMMARY = "Shows morphing shapes in place of loading "
+            + "spinners and the pull to refresh ring.";
+
     private static final String HIDE_CALENDAR_TAB_TITLE = "Hide Calendar";
 
     private static final String HIDE_CALENDAR_TAB_SUMMARY = "Moves Calendar into the Apps drawer.";
@@ -175,6 +178,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
                         PatchSettings.setEnabled(PatchSettings.ADD_UNREAD_SHORTCUT, enabled);
                         PatchSettings.updateUnreadShortcut(this.activity);
                     });
+        }
+        if (AppliedPatches.isApplied(AppliedPatches.MATERIAL3_LOADING_INDICATOR)) {
+            this.rows.patchSwitchRow(app, PatchIcons.PROGRESS_ACTIVITY,
+                    AppliedPatches.name(AppliedPatches.MATERIAL3_LOADING_INDICATOR),
+                    MATERIAL3_LOADING_INDICATOR_SUMMARY, PatchSettings.material3LoadingIndicator(),
+                    setting(PatchSettings.MATERIAL3_LOADING_INDICATOR, RestartPolicy.LIVE,
+                            PatchSettings::material3LoadingIndicator),
+                    (enabled) -> PatchSettings.setEnabled(PatchSettings.MATERIAL3_LOADING_INDICATOR, enabled));
         }
         addSection(column, "App", app);
 
