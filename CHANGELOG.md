@@ -1,3 +1,21 @@
+## [1.97.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.97.0-dev.3...v1.97.0-dev.4) (2026-12-03)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** stop ad clip replacing titles ([5a701c9](https://github.com/hxreborn/morphe-patches/commit/5a701c96fb6eee2782e012e47017f824634f232d)), closes [#1271](https://github.com/hxreborn/morphe-patches/issues/1271)
+
+### New Features
+
+* **AliExpress - Patches menu:** add large title bar ([c8854d8](https://github.com/hxreborn/morphe-patches/commit/c8854d8e60c378b7669aefd2121a8686433af074))
+* **Duolingo - Patches menu:** add large title bar ([829ec72](https://github.com/hxreborn/morphe-patches/commit/829ec72e696899f7336c5c8270646e2cc9d37c20))
+* **Liftoff - Patches menu:** add large title bar ([e58524c](https://github.com/hxreborn/morphe-patches/commit/e58524c101b7dafdfb46d5ac9d117f5b0ea273c6))
+* **Outlook - Material 3 loading indicator:** replace loading spinners ([24837c1](https://github.com/hxreborn/morphe-patches/commit/24837c1e3a0c4d7dac497fcc28979d2585fde2d2))
+* **Outlook - Patches menu:** add large title bar ([a6bdbd3](https://github.com/hxreborn/morphe-patches/commit/a6bdbd3d48cebf401e4af88606605ee58fd20523))
+* **Photo Editor Pro - Patches menu:** add large title bar ([9053eda](https://github.com/hxreborn/morphe-patches/commit/9053edab6f67b01c11f3549fda3ca08f4fa2ceb0))
+* **TeraBox - Patches menu:** add large title bar ([893bec0](https://github.com/hxreborn/morphe-patches/commit/893bec0e5cba93e715c522fca9019026f9749d19))
+* **TradingView - Patches menu:** add large title bar ([5e02d55](https://github.com/hxreborn/morphe-patches/commit/5e02d55351403daf16ade34156c09a9c1b849363))
+* **VPN Super - Patches menu:** add large title bar ([b824ac4](https://github.com/hxreborn/morphe-patches/commit/b824ac458a2f0c680398644c54bda3de86b2015d))
+
 ## [1.97.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.97.0-dev.2...v1.97.0-dev.3) (2026-12-03)
 
 ### Bug Fixes

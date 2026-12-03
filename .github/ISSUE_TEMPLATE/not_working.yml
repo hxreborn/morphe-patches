@@ -663,11 +663,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.97.0-dev.4"
         - "1.97.0-dev.3"
         - "1.97.0-dev.2"
         - "1.97.0-dev.1"
         - "1.96.0-dev.10"
-        - "1.96.0-dev.9"
         - "1.96.0"
         - "Older than these"
         # /generated
@@ -1196,6 +1196,7 @@ body:
         - "Outlook \u00b7 Hide Copilot"
         - "Outlook \u00b7 Hide navigation buttons"
         - "Outlook \u00b7 Keep messages unread"
+        - "Outlook \u00b7 Material 3 loading indicator"
         - "Outlook \u00b7 Open email templates"
         - "Outlook \u00b7 Remove inbox ads"
         - "Outlook \u00b7 Select multiple search results"
