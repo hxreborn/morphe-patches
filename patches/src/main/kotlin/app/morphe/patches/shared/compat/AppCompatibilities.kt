@@ -2390,10 +2390,7 @@ internal object AppCompatibilities {
         signatures = setOf(
             "5f7a94bcfa985d974a41a58899a6b5f1481d266fd82d7dae904d83d9e3f60415",
         ),
-        targets = listOf(
-            AppTarget(version = "3.1.0", versionCode = 1053, minSdk = 26),
-            AppTarget(version = "3.1.1", versionCode = 1143, minSdk = 26),
-        ),
+        targets = listOf(AppTarget(version = "3.1.0", versionCode = 1053, minSdk = 26)),
     )
 
     val TRADINGVIEW = Compatibility(
