@@ -26,13 +26,11 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.graphics.drawable.ColorDrawable;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowManager;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -46,16 +44,6 @@ import app.hxreborn.extension.vpnsuper.PatchSettings;
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String DISCONNECT_DESCRIPTION = "Skips opening the app on Disconnect.";
-
-    private static final int APP_BAR_HEIGHT_DP = 64;
-
-    private static final int APP_BAR_START_PADDING_DP = 4;
-
-    private static final int BACK_TOUCH_TARGET_DP = 48;
-
-    private static final int BACK_ICON_INSET_DP = 12;
-
-    private static final int TITLE_START_PADDING_DP = 12;
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
@@ -96,13 +84,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     void show() {
-        LinearLayout screen = new LinearLayout(this.activity);
-        screen.setOrientation(LinearLayout.VERTICAL);
+        View screen = createLargeTitleScreen(PatchesMenu.SETTINGS_ROW_TITLE, this.scroll);
         screen.setBackgroundColor(this.style.screenBackground);
         screen.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applySystemBarInsets);
-        screen.addView(appBar());
         refreshContent(this.scroll);
-        screen.addView(this.scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         this.dialog.setContentView(screen);
         Window window = this.dialog.getWindow();
         if (window != null) {
@@ -112,29 +97,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             styleWindow(window);
         }
         this.dialog.show();
-    }
-
-    private View appBar() {
-        LinearLayout bar = new LinearLayout(this.activity);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(this.style.dp(APP_BAR_START_PADDING_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0);
-        bar.setMinimumHeight(this.style.dp(APP_BAR_HEIGHT_DP));
-        ImageView back = new ImageView(this.activity);
-        back.setImageDrawable(this.style.backIcon());
-        back.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int inset = this.style.dp(BACK_ICON_INSET_DP);
-        back.setPadding(inset, inset, inset, inset);
-        back.setContentDescription("Back");
-        back.setBackground(this.style.ripple(BACK_TOUCH_TARGET_DP / 2));
-        back.setOnClickListener((view) -> this.dialog.dismiss());
-        bar.addView(back, new LinearLayout.LayoutParams(this.style.dp(BACK_TOUCH_TARGET_DP),
-                this.style.dp(BACK_TOUCH_TARGET_DP)));
-        TextView title = this.style.text(PatchesMenu.SETTINGS_ROW_TITLE, SettingsStyle.BAR_TITLE_SP,
-                this.style.primaryText, this.style.medium);
-        title.setPadding(this.style.dp(TITLE_START_PADDING_DP), 0, 0, 0);
-        SettingsStyle.markHeading(title);
-        bar.addView(title);
-        return bar;
     }
 
     @Override

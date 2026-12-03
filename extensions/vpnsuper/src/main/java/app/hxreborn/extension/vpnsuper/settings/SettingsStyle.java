@@ -109,10 +109,6 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
         return hostIcon(name, this.primaryText);
     }
 
-    Drawable backIcon() {
-        return backIcon(this.primaryText);
-    }
-
     void styleSwitch(Switch control) {
         control.setThumbTintList(checkedTint(this.switchOn, this.switchOff));
         control.setTrackTintList(checkedTint(this.switchOn, this.secondaryText));
