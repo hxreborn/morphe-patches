@@ -32,9 +32,13 @@ public final class LaunchRewards {
 
     private static void collect() {
         collectDailyCoins();
+        useDailySpin();
     }
 
     private static void collectDailyCoins() {
+    }
+
+    private static void useDailySpin() {
     }
 
 }

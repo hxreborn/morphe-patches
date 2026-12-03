@@ -160,6 +160,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     withLastResult(AppliedPatches.collectDailyCoinsDescription(), AppliedPatches.COLLECT_DAILY_COINS),
                     AppliedPatches.COLLECT_DAILY_COINS, RestartPolicy.LIVE);
         }
+        if (AppliedPatches.useDailySpin()) {
+            addSwitch(rewards, "hx_aliexpress_ic_spin", AppliedPatches.useDailySpinName(),
+                    withLastResult(AppliedPatches.useDailySpinDescription(), AppliedPatches.USE_DAILY_SPIN),
+                    AppliedPatches.USE_DAILY_SPIN, RestartPolicy.LIVE);
+        }
         addSection(column, "Rewards", rewards);
         LinearLayout launch = this.rows.card();
         if (AppliedPatches.skipSplashPromotions()) {

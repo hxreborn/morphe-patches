@@ -41,9 +41,11 @@ public final class AppliedPatches {
 
     public static final String SKIP_SPLASH_PROMOTIONS = "Skip splash promotions";
 
-    public static final List<String> SWITCH_KEYS = Collections
-        .unmodifiableList(Arrays.asList(REMOVE_SPONSORED_ITEMS, DISABLE_ANALYTICS, DISABLE_UPDATE_PROMPTS,
-                ENABLE_IMAGE_SAVING, REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS, COLLECT_DAILY_COINS));
+    public static final String USE_DAILY_SPIN = "Use daily spin";
+
+    public static final List<String> SWITCH_KEYS = Collections.unmodifiableList(
+            Arrays.asList(REMOVE_SPONSORED_ITEMS, DISABLE_ANALYTICS, DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING,
+                    REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS, COLLECT_DAILY_COINS, USE_DAILY_SPIN));
 
     private AppliedPatches() {
     }
@@ -51,7 +53,7 @@ public final class AppliedPatches {
     static List<String> patchNames() {
         return Arrays.asList(collectDailyCoinsName(), disableAnalyticsName(), disableUpdatePromptsName(),
                 enableImageSavingName(), darkThemeName(), gmsCoreSupportName(), removePromotionalPopupsName(),
-                removeSponsoredItemsName(), skipSplashPromotionsName(), spoofSignatureName());
+                removeSponsoredItemsName(), skipSplashPromotionsName(), spoofSignatureName(), useDailySpinName());
     }
 
     private static String metadata(String key, boolean description) {
@@ -172,6 +174,18 @@ public final class AppliedPatches {
 
     public static String spoofSignatureName() {
         return name("spoofSignature");
+    }
+
+    public static boolean useDailySpin() {
+        return isApplied("useDailySpin");
+    }
+
+    public static String useDailySpinName() {
+        return name("useDailySpin");
+    }
+
+    public static String useDailySpinDescription() {
+        return description("useDailySpin");
     }
 
 }

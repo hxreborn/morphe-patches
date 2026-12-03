@@ -27,6 +27,11 @@ internal val aliexpressCollectDailyCoinsExtensionPatch = patch {
     extendWith("extensions/hxreborn/aliexpress-collect-daily-coins.mpe")
 }
 
+internal val aliexpressUseDailySpinExtensionPatch = patch {
+    dependsOn(aliexpressRewardsExtensionPatch)
+    extendWith("extensions/hxreborn/aliexpress-use-daily-spin.mpe")
+}
+
 internal val aliexpressEnableImageSavingExtensionPatch = patch {
     dependsOn(aliexpressSettingsExtensionPatch)
     extendWith("extensions/hxreborn/aliexpress-enable-image-saving.mpe")

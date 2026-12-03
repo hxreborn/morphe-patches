@@ -73,6 +73,10 @@ public final class PatchSettings {
         return isFeatureEnabled(AppliedPatches.collectDailyCoins(), AppliedPatches.COLLECT_DAILY_COINS);
     }
 
+    public static boolean useDailySpin() {
+        return isFeatureEnabled(AppliedPatches.useDailySpin(), AppliedPatches.USE_DAILY_SPIN);
+    }
+
     public static void saveLastResult(String key, String result, boolean confirmed) {
         SharedPreferences stored = preferences;
         if (stored == null) {
