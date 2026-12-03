@@ -9,7 +9,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.hermes.hermesVariantsPatch
@@ -80,29 +79,18 @@ val accentColorPatch = patch(
             val loaderRegister = method.getInstruction<OneRegisterInstruction>(callIndex + 1).registerA
             val insertIndex = callIndex + 2
 
-            val registers = method.getFreeRegisterProvider(
-                insertIndex,
-                3,
-                companionRegister,
-                contextRegister,
-                urlRegister,
-                loaderRegister,
-            )
-            val materialYouRegister = registers.getFreeRegister4Bit()
-            val colorRegister = registers.getFreeRegister4Bit()
-            val pathRegister = registers.getFreeRegister4Bit()
-            val loadColor = customColor?.let { "const-string v$colorRegister, \"$it\"" }
-                ?: "const/4 v$colorRegister, 0x0"
+            val loadColor = customColor?.let { "const-string t1, \"$it\"" }
+                ?: "const/4 t1, 0x0"
 
             method.addInstructions(
                 insertIndex,
                 """
-                    const/4 v$materialYouRegister, ${if (materialYou == true) "0x1" else "0x0"}
+                    const/4 t0, ${if (materialYou == true) "0x1" else "0x0"}
                     $loadColor
-                    invoke-static { v$contextRegister, v$urlRegister, v$materialYouRegister, v$colorRegister }, $EXTENSION_CLASS->recoloredBundlePath(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;)Ljava/lang/String;
-                    move-result-object v$pathRegister
-                    if-eqz v$pathRegister, :stock
-                    invoke-virtual { v$companionRegister, v$pathRegister }, $JS_BUNDLE_LOADER_COMPANION->createFileLoader(Ljava/lang/String;)Lcom/facebook/react/bridge/JSBundleLoader;
+                    invoke-static { v$contextRegister, v$urlRegister, t0, t1 }, $EXTENSION_CLASS->recoloredBundlePath(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;)Ljava/lang/String;
+                    move-result-object t2
+                    if-eqz t2, :stock
+                    invoke-virtual { v$companionRegister, t2 }, $JS_BUNDLE_LOADER_COMPANION->createFileLoader(Ljava/lang/String;)Lcom/facebook/react/bridge/JSBundleLoader;
                     move-result-object v$loaderRegister
                 """,
                 ExternalLabel("stock", method.getInstruction(insertIndex)),
