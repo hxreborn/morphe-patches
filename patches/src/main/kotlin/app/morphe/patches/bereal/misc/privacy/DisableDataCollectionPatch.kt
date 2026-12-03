@@ -10,7 +10,6 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.bereal.misc.base.beRealBasePatch
@@ -88,15 +87,12 @@ val disableDataCollectionPatch: Patch = patch(
 
         val consentType = TrackingConsentEnumFingerprint.match().classDef.type
         trackingConsentSetterFingerprint(consentType).method.apply {
-            val registers = getFreeRegisterProvider(0, 2)
-            val name = registers.getFreeRegister4Bit()
-            val type = registers.getFreeRegister4Bit()
             addInstructions(
                 0,
                 """
-                    const-string v$name, "NOT_GRANTED"
-                    const-class v$type, $consentType
-                    invoke-static { v$type, v$name }, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+                    const-string t0, "NOT_GRANTED"
+                    const-class t1, $consentType
+                    invoke-static { t1, t0 }, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
                     move-result-object p1
                     check-cast p1, $consentType
                 """,

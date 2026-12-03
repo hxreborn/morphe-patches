@@ -13,7 +13,6 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
@@ -101,13 +100,12 @@ val saveFriendsBeRealsPatch: Patch = patch(
         val ownerPassed = reactions.getInstruction(reactionsMenu.instructionMatch(Opcode.IF_NEZ).index)
         val notOwner = ownerBranch.target.location.instruction
         val isOwner = (ownerBranch as OneRegisterInstruction).registerA
-        val enabled = reactions.getFreeRegisterProvider(ownerCheck, 1).getFreeRegister()
         reactions.replaceInstruction(ownerCheck, "invoke-static { }, $DOWNLOAD_ENABLED")
         reactions.addInstructions(
             ownerCheck + 1,
             """
-                move-result v$enabled
-                if-nez v$enabled, :owner_passed
+                move-result t0
+                if-nez t0, :owner_passed
                 if-eqz v$isOwner, :not_owner
             """,
             ExternalLabel("owner_passed", ownerPassed),

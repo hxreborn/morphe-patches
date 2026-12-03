@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.bereal.misc.gallery.CameraViewModelFingerprint
 import app.morphe.patches.bereal.misc.gallery.CapturedPhotoTransformFingerprint
@@ -126,12 +125,11 @@ val removeLateFlagPatch: Patch = patch(
         val corePost = takenAtRead.getInstruction<TwoRegisterInstruction>().registerB
         builder.method.apply {
             val takenAt = conversion.getInstruction<FiveRegisterInstruction>().registerC
-            val isMain = getFreeRegisterProvider(conversion.index, 1, takenAt, corePost).getFreeRegister4Bit()
             addInstructions(
                 conversion.index,
                 """
-                    iget-boolean v$isMain, v$corePost, $isMainField
-                    invoke-static { v$takenAt, v$isMain }, ${BEREAL_EXTENSION_PACKAGE}camera/LateFlag;->takenAt(Ljava/lang/Object;Z)Ljava/lang/Object;
+                    iget-boolean t0, v$corePost, $isMainField
+                    invoke-static { v$takenAt, t0 }, ${BEREAL_EXTENSION_PACKAGE}camera/LateFlag;->takenAt(Ljava/lang/Object;Z)Ljava/lang/Object;
                     move-result-object v$takenAt
                     check-cast v$takenAt, $instantType
                 """,

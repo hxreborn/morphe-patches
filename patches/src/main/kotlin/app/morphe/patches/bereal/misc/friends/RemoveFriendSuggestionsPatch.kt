@@ -50,11 +50,11 @@ val removeFriendSuggestionsPatch: Patch = patch(
         val carouselType = FeedCarouselToStringFingerprint.match().classDef.type
         feedCarouselConstructionFingerprint(carouselType).matchAll(2..2).forEach { match ->
             val index = match.instructionMatches.single().index
-            match.method.filterRegisterAfter(index) { register, temp ->
+            match.method.filterRegisterAfter(index) { register ->
                 """
                     $IS_REMOVED
-                    move-result v$temp
-                    if-eqz v$temp, :keep
+                    move-result t0
+                    if-eqz t0, :keep
                     const/16 v$register, 0x0
                 """
             }
@@ -87,11 +87,11 @@ val removeFriendSuggestionsPatch: Patch = patch(
                     it.type != visibleType.type &&
                         classDefByOrNull(it.type)?.interfaces?.contains(stateInterface) == true
                 }
-            popularAccounts.method.filterRegisterAfter(constructionIndex) { register, temp ->
+            popularAccounts.method.filterRegisterAfter(constructionIndex) { register ->
                 """
                     $IS_REMOVED
-                    move-result v$temp
-                    if-eqz v$temp, :keep
+                    move-result t0
+                    if-eqz t0, :keep
                     sget-object v$register, ${removedState.definingClass}->${removedState.name}:${removedState.type}
                 """
             }
