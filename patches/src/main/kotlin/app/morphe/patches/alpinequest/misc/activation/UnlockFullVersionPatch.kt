@@ -6,7 +6,6 @@ package app.morphe.patches.alpinequest.misc.activation
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.alpinequest.misc.fix.signature.bypassSignatureCheckPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
@@ -24,17 +23,13 @@ val unlockFullVersionPatch = patch(
         val restoreActivation = RestoreActivationFingerprint.match()
         val statusField = restoreActivation.classDef.fields.single { it.type == "C" }
 
-        restoreActivation.method.apply {
-            val statusRegister = findFreeRegister(0)
-
-            addInstructions(
-                0,
-                """
-                    const/16 v$statusRegister, ${ACTIVATED_STATUS.code}
-                    iput-char v$statusRegister, p0, ${restoreActivation.classDef.type}->${statusField.name}:C
-                    return-void
-                """,
-            )
-        }
+        restoreActivation.method.addInstructions(
+            0,
+            """
+                const/16 t0, ${ACTIVATED_STATUS.code}
+                iput-char t0, p0, ${restoreActivation.classDef.type}->${statusField.name}:C
+                return-void
+            """,
+        )
     }
 }
