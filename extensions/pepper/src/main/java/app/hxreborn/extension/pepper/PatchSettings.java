@@ -32,6 +32,8 @@ public final class PatchSettings {
 
     public static final String COMPACT_DEAL_CARDS = "compact_deal_cards";
 
+    public static final String MATERIAL3_SWITCHES = "material3_switches";
+
     private static final String PREFERENCES = "hx_pepper_settings";
 
     private PatchSettings() {

@@ -24,7 +24,9 @@ import app.hxreborn.extension.pepper.PatchSettings;
 
 enum RuntimePatch {
 
-    COMPACT_DEAL_CARDS("compactDealCards", PatchSettings.COMPACT_DEAL_CARDS, "hx_pepper_ic_view_agenda");
+    COMPACT_DEAL_CARDS("compactDealCards", PatchSettings.COMPACT_DEAL_CARDS, "hx_pepper_ic_view_agenda"),
+
+    MATERIAL3_SWITCHES("material3Switches", PatchSettings.MATERIAL3_SWITCHES, "hx_pepper_ic_toggle_on");
 
     final String appliedKey;
 

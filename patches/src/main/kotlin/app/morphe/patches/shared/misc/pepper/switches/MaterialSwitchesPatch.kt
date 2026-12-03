@@ -4,15 +4,24 @@
  */
 package app.morphe.patches.shared.misc.pepper.switches
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
+import app.morphe.patcher.resource.ResourceType
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.pepper.copyResourceVariant
+import app.morphe.patches.shared.misc.pepper.fillVariantStub
+import app.morphe.patches.shared.misc.pepper.initializeAtLaunch
+import app.morphe.patches.shared.misc.pepper.registerResourceVariants
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import app.morphe.util.findElementByAttributeValueOrThrow
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import org.w3c.dom.Element
 
 private const val THUMB = "hx_pepper_switch_thumb"
@@ -25,6 +34,13 @@ private const val OFF_TRACK = "@color/bg_neutral_secondary"
 private const val SWITCH_DRAWABLE_PADDING = "7dp"
 private const val CHECK = "M12,16l2.5,2.5L20,13"
 private const val CLOSE = "M13,13l6,6M19,13l-6,6"
+private const val MATERIAL_SWITCHES = "Lapp/hxreborn/extension/pepper/switches/MaterialSwitches;"
+private const val STOCK_STYLE = "Pepper.Switch"
+private const val MATERIAL_STYLE = "hx_pepper_switch_material3"
+
+private val materialSwitchesExtensionPatch = patch {
+    extendWith("extensions/hxreborn/pepper-material-switches.mpe")
+}
 
 @Suppress("unused")
 val materialSwitchesPatch: Patch = patch(
@@ -32,7 +48,7 @@ val materialSwitchesPatch: Patch = patch(
     description = "Styles settings switches with a Material 3 track and check and close icons.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
-    dependsOn(patchesSettingsPatch)
+    dependsOn(patchesSettingsPatch, materialSwitchesExtensionPatch)
 
     execute {
         writeDrawable(THUMB, switchSelector(THUMB, pressed = true))
@@ -47,7 +63,12 @@ val materialSwitchesPatch: Patch = patch(
         writeDrawable("${TRACK}_disabled", track(OFF_TRACK, "@color/border_neutral_primary"))
 
         document("res/values/styles.xml").use { document ->
-            val style = document.getElementsByTagName("style").findElementByAttributeValueOrThrow("name", "Pepper.Switch")
+            val stockStyle = document.getElementsByTagName("style").findElementByAttributeValueOrThrow("name", STOCK_STYLE)
+            val style = document.createElement("style").apply {
+                setAttribute("name", MATERIAL_STYLE)
+                setAttribute("parent", "@style/$STOCK_STYLE")
+            }
+            stockStyle.parentNode.appendChild(style)
             val attributes = mapOf(
                 "android:thumb" to "@drawable/$THUMB",
                 "track" to "@drawable/$TRACK",
@@ -68,21 +89,38 @@ val materialSwitchesPatch: Patch = patch(
             }
         }
 
-        mapOf(
+        val switchTags = mapOf(
             "preference_widget_switch_compat" to "androidx.appcompat.widget.SwitchCompat",
             "preference_widget_switch" to "Switch",
             "row_two_part_preference_switch_widget" to "androidx.appcompat.widget.SwitchCompat",
-        ).forEach { (layout, tag) ->
-            document("res/layout/$layout.xml").use { document ->
+        )
+        val layouts = switchTags.keys.associateWith { "hx_pepper_${it}_material3" }
+        switchTags.forEach { (layout, tag) ->
+            val material = layouts.getValue(layout)
+            copyResourceVariant(ResourceType.LAYOUT, layout, material)
+            document("res/layout/$material.xml").use { document ->
                 val switch = document.getElementsByTagName(tag).let {
                     if (it.length != 1) throw PatchException("Expected one switch in $layout.xml")
                     it.item(0) as Element
                 }
-                switch.setAttribute("style", "@style/Pepper.Switch")
+                switch.setAttribute("style", "@style/$MATERIAL_STYLE")
                 switch.setAttributeNS(ANDROID, "android:background", "@null")
             }
         }
-        markPatchApplied("material3Switches", materialSwitchesPatch)
+        fillVariantStub(MATERIAL_SWITCHES, "materialWidgetLayout", registerResourceVariants(mapOf(ResourceType.LAYOUT to layouts)))
+        val inflate = PreferenceWidgetInflateFingerprint.match()
+        val call = inflate.instructionMatches.last()
+        val layout = (call.instruction as FiveRegisterInstruction).registerD
+        inflate.method.addInstructions(
+            call.index,
+            """
+                invoke-static/range { v$layout .. v$layout }, $MATERIAL_SWITCHES->widgetLayout(I)I
+                move-result v$layout
+            """,
+        )
+        initializeAtLaunch(MATERIAL_SWITCHES)
+        copyResources("pepper", ResourceGroup("drawable", "hx_pepper_ic_toggle_on.xml"))
+        markPatchApplied("material3Switches", materialSwitchesPatch, withDescription = true)
     }
 }
 
