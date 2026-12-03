@@ -1,3 +1,28 @@
+## [1.97.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.96.0...v1.97.0-dev.1) (2026-12-03)
+
+### Bug Fixes
+
+* **Duolingo - AMOLED dark theme:** list theme on patch status page ([7f3428b](https://github.com/hxreborn/morphe-patches/commit/7f3428b50aabe1c38b9cddc93859a3c12bb5bc5b))
+* **Duolingo - AMOLED dark theme:** stop launch freeze with app language ([32353b6](https://github.com/hxreborn/morphe-patches/commit/32353b6336fe13cc91672ba6ea7a33527a7484e2)), closes [#1296](https://github.com/hxreborn/morphe-patches/issues/1296)
+* **Proton VPN - Split tunneling rules:** stop dialog jumping on open ([30f2f20](https://github.com/hxreborn/morphe-patches/commit/30f2f203fc5379d9b734b8752d9f91a3a96895a6)), closes [#1106](https://github.com/hxreborn/morphe-patches/issues/1106)
+
+### New Features
+
+* **AliExpress - Collect daily coins:** check in at app launch ([e024581](https://github.com/hxreborn/morphe-patches/commit/e02458191ab54d37f7255f47095bf13a9c758b6d))
+* **AliExpress - Use daily spin:** spin Play & Earn wheel at app launch ([da4aa6a](https://github.com/hxreborn/morphe-patches/commit/da4aa6a916776969f264e9f2a4bd5d66942c90d9))
+* **Pepper - Compact deal cards:** add card density setting ([41dc0aa](https://github.com/hxreborn/morphe-patches/commit/41dc0aa42b27e3266bb3a58504ef1119eedf8612))
+* **Pepper - Compact deal cards:** add runtime toggle ([b568c35](https://github.com/hxreborn/morphe-patches/commit/b568c35d6e59db2c240ca65f4ea470b00efc617d))
+* **Pepper - Local keyword alerts:** add alert editor and schedule ([e1f3139](https://github.com/hxreborn/morphe-patches/commit/e1f3139e5bfc7b24c719c4246f977de2c8234308))
+* **Pepper - Material 3 loading indicator:** add runtime toggle ([3074216](https://github.com/hxreborn/morphe-patches/commit/30742166052fcf77f4fd653fad79866615dad188)), closes [#1129](https://github.com/hxreborn/morphe-patches/issues/1129)
+* **Pepper - Material 3 switches:** add runtime toggle ([fba3667](https://github.com/hxreborn/morphe-patches/commit/fba36678326cd0125fbc9054cc7a61eb7ee00ee6))
+* **Pepper - Patches menu:** add large title bar ([ad109ab](https://github.com/hxreborn/morphe-patches/commit/ad109abe453d4f7a47854c348fb40a57d69e7594))
+* **Proton VPN - Split tunneling rules:** preview apps in each category ([aefb8db](https://github.com/hxreborn/morphe-patches/commit/aefb8db56fc23f34bdea8628e1fe5358d5e9ab48)), closes [#1106](https://github.com/hxreborn/morphe-patches/issues/1106)
+* **Proton VPN - Split tunneling rules:** show app count per category ([52f138f](https://github.com/hxreborn/morphe-patches/commit/52f138ff452d9b2ec21d260c8e7f7b5eaabbcece)), closes [#1106](https://github.com/hxreborn/morphe-patches/issues/1106)
+
+### Updated App Support
+
+* **Viber:** add support for `29.6.0.0` ([0424613](https://github.com/hxreborn/morphe-patches/commit/04246137b585399fd30f3bf383072b2564fceb60))
+
 ## [1.96.0](https://github.com/hxreborn/morphe-patches/compare/v1.95.0...v1.96.0) (2026-12-03)
 
 ### Bug Fixes

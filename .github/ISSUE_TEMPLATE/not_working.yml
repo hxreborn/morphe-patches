@@ -596,6 +596,7 @@ body:
         - "USA VPN 1.176"
         - "USA VPN (another version, type it below)"
         - "Viber 29.3.1.0"
+        - "Viber 29.6.0.0"
         - "Viber (another version, type it below)"
         - "Video Editor 1.631.200.I"
         - "Video Editor (another version, type it below)"
@@ -663,12 +664,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
-        - "1.96.0"
+        - "1.97.0-dev.1"
         - "1.96.0-dev.10"
         - "1.96.0-dev.9"
         - "1.96.0-dev.8"
         - "1.96.0-dev.7"
-        - "1.96.0-dev.6"
+        - "1.96.0"
         - "Older than these"
         # /generated
     validations:
@@ -727,6 +728,7 @@ body:
         - "Albo \u00b7 GmsCore support"
         - "Albo \u00b7 Remove bulk import limit"
         - "Albo \u00b7 Unlock premium"
+        - "AliExpress \u00b7 Collect daily coins"
         - "AliExpress \u00b7 Disable analytics"
         - "AliExpress \u00b7 Disable update prompts"
         - "AliExpress \u00b7 Enable image saving"
@@ -736,6 +738,7 @@ body:
         - "AliExpress \u00b7 Remove sponsored items"
         - "AliExpress \u00b7 Skip splash promotions"
         - "AliExpress \u00b7 Spoof signature"
+        - "AliExpress \u00b7 Use daily spin"
         - "All Video Player App \u00b7 Allow offline use"
         - "All Video Player App \u00b7 Disable tracking"
         - "All Video Player App \u00b7 Hide ads"
