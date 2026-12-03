@@ -102,8 +102,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     void show() {
-        View screen = createScreen(this.style.appBar(PatchesMenu.SETTINGS_ROW_TITLE, this.dialog::dismiss),
-                this.scroll);
+        View screen = createLargeTitleScreen(PatchesMenu.SETTINGS_ROW_TITLE, this.scroll);
         screen.setBackgroundColor(this.style.screenBackground);
         screen.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applySystemBarInsets);
         refreshContent(this.scroll);
