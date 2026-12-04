@@ -28,6 +28,8 @@ MARKDOWN_IN_HEADING = re.compile(r"[*`\[\]<>\\~]|&(#?\w+);|(^|\W)_|_(\W|$)")
 START_MARKER = "<!-- PATCHES_START -->"
 END_MARKER = "<!-- PATCHES_END -->"
 FEATURED_PACKAGE = "com.viber.voip"
+SHOWCASE_IMAGE_PATH = "assets/floating-navigation-bar.gif"
+FEATURED_COMMENT_START = "<!--\n### Featured apps"
 RUN_WITH_SWITCH = (
     "import re, sys, os\n"
     "script, value = sys.argv[1], sys.argv[2]\n"
@@ -115,7 +117,8 @@ with tempfile.TemporaryDirectory() as temp:
     assert OVERRIDE_ICON_HOST not in readme and OVERRIDE_ICON_HOST not in patches_doc
     assert "<img" not in patches_doc
     generated = readme.split("<!-- PATCHES_START -->")[1].split("<!-- PATCHES_END -->")[0]
-    assert not [line for line in generated.splitlines() if "<img" in line]
+    image_lines = [line for line in generated.splitlines() if "<img" in line]
+    assert len(image_lines) == 1 and SHOWCASE_IMAGE_PATH in image_lines[0], image_lines
     anchors = heading_anchors(patches_doc)
     links = PATCHES_DOC_LINK.findall(readme)
     assert UNIVERSAL_HEADING_ANCHOR in anchors
@@ -214,6 +217,14 @@ with tempfile.TemporaryDirectory() as temp:
     assert result.returncode == 0, result.stderr
     assert "### Featured apps" in readme and FEATURED_PACKAGE not in readme and patches_doc
     assert FEATURED_PACKAGE in result.stderr
+    positions = [readme.index(text) for text in ("### Hot patch: Liquid glass navbar", "Make even a 2013 app look like it was designed in 2026.",
+                                                 "Available for <a href=", SHOWCASE_IMAGE_PATH, FEATURED_COMMENT_START)]
+    assert positions == sorted(positions), positions
+    featured_comment = readme[readme.index(FEATURED_COMMENT_START) + len("<!--"):]
+    featured_comment = featured_comment[:featured_comment.index("-->")]
+    assert "</table>" in featured_comment and "--" not in featured_comment
+    assert readme.count("### Featured apps") == 1
+    assert readme.count(SHOWCASE_IMAGE_PATH) == 1
 
 with tempfile.TemporaryDirectory() as temp:
     generator = load_generator(Path(temp))
@@ -243,6 +254,12 @@ with tempfile.TemporaryDirectory() as temp:
     hot = dict(generator["hot_apps"]())
     assert hot[weather] == ["1&nbsp;fixed"], hot
 
+    generator["git_lines"] = fake_git(log=["fix(1Weather): fix the radar crash", "fix(Viber): fix the call screen"], baseline=baseline)
+    for visible in (True, False):
+        generator["FEATURED_APPS_VISIBLE"] = visible
+        hot = dict(generator["hot_apps"]())
+        assert weather in hot and (FEATURED_PACKAGE in hot) != visible, (visible, hot)
+
     generator["fetch_issues_since"] = lambda since: [{"title": "1Weather crash", "user": None, "created_at": since.isoformat(), "reactions": {}}]
     reports = issue_reports(since - timedelta(days=1), generator["packages_by_name_key"]())
     assert reports == {weather: 1}, reports
@@ -270,4 +287,4 @@ with tempfile.TemporaryDirectory() as temp:
     headings = [line[3:] for line in patches_doc.splitlines() if line.startswith("## ")]
     assert not [heading for heading in headings if MARKDOWN_IN_HEADING.search(heading)]
 
-print("PASS README and patches page without icons, with icons, index anchors, markers, featured apps and Hot apps")
+print("PASS README and patches page without icons, with icons, index anchors, markers, featured apps, navigation bar showcase and Hot apps")
