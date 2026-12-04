@@ -5,7 +5,6 @@
 package app.morphe.patches.iiec.misc.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
@@ -185,7 +184,7 @@ private fun Method.injectAmoledSchemeSelection(darkSchemeType: String, applyMeth
             "iput-object v$schemeRegister, v$objectRegister, ${descriptor(field)}"
         } ?: ""
 
-    method.addInstructionsWithLabels(
+    method.addInstructions(
         insertionIndex,
         """
             const-string v$tempRegister, "$AMOLED_VALUE"

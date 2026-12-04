@@ -1,7 +1,6 @@
 package app.morphe.patches.flipboard.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefBy
@@ -203,7 +202,7 @@ private fun skipEmptyRoundupHeader() {
         (returnCount.instruction as OneRegisterInstruction).registerA == countRegister) {
         "Unexpected header count in the roundup adapter"
     }
-    count.method.addInstructionsWithLabels(
+    count.method.addInstructions(
         countHeader.index,
         "if-eqz v$countRegister, :return_count",
         ExternalLabel("return_count", count.method.getInstruction(returnCount.index)),

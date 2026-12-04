@@ -5,7 +5,7 @@
 package app.morphe.patches.aliexpress.misc.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -22,7 +22,7 @@ import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
-import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -35,7 +35,7 @@ private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/aliexpress/Pat
 private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/AppliedPatches;"
 private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/PatchesMenu;"
 
-private val ICON_NAMES = listOf("promotions", "splash", "sponsored", "images", "analytics", "updates", "reset", "back")
+private val ICON_NAMES = listOf("coins", "spin", "promotions", "splash", "sponsored", "images", "analytics", "updates", "reset", "back")
 
 internal fun markPatchApplied(key: String, patch: Patch) =
     addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)
@@ -46,7 +46,7 @@ internal fun MutableMethod.returnWhenEnabled(settingMethod: String) {
         "Z" -> "const/4 v0, 0x0\nreturn v0"
         else -> throw PatchException("Expected a void or boolean method, found $returnType")
     }
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-static { }, $settingMethod

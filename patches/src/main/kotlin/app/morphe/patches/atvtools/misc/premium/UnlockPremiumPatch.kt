@@ -6,7 +6,6 @@ package app.morphe.patches.atvtools.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.atvtools.misc.fix.signature.disableSignatureCheckPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
@@ -27,23 +26,18 @@ val unlockPremiumPatch = patch(
 
             method.apply {
                 val index = purchasesFlowStore.index + 1
-                val registers = getFreeRegisterProvider(index, 3)
-                val purchase = registers.getFreeRegister4Bit()
-                val scratch = registers.getFreeRegister4Bit()
-                val signature = registers.getFreeRegister4Bit()
-
                 addInstructions(
                     index,
                     """
-                        new-instance v$purchase, $purchaseType
-                        const-string v$scratch, "{}"
-                        const-string v$signature, "morphe"
-                        invoke-direct { v$purchase, v$scratch, v$signature }, $purchaseType-><init>(Ljava/lang/String;Ljava/lang/String;)V
-                        invoke-static { v$purchase }, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
-                        move-result-object v$scratch
-                        invoke-static { v$scratch }, Lkotlinx/coroutines/flow/StateFlowKt;->MutableStateFlow(Ljava/lang/Object;)Lkotlinx/coroutines/flow/MutableStateFlow;
-                        move-result-object v$scratch
-                        iput-object v$scratch, p0, $purchasesFlowField
+                        new-instance t0, $purchaseType
+                        const-string t1, "{}"
+                        const-string t2, "morphe"
+                        invoke-direct { t0, t1, t2 }, $purchaseType-><init>(Ljava/lang/String;Ljava/lang/String;)V
+                        invoke-static { t0 }, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+                        move-result-object t1
+                        invoke-static { t1 }, Lkotlinx/coroutines/flow/StateFlowKt;->MutableStateFlow(Ljava/lang/Object;)Lkotlinx/coroutines/flow/MutableStateFlow;
+                        move-result-object t1
+                        iput-object t1, p0, $purchasesFlowField
                     """,
                 )
             }

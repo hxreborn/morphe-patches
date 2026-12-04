@@ -10,7 +10,6 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -50,16 +49,15 @@ val disableUpdatePromptsPatch: Patch = patch(
             val (positiveLabelWrite) = positiveLabelFingerprint(positiveSetter).match().instructionMatches
             val positiveLabel = positiveLabelWrite.instruction.getReference<FieldReference>()!!
             val dialog = (returnDialog.instruction as OneRegisterInstruction).registerA
-            val label = method.getFreeRegisterProvider(returnDialog.index, 1, dialog).getFreeRegister4Bit()
             method.addInstructions(
                 returnDialog.index,
                 """
-                    const v$label, ${resourceId(ResourceType.STRING, "dialog_375_message")}
-                    invoke-virtual {v$dialog, v$label}, ${descriptor(messageSetter)}
-                    const v$label, ${resourceId(ResourceType.STRING, "dialog_button_ok")}
-                    invoke-virtual {v$dialog, v$label}, ${descriptor(negativeSetter)}
-                    const/4 v$label, 0x0
-                    iput-object v$label, v$dialog, ${descriptor(positiveLabel)}
+                    const t0, ${resourceId(ResourceType.STRING, "dialog_375_message")}
+                    invoke-virtual {v$dialog, t0}, ${descriptor(messageSetter)}
+                    const t0, ${resourceId(ResourceType.STRING, "dialog_button_ok")}
+                    invoke-virtual {v$dialog, t0}, ${descriptor(negativeSetter)}
+                    const/4 t0, 0x0
+                    iput-object t0, v$dialog, ${descriptor(positiveLabel)}
                 """,
             )
         }

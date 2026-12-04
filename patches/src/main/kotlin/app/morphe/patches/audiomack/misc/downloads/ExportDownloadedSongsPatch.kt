@@ -5,7 +5,7 @@
 package app.morphe.patches.audiomack.misc.downloads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
@@ -15,7 +15,6 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.audiomackExportDownloadsExtensionPatch
@@ -175,18 +174,17 @@ val exportDownloadedSongsPatch: Patch = patch(
         actionClickFingerprint(rowBaseType).match().let { match ->
             val (rowRead, _, unitRead) = match.instructionMatches
             val row = rowRead.getInstruction<TwoRegisterInstruction>().registerA
-            val handled = match.method.getFreeRegisterProvider(rowRead.index + 1, 1, row).getFreeRegister()
-            if (maxOf(row, handled) > MAX_INVOKE_REGISTER) {
+            if (row > MAX_INVOKE_REGISTER) {
                 throw PatchException("Row click registers exceed the invoke-static encoding limit")
             }
-            match.method.addInstructionsWithLabels(
+            match.method.addInstructions(
                 rowRead.index + 1,
                 """
                     invoke-static {v${row}}, $EXTENSION_CLASS->onRowClick(Ljava/lang/Object;)Z
-                    move-result v${handled}
-                    if-eqz v${handled}, :stock_row
-                    sget-object v${handled}, ${descriptor(unitRead.fieldReference)}
-                    return-object v${handled}
+                    move-result t0
+                    if-eqz t0, :stock_row
+                    sget-object t0, ${descriptor(unitRead.fieldReference)}
+                    return-object t0
                     :stock_row
                     nop
                 """,

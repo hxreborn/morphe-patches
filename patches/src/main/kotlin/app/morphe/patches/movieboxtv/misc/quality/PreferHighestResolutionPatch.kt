@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.movieboxtv.misc.quality
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
@@ -64,7 +64,7 @@ val preferHighestResolutionPatch = patch(
             """,
         )
 
-        defaultStream.addInstructionsWithLabels(
+        defaultStream.addInstructions(
             0,
             """
                 invoke-virtual/range { p0 .. p0 }, ${descriptor(savedResolution.methodReference)}

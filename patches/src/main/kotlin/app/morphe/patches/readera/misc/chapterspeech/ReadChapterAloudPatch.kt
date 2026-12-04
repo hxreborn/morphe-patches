@@ -5,7 +5,6 @@
 package app.morphe.patches.readera.misc.chapterspeech
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
@@ -357,7 +356,7 @@ val readChapterAloudPatch = patch(
             invoke-virtual {v0}, ${descriptor(pauseCall.instruction.getReference<MethodReference>()!!)}
             return-void
         """)
-        first.method.addInstructionsWithLabels(metadataCall.index + 1, """
+        first.method.addInstructions(metadataCall.index + 1, """
             invoke-static {v${metadata.registerD}}, $CHAPTER_SPEECH->playsFirstTrack(Ljava/lang/Object;)Z
             move-result v${metadata.registerC}
             if-nez v${metadata.registerC}, :chapter_play
@@ -377,7 +376,7 @@ val readChapterAloudPatch = patch(
             """)
         }
         directSpeaks.forEach { (speak, playerGeneration) ->
-            speak.addInstructionsWithLabels(0, """
+            speak.addInstructions(0, """
                 iget v0, p0, ${descriptor(playerGeneration)}
                 invoke-static {p1, v0}, $CHAPTER_SPEECH->lookAhead(Ljava/lang/Object;I)Ljava/lang/Object;
                 move-result-object v0

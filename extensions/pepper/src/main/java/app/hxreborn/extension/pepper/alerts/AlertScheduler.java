@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.pepper.alerts;
 
+import java.util.concurrent.atomic.AtomicBoolean;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.job.JobInfo;
@@ -31,7 +33,7 @@ import android.util.Log;
 
 final class AlertScheduler {
 
-    static final long PERIOD_MS = 45L * 60L * 1000L;
+    private static final long MILLIS_PER_HOUR = 60L * 60L * 1000L;
 
     private static final String LOG_TAG = "hxPepper";
 
@@ -41,29 +43,45 @@ final class AlertScheduler {
 
     private static final long IMMEDIATE_DEADLINE_MS = 2000L;
 
+    private static final AtomicBoolean APP_LAUNCH_CHECK_REQUESTED = new AtomicBoolean();
+
     private AlertScheduler() {
     }
 
     @SuppressLint("MissingPermission")
     static void ensureScheduled(Context context) {
         JobScheduler scheduler = scheduler(context);
-        if (new LocalAlertStore(context).isEmpty()) {
+        LocalAlertStore store = new LocalAlertStore(context);
+        if (store.isEmpty()) {
             scheduler.cancel(PERIODIC_JOB_ID);
             scheduler.cancel(IMMEDIATE_JOB_ID);
             return;
         }
+        if (store.checksOnAppLaunch()) {
+            scheduler.cancel(PERIODIC_JOB_ID);
+            return;
+        }
+        long periodMs = store.checkIntervalHours() * MILLIS_PER_HOUR;
         ComponentName service = jobService(context);
         for (JobInfo pending : scheduler.getAllPendingJobs()) {
-            if (pending.getId() == PERIODIC_JOB_ID && service.equals(pending.getService())) {
+            if (pending.getId() == PERIODIC_JOB_ID && service.equals(pending.getService())
+                    && pending.getIntervalMillis() == periodMs) {
                 return;
             }
         }
-        JobInfo.Builder periodic = jobInfo(context, PERIODIC_JOB_ID).setPeriodic(PERIOD_MS);
+        JobInfo.Builder periodic = jobInfo(context, PERIODIC_JOB_ID).setPeriodic(periodMs);
         if (context
             .checkSelfPermission(Manifest.permission.RECEIVE_BOOT_COMPLETED) == PackageManager.PERMISSION_GRANTED) {
             periodic.setPersisted(true);
         }
         schedule(scheduler, periodic.build());
+    }
+
+    static void requestAppLaunchCheck(Context context) {
+        LocalAlertStore store = new LocalAlertStore(context);
+        if (store.checksOnAppLaunch() && !store.isEmpty() && APP_LAUNCH_CHECK_REQUESTED.compareAndSet(false, true)) {
+            requestImmediateRun(context);
+        }
     }
 
     static void requestImmediateRun(Context context) {
@@ -76,8 +94,7 @@ final class AlertScheduler {
     }
 
     private static JobInfo.Builder jobInfo(Context context, int jobId) {
-        return new JobInfo.Builder(jobId, jobService(context))
-            .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY);
+        return new JobInfo.Builder(jobId, jobService(context)).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY);
     }
 
     private static ComponentName jobService(Context context) {

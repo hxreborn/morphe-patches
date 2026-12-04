@@ -6,7 +6,6 @@ package app.morphe.patches.aliexpress.misc.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
@@ -16,6 +15,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.aliexpress.misc.settings.markPatchApplied
 import app.morphe.patches.aliexpress.misc.settings.returnWhenEnabled
@@ -24,7 +24,6 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -86,7 +85,7 @@ val darkThemePatch: Patch = patch(
         } else {
             val (deviceSupportsDark, serverAllowsDark) = darkModeEnabledMatch.instructionMatches
             val darkModeEnabled = darkModeEnabledMatch.method
-            darkModeEnabled.addInstructionsWithLabels(
+            darkModeEnabled.addInstructions(
                 0,
                 """
                     invoke-static { }, $PATCH_SETTINGS_CLASS->darkTheme()Z
@@ -107,7 +106,7 @@ val darkThemePatch: Patch = patch(
             )
         }
         val nativeSwitch = NativeDarkSwitchFingerprint.method
-        nativeSwitch.addInstructionsWithLabels(
+        nativeSwitch.addInstructions(
             0,
             """
                 invoke-static { }, $PATCH_SETTINGS_CLASS->darkTheme()Z

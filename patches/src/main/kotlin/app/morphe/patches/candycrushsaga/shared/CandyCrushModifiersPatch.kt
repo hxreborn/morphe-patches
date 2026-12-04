@@ -15,7 +15,7 @@ import app.morphe.patches.candycrushsaga.misc.boosters.NativeHandleSetterFingerp
 import app.morphe.patches.candycrushsaga.misc.boosters.RunOnGameThreadFingerprint
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
-import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.inputStreamFromBundledResource
 import com.android.tools.smali.dexlib2.Opcode

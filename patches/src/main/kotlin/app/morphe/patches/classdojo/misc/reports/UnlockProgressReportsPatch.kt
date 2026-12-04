@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.all.misc.hermes.HERMES_BUNDLE_PATH
 import app.morphe.patches.all.misc.hermes.hermesPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -67,18 +66,14 @@ val unlockProgressReportsPatch = patch(
         DownloadedBundleFingerprint.match().apply {
             val (_, _, logBundle) = instructionMatches
             val pathRegister = logBundle.getInstruction<FiveRegisterInstruction>().registerC
-            val registers = method.getFreeRegisterProvider(logBundle.index, 3, pathRegister)
-            val contextRegister = registers.getFreeRegister4Bit()
-            val originalRegister = registers.getFreeRegister4Bit()
-            val replacementRegister = registers.getFreeRegister4Bit()
             method.addInstructions(
                 logBundle.index,
                 """
                     invoke-virtual { p0 }, ${method.definingClass}->getContext()Landroid/content/Context;
-                    move-result-object v$contextRegister
-                    const-string v$originalRegister, "$REPORT_CONTENT_PATTERNS"
-                    const-string v$replacementRegister, "$DETAILED_REPORT_PATTERNS"
-                    invoke-static { v$contextRegister, v$pathRegister, v$originalRegister, v$replacementRegister }, $EXTENSION_CLASS->prepare(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+                    move-result-object t0
+                    const-string t1, "$REPORT_CONTENT_PATTERNS"
+                    const-string t2, "$DETAILED_REPORT_PATTERNS"
+                    invoke-static { t0, v$pathRegister, t1, t2 }, $EXTENSION_CLASS->prepare(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
                     move-result-object v$pathRegister
                 """,
             )

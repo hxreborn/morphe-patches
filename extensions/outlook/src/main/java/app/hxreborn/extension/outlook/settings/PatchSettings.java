@@ -47,6 +47,8 @@ public final class PatchSettings {
 
     static final String HIDE_NAVIGATION_BAR = "hide_navigation_bar";
 
+    static final String MATERIAL3_LOADING_INDICATOR = "material3_loading_indicator";
+
     static final boolean HIDE_NAVIGATION_BAR_DEFAULT = false;
 
     static final String PREFERENCES_NAME = "hx_outlook_patches";
@@ -100,6 +102,10 @@ public final class PatchSettings {
 
     public static boolean hideNavigationBar() {
         return isEnabled(HIDE_NAVIGATION_BAR, HIDE_NAVIGATION_BAR_DEFAULT);
+    }
+
+    public static boolean material3LoadingIndicator() {
+        return isEnabled(MATERIAL3_LOADING_INDICATOR);
     }
 
     static void updateUnreadShortcut(Context context) {

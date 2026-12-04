@@ -69,18 +69,13 @@ val speechRateSliderPatch = patch(
                 it.instructionMatches[SPEECH_RATE_LABEL_ID_MATCH].index,
             ).wideLiteral
             val returnIndex = it.method.indexOfFirstInstructionReversed(Opcode.RETURN_VOID)
-            val registers = it.method.getFreeRegisterProvider(returnIndex, 3)
-            val rootRegister = registers.getFreeRegister4Bit()
-            val seekBarRegister = registers.getFreeRegister4Bit()
-            val labelRegister = registers.getFreeRegister4Bit()
-
             it.method.addInstructions(
                 returnIndex,
                 """
-                    iget-object v$rootRegister, p0, $rootField
-                    const v$seekBarRegister, $seekBarId
-                    const v$labelRegister, $labelId
-                    invoke-static { v$rootRegister, v$seekBarRegister, v$labelRegister, p0 }, $EXTENSION_SLIDER_DESCRIPTOR->attach(Landroid/view/View;IILapp/hxreborn/extension/readera/speech/rate/SpeechRateTarget;)V
+                    iget-object t0, p0, $rootField
+                    const t1, $seekBarId
+                    const t2, $labelId
+                    invoke-static { t0, t1, t2, p0 }, $EXTENSION_SLIDER_DESCRIPTOR->attach(Landroid/view/View;IILapp/hxreborn/extension/readera/speech/rate/SpeechRateTarget;)V
                 """,
             )
         }

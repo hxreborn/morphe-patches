@@ -6,7 +6,6 @@ package app.morphe.patches.outlook.misc.theme
 
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -17,7 +16,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -287,15 +285,14 @@ val customThemesPatch: Patch = patch(
         ApplyThemeFingerprint.method.addInstructions(0, "invoke-static { p0 }, $CUSTOM_THEME_CLASS->applySavedTheme(Landroid/content/Context;)V")
 
         ThemePaletteFingerprint.method.apply {
-            val palette = getFreeRegisterProvider(0, 1).getFreeRegister()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { p0 }, $CUSTOM_THEME_CLASS->palette($OBJECT)$OBJECT
-                    move-result-object v$palette
-                    if-eqz v$palette, :stock
-                    check-cast v$palette, $THEME_PALETTE
-                    return-object v$palette
+                    move-result-object t0
+                    if-eqz t0, :stock
+                    check-cast t0, $THEME_PALETTE
+                    return-object t0
                 """,
                 ExternalLabel("stock", getInstruction(0)),
             )
@@ -305,7 +302,7 @@ val customThemesPatch: Patch = patch(
             requireLocalRegisters(NAVIGATION_BAR_HOOK_REGISTERS)
             val palette = 0
             val flag = 1
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-virtual { p0 }, $SEMANTIC_COLORS->$THEME_PALETTE_GETTER()$THEME_PALETTE
@@ -330,7 +327,7 @@ val customThemesPatch: Patch = patch(
 
         TabDefaultColorsFingerprint.method.apply {
             requireLocalRegisters(TAB_COLORS_HOOK_REGISTERS)
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 lightModeBrandColorsSmali(parameterTypes.first().toString()) + """
                     invoke-virtual { v0 }, $BRAND_COLORS->getBrandForeground1-0d7_KjU()J
@@ -354,7 +351,7 @@ val customThemesPatch: Patch = patch(
 
         PillSwitchDefaultColorsFingerprint.method.apply {
             requireLocalRegisters(PILL_SWITCH_COLORS_HOOK_REGISTERS)
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 lightModeBrandColorsSmali(parameterTypes.first().toString()) + """
                     invoke-virtual { v0 }, $BRAND_COLORS->getBrandBackground2-0d7_KjU()J
@@ -406,7 +403,7 @@ val customThemesPatch: Patch = patch(
         val (stockLayoutRead) = searchPill.instructionMatches
         searchPill.method.apply {
             val layout = getInstruction<OneRegisterInstruction>(stockLayoutRead.index).registerA
-            addInstructionsWithLabels(
+            addInstructions(
                 stockLayoutRead.index,
                 """
                     invoke-virtual/range { p0 .. p0 }, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
@@ -420,14 +417,13 @@ val customThemesPatch: Patch = patch(
         }
 
         ProminentDialogContextFingerprint.method.apply {
-            val context = getFreeRegisterProvider(0, 1).getFreeRegister()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { p0 }, $CUSTOM_THEME_CLASS->prominentDialogContext(Landroid/content/Context;)Landroid/content/Context;
-                    move-result-object v$context
-                    if-eqz v$context, :stock
-                    return-object v$context
+                    move-result-object t0
+                    if-eqz t0, :stock
+                    return-object t0
                 """,
                 ExternalLabel("stock", getInstruction(0)),
             )
@@ -439,13 +435,12 @@ val customThemesPatch: Patch = patch(
             val unitType = (getInstruction<ReferenceInstruction>(unitRead.index).reference as? FieldReference)?.type
             if (unitType != returnType) throw PatchException("Theme selection returns $returnType, not $unitType")
             accessFlags = accessFlags and AccessFlags.PRIVATE.value.inv() or AccessFlags.PUBLIC.value
-            val opened = getFreeRegisterProvider(0, 1).getFreeRegister()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { p0, p1, p2, p3 }, $CUSTOM_THEME_CLASS->openEditor($OBJECT$OBJECT${OBJECT}Landroid/content/Context;)Z
-                    move-result v$opened
-                    if-nez v$opened, :done
+                    move-result t0
+                    if-nez t0, :done
                 """,
                 ExternalLabel("done", getInstruction(unitRead.index)),
             )
@@ -454,13 +449,12 @@ val customThemesPatch: Patch = patch(
         val themeCheck = ActivityThemeCheckFingerprint.match()
         val (_, _, optionCompare, recreateWindow) = themeCheck.instructionMatches
         themeCheck.method.apply {
-            val outdated = getFreeRegisterProvider(optionCompare.index, 1).getFreeRegister()
-            addInstructionsWithLabels(
+            addInstructions(
                 optionCompare.index,
                 """
                     invoke-static { p0 }, $CUSTOM_THEME_CLASS->isOutdated(Landroid/app/Activity;)Z
-                    move-result v$outdated
-                    if-nez v$outdated, :recreate
+                    move-result t0
+                    if-nez t0, :recreate
                 """,
                 ExternalLabel("recreate", getInstruction(recreateWindow.index)),
             )
@@ -470,13 +464,12 @@ val customThemesPatch: Patch = patch(
         val (_, _, overlayResult) = overlay.instructionMatches
         overlay.method.apply {
             val overlayId = getInstruction<OneRegisterInstruction>(overlayResult.index).registerA
-            val context = getFreeRegisterProvider(overlayResult.index + 1, 1).getFreeRegister()
             addInstructions(
                 overlayResult.index + 1,
                 """
                     invoke-virtual { p0 }, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
-                    move-result-object v$context
-                    invoke-static { v$context, v$overlayId }, $CUSTOM_THEME_CLASS->immersiveThemeOverlay(Landroid/content/Context;I)I
+                    move-result-object t0
+                    invoke-static { t0, v$overlayId }, $CUSTOM_THEME_CLASS->immersiveThemeOverlay(Landroid/content/Context;I)I
                     move-result v$overlayId
                 """,
             )
@@ -485,13 +478,12 @@ val customThemesPatch: Patch = patch(
         val click = ThemeItemClickFingerprint.match()
         val (_, _, invokeCallback) = click.instructionMatches
         click.method.apply {
-            val custom = getFreeRegisterProvider(0, 1).getFreeRegister()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { p1 }, $CUSTOM_THEME_CLASS->isCustomOption($OBJECT)Z
-                    move-result v$custom
-                    if-nez v$custom, :open
+                    move-result t0
+                    if-nez t0, :open
                 """,
                 ExternalLabel("open", getInstruction(invokeCallback.index)),
             )

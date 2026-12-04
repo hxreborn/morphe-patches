@@ -6,12 +6,9 @@ package app.morphe.patches.shared.misc.proton
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
@@ -75,17 +72,15 @@ internal fun markFloatingNavigationBarRows(rowsClass: String) {
 internal fun MutableMethod.returnVoidWhenUpsellingHidden() = returnVoidWhen("$UPSELLING_VISIBILITY_CLASS->isHidden()Z")
 
 internal fun MutableMethod.returnVoidWhen(condition: String) {
-    val free = getFreeRegisterProvider(0, 1).getFreeRegister()
-
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-static { }, $condition
-            move-result v$free
-            if-eqz v$free, :show
+            move-result t0
+            if-eqz t0, :show
             return-void
         """,
-        ExternalLabel("show", getInstruction(0)),
+        ExternalLabel("show", 0),
     )
 }
 

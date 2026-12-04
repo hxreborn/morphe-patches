@@ -63,6 +63,7 @@ import app.hxreborn.extension.photoeditorpro.trace.HttpStatus;
 import app.hxreborn.extension.photoeditorpro.trace.RequestLog;
 import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.dimensions.Dimensions;
+import app.hxreborn.extension.shared.patchesmenu.LargeTopAppBar;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -391,8 +392,8 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         Dialog dialog = dialog();
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         this.scroll.setFillViewport(true);
+        View screen = createLargeTitleScreen(TITLE, this.scroll);
         refreshContent(this.scroll);
-        View screen = createScreen(this.style.appBar(TITLE, dialog::dismiss), this.scroll);
         screen.setBackgroundColor(BG);
         fitSystemBars(screen);
         dialog.setContentView(screen);
@@ -690,11 +691,13 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
         fitSystemBars(root);
-        root.addView(new PatchesSettingsStyle(activity).appBar(heading, dialog::dismiss));
+        LargeTopAppBar bar = new PatchesSettingsStyle(activity).largeTopAppBar(heading, dialog::dismiss, null);
+        root.addView(bar.pinnedRow());
 
         ScrollView scroll = new ScrollView(activity);
         scroll.setFillViewport(true);
-        scroll.addView(body);
+        bar.collapseOnScroll(scroll);
+        scroll.addView(bar.wrapWithLargeTitle(body));
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         dialog.setContentView(root);

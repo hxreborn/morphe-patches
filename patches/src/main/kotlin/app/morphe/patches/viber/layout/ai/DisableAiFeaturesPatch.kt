@@ -65,7 +65,8 @@ val disableAiFeaturesPatch: Patch = patch(
             .redirectPreferences(PREFERENCE_KEY_OVERRIDE, "$EXTENSION_CLASS_DESCRIPTOR->showFeature(Z)Z")
         NewsBriefBannerEligibilityFingerprint.method.returnWhenEnabled(
             "$VIBER_SETTINGS_CLASS->disableAiFeatures()Z",
-        ) { register -> "sget-object v$register, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\nreturn-object v$register" }
+            "sget-object t0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\nreturn-object t0",
+        )
         LinkSummaryHostAllowedFingerprint.method.returnWhenEnabled(
             "$VIBER_SETTINGS_CLASS->disableAiFeatures()Z",
         )

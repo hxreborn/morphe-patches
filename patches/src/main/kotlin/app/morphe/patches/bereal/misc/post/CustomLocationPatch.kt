@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
 import app.morphe.patches.bereal.misc.settings.settingsPatch
@@ -47,13 +46,12 @@ val customLocationPatch: Patch = patch(
         builder.method.apply {
             val locationIndex = locationRead.index
             val location = locationRead.getInstruction<OneRegisterInstruction>().registerA
-            val type = getFreeRegisterProvider(locationIndex + 1, 1, location).getFreeRegister()
-            if (location > 15 || type > 15) throw PatchException("Location registers v$location and v$type exceed v15")
+            if (location > 15) throw PatchException("Location register v$location exceeds v15")
             addInstructions(
                 locationIndex + 1,
                 """
-                    const-class v$type, $locationType
-                    invoke-static { v$location, v$type }, ${BEREAL_EXTENSION_PACKAGE}location/CustomLocation;->location(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+                    const-class t0, $locationType
+                    invoke-static { v$location, t0 }, ${BEREAL_EXTENSION_PACKAGE}location/CustomLocation;->location(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
                     move-result-object v$location
                     check-cast v$location, $locationType
                 """,

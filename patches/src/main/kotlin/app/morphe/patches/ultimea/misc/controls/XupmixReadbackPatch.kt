@@ -73,10 +73,6 @@ internal val xupmixReadbackPatch = patch {
         if (written.definingClass != received.definingClass || written.definingClass != connection.definingClass) {
             throw PatchException("Expected one Bluetooth callback class")
         }
-        val writtenParameterRegisters = written.parameters.size + 1
-        if (written.implementation!!.registerCount <= writtenParameterRegisters) {
-            throw PatchException("Bluetooth write callback has no local register")
-        }
         mutableClassDefBy(written.definingClass).apply {
             addPatchInterface(CALLBACKS_DESCRIPTOR, "onReadbackWrite", written)
             addPatchInterface(CALLBACKS_DESCRIPTOR, "onReadbackReceived", received)
@@ -85,8 +81,8 @@ internal val xupmixReadbackPatch = patch {
             0,
             """
                 invoke-static/range { p0 .. p3 }, $EXTENSION_CLASS_DESCRIPTOR->onCharacteristicWrite(${CALLBACKS_DESCRIPTOR}Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;I)Z
-                move-result v0
-                if-eqz v0, :host_write
+                move-result t0
+                if-eqz t0, :host_write
                 return-void
                 :host_write
                 nop

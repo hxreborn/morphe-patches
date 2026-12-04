@@ -4,12 +4,11 @@
  */
 package app.morphe.patches.bereal.misc.streak
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
 import app.morphe.patches.bereal.misc.settings.filterRegisterAfter
@@ -48,15 +47,14 @@ private fun returnNotEligible(eligible: ClassDef) {
     notEligibleReadFingerprint(notEligible).matchOrNull(check)
         ?: throw PatchException("${check.definingClass}->${check.name} does not read $notEligible")
 
-    val result = check.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-    check.addInstructionsWithLabels(
+    check.addInstructions(
         0,
         """
             invoke-static { }, $EXTENSION_CLASS->removed()Z
-            move-result v$result
-            if-eqz v$result, :continue
-            sget-object v$result, ${notEligible.definingClass}->${notEligible.name}:${notEligible.type}
-            return-object v$result
+            move-result t0
+            if-eqz t0, :continue
+            sget-object t0, ${notEligible.definingClass}->${notEligible.name}:${notEligible.type}
+            return-object t0
         """,
         ExternalLabel("continue", check.getInstruction(0)),
     )
@@ -67,11 +65,11 @@ private fun replaceComebackOffer() {
     val none = notEligibleSingletonFingerprint(comeback.interfaces).match()
         .instructionMatches.single().fieldReference
     val creation = comebackRecoveryCreationFingerprint(comeback.type, none).match()
-    creation.method.filterRegisterAfter(creation.instructionMatches.last().index) { offer, flag ->
+    creation.method.filterRegisterAfter(creation.instructionMatches.last().index) { offer ->
         """
             invoke-static { }, $EXTENSION_CLASS->removed()Z
-            move-result v$flag
-            if-eqz v$flag, :keep
+            move-result t0
+            if-eqz t0, :keep
             sget-object v$offer, ${none.definingClass}->${none.name}:${none.type}
         """
     }

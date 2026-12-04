@@ -6,11 +6,9 @@ package app.morphe.patches.ivoox.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -40,26 +38,23 @@ val unlockPremiumPatch = patch(
                 throw PatchException("Stored skill keys register v$keysRegister needs a range call")
             }
             val insertIndex = readStoredKeys.index + 1
-            val registers = method.getFreeRegisterProvider(insertIndex, 2, keysRegister)
-            val keysCopyRegister = registers.getFreeRegister4Bit()
-            val keyRegister = registers.getFreeRegister4Bit()
             val addSubscriberKeysSmali = SUBSCRIBER_SKILL_KEYS.joinToString("\n") { key ->
                 """
-                    const-string v$keyRegister, "$key"
-                    invoke-interface { v$keysCopyRegister, v$keyRegister }, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+                    const-string t1, "$key"
+                    invoke-interface { t0, t1 }, Ljava/util/Set;->add(Ljava/lang/Object;)Z
                 """
             }
 
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 insertIndex,
                 """
-                    new-instance v$keysCopyRegister, Ljava/util/LinkedHashSet;
-                    invoke-direct { v$keysCopyRegister }, Ljava/util/LinkedHashSet;-><init>()V
+                    new-instance t0, Ljava/util/LinkedHashSet;
+                    invoke-direct { t0 }, Ljava/util/LinkedHashSet;-><init>()V
                     if-eqz v$keysRegister, :no_stored_keys
-                    invoke-interface { v$keysCopyRegister, v$keysRegister }, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+                    invoke-interface { t0, v$keysRegister }, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
                     :no_stored_keys
                     $addSubscriberKeysSmali
-                    move-object v$keysRegister, v$keysCopyRegister
+                    move-object v$keysRegister, t0
                 """,
             )
         }
@@ -75,17 +70,13 @@ val unlockPremiumPatch = patch(
                 opcode == Opcode.INVOKE_DIRECT && reference?.name == "<init>" && reference.parameterTypes.size == 1
             }
             val resultConstructor = getInstruction(resultConstructorIndex).getReference<MethodReference>()!!
-            val registers = getFreeRegisterProvider(0, 2)
-            val resultRegister = registers.getFreeRegister4Bit()
-            val noBannerRegister = registers.getFreeRegister4Bit()
-
             addInstructions(
                 0,
                 """
-                    new-instance v$resultRegister, ${resultConstructor.definingClass}
-                    const/4 v$noBannerRegister, 0x0
-                    invoke-direct { v$resultRegister, v$noBannerRegister }, $resultConstructor
-                    return-object v$resultRegister
+                    new-instance t0, ${resultConstructor.definingClass}
+                    const/4 t1, 0x0
+                    invoke-direct { t0, t1 }, $resultConstructor
+                    return-object t0
                 """,
             )
         }

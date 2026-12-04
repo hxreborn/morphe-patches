@@ -5,7 +5,7 @@
 package app.morphe.patches.viber.misc.secondary
 
 import app.morphe.patcher.Match
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -75,7 +75,7 @@ val linkAsSecondaryDevicePatch: Patch = patch(
         RegistrationDeviceTypeFingerprint.match().run {
             val (_, _, tabletResult) = instructionMatches
             val register = (tabletResult.instruction as OneRegisterInstruction).registerA
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 tabletResult.index + 1,
                 """
                     if-nez v$register, :registration_device_type_resolved

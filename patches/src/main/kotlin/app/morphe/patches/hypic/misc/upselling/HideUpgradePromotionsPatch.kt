@@ -7,7 +7,6 @@ package app.morphe.patches.hypic.misc.upselling
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
@@ -38,7 +37,7 @@ val hideUpgradePromotionsPatch = patch(
         ProfileProEntranceFingerprint.treatSubscriptionsAsDisabled()
 
         val appFetch = LynxAppFetchFingerprint.method
-        appFetch.addInstructionsWithLabels(
+        appFetch.addInstructions(
             0,
             """
                 const-string v0, "$PROMOTION_SLOT_PATH"
@@ -52,7 +51,7 @@ val hideUpgradePromotionsPatch = patch(
 
         val slotRequest = PromotionSlotRequestFingerprint.method
         val (_, slotCallback) = slotRequest.parameterTypes
-        slotRequest.addInstructionsWithLabels(
+        slotRequest.addInstructions(
             0,
             """
                 if-eqz p1, :done

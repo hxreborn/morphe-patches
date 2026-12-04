@@ -6,7 +6,6 @@ package app.morphe.patches.protonvpn.misc.upselling
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefBy
@@ -14,7 +13,6 @@ import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.protonvpn.misc.anchors.ServerGroupsMainScreenStateToStringFingerprint
 import app.morphe.patches.protonvpn.misc.anchors.findPropertyField
@@ -56,7 +54,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
         val plusBadgeId = resourceId(ResourceType.DRAWABLE, "vpn_plus_badge")
 
         settingRowWithIconFingerprint().method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     if-eqz p4, :shown
@@ -131,17 +129,16 @@ val hideUpgradePromotionsPatch: Patch = patch(
 
         UpgradeDialogCreateFingerprint.match().run {
             val (superOnCreate) = instructionMatches
-            val register = method.getFreeRegisterProvider(superOnCreate.index + 1, 1).getFreeRegister()
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 superOnCreate.index + 1,
                 """
                     invoke-static/range { p0 .. p0 }, $PROMOTIONS_CLASS->hidesOnboardingUpgrade(Landroid/app/Activity;)Z
-                    move-result v$register
-                    if-eqz v$register, :shown
+                    move-result t0
+                    if-eqz t0, :shown
                     invoke-virtual/range { p0 .. p0 }, Landroid/app/Activity;->finish()V
                     return-void
                 """,
-                ExternalLabel("shown", method.getInstruction(superOnCreate.index + 1)),
+                ExternalLabel("shown", superOnCreate.index + 1),
             )
         }
 
@@ -150,7 +147,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
         val onboardingLauncher = launchOnboardingFingerprint().matchOrNull()
         if (onboardingLauncher != null) {
             onboardingLauncher.method.apply {
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-static { }, $IS_HIDDEN
@@ -165,7 +162,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
             onboardingLaunchCoroutineFingerprint().match().run {
                 val (launcher) = instructionMatches
                 val register = launcher.getInstruction<OneRegisterInstruction>().registerA
-                method.addInstructionsWithLabels(
+                method.addInstructions(
                     launcher.index,
                     """
                         invoke-static { }, $IS_HIDDEN
@@ -205,7 +202,7 @@ private fun hideRestrictedSettingsItems() {
         """
     }
     settingsValueItem.method.apply {
-        addInstructionsWithLabels(
+        addInstructions(
             0,
             """
                 $readIsRestricted

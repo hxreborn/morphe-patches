@@ -5,7 +5,7 @@
 package app.morphe.patches.bereal.misc.gallery
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
@@ -60,7 +60,7 @@ val galleryPhotosPatch: Patch = patch(
             "invoke-static/range { p0 .. p2 }, ${BEREAL_EXTENSION_PACKAGE}gallery/GalleryPhotos;->cameraOpened(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V",
         )
         CapturedPhotoTransformFingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static/range { p2 .. p2 }, ${BEREAL_EXTENSION_PACKAGE}gallery/GalleryPhotos;->replace(Z)Landroid/graphics/Bitmap;

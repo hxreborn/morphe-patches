@@ -5,11 +5,8 @@
 package app.morphe.patches.protonmail.misc.notifications
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.protonmail.misc.accountswipe.WatchAccountsFingerprint
 import app.morphe.patches.protonmail.misc.settings.patchesSettingsPatch
@@ -40,19 +37,16 @@ val accountNotificationsPatch: Patch = patch(
             "Lapp/hxreborn/extension/protonmail/notifications/AccountNotificationRows;",
         )
 
-        PostNotificationFingerprint.method.apply {
-            val shouldPost = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-            addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static/range { p2 .. p2 }, $EXTENSION_CLASS->shouldPost(Landroid/app/Notification;)Z
-                    move-result v$shouldPost
-                    if-nez v$shouldPost, :post
-                    return-void
-                """,
-                ExternalLabel("post", getInstruction(0)),
-            )
-        }
+        PostNotificationFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static/range { p2 .. p2 }, $EXTENSION_CLASS->shouldPost(Landroid/app/Notification;)Z
+                move-result t0
+                if-nez t0, :post
+                return-void
+            """,
+            ExternalLabel("post", 0),
+        )
 
         WatchAccountsFingerprint.method.addInstructions(
             0,

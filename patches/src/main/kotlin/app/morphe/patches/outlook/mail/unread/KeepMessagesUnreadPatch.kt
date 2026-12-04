@@ -4,13 +4,12 @@
  */
 package app.morphe.patches.outlook.mail.unread
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.outlook.misc.fix.signin.fixSignInPatch
 import app.morphe.patches.outlook.misc.settings.OUTLOOK_PATCH_SETTINGS_CLASS
@@ -46,26 +45,22 @@ val keepMessagesUnreadPatch: Patch = patch(
             val readingPaneClose = classDefBy(sourceGetter.returnType).fields
                 .singleOrNull { it.name == READING_PANE_CLOSE_SOURCE }
                 ?: throw PatchException("${sourceGetter.returnType} has no $READING_PANE_CLOSE_SOURCE constant")
-            val registers = getFreeRegisterProvider(0, 2)
-            val actionPropertyRegister = registers.getFreeRegister4Bit()
-            val enumConstantRegister = registers.getFreeRegister4Bit()
-
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static {}, $OUTLOOK_PATCH_SETTINGS_CLASS->keepMessagesUnread()Z
-                    move-result v$actionPropertyRegister
-                    if-eqz v$actionPropertyRegister, :set_read_state
+                    move-result t0
+                    if-eqz t0, :set_read_state
                     invoke-virtual {p1}, $operationGetter
-                    move-result-object v$actionPropertyRegister
-                    sget-object v$enumConstantRegister, $markReadImplicit
-                    if-eq v$actionPropertyRegister, v$enumConstantRegister, :keep_unread
-                    sget-object v$enumConstantRegister, $markRead
-                    if-ne v$actionPropertyRegister, v$enumConstantRegister, :set_read_state
+                    move-result-object t0
+                    sget-object t1, $markReadImplicit
+                    if-eq t0, t1, :keep_unread
+                    sget-object t1, $markRead
+                    if-ne t0, t1, :set_read_state
                     invoke-virtual {p1}, $sourceGetter
-                    move-result-object v$actionPropertyRegister
-                    sget-object v$enumConstantRegister, $readingPaneClose
-                    if-ne v$actionPropertyRegister, v$enumConstantRegister, :set_read_state
+                    move-result-object t0
+                    sget-object t1, $readingPaneClose
+                    if-ne t0, t1, :set_read_state
                     :keep_unread
                     return-void
                 """,
@@ -78,7 +73,7 @@ val keepMessagesUnreadPatch: Patch = patch(
         readingPaneArchive.method.apply {
             val impliesMarkAsReadRegister = impliesMarkAsReadResult.getInstruction<OneRegisterInstruction>().registerA
             val afterResultIndex = impliesMarkAsReadResult.index + 1
-            addInstructionsWithLabels(
+            addInstructions(
                 afterResultIndex,
                 """
                     if-eqz v$impliesMarkAsReadRegister, :archive

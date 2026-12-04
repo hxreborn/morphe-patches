@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.ClickableModifierFingerprint
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
@@ -114,17 +113,14 @@ val hostDetailsPatch: Patch = patch(
         val resultIndex = backgroundResult.index
         val modifierRegister = row.method.getInstruction<OneRegisterInstruction>(resultIndex).registerA
         val probeRegister = row.method.implementation!!.registerCount - MethodUtil.getParameterRegisterCount(row.method) + probeIndex
-        val registers = row.method.getFreeRegisterProvider(resultIndex + 1, 2, modifierRegister, probeRegister)
-        val modifierCopy = registers.getFreeRegister4Bit()
-        val probeCopy = registers.getFreeRegister4Bit()
         row.method.addInstructions(
             resultIndex + 1,
             """
-                move-object/from16 v$modifierCopy, v$modifierRegister
-                move-object/from16 v$probeCopy, v$probeRegister
-                invoke-static { v$modifierCopy, v$probeCopy }, ${descriptor(clickableRow)}
-                move-result-object v$modifierCopy
-                move-object/from16 v$modifierRegister, v$modifierCopy
+                move-object/from16 t0, v$modifierRegister
+                move-object/from16 t1, v$probeRegister
+                invoke-static { t0, t1 }, ${descriptor(clickableRow)}
+                move-result-object t0
+                move-object/from16 v$modifierRegister, t0
             """,
         )
     }

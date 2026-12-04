@@ -9,7 +9,6 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
@@ -24,16 +23,15 @@ val enableDebugMenuPatch: Patch = patch(
     dependsOn(patchesSettingsPatch)
 
     execute {
-        val (menuCreation, _) = MainActivityMenuFingerprint.method.addFreeRegisters(2)
-        menuCreation.addInstructions(
+        MainActivityMenuFingerprint.method.addInstructions(
             0,
             """
                 invoke-virtual { p0 }, Lcom/pepper/apps/android/presentation/MainActivity;->getMenuInflater()Landroid/view/MenuInflater;
-                move-result-object v0
-                const v1, ${resourceId(ResourceType.MENU, "activity_main_debug")}
-                invoke-virtual { v0, v1, p1 }, Landroid/view/MenuInflater;->inflate(ILandroid/view/Menu;)V
-                const/4 v1, 0x1
-                return v1
+                move-result-object t0
+                const t1, ${resourceId(ResourceType.MENU, "activity_main_debug")}
+                invoke-virtual { t0, t1, p1 }, Landroid/view/MenuInflater;->inflate(ILandroid/view/Menu;)V
+                const/4 t1, 0x1
+                return t1
             """,
         )
         markPatchApplied("enableDebugMenu", enableDebugMenuPatch)

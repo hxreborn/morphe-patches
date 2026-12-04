@@ -4,12 +4,11 @@
  */
 package app.morphe.patches.what3words.misc.premium
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 
@@ -31,13 +30,11 @@ val unlockPremiumPatch = patch(
                 throw PatchException("Plan enum has no $FREE_PLAN and $PRO_PLAN")
             }
 
-            val freeRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
-                    sget-object v$freeRegister, $planType->$FREE_PLAN:$planType
-                    if-ne p1, v$freeRegister, :keep
+                    sget-object t0, $planType->$FREE_PLAN:$planType
+                    if-ne p1, t0, :keep
                     sget-object p1, $planType->$PRO_PLAN:$planType
                 """,
                 ExternalLabel("keep", getInstruction(0)),

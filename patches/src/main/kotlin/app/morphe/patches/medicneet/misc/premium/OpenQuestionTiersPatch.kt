@@ -4,13 +4,11 @@
  */
 package app.morphe.patches.medicneet.misc.premium
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
-import app.morphe.patcher.util.p0Register
 import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -40,28 +38,22 @@ private fun retryDeniedQuestionQueries() {
     val fieldPathType = parser.last().instruction.getReference<TypeReference>()!!.type
     val fieldPathFactory = descriptor(fieldPathFactoryFingerprint(fieldPathType).method)
 
-    val thisRegister = method.p0Register
     val failure = handler.getInstruction<OneRegisterInstruction>().registerA
     val resumeIndex = handler.index + 1
-    val free = method.getFreeRegisterProvider(resumeIndex, 3, failure, thisRegister)
-    val path = free.getFreeRegister4Bit()
-    val where = free.getFreeRegister4Bit()
-    val tier = free.getFreeRegister4Bit()
-    val shouldRetry = path
 
-    method.addInstructionsWithLabels(
+    method.addInstructions(
         resumeIndex,
         """
-            iget-object v$path, p0, ${descriptor(pathRead.fieldReference)}
-            iget-object v$where, p0, ${descriptor(paramsRead.fieldReference)}
-            if-eqz v$where, :resume
-            iget-object v$where, v$where, $whereField
-            const-string v$tier, "$TIER_FIELD"
-            invoke-static { v$tier }, $fieldPathFactory
-            move-result-object v$tier
-            invoke-static { v$failure, v$path, v$where, v$tier }, $OPEN_TIER_RETRY_CLASS->shouldRetry(Ljava/lang/Throwable;Ljava/lang/String;Ljava/util/List;Ljava/lang/Object;)Z
-            move-result v$shouldRetry
-            if-eqz v$shouldRetry, :resume
+            iget-object t0, p0, ${descriptor(pathRead.fieldReference)}
+            iget-object t1, p0, ${descriptor(paramsRead.fieldReference)}
+            if-eqz t1, :resume
+            iget-object t1, t1, $whereField
+            const-string t2, "$TIER_FIELD"
+            invoke-static { t2 }, $fieldPathFactory
+            move-result-object t2
+            invoke-static { v$failure, t0, t1, t2 }, $OPEN_TIER_RETRY_CLASS->shouldRetry(Ljava/lang/Throwable;Ljava/lang/String;Ljava/util/List;Ljava/lang/Object;)Z
+            move-result t0
+            if-eqz t0, :resume
             invoke-virtual { p0 }, ${run.classDef.type}->run()V
             return-void
         """,
@@ -94,39 +86,30 @@ private fun answerDeniedSegmentReads() {
     val failure = handler.getInstruction<OneRegisterInstruction>().registerA
     val resultRegister = report.registerC
     val resumeIndex = handler.index + 1
-    val free = method.getFreeRegisterProvider(resumeIndex, 5, failure, thisRegister, resultRegister)
-    val path = free.getFreeRegister4Bit()
-    val snapshot = free.getFreeRegister4Bit()
-    val metadata = free.getFreeRegister4Bit()
-    val flag = free.getFreeRegister4Bit()
-    val reply = free.getFreeRegister4Bit()
-    val isOpenSegment = snapshot
-    val results = metadata
-    val insertIndex = flag
 
-    method.addInstructionsWithLabels(
+    method.addInstructions(
         resumeIndex,
         """
-            iget-object v$path, v$thisRegister, ${descriptor(holderRead.fieldReference)}
-            check-cast v$path, $requestType
-            iget-object v$path, v$path, ${descriptor(requestPath)}
-            invoke-static { v$failure, v$path }, $OPEN_TIER_RETRY_CLASS->isOpenSegmentRead(Ljava/lang/Throwable;Ljava/lang/String;)Z
-            move-result v$isOpenSegment
-            if-eqz v$isOpenSegment, :resume
-            new-instance v$snapshot, $snapshotType
-            invoke-direct { v$snapshot }, $snapshotType-><init>()V
-            iput-object v$path, v$snapshot, ${descriptor(snapshotPath.fieldReference)}
-            new-instance v$metadata, $metadataType
-            invoke-direct { v$metadata }, $metadataType-><init>()V
-            sget-object v$flag, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-            iput-object v$flag, v$metadata, ${descriptor(metadataFlags[0].fieldReference)}
-            iput-object v$flag, v$metadata, ${descriptor(metadataFlags[1].fieldReference)}
-            iput-object v$metadata, v$snapshot, ${descriptor(snapshotMetadata.fieldReference)}
-            iget-object v$results, v$resultRegister, ${descriptor(resultList)}
-            const/4 v$insertIndex, 0x0
-            invoke-virtual { v$results, v$insertIndex, v$snapshot }, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
-            iget-object v$reply, v$resultRegister, ${descriptor(resultReply)}
-            invoke-virtual { v$reply, v$results }, ${descriptor(send)}
+            iget-object t0, v$thisRegister, ${descriptor(holderRead.fieldReference)}
+            check-cast t0, $requestType
+            iget-object t0, t0, ${descriptor(requestPath)}
+            invoke-static { v$failure, t0 }, $OPEN_TIER_RETRY_CLASS->isOpenSegmentRead(Ljava/lang/Throwable;Ljava/lang/String;)Z
+            move-result t1
+            if-eqz t1, :resume
+            new-instance t1, $snapshotType
+            invoke-direct { t1 }, $snapshotType-><init>()V
+            iput-object t0, t1, ${descriptor(snapshotPath.fieldReference)}
+            new-instance t2, $metadataType
+            invoke-direct { t2 }, $metadataType-><init>()V
+            sget-object t3, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+            iput-object t3, t2, ${descriptor(metadataFlags[0].fieldReference)}
+            iput-object t3, t2, ${descriptor(metadataFlags[1].fieldReference)}
+            iput-object t2, t1, ${descriptor(snapshotMetadata.fieldReference)}
+            iget-object t2, v$resultRegister, ${descriptor(resultList)}
+            const/4 t3, 0x0
+            invoke-virtual { t2, t3, t1 }, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+            iget-object t4, v$resultRegister, ${descriptor(resultReply)}
+            invoke-virtual { t4, t2 }, ${descriptor(send)}
             return-void
         """,
         ExternalLabel("resume", method.getInstruction(resumeIndex)),

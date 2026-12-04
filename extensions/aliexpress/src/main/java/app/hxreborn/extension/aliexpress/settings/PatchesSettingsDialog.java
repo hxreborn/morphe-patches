@@ -27,14 +27,11 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
-import android.text.TextUtils;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowManager;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -46,12 +43,6 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("deprecation")
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
-
-    private static final int APP_BAR_START_PADDING_DP = 4;
-
-    private static final int BACK_ICON_INSET_DP = 12;
-
-    private static final int TITLE_START_PADDING_DP = 12;
 
     private final Activity activity;
 
@@ -75,7 +66,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     void show() {
-        View root = createScreen(appBar(), this.scroll);
+        View root = createLargeTitleScreen(PatchesMenu.SETTINGS_ROW_TITLE, this.scroll);
         refreshContent(this.scroll);
         root.setBackgroundColor(this.style.screenBackground);
         root.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applySystemBarInsets);
@@ -106,31 +97,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         return flags;
     }
 
-    private View appBar() {
-        LinearLayout bar = new LinearLayout(this.activity);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(this.style.dp(APP_BAR_START_PADDING_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0);
-        bar.setMinimumHeight(this.style.dp(SettingsStyle.APP_BAR_HEIGHT_DP));
-        ImageView back = new ImageView(this.activity);
-        back.setImageDrawable(this.style.hostIcon("hx_aliexpress_ic_back", this.style.primaryText));
-        back.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int inset = this.style.dp(BACK_ICON_INSET_DP);
-        back.setPadding(inset, inset, inset, inset);
-        back.setContentDescription("Back");
-        back.setBackground(this.style.ripple(0));
-        back.setOnClickListener((view) -> this.dialog.dismiss());
-        int target = this.style.dp(SettingsStyle.BACK_TOUCH_TARGET_DP);
-        bar.addView(back, new LinearLayout.LayoutParams(target, target));
-        TextView title = this.style.text(PatchesMenu.SETTINGS_ROW_TITLE, SettingsStyle.BAR_TITLE_SP,
-                this.style.primaryText, this.style.medium);
-        title.setPadding(this.style.dp(TITLE_START_PADDING_DP), 0, 0, 0);
-        SettingsStyle.markHeading(title);
-        title.setMaxLines(1);
-        title.setEllipsize(TextUtils.TruncateAt.END);
-        bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        return bar;
-    }
-
     @Override
     protected View createContent() {
         LinearLayout column = new LinearLayout(this.activity);
@@ -154,6 +120,18 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     RestartPolicy.LIVE);
         }
         addSection(column, "Browsing", browsing);
+        LinearLayout rewards = this.rows.card();
+        if (AppliedPatches.collectDailyCoins()) {
+            addSwitch(rewards, "hx_aliexpress_ic_coins", AppliedPatches.collectDailyCoinsName(),
+                    withLastResult(AppliedPatches.collectDailyCoinsDescription(), AppliedPatches.COLLECT_DAILY_COINS),
+                    AppliedPatches.COLLECT_DAILY_COINS, RestartPolicy.LIVE);
+        }
+        if (AppliedPatches.useDailySpin()) {
+            addSwitch(rewards, "hx_aliexpress_ic_spin", AppliedPatches.useDailySpinName(),
+                    withLastResult(AppliedPatches.useDailySpinDescription(), AppliedPatches.USE_DAILY_SPIN),
+                    AppliedPatches.USE_DAILY_SPIN, RestartPolicy.LIVE);
+        }
+        addSection(column, "Rewards", rewards);
         LinearLayout launch = this.rows.card();
         if (AppliedPatches.skipSplashPromotions()) {
             addSwitch(launch, "hx_aliexpress_ic_splash", AppliedPatches.skipSplashPromotionsName(),
@@ -198,6 +176,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         this.rows.patchSwitchRow(card, icon, title, description, PatchSettings.isEnabled(key),
                 setting(key, policy, () -> PatchSettings.isEnabled(key)),
                 (checked) -> PatchSettings.setEnabled(key, checked));
+    }
+
+    private static String withLastResult(String description, String key) {
+        String result = PatchSettings.lastResult(key);
+        return (result != null) ? description + "\n" + result : description;
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {

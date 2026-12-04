@@ -1,10 +1,9 @@
 package app.morphe.patches.flipboard.home
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.AccessFlags.PUBLIC
@@ -29,23 +28,21 @@ val disableAutomaticHomeFeedsPatch = patch(
         val dynamicFeed = classDefBy(FEED_SECTION).instanceFields.single {
             it.name == "dynamicFeed" && it.type == "Z" && PUBLIC.isSet(it.accessFlags)
         }
-        val automatic = converter.method.implementation!!.registerCount
-        check(section < 16 && automatic < 16) { "The Home conversion registers require a wider field read" }
-        val (method, parameterCopies) = converter.method.addFreeRegisters(1)
-        val loop = method.getInstruction<BuilderOffsetInstruction>(repeat.index + parameterCopies).target.location
-        check(loop.index == hasNext.index + parameterCopies) { "The Home conversion loop target changed" }
-        val conversion = feedSection.index + parameterCopies + 1
-        method.addInstructionsWithLabels(
+        check(section < 16) { "The Home section register requires a wider field read" }
+        val loop = converter.method.getInstruction<BuilderOffsetInstruction>(repeat.index).target.location
+        check(loop.index == hasNext.index) { "The Home conversion loop target changed" }
+        val conversion = feedSection.index + 1
+        converter.method.addInstructions(
             conversion,
             """
-                iget-boolean v$automatic, v$section, $dynamicFeed
-                if-eqz v$automatic, :convert_feed
+                iget-boolean t0, v$section, $dynamicFeed
+                if-eqz t0, :convert_feed
                 invoke-static/range {v$section .. v$section}, $wasRestored
-                move-result v$automatic
-                if-eqz v$automatic, :next_feed
+                move-result t0
+                if-eqz t0, :next_feed
             """,
-            ExternalLabel("convert_feed", method.getInstruction(conversion)),
-            ExternalLabel("next_feed", method.getInstruction(loop.index)),
+            ExternalLabel("convert_feed", conversion),
+            ExternalLabel("next_feed", loop.index),
         )
     }
 }

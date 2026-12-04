@@ -50,4 +50,8 @@ final class AppliedPatches {
         return metadata(key, false);
     }
 
+    static String description(String key) {
+        return metadata(key, true);
+    }
+
 }

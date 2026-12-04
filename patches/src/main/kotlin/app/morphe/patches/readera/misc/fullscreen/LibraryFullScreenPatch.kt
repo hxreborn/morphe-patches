@@ -9,7 +9,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.readera.shared.disableSignatureChecksPatch
 import app.morphe.patches.readera.shared.patchesSettingsPatch
@@ -48,15 +47,13 @@ val libraryFullScreenPatch = patch(
             val defaultValueIndex = defaultValueMatch.index
             flags.method.apply {
                 val flagRegister = getInstruction<OneRegisterInstruction>(defaultValueIndex).registerA
-                val preferencesRegister = getFreeRegisterProvider(defaultValueIndex, 1, flagRegister).getFreeRegister4Bit()
-
                 addInstruction(defaultValueIndex + 2, "const/4 v$flagRegister, 0x0")
                 replaceInstruction(defaultValueIndex, "sget-object v$flagRegister, $libraryModePreference")
                 addInstructions(
                     defaultValueIndex + 1,
                     """
-                        sget-object v$preferencesRegister, $sharedPreferences
-                        invoke-virtual { v$flagRegister, v$preferencesRegister }, $readPreference
+                        sget-object t0, $sharedPreferences
+                        invoke-virtual { v$flagRegister, t0 }, $readPreference
                         move-result-object v$flagRegister
                         invoke-virtual { v$flagRegister }, Ljava/lang/Boolean;->booleanValue()Z
                         move-result v$flagRegister

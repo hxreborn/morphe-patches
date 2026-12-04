@@ -14,7 +14,9 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patches.protonauthenticator.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.protonLoadingIndicatorExtensionPatch
+import app.morphe.patches.shared.misc.proton.LOADING_INDICATOR_CLASS
 import app.morphe.patches.shared.misc.proton.drawPullRefreshAsLoadingIndicator
+import app.morphe.patches.shared.misc.proton.markLoadingIndicatorPatched
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.proton.resizeLoadingIndicatorContainer
 import app.morphe.patches.shared.misc.smali.addStaticMethod
@@ -44,7 +46,12 @@ val loadingIndicatorPatch: Patch = patch(
 
     execute {
         markPatchMetadata("loadingIndicator", loadingIndicatorPatch, withDescription = true)
-        drawPullRefreshAsLoadingIndicator(PullToRefreshContentFingerprint, ANDROID_VIEW_PARAMETERS) { producerType, producer, progress, _ ->
+        markLoadingIndicatorPatched()
+        drawPullRefreshAsLoadingIndicator(
+            PullToRefreshContentFingerprint,
+            ANDROID_VIEW_PARAMETERS,
+            indicatorClass = LOADING_INDICATOR_CLASS,
+        ) { producerType, producer, progress, _ ->
             val produce = classDefBy(producerType).methods.single { it.returnType == "F" && it.parameterTypes.isEmpty() }
             """
                 invoke-interface { $producer }, ${descriptor(produce)}
@@ -53,7 +60,7 @@ val loadingIndicatorPatch: Patch = patch(
         }
         PullToRefreshIndicatorSizeFingerprint.match().let { match ->
             val (_, _, sizeModifier) = match.instructionMatches
-            resizeLoadingIndicatorContainer(match.method, sizeModifier)
+            resizeLoadingIndicatorContainer(match.method, sizeModifier, LOADING_INDICATOR_CLASS)
         }
 
         PullToRefreshIndicatorColorsFingerprint.match().let { match ->

@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.readera.misc.highlightcolors
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
@@ -74,7 +74,7 @@ val coloredQuotesPatch = patch(
             it.classDef.methods.remove(highlight)
             it.classDef.methods.add(
                 highlight.copy(registers = 4).apply {
-                    addInstructionsWithLabels(
+                    addInstructions(
                         0,
                         """
                             instance-of v0, p1, $quoteType

@@ -5,7 +5,6 @@
 package app.morphe.patches.shared.misc.pepper.alerts
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -13,7 +12,6 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -67,8 +65,8 @@ private val registerComponentsPatch = patch {
 @Suppress("unused")
 val localKeywordAlertsPatch: Patch = patch(
     name = "Local keyword alerts",
-    description = "Saves keyword alerts on the device while signed out, notifies you about new matching deals " +
-        "and lists them in the main screen menu. " +
+    description = "Keeps keyword alerts on the device and notifies you about new matching deals. " +
+        "Add and manage them from the main screen menu. " +
         "Requires a standard install.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
@@ -79,6 +77,7 @@ val localKeywordAlertsPatch: Patch = patch(
 
     execute {
         hookGuestRegistrationPrompt()
+        hookMainScreenStart()
         hookMainMenu()
         hookOAuthConsumer()
         hookCloudflareSecret()
@@ -94,32 +93,38 @@ val localKeywordAlertsPatch: Patch = patch(
 }
 
 private fun hookGuestRegistrationPrompt() {
-    val (prompt, _) = GuestRegistrationPromptFingerprint.method.addFreeRegisters(2)
-    prompt.addInstructionsWithLabels(
+    GuestRegistrationPromptFingerprint.method.addInstructions(
         0,
         """
-            move-object/from16 v1, p5
-            instance-of v0, v1, $CARD_PAYLOAD
-            if-eqz v0, :plain
-            const/4 v0, 0x2
+            move-object/from16 t1, p5
+            instance-of t0, t1, $CARD_PAYLOAD
+            if-eqz t0, :plain
+            const/4 t0, 0x2
             goto :decide
             :plain
-            instance-of v0, v1, $KEYWORD_PAYLOAD
-            if-nez v0, :plain_kind
-            instance-of v0, v1, $EMPTY_SEARCH_PAYLOAD
-            if-eqz v0, :unknown
+            instance-of t0, t1, $KEYWORD_PAYLOAD
+            if-nez t0, :plain_kind
+            instance-of t0, t1, $EMPTY_SEARCH_PAYLOAD
+            if-eqz t0, :unknown
             :plain_kind
-            const/4 v0, 0x1
+            const/4 t0, 0x1
             goto :decide
             :unknown
-            const/4 v0, 0x0
+            const/4 t0, 0x0
             :decide
-            invoke-static { v1, v0 }, $LOCAL_ALERTS->handleSignInPrompt(Landroid/os/Parcelable;I)Z
-            move-result v0
-            if-eqz v0, :stock
+            invoke-static { t1, t0 }, $LOCAL_ALERTS->handleSignInPrompt(Landroid/os/Parcelable;I)Z
+            move-result t0
+            if-eqz t0, :stock
             return-void
         """,
-        ExternalLabel("stock", prompt.getInstruction(0)),
+        ExternalLabel("stock", 0),
+    )
+}
+
+private fun hookMainScreenStart() {
+    MainActivityCreateFingerprint.method.addInstructions(
+        0,
+        "invoke-static { p0 }, $LOCAL_ALERTS->requestAppLaunchCheck(Landroid/app/Activity;)V",
     )
 }
 
@@ -128,16 +133,15 @@ private fun hookMainMenu() {
         0,
         "invoke-static { p1 }, $LOCAL_ALERTS->addMenuItem(Landroid/view/Menu;)V",
     )
-    val (selection, _) = MainActivityMenuSelectionFingerprint.method.addFreeRegisters(1)
-    selection.addInstructionsWithLabels(
+    MainActivityMenuSelectionFingerprint.method.addInstructions(
         0,
         """
             invoke-static { p0, p1 }, $LOCAL_ALERTS->openFromMenu(Landroid/app/Activity;Landroid/view/MenuItem;)Z
-            move-result v0
-            if-eqz v0, :stock
-            return v0
+            move-result t0
+            if-eqz t0, :stock
+            return t0
         """,
-        ExternalLabel("stock", selection.getInstruction(0)),
+        ExternalLabel("stock", 0),
     )
 }
 
@@ -234,25 +238,13 @@ private fun resolveScreenStyle() {
     style.replaceResourceIdStubs(
         ResourceType.COLOR,
         mapOf(
-            "pageColorResourceId" to "bg_base_secondary",
-            "cardColorResourceId" to "bg_neutral_primary",
-            "strokeColorResourceId" to "border_neutral_primary",
-            "primaryTextColorResourceId" to "text_neutral_primary",
-            "secondaryTextColorResourceId" to "text_neutral_secondary",
-            "iconColorResourceId" to "graphic_neutral_secondary",
+            "outlineColorResourceId" to "border_neutral_secondary",
+            "warningContainerColorResourceId" to "bg_status_warning_muted",
             "negativeColorResourceId" to "graphic_status_negative",
-            "accentColorResourceId" to "static_bg_accent_brand_primary",
-            "onAccentColorResourceId" to "static_text_neutral_inverted_primary",
         ),
     )
     style.replaceResourceIdStubs(
         ResourceType.DRAWABLE,
-        mapOf(
-            "backIconResourceId" to "ic_arrow_back_black_24",
-            "deleteIconResourceId" to "ic_delete_24dp",
-            "addIconResourceId" to "ic_alarm_add",
-            "emptyImageResourceId" to "keyword_alert_bell_non_tintable",
-        ),
+        mapOf("deleteIconResourceId" to "ic_delete_24dp", "chevronIconResourceId" to "ic_chevron_right"),
     )
-    style.replaceResourceIdStubs(ResourceType.STRING, mapOf("navigateUpResourceId" to "abc_action_bar_up_description"))
 }

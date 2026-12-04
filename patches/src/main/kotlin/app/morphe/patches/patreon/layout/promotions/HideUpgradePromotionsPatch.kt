@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.patreon.layout.promotions
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
@@ -35,7 +35,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
         markFeaturePatched(UPGRADE_PROMOTIONS_CLASS, hideUpgradePromotionsPatch)
 
         FeedBannerCardFingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $UPGRADE_PROMOTIONS_CLASS->isHidden()Z
@@ -58,7 +58,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
                     .first { it.definingClass == "Lkotlin/Unit;" }
                 "sget-object v0, ${descriptor(unit)}\nreturn-object v0"
             }
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $UPGRADE_PROMOTIONS_CLASS->isHidden()Z

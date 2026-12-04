@@ -46,6 +46,7 @@ import android.content.pm.PackageManager;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import app.hxreborn.extension.proton.PatchSettings;
@@ -104,16 +105,20 @@ public final class SplitTunnelingRuleEditorTest {
     }
 
     private void installBankApp() {
+        installApp(BANK_APP);
+    }
+
+    private void installApp(String packageName) {
         final ShadowPackageManager packages = shadowOf(this.activity.getPackageManager());
         final PackageInfo info = new PackageInfo();
-        info.packageName = BANK_APP;
+        info.packageName = packageName;
         info.applicationInfo = new ApplicationInfo();
-        info.applicationInfo.packageName = BANK_APP;
-        info.applicationInfo.nonLocalizedLabel = BANK_APP;
+        info.applicationInfo.packageName = packageName;
+        info.applicationInfo.nonLocalizedLabel = packageName;
         info.requestedPermissions = new String[] { Manifest.permission.INTERNET };
         info.requestedPermissionsFlags = new int[] { PackageInfo.REQUESTED_PERMISSION_GRANTED };
         packages.installPackage(info);
-        final ComponentName launcher = new ComponentName(BANK_APP, BANK_APP + ".Main");
+        final ComponentName launcher = new ComponentName(packageName, packageName + ".Main");
         packages.addActivityIfNotPresent(launcher);
         final IntentFilter filter = new IntentFilter(Intent.ACTION_MAIN);
         filter.addCategory(Intent.CATEGORY_LAUNCHER);
@@ -148,6 +153,35 @@ public final class SplitTunnelingRuleEditorTest {
                     return found;
                 }
             }
+        }
+        return null;
+    }
+
+    private static View findDescribed(View root, String description) {
+        if (description.contentEquals(String.valueOf(root.getContentDescription()))) {
+            return root;
+        }
+        if (root instanceof ViewGroup) {
+            final ViewGroup group = (ViewGroup) root;
+            for (int index = 0; index < group.getChildCount(); index++) {
+                final View found = findDescribed(group.getChildAt(index), description);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static View awaitDescribed(View root, String description) throws InterruptedException {
+        final long deadline = System.currentTimeMillis() + PREVIEW_TIMEOUT_MS;
+        while (System.currentTimeMillis() < deadline) {
+            ShadowLooper.idleMainLooper();
+            final View found = findDescribed(root, description);
+            if (found != null) {
+                return found;
+            }
+            Thread.sleep(PREVIEW_POLL_MS);
         }
         return null;
     }
@@ -196,7 +230,103 @@ public final class SplitTunnelingRuleEditorTest {
 
         final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
         assertNotNull(findText(decor, "No rule set."));
-        assertTrue(findText(decor, "View apps").getVisibility() == View.GONE);
+        assertEquals(View.INVISIBLE, findText(decor, "View apps").getVisibility());
+    }
+
+    @Test
+    public void hidesViewAppsWithoutCollapsingItWhileTheAppsLoad() {
+        SplitTunnelingRuleSettings.saveKeywordText("bank");
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+        assertNull(findText(decor, "Reading installed apps..."));
+        assertEquals(View.INVISIBLE, findText(decor, "View apps").getVisibility());
+    }
+
+    @Test
+    public void describesTheAppCountOfEachCategory() throws InterruptedException {
+        installBankApp();
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+
+        final View uncategorized = awaitDescribed(decor, "No category, 1 app. Opens the list.");
+
+        assertNotNull(uncategorized);
+        assertTrue(uncategorized.isClickable());
+        final View games = findDescribed(decor, "Games, no apps");
+        assertNotNull(games);
+        assertFalse(games.isClickable());
+        assertNotNull(findText(decor, "No apps"));
+    }
+
+    @Test
+    public void showsTheAppsPastTheIconPreviewAsAnOverflowCount() throws InterruptedException {
+        for (int index = 0; index < SplitTunnelingCategoryRow.PREVIEW_ICON_COUNT + 2; index++) {
+            installApp("com.example.app" + index);
+        }
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+
+        assertNotNull(awaitText(decor, "+2"));
+    }
+
+    @Test
+    public void listsTheAppsOfACategory() throws InterruptedException {
+        installBankApp();
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+
+        awaitDescribed(decor, "No category, 1 app. Opens the list.").performClick();
+
+        final View list = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+        assertNotNull(findText(list, "No category"));
+        assertNotNull(findText(list, "Close"));
+    }
+
+    @Test
+    public void opensNoListForACategoryWithoutApps() throws InterruptedException {
+        installBankApp();
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+        final Dialog editor = ShadowDialog.getLatestDialog();
+        final View decor = editor.getWindow().getDecorView();
+        assertNotNull(awaitDescribed(decor, "No category, 1 app. Opens the list."));
+
+        findDescribed(decor, "Games, no apps").performClick();
+
+        assertEquals(editor, ShadowDialog.getLatestDialog());
+    }
+
+    @Test
+    public void savesTheCategoryTurnedOnWithItsSwitch() {
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+
+        findSwitch(decor, "Games").performClick();
+        findText(decor, "Save").performClick();
+
+        assertEquals(EnumSet.of(SplitTunnelingCategory.GAME), SplitTunnelingRuleSettings.categories());
+    }
+
+    private static Switch findSwitch(View root, String description) {
+        if (root instanceof Switch && description.contentEquals(root.getContentDescription())) {
+            return (Switch) root;
+        }
+        if (root instanceof ViewGroup) {
+            final ViewGroup group = (ViewGroup) root;
+            for (int index = 0; index < group.getChildCount(); index++) {
+                final Switch found = findSwitch(group.getChildAt(index), description);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
     }
 
     @Test

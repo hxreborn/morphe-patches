@@ -4,12 +4,11 @@
  */
 package app.morphe.patches.terabox.misc.shortcuts
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.terabox.misc.settings.TERABOX_PATCH_SETTINGS_CLASS
@@ -78,7 +77,6 @@ val hideHomeShortcutsPatch: Patch = patch(
             shortcutConfigFingerprint(configKey).match().apply {
                 val returnIndex = instructionMatches.last().index
                 val configRegister = instructionMatches.last().getInstruction<OneRegisterInstruction>().registerA
-                val valueRegister = method.findFreeRegister(returnIndex, configRegister)
 
                 val filterCalls = buildList {
                     add(
@@ -93,16 +91,16 @@ val hideHomeShortcutsPatch: Patch = patch(
                     }
                 }
 
-                method.addInstructionsWithLabels(
+                method.addInstructions(
                     returnIndex,
                     """
                         invoke-static {}, $TERABOX_PATCH_SETTINGS_CLASS->isHomeShortcutsHidden()Z
-                        move-result v$valueRegister
-                        if-eqz v$valueRegister, :original
+                        move-result t0
+                        if-eqz t0, :original
                     """ + filterCalls.joinToString("\n") { (filterMethod, values) ->
                         """
-                            const-string v$valueRegister, "$values"
-                            invoke-static { v$configRegister, v$valueRegister }, $filterMethod
+                            const-string t0, "$values"
+                            invoke-static { v$configRegister, t0 }, $filterMethod
                             move-result-object v$configRegister
                         """
                     },

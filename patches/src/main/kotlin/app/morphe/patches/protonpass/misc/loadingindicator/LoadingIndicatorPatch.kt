@@ -12,7 +12,9 @@ import app.morphe.patches.protonpass.misc.modifierCompanion
 import app.morphe.patches.protonpass.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.protonLoadingIndicatorExtensionPatch
+import app.morphe.patches.shared.misc.proton.LOADING_INDICATOR_CLASS
 import app.morphe.patches.shared.misc.proton.drawPullRefreshAsLoadingIndicator
+import app.morphe.patches.shared.misc.proton.markLoadingIndicatorPatched
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.proton.resizeLoadingIndicatorContainer
 import app.morphe.patches.shared.misc.smali.descriptor
@@ -33,6 +35,7 @@ val loadingIndicatorPatch: Patch = patch(
 
     execute {
         markPatchMetadata("loadingIndicator", loadingIndicatorPatch, withDescription = true)
+        markLoadingIndicatorPatched()
         val content = PullRefreshContentFingerprint.match()
         val (progressCall, pullCall) = content.instructionMatches
         val indicator = pullCall.getInstruction<ReferenceInstruction>().getReference<MethodReference>()!!
@@ -58,6 +61,7 @@ val loadingIndicatorPatch: Patch = patch(
             progressCallIndex = { progressCall.index },
             pullCallIndex = { pullCall.index },
             modifierCompanionOf = { it.method.modifierCompanion(modifierType, progressCall.index) },
+            indicatorClass = LOADING_INDICATOR_CLASS,
         ) { _, state, progress, scratch ->
             """
                 invoke-virtual { $state }, $distancePulled
@@ -70,7 +74,7 @@ val loadingIndicatorPatch: Patch = patch(
         }
         pullRefreshIndicatorSizeFingerprint(indicator.definingClass).matchOrNull()?.let { match ->
             val (_, sizeModifier) = match.instructionMatches
-            resizeLoadingIndicatorContainer(match.method, sizeModifier)
+            resizeLoadingIndicatorContainer(match.method, sizeModifier, LOADING_INDICATOR_CLASS)
         }
     }
 }

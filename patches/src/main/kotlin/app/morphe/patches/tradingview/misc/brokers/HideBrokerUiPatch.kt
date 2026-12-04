@@ -8,11 +8,10 @@
  */
 package app.morphe.patches.tradingview.misc.brokers
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -25,14 +24,13 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val HIDE_BROKER_UI_KEY = "hide_broker_ui"
 
-private fun MutableMethod.returnWhenBrokerUiHidden(result: (register: Int) -> String) {
-    val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-    addInstructionsWithLabels(
+private fun MutableMethod.returnWhenBrokerUiHidden(result: String) {
+    addInstructions(
         0,
         """
-            ${isSwitchOn(register, HIDE_BROKER_UI_KEY)}
-            if-eqz v$register, :shown
-            ${result(register)}
+            ${isSwitchOn("t0", HIDE_BROKER_UI_KEY)}
+            if-eqz t0, :shown
+            $result
         """,
         ExternalLabel("shown", getInstruction(0)),
     )
@@ -49,35 +47,34 @@ val hideBrokerUiPatch: Patch = patch(
 
     execute {
         markPatchApplied("hideBrokerUi", hideBrokerUiPatch)
-        BrokersListModeFingerprint.method.returnWhenBrokerUiHidden { register ->
+        BrokersListModeFingerprint.method.returnWhenBrokerUiHidden(
             """
-                sget-object v$register, $BROKERS_LIST_MODE->Disabled:$BROKERS_LIST_MODE
-                return-object v$register
-            """
-        }
+                sget-object t0, $BROKERS_LIST_MODE->Disabled:$BROKERS_LIST_MODE
+                return-object t0
+            """,
+        )
 
-        MarketBrokersBlockFingerprint.method.returnWhenBrokerUiHidden { register ->
+        MarketBrokersBlockFingerprint.method.returnWhenBrokerUiHidden(
             """
                 invoke-static { }, Ljava/util/Collections;->emptyList()Ljava/util/List;
-                move-result-object v$register
-                return-object v$register
-            """
-        }
+                move-result-object t0
+                return-object t0
+            """,
+        )
 
         MarketBrokersButtonFingerprint.match().let { match ->
             val (_, _, viewResult) = match.instructionMatches
             match.method.apply {
                 val insertIndex = viewResult.index + 1
                 val viewRegister = getInstruction<OneRegisterInstruction>(viewResult.index).registerA
-                val visibilityRegister = getFreeRegisterProvider(insertIndex, 1, viewRegister).getFreeRegister4Bit()
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         if-eqz v$viewRegister, :keep
-                        ${isSwitchOn(visibilityRegister, HIDE_BROKER_UI_KEY)}
-                        if-eqz v$visibilityRegister, :keep
-                        const/16 v$visibilityRegister, 0x8
-                        invoke-virtual { v$viewRegister, v$visibilityRegister }, Landroid/view/View;->setVisibility(I)V
+                        ${isSwitchOn("t0", HIDE_BROKER_UI_KEY)}
+                        if-eqz t0, :keep
+                        const/16 t0, 0x8
+                        invoke-virtual { v$viewRegister, t0 }, Landroid/view/View;->setVisibility(I)V
                     """,
                     ExternalLabel("keep", getInstruction(insertIndex)),
                 )
@@ -92,7 +89,7 @@ val hideBrokerUiPatch: Patch = patch(
                 accessFlags = AccessFlags.PUBLIC.value,
                 registers = 3,
                 smali = """
-                    ${isSwitchOn(0, HIDE_BROKER_UI_KEY)}
+                    ${isSwitchOn("v0", HIDE_BROKER_UI_KEY)}
                     if-eqz v0, :apply
                     const/16 p1, 0x8
                     :apply
@@ -102,20 +99,20 @@ val hideBrokerUiPatch: Patch = patch(
             )
         }
 
-        SymbolTradeButtonFingerprint.method.returnWhenBrokerUiHidden { "return-void" }
+        SymbolTradeButtonFingerprint.method.returnWhenBrokerUiHidden("return-void")
 
-        ChartPanelButtonVisibleFingerprint.method.returnWhenBrokerUiHidden { register ->
+        ChartPanelButtonVisibleFingerprint.method.returnWhenBrokerUiHidden(
             """
-                iget-object v$register, p0, $PANEL_BUTTON_ITEM->type:$PANEL_ITEM_TYPE
-                instance-of v$register, v$register, $TRADING_PANEL_ITEM
-                if-nez v$register, :hidden
-                iget-object v$register, p0, $PANEL_BUTTON_ITEM->type:$PANEL_ITEM_TYPE
-                instance-of v$register, v$register, $ORDER_PANEL_ITEM
-                if-eqz v$register, :shown
+                iget-object t0, p0, $PANEL_BUTTON_ITEM->type:$PANEL_ITEM_TYPE
+                instance-of t0, t0, $TRADING_PANEL_ITEM
+                if-nez t0, :hidden
+                iget-object t0, p0, $PANEL_BUTTON_ITEM->type:$PANEL_ITEM_TYPE
+                instance-of t0, t0, $ORDER_PANEL_ITEM
+                if-eqz t0, :shown
                 :hidden
-                const/4 v$register, 0x0
-                return v$register
-            """
-        }
+                const/4 t0, 0x0
+                return t0
+            """,
+        )
     }
 }

@@ -6,13 +6,12 @@ package app.morphe.patches.castletv.misc.fix.signature
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
+import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -60,18 +59,6 @@ private fun MutableMethod.addResponseObserver() {
     addInstruction(createResponseBody.index, "invoke-static { v$json }, $DEVICE_GUID_CLASS->observeResponse($STRING_CLASS)V")
 }
 
-private fun MutableMethod.registersLiveAtHandlersCovering(index: Int): List<Int> {
-    val addresses = instructions.runningFold(0) { address, instruction -> address + instruction.codeUnits }
-    val registerCount = implementation!!.registerCount
-    return implementation!!.tryBlocks
-        .filter { addresses[index] in it.startCodeAddress until it.startCodeAddress + it.codeUnitCount }
-        .flatMap { it.exceptionHandlers }
-        .map { addresses.indexOf(it.handlerCodeAddress) }
-        .distinct()
-        .flatMap { getFreeRegisterProvider(it, registerCount).getUsedAndUnAvailableRegisters() }
-        .distinct()
-}
-
 private fun MutableMethod.addSignedRequestRetry() {
     val signingLogIndex = indexOfFirstStringInstructionOrThrow(REQUEST_SIGNING_LOG)
     val caseStarts = switchCaseStartIndices()
@@ -93,25 +80,19 @@ private fun MutableMethod.addSignedRequestRetry() {
             throw PatchException("Proceed call at $index in $definingClass->$name has no move-result-object")
         }
         val response = getInstruction<OneRegisterInstruction>(index + 1).registerA
-        val registers = getFreeRegisterProvider(index, 3, listOf(response, call.registerC, call.registerD) + registersLiveAtHandlersCovering(index))
-        val free = generateSequence { if (registers.hasFreeRegisters()) registers.getFreeRegister() else null }.toList()
-        val signer = free.firstOrNull { it + 1 in free }
-            ?: throw PatchException("No consecutive free registers in $definingClass->$name at $index: $free")
-        val chain = signer + 1
-        val savedChain = free.firstOrNull { it != signer && it != chain }
-            ?: throw PatchException("No third free register in $definingClass->$name at $index: $free")
-        addInstructionsWithLabels(
+        val savedChain = findFreeRegister(index, response, call.registerC, call.registerD)
+        addInstructions(
             index + 2,
             """
                 invoke-static { }, $DEVICE_GUID_CLASS->shouldRetry()Z
-                move-result v$signer
-                if-eqz v$signer, :signed_once_$index
+                move-result t0
+                if-eqz t0, :signed_once_$index
                 invoke-interface { v$response }, Ljava/io/Closeable;->close()V
-                new-instance v$signer, $definingClass
-                const v$chain, $signerKey
-                invoke-direct/range { v$signer .. v$chain }, $definingClass-><init>(I)V
-                move-object/from16 v$chain, v$savedChain
-                invoke-virtual/range { v$signer .. v$chain }, $definingClass->$name($chainType)$returnType
+                new-instance t0, $definingClass
+                const t1, $signerKey
+                invoke-direct/range { t0 .. t1 }, $definingClass-><init>(I)V
+                move-object/from16 t1, v$savedChain
+                invoke-virtual/range { t0 .. t1 }, $definingClass->$name($chainType)$returnType
                 move-result-object v$response
                 :signed_once_$index
                 nop
@@ -142,7 +123,7 @@ val spoofSignaturePatch = patch(
         )
 
         listOf(RepositoryGuidFingerprint, ApplicationGuidFingerprint).forEach {
-            it.method.addInstructionsWithLabels(0, USE_SWITCHED_GUID)
+            it.method.addInstructions(0, USE_SWITCHED_GUID)
         }
 
         HttpInterceptorFingerprint.method.apply {

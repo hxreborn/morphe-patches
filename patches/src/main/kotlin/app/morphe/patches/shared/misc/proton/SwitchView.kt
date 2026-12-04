@@ -5,7 +5,7 @@
 package app.morphe.patches.shared.misc.proton
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -77,7 +77,7 @@ internal fun drawSwitchAsView(
         """,
     )
 
-    method.addInstructionsWithLabels(
+    method.addInstructions(
         0,
         """
             invoke-static { }, $MATERIAL_SWITCHES_CLASS->isEnabled()Z

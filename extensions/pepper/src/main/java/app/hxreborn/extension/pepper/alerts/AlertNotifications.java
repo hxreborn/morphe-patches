@@ -37,12 +37,17 @@ final class AlertNotifications {
     private AlertNotifications() {
     }
 
-    static void post(Context context, AlertMatch match) {
+    static boolean areEnabled(Context context) {
         NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (manager == null || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && !manager.areNotificationsEnabled())) {
+        return manager != null && (Build.VERSION.SDK_INT < Build.VERSION_CODES.N || manager.areNotificationsEnabled());
+    }
+
+    static void post(Context context, AlertMatch match) {
+        if (!areEnabled(context)) {
             Log.w(LOG_TAG, "Notifications are not enabled for this app");
             return;
         }
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         Deal deal = match.getDeal();
         Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse(deal.getLink())).setPackage(context.getPackageName());
         PendingIntent contentIntent = PendingIntent.getActivity(context, 0, open,

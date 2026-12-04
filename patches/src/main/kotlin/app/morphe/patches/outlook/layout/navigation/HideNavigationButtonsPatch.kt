@@ -12,7 +12,6 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.outlook.misc.fix.signin.fixSignInPatch
 import app.morphe.patches.outlook.misc.settings.markPatchApplied
 import app.morphe.patches.outlook.misc.settings.patchesSettingsPatch
@@ -67,14 +66,13 @@ val hideNavigationButtonsPatch: Patch = patch(
             val pinnedApps = constructor.registerD
             val moreApps = constructor.registerE
             appGroups.method.apply {
-                val appManager = getFreeRegisterProvider(appGroupsConstructorCall.index, 1).getFreeRegister4Bit()
                 addInstructions(
                     appGroupsConstructorCall.index,
                     """
                         invoke-static {v$pinnedApps, v$moreApps}, $NAVIGATION_TABS_CLASS->moreApps(Ljava/util/List;Ljava/util/List;)Ljava/util/List;
                         move-result-object v$moreApps
-                        move-object/from16 v$appManager, p0
-                        invoke-static {v$appManager, v$pinnedApps}, $NAVIGATION_TABS_CLASS->pinnedApps(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
+                        move-object/from16 t0, p0
+                        invoke-static {t0, v$pinnedApps}, $NAVIGATION_TABS_CLASS->pinnedApps(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
                         move-result-object v$pinnedApps
                     """,
                 )
@@ -82,26 +80,21 @@ val hideNavigationButtonsPatch: Patch = patch(
         }
 
         SaveAppGroupsFingerprint.method.apply {
-            val registers = getFreeRegisterProvider(index = 0, numberOfFreeRegistersNeeded = 4)
-            val pinnedApps = registers.getFreeRegister4Bit()
-            val moreApps = registers.getFreeRegister4Bit()
-            val restoreIndex = registers.getFreeRegister4Bit()
-            val savedMoreApps = registers.getFreeRegister4Bit()
             addInstructions(
                 0,
                 """
                     invoke-virtual {p1}, $APP_GROUPS_CLASS->getPinnedApps()Ljava/util/List;
-                    move-result-object v$pinnedApps
+                    move-result-object t0
                     invoke-virtual {p1}, $APP_GROUPS_CLASS->getMoreApps()Ljava/util/List;
-                    move-result-object v$moreApps
-                    invoke-static {p0, v$pinnedApps, v$moreApps}, $NAVIGATION_TABS_CLASS->calendarRestoreIndex(Ljava/lang/Object;Ljava/util/List;Ljava/util/List;)I
-                    move-result v$restoreIndex
-                    invoke-static {v$restoreIndex, v$moreApps}, $NAVIGATION_TABS_CLASS->savedMoreApps(ILjava/util/List;)Ljava/util/List;
-                    move-result-object v$savedMoreApps
-                    invoke-static {v$restoreIndex, v$pinnedApps, v$moreApps}, $NAVIGATION_TABS_CLASS->savedPinnedApps(ILjava/util/List;Ljava/util/List;)Ljava/util/List;
-                    move-result-object v$pinnedApps
+                    move-result-object t1
+                    invoke-static {p0, t0, t1}, $NAVIGATION_TABS_CLASS->calendarRestoreIndex(Ljava/lang/Object;Ljava/util/List;Ljava/util/List;)I
+                    move-result t2
+                    invoke-static {t2, t1}, $NAVIGATION_TABS_CLASS->savedMoreApps(ILjava/util/List;)Ljava/util/List;
+                    move-result-object t3
+                    invoke-static {t2, t0, t1}, $NAVIGATION_TABS_CLASS->savedPinnedApps(ILjava/util/List;Ljava/util/List;)Ljava/util/List;
+                    move-result-object t0
                     new-instance p1, $APP_GROUPS_CLASS
-                    invoke-direct {p1, v$pinnedApps, v$savedMoreApps}, $APP_GROUPS_CLASS-><init>(Ljava/util/List;Ljava/util/List;)V
+                    invoke-direct {p1, t0, t3}, $APP_GROUPS_CLASS-><init>(Ljava/util/List;Ljava/util/List;)V
                 """,
             )
         }
@@ -111,15 +104,14 @@ val hideNavigationButtonsPatch: Patch = patch(
             val menuViewField = menuViewRead.getInstruction<ReferenceInstruction>().reference as FieldReference
             tabsAdded.method.apply {
                 val tabsReturn = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_OBJECT)
-                val menu = getFreeRegisterProvider(tabsReturn, 1).getFreeRegister4Bit()
                 addInstructions(
                     tabsReturn,
                     """
-                        move-object/from16 v$menu, p0
-                        iget-object v$menu, v$menu, ${descriptor(menuViewField)}
-                        invoke-virtual {v$menu}, $MENU_VIEW_CLASS->getMenu()Landroid/view/Menu;
-                        move-result-object v$menu
-                        invoke-static {v$menu}, $NAVIGATION_TABS_CLASS->hideAppsTab(Landroid/view/Menu;)V
+                        move-object/from16 t0, p0
+                        iget-object t0, t0, ${descriptor(menuViewField)}
+                        invoke-virtual {t0}, $MENU_VIEW_CLASS->getMenu()Landroid/view/Menu;
+                        move-result-object t0
+                        invoke-static {t0}, $NAVIGATION_TABS_CLASS->hideAppsTab(Landroid/view/Menu;)V
                     """,
                 )
             }
@@ -150,12 +142,11 @@ val hideNavigationButtonsPatch: Patch = patch(
             val visible = visibleResult.getInstruction<OneRegisterInstruction>().registerA
             val suiteStateField = suiteStateRead.getInstruction<ReferenceInstruction>().reference as FieldReference
             effect.method.apply {
-                val suiteState = getFreeRegisterProvider(visibleResult.index + 1, 1).getFreeRegister4Bit()
                 addInstructions(
                     visibleResult.index + 1,
                     """
-                        iget-object v$suiteState, p0, ${descriptor(suiteStateField)}
-                        invoke-static {v$suiteState, v$visible}, $NAVIGATION_TABS_CLASS->navigationSuiteVisible(Ljava/lang/Object;Z)Z
+                        iget-object t0, p0, ${descriptor(suiteStateField)}
+                        invoke-static {t0, v$visible}, $NAVIGATION_TABS_CLASS->navigationSuiteVisible(Ljava/lang/Object;Z)Z
                         move-result v$visible
                     """,
                 )
@@ -170,13 +161,12 @@ val hideNavigationButtonsPatch: Patch = patch(
             val isNavigationRailMethod = descriptor(navigationRailInstruction.reference as MethodReference)
             val suiteType = firstRegister(navigationRailInstruction)
             key.method.apply {
-                val navigationRail = getFreeRegisterProvider(visibleResult.index + 1, 1).getFreeRegister4Bit()
                 addInstructions(
                     visibleResult.index + 1,
                     """
                         invoke-static/range {v$suiteType .. v$suiteType}, $isNavigationRailMethod
-                        move-result v$navigationRail
-                        invoke-static {v$suiteState, v$navigationRail}, $NAVIGATION_TABS_CLASS->setNavigationRail(Ljava/lang/Object;Z)V
+                        move-result t0
+                        invoke-static {v$suiteState, t0}, $NAVIGATION_TABS_CLASS->setNavigationRail(Ljava/lang/Object;Z)V
                         invoke-static {v$suiteState, v$visible}, $NAVIGATION_TABS_CLASS->navigationSuiteVisible(Ljava/lang/Object;Z)Z
                         move-result v$visible
                     """,

@@ -4,12 +4,11 @@
  */
 package app.morphe.patches.connected2.misc.deleted
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
@@ -69,17 +68,13 @@ val keepDeletedMessagesPatch = patch(
             }
             val (_, textField) = textContentTypeFingerprint(contentTypeGetter.returnType).match()
                 .instructionMatches
-            val registers = method.getFreeRegisterProvider(ageCheck + 1, 2, message)
-            val contentType = registers.getFreeRegister4Bit()
-            val textContentType = registers.getFreeRegister4Bit()
-
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 ageCheck + 1,
                 """
                     invoke-virtual { v$message }, ${descriptor(contentTypeGetter)}
-                    move-result-object v$contentType
-                    sget-object v$textContentType, ${textField.fieldReference}
-                    invoke-static { v$message, v$contentType, v$textContentType }, $EXTENSION_CLASS->mark(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+                    move-result-object t0
+                    sget-object t1, ${textField.fieldReference}
+                    invoke-static { v$message, t0, t1 }, $EXTENSION_CLASS->mark(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
                     goto :skip_delete
                 """,
                 ExternalLabel("skip_delete", skipDelete),

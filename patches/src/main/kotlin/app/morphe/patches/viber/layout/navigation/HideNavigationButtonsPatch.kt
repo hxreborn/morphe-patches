@@ -4,14 +4,12 @@
  */
 package app.morphe.patches.viber.layout.navigation
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -73,23 +71,19 @@ val hideNavigationButtonsPatch: Patch = patch(
             inflation.method.replaceInstruction(minimumCount.index, "const/4 v$register, $MINIMUM_HOME_TAB_COUNT")
         }
 
-        tabVisibility.method.apply {
-            val resultRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-
-            addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static {}, $VIBER_SETTINGS_CLASS->hideNavigationButtons()Z
-                    move-result v$resultRegister
-                    if-eqz v$resultRegister, :show
-                    invoke-static { p1 }, $isHiddenTab
-                    move-result v$resultRegister
-                    if-eqz v$resultRegister, :show
-                    const/4 v$resultRegister, 0x0
-                    return v$resultRegister
-                """,
-                ExternalLabel("show", getInstruction(0)),
-            )
-        }
+        tabVisibility.method.addInstructions(
+            0,
+            """
+                invoke-static {}, $VIBER_SETTINGS_CLASS->hideNavigationButtons()Z
+                move-result t0
+                if-eqz t0, :show
+                invoke-static { p1 }, $isHiddenTab
+                move-result t0
+                if-eqz t0, :show
+                const/4 t0, 0x0
+                return t0
+            """,
+            ExternalLabel("show", 0),
+        )
     }
 }

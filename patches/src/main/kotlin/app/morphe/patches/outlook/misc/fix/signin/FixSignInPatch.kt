@@ -5,7 +5,7 @@
 package app.morphe.patches.outlook.misc.fix.signin
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
@@ -42,7 +42,7 @@ val fixSignInPatch: Patch = patch(
         }
 
         SigningCertificateSha1Fingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     const-string v0, "${AppCompatibilities.OUTLOOK.packageName}"

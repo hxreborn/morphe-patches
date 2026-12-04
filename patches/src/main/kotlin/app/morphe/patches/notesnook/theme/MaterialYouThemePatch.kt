@@ -6,7 +6,6 @@ package app.morphe.patches.notesnook.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.notesnookMaterialYouThemeExtensionPatch
 
@@ -24,14 +23,12 @@ val materialYouThemePatch = patch(
     execute {
         MmkvInstallFingerprint.match().apply {
             val (nativeInstall) = instructionMatches
-            val register = method.getFreeRegisterProvider(nativeInstall.index, 1).getFreeRegister4Bit()
-
             method.addInstructions(
                 nativeInstall.index,
                 "invoke-virtual { p0 }, Lcom/facebook/react/bridge/ReactContextBaseJavaModule;->" +
                     "getReactApplicationContext()Lcom/facebook/react/bridge/ReactApplicationContext;\n" +
-                    "move-result-object v$register\n" +
-                    "invoke-static { v$register }, $EXTENSION_CLASS->recolorDefaultThemes(Landroid/content/Context;)V",
+                    "move-result-object t0\n" +
+                    "invoke-static { t0 }, $EXTENSION_CLASS->recolorDefaultThemes(Landroid/content/Context;)V",
             )
         }
     }

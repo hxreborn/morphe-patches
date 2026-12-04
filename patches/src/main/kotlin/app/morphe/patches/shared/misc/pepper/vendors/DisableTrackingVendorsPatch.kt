@@ -5,7 +5,7 @@
 package app.morphe.patches.shared.misc.pepper.vendors
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
@@ -143,7 +143,7 @@ private fun denyVendorConsent() {
             if-nez p2, :deny
         """
     }
-    constructor.addInstructionsWithLabels(
+    constructor.addInstructions(
         returnIndex,
         """
             iget-boolean p1, p0, ${descriptor(essentialField)}

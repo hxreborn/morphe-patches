@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -90,12 +89,11 @@ private fun hookTask(
     val runMethod = task.methodMatching("run") {
         it.name == "run" && it.parameterTypes.isEmpty() && it.returnType == "V"
     }
-    val register = runMethod.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
     runMethod.addInstructions(
         0,
         """
-            const-string v$register, "$feature"
-            invoke-static { v$register }, $PROGRESS_TRACE_CLASS->beginUpload(Ljava/lang/String;)V
+            const-string t0, "$feature"
+            invoke-static { t0 }, $PROGRESS_TRACE_CLASS->beginUpload(Ljava/lang/String;)V
         """,
     )
 

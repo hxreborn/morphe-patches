@@ -32,6 +32,8 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.pm.PackageManager;
+import android.graphics.drawable.Drawable;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
@@ -46,12 +48,10 @@ import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.proton.accent.AccentColor;
-import app.hxreborn.extension.proton.materialswitch.SwitchStyle;
 import app.hxreborn.extension.proton.settings.PatchesDialog;
 import app.hxreborn.extension.proton.theme.PatchesTheme;
 import app.hxreborn.extension.protonvpn.settings.VpnSettings;
@@ -68,6 +68,8 @@ final class SplitTunnelingRuleEditor {
 
     private static final int SECTION_SPACING_DP = 16;
 
+    private static final int SCROLL_FADE_DP = 24;
+
     private static final int BODY_TEXT_SP = 14;
 
     private static final int KEYWORD_MAX_LINES = 3;
@@ -78,7 +80,8 @@ final class SplitTunnelingRuleEditor {
 
     private final Runnable onSettingChanged;
 
-    private final Map<SplitTunnelingCategory, Switch> categorySwitches = new EnumMap<>(SplitTunnelingCategory.class);
+    private final Map<SplitTunnelingCategory, SplitTunnelingCategoryRow> categoryRows = new EnumMap<>(
+            SplitTunnelingCategory.class);
 
     private final EditText keywordInput;
 
@@ -125,7 +128,7 @@ final class SplitTunnelingRuleEditor {
         if (count == SplitTunnelingRuleSettings.UNKNOWN_MATCH_COUNT) {
             return rules;
         }
-        return rules + SUMMARY_SEPARATOR + count + ((count == 1) ? " app" : " apps");
+        return rules + SUMMARY_SEPARATOR + appCount(count);
     }
 
     static void show(Activity activity, Runnable onSettingChanged) {
@@ -166,20 +169,16 @@ final class SplitTunnelingRuleEditor {
 
         final Set<SplitTunnelingCategory> savedCategories = SplitTunnelingRuleSettings.categories();
         for (SplitTunnelingCategory category : SplitTunnelingCategory.values()) {
-            final Switch categorySwitch = new Switch(this.activity);
-            categorySwitch.setText(category.label);
-            categorySwitch.setGravity(Gravity.CENTER_VERTICAL);
-            categorySwitch.setMinimumHeight(dp(TOUCH_TARGET_DP));
-            categorySwitch.setChecked(savedCategories.contains(category));
-            SwitchStyle.apply(categorySwitch, this.accentColor);
-            categorySwitch.setTextColor(PatchesTheme.textNorm(this.activity));
-            categorySwitch.setOnCheckedChangeListener((button, checked) -> refreshPreview());
-            this.categorySwitches.put(category, categorySwitch);
-            content.addView(categorySwitch, matchWidth());
+            final SplitTunnelingCategoryRow row = new SplitTunnelingCategoryRow(this.activity, category,
+                    savedCategories.contains(category), this.accentColor, this::refreshPreview);
+            this.categoryRows.put(category, row);
+            content.addView(row, matchWidth());
         }
 
         final ScrollView scroll = new ScrollView(this.activity);
         scroll.setVerticalScrollBarEnabled(false);
+        scroll.setVerticalFadingEdgeEnabled(true);
+        scroll.setFadingEdgeLength(dp(SCROLL_FADE_DP));
         scroll.addView(content);
         return scroll;
     }
@@ -226,9 +225,9 @@ final class SplitTunnelingRuleEditor {
         final LinearLayout row = new LinearLayout(this.activity);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(dp(TOUCH_TARGET_DP));
         row.addView(this.matchSummary, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        row.addView(this.viewAppsButton, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(this.viewAppsButton, wrapContent());
         return row;
     }
 
@@ -252,14 +251,54 @@ final class SplitTunnelingRuleEditor {
                 Log.w(VpnSettings.LOG_TAG, "Installed app lookup failed, the preview has no result", ex);
             }
             final List<SplitTunnelingApp> readApps = apps;
+            final Map<SplitTunnelingCategory, List<SplitTunnelingApp>> groups = (readApps != null)
+                    ? groupByCategory(readApps) : Collections.emptyMap();
             this.activity.runOnUiThread(() -> {
                 if (this.dialog.isShowing()) {
                     this.installedApps = readApps;
                     this.installedAppsUnreadable = readApps == null;
+                    for (Map.Entry<SplitTunnelingCategory, List<SplitTunnelingApp>> group : groups.entrySet()) {
+                        this.categoryRows.get(group.getKey()).showApps(group.getValue());
+                    }
                     refreshPreview();
                 }
             });
+            if (readApps == null) {
+                return;
+            }
+            final Map<SplitTunnelingCategory, List<Drawable>> previewIcons = previewIcons(context, groups);
+            this.activity.runOnUiThread(() -> {
+                if (this.dialog.isShowing()) {
+                    for (Map.Entry<SplitTunnelingCategory, List<Drawable>> icons : previewIcons.entrySet()) {
+                        this.categoryRows.get(icons.getKey()).showIcons(icons.getValue());
+                    }
+                }
+            });
         }).start();
+    }
+
+    private static Map<SplitTunnelingCategory, List<SplitTunnelingApp>> groupByCategory(List<SplitTunnelingApp> apps) {
+        final Map<SplitTunnelingCategory, List<SplitTunnelingApp>> groups = new EnumMap<>(SplitTunnelingCategory.class);
+        for (SplitTunnelingCategory category : SplitTunnelingCategory.values()) {
+            groups.put(category,
+                    new SplitTunnelingRuleMatcher(EnumSet.of(category), Collections.emptyList()).select(apps));
+        }
+        return groups;
+    }
+
+    private static Map<SplitTunnelingCategory, List<Drawable>> previewIcons(Context context,
+            Map<SplitTunnelingCategory, List<SplitTunnelingApp>> groups) {
+        final PackageManager packageManager = context.getPackageManager();
+        final Map<SplitTunnelingCategory, List<Drawable>> icons = new EnumMap<>(SplitTunnelingCategory.class);
+        for (Map.Entry<SplitTunnelingCategory, List<SplitTunnelingApp>> group : groups.entrySet()) {
+            final List<SplitTunnelingApp> apps = group.getValue();
+            final List<Drawable> categoryIcons = new ArrayList<>();
+            for (int index = 0; index < Math.min(apps.size(), SplitTunnelingCategoryRow.PREVIEW_ICON_COUNT); index++) {
+                categoryIcons.add(SplitTunnelingAppRow.iconOf(packageManager, apps.get(index).packageName));
+            }
+            icons.put(group.getKey(), categoryIcons);
+        }
+        return icons;
     }
 
     private void refreshPreview() {
@@ -271,27 +310,25 @@ final class SplitTunnelingRuleEditor {
             return;
         }
         if (this.installedApps == null) {
-            showPreview(this.installedAppsUnreadable ? "Could not read installed apps." : "Reading installed apps...");
+            showPreview(this.installedAppsUnreadable ? "Could not read installed apps." : "");
             return;
         }
 
         this.matchedApps = new SplitTunnelingRuleMatcher(selectedCategories, keywords).select(this.installedApps);
         if (this.matchedApps.isEmpty()) {
             showPreview("No installed app matches.");
-        } else if (this.matchedApps.size() == 1) {
-            showPreview("1 app matches");
         } else {
-            showPreview(this.matchedApps.size() + " apps match");
+            showPreview(appCount(this.matchedApps.size()) + ((this.matchedApps.size() == 1) ? " matches" : " match"));
         }
     }
 
     private void showPreview(String text) {
         this.matchSummary.setText(text);
-        this.viewAppsButton.setVisibility(this.matchedApps.isEmpty() ? View.GONE : View.VISIBLE);
+        this.viewAppsButton.setVisibility(this.matchedApps.isEmpty() ? View.INVISIBLE : View.VISIBLE);
     }
 
     private void showMatchedApps() {
-        SplitTunnelingAppList.show(this.activity, this.matchedApps);
+        SplitTunnelingAppList.show(this.activity, "Matching apps", this.matchedApps);
     }
 
     private void save() {
@@ -324,7 +361,7 @@ final class SplitTunnelingRuleEditor {
 
     private Set<SplitTunnelingCategory> selectedCategories() {
         final Set<SplitTunnelingCategory> selected = EnumSet.noneOf(SplitTunnelingCategory.class);
-        for (Map.Entry<SplitTunnelingCategory, Switch> entry : this.categorySwitches.entrySet()) {
+        for (Map.Entry<SplitTunnelingCategory, SplitTunnelingCategoryRow> entry : this.categoryRows.entrySet()) {
             if (entry.getValue().isChecked()) {
                 selected.add(entry.getKey());
             }
@@ -342,6 +379,14 @@ final class SplitTunnelingRuleEditor {
 
     private int dp(int value) {
         return PatchesTheme.dpToPx(this.activity, value);
+    }
+
+    static String appCount(int count) {
+        return count + ((count == 1) ? " app" : " apps");
+    }
+
+    private static LinearLayout.LayoutParams wrapContent() {
+        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     private static LinearLayout.LayoutParams matchWidth() {

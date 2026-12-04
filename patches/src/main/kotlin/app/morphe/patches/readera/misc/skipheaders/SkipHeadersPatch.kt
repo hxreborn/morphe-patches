@@ -5,7 +5,7 @@
 package app.morphe.patches.readera.misc.skipheaders
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -177,7 +177,7 @@ val skipHeadersPatch = patch(
             val lastPage = match.method.getInstruction<OneRegisterInstruction>(lastPageResult.index).registerA
             val rectIndex = rectCreation.index
             val flagRegister = match.method.getInstruction<OneRegisterInstruction>(rectIndex).registerA
-            match.method.addInstructionsWithLabels(
+            match.method.addInstructions(
                 rectIndex,
                 """
                     invoke-static { }, ${skipHeaders.settingsGetter}

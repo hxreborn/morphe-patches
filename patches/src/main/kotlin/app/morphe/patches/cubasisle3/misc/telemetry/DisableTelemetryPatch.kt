@@ -7,7 +7,6 @@ package app.morphe.patches.cubasisle3.misc.telemetry
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
@@ -22,25 +21,20 @@ val disableTelemetryPatch = patch(
         val startIndex = start.instructionMatches.single().index
 
         start.method.apply {
-            val registers = getFreeRegisterProvider(startIndex, 3)
-            val configuration = registers.getFreeRegister4Bit()
-            val scratch = registers.getFreeRegister4Bit()
-            val endpoints = registers.getFreeRegister4Bit()
-
             removeInstruction(startIndex)
             addInstructions(
                 startIndex,
                 """
                     invoke-static { p0 }, Lcom/bugsnag/android/Configuration;->load(Landroid/content/Context;)Lcom/bugsnag/android/Configuration;
-                    move-result-object v$configuration
+                    move-result-object t0
                     invoke-static {}, Ljava/util/Collections;->emptySet()Ljava/util/Set;
-                    move-result-object v$scratch
-                    invoke-virtual { v$configuration, v$scratch }, Lcom/bugsnag/android/Configuration;->setEnabledReleaseStages(Ljava/util/Set;)V
-                    new-instance v$endpoints, Lcom/bugsnag/android/EndpointConfiguration;
-                    const-string v$scratch, ""
-                    invoke-direct { v$endpoints, v$scratch, v$scratch }, Lcom/bugsnag/android/EndpointConfiguration;-><init>(Ljava/lang/String;Ljava/lang/String;)V
-                    invoke-virtual { v$configuration, v$endpoints }, Lcom/bugsnag/android/Configuration;->setEndpoints(Lcom/bugsnag/android/EndpointConfiguration;)V
-                    invoke-static { p0, v$configuration }, Lcom/bugsnag/android/Bugsnag;->start(Landroid/content/Context;Lcom/bugsnag/android/Configuration;)Lcom/bugsnag/android/Client;
+                    move-result-object t1
+                    invoke-virtual { t0, t1 }, Lcom/bugsnag/android/Configuration;->setEnabledReleaseStages(Ljava/util/Set;)V
+                    new-instance t2, Lcom/bugsnag/android/EndpointConfiguration;
+                    const-string t1, ""
+                    invoke-direct { t2, t1, t1 }, Lcom/bugsnag/android/EndpointConfiguration;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+                    invoke-virtual { t0, t2 }, Lcom/bugsnag/android/Configuration;->setEndpoints(Lcom/bugsnag/android/EndpointConfiguration;)V
+                    invoke-static { p0, t0 }, Lcom/bugsnag/android/Bugsnag;->start(Landroid/content/Context;Lcom/bugsnag/android/Configuration;)Lcom/bugsnag/android/Client;
                 """,
             )
         }

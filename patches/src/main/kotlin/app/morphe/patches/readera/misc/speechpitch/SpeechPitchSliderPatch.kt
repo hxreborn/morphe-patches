@@ -12,7 +12,6 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.readera.misc.materialcontrols.MATERIAL_RADIO_BUTTON_TAG
 import app.morphe.patches.readera.misc.speechfilter.SpeakTextFingerprint
@@ -169,13 +168,12 @@ val speechPitchSliderPatch = patch(
         )
         refreshMethods.forEach { method ->
             val returnIndex = method.indexOfFirstInstructionReversed(Opcode.RETURN_VOID)
-            val rootRegister = method.getFreeRegisterProvider(returnIndex, 1).getFreeRegister4Bit()
             method.addInstructions(
                 returnIndex,
                 """
                     invoke-virtual {p0}, Landroid/app/Fragment;->getView()Landroid/view/View;
-                    move-result-object v$rootRegister
-                    invoke-static {v$rootRegister, p0}, $EXTENSION_CLASS_DESCRIPTOR->attach(Landroid/view/View;Lapp/hxreborn/extension/readera/speech/pitch/SpeechPitchTarget;)V
+                    move-result-object t0
+                    invoke-static {t0, p0}, $EXTENSION_CLASS_DESCRIPTOR->attach(Landroid/view/View;Lapp/hxreborn/extension/readera/speech/pitch/SpeechPitchTarget;)V
                 """,
             )
         }

@@ -4,11 +4,10 @@
  */
 package app.morphe.patches.netanalyzer.misc.devicenames
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
@@ -42,14 +41,13 @@ val customDeviceNamesPatch: Patch = patch(
             .joinToString(REGISTRATION_SEPARATOR)
 
         val method = deviceName.method
-        val nameRegister = method.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             0,
             """
                 invoke-static { p0 }, $FEATURES_CLASS->lanDeviceName(Ljava/lang/Object;)Ljava/lang/String;
-                move-result-object v$nameRegister
-                if-eqz v$nameRegister, :original
-                return-object v$nameRegister
+                move-result-object t0
+                if-eqz t0, :original
+                return-object t0
             """,
             ExternalLabel("original", method.getInstruction(0)),
         )

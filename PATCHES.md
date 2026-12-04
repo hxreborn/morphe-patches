@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.96.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**696 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.97.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**699 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -28,8 +28,8 @@
 
 **Supported versions:**
 
-| 3.1.0 | 3.1.1 |
-| :---: | :---: |
+| 3.1.0 |
+| :---: |
 
 | Patch | Details |
 |---|---|
@@ -96,6 +96,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="aliexpress-collect-daily-coins"></a>[**Collect daily coins**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/coins/CollectDailyCoinsPatch.kt) | Checks in for Daily coins when the app opens. |
 | <a id="aliexpress-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/analytics/DisableAnalyticsPatch.kt) | Stops usage statistics and affiliate link reports. |
 | <a id="aliexpress-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/updates/DisableUpdatePromptsPatch.kt) | Removes automatic update dialogs. The Version row in Settings still checks manually. |
 | <a id="aliexpress-enable-image-saving"></a>[**Enable image saving**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/images/EnableImageSavingPatch.kt) | Shows a save button on full-screen product and review photos. |
@@ -105,6 +106,7 @@
 | <a id="aliexpress-remove-sponsored-items"></a>[**Remove sponsored items**](patches/src/main/kotlin/app/morphe/patches/aliexpress/ads/RemoveSponsoredItemsPatch.kt) | Removes paid placements from search results and product feeds. |
 | <a id="aliexpress-skip-splash-promotions"></a>[**Skip splash promotions**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/splash/SkipSplashPromotionsPatch.kt) | Skips the full-screen promotion shown at launch. |
 | <a id="aliexpress-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/signin/SpoofSignaturePatch.kt) | Restores product loading on patched installs. |
+| <a id="aliexpress-use-daily-spin"></a>[**Use daily spin**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/spin/UseDailySpinPatch.kt) | Uses the free daily spin in Play &amp; Earn when the app opens. |
 
 ---
 
@@ -726,7 +728,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="chollometro-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
-| <a id="chollometro-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="chollometro-compact-deal-cards"></a>**Compact deal cards** | Shrinks deal cards and their loading placeholders to a density you pick in the patches menu. |
 | <a id="chollometro-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="chollometro-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="chollometro-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
@@ -734,7 +736,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="chollometro-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier. |
 | <a id="chollometro-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="chollometro-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="chollometro-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="chollometro-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="chollometro-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
 | <a id="chollometro-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -926,7 +928,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="dealabs-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
-| <a id="dealabs-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="dealabs-compact-deal-cards"></a>**Compact deal cards** | Shrinks deal cards and their loading placeholders to a density you pick in the patches menu. |
 | <a id="dealabs-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="dealabs-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="dealabs-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
@@ -934,7 +936,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="dealabs-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier. |
 | <a id="dealabs-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="dealabs-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="dealabs-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="dealabs-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="dealabs-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
 | <a id="dealabs-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -1292,8 +1294,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.0.0 | 5.1.0 | 5.2.0 |
-| :---: | :---: | :---: |
+| 5.2.0 |
+| :---: |
 
 | Patch | Details |
 |---|---|
@@ -1363,7 +1365,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="hotukdeals-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
-| <a id="hotukdeals-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="hotukdeals-compact-deal-cards"></a>**Compact deal cards** | Shrinks deal cards and their loading placeholders to a density you pick in the patches menu. |
 | <a id="hotukdeals-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="hotukdeals-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="hotukdeals-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
@@ -1371,7 +1373,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="hotukdeals-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier. |
 | <a id="hotukdeals-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="hotukdeals-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="hotukdeals-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="hotukdeals-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="hotukdeals-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
 | <a id="hotukdeals-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2060,7 +2062,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="mydealz-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
-| <a id="mydealz-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="mydealz-compact-deal-cards"></a>**Compact deal cards** | Shrinks deal cards and their loading placeholders to a density you pick in the patches menu. |
 | <a id="mydealz-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="mydealz-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="mydealz-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
@@ -2068,7 +2070,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="mydealz-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier. |
 | <a id="mydealz-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="mydealz-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="mydealz-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="mydealz-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="mydealz-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
 | <a id="mydealz-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2387,6 +2389,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="outlook-hide-copilot"></a>[**Hide Copilot**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/copilot/HideCopilotPatch.kt) | Hides Copilot chat, summaries, scheduling and writing help on all accounts, regardless of the Copilot setting in Outlook. |
 | <a id="outlook-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/outlook/layout/navigation/HideNavigationButtonsPatch.kt) | Hides Calendar, Apps or the whole bottom bar. Choose which in the patches menu. |
 | <a id="outlook-keep-messages-unread"></a>[**Keep messages unread**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/unread/KeepMessagesUnreadPatch.kt) | Leaves messages unread after opening them, or flagging or moving them from the reading pane. |
+| <a id="outlook-material-3-loading-indicator"></a>[**Material 3 loading indicator**](patches/src/main/kotlin/app/morphe/patches/outlook/layout/loading/LoadingIndicatorPatch.kt) | Shows morphing Material 3 Expressive shapes in place of loading spinners and the pull to refresh ring. |
 | <a id="outlook-open-email-templates"></a>[**Open email templates**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/templates/OpenEmailTemplatesPatch.kt) | Opens .oft template attachments as new drafts without a Microsoft 365 subscription. |
 | <a id="outlook-remove-inbox-ads"></a>[**Remove inbox ads**](patches/src/main/kotlin/app/morphe/patches/outlook/ads/RemoveInboxAdsPatch.kt) | Removes sponsored messages from Focused and Other. |
 | <a id="outlook-select-multiple-search-results"></a>[**Select multiple search results**](patches/src/main/kotlin/app/morphe/patches/outlook/search/bulkactions/SelectMultipleSearchResultsPatch.kt) | Long-press search results to select several, then mark, move or delete them together. Mail tab of search only. |
@@ -2442,7 +2445,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="pepper-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
-| <a id="pepper-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="pepper-compact-deal-cards"></a>**Compact deal cards** | Shrinks deal cards and their loading placeholders to a density you pick in the patches menu. |
 | <a id="pepper-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="pepper-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="pepper-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
@@ -2450,7 +2453,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="pepper-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier. |
 | <a id="pepper-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="pepper-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="pepper-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="pepper-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="pepper-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
 | <a id="pepper-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2476,7 +2479,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="pepper-nl-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
-| <a id="pepper-nl-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="pepper-nl-compact-deal-cards"></a>**Compact deal cards** | Shrinks deal cards and their loading placeholders to a density you pick in the patches menu. |
 | <a id="pepper-nl-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="pepper-nl-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="pepper-nl-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
@@ -2484,7 +2487,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="pepper-nl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier. |
 | <a id="pepper-nl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="pepper-nl-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="pepper-nl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="pepper-nl-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="pepper-nl-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
 | <a id="pepper-nl-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2510,7 +2513,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="pepper-pl-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
-| <a id="pepper-pl-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="pepper-pl-compact-deal-cards"></a>**Compact deal cards** | Shrinks deal cards and their loading placeholders to a density you pick in the patches menu. |
 | <a id="pepper-pl-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="pepper-pl-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="pepper-pl-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
@@ -2518,7 +2521,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="pepper-pl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier. |
 | <a id="pepper-pl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="pepper-pl-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="pepper-pl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="pepper-pl-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="pepper-pl-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
 | <a id="pepper-pl-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2544,7 +2547,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="pepper-se-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
-| <a id="pepper-se-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="pepper-se-compact-deal-cards"></a>**Compact deal cards** | Shrinks deal cards and their loading placeholders to a density you pick in the patches menu. |
 | <a id="pepper-se-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="pepper-se-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="pepper-se-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
@@ -2552,7 +2555,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="pepper-se-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier. |
 | <a id="pepper-se-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="pepper-se-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="pepper-se-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="pepper-se-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="pepper-se-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
 | <a id="pepper-se-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2759,7 +2762,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="preisj-ger-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
-| <a id="preisj-ger-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="preisj-ger-compact-deal-cards"></a>**Compact deal cards** | Shrinks deal cards and their loading placeholders to a density you pick in the patches menu. |
 | <a id="preisj-ger-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="preisj-ger-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="preisj-ger-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
@@ -2767,7 +2770,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="preisj-ger-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier. |
 | <a id="preisj-ger-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="preisj-ger-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="preisj-ger-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="preisj-ger-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="preisj-ger-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
 | <a id="preisj-ger-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2808,7 +2811,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="promodescuentos-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
-| <a id="promodescuentos-compact-deal-cards"></a>**Compact deal cards** | Makes deal cards and their loading placeholders more compact. |
+| <a id="promodescuentos-compact-deal-cards"></a>**Compact deal cards** | Shrinks deal cards and their loading placeholders to a density you pick in the patches menu. |
 | <a id="promodescuentos-disable-analytics"></a>**Disable analytics** | Stops usage, crash and engagement reports. |
 | <a id="promodescuentos-disable-browsing-history"></a>**Disable browsing history** | Stops visited, shared and seen deals from being recorded on your account. |
 | <a id="promodescuentos-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
@@ -2816,7 +2819,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
 | <a id="promodescuentos-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier. |
 | <a id="promodescuentos-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
-| <a id="promodescuentos-local-keyword-alerts"></a>**Local keyword alerts** | Saves keyword alerts on the device while signed out, notifies you about new matching deals and lists them in the main screen menu. Requires a standard install. |
+| <a id="promodescuentos-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="promodescuentos-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="promodescuentos-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
 | <a id="promodescuentos-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -3698,8 +3701,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 29.3.1.0 |
-| :---: |
+| 🧪&nbsp;29.6.0.0 | 29.3.1.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|

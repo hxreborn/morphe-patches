@@ -5,12 +5,10 @@
 package app.morphe.patches.photoeditorpro.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.fillPatchMetadata
@@ -50,16 +48,14 @@ internal fun taskClass(callbackClass: String): MutableClass {
 }
 
 internal fun MutableMethod.returnTrueWhileEnabled(gateMethod: String) {
-    val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-static { }, $PATCH_GATES_CLASS->$gateMethod()Z
-            move-result v$register
-            if-eqz v$register, :stock
-            const/4 v$register, 0x1
-            return v$register
+            move-result t0
+            if-eqz t0, :stock
+            const/4 t0, 0x1
+            return t0
             :stock
             nop
         """,
@@ -71,13 +67,11 @@ internal fun markPatchInstalled(settingKey: String) {
         .methods.single { it.name == "<clinit>" }
         .apply {
             val end = implementation!!.instructions.count() - 1
-            val register = getFreeRegisterProvider(end, 1).getFreeRegister4Bit()
-
             addInstructions(
                 end,
                 """
-                    const-string v$register, "$settingKey"
-                    invoke-static { v$register }, $PATCH_PANEL_CLASS->markInstalled(Ljava/lang/String;)V
+                    const-string t0, "$settingKey"
+                    invoke-static { t0 }, $PATCH_PANEL_CLASS->markInstalled(Ljava/lang/String;)V
                 """,
             )
         }

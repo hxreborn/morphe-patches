@@ -20,18 +20,19 @@
  */
 package app.hxreborn.extension.duolingo.settings;
 
+import java.util.Collection;
+import java.util.Collections;
+
 import android.app.Activity;
 import android.app.Dialog;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.ScrollView;
@@ -49,12 +50,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String SUBSCRIPTION_TITLE = "Subscription";
 
     private static final String SUBSCRIPTION_MESSAGE = "Picks the tier to unlock.";
-
-    private static final int APP_BAR_START_PADDING_DP = 4;
-
-    private static final int BACK_ICON_INSET_DP = 12;
-
-    private static final int TITLE_START_PADDING_DP = 12;
 
     private static final int DIALOG_WIDTH_DP = 320;
 
@@ -86,7 +81,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     void show() {
-        View root = createScreen(appBar(), this.scroll);
+        View root = createLargeTitleScreen(PatchesMenu.SETTINGS_ROW_TITLE, this.scroll);
         refreshContent(this.scroll);
         root.setBackgroundColor(this.style.snow);
         root.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applySystemBarInsets);
@@ -95,29 +90,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         this.dialog.show();
     }
 
-    private View appBar() {
-        LinearLayout bar = new LinearLayout(this.activity);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(this.style.dp(APP_BAR_START_PADDING_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0);
-        bar.setMinimumHeight(this.style.dp(SettingsStyle.APP_BAR_HEIGHT_DP));
-
-        ImageView back = new ImageView(this.activity);
-        back.setImageDrawable(this.style.backIcon(this.style.eel));
-        back.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int inset = this.style.dp(BACK_ICON_INSET_DP);
-        back.setPadding(inset, inset, inset, inset);
-        back.setContentDescription("Back");
-        back.setBackground(this.style.pressedFeedback());
-        back.setOnClickListener((view) -> this.dialog.dismiss());
-        int touchTarget = this.style.dp(SettingsStyle.MIN_TOUCH_TARGET_DP);
-        bar.addView(back, new LinearLayout.LayoutParams(touchTarget, touchTarget));
-
-        TextView title = this.style.boldText(PatchesMenu.SETTINGS_ROW_TITLE, SettingsStyle.BAR_TITLE_SP,
-                this.style.eel);
-        title.setPadding(this.style.dp(TITLE_START_PADDING_DP), 0, 0, 0);
-        SettingsStyle.markHeading(title);
-        bar.addView(title);
-        return bar;
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return Collections.singletonList(AppliedPatches.amoledDarkThemeName());
     }
 
     @Override
@@ -145,11 +120,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSection(column, "Learning", learning);
 
         LinearLayout app = this.rows.card();
-        if (AppliedPatches.amoledDarkTheme()) {
-            this.rows.patchSwitchRow(app, "hx_duolingo_ic_theme", AppliedPatches.AMOLED_DARK_THEME,
-                    AppliedPatches.amoledDarkThemeName(), AppliedPatches.amoledDarkThemeDescription(),
-                    switchSetting(AppliedPatches.AMOLED_DARK_THEME, RestartPolicy.REQUIRED));
-        }
         if (AppliedPatches.disableDynamicAppIcon()) {
             this.rows.patchSwitchRow(app, "hx_duolingo_ic_dynamic_icon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
                     AppliedPatches.disableDynamicAppIconName(), AppliedPatches.disableDynamicAppIconDescription(),

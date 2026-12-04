@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -104,12 +103,11 @@ val hideNavigationButtonsPatch: Patch = patch(
             val (_, rootRead) = tabChain.instructionMatches
             val root = descriptor(rootRead.instruction.getReference<FieldReference>()!!)
             tabChain.method.apply {
-                val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
                 addInstructions(
                     0,
                     """
-                        iget-object v$register, p0, $root
-                        invoke-static { v$register }, $NAVIGATION_BUTTONS_CLASS->arrangeTabBar(Landroid/view/View;)V
+                        iget-object t0, p0, $root
+                        invoke-static { t0 }, $NAVIGATION_BUTTONS_CLASS->arrangeTabBar(Landroid/view/View;)V
                     """,
                 )
             }

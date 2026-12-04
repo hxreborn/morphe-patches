@@ -10,7 +10,6 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.terabox.misc.settings.markPatchApplied
@@ -42,13 +41,12 @@ val removeRecentPanelPatch: Patch = patch(
             )
         }
         homeResumeFingerprint(fragment.type).method.apply {
-            val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
             addInstructions(
                 0,
                 """
                     invoke-virtual { p0 }, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
-                    move-result-object v$register
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS_DESCRIPTOR->updateRecentPanel(Landroid/view/View;)V
+                    move-result-object t0
+                    invoke-static/range { t0 .. t0 }, $EXTENSION_CLASS_DESCRIPTOR->updateRecentPanel(Landroid/view/View;)V
                 """,
             )
         }

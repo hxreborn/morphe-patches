@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 
 private const val STATIC_INITIALIZER = "<clinit>"
-private const val REGISTERS_FOR_MARKER_WRITE = 1
 
 internal val markLicensedTierPatch = patch {
     execute {
@@ -22,17 +21,15 @@ internal val markLicensedTierPatch = patch {
 
         val staticInitializer = mutableClassDefBy(tierMarker.definingClass).methods
             .singleOrNull { it.name == STATIC_INITIALIZER }
-        if (staticInitializer == null || staticInitializer.implementation!!.registerCount < REGISTERS_FOR_MARKER_WRITE) {
-            throw PatchException("${tierMarker.definingClass} has no static initializer with a free register")
-        }
+            ?: throw PatchException("${tierMarker.definingClass} has no static initializer")
 
         staticInitializer.addInstructions(
             0,
             """
-                const/16 v0, $licensedTier
-                invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-                move-result-object v0
-                sput-object v0, $tierMarker
+                const/16 t0, $licensedTier
+                invoke-static {t0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+                move-result-object t0
+                sput-object t0, $tierMarker
             """,
         )
     }

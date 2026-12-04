@@ -7,7 +7,6 @@ package app.morphe.patches.castle.misc.premium
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
@@ -106,7 +105,7 @@ val unlockPremiumPatch = patch(
             replaceBody(VIDEO_CLASS, "isPreview", registers = 2, smali = NOT_PREVIEW)
             methodsUsingString(GUID_GETTER_LOG)
                 .single { it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/String;" }
-                .addInstructionsWithLabels(0, USE_SWITCHED_GUID)
+                .addInstructions(0, USE_SWITCHED_GUID)
             methodUsingString(RESPONSE_DECRYPT_LOG, firstParameter = CHAIN_CLASS).apply {
                 val bodyCreation = indexOfFirstInstructionOrThrow {
                     getReference<MethodReference>()?.let {
@@ -133,18 +132,17 @@ val unlockPremiumPatch = patch(
                     val call = getInstruction<FiveRegisterInstruction>(index)
                     val response = getInstruction<OneRegisterInstruction>(index + 1).registerA
                     check(getInstruction(index + 1).opcode == Opcode.MOVE_RESULT_OBJECT)
-                    val registers = getFreeRegisterProvider(index, 2, response, call.registerC, call.registerD)
-                    val chain = registers.getFreeRegister4Bit()
-                    val signer = registers.getFreeRegister4Bit()
-                    addInstructionsWithLabels(
+                    val chain = getFreeRegisterProvider(index, 1, response, call.registerC, call.registerD)
+                        .getFreeRegister4Bit()
+                    addInstructions(
                         index + 2,
                         """
                             invoke-static { }, $DEVICE_GUID_CLASS->shouldRetry()Z
-                            move-result v$signer
-                            if-eqz v$signer, :signed_once_$index
-                            new-instance v$signer, $definingClass
-                            invoke-direct { v$signer }, $definingClass-><init>()V
-                            invoke-virtual { v$signer, v$chain }, $definingClass->$name($CHAIN_CLASS)$RESPONSE_CLASS
+                            move-result t0
+                            if-eqz t0, :signed_once_$index
+                            new-instance t0, $definingClass
+                            invoke-direct { t0 }, $definingClass-><init>()V
+                            invoke-virtual { t0, v$chain }, $definingClass->$name($CHAIN_CLASS)$RESPONSE_CLASS
                             move-result-object v$response
                             :signed_once_$index
                             nop

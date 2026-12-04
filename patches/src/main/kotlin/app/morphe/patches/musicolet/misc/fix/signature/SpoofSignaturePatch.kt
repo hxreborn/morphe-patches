@@ -7,7 +7,6 @@ package app.morphe.patches.musicolet.misc.fix.signature
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.signature.spoofSignature
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
@@ -24,18 +23,15 @@ val spoofSignaturePatch = patch {
 
         val certificate = Base64.getEncoder().encodeToString(packageMetadata.stockSigningCertificate().encoded)
         listOf(CertificateDigestFingerprint, CertificateChecksumFingerprint).forEach { fingerprint ->
-            fingerprint.method.apply {
-                val decodeFlags = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-                addInstructions(
-                    0,
-                    """
-                        const-string p0, "$certificate"
-                        const/4 v$decodeFlags, 0x0
-                        invoke-static { p0, v$decodeFlags }, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
-                        move-result-object p0
-                    """,
-                )
-            }
+            fingerprint.method.addInstructions(
+                0,
+                """
+                    const-string p0, "$certificate"
+                    const/4 t0, 0x0
+                    invoke-static { p0, t0 }, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
+                    move-result-object p0
+                """,
+            )
         }
     }
 }

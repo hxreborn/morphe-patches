@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.imo.misc.analytics
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
@@ -31,7 +31,7 @@ val disableAnalyticsPatch = patch(
             val callback = classDefBy(parameterTypes.last().toString()).methods.single {
                 AccessFlags.ABSTRACT.isSet(it.accessFlags)
             }
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     if-eqz p2, :done

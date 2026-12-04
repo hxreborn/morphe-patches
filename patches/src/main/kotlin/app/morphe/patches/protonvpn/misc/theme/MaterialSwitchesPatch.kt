@@ -5,7 +5,6 @@
 package app.morphe.patches.protonvpn.misc.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
@@ -15,7 +14,6 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.protonvpn.misc.anchors.resourceFieldsPatch
@@ -206,26 +204,22 @@ private fun injectThumbContent() {
     val protonSwitch = ProtonSwitchFingerprint.method
     val thumbContentType = protonSwitch.parameterTypes[THUMB_CONTENT_PARAMETER].toString()
     val defaultMask = "p${protonSwitch.parameterTypes.lastIndex}"
-    val registers = protonSwitch.getFreeRegisterProvider(0, 2)
-    val contentRegister = registers.getFreeRegister4Bit()
-    val checkedRegister = registers.getFreeRegister4Bit()
-
-    protonSwitch.addInstructionsWithLabels(
+    protonSwitch.addInstructions(
         0,
         """
-            and-int/lit8 v$contentRegister, $defaultMask, $THUMB_CONTENT_DEFAULT_BIT
-            if-nez v$contentRegister, :inject
+            and-int/lit8 t0, $defaultMask, $THUMB_CONTENT_DEFAULT_BIT
+            if-nez t0, :inject
             if-nez p$THUMB_CONTENT_PARAMETER, :original
             :inject
-            const-class v$contentRegister, $thumbContentType
-            move/from16 v$checkedRegister, p0
-            invoke-static { v$contentRegister, v$checkedRegister }, $SWITCH_THUMB_ICON_CLASS->thumbContent(Ljava/lang/Class;Z)Ljava/lang/Object;
-            move-result-object v$contentRegister
-            check-cast v$contentRegister, $thumbContentType
-            move-object/from16 p$THUMB_CONTENT_PARAMETER, v$contentRegister
+            const-class t0, $thumbContentType
+            move/from16 t1, p0
+            invoke-static { t0, t1 }, $SWITCH_THUMB_ICON_CLASS->thumbContent(Ljava/lang/Class;Z)Ljava/lang/Object;
+            move-result-object t0
+            check-cast t0, $thumbContentType
+            move-object/from16 p$THUMB_CONTENT_PARAMETER, t0
             and-int/lit8 $defaultMask, $defaultMask, ${THUMB_CONTENT_DEFAULT_BIT.inv()}
         """,
-        ExternalLabel("original", protonSwitch.getInstruction(0)),
+        ExternalLabel("original", 0),
     )
 }
 

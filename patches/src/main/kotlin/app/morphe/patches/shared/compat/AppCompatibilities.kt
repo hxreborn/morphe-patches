@@ -2390,10 +2390,7 @@ internal object AppCompatibilities {
         signatures = setOf(
             "5f7a94bcfa985d974a41a58899a6b5f1481d266fd82d7dae904d83d9e3f60415",
         ),
-        targets = listOf(
-            AppTarget(version = "3.1.0", versionCode = 1053, minSdk = 26),
-            AppTarget(version = "3.1.1", versionCode = 1143, minSdk = 26),
-        ),
+        targets = listOf(AppTarget(version = "3.1.0", versionCode = 1053, minSdk = 26)),
     )
 
     val TRADINGVIEW = Compatibility(
@@ -2527,7 +2524,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "6e9857865c0d4568e02ef76dc838ed282a3d24b12c7027b3926190d99b42fe09",
         ),
-        targets = listOf(AppTarget(version = "29.3.1.0", versionCode = 1290301, minSdk = 23)),
+        targets = listOf(
+            AppTarget(version = "29.6.0.0", versionCode = 1290600, minSdk = 23, isExperimental = true),
+            AppTarget(version = "29.3.1.0", versionCode = 1290301, minSdk = 23),
+        ),
     )
 
     val VLLO = Compatibility(
@@ -2740,11 +2740,7 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.APK,
         appIconColor = 0x111111,
         signatures = setOf("2d064f962bf658ca5a445219e9fb3e1afbc4fcf9592148d011f8b638ec9e6507"),
-        targets = listOf(
-            AppTarget(version = "5.0.0", versionCode = 1210, minSdk = 24),
-            AppTarget(version = "5.1.0", versionCode = 1221, minSdk = 24),
-            AppTarget(version = "5.2.0", versionCode = 1232, minSdk = 24),
-        ),
+        targets = listOf(AppTarget(version = "5.2.0", versionCode = 1232, minSdk = 24)),
     )
 
     val GRAPH_MESSENGER = Compatibility(

@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.athan.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.athan.misc.fix.signature.spoofSignaturePatch
@@ -26,7 +26,7 @@ val removeAdsPatch = patch(
     execute {
         BannerLoadAdFingerprint.method.returnEarly()
 
-        InterstitialBeforeActionFingerprint.method.addInstructionsWithLabels(
+        InterstitialBeforeActionFingerprint.method.addInstructions(
             0,
             """
                 if-eqz p3, :done

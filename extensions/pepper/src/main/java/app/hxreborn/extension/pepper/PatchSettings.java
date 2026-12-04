@@ -30,6 +30,12 @@ public final class PatchSettings {
 
     public static final String MATERIAL_YOU = "material_you";
 
+    public static final String DEAL_CARD_DENSITY = "deal_card_density";
+
+    public static final String MATERIAL3_SWITCHES = "material3_switches";
+
+    public static final String MATERIAL3_LOADING_INDICATOR = "material3_loading_indicator";
+
     private static final String PREFERENCES = "hx_pepper_settings";
 
     private PatchSettings() {
@@ -51,6 +57,14 @@ public final class PatchSettings {
             editor.remove(MATERIAL_YOU);
         }
         return editor.commit();
+    }
+
+    public static boolean isEnabled(Context context, String key) {
+        return preferences(context).getBoolean(key, true);
+    }
+
+    public static boolean setEnabled(Context context, String key, boolean enabled) {
+        return preferences(context).edit().putBoolean(key, enabled).commit();
     }
 
     @SuppressLint("ApplySharedPref")

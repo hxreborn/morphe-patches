@@ -5,13 +5,11 @@
 package app.morphe.patches.tradingview.misc.analytics
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -108,14 +106,13 @@ val disableAnalyticsPatch: Patch = patch(
 }
 
 private fun MutableMethod.prependAnalyticsInterceptor() {
-    val responseRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-static { p2 }, $ANALYTICS_REQUEST_DESCRIPTOR->intercept($WEB_RESOURCE_REQUEST_DESCRIPTOR)$WEB_RESOURCE_RESPONSE_DESCRIPTOR
-            move-result-object v$responseRegister
-            if-eqz v$responseRegister, :host
-            return-object v$responseRegister
+            move-result-object t0
+            if-eqz t0, :host
+            return-object t0
         """,
         ExternalLabel("host", getInstruction(0)),
     )

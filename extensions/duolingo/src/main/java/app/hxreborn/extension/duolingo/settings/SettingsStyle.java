@@ -53,8 +53,6 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
 
     static final int TITLE_SP = 22;
 
-    static final int BAR_TITLE_SP = 24;
-
     static final int ROW_TITLE_SP = 17;
 
     static final int SUMMARY_SP = 15;

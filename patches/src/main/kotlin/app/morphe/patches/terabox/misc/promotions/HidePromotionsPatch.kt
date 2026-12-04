@@ -5,11 +5,9 @@
 package app.morphe.patches.terabox.misc.promotions
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -66,18 +64,16 @@ val hidePromotionsPatch: Patch = patch(
         }
 
         HomeCardVisibilityFingerprint.method.apply {
-            val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
-                    const/4 v$register, $PREMIUM_HOME_CARD_TYPE
-                    if-ne p2, v$register, :check
+                    const/4 t0, $PREMIUM_HOME_CARD_TYPE
+                    if-ne p2, t0, :check
                     invoke-static {}, $TERABOX_PATCH_SETTINGS_CLASS->isPromotionsHidden()Z
-                    move-result v$register
-                    if-eqz v$register, :check
-                    const/4 v$register, 0x0
-                    return v$register
+                    move-result t0
+                    if-eqz t0, :check
+                    const/4 t0, 0x0
+                    return t0
                 """,
                 ExternalLabel("check", getInstruction(0)),
             )

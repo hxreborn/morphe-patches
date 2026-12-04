@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.terabox.misc.fix.vpn
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -32,7 +32,7 @@ val fixTransfersOverVpnPatch: Patch = patch(
                 val transport = getInstruction<OneRegisterInstruction>(ethernetTransport.index).registerA
                 val capabilities = getInstruction<FiveRegisterInstruction>(ethernetCheck.index).registerC
 
-                addInstructionsWithLabels(
+                addInstructions(
                     ethernetTransport.index,
                     """
                         const/4 v$transport, $TRANSPORT_VPN

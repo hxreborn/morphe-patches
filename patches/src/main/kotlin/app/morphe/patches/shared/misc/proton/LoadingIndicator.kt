@@ -29,8 +29,6 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 internal const val LOADING_INDICATOR_CLASS = "${PROTON_EXTENSION_PACKAGE}loading/LoadingIndicator;"
 internal const val SHOW_LOADING_INDICATOR = "$LOADING_INDICATOR_CLASS->show(Ljava/lang/Object;ZF)V"
-private const val SHOW_LOADING_PROGRESS = "$LOADING_INDICATOR_CLASS->showProgress(Ljava/lang/Object;F)V"
-private const val CONTAINER_SIZE = "$LOADING_INDICATOR_CLASS->containerSize(F)F"
 private const val SIZE_MODIFIERS_CLASS = "Landroidx/compose/foundation/layout/SizeKt;"
 private const val VIEW_INTEROP_PACKAGE = "Landroidx/compose/ui/viewinterop/"
 private const val COMPOSE_COMPOSER = "Landroidx/compose/runtime/Composer;"
@@ -71,20 +69,28 @@ internal fun sizeModifierCall(location: InstructionLocation) = methodCall(
     location = location,
 )
 
-internal fun resizeLoadingIndicatorContainer(method: MutableMethod, sizeCall: Match.InstructionMatch) {
+internal fun resizeLoadingIndicatorContainer(
+    method: MutableMethod,
+    sizeCall: Match.InstructionMatch,
+    indicatorClass: String,
+) {
     val sizeInvoke = sizeCall.instruction as? FiveRegisterInstruction
         ?: throw PatchException("Expected a size modifier invoke at index ${sizeCall.index} in ${descriptor(method)}")
     val sizeRegister = sizeInvoke.registerD
     method.addInstructions(
         sizeCall.index,
         """
-            invoke-static/range { v$sizeRegister .. v$sizeRegister }, $CONTAINER_SIZE
+            invoke-static/range { v$sizeRegister .. v$sizeRegister }, $indicatorClass->containerSize(F)F
             move-result v$sizeRegister
         """,
     )
 }
 
-internal fun bindLoadingIndicatorView(androidView: Method, modifierCompanion: FieldReference?) {
+internal fun bindLoadingIndicatorView(
+    androidView: Method,
+    modifierCompanion: FieldReference?,
+    indicatorClass: String,
+) {
     val functionType = androidView.parameterTypes.first().toString()
     val composerType = androidView.parameterTypes[ANDROID_VIEW_COMPOSER_PARAMETER].toString()
     val (modifierArgument, defaultMaskArgument, lastArgument) = when {
@@ -95,16 +101,16 @@ internal fun bindLoadingIndicatorView(androidView: Method, modifierCompanion: Fi
         else -> throw PatchException("Unexpected AndroidView parameters: ${descriptor(androidView)}")
     }
 
-    mutableClassDefBy(LOADING_INDICATOR_CLASS).replaceStub(
+    mutableClassDefBy(indicatorClass).replaceStub(
         "show",
         SHOW_REGISTERS,
         """
             const-class v0, $functionType
-            invoke-static { v0 }, $LOADING_INDICATOR_CLASS->factory(Ljava/lang/Class;)Ljava/lang/Object;
+            invoke-static { v0 }, $indicatorClass->factory(Ljava/lang/Class;)Ljava/lang/Object;
             move-result-object v1
             check-cast v1, $functionType
             $modifierArgument
-            invoke-static { v0, p1, p2 }, $LOADING_INDICATOR_CLASS->update(Ljava/lang/Class;ZF)Ljava/lang/Object;
+            invoke-static { v0, p1, p2 }, $indicatorClass->update(Ljava/lang/Class;ZF)Ljava/lang/Object;
             move-result-object v3
             check-cast v3, $functionType
             move-object v4, p0
@@ -127,27 +133,26 @@ internal fun drawPullRefreshAsLoadingIndicator(
     },
     pullCallIndex: (Match) -> Int = { it.instructionMatches.last().index },
     modifierCompanionOf: (Match) -> FieldReference? = { it.instructionMatches.first().instruction.getReference<FieldReference>() },
+    indicatorClass: String,
     loadPullProgress: (stateType: String, state: String, progress: String, scratch: String) -> String,
 ) {
-    markLoadingIndicatorPatched()
-
     val match = contentFingerprint.match()
     val content = match.method
     val androidView = androidViewFingerprint.originalMethod
     val composerType = androidView.parameterTypes[ANDROID_VIEW_COMPOSER_PARAMETER].toString()
-    bindLoadingIndicatorView(androidView, modifierCompanionOf(match))
+    bindLoadingIndicatorView(androidView, modifierCompanionOf(match), indicatorClass)
 
-    redirectToLoadingIndicator(content, progressCallIndex(match), "loadingIndicatorRefreshing", composerType) { _ ->
+    redirectToLoadingIndicator(content, progressCallIndex(match), "loadingIndicatorRefreshing", composerType, indicatorClass) { _ ->
         """
             const/4 v1, 0x1
             const/4 v2, 0x0
-            invoke-static { v0, v1, v2 }, $SHOW_LOADING_INDICATOR
+            invoke-static { v0, v1, v2 }, $indicatorClass->show(Ljava/lang/Object;ZF)V
         """
     }
-    redirectToLoadingIndicator(content, pullCallIndex(match), "loadingIndicatorPulling", composerType) { target ->
+    redirectToLoadingIndicator(content, pullCallIndex(match), "loadingIndicatorPulling", composerType, indicatorClass) { target ->
         """
             ${loadPullProgress(target.parameterTypes.first().toString(), PULL_STATE_PARAMETER, "v1", "v2")}
-            invoke-static { v0, v1 }, $SHOW_LOADING_PROGRESS
+            invoke-static { v0, v1 }, $indicatorClass->showProgress(Ljava/lang/Object;F)V
         """
     }
 }
@@ -157,6 +162,7 @@ private fun redirectToLoadingIndicator(
     index: Int,
     wrapperName: String,
     composerType: String,
+    indicatorClass: String,
     showIndicator: (target: MethodReference) -> String,
 ) {
     val call = caller.getInstruction(index)
@@ -173,7 +179,7 @@ private fun redirectToLoadingIndicator(
         "V",
         INDICATOR_WRAPPER_LOCALS + parameterRegisters,
         """
-            invoke-static { }, $LOADING_INDICATOR_CLASS->isEnabled()Z
+            invoke-static { }, $indicatorClass->isEnabled()Z
             move-result v0
             if-eqz v0, :original
             move-object/from16 v0, p$composerRegister

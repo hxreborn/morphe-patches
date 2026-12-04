@@ -5,12 +5,10 @@
 package app.morphe.patches.perplexity.misc.upselling
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.kotlin.returnUnitEarly
@@ -38,28 +36,24 @@ val hideUpgradePromotionsPatch = patch(
         ThreadUpsellMapperFingerprint.method.apply {
             val remoteUpsellType = parameterTypes.single().toString()
             val upsellTypeField = classDefBy(remoteUpsellType).fields.single { it.type == upsellTypeEnum }
-            val registers = getFreeRegisterProvider(0, 2)
-            val typeRegister = registers.getFreeRegister4Bit()
-            val compareRegister = registers.getFreeRegister4Bit()
-
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
-                    iget-object v$typeRegister, p0, $upsellTypeField
-                    if-eqz v$typeRegister, :keep
-                    invoke-virtual {v$typeRegister}, Ljava/lang/Enum;->name()Ljava/lang/String;
-                    move-result-object v$typeRegister
-                    const-string v$compareRegister, "UPGRADE_TO_"
-                    invoke-virtual {v$typeRegister, v$compareRegister}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-                    move-result v$compareRegister
-                    if-nez v$compareRegister, :drop
-                    const-string v$compareRegister, "OPEN_SUBSCRIPTION_PROMO"
-                    invoke-virtual {v$typeRegister, v$compareRegister}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-                    move-result v$compareRegister
-                    if-eqz v$compareRegister, :keep
+                    iget-object t0, p0, $upsellTypeField
+                    if-eqz t0, :keep
+                    invoke-virtual {t0}, Ljava/lang/Enum;->name()Ljava/lang/String;
+                    move-result-object t0
+                    const-string t1, "UPGRADE_TO_"
+                    invoke-virtual {t0, t1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+                    move-result t1
+                    if-nez t1, :drop
+                    const-string t1, "OPEN_SUBSCRIPTION_PROMO"
+                    invoke-virtual {t0, t1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+                    move-result t1
+                    if-eqz t1, :keep
                     :drop
-                    const/4 v$typeRegister, 0x0
-                    return-object v$typeRegister
+                    const/4 t0, 0x0
+                    return-object t0
                 """,
                 ExternalLabel("keep", getInstruction(0)),
             )
@@ -81,13 +75,12 @@ val hideUpgradePromotionsPatch = patch(
                 val (index, bannerFlagWrite) = derivedBooleanWrites[1]
                 val bannerFlag = (bannerFlagWrite as ReferenceInstruction).reference
                 val homeStateRegister = (bannerFlagWrite as TwoRegisterInstruction).registerB
-                val falseRegister = method.getFreeRegisterProvider(index + 1, 1).getFreeRegister4Bit()
 
                 method.addInstructions(
                     index + 1,
                     """
-                        const/4 v$falseRegister, 0x0
-                        iput-boolean v$falseRegister, v$homeStateRegister, $bannerFlag
+                        const/4 t0, 0x0
+                        iput-boolean t0, v$homeStateRegister, $bannerFlag
                     """,
                 )
             }

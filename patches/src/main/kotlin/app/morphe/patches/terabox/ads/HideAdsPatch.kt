@@ -4,11 +4,10 @@
  */
 package app.morphe.patches.terabox.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.terabox.misc.settings.TERABOX_PATCH_SETTINGS_CLASS
@@ -29,18 +28,16 @@ val hideAdsPatch: Patch = patch(
     execute {
         markPatchApplied("hideAds", hideAdsPatch)
         HasPrivilegeFingerprint.method.apply {
-            val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
-                    const/4 v$register, $PRIVILEGE_AD_FREE
-                    if-ne p0, v$register, :check
+                    const/4 t0, $PRIVILEGE_AD_FREE
+                    if-ne p0, t0, :check
                     invoke-static {}, $TERABOX_PATCH_SETTINGS_CLASS->isAdsHidden()Z
-                    move-result v$register
-                    if-eqz v$register, :check
-                    const/4 v$register, 0x1
-                    return v$register
+                    move-result t0
+                    if-eqz t0, :check
+                    const/4 t0, 0x1
+                    return t0
                 """,
                 ExternalLabel("check", getInstruction(0)),
             )

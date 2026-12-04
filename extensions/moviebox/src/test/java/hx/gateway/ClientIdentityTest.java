@@ -133,6 +133,24 @@ public final class ClientIdentityTest {
     }
 
     @Test
+    public void replacesANullGaid() throws JSONException {
+        // when
+        JSONObject info = new JSONObject(this.identity.rewrite("{\"device_id\":\"flagged\",\"gaid\":null}"));
+
+        // then
+        Assertions.assertThat(info.getString("gaid")).isEqualTo("hook-gaid");
+    }
+
+    @Test
+    public void replacesANullDeviceId() throws JSONException {
+        // when
+        JSONObject info = new JSONObject(this.identity.rewrite("{\"device_id\":null}"));
+
+        // then
+        Assertions.assertThat(info.getString("device_id")).isEqualTo("random");
+    }
+
+    @Test
     public void addsThePackageIdentityTheAppLeftOut() throws JSONException {
         // when
         JSONObject info = new JSONObject(this.identity.rewrite("{}"));

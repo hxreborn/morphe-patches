@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.shared.misc.pepper.links
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
@@ -27,7 +27,7 @@ val openDealLinksDirectlyPatch: Patch = patch(
 
     execute {
         BrowserLaunchFingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     const-string v0, "$FIRST_PARTY_DOMAINS"

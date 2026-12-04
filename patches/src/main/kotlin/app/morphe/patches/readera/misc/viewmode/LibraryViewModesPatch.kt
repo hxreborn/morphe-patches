@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.readera.shared.disableSignatureChecksPatch
 import app.morphe.patches.readera.shared.patchesSettingsPatch
 import app.morphe.patches.readera.shared.registerReadEraPatch
@@ -61,20 +60,15 @@ val libraryViewModesPatch = patch(
             findInstructionIndicesReversed(Opcode.RETURN_VOID)
                 .filter { it > filterIndex }
                 .forEach { returnIndex ->
-                    val registers = getFreeRegisterProvider(returnIndex, 3)
-                    val menuRegister = registers.getFreeRegister4Bit()
-                    val filterIdRegister = registers.getFreeRegister4Bit()
-                    val modeIdRegister = registers.getFreeRegister4Bit()
-
                     addInstructions(
                         returnIndex,
                         """
-                            move-object/from16 v$menuRegister, p1
-                            const v$filterIdRegister, $filterItemId
+                            move-object/from16 t0, p1
+                            const t1, $filterItemId
                             invoke-static { }, ${CurrentViewModeFingerprint.method}
-                            move-result-object v$modeIdRegister
-                            iget v$modeIdRegister, v$modeIdRegister, $viewModeItemId
-                            invoke-static { v$menuRegister, v$filterIdRegister, v$modeIdRegister }, $EXTENSION_CLASS_DESCRIPTOR->show(Landroid/view/Menu;II)V
+                            move-result-object t2
+                            iget t2, t2, $viewModeItemId
+                            invoke-static { t0, t1, t2 }, $EXTENSION_CLASS_DESCRIPTOR->show(Landroid/view/Menu;II)V
                         """,
                     )
                 }

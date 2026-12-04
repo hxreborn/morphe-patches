@@ -109,8 +109,8 @@ public final class MenuAboutHostDialogTest {
     }
 
     @Test
-    public void usesTheSmallTopAppBarByDefault() {
-        Assertions.assertThat(this.host.usesLargeTopAppBar()).isFalse();
+    public void usesTheLargeTopAppBarByDefault() {
+        Assertions.assertThat(this.host.usesLargeTopAppBar()).isTrue();
     }
 
     @Test

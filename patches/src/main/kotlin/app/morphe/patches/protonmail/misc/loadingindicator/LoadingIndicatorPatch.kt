@@ -4,12 +4,11 @@
  */
 package app.morphe.patches.protonmail.misc.loadingindicator
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -62,45 +61,38 @@ val loadingIndicatorPatch: Patch = patch(
 
         val androidView = androidViewFingerprint(modifierType, composerType, ANDROID_VIEW_PARAMETERS)
             .originalMethod
-        bindLoadingIndicatorView(androidView, null)
+        bindLoadingIndicatorView(androidView, null, LOADING_INDICATOR_CLASS)
 
-        PullToRefreshSpinnerFingerprint.method.apply {
-            val registers = getFreeRegisterProvider(0, 3)
-            val composer = registers.getFreeRegister4Bit()
-            val indeterminate = registers.getFreeRegister4Bit()
-            val rotation = registers.getFreeRegister4Bit()
-            addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static { }, $LOADING_INDICATOR_CLASS->isEnabled()Z
-                    move-result v$indeterminate
-                    if-eqz v$indeterminate, :original
-                    move-object/from16 v$composer, p1
-                    const/4 v$indeterminate, 0x1
-                    const/4 v$rotation, 0x0
-                    invoke-static { v$composer, v$indeterminate, v$rotation }, $SHOW_LOADING_INDICATOR
-                    return-void
-                """,
-                ExternalLabel("original", getInstruction(0)),
-            )
-        }
+        PullToRefreshSpinnerFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, $LOADING_INDICATOR_CLASS->isEnabled()Z
+                move-result t1
+                if-eqz t1, :original
+                move-object/from16 t0, p1
+                const/4 t1, 0x1
+                const/4 t2, 0x0
+                invoke-static { t0, t1, t2 }, $SHOW_LOADING_INDICATOR
+                return-void
+            """,
+            ExternalLabel("original", 0),
+        )
 
         val composerRegister = imageCall.startRegister + IMAGE_COMPOSER_PARAMETER
         val rotationRegister = rotateCall.registerD
-        val enabledRegister = pullingIconMethod.getFreeRegisterProvider(imageIndex, 1, rotationRegister).getFreeRegister()
-        pullingIconMethod.addInstructionsWithLabels(
+        pullingIconMethod.addInstructions(
             imageIndex,
             """
                 invoke-static { }, $LOADING_INDICATOR_CLASS->isEnabled()Z
-                move-result v$enabledRegister
-                if-eqz v$enabledRegister, :image
+                move-result t0
+                if-eqz t0, :image
                 const/16 v${composerRegister + 1}, 0x0
                 move/from16 v${composerRegister + 2}, v$rotationRegister
                 invoke-static/range { v$composerRegister .. v${composerRegister + 2} }, $SHOW_LOADING_INDICATOR
                 goto :drawn
             """,
-            ExternalLabel("image", pullingIconMethod.getInstruction(imageIndex)),
-            ExternalLabel("drawn", pullingIconMethod.getInstruction(imageIndex + 1)),
+            ExternalLabel("image", imageIndex),
+            ExternalLabel("drawn", imageIndex + 1),
         )
 
         PullToRefreshIndicatorSizeFingerprint.match().let { match ->
@@ -112,7 +104,7 @@ val loadingIndicatorPatch: Patch = patch(
                     "Pull to refresh indicator box modifier does not come from the size call at index ${sizeCall.index} in ${descriptor(method)}",
                 )
             }
-            resizeLoadingIndicatorContainer(method, sizeCall)
+            resizeLoadingIndicatorContainer(method, sizeCall, LOADING_INDICATOR_CLASS)
         }
     }
 }

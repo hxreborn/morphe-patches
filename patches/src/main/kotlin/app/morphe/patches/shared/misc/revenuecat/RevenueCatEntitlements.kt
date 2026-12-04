@@ -5,7 +5,6 @@
 package app.morphe.patches.shared.misc.revenuecat
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 
@@ -28,26 +27,21 @@ private fun injectGrants(
     enabledMethod: String? = null,
 ) {
     BuildCustomerInfoFingerprint.method.apply {
-        val registers = getFreeRegisterProvider(0, 3)
-        val jsonRegister = registers.getFreeRegister4Bit()
-        val entitlementRegister = registers.getFreeRegister4Bit()
-        val productRegister = registers.getFreeRegister4Bit()
-
         val grants = entitlements.joinToString("\n") { (entitlement, product) ->
             """
-                const-string v$entitlementRegister, "$entitlement"
-                const-string v$productRegister, "$product"
-                invoke-static { v$jsonRegister, v$entitlementRegister, v$productRegister }, $grant
+                const-string t1, "$entitlement"
+                const-string t2, "$product"
+                invoke-static { t0, t1, t2 }, $grant
             """
         }
 
-        val injection = "move-object/from16 v$jsonRegister, ${customerInfoJsonParameter()}\n$grants"
+        val injection = "move-object/from16 t0, ${customerInfoJsonParameter()}\n$grants"
         addInstructions(
             0,
             if (enabledMethod == null) injection else """
                 invoke-static {}, $enabledMethod
-                move-result v$jsonRegister
-                if-eqz v$jsonRegister, :skip_grants
+                move-result t0
+                if-eqz t0, :skip_grants
                 $injection
                 :skip_grants
                 nop

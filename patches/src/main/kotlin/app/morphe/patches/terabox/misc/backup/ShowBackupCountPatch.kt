@@ -5,13 +5,11 @@
 package app.morphe.patches.terabox.misc.backup
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
@@ -95,13 +93,12 @@ val showBackupCountPatch: Patch = patch(
                 val stateRegister = (stateRead.instruction as FiveRegisterInstruction).registerC
                 val titleRegister = (titleRead.instruction as OneRegisterInstruction).registerA
                 method.apply {
-                    val countRegister = getFreeRegisterProvider(titleRead.index + 1, 1).getFreeRegister4Bit()
                     addInstructions(
                         titleRead.index + 1,
                         """
                             invoke-virtual { v$stateRegister }, $pendingCount
-                            move-result v$countRegister
-                            invoke-static { v$titleRegister, v$countRegister }, $EXTENSION_CLASS->withRemaining(Ljava/lang/String;I)Ljava/lang/String;
+                            move-result t0
+                            invoke-static { v$titleRegister, t0 }, $EXTENSION_CLASS->withRemaining(Ljava/lang/String;I)Ljava/lang/String;
                             move-result-object v$titleRegister
                         """,
                     )
@@ -113,16 +110,15 @@ val showBackupCountPatch: Patch = patch(
             val stateRegister = (stateCast.instruction as OneRegisterInstruction).registerA
             val titleRegister = (titleWrite.instruction as FiveRegisterInstruction).registerD
             method.apply {
-                val countRegister = getFreeRegisterProvider(titleWrite.index, 1).getFreeRegister4Bit()
-                addInstructionsWithLabels(
+                addInstructions(
                     titleWrite.index,
                     """
-                        const/4 v$countRegister, 0x0
+                        const/4 t0, 0x0
                         if-eqz v$stateRegister, :format_title
                         invoke-virtual { v$stateRegister }, $pendingCount
-                        move-result v$countRegister
+                        move-result t0
                         :format_title
-                        invoke-static { v$titleRegister, v$countRegister }, $EXTENSION_CLASS->withRemaining(Ljava/lang/String;I)Ljava/lang/String;
+                        invoke-static { v$titleRegister, t0 }, $EXTENSION_CLASS->withRemaining(Ljava/lang/String;I)Ljava/lang/String;
                         move-result-object v$titleRegister
                     """,
                 )
@@ -133,17 +129,16 @@ val showBackupCountPatch: Patch = patch(
             val stateRegister = (stateRead.instruction as FiveRegisterInstruction).registerC
             val statusField = cachedStatus.instruction.getReference<FieldReference>()!!
             method.apply {
-                val register = getFreeRegisterProvider(stateRead.index, 1).getFreeRegister4Bit()
-                addInstructionsWithLabels(
+                addInstructions(
                     stateRead.index,
                     """
                         invoke-virtual { v$stateRegister }, $pendingCount
-                        move-result v$register
-                        invoke-static { p0, v$register }, $EXTENSION_CLASS->shouldRefreshTitle(Ljava/lang/Object;I)Z
-                        move-result v$register
-                        if-eqz v$register, :original
-                        const/4 v$register, 0x0
-                        iput-object v$register, p0, ${descriptor(statusField)}
+                        move-result t0
+                        invoke-static { p0, t0 }, $EXTENSION_CLASS->shouldRefreshTitle(Ljava/lang/Object;I)Z
+                        move-result t0
+                        if-eqz t0, :original
+                        const/4 t0, 0x0
+                        iput-object t0, p0, ${descriptor(statusField)}
                     """,
                     ExternalLabel("original", getInstruction(stateRead.index)),
                 )

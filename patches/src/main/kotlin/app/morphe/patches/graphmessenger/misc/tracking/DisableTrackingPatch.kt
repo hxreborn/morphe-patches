@@ -6,7 +6,6 @@ package app.morphe.patches.graphmessenger.misc.tracking
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.graphmessenger.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
@@ -25,12 +24,11 @@ val disableTrackingPatch = patch(
     execute {
         val activate = AppMetricaActivateFingerprint.match()
         val afterActivate = activate.instructionMatches.single().index + 1
-        val register = activate.method.findFreeRegister(afterActivate)
         activate.method.addInstructions(
             afterActivate,
             """
-                const/4 v$register, 0x0
-                invoke-static { v$register }, Lio/appmetrica/analytics/AppMetrica;->setDataSendingEnabled(Z)V
+                const/4 t0, 0x0
+                invoke-static { t0 }, Lio/appmetrica/analytics/AppMetrica;->setDataSendingEnabled(Z)V
             """,
         )
     }

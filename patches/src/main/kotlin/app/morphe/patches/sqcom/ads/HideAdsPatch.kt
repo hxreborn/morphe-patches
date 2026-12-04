@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -31,12 +30,11 @@ val hideAdsPatch = patch(
         val listenerMethod = consentListenerFingerprint(listenerType).method
         val listenerCall = "$listenerType->${listenerMethod.name}($FORM_ERROR_TYPE)V"
         val listenerRegister = consentRequest.implementation!!.registerCount - 1
-        val nullFormError = consentRequest.getFreeRegisterProvider(0, 1, listenerRegister).getFreeRegister4Bit()
         consentRequest.addInstructions(
             0,
             """
-                const/4 v$nullFormError, 0x0
-                invoke-interface { v$listenerRegister, v$nullFormError }, $listenerCall
+                const/4 t0, 0x0
+                invoke-interface { v$listenerRegister, t0 }, $listenerCall
                 return-void
             """,
         )

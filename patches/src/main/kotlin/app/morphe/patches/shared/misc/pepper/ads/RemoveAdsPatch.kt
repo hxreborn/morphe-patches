@@ -6,7 +6,6 @@ package app.morphe.patches.shared.misc.pepper.ads
 
 import app.morphe.patcher.StringComparisonType.CONTAINS
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefBy
@@ -96,7 +95,7 @@ val removeAdsPatch: Patch = patch(
             (itemKind, typeCheckMatch) ->
             val typeCheck = mapperMethod.getInstruction<TwoRegisterInstruction>(typeCheckMatch.index)
             val keepItemInstruction = mapperMethod.getInstruction(typeCheckMatch.index + 1)
-            mapperMethod.addInstructionsWithLabels(
+            mapperMethod.addInstructions(
                 typeCheckMatch.index + 1,
                 """
                     if-eqz v${typeCheck.registerA}, :keep_$itemKind

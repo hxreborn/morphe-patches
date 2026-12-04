@@ -4,7 +4,7 @@
  */
 package app.morphe.patches.duolingo.misc.icon
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -39,7 +39,7 @@ val disableDynamicAppIconPatch: Patch = patch(
             throw PatchException("Default app display ${defaultDisplay.type} does not match switch parameter $displayType")
         }
 
-        switchMethod.addInstructionsWithLabels(
+        switchMethod.addInstructions(
             0,
             """
                 invoke-static { }, $PATCH_SETTINGS_CLASS->isDynamicAppIconDisabled()Z

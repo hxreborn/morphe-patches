@@ -5,7 +5,7 @@
 package app.morphe.patches.internetspeedmeter.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -14,7 +14,6 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.internetspeedmeter.ads.removeAdsPatch
@@ -194,7 +193,7 @@ val unlockPremiumPatch = patch(
             val (buyDialogLayout) = PremiumRowClickFingerprint.instructionMatches
             val buyDialogIndex = buyDialogLayout.index
             val rowViewRegister = getInstruction<OneRegisterInstruction>(buyDialogIndex).registerA
-            addInstructionsWithLabels(
+            addInstructions(
                 buyDialogIndex,
                 """
                     move-object/from16 v$rowViewRegister, p2
@@ -230,15 +229,14 @@ val unlockPremiumPatch = patch(
         }
 
         ServiceStartCommandFingerprint.method.apply {
-            val stopRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { p0 }, $SMART_NOTIFICATION_CLASS_DESCRIPTOR->stopWhenOffline(Landroid/app/Service;)Z
-                    move-result v$stopRegister
-                    if-eqz v$stopRegister, :start
-                    const/4 v$stopRegister, 0x2
-                    return v$stopRegister
+                    move-result t0
+                    if-eqz t0, :start
+                    const/4 t0, 0x2
+                    return t0
                 """,
                 ExternalLabel("start", getInstruction(0)),
             )

@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.LAN_SCAN_MENU
@@ -90,15 +89,12 @@ private fun recordPortScanStarts() {
         .distinctBy { it.toString() }
     val start = starts.singleOrNull() ?: throw PatchException("The port scan start calls $starts, expected one method")
     val method = mutableClassDefBy(start.definingClass).findMutableMethodOf(start)
-    val registers = method.getFreeRegisterProvider(0, 2)
-    val toolRegister = registers.getFreeRegister4Bit()
-    val hostRegister = registers.getFreeRegister4Bit()
     method.addInstructions(
         0,
         """
-            const-class v$toolRegister, ${start.definingClass}
-            move-object/from16 v$hostRegister, p0
-            invoke-static { v$toolRegister, v$hostRegister }, $PORT_SCAN_EXPORT_CLASS->recordStart(Ljava/lang/Class;Ljava/lang/String;)V
+            const-class t0, ${start.definingClass}
+            move-object/from16 t1, p0
+            invoke-static { t0, t1 }, $PORT_SCAN_EXPORT_CLASS->recordStart(Ljava/lang/Class;Ljava/lang/String;)V
         """,
     )
 }
@@ -176,13 +172,12 @@ private fun observeWhoisResults() {
         whoisResult.definingClass.toJavaClassName(), whoisResult.name, rdapResult.definingClass.toJavaClassName(), rdapResult.name,
         address, useRdap,
     ).joinToString(REGISTRATION_SEPARATOR)
-    val itemRegister = method.getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
     val firstParameter = method.implementation!!.registerCount - MethodUtil.getParameterRegisterCount(method)
     method.addInstructions(
         0,
         """
-            move-object/from16 v$itemRegister, v${firstParameter + itemIndex}
-            invoke-static { v$itemRegister }, $WHOIS_EXPORT_CLASS->observe(Ljava/lang/Object;)V
+            move-object/from16 t0, v${firstParameter + itemIndex}
+            invoke-static { t0 }, $WHOIS_EXPORT_CLASS->observe(Ljava/lang/Object;)V
         """,
     )
     registerAtLaunch("$WHOIS_EXPORT_CLASS->register(Ljava/lang/String;)V", registration)

@@ -5,13 +5,11 @@
 package app.morphe.patches.viber.layout.mediaprivacy
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
@@ -50,19 +48,16 @@ val disappearingMediaPrivacyPatch: Patch = patch(
     execute {
         markPatchApplied("disappearingMediaPrivacy", disappearingMediaPrivacyPatch)
         ScreenshotTakenFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disappearingMediaPrivacy()Z")
-        SecretEventSendFingerprint.method.apply {
-            val register = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-            addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static/range { $SCREENSHOT_EVENT_PARAMETER .. $SCREENSHOT_EVENT_PARAMETER }, $EXTENSION_CLASS->blockScreenshot(I)Z
-                    move-result v$register
-                    if-eqz v$register, :original
-                    return-void
-                """,
-                ExternalLabel("original", getInstruction(0)),
-            )
-        }
+        SecretEventSendFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static/range { $SCREENSHOT_EVENT_PARAMETER .. $SCREENSHOT_EVENT_PARAMETER }, $EXTENSION_CLASS->blockScreenshot(I)Z
+                move-result t0
+                if-eqz t0, :original
+                return-void
+            """,
+            ExternalLabel("original", 0),
+        )
         val timestampWriter = ReadTimestampWriteFingerprint.match()
         val (selectionConstant, _) = timestampWriter.instructionMatches
         val inferredUpdate = ImmutableMethod(

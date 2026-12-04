@@ -7,7 +7,6 @@ package app.morphe.patches.protonpass.misc.inappmessages
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.protonpass.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.proton.PASS_SETTINGS_CLASS
@@ -24,16 +23,12 @@ val hidePromotionalMessagesPatch: Patch = patch(
     execute {
         markPatchApplied(PASS_SETTINGS_CLASS, "hidePromotionalMessages", hidePromotionalMessagesPatch)
 
-        StoreInAppMessagesFingerprint.method.apply {
-            val register = getFreeRegisterProvider(0, 1).getFreeRegister()
-
-            addInstructions(
-                0,
-                """
-                    sget-object v$register, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
-                    return-object v$register
-                """,
-            )
-        }
+        StoreInAppMessagesFingerprint.method.addInstructions(
+            0,
+            """
+                sget-object t0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+                return-object t0
+            """,
+        )
     }
 }

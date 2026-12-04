@@ -5,11 +5,10 @@
 package app.morphe.patches.bereal.misc.seen
 
 import app.morphe.patcher.Match
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
@@ -28,19 +27,16 @@ private fun Match.returnSuccessWhenSkipped() {
         .getInstruction<ReferenceInstruction>().getReference<TypeReference>()!!.type
     val unit = instructionMatch(Opcode.SGET_OBJECT)
         .fieldReference
-    val registers = method.getFreeRegisterProvider(0, 2)
-    val result = registers.getFreeRegister4Bit()
-    val value = registers.getFreeRegister4Bit()
-    method.addInstructionsWithLabels(
+    method.addInstructions(
         0,
         """
             invoke-static { }, $EXTENSION_CLASS->skipped()Z
-            move-result v$result
-            if-eqz v$result, :continue
-            new-instance v$result, $success
-            sget-object v$value, ${unit.definingClass}->${unit.name}:${unit.type}
-            invoke-direct { v$result, v$value }, $success-><init>(Ljava/lang/Object;)V
-            return-object v$result
+            move-result t0
+            if-eqz t0, :continue
+            new-instance t0, $success
+            sget-object t1, ${unit.definingClass}->${unit.name}:${unit.type}
+            invoke-direct { t0, t1 }, $success-><init>(Ljava/lang/Object;)V
+            return-object t0
         """,
         ExternalLabel("continue", method.getInstruction(0)),
     )

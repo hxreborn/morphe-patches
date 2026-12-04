@@ -9,7 +9,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.powerampequalizer.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -37,42 +36,32 @@ val unlockPremiumPatch = patch(
 
         val licenseStateInit = licenseStateInitFingerprint(licenseState).match()
         val (_, initReturn) = licenseStateInit.instructionMatches
-        licenseStateInit.method.apply {
-            val registers = getFreeRegisterProvider(initReturn.index, 2)
-            val licenseHolder = registers.getFreeRegister4Bit()
-            val license = registers.getFreeRegister4Bit()
-            addInstructions(
-                initReturn.index,
-                """
-                    sget-object v$licenseHolder, $licenseState
-                    const/16 v$license, $VERIFIED_FULL_VERSION_LICENSE
-                    iput v$license, v$licenseHolder, $licenseValue
-                """,
-            )
-        }
+        licenseStateInit.method.addInstructions(
+            initReturn.index,
+            """
+                sget-object t0, $licenseState
+                const/16 t1, $VERIFIED_FULL_VERSION_LICENSE
+                iput t1, t0, $licenseValue
+            """,
+        )
 
         val (_, titleSetter) = LicenseStatusTitleFingerprint.match().instructionMatches
         val titleSetterCall = titleSetter.getInstruction<FiveRegisterInstruction>()
         val preference = titleSetterCall.registerC
         val title = titleSetterCall.registerD
-        LicenseStatusTitleFingerprint.method.apply {
-            val registers = getFreeRegisterProvider(titleSetter.index, 2, preference, title)
-            val application = registers.getFreeRegister4Bit()
-            val editionId = registers.getFreeRegister4Bit()
-            addInstructions(
-                titleSetter.index,
-                """
-                    invoke-virtual {v$preference}, Landroid/preference/Preference;->getContext()Landroid/content/Context;
-                    move-result-object v$application
-                    invoke-virtual {v$application}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
-                    move-result-object v$application
-                    check-cast v$application, Lcom/maxmpz/app/base/BaseApplication;
-                    const v$editionId, ${resourceId(ResourceType.ID, "state_app_edition_name")}
-                    invoke-virtual {v$application, v$editionId}, Lcom/maxmpz/app/base/BaseApplication;->getStringState(I)Ljava/lang/String;
-                    move-result-object v$title
-                """,
-            )
-        }
+        LicenseStatusTitleFingerprint.method.addInstructions(
+            titleSetter.index,
+            """
+                invoke-virtual {v$preference}, Landroid/preference/Preference;->getContext()Landroid/content/Context;
+                move-result-object t0
+                invoke-virtual {t0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+                move-result-object t0
+                check-cast t0, Lcom/maxmpz/app/base/BaseApplication;
+                const t1, ${resourceId(ResourceType.ID, "state_app_edition_name")}
+                invoke-virtual {t0, t1}, Lcom/maxmpz/app/base/BaseApplication;->getStringState(I)Ljava/lang/String;
+                move-result-object v$title
+            """,
+        )
 
         val (_, _, licenseResultRead) = LicenseResultFingerprint.match().instructionMatches
         val resultRegister = licenseResultRead.getInstruction<OneRegisterInstruction>().registerA

@@ -7,7 +7,6 @@ package app.morphe.patches.allvideoplayer.ads
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -29,11 +28,10 @@ val hideAdsPatch = patch(
         val switches = applyRemoteConfig.instructionMatches.map { it.fieldReference }
 
         fun MutableMethod.turnOffSwitches(index: Int) {
-            val register = getFreeRegisterProvider(index, 1).getFreeRegister()
             addInstructions(
                 index,
-                "const-string v$register, \"no\"\n" +
-                    switches.joinToString("\n") { "sput-object v$register, $it" },
+                "const-string t0, \"no\"\n" +
+                    switches.joinToString("\n") { "sput-object t0, $it" },
             )
         }
 

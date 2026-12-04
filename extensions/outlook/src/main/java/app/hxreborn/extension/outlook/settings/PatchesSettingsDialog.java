@@ -27,15 +27,12 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
@@ -46,16 +43,6 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings({ "deprecation", "NullableProblems" })
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements View.OnAttachStateChangeListener {
-
-    private static final int APP_BAR_HEIGHT_DP = 64;
-
-    private static final int APP_BAR_START_PADDING_DP = 4;
-
-    private static final int BACK_TOUCH_TARGET_DP = 48;
-
-    private static final int BACK_ICON_INSET_DP = 12;
-
-    private static final int TITLE_START_PADDING_DP = 12;
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
@@ -74,6 +61,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
             + "write and Schedule with Copilot.";
 
     private static final String ADD_UNREAD_SHORTCUT_SUMMARY = "Long-press the Outlook icon, then tap Unread.";
+
+    private static final String MATERIAL3_LOADING_INDICATOR_SUMMARY = "Shows morphing shapes in place of loading "
+            + "spinners and the pull to refresh ring.";
 
     private static final String HIDE_CALENDAR_TAB_TITLE = "Hide Calendar";
 
@@ -116,7 +106,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
     @SuppressWarnings("DataFlowIssue")
     void show() {
-        View screen = createScreen(appBar(), this.scroll);
+        View screen = createLargeTitleScreen(PatchesMenu.SETTINGS_ROW_TITLE, this.scroll);
         refreshContent(this.scroll);
         screen.setBackgroundColor(this.style.screenBackground);
         screen.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applySystemBarInsets);
@@ -125,29 +115,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
         this.activity.getWindow().getDecorView().addOnAttachStateChangeListener(this);
         this.dialog.show();
         this.dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-    }
-
-    private View appBar() {
-        LinearLayout bar = new LinearLayout(this.activity);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(this.style.dp(APP_BAR_START_PADDING_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0);
-        bar.setMinimumHeight(this.style.dp(APP_BAR_HEIGHT_DP));
-        ImageView back = new ImageView(this.activity);
-        back.setImageDrawable(this.style.backIcon(this.style.primaryText));
-        back.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int inset = this.style.dp(BACK_ICON_INSET_DP);
-        back.setPadding(inset, inset, inset, inset);
-        back.setContentDescription("Back");
-        back.setBackground(this.style.ripple(BACK_TOUCH_TARGET_DP / 2));
-        back.setOnClickListener((view) -> this.dialog.dismiss());
-        int touchTarget = this.style.dp(BACK_TOUCH_TARGET_DP);
-        bar.addView(back, new LinearLayout.LayoutParams(touchTarget, touchTarget));
-        TextView title = this.style.text(PatchesMenu.SETTINGS_ROW_TITLE, SettingsStyle.BAR_TITLE_SP,
-                this.style.primaryText, this.style.medium);
-        title.setPadding(this.style.dp(TITLE_START_PADDING_DP), 0, 0, 0);
-        SettingsStyle.markHeading(title);
-        bar.addView(title);
-        return bar;
     }
 
     @Override
@@ -211,6 +178,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
                         PatchSettings.setEnabled(PatchSettings.ADD_UNREAD_SHORTCUT, enabled);
                         PatchSettings.updateUnreadShortcut(this.activity);
                     });
+        }
+        if (AppliedPatches.isApplied(AppliedPatches.MATERIAL3_LOADING_INDICATOR)) {
+            this.rows.patchSwitchRow(app, PatchIcons.PROGRESS_ACTIVITY,
+                    AppliedPatches.name(AppliedPatches.MATERIAL3_LOADING_INDICATOR),
+                    MATERIAL3_LOADING_INDICATOR_SUMMARY, PatchSettings.material3LoadingIndicator(),
+                    setting(PatchSettings.MATERIAL3_LOADING_INDICATOR, RestartPolicy.LIVE,
+                            PatchSettings::material3LoadingIndicator),
+                    (enabled) -> PatchSettings.setEnabled(PatchSettings.MATERIAL3_LOADING_INDICATOR, enabled));
         }
         addSection(column, "App", app);
 

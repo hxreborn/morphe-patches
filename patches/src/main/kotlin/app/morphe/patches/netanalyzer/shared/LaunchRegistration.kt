@@ -5,19 +5,16 @@
 package app.morphe.patches.netanalyzer.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.util.getFreeRegisterProvider
 
 internal fun registerAtLaunch(receiver: String, registration: String, classes: List<String> = emptyList()) {
     val onCreate = MainActivityOnCreateFingerprint.method
-    val registers = onCreate.getFreeRegisterProvider(0, classes.size + 1)
-    val classRegisters = classes.map { registers.getFreeRegister4Bit() }
-    val registrationRegister = registers.getFreeRegister4Bit()
+    val registers = (0..classes.size).map { "t$it" }
     onCreate.addInstructions(
         0,
         buildString {
-            classes.zip(classRegisters).forEach { (type, register) -> appendLine("const-class v$register, $type") }
-            appendLine("const-string v$registrationRegister, \"$registration\"")
-            appendLine("invoke-static { ${(classRegisters + registrationRegister).joinToString { "v$it" }} }, $receiver")
+            classes.zip(registers).forEach { (type, register) -> appendLine("const-class $register, $type") }
+            appendLine("const-string ${registers.last()}, \"$registration\"")
+            appendLine("invoke-static { ${registers.joinToString()} }, $receiver")
         },
     )
 }

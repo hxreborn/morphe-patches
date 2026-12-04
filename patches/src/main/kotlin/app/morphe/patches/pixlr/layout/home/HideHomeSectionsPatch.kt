@@ -7,7 +7,6 @@ package app.morphe.patches.pixlr.layout.home
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.pixlrHideHomeSectionsExtensionPatch
 
@@ -53,12 +52,10 @@ val hideHomeSectionsPatch = patch(
         if (hiddenSections.isEmpty() && !hideAiVideo) return@execute
 
         HomeSectionConstructorFingerprint.method.apply {
-            val nameRegister = getFreeRegisterProvider(0, 1).getFreeRegister4Bit()
-
             val disableSectionCalls = hiddenSections.joinToString("\n") { section ->
                 """
-                    const-string v$nameRegister, "${section.sectionName}"
-                    invoke-static { p1, v$nameRegister }, $EXTENSION_CLASS_DESCRIPTOR->disable(Lorg/json/JSONObject;Ljava/lang/String;)V
+                    const-string t0, "${section.sectionName}"
+                    invoke-static { p1, t0 }, $EXTENSION_CLASS_DESCRIPTOR->disable(Lorg/json/JSONObject;Ljava/lang/String;)V
                 """
             }
             val removeAiVideoCall = if (hideAiVideo) {
