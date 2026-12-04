@@ -27,10 +27,10 @@ import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
 
 public enum GlassSetting implements SliderSetting {
 
-    BLUR_RADIUS("blur_radius", "blur", "Blur radius", "Sets how strongly the page behind the bar blurs.", 7, 25),
+    BLUR_RADIUS("blur_radius", "blur", "Blur radius", "Sets how strongly the page behind the bar blurs.", 4, 25),
 
     OPACITY("surface_tint", "opacity", "Bar opacity", "Sets how solid the bar is. Lower values show more of the page.",
-            60, 100);
+            40, 100);
 
     private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 12 or later.";
 

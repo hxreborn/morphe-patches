@@ -29,10 +29,10 @@ import app.hxreborn.extension.showly.PatchSettings;
 public enum NavigationBarSetting implements SliderSetting {
 
     BLUR_RADIUS("hx_showly_ic_blur", "Blur radius", "Sets how strongly the page behind the bar blurs.",
-            "glass_navigation_bar_blur_strength", 7, 25),
+            "glass_navigation_bar_blur_strength", 4, 25),
 
     OPACITY("hx_showly_ic_opacity", "Bar opacity", "Sets how solid the bar is. Lower values show more of the page.",
-            "glass_navigation_bar_opacity", 59, 100);
+            "glass_navigation_bar_opacity", 40, 100);
 
     private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 12 or later.";
 
