@@ -32,13 +32,17 @@ enum SelectionSetting {
             FloatingBarSetting.WIDTH, true),
 
     SWITCH_WHILE_DRAGGING("switch_while_dragging", "Switch tabs while dragging",
-            "Opens each tab as the selection crosses it. Some tabs may feel jumpy.", FloatingBarSetting.HEIGHT,
-            false),
+            "Opens each tab as you drag over it, before you lift your finger. Some apps may feel jumpy.",
+            FloatingBarSetting.HEIGHT, false, SWIPE),
 
     HAPTICS("haptic_feedback", "Haptic feedback", "Ticks when a swipe crosses a tab.",
             FloatingBarSetting.BUTTON_SPACING, true);
 
     private static final String LENS_UNSUPPORTED_DESCRIPTION = "Requires Android 13 or later.";
+
+    private static final String REQUIREMENT_PREFIX = "Requires ";
+
+    private static final String REQUIREMENT_SUFFIX = ".";
 
     private final String keySuffix;
 
@@ -50,13 +54,21 @@ enum SelectionSetting {
 
     private final boolean defaultEnabled;
 
+    private final SelectionSetting requiredSetting;
+
     SelectionSetting(String keySuffix, String title, String description, FloatingBarSetting iconSetting,
             boolean defaultEnabled) {
+        this(keySuffix, title, description, iconSetting, defaultEnabled, null);
+    }
+
+    SelectionSetting(String keySuffix, String title, String description, FloatingBarSetting iconSetting,
+            boolean defaultEnabled, SelectionSetting requiredSetting) {
         this.keySuffix = keySuffix;
         this.title = title;
         this.description = description;
         this.iconSetting = iconSetting;
         this.defaultEnabled = defaultEnabled;
+        this.requiredSetting = requiredSetting;
     }
 
     String key() {
@@ -69,6 +81,15 @@ enum SelectionSetting {
 
     String description() {
         return isSupported() ? this.description : LENS_UNSUPPORTED_DESCRIPTION;
+    }
+
+    SelectionSetting requiredSetting() {
+        return this.requiredSetting;
+    }
+
+    String requirement() {
+        return (this.requiredSetting != null)
+                ? REQUIREMENT_PREFIX + this.requiredSetting.title + REQUIREMENT_SUFFIX : null;
     }
 
     String iconName() {
@@ -92,7 +113,7 @@ enum SelectionSetting {
     }
 
     boolean isActive(Context context) {
-        if (this == SWITCH_WHILE_DRAGGING && !SWIPE.isActive(context)) {
+        if (this.requiredSetting != null && !this.requiredSetting.isActive(context)) {
             return false;
         }
         return isSupported() && isEnabled(context);

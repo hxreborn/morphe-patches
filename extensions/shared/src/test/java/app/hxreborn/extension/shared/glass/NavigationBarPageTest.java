@@ -139,6 +139,74 @@ public class NavigationBarPageTest {
     }
 
     @Test
+    public void switchWhileDraggingRowIsDisabledWithTheRequirementWhenSwipeIsTurnedOff() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        RecordingSettingsMenu menu = openPage(activity);
+        View row = clickableParent(viewWithText(menu.page, "Switch tabs while dragging"));
+        MaterialSwitch toggle = switchIn(row);
+
+        clickableParent(viewWithText(menu.page, "Swipe between tabs")).performClick();
+        toggle.performClick();
+        row.performClick();
+
+        Assertions.assertThat(viewsWithText(row, "Requires Swipe between tabs.")).hasSize(1);
+        Assertions.assertThat(viewsWithText(row, SelectionSetting.SWITCH_WHILE_DRAGGING.description())).isEmpty();
+        Assertions.assertThat(row.isEnabled()).isFalse();
+        Assertions.assertThat(toggle.isEnabled()).isFalse();
+        Assertions.assertThat(toggle.isChecked()).isFalse();
+    }
+
+    @Test
+    public void switchWhileDraggingRowIsEnabledAgainWhenSwipeIsTurnedBackOn() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        RecordingSettingsMenu menu = openPage(activity);
+        View swipe = clickableParent(viewWithText(menu.page, "Swipe between tabs"));
+        View row = clickableParent(viewWithText(menu.page, "Switch tabs while dragging"));
+
+        swipe.performClick();
+        swipe.performClick();
+
+        Assertions.assertThat(viewsWithText(row, SelectionSetting.SWITCH_WHILE_DRAGGING.description())).hasSize(1);
+        Assertions.assertThat(viewsWithText(row, "Requires Swipe between tabs.")).isEmpty();
+        Assertions.assertThat(row.isEnabled()).isTrue();
+        Assertions.assertThat(switchIn(row).isEnabled()).isTrue();
+    }
+
+    @Test
+    public void swipeToggleKeepsTheSwitchWhileDraggingValue() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        RecordingSettingsMenu menu = openPage(activity);
+        View swipe = clickableParent(viewWithText(menu.page, "Swipe between tabs"));
+        View row = clickableParent(viewWithText(menu.page, "Switch tabs while dragging"));
+        row.performClick();
+
+        swipe.performClick();
+        Assertions.assertThat(switchIn(row).isChecked()).isTrue();
+        swipe.performClick();
+
+        Assertions.assertThat(switchIn(row).isChecked()).isTrue();
+        Assertions.assertThat(SelectionSetting.SWITCH_WHILE_DRAGGING.isEnabled(activity))
+            .isEqualTo(SelectionSetting.SWITCH_WHILE_DRAGGING.isEnabledByDefault());
+    }
+
+    @Test
+    public void resetLeavesSwitchWhileDraggingEnabledUnderSwipe() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        RecordingSettingsMenu menu = openPage(activity);
+        clickableParent(viewWithText(menu.page, "Swipe between tabs")).performClick();
+
+        clickableParent(viewWithText(menu.page, "Reset navigation bar")).performClick();
+        menu.confirmations.get(0).confirm();
+
+        View swipe = clickableParent(viewWithText(menu.page, "Swipe between tabs"));
+        View row = clickableParent(viewWithText(menu.page, "Switch tabs while dragging"));
+        Assertions.assertThat(switchIn(swipe).isChecked()).isTrue();
+        Assertions.assertThat(row.isEnabled()).isTrue();
+        Assertions.assertThat(switchIn(row).isChecked()).isFalse();
+        Assertions.assertThat(viewsWithText(row, SelectionSetting.SWITCH_WHILE_DRAGGING.description())).hasSize(1);
+    }
+
+    @Test
     public void lensRowIsDisabledOffAndIgnoresTapsBelowAndroid13() {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         RecordingSettingsMenu menu = openPage(activity);

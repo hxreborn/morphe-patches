@@ -53,9 +53,24 @@ public class SelectionSettingTest {
     }
 
     @Test
-    public void switchingWhileDraggingDescriptionWarnsOfJumpyTabs() {
-        Assert.assertEquals("Opens each tab as the selection crosses it. Some tabs may feel jumpy.",
+    public void switchingWhileDraggingDescriptionWarnsOfJumpyApps() {
+        Assert.assertEquals("Opens each tab as you drag over it, before you lift your finger. Some apps may feel jumpy.",
                 SelectionSetting.SWITCH_WHILE_DRAGGING.description());
+    }
+
+    @Test
+    public void switchingWhileDraggingRequiresSwipe() {
+        Assert.assertEquals(SelectionSetting.SWIPE, SelectionSetting.SWITCH_WHILE_DRAGGING.requiredSetting());
+        Assert.assertEquals("Requires Swipe between tabs.", SelectionSetting.SWITCH_WHILE_DRAGGING.requirement());
+    }
+
+    @Test
+    public void onlySwitchingWhileDraggingHasARequiredSetting() {
+        for (SelectionSetting selection : SelectionSetting.values()) {
+            if (selection != SelectionSetting.SWITCH_WHILE_DRAGGING) {
+                Assert.assertNull(selection.requiredSetting());
+            }
+        }
     }
 
     @Test

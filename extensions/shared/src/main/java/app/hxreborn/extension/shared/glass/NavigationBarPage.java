@@ -21,7 +21,9 @@
 package app.hxreborn.extension.shared.glass;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import android.content.Context;
@@ -87,6 +89,8 @@ public final class NavigationBarPage {
 
     private final LinearLayout settingsColumn;
 
+    private final Map<SelectionSetting, LinearLayout> dependentRows = new EnumMap<>(SelectionSetting.class);
+
     private NavigationBarPage(Builder builder) {
         this.context = builder.preview.getContext();
         this.menu = builder.menu;
@@ -137,18 +141,37 @@ public final class NavigationBarPage {
 
     private void addSelectionRows() {
         LinearLayout group = this.rows.card();
+        this.dependentRows.clear();
         for (SelectionSetting selection : SelectionSetting.values()) {
             if (!selection.isSupported()) {
                 this.rows.unsupportedSwitchRow(group, selection.iconName(), selection.title(), selection.description());
                 continue;
             }
             RestartSetting restart = setting(selection.key(), () -> selection.isEnabled(this.context));
-            this.rows.switchRow(group, selection.iconName(), selection.title(), selection.description(),
-                    selection.isEnabled(this.context),
-                    savingThenNotifying((enabled) -> selection.setEnabled(this.context, enabled), restart));
+            LinearLayout row = this.rows.switchRow(group, selection.iconName(), selection.title(),
+                    selection.description(), selection.isEnabled(this.context),
+                    savingThenNotifying((enabled) -> saveSelection(selection, enabled), restart));
+            if (selection.requiredSetting() != null) {
+                this.dependentRows.put(selection, row);
+                showAvailability(selection, row, selection.requiredSetting().isActive(this.context));
+            }
         }
         this.settingsColumn.addView(this.rows.sectionHeader(SELECTION_GROUP));
         this.settingsColumn.addView(group);
+    }
+
+    private void saveSelection(SelectionSetting selection, boolean enabled) {
+        selection.setEnabled(this.context, enabled);
+        for (Map.Entry<SelectionSetting, LinearLayout> dependent : this.dependentRows.entrySet()) {
+            if (dependent.getKey().requiredSetting() == selection) {
+                showAvailability(dependent.getKey(), dependent.getValue(), enabled);
+            }
+        }
+    }
+
+    private void showAvailability(SelectionSetting selection, LinearLayout row, boolean available) {
+        this.rows.showAvailability(row, selection.title(),
+                available ? selection.description() : selection.requirement(), available);
     }
 
     private SwitchChangeListener savingThenNotifying(SwitchChangeListener save, RestartSetting restart) {
