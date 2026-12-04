@@ -1,3 +1,9 @@
+## [1.98.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.98.0-dev.1...v1.98.0-dev.2) (2026-12-04)
+
+### New Features
+
+* **Shared - Floating navigation bar:** add tab switching while dragging ([45474af](https://github.com/hxreborn/morphe-patches/commit/45474afadde89a66ce3e8a86b2b3025f94de9fb8))
+
 ## [1.98.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.97.0...v1.98.0-dev.1) (2026-12-04)
 
 ### Bug Fixes
