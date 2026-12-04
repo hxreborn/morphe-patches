@@ -37,9 +37,12 @@ final class NavigationBarRows extends SettingsRows {
 
     private final SettingsStyle style;
 
-    NavigationBarRows(Context context, SettingsStyle style) {
+    private final SettingsRows hostRows;
+
+    NavigationBarRows(Context context, SettingsStyle style, SettingsRows hostRows) {
         super(context, style);
         this.style = style;
+        this.hostRows = hostRows;
     }
 
     LinearLayout switchRow(LinearLayout group, String iconName, String title, String description, boolean checked,
@@ -65,6 +68,13 @@ final class NavigationBarRows extends SettingsRows {
         LinearLayout row = createSwitchRow(group, iconName, title, description, false, (enabled) -> {
         });
         showUnsupported(row, row.getChildAt(row.getChildCount() - 1));
+    }
+
+    @Override
+    protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
+            LinearLayout.LayoutParams params) {
+        this.hostRows.addSwitch(row, checked, accent, listener, params);
+        row.getChildAt(row.getChildCount() - 1).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
 
     @Override

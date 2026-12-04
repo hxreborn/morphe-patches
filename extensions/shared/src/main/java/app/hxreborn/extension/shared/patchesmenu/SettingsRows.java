@@ -447,6 +447,11 @@ public abstract class SettingsRows {
         return true;
     }
 
+    public final void addSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
+            LinearLayout.LayoutParams params) {
+        attachSwitch(row, checked, accent, listener, params);
+    }
+
     protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params) {
         MaterialSwitch toggle = new MaterialSwitch(this.context, this.style);

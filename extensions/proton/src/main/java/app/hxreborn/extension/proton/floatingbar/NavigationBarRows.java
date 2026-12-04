@@ -50,6 +50,7 @@ public final class NavigationBarRows {
         if (enabled) {
             rows.add(activity.pageRow(PatchesIcons.BLUR_ON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
                     () -> new NavigationBarPage.Builder(activity).style(activity.style())
+                        .rows(activity.rows())
                         .preview(NavigationOverlay.preview(activity))
                         .glassSettings(List.of(GlassSetting.values()))
                         .open()));

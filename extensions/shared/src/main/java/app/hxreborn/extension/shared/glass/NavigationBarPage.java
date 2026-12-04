@@ -39,6 +39,7 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
@@ -95,7 +96,7 @@ public final class NavigationBarPage {
         this.context = builder.preview.getContext();
         this.menu = builder.menu;
         this.style = builder.style;
-        this.rows = new NavigationBarRows(this.context, builder.style);
+        this.rows = new NavigationBarRows(this.context, builder.style, builder.rows);
         this.preview = builder.preview;
         this.preview.setSurfaceColor(builder.style.surfaceContainer);
         this.glassSettings.addAll(builder.glassSettings);
@@ -237,6 +238,8 @@ public final class NavigationBarPage {
 
         SettingsStyle style;
 
+        SettingsRows rows;
+
         GlassPreview preview;
 
         public Builder(SettingsMenu menu) {
@@ -245,6 +248,11 @@ public final class NavigationBarPage {
 
         public Builder style(SettingsStyle style) {
             this.style = style;
+            return this;
+        }
+
+        public Builder rows(SettingsRows rows) {
+            this.rows = rows;
             return this;
         }
 
@@ -260,6 +268,7 @@ public final class NavigationBarPage {
 
         public void open() {
             Objects.requireNonNull(this.style, "style");
+            Objects.requireNonNull(this.rows, "rows");
             Objects.requireNonNull(this.preview, "preview");
             this.menu.openPage(new NavigationBarPage(this).create());
         }

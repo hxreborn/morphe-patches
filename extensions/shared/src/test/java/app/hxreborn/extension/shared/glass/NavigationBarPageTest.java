@@ -30,6 +30,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.Switch;
 import org.assertj.core.api.Assertions;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -44,8 +45,10 @@ import app.hxreborn.extension.shared.patchesmenu.RestartReminder;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
+import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 28, 30 })
@@ -71,6 +74,7 @@ public class NavigationBarPageTest {
         RecordingSettingsMenu menu = new RecordingSettingsMenu();
         SettingsStyle style = style(activity);
         new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows(activity, style))
             .preview(preview(activity))
             .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
             .open();
@@ -93,6 +97,7 @@ public class NavigationBarPageTest {
         SettingsStyle style = style(activity);
 
         new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows(activity, style))
             .preview(preview(activity))
             .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
             .open();
@@ -108,12 +113,29 @@ public class NavigationBarPageTest {
         SettingsStyle style = style(activity);
 
         new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows(activity, style))
             .preview(preview(activity))
             .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
             .open();
 
         Assertions.assertThat(viewsWithText(menu.page, "Show labels")).hasSize(1);
         Assertions.assertThat(viewsWithText(menu.page, "Selected")).isEmpty();
+    }
+
+    @Test
+    public void switchRowsUseTheHostMenuSwitch() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SettingsStyle style = style(activity);
+        RecordingSettingsMenu menu = openPage(activity, style, hostSwitchRows(activity, style));
+        LinearLayout row = (LinearLayout) clickableParent(viewWithText(menu.page, "Show labels"));
+        View toggle = row.getChildAt(row.getChildCount() - 1);
+        Assertions.assertThat(toggle).isInstanceOf(Switch.class);
+        boolean checked = ((Switch) toggle).isChecked();
+
+        row.performClick();
+
+        Assertions.assertThat(toggle.getImportantForAccessibility()).isEqualTo(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        Assertions.assertThat(((Switch) toggle).isChecked()).isEqualTo(!checked);
     }
 
     @Test
@@ -244,6 +266,7 @@ public class NavigationBarPageTest {
         RecordingSettingsMenu menu = new RecordingSettingsMenu();
         SettingsStyle style = style(activity);
         new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows(activity, style))
             .preview(preview(activity))
             .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
             .open();
@@ -258,13 +281,38 @@ public class NavigationBarPageTest {
     }
 
     private static RecordingSettingsMenu openPage(Activity activity) {
+        SettingsStyle style = style(activity);
+        return openPage(activity, style, rows(activity, style));
+    }
+
+    private static RecordingSettingsMenu openPage(Activity activity, SettingsStyle style, SettingsRows rows) {
         SharedPreferences preferences = activity.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
         RecordingSettingsMenu menu = new RecordingSettingsMenu();
-        new NavigationBarPage.Builder(menu).style(style(activity))
+        new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows)
             .preview(preview(activity))
             .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
             .open();
         return menu;
+    }
+
+    private static SettingsRows rows(Activity activity, SettingsStyle style) {
+        return new SettingsRows(activity, style) {
+        };
+    }
+
+    private static SettingsRows hostSwitchRows(Activity activity, SettingsStyle style) {
+        return new SettingsRows(activity, style) {
+            @Override
+            protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
+                    LinearLayout.LayoutParams params) {
+                Switch toggle = new Switch(row.getContext());
+                toggle.setChecked(checked);
+                toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
+                row.addView(toggle, params);
+                row.setOnClickListener((view) -> toggle.toggle());
+            }
+        };
     }
 
     private static GlassPreview preview(Activity activity) {
