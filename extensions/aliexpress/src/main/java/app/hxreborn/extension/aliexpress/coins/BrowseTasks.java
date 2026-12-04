@@ -49,15 +49,31 @@ final class BrowseTasks {
 
     private static final String COMPLETE_API = "mtop.aliexpress.interactive.task.process.complete";
 
+    private static final String RECOMMENDATIONS_API = "mtop.relationrecommend.AliexpressRecommend.recommend";
+
+    private static final String PRODUCT_EVENT_API = "mtop.aliexpress.social.interactive.event.submit";
+
     private static final String TASK_LIST_API_VERSION = "1.0";
 
+    private static final String PRODUCT_API_VERSION = "1.0";
+
     private static final String COINS_PROJECT_KEY = "llcvfnh8tuknrw80cgstljy4h2y7i1rh";
+
+    private static final String RECOMMENDATIONS_APP_ID = "31908";
+
+    private static final String RECOMMENDATIONS_SOURCE = "golden_channel";
+
+    private static final String PRODUCT_EVENT_SOURCE = "a1z65";
 
     private static final String TTID_PREFIX = "@ae_android_";
 
     private static final int MAX_ROUNDS = 3;
 
     private static final int MAX_RUNS_PER_TASK = 10;
+
+    private static final int PRODUCT_CONFIRMATION_ATTEMPTS = 3;
+
+    private static final long PRODUCT_CONFIRMATION_DELAY_MS = 1000;
 
     private static final long COUNTDOWN_MARGIN_MS = 1000;
 
@@ -108,6 +124,10 @@ final class BrowseTasks {
             return;
         }
         for (BrowseTask task : tasks) {
+            if (task.kind == BrowseTask.Kind.PRODUCT_CLICKS) {
+                completeProductClicks(task);
+                continue;
+            }
             int runs = Math.min(task.remaining, MAX_RUNS_PER_TASK);
             for (int run = 0; run < runs && this.failure == null; run++) {
                 int collected = complete(task.instanceId);
@@ -117,6 +137,68 @@ final class BrowseTasks {
                 this.coins += collected;
             }
         }
+    }
+
+    private void completeProductClicks(BrowseTask task) {
+        int rounds = Math.min(task.remaining, MAX_RUNS_PER_TASK);
+        int clicksRequired = rounds * task.clicksPerRound - task.currentProgress;
+        List<String> productIds = recommendationProductIds();
+        if (productIds.size() < clicksRequired) {
+            this.failure = "Browse tasks failed: expected " + clicksRequired + " recommended items, got "
+                    + productIds.size();
+            return;
+        }
+        int productIndex = 0;
+        for (int round = 0; round < rounds; round++) {
+            int firstClick = (round == 0) ? task.currentProgress : 0;
+            for (int click = firstClick; click < task.clicksPerRound; click++) {
+                String productId = productIds.get(productIndex);
+                if (!submitProductClick(task, productId, productIndex)) {
+                    this.failure = TASK_REJECTED;
+                    return;
+                }
+                productIndex++;
+            }
+            if (!confirmJoinedRounds(task, task.joinedRounds + round + 1)) {
+                return;
+            }
+            this.coins += task.coinsPerRound;
+        }
+    }
+
+    private boolean confirmJoinedRounds(BrowseTask task, int expectedJoinedRounds) {
+        int observedJoinedRounds = -1;
+        for (int attempt = 0; attempt < PRODUCT_CONFIRMATION_ATTEMPTS; attempt++) {
+            Object taskList = RewardRequests.requestOnce(TASK_LIST_API, TASK_LIST_API_VERSION,
+                    taskListParameters(this.scene, this.ttid), this.scene.asac);
+            observedJoinedRounds = BrowseTaskReplies.joinedRounds(taskList, task.instanceId);
+            if (observedJoinedRounds >= expectedJoinedRounds) {
+                return true;
+            }
+            if (attempt + 1 < PRODUCT_CONFIRMATION_ATTEMPTS) {
+                try {
+                    Thread.sleep(PRODUCT_CONFIRMATION_DELAY_MS);
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    return false;
+                }
+            }
+        }
+        this.failure = "Browse tasks failed: expected product round " + expectedJoinedRounds + ", got "
+                + observedJoinedRounds;
+        return false;
+    }
+
+    private List<String> recommendationProductIds() {
+        Object response = RewardRequests.request(RECOMMENDATIONS_API, PRODUCT_API_VERSION,
+                recommendationParameters(RewardRequests.languageAndCountry()), "");
+        return BrowseTaskReplies.recommendationProductIds(response);
+    }
+
+    private boolean submitProductClick(BrowseTask task, String productId, int placeIndex) {
+        Object response = RewardRequests.requestOnce(PRODUCT_EVENT_API, PRODUCT_API_VERSION,
+                productEventParameters(task, productId, placeIndex), "");
+        return BrowseTaskReplies.eventAccepted(response);
     }
 
     private List<BrowseTask> requestOpenTasks() {
@@ -205,6 +287,53 @@ final class BrowseTasks {
         HashMap<String, String> parameters = new HashMap<>();
         parameters.put("taskInstanceId", instanceId);
         parameters.put("idemId", idemId);
+        return parameters;
+    }
+
+    static HashMap<String, String> recommendationParameters(String languageAndCountry) {
+        String language = "en";
+        String locale = "en_US";
+        String country = "US";
+        if (languageAndCountry != null) {
+            String[] parts = languageAndCountry.split("_");
+            if (parts.length == 2) {
+                language = parts[0];
+                country = parts[1];
+                locale = languageAndCountry;
+            }
+        }
+        JSONObject parameters = new JSONObject();
+        try {
+            parameters.put("clientType", "android");
+            parameters.put("language", language);
+            parameters.put("locale", locale);
+            parameters.put("shading_query", "");
+            parameters.put("osf", RECOMMENDATIONS_SOURCE);
+            parameters.put("shipToCountry", country);
+        } catch (org.json.JSONException ex) {
+            throw new IllegalStateException(ex);
+        }
+        HashMap<String, String> request = new HashMap<>();
+        request.put("appId", RECOMMENDATIONS_APP_ID);
+        request.put("params", parameters.toString());
+        return request;
+    }
+
+    static HashMap<String, String> productEventParameters(BrowseTask task, String productId, int placeIndex) {
+        JSONObject taskInfo = new JSONObject();
+        try {
+            taskInfo.put("taskId", task.taskId);
+            taskInfo.put("taskInstanceId", task.instanceId);
+        } catch (org.json.JSONException ex) {
+            throw new IllegalStateException(ex);
+        }
+        HashMap<String, String> parameters = new HashMap<>();
+        parameters.put("platform", "app");
+        parameters.put("p1", PRODUCT_EVENT_SOURCE);
+        parameters.put("eventType", "0");
+        parameters.put("itemId", productId);
+        parameters.put("placeIndex", String.valueOf(placeIndex));
+        parameters.put("extendInfo", taskInfo.toString());
         return parameters;
     }
 

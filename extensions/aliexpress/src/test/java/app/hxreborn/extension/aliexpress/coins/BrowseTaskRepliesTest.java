@@ -37,6 +37,9 @@ public class BrowseTaskRepliesTest {
 
     private static final String LINK = "{\\\"url\\\":\\\"https://example.invalid\\\"}";
 
+    private static final String PRODUCT_CLICKS = "{\\\"url\\\":\\\"https://m.aliexpress.com/p/coin-index/"
+            + "adclick.html?componentType=productClick&adpost=true\\\"}";
+
     private static String material(String instanceId, int type, String behavior, int joined, int limit, int status) {
         return "{\"taskInstanceId\":\"" + instanceId + "\",\"type\":" + type + ",\"behaviorConfig\":\"" + behavior
                 + "\",\"timesJoined\":" + joined + ",\"timesLimit\":" + limit + ",\"instanceStatus\":" + status + "}";
@@ -59,7 +62,27 @@ public class BrowseTaskRepliesTest {
         Assert.assertEquals(2, tasks.size());
         Assert.assertEquals("101", tasks.get(0).instanceId);
         Assert.assertEquals(4, tasks.get(0).remaining);
+        Assert.assertEquals(BrowseTask.Kind.TIMED, tasks.get(0).kind);
         Assert.assertEquals(1, tasks.get(1).remaining);
+    }
+
+    @Test
+    public void productClickTasksAreListedWithTheirThreshold() {
+        String productTask = "{\"taskInstanceId\":\"401\",\"taskId\":\"1722001\",\"type\":26," + "\"behaviorConfig\":\""
+                + PRODUCT_CLICKS + "\",\"countThreshold\":3,\"currentProgress\":1,\"interestNum\":5,"
+                + "\"timesJoined\":1,\"timesLimit\":2,\"instanceStatus\":0}";
+
+        List<BrowseTask> tasks = BrowseTaskReplies.openTasks(taskList(productTask));
+
+        Assert.assertEquals(1, tasks.size());
+        Assert.assertEquals(BrowseTask.Kind.PRODUCT_CLICKS, tasks.get(0).kind);
+        Assert.assertEquals("1722001", tasks.get(0).taskId);
+        Assert.assertEquals("401", tasks.get(0).instanceId);
+        Assert.assertEquals(1, tasks.get(0).remaining);
+        Assert.assertEquals(3, tasks.get(0).clicksPerRound);
+        Assert.assertEquals(1, tasks.get(0).currentProgress);
+        Assert.assertEquals(5, tasks.get(0).coinsPerRound);
+        Assert.assertEquals(1, tasks.get(0).joinedRounds);
     }
 
     @Test
@@ -68,6 +91,14 @@ public class BrowseTaskRepliesTest {
                 material("202", 0, LINK, 0, 1, 0), material("203", 15, "{}", 0, 1, 0)));
 
         Assert.assertTrue(tasks.isEmpty());
+    }
+
+    @Test
+    public void unrelatedLinkTasksAreSkipped() {
+        String productTask = "{\"taskInstanceId\":\"402\",\"taskId\":\"1722001\",\"type\":26," + "\"behaviorConfig\":\""
+                + LINK + "\",\"countThreshold\":3," + "\"timesJoined\":0,\"timesLimit\":2,\"instanceStatus\":0}";
+
+        Assert.assertTrue(BrowseTaskReplies.openTasks(taskList(productTask)).isEmpty());
     }
 
     @Test
@@ -127,6 +158,35 @@ public class BrowseTaskRepliesTest {
 
         Assert.assertEquals(-1, BrowseTaskReplies.collectedCoins(reply));
         Assert.assertEquals(-1, BrowseTaskReplies.collectedCoins(null));
+    }
+
+    @Test
+    public void recommendationProductIdsAreUniqueAndOrdered() {
+        String reply = "{\"result\":[{\"querys\":[{\"traceInfo\":{\"utLogMap\":{"
+                + "\"recall_trigger_list\":\"100;200;100\",\"q2i_itemId\":\"250\","
+                + "\"tailorQ2iItemId\":\"200\"}}},{\"traceInfo\":{\"utLogMap\":{"
+                + "\"recall_trigger_list\":\"300\"}}}]}]}";
+
+        Assert.assertEquals(java.util.Arrays.asList("100", "200", "250", "300"),
+                BrowseTaskReplies.recommendationProductIds(reply));
+    }
+
+    @Test
+    public void productEventMustBeAccepted() {
+        Assert.assertTrue(BrowseTaskReplies.eventAccepted("{\"result\":true}"));
+        Assert.assertFalse(BrowseTaskReplies.eventAccepted("{\"result\":false}"));
+        Assert.assertFalse(BrowseTaskReplies.eventAccepted(null));
+    }
+
+    @Test
+    public void joinedRoundsComeFromTheMatchingTaskInstance() {
+        String first = material("501", 0, TIMED_BROWSE, 1, 2, 0);
+        String second = material("502", 0, TIMED_BROWSE, 2, 3, 0);
+        String reply = taskList(first, second);
+
+        Assert.assertEquals(2, BrowseTaskReplies.joinedRounds(reply, "502"));
+        Assert.assertEquals(-1, BrowseTaskReplies.joinedRounds(reply, "missing"));
+        Assert.assertEquals(-1, BrowseTaskReplies.joinedRounds(null, "502"));
     }
 
 }

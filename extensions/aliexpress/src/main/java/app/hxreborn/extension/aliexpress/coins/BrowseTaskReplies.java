@@ -23,7 +23,9 @@ package app.hxreborn.extension.aliexpress.coins;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -33,9 +35,15 @@ final class BrowseTaskReplies {
 
     private static final int BROWSE_TASK_TYPE = 0;
 
+    private static final int PRODUCT_CLICK_TASK_TYPE = 26;
+
     private static final int COMPLETED_STATUS = 2;
 
     private static final String APP_COMPONENT = "app";
+
+    private static final String PRODUCT_CLICK_ROUTE = "/coin-index/adclick.html";
+
+    private static final String PRODUCT_CLICK_COMPONENT = "productClick";
 
     private BrowseTaskReplies() {
     }
@@ -61,18 +69,32 @@ final class BrowseTaskReplies {
     }
 
     private static BrowseTask openTask(JSONObject material) {
-        if (material == null || material.optInt("type", -1) != BROWSE_TASK_TYPE
-                || material.optInt("instanceStatus") == COMPLETED_STATUS) {
+        if (material == null || material.optInt("instanceStatus") == COMPLETED_STATUS) {
             return null;
         }
         JSONObject behavior = json(material.optString("behaviorConfig", null));
-        if (behavior == null || !APP_COMPONENT.equals(behavior.optString("componentType"))
-                || behavior.optInt("time") <= 0) {
+        if (behavior == null) {
             return null;
         }
         String instanceId = material.optString("taskInstanceId", null);
         int remaining = material.optInt("timesLimit") - material.optInt("timesJoined");
-        return (instanceId != null && remaining > 0) ? new BrowseTask(instanceId, remaining) : null;
+        if (instanceId == null || remaining <= 0) {
+            return null;
+        }
+        if (material.optInt("type", -1) == BROWSE_TASK_TYPE && APP_COMPONENT.equals(behavior.optString("componentType"))
+                && behavior.optInt("time") > 0) {
+            return BrowseTask.timed(instanceId, remaining);
+        }
+        String url = behavior.optString("url", "");
+        String taskId = material.optString("taskId", null);
+        int clicksPerRound = material.optInt("countThreshold");
+        if (material.optInt("type", -1) == PRODUCT_CLICK_TASK_TYPE && url.contains(PRODUCT_CLICK_ROUTE)
+                && url.contains("componentType=" + PRODUCT_CLICK_COMPONENT) && taskId != null && clicksPerRound > 0) {
+            int currentProgress = Math.max(0, Math.min(material.optInt("currentProgress"), clicksPerRound));
+            return BrowseTask.productClicks(instanceId, remaining, taskId, clicksPerRound, currentProgress,
+                    material.optInt("interestNum"), material.optInt("timesJoined"));
+        }
+        return null;
     }
 
     static JSONObject openedTask(Object iconReply) {
@@ -101,6 +123,57 @@ final class BrowseTaskReplies {
             }
         }
         return coins;
+    }
+
+    static List<String> recommendationProductIds(Object recommendationReply) {
+        JSONObject reply = json(recommendationReply);
+        JSONArray results = (reply != null) ? reply.optJSONArray("result") : null;
+        Set<String> productIds = new LinkedHashSet<>();
+        for (int resultIndex = 0; results != null && resultIndex < results.length(); resultIndex++) {
+            JSONObject recommendation = results.optJSONObject(resultIndex);
+            JSONArray queries = (recommendation != null) ? recommendation.optJSONArray("querys") : null;
+            for (int queryIndex = 0; queries != null && queryIndex < queries.length(); queryIndex++) {
+                JSONObject query = queries.optJSONObject(queryIndex);
+                JSONObject traceInfo = (query != null) ? query.optJSONObject("traceInfo") : null;
+                JSONObject trackingFields = (traceInfo != null) ? traceInfo.optJSONObject("utLogMap") : null;
+                String triggers = (trackingFields != null) ? trackingFields.optString("recall_trigger_list", "") : "";
+                for (String productId : triggers.split(";")) {
+                    addProductId(productIds, productId);
+                }
+                if (trackingFields != null) {
+                    addProductId(productIds, trackingFields.optString("q2i_itemId", ""));
+                    addProductId(productIds, trackingFields.optString("tailorQ2iItemId", ""));
+                }
+            }
+        }
+        return new ArrayList<>(productIds);
+    }
+
+    private static void addProductId(Set<String> productIds, String productId) {
+        if (!productId.isEmpty()) {
+            productIds.add(productId);
+        }
+    }
+
+    static boolean eventAccepted(Object eventReply) {
+        JSONObject reply = json(eventReply);
+        return reply != null && reply.optBoolean("result");
+    }
+
+    static int joinedRounds(Object deliveryReply, String instanceId) {
+        JSONObject reply = json(deliveryReply);
+        JSONArray groups = (reply != null) ? reply.optJSONArray("result") : null;
+        for (int group = 0; groups != null && group < groups.length(); group++) {
+            JSONObject entry = groups.optJSONObject(group);
+            JSONArray materials = (entry != null) ? entry.optJSONArray("materials") : null;
+            for (int index = 0; materials != null && index < materials.length(); index++) {
+                JSONObject material = materials.optJSONObject(index);
+                if (material != null && instanceId.equals(material.optString("taskInstanceId"))) {
+                    return material.optInt("timesJoined", -1);
+                }
+            }
+        }
+        return -1;
     }
 
     private static JSONObject json(Object reply) {
