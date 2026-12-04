@@ -33,6 +33,10 @@ import org.json.JSONObject;
 
 final class BrowseTaskReplies {
 
+    private static final int UNKNOWN_TASK_TYPE = -1;
+
+    private static final int UNREPORTED_JOINED_ROUNDS = -1;
+
     private static final int BROWSE_TASK_TYPE = 0;
 
     private static final int PRODUCT_CLICK_TASK_TYPE = 26;
@@ -43,7 +47,9 @@ final class BrowseTaskReplies {
 
     private static final String PRODUCT_CLICK_ROUTE = "/coin-index/adclick.html";
 
-    private static final String PRODUCT_CLICK_COMPONENT = "productClick";
+    private static final String PRODUCT_CLICK_COMPONENT_QUERY = "componentType=productClick";
+
+    private static final String PRODUCT_ID_SEPARATOR = ";";
 
     private BrowseTaskReplies() {
     }
@@ -81,20 +87,17 @@ final class BrowseTaskReplies {
         if (instanceId == null || remaining <= 0) {
             return null;
         }
-        if (material.optInt("type", -1) == BROWSE_TASK_TYPE && APP_COMPONENT.equals(behavior.optString("componentType"))
+        int type = material.optInt("type", UNKNOWN_TASK_TYPE);
+        if (type == BROWSE_TASK_TYPE && APP_COMPONENT.equals(behavior.optString("componentType"))
                 && behavior.optInt("time") > 0) {
-            return BrowseTask.timed(instanceId, remaining);
+            return new BrowseTask(instanceId, remaining);
         }
-        String url = behavior.optString("url", "");
-        String taskId = material.optString("taskId", null);
-        int clicksPerRound = material.optInt("countThreshold");
-        if (material.optInt("type", -1) == PRODUCT_CLICK_TASK_TYPE && url.contains(PRODUCT_CLICK_ROUTE)
-                && url.contains("componentType=" + PRODUCT_CLICK_COMPONENT) && taskId != null && clicksPerRound > 0) {
-            int currentProgress = Math.max(0, Math.min(material.optInt("currentProgress"), clicksPerRound));
-            return BrowseTask.productClicks(instanceId, remaining, taskId, clicksPerRound, currentProgress,
-                    material.optInt("interestNum"), material.optInt("timesJoined"));
+        String url = behavior.optString("url");
+        if (type != PRODUCT_CLICK_TASK_TYPE || !url.contains(PRODUCT_CLICK_ROUTE)
+                || !url.contains(PRODUCT_CLICK_COMPONENT_QUERY)) {
+            return null;
         }
-        return null;
+        return ProductClickTask.fromMaterial(instanceId, remaining, material);
     }
 
     static JSONObject openedTask(Object iconReply) {
@@ -136,14 +139,14 @@ final class BrowseTaskReplies {
                 JSONObject query = queries.optJSONObject(queryIndex);
                 JSONObject traceInfo = (query != null) ? query.optJSONObject("traceInfo") : null;
                 JSONObject trackingFields = (traceInfo != null) ? traceInfo.optJSONObject("utLogMap") : null;
-                String triggers = (trackingFields != null) ? trackingFields.optString("recall_trigger_list", "") : "";
-                for (String productId : triggers.split(";")) {
+                if (trackingFields == null) {
+                    continue;
+                }
+                for (String productId : trackingFields.optString("recall_trigger_list").split(PRODUCT_ID_SEPARATOR)) {
                     addProductId(productIds, productId);
                 }
-                if (trackingFields != null) {
-                    addProductId(productIds, trackingFields.optString("q2i_itemId", ""));
-                    addProductId(productIds, trackingFields.optString("tailorQ2iItemId", ""));
-                }
+                addProductId(productIds, trackingFields.optString("q2i_itemId"));
+                addProductId(productIds, trackingFields.optString("tailorQ2iItemId"));
             }
         }
         return new ArrayList<>(productIds);
@@ -169,11 +172,11 @@ final class BrowseTaskReplies {
             for (int index = 0; materials != null && index < materials.length(); index++) {
                 JSONObject material = materials.optJSONObject(index);
                 if (material != null && instanceId.equals(material.optString("taskInstanceId"))) {
-                    return material.optInt("timesJoined", -1);
+                    return material.optInt("timesJoined", UNREPORTED_JOINED_ROUNDS);
                 }
             }
         }
-        return -1;
+        return UNREPORTED_JOINED_ROUNDS;
     }
 
     private static JSONObject json(Object reply) {

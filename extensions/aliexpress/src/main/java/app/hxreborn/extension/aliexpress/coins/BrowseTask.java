@@ -20,50 +20,15 @@
  */
 package app.hxreborn.extension.aliexpress.coins;
 
-final class BrowseTask {
-
-    enum Kind {
-
-        TIMED, PRODUCT_CLICKS
-
-    }
+class BrowseTask {
 
     final String instanceId;
 
     final int remaining;
 
-    final Kind kind;
-
-    final String taskId;
-
-    final int clicksPerRound;
-
-    final int currentProgress;
-
-    final int coinsPerRound;
-
-    final int joinedRounds;
-
-    private BrowseTask(String instanceId, int remaining, Kind kind, String taskId, int clicksPerRound,
-            int currentProgress, int coinsPerRound, int joinedRounds) {
+    BrowseTask(String instanceId, int remaining) {
         this.instanceId = instanceId;
         this.remaining = remaining;
-        this.kind = kind;
-        this.taskId = taskId;
-        this.clicksPerRound = clicksPerRound;
-        this.currentProgress = currentProgress;
-        this.coinsPerRound = coinsPerRound;
-        this.joinedRounds = joinedRounds;
-    }
-
-    static BrowseTask timed(String instanceId, int remaining) {
-        return new BrowseTask(instanceId, remaining, Kind.TIMED, null, 0, 0, 0, 0);
-    }
-
-    static BrowseTask productClicks(String instanceId, int remaining, String taskId, int clicksPerRound,
-            int currentProgress, int coinsPerRound, int joinedRounds) {
-        return new BrowseTask(instanceId, remaining, Kind.PRODUCT_CLICKS, taskId, clicksPerRound, currentProgress,
-                coinsPerRound, joinedRounds);
     }
 
 }

@@ -62,27 +62,42 @@ public class BrowseTaskRepliesTest {
         Assert.assertEquals(2, tasks.size());
         Assert.assertEquals("101", tasks.get(0).instanceId);
         Assert.assertEquals(4, tasks.get(0).remaining);
-        Assert.assertEquals(BrowseTask.Kind.TIMED, tasks.get(0).kind);
+        Assert.assertEquals(BrowseTask.class, tasks.get(0).getClass());
         Assert.assertEquals(1, tasks.get(1).remaining);
     }
 
-    @Test
-    public void productClickTasksAreListedWithTheirThreshold() {
-        String productTask = "{\"taskInstanceId\":\"401\",\"taskId\":\"1722001\",\"type\":26," + "\"behaviorConfig\":\""
-                + PRODUCT_CLICKS + "\",\"countThreshold\":3,\"currentProgress\":1,\"interestNum\":5,"
-                + "\"timesJoined\":1,\"timesLimit\":2,\"instanceStatus\":0}";
+    private static String productMaterial(int type, String behavior, int progress) {
+        return "{\"taskInstanceId\":\"401\",\"taskId\":\"1722001\",\"type\":" + type + ",\"behaviorConfig\":\""
+                + behavior + "\",\"countThreshold\":3,\"currentProgress\":" + progress + ",\"interestNum\":5,"
+                + "\"timesJoined\":1,\"timesLimit\":3,\"instanceStatus\":0}";
+    }
 
-        List<BrowseTask> tasks = BrowseTaskReplies.openTasks(taskList(productTask));
+    @Test
+    public void partialProgressReducesOnlyTheFirstProductRound() {
+        List<BrowseTask> tasks = BrowseTaskReplies.openTasks(taskList(productMaterial(26, PRODUCT_CLICKS, 1)));
 
         Assert.assertEquals(1, tasks.size());
-        Assert.assertEquals(BrowseTask.Kind.PRODUCT_CLICKS, tasks.get(0).kind);
-        Assert.assertEquals("1722001", tasks.get(0).taskId);
-        Assert.assertEquals("401", tasks.get(0).instanceId);
-        Assert.assertEquals(1, tasks.get(0).remaining);
-        Assert.assertEquals(3, tasks.get(0).clicksPerRound);
-        Assert.assertEquals(1, tasks.get(0).currentProgress);
-        Assert.assertEquals(5, tasks.get(0).coinsPerRound);
-        Assert.assertEquals(1, tasks.get(0).joinedRounds);
+        ProductClickTask product = (ProductClickTask) tasks.get(0);
+        Assert.assertEquals("401", product.instanceId);
+        Assert.assertEquals(2, product.remaining);
+        Assert.assertEquals("1722001", product.taskId);
+        Assert.assertEquals(2, product.clicksThroughRound(1));
+        Assert.assertEquals(5, product.clicksThroughRound(2));
+        Assert.assertEquals(5, product.coinsPerRound);
+        Assert.assertEquals(2, product.expectedJoinedRounds(1));
+        Assert.assertEquals(3, product.expectedJoinedRounds(2));
+    }
+
+    @Test
+    public void productProgressIsClampedToTheRoundThreshold() {
+        List<BrowseTask> tasks = BrowseTaskReplies
+            .openTasks(taskList(productMaterial(26, PRODUCT_CLICKS, 4), productMaterial(26, PRODUCT_CLICKS, -1)));
+
+        ProductClickTask aboveThreshold = (ProductClickTask) tasks.get(0);
+        ProductClickTask belowZero = (ProductClickTask) tasks.get(1);
+        Assert.assertEquals(0, aboveThreshold.clicksThroughRound(1));
+        Assert.assertEquals(3, aboveThreshold.clicksThroughRound(2));
+        Assert.assertEquals(3, belowZero.clicksThroughRound(1));
     }
 
     @Test
@@ -94,11 +109,13 @@ public class BrowseTaskRepliesTest {
     }
 
     @Test
-    public void unrelatedLinkTasksAreSkipped() {
-        String productTask = "{\"taskInstanceId\":\"402\",\"taskId\":\"1722001\",\"type\":26," + "\"behaviorConfig\":\""
-                + LINK + "\",\"countThreshold\":3," + "\"timesJoined\":0,\"timesLimit\":2,\"instanceStatus\":0}";
-
-        Assert.assertTrue(BrowseTaskReplies.openTasks(taskList(productTask)).isEmpty());
+    public void productClickTasksRequireTheTypeRouteAndComponent() {
+        Assert.assertTrue(
+                BrowseTaskReplies
+                    .openTasks(taskList(productMaterial(26, LINK, 0), productMaterial(25, PRODUCT_CLICKS, 0),
+                            productMaterial(26, PRODUCT_CLICKS.replace("adclick.html", "other.html"), 0),
+                            productMaterial(26, PRODUCT_CLICKS.replace("productClick", "other"), 0)))
+                    .isEmpty());
     }
 
     @Test
@@ -181,7 +198,7 @@ public class BrowseTaskRepliesTest {
     @Test
     public void joinedRoundsComeFromTheMatchingTaskInstance() {
         String first = material("501", 0, TIMED_BROWSE, 1, 2, 0);
-        String second = material("502", 0, TIMED_BROWSE, 2, 3, 0);
+        String second = material("502", 26, PRODUCT_CLICKS, 2, 2, 2);
         String reply = taskList(first, second);
 
         Assert.assertEquals(2, BrowseTaskReplies.joinedRounds(reply, "502"));
