@@ -104,10 +104,10 @@ internal object AtvToolsSignatureCheckTarget {
         ),
     )
 
-    val targetsByVersion = mapOf(
-        "1.3.2" to listOf(ARM32, ARM64),
-        "2.0.0" to listOf(ARM32_2_0_0, ARM64_2_0_0, X86_64_2_0_0),
+    val targetsByVersionCode = mapOf(
+        "49" to listOf(ARM32, ARM64),
+        "53" to listOf(ARM32_2_0_0, ARM64_2_0_0, X86_64_2_0_0),
     )
 
-    val targets = targetsByVersion.values.flatten()
+    val targets = targetsByVersionCode.values.flatten()
 }

@@ -11,11 +11,11 @@ import app.morphe.patcher.patch.resourceFile
 
 internal val disableSignatureCheckPatch = patch {
     execute {
-        val version = packageMetadata.versionName
-        val targets = AtvToolsSignatureCheckTarget.targetsByVersion[version]
+        val versionCode = packageMetadata.versionCode
+        val targets = AtvToolsSignatureCheckTarget.targetsByVersionCode[versionCode]
             ?: throw PatchException(
-                "no atvTools native targets for version $version: supported " +
-                    AtvToolsSignatureCheckTarget.targetsByVersion.keys.joinToString(),
+                "atvTools ${packageMetadata.versionName} build $versionCode is not supported, supported builds: " +
+                    AtvToolsSignatureCheckTarget.targetsByVersionCode.keys.joinToString(),
             )
 
         val present = targets
