@@ -201,6 +201,7 @@ ICON_URLS = {
     "org.quantumbadger.redreaderalpha": "https://raw.githubusercontent.com/QuantumBadger/RedReader/master/src/main/res/mipmap-xxxhdpi/icon_inv.png",
 }
 
+FEATURED_APPS_VISIBLE = False
 FEATURED_PACKAGES = [
     "ch.protonmail.android",
     "ch.protonvpn.android",
@@ -209,6 +210,20 @@ FEATURED_PACKAGES = [
     "com.bereal.ft",
     "com.viber.voip",
 ]
+SHOWCASE_HEADING = "Hot patch: Liquid glass navbar"
+SHOWCASE_TAGLINE = "Make even a 2013 app look like it was designed in 2026."
+SHOWCASE_APPS_PREFIX = "Available for"
+SHOWCASE_IMAGE_URL = "https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/floating-navigation-bar.gif"
+SHOWCASE_IMAGE_WIDTH = 300
+SHOWCASE_IMAGE_ALT = "Floating navigation bar in Proton VPN"
+SHOWCASE_APPS = [
+    "ch.protonvpn.android",
+    "proton.android.pass",
+    "com.tradingview.tradingviewapp",
+    "com.michaldrabik.showly2",
+    "com.pepperdeals",
+]
+SHOWCASE_LABELS = {"com.pepperdeals": "the Pepper apps"}
 HOT_LIMIT = 6
 REPORT_WEIGHT = 2
 CHANGELOG_SUBJECT = re.compile(r"^(feat|fix|perf|bump)\(([^)]+)\)!?: (.*)")
@@ -427,7 +442,7 @@ def hot_apps_since(since, days, keys):
         activity = release_note_count(changes.get(pkg)) + REPORT_WEIGHT * reports.get(pkg, 0)
         return activity + math.log2(1 + len(by_pkg[pkg]["patches"])) if activity else 0
 
-    ranked = sorted((pkg for pkg in by_pkg if pkg not in FEATURED_PACKAGES and score(pkg) > 0),
+    ranked = sorted((pkg for pkg in by_pkg if not (FEATURED_APPS_VISIBLE and pkg in FEATURED_PACKAGES) and score(pkg) > 0),
                     key=lambda pkg: (-score(pkg), by_pkg[pkg]["name"].lower()))
     for pkg in ranked[:HOT_LIMIT]:
         sys.stderr.write(f"Hot ({days} days): {by_pkg[pkg]['name']} {release_note_count(changes.get(pkg))} changes, {reports.get(pkg, 0)} reports\n")
@@ -442,11 +457,15 @@ def patch_count(n):
     return f"{n}&nbsp;{'patch' if n == 1 else 'patches'}"
 
 
+def patches_href(pkg):
+    return f"PATCHES.md#{app_anchor(by_pkg[pkg]['name'], pkg)}"
+
+
 def grid_cell(pkg, caption_lines=None):
     label = by_pkg[pkg]["name"]
     icon = f"{app_icon(pkg, 40)}<br>" if INCLUDE_APP_ICONS else ""
     caption = "<br>".join(caption_lines or [patch_count(len(by_pkg[pkg]["patches"]))])
-    return (f'<td align="center" valign="top" width="{GRID_CELL_WIDTH}"><a href="PATCHES.md#{app_anchor(label, pkg)}">{icon}{label}</a>'
+    return (f'<td align="center" valign="top" width="{GRID_CELL_WIDTH}"><a href="{patches_href(pkg)}">{icon}{label}</a>'
             f"<br><sub>{caption}</sub></td>")
 
 
@@ -518,6 +537,22 @@ def featured_packages():
     return [pkg for pkg in FEATURED_PACKAGES if pkg in by_pkg]
 
 
+def patches_link(pkg, label=None):
+    return f'<a href="{patches_href(pkg)}">{escape(label or by_pkg[pkg]["name"], quote=False)}</a>'
+
+
+def showcase():
+    apps = [pkg for pkg in SHOWCASE_APPS if pkg in by_pkg]
+    if not apps:
+        return ""
+    links = [patches_link(pkg, SHOWCASE_LABELS.get(pkg)) for pkg in apps]
+    apps_text = f"{', '.join(links[:-1])} and {links[-1]}" if len(links) > 1 else links[0]
+    return (f"### {SHOWCASE_HEADING}\n\n"
+            f'<p align="center">{SHOWCASE_TAGLINE}</p>\n\n'
+            f'<p align="center">{SHOWCASE_APPS_PREFIX} {apps_text}.</p>\n\n'
+            f'<p align="center"><a href="{patches_href(apps[0])}"><img src="{SHOWCASE_IMAGE_URL}" width="{SHOWCASE_IMAGE_WIDTH}" alt="{SHOWCASE_IMAGE_ALT}"></a></p>\n')
+
+
 def build_readme_section():
     lines = [
         f"> **[v{ver}](https://github.com/{owner}/{repo}/releases/tag/v{ver})**"
@@ -527,9 +562,16 @@ def build_readme_section():
     ]
 
     lines.append("")
+    if showcase_section := showcase():
+        lines.append(showcase_section)
     if featured := featured_packages():
-        lines.append("### Featured apps\n")
-        lines.append(app_grid([grid_cell(pkg) for pkg in featured]))
+        featured_block = f"### Featured apps\n\n{app_grid([grid_cell(pkg) for pkg in featured])}"
+        if FEATURED_APPS_VISIBLE:
+            lines.append(featured_block)
+        elif "--" in featured_block:
+            sys.stderr.write("⚠️  Featured apps contain '--', which would break the HTML comment, left out\n")
+        else:
+            lines.append(f"<!--\n{featured_block}-->\n")
     if hot := hot_apps():
         lines.append("### Hot apps\n")
         lines.append(app_grid([grid_cell(pkg, caption_lines) for pkg, caption_lines in hot]))

@@ -29,6 +29,15 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <!-- PATCHES_START -->
 > **[v1.97.0](https://github.com/hxreborn/morphe-patches/releases/tag/v1.97.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**699 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
+### Hot patch: Liquid glass navbar
+
+<p align="center">Make even a 2013 app look like it was designed in 2026.</p>
+
+<p align="center">Available for <a href="PATCHES.md#proton-vpn-chprotonvpnandroid">Proton VPN</a>, <a href="PATCHES.md#proton-pass-protonandroidpass">Proton Pass</a>, <a href="PATCHES.md#tradingview-comtradingviewtradingviewapp">TradingView</a>, <a href="PATCHES.md#showly-commichaldrabikshowly2">Showly</a> and <a href="PATCHES.md#pepper-compepperdeals">the Pepper apps</a>.</p>
+
+<p align="center"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/floating-navigation-bar.gif" width="300" alt="Floating navigation bar in Proton VPN"></a></p>
+
+<!--
 ### Featured apps
 
 <table align="center">
@@ -43,19 +52,20 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>29&nbsp;patches</sub></td>
 </tr>
 </table>
+-->
 
 ### Hot apps
 
 <table align="center">
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>20&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>12&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>2&nbsp;new&nbsp;patches<br>15&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>6&nbsp;new&nbsp;patches<br>5&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>2&nbsp;new&nbsp;patches<br>13&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>1&nbsp;new&nbsp;patch<br>3&nbsp;improved<br>5&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>6&nbsp;new&nbsp;patches<br>5&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-pass-protonandroidpass"><img src="https://publicmetadata.co.uk/proton.android.pass" width="40" height="40" align="top" alt=""><br>Proton Pass</a><br><sub>4&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#showly-commichaldrabikshowly2"><img src="https://publicmetadata.co.uk/com.michaldrabik.showly2" width="40" height="40" align="top" alt=""><br>Showly</a><br><sub>1&nbsp;new&nbsp;patch<br>5&nbsp;improved<br>3&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>2&nbsp;new&nbsp;patches<br>4&nbsp;improved<br>2&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#terabox-comduboxdrive"><img src="https://publicmetadata.co.uk/com.dubox.drive" width="40" height="40" align="top" alt=""><br>TeraBox</a><br><sub>2&nbsp;new&nbsp;patches<br>5&nbsp;improved<br>2&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 </table>
 
