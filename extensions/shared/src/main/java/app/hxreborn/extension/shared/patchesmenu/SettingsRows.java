@@ -380,10 +380,15 @@ public abstract class SettingsRows {
             onChange.run();
         });
         if (!slider.isSupported()) {
-            bar.setEnabled(false);
-            row.setAlpha(UNSUPPORTED_ROW_ALPHA);
+            showUnsupported(row, bar);
         }
         addRow(card, row);
+    }
+
+    protected void showUnsupported(View row, View control) {
+        control.setEnabled(false);
+        row.setEnabled(false);
+        row.setAlpha(UNSUPPORTED_ROW_ALPHA);
     }
 
     public View note(String text) {
@@ -440,6 +445,11 @@ public abstract class SettingsRows {
 
     protected boolean showMissingIcons() {
         return true;
+    }
+
+    public final void addSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
+            LinearLayout.LayoutParams params) {
+        attachSwitch(row, checked, accent, listener, params);
     }
 
     protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,

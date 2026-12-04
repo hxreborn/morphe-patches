@@ -7,6 +7,7 @@ package app.morphe.patches.xplore.misc.premium
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.xplore.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.xplore.misc.pairip.restoreVirtualizedMethodsPatch
 
 val unlockPremiumPatch = patch(
@@ -14,7 +15,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks premium features and removes ads.",
 ) {
     compatibleWith(AppCompatibilities.XPLORE)
-    dependsOn(restoreVirtualizedMethodsPatch)
+    dependsOn(restoreVirtualizedMethodsPatch, spoofSignaturePatch)
 
     execute {
         HasDonationFingerprint.method.returnEarly(true)

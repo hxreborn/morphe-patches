@@ -11,3 +11,8 @@ internal val iiecAmoledDarkThemeExtensionPatch = patch {
     dependsOn(sharedActivityCallbacksAdapterExtensionPatch, sharedNightModeExtensionPatch)
     extendWith("extensions/hxreborn/iiec-amoled-dark-theme.mpe")
 }
+
+internal val iiecRepositoryPluginAccessExtensionPatch = patch {
+    dependsOn(sharedActivityCallbacksAdapterExtensionPatch)
+    extendWith("extensions/hxreborn/iiec-repository-plugin-access.mpe")
+}

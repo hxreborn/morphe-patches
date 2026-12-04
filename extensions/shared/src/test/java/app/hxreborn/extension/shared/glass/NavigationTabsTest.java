@@ -62,18 +62,30 @@ public class NavigationTabsTest {
     public void hiddenLabelKeepsTabName() {
         LinearLayout row = tabRow();
         NavigationTabs tabs = new NavigationTabs(ICON_ID, LABEL_ID);
-        tabs.showSelection(LabelsMode.NONE, tabs.refresh(row));
+        tabs.refresh(row);
+        tabs.showLabels(LabelsMode.NONE);
         Assert.assertEquals(TITLES[1], String.valueOf(row.getChildAt(1).getContentDescription()));
+    }
+
+    @Test
+    public void unselectedTabsKeepHostOpacity() {
+        LinearLayout row = tabRow();
+        NavigationTabs tabs = new NavigationTabs(ICON_ID, LABEL_ID);
+        tabs.refresh(row);
+        tabs.showLabels(LabelsMode.ALWAYS);
+        Assert.assertEquals(1f, row.getChildAt(1).getAlpha(), 0f);
     }
 
     @Test
     public void labelShownAgainByHostIsHiddenAgain() {
         LinearLayout row = tabRow();
         NavigationTabs tabs = new NavigationTabs(ICON_ID, LABEL_ID);
-        tabs.showSelection(LabelsMode.NONE, tabs.refresh(row));
+        tabs.refresh(row);
+        tabs.showLabels(LabelsMode.NONE);
         View label = row.getChildAt(0).findViewById(LABEL_ID);
         label.setVisibility(View.VISIBLE);
-        tabs.showSelection(LabelsMode.NONE, tabs.refresh(row));
+        tabs.refresh(row);
+        tabs.showLabels(LabelsMode.NONE);
         Assert.assertEquals(View.GONE, label.getVisibility());
     }
 
@@ -81,12 +93,14 @@ public class NavigationTabsTest {
     public void shownLabelsKeepHostIconMargin() {
         LinearLayout row = tabRow();
         NavigationTabs tabs = new NavigationTabs(ICON_ID, LABEL_ID);
-        tabs.showSelection(LabelsMode.ALWAYS, tabs.refresh(row));
+        tabs.refresh(row);
+        tabs.showLabels(LabelsMode.ALWAYS);
         View icon = row.getChildAt(1).findViewById(ICON_ID);
         FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) icon.getLayoutParams();
         params.topMargin = CHECKED_TOP_MARGIN_PX;
         icon.setLayoutParams(params);
-        tabs.showSelection(LabelsMode.ALWAYS, tabs.refresh(row));
+        tabs.refresh(row);
+        tabs.showLabels(LabelsMode.ALWAYS);
         Assert.assertEquals(CHECKED_TOP_MARGIN_PX, ((FrameLayout.LayoutParams) icon.getLayoutParams()).topMargin);
     }
 
@@ -94,8 +108,10 @@ public class NavigationTabsTest {
     public void shownLabelsRestoreCenteredIcon() {
         LinearLayout row = tabRow();
         NavigationTabs tabs = new NavigationTabs(ICON_ID, LABEL_ID);
-        tabs.showSelection(LabelsMode.NONE, tabs.refresh(row));
-        tabs.showSelection(LabelsMode.ALWAYS, tabs.refresh(row));
+        tabs.refresh(row);
+        tabs.showLabels(LabelsMode.NONE);
+        tabs.refresh(row);
+        tabs.showLabels(LabelsMode.ALWAYS);
         FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) row.getChildAt(0)
             .findViewById(ICON_ID)
             .getLayoutParams();
@@ -111,7 +127,8 @@ public class NavigationTabsTest {
         TextView label = row.getChildAt(0).findViewById(LABEL_ID);
         float textSize = label.getTextSize();
         int labelHeight = label.getLayoutParams().height;
-        tabs.showSelection(LabelsMode.ALWAYS, tabs.refresh(row));
+        tabs.refresh(row);
+        tabs.showLabels(LabelsMode.ALWAYS);
         Assert.assertTrue(label.getTextSize() < textSize);
         Assert.assertEquals(labelHeight * label.getTextSize() / textSize, label.getLayoutParams().height, 1f);
     }

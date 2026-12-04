@@ -27,6 +27,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
+import app.hxreborn.extension.shared.glass.FloatingBarSetting;
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -43,9 +44,6 @@ public final class NavigationBarSection {
     private static final String PAGE_ICON = "hx_pepper_ic_tune";
 
     private static final String SWITCH_TITLE = "Floating navigation bar";
-
-    private static final String SWITCH_DESCRIPTION = "Shows the bottom tabs in a floating glass bar over the page. "
-            + "Uses translucency on Android 11 and earlier.";
 
     private final Activity activity;
 
@@ -80,7 +78,7 @@ public final class NavigationBarSection {
 
     private void addRows(LinearLayout card) {
         boolean enabled = FloatingNavigationBar.isEnabledInSettings(this.activity);
-        this.rows.patchSwitchRow(card, SWITCH_ICON, SWITCH_TITLE, SWITCH_DESCRIPTION, enabled,
+        this.rows.patchSwitchRow(card, SWITCH_ICON, SWITCH_TITLE, FloatingBarSetting.SWITCH_DESCRIPTION, enabled,
                 this.menu.setting(FloatingNavigationBar.ENABLED_KEY, RestartPolicy.ON_LEAVE,
                         () -> FloatingNavigationBar.isEnabledInSettings(this.activity)),
                 (checked) -> {
@@ -96,6 +94,7 @@ public final class NavigationBarSection {
 
     private void openNavigationBar() {
         new NavigationBarPage.Builder(this.menu).style(this.style)
+            .rows(this.rows)
             .preview(NavigationBarPreview.create(this.activity))
             .glassSettings(List.of(NavigationBarSetting.values()))
             .open();

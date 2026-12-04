@@ -123,7 +123,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         LinearLayout rewards = this.rows.card();
         if (AppliedPatches.collectDailyCoins()) {
             addSwitch(rewards, "hx_aliexpress_ic_coins", AppliedPatches.collectDailyCoinsName(),
-                    withLastResult(AppliedPatches.collectDailyCoinsDescription(), AppliedPatches.COLLECT_DAILY_COINS),
+                    withLastResult(withLastResult(AppliedPatches.collectDailyCoinsDescription(),
+                            AppliedPatches.COLLECT_DAILY_COINS), AppliedPatches.BROWSE_TASKS),
                     AppliedPatches.COLLECT_DAILY_COINS, RestartPolicy.LIVE);
         }
         if (AppliedPatches.useDailySpin()) {

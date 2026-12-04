@@ -27,6 +27,7 @@ import android.view.View;
 import app.hxreborn.extension.proton.settings.AppliedPatches;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.PatchesSettingsActivity;
+import app.hxreborn.extension.shared.glass.FloatingBarSetting;
 import app.hxreborn.extension.shared.glass.GlassSetting;
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -34,25 +35,22 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 @SuppressWarnings("unused")
 public final class NavigationBarRows {
 
-    private static final String SWITCH_DESCRIPTION = "Shows the bottom tabs in a floating glass bar over the page. "
-            + "Uses translucency on Android 11 and earlier.";
-
     private NavigationBarRows() {
     }
 
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
         final boolean enabled = FloatingNavigationBar.isEnabledInSettings(activity);
-        rows.add(
-                activity.patchSwitchRow(PatchesIcons.BOTTOM_NAVIGATION, AppliedPatches.floatingNavigationBarName(),
-                        SWITCH_DESCRIPTION, enabled, activity.setting(FloatingNavigationBar.ENABLED_KEY,
-                                RestartPolicy.REQUIRED, () -> FloatingNavigationBar.isEnabledInSettings(activity)),
-                        (checked) -> {
-                            FloatingNavigationBar.setEnabledInSettings(activity, checked);
-                            activity.recreateContent();
-                        }));
+        rows.add(activity.patchSwitchRow(PatchesIcons.BOTTOM_NAVIGATION, AppliedPatches.floatingNavigationBarName(),
+                FloatingBarSetting.SWITCH_DESCRIPTION, enabled, activity.setting(FloatingNavigationBar.ENABLED_KEY,
+                        RestartPolicy.REQUIRED, () -> FloatingNavigationBar.isEnabledInSettings(activity)),
+                (checked) -> {
+                    FloatingNavigationBar.setEnabledInSettings(activity, checked);
+                    activity.recreateContent();
+                }));
         if (enabled) {
             rows.add(activity.pageRow(PatchesIcons.BLUR_ON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
                     () -> new NavigationBarPage.Builder(activity).style(activity.style())
+                        .rows(activity.rows())
                         .preview(NavigationOverlay.preview(activity))
                         .glassSettings(List.of(GlassSetting.values()))
                         .open()));

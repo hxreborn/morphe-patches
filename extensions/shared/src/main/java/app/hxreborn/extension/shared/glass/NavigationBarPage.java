@@ -21,7 +21,9 @@
 package app.hxreborn.extension.shared.glass;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import android.content.Context;
@@ -37,8 +39,10 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
+import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 public final class NavigationBarPage {
 
@@ -55,6 +59,8 @@ public final class NavigationBarPage {
     private static final String LABELS_TITLE = "Show labels";
 
     private static final String LABELS_DESCRIPTION = "Shows the tab names under the icons.";
+
+    private static final String SELECTION_GROUP = "Selection";
 
     private static final String SIZE_GROUP = "Size";
 
@@ -84,11 +90,13 @@ public final class NavigationBarPage {
 
     private final LinearLayout settingsColumn;
 
+    private final Map<SelectionSetting, LinearLayout> dependentRows = new EnumMap<>(SelectionSetting.class);
+
     private NavigationBarPage(Builder builder) {
         this.context = builder.preview.getContext();
         this.menu = builder.menu;
         this.style = builder.style;
-        this.rows = new NavigationBarRows(this.context, builder.style);
+        this.rows = new NavigationBarRows(this.context, builder.style, builder.rows);
         this.preview = builder.preview;
         this.preview.setSurfaceColor(builder.style.surfaceContainer);
         this.glassSettings.addAll(builder.glassSettings);
@@ -123,15 +131,56 @@ public final class NavigationBarPage {
         RestartSetting labels = setting(LabelsSetting.key(), () -> LabelsSetting.isShown(this.context));
         LinearLayout labelsGroup = this.rows.card();
         this.rows.switchRow(labelsGroup, LabelsSetting.iconName(), LABELS_TITLE, LABELS_DESCRIPTION,
-                LabelsSetting.isShown(this.context), (shown) -> {
-                    LabelsSetting.setShown(this.context, shown);
-                    this.preview.update();
-                    labels.changed();
-                });
+                LabelsSetting.isShown(this.context),
+                savingThenNotifying((shown) -> LabelsSetting.setShown(this.context, shown), labels));
         this.settingsColumn.addView(this.rows.sectionHeader(LABELS_GROUP));
         this.settingsColumn.addView(labelsGroup);
+        addSelectionRows();
         addSliders(SIZE_GROUP, this.sizeSettings);
         this.settingsColumn.addView(this.rows.resetButton(RESET_TITLE, this::confirmReset));
+    }
+
+    private void addSelectionRows() {
+        LinearLayout group = this.rows.card();
+        this.dependentRows.clear();
+        for (SelectionSetting selection : SelectionSetting.values()) {
+            if (!selection.isSupported()) {
+                this.rows.unsupportedSwitchRow(group, selection.iconName(), selection.title(), selection.description());
+                continue;
+            }
+            RestartSetting restart = setting(selection.key(), () -> selection.isEnabled(this.context));
+            LinearLayout row = this.rows.switchRow(group, selection.iconName(), selection.title(),
+                    selection.description(), selection.isEnabled(this.context),
+                    savingThenNotifying((enabled) -> saveSelection(selection, enabled), restart));
+            if (selection.requiredSetting() != null) {
+                this.dependentRows.put(selection, row);
+                showAvailability(selection, row, selection.requiredSetting().isActive(this.context));
+            }
+        }
+        this.settingsColumn.addView(this.rows.sectionHeader(SELECTION_GROUP));
+        this.settingsColumn.addView(group);
+    }
+
+    private void saveSelection(SelectionSetting selection, boolean enabled) {
+        selection.setEnabled(this.context, enabled);
+        for (Map.Entry<SelectionSetting, LinearLayout> dependent : this.dependentRows.entrySet()) {
+            if (dependent.getKey().requiredSetting() == selection) {
+                showAvailability(dependent.getKey(), dependent.getValue(), enabled);
+            }
+        }
+    }
+
+    private void showAvailability(SelectionSetting selection, LinearLayout row, boolean available) {
+        this.rows.showAvailability(row, selection.title(),
+                available ? selection.description() : selection.requirement(), available);
+    }
+
+    private SwitchChangeListener savingThenNotifying(SwitchChangeListener save, RestartSetting restart) {
+        return (checked) -> {
+            save.onChanged(checked);
+            this.preview.update();
+            restart.changed();
+        };
     }
 
     private void addSliders(String title, List<? extends SliderSetting> sliders) {
@@ -167,6 +216,9 @@ public final class NavigationBarPage {
             slider.write(this.context, slider.defaultValue());
         }
         LabelsSetting.reset(this.context);
+        for (SelectionSetting selection : SelectionSetting.values()) {
+            selection.setEnabled(this.context, selection.isEnabledByDefault());
+        }
         showSettings();
         this.preview.update();
     }
@@ -186,6 +238,8 @@ public final class NavigationBarPage {
 
         SettingsStyle style;
 
+        SettingsRows rows;
+
         GlassPreview preview;
 
         public Builder(SettingsMenu menu) {
@@ -194,6 +248,11 @@ public final class NavigationBarPage {
 
         public Builder style(SettingsStyle style) {
             this.style = style;
+            return this;
+        }
+
+        public Builder rows(SettingsRows rows) {
+            this.rows = rows;
             return this;
         }
 
@@ -209,6 +268,7 @@ public final class NavigationBarPage {
 
         public void open() {
             Objects.requireNonNull(this.style, "style");
+            Objects.requireNonNull(this.rows, "rows");
             Objects.requireNonNull(this.preview, "preview");
             this.menu.openPage(new NavigationBarPage(this).create());
         }

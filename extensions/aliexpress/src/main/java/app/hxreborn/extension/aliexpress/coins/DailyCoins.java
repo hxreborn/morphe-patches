@@ -33,6 +33,8 @@ import app.hxreborn.extension.aliexpress.settings.AppliedPatches;
 @SuppressWarnings("unused")
 public final class DailyCoins {
 
+    static final String COINS_EMOJI = "\uD83E\uDE99";
+
     private static final String CHECK_IN_API = "mtop.aliexpress.coin.channel.sign.execute";
 
     private static final String CHECK_IN_API_VERSION = "1.0";
@@ -43,7 +45,7 @@ public final class DailyCoins {
 
     private static final String SIGN_LIST_API = "mtop.aliexpress.coin.channel.sign.list";
 
-    private static final String COINS_EMOJI = "\uD83E\uDE99";
+    private static final String BROWSE_TASKS_THREAD = "hxBrowseTasks";
 
     private static final AtomicBoolean checkInStarted = new AtomicBoolean();
 
@@ -54,13 +56,19 @@ public final class DailyCoins {
         if (!PatchSettings.collectDailyCoins() || !checkInStarted.compareAndSet(false, true)) {
             return;
         }
+        if (collectCheckIn() != CheckInOutcome.NOT_SIGNED_IN) {
+            new Thread(BrowseTasks::completeAll, BROWSE_TASKS_THREAD).start();
+        }
+    }
+
+    private static CheckInOutcome collectCheckIn() {
         Object response = RewardRequests.request(CHECK_IN_API, CHECK_IN_API_VERSION,
                 checkInParameters(System.currentTimeMillis()), CHECK_IN_ASAC);
         CheckInOutcome outcome = CheckInOutcome.of(response);
         Log.i(PatchSettings.LOG_TAG, "Daily coins check-in: " + outcome);
         boolean confirmed = outcome == CheckInOutcome.COLLECTED || outcome == CheckInOutcome.ALREADY_COLLECTED;
         if (!confirmed && PatchSettings.confirmedToday(AppliedPatches.COLLECT_DAILY_COINS)) {
-            return;
+            return outcome;
         }
         String summary = outcome.summary;
         String toast = (outcome == CheckInOutcome.COLLECTED) ? "Daily coins, collected " + COINS_EMOJI
@@ -78,6 +86,7 @@ public final class DailyCoins {
         if (outcome != CheckInOutcome.ALREADY_COLLECTED && outcome != CheckInOutcome.NOT_SIGNED_IN) {
             RewardToast.show(toast);
         }
+        return outcome;
     }
 
     static HashMap<String, String> signListParameters(String currency) {

@@ -25,13 +25,18 @@ import java.util.List;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
+import android.os.SystemClock;
 import android.util.AttributeSet;
+import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -39,6 +44,7 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.dimensions.Dimensions;
 
@@ -54,7 +60,11 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     private static final int BUTTON_SLOT_DP = 40;
 
-    private static final int ITEM_GAP_DP = 8;
+    private static final int ITEM_GAP_DP = 24;
+
+    private static final int LABELLED_TAB_WIDTH_DP = 76;
+
+    private static final int LABELLED_BAR_HEIGHT_DP = 64;
 
     private static final int MINIMUM_TOUCH_DP = 48;
 
@@ -62,11 +72,39 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     private static final float MIN_INDICATOR_ASPECT = 1.6f;
 
+    private static final int PRESSED_BAR_GROWTH_DP = 8;
+
+    private static final int RUBBER_BAND_DP = 4;
+
+    private static final float LENS_MAGNIFICATION = 1.2f;
+
+    private static final long SELECTION_WAIT_MS = 300;
+
     private static final Object ACTION_ITEM = new Object();
 
     private final GlassSurface surface;
 
     private final TabIndicator indicator;
+
+    private final TabLens lens;
+
+    private final RectF lensBounds = new RectF();
+
+    private final RectF lensInBar = new RectF();
+
+    private final Paint accentPaint = new Paint();
+
+    private final Paint neutralPaint = new Paint();
+
+    private final float pressedBarGrowth;
+
+    private final float rubberBand;
+
+    private View selected;
+
+    private int accent;
+
+    private int neutral;
 
     private final NavigationTabs tabs;
 
@@ -110,17 +148,35 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     private boolean dragging;
 
-    private View pressedItem;
+    private View hoveredItem;
 
     private View switchedItem;
+
+    private long awaitedUntil;
 
     private int activePointer = MotionEvent.INVALID_POINTER_ID;
 
     private final boolean enabled;
 
-    private final boolean dragsIndicator;
+    private boolean dragsIndicator;
+
+    private boolean ticksOnTabCrossing;
+
+    private boolean switchesWhileDragging;
 
     private final float minimumTouch;
+
+    private final float labelledTabWidth;
+
+    private final int labelledBarHeight;
+
+    private int centeringTop;
+
+    private int centeringBottom;
+
+    private int centeredPaddingTop;
+
+    private int centeredPaddingBottom;
 
     private boolean hiddenByBar;
 
@@ -131,11 +187,15 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     FloatingNavigationView(Context context, AttributeSet attributes, boolean enabled) {
         super(context, attributes);
         this.enabled = enabled;
-        this.dragsIndicator = dragsIndicator();
         this.minimumTouch = Dimensions.dpExact(context, MINIMUM_TOUCH_DP);
+        this.labelledTabWidth = Dimensions.dpExact(context, LABELLED_TAB_WIDTH_DP);
+        this.labelledBarHeight = Dimensions.dp(context, LABELLED_BAR_HEIGHT_DP);
         setWillNotDraw(!this.enabled);
         this.surface = new GlassSurface(context, blurStrengthDp(context));
         this.indicator = new TabIndicator(this, this.surface.indicatorInk());
+        this.lens = new TabLens(context, this.surface.isDark());
+        this.pressedBarGrowth = Dimensions.dpExact(context, PRESSED_BAR_GROWTH_DP);
+        this.rubberBand = Dimensions.dpExact(context, RUBBER_BAND_DP);
         this.tabs = new NavigationTabs(iconId(), labelId());
         this.indicatorInset = Dimensions.dpExact(context, INDICATOR_INSET_DP);
         this.indicatorPadding = Dimensions.dpExact(context, INDICATOR_PADDING_DP);
@@ -154,6 +214,10 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     private void loadSettings(Context context) {
         this.labelsMode = LabelsMode.of(labelsMode(context));
+        this.dragsIndicator = SelectionSetting.SWIPE.isActive(context);
+        this.ticksOnTabCrossing = SelectionSetting.HAPTICS.isActive(context);
+        this.switchesWhileDragging = SelectionSetting.SWITCH_WHILE_DRAGGING.isActive(context);
+        this.indicator.setGrowsIntoLens(SelectionSetting.LENS.isActive(context));
         this.heightFraction = FloatingBarSetting.fraction(FloatingBarSetting.HEIGHT.value(context));
         this.widthFraction = FloatingBarSetting.WIDTH.fractionOfRange(FloatingBarSetting.WIDTH.value(context));
         this.bottomMargin = Math.round(Dimensions.dpExact(context, FloatingBarSetting.BOTTOM_MARGIN.value(context)));
@@ -164,10 +228,6 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     }
 
     private static boolean isEnabled(Context context) {
-        return true;
-    }
-
-    private static boolean dragsIndicator() {
         return true;
     }
 
@@ -213,9 +273,17 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     protected void onDetachedFromWindow() {
         getViewTreeObserver().removeOnScrollChangedListener(this.scrollListener);
         getViewTreeObserver().removeOnPreDrawListener(this);
-        this.indicator.cancel();
+        this.indicator.jumpToTarget();
         this.source = null;
         super.onDetachedFromWindow();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasWindowFocus) {
+        super.onWindowFocusChanged(hasWindowFocus);
+        if (!hasWindowFocus && this.pressed) {
+            release();
+        }
     }
 
     @Override
@@ -243,10 +311,15 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             return true;
         }
         final View selected = this.tabs.refresh(navigation);
-        if (this.tabs.showSelection(this.labelsMode, selected)) {
+        this.tabs.makeRipplesTransparent();
+        this.selected = selected;
+        if (this.tabs.showLabels(this.labelsMode)) {
             return false;
         }
-        if (!this.pressed && !this.dragging) {
+        if (!this.indicator.isLens()) {
+            readTabColors(selected);
+        }
+        if (!this.pressed && !this.dragging && SystemClock.uptimeMillis() >= this.awaitedUntil) {
             if (selected == null) {
                 this.indicator.hide();
             } else {
@@ -345,16 +418,22 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             super.onMeasure(widthMeasureSpec, heightMeasureSpec);
             return;
         }
+        forgetCenteringIfRowPaddingChanged(navigation);
         int baseHeight = MeasureSpec.getSize(heightMeasureSpec);
         if (MeasureSpec.getMode(heightMeasureSpec) != MeasureSpec.EXACTLY) {
             measureChild(navigation, widthMeasureSpec, heightMeasureSpec);
-            baseHeight = navigation.getMeasuredHeight();
+            baseHeight = rowHeight(navigation);
+            if (this.labelsMode.showsLabels()) {
+                baseHeight = Math.max(baseHeight, this.labelledBarHeight);
+            }
         }
         final int width = MeasureSpec.getSize(widthMeasureSpec);
         this.tabs.refresh(navigation);
         final int count = this.tabs.items().size();
-        final int minimumWidth = Math.min(width,
-                Math.round(count * Math.max(this.minimumTouch, widestItem() + this.itemGap) + 2 * this.indicatorInset));
+        final float roundPill = Math.round(baseHeight * this.heightFraction) - 2 * this.indicatorInset;
+        final float narrowestTab = this.labelsMode.showsLabels() ? this.labelledTabWidth : this.minimumTouch;
+        final int minimumWidth = (count == 0) ? width : Math.min(width,
+                Math.round(narrowestFit(Math.max(narrowestTab, roundPill)) + 2 * this.indicatorInset));
         final int fullWidth = Math.max(minimumWidth, Math.min(width, Math.round(this.maxBarWidth)));
         int barWidth = minimumWidth + Math.round((fullWidth - minimumWidth) * this.widthFraction);
         if (this.buttonSpacing > 0 && count > 0) {
@@ -363,9 +442,10 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         barWidth = Math.max(barWidth, minimumWidth);
         navigation.measure(MeasureSpec.makeMeasureSpec(barWidth, MeasureSpec.EXACTLY),
                 MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
-        final int contentHeight = Math.max(Math.min(navigation.getMeasuredHeight(), baseHeight),
-                Math.round(this.minimumTouch));
+        final int rowHeight = rowHeight(navigation);
+        final int contentHeight = Math.max(Math.min(rowHeight, baseHeight), Math.round(this.minimumTouch));
         final int barHeight = Math.max(Math.round(baseHeight * this.heightFraction), contentHeight);
+        centerRow(navigation, Math.max(0, barHeight - Math.max(rowHeight, Math.round(this.minimumTouch))));
         navigation.measure(MeasureSpec.makeMeasureSpec(barWidth, MeasureSpec.EXACTLY),
                 MeasureSpec.makeMeasureSpec(barHeight, MeasureSpec.EXACTLY));
         int height = barHeight + this.bottomMargin;
@@ -375,16 +455,75 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         setMeasuredDimension(width, height);
     }
 
-    private int widestItem() {
+    private void forgetCenteringIfRowPaddingChanged(View navigation) {
+        if (navigation.getPaddingTop() != this.centeredPaddingTop) {
+            this.centeringTop = 0;
+        }
+        if (navigation.getPaddingBottom() != this.centeredPaddingBottom) {
+            this.centeringBottom = 0;
+        }
+    }
+
+    private int rowHeight(View navigation) {
+        final ViewGroup.LayoutParams params = navigation.getLayoutParams();
+        if (params != null && params.height >= 0) {
+            return params.height;
+        }
+        return navigation.getMeasuredHeight() - this.centeringTop - this.centeringBottom;
+    }
+
+    private void centerRow(View navigation, int spare) {
+        final int top = spare / 2;
+        final int bottom = spare - top;
+        if (top == this.centeringTop && bottom == this.centeringBottom) {
+            return;
+        }
+        this.centeredPaddingTop = navigation.getPaddingTop() - this.centeringTop + top;
+        this.centeredPaddingBottom = navigation.getPaddingBottom() - this.centeringBottom + bottom;
+        this.centeringTop = top;
+        this.centeringBottom = bottom;
+        navigation.setPadding(navigation.getPaddingLeft(), this.centeredPaddingTop, navigation.getPaddingRight(),
+                this.centeredPaddingBottom);
+    }
+
+    private float narrowestFit(float narrowestSlot) {
+        final boolean weighted = sharesWidthByWeight();
         final int unspecified = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
-        int widest = 0;
+        float widest = narrowestSlot;
+        float total = 0f;
         for (View item : this.tabs.items()) {
-            if (item.getVisibility() != View.GONE) {
-                item.measure(unspecified, unspecified);
-                widest = Math.max(widest, item.getMeasuredWidth());
+            item.measure(unspecified, unspecified);
+            final float slot = Math.max(narrowestSlot, item.getMeasuredWidth() + this.itemGap);
+            widest = Math.max(widest, slot);
+            total += slot;
+            if (weighted) {
+                ((LinearLayout.LayoutParams) item.getLayoutParams()).weight = slot;
             }
         }
-        return widest;
+        return weighted ? total : this.tabs.items().size() * widest;
+    }
+
+    private boolean sharesWidthByWeight() {
+        final List<View> items = this.tabs.items();
+        if (items.isEmpty() || !(items.get(0).getParent() instanceof LinearLayout row) || row.getWeightSum() > 0f) {
+            return false;
+        }
+        int shown = 0;
+        for (int index = 0; index < row.getChildCount(); index++) {
+            if (row.getChildAt(index).getVisibility() != View.GONE) {
+                shown++;
+            }
+        }
+        if (shown != items.size()) {
+            return false;
+        }
+        for (View item : items) {
+            if (!(item.getLayoutParams() instanceof LinearLayout.LayoutParams params) || params.width != 0
+                    || params.weight <= 0f) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
@@ -397,6 +536,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         final int barLeft = (getMeasuredWidth() - navigation.getMeasuredWidth()) / 2;
         navigation.layout(barLeft, 0, barLeft + navigation.getMeasuredWidth(), navigation.getMeasuredHeight());
         this.surface.setSize(navigation.getWidth(), navigation.getHeight());
+        this.indicator.setBarWidth(navigation.getWidth());
     }
 
     @Override
@@ -406,21 +546,130 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             super.dispatchDraw(canvas);
             return;
         }
-        int save = canvas.save();
+        final boolean lensed = this.indicator.isLens();
+        final float press = this.indicator.pressProgress();
+        this.lensBounds.set(this.indicator.bounds());
+        final int shifted = canvas.save();
+        canvas.translate(barShift(navigation), 0f);
+        final int bar = canvas.save();
+        if (lensed) {
+            this.lens.clipOut(canvas, this.lensBounds);
+        }
+        scaleBar(canvas, navigation, press);
+        drawSurface(canvas, navigation, press);
+        if (!lensed) {
+            this.indicator.draw(canvas);
+        }
+        final int tabs = canvas.save();
+        clipToBar(canvas, navigation);
+        if (lensed && this.neutral != 0) {
+            drawTabs(canvas, navigation);
+        } else {
+            super.dispatchDraw(canvas);
+        }
+        canvas.restoreToCount(tabs);
+        drawEdge(canvas, navigation);
+        canvas.restoreToCount(bar);
+        if (lensed) {
+            final Canvas content = this.lens.beginContent(canvas, this.lensBounds);
+            try {
+                drawUnderLens(content, navigation, press);
+            } finally {
+                this.lens.endContent(canvas, this.lensBounds, press);
+            }
+        }
+        canvas.restoreToCount(shifted);
+    }
+
+    private void drawUnderLens(Canvas canvas, View navigation, float press) {
+        final int surface = canvas.save();
+        canvas.translate(navigation.getLeft(), navigation.getTop());
+        this.lensInBar.set(this.lensBounds);
+        this.lensInBar.offset(-navigation.getLeft(), -navigation.getTop());
+        this.surface.drawInLens(canvas, this.lensInBar, press);
+        canvas.restoreToCount(surface);
+        this.indicator.draw(canvas);
+        final int tabs = (this.accent != 0) ? canvas.saveLayer(null, this.accentPaint) : canvas.save();
+        for (View item : this.tabs.items()) {
+            final Rect bounds = itemRect(item);
+            if (item.getVisibility() != View.VISIBLE || bounds.right <= this.lensBounds.left
+                    || bounds.left >= this.lensBounds.right) {
+                continue;
+            }
+            final float centred = Math.max(0f,
+                    1f - Math.abs(this.lensBounds.centerX() - bounds.exactCenterX()) / (bounds.width() / 2f));
+            final float magnification = 1f + (LENS_MAGNIFICATION - 1f) * press * centred;
+            final int save = canvas.save();
+            canvas.translate(bounds.left, bounds.top);
+            canvas.scale(magnification, magnification, bounds.width() / 2f, bounds.height() / 2f);
+            item.draw(canvas);
+            canvas.restoreToCount(save);
+        }
+        canvas.restoreToCount(tabs);
+    }
+
+    private void drawSurface(Canvas canvas, View navigation, float press) {
+        final int save = canvas.save();
         canvas.translate(navigation.getLeft(), navigation.getTop());
         this.surface.drawBehind(canvas, source(), navigation);
+        this.surface.drawGlow(canvas, this.lensBounds.centerX() - navigation.getLeft(), press);
         canvas.restoreToCount(save);
-        this.indicator.draw(canvas);
-        super.dispatchDraw(canvas);
-        save = canvas.save();
+    }
+
+    private void drawEdge(Canvas canvas, View navigation) {
+        final int save = canvas.save();
         canvas.translate(navigation.getLeft(), navigation.getTop());
         this.surface.drawEdge(canvas);
         canvas.restoreToCount(save);
     }
 
+    private void clipToBar(Canvas canvas, View navigation) {
+        canvas.translate(navigation.getLeft(), navigation.getTop());
+        this.surface.clipToCapsule(canvas);
+        canvas.translate(-navigation.getLeft(), -navigation.getTop());
+    }
+
+    private void drawTabs(Canvas canvas, View navigation) {
+        final int save = canvas.saveLayer(navigation.getLeft(), navigation.getTop(), navigation.getRight(),
+                navigation.getBottom(), this.neutralPaint);
+        canvas.translate(navigation.getLeft(), navigation.getTop());
+        navigation.draw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    private void scaleBar(Canvas canvas, View navigation, float press) {
+        final float scale = 1f + this.pressedBarGrowth / navigation.getWidth() * press;
+        canvas.scale(scale, scale, (navigation.getLeft() + navigation.getRight()) / 2f,
+                (navigation.getTop() + navigation.getBottom()) / 2f);
+    }
+
+    private float barShift(View navigation) {
+        final float fraction = Math.max(-1f, Math.min(1f, this.indicator.dragOffset() / navigation.getWidth()));
+        final float remaining = 1f - Math.abs(fraction);
+        return this.rubberBand * Math.signum(fraction) * (1f - remaining * remaining);
+    }
+
+    private void readTabColors(View selected) {
+        final View other = this.tabs.firstUnselected(selected);
+        final int accent = (selected != null) ? this.tabs.labelColor(selected) : 0;
+        final int neutral = (other != null) ? this.tabs.labelColor(other) : 0;
+        if (accent != this.accent) {
+            this.accent = accent;
+            this.accentPaint.setColorFilter(opaqueTint(accent));
+        }
+        if (neutral != this.neutral) {
+            this.neutral = neutral;
+            this.neutralPaint.setColorFilter(opaqueTint(neutral));
+        }
+    }
+
+    private static PorterDuffColorFilter opaqueTint(int color) {
+        return new PorterDuffColorFilter(color | Color.BLACK, PorterDuff.Mode.SRC_IN);
+    }
+
     @Override
     public boolean onInterceptTouchEvent(MotionEvent event) {
-        if (!this.enabled || !this.dragsIndicator) {
+        if (!this.enabled) {
             return false;
         }
         switch (event.getActionMasked()) {
@@ -434,7 +683,8 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
                 return false;
             case MotionEvent.ACTION_MOVE:
                 final int index = event.findPointerIndex(this.activePointer);
-                if (index < 0 || this.dragging || Math.abs(event.getX(index) - this.downX) <= this.touchSlop) {
+                if (index < 0 || this.dragging || !this.dragsIndicator
+                        || Math.abs(event.getX(index) - this.downX) <= this.touchSlop) {
                     return false;
                 }
                 this.dragging = true;
@@ -442,9 +692,15 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
                 follow(event.getX(index));
                 return true;
             case MotionEvent.ACTION_UP:
+                final View tapped = this.hoveredItem;
+                release();
+                if (tapped != null && insideBar(event.getX(), event.getY()) && tapped == itemAt(event.getX())
+                        && !longPressed(tapped, event)) {
+                    await(tapped);
+                }
+                return false;
             case MotionEvent.ACTION_CANCEL:
-                this.pressed = false;
-                this.activePointer = MotionEvent.INVALID_POINTER_ID;
+                release();
                 return false;
             default:
                 return false;
@@ -453,7 +709,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        if (!this.enabled || !this.dragsIndicator) {
+        if (!this.enabled) {
             return super.onTouchEvent(event);
         }
         switch (event.getActionMasked()) {
@@ -466,7 +722,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
                 return true;
             case MotionEvent.ACTION_MOVE:
                 final int index = event.findPointerIndex(this.activePointer);
-                if (index >= 0) {
+                if (index >= 0 && this.dragsIndicator) {
                     this.dragging |= Math.abs(event.getX(index) - this.downX) > this.touchSlop;
                     follow(event.getX(index));
                 }
@@ -478,11 +734,12 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
                 return true;
             case MotionEvent.ACTION_UP:
                 final boolean tracked = event.getPointerId(event.getActionIndex()) == this.activePointer;
-                final View item = tracked ? releasedItem(event.getX(), event.getY()) : null;
+                final boolean dragged = this.dragging;
                 final View switched = this.switchedItem;
+                final View item = tracked ? releasedItem(event.getX(), event.getY()) : null;
                 release();
-                if (item != null && item != switched) {
-                    item.performClick();
+                if (item != null && !(dragged && (item == this.selected || item == switched))) {
+                    open(item);
                 }
                 return true;
             case MotionEvent.ACTION_CANCEL:
@@ -491,6 +748,11 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             default:
                 return super.onTouchEvent(event);
         }
+    }
+
+    private static boolean longPressed(View item, MotionEvent event) {
+        return item.isLongClickable()
+                && event.getEventTime() - event.getDownTime() >= ViewConfiguration.getLongPressTimeout();
     }
 
     private View releasedItem(float x, float y) {
@@ -510,12 +772,12 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         this.downX = x;
         this.pressed = true;
         this.dragging = false;
-        this.switchedItem = null;
         final View item = itemAt(x);
-        this.pressedItem = item;
+        this.hoveredItem = item;
         if (item != null) {
             this.indicator.slideTo(boundsOf(item));
         }
+        this.indicator.press();
     }
 
     private void follow(float x) {
@@ -525,27 +787,63 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         final float center = Math.max(navigation.getLeft() + this.indicatorInset + half,
                 Math.min(navigation.getRight() - this.indicatorInset - half, x));
         this.indicatorBounds.set(center - half, target.top, center + half, target.bottom);
-        this.indicator.jumpTo(this.indicatorBounds);
+        this.indicator.slideTo(this.indicatorBounds);
         if (this.dragging) {
-            switchTo(nearestItem(x));
+            this.indicator.dragBy(x - this.downX);
+            hoverOver(nearestItem(x));
+        }
+    }
+
+    RectF indicatorTarget() {
+        return this.indicator.target();
+    }
+
+    void setSwitchesWhileDragging(boolean switchesWhileDragging) {
+        this.switchesWhileDragging = switchesWhileDragging;
+    }
+
+    private void open(View item) {
+        await(item);
+        item.performClick();
+    }
+
+    private void await(View item) {
+        if (item.getTag() == ACTION_ITEM) {
+            return;
+        }
+        this.awaitedUntil = SystemClock.uptimeMillis() + SELECTION_WAIT_MS;
+        postInvalidateDelayed(SELECTION_WAIT_MS);
+    }
+
+    private void hoverOver(View item) {
+        if (item == null || item == this.hoveredItem) {
+            return;
+        }
+        this.hoveredItem = item;
+        if (this.ticksOnTabCrossing) {
+            performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+        }
+        if (this.switchesWhileDragging) {
+            switchTo(item);
         }
     }
 
     private void switchTo(View item) {
-        final View current = (this.switchedItem != null) ? this.switchedItem : this.pressedItem;
-        if (item == null || item == current || item.getTag() == ACTION_ITEM) {
+        final View current = (this.switchedItem != null) ? this.switchedItem : this.selected;
+        if (item == current || item.getTag() == ACTION_ITEM) {
             return;
         }
         this.switchedItem = item;
-        item.performClick();
+        open(item);
     }
 
     private void release() {
         this.activePointer = MotionEvent.INVALID_POINTER_ID;
         this.pressed = false;
         this.dragging = false;
-        this.pressedItem = null;
+        this.hoveredItem = null;
         this.switchedItem = null;
+        this.indicator.release();
         invalidate();
     }
 
