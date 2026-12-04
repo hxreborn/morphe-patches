@@ -22,6 +22,9 @@ package app.hxreborn.extension.shared.glass;
 
 import android.annotation.TargetApi;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.RecordingCanvas;
 import android.graphics.Rect;
 import android.graphics.RenderEffect;
@@ -35,6 +38,10 @@ import android.view.ViewGroup;
 
 @TargetApi(Build.VERSION_CODES.S)
 public final class GlassBackdrop {
+
+    private static final float VIBRANCY_SATURATION = 1.5f;
+
+    private static final ColorFilter VIBRANCY = vibrancy();
 
     private final int[] sourcePosition = new int[2];
 
@@ -52,11 +59,24 @@ public final class GlassBackdrop {
 
     private final RenderNode blur = new RenderNode("navigation blur");
 
+    private final GlassLens edgeLens = GlassShaders.isSupported() ? GlassLens.surfaceEdge() : null;
+
+    private final float edgeRefraction;
+
+    private float radius;
+
+    private float width;
+
+    private float height;
+
+    private float cornerRadius;
+
     private RenderEffect effect;
 
     private RenderEffect alternateEffect;
 
-    public GlassBackdrop(float radius) {
+    public GlassBackdrop(float radius, float edgeRefraction) {
+        this.edgeRefraction = edgeRefraction;
         setRadius(radius);
     }
 
@@ -70,9 +90,44 @@ public final class GlassBackdrop {
     }
 
     public void setRadius(float radius) {
-        this.effect = blurEffect(radius);
-        this.alternateEffect = reusesFilteredSnapshot() ? blurEffect(radius) : null;
+        this.radius = radius;
+        updateEffect();
+    }
+
+    void setShape(float width, float height, float cornerRadius) {
+        if (width == this.width && height == this.height && cornerRadius == this.cornerRadius) {
+            return;
+        }
+        this.width = width;
+        this.height = height;
+        this.cornerRadius = cornerRadius;
+        updateEffect();
+    }
+
+    void drawRecordedBlur(Canvas canvas) {
+        canvas.drawRenderNode(this.blur);
+    }
+
+    private void updateEffect() {
+        this.effect = glassEffect();
+        this.alternateEffect = reusesFilteredSnapshot() ? glassEffect() : null;
         this.blur.setRenderEffect(this.effect);
+    }
+
+    private RenderEffect glassEffect() {
+        final RenderEffect blurred = RenderEffect.createBlurEffect(this.radius, this.radius,
+                RenderEffect.createColorFilterEffect(VIBRANCY), Shader.TileMode.CLAMP);
+        if (this.edgeLens == null || this.width <= 0f || this.height <= 0f) {
+            return blurred;
+        }
+        return RenderEffect.createChainEffect(this.edgeLens.effect(this.width, this.height, this.cornerRadius,
+                this.edgeRefraction, this.edgeRefraction), blurred);
+    }
+
+    private static ColorFilter vibrancy() {
+        final ColorMatrix saturation = new ColorMatrix();
+        saturation.setSaturation(VIBRANCY_SATURATION);
+        return new ColorMatrixColorFilter(saturation);
     }
 
     public void draw(Canvas canvas, View source, View bar, int backdropColor) {
@@ -157,10 +212,6 @@ public final class GlassBackdrop {
     private void locate(View source, View bar) {
         source.getLocationOnScreen(this.sourcePosition);
         bar.getLocationOnScreen(this.barPosition);
-    }
-
-    private static RenderEffect blurEffect(float radius) {
-        return RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP);
     }
 
     private static boolean holdsSurface(ViewGroup group) {

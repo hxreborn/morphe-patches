@@ -37,6 +37,7 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
+import app.hxreborn.extension.shared.patchesmenu.MaterialSwitch;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartReminder;
@@ -116,6 +117,46 @@ public class NavigationBarPageTest {
     }
 
     @Test
+    public void swipeAndHapticRowsAreShown() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        RecordingSettingsMenu menu = openPage(activity);
+
+        Assertions.assertThat(viewsWithText(menu.page, "Swipe between tabs")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Haptic feedback")).hasSize(1);
+    }
+
+    @Test
+    public void lensRowIsDisabledOffAndIgnoresTapsBelowAndroid13() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        RecordingSettingsMenu menu = openPage(activity);
+        View row = clickableParent(viewWithText(menu.page, "Glass lens"));
+        MaterialSwitch toggle = switchIn(row);
+
+        toggle.performClick();
+        row.performClick();
+
+        Assertions.assertThat(SelectionSetting.LENS.isEnabled(activity)).isTrue();
+        Assertions.assertThat(viewsWithText(row, "Requires Android 13 or later.")).hasSize(1);
+        Assertions.assertThat(row.isEnabled()).isFalse();
+        Assertions.assertThat(toggle.isEnabled()).isFalse();
+        Assertions.assertThat(toggle.isChecked()).isFalse();
+    }
+
+    @Test
+    @Config(sdk = { 33, 34 })
+    public void lensRowIsEnabledAndOnFromAndroid13() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        RecordingSettingsMenu menu = openPage(activity);
+
+        View row = clickableParent(viewWithText(menu.page, "Glass lens"));
+        Assertions.assertThat(viewsWithText(row, SelectionSetting.LENS.description())).hasSize(1);
+        Assertions.assertThat(row.isEnabled()).isTrue();
+        Assertions.assertThat(switchIn(row).isChecked()).isTrue();
+    }
+
+    @Test
     public void rowResetRestoresItsDefaultWithoutAskingAndThenDisables() {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         SharedPreferences preferences = activity.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
@@ -134,6 +175,16 @@ public class NavigationBarPageTest {
         Assertions.assertThat(preferences.getInt(BLUR_KEY, 0)).isEqualTo(BLUR_DEFAULT);
         Assertions.assertThat(reset.isEnabled()).isFalse();
         Assertions.assertThat(menu.confirmations).isEmpty();
+    }
+
+    private static RecordingSettingsMenu openPage(Activity activity) {
+        SharedPreferences preferences = activity.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
+        RecordingSettingsMenu menu = new RecordingSettingsMenu();
+        new NavigationBarPage.Builder(menu).style(style(activity))
+            .preview(preview(activity))
+            .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
+            .open();
+        return menu;
     }
 
     private static GlassPreview preview(Activity activity) {
@@ -172,6 +223,16 @@ public class NavigationBarPageTest {
         root.findViewsWithText(found, description, View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
         Assertions.assertThat(found).hasSize(1);
         return found.get(0);
+    }
+
+    private static MaterialSwitch switchIn(View row) {
+        LinearLayout group = (LinearLayout) row;
+        for (int index = 0; index < group.getChildCount(); index++) {
+            if (group.getChildAt(index) instanceof MaterialSwitch toggle) {
+                return toggle;
+            }
+        }
+        throw new AssertionError("No switch in row");
     }
 
     private static View clickableParent(View view) {

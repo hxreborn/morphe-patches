@@ -39,6 +39,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
+import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 public final class NavigationBarPage {
 
@@ -55,6 +56,8 @@ public final class NavigationBarPage {
     private static final String LABELS_TITLE = "Show labels";
 
     private static final String LABELS_DESCRIPTION = "Shows the tab names under the icons.";
+
+    private static final String SELECTION_GROUP = "Selection";
 
     private static final String SIZE_GROUP = "Size";
 
@@ -123,15 +126,37 @@ public final class NavigationBarPage {
         RestartSetting labels = setting(LabelsSetting.key(), () -> LabelsSetting.isShown(this.context));
         LinearLayout labelsGroup = this.rows.card();
         this.rows.switchRow(labelsGroup, LabelsSetting.iconName(), LABELS_TITLE, LABELS_DESCRIPTION,
-                LabelsSetting.isShown(this.context), (shown) -> {
-                    LabelsSetting.setShown(this.context, shown);
-                    this.preview.update();
-                    labels.changed();
-                });
+                LabelsSetting.isShown(this.context),
+                savingThenNotifying((shown) -> LabelsSetting.setShown(this.context, shown), labels));
         this.settingsColumn.addView(this.rows.sectionHeader(LABELS_GROUP));
         this.settingsColumn.addView(labelsGroup);
+        addSelectionRows();
         addSliders(SIZE_GROUP, this.sizeSettings);
         this.settingsColumn.addView(this.rows.resetButton(RESET_TITLE, this::confirmReset));
+    }
+
+    private void addSelectionRows() {
+        LinearLayout group = this.rows.card();
+        for (SelectionSetting selection : SelectionSetting.values()) {
+            if (!selection.isSupported()) {
+                this.rows.unsupportedSwitchRow(group, selection.iconName(), selection.title(), selection.description());
+                continue;
+            }
+            RestartSetting restart = setting(selection.key(), () -> selection.isEnabled(this.context));
+            this.rows.switchRow(group, selection.iconName(), selection.title(), selection.description(),
+                    selection.isEnabled(this.context),
+                    savingThenNotifying((enabled) -> selection.setEnabled(this.context, enabled), restart));
+        }
+        this.settingsColumn.addView(this.rows.sectionHeader(SELECTION_GROUP));
+        this.settingsColumn.addView(group);
+    }
+
+    private SwitchChangeListener savingThenNotifying(SwitchChangeListener save, RestartSetting restart) {
+        return (checked) -> {
+            save.onChanged(checked);
+            this.preview.update();
+            restart.changed();
+        };
     }
 
     private void addSliders(String title, List<? extends SliderSetting> sliders) {
@@ -167,6 +192,9 @@ public final class NavigationBarPage {
             slider.write(this.context, slider.defaultValue());
         }
         LabelsSetting.reset(this.context);
+        for (SelectionSetting selection : SelectionSetting.values()) {
+            selection.setEnabled(this.context, true);
+        }
         showSettings();
         this.preview.update();
     }

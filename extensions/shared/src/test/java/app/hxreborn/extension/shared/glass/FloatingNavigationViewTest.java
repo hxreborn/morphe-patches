@@ -26,11 +26,14 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import android.app.Activity;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.os.Looper;
+import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -62,6 +65,14 @@ public class FloatingNavigationViewTest {
 
     private static final int BAR_HEIGHT_PX = 400;
 
+    private static final int SHORT_BAR_HEIGHT_PX = 100;
+
+    private static final int LOW_BAR_HEIGHT_PX = 56;
+
+    private static final int LABELLED_TAB_WIDTH_PX = 76;
+
+    private static final int LABELLED_BAR_HEIGHT_PX = 64;
+
     private static final int TAB_COUNT = 4;
 
     private static final int DRIFT_PX = 150;
@@ -71,6 +82,14 @@ public class FloatingNavigationViewTest {
     private static final long GESTURE_MS = 300;
 
     private static final long TAP_MS = 50;
+
+    private static final int WIDE_TAB_PX = 300;
+
+    private static final long SELECTION_WAIT_MS = 300;
+
+    private static final float POSITION_TOLERANCE_PX = 4f;
+
+    private static final int NO_HAPTIC_FEEDBACK = -1;
 
     private static final long LONG_PRESS_MARGIN_MS = 100;
 
@@ -158,36 +177,31 @@ public class FloatingNavigationViewTest {
     }
 
     @Test
-    public void slowDragOpensEachTabItCrosses() {
+    public void slowDragOpensOnlyTabUnderFingerOnRelease() {
         Bar bar = bar();
         bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(3), bar.centerY());
-        Assert.assertEquals(List.of(1, 2, 3), bar.opened);
+        Assert.assertEquals(List.of(3), bar.opened);
     }
 
     @Test
-    public void dragOpensTabBeforeRelease() {
+    public void dragOpensNoTabBeforeRelease() {
         Bar bar = bar();
         bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(0), bar.centerY());
         bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1), -DRIFT_PX);
-        Assert.assertEquals(List.of(1), bar.opened);
+        Assert.assertEquals(Collections.emptyList(), bar.opened);
     }
 
     @Test
-    public void dragBackToPressedTabOpensItAgain() {
+    public void dragBackToSelectedTabOpensNothing() {
         Bar bar = bar();
+        bar.open(0);
+        bar.view.onPreDraw();
+        bar.opened.clear();
         bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(0), bar.centerY());
         bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1), bar.centerY());
         bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS * 2, bar.centerX(0), bar.centerY());
         bar.send(MotionEvent.ACTION_UP, GESTURE_MS * 3, bar.centerX(0), bar.centerY());
-        Assert.assertEquals(List.of(1, 0), bar.opened);
-    }
-
-    @Test
-    public void dragAcrossActionItemSkipsIt() {
-        Bar bar = bar();
-        FloatingNavigationView.markAction(bar.row.getChildAt(1), true);
-        bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(3), bar.centerY());
-        Assert.assertEquals(List.of(2, 3), bar.opened);
+        Assert.assertEquals(Collections.emptyList(), bar.opened);
     }
 
     @Test
@@ -208,6 +222,166 @@ public class FloatingNavigationViewTest {
     }
 
     @Test
+    public void releasedDragKeepsIndicatorOnOpenedTabUntilSelectionWaitEnds() {
+        Bar bar = bar();
+        bar.open(0);
+        bar.view.onPreDraw();
+        bar.row.getChildAt(2).setOnClickListener((clicked) -> bar.opened.add(2));
+        bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(2), bar.centerY());
+        bar.view.onPreDraw();
+        Assert.assertEquals(bar.centerX(2), bar.view.indicatorTarget().centerX(), POSITION_TOLERANCE_PX);
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(SELECTION_WAIT_MS, TimeUnit.MILLISECONDS);
+        bar.view.onPreDraw();
+        Assert.assertEquals(bar.centerX(0), bar.view.indicatorTarget().centerX(), POSITION_TOLERANCE_PX);
+    }
+
+    @Test
+    public void tapKeepsIndicatorOnTappedTabUntilSelectionWaitEnds() {
+        Bar bar = attachedBar();
+        bar.open(0);
+        bar.view.onPreDraw();
+        bar.row.getChildAt(2).setOnClickListener((clicked) -> bar.opened.add(2));
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(2), bar.centerY());
+        bar.send(MotionEvent.ACTION_UP, TAP_MS, bar.centerX(2), bar.centerY());
+        bar.view.onPreDraw();
+        Assert.assertEquals(bar.centerX(2), bar.view.indicatorTarget().centerX(), POSITION_TOLERANCE_PX);
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(SELECTION_WAIT_MS, TimeUnit.MILLISECONDS);
+        bar.view.onPreDraw();
+        Assert.assertEquals(bar.centerX(0), bar.view.indicatorTarget().centerX(), POSITION_TOLERANCE_PX);
+    }
+
+    @Test
+    public void tapKeepsIndicatorOnTappedTabWhileHostSelectionFlickers() {
+        Bar bar = attachedBar();
+        bar.open(0);
+        bar.view.onPreDraw();
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(2), bar.centerY());
+        bar.send(MotionEvent.ACTION_UP, TAP_MS, bar.centerX(2), bar.centerY());
+        bar.view.onPreDraw();
+        bar.open(0);
+        bar.view.onPreDraw();
+        Assert.assertEquals(bar.centerX(2), bar.view.indicatorTarget().centerX(), POSITION_TOLERANCE_PX);
+        bar.open(2);
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(SELECTION_WAIT_MS, TimeUnit.MILLISECONDS);
+        bar.view.onPreDraw();
+        Assert.assertEquals(bar.centerX(2), bar.view.indicatorTarget().centerX(), POSITION_TOLERANCE_PX);
+    }
+
+    @Test
+    public void hostTabRipplesAreMadeTransparent() {
+        Bar bar = attachedBar();
+        RecordingRipple ripple = new RecordingRipple();
+        bar.row.getChildAt(1).setBackground(ripple);
+        bar.view.onPreDraw();
+        Assert.assertEquals(Color.TRANSPARENT, ripple.color.getDefaultColor());
+    }
+
+    @Test
+    public void dragAcrossTabsTicks() {
+        Bar bar = bar();
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(0), bar.centerY());
+        Assert.assertEquals(NO_HAPTIC_FEEDBACK, Shadows.shadowOf(bar.view).lastHapticFeedbackPerformed());
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1), bar.centerY());
+        Assert.assertEquals(HapticFeedbackConstants.CLOCK_TICK,
+                Shadows.shadowOf(bar.view).lastHapticFeedbackPerformed());
+    }
+
+    @Test
+    public void weightedRowSizesEachTabToItsOwnContent() {
+        Bar bar = bar();
+        bar.row.getChildAt(2).setMinimumWidth(WIDE_TAB_PX);
+        bar.layoutAgain(SHORT_BAR_HEIGHT_PX);
+        Assert.assertTrue(bar.row.getChildAt(2).getWidth() >= WIDE_TAB_PX);
+        Assert.assertTrue(bar.row.getChildAt(0).getWidth() < WIDE_TAB_PX);
+        Assert.assertTrue(bar.row.getWidth() < BAR_WIDTH_PX);
+    }
+
+    @Test
+    public void rowWithoutWeightsFitsItsWidestTabInEverySlot() {
+        Bar bar = bar();
+        for (int index = 0; index < TAB_COUNT; index++) {
+            bar.row.getChildAt(index)
+                .setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.MATCH_PARENT));
+        }
+        bar.row.getChildAt(2).setMinimumWidth(WIDE_TAB_PX);
+        bar.layoutAgain();
+        Assert.assertTrue(bar.row.getWidth() >= Math.min(BAR_WIDTH_PX, TAB_COUNT * WIDE_TAB_PX));
+    }
+
+    @Test
+    public void tabsAreAtLeastAsWideAsTheRoundPill() {
+        Bar bar = bar();
+        bar.layoutAgain(SHORT_BAR_HEIGHT_PX);
+        final int narrow = bar.row.getChildAt(0).getWidth();
+        bar.layoutAgain(2 * SHORT_BAR_HEIGHT_PX);
+        Assert.assertTrue(bar.row.getChildAt(0).getWidth() > narrow);
+    }
+
+    @Test
+    public void labelledTabsKeepRoomAroundShortLabels() {
+        Bar bar = bar();
+        bar.layoutAgain(LOW_BAR_HEIGHT_PX);
+        Assert.assertTrue(bar.row.getChildAt(0).getWidth() >= LABELLED_TAB_WIDTH_PX);
+        Assert.assertTrue(bar.row.getWidth() < BAR_WIDTH_PX);
+    }
+
+    @Test
+    public void labelledBarIsAtLeastTheStandardHeight() {
+        Bar bar = bar();
+        bar.view.measure(View.MeasureSpec.makeMeasureSpec(BAR_WIDTH_PX, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(BAR_HEIGHT_PX, View.MeasureSpec.AT_MOST));
+        Assert.assertEquals(LABELLED_BAR_HEIGHT_PX, bar.row.getMeasuredHeight());
+    }
+
+    @Test
+    public void rowKeepsItsOwnHeightInsideTallerBar() {
+        Bar bar = bar();
+        bar.row.getChildAt(0).setMinimumHeight(LOW_BAR_HEIGHT_PX);
+        for (int pass = 0; pass < 2; pass++) {
+            bar.view.measure(View.MeasureSpec.makeMeasureSpec(BAR_WIDTH_PX, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(BAR_HEIGHT_PX, View.MeasureSpec.AT_MOST));
+            Assert.assertEquals(LABELLED_BAR_HEIGHT_PX, bar.row.getMeasuredHeight());
+            Assert.assertEquals(LABELLED_BAR_HEIGHT_PX - LOW_BAR_HEIGHT_PX,
+                    bar.row.getPaddingTop() + bar.row.getPaddingBottom());
+        }
+    }
+
+    @Test
+    public void rowWithFixedHeightKeepsThatHeightInsideTallerBar() {
+        Bar bar = bar();
+        bar.row.setLayoutParams(new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, LOW_BAR_HEIGHT_PX));
+        bar.view.measure(View.MeasureSpec.makeMeasureSpec(BAR_WIDTH_PX, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(BAR_HEIGHT_PX, View.MeasureSpec.AT_MOST));
+        Assert.assertEquals(LABELLED_BAR_HEIGHT_PX - LOW_BAR_HEIGHT_PX,
+                bar.row.getPaddingTop() + bar.row.getPaddingBottom());
+    }
+
+    @Test
+    public void rowCenteringSurvivesHostChangingOnePaddingSide() {
+        Bar bar = bar();
+        bar.row.getChildAt(0).setMinimumHeight(LOW_BAR_HEIGHT_PX);
+        final int widthSpec = View.MeasureSpec.makeMeasureSpec(BAR_WIDTH_PX, View.MeasureSpec.EXACTLY);
+        final int heightSpec = View.MeasureSpec.makeMeasureSpec(BAR_HEIGHT_PX, View.MeasureSpec.AT_MOST);
+        bar.view.measure(widthSpec, heightSpec);
+        final int top = bar.row.getPaddingTop();
+        bar.row.setPadding(0, top, 0, 0);
+        bar.view.measure(widthSpec, heightSpec);
+        bar.view.measure(widthSpec, heightSpec);
+        Assert.assertEquals(top, bar.row.getPaddingTop());
+    }
+
+    @Test
+    public void rowWithoutTabsKeepsTheFullWidth() {
+        FloatingNavigationView view = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null);
+        LinearLayout row = new LinearLayout(RuntimeEnvironment.getApplication());
+        view.addView(row);
+        view.measure(View.MeasureSpec.makeMeasureSpec(BAR_WIDTH_PX, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(BAR_HEIGHT_PX, View.MeasureSpec.EXACTLY));
+        Assert.assertEquals(BAR_WIDTH_PX, row.getMeasuredWidth());
+    }
+
+    @Test
     public void longPressReachesTabWithoutOpeningIt() {
         Bar bar = attachedBar();
         List<Integer> longPressed = new ArrayList<>();
@@ -219,6 +393,20 @@ public class FloatingNavigationViewTest {
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         Assert.assertEquals(List.of(1), longPressed);
         Assert.assertEquals(Collections.emptyList(), bar.opened);
+    }
+
+    @Test
+    public void longPressLeavesIndicatorOnSelectedTab() {
+        Bar bar = attachedBar();
+        bar.open(0);
+        bar.view.onPreDraw();
+        bar.row.getChildAt(2).setOnLongClickListener((pressed) -> true);
+        final long heldMs = ViewConfiguration.getLongPressTimeout() + LONG_PRESS_MARGIN_MS;
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(2), bar.centerY());
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(heldMs, TimeUnit.MILLISECONDS);
+        bar.send(MotionEvent.ACTION_UP, heldMs, bar.centerX(2), bar.centerY());
+        bar.view.onPreDraw();
+        Assert.assertEquals(bar.centerX(0), bar.view.indicatorTarget().centerX(), POSITION_TOLERANCE_PX);
     }
 
     @Test
@@ -237,6 +425,22 @@ public class FloatingNavigationViewTest {
         Robolectric.buildActivity(Activity.class).setup().get().setContentView((View) bar.view.getParent());
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         return bar;
+    }
+
+    private static final class RecordingRipple extends RippleDrawable {
+
+        ColorStateList color;
+
+        RecordingRipple() {
+            super(ColorStateList.valueOf(Color.WHITE), null, null);
+        }
+
+        @Override
+        public void setColor(ColorStateList color) {
+            this.color = color;
+            super.setColor(color);
+        }
+
     }
 
     private static final class Bar {
@@ -261,9 +465,13 @@ public class FloatingNavigationViewTest {
         }
 
         void layoutAgain() {
+            layoutAgain(BAR_HEIGHT_PX);
+        }
+
+        void layoutAgain(int height) {
             this.view.measure(View.MeasureSpec.makeMeasureSpec(BAR_WIDTH_PX, View.MeasureSpec.EXACTLY),
-                    View.MeasureSpec.makeMeasureSpec(BAR_HEIGHT_PX, View.MeasureSpec.EXACTLY));
-            this.view.layout(0, 0, BAR_WIDTH_PX, BAR_HEIGHT_PX);
+                    View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+            this.view.layout(0, 0, BAR_WIDTH_PX, height);
         }
 
         float centerX(int tab) {

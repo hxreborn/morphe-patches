@@ -58,6 +58,12 @@ public class TabIndicatorTest {
 
     private static final float PIXEL = 1f;
 
+    private static final RectF MIDDLE_TAB = new RectF(390f, 20f, 610f, 180f);
+
+    private static final RectF NARROW_TAB = new RectF(440f, 20f, 540f, 180f);
+
+    private static final float PRESSED_SCALE = 78f / 56f;
+
     private final View host = new View(RuntimeEnvironment.getApplication());
 
     private final TabIndicator indicator = new TabIndicator(this.host, Color.BLACK);
@@ -66,7 +72,7 @@ public class TabIndicatorTest {
     public void pauseFrames() {
         ShadowChoreographer.setPaused(true);
         ShadowChoreographer.setFrameDelay(Duration.ofMillis(FRAME_MS));
-        this.indicator.setBarBounds(BAR.left, BAR.top, BAR.right, BAR.bottom);
+        this.indicator.setBarWidth(BAR.width());
     }
 
     @After
@@ -100,28 +106,82 @@ public class TabIndicatorTest {
     }
 
     @Test
-    public void pressedIndicatorFillsBarHeightUntilRelease() {
+    public void pressedIndicatorGrowsPastTheBarUntilRelease() {
+        this.indicator.slideTo(MIDDLE_TAB);
+        this.indicator.press();
+        idleFor(SETTLE_MS);
+        RectF pressed = drawn();
+        Assert.assertEquals(MIDDLE_TAB.height() * PRESSED_SCALE, pressed.height(), PIXEL);
+        Assert.assertTrue(pressed.top < BAR.top && pressed.bottom > BAR.bottom);
+        Assert.assertEquals(MIDDLE_TAB.width() * PRESSED_SCALE, pressed.width(), PIXEL);
+        Assert.assertTrue(this.indicator.isLens());
+        Assert.assertEquals(1f, this.indicator.pressProgress(), 0f);
+        this.indicator.release();
+        idleFor(SETTLE_MS);
+        assertDrawn(MIDDLE_TAB);
+        Assert.assertFalse(this.indicator.isLens());
+    }
+
+    @Test
+    public void pressedIndicatorStaysFlatWhenTheLensIsOff() {
+        this.indicator.setGrowsIntoLens(false);
+        this.indicator.slideTo(MIDDLE_TAB);
+        this.indicator.press();
+        idleFor(SETTLE_MS);
+        assertDrawn(MIDDLE_TAB);
+        Assert.assertEquals(0f, this.indicator.pressProgress(), 0f);
+    }
+
+    @Test
+    public void pressedIndicatorOnEndTabStaysCentredOnIt() {
         this.indicator.slideTo(FIRST_TAB);
         this.indicator.press();
         idleFor(SETTLE_MS);
         RectF pressed = drawn();
-        Assert.assertEquals(BAR.top, pressed.top, PIXEL);
-        Assert.assertEquals(BAR.bottom, pressed.bottom, PIXEL);
-        Assert.assertTrue(pressed.width() > FIRST_TAB.width());
-        this.indicator.release();
-        idleFor(SETTLE_MS);
-        assertDrawn(FIRST_TAB);
+        Assert.assertEquals(FIRST_TAB.centerX(), pressed.centerX(), PIXEL);
+        Assert.assertEquals(FIRST_TAB.width() * PRESSED_SCALE, pressed.width(), PIXEL);
     }
 
     @Test
-    public void pressedSlideStaysInsideTheBar() {
+    public void indicatorOnNarrowTabIsAtLeastRound() {
+        this.indicator.slideTo(NARROW_TAB);
+        RectF rest = drawn();
+        Assert.assertEquals(rest.height(), rest.width(), PIXEL);
+        this.indicator.press();
+        idleFor(SETTLE_MS);
+        RectF pressed = drawn();
+        Assert.assertEquals(NARROW_TAB.height() * PRESSED_SCALE, pressed.height(), PIXEL);
+        Assert.assertEquals(pressed.height(), pressed.width(), PIXEL);
+    }
+
+    @Test
+    public void slideWithoutPressTurnsIntoLensWhileTravelling() {
+        this.indicator.slideTo(FIRST_TAB);
+        this.indicator.slideTo(LAST_TAB);
+        idleFor(4 * FRAME_MS);
+        Assert.assertTrue(this.indicator.isLens());
+        Assert.assertTrue(this.indicator.pressProgress() > 0f);
+        idleFor(SETTLE_MS);
+        Assert.assertFalse(this.indicator.isLens());
+    }
+
+    @Test
+    public void dragOffsetReturnsToRestAfterRelease() {
         this.indicator.slideTo(FIRST_TAB);
         this.indicator.press();
-        this.indicator.slideTo(LAST_TAB);
-        for (long elapsed = 0; elapsed < SETTLE_MS; elapsed += FRAME_MS) {
-            idleFor(FRAME_MS);
-            Assert.assertTrue(BAR.contains(drawn()));
-        }
+        this.indicator.dragBy(300f);
+        idleFor(4 * FRAME_MS);
+        Assert.assertEquals(300f, this.indicator.dragOffset(), 0f);
+        this.indicator.release();
+        idleFor(SETTLE_MS);
+        Assert.assertEquals(0f, this.indicator.dragOffset(), 0f);
+    }
+
+    @Test
+    public void dragOffsetIgnoredWithoutPress() {
+        this.indicator.slideTo(FIRST_TAB);
+        this.indicator.dragBy(300f);
+        Assert.assertEquals(0f, this.indicator.dragOffset(), 0f);
     }
 
     @Test

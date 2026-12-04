@@ -43,6 +43,12 @@ final class NavigationBarRows extends SettingsRows {
         createSwitchRow(group, iconName, title, description, checked, listener);
     }
 
+    void unsupportedSwitchRow(LinearLayout group, String iconName, String title, String description) {
+        LinearLayout row = createSwitchRow(group, iconName, title, description, false, (enabled) -> {
+        });
+        showUnsupported(row, row.getChildAt(row.getChildCount() - 1));
+    }
+
     @Override
     protected int resetIconResource() {
         return this.style.iconResource(FloatingBarSetting.iconPrefix() + RESET_ICON_SUFFIX);

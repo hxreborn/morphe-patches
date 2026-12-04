@@ -23,6 +23,7 @@ package app.hxreborn.extension.shared.glass;
 import android.animation.TimeAnimator;
 import android.animation.ValueAnimator;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.os.Build;
@@ -35,15 +36,23 @@ final class TabIndicator implements TimeAnimator.TimeListener {
 
     private static final float SLIDE_STIFFNESS = 1000f;
 
-    private static final float SCALE_STIFFNESS = 250f;
+    private static final float SCALE_DAMPING = 0.7f;
 
-    private static final float WIDTH_SCALE_DAMPING = 0.6f;
+    private static final float SCALE_STIFFNESS = 400f;
 
-    private static final float HEIGHT_SCALE_DAMPING = 0.7f;
+    private static final float PRESS_DAMPING = 1f;
+
+    private static final float PRESS_STIFFNESS = 1000f;
+
+    private static final float DRAG_RETURN_DAMPING = 1f;
+
+    private static final float DRAG_RETURN_STIFFNESS = 300f;
 
     private static final float SLIDE_REST_PX = 0.5f;
 
     private static final float SCALE_REST = 0.001f;
+
+    private static final float PRESSED_SCALE = 78f / 56f;
 
     private static final float ARRIVAL_WIDTH_FRACTION = 0.075f;
 
@@ -59,31 +68,37 @@ final class TabIndicator implements TimeAnimator.TimeListener {
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
+    private final int inkAlpha;
+
     private final RectF shown = new RectF();
 
     private final RectF target = new RectF();
-
-    private final RectF barBounds = new RectF();
 
     private final Spring left = new Spring(SLIDE_DAMPING, SLIDE_STIFFNESS, SLIDE_REST_PX);
 
     private final Spring right = new Spring(SLIDE_DAMPING, SLIDE_STIFFNESS, SLIDE_REST_PX);
 
-    private final Spring widthScale = new Spring(WIDTH_SCALE_DAMPING, SCALE_STIFFNESS, SCALE_REST);
+    private final Spring scale = new Spring(SCALE_DAMPING, SCALE_STIFFNESS, SCALE_REST);
 
-    private final Spring heightScale = new Spring(HEIGHT_SCALE_DAMPING, SCALE_STIFFNESS, SCALE_REST);
+    private final Spring pressProgress = new Spring(PRESS_DAMPING, PRESS_STIFFNESS, SCALE_REST);
+
+    private final Spring dragOffset = new Spring(DRAG_RETURN_DAMPING, DRAG_RETURN_STIFFNESS, SLIDE_REST_PX);
 
     private final TimeAnimator animator = new TimeAnimator();
+
+    private float barWidth;
 
     private boolean visible;
 
     private boolean pressed;
 
+    private boolean growsIntoLens = true;
+
     TabIndicator(View host, int ink) {
         this.host = host;
         this.paint.setColor(ink);
-        this.widthScale.jumpTo(1f);
-        this.heightScale.jumpTo(1f);
+        this.inkAlpha = Color.alpha(ink);
+        this.scale.jumpTo(1f);
         this.animator.setTimeListener(this);
     }
 
@@ -91,8 +106,12 @@ final class TabIndicator implements TimeAnimator.TimeListener {
         return this.target;
     }
 
-    void setBarBounds(float left, float top, float right, float bottom) {
-        this.barBounds.set(left, top, right, bottom);
+    void setBarWidth(float barWidth) {
+        this.barWidth = barWidth;
+    }
+
+    void setGrowsIntoLens(boolean growsIntoLens) {
+        this.growsIntoLens = growsIntoLens;
     }
 
     void slideTo(RectF next) {
@@ -116,6 +135,14 @@ final class TabIndicator implements TimeAnimator.TimeListener {
         startOrJump();
     }
 
+    void dragBy(float offset) {
+        if (this.pressed) {
+            this.dragOffset.jumpTo(offset);
+            this.dragOffset.setTarget(0f);
+            this.host.invalidate();
+        }
+    }
+
     void release() {
         if (this.pressed) {
             this.pressed = false;
@@ -133,30 +160,46 @@ final class TabIndicator implements TimeAnimator.TimeListener {
     }
 
     void jumpToTarget() {
-        this.animator.cancel();
-        this.left.jumpTo(this.target.left);
-        this.right.jumpTo(this.target.right);
-        this.widthScale.jumpTo(1f);
-        this.heightScale.jumpTo(1f);
         this.pressed = false;
-        this.host.invalidate();
+        jumpSpringsToTarget();
+    }
+
+    boolean isLens() {
+        return this.visible && (this.pressed || this.animator.isStarted());
+    }
+
+    float pressProgress() {
+        return Math.max(0f, Math.min(1f, this.pressProgress.value()));
+    }
+
+    float dragOffset() {
+        return this.dragOffset.value();
+    }
+
+    RectF bounds() {
+        if (!this.visible) {
+            this.shown.setEmpty();
+            return this.shown;
+        }
+        final float speed = Math.abs(this.left.velocity() + this.right.velocity()) / 2f / Math.max(1f, this.barWidth);
+        final float stretch = 1f / (1f - Math.min(MAX_SPEED_DEFORMATION, speed * STRETCH_PER_SPEED));
+        final float squash = 1f - Math.min(MAX_SPEED_DEFORMATION, speed * SQUASH_PER_SPEED);
+        final float halfHeight = this.target.height() / 2f * this.scale.value() * squash;
+        final float halfWidth = Math.max(halfHeight,
+                (this.right.value() - this.left.value()) / 2f * this.scale.value() * stretch);
+        this.shown.set(centerX() - halfWidth, this.target.centerY() - halfHeight, centerX() + halfWidth,
+                this.target.centerY() + halfHeight);
+        return this.shown;
     }
 
     void draw(Canvas canvas) {
         if (!this.visible) {
             return;
         }
-        final float speed = Math.abs(this.left.velocity() + this.right.velocity()) / 2f
-                / Math.max(1f, this.barBounds.width());
-        final float stretch = 1f / (1f - Math.min(MAX_SPEED_DEFORMATION, speed * STRETCH_PER_SPEED));
-        final float squash = 1f - Math.min(MAX_SPEED_DEFORMATION, speed * SQUASH_PER_SPEED);
-        final float halfWidth = (this.right.value() - this.left.value()) / 2f * this.widthScale.value() * stretch;
-        final float halfHeight = this.target.height() / 2f * this.heightScale.value() * squash;
-        this.shown.set(centerX() - halfWidth, this.target.centerY() - halfHeight, centerX() + halfWidth,
-                this.target.centerY() + halfHeight);
-        keepInsideBar(this.shown);
-        final float radius = this.shown.height() / 2f;
-        canvas.drawRoundRect(this.shown, radius, radius, this.paint);
+        final RectF bounds = bounds();
+        final float radius = bounds.height() / 2f;
+        this.paint.setAlpha(Math.round(this.inkAlpha * (1f - pressProgress())));
+        canvas.drawRoundRect(bounds, radius, radius, this.paint);
     }
 
     @Override
@@ -164,13 +207,16 @@ final class TabIndicator implements TimeAnimator.TimeListener {
         final float seconds = deltaTime / MILLIS_PER_SECOND;
         this.left.advance(seconds);
         this.right.advance(seconds);
-        final float scale = (this.pressed || isTravelling()) ? pressedScale() : 1f;
-        this.widthScale.setTarget(scale);
-        this.heightScale.setTarget(scale);
-        this.widthScale.advance(seconds);
-        this.heightScale.advance(seconds);
-        if (this.left.isAtRest() && this.right.isAtRest() && this.widthScale.isAtRest()
-                && this.heightScale.isAtRest()) {
+        final boolean grown = this.growsIntoLens && (this.pressed || isTravelling());
+        this.pressProgress.setTarget(grown ? 1f : 0f);
+        this.scale.setTarget(grown ? PRESSED_SCALE : 1f);
+        this.pressProgress.advance(seconds);
+        this.scale.advance(seconds);
+        if (!this.pressed) {
+            this.dragOffset.advance(seconds);
+        }
+        if (this.left.isAtRest() && this.right.isAtRest() && this.scale.isAtRest() && this.pressProgress.isAtRest()
+                && (this.pressed || this.dragOffset.isAtRest())) {
             this.animator.cancel();
         }
         this.host.invalidate();
@@ -178,12 +224,22 @@ final class TabIndicator implements TimeAnimator.TimeListener {
 
     private void startOrJump() {
         if (!this.visible || !animationsEnabled()) {
-            jumpToTarget();
+            jumpSpringsToTarget();
             return;
         }
         if (!this.animator.isStarted()) {
             this.animator.start();
         }
+    }
+
+    private void jumpSpringsToTarget() {
+        this.animator.cancel();
+        this.left.jumpTo(this.target.left);
+        this.right.jumpTo(this.target.right);
+        this.scale.jumpTo(1f);
+        this.pressProgress.jumpTo(0f);
+        this.dragOffset.jumpTo(0f);
+        this.host.invalidate();
     }
 
     private boolean animationsEnabled() {
@@ -200,21 +256,6 @@ final class TabIndicator implements TimeAnimator.TimeListener {
 
     private float centerX() {
         return (this.left.value() + this.right.value()) / 2f;
-    }
-
-    private float pressedScale() {
-        return Math.max(1f, this.barBounds.height() / this.target.height());
-    }
-
-    private void keepInsideBar(RectF bounds) {
-        if (this.barBounds.isEmpty()) {
-            return;
-        }
-        bounds.top = Math.max(bounds.top, this.barBounds.top);
-        bounds.bottom = Math.min(bounds.bottom, this.barBounds.bottom);
-        bounds.offset(
-                Math.max(0f, this.barBounds.left - bounds.left) + Math.min(0f, this.barBounds.right - bounds.right),
-                0f);
     }
 
 }

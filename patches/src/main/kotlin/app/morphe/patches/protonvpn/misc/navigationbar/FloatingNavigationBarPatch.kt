@@ -84,7 +84,7 @@ private val TABS = listOf(
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
-    description = "Shows the bottom tabs in a floating glass bar over the page. Uses translucency on Android 11 and earlier.",
+    description = "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
     default = false,
 ) {
     compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)

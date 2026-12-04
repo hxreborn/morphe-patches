@@ -31,7 +31,7 @@ public enum FloatingBarSetting implements SliderSetting {
 
     HEIGHT("height", "Height", "Sets the bar height relative to the app's own bar.", 40, 40, 100, 60),
 
-    WIDTH("width", "Width", "Sets the bar width, from the narrowest fit for its buttons to the full width.", 50, 0, 50,
+    WIDTH("width", "Width", "Sets the bar width, from the narrowest fit for its buttons to the full width.", 0, 0, 50,
             0),
 
     BUTTON_SPACING("spacing", "Button spacing", "Sets the space each button takes. Auto fills the width.", 0, 0, 96, 0),
@@ -39,6 +39,9 @@ public enum FloatingBarSetting implements SliderSetting {
     BOTTOM_MARGIN("margin", "Bottom margin", "Lifts the bar above the bottom edge.", 0, 0, 48, 0),
 
     EDGE("edge", "Border", "Sets how visible the thin edge around the bar is.", 100, 0, 100, 0);
+
+    public static final String SWITCH_DESCRIPTION = "Shows the bottom tabs in a floating glass bar over the page. "
+            + "Blur requires Android 12 or later, and the glass lens requires Android 13 or later.";
 
     private static final int FULL_PERCENT = 100;
 
