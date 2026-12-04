@@ -1,3 +1,7 @@
 app/hxreborn/extension/aliexpress/coins/CheckInOutcome
 app/hxreborn/extension/aliexpress/coins/DailyCoins
 app/hxreborn/extension/aliexpress/coins/CheckInRewards
+app/hxreborn/extension/aliexpress/coins/BrowseTasks
+app/hxreborn/extension/aliexpress/coins/BrowseTaskReplies
+app/hxreborn/extension/aliexpress/coins/BrowseTask
+app/hxreborn/extension/aliexpress/coins/TaskScene

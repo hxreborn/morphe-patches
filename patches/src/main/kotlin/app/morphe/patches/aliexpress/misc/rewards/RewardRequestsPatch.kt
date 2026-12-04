@@ -23,9 +23,11 @@ private const val REWARD_REQUESTS_CLASS = "Lapp/hxreborn/extension/aliexpress/re
 private const val LAUNCH_REWARDS_CLASS = "Lapp/hxreborn/extension/aliexpress/rewards/LaunchRewards;"
 private const val STRING = "Ljava/lang/String;"
 private const val NEED_LOGIN_EXCEPTION_CLASS = "Lcom/aliexpress/common/apibase/exception/AeNeedLoginException;"
+private const val RESULT_EXCEPTION_CLASS = "Lcom/aliexpress/common/apibase/exception/AeResultException;"
 private val SCENE_CONSTRUCTOR_PARAMETERS = listOf(STRING, STRING, STRING, "Ljava/util/HashMap;", "Z")
 private const val REQUEST_REGISTERS = 10
 private const val GETTER_REGISTERS = 1
+private const val EXCEPTION_FIELD_REGISTERS = 2
 
 private val MethodReference.parameterTypeNames get() = parameterTypes.map(CharSequence::toString)
 
@@ -133,6 +135,21 @@ internal val rewardRequestsPatch = patch {
                 """
                     instance-of v0, p0, $NEED_LOGIN_EXCEPTION_CLASS
                     return v0
+                """.trimIndent(),
+            )
+            classDefBy(RESULT_EXCEPTION_CLASS)
+            replaceStub(
+                "serverErrorCode",
+                EXCEPTION_FIELD_REGISTERS,
+                """
+                    instance-of v0, p0, $RESULT_EXCEPTION_CLASS
+                    if-eqz v0, :other_failure
+                    check-cast p0, $RESULT_EXCEPTION_CLASS
+                    iget-object v0, p0, $RESULT_EXCEPTION_CLASS->serverErrorCode:$STRING
+                    return-object v0
+                    :other_failure
+                    const/4 v0, 0x0
+                    return-object v0
                 """.trimIndent(),
             )
             mapOf("languageAndCountry" to languageAndCountry, "currency" to currency).forEach { (stubName, getter) ->
