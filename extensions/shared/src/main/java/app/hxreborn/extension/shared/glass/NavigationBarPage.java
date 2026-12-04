@@ -193,7 +193,7 @@ public final class NavigationBarPage {
         }
         LabelsSetting.reset(this.context);
         for (SelectionSetting selection : SelectionSetting.values()) {
-            selection.setEnabled(this.context, true);
+            selection.setEnabled(this.context, selection.isEnabledByDefault());
         }
         showSettings();
         this.preview.update();

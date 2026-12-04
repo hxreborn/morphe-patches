@@ -127,6 +127,18 @@ public class NavigationBarPageTest {
     }
 
     @Test
+    public void switchWhileDraggingRowIsShownOff() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        RecordingSettingsMenu menu = openPage(activity);
+
+        View row = clickableParent(viewWithText(menu.page, "Switch tabs while dragging"));
+        Assertions.assertThat(viewsWithText(row, SelectionSetting.SWITCH_WHILE_DRAGGING.description())).hasSize(1);
+        Assertions.assertThat(row.isEnabled()).isTrue();
+        Assertions.assertThat(switchIn(row).isChecked()).isFalse();
+    }
+
+    @Test
     public void lensRowIsDisabledOffAndIgnoresTapsBelowAndroid13() {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         RecordingSettingsMenu menu = openPage(activity);

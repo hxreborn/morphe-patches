@@ -26,13 +26,17 @@ import android.content.SharedPreferences;
 enum SelectionSetting {
 
     LENS("glass_lens", "Glass lens", "Grows the selection into a magnifying lens while you press or switch tabs.",
-            FloatingBarSetting.EDGE),
+            FloatingBarSetting.EDGE, true),
 
     SWIPE("swipe_between_tabs", "Swipe between tabs", "Lets you drag the selection across the tabs to switch.",
-            FloatingBarSetting.WIDTH),
+            FloatingBarSetting.WIDTH, true),
+
+    SWITCH_WHILE_DRAGGING("switch_while_dragging", "Switch tabs while dragging",
+            "Opens each tab as the selection crosses it. Some tabs may feel jumpy.", FloatingBarSetting.HEIGHT,
+            false),
 
     HAPTICS("haptic_feedback", "Haptic feedback", "Ticks when a swipe crosses a tab.",
-            FloatingBarSetting.BUTTON_SPACING);
+            FloatingBarSetting.BUTTON_SPACING, true);
 
     private static final String LENS_UNSUPPORTED_DESCRIPTION = "Requires Android 13 or later.";
 
@@ -44,11 +48,15 @@ enum SelectionSetting {
 
     private final FloatingBarSetting iconSetting;
 
-    SelectionSetting(String keySuffix, String title, String description, FloatingBarSetting iconSetting) {
+    private final boolean defaultEnabled;
+
+    SelectionSetting(String keySuffix, String title, String description, FloatingBarSetting iconSetting,
+            boolean defaultEnabled) {
         this.keySuffix = keySuffix;
         this.title = title;
         this.description = description;
         this.iconSetting = iconSetting;
+        this.defaultEnabled = defaultEnabled;
     }
 
     String key() {
@@ -67,16 +75,26 @@ enum SelectionSetting {
         return this.iconSetting.iconName();
     }
 
+    boolean isEnabledByDefault() {
+        return this.defaultEnabled;
+    }
+
     boolean isSupported() {
         return this != LENS || GlassShaders.isSupported();
     }
 
     boolean isEnabled(Context context) {
         final SharedPreferences preferences = FloatingBarSetting.preferences(context);
-        return preferences == null || preferences.getBoolean(key(), true);
+        if (preferences == null) {
+            return this.defaultEnabled;
+        }
+        return preferences.getBoolean(key(), this.defaultEnabled);
     }
 
     boolean isActive(Context context) {
+        if (this == SWITCH_WHILE_DRAGGING && !SWIPE.isActive(context)) {
+            return false;
+        }
         return isSupported() && isEnabled(context);
     }
 

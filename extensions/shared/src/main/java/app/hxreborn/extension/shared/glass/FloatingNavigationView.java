@@ -150,6 +150,8 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     private View hoveredItem;
 
+    private View switchedItem;
+
     private long awaitedUntil;
 
     private int activePointer = MotionEvent.INVALID_POINTER_ID;
@@ -159,6 +161,8 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     private boolean dragsIndicator;
 
     private boolean ticksOnTabCrossing;
+
+    private boolean switchesWhileDragging;
 
     private final float minimumTouch;
 
@@ -212,6 +216,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         this.labelsMode = LabelsMode.of(labelsMode(context));
         this.dragsIndicator = SelectionSetting.SWIPE.isActive(context);
         this.ticksOnTabCrossing = SelectionSetting.HAPTICS.isActive(context);
+        this.switchesWhileDragging = SelectionSetting.SWITCH_WHILE_DRAGGING.isActive(context);
         this.indicator.setGrowsIntoLens(SelectionSetting.LENS.isActive(context));
         this.heightFraction = FloatingBarSetting.fraction(FloatingBarSetting.HEIGHT.value(context));
         this.widthFraction = FloatingBarSetting.WIDTH.fractionOfRange(FloatingBarSetting.WIDTH.value(context));
@@ -730,9 +735,10 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             case MotionEvent.ACTION_UP:
                 final boolean tracked = event.getPointerId(event.getActionIndex()) == this.activePointer;
                 final boolean dragged = this.dragging;
+                final View switched = this.switchedItem;
                 final View item = tracked ? releasedItem(event.getX(), event.getY()) : null;
                 release();
-                if (item != null && !(dragged && item == this.selected)) {
+                if (item != null && !(dragged && (item == this.selected || item == switched))) {
                     open(item);
                 }
                 return true;
@@ -792,6 +798,10 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         return this.indicator.target();
     }
 
+    void setSwitchesWhileDragging(boolean switchesWhileDragging) {
+        this.switchesWhileDragging = switchesWhileDragging;
+    }
+
     private void open(View item) {
         await(item);
         item.performClick();
@@ -813,6 +823,18 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         if (this.ticksOnTabCrossing) {
             performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
         }
+        if (this.switchesWhileDragging) {
+            switchTo(item);
+        }
+    }
+
+    private void switchTo(View item) {
+        final View current = (this.switchedItem != null) ? this.switchedItem : this.selected;
+        if (item == current || item.getTag() == ACTION_ITEM) {
+            return;
+        }
+        this.switchedItem = item;
+        open(item);
     }
 
     private void release() {
@@ -820,6 +842,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         this.pressed = false;
         this.dragging = false;
         this.hoveredItem = null;
+        this.switchedItem = null;
         this.indicator.release();
         invalidate();
     }

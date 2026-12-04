@@ -205,6 +205,65 @@ public class FloatingNavigationViewTest {
     }
 
     @Test
+    public void switchingWhileDraggingOpensCrossedTabBeforeRelease() {
+        Bar bar = bar();
+        bar.open(0);
+        bar.view.onPreDraw();
+        bar.opened.clear();
+        bar.view.setSwitchesWhileDragging(true);
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(0), bar.centerY());
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1), bar.centerY());
+        Assert.assertEquals(List.of(1), bar.opened);
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS * 2, bar.centerX(2), bar.centerY());
+        Assert.assertEquals(List.of(1, 2), bar.opened);
+        bar.send(MotionEvent.ACTION_UP, GESTURE_MS * 3, bar.centerX(2), bar.centerY());
+        Assert.assertEquals(List.of(1, 2), bar.opened);
+    }
+
+    @Test
+    public void switchingWhileDraggingSkipsActionItems() {
+        Bar bar = bar();
+        bar.open(0);
+        bar.view.onPreDraw();
+        bar.opened.clear();
+        bar.view.setSwitchesWhileDragging(true);
+        FloatingNavigationView.markAction(bar.row.getChildAt(1), true);
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(0), bar.centerY());
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1), bar.centerY());
+        Assert.assertEquals(Collections.emptyList(), bar.opened);
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS * 2, bar.centerX(0), bar.centerY());
+        bar.send(MotionEvent.ACTION_UP, GESTURE_MS * 3, bar.centerX(0), bar.centerY());
+        Assert.assertEquals(Collections.emptyList(), bar.opened);
+    }
+
+    @Test
+    public void dragAcrossTabsWithoutSwitchingOpensOnlyOnRelease() {
+        Bar bar = bar();
+        bar.open(0);
+        bar.view.onPreDraw();
+        bar.opened.clear();
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(0), bar.centerY());
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(1), bar.centerY());
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS * 2, bar.centerX(2), bar.centerY());
+        Assert.assertEquals(Collections.emptyList(), bar.opened);
+        bar.send(MotionEvent.ACTION_UP, GESTURE_MS * 3, bar.centerX(2), bar.centerY());
+        Assert.assertEquals(List.of(2), bar.opened);
+    }
+
+    @Test
+    public void switchingWhileDraggingKeepsIndicatorUnderFingerWhenHostSelects() {
+        Bar bar = bar();
+        bar.open(0);
+        bar.view.onPreDraw();
+        bar.view.setSwitchesWhileDragging(true);
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(0), bar.centerY());
+        bar.send(MotionEvent.ACTION_MOVE, GESTURE_MS, bar.centerX(2), bar.centerY());
+        bar.open(1);
+        bar.view.onPreDraw();
+        Assert.assertEquals(bar.centerX(2), bar.view.indicatorTarget().centerX(), POSITION_TOLERANCE_PX);
+    }
+
+    @Test
     public void dragReleasedOnActionItemOpensIt() {
         Bar bar = bar();
         FloatingNavigationView.markAction(bar.row.getChildAt(1), true);

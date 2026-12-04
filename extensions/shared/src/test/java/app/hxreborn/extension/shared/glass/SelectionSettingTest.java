@@ -36,12 +36,40 @@ import org.robolectric.annotation.Config;
 public class SelectionSettingTest {
 
     @Test
-    public void unpatchedPreferencesReadAsEnabled() {
+    public void unpatchedPreferencesReadAsTheirDefaults() {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
 
         for (SelectionSetting selection : SelectionSetting.values()) {
-            Assert.assertTrue(selection.isEnabled(activity));
+            Assert.assertEquals(selection.isEnabledByDefault(), selection.isEnabled(activity));
         }
+    }
+
+    @Test
+    public void switchingWhileDraggingIsOffByDefault() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        Assert.assertFalse(SelectionSetting.SWITCH_WHILE_DRAGGING.isEnabledByDefault());
+        Assert.assertFalse(SelectionSetting.SWITCH_WHILE_DRAGGING.isActive(activity));
+    }
+
+    @Test
+    public void switchingWhileDraggingDescriptionWarnsOfJumpyTabs() {
+        Assert.assertEquals("Opens each tab as the selection crosses it. Some tabs may feel jumpy.",
+                SelectionSetting.SWITCH_WHILE_DRAGGING.description());
+    }
+
+    @Test
+    public void everyOtherSelectionSettingIsOnByDefault() {
+        for (SelectionSetting selection : SelectionSetting.values()) {
+            if (selection != SelectionSetting.SWITCH_WHILE_DRAGGING) {
+                Assert.assertTrue(selection.isEnabledByDefault());
+            }
+        }
+    }
+
+    @Test
+    public void switchingWhileDraggingRowSitsUnderSwipe() {
+        Assert.assertEquals(SelectionSetting.SWIPE.ordinal() + 1, SelectionSetting.SWITCH_WHILE_DRAGGING.ordinal());
     }
 
     @Test
