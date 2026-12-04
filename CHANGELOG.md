@@ -1,3 +1,10 @@
+## [1.98.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.98.0-dev.2...v1.98.0-dev.3) (2026-12-04)
+
+### Bug Fixes
+
+* **Shared - Floating navigation bar:** match app menu switch style ([61f159c](https://github.com/hxreborn/morphe-patches/commit/61f159c829a3f38e61bc3cf7c9701a4381615149))
+* **Shared - Floating navigation bar:** require swipe for drag switching ([12d1901](https://github.com/hxreborn/morphe-patches/commit/12d19017204b63577bdb835f149b4a5a7948952f)), closes [#1315](https://github.com/hxreborn/morphe-patches/issues/1315)
+
 ## [1.98.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.98.0-dev.1...v1.98.0-dev.2) (2026-12-04)
 
 ### New Features
