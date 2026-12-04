@@ -11,5 +11,6 @@ app/hxreborn/extension/shared/glass/NavigationBarPage
 app/hxreborn/extension/shared/glass/NavigationBarPage$Builder
 app/hxreborn/extension/shared/glass/NavigationBarRows
 app/hxreborn/extension/shared/glass/NavigationTabs
+app/hxreborn/extension/shared/glass/Spring
 app/hxreborn/extension/shared/glass/TabIndicator
 app/hxreborn/extension/shared/glass/TabRowFactory

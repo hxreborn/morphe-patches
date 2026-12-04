@@ -213,7 +213,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     protected void onDetachedFromWindow() {
         getViewTreeObserver().removeOnScrollChangedListener(this.scrollListener);
         getViewTreeObserver().removeOnPreDrawListener(this);
-        this.indicator.cancel();
+        this.indicator.jumpToTarget();
         this.source = null;
         super.onDetachedFromWindow();
     }
@@ -397,6 +397,8 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         final int barLeft = (getMeasuredWidth() - navigation.getMeasuredWidth()) / 2;
         navigation.layout(barLeft, 0, barLeft + navigation.getMeasuredWidth(), navigation.getMeasuredHeight());
         this.surface.setSize(navigation.getWidth(), navigation.getHeight());
+        this.indicator.setBarBounds(navigation.getLeft(), navigation.getTop(), navigation.getRight(),
+                navigation.getBottom());
     }
 
     @Override
@@ -443,8 +445,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
                 return true;
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
-                this.pressed = false;
-                this.activePointer = MotionEvent.INVALID_POINTER_ID;
+                release();
                 return false;
             default:
                 return false;
@@ -516,6 +517,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         if (item != null) {
             this.indicator.slideTo(boundsOf(item));
         }
+        this.indicator.press();
     }
 
     private void follow(float x) {
@@ -525,7 +527,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         final float center = Math.max(navigation.getLeft() + this.indicatorInset + half,
                 Math.min(navigation.getRight() - this.indicatorInset - half, x));
         this.indicatorBounds.set(center - half, target.top, center + half, target.bottom);
-        this.indicator.jumpTo(this.indicatorBounds);
+        this.indicator.slideTo(this.indicatorBounds);
         if (this.dragging) {
             switchTo(nearestItem(x));
         }
@@ -546,6 +548,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         this.dragging = false;
         this.pressedItem = null;
         this.switchedItem = null;
+        this.indicator.release();
         invalidate();
     }
 

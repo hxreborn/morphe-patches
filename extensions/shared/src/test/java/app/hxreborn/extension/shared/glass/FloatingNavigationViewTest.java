@@ -23,20 +23,27 @@ package app.hxreborn.extension.shared.glass;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
+import android.app.Activity;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.os.Looper;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
 @RunWith(RobolectricTestRunner.class)
@@ -62,6 +69,10 @@ public class FloatingNavigationViewTest {
     private static final int GAP_PX = 60;
 
     private static final long GESTURE_MS = 300;
+
+    private static final long TAP_MS = 50;
+
+    private static final long LONG_PRESS_MARGIN_MS = 100;
 
     @Test
     public void raiseTintWhenRequestedBlurCannotDraw() {
@@ -187,8 +198,45 @@ public class FloatingNavigationViewTest {
         Assert.assertEquals(List.of(1), bar.opened);
     }
 
+    @Test
+    public void tapOpensPressedTab() {
+        Bar bar = attachedBar();
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(2), bar.centerY());
+        bar.send(MotionEvent.ACTION_UP, TAP_MS, bar.centerX(2), bar.centerY());
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        Assert.assertEquals(List.of(2), bar.opened);
+    }
+
+    @Test
+    public void longPressReachesTabWithoutOpeningIt() {
+        Bar bar = attachedBar();
+        List<Integer> longPressed = new ArrayList<>();
+        bar.row.getChildAt(1).setOnLongClickListener((pressed) -> longPressed.add(1));
+        final long heldMs = ViewConfiguration.getLongPressTimeout() + LONG_PRESS_MARGIN_MS;
+        bar.send(MotionEvent.ACTION_DOWN, 0, bar.centerX(1), bar.centerY());
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(heldMs, TimeUnit.MILLISECONDS);
+        bar.send(MotionEvent.ACTION_UP, heldMs, bar.centerX(1), bar.centerY());
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        Assert.assertEquals(List.of(1), longPressed);
+        Assert.assertEquals(Collections.emptyList(), bar.opened);
+    }
+
+    @Test
+    public void accessibilityClickOpensTab() {
+        Bar bar = bar();
+        bar.row.getChildAt(2).performAccessibilityAction(AccessibilityNodeInfo.ACTION_CLICK, null);
+        Assert.assertEquals(List.of(2), bar.opened);
+    }
+
     private static Bar bar() {
         return new Bar();
+    }
+
+    private static Bar attachedBar() {
+        Bar bar = new Bar();
+        Robolectric.buildActivity(Activity.class).setup().get().setContentView((View) bar.view.getParent());
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        return bar;
     }
 
     private static final class Bar {
