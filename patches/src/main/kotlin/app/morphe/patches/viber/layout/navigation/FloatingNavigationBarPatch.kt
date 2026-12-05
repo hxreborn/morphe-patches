@@ -178,8 +178,8 @@ val floatingNavigationBarPatch: Patch = patch(
             }
         }
 
-        HomeActivityOnCreateFingerprint.match().swapLayout("homeLayout")
-        InflateHomeTabsFingerprint.match().swapLayout("itemLayout")
+        HomeActivityOnCreateFingerprint.match().swapLayout("$EXTENSION_CLASS->homeLayout(I)I")
+        InflateHomeTabsFingerprint.match().swapLayout("$EXTENSION_CLASS->itemLayout(I)I")
         BindHomeTabsFingerprint.method.addInstruction(
             0,
             "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->attach(Landroid/view/View;)V",
@@ -239,13 +239,13 @@ private fun floatBarOverContent(document: Document) {
     glass.appendChild(bar)
 }
 
-private fun Match.swapLayout(hook: String) {
+private fun Match.swapLayout(hookDescriptor: String) {
     val layoutIndex = instructionMatches.first().index
     val layout = method.getInstruction<OneRegisterInstruction>(layoutIndex).registerA
     method.addInstructions(
         layoutIndex + 1,
         """
-            invoke-static { v$layout }, $EXTENSION_CLASS->$hook(I)I
+            invoke-static { v$layout }, $hookDescriptor
             move-result v$layout
         """,
     )
