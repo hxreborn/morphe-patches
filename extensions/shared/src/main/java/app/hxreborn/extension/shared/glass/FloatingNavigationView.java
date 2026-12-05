@@ -132,6 +132,8 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     private final Rect itemBounds = new Rect();
 
+    private final TabBadges badges = new TabBadges();
+
     private final Rect contentBounds = new Rect();
 
     private final RectF indicatorBounds = new RectF();
@@ -240,6 +242,10 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     }
 
     private static int labelId() {
+        return 0;
+    }
+
+    private static int badgeId() {
         return 0;
     }
 
@@ -591,21 +597,37 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         this.indicator.draw(canvas);
         final int tabs = (this.accent != 0) ? canvas.saveLayer(null, this.accentPaint) : canvas.save();
         for (View item : this.tabs.items()) {
-            final Rect bounds = itemRect(item);
-            if (item.getVisibility() != View.VISIBLE || bounds.right <= this.lensBounds.left
-                    || bounds.left >= this.lensBounds.right) {
-                continue;
-            }
-            final float centred = Math.max(0f,
-                    1f - Math.abs(this.lensBounds.centerX() - bounds.exactCenterX()) / (bounds.width() / 2f));
-            final float magnification = 1f + (LENS_MAGNIFICATION - 1f) * press * centred;
             final int save = canvas.save();
-            canvas.translate(bounds.left, bounds.top);
-            canvas.scale(magnification, magnification, bounds.width() / 2f, bounds.height() / 2f);
-            item.draw(canvas);
+            if (magnifyUnderLens(canvas, item, press)) {
+                canvas.translate(this.itemBounds.left, this.itemBounds.top);
+                item.draw(canvas);
+            }
             canvas.restoreToCount(save);
         }
         canvas.restoreToCount(tabs);
+        if (badgeId() == 0 || this.accent == 0) {
+            return;
+        }
+        for (View item : this.tabs.items()) {
+            final int save = canvas.save();
+            if (magnifyUnderLens(canvas, item, press)) {
+                this.badges.draw(canvas, this, item, badgeId());
+            }
+            canvas.restoreToCount(save);
+        }
+    }
+
+    private boolean magnifyUnderLens(Canvas canvas, View item, float press) {
+        final Rect bounds = itemRect(item);
+        if (item.getVisibility() != View.VISIBLE || bounds.right <= this.lensBounds.left
+                || bounds.left >= this.lensBounds.right) {
+            return false;
+        }
+        final float centred = Math.max(0f,
+                1f - Math.abs(this.lensBounds.centerX() - bounds.exactCenterX()) / (bounds.width() / 2f));
+        final float magnification = 1f + (LENS_MAGNIFICATION - 1f) * press * centred;
+        canvas.scale(magnification, magnification, bounds.exactCenterX(), bounds.exactCenterY());
+        return true;
     }
 
     private void drawSurface(Canvas canvas, View navigation, float press) {
@@ -635,6 +657,12 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         canvas.translate(navigation.getLeft(), navigation.getTop());
         navigation.draw(canvas);
         canvas.restoreToCount(save);
+        if (badgeId() == 0) {
+            return;
+        }
+        for (View item : this.tabs.items()) {
+            this.badges.draw(canvas, this, item, badgeId());
+        }
     }
 
     private void scaleBar(Canvas canvas, View navigation, float press) {
