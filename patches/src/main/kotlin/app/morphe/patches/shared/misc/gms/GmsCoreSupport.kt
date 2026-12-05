@@ -18,13 +18,13 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.replaceStrings
 import app.morphe.patcher.string
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.shared.misc.analytics.putApplicationMetaData
 import app.morphe.patches.shared.misc.signature.replaceString
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.patches.shared.misc.smali.toJavaClassName
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
-import org.w3c.dom.Element
 import java.security.MessageDigest
 
 internal const val GMS_CORE_SIGN_IN_CLASS = "Lapp/hxreborn/extension/shared/gms/GmsCoreSignIn;"
@@ -40,12 +40,8 @@ internal val gmsCoreSpoofedSignaturePatch = patch {
             .joinToString("") { "%02x".format(it) }
 
         document("AndroidManifest.xml").use { document ->
-            val application = document.getElementsByTagName("application").item(0)
-
-            val metadata = document.createElement("meta-data") as Element
-            metadata.setAttribute("android:name", "$GMS_CORE_PACKAGE_NAME.SPOOFED_PACKAGE_SIGNATURE")
-            metadata.setAttribute("android:value", certificateSha1)
-            application.appendChild(metadata)
+            document.putApplicationMetaData("$GMS_CORE_PACKAGE_NAME.SPOOFED_PACKAGE_SIGNATURE", certificateSha1)
+            document.putApplicationMetaData("$GMS_CORE_PACKAGE_NAME.SPOOFED_PACKAGE_NAME", packageMetadata.packageName)
         }
     }
 }
