@@ -78,7 +78,8 @@ public final class PassSettings implements AppSettings {
         if (AutofillConfirmGate.isPatched()) {
             rows.add(screen.patchSwitchRow(PatchesIcons.SHIELD, bypassAutofillConfirmationName(),
                     bypassAutofillConfirmationDescription(), AutofillConfirmGate.isSkipEnabled(),
-                    screen.setting(AutofillConfirmGate.SKIP_KEY, RestartPolicy.LIVE, AutofillConfirmGate::isSkipEnabled),
+                    screen.setting(AutofillConfirmGate.SKIP_KEY, RestartPolicy.LIVE,
+                            AutofillConfirmGate::isSkipEnabled),
                     AutofillConfirmGate::setSkipEnabled));
         }
     }
