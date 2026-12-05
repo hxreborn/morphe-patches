@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.98.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**699 patches** across **226 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.98.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**703 patches** across **227 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -801,15 +801,15 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.1.4 |
-| :---: |
+| 5.1.4 | 5.2.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
-| <a id="clip-studio-paint-lower-android-requirement"></a>[**Lower Android requirement**](patches/src/main/kotlin/app/morphe/patches/clipstudiopaint/misc/compatibility/Android12SupportPatch.kt) | Lowers the minimum Android version to Android 12. |
-| <a id="clip-studio-paint-open-drawing-on-launch"></a>[**Open drawing on launch**](patches/src/main/kotlin/app/morphe/patches/clipstudiopaint/misc/launch/OpenDrawingOnLaunchPatch.kt) | Opens the selected Studio or Simple Mode workspace on launch. |
-| <a id="clip-studio-paint-skip-plan-selection"></a>[**Skip plan selection**](patches/src/main/kotlin/app/morphe/patches/clipstudiopaint/misc/launch/SkipPlanSelectionPatch.kt) | Opens the app in doodle mode without showing the plan selection screen. Log in from the home screen to use a plan. |
-| <a id="clip-studio-paint-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/clipstudiopaint/misc/premium/UnlockPremiumPatch.kt) | Removes the monthly drawing time limit. Unlocks saving and exporting in doodle mode and full-length timelapse export with an optional logo. |
+| <a id="clip-studio-paint-lower-android-requirement"></a>**Lower Android requirement** | Lowers the minimum Android version to Android 12. |
+| <a id="clip-studio-paint-open-drawing-on-launch"></a>**Open drawing on launch** | Opens the selected Studio or Simple Mode workspace on launch. |
+| <a id="clip-studio-paint-skip-plan-selection"></a>**Skip plan selection** | Opens the app in doodle mode without showing the plan selection screen. Log in from the home screen to use a plan. |
+| <a id="clip-studio-paint-unlock-premium"></a>**Unlock premium** | Removes the monthly drawing time limit. Unlocks saving and exporting in doodle mode and full-length timelapse export with an optional logo. |
 
 ---
 
@@ -1265,6 +1265,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="glass-widgets-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/glasswidgets/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro widgets, glass styles and settings and removes ads. |
+
+---
+
+## Glassify (com.mahmoudzadah.glassifywidgets)
+
+<img src="https://publicmetadata.co.uk/com.mahmoudzadah.glassifywidgets" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.7.2 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="glassify-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/glassify/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
+| <a id="glassify-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/glassify/misc/premium/UnlockProPatch.kt) | Unlocks all widgets and glass styles and removes ads. |
 
 ---
 
@@ -2918,6 +2934,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-pass-m3e-loading-indicator"></a>[**M3E loading indicator**](patches/src/main/kotlin/app/morphe/patches/protonpass/misc/loadingindicator/LoadingIndicatorPatch.kt) | Shows the pull to refresh indicator as the Material 3 Expressive shape-morphing loading indicator. |
 | <a id="proton-pass-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonpass/misc/theme/MaterialSwitchesPatch.kt) | Shows switches in the Material 3 style with check and close icons. |
 | <a id="proton-pass-remove-free-accounts-limit"></a>[**Remove free accounts limit**](patches/src/main/kotlin/app/morphe/patches/protonpass/account/RemoveFreeAccountsLimitPatch.kt) | Removes the limit on signed-in free accounts. |
+| <a id="proton-pass-skip-autofill-confirmation"></a>[**Skip autofill confirmation**](patches/src/main/kotlin/app/morphe/patches/protonpass/autofill/SkipAutofillConfirmationPatch.kt) | Autofills website logins into apps without the confirmation dialog. Turn it on in the patches menu. Apps posing as a known browser still ask. |
 
 ---
 
@@ -2942,6 +2959,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-pass-f-droid-m3e-loading-indicator"></a>**M3E loading indicator** | Shows the pull to refresh indicator as the Material 3 Expressive shape-morphing loading indicator. |
 | <a id="proton-pass-f-droid-material-3-switches"></a>**Material 3 switches** | Shows switches in the Material 3 style with check and close icons. |
 | <a id="proton-pass-f-droid-remove-free-accounts-limit"></a>**Remove free accounts limit** | Removes the limit on signed-in free accounts. |
+| <a id="proton-pass-f-droid-skip-autofill-confirmation"></a>**Skip autofill confirmation** | Autofills website logins into apps without the confirmation dialog. Turn it on in the patches menu. Apps posing as a known browser still ask. |
 
 ---
 
@@ -3713,13 +3731,14 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="viber-enable-viber-plus-features"></a>[**Enable Viber Plus features**](patches/src/main/kotlin/app/morphe/patches/viber/misc/premium/UnlockViberPlusPatch.kt) | Enables Viber Plus app icons and the typing privacy switch. The Plus badge and Invisible Mode need a paid subscription. |
 | <a id="viber-explain-google-drive-errors"></a>[**Explain Google Drive errors**](patches/src/main/kotlin/app/morphe/patches/viber/misc/drive/ExplainDriveErrorsPatch.kt) | Shows how to fix Google Drive backup and restore errors when GmsCore support is not applied. |
 | <a id="viber-filter-business-chats"></a>[**Filter business chats**](patches/src/main/kotlin/app/morphe/patches/viber/layout/business/FilterBusinessChatsPatch.kt) | Filters selected business chats after reading and removes inbox discovery prompts. Shows unread chats and verification-code chats. |
+| <a id="viber-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/viber/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="viber-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires GmsCore to be installed. |
 | <a id="viber-hide-more-screen-items"></a>[**Hide More screen items**](patches/src/main/kotlin/app/morphe/patches/viber/layout/more/HideMoreItemsPatch.kt) | Hides selected entries from the main screen and More screen.<br><sub>Options: Hide About and FAQ, Hide Business Account, Hide Caller ID, +11 more</sub> |
 | <a id="viber-hide-polish-message"></a>[**Hide Polish message**](patches/src/main/kotlin/app/morphe/patches/viber/layout/polish/HidePolishMessagePatch.kt) | Hides the AI Polish message button above the message input. |
 | <a id="viber-hide-viber-out-and-channel-promotions"></a>[**Hide Viber Out and channel promotions**](patches/src/main/kotlin/app/morphe/patches/viber/layout/promotions/HidePromotionsPatch.kt) | Hides the Viber Out banners and intro on the Calls tab and the channel and bot suggestions in the chat list. |
 | <a id="viber-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/viber/ads/HideAdsPatch.kt) | Hides ads in the chat list, the More screen, Explore, search and after calls. |
 | <a id="viber-hide-image-remix"></a>[**Hide image remix**](patches/src/main/kotlin/app/morphe/patches/viber/layout/remix/HideImageRemixPatch.kt) | Hides Remix actions and the Remix introduction popup on images. |
-| <a id="viber-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/viber/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the selected tabs from the bottom navigation bar.<br><sub>Options: Hide Calls, Hide ChatGPT, Hide Explore, +3 more</sub> |
+| <a id="viber-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/viber/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the chosen tabs from the bottom bar. |
 | <a id="viber-ignore-accents-in-contact-search"></a>[**Ignore accents in contact search**](patches/src/main/kotlin/app/morphe/patches/viber/misc/contactsearch/IgnoreAccentsInContactSearchPatch.kt) | Matches accented contact names when the search has no accents. |
 | <a id="viber-keep-deleted-messages"></a>[**Keep deleted messages**](patches/src/main/kotlin/app/morphe/patches/viber/misc/keepdeleted/KeepDeletedMessagesPatch.kt) | Keeps incoming messages the sender deleted for everyone and marks them as deleted. Wins over Remove deleted message notices for those messages. |
 | <a id="viber-link-as-secondary-device"></a>[**Link as secondary device**](patches/src/main/kotlin/app/morphe/patches/viber/misc/secondary/LinkAsSecondaryDevicePatch.kt) | Links to your main Viber phone. |

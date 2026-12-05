@@ -1,3 +1,26 @@
+## [1.98.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.98.0-dev.3...v1.98.0-dev.4) (2026-12-05)
+
+### Bug Fixes
+
+* **AliExpress - Collect daily coins:** report interrupted browse rounds ([0b8d6a1](https://github.com/hxreborn/morphe-patches/commit/0b8d6a14ed4eb8e5e03c30f2a444f419a20f242f))
+* **PCAPdroid - Unlock premium:** stop crash after tutorial ([78c3130](https://github.com/hxreborn/morphe-patches/commit/78c313075a7affe76392562e6e38291c24ee9454)), closes [#1317](https://github.com/hxreborn/morphe-patches/issues/1317)
+* **Shared - Floating navigation bar:** keep tab badges untinted ([ad83aee](https://github.com/hxreborn/morphe-patches/commit/ad83aee479b0f7cf54f85cf2b1045a76f89a37b4))
+* **Shared - GmsCore support:** allow Google sign-in in clones ([26fcdcd](https://github.com/hxreborn/morphe-patches/commit/26fcdcdd10293320d44f00ea456d558da4f4dcba)), closes [#1328](https://github.com/hxreborn/morphe-patches/issues/1328)
+* **Viber - Floating navigation bar:** name layout hooks in full ([110e8e8](https://github.com/hxreborn/morphe-patches/commit/110e8e8b735db2ca35dee027f88764cbd064d89b))
+
+### New Features
+
+* **Glassify - Disable tracking:** stop analytics and crash reports ([404429a](https://github.com/hxreborn/morphe-patches/commit/404429a61e3978ae40bc8642911478a048040c12))
+* **Glassify - Unlock Pro:** unlock all widgets and styles, remove ads ([40a4c11](https://github.com/hxreborn/morphe-patches/commit/40a4c117e4c154925488168675e034f45797e893))
+* **Proton Pass - Skip autofill confirmation:** skip web login warning ([b0a296e](https://github.com/hxreborn/morphe-patches/commit/b0a296e0f9f3f5300a505e507b8f52dce2698e2d)), closes [#1324](https://github.com/hxreborn/morphe-patches/issues/1324)
+* **Viber - Floating navigation bar:** show tabs in a glass bar ([e60c8cd](https://github.com/hxreborn/morphe-patches/commit/e60c8cd05e6c8182ba26f9a1cc7978fb4eb3cd59))
+* **Viber - Patches menu:** add Bulgarian translation ([e3cc328](https://github.com/hxreborn/morphe-patches/commit/e3cc328856538e41b2c22c844664009d584ad28b))
+
+### Updated App Support
+
+* **Clip Studio Paint:** add support for `5.2.0` ([ee3041e](https://github.com/hxreborn/morphe-patches/commit/ee3041ef7cc2cc57d30abb922733a379056ef60c)), closes [#1300](https://github.com/hxreborn/morphe-patches/issues/1300)
+* **Notesnook:** add support for the GitHub release of `3.4.17` ([ee2f4de](https://github.com/hxreborn/morphe-patches/commit/ee2f4decf0c40e38c071257e585499ec2279954f)), closes [#1313](https://github.com/hxreborn/morphe-patches/issues/1313)
+
 ## [1.98.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.98.0-dev.2...v1.98.0-dev.3) (2026-12-04)
 
 ### Bug Fixes
