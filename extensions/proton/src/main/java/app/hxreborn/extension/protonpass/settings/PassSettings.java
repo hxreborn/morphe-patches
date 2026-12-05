@@ -29,7 +29,7 @@ import android.view.View;
 import app.hxreborn.extension.proton.settings.AppSettings;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
-import app.hxreborn.extension.protonpass.autofill.AutofillConfirmGate;
+import app.hxreborn.extension.protonpass.autofill.AutofillConfirmation;
 import app.hxreborn.extension.protonpass.layout.LayoutComponents;
 import app.hxreborn.extension.protonpass.navigationbar.NavigationBarAutoHide;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -53,11 +53,7 @@ public final class PassSettings implements AppSettings {
         return null;
     }
 
-    public static String bypassAutofillConfirmationName() {
-        return null;
-    }
-
-    public static String bypassAutofillConfirmationDescription() {
+    public static String skipAutofillConfirmationName() {
         return null;
     }
 
@@ -75,12 +71,11 @@ public final class PassSettings implements AppSettings {
 
     @Override
     public void generalRows(SettingsScreen screen, List<View> rows) {
-        if (AutofillConfirmGate.isPatched()) {
-            rows.add(screen.patchSwitchRow(PatchesIcons.SHIELD, bypassAutofillConfirmationName(),
-                    bypassAutofillConfirmationDescription(), AutofillConfirmGate.isSkipEnabled(),
-                    screen.setting(AutofillConfirmGate.SKIP_KEY, RestartPolicy.LIVE,
-                            AutofillConfirmGate::isSkipEnabled),
-                    AutofillConfirmGate::setSkipEnabled));
+        if (AutofillConfirmation.isPatched()) {
+            rows.add(screen.patchSwitchRow(PatchesIcons.FAST_FORWARD, skipAutofillConfirmationName(),
+                    "Autofills web logins without asking.", AutofillConfirmation.isSkipEnabled(),
+                    screen.setting(AutofillConfirmation.KEY, RestartPolicy.LIVE, AutofillConfirmation::isSkipEnabled),
+                    AutofillConfirmation::setSkipEnabled));
         }
     }
 
@@ -113,8 +108,8 @@ public final class PassSettings implements AppSettings {
     @Override
     public Map<String, String> appliedPatchIcons() {
         final Map<String, String> icons = new LinkedHashMap<>();
-        if (AutofillConfirmGate.isPatched()) {
-            icons.put(bypassAutofillConfirmationName(), PatchesIcons.SHIELD);
+        if (AutofillConfirmation.isPatched()) {
+            icons.put(skipAutofillConfirmationName(), PatchesIcons.FAST_FORWARD);
         }
         if (NavigationBarAutoHide.isPatched()) {
             icons.put(hideNavigationBarOnScrollName(), PatchesIcons.SWIPE_VERTICAL);
