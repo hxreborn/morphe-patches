@@ -67,15 +67,17 @@ public final class EditHistory {
     public static void recordEdit(long messageToken, String body, String description, long editToken, long editDate) {
         MessageBeforeEdit before = BEFORE_EDIT.get();
         BEFORE_EDIT.remove();
-        if (before == null || before.messageToken != messageToken || editToken == UNSENT_EDIT_TOKEN) {
-            return;
-        }
-        List<EditVersion> versions = before.versionsAfter(body, description, editToken, editDate);
         EditHistoryStore store = store();
-        if (versions.isEmpty() || store == null) {
+        if (before == null || before.messageToken != messageToken || store == null) {
             return;
         }
-        store.add(messageToken, versions);
+        List<EditVersion> stored = store.readVersions(messageToken);
+        EditVersion latestStored = stored.isEmpty() ? null : stored.get(stored.size() - 1);
+        long storedToken = (editToken != UNSENT_EDIT_TOKEN) ? editToken : before.tokenAfter(latestStored);
+        List<EditVersion> versions = before.versionsAfter(body, description, storedToken, editDate, latestStored);
+        if (!versions.isEmpty()) {
+            store.add(messageToken, versions);
+        }
     }
 
     public static void recordOlderEdit(long messageToken, long lastEditToken, long editToken, String text,

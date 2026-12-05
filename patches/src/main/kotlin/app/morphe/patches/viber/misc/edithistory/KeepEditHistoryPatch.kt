@@ -53,8 +53,8 @@ private const val ORDER_READ_FILTER = 5
 @Suppress("unused")
 val keepEditHistoryPatch: Patch = patch(
     name = "Keep edit history",
-    description = "Keeps earlier versions of messages that other people edit and adds Edit history to the " +
-        "message menu. Saves the versions on this device, outside Viber backups.",
+    description = "Keeps earlier versions of messages that you or other people edit and adds Edit history to " +
+        "the message menu. Saves the versions on this device, outside Viber backups.",
 ) {
     compatibleWith(AppCompatibilities.VIBER)
     dependsOn(viberKeepEditHistoryExtensionPatch, spoofSignaturePatch, patchesSettingsPatch)

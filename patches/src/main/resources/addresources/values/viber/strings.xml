@@ -65,7 +65,7 @@
   <string name="hx_patch_description_hide_navigation_buttons">Hides the chosen tabs from the bottom bar.</string>
   <string name="hx_patch_description_ignore_accents_in_contact_search">Matches accented contact names when the search has no accents.</string>
   <string name="hx_patch_description_keep_deleted_messages">Keeps incoming messages the sender deleted for everyone and marks them as deleted. Wins over Remove deleted message notices for those messages.</string>
-  <string name="hx_patch_description_keep_edit_history">Keeps earlier versions of messages that other people edit and adds Edit history to the message menu. Saves the versions on this device, outside Viber backups.</string>
+  <string name="hx_patch_description_keep_edit_history">Keeps earlier versions of messages that you or other people edit and adds Edit history to the message menu. Saves the versions on this device, outside Viber backups.</string>
   <string name="hx_patch_description_link_as_secondary_device">Links to your main Viber phone.</string>
   <string name="hx_patch_description_raise_folder_limit">Allows up to 10 chat folders.</string>
   <string name="hx_patch_description_remove_caller_id_prompts">Removes Caller ID introduction sheets and the Calls tab banner.</string>

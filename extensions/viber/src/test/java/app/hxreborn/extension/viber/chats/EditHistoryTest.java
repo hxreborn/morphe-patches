@@ -24,6 +24,8 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import android.app.Activity;
@@ -71,6 +73,8 @@ public final class EditHistoryTest {
     private static final String FIRST_EDIT_TEXT = "see you at six";
 
     private static final String SECOND_EDIT_TEXT = "see you at seven";
+
+    private static final String THIRD_EDIT_TEXT = "see you at eight";
 
     private static final String MEDIA_BODY = "content://media/1";
 
@@ -190,12 +194,88 @@ public final class EditHistoryTest {
     }
 
     @Test
-    public void unsentEditStoresNothing() {
+    public void unsentEditStoresOriginalAndEdit() {
         // when
         edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, UNSENT_EDIT_TOKEN, FIRST_EDIT_DATE);
 
         // then
-        Assert.assertFalse(EditHistory.hasHistory(MESSAGE_TOKEN));
+        assertTexts(ORIGINAL_TEXT, FIRST_EDIT_TEXT);
+        List<EditVersion> versions = versions(MESSAGE_TOKEN);
+        Assert.assertTrue(versions.get(0).isOriginal());
+        Assert.assertFalse(versions.get(1).isOriginal());
+        Assert.assertEquals(FIRST_EDIT_DATE, versions.get(1).date);
+    }
+
+    @Test
+    public void unsentEditAfterSentOneKeepsEachTextOnce() {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, UNSENT_EDIT_TOKEN, FIRST_EDIT_DATE);
+
+        // when
+        edit(FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, SECOND_EDIT_TEXT, UNSENT_EDIT_TOKEN, SECOND_EDIT_DATE);
+
+        // then
+        assertTexts(ORIGINAL_TEXT, FIRST_EDIT_TEXT, SECOND_EDIT_TEXT);
+    }
+
+    @Test
+    public void unsentEditsInARowFollowInOrder() {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, UNSENT_EDIT_TOKEN, FIRST_EDIT_DATE);
+
+        // when
+        edit(FIRST_EDIT_TEXT, EditVersion.ORIGINAL_TOKEN, SECOND_EDIT_TEXT, UNSENT_EDIT_TOKEN, SECOND_EDIT_DATE);
+
+        // then
+        assertTexts(ORIGINAL_TEXT, FIRST_EDIT_TEXT, SECOND_EDIT_TEXT);
+    }
+
+    @Test
+    public void unsentEditFollowsReceivedEdit() {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, FIRST_EDIT_DATE);
+
+        // when
+        edit(FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, SECOND_EDIT_TEXT, UNSENT_EDIT_TOKEN, SECOND_EDIT_DATE);
+
+        // then
+        assertTexts(ORIGINAL_TEXT, FIRST_EDIT_TEXT, SECOND_EDIT_TEXT);
+    }
+
+    @Test
+    public void receivedEditFollowsUnsentEdit() {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, UNSENT_EDIT_TOKEN, FIRST_EDIT_DATE);
+
+        // when
+        edit(FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, SECOND_EDIT_TEXT, SECOND_EDIT_TOKEN, SECOND_EDIT_DATE);
+
+        // then
+        assertTexts(ORIGINAL_TEXT, FIRST_EDIT_TEXT, SECOND_EDIT_TEXT);
+    }
+
+    @Test
+    public void unsentEditBackToOriginalTextIsStored() {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, UNSENT_EDIT_TOKEN, FIRST_EDIT_DATE);
+
+        // when
+        edit(FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, ORIGINAL_TEXT, UNSENT_EDIT_TOKEN, SECOND_EDIT_DATE);
+
+        // then
+        assertTexts(ORIGINAL_TEXT, FIRST_EDIT_TEXT, ORIGINAL_TEXT);
+    }
+
+    @Test
+    public void unsentEditFollowsUnseenEdit() {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, FIRST_EDIT_DATE);
+
+        // when
+        edit(SECOND_EDIT_TEXT, SECOND_EDIT_TOKEN, THIRD_EDIT_TEXT, UNSENT_EDIT_TOKEN, SECOND_EDIT_DATE);
+
+        // then
+        assertTexts(ORIGINAL_TEXT, FIRST_EDIT_TEXT, SECOND_EDIT_TEXT, THIRD_EDIT_TEXT);
     }
 
     @Test
@@ -445,6 +525,14 @@ public final class EditHistoryTest {
 
     private static Activity activity() {
         return Robolectric.buildActivity(Activity.class).setup().get();
+    }
+
+    private static void assertTexts(String... expected) {
+        List<String> texts = new ArrayList<>();
+        for (EditVersion version : versions(MESSAGE_TOKEN)) {
+            texts.add(version.text);
+        }
+        Assert.assertEquals(Arrays.asList(expected), texts);
     }
 
     private static List<EditVersion> versions(long messageToken) {

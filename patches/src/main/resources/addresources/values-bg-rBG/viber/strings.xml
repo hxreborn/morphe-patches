@@ -65,7 +65,7 @@
   <string name="hx_patch_description_hide_navigation_buttons">Скрива избраните раздели от долната лента.</string>
   <string name="hx_patch_description_ignore_accents_in_contact_search">Намира контакти с ударения или диакритика в името, когато търсенето е без тях.</string>
   <string name="hx_patch_description_keep_deleted_messages">Запазва входящите съобщения, които подателят е изтрил за всички, и ги маркира като изтрити. За тези съобщения има предимство пред \"Премахване на бележките за изтрити съобщения\".</string>
-  <string name="hx_patch_description_keep_edit_history">Запазва по-ранните версии на съобщенията, които други хора редактират, и добавя \"История на редакциите\" в менюто на съобщението. Пази версиите на това устройство, извън резервните копия на Viber.</string>
+  <string name="hx_patch_description_keep_edit_history">Запазва по-ранните версии на съобщенията, които ти или други хора редактирате, и добавя \"История на редакциите\" в менюто на съобщението. Пази версиите на това устройство, извън резервните копия на Viber.</string>
   <string name="hx_patch_description_link_as_secondary_device">Свързва се с основния ти телефон с Viber.</string>
   <string name="hx_patch_description_raise_folder_limit">Позволява до 10 папки с чатове.</string>
   <string name="hx_patch_description_remove_caller_id_prompts">Премахва въвеждащите прозорци на Разпознаване на обаждането и банера в раздела Обаждания.</string>

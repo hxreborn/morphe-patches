@@ -45,14 +45,23 @@ final class MessageBeforeEdit {
         this.date = (editToken == EditVersion.ORIGINAL_TOKEN) ? sentDate : EditVersion.UNKNOWN_DATE;
     }
 
-    List<EditVersion> versionsAfter(String body, String description, long editToken, long editDate) {
+    List<EditVersion> versionsAfter(String body, String description, long editToken, long editDate,
+            EditVersion latestStored) {
         boolean captionEdit = Objects.equals(this.body, body);
         EditVersion previous = new EditVersion(this.editToken, captionEdit ? this.description : this.body, this.date);
         EditVersion edited = new EditVersion(editToken, captionEdit ? description : body, editDate);
         if (previous.text.equals(edited.text)) {
             return Collections.emptyList();
         }
+        if (latestStored != null && latestStored.text.equals(previous.text)) {
+            return Collections.singletonList(edited);
+        }
         return Arrays.asList(previous, edited);
+    }
+
+    long tokenAfter(EditVersion latestStored) {
+        long latestToken = (latestStored != null) ? Math.max(latestStored.editToken, this.editToken) : this.editToken;
+        return latestToken + 1;
     }
 
 }
