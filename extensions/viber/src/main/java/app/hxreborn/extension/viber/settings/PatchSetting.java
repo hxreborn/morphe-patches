@@ -41,6 +41,7 @@ public enum PatchSetting {
     RAISE_FOLDER_LIMIT("Folders", "raiseFolderLimit", RestartPolicy.LIVE),
     HIDE_ADS("Ads", "Hide ads", RestartPolicy.LIVE), HIDE_PROMOTIONS("Ads", "hidePromotions", RestartPolicy.REQUIRED),
     HIDE_NAVIGATION_BUTTONS("Navigation", "Hide navigation buttons", RestartPolicy.REQUIRED),
+    FLOATING_NAVIGATION_BAR("Navigation", "floatingNavigationBar", RestartPolicy.ON_LEAVE),
     HIDE_MORE_ITEMS("Navigation", "Hide More screen items", RestartPolicy.LIVE),
     REMOVE_ONLINE_STATUS_LIMIT("Privacy", "removeOnlineStatusLimit", RestartPolicy.LIVE),
     DISAPPEARING_MEDIA_PRIVACY("Privacy", "disappearingMediaPrivacy", RestartPolicy.LIVE),
@@ -85,6 +86,7 @@ public enum PatchSetting {
             case HIDE_PROMOTIONS -> AppliedPatches.hidePromotionsName();
             case HIDE_MORE_ITEMS -> AppliedPatches.hideMoreItemsName();
             case HIDE_NAVIGATION_BUTTONS -> AppliedPatches.hideNavigationButtonsName();
+            case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBarName();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChatsName();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearchName();
             case REMOVE_ONLINE_STATUS_LIMIT -> AppliedPatches.removeOnlineStatusLimitName();
@@ -118,6 +120,7 @@ public enum PatchSetting {
             case HIDE_ADS -> AppliedPatches.hideAdsDescription();
             case HIDE_PROMOTIONS -> AppliedPatches.hidePromotionsDescription();
             case HIDE_NAVIGATION_BUTTONS -> AppliedPatches.hideNavigationButtonsDescription();
+            case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBarDescription();
             case HIDE_MORE_ITEMS -> AppliedPatches.hideMoreItemsDescription();
             case REMOVE_ONLINE_STATUS_LIMIT -> AppliedPatches.removeOnlineStatusLimitDescription();
             case DISABLE_ANALYTICS -> AppliedPatches.disableAnalyticsDescription();
@@ -144,6 +147,7 @@ public enum PatchSetting {
             case HIDE_PROMOTIONS -> AppliedPatches.hidePromotions();
             case HIDE_MORE_ITEMS -> AppliedPatches.hideMoreItems();
             case HIDE_NAVIGATION_BUTTONS -> AppliedPatches.hideNavigationButtons();
+            case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBar();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChats();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearch();
             case REMOVE_ONLINE_STATUS_LIMIT -> AppliedPatches.removeOnlineStatusLimit();

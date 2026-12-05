@@ -31,6 +31,7 @@ import app.morphe.patches.shared.misc.extension.viberSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
+import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 
 private const val PATCHES_MENU = "Lapp/hxreborn/extension/viber/settings/PatchesMenu;"
 
@@ -93,7 +94,7 @@ internal val patchesSettingsPatch = patch {
                 activity.setAttribute("android:theme", ACTIVITY_THEME)
                 application.appendChild(activity)
             }
-            mapOf(
+            val icons = mapOf(
                 "remove_chat_payments" to "money_off",
                 "remove_deleted_message_notices" to "speaker_notes_off",
                 "keep_deleted_messages" to "restore_from_trash",
@@ -103,6 +104,7 @@ internal val patchesSettingsPatch = patch {
                 "disable_ai_features" to "auto_awesome",
                 "hide_ads" to "ad_off", "hide_more_items" to "more_horiz",
                 "hide_navigation_buttons" to "bottom_navigation", "disable_analytics" to "shield",
+                "floating_navigation_bar" to "floating_navigation",
                 "unlock_viber_plus" to "workspace_premium",
                 "unfiled_chats" to "folder_off",
                 "filter_business_chats" to "filter_alt",
@@ -117,7 +119,8 @@ internal val patchesSettingsPatch = patch {
                 "disappearing_media_privacy" to "hourglass_disabled",
                 "reset" to "restart_alt", "patches" to "patches",
                 "back" to "arrow_back",
-            ).forEach { (target, source) ->
+            ) + (FLOATING_BAR_ICONS + listOf("tune", "blur", "opacity", "labels")).associateWith { it }
+            icons.forEach { (target, source) ->
                 val stream = SettingsResources::class.java.getResourceAsStream("/viber/drawable/hx_viber_ic_$source.xml")
                     ?: throw PatchException("No hx_viber_ic_$source drawable in the bundle")
                 stream.use { resourceFile("res/drawable/hx_viber_ic_$target.xml").outputStream().use(it::copyTo) }

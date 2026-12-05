@@ -119,6 +119,8 @@ with tempfile.TemporaryDirectory() as temp:
     generated = readme.split("<!-- PATCHES_START -->")[1].split("<!-- PATCHES_END -->")[0]
     image_lines = [line for line in generated.splitlines() if "<img" in line]
     assert len(image_lines) == 1 and SHOWCASE_IMAGE_PATH in image_lines[0], image_lines
+    showcase = next(line for line in generated.splitlines() if "Available for <a href=" in line)
+    assert ">Showly</a>, <a href=\"PATCHES.md#viber-comvibervoip\">Viber</a> and <a href=" in showcase, showcase
     anchors = heading_anchors(patches_doc)
     links = PATCHES_DOC_LINK.findall(readme)
     assert UNIVERSAL_HEADING_ANCHOR in anchors

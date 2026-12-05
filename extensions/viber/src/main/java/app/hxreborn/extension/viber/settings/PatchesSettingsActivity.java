@@ -21,7 +21,9 @@
 package app.hxreborn.extension.viber.settings;
 
 import java.util.Collection;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
@@ -32,6 +34,7 @@ import android.view.WindowInsets;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
+import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -44,6 +47,8 @@ import app.hxreborn.extension.viber.folders.StartFolder;
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+
+    private static final String NAVIGATION_BAR_ICON = "hx_viber_ic_tune";
 
     private SettingsStyle style;
 
@@ -127,29 +132,34 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 this.style.dp(CONTENT_BOTTOM_PADDING_DP));
 
         String section = null;
-        LinearLayout card = null;
         for (PatchSetting setting : PatchSetting.values()) {
-            if (!setting.applied()) {
-                continue;
-            }
-            if (!setting.section.equals(section)) {
-                if (card != null) {
-                    addSection(column, section, card);
-                }
+            if (setting.applied() && !setting.section.equals(section)) {
                 section = setting.section;
-                card = this.rows.card();
+                LinearLayout card = this.rows.card();
+                addSectionSettings(card, section);
+                addSection(column, section, card);
             }
-            addSetting(card, setting);
-        }
-        if (card != null) {
-            addSection(column, section, card);
         }
         column.addView(this.rows.resetButton(this::confirmReset));
         this.rows.addAboutSection(column, aboutRows());
         return column;
     }
 
+    private void addSectionSettings(LinearLayout card, String section) {
+        for (PatchSetting setting : PatchSetting.values()) {
+            if (setting.applied() && setting.section.equals(section)) {
+                addSetting(card, setting);
+            }
+        }
+    }
+
     private void addSetting(LinearLayout card, PatchSetting setting) {
+        if (setting == PatchSetting.HIDE_NAVIGATION_BUTTONS) {
+            this.rows.choiceRow(card, setting.icon(), setting.title(), setting.description(),
+                    setting(setting.key, setting.restartPolicy, PatchSettings::hiddenTabs),
+                    (change) -> showHiddenTabSelection(setting, change));
+            return;
+        }
         if (setting.choice) {
             this.rows.choiceRow(card, setting.icon(), setting.title(), setting.description(),
                     setting(PatchSettings.START_FOLDER, setting.restartPolicy, PatchSettings::startFolder),
@@ -157,16 +167,30 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             return;
         }
         this.rows.patchSwitchRow(card, setting.icon(), setting.title(), setting.description(),
-                PatchSettings.isEnabled(setting.key),
-                setting(PatchSettings.DISABLED_KEY_PREFIX + setting.key, setting.restartPolicy,
-                        () -> PatchSettings.isEnabled(setting.key)),
-                (enabled) -> PatchSettings.setEnabled(setting.key, enabled));
+                PatchSettings.isEnabled(setting.key), setting(PatchSettings.DISABLED_KEY_PREFIX + setting.key,
+                        setting.restartPolicy, () -> PatchSettings.isEnabled(setting.key)),
+                (enabled) -> {
+                    PatchSettings.setEnabled(setting.key, enabled);
+                    if (setting == PatchSetting.FLOATING_NAVIGATION_BAR) {
+                        card.removeAllViews();
+                        addSectionSettings(card, setting.section);
+                    }
+                });
+        if (setting == PatchSetting.FLOATING_NAVIGATION_BAR && PatchSettings.isEnabled(setting.key)) {
+            this.rows.pageRow(card, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
+                    () -> openNavigationBar(this, this.style, this.rows));
+        }
         if (setting == PatchSetting.FILTER_BUSINESS_CHATS) {
             this.rows.choiceRow(card, "hx_viber_ic_select_business_chats", "Business chats",
                     "Choose chats to filter after reading.", setting(PatchSettings.SELECTED_BUSINESS_CHATS,
                             RestartPolicy.REQUIRED, PatchSettings::selectedBusinessChats),
                     this.businessChatSelection::show);
         }
+    }
+
+    private static void openNavigationBar(PatchesSettingsActivityBase menu,
+            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style,
+            app.hxreborn.extension.shared.patchesmenu.SettingsRows rows) {
     }
 
     @Override
@@ -192,6 +216,34 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 String folderId = StartFolder.folderId(choices.get(index));
                 PatchSettings.setStartFolder(folderId);
                 dialog.dismiss();
+                change.changed();
+            })
+            .setNegativeButton("Cancel", null));
+    }
+
+    private void showHiddenTabSelection(PatchSetting setting, RestartSetting change) {
+        List<HomeTab> tabs = PatchSettings.offeredTabs();
+        Set<HomeTab> saved = PatchSettings.hiddenTabs();
+        Set<HomeTab> hidden = EnumSet.copyOf(saved);
+        String[] labels = new String[tabs.size()];
+        boolean[] checked = new boolean[tabs.size()];
+        for (int index = 0; index < tabs.size(); index++) {
+            labels[index] = tabs.get(index).label();
+            checked[index] = saved.contains(tabs.get(index));
+        }
+        showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(setting.title())
+            .setMultiChoiceItems(labels, checked, (dialog, index, enabled) -> {
+                if (enabled) {
+                    hidden.add(tabs.get(index));
+                } else {
+                    hidden.remove(tabs.get(index));
+                }
+            })
+            .setPositiveButton("Save", (dialog, which) -> {
+                if (hidden.equals(saved)) {
+                    return;
+                }
+                PatchSettings.setHiddenTabs(hidden);
                 change.changed();
             })
             .setNegativeButton("Cancel", null));

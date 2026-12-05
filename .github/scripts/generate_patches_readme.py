@@ -221,6 +221,7 @@ SHOWCASE_APPS = [
     "proton.android.pass",
     "com.tradingview.tradingviewapp",
     "com.michaldrabik.showly2",
+    "com.viber.voip",
     "com.pepperdeals",
 ]
 SHOWCASE_LABELS = {"com.pepperdeals": "the Pepper apps"}

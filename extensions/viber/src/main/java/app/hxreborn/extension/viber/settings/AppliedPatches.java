@@ -31,7 +31,7 @@ public final class AppliedPatches {
             "raiseFolderLimit", "disappearingMediaPrivacy", "saveDisappearingMedia", "filterBusinessChats",
             "ignoreAccentsInContactSearch", "removeOnlineStatusLimit", "disableAnalytics", "disableUpdatePrompts",
             "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport", "explainDriveErrors", "unlockViberPlus",
-            "hidePolishMessage", "removeCallerIdPrompts", "removeLockedPlusItems");
+            "hidePolishMessage", "removeCallerIdPrompts", "removeLockedPlusItems", "floatingNavigationBar");
 
     private AppliedPatches() {
     }
@@ -110,6 +110,18 @@ public final class AppliedPatches {
 
     public static String hideNavigationButtonsDescription() {
         return description("hideNavigationButtons");
+    }
+
+    public static boolean floatingNavigationBar() {
+        return isApplied("floatingNavigationBar");
+    }
+
+    public static String floatingNavigationBarName() {
+        return name("floatingNavigationBar");
+    }
+
+    public static String floatingNavigationBarDescription() {
+        return description("floatingNavigationBar");
     }
 
     public static boolean startFolder() {

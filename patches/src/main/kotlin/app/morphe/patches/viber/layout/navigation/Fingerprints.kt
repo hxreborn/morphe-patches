@@ -13,8 +13,8 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val STOCK_MINIMUM_HOME_TAB_COUNT = 3L
 
@@ -29,13 +29,6 @@ internal object BuildHomeTabsFingerprint : Fingerprint(
         ),
         string("Home tabs count("),
     ),
-)
-
-internal fun tabVisibilityFingerprint(tabVisibilityMethod: MethodReference) = Fingerprint(
-    definingClass = tabVisibilityMethod.definingClass,
-    name = tabVisibilityMethod.name,
-    returnType = tabVisibilityMethod.returnType,
-    parameters = tabVisibilityMethod.parameterTypes.map(CharSequence::toString),
 )
 
 internal fun homeTabCountRangeFingerprint(tabBuilderType: String) = Fingerprint(
@@ -53,4 +46,35 @@ internal object InflateHomeTabsFingerprint : Fingerprint(
         literal(STOCK_MINIMUM_HOME_TAB_COUNT, location = MatchBeforeAnywhere()),
         opcode(Opcode.IF_GT, location = MatchAfterImmediately()),
     ),
+)
+
+private const val BOTTOM_NAVIGATION_VIEW = "Lcom/viber/voip/ui/bottomnavigation/BottomNavigationView;"
+
+internal object HomeActivityOnCreateFingerprint : Fingerprint(
+    definingClass = "Lcom/viber/voip/HomeActivity;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+    filters = listOf(resourceLiteral(ResourceType.LAYOUT, "activity_home")),
+)
+
+internal object BindHomeTabsFingerprint : Fingerprint(
+    definingClass = BOTTOM_NAVIGATION_VIEW,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Landroid/app/Activity;", "Ljava/util/ArrayList;", "L"),
+)
+
+internal object BottomNavigationMeasureFingerprint : Fingerprint(
+    definingClass = BOTTOM_NAVIGATION_VIEW,
+    name = "onMeasure",
+    returnType = "V",
+    parameters = listOf("I", "I"),
+)
+
+internal object BottomNavigationItemActiveFingerprint : Fingerprint(
+    definingClass = "Lcom/viber/voip/ui/bottomnavigation/BottomNavigationItemView;",
+    name = "setActive",
+    returnType = "V",
+    parameters = listOf("Z"),
 )

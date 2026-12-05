@@ -55,3 +55,8 @@ internal val viberIgnoreAccentsInContactSearchExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
     extendWith("extensions/hxreborn/viber-ignore-accents-in-contact-search.mpe")
 }
+
+internal val viberFloatingNavigationBarExtensionPatch = patch {
+    dependsOn(viberSettingsExtensionPatch, sharedGlassNavigationExtensionPatch)
+    extendWith("extensions/hxreborn/viber-floating-navigation-bar.mpe")
+}

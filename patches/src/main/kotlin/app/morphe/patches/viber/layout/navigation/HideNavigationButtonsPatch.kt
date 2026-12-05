@@ -5,60 +5,88 @@
 package app.morphe.patches.viber.layout.navigation
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
 import app.morphe.patches.viber.shared.VIBER_SETTINGS_CLASS
-import app.morphe.patches.viber.shared.addHiddenIdCheck
 import app.morphe.patches.viber.shared.markPatchApplied
+import app.morphe.util.findInstructionIndicesReversedOrThrow
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val MINIMUM_HOME_TAB_COUNT = 2
 
-private enum class HomeTab(val label: String, val default: Boolean, vararg val ids: Int) {
-    CALLS("Calls", false, 1, 7),
-    CHATGPT("ChatGPT", true, 11, 12),
-    EXPLORE("Explore", true, 2),
-    MARKETPLACE("Marketplace", true, 8),
-    PAY("Pay", true, 5),
-    SHORTICA("Shortica", true, 10),
+private const val HOME_TAB_CLASS = "Lapp/hxreborn/extension/viber/settings/HomeTab;"
+
+private enum class HomeTab(vararg val ids: Int) {
+    CALLS(1, 7),
+    CHATGPT(11, 12),
+    EXPLORE(2),
+    MARKETPLACE(8),
+    PAY(5),
+    SHORTICA(10),
 }
 
 @Suppress("unused")
 val hideNavigationButtonsPatch: Patch = patch(
     name = "Hide navigation buttons",
-    description = "Hides the selected tabs from the bottom navigation bar.",
+    description = "Hides the chosen tabs from the bottom bar.",
 ) {
     compatibleWith(AppCompatibilities.VIBER)
 
     dependsOn(spoofSignaturePatch, patchesSettingsPatch)
 
-    val hideTabOptions = HomeTab.entries.associateWith { tab ->
-        booleanOption(
-            key = "hide${tab.name.lowercase().replaceFirstChar(Char::uppercase)}",
-            default = tab.default,
-            title = "Hide ${tab.label}",
-            description = "Hides the ${tab.label} tab.",
-        )
-    }
-
     execute {
         markPatchApplied("hideNavigationButtons", hideNavigationButtonsPatch)
-        val hiddenIds = hideTabOptions.filterValues { it.value == true }.keys.flatMap { it.ids.toList() }
-        if (hiddenIds.isEmpty()) return@execute
+        mutableClassDefBy(VIBER_SETTINGS_CLASS).replaceStub(
+            "homeTab",
+            2,
+            HomeTab.entries.joinToString("") { tab ->
+                tab.ids.joinToString("") { id ->
+                    """
+                        const v0, $id
+                        if-eq p0, v0, :${tab.name.lowercase()}
+                    """
+                }
+            } + """
+                const/4 v0, 0x0
+                return-object v0
+            """ + HomeTab.entries.joinToString("") { tab ->
+                """
+                    :${tab.name.lowercase()}
+                    sget-object v0, $HOME_TAB_CLASS->${tab.name}:$HOME_TAB_CLASS
+                    return-object v0
+                """
+            },
+        )
 
-        val (visibilityCall, _) = BuildHomeTabsFingerprint.match().instructionMatches
+        val buildHomeTabs = BuildHomeTabsFingerprint.match()
+        val (visibilityCall, _) = buildHomeTabs.instructionMatches
         val tabVisibilityMethod = visibilityCall.instruction.getReference<MethodReference>()!!
-        val tabVisibility = tabVisibilityFingerprint(tabVisibilityMethod).match()
-        val isHiddenTab = mutableClassDefBy(tabVisibility.classDef).addHiddenIdCheck("isHiddenTab", hiddenIds)
+        buildHomeTabs.method.apply {
+            findInstructionIndicesReversedOrThrow {
+                opcode == Opcode.INVOKE_STATIC && getReference<MethodReference>() == tabVisibilityMethod
+            }.forEach { index ->
+                val tabId = getInstruction<FiveRegisterInstruction>(index).registerD
+                val shown = getInstruction<OneRegisterInstruction>(index + 1).registerA
+                addInstructions(
+                    index + 2,
+                    """
+                        invoke-static { v$tabId, v$shown }, $VIBER_SETTINGS_CLASS->showTab(IZ)Z
+                        move-result v$shown
+                    """,
+                )
+            }
+        }
 
         homeTabCountRangeFingerprint(tabVisibilityMethod.definingClass).match().let { range ->
             val (minimumCount, _) = range.instructionMatches
@@ -71,19 +99,5 @@ val hideNavigationButtonsPatch: Patch = patch(
             inflation.method.replaceInstruction(minimumCount.index, "const/4 v$register, $MINIMUM_HOME_TAB_COUNT")
         }
 
-        tabVisibility.method.addInstructions(
-            0,
-            """
-                invoke-static {}, $VIBER_SETTINGS_CLASS->hideNavigationButtons()Z
-                move-result t0
-                if-eqz t0, :show
-                invoke-static { p1 }, $isHiddenTab
-                move-result t0
-                if-eqz t0, :show
-                const/4 t0, 0x0
-                return t0
-            """,
-            ExternalLabel("show", 0),
-        )
     }
 }
