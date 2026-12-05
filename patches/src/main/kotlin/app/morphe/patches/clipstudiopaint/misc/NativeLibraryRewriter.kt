@@ -22,7 +22,7 @@ internal class PatchSite(val pattern: IntArray, val rewrite: (ByteBuffer, Int) -
 private fun ByteBuffer.matchesAt(offset: Int, words: IntArray) =
     words.indices.all { getInt(offset + it * WORD_SIZE) == words[it] }
 
-private fun ByteBuffer.findPatchSites(patchSites: List<PatchSite>): List<Int> {
+private fun ByteBuffer.findPatchSites(patchSites: List<PatchSite>): List<List<Int>> {
     val firstWords = patchSites.map { it.pattern[0] }.toIntArray()
     val found = List(patchSites.size) { mutableListOf<Int>() }
     val longestPatternWords = patchSites.maxOf { it.pattern.size }
@@ -32,17 +32,25 @@ private fun ByteBuffer.findPatchSites(patchSites: List<PatchSite>): List<Int> {
             if (word == firstWords[index] && matchesAt(offset, patchSites[index].pattern)) found[index] += offset
         }
     }
-    found.forEachIndexed { index, offsets ->
-        if (offsets.size != 1) {
-            throw PatchException("Expected one match for site $index in $LIBRARY, found ${offsets.size}")
-        }
-    }
-    return found.map { it.single() }
+    return found
 }
 
-internal fun rewriteNativeLibrary(patchSites: List<PatchSite>) {
+private fun List<List<Int>>.describeMismatch() = withIndex()
+    .filter { it.value.size != 1 }
+    .joinToString { "site ${it.index} found ${it.value.size}" }
+
+internal fun rewriteNativeLibrary(vararg layouts: List<PatchSite>) {
     rewriteNativeLibrary { buffer ->
-        buffer.findPatchSites(patchSites).forEachIndexed { index, start -> patchSites[index].rewrite(buffer, start) }
+        val mismatches = mutableListOf<String>()
+        for (layout in layouts) {
+            val found = buffer.findPatchSites(layout)
+            if (found.all { it.size == 1 }) {
+                layout.forEachIndexed { index, site -> site.rewrite(buffer, found[index].single()) }
+                return@rewriteNativeLibrary
+            }
+            mismatches += "layout ${mismatches.size}: ${found.describeMismatch()}"
+        }
+        throw PatchException("No supported layout of $LIBRARY matches: ${mismatches.joinToString("; ")}")
     }
 }
 

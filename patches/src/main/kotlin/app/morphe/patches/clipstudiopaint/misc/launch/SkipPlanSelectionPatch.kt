@@ -12,70 +12,85 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 import java.nio.ByteBuffer
 
-private const val ADRP_X9_APP_CONTEXT_PAGE = 0xb0003529u
-private const val LDR_X9_APP_CONTEXT = 0xf9400529u
 private const val LDR_X9_LAUNCH_SETTINGS = 0xf9401d29u
 private const val MOV_W10_DOODLE_MODE_CHOICE = 0x5280004a
 private const val STR_W10_LAUNCH_CHOICE = 0xb900212au
 private const val B_EXIT_STATE_FACTORY = 0x14000eab
-private const val ADRP_X9_APP_CONTEXT_PAGE_FROM_NO_PLAN_RESULT = 0xb0003429u
 private const val CLEAR_REFERENCE_RELEASED_BY_FINISH_BLOCK = 0xf900efffu
 private const val B_POST_FINISH_EVENT = 0x17ffffa9
 
-private val chooseDoodleModeAndExit = intArrayOf(
-    ADRP_X9_APP_CONTEXT_PAGE.toInt(),
-    LDR_X9_APP_CONTEXT.toInt(),
-    LDR_X9_LAUNCH_SETTINGS.toInt(),
-    MOV_W10_DOODLE_MODE_CHOICE,
-    STR_W10_LAUNCH_CHOICE.toInt(),
-    B_EXIT_STATE_FACTORY,
+private val exitStateFactoryEntry = intArrayOf(
+    0xd10283ffu.toInt(),
+    0xa9047bfdu.toInt(),
+    0xf9002bfbu.toInt(),
+    0xa90667fau.toInt(),
+    0xa9075ff8u.toInt(),
+    0xa90857f6u.toInt(),
+    0xa9094ff4u.toInt(),
+    0x910103fdu.toInt(),
+    0xd53bd058u.toInt(),
+    0xaa0803f3u.toInt(),
+    0xf9401708u.toInt(),
+    0xaa0003f5u.toInt(),
 )
 
-private val chooseDoodleModeAndFinish = intArrayOf(
-    ADRP_X9_APP_CONTEXT_PAGE_FROM_NO_PLAN_RESULT.toInt(),
-    LDR_X9_APP_CONTEXT.toInt(),
-    LDR_X9_LAUNCH_SETTINGS.toInt(),
-    MOV_W10_DOODLE_MODE_CHOICE,
-    STR_W10_LAUNCH_CHOICE.toInt(),
-    CLEAR_REFERENCE_RELEASED_BY_FINISH_BLOCK.toInt(),
-    B_POST_FINISH_EVENT,
+private val finishBlockTail = intArrayOf(
+    0xd2c00108u.toInt(),
+    0x781e03bfu.toInt(),
+    0x7903e3ffu.toInt(),
+    0xa93c7fb8u.toInt(),
+    0xa93d23bfu.toInt(),
+    0xa91d7ff8u.toInt(),
 )
 
-private fun writeWords(words: IntArray): (ByteBuffer, Int) -> Unit = { buffer, start ->
-    words.forEachIndexed { index, word -> buffer.putInt(start + index * WORD_SIZE, word) }
+private fun writeDoodleModeChoice(
+    appContextPage: UInt,
+    loadAppContext: UInt,
+    vararg exitWords: Int,
+): (ByteBuffer, Int) -> Unit {
+    val words = intArrayOf(
+        appContextPage.toInt(),
+        loadAppContext.toInt(),
+        LDR_X9_LAUNCH_SETTINGS.toInt(),
+        MOV_W10_DOODLE_MODE_CHOICE,
+        STR_W10_LAUNCH_CHOICE.toInt(),
+    ) + exitWords
+    return { buffer, start -> words.forEachIndexed { index, word -> buffer.putInt(start + index * WORD_SIZE, word) } }
 }
 
-private val patchSites = listOf(
+private fun planSelectionSites(
+    appContextPageFromExit: UInt,
+    appContextPageFromFinish: UInt,
+    loadAppContext: UInt,
+    finishBlockHead: IntArray,
+) = listOf(
     PatchSite(
-        intArrayOf(
-            0xd10283ffu.toInt(),
-            0xa9047bfdu.toInt(),
-            0xf9002bfbu.toInt(),
-            0xa90667fau.toInt(),
-            0xa9075ff8u.toInt(),
-            0xa90857f6u.toInt(),
-            0xa9094ff4u.toInt(),
-            0x910103fdu.toInt(),
-            0xd53bd058u.toInt(),
-            0xaa0803f3u.toInt(),
-            0xf9401708u.toInt(),
-            0xaa0003f5u.toInt(),
-        ),
-        writeWords(chooseDoodleModeAndExit),
+        exitStateFactoryEntry,
+        writeDoodleModeChoice(appContextPageFromExit, loadAppContext, B_EXIT_STATE_FACTORY),
     ),
     PatchSite(
-        intArrayOf(
-            0xb0001b38u.toInt(),
-            0x910c0318u.toInt(),
-            0xd2c00108u.toInt(),
-            0x781e03bfu.toInt(),
-            0x7903e3ffu.toInt(),
-            0xa93c7fb8u.toInt(),
-            0xa93d23bfu.toInt(),
-            0xa91d7ff8u.toInt(),
+        finishBlockHead + finishBlockTail,
+        writeDoodleModeChoice(
+            appContextPageFromFinish,
+            loadAppContext,
+            CLEAR_REFERENCE_RELEASED_BY_FINISH_BLOCK.toInt(),
+            B_POST_FINISH_EVENT,
         ),
-        writeWords(chooseDoodleModeAndFinish),
     ),
+)
+
+private val patchSites514 = planSelectionSites(
+    appContextPageFromExit = 0xb0003529u,
+    appContextPageFromFinish = 0xb0003429u,
+    loadAppContext = 0xf9400529u,
+    finishBlockHead = intArrayOf(0xb0001b38u.toInt(), 0x910c0318u.toInt()),
+)
+
+private val patchSites520 = planSelectionSites(
+    appContextPageFromExit = 0xf00035e9u,
+    appContextPageFromFinish = 0xd00034e9u,
+    loadAppContext = 0xf9451d29u,
+    finishBlockHead = intArrayOf(0xb0001bb8u.toInt(), 0x91286318u.toInt()),
 )
 
 @Suppress("unused")
@@ -88,6 +103,6 @@ val skipPlanSelectionPatch = patch(
     availability(requireArm64)
 
     execute {
-        rewriteNativeLibrary(patchSites)
+        rewriteNativeLibrary(patchSites520, patchSites514)
     }
 }

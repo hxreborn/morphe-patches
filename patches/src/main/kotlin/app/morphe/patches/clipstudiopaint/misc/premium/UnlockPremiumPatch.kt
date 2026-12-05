@@ -9,6 +9,7 @@ import app.morphe.patches.clipstudiopaint.misc.PatchSite
 import app.morphe.patches.clipstudiopaint.misc.WORD_SIZE
 import app.morphe.patches.clipstudiopaint.misc.rewriteNativeLibrary
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.arm64.Arm64
 import app.morphe.patches.shared.misc.requireArm64
 import java.nio.ByteBuffer
 
@@ -16,6 +17,8 @@ private const val ZERO_REGISTER = 0x1f
 
 private const val ADRP_X8_REDIRECT_PAGE = 0xf0025468u
 private const val ADD_X8_REDIRECT_OFFSET = 0x912fc108u
+
+private const val LICENSED_TIMER_FLAG_STORE_WORDS = 3
 
 private const val MOV_W0_ALL_PRODUCT_PLAN = 0x52800040
 private const val RET = 0xd65f03c0u
@@ -32,12 +35,39 @@ private val redirectDoodleFlagStore: (ByteBuffer, Int) -> Unit = { buffer, start
     buffer.putInt(start + 2 * WORD_SIZE, ADD_X8_REDIRECT_OFFSET.toInt())
 }
 
+private fun retargetFinalBranch(pattern: IntArray, retarget: (Int) -> Int) = PatchSite(pattern) { buffer, start ->
+    val branch = start + (pattern.size - 1) * WORD_SIZE
+    buffer.putInt(branch, retarget(buffer.getInt(branch)))
+}
+
+private fun skipDoodleFlagWrite(pattern: IntArray) =
+    retargetFinalBranch(pattern) { Arm64.branch(Arm64.conditionalBranchOffsetWords(it)) }
+
+private fun branchIntoLicensedTimerFlagStore(pattern: IntArray) =
+    retargetFinalBranch(pattern) { Arm64.branch(Arm64.branchOffsetWords(it) - LICENSED_TIMER_FLAG_STORE_WORDS) }
+
 private val returnAllProductPlan: (ByteBuffer, Int) -> Unit = { buffer, start ->
     buffer.putInt(start, MOV_W0_ALL_PRODUCT_PLAN)
     buffer.putInt(start + WORD_SIZE, RET.toInt())
 }
 
-private val patchSites = listOf(
+private val allProductPlanSite = PatchSite(
+    intArrayOf(
+        0xd102c3ffu.toInt(),
+        0xa9067bfdu.toInt(),
+        0xf9003bf9u.toInt(),
+        0xa9085ff8u.toInt(),
+        0xa90957f6u.toInt(),
+        0xa90a4ff4u.toInt(),
+        0x910183fdu.toInt(),
+        0xd53bd054u.toInt(),
+        0xf9401688u.toInt(),
+        0xf81f83a8u.toInt(),
+    ),
+    returnAllProductPlan,
+)
+
+private val patchSites514 = listOf(
     PatchSite(intArrayOf(0x90039108u.toInt(), 0xb90b0913u.toInt(), 0x14000005), clearDoodleFlagStore),
     PatchSite(intArrayOf(0xf00390e8u.toInt(), 0xb90b0913u.toInt(), 0xb9069533u.toInt()), clearDoodleFlagStore),
     PatchSite(intArrayOf(0x52800029, 0xb90b0909u.toInt(), 0xf00376c0u.toInt()), clearDoodleFlagStore),
@@ -49,21 +79,26 @@ private val patchSites = listOf(
     ),
     PatchSite(intArrayOf(0x52800c00, 0xb90be302u.toInt(), 0xa90423eau.toInt()), clearDrawingTimeLimitFlagStore),
     PatchSite(intArrayOf(0x5280002a, 0xb90be12au.toInt(), 0x34000288), clearDrawingTimeLimitFlagStore),
-    PatchSite(
+    allProductPlanSite,
+)
+
+private val patchSites520 = listOf(
+    skipDoodleFlagWrite(
         intArrayOf(
-            0xd102c3ffu.toInt(),
-            0xa9067bfdu.toInt(),
-            0xf9003bf9u.toInt(),
-            0xa9085ff8u.toInt(),
-            0xa90957f6u.toInt(),
-            0xa90a4ff4u.toInt(),
-            0x910183fdu.toInt(),
-            0xd53bd054u.toInt(),
-            0xf9401688u.toInt(),
-            0xf81f83a8u.toInt(),
+            0xb944a10au.toInt(),
+            0x2a000149,
+            0x7100013f,
+            0x1a9f07e9,
+            0x7100001f,
+            0x7a401944,
+            0x54000621,
         ),
-        returnAllProductPlan,
     ),
+    branchIntoLicensedTimerFlagStore(intArrayOf(0x7100081f, 0x54000081, 0x52800020, 0x94afab95u.toInt(), 0x1400001b)),
+    branchIntoLicensedTimerFlagStore(intArrayOf(0x350000d4, 0x52800020, 0x94afab80u.toInt(), 0x14000006)),
+    PatchSite(intArrayOf(0x52800c00, 0xb9030b02u.toInt(), 0xa903a3eau.toInt()), clearDrawingTimeLimitFlagStore),
+    PatchSite(intArrayOf(0x5280002a, 0xb903092au.toInt(), 0x34000288), clearDrawingTimeLimitFlagStore),
+    allProductPlanSite,
 )
 
 @Suppress("unused")
@@ -76,6 +111,6 @@ val unlockPremiumPatch = patch(
     availability(requireArm64)
 
     execute {
-        rewriteNativeLibrary(patchSites)
+        rewriteNativeLibrary(patchSites520, patchSites514)
     }
 }

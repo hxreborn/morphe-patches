@@ -22,7 +22,7 @@ val clipStudioPaintAndroid12SupportPatch = patch(
     name = "Lower Android requirement",
     description = "Lowers the minimum Android version to Android 12.",
 ) {
-    compatibleWith(AppCompatibilities.CLIP_STUDIO_PAINT)
+    compatibleWith(AppCompatibilities.CLIP_STUDIO_PAINT_ANDROID_12)
     availability(requireStandardInstall)
 
     execute {
