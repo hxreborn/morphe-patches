@@ -15,7 +15,7 @@ import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val MESSAGE_ENTITY = "Lcom/viber/voip/feature/model/main/message/MessageEntity;"
-private const val EDIT_INFO = "Lcom/viber/voip/flatbuffers/model/msginfo/Edit;"
+internal const val EDIT_INFO = "Lcom/viber/voip/flatbuffers/model/msginfo/Edit;"
 private const val SILENT_DELETED_MESSAGE_MIME = 1007
 private const val TOKEN_FIELD_WINDOW = 3
 
@@ -54,7 +54,7 @@ internal object EditedLabelBinderFingerprint : Fingerprint(
     ),
 )
 
-internal fun messageTokenFieldFingerprint(messageType: String) = Fingerprint(
+internal fun messageTokenFieldFingerprint(messageType: String? = null) = Fingerprint(
     definingClass = messageType,
     returnType = "Ljava/lang/String;",
     parameters = listOf("Z"),

@@ -41,6 +41,11 @@ internal val viberKeepDeletedMessagesExtensionPatch = patch {
     extendWith("extensions/hxreborn/viber-keep-deleted-messages.mpe")
 }
 
+internal val viberKeepEditHistoryExtensionPatch = patch {
+    dependsOn(viberSettingsExtensionPatch, sharedDimensionsExtensionPatch)
+    extendWith("extensions/hxreborn/viber-keep-edit-history.mpe")
+}
+
 internal val viberRemoveListGapsExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
     extendWith("extensions/hxreborn/viber-remove-list-gaps.mpe")

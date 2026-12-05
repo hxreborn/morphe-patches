@@ -1,0 +1,5 @@
+app/hxreborn/extension/viber/chats/EditHistory
+app/hxreborn/extension/viber/chats/EditHistoryDialog
+app/hxreborn/extension/viber/chats/EditHistoryStore
+app/hxreborn/extension/viber/chats/EditVersion
+app/hxreborn/extension/viber/chats/MessageBeforeEdit

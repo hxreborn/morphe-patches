@@ -31,7 +31,8 @@ public final class AppliedPatches {
             "raiseFolderLimit", "disappearingMediaPrivacy", "saveDisappearingMedia", "filterBusinessChats",
             "ignoreAccentsInContactSearch", "removeOnlineStatusLimit", "disableAnalytics", "disableUpdatePrompts",
             "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport", "explainDriveErrors", "unlockViberPlus",
-            "hidePolishMessage", "removeCallerIdPrompts", "removeLockedPlusItems", "floatingNavigationBar");
+            "hidePolishMessage", "removeCallerIdPrompts", "removeLockedPlusItems", "floatingNavigationBar",
+            "keepEditHistory");
 
     private AppliedPatches() {
     }
