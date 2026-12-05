@@ -1,3 +1,9 @@
+## [1.98.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.98.0-dev.4...v1.98.0-dev.5) (2026-12-05)
+
+### New Features
+
+* **Viber - Keep edit history:** list past versions of edited messages ([f28e381](https://github.com/hxreborn/morphe-patches/commit/f28e381d73b0c45e5039fab84952b9c26cd5663b)), closes [#1332](https://github.com/hxreborn/morphe-patches/issues/1332)
+
 ## [1.98.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.98.0-dev.3...v1.98.0-dev.4) (2026-12-05)
 
 ### Bug Fixes

@@ -664,11 +664,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.98.0-dev.5"
         - "1.98.0-dev.4"
         - "1.98.0-dev.3"
         - "1.98.0-dev.2"
         - "1.98.0-dev.1"
-        - "1.97.0-dev.5"
         - "1.97.0"
         - "Older than these"
         # /generated
@@ -1595,6 +1595,7 @@ body:
         - "Viber \u00b7 Hide Viber Out and channel promotions"
         - "Viber \u00b7 Ignore accents in contact search"
         - "Viber \u00b7 Keep deleted messages"
+        - "Viber \u00b7 Keep edit history"
         - "Viber \u00b7 Link as secondary device"
         - "Viber \u00b7 Raise folder limit"
         - "Viber \u00b7 Remove Caller ID prompts"
