@@ -1,17 +1,17 @@
-name: Validate bundle
-description: Run script, patch and extension checks before building or publishing
+name: Validate extensions
+description: Run the extension unit tests and checks in one shard
+inputs:
+  shard:
+    description: Zero-based extension shard index
+    required: true
+  count:
+    description: Number of extension shards
+    required: true
 runs:
   using: composite
   steps:
-    - name: Set up toolchains
-      uses: ./.github/actions/setup
-
-    - name: Run script tests
-      shell: bash
-      run: bash .github/scripts/run_script_tests.sh
-
-    - name: Validate Gradle wrapper
-      uses: gradle/actions/wrapper-validation@v6
+    - name: Set up Gradle
+      uses: ./.github/actions/setup-gradle
 
     - name: Restore Robolectric runtime jars
       id: robolectric-cache
@@ -23,20 +23,23 @@ runs:
 
     - name: Run tests
       env:
+        EXTENSION_SHARD: ${{ inputs.shard }}
+        EXTENSION_SHARDS: ${{ inputs.count }}
         GITHUB_TOKEN: ${{ github.token }}
       shell: bash
-      run: .github/scripts/run_gradle_tests.sh :patches:test :testExtensions :checkExtensions
+      run: .github/scripts/run_gradle_tests.sh :testExtensions :checkExtensions -PextensionShard="$EXTENSION_SHARD/$EXTENSION_SHARDS" --profile
 
     - name: List Robolectric runtime jars
       id: robolectric-jars
       if: always()
       shell: bash
       run: |
+        [[ -d ~/.m2/repository/org/robolectric ]] || exit 0
         jars=$(find ~/.m2/repository/org/robolectric -name '*.jar' 2>/dev/null | sort | sha256sum | cut -c1-16)
         echo "key=robolectric-$jars" >> "$GITHUB_OUTPUT"
 
     - name: Save Robolectric runtime jars
-      if: always() && steps.robolectric-jars.outputs.key != steps.robolectric-cache.outputs.cache-matched-key
+      if: success() && steps.robolectric-jars.outputs.key && steps.robolectric-jars.outputs.key != steps.robolectric-cache.outputs.cache-matched-key
       uses: actions/cache/save@v6
       with:
         path: ~/.m2/repository/org/robolectric

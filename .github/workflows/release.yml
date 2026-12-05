@@ -24,7 +24,9 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up toolchains
+      - uses: ./.github/actions/setup-gradle
+
+      - name: Set up scripts
         uses: ./.github/actions/setup
 
       - name: Install dependencies

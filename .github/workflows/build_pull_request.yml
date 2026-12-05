@@ -11,28 +11,48 @@ on:
       - main
       - dev
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
-  build:
-    name: Build
-    permissions:
-      contents: read
-      packages: read
+  scripts:
+    name: Script tests
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: bash .github/scripts/run_script_tests.sh
+      - uses: gradle/actions/wrapper-validation@v6
 
-      - name: Validate bundle
-        uses: ./.github/actions/validate
+  extensions:
+    name: Extensions ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/validate
+        with:
+          shard: ${{ matrix.shard }}
+          count: ${{ strategy.job-total }}
 
-      - name: Verify project compiles
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-gradle
+      - name: Test patches and build Android bundle
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid clean --no-daemon
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/run_gradle_tests.sh :patches:test :patches:buildAndroid --profile
 
   release:
     name: Release
-    needs: build
+    needs: [scripts, extensions, build]
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     permissions:
       contents: write
