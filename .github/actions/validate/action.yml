@@ -7,27 +7,35 @@ inputs:
   count:
     description: Number of extension shards
     required: true
+  robolectric-key:
+    description: Shared Robolectric SDK snapshot
+    required: true
+  gradle-key:
+    description: Shared Gradle dependency snapshot
+    required: true
 runs:
   using: composite
   steps:
     - name: Set up Gradle
       uses: ./.github/actions/setup-gradle
+      with:
+        dependency-key: ${{ inputs.gradle-key }}
 
-    - name: Restore Robolectric runtime jars
-      id: robolectric-cache
+    - name: Restore Robolectric SDKs
       uses: actions/cache/restore@v6
       with:
-        path: ~/.m2/repository/org/robolectric
-        key: robolectric-${{ github.sha }}
-        restore-keys: robolectric-
+        path: ${{ runner.temp }}/extension-dependencies/robolectric
+        key: ${{ inputs.robolectric-key }}
+        fail-on-cache-miss: true
 
     - name: Run tests
       env:
+        JAVA_TOOL_OPTIONS: -Drobolectric.offline=true -Drobolectric.dependency.dir=${{ runner.temp }}/extension-dependencies/robolectric
         EXTENSION_SHARD: ${{ inputs.shard }}
         EXTENSION_SHARDS: ${{ inputs.count }}
         GITHUB_TOKEN: ${{ github.token }}
       shell: bash
-      run: .github/scripts/run_gradle_tests.sh :testExtensions :checkExtensions -PextensionShard="$EXTENSION_SHARD/$EXTENSION_SHARDS" --profile
+      run: .github/scripts/run_gradle_tests.sh --offline :testExtensions :checkExtensions -PextensionShard="$EXTENSION_SHARD/$EXTENSION_SHARDS" --profile
 
     - uses: actions/upload-artifact@v7
       if: github.event_name == 'workflow_dispatch'
@@ -35,20 +43,3 @@ runs:
         name: profile-extensions-${{ inputs.shard }}
         path: build/reports/profile/
         retention-days: 7
-
-    - name: List Robolectric runtime jars
-      id: robolectric-jars
-      if: always()
-      shell: bash
-      run: |
-        [[ -d ~/.m2/repository/org/robolectric ]] || exit 0
-        jars=$(find ~/.m2/repository/org/robolectric -name '*.jar' 2>/dev/null | sort | sha256sum | cut -c1-16)
-        echo "key=robolectric-$jars" >> "$GITHUB_OUTPUT"
-
-    - name: Save Robolectric runtime jars
-      if: success() && steps.robolectric-jars.outputs.key && steps.robolectric-jars.outputs.key != steps.robolectric-cache.outputs.cache-matched-key
-      uses: actions/cache/save@v6
-      with:
-        path: ~/.m2/repository/org/robolectric
-        key: ${{ steps.robolectric-jars.outputs.key }}
-

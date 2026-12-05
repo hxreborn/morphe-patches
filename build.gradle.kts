@@ -208,8 +208,17 @@ configure(extensionProjects) {
 val validationProjects = providers.gradleProperty("extensionShard").orNull?.let { shard ->
     val (index, count) = shard.split('/').map(String::toInt)
     require(index in 0 until count) { "Invalid extension shard $shard" }
-    extensionProjects.filter { module ->
-        Math.floorMod(module.path.substringAfter(":extensions:").substringBefore(':').hashCode(), count) == index
+    val families = extensionProjects.groupBy { it.path.substringAfter(":extensions:").substringBefore(':') }.toSortedMap()
+    val loads = IntArray(count)
+    families.values.map { projects ->
+        val weight = projects.sumOf { module ->
+            1 + module.fileTree("src/test").matching { include("**/*.java", "**/*.kt") }.files.size
+        }
+        projects to weight
+    }.sortedByDescending { it.second }.flatMap { (projects, weight) ->
+        val destination = loads.indices.minBy { loads[it] }
+        loads[destination] += weight
+        if (destination == index) projects else emptyList()
     }
 } ?: extensionProjects
 

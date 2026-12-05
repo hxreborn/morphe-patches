@@ -2,16 +2,17 @@ rootProject.name = "morphe-patches"
 
 pluginManagement {
     repositories {
-        gradlePluginPortal()
-        google()
         maven {
             name = "GitHubPackages"
             url = uri("https://maven.pkg.github.com/MorpheApp/registry")
+            content { includeGroupByRegex("app\\.morphe(\\..*)?") }
             credentials {
                 username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GITHUB_ACTOR")
                 password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GITHUB_TOKEN")
             }
         }
+        gradlePluginPortal()
+        google()
         maven { url = uri("https://jitpack.io") }
     }
 }
