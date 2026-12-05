@@ -20,8 +20,7 @@ private const val AUTOFILL_CONFIRM_GATE_CLASS =
 @Suppress("unused")
 val bypassAutofillConfirmationPatch: Patch = patch(
     name = "Bypass autofill confirmation",
-    description = "Skips the warning shown before autofilling credentials. The setting can require " +
-        "biometric authentication before every autofill instead.",
+    description = "Skips the warning shown before autofilling credentials.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_PASS, AppCompatibilities.PROTON_PASS_FDROID)
     dependsOn(patchesSettingsPatch)
@@ -37,7 +36,7 @@ val bypassAutofillConfirmationPatch: Patch = patch(
         AutofillConfirmationDialogFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p2 .. p3 }, $AUTOFILL_CONFIRM_GATE_CLASS->gate(Ljava/lang/Object;Ljava/lang/Object;)Z
+                invoke-static/range { p2 .. p2 }, $AUTOFILL_CONFIRM_GATE_CLASS->gate(Ljava/lang/Object;)Z
                 move-result v0
                 if-nez v0, :render
                 return-void

@@ -1,11 +1,5 @@
 app/hxreborn/extension/protonpass/autofill/AutofillConfirmGate
-app/hxreborn/extension/protonpass/autofill/AutofillConfirmGate$BiometricCallback
-app/hxreborn/extension/protonpass/autofill/AutofillConfirmGate$BiometricPromptHandler
-app/hxreborn/extension/protonpass/autofill/AutofillConfirmGate$CancelListener
-app/hxreborn/extension/protonpass/autofill/AutofillConfirmGate$ConfirmListener
-app/hxreborn/extension/protonpass/autofill/AutofillConfirmGate$DismissListener
 app/hxreborn/extension/protonpass/autofill/AutofillConfirmGate$FillRunnable
-app/hxreborn/extension/protonpass/autofill/AutofillConfirmGate$PromptRunnable
 app/hxreborn/extension/protonpass/layout/LayoutComponents
 app/hxreborn/extension/protonpass/navigationbar/NavigationBarAutoHide
 app/hxreborn/extension/protonpass/navigationbar/NavigationBarAutoHide$HiddenOffset

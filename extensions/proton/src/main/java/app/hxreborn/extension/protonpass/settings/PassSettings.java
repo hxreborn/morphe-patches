@@ -76,11 +76,6 @@ public final class PassSettings implements AppSettings {
     @Override
     public void generalRows(SettingsScreen screen, List<View> rows) {
         if (AutofillConfirmGate.isPatched()) {
-            rows.add(screen.patchSwitchRow(PatchesIcons.FACE, "Biometric autofill confirmation",
-                    "Requires biometric authentication before autofilling credentials.",
-                    AutofillConfirmGate.isEnabled(),
-                    screen.setting(AutofillConfirmGate.KEY, RestartPolicy.LIVE, AutofillConfirmGate::isEnabled),
-                    AutofillConfirmGate::setEnabled));
             rows.add(screen.patchSwitchRow(PatchesIcons.SHIELD, bypassAutofillConfirmationName(),
                     bypassAutofillConfirmationDescription(), AutofillConfirmGate.isSkipEnabled(),
                     screen.setting(AutofillConfirmGate.SKIP_KEY, RestartPolicy.LIVE, AutofillConfirmGate::isSkipEnabled),
