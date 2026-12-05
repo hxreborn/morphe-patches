@@ -29,6 +29,7 @@ import android.view.View;
 import app.hxreborn.extension.proton.settings.AppSettings;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
+import app.hxreborn.extension.protonpass.autofill.AutofillConfirmGate;
 import app.hxreborn.extension.protonpass.layout.LayoutComponents;
 import app.hxreborn.extension.protonpass.navigationbar.NavigationBarAutoHide;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -52,6 +53,14 @@ public final class PassSettings implements AppSettings {
         return null;
     }
 
+    public static String bypassAutofillConfirmationName() {
+        return null;
+    }
+
+    public static String bypassAutofillConfirmationDescription() {
+        return null;
+    }
+
     public static String hideNavigationBarOnScrollName() {
         return null;
     }
@@ -66,6 +75,17 @@ public final class PassSettings implements AppSettings {
 
     @Override
     public void generalRows(SettingsScreen screen, List<View> rows) {
+        if (AutofillConfirmGate.isPatched()) {
+            rows.add(screen.patchSwitchRow(PatchesIcons.FACE, "Biometric autofill confirmation",
+                    "Requires biometric authentication before autofilling credentials.",
+                    AutofillConfirmGate.isEnabled(),
+                    screen.setting(AutofillConfirmGate.KEY, RestartPolicy.LIVE, AutofillConfirmGate::isEnabled),
+                    AutofillConfirmGate::setEnabled));
+            rows.add(screen.patchSwitchRow(PatchesIcons.SHIELD, bypassAutofillConfirmationName(),
+                    bypassAutofillConfirmationDescription(), AutofillConfirmGate.isSkipEnabled(),
+                    screen.setting(AutofillConfirmGate.SKIP_KEY, RestartPolicy.LIVE, AutofillConfirmGate::isSkipEnabled),
+                    AutofillConfirmGate::setSkipEnabled));
+        }
     }
 
     @Override
@@ -97,6 +117,9 @@ public final class PassSettings implements AppSettings {
     @Override
     public Map<String, String> appliedPatchIcons() {
         final Map<String, String> icons = new LinkedHashMap<>();
+        if (AutofillConfirmGate.isPatched()) {
+            icons.put(bypassAutofillConfirmationName(), PatchesIcons.SHIELD);
+        }
         if (NavigationBarAutoHide.isPatched()) {
             icons.put(hideNavigationBarOnScrollName(), PatchesIcons.SWIPE_VERTICAL);
         }
