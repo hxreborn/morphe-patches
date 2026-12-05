@@ -65,4 +65,22 @@
   <string name="hx_menu_field_architecture">Architecture</string>
   <string name="hx_menu_language">Language</string>
   <string name="hx_menu_language_system">System default</string>
+  <string name="hx_menu_data_backup">Backup</string>
+  <string name="hx_menu_data_export">Export database</string>
+  <string name="hx_menu_data_export_summary">Saves everything to a file you choose.</string>
+  <string name="hx_menu_data_import">Import database</string>
+  <string name="hx_menu_data_import_summary">Adds the entries of an exported file.</string>
+  <string name="hx_menu_data_danger_zone">Danger zone</string>
+  <string name="hx_menu_data_clear">Clear database</string>
+  <string name="hx_menu_data_clear_summary">Deletes everything saved here.</string>
+  <string name="hx_menu_data_clear_question">Clear database?</string>
+  <string name="hx_menu_data_clear_message">Deletes everything saved here. You can\'t undo this.</string>
+  <string name="hx_menu_data_clear_confirm">Clear</string>
+  <string name="hx_menu_data_cleared">Cleared.</string>
+  <string name="hx_menu_data_clear_failed">Couldn\'t clear. Try again.</string>
+  <string name="hx_menu_data_exported">Exported.</string>
+  <string name="hx_menu_data_export_failed">Couldn\'t export. Try again.</string>
+  <string name="hx_menu_data_imported">Added entries: %1$d.</string>
+  <string name="hx_menu_data_import_nothing">Nothing new in this file.</string>
+  <string name="hx_menu_data_import_failed">Couldn\'t import. Choose a file exported from this screen.</string>
 </resources>

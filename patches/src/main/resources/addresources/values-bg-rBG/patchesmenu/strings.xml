@@ -65,4 +65,22 @@
   <string name="hx_menu_field_architecture">Архитектура</string>
   <string name="hx_menu_language">Език</string>
   <string name="hx_menu_language_system">Системен език</string>
+  <string name="hx_menu_data_backup">Резервно копие</string>
+  <string name="hx_menu_data_export">Експортиране на базата данни</string>
+  <string name="hx_menu_data_export_summary">Записва всичко във файл по твой избор.</string>
+  <string name="hx_menu_data_import">Импортиране на база данни</string>
+  <string name="hx_menu_data_import_summary">Добавя записите от експортиран файл.</string>
+  <string name="hx_menu_data_danger_zone">Опасна зона</string>
+  <string name="hx_menu_data_clear">Изчистване на базата данни</string>
+  <string name="hx_menu_data_clear_summary">Изтрива всичко, запазено тук.</string>
+  <string name="hx_menu_data_clear_question">Да се изчисти ли базата данни?</string>
+  <string name="hx_menu_data_clear_message">Изтрива всичко, запазено тук. Действието е необратимо.</string>
+  <string name="hx_menu_data_clear_confirm">Изчисти</string>
+  <string name="hx_menu_data_cleared">Изчистено.</string>
+  <string name="hx_menu_data_clear_failed">Изчистването не успя. Опитай отново.</string>
+  <string name="hx_menu_data_exported">Експортирано.</string>
+  <string name="hx_menu_data_export_failed">Експортирането не успя. Опитай отново.</string>
+  <string name="hx_menu_data_imported">Добавени записи: %1$d.</string>
+  <string name="hx_menu_data_import_nothing">Във файла няма нови записи.</string>
+  <string name="hx_menu_data_import_failed">Импортирането не успя. Избери файл, експортиран от този екран.</string>
 </resources>

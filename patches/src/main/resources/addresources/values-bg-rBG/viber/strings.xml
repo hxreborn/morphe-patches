@@ -79,4 +79,6 @@
   <string name="hx_patch_description_spoof_signature">Позволява на приложението да изпраща и получава съобщения и да получава своя push токен.</string>
   <string name="hx_patch_description_start_folder">Отваря Чатове в избраната папка.</string>
   <string name="hx_patch_description_unfiled_chats">Добавя раздел с папка за чатовете извън твоите папки.</string>
+  <string name="hx_viber_edit_history_summary">Експортира, импортира или изчиства запазените версии.</string>
+  <string name="hx_viber_edit_history_note">Локална SQLite база данни, извън резервните копия на Viber. Експортът записва некриптиран JSON.</string>
 </resources>

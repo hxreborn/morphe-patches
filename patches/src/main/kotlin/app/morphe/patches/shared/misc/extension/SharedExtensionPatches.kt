@@ -105,6 +105,11 @@ internal val sharedPatchesAboutExtensionPatch = patch {
     extendWith("extensions/hxreborn/shared-patches-about.mpe")
 }
 
+internal val sharedPatchesSavedDataExtensionPatch = patch {
+    dependsOn(sharedPatchesMenuExtensionPatch)
+    extendWith("extensions/hxreborn/shared-patches-saved-data.mpe")
+}
+
 internal val sharedGlassNavigationExtensionPatch = patch {
     dependsOn(sharedDimensionsExtensionPatch, sharedNightModeExtensionPatch, sharedPatchesMenuExtensionPatch)
     extendWith("extensions/hxreborn/shared-glass-navigation.mpe")

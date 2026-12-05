@@ -63,8 +63,13 @@ public final class MenuConfirmation {
     }
 
     public static MenuConfirmation reset(Context context, String title, String message, Runnable action) {
-        return new MenuConfirmation(title, message, MenuStrings.text(context, "hx_menu_reset", "Reset"),
-                MenuStrings.text(context, "hx_menu_cancel", "Cancel"), action, null);
+        return action(context, title, message, MenuStrings.text(context, "hx_menu_reset", "Reset"), action);
+    }
+
+    public static MenuConfirmation action(Context context, String title, String message, String confirmLabel,
+            Runnable action) {
+        return new MenuConfirmation(title, message, confirmLabel, MenuStrings.text(context, "hx_menu_cancel", "Cancel"),
+                action, null);
     }
 
     public void confirm() {

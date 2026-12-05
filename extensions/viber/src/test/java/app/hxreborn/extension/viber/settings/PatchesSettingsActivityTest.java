@@ -96,7 +96,7 @@ public final class PatchesSettingsActivityTest {
         }
 
         Assert.assertEquals(Arrays.asList("Remove chat payment actions", "Remove deleted message notices",
-                "Keep deleted messages", "Hide image remix", "Remove typing privacy banner", "Remove list gaps",
+                "Keep deleted messages", "Keep edit history", "Hide image remix", "Remove typing privacy banner", "Remove list gaps",
                 "Disable AI features", "Injected disappearing media title", "Injected business name",
                 "Ignore accents in contact search", "Injected folder title", "Injected start folder title",
                 "Injected folder limit title", "Hide ads", "Injected promotions title", "Hide navigation buttons",
@@ -603,6 +603,21 @@ public final class PatchesSettingsActivityTest {
         @Implementation
         protected static String keepDeletedMessagesDescription() {
             return "Keeps messages the sender deleted.";
+        }
+
+        @Implementation
+        protected static boolean keepEditHistory() {
+            return true;
+        }
+
+        @Implementation
+        protected static String keepEditHistoryName() {
+            return "Keep edit history";
+        }
+
+        @Implementation
+        protected static String keepEditHistoryDescription() {
+            return "Keeps earlier versions of edited messages.";
         }
 
         @Implementation

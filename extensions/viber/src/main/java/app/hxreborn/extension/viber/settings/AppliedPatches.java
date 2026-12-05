@@ -317,6 +317,18 @@ public final class AppliedPatches {
         return description("removeDeletedMessageNotices");
     }
 
+    public static boolean keepEditHistory() {
+        return isApplied("keepEditHistory");
+    }
+
+    public static String keepEditHistoryName() {
+        return name("keepEditHistory");
+    }
+
+    public static String keepEditHistoryDescription() {
+        return description("keepEditHistory");
+    }
+
     public static boolean keepDeletedMessages() {
         return isApplied("keepDeletedMessages");
     }

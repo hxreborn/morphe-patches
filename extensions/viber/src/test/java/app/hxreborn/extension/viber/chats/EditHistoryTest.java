@@ -20,6 +20,10 @@
  */
 package app.hxreborn.extension.viber.chats;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import android.app.Activity;
@@ -75,6 +79,13 @@ public final class EditHistoryTest {
     private static final String SENDER = "sender-1";
 
     private static final String OTHER_SENDER = "sender-2";
+
+    private static final String EXPORT_WITHOUT_FORMAT = "{\"versions\":[{\"message_token\":5001,\"edit_token\":0,"
+            + "\"text\":\"see you at five\",\"date\":1}]}";
+
+    private static final String EXPORT_WITH_TEXT_TOKEN = "{\"format\":\"hx-viber-edit-history-1\",\"versions\":["
+            + "{\"message_token\":5001,\"edit_token\":0,\"text\":\"see you at five\",\"date\":1},"
+            + "{\"message_token\":\"first\",\"edit_token\":6001,\"text\":\"see you at six\",\"date\":2}]}";
 
     @Before
     public void prepare() {
@@ -334,6 +345,95 @@ public final class EditHistoryTest {
         Assert.assertNull(ShadowAlertDialog.getLatestAlertDialog());
     }
 
+    @Test
+    public void exportedVersionsImportIntoClearedStore() throws IOException {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, FIRST_EDIT_DATE);
+        byte[] exported = exported();
+        Assert.assertTrue(store().clear());
+        Assert.assertFalse(EditHistory.hasHistory(MESSAGE_TOKEN));
+
+        // when
+        int added = store().importFrom(new ByteArrayInputStream(exported));
+
+        // then
+        List<EditVersion> versions = versions(MESSAGE_TOKEN);
+        Assert.assertEquals(2, added);
+        Assert.assertEquals(2, versions.size());
+        Assert.assertEquals(ORIGINAL_TEXT, versions.get(0).text);
+        Assert.assertEquals(SENT_DATE, versions.get(0).date);
+        Assert.assertEquals(FIRST_EDIT_TEXT, versions.get(1).text);
+        Assert.assertEquals(FIRST_EDIT_DATE, versions.get(1).date);
+    }
+
+    @Test
+    public void importSkipsStoredVersions() throws IOException {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, FIRST_EDIT_DATE);
+
+        // when
+        int added = store().importFrom(new ByteArrayInputStream(exported()));
+
+        // then
+        Assert.assertEquals(0, added);
+        Assert.assertEquals(2, versions(MESSAGE_TOKEN).size());
+    }
+
+    @Test
+    public void emptyStoreExportsFileThatAddsNothing() throws IOException {
+        // when
+        int added = store().importFrom(new ByteArrayInputStream(exported()));
+
+        // then
+        Assert.assertEquals(0, added);
+        Assert.assertFalse(EditHistory.hasHistory(MESSAGE_TOKEN));
+    }
+
+    @Test
+    public void importRejectsFileWithoutFormat() {
+        // when
+        Assert.assertThrows(IOException.class, () -> store()
+            .importFrom(new ByteArrayInputStream(EXPORT_WITHOUT_FORMAT.getBytes(StandardCharsets.UTF_8))));
+
+        // then
+        Assert.assertFalse(EditHistory.hasHistory(MESSAGE_TOKEN));
+    }
+
+    @Test
+    public void importWithMalformedEntryStoresNothing() {
+        // when
+        Assert.assertThrows(IOException.class, () -> store()
+            .importFrom(new ByteArrayInputStream(EXPORT_WITH_TEXT_TOKEN.getBytes(StandardCharsets.UTF_8))));
+
+        // then
+        Assert.assertFalse(EditHistory.hasHistory(MESSAGE_TOKEN));
+    }
+
+    @Test
+    public void clearRemovesVersionsAndFile() {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, FIRST_EDIT_DATE);
+        Assert.assertTrue(store().sizeBytes() > 0);
+
+        // when
+        boolean cleared = store().clear();
+
+        // then
+        Assert.assertTrue(cleared);
+        Assert.assertEquals(0, store().sizeBytes());
+        Assert.assertFalse(EditHistory.hasHistory(MESSAGE_TOKEN));
+    }
+
+    private static EditHistoryStore store() {
+        return new EditHistoryStore(RuntimeEnvironment.getApplication());
+    }
+
+    private static byte[] exported() throws IOException {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        store().exportTo(output);
+        return output.toByteArray();
+    }
+
     private static void edit(String text, long editToken, String editedText, long newEditToken, long editDate) {
         EditHistory.rememberBeforeEdit(MESSAGE_TOKEN, text, "", SENT_DATE, editToken);
         EditHistory.recordEdit(MESSAGE_TOKEN, editedText, "", newEditToken, editDate);
@@ -348,7 +448,7 @@ public final class EditHistoryTest {
     }
 
     private static List<EditVersion> versions(long messageToken) {
-        return new EditHistoryStore(RuntimeEnvironment.getApplication()).readVersions(messageToken);
+        return store().readVersions(messageToken);
     }
 
     private static ViewGroup shownVersions() {

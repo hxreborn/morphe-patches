@@ -31,6 +31,9 @@ import android.text.TextUtils;
 import android.view.View;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
+import app.hxreborn.extension.shared.patchesmenu.storage.SavedDataLabels;
+import app.hxreborn.extension.shared.patchesmenu.storage.SavedDataPage;
 import app.hxreborn.extension.viber.PatchSettings;
 
 @SuppressWarnings("unused")
@@ -41,6 +44,8 @@ public final class EditHistory {
     private static final int MENU_ITEM_ID = View.generateViewId();
 
     private static final long UNSENT_EDIT_TOKEN = 0L;
+
+    private static final String ICON_PREFIX = "hx_viber_ic_";
 
     private EditHistory() {
     }
@@ -109,6 +114,16 @@ public final class EditHistory {
             return;
         }
         new EditHistoryDialog(activity, new EditHistoryStore(activity).readVersions(messageToken)).show();
+    }
+
+    public static void openSavedVersions(PatchesMenuScreen menu) {
+        Activity activity = menu.activity();
+        SavedDataLabels labels = new SavedDataLabels(
+                MenuStrings.text(activity, "hx_viber_edit_history_title", "Edit history"),
+                MenuStrings.text(activity, "hx_viber_edit_history_note",
+                        "Local SQLite database, outside Viber backups. Export writes unencrypted JSON."),
+                ICON_PREFIX);
+        new SavedDataPage(menu, new EditHistoryStore(activity), labels).open();
     }
 
     private static EditHistoryStore store() {

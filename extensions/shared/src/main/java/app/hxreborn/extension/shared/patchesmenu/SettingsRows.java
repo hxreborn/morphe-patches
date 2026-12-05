@@ -214,10 +214,7 @@ public abstract class SettingsRows {
 
     public void choiceRow(LinearLayout card, int iconId, String title, String description, String value,
             RestartSetting setting, ChoiceAction action) {
-        LinearLayout row = baseRow(card, iconId);
-        addTitleAndDescription(row, title, description);
-        addTrailingValue(row).setText(value);
-        row.setOnClickListener((view) -> action.show(setting));
+        valueActionRow(card, iconId, title, description, () -> action.show(setting)).setText(value);
     }
 
     public void choiceRow(LinearLayout card, String iconName, String title, String description, String value,
@@ -279,6 +276,19 @@ public abstract class SettingsRows {
 
     public void actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
         actionRow(card, this.style.iconResource(iconName), title, description, action);
+    }
+
+    public TextView valueActionRow(LinearLayout card, String iconName, String title, String description,
+            Runnable action) {
+        return valueActionRow(card, this.style.iconResource(iconName), title, description, action);
+    }
+
+    public TextView valueActionRow(LinearLayout card, int iconId, String title, String description, Runnable action) {
+        LinearLayout row = baseRow(card, iconId);
+        addTitleAndDescription(row, title, description);
+        TextView value = addTrailingValue(row);
+        row.setOnClickListener((view) -> action.run());
+        return value;
     }
 
     public void pageRow(LinearLayout card, String iconName, String title, String description, Runnable open) {

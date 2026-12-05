@@ -105,6 +105,8 @@ internal val patchesSettingsPatch = patch {
                 "remove_chat_payments" to "money_off",
                 "remove_deleted_message_notices" to "speaker_notes_off",
                 "keep_deleted_messages" to "restore_from_trash",
+                "keep_edit_history" to "history",
+                "export" to "upload", "import" to "download", "clear" to "delete",
                 "hide_image_remix" to "wand_stars",
                 "remove_list_gaps" to "vertical_align_center",
                 "remove_typing_privacy_banner" to "keyboard",

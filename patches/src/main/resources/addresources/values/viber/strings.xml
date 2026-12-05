@@ -79,4 +79,6 @@
   <string name="hx_patch_description_spoof_signature">Lets the app send and receive messages and get its push token.</string>
   <string name="hx_patch_description_start_folder">Opens Chats in the selected folder.</string>
   <string name="hx_patch_description_unfiled_chats">Adds a folder tab for chats outside your custom folders.</string>
+  <string name="hx_viber_edit_history_summary">Exports, imports or clears saved versions.</string>
+  <string name="hx_viber_edit_history_note">Local SQLite database, outside Viber backups. Export writes unencrypted JSON.</string>
 </resources>

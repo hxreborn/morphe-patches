@@ -35,6 +35,8 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/viber/chats/EditHistory;"
 private const val ACTIVITY = "Landroid/app/Activity;"
+private const val SETTINGS_ACTIVITY_CLASS = "Lapp/hxreborn/extension/viber/settings/PatchesSettingsActivity;"
+private const val MENU_SCREEN = "Lapp/hxreborn/extension/shared/patchesmenu/PatchesMenuScreen;"
 private const val MENU_ICON = "context_menu_show_original"
 private const val CAPTURE_REGISTERS = 10
 private const val OLDER_EDIT_REGISTERS = 13
@@ -61,6 +63,14 @@ val keepEditHistoryPatch: Patch = patch(
         markPatchApplied("keepEditHistory", keepEditHistoryPatch)
         captureEdits()
         addMenuItem()
+        mutableClassDefBy(SETTINGS_ACTIVITY_CLASS).replaceStub(
+            "openEditHistory",
+            1,
+            """
+                invoke-static { p0 }, $EXTENSION_CLASS->openSavedVersions($MENU_SCREEN)V
+                return-void
+            """,
+        )
     }
 }
 

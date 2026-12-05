@@ -157,6 +157,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private void addSetting(LinearLayout card, PatchSetting setting) {
+        if (setting == PatchSetting.KEEP_EDIT_HISTORY) {
+            this.rows.pageRow(card, setting.icon(),
+                    MenuStrings.text(this, "hx_viber_edit_history_title", "Edit history"), MenuStrings.text(this,
+                            "hx_viber_edit_history_summary", "Exports, imports or clears saved versions."),
+                    () -> openEditHistory(this));
+            return;
+        }
         if (setting == PatchSetting.HIDE_NAVIGATION_BUTTONS) {
             this.rows.choiceRow(card, setting.icon(), setting.title(this), setting.description(this),
                     setting(setting.key, setting.restartPolicy, PatchSettings::hiddenTabs),
@@ -196,6 +203,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static void openNavigationBar(PatchesSettingsActivityBase menu,
             app.hxreborn.extension.shared.patchesmenu.SettingsStyle style,
             app.hxreborn.extension.shared.patchesmenu.SettingsRows rows) {
+    }
+
+    private static void openEditHistory(PatchesSettingsActivityBase menu) {
     }
 
     @Override
