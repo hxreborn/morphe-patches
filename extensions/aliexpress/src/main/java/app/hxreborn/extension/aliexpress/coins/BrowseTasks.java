@@ -174,6 +174,8 @@ final class BrowseTasks {
                 observed = awaitJoinedRounds(task.instanceId, expected);
             } catch (InterruptedException ex) {
                 Thread.currentThread().interrupt();
+                this.failure = "Browse tasks interrupted while confirming product rounds";
+                Log.w(PatchSettings.LOG_TAG, this.failure, ex);
                 return;
             }
             if (observed < expected) {
