@@ -44,7 +44,11 @@ public final class MenuRestart {
             return;
         }
         if (preferences != null && !preferences.edit().commit()) {
-            Toast.makeText(activity, "Couldn't save settings. Try again.", Toast.LENGTH_SHORT).show();
+            Toast
+                .makeText(activity,
+                        MenuStrings.text(activity, "hx_menu_save_failed", "Couldn't save settings. Try again."),
+                        Toast.LENGTH_SHORT)
+                .show();
             return;
         }
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

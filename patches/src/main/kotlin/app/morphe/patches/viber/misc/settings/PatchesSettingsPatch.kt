@@ -31,6 +31,10 @@ import app.morphe.patches.shared.misc.extension.viberSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
+import app.morphe.patches.all.misc.resources.addAppResources
+import app.morphe.patches.all.misc.resources.addResourcesPatch
+import app.morphe.patches.all.misc.resources.localesViber
+import app.morphe.patches.all.misc.resources.setAddResourceLocale
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 
 private const val PATCHES_MENU = "Lapp/hxreborn/extension/viber/settings/PatchesMenu;"
@@ -58,7 +62,10 @@ private val hostedComponents = HostedComponents(COMPONENT_FACTORY)
 internal val patchesSettingsPatch = patch {
     dependsOn(viberSettingsExtensionPatch, hostedComponents.patch, sharedPatchesAboutExtensionPatch)
     dependsOn(patch {
+        dependsOn(addResourcesPatch)
         execute {
+            setAddResourceLocale(localesViber)
+            addAppResources("viber")
             document("res/values/ids.xml").use { document ->
                 val id = document.createElement("item")
                 id.setAttribute("type", "id")

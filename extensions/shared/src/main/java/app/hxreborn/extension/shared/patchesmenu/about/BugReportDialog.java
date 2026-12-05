@@ -102,13 +102,12 @@ final class BugReportDialog {
         String url = new BugReport(this.content.appName, this.content.appVersion, this.content.bundleVersion,
                 this.device)
             .url();
-        int theme = this.style.dark ? android.R.style.Theme_DeviceDefault_Dialog_Alert
-                : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
-        AlertDialog dialog = new AlertDialog.Builder(this.context, theme).setCustomTitle(titleView())
-            .setMessage(MESSAGE)
+        AlertDialog dialog = new AlertDialog.Builder(this.context, this.style.dialogTheme()).setCustomTitle(titleView())
+            .setMessage(this.content.text("hx_menu_bug_message", MESSAGE))
             .setView(fieldsView())
-            .setPositiveButton(OPEN_FORM, (shown, which) -> AboutLinks.openUrl(this.context, url))
-            .setNegativeButton(CANCEL, null)
+            .setPositiveButton(this.content.text("hx_menu_open_form", OPEN_FORM),
+                    (shown, which) -> AboutLinks.openUrl(this.context, url))
+            .setNegativeButton(this.content.text("hx_menu_cancel", CANCEL), null)
             .show();
         MaterialDialogStyle.apply(dialog, this.style);
         Button open = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
@@ -139,7 +138,8 @@ final class BugReportDialog {
         icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         title.addView(icon, new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
                 this.style.dp(SettingsStyle.ICON_DP)));
-        TextView headline = this.style.text(TITLE, HEADLINE_SP, this.style.primaryText, null);
+        TextView headline = this.style.text(this.content.text("hx_menu_report_bug", TITLE), HEADLINE_SP,
+                this.style.primaryText, null);
         headline.setGravity(Gravity.CENTER);
         SettingsStyle.markHeading(headline);
         LinearLayout.LayoutParams headlineParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -154,10 +154,10 @@ final class BugReportDialog {
         fields.setOrientation(LinearLayout.VERTICAL);
         fields.setPadding(this.style.dp(FIELDS_SIDE_PADDING_DP), this.style.dp(FIELDS_TOP_PADDING_DP),
                 this.style.dp(FIELDS_SIDE_PADDING_DP), 0);
-        addField(fields, "App", this.content.appLabel(), false);
-        addField(fields, "Patches", this.content.bundleVersion, true);
-        addField(fields, "Device", this.device.label(), true);
-        addField(fields, "Architecture", this.device.abi(), true);
+        addField(fields, this.content.text("hx_menu_field_app", "App"), this.content.appLabel(), false);
+        addField(fields, this.content.text("hx_menu_field_patches", "Patches"), this.content.bundleVersion, true);
+        addField(fields, this.content.text("hx_menu_field_device", "Device"), this.device.label(), true);
+        addField(fields, this.content.text("hx_menu_field_architecture", "Architecture"), this.device.abi(), true);
         return fields;
     }
 

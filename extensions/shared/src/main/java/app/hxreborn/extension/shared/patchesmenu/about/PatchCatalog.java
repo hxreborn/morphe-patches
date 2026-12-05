@@ -80,10 +80,6 @@ final class PatchCatalog {
         return this.applied.size() + this.notApplied.size();
     }
 
-    String summary() {
-        return this.applied.size() + " of " + total() + " applied";
-    }
-
     String copyText(String appLabel, String bundleVersion, Map<String, String> stateLabels) {
         StringBuilder text = new StringBuilder();
         text.append(appLabel).append('\n');

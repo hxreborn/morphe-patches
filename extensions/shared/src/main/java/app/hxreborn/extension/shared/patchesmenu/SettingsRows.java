@@ -181,7 +181,8 @@ public abstract class SettingsRows {
 
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String description,
             boolean checked, RestartSetting setting, SwitchChangeListener listener) {
-        return patchSwitchRow(card, iconId, patchName, patchName, description, checked, setting, listener);
+        return patchSwitchRow(card, iconId, patchName, MenuStrings.patchName(this.context, patchName), description,
+                checked, setting, listener);
     }
 
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String title,
@@ -193,7 +194,8 @@ public abstract class SettingsRows {
     public LinearLayout patchSwitchRow(LinearLayout card, String iconName, String patchName, String description,
             boolean checked, RestartSetting setting, SwitchChangeListener listener) {
         this.patchStates.trackSwitch(patchName, setting);
-        return switchRow(card, iconName, patchName, description, checked, setting, listener);
+        return switchRow(card, iconName, MenuStrings.patchName(this.context, patchName), description, checked, setting,
+                listener);
     }
 
     public PatchStates patchStates() {
@@ -428,7 +430,7 @@ public abstract class SettingsRows {
     }
 
     public View resetButton(Runnable action) {
-        return resetButton(PatchesMenuText.RESET_TITLE, action);
+        return resetButton(MenuStrings.text(this.context, "hx_menu_reset_title", PatchesMenuText.RESET_TITLE), action);
     }
 
     protected int resetIconResource() {

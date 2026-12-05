@@ -22,6 +22,9 @@ package app.hxreborn.extension.viber.settings;
 
 import java.util.Locale;
 
+import android.content.Context;
+
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 public enum PatchSetting {
@@ -96,8 +99,21 @@ public enum PatchSetting {
         };
     }
 
+    public String title(Context context) {
+        return MenuStrings.patchName(context, title());
+    }
+
     @SuppressWarnings("DataFlowIssue")
-    public String description() {
+    public String description(Context context) {
+        String description = MenuStrings.patchDescription(context, title(), englishDescription());
+        if (this != DISAPPEARING_MEDIA_PRIVACY) {
+            return description;
+        }
+        int sentenceEnd = description.indexOf('.');
+        return (sentenceEnd < 0) ? description : description.substring(0, sentenceEnd + 1);
+    }
+
+    private String englishDescription() {
         return switch (this) {
             case REMOVE_LIST_GAPS -> AppliedPatches.removeListGapsDescription();
             case REMOVE_TYPING_PRIVACY_BANNER -> AppliedPatches.removeTypingPrivacyBannerDescription();
@@ -106,11 +122,7 @@ public enum PatchSetting {
             case KEEP_DELETED_MESSAGES -> AppliedPatches.keepDeletedMessagesDescription();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemixDescription();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeaturesDescription();
-            case DISAPPEARING_MEDIA_PRIVACY -> {
-                String description = AppliedPatches.disappearingMediaPrivacyDescription();
-                int sentenceEnd = description.indexOf('.');
-                yield (sentenceEnd < 0) ? description : description.substring(0, sentenceEnd + 1);
-            }
+            case DISAPPEARING_MEDIA_PRIVACY -> AppliedPatches.disappearingMediaPrivacyDescription();
             case SAVE_DISAPPEARING_MEDIA -> AppliedPatches.saveDisappearingMediaDescription();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChatsDescription();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearchDescription();

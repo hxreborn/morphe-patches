@@ -28,6 +28,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
@@ -88,15 +89,15 @@ final class ChangeChip {
         switch (type) {
             case NEW:
                 icon = AboutIcons.sparkle(style.primaryText);
-                label = NEW;
+                label = MenuStrings.text(context, "hx_menu_change_new", NEW);
                 break;
             case FIX:
                 icon = AboutIcons.wrench(style.primaryText);
-                label = FIX;
+                label = MenuStrings.text(context, "hx_menu_change_fix", FIX);
                 break;
             default:
                 icon = AboutIcons.upArrow(style.primaryText);
-                label = BUMP;
+                label = MenuStrings.text(context, "hx_menu_change_bump", BUMP);
                 break;
         }
         LinearLayout chip = new LinearLayout(context);

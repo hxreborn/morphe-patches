@@ -168,6 +168,11 @@ public abstract class SettingsStyle {
         this.surfaceContainer = blend(screenBackground, cardSurface, SURFACE_CONTAINER_TONE);
     }
 
+    public int dialogTheme() {
+        return this.dark ? android.R.style.Theme_DeviceDefault_Dialog_Alert
+                : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
+    }
+
     public int dp(float value) {
         return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
                 this.context.getResources().getDisplayMetrics()));
@@ -197,7 +202,7 @@ public abstract class SettingsStyle {
         bar.setPadding(dp(APP_BAR_START_PADDING_DP), 0, dp((action != null) ? ACTION_END_PADDING_DP : SCREEN_INSET_DP),
                 0);
         bar.setMinimumHeight(dp(APP_BAR_HEIGHT_DP));
-        bar.addView(appBarAction(backIcon(this.primaryText), "Back", back),
+        bar.addView(appBarAction(backIcon(this.primaryText), backLabel(), back),
                 new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP), dp(BACK_TOUCH_TARGET_DP)));
         TextView heading = text(title, BAR_TITLE_SP, this.primaryText, this.medium);
         heading.setPadding(dp(TITLE_START_PADDING_DP), 0, 0, 0);
@@ -211,9 +216,13 @@ public abstract class SettingsStyle {
         return bar;
     }
 
+    private String backLabel() {
+        return MenuStrings.text(this.context, "hx_menu_back", "Back");
+    }
+
     public LargeTopAppBar largeTopAppBar(String title, Runnable back, View action) {
-        return new LargeTopAppBar(this.context, this, title, appBarAction(backIcon(this.primaryText), "Back", back),
-                action);
+        return new LargeTopAppBar(this.context, this, title,
+                appBarAction(backIcon(this.primaryText), backLabel(), back), action);
     }
 
     public View appBarAction(Drawable icon, String description, Runnable action) {

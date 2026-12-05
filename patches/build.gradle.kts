@@ -55,6 +55,23 @@ animalsniffer {
     sourceSets = emptyList()
 }
 
+val addResourcesJson = tasks.register<JavaExec>("addResourcesJson") {
+    description = "Converts the translated addresources strings to JSON"
+
+    val source = layout.projectDirectory.dir("src/main/resources/addresources")
+    val output = layout.buildDirectory.dir("generated/addresources-json")
+    inputs.dir(source)
+    outputs.dir(output)
+
+    classpath = files(sourceSets["main"].output.classesDirs, configurations.runtimeClasspath)
+    mainClass.set("app.morphe.patches.all.misc.resources.TranslationsJson")
+    args(source.asFile.path, output.get().asFile.path)
+}
+
+sourceSets.main {
+    resources.srcDir(addResourcesJson)
+}
+
 tasks {
     jar {
         exclude("ar/com/hjg/pngj/pixels/ImageLine*.class")
@@ -88,6 +105,7 @@ tasks {
     }
 
     processResources {
+        exclude("addresources/values-*/*/strings.xml")
         inputs.property("version", project.version)
         filesMatching("bundle-version.txt") {
             expand("version" to project.version)

@@ -26,6 +26,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
@@ -62,6 +63,10 @@ final class IconRow {
         labelParams.setMarginStart(style.dp(GAP_DP));
         row.addView(labels, labelParams);
         return row;
+    }
+
+    static TextView detail(LinearLayout row) {
+        return (TextView) ((LinearLayout) row.getChildAt(1)).getChildAt(1);
     }
 
     static ImageView addTrailingIcon(AboutHost host, LinearLayout row, Drawable icon) {

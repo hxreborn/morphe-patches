@@ -205,7 +205,7 @@ public final class NavigationBarPage {
     }
 
     private void confirmReset() {
-        this.menu.confirm(MenuConfirmation.reset(RESET_QUESTION, null, this::reset));
+        this.menu.confirm(MenuConfirmation.reset(this.context, RESET_QUESTION, null, this::reset));
     }
 
     private void reset() {

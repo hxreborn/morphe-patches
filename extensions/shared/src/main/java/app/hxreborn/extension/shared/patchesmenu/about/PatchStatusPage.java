@@ -92,10 +92,11 @@ final class PatchStatusPage {
         LinearLayout column = new LinearLayout(this.content.host.activity());
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-        addSection(column, "Applied", this.content.catalog.applied());
-        addSection(column, "Not applied", this.content.catalog.notApplied());
-        View copy = this.style.appBarAction(AboutIcons.copy(this.style.primaryText), COPY_DESCRIPTION, this::copy);
-        return PageFrame.create(this.content.host, TITLE, copy, column);
+        addSection(column, this.content.text("hx_menu_applied", "Applied"), this.content.catalog.applied());
+        addSection(column, this.content.text("hx_menu_not_applied", "Not applied"), this.content.catalog.notApplied());
+        View copy = this.style.appBarAction(AboutIcons.copy(this.style.primaryText),
+                this.content.text("hx_menu_copy_patch_status", COPY_DESCRIPTION), this::copy);
+        return PageFrame.create(this.content.host, this.content.text("hx_menu_patch_status", TITLE), copy, column);
     }
 
     private void addSection(LinearLayout column, String title, List<CatalogEntry> entries) {
@@ -117,8 +118,10 @@ final class PatchStatusPage {
         setRowPadding(row, ROW_VERTICAL_PADDING_DP);
         LinearLayout labels = new LinearLayout(this.content.host.activity());
         labels.setOrientation(LinearLayout.VERTICAL);
-        labels.addView(this.style.text(entry.name, NAME_SP, this.style.primaryText, null));
-        TextView description = this.style.text(entry.description, DETAIL_SP, this.style.secondaryText, null);
+        String name = this.content.patchName(entry);
+        String detail = this.content.patchDescription(entry);
+        labels.addView(this.style.text(name, NAME_SP, this.style.primaryText, null));
+        TextView description = this.style.text(detail, DETAIL_SP, this.style.secondaryText, null);
         description.setVisibility(View.GONE);
         labels.addView(description);
         row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -130,25 +133,26 @@ final class PatchStatusPage {
             valueParams.setMarginStart(this.style.dp(STATE_START_MARGIN_DP));
             row.addView(value, valueParams);
         }
-        describe(row, entry, state, false);
+        describe(row, entry, name, detail, state, false);
         if (!entry.description.isEmpty()) {
             row.setOnClickListener((view) -> {
                 boolean expanding = description.getVisibility() == View.GONE;
                 description.setVisibility(expanding ? View.VISIBLE : View.GONE);
                 setRowPadding(row, expanding ? EXPANDED_VERTICAL_PADDING_DP : ROW_VERTICAL_PADDING_DP);
-                describe(row, entry, state, expanding);
+                describe(row, entry, name, detail, state, expanding);
             });
         }
         return row;
     }
 
-    private void describe(View row, CatalogEntry entry, String state, boolean expanded) {
-        StringBuilder text = new StringBuilder(entry.name);
+    private void describe(View row, CatalogEntry entry, String name, String detail, String state, boolean expanded) {
+        StringBuilder text = new StringBuilder(name);
         if (state != null) {
             text.append(", ").append(state);
         }
         if (!entry.description.isEmpty()) {
-            text.append(expanded ? ". Expanded. " + entry.description : ". Collapsed.");
+            text.append(expanded ? ". " + this.content.text("hx_menu_expanded", "Expanded.") + " " + detail
+                    : ". " + this.content.text("hx_menu_collapsed", "Collapsed."));
         }
         row.setContentDescription(text.toString());
     }
@@ -161,6 +165,14 @@ final class PatchStatusPage {
     private String stateLabel(CatalogEntry entry) {
         SwitchState state = this.content.host.switchState(entry.name);
         if (state == SwitchState.ON) {
+            return this.content.text("hx_menu_on", ON);
+        }
+        return (state == SwitchState.OFF) ? this.content.text("hx_menu_off", OFF) : null;
+    }
+
+    private String englishStateLabel(CatalogEntry entry) {
+        SwitchState state = this.content.host.switchState(entry.name);
+        if (state == SwitchState.ON) {
             return ON;
         }
         return (state == SwitchState.OFF) ? OFF : null;
@@ -169,7 +181,7 @@ final class PatchStatusPage {
     private Map<String, String> stateLabels() {
         Map<String, String> labels = new HashMap<>();
         for (CatalogEntry entry : this.content.catalog.applied()) {
-            String state = stateLabel(entry);
+            String state = englishStateLabel(entry);
             if (state != null) {
                 labels.put(entry.name, state);
             }
@@ -185,7 +197,9 @@ final class PatchStatusPage {
         clipboard.setPrimaryClip(ClipData.newPlainText(CLIP_LABEL,
                 this.content.catalog.copyText(this.content.appLabel(), this.content.bundleVersion, stateLabels())));
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            Toast.makeText(this.content.host.activity(), COPIED, Toast.LENGTH_SHORT).show();
+            Toast
+                .makeText(this.content.host.activity(), this.content.text("hx_menu_copied", COPIED), Toast.LENGTH_SHORT)
+                .show();
         }
     }
 

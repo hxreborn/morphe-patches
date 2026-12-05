@@ -40,7 +40,6 @@ import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
-import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
@@ -173,8 +172,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     private void addResetButton(LinearLayout column) {
-        column.addView(this.rows.resetButton(
-                () -> confirm(MenuConfirmation.reset(PatchesMenuText.RESET_DESCRIPTION, this::resetToDefaults))));
+        column.addView(
+                this.rows.resetButton(() -> confirm(MenuConfirmation.reset(this.activity, this::resetToDefaults))));
     }
 
     @Override

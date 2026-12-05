@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import android.content.Context;
+
 public final class MenuConfirmation {
 
     public final String title;
@@ -44,16 +46,25 @@ public final class MenuConfirmation {
         this.prompt = prompt;
     }
 
-    public static MenuConfirmation restart(String message, RestartPrompt prompt) {
-        return new MenuConfirmation("Restart required", message, "Restart", "Later", null, prompt);
+    public static MenuConfirmation restart(Context context, String message, RestartPrompt prompt) {
+        return new MenuConfirmation(MenuStrings.text(context, "hx_menu_restart_required", "Restart required"), message,
+                MenuStrings.text(context, "hx_menu_restart", "Restart"),
+                MenuStrings.text(context, "hx_menu_later", "Later"), null, prompt);
     }
 
-    public static MenuConfirmation reset(String message, Runnable action) {
-        return reset("Reset to defaults?", message, action);
+    public static MenuConfirmation reset(Context context, Runnable action) {
+        return reset(context, MenuStrings.text(context, "hx_menu_reset_description", PatchesMenuText.RESET_DESCRIPTION),
+                action);
     }
 
-    public static MenuConfirmation reset(String title, String message, Runnable action) {
-        return new MenuConfirmation(title, message, "Reset", "Cancel", action, null);
+    public static MenuConfirmation reset(Context context, String message, Runnable action) {
+        return reset(context, MenuStrings.text(context, "hx_menu_reset_question", "Reset to defaults?"), message,
+                action);
+    }
+
+    public static MenuConfirmation reset(Context context, String title, String message, Runnable action) {
+        return new MenuConfirmation(title, message, MenuStrings.text(context, "hx_menu_reset", "Reset"),
+                MenuStrings.text(context, "hx_menu_cancel", "Cancel"), action, null);
     }
 
     public void confirm() {

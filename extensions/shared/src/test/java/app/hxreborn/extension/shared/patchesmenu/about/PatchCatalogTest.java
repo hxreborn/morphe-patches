@@ -60,11 +60,11 @@ public final class PatchCatalogTest {
     }
 
     @Test
-    public void countsTotalAndSummary() {
+    public void countsTotalAndApplied() {
         PatchCatalog catalog = catalog();
 
         Assertions.assertThat(catalog.total()).isEqualTo(4);
-        Assertions.assertThat(catalog.summary()).isEqualTo("2 of 4 applied");
+        Assertions.assertThat(catalog.applied()).hasSize(2);
     }
 
     @Test

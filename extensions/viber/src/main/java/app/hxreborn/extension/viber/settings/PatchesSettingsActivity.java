@@ -36,6 +36,7 @@ import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
@@ -49,6 +50,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
     private static final String NAVIGATION_BAR_ICON = "hx_viber_ic_tune";
+
+    private static final String SECTION_PREFIX = "hx_viber_section_";
 
     private SettingsStyle style;
 
@@ -97,7 +100,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected String restartMessage() {
-        return "Viber must restart to apply the change.";
+        return MenuStrings.text(this, "hx_viber_restart_message", "Viber must restart to apply the change.");
     }
 
     @Override
@@ -155,18 +158,18 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private void addSetting(LinearLayout card, PatchSetting setting) {
         if (setting == PatchSetting.HIDE_NAVIGATION_BUTTONS) {
-            this.rows.choiceRow(card, setting.icon(), setting.title(), setting.description(),
+            this.rows.choiceRow(card, setting.icon(), setting.title(this), setting.description(this),
                     setting(setting.key, setting.restartPolicy, PatchSettings::hiddenTabs),
                     (change) -> showHiddenTabSelection(setting, change));
             return;
         }
         if (setting.choice) {
-            this.rows.choiceRow(card, setting.icon(), setting.title(), setting.description(),
+            this.rows.choiceRow(card, setting.icon(), setting.title(this), setting.description(this),
                     setting(PatchSettings.START_FOLDER, setting.restartPolicy, PatchSettings::startFolder),
                     (change) -> showStartFolderSelection(setting, change));
             return;
         }
-        this.rows.patchSwitchRow(card, setting.icon(), setting.title(), setting.description(),
+        this.rows.patchSwitchRow(card, setting.icon(), setting.title(), setting.description(this),
                 PatchSettings.isEnabled(setting.key), setting(PatchSettings.DISABLED_KEY_PREFIX + setting.key,
                         setting.restartPolicy, () -> PatchSettings.isEnabled(setting.key)),
                 (enabled) -> {
@@ -181,9 +184,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     () -> openNavigationBar(this, this.style, this.rows));
         }
         if (setting == PatchSetting.FILTER_BUSINESS_CHATS) {
-            this.rows.choiceRow(card, "hx_viber_ic_select_business_chats", "Business chats",
-                    "Choose chats to filter after reading.", setting(PatchSettings.SELECTED_BUSINESS_CHATS,
-                            RestartPolicy.REQUIRED, PatchSettings::selectedBusinessChats),
+            this.rows.choiceRow(card, "hx_viber_ic_select_business_chats",
+                    MenuStrings.text(this, "hx_viber_business_chats", "Business chats"),
+                    MenuStrings.text(this, "hx_viber_business_chats_summary", "Choose chats to filter after reading."),
+                    setting(PatchSettings.SELECTED_BUSINESS_CHATS, RestartPolicy.REQUIRED,
+                            PatchSettings::selectedBusinessChats),
                     this.businessChatSelection::show);
         }
     }
@@ -202,23 +207,24 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private void showStartFolderSelection(PatchSetting setting, RestartSetting change) {
         List<Object> choices = StartFolder.folders();
         if (choices.isEmpty()) {
-            showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(setting.title())
-                .setMessage("Open Chats to load folders, then try again.")
-                .setPositiveButton("OK", null));
+            showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(setting.title(this))
+                .setMessage(MenuStrings.text(this, "hx_viber_start_folder_empty",
+                        "Open Chats to load folders, then try again."))
+                .setPositiveButton(MenuStrings.text(this, "hx_menu_ok", "OK"), null));
             return;
         }
         String[] names = new String[choices.size()];
         for (int index = 0; index < choices.size(); index++) {
             names[index] = StartFolder.folderTitle(choices.get(index), getResources());
         }
-        showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(setting.title())
+        showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(setting.title(this))
             .setSingleChoiceItems(names, StartFolder.savedFolderIndexOrAll(), (dialog, index) -> {
                 String folderId = StartFolder.folderId(choices.get(index));
                 PatchSettings.setStartFolder(folderId);
                 dialog.dismiss();
                 change.changed();
             })
-            .setNegativeButton("Cancel", null));
+            .setNegativeButton(MenuStrings.text(this, "hx_menu_cancel", "Cancel"), null));
     }
 
     private void showHiddenTabSelection(PatchSetting setting, RestartSetting change) {
@@ -258,7 +264,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (card.getChildCount() == 0) {
             return;
         }
-        column.addView(this.rows.sectionHeader(title));
+        column.addView(this.rows
+            .sectionHeader(MenuStrings.text(this, MenuStrings.resourceName(SECTION_PREFIX, title), title)));
         column.addView(card);
     }
 
