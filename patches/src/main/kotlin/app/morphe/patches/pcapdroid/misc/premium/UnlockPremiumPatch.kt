@@ -4,11 +4,8 @@
  */
 package app.morphe.patches.pcapdroid.misc.premium
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.util.findElementByAttributeValueOrThrow
@@ -22,16 +19,10 @@ val unlockPremiumPatch = patch(
     execute {
         HasValidLicenseFingerprint.method.returnEarly(true)
 
-        AboutMenuFingerprint.match().apply {
-            val (inflateMenu) = instructionMatches
-            val insertIndex = inflateMenu.index + 1
-            method.addInstructions(
-                insertIndex,
-                """
-                    const t0, ${resourceId(ResourceType.ID, "paid_features")}
-                    invoke-interface {p1, t0}, Landroid/view/Menu;->removeItem(I)V
-                """,
-            )
+        document("res/menu/about_menu.xml").use { document ->
+            document.getElementsByTagName("item")
+                .findElementByAttributeValueOrThrow("android:id", "@id/paid_features")
+                .setAttribute("android:visible", "false")
         }
 
         document("res/xml/root_preferences.xml").use { document ->
@@ -41,9 +32,9 @@ val unlockPremiumPatch = patch(
         }
 
         document("res/menu/nav_items.xml").use { document ->
-            val donateMenuItem = document.getElementsByTagName("item")
+            document.getElementsByTagName("item")
                 .findElementByAttributeValueOrThrow("android:id", "@id/action_donate")
-            donateMenuItem.parentNode.removeChild(donateMenuItem)
+                .setAttribute("android:visible", "false")
         }
     }
 }
