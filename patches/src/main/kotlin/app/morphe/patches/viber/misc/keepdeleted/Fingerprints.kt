@@ -12,10 +12,10 @@ import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.viber.shared.EDIT_INFO
+import app.morphe.patches.viber.shared.MESSAGE_ENTITY
 import com.android.tools.smali.dexlib2.Opcode
 
-internal const val MESSAGE_ENTITY = "Lcom/viber/voip/feature/model/main/message/MessageEntity;"
-internal const val EDIT_INFO = "Lcom/viber/voip/flatbuffers/model/msginfo/Edit;"
 private const val SILENT_DELETED_MESSAGE_MIME = 1007
 private const val TOKEN_FIELD_WINDOW = 3
 

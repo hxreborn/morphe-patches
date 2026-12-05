@@ -22,10 +22,10 @@ import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
-import app.morphe.patches.viber.misc.keepdeleted.EDIT_INFO
-import app.morphe.patches.viber.misc.keepdeleted.MESSAGE_ENTITY
 import app.morphe.patches.viber.misc.keepdeleted.messageTokenFieldFingerprint
 import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
+import app.morphe.patches.viber.shared.EDIT_INFO
+import app.morphe.patches.viber.shared.MESSAGE_ENTITY
 import app.morphe.patches.viber.shared.markPatchApplied
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction

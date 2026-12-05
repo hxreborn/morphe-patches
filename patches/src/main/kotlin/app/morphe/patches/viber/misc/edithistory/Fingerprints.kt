@@ -12,8 +12,8 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
-import app.morphe.patches.viber.misc.keepdeleted.EDIT_INFO
-import app.morphe.patches.viber.misc.keepdeleted.MESSAGE_ENTITY
+import app.morphe.patches.viber.shared.EDIT_INFO
+import app.morphe.patches.viber.shared.MESSAGE_ENTITY
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val MESSAGE_INFO_TITLE = "message_info_title"
