@@ -8,6 +8,7 @@ import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
 import app.morphe.patches.shared.misc.smali.assembleDex
 import com.android.tools.smali.dexlib2.Opcodes
+import com.reandroid.arsc.chunk.TableBlock
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.dexbacked.DexBackedDexFile
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -100,6 +101,9 @@ class XupmixReadbackPatchTest {
                 ZipOutputStream(apk.outputStream()).use { zip ->
                     zip.putNextEntry(ZipEntry("AndroidManifest.xml"))
                     checkNotNull(javaClass.getResourceAsStream("/metadata/AndroidManifest.axml")).use { it.copyTo(zip) }
+                    zip.closeEntry()
+                    zip.putNextEntry(ZipEntry("resources.arsc"))
+                    zip.write(TableBlock().apply { newPackage(0x7f, "example.metadata"); refresh() }.bytes)
                     zip.closeEntry()
                     zip.putNextEntry(ZipEntry("classes.dex"))
                     zip.write(dex)
