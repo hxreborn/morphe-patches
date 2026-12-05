@@ -39,6 +39,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.FLIPACLIP,
         AppCompatibilities.FLIGHTS25,
         AppCompatibilities.GLASS_WIDGETS,
+        AppCompatibilities.GLASSIFY,
         AppCompatibilities.HABITIFY,
         AppCompatibilities.HINDU_CALENDAR,
         AppCompatibilities.HOURLY_CHIME,
