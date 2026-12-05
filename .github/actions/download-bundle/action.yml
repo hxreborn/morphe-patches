@@ -1,5 +1,9 @@
 name: Download validated Android bundle
 description: Restore the bundle and patch list from this workflow run
+inputs:
+  checksum:
+    description: SHA-256 of the file list produced by the bundle job
+    required: true
 runs:
   using: composite
   steps:
@@ -7,4 +11,8 @@ runs:
       with:
         name: android-bundle
     - shell: bash
-      run: sha256sum --strict --check bundle.sha256
+      env:
+        CHECKSUM: ${{ inputs.checksum }}
+      run: |
+        printf '%s  bundle.sha256\n' "$CHECKSUM" | sha256sum --strict --check -
+        sha256sum --strict --check bundle.sha256

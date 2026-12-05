@@ -38,6 +38,10 @@ sourceSets {
     }
 }
 
+val patcher = "app.morphe:morphe-patcher:${libs.versions.morphe.patcher.get()}"
+
+val bundleSignerClasspath = configurations.detachedConfiguration(dependencies.create(patcher))
+
 dependencies {
     implementation(libs.morphe.patches.library)
     implementation(libs.pngj)
@@ -45,8 +49,8 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.core)
     testImplementation(libs.asm)
     testImplementation(libs.arsclib)
-    testImplementation("app.morphe:morphe-patcher:${libs.versions.morphe.patcher.get()}")
-    add("toolsImplementation", "app.morphe:morphe-patcher:${libs.versions.morphe.patcher.get()}")
+    testImplementation(patcher)
+    add("toolsImplementation", patcher)
 
     signature(libs.android.api.signature) { artifact { type = "signature" } }
 }
@@ -166,10 +170,9 @@ tasks {
         classpath = files(strippedPayloadsDirectory, patchCatalogDirectory) + classpath
     }
 
-    register<JavaExec>("signReleaseBundle") {
-        classpath = configurations["toolsRuntimeClasspath"]
-        mainClass.set(rootProject.file(".github/scripts/SignReleaseBundle.java").absolutePath)
-        args(providers.gradleProperty("releaseBundle").get(), rootProject.file("morphe-signing.pub").absolutePath)
+    register<Sync>("prepareBundleSigner") {
+        from(bundleSignerClasspath)
+        into(layout.buildDirectory.dir("bundleSigner"))
     }
 
     register<JavaExec>("generatePatchesList") {

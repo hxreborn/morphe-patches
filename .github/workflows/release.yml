@@ -2,6 +2,10 @@ name: Release
 
 on:
   workflow_call:
+    inputs:
+      checksum:
+        required: true
+        type: string
 
 jobs:
   release:
@@ -24,18 +28,23 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: ./.github/actions/setup-gradle
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
 
       - name: Set up scripts
         uses: ./.github/actions/setup
 
       - uses: ./.github/actions/download-bundle
+        with:
+          checksum: ${{ inputs.checksum }}
 
       - name: Install dependencies
         run: npm ci --fetch-retries=3 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=15000
 
       - name: Release
-        uses: cycjimmy/semantic-release-action@v8
+        run: node .github/scripts/release.mjs
         id: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

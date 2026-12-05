@@ -8,7 +8,7 @@ jq -e --arg version "$version" '.version == $version' patches-list.json >/dev/nu
 sed -i -E "s/^version[[:space:]]*=.*/version = $version/" gradle.properties
 grep -Fxq "version = $version" gradle.properties
 if [[ -n ${MORPHE_SIGNING_KEY:-} || -f morphe-signing.pub ]]; then
-    ./gradlew :patches:signReleaseBundle "-PreleaseBundle=$PWD/$bundle"
+    java -cp 'patches/build/bundleSigner/*' .github/scripts/SignReleaseBundle.java "$bundle" morphe-signing.pub
 fi
 python3 .github/scripts/generate_patches_readme.py "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" patches-list.json README.md PATCHES.md
 python3 .github/scripts/generate_issue_forms.py patches-list.json
