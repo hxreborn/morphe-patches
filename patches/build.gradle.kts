@@ -166,6 +166,12 @@ tasks {
         classpath = files(strippedPayloadsDirectory, patchCatalogDirectory) + classpath
     }
 
+    register<JavaExec>("signReleaseBundle") {
+        classpath = configurations["toolsRuntimeClasspath"]
+        mainClass.set(rootProject.file(".github/scripts/SignReleaseBundle.java").absolutePath)
+        args(providers.gradleProperty("releaseBundle").get(), rootProject.file("morphe-signing.pub").absolutePath)
+    }
+
     register<JavaExec>("generatePatchesList") {
         description = "Build patch with patch list"
 

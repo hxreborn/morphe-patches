@@ -1,0 +1,10 @@
+name: Download validated Android bundle
+description: Restore the bundle and patch list from this workflow run
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: android-bundle
+    - shell: bash
+      run: sha256sum --strict --check bundle.sha256

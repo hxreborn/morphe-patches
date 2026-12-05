@@ -45,14 +45,73 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-gradle
-      - name: Test patches and build Android bundle
+      - name: Run patch tests
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: .github/scripts/run_gradle_tests.sh :patches:test :patches:buildAndroid --profile
+        run: .github/scripts/run_gradle_tests.sh :patches:test --profile
+
+  bundle:
+    name: Android bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-gradle
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          cache: npm
+      - run: npm ci --fetch-retries=3 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=15000
+      - name: Determine bundle version
+        id: bundle
+        run: |
+          git fetch --no-tags origin '+refs/notes/semantic-release*:refs/notes/semantic-release*'
+          node .github/scripts/bundle_version.mjs
+      - name: Build bundle and patch list
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.bundle.outputs.version }}
+        run: |
+          .github/scripts/run_gradle_tests.sh :patches:generatePatchesList "-Pversion=$VERSION" --profile
+          jq --arg version "$VERSION" '.version = $version' patches-list.json > patches-list.tmp
+          mv patches-list.tmp patches-list.json
+          sha256sum "patches/build/libs/patches-$VERSION.mpp" patches-list.json > bundle.sha256
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-bundle
+          path: |
+            patches/build/libs/patches-*.mpp
+            patches-list.json
+            bundle.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  rehearse:
+    name: Verify release preparation
+    if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev'
+    needs: [scripts, extensions, build, bundle]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-gradle
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/download-bundle
+      - name: Prepare and verify bundle with a temporary key
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version patches-list.json)
+          MORPHE_SIGNING_KEY=$(openssl rand -base64 32)
+          export MORPHE_SIGNING_KEY
+          bash .github/scripts/prepare_release.sh "$version"
+          test "$(unzip -p "patches/build/libs/patches-$version.mpp" bundle-version.txt)" = "$version"
 
   release:
     name: Release
-    needs: [scripts, extensions, build]
+    needs: [scripts, extensions, build, bundle]
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     permissions:
       contents: write
