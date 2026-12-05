@@ -4,6 +4,10 @@ set -uo pipefail
 log="${RUNNER_TEMP:-/tmp}/gradle-tests.log"
 attempts=3
 
+if [[ ${RECOMPILE_PATCHES:-false} == true ]]; then
+  set -- :patches:compileKotlin --rerun "$@"
+fi
+
 for attempt in $(seq 1 "$attempts"); do
   ./gradlew "$@" --no-daemon 2>&1 | tee "$log"
   status=${PIPESTATUS[0]}

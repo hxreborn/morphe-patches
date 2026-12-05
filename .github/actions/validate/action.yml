@@ -29,6 +29,13 @@ runs:
       shell: bash
       run: .github/scripts/run_gradle_tests.sh :testExtensions :checkExtensions -PextensionShard="$EXTENSION_SHARD/$EXTENSION_SHARDS" --profile
 
+    - uses: actions/upload-artifact@v7
+      if: github.event_name == 'workflow_dispatch'
+      with:
+        name: profile-extensions-${{ inputs.shard }}
+        path: build/reports/profile/
+        retention-days: 7
+
     - name: List Robolectric runtime jars
       id: robolectric-jars
       if: always()
