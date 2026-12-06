@@ -32,3 +32,11 @@ internal fun proLicenceToStringFingerprint(licenceStateType: String) = Fingerpri
     strings = listOf("Pro(order=", ", devices=", ", places=", ", play="),
     custom = { _, classDef -> licenceStateType in classDef.interfaces },
 )
+
+internal fun proLicenceConstructorFingerprint(proLicenceType: String) = Fingerprint(
+    definingClass = proLicenceType,
+    name = "<init>",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "I", "I", "Z"),
+)

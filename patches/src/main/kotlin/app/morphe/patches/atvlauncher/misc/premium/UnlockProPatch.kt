@@ -8,11 +8,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.atvlauncher.misc.fix.signature.spoofSignerPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.smali.descriptor
 
 @Suppress("unused")
 val unlockProPatch = patch(
     name = "Unlock Pro",
-    description = "Unlocks Pro features and removes the 14-day trial. The server enforces gallery setup downloads.",
+    description = "Unlocks Pro features and removes the 14-day trial. Gallery setup downloads are not unlocked.",
 ) {
     compatibleWith(AppCompatibilities.ATVLAUNCHER)
     dependsOn(spoofSignerPatch)
@@ -20,13 +21,14 @@ val unlockProPatch = patch(
     execute {
         val setter = LicenceStateSetterFingerprint.method
         val proLicenceType = proLicenceToStringFingerprint(setter.parameterTypes.first().toString()).classDef.type
+        val proLicenceConstructor = proLicenceConstructorFingerprint(proLicenceType).originalMethod
         val newProLicenceSmali = """
             new-instance t0, $proLicenceType
             const-string t1, "morphe"
             const/4 t2, 0x1
             const/4 t3, 0x5
             const/4 t4, 0x0
-            invoke-direct { t0, t1, t2, t3, t4 }, $proLicenceType-><init>(Ljava/lang/String;IIZ)V
+            invoke-direct { t0, t1, t2, t3, t4 }, ${descriptor(proLicenceConstructor)}
         """
 
         setter.addInstructions(
