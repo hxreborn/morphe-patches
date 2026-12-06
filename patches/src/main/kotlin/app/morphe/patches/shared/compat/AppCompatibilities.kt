@@ -2388,6 +2388,17 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "6.8", versionCode = 3034, minSdk = 26)),
     )
 
+    val SHOTSY = Compatibility(
+        name = "Shotsy - GLP-1 Tracker",
+        packageName = "com.shotsy.app",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x2D5D7A,
+        signatures = setOf(
+            "1d312e6fdcfd39ca384d76b343f12c181975c2f76018220e4ae9ae0ec08b3f8e",
+        ),
+        targets = listOf(AppTarget(version = "2.9.0", versionCode = 152, minSdk = 26)),
+    )
+
     val SHOWLY = Compatibility(
         name = "Showly",
         packageName = "com.michaldrabik.showly2",
