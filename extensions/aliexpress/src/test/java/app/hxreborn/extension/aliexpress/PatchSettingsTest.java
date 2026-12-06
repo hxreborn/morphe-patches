@@ -57,7 +57,8 @@ public class PatchSettingsTest {
             .commit();
     }
 
-    private static final List<String> REWARD_KEYS = List.of(AppliedPatches.COLLECT_DAILY_COINS);
+    private static final List<String> REWARD_KEYS = List.of(AppliedPatches.COLLECT_DAILY_COINS,
+            AppliedPatches.USE_DAILY_SPIN);
 
     @Test
     public void enableAppliedFeaturesExceptRewardsByDefault() {

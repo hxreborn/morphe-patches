@@ -43,7 +43,8 @@ public final class PatchSettings {
 
     private static final String CONFIRMED_TIME_SUFFIX = ".confirmed_time";
 
-    private static final Set<String> OFF_BY_DEFAULT = Set.of(AppliedPatches.COLLECT_DAILY_COINS);
+    private static final Set<String> OFF_BY_DEFAULT = Set.of(AppliedPatches.COLLECT_DAILY_COINS,
+            AppliedPatches.USE_DAILY_SPIN);
 
     private static volatile SharedPreferences preferences;
 
