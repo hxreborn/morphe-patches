@@ -460,6 +460,90 @@ public final class EditHistoryTest {
     }
 
     @Test
+    public void importSkipsOwnEditStoredUnderServerToken() throws IOException {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, UNSENT_EDIT_TOKEN, FIRST_EDIT_DATE);
+        edit(FIRST_EDIT_TEXT, SECOND_EDIT_TOKEN, THIRD_EDIT_TEXT, UNSENT_EDIT_TOKEN, SECOND_EDIT_DATE);
+        byte[] exportedByAuthor = exported();
+        Assert.assertTrue(store().clear());
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, FIRST_EDIT_DATE);
+
+        // when
+        int added = store().importFrom(new ByteArrayInputStream(exportedByAuthor));
+
+        // then
+        Assert.assertEquals(1, added);
+        assertTexts(ORIGINAL_TEXT, FIRST_EDIT_TEXT, THIRD_EDIT_TEXT);
+    }
+
+    @Test
+    public void importSkipsServerTokenOfStoredOwnEdit() throws IOException {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, FIRST_EDIT_DATE);
+        byte[] exportedByReceiver = exported();
+        Assert.assertTrue(store().clear());
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, UNSENT_EDIT_TOKEN, FIRST_EDIT_DATE);
+
+        // when
+        int added = store().importFrom(new ByteArrayInputStream(exportedByReceiver));
+
+        // then
+        Assert.assertEquals(0, added);
+        assertTexts(ORIGINAL_TEXT, FIRST_EDIT_TEXT);
+    }
+
+    @Test
+    public void importSkipsOwnEditsStoredBeforeServerTokens() throws IOException {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, UNSENT_EDIT_TOKEN, FIRST_EDIT_DATE);
+        edit(FIRST_EDIT_TEXT, EditVersion.ORIGINAL_TOKEN, SECOND_EDIT_TEXT, UNSENT_EDIT_TOKEN, SECOND_EDIT_DATE);
+        byte[] exportedByAuthor = exported();
+        Assert.assertTrue(store().clear());
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, FIRST_EDIT_DATE);
+        edit(FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, SECOND_EDIT_TEXT, SECOND_EDIT_TOKEN, SECOND_EDIT_DATE);
+
+        // when
+        int added = store().importFrom(new ByteArrayInputStream(exportedByAuthor));
+
+        // then
+        Assert.assertEquals(0, added);
+        assertTexts(ORIGINAL_TEXT, FIRST_EDIT_TEXT, SECOND_EDIT_TEXT);
+    }
+
+    @Test
+    public void importAddsVersionBetweenStoredOnes() throws IOException {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, FIRST_EDIT_DATE);
+        edit(FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, SECOND_EDIT_TEXT, SECOND_EDIT_TOKEN, SECOND_EDIT_DATE);
+        byte[] exported = exported();
+        Assert.assertTrue(store().clear());
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, SECOND_EDIT_TEXT, SECOND_EDIT_TOKEN, SECOND_EDIT_DATE);
+
+        // when
+        int added = store().importFrom(new ByteArrayInputStream(exported));
+
+        // then
+        Assert.assertEquals(1, added);
+        assertTexts(ORIGINAL_TEXT, FIRST_EDIT_TEXT, SECOND_EDIT_TEXT);
+    }
+
+    @Test
+    public void importKeepsTextRepeatedAfterAnotherVersion() throws IOException {
+        // given
+        edit(ORIGINAL_TEXT, EditVersion.ORIGINAL_TOKEN, FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, FIRST_EDIT_DATE);
+        edit(FIRST_EDIT_TEXT, FIRST_EDIT_TOKEN, ORIGINAL_TEXT, SECOND_EDIT_TOKEN, SECOND_EDIT_DATE);
+        byte[] exported = exported();
+        Assert.assertTrue(store().clear());
+
+        // when
+        int added = store().importFrom(new ByteArrayInputStream(exported));
+
+        // then
+        Assert.assertEquals(3, added);
+        assertTexts(ORIGINAL_TEXT, FIRST_EDIT_TEXT, ORIGINAL_TEXT);
+    }
+
+    @Test
     public void emptyStoreExportsFileThatAddsNothing() throws IOException {
         // when
         int added = store().importFrom(new ByteArrayInputStream(exported()));

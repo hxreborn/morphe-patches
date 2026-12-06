@@ -122,14 +122,8 @@ final class EditHistoryStore extends SQLiteOpenHelper implements SavedData {
         if (!this.file.exists()) {
             return Collections.emptyList();
         }
-        List<EditVersion> versions = new ArrayList<>();
-        String[] message = { Long.toString(messageToken) };
-        try (Cursor cursor = getReadableDatabase().query(TABLE, VERSION_COLUMNS, BY_MESSAGE, message, null, null,
-                EDIT_TOKEN)) {
-            while (cursor.moveToNext()) {
-                versions.add(new EditVersion(cursor.getLong(0), cursor.getString(1), cursor.getLong(2)));
-            }
-            return versions;
+        try {
+            return versions(getReadableDatabase(), messageToken);
         } catch (SQLiteException ex) {
             Log.w(PatchSettings.LOG_TAG, "Edit history read failed", ex);
             return Collections.emptyList();
@@ -187,7 +181,8 @@ final class EditHistoryStore extends SQLiteOpenHelper implements SavedData {
             try {
                 int added = 0;
                 for (Map.Entry<Long, List<EditVersion>> message : exported.entrySet()) {
-                    for (EditVersion version : message.getValue()) {
+                    List<EditVersion> stored = versions(database, message.getKey());
+                    for (EditVersion version : versionsMissingFrom(stored, message.getValue())) {
                         if (insert(database, message.getKey(), version)) {
                             added++;
                         }
@@ -279,6 +274,48 @@ final class EditHistoryStore extends SQLiteOpenHelper implements SavedData {
             exported.put(messageToken, versions);
         }
         versions.add(new EditVersion(editToken, text, date));
+    }
+
+    private static List<EditVersion> versions(SQLiteDatabase database, long messageToken) {
+        List<EditVersion> versions = new ArrayList<>();
+        String[] message = { Long.toString(messageToken) };
+        try (Cursor cursor = database.query(TABLE, VERSION_COLUMNS, BY_MESSAGE, message, null, null, EDIT_TOKEN)) {
+            while (cursor.moveToNext()) {
+                versions.add(new EditVersion(cursor.getLong(0), cursor.getString(1), cursor.getLong(2)));
+            }
+        }
+        return versions;
+    }
+
+    private static List<EditVersion> versionsMissingFrom(List<EditVersion> stored, List<EditVersion> imported) {
+        Collections.sort(imported, (first, second) -> Long.compare(first.editToken, second.editToken));
+        int[][] shared = new int[stored.size() + 1][imported.size() + 1];
+        for (int storedAt = stored.size() - 1; storedAt >= 0; storedAt--) {
+            for (int importedAt = imported.size() - 1; importedAt >= 0; importedAt--) {
+                if (stored.get(storedAt).text.equals(imported.get(importedAt).text)) {
+                    shared[storedAt][importedAt] = shared[storedAt + 1][importedAt + 1] + 1;
+                } else {
+                    shared[storedAt][importedAt] = Math.max(shared[storedAt + 1][importedAt],
+                            shared[storedAt][importedAt + 1]);
+                }
+            }
+        }
+        List<EditVersion> missing = new ArrayList<>();
+        int storedAt = 0;
+        int importedAt = 0;
+        while (importedAt < imported.size()) {
+            if (storedAt == stored.size()) {
+                missing.add(imported.get(importedAt++));
+            } else if (stored.get(storedAt).text.equals(imported.get(importedAt).text)) {
+                storedAt++;
+                importedAt++;
+            } else if (shared[storedAt + 1][importedAt] >= shared[storedAt][importedAt + 1]) {
+                storedAt++;
+            } else {
+                missing.add(imported.get(importedAt++));
+            }
+        }
+        return missing;
     }
 
     private static boolean insert(SQLiteDatabase database, long messageToken, EditVersion version) {
