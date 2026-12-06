@@ -142,6 +142,16 @@ internal object AppCompatibilities {
         ),
     )
 
+    val APK_EXTRACTOR = Compatibility(
+        name = "APK Extractor & XAPK Installer",
+        packageName = "com.sugarapps.apkextractor",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "2fdd4ebd6be15efbfd681b40abdfd46442b00cba090a43be191bb86f9a548182",
+        ),
+        targets = listOf(AppTarget(version = "6.3", versionCode = 22, minSdk = 23)),
+    )
+
     val APNA_TUNNEL_LITE = Compatibility(
         name = "APNA Tunnel Lite",
         packageName = "com.apnatunnel.lite",
