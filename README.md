@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.99.0-dev.1](https://github.com/hxreborn/morphe-patches/releases/tag/v1.99.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**706 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.99.0-dev.2](https://github.com/hxreborn/morphe-patches/releases/tag/v1.99.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**708 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -49,7 +49,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>11&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#bereal-comberealft"><img src="https://publicmetadata.co.uk/com.bereal.ft" width="40" height="40" align="top" alt=""><br>BeReal</a><br><sub>22&nbsp;patches</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>31&nbsp;patches</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>33&nbsp;patches</sub></td>
 </tr>
 </table>
 -->
@@ -58,14 +58,14 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>14&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>12&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>6&nbsp;new&nbsp;patches<br>8&nbsp;improved<br>12&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>6&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>7&nbsp;new&nbsp;patches<br>5&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>4&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-pass-protonandroidpass"><img src="https://publicmetadata.co.uk/proton.android.pass" width="40" height="40" align="top" alt=""><br>Proton Pass</a><br><sub>1&nbsp;new&nbsp;patch<br>3&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>2&nbsp;new&nbsp;patches<br>10&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>4&nbsp;improved<br>3&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>2&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>5&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>2&nbsp;new&nbsp;patches<br>9&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-pass-protonandroidpass"><img src="https://publicmetadata.co.uk/proton.android.pass" width="40" height="40" align="top" alt=""><br>Proton Pass</a><br><sub>1&nbsp;new&nbsp;patch<br>3&nbsp;improved<br>6&nbsp;fixed</sub></td>
 </tr>
 </table>
 
@@ -280,7 +280,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 202 | <img src="https://publicmetadata.co.uk/com.dynanic.ultimea" width="24" height="24" align="top" alt=""> [**ULTIMEA**](PATCHES.md#ultimea-comdynanicultimea) | 9 | `1.4.4` | [`com.dynanic.ultimea`](https://play.google.com/store/apps/details?id=com.dynanic.ultimea) |
 | 203 | <img src="https://publicmetadata.co.uk/com.ufoneselfcare" width="24" height="24" align="top" alt=""> [**UPTCL**](PATCHES.md#uptcl-comufoneselfcare) | 5 | `11.0.41` | [`com.ufoneselfcare`](https://play.google.com/store/apps/details?id=com.ufoneselfcare) |
 | 204 | <img src="https://publicmetadata.co.uk/vpn.usa_tap2free" width="24" height="24" align="top" alt=""> [**USA VPN**](PATCHES.md#usa-vpn-vpnusa_tap2free) | 1 | `1.176` | [`vpn.usa_tap2free`](https://play.google.com/store/apps/details?id=vpn.usa_tap2free) |
-| 205 | <img src="https://publicmetadata.co.uk/com.viber.voip" width="24" height="24" align="top" alt=""> [**Viber**](PATCHES.md#viber-comvibervoip) | 31 | `experimental 29…`&nbsp;+1 | [`com.viber.voip`](https://play.google.com/store/apps/details?id=com.viber.voip) |
+| 205 | <img src="https://publicmetadata.co.uk/com.viber.voip" width="24" height="24" align="top" alt=""> [**Viber**](PATCHES.md#viber-comvibervoip) | 33 | `experimental 29…`&nbsp;+1 | [`com.viber.voip`](https://play.google.com/store/apps/details?id=com.viber.voip) |
 | 206 | <img src="https://publicmetadata.co.uk/videoeditor.videomaker.videoeditorforyoutube" width="24" height="24" align="top" alt=""> [**Video Editor**](PATCHES.md#video-editor-videoeditorvideomakervideoeditorforyoutube) | 1 | `1.631.200.I` | [`videoeditor.videomaker.…`](https://play.google.com/store/apps/details?id=videoeditor.videomaker.videoeditorforyoutube "videoeditor.videomaker.videoeditorforyoutube") |
 | 207 | <img src="https://publicmetadata.co.uk/com.fundevs.app.mediaconverter" width="24" height="24" align="top" alt=""> [**Video MP3 Converter**](PATCHES.md#video-mp3-converter-comfundevsappmediaconverter) | 1 | `2.8.1` | [`com.fundevs.app.mediaco…`](https://play.google.com/store/apps/details?id=com.fundevs.app.mediaconverter "com.fundevs.app.mediaconverter") |
 | 208 | <img src="https://publicmetadata.co.uk/com.darinsoft.vimo" width="24" height="24" align="top" alt=""> [**VLLO**](PATCHES.md#vllo-comdarinsoftvimo) | 2 | `14.0.2` | [`com.darinsoft.vimo`](https://play.google.com/store/apps/details?id=com.darinsoft.vimo) |

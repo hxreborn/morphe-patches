@@ -666,11 +666,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.99.0-dev.2"
         - "1.99.0-dev.1"
         - "1.98.0-dev.6"
         - "1.98.0-dev.5"
         - "1.98.0-dev.4"
-        - "1.98.0-dev.3"
         - "1.98.0"
         - "Older than these"
         # /generated
@@ -1589,6 +1589,7 @@ body:
         - "Viber \u00b7 Enable Viber Plus features"
         - "Viber \u00b7 Explain Google Drive errors"
         - "Viber \u00b7 Filter business chats"
+        - "Viber \u00b7 Fix chat time after draft"
         - "Viber \u00b7 Floating navigation bar"
         - "Viber \u00b7 GmsCore support"
         - "Viber \u00b7 Hide ads"
@@ -1596,6 +1597,7 @@ body:
         - "Viber \u00b7 Hide More screen items"
         - "Viber \u00b7 Hide navigation buttons"
         - "Viber \u00b7 Hide Polish message"
+        - "Viber \u00b7 Hide Viber Dating"
         - "Viber \u00b7 Hide Viber Out and channel promotions"
         - "Viber \u00b7 Ignore accents in contact search"
         - "Viber \u00b7 Keep deleted messages"
