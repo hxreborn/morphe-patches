@@ -31,6 +31,7 @@
   <string name="hx_patch_name_hide_more_screen_items">Hide More screen items</string>
   <string name="hx_patch_name_hide_navigation_buttons">Hide navigation buttons</string>
   <string name="hx_patch_name_hide_polish_message">Hide Polish message</string>
+  <string name="hx_patch_name_hide_viber_dating">Hide Viber Dating</string>
   <string name="hx_patch_name_hide_viber_out_and_channel_promotions">Hide Viber Out and channel promotions</string>
   <string name="hx_patch_name_ignore_accents_in_contact_search">Ignore accents in contact search</string>
   <string name="hx_patch_name_keep_deleted_messages">Keep deleted messages</string>
@@ -58,6 +59,7 @@
   <string name="hx_patch_description_gmscore_support">Signs in through GmsCore instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires GmsCore to be installed.</string>
   <string name="hx_patch_description_hide_more_screen_items">Hides selected entries from the main screen and More screen.</string>
   <string name="hx_patch_description_hide_polish_message">Hides the AI Polish message button above the message input.</string>
+  <string name="hx_patch_description_hide_viber_dating">Hides the Viber Dating entry in Settings and the Start dating banner in Chats, and sets the top bar dating icon to Hide by default.</string>
   <string name="hx_patch_description_hide_viber_out_and_channel_promotions">Hides the Viber Out banners and intro on the Calls tab and the channel and bot suggestions in the chat list.</string>
   <string name="hx_patch_description_floating_navigation_bar">Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.</string>
   <string name="hx_patch_description_hide_ads">Hides ads in the chat list, the More screen, Explore, search and after calls.</string>
