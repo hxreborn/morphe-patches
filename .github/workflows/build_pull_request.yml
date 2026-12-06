@@ -30,49 +30,90 @@ jobs:
       - run: bash .github/scripts/run_script_tests.sh
       - uses: gradle/actions/wrapper-validation@v6
 
-  extensions:
-    name: Extensions ${{ matrix.shard }}
+  dependencies:
+    name: Prepare ${{ matrix.cache }} dependencies
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        cache: [gradle, robolectric]
+    outputs:
+      gradle: ${{ steps.keys.outputs.gradle }}
+      robolectric: ${{ steps.keys.outputs.robolectric }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Identify dependency snapshots
+        id: keys
+        env:
+          BUILD_INPUTS: ${{ hashFiles('**/*.gradle', '**/*.gradle.kts', '**/gradle.lockfile', 'gradle/*.toml', 'gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties', '.github/workflows/build_pull_request.yml') }}
+          SDK_INPUTS: ${{ hashFiles('.github/scripts/PrepareRobolectricSdks.java', '.github/scripts/robolectric/*.gradle') }}
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("gradle/libs.versions.toml", "rb"))["versions"]["robolectric"])')
+          echo "gradle=extension-gradle-$RUNNER_OS-$RUNNER_ARCH-$BUILD_INPUTS" >> "$GITHUB_OUTPUT"
+          echo "robolectric=extension-sdks-21-$version-$SDK_INPUTS" >> "$GITHUB_OUTPUT"
+      - name: Look up shared dependency cache
+        id: lookup
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/extension-dependencies/${{ matrix.cache }}
+          key: ${{ steps.keys.outputs[matrix.cache] }}
+          lookup-only: true
+      - uses: ./.github/actions/setup-gradle
+        if: steps.lookup.outputs.cache-hit != 'true'
+        with:
+          read-only: ${{ matrix.cache != 'gradle' }}
+          excludes: caches/modules-2
+      - name: Restore existing Robolectric SDK downloads
+        if: matrix.cache == 'robolectric' && steps.lookup.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ github.sha }}
+          restore-keys: robolectric-
+      - name: Resolve Robolectric SDKs
+        if: matrix.cache == 'robolectric' && steps.lookup.outputs.cache-hit != 'true'
+        run: .github/scripts/run_gradle_tests.sh -p .github/scripts/robolectric prepareRobolectricSdks
+      - name: Resolve Gradle dependencies
+        if: matrix.cache == 'gradle' && steps.lookup.outputs.cache-hit != 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          .github/scripts/run_gradle_tests.sh --no-configuration-cache -I .github/scripts/extension-dependencies.gradle resolveValidationDependencies :extensions:shared:processDebugUnitTestResources --rerun :patches:prepareBundleSigner
+          mkdir -p "$RUNNER_TEMP/extension-dependencies/gradle"
+          rsync -a --exclude='*.lock' --exclude=gc.properties ~/.gradle/caches/modules-2/ "$RUNNER_TEMP/extension-dependencies/gradle/modules-2/"
+      - name: Save shared dependency cache
+        if: steps.lookup.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/extension-dependencies/${{ matrix.cache }}
+          key: ${{ steps.keys.outputs[matrix.cache] }}
+
+  extensions:
+    name: Extensions ${{ matrix.shard }}
+    needs: dependencies
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/validate
         with:
           shard: ${{ matrix.shard }}
           count: ${{ strategy.job-total }}
+          gradle-key: ${{ needs.dependencies.outputs.gradle }}
+          robolectric-key: ${{ needs.dependencies.outputs.robolectric }}
 
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup-gradle
-      - name: Run patch tests
-        env:
-          RECOMPILE_PATCHES: ${{ inputs.recompile_patches }}
-          GITHUB_TOKEN: ${{ github.token }}
-        run: .github/scripts/run_gradle_tests.sh :patches:test --profile
-
-      - uses: actions/upload-artifact@v7
-        if: github.event_name == 'workflow_dispatch'
-        with:
-          name: profile-patch-tests
-          path: build/reports/profile/
-          retention-days: 7
-
-  bundle:
-    name: Android bundle
+  version:
+    name: Determine bundle version
     outputs:
-      checksum: ${{ steps.manifest.outputs.checksum }}
+      version: ${{ steps.bundle.outputs.version }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: ./.github/actions/setup-gradle
       - uses: actions/setup-node@v7
         with:
           node-version: 'lts/*'
@@ -83,14 +124,26 @@ jobs:
         run: |
           git fetch --no-tags origin '+refs/notes/semantic-release*:refs/notes/semantic-release*'
           node .github/scripts/bundle_version.mjs
-      - name: Build bundle and patch list
+
+  build:
+    name: Build
+    needs: [dependencies, version]
+    outputs:
+      checksum: ${{ steps.manifest.outputs.checksum }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-gradle
+        with:
+          dependency-key: ${{ needs.dependencies.outputs.gradle }}
+      - name: Test patches and build the versioned bundle
         id: manifest
         env:
           RECOMPILE_PATCHES: ${{ inputs.recompile_patches }}
           GITHUB_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.bundle.outputs.version }}
+          VERSION: ${{ needs.version.outputs.version }}
         run: |
-          .github/scripts/run_gradle_tests.sh :patches:generatePatchesList :patches:prepareBundleSigner "-Pversion=$VERSION" --profile
+          .github/scripts/run_gradle_tests.sh --offline :patches:test :patches:generatePatchesList :patches:prepareBundleSigner "-Pversion=$VERSION" --profile
           jq --arg version "$VERSION" '.version = $version' patches-list.json > patches-list.tmp
           mv patches-list.tmp patches-list.json
           bundle="patches/build/libs/patches-$VERSION.mpp"
@@ -119,7 +172,7 @@ jobs:
   rehearse:
     name: Verify release preparation
     if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev'
-    needs: [scripts, extensions, build, bundle]
+    needs: [scripts, extensions, build]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -132,7 +185,7 @@ jobs:
       - uses: ./.github/actions/setup
       - uses: ./.github/actions/download-bundle
         with:
-          checksum: ${{ needs.bundle.outputs.checksum }}
+          checksum: ${{ needs.build.outputs.checksum }}
       - run: npm ci --fetch-retries=3 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=15000
       - name: Prepare and verify bundle with a temporary key
         env:
@@ -148,7 +201,7 @@ jobs:
 
   release:
     name: Release
-    needs: [scripts, extensions, build, bundle]
+    needs: [scripts, extensions, build]
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     permissions:
       contents: write
@@ -160,5 +213,5 @@ jobs:
       attestations: write
     uses: ./.github/workflows/release.yml
     with:
-      checksum: ${{ needs.bundle.outputs.checksum }}
+      checksum: ${{ needs.build.outputs.checksum }}
     secrets: inherit

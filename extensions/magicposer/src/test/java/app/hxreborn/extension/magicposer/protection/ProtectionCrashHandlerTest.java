@@ -22,10 +22,7 @@ package app.hxreborn.extension.magicposer.protection;
 
 import org.junit.Assert;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.robolectric.RobolectricTestRunner;
 
-@RunWith(RobolectricTestRunner.class)
 public final class ProtectionCrashHandlerTest {
 
     private static final String WORKER_THREAD_NAME = "Thread-14";

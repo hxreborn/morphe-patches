@@ -183,6 +183,19 @@ internal object AppCompatibilities {
         ),
     )
 
+    val ATVLAUNCHER = Compatibility(
+        name = "ATV Launcher",
+        packageName = "ca.dstudio.atvlauncher.pro",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x00A0FF,
+        signatures = setOf(
+            "a0021c6f1cdedaf6ff690caa0a2b4d8c83bd97eda89f32e9809af0d98cef88ae",
+        ),
+        targets = listOf(
+            AppTarget(version = "0.1.43-sideload", versionCode = 30003536, minSdk = 23),
+        ),
+    )
+
     val ATVTOOLS = Compatibility(
         name = "atvTools",
         packageName = "dev.vodik7.atvtools",

@@ -323,7 +323,7 @@ public class FineEqualizerTest {
     }
 
     @Test
-    @Config(sdk = 35)
+    @Config(sdk = 36)
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
     public void showSaveCaptionWithoutDuplicatedNameAndPadPresetNames() {
         FineEqualizer.open(this.activity);
@@ -345,7 +345,7 @@ public class FineEqualizerTest {
     }
 
     @Test
-    @Config(sdk = 35)
+    @Config(sdk = 36)
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
     public void putXupmixChevronOnRightAndSeparatePills() {
         FineEqualizer.open(this.activity);
@@ -548,14 +548,14 @@ public class FineEqualizerTest {
     }
 
     @Test
-    @Config(sdk = 35, qualifiers = "w411dp-h868dp-mdpi")
+    @Config(sdk = 36, qualifiers = "w411dp-h868dp-mdpi")
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
     public void keepBandValueOnOneLineAtPhoneWidth() {
         assertBandReadoutFits(1f);
     }
 
     @Test
-    @Config(sdk = 35, qualifiers = "w411dp-h868dp-mdpi")
+    @Config(sdk = 36, qualifiers = "w411dp-h868dp-mdpi")
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
     public void keepBandValueOnOneLineWithDoubleFont() {
         assertBandReadoutFits(2f);
@@ -588,7 +588,7 @@ public class FineEqualizerTest {
     }
 
     @Test
-    @Config(sdk = 35, qualifiers = "w411dp-h868dp-mdpi")
+    @Config(sdk = 36, qualifiers = "w411dp-h868dp-mdpi")
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
     public void scrollFullCustomizeButtonIntoPhoneViewport() {
         FineEqualizer.open(this.activity);

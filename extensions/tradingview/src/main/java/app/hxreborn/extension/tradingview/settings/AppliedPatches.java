@@ -40,7 +40,7 @@ public final class AppliedPatches {
     private static final List<String> KEYS = Collections
         .unmodifiableList(Arrays.asList("disableAnalytics", "fixGoogleSignIn", FLOATING_NAVIGATION_BAR,
                 "gmsCoreSupport", "hideAds", HIDE_BROKER_UI, HIDE_COMMUNITY_TAB, HIDE_MENU_ROWS, HIDE_MINDS_IDEAS_TABS,
-                "hideUpgradePromotions", "skipChartTour", "skipSignUp", "unlockChartFeatures"));
+                "hideUpgradePromotions", "hideWatchlistBar", "skipChartTour", "skipSignUp", "unlockChartFeatures"));
 
     private AppliedPatches() {
     }
