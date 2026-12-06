@@ -1,3 +1,11 @@
+## [1.98.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.98.0-dev.5...v1.98.0-dev.6) (2026-12-06)
+
+### New Features
+
+* **Viber - Keep edit history:** export, import and clear saved versions ([7010e69](https://github.com/hxreborn/morphe-patches/commit/7010e693c460e5f0d140467133e35cef01f89214))
+* **Viber - Keep edit history:** save versions of own edits ([a892c46](https://github.com/hxreborn/morphe-patches/commit/a892c466ba5ca56d27719dddc195f049d553ed25))
+* **Viber - Keep edit history:** skip repeated versions on import ([b454f0a](https://github.com/hxreborn/morphe-patches/commit/b454f0ab0ccfca0c4df43e0e0e165e5b1000e29f))
+
 ## [1.98.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.98.0-dev.4...v1.98.0-dev.5) (2026-12-05)
 
 ### New Features

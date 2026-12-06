@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.98.0-dev.5](https://github.com/hxreborn/morphe-patches/releases/tag/v1.98.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**704 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.98.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.98.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**704 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -58,14 +58,14 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>19&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>12&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>14&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>12&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>4&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>6&nbsp;new&nbsp;patches<br>5&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-pass-protonandroidpass"><img src="https://publicmetadata.co.uk/proton.android.pass" width="40" height="40" align="top" alt=""><br>Proton Pass</a><br><sub>1&nbsp;new&nbsp;patch<br>4&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>5&nbsp;improved<br>3&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>4&nbsp;new&nbsp;patches<br>4&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-pass-protonandroidpass"><img src="https://publicmetadata.co.uk/proton.android.pass" width="40" height="40" align="top" alt=""><br>Proton Pass</a><br><sub>1&nbsp;new&nbsp;patch<br>3&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>2&nbsp;new&nbsp;patches<br>10&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>4&nbsp;improved<br>3&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 </table>
 
