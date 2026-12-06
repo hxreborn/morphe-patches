@@ -160,6 +160,13 @@ public class BrowseTaskRepliesTest {
     }
 
     @Test
+    public void onlyACompletedStatusMeansTheTaskIsDone() {
+        Assert.assertTrue(BrowseTaskReplies.taskCompleted(opened(2, 15)));
+        Assert.assertFalse(BrowseTaskReplies.taskCompleted(opened(0, 0)));
+        Assert.assertFalse(BrowseTaskReplies.taskCompleted("{\"errorCode\":\"E\"}"));
+    }
+
+    @Test
     public void completionCountsIssuedCoins() {
         String reply = "{\"result\":{\"completeSuccess\":true,\"interestIssueResultMap\":{"
                 + "\"1\":{\"interestNum\":5,\"issueHandleResult\":true},"
@@ -178,14 +185,23 @@ public class BrowseTaskRepliesTest {
     }
 
     @Test
-    public void recommendationProductIdsAreUniqueAndOrdered() {
-        String reply = "{\"result\":[{\"querys\":[{\"traceInfo\":{\"utLogMap\":{"
-                + "\"recall_trigger_list\":\"100;200;100\",\"q2i_itemId\":\"250\","
-                + "\"tailorQ2iItemId\":\"200\"}}},{\"traceInfo\":{\"utLogMap\":{"
-                + "\"recall_trigger_list\":\"300\"}}}]}]}";
+    public void feedProductIdsAreUniqueAndOrdered() {
+        String reply = "{\"resultValue\":{\"101\":{\"data\":[{\"data\":{\"itemList\":["
+                + "{\"mainId\":1005012654823492},{\"mainId\":1005007469119276},{\"mainId\":1005012654823492},"
+                + "{\"title\":\"no id\"}]}}]}}}";
 
-        Assert.assertEquals(java.util.Arrays.asList("100", "200", "250", "300"),
-                BrowseTaskReplies.recommendationProductIds(reply));
+        Assert.assertEquals(java.util.Arrays.asList("1005012654823492", "1005007469119276"),
+                BrowseTaskReplies.feedProductIds(reply, "101"));
+    }
+
+    @Test
+    public void feedProductIdsComeOnlyFromTheRequestedFeed() {
+        String reply = "{\"resultValue\":{\"202\":{\"data\":[{\"data\":{\"itemList\":["
+                + "{\"mainId\":1005012654823492}]}}]}}}";
+
+        Assert.assertTrue(BrowseTaskReplies.feedProductIds(reply, "101").isEmpty());
+        Assert.assertTrue(BrowseTaskReplies.feedProductIds("not json", "101").isEmpty());
+        Assert.assertTrue(BrowseTaskReplies.feedProductIds(null, "101").isEmpty());
     }
 
     @Test

@@ -20,17 +20,29 @@
  */
 package app.hxreborn.extension.aliexpress.rewards;
 
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
+
 @SuppressWarnings("unused")
 public final class LaunchRewards {
+
+    private static final Executor worker = Executors
+        .newSingleThreadExecutor((runnable) -> new Thread(runnable, "hxLaunchRewards"));
+
+    private static final AtomicBoolean queued = new AtomicBoolean();
 
     private LaunchRewards() {
     }
 
     public static void runOnLaunch() {
-        new Thread(LaunchRewards::collect, "hxLaunchRewards").start();
+        if (queued.compareAndSet(false, true)) {
+            worker.execute(LaunchRewards::collect);
+        }
     }
 
     private static void collect() {
+        queued.set(false);
         collectDailyCoins();
         useDailySpin();
     }

@@ -22,6 +22,7 @@ package app.hxreborn.extension.aliexpress.rewards;
 
 import java.util.HashMap;
 
+import android.app.ActivityManager;
 import android.os.SystemClock;
 import android.util.Log;
 
@@ -38,19 +39,27 @@ public final class RewardRequests {
 
     private static final long SIGN_IN_RETRY_DELAY_MS = 5000;
 
+    private static final long FOREGROUND_WAIT_MS = 600000;
+
+    private static final long FOREGROUND_POLL_MS = 5000;
+
     private static final String SCENE_NOT_FOUND_CODE = "E2-14-1";
 
     private RewardRequests() {
     }
 
-    public static Object request(String api, String version, HashMap<String, String> parameters, String asac) {
-        long signInDeadline = SystemClock.elapsedRealtime() + SIGN_IN_WAIT_MS;
+    public static Object request(String feature, String api, String version, HashMap<String, String> parameters,
+            String asac) {
+        long signInDeadline = 0;
         int connectionFailures = 0;
         while (true) {
-            Object response = requestOnce(api, version, parameters, asac);
+            Object response = requestOnce(feature, api, version, parameters, asac);
             long delay;
             if (response == RequestFailure.SIGN_IN_NEEDED) {
-                if (SystemClock.elapsedRealtime() >= signInDeadline) {
+                long now = SystemClock.elapsedRealtime();
+                if (signInDeadline == 0) {
+                    signInDeadline = now + SIGN_IN_WAIT_MS;
+                } else if (now >= signInDeadline) {
                     return response;
                 }
                 delay = SIGN_IN_RETRY_DELAY_MS;
@@ -72,7 +81,14 @@ public final class RewardRequests {
         }
     }
 
-    public static Object requestOnce(String api, String version, HashMap<String, String> parameters, String asac) {
+    public static Object requestOnce(String feature, String api, String version, HashMap<String, String> parameters,
+            String asac) {
+        if (!awaitForeground()) {
+            return RequestFailure.IN_BACKGROUND;
+        }
+        if (!PatchSettings.isEnabled(feature)) {
+            return RequestFailure.TURNED_OFF;
+        }
         Object response = send(api, version, parameters, asac);
         if (response instanceof Exception) {
             Log.w(PatchSettings.LOG_TAG, "Request " + api + " failed with " + response.getClass().getName());
@@ -83,6 +99,33 @@ public final class RewardRequests {
                     : RequestFailure.CONNECTION;
         }
         return (response != null) ? response : RequestFailure.CONNECTION;
+    }
+
+    private static boolean awaitForeground() {
+        if (inForeground()) {
+            return true;
+        }
+        Log.i(PatchSettings.LOG_TAG, "Reward requests wait until the app is back in front");
+        long deadline = SystemClock.elapsedRealtime() + FOREGROUND_WAIT_MS;
+        while (SystemClock.elapsedRealtime() < deadline) {
+            try {
+                Thread.sleep(FOREGROUND_POLL_MS);
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+                return false;
+            }
+            if (inForeground()) {
+                return true;
+            }
+        }
+        Log.i(PatchSettings.LOG_TAG, "Reward requests stopped, the app stayed in the background");
+        return false;
+    }
+
+    static boolean inForeground() {
+        ActivityManager.RunningAppProcessInfo state = new ActivityManager.RunningAppProcessInfo();
+        ActivityManager.getMyMemoryState(state);
+        return state.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;
     }
 
     private static Object send(String api, String version, HashMap<String, String> parameters, String asac) {

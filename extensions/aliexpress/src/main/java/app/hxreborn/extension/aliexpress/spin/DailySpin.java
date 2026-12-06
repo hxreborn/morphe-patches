@@ -81,7 +81,8 @@ public final class DailySpin {
         if (homeParameters == null) {
             return UNKNOWN_REGION;
         }
-        Object homeResponse = RewardRequests.request(HOME_API, HOME_API_VERSION, homeParameters, HOME_ASAC);
+        Object homeResponse = RewardRequests.request(AppliedPatches.USE_DAILY_SPIN, HOME_API, HOME_API_VERSION,
+                homeParameters, HOME_ASAC);
         if (homeResponse instanceof RequestFailure) {
             return ((RequestFailure) homeResponse).summary;
         }
@@ -92,7 +93,7 @@ public final class DailySpin {
         if (!SpinResponses.spinAvailable(home)) {
             return NO_SPIN_LEFT;
         }
-        Object prizeResponse = RewardRequests.requestOnce(SPIN_API, SPIN_API_VERSION,
+        Object prizeResponse = RewardRequests.requestOnce(AppliedPatches.USE_DAILY_SPIN, SPIN_API, SPIN_API_VERSION,
                 parameters(languageAndCountry, currency, SPIN_ASAC), SPIN_ASAC);
         if (prizeResponse instanceof RequestFailure) {
             return ((RequestFailure) prizeResponse).summary;

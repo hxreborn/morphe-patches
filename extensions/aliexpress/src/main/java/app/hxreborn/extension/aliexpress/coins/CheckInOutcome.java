@@ -29,7 +29,8 @@ enum CheckInOutcome {
 
     COLLECTED("Collected"), ALREADY_COLLECTED("Already collected earlier today"),
     NOT_CONFIRMED("Not confirmed: unexpected reply"), NOT_SIGNED_IN(RequestFailure.SIGN_IN_NEEDED.summary),
-    FAILED(RequestFailure.CONNECTION.summary);
+    FAILED(RequestFailure.CONNECTION.summary), STOPPED_IN_BACKGROUND(RequestFailure.IN_BACKGROUND.summary),
+    TURNED_OFF(RequestFailure.TURNED_OFF.summary);
 
     private static final String[] RESULT_PATH = { "data", "data" };
 
@@ -39,9 +40,19 @@ enum CheckInOutcome {
         this.summary = summary;
     }
 
+    boolean stopped() {
+        return RequestFailure.isStop(this.summary);
+    }
+
     static CheckInOutcome of(Object response) {
         if (response == RequestFailure.SIGN_IN_NEEDED) {
             return NOT_SIGNED_IN;
+        }
+        if (response == RequestFailure.IN_BACKGROUND) {
+            return STOPPED_IN_BACKGROUND;
+        }
+        if (response == RequestFailure.TURNED_OFF) {
+            return TURNED_OFF;
         }
         if (!(response instanceof String)) {
             return FAILED;

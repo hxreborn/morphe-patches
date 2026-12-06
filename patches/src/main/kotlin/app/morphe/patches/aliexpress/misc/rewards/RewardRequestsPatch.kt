@@ -165,7 +165,7 @@ internal val rewardRequestsPatch = patch {
             }
         }
 
-        HomeActivityOnCreateFingerprint.method.addInstruction(
+        BaseActivityOnCreateFingerprint.method.addInstruction(
             0,
             "invoke-static { }, $LAUNCH_REWARDS_CLASS->runOnLaunch()V",
         )

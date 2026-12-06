@@ -62,4 +62,18 @@ public class CheckInOutcomeTest {
         Assert.assertEquals(CheckInOutcome.NOT_SIGNED_IN, CheckInOutcome.of(RequestFailure.SIGN_IN_NEEDED));
     }
 
+    @Test
+    public void requestStoppedInBackgroundIsNotAFailure() {
+        Assert.assertEquals(CheckInOutcome.STOPPED_IN_BACKGROUND, CheckInOutcome.of(RequestFailure.IN_BACKGROUND));
+    }
+
+    @Test
+    public void requestStoppedBySwitchIsAStop() {
+        CheckInOutcome outcome = CheckInOutcome.of(RequestFailure.TURNED_OFF);
+
+        Assert.assertEquals(CheckInOutcome.TURNED_OFF, outcome);
+        Assert.assertTrue(outcome.stopped());
+        Assert.assertFalse(CheckInOutcome.NOT_SIGNED_IN.stopped());
+    }
+
 }

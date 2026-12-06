@@ -11,8 +11,8 @@ import app.morphe.patcher.string
 
 internal const val NET_SCENE_CLASS = "Lcom/alibaba/aliexpress/gundam/ocean/netscene/GdmOceanNetScene;"
 
-internal object HomeActivityOnCreateFingerprint : Fingerprint(
-    definingClass = "Lcom/alibaba/aliexpresshd/home/ui/MainActivity;",
+internal object BaseActivityOnCreateFingerprint : Fingerprint(
+    definingClass = "Lcom/aliexpress/framework/base/AEBasicActivity;",
     name = "onCreate",
     returnType = "V",
     parameters = listOf("Landroid/os/Bundle;"),
