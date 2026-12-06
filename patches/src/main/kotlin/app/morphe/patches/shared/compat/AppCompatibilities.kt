@@ -2400,6 +2400,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val TDM = Compatibility(
+        name = "TDM: Files Download Manager",
+        packageName = "com.tdm.manager",
+        apkFileType = ApkFileType.XAPK_REQUIRED,
+        appIconColor = 0x11BCD0,
+        signatures = setOf(
+            "d0576253f7a9f0e5b4c1d1c40a75eb7d3794aafc2dfe0bb49f0ae9917b38a94e",
+        ),
+        targets = listOf(AppTarget(version = "2.2.2", versionCode = 58, minSdk = 21)),
+    )
+
     val TERABOX = Compatibility(
         name = "TeraBox",
         packageName = "com.dubox.drive",
