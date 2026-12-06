@@ -1632,6 +1632,16 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "26.10.15", versionCode = 26101501, minSdk = 24)),
     )
 
+    val OLDROLL = Compatibility(
+        name = "OldRoll",
+        packageName = "com.accordion.analogcam",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "3d5f8d5f5b5c618404377cf257f5646b401289ad8697f9d9b1324ac3d6485ac6",
+        ),
+        targets = listOf(AppTarget(version = "6.9.0", versionCode = 241, minSdk = 24)),
+    )
+
     val ONE4HOME = Compatibility(
         name = "One4Home Launcher",
         packageName = "com.one4studio.one4home",
