@@ -66,12 +66,16 @@ public final class DailySpin {
         }
         String result = spinWhenAvailable(RewardRequests.languageAndCountry(), RewardRequests.currency());
         Log.i(PatchSettings.LOG_TAG, "Daily spin: " + result);
+        boolean stopped = RequestFailure.isStop(result);
+        if (stopped) {
+            spinStarted.set(false);
+        }
         boolean confirmed = NO_SPIN_LEFT.equals(result) || SpinResponses.isPrize(result);
         if (!confirmed && PatchSettings.confirmedToday(AppliedPatches.USE_DAILY_SPIN)) {
             return;
         }
         PatchSettings.saveLastResult(AppliedPatches.USE_DAILY_SPIN, result, confirmed);
-        if (!NO_SPIN_LEFT.equals(result) && !RequestFailure.SIGN_IN_NEEDED.summary.equals(result)) {
+        if (!NO_SPIN_LEFT.equals(result) && !RequestFailure.SIGN_IN_NEEDED.summary.equals(result) && !stopped) {
             RewardToast.show("Daily spin: " + result);
         }
     }
