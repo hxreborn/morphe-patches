@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.98.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**704 patches** across **227 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.99.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**706 patches** across **228 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -274,6 +274,21 @@
 | Patch | Details |
 |---|---|
 | <a id="atlomaps-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/atlomaps/misc/premium/UnlockPremiumPatch.kt) | Unlocks the custom map sources, navigation settings and backup restore. Premium map packages are not included. |
+
+---
+
+## ATV Launcher (ca.dstudio.atvlauncher.pro)
+
+<img src="https://publicmetadata.co.uk/ca.dstudio.atvlauncher.pro" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 0.1.43-sideload |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="atv-launcher-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/atvlauncher/misc/premium/UnlockProPatch.kt) | Unlocks Pro features and removes the 14-day trial. The server enforces gallery setup downloads. |
 
 ---
 
@@ -3572,6 +3587,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="tradingview-hide-broker-ui"></a>[**Hide broker UI**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/brokers/HideBrokerUiPatch.kt) | Hides Trade actions, broker entry points and connect prompts across Explore, symbol pages and the chart. |
 | <a id="tradingview-hide-referral-and-rating-rows"></a>[**Hide referral and rating rows**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/menu/HideMenuRowsPatch.kt) | Hides Refer a friend and Rate us in the Menu tab. |
 | <a id="tradingview-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the Upgrade button, plan banners, subscription card, full-screen sale offers and paywalls. Extra indicators, watchlists, flag colors, alerts, second and tick intervals, and intraday replay are not unlocked. |
+| <a id="tradingview-hide-watchlist-bar"></a>[**Hide watchlist bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/watchlist/HideWatchlistBarPatch.kt) | Hides Add list on free and signed-out accounts, and the watchlist bar when only one watchlist exists. Paid plans keep the bar. |
 | <a id="tradingview-skip-chart-tour"></a>[**Skip chart tour**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/tutorial/SkipChartTourPatch.kt) | Skips the toolbar tour that covers the chart on first use and after app updates. |
 | <a id="tradingview-skip-sign-up-screen"></a>[**Skip sign-up screen**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/onboarding/SkipSignUpPatch.kt) | Opens the app without signing in. Sign in later from the menu. |
 | <a id="tradingview-unlock-chart-features"></a>[**Unlock chart features**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/UnlockChartFeaturesPatch.kt) | Unlocks layouts with up to 8 charts, more than 3 indicators per chart, bar replay on intraday timeframes and the Renko, Kagi, Point &amp; Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. |

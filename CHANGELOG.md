@@ -1,3 +1,14 @@
+## [1.99.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.98.0...v1.99.0-dev.1) (2026-12-06)
+
+### Bug Fixes
+
+* **VPN Super - Unlock premium:** stop LIAPP crash on added profile file ([cb02db7](https://github.com/hxreborn/morphe-patches/commit/cb02db768129d24b2ca1ab86dc636eb352940452)), closes [#1341](https://github.com/hxreborn/morphe-patches/issues/1341)
+
+### New Features
+
+* **ATV Launcher - Unlock Pro:** remove 14-day trial ([3e7fa7b](https://github.com/hxreborn/morphe-patches/commit/3e7fa7b0a69153b130ccb8622f45f6aba81cac95))
+* **TradingView - Hide watchlist bar:** hide Add list on free plans ([f67475f](https://github.com/hxreborn/morphe-patches/commit/f67475f0fb025fd48fa1e12f64cdf54279ccb8e0)), closes [#1325](https://github.com/hxreborn/morphe-patches/issues/1325)
+
 ## [1.98.0](https://github.com/hxreborn/morphe-patches/compare/v1.97.0...v1.98.0) (2026-12-06)
 
 ### Bug Fixes
