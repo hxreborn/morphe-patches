@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.aliexpress;
 
+import java.util.List;
+
 import android.content.Context;
 
 import org.junit.After;
@@ -55,12 +57,39 @@ public class PatchSettingsTest {
             .commit();
     }
 
+    private static final List<String> REWARD_KEYS = List.of(AppliedPatches.COLLECT_DAILY_COINS);
+
     @Test
-    public void enableAppliedFeaturesByDefault() {
+    public void enableAppliedFeaturesExceptRewardsByDefault() {
         for (String key : AppliedPatches.SWITCH_KEYS) {
-            Assert.assertTrue(PatchSettings.isFeatureEnabled(true, key));
+            Assert.assertEquals(key, !REWARD_KEYS.contains(key), PatchSettings.isFeatureEnabled(true, key));
             Assert.assertFalse(PatchSettings.isFeatureEnabled(false, key));
         }
+    }
+
+    @Test
+    public void runRewardFeaturesOnlyWhileTurnedOn() {
+        for (String key : REWARD_KEYS) {
+            PatchSettings.setEnabled(key, true);
+            Assert.assertTrue(PatchSettings.isFeatureEnabled(true, key));
+
+            PatchSettings.setEnabled(key, false);
+            Assert.assertFalse(PatchSettings.isFeatureEnabled(true, key));
+        }
+    }
+
+    @Test
+    public void resetTurnsRewardFeaturesOff() {
+        for (String key : REWARD_KEYS) {
+            PatchSettings.setEnabled(key, true);
+        }
+
+        PatchSettings.resetToDefaults();
+
+        for (String key : REWARD_KEYS) {
+            Assert.assertFalse(PatchSettings.isEnabled(key));
+        }
+        Assert.assertTrue(PatchSettings.isEnabled(AppliedPatches.REMOVE_SPONSORED_ITEMS));
     }
 
     @Test
