@@ -421,6 +421,19 @@ internal object AppCompatibilities {
         ),
     )
 
+    val BUDS = Compatibility(
+        name = "Earbuds for Galaxy Buds",
+        packageName = "com.aaltostudio.sa.buds.android",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x367CF5,
+        signatures = setOf(
+            "ba1727ee0f30c576ad592973b0566c6847f59f11dcb6df29c2e0ddf68cbc3079",
+        ),
+        targets = listOf(
+            AppTarget(version = "1.3.1", versionCode = 14, minSdk = 29),
+        ),
+    )
+
     val CALCNOTE = Compatibility(
         name = "CalcNote",
         packageName = "com.burton999.notecal",
