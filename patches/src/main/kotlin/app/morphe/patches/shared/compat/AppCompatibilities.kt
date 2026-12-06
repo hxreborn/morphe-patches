@@ -25,6 +25,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val AFTERLIGHT = Compatibility(
+        name = "Afterlight",
+        packageName = "com.fueled.afterlight",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x090909,
+        signatures = setOf(
+            "5abcc6aa7f69add7685766b7e4bec6a8fc37d0b6bd7387c6d6ca4c2f8d6954ec",
+        ),
+        targets = listOf(AppTarget(version = "1.8", versionCode = 18000, minSdk = 29)),
+    )
+
     val AIR_EXPLORER = Compatibility(
         name = "Air Explorer",
         packageName = "com.mobile.airexplorer",
