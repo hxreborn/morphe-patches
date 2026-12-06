@@ -2679,6 +2679,15 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "2.78.2", versionCode = 1515278200, minSdk = 24)),
     )
 
+    val WONDER_WEEKS = Compatibility(
+        name = "The Wonder Weeks - Baby Leaps",
+        packageName = "org.twisevictory.apps.ex",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xF0B429,
+        signatures = setOf("6b1b2d4f4413f31968919a47d6670fc0526f432e46d34bde9d9fcdb096f1a783"),
+        targets = listOf(AppTarget(version = "14.0.2", versionCode = 1629, minSdk = 32)),
+    )
+
     val WHAT3WORDS = Compatibility(
         name = "what3words",
         packageName = "com.what3words.android",
