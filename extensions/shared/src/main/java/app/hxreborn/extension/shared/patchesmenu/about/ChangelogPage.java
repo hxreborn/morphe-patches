@@ -118,7 +118,8 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
     }
 
     static View create(AboutContent content, UpdateCheck check) {
-        return PageFrame.create(content.host, TITLE, null, new ChangelogPage(content, check));
+        return PageFrame.create(content.host, content.text("hx_menu_changelog", TITLE), null,
+                new ChangelogPage(content, check));
     }
 
     void show(ChangelogResult result) {
@@ -209,7 +210,7 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
             LayoutParams tagParams = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);
             tagParams.setMarginStart(this.style.dp(TAG_START_MARGIN_DP));
-            header.addView(OutlineTag.create(this.style, INSTALLED), tagParams);
+            header.addView(OutlineTag.create(this.style, this.content.text("hx_menu_installed", INSTALLED)), tagParams);
         }
         return header;
     }
@@ -231,12 +232,13 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
             AboutLinks.openUrl(this.content.host.activity(), url);
             return true;
         });
+        String openCommit = this.content.text("hx_menu_open_commit", OPEN_COMMIT);
         row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override
             public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
                 info.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_LONG_CLICK,
-                        OPEN_COMMIT));
+                        openCommit));
             }
         });
     }
@@ -248,7 +250,7 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
         LoadingIndicatorView indicator = new LoadingIndicatorView(getContext());
         indicator.setIndicatorColor(this.style.accent);
         indicator.setIndeterminate(true);
-        indicator.setContentDescription(LOADING_DESCRIPTION);
+        indicator.setContentDescription(this.content.text("hx_menu_loading_changelog", LOADING_DESCRIPTION));
         holder.addView(indicator, new LayoutParams(this.style.dp(LOADING_SIZE_DP), this.style.dp(LOADING_SIZE_DP)));
         holder.setLayoutParams(
                 new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -256,8 +258,9 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
     }
 
     private View emptyMessage() {
-        TextView message = this.style.text("No changes for " + this.content.appName + " in the last releases read.",
-                MESSAGE_SP, this.style.secondaryText, null);
+        TextView message = this.style.text(this.content.text("hx_menu_no_changes",
+                "No changes for %1$s in the last releases read.", this.content.appName), MESSAGE_SP,
+                this.style.secondaryText, null);
         message.setGravity(Gravity.CENTER);
         int padding = this.style.dp(MESSAGE_PADDING_DP);
         message.setPadding(padding, padding, padding, padding);
@@ -265,7 +268,8 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
     }
 
     private View failedMessage() {
-        TextView message = this.style.text(FAILED, MESSAGE_SP, this.style.primaryText, null);
+        TextView message = this.style.text(this.content.text("hx_menu_changelog_failed", FAILED), MESSAGE_SP,
+                this.style.primaryText, null);
         message.setGravity(Gravity.CENTER);
         int padding = this.style.dp(MESSAGE_PADDING_DP);
         message.setPadding(padding, padding, padding, padding);
@@ -281,7 +285,7 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
     }
 
     private View footer() {
-        return ActionButton.create(this.style, getContext(), FOOTER,
+        return ActionButton.create(this.style, getContext(), this.content.text("hx_menu_all_releases", FOOTER),
                 AboutIcons.github(SettingsStyle.contentColorOn(this.style.accent)),
                 () -> AboutLinks.openUrl(this.content.host.activity(), AboutLinks.CHANGELOG_URL));
     }

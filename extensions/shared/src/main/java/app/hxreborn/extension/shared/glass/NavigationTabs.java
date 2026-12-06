@@ -27,6 +27,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -36,11 +40,11 @@ import android.widget.TextView;
 
 final class NavigationTabs {
 
-    private static final float UNSELECTED_ALPHA = 0.6f;
-
     private static final int MIN_TABS = 2;
 
     private static final float MAX_LABEL_FONT_SCALE = 1.3f;
+
+    private static final int RIPPLE_SEARCH_DEPTH = 2;
 
     private final int iconId;
 
@@ -55,6 +59,8 @@ final class NavigationTabs {
     private final Set<View> hiddenLabels = Collections.newSetFromMap(new WeakHashMap<>());
 
     private final Map<TextView, Float> fittedTextSizes = new WeakHashMap<>();
+
+    private final Set<Drawable> transparentRipples = Collections.newSetFromMap(new WeakHashMap<>());
 
     private ViewGroup row;
 
@@ -88,6 +94,28 @@ final class NavigationTabs {
         return selected;
     }
 
+    void makeRipplesTransparent() {
+        for (View item : this.items) {
+            makeRipplesTransparent(item, RIPPLE_SEARCH_DEPTH);
+        }
+    }
+
+    private void makeRipplesTransparent(View view, int depth) {
+        makeTransparent(view.getBackground());
+        makeTransparent(view.getForeground());
+        if (depth > 0 && view instanceof ViewGroup group) {
+            for (int index = 0; index < group.getChildCount(); index++) {
+                makeRipplesTransparent(group.getChildAt(index), depth - 1);
+            }
+        }
+    }
+
+    private void makeTransparent(Drawable drawable) {
+        if (drawable instanceof RippleDrawable ripple && this.transparentRipples.add(ripple)) {
+            ripple.setColor(ColorStateList.valueOf(Color.TRANSPARENT));
+        }
+    }
+
     List<Boolean> visibility(View navigation) {
         refresh(navigation);
         if (this.row == null) {
@@ -103,13 +131,11 @@ final class NavigationTabs {
         return visibility;
     }
 
-    boolean showSelection(LabelsMode mode, View selected) {
+    boolean showLabels(LabelsMode mode) {
         boolean changed = false;
         final float fontScale = this.items.isEmpty() ? 1f
                 : this.items.get(0).getResources().getConfiguration().fontScale;
         for (View item : this.items) {
-            final boolean isSelected = item == selected;
-            item.setAlpha(isSelected ? 1f : UNSELECTED_ALPHA);
             changed |= showLabel(item, mode.showsLabels());
             if (fontScale > 1f) {
                 changed |= fitLabel(item, fontScale);
@@ -168,6 +194,35 @@ final class NavigationTabs {
         }
         params.height = Math.round(params.height * scale);
         view.setLayoutParams(params);
+    }
+
+    int labelColor(View item) {
+        final TextView label = firstText((this.labelId != 0) ? item.findViewById(this.labelId) : null);
+        return (label != null) ? label.getCurrentTextColor() : 0;
+    }
+
+    View firstUnselected(View selected) {
+        for (View item : this.items) {
+            if (item != selected) {
+                return item;
+            }
+        }
+        return null;
+    }
+
+    private static TextView firstText(View view) {
+        if (view instanceof TextView text) {
+            return text;
+        }
+        if (view instanceof ViewGroup group) {
+            for (int index = 0; index < group.getChildCount(); index++) {
+                final TextView text = firstText(group.getChildAt(index));
+                if (text != null) {
+                    return text;
+                }
+            }
+        }
+        return null;
     }
 
     View icon(View item) {

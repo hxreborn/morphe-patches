@@ -34,7 +34,7 @@ public final class AboutMenuRow implements CheckListener<CheckResult>, View.OnAt
 
     static final String TITLE = "About";
 
-    static final String UPDATE_SUFFIX = ", update available";
+    static final String UPDATE_AVAILABLE = "update available";
 
     private static final int DOT_DP = 8;
 
@@ -50,8 +50,8 @@ public final class AboutMenuRow implements CheckListener<CheckResult>, View.OnAt
         this.content = content;
         AboutHost host = content.host;
         SettingsStyle style = host.style();
-        this.row = IconRow.create(host, AboutIcons.info(style.secondaryText), TITLE, content.appLabel(),
-                versionLine(content));
+        this.row = IconRow.create(host, AboutIcons.info(style.secondaryText), content.text("hx_menu_about", TITLE),
+                content.appLabel(), versionLine(content));
         this.dot = new View(host.activity());
         GradientDrawable dotShape = new GradientDrawable();
         dotShape.setShape(GradientDrawable.OVAL);
@@ -86,8 +86,9 @@ public final class AboutMenuRow implements CheckListener<CheckResult>, View.OnAt
     }
 
     private String description(boolean available) {
-        String lines = TITLE + ", " + this.content.appLabel() + ", " + versionLine(this.content);
-        return available ? lines + UPDATE_SUFFIX : lines;
+        String lines = this.content.text("hx_menu_about", TITLE) + ", " + this.content.appLabel() + ", "
+                + versionLine(this.content);
+        return available ? lines + ", " + this.content.text("hx_menu_update_available", UPDATE_AVAILABLE) : lines;
     }
 
     private static String versionLine(AboutContent content) {

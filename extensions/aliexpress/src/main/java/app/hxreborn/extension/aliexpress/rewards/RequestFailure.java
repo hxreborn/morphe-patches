@@ -22,7 +22,8 @@ package app.hxreborn.extension.aliexpress.rewards;
 
 public enum RequestFailure {
 
-    SIGN_IN_NEEDED("Failed: not signed in"), CONNECTION("Failed: connection or server error");
+    SIGN_IN_NEEDED("Failed: not signed in"), CONNECTION("Failed: connection or server error"),
+    SCENE_NOT_FOUND("Failed: task scene not found");
 
     public final String summary;
 

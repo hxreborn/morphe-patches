@@ -56,10 +56,6 @@ fun Project.payloadClassesDirectory() = extra.properties["payloadClassesDir"] as
     ?: provider { tasks.named(payloadClassesTask(), JavaCompile::class.java).get().destinationDirectory.get() }
 
 val extensionProjects = subprojects.filter { it.path.startsWith(":extensions:") }
-val extensionTestProjects = extensionProjects.filter { module ->
-    listOf("src/test/java", "src/test/kotlin").any { module.file(it).isDirectory }
-}
-
 extensionProjects.filter { it.layout.projectDirectory.file("library.gradle.kts").asFile.isFile }.forEach { library ->
     library.apply(plugin = "com.android.library")
     library.extensions.configure<LibraryExtension> {
@@ -209,6 +205,18 @@ configure(extensionProjects) {
     }
 }
 
+val validationProjects = providers.gradleProperty("extensionShard").orNull?.let { shard ->
+    val (index, count) = shard.split('/').map(String::toInt)
+    require(index in 0 until count) { "Invalid extension shard $shard" }
+    extensionProjects.filter { module ->
+        Math.floorMod(module.path.substringAfter(":extensions:").substringBefore(':').hashCode(), count) == index
+    }
+} ?: extensionProjects
+
+val extensionTestProjects = validationProjects.filter { module ->
+    listOf("src/test/java", "src/test/kotlin").any { module.file(it).isDirectory }
+}
+
 tasks.register("testExtensions") {
     description = "Runs the unit tests of every extension module"
     dependsOn(
@@ -221,7 +229,7 @@ tasks.register("testExtensions") {
 tasks.register("checkExtensions") {
     description = "Runs Checkstyle, lint and the MovieBox API level check of every extension module"
     dependsOn(
-        extensionProjects.map { module ->
+        validationProjects.map { module ->
             module.tasks.matching {
                 it.name == "checkstyle" ||
                     it.name == "verifyPayloadClasses" ||

@@ -38,6 +38,8 @@ public final class RewardRequests {
 
     private static final long SIGN_IN_RETRY_DELAY_MS = 5000;
 
+    private static final String SCENE_NOT_FOUND_CODE = "E2-14-1";
+
     private RewardRequests() {
     }
 
@@ -74,7 +76,11 @@ public final class RewardRequests {
         Object response = send(api, version, parameters, asac);
         if (response instanceof Exception) {
             Log.w(PatchSettings.LOG_TAG, "Request " + api + " failed with " + response.getClass().getName());
-            return signInNeeded(response) ? RequestFailure.SIGN_IN_NEEDED : RequestFailure.CONNECTION;
+            if (signInNeeded(response)) {
+                return RequestFailure.SIGN_IN_NEEDED;
+            }
+            return SCENE_NOT_FOUND_CODE.equals(serverErrorCode(response)) ? RequestFailure.SCENE_NOT_FOUND
+                    : RequestFailure.CONNECTION;
         }
         return (response != null) ? response : RequestFailure.CONNECTION;
     }
@@ -85,6 +91,10 @@ public final class RewardRequests {
 
     private static boolean signInNeeded(Object failure) {
         return false;
+    }
+
+    private static String serverErrorCode(Object failure) {
+        return null;
     }
 
     public static String languageAndCountry() {

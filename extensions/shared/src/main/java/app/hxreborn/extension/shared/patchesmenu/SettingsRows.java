@@ -181,7 +181,8 @@ public abstract class SettingsRows {
 
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String description,
             boolean checked, RestartSetting setting, SwitchChangeListener listener) {
-        return patchSwitchRow(card, iconId, patchName, patchName, description, checked, setting, listener);
+        return patchSwitchRow(card, iconId, patchName, MenuStrings.patchName(this.context, patchName), description,
+                checked, setting, listener);
     }
 
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String title,
@@ -193,7 +194,8 @@ public abstract class SettingsRows {
     public LinearLayout patchSwitchRow(LinearLayout card, String iconName, String patchName, String description,
             boolean checked, RestartSetting setting, SwitchChangeListener listener) {
         this.patchStates.trackSwitch(patchName, setting);
-        return switchRow(card, iconName, patchName, description, checked, setting, listener);
+        return switchRow(card, iconName, MenuStrings.patchName(this.context, patchName), description, checked, setting,
+                listener);
     }
 
     public PatchStates patchStates() {
@@ -212,10 +214,7 @@ public abstract class SettingsRows {
 
     public void choiceRow(LinearLayout card, int iconId, String title, String description, String value,
             RestartSetting setting, ChoiceAction action) {
-        LinearLayout row = baseRow(card, iconId);
-        addTitleAndDescription(row, title, description);
-        addTrailingValue(row).setText(value);
-        row.setOnClickListener((view) -> action.show(setting));
+        valueActionRow(card, iconId, title, description, () -> action.show(setting)).setText(value);
     }
 
     public void choiceRow(LinearLayout card, String iconName, String title, String description, String value,
@@ -277,6 +276,19 @@ public abstract class SettingsRows {
 
     public void actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
         actionRow(card, this.style.iconResource(iconName), title, description, action);
+    }
+
+    public TextView valueActionRow(LinearLayout card, String iconName, String title, String description,
+            Runnable action) {
+        return valueActionRow(card, this.style.iconResource(iconName), title, description, action);
+    }
+
+    public TextView valueActionRow(LinearLayout card, int iconId, String title, String description, Runnable action) {
+        LinearLayout row = baseRow(card, iconId);
+        addTitleAndDescription(row, title, description);
+        TextView value = addTrailingValue(row);
+        row.setOnClickListener((view) -> action.run());
+        return value;
     }
 
     public void pageRow(LinearLayout card, String iconName, String title, String description, Runnable open) {
@@ -380,10 +392,15 @@ public abstract class SettingsRows {
             onChange.run();
         });
         if (!slider.isSupported()) {
-            bar.setEnabled(false);
-            row.setAlpha(UNSUPPORTED_ROW_ALPHA);
+            showUnsupported(row, bar);
         }
         addRow(card, row);
+    }
+
+    protected void showUnsupported(View row, View control) {
+        control.setEnabled(false);
+        row.setEnabled(false);
+        row.setAlpha(UNSUPPORTED_ROW_ALPHA);
     }
 
     public View note(String text) {
@@ -423,7 +440,7 @@ public abstract class SettingsRows {
     }
 
     public View resetButton(Runnable action) {
-        return resetButton(PatchesMenuText.RESET_TITLE, action);
+        return resetButton(MenuStrings.text(this.context, "hx_menu_reset_title", PatchesMenuText.RESET_TITLE), action);
     }
 
     protected int resetIconResource() {
@@ -440,6 +457,11 @@ public abstract class SettingsRows {
 
     protected boolean showMissingIcons() {
         return true;
+    }
+
+    public final void addSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
+            LinearLayout.LayoutParams params) {
+        attachSwitch(row, checked, accent, listener, params);
     }
 
     protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,

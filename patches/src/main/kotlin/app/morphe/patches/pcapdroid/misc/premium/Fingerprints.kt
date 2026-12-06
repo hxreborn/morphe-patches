@@ -20,18 +20,3 @@ internal object HasValidLicenseFingerprint : Fingerprint(
         methodCall(definingClass = "Ljava/lang/String;", name = "isEmpty"),
     ),
 )
-
-internal object AboutMenuFingerprint : Fingerprint(
-    definingClass = "Lcom/emanuelef/remote_capture/activities/AboutActivity;",
-    name = "onCreateMenu",
-    returnType = "V",
-    parameters = listOf("Landroid/view/Menu;", "Landroid/view/MenuInflater;"),
-    filters = listOf(
-        methodCall(
-            definingClass = "Landroid/view/MenuInflater;",
-            name = "inflate",
-            parameters = listOf("I", "Landroid/view/Menu;"),
-            returnType = "V",
-        ),
-    ),
-)

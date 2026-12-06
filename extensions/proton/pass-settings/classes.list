@@ -1,3 +1,4 @@
+app/hxreborn/extension/protonpass/autofill/AutofillConfirmation
 app/hxreborn/extension/protonpass/layout/LayoutComponents
 app/hxreborn/extension/protonpass/navigationbar/NavigationBarAutoHide
 app/hxreborn/extension/protonpass/navigationbar/NavigationBarAutoHide$HiddenOffset

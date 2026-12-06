@@ -1,19 +1,8 @@
-name: Set up toolchains
-description: Install Java, Gradle caching, Node.js, Python and the README script dependencies
+name: Set up scripts
+description: Install Node.js, Python and the README script dependencies
 runs:
   using: composite
   steps:
-    - name: Setup Java
-      uses: actions/setup-java@v6
-      with:
-        distribution: 'temurin'
-        java-version: '21'
-
-    - name: Setup Gradle
-      uses: gradle/actions/setup-gradle@v6
-      with:
-        cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' }}
-
     - name: Setup Node.js
       uses: actions/setup-node@v7
       with:

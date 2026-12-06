@@ -45,7 +45,7 @@ private val SETTING_STUBS = mapOf(
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
     description = "Shows the bottom tabs in a floating glass bar over the page, with an option for a glass search bar. " +
-        "Uses translucency on Android 11 and earlier.",
+        "Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
 ) {
     compatibleWith(AppCompatibilities.SHOWLY)
     dependsOn(sharedGlassNavigationExtensionPatch, patchesSettingsPatch)
@@ -72,14 +72,6 @@ val floatingNavigationBarPatch: Patch = patch(
                 """
                     invoke-static { p0 }, $EXTENSION_CLASS->isEnabled(Landroid/content/Context;)Z
                     move-result v0
-                    return v0
-                """,
-            )
-            replaceStub(
-                "dragsIndicator",
-                1,
-                """
-                    const/4 v0, 0x0
                     return v0
                 """,
             )

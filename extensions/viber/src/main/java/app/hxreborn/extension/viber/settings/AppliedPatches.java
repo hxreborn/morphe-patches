@@ -31,7 +31,8 @@ public final class AppliedPatches {
             "raiseFolderLimit", "disappearingMediaPrivacy", "saveDisappearingMedia", "filterBusinessChats",
             "ignoreAccentsInContactSearch", "removeOnlineStatusLimit", "disableAnalytics", "disableUpdatePrompts",
             "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport", "explainDriveErrors", "unlockViberPlus",
-            "hidePolishMessage", "removeCallerIdPrompts", "removeLockedPlusItems");
+            "hidePolishMessage", "removeCallerIdPrompts", "removeLockedPlusItems", "floatingNavigationBar",
+            "keepEditHistory");
 
     private AppliedPatches() {
     }
@@ -110,6 +111,18 @@ public final class AppliedPatches {
 
     public static String hideNavigationButtonsDescription() {
         return description("hideNavigationButtons");
+    }
+
+    public static boolean floatingNavigationBar() {
+        return isApplied("floatingNavigationBar");
+    }
+
+    public static String floatingNavigationBarName() {
+        return name("floatingNavigationBar");
+    }
+
+    public static String floatingNavigationBarDescription() {
+        return description("floatingNavigationBar");
     }
 
     public static boolean startFolder() {
@@ -302,6 +315,18 @@ public final class AppliedPatches {
 
     public static String removeDeletedMessageNoticesDescription() {
         return description("removeDeletedMessageNotices");
+    }
+
+    public static boolean keepEditHistory() {
+        return isApplied("keepEditHistory");
+    }
+
+    public static String keepEditHistoryName() {
+        return name("keepEditHistory");
+    }
+
+    public static String keepEditHistoryDescription() {
+        return description("keepEditHistory");
     }
 
     public static boolean keepDeletedMessages() {

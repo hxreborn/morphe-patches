@@ -115,7 +115,7 @@ internal class AtvToolsSignatureCheckTargetTest {
             assertTrue(libraries.isNotEmpty(), "${stock.name} has none of ${libraryPaths.joinToString()}")
 
             libraries.forEach { (libraryPath, library) ->
-                val matching = AtvToolsSignatureCheckTarget.targetsByVersion.filterValues { targets ->
+                val matching = AtvToolsSignatureCheckTarget.targetsByVersionCode.filterValues { targets ->
                     targets.filter { it.libraryPath == libraryPath }.any { target ->
                         target.checks.all { indicesOf(library, it.pattern).size == 1 }
                     }

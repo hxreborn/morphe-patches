@@ -87,12 +87,12 @@ final class LinkTiles {
 
     View tiles() {
         LinearLayout tiles = new LinearLayout(this.content.host.activity());
-        addTile(tiles, AboutIcons.code(this.style.primaryText), GITHUB,
+        addTile(tiles, AboutIcons.code(this.style.primaryText), this.content.text("hx_menu_github", GITHUB),
                 () -> AboutLinks.openUrl(this.content.host.activity(), AboutLinks.GITHUB_URL), true, false);
-        addTile(tiles, AboutIcons.history(this.style.primaryText), CHANGELOG, () -> ChangelogPage.open(this.content),
-                false, false);
-        addTile(tiles, AboutIcons.bug(this.style.primaryText), REPORT_BUG, () -> BugReportDialog.show(this.content),
-                false, true);
+        addTile(tiles, AboutIcons.history(this.style.primaryText), this.content.text("hx_menu_changelog", CHANGELOG),
+                () -> ChangelogPage.open(this.content), false, false);
+        addTile(tiles, AboutIcons.bug(this.style.primaryText), this.content.text("hx_menu_report_bug", REPORT_BUG),
+                () -> BugReportDialog.show(this.content), false, true);
         return tiles;
     }
 
@@ -110,7 +110,8 @@ final class LinkTiles {
         icon.setImageDrawable(AboutIcons.heart(this.style.accent));
         icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         button.addView(icon, iconParams);
-        button.addView(this.style.text(KOFI, LABEL_SP, this.style.accent, this.style.medium));
+        button.addView(this.style.text(this.content.text("hx_menu_kofi", KOFI), LABEL_SP, this.style.accent,
+                this.style.medium));
         button.setOnClickListener((view) -> AboutLinks.openUrl(this.content.host.activity(), AboutLinks.KOFI_URL));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);

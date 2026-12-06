@@ -33,6 +33,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.List;
 
 import org.junit.After;
@@ -49,6 +50,7 @@ import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
 
+import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.viber.PatchSettings;
 import app.hxreborn.extension.viber.folders.StartFolder;
 import app.hxreborn.extension.viber.folders.StartFolderTest;
@@ -94,12 +96,101 @@ public final class PatchesSettingsActivityTest {
         }
 
         Assert.assertEquals(Arrays.asList("Remove chat payment actions", "Remove deleted message notices",
-                "Keep deleted messages", "Hide image remix", "Remove typing privacy banner", "Remove list gaps",
+                "Keep deleted messages", "Keep edit history", "Hide image remix", "Remove typing privacy banner", "Remove list gaps",
                 "Disable AI features", "Injected disappearing media title", "Injected business name",
                 "Ignore accents in contact search", "Injected folder title", "Injected start folder title",
                 "Injected folder limit title", "Hide ads", "Injected promotions title", "Hide navigation buttons",
-                "Hide More screen items", "Injected online status title", "Injected media privacy title",
-                "Disable analytics", "Injected secondary device title", PLUS_TITLE), titles);
+                "Floating navigation bar", "Hide More screen items", "Injected online status title",
+                "Injected media privacy title", "Disable analytics", "Injected secondary device title", PLUS_TITLE),
+                titles);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showNavigationBarPageWhileFloatingBarIsOn() {
+        List<String> texts = shownTexts();
+
+        Assert.assertTrue(texts.contains(NavigationBarPage.TITLE));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void dropNavigationBarPageWhenFloatingBarTurnsOff() {
+        PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
+        View root = activity.getWindow().getDecorView();
+
+        clickableParent(findText(root, "Floating navigation bar")).performClick();
+
+        Assert.assertNull(findText(activity.getWindow().getDecorView(), NavigationBarPage.TITLE));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepOtherSectionsWhenFloatingBarTurnsOff() {
+        PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
+        View root = activity.getWindow().getDecorView();
+        View adsRow = findText(root, ADS_TITLE);
+
+        clickableParent(findText(root, "Floating navigation bar")).performClick();
+
+        Assert.assertSame(adsRow, findText(activity.getWindow().getDecorView(), ADS_TITLE));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void listOfferedTabsAndHideAllButCallsByDefault() {
+        AlertDialog picker = openHiddenTabPicker();
+
+        Assert.assertEquals(PatchSettings.offeredTabs().size(), picker.getListView().getCount());
+        Assert.assertEquals(EnumSet.complementOf(EnumSet.of(HomeTab.CALLS)), PatchSettings.hiddenTabs());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void listOnlyTabsViberOffers() {
+        PatchSettings.showTab(HomeTab.CALLS, true);
+        PatchSettings.showTab(HomeTab.CHATGPT, true);
+        PatchSettings.showTab(HomeTab.PAY, false);
+
+        AlertDialog picker = openHiddenTabPicker();
+
+        Assert.assertEquals(List.of("Calls", "ChatGPT"),
+                List.of(picker.getListView().getItemAtPosition(0), picker.getListView().getItemAtPosition(1)));
+        Assert.assertEquals(2, picker.getListView().getCount());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showOnlyOfferedTabsThatAreNotHidden() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.showTab(HomeTab.CALLS, true));
+        Assert.assertFalse(PatchSettings.showTab(HomeTab.CHATGPT, true));
+        Assert.assertFalse(PatchSettings.showTab(HomeTab.PAY, false));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void hideCheckedTabAndAskForRestart() {
+        AlertDialog picker = openHiddenTabPicker();
+
+        picker.getListView().performItemClick(null, HomeTab.CALLS.ordinal(), HomeTab.CALLS.ordinal());
+        picker.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper();
+
+        Assert.assertTrue(PatchSettings.isHidden(HomeTab.CALLS));
+        Assert.assertEquals(RESTART_TITLE, latestDialogTitle());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void saveUnchangedHiddenTabsWithoutRestartPrompt() {
+        AlertDialog picker = openHiddenTabPicker();
+
+        picker.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper();
+
+        Assert.assertNotEquals(RESTART_TITLE, latestDialogTitle());
     }
 
     @Test
@@ -226,6 +317,13 @@ public final class PatchesSettingsActivityTest {
         StartFolder.initialIndex(Arrays.asList("All", "Unread"), -1, new Object());
         PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
         clickableParent(findText(activity.getWindow().getDecorView(), "Injected start folder title")).performClick();
+        return (AlertDialog) ShadowDialog.getLatestDialog();
+    }
+
+    @SuppressWarnings("resource")
+    private static AlertDialog openHiddenTabPicker() {
+        PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
+        clickableParent(findText(activity.getWindow().getDecorView(), "Hide navigation buttons")).performClick();
         return (AlertDialog) ShadowDialog.getLatestDialog();
     }
 
@@ -508,6 +606,21 @@ public final class PatchesSettingsActivityTest {
         }
 
         @Implementation
+        protected static boolean keepEditHistory() {
+            return true;
+        }
+
+        @Implementation
+        protected static String keepEditHistoryName() {
+            return "Keep edit history";
+        }
+
+        @Implementation
+        protected static String keepEditHistoryDescription() {
+            return "Keeps earlier versions of edited messages.";
+        }
+
+        @Implementation
         protected static boolean hideImageRemix() {
             return true;
         }
@@ -565,6 +678,21 @@ public final class PatchesSettingsActivityTest {
         @Implementation
         protected static String hideNavigationButtonsDescription() {
             return "Injected hideNavigationButtons description.";
+        }
+
+        @Implementation
+        protected static boolean floatingNavigationBar() {
+            return true;
+        }
+
+        @Implementation
+        protected static String floatingNavigationBarName() {
+            return "Floating navigation bar";
+        }
+
+        @Implementation
+        protected static String floatingNavigationBarDescription() {
+            return "Injected floatingNavigationBar description.";
         }
 
         @Implementation

@@ -36,8 +36,6 @@ private const val BRANCH_MASK = 0xfc000000.toInt()
 private const val BRANCH = 0x14000000
 private const val CONDITIONAL_BRANCH_MASK = 0xff00001f.toInt()
 private const val BRANCH_NOT_EQUAL = 0x54000001
-private const val CONDITIONAL_IMMEDIATE_SHIFT = 5
-private const val CONDITIONAL_IMMEDIATE_BITS = 19
 private const val COMPARE_RETURN_MASK = 0xfffffc1f.toInt()
 private const val COMPARE_RETURN = 0x6b00001f
 private const val MOVE_DEFAULT_PAGE = 0x12800000
@@ -107,8 +105,7 @@ internal object StartupHomeFingerprint {
                 buffer.getInt(compareOffset) and COMPARE_RETURN_MASK != COMPARE_RETURN ||
                 buffer.getInt(mismatchBranchOffset) and CONDITIONAL_BRANCH_MASK != BRANCH_NOT_EQUAL
             ) return@flatMap emptyList()
-            val branchOffsetWords = buffer.getInt(mismatchBranchOffset) shl (Int.SIZE_BITS - CONDITIONAL_IMMEDIATE_SHIFT - CONDITIONAL_IMMEDIATE_BITS) shr
-                (Int.SIZE_BITS - CONDITIONAL_IMMEDIATE_BITS)
+            val branchOffsetWords = Arm64.conditionalBranchOffsetWords(buffer.getInt(mismatchBranchOffset))
             val handlerEndOffset = mismatchBranchOffset + branchOffsetWords * INSTRUCTION_BYTES
             if (handlerEndOffset <= mismatchBranchOffset || handlerEndOffset > code.fileOffset + code.sizeBytes) return@flatMap emptyList()
             (mismatchBranchOffset + INSTRUCTION_BYTES until handlerEndOffset - 3 * INSTRUCTION_BYTES step INSTRUCTION_BYTES).filter { offset ->

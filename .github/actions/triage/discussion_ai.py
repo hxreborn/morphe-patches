@@ -81,7 +81,7 @@ def review(body, issue, patch_names, previous):
         try:
             with urlopen(request, timeout=45) as response:
                 result = json.load(response)
-            content = result["choices"][0]["message"]["content"]
+            content = result["choices"][0]["message"]["content"] or ""
             value = json.loads(content[content.index("{"):content.rindex("}") + 1])
             parsed = parse_review(value, source)
             encoded = base64.urlsafe_b64encode(json.dumps(parsed, separators=(",", ":")).encode()).decode().rstrip("=")

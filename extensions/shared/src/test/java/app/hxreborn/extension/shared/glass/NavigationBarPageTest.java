@@ -30,6 +30,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.Switch;
 import org.assertj.core.api.Assertions;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -37,14 +38,17 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
+import app.hxreborn.extension.shared.patchesmenu.MaterialSwitch;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartReminder;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
+import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 28, 30 })
@@ -70,6 +74,7 @@ public class NavigationBarPageTest {
         RecordingSettingsMenu menu = new RecordingSettingsMenu();
         SettingsStyle style = style(activity);
         new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows(activity, style))
             .preview(preview(activity))
             .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
             .open();
@@ -92,6 +97,7 @@ public class NavigationBarPageTest {
         SettingsStyle style = style(activity);
 
         new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows(activity, style))
             .preview(preview(activity))
             .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
             .open();
@@ -107,12 +113,149 @@ public class NavigationBarPageTest {
         SettingsStyle style = style(activity);
 
         new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows(activity, style))
             .preview(preview(activity))
             .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
             .open();
 
         Assertions.assertThat(viewsWithText(menu.page, "Show labels")).hasSize(1);
         Assertions.assertThat(viewsWithText(menu.page, "Selected")).isEmpty();
+    }
+
+    @Test
+    public void switchRowsUseTheHostMenuSwitch() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SettingsStyle style = style(activity);
+        RecordingSettingsMenu menu = openPage(activity, style, hostSwitchRows(activity, style));
+        LinearLayout row = (LinearLayout) clickableParent(viewWithText(menu.page, "Show labels"));
+        View toggle = row.getChildAt(row.getChildCount() - 1);
+        Assertions.assertThat(toggle).isInstanceOf(Switch.class);
+        boolean checked = ((Switch) toggle).isChecked();
+
+        row.performClick();
+
+        Assertions.assertThat(toggle.getImportantForAccessibility()).isEqualTo(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        Assertions.assertThat(((Switch) toggle).isChecked()).isEqualTo(!checked);
+    }
+
+    @Test
+    public void swipeAndHapticRowsAreShown() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        RecordingSettingsMenu menu = openPage(activity);
+
+        Assertions.assertThat(viewsWithText(menu.page, "Swipe between tabs")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Haptic feedback")).hasSize(1);
+    }
+
+    @Test
+    public void switchWhileDraggingRowIsShownOff() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        RecordingSettingsMenu menu = openPage(activity);
+
+        View row = clickableParent(viewWithText(menu.page, "Switch tabs while dragging"));
+        Assertions.assertThat(viewsWithText(row, SelectionSetting.SWITCH_WHILE_DRAGGING.description())).hasSize(1);
+        Assertions.assertThat(row.isEnabled()).isTrue();
+        Assertions.assertThat(switchIn(row).isChecked()).isFalse();
+    }
+
+    @Test
+    public void switchWhileDraggingRowIsDisabledWithTheRequirementWhenSwipeIsTurnedOff() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        RecordingSettingsMenu menu = openPage(activity);
+        View row = clickableParent(viewWithText(menu.page, "Switch tabs while dragging"));
+        MaterialSwitch toggle = switchIn(row);
+
+        clickableParent(viewWithText(menu.page, "Swipe between tabs")).performClick();
+        toggle.performClick();
+        row.performClick();
+
+        Assertions.assertThat(viewsWithText(row, "Requires Swipe between tabs.")).hasSize(1);
+        Assertions.assertThat(viewsWithText(row, SelectionSetting.SWITCH_WHILE_DRAGGING.description())).isEmpty();
+        Assertions.assertThat(row.isEnabled()).isFalse();
+        Assertions.assertThat(toggle.isEnabled()).isFalse();
+        Assertions.assertThat(toggle.isChecked()).isFalse();
+    }
+
+    @Test
+    public void switchWhileDraggingRowIsEnabledAgainWhenSwipeIsTurnedBackOn() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        RecordingSettingsMenu menu = openPage(activity);
+        View swipe = clickableParent(viewWithText(menu.page, "Swipe between tabs"));
+        View row = clickableParent(viewWithText(menu.page, "Switch tabs while dragging"));
+
+        swipe.performClick();
+        swipe.performClick();
+
+        Assertions.assertThat(viewsWithText(row, SelectionSetting.SWITCH_WHILE_DRAGGING.description())).hasSize(1);
+        Assertions.assertThat(viewsWithText(row, "Requires Swipe between tabs.")).isEmpty();
+        Assertions.assertThat(row.isEnabled()).isTrue();
+        Assertions.assertThat(switchIn(row).isEnabled()).isTrue();
+    }
+
+    @Test
+    public void swipeToggleKeepsTheSwitchWhileDraggingValue() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        RecordingSettingsMenu menu = openPage(activity);
+        View swipe = clickableParent(viewWithText(menu.page, "Swipe between tabs"));
+        View row = clickableParent(viewWithText(menu.page, "Switch tabs while dragging"));
+        row.performClick();
+
+        swipe.performClick();
+        Assertions.assertThat(switchIn(row).isChecked()).isTrue();
+        swipe.performClick();
+
+        Assertions.assertThat(switchIn(row).isChecked()).isTrue();
+        Assertions.assertThat(SelectionSetting.SWITCH_WHILE_DRAGGING.isEnabled(activity))
+            .isEqualTo(SelectionSetting.SWITCH_WHILE_DRAGGING.isEnabledByDefault());
+    }
+
+    @Test
+    public void resetLeavesSwitchWhileDraggingEnabledUnderSwipe() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        RecordingSettingsMenu menu = openPage(activity);
+        clickableParent(viewWithText(menu.page, "Swipe between tabs")).performClick();
+
+        clickableParent(viewWithText(menu.page, "Reset navigation bar")).performClick();
+        menu.confirmations.get(0).confirm();
+
+        View swipe = clickableParent(viewWithText(menu.page, "Swipe between tabs"));
+        View row = clickableParent(viewWithText(menu.page, "Switch tabs while dragging"));
+        Assertions.assertThat(switchIn(swipe).isChecked()).isTrue();
+        Assertions.assertThat(row.isEnabled()).isTrue();
+        Assertions.assertThat(switchIn(row).isChecked()).isFalse();
+        Assertions.assertThat(viewsWithText(row, SelectionSetting.SWITCH_WHILE_DRAGGING.description())).hasSize(1);
+    }
+
+    @Test
+    public void lensRowIsDisabledOffAndIgnoresTapsBelowAndroid13() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        RecordingSettingsMenu menu = openPage(activity);
+        View row = clickableParent(viewWithText(menu.page, "Glass lens"));
+        MaterialSwitch toggle = switchIn(row);
+
+        toggle.performClick();
+        row.performClick();
+
+        Assertions.assertThat(SelectionSetting.LENS.isEnabled(activity)).isTrue();
+        Assertions.assertThat(viewsWithText(row, "Requires Android 13 or later.")).hasSize(1);
+        Assertions.assertThat(row.isEnabled()).isFalse();
+        Assertions.assertThat(toggle.isEnabled()).isFalse();
+        Assertions.assertThat(toggle.isChecked()).isFalse();
+    }
+
+    @Test
+    @Config(sdk = { 33, 34 })
+    public void lensRowIsEnabledAndOnFromAndroid13() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        RecordingSettingsMenu menu = openPage(activity);
+
+        View row = clickableParent(viewWithText(menu.page, "Glass lens"));
+        Assertions.assertThat(viewsWithText(row, SelectionSetting.LENS.description())).hasSize(1);
+        Assertions.assertThat(row.isEnabled()).isTrue();
+        Assertions.assertThat(switchIn(row).isChecked()).isTrue();
     }
 
     @Test
@@ -123,6 +266,7 @@ public class NavigationBarPageTest {
         RecordingSettingsMenu menu = new RecordingSettingsMenu();
         SettingsStyle style = style(activity);
         new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows(activity, style))
             .preview(preview(activity))
             .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
             .open();
@@ -134,6 +278,41 @@ public class NavigationBarPageTest {
         Assertions.assertThat(preferences.getInt(BLUR_KEY, 0)).isEqualTo(BLUR_DEFAULT);
         Assertions.assertThat(reset.isEnabled()).isFalse();
         Assertions.assertThat(menu.confirmations).isEmpty();
+    }
+
+    private static RecordingSettingsMenu openPage(Activity activity) {
+        SettingsStyle style = style(activity);
+        return openPage(activity, style, rows(activity, style));
+    }
+
+    private static RecordingSettingsMenu openPage(Activity activity, SettingsStyle style, SettingsRows rows) {
+        SharedPreferences preferences = activity.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
+        RecordingSettingsMenu menu = new RecordingSettingsMenu();
+        new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows)
+            .preview(preview(activity))
+            .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
+            .open();
+        return menu;
+    }
+
+    private static SettingsRows rows(Activity activity, SettingsStyle style) {
+        return new SettingsRows(activity, style) {
+        };
+    }
+
+    private static SettingsRows hostSwitchRows(Activity activity, SettingsStyle style) {
+        return new SettingsRows(activity, style) {
+            @Override
+            protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
+                    LinearLayout.LayoutParams params) {
+                Switch toggle = new Switch(row.getContext());
+                toggle.setChecked(checked);
+                toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
+                row.addView(toggle, params);
+                row.setOnClickListener((view) -> toggle.toggle());
+            }
+        };
     }
 
     private static GlassPreview preview(Activity activity) {
@@ -172,6 +351,16 @@ public class NavigationBarPageTest {
         root.findViewsWithText(found, description, View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
         Assertions.assertThat(found).hasSize(1);
         return found.get(0);
+    }
+
+    private static MaterialSwitch switchIn(View row) {
+        LinearLayout group = (LinearLayout) row;
+        for (int index = 0; index < group.getChildCount(); index++) {
+            if (group.getChildAt(index) instanceof MaterialSwitch toggle) {
+                return toggle;
+            }
+        }
+        throw new AssertionError("No switch in row");
     }
 
     private static View clickableParent(View view) {

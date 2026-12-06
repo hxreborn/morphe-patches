@@ -17,6 +17,7 @@ app/hxreborn/extension/shared/patchesmenu/about/ChangelogPage$1
 app/hxreborn/extension/shared/patchesmenu/about/ChangelogPage$2
 app/hxreborn/extension/shared/patchesmenu/about/DeviceInfo
 app/hxreborn/extension/shared/patchesmenu/about/IconRow
+app/hxreborn/extension/shared/patchesmenu/about/LanguageRow
 app/hxreborn/extension/shared/patchesmenu/about/LinkTiles
 app/hxreborn/extension/shared/patchesmenu/about/ManualResultDelay
 app/hxreborn/extension/shared/patchesmenu/about/MenuAboutHost

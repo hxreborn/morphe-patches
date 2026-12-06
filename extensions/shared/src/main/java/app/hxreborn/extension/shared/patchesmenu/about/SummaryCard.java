@@ -55,7 +55,7 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
 
     static final String EXPERIMENTAL = "Experimental";
 
-    static final String PATCHES_TARGET = "Patches target ";
+    static final String PATCHES_TARGET = "Patches target %1$s";
 
     static final String CHECKING = "Checking for updates";
 
@@ -67,9 +67,9 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
 
     static final String FAILED = "Couldn't check. Tap to try again.";
 
-    static final String UPDATES_OTHER_APPS = " updates other apps";
+    static final String UPDATES_OTHER_APPS = "%1$s updates other apps";
 
-    static final String MATCHES_YOUR_BUILD = " matches your build";
+    static final String MATCHES_YOUR_BUILD = "%1$s matches your build";
 
     static final String MANAGER_BUTTON = "Open Morphe Manager";
 
@@ -173,25 +173,31 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         }
         switch (status) {
             case CHECKING:
-                addStatusRow(loadingIndicator(), CHECKING, null, null);
+                addStatusRow(loadingIndicator(), this.content.text("hx_menu_checking", CHECKING), null, null);
                 break;
             case UP_TO_DATE:
-                addStatusRow(icon(AboutIcons.checkCircle(this.style.primaryText)), UP_TO_DATE,
-                        (result.checkedNow ? CHECKED_NOW : TAP_TO_CHECK), this::checkAgain);
+                addStatusRow(icon(AboutIcons.checkCircle(this.style.primaryText)),
+                        this.content.text("hx_menu_up_to_date", UP_TO_DATE),
+                        (result.checkedNow ? this.content.text("hx_menu_checked_now", CHECKED_NOW)
+                                : this.content.text("hx_menu_tap_to_check", TAP_TO_CHECK)),
+                        this::checkAgain);
                 break;
             case NOTHING_NEW:
                 addStatusRow(icon(AboutIcons.checkCircle(this.style.primaryText)), upToDateTitle(),
-                        result.liveVersion + UPDATES_OTHER_APPS, this::checkAgain);
+                        this.content.text("hx_menu_updates_other_apps", UPDATES_OTHER_APPS, result.liveVersion),
+                        this::checkAgain);
                 break;
             case NO_NEW_CHANGES:
                 addStatusRow(icon(AboutIcons.checkCircle(this.style.primaryText)), upToDateTitle(),
-                        result.liveVersion + MATCHES_YOUR_BUILD, this::checkAgain);
+                        this.content.text("hx_menu_matches_your_build", MATCHES_YOUR_BUILD, result.liveVersion),
+                        this::checkAgain);
                 break;
             case AVAILABLE:
                 showAvailable(result);
                 break;
             case FAILED:
-                addStatusRow(icon(AboutIcons.warning(this.style.primaryText)), FAILED, null, this::checkAgain);
+                addStatusRow(icon(AboutIcons.warning(this.style.primaryText)),
+                        this.content.text("hx_menu_check_failed", FAILED), null, this::checkAgain);
                 break;
             default:
                 break;
@@ -227,7 +233,7 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         title.addView(this.style.text(NAME, NAME_SP, this.style.primaryText, this.style.medium),
                 new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (this.content.preRelease()) {
-            title.addView(OutlineTag.create(this.style, PRE_RELEASE));
+            title.addView(OutlineTag.create(this.style, this.content.text("hx_menu_pre_release", PRE_RELEASE)));
         }
         addView(title);
         TextView version = this.style.text(this.content.bundleVersion, VERSION_SP, this.style.primaryText,
@@ -240,15 +246,19 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         String note;
         switch (this.content.support) {
             case SUPPORTED:
-                tag = SUPPORTED;
+                tag = this.content.text("hx_menu_supported", SUPPORTED);
                 note = null;
                 break;
             case EXPERIMENTAL:
-                tag = EXPERIMENTAL;
-                note = hasTarget() ? "Less tested than " + this.content.targetVersion + "." : null;
+                tag = this.content.text("hx_menu_experimental", EXPERIMENTAL);
+                note = hasTarget()
+                        ? this.content.text("hx_menu_less_tested", "Less tested than %1$s.", this.content.targetVersion)
+                        : null;
                 break;
             default:
-                tag = hasTarget() ? PATCHES_TARGET + this.content.targetVersion : null;
+                tag = hasTarget()
+                        ? this.content.text("hx_menu_patches_target", PATCHES_TARGET, this.content.targetVersion)
+                        : null;
                 note = null;
                 break;
         }
@@ -290,13 +300,15 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
     }
 
     private String upToDateTitle() {
-        return "Patches for " + this.content.appName + " are up to date";
+        return this.content.text("hx_menu_patches_up_to_date", "Patches for %1$s are up to date", this.content.appName);
     }
 
     private void showAvailable(CheckResult result) {
         int count = result.changes.size();
-        String title = result.liveVersion + " available";
-        String summary = count + ((count == 1) ? " change for " : " changes for ") + this.content.appName;
+        String title = this.content.text("hx_menu_version_available", "%1$s available", result.liveVersion);
+        String summary = (count == 1)
+                ? this.content.text("hx_menu_one_change_for", "%1$d change for %2$s", count, this.content.appName)
+                : this.content.text("hx_menu_changes_for", "%1$d changes for %2$s", count, this.content.appName);
         LinearLayout changes = changeList(result);
         LinearLayout header = row(null);
         header.setBackground(this.style.ripple(ROW_RADIUS_DP));
@@ -338,7 +350,9 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         } else {
             expand.setRotation(rotation);
         }
-        header.setContentDescription(title + ". " + summary + (this.unfolded ? ". Expanded." : ". Collapsed."));
+        header.setContentDescription(
+                title + ". " + summary + ". " + (this.unfolded ? this.content.text("hx_menu_expanded", "Expanded.")
+                        : this.content.text("hx_menu_collapsed", "Collapsed.")));
     }
 
     private LinearLayout changeList(CheckResult result) {
@@ -354,7 +368,8 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
     }
 
     private View managerButton() {
-        ActionButton button = ActionButton.create(this.style, getContext(), MANAGER_BUTTON, null,
+        ActionButton button = ActionButton.create(this.style, getContext(),
+                this.content.text("hx_menu_manager_button", MANAGER_BUTTON), null,
                 () -> AboutLinks.openManager(getContext()));
         LayoutParams params = wrapWidthWithTopMargin(BUTTON_TOP_MARGIN_DP);
         params.gravity = Gravity.START;

@@ -15,7 +15,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 
 internal val bypassSignatureCheckPatch = patch {
-    dependsOn(removeSharedUserIdPatch)
+    dependsOn(removeSharedUserIdPatch, repositoryPluginAccessPatch)
 
     execute {
         val metaInf = resourceFile("META-INF", true)

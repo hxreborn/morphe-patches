@@ -1,0 +1,5 @@
+app/hxreborn/extension/shared/patchesmenu/storage/DocumentReceiver
+app/hxreborn/extension/shared/patchesmenu/storage/DocumentRequest
+app/hxreborn/extension/shared/patchesmenu/storage/SavedData
+app/hxreborn/extension/shared/patchesmenu/storage/SavedDataLabels
+app/hxreborn/extension/shared/patchesmenu/storage/SavedDataPage

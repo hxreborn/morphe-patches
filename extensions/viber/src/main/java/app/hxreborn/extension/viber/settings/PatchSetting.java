@@ -22,6 +22,9 @@ package app.hxreborn.extension.viber.settings;
 
 import java.util.Locale;
 
+import android.content.Context;
+
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 public enum PatchSetting {
@@ -29,6 +32,7 @@ public enum PatchSetting {
     REMOVE_CHAT_PAYMENTS("Chats", "Remove chat payment actions", RestartPolicy.REQUIRED),
     REMOVE_DELETED_MESSAGE_NOTICES("Chats", "removeDeletedMessageNotices", RestartPolicy.LIVE),
     KEEP_DELETED_MESSAGES("Chats", "keepDeletedMessages", RestartPolicy.LIVE),
+    KEEP_EDIT_HISTORY("Chats", "keepEditHistory", RestartPolicy.LIVE),
     HIDE_IMAGE_REMIX("Chats", "hideImageRemix", RestartPolicy.LIVE),
     REMOVE_TYPING_PRIVACY_BANNER("Chats", "removeTypingPrivacyBanner", RestartPolicy.REQUIRED),
     REMOVE_LIST_GAPS("Chats", "removeListGaps", RestartPolicy.REQUIRED),
@@ -41,6 +45,7 @@ public enum PatchSetting {
     RAISE_FOLDER_LIMIT("Folders", "raiseFolderLimit", RestartPolicy.LIVE),
     HIDE_ADS("Ads", "Hide ads", RestartPolicy.LIVE), HIDE_PROMOTIONS("Ads", "hidePromotions", RestartPolicy.REQUIRED),
     HIDE_NAVIGATION_BUTTONS("Navigation", "Hide navigation buttons", RestartPolicy.REQUIRED),
+    FLOATING_NAVIGATION_BAR("Navigation", "floatingNavigationBar", RestartPolicy.ON_LEAVE),
     HIDE_MORE_ITEMS("Navigation", "Hide More screen items", RestartPolicy.LIVE),
     REMOVE_ONLINE_STATUS_LIMIT("Privacy", "removeOnlineStatusLimit", RestartPolicy.LIVE),
     DISAPPEARING_MEDIA_PRIVACY("Privacy", "disappearingMediaPrivacy", RestartPolicy.LIVE),
@@ -74,6 +79,7 @@ public enum PatchSetting {
             case REMOVE_CHAT_PAYMENTS -> AppliedPatches.removeChatPaymentsName();
             case REMOVE_DELETED_MESSAGE_NOTICES -> AppliedPatches.removeDeletedMessageNoticesName();
             case KEEP_DELETED_MESSAGES -> AppliedPatches.keepDeletedMessagesName();
+            case KEEP_EDIT_HISTORY -> AppliedPatches.keepEditHistoryName();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemixName();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeaturesName();
             case START_FOLDER -> AppliedPatches.startFolderName();
@@ -85,6 +91,7 @@ public enum PatchSetting {
             case HIDE_PROMOTIONS -> AppliedPatches.hidePromotionsName();
             case HIDE_MORE_ITEMS -> AppliedPatches.hideMoreItemsName();
             case HIDE_NAVIGATION_BUTTONS -> AppliedPatches.hideNavigationButtonsName();
+            case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBarName();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChatsName();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearchName();
             case REMOVE_ONLINE_STATUS_LIMIT -> AppliedPatches.removeOnlineStatusLimitName();
@@ -94,21 +101,31 @@ public enum PatchSetting {
         };
     }
 
+    public String title(Context context) {
+        return MenuStrings.patchName(context, title());
+    }
+
     @SuppressWarnings("DataFlowIssue")
-    public String description() {
+    public String description(Context context) {
+        String description = MenuStrings.patchDescription(context, title(), englishDescription());
+        if (this != DISAPPEARING_MEDIA_PRIVACY) {
+            return description;
+        }
+        int sentenceEnd = description.indexOf('.');
+        return (sentenceEnd < 0) ? description : description.substring(0, sentenceEnd + 1);
+    }
+
+    private String englishDescription() {
         return switch (this) {
             case REMOVE_LIST_GAPS -> AppliedPatches.removeListGapsDescription();
             case REMOVE_TYPING_PRIVACY_BANNER -> AppliedPatches.removeTypingPrivacyBannerDescription();
             case REMOVE_CHAT_PAYMENTS -> AppliedPatches.removeChatPaymentsDescription();
             case REMOVE_DELETED_MESSAGE_NOTICES -> AppliedPatches.removeDeletedMessageNoticesDescription();
             case KEEP_DELETED_MESSAGES -> AppliedPatches.keepDeletedMessagesDescription();
+            case KEEP_EDIT_HISTORY -> AppliedPatches.keepEditHistoryDescription();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemixDescription();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeaturesDescription();
-            case DISAPPEARING_MEDIA_PRIVACY -> {
-                String description = AppliedPatches.disappearingMediaPrivacyDescription();
-                int sentenceEnd = description.indexOf('.');
-                yield (sentenceEnd < 0) ? description : description.substring(0, sentenceEnd + 1);
-            }
+            case DISAPPEARING_MEDIA_PRIVACY -> AppliedPatches.disappearingMediaPrivacyDescription();
             case SAVE_DISAPPEARING_MEDIA -> AppliedPatches.saveDisappearingMediaDescription();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChatsDescription();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearchDescription();
@@ -118,6 +135,7 @@ public enum PatchSetting {
             case HIDE_ADS -> AppliedPatches.hideAdsDescription();
             case HIDE_PROMOTIONS -> AppliedPatches.hidePromotionsDescription();
             case HIDE_NAVIGATION_BUTTONS -> AppliedPatches.hideNavigationButtonsDescription();
+            case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBarDescription();
             case HIDE_MORE_ITEMS -> AppliedPatches.hideMoreItemsDescription();
             case REMOVE_ONLINE_STATUS_LIMIT -> AppliedPatches.removeOnlineStatusLimitDescription();
             case DISABLE_ANALYTICS -> AppliedPatches.disableAnalyticsDescription();
@@ -133,6 +151,7 @@ public enum PatchSetting {
             case REMOVE_CHAT_PAYMENTS -> AppliedPatches.removeChatPayments();
             case REMOVE_DELETED_MESSAGE_NOTICES -> AppliedPatches.removeDeletedMessageNotices();
             case KEEP_DELETED_MESSAGES -> AppliedPatches.keepDeletedMessages();
+            case KEEP_EDIT_HISTORY -> AppliedPatches.keepEditHistory();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemix();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeatures();
             case START_FOLDER -> AppliedPatches.startFolder();
@@ -144,6 +163,7 @@ public enum PatchSetting {
             case HIDE_PROMOTIONS -> AppliedPatches.hidePromotions();
             case HIDE_MORE_ITEMS -> AppliedPatches.hideMoreItems();
             case HIDE_NAVIGATION_BUTTONS -> AppliedPatches.hideNavigationButtons();
+            case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBar();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChats();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearch();
             case REMOVE_ONLINE_STATUS_LIMIT -> AppliedPatches.removeOnlineStatusLimit();

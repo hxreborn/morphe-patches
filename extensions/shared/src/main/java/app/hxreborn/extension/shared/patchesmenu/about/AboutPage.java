@@ -42,6 +42,8 @@ final class AboutPage {
 
     static final String LINKS = "Links";
 
+    static final String PATCHES_APPLIED = "%1$d of %2$d applied";
+
     private static final int CARD_TOP_MARGIN_DP = 8;
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
@@ -80,22 +82,24 @@ final class AboutPage {
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
         column.addView(this.card, fullWidthWithTopMargin(CARD_TOP_MARGIN_DP));
-        column.addView(this.rows.sectionHeader(PATCHES));
-        column.addView(patchStatus());
-        column.addView(this.rows.sectionHeader(LINKS));
+        column.addView(this.rows.sectionHeader(this.content.text("hx_menu_patches", PATCHES)));
+        column.addView(patchesCard());
+        column.addView(this.rows.sectionHeader(this.content.text("hx_menu_links", LINKS)));
         LinkTiles links = new LinkTiles(this.content);
         column.addView(links.tiles());
         column.addView(links.kofi());
-        return PageFrame.create(this.content.host, TITLE, null, column);
+        return PageFrame.create(this.content.host, this.content.text("hx_menu_about", TITLE), null, column);
     }
 
-    private View patchStatus() {
+    private View patchesCard() {
         LinearLayout group = this.rows.card();
         LinearLayout row = IconRow.create(this.content.host, AboutIcons.checklist(this.style.secondaryText),
-                PATCH_STATUS, this.content.catalog.summary());
+                this.content.text("hx_menu_patch_status", PATCH_STATUS), this.content.text("hx_menu_patches_applied",
+                        PATCHES_APPLIED, this.content.catalog.applied().size(), this.content.catalog.total()));
         IconRow.addTrailingIcon(this.content.host, row, AboutIcons.chevron(this.style.secondaryText));
         row.setOnClickListener((view) -> PatchStatusPage.open(this.content));
         this.rows.addRow(group, row);
+        this.rows.addRow(group, LanguageRow.create(this.content));
         return group;
     }
 

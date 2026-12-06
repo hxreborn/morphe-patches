@@ -5,6 +5,8 @@
 package app.morphe.patches.shared.misc.extension
 
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.all.misc.resources.addAppResources
+import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.patchesmenu.managerQueriesPatch
 
 
@@ -82,8 +84,11 @@ internal val sharedPatchesMenuLayoutExtensionPatch = patch {
 }
 
 internal val sharedPatchesMenuExtensionPatch = patch {
-    dependsOn(sharedPatchesMenuLayoutExtensionPatch)
+    dependsOn(sharedPatchesMenuLayoutExtensionPatch, morpheLibraryCoreExtensionPatch, addResourcesPatch)
     extendWith("extensions/hxreborn/shared-patches-menu.mpe")
+    execute {
+        addAppResources("patchesmenu")
+    }
 }
 
 internal val sharedLoadingIndicatorShapesExtensionPatch = patch {
@@ -98,6 +103,11 @@ internal val sharedLoadingIndicatorViewExtensionPatch = patch {
 internal val sharedPatchesAboutExtensionPatch = patch {
     dependsOn(sharedPatchesMenuExtensionPatch, sharedLoadingIndicatorViewExtensionPatch, sharedStreamsExtensionPatch, managerQueriesPatch)
     extendWith("extensions/hxreborn/shared-patches-about.mpe")
+}
+
+internal val sharedPatchesSavedDataExtensionPatch = patch {
+    dependsOn(sharedPatchesMenuExtensionPatch)
+    extendWith("extensions/hxreborn/shared-patches-saved-data.mpe")
 }
 
 internal val sharedGlassNavigationExtensionPatch = patch {

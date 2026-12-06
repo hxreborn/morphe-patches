@@ -22,6 +22,7 @@ package app.hxreborn.extension.viber;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -33,6 +34,7 @@ import android.content.SharedPreferences;
 import android.view.MenuItem;
 
 import app.hxreborn.extension.viber.settings.AppliedPatches;
+import app.hxreborn.extension.viber.settings.HomeTab;
 import app.hxreborn.extension.viber.settings.PatchSetting;
 
 @SuppressWarnings("unused")
@@ -51,6 +53,8 @@ public final class PatchSettings {
     private static final int SILENT_DELETED_MESSAGE_MIME = 1007;
 
     private static final int RAISED_FOLDER_LIMIT = 10;
+
+    private static final Set<HomeTab> OFFERED_TABS = Collections.synchronizedSet(EnumSet.noneOf(HomeTab.class));
 
     private static SharedPreferences preferences;
 
@@ -204,13 +208,63 @@ public final class PatchSettings {
         return secondary && !linkAsSecondaryDevice();
     }
 
+    public static boolean floatingNavigationBar() {
+        return AppliedPatches.floatingNavigationBar() && isEnabled(PatchSetting.FLOATING_NAVIGATION_BAR.key);
+    }
+
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public static boolean hideMoreItems() {
         return AppliedPatches.hideMoreItems() && isEnabled(PatchSetting.HIDE_MORE_ITEMS.key);
     }
 
-    public static boolean hideNavigationButtons() {
-        return AppliedPatches.hideNavigationButtons() && isEnabled(PatchSetting.HIDE_NAVIGATION_BUTTONS.key);
+    public static boolean showTab(int tabId, boolean offered) {
+        HomeTab tab = homeTab(tabId);
+        return (tab != null) ? showTab(tab, offered) : offered;
+    }
+
+    public static boolean showTab(HomeTab tab, boolean offered) {
+        if (!offered) {
+            return false;
+        }
+        OFFERED_TABS.add(tab);
+        return !(AppliedPatches.hideNavigationButtons() && isHidden(tab));
+    }
+
+    public static List<HomeTab> offeredTabs() {
+        synchronized (OFFERED_TABS) {
+            return OFFERED_TABS.isEmpty() ? List.of(HomeTab.values()) : new ArrayList<>(OFFERED_TABS);
+        }
+    }
+
+    public static boolean isHidden(HomeTab tab) {
+        return (preferences != null) ? preferences.getBoolean(tab.key(), tab.isHiddenByDefault())
+                : tab.isHiddenByDefault();
+    }
+
+    public static EnumSet<HomeTab> hiddenTabs() {
+        EnumSet<HomeTab> hidden = EnumSet.noneOf(HomeTab.class);
+        for (HomeTab tab : HomeTab.values()) {
+            if (isHidden(tab)) {
+                hidden.add(tab);
+            }
+        }
+        return hidden;
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static void setHiddenTabs(Set<HomeTab> hidden) {
+        if (preferences == null) {
+            return;
+        }
+        SharedPreferences.Editor editor = preferences.edit();
+        for (HomeTab tab : HomeTab.values()) {
+            editor.putBoolean(tab.key(), hidden.contains(tab));
+        }
+        editor.commit();
+    }
+
+    private static HomeTab homeTab(int tabId) {
+        return null;
     }
 
     public static boolean unfiledChats() {

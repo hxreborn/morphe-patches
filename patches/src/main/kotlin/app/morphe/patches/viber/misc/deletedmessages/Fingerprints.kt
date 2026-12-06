@@ -13,10 +13,10 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patches.viber.shared.MESSAGE_ENTITY
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val DELETED_MESSAGE_EVENT = "Lcom/viber/jni/im2/CDeletedMessageMsg;"
-internal const val MESSAGE_ENTITY = "Lcom/viber/voip/feature/model/main/message/MessageEntity;"
 private const val SILENT_DELETED_MESSAGE_MIME = 1007
 private const val DELETED_NOTICE_MIME = 1008
 

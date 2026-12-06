@@ -534,7 +534,9 @@ internal object AppCompatibilities {
         ),
     )
 
-    val CLIP_STUDIO_PAINT = Compatibility(
+    private val CLIP_STUDIO_PAINT_5_1_4 = AppTarget(version = "5.1.4", versionCode = 260903140, minSdk = 31)
+
+    private fun clipStudioPaint(vararg targets: AppTarget) = Compatibility(
         name = "Clip Studio Paint",
         packageName = "jp.co.celsys.clipstudiopaint.googleplay",
         apkFileType = ApkFileType.APKS_REQUIRED,
@@ -542,8 +544,15 @@ internal object AppCompatibilities {
         signatures = setOf(
             "2c7507b2c986a1e3750c0d4876d6b1e8035b873a5d221149c167293b3e5449ca",
         ),
-        targets = listOf(AppTarget(version = "5.1.4", versionCode = 260903140, minSdk = 31)),
+        targets = targets.toList(),
     )
+
+    val CLIP_STUDIO_PAINT = clipStudioPaint(
+        AppTarget(version = "5.2.0", versionCode = 261125160, minSdk = 33),
+        CLIP_STUDIO_PAINT_5_1_4,
+    )
+
+    val CLIP_STUDIO_PAINT_ANDROID_12 = clipStudioPaint(CLIP_STUDIO_PAINT_5_1_4)
 
     val CLONE_APP = Compatibility(
         name = "Clone App",
@@ -903,6 +912,16 @@ internal object AppCompatibilities {
             AppTarget(version = "1.0.10", versionCode = 11, minSdk = 32),
             AppTarget(version = "1.0.2", versionCode = 12, minSdk = 32),
         ),
+    )
+
+    val GLASSIFY = Compatibility(
+        name = "Glassify",
+        packageName = "com.mahmoudzadah.glassifywidgets",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "e7c67de8db49d2f7ee408ea5df09528222abbedaa31be0fec6fa1eac035452cd",
+        ),
+        targets = listOf(AppTarget(version = "1.7.2", versionCode = 344, minSdk = 30)),
     )
 
     val HABITIFY = Compatibility(
@@ -1553,7 +1572,7 @@ internal object AppCompatibilities {
             AppTarget(version = "3.4.13", versionCode = 4197423, minSdk = 24),
             AppTarget(version = "3.4.14", versionCode = 4197424, minSdk = 24),
             AppTarget(version = "3.4.15", versionCode = 4197425, minSdk = 24),
-            AppTarget(version = "3.4.17", versionCode = 4197427, minSdk = 24),
+            AppTarget(version = "3.4.17", minSdk = 24),
         ),
     )
 

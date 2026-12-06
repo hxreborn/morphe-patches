@@ -81,6 +81,15 @@ class DiscussionReviewTests(unittest.TestCase):
         self.assertEqual(["I tested the current patch and ads still appear. VIP is not unlocked."], material["comments"])
         self.assertNotIn("<img", material["features"])
 
+    def test_empty_model_reply_falls_back_to_the_next_model(self):
+        empty = io.BytesIO(json.dumps({"choices": [{"message": {"content": None}}]}).encode())
+        valid = io.BytesIO(json.dumps({"choices": [{"message": {"content": json.dumps(MODEL_RESULT)}}]}).encode())
+        with patch.dict(os.environ, {"OPENROUTER_API_KEY": "test", "OPENROUTER_MODEL": "first/model,second/model"}), \
+                patch("discussion_ai.urlopen", side_effect=[empty, valid]) as request:
+            result, _ = discussion_ai.review(BODY, ISSUE, ["Hide ads", "Unlock VIP"], "")
+        self.assertEqual(MODEL_RESULT, result)
+        self.assertEqual(2, request.call_count)
+
     def test_failed_provider_is_skipped_for_the_rest_of_the_run(self):
         with tempfile.TemporaryDirectory() as directory:
             failure_file = os.path.join(directory, "failed")

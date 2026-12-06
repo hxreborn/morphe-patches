@@ -79,6 +79,12 @@ final class AboutIcons {
 
     private static final String CHEVRON_FILL = null;
 
+    private static final String LANGUAGE_STROKE = "M 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 C 21 16.97 "
+            + "16.97 21 12 21 C 7.03 21 3 16.97 3 12 Z M 12 3 C 9.5 5.5 8.5 8.7 8.5 12 C 8.5 15.3 9.5 18.5 12 21 C "
+            + "14.5 18.5 15.5 15.3 15.5 12 C 15.5 8.7 14.5 5.5 12 3 Z M 3 12 L 21 12";
+
+    private static final String LANGUAGE_FILL = null;
+
     private static final String EXPAND_STROKE = "M 6 9 L 12 15 L 18 9";
 
     private static final String EXPAND_FILL = null;
@@ -121,6 +127,10 @@ final class AboutIcons {
 
     static Drawable checkCircle(int color) {
         return new PathIcon(color, CHECK_CIRCLE_STROKE, CHECK_CIRCLE_FILL, false);
+    }
+
+    static Drawable language(int color) {
+        return new PathIcon(color, LANGUAGE_STROKE, LANGUAGE_FILL, false);
     }
 
     static Drawable checklist(int color) {

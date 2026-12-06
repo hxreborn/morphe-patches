@@ -44,14 +44,11 @@
         }
       }
     ],
-    "gradle-semantic-release-plugin",
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "./gradlew generatePatchesList \
-          && jq '.version=\"${nextRelease.version}\"' patches-list.json > patches-list.json.tmp && mv patches-list.json.tmp patches-list.json \
-          && python3 .github/scripts/generate_patches_readme.py $GITHUB_REPOSITORY $GITHUB_REF_NAME patches-list.json README.md PATCHES.md \
-          && python3 .github/scripts/generate_issue_forms.py patches-list.json"
+        "verifyReleaseCmd": "test -f patches/build/libs/patches-${nextRelease.version}.mpp && jq -e --arg version \"${nextRelease.version}\" '.version == $version' patches-list.json",
+        "prepareCmd": "bash .github/scripts/prepare_release.sh ${nextRelease.version}"
       }
     ],
     [
@@ -87,9 +84,7 @@
     [
       "@semantic-release/exec",
       {
-        "successCmd": "git add patches-bundle.json \
-          && git commit -m \"chore: Publish v${nextRelease.version} in patches-bundle.json [skip ci]\" \
-          && git push origin HEAD:${branch.name}"
+        "successCmd": "git add patches-bundle.json && git commit -m \"chore: Publish v${nextRelease.version} in patches-bundle.json [skip ci]\" && git push origin HEAD:${branch.name}"
       }
     ],
     [

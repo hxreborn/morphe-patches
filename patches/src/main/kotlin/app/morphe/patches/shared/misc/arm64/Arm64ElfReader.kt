@@ -154,13 +154,15 @@ internal object Arm64 {
     private const val BRANCH_IMMEDIATE_BITS = 26
     private const val BRANCH_IMMEDIATE_MASK = (1 shl BRANCH_IMMEDIATE_BITS) - 1
 
+    private const val CONDITIONAL_IMMEDIATE_BITS = 19
+
     private const val TEST_BRANCH_ZERO_MASK = 0x7f000000
     private const val TEST_BRANCH_ZERO = 0x36000000
     private const val TEST_BIT_HIGH_SHIFT = 31
     private const val TEST_BIT_LOW_SHIFT = 19
     private const val TEST_BIT_LOW_MASK = 0x1f
     private const val TEST_BIT_HIGH_POSITION = 5
-    private const val TEST_IMMEDIATE_SHIFT = 5
+    private const val BRANCH_IMMEDIATE_SHIFT = 5
     private const val TEST_IMMEDIATE_BITS = 14
 
     private const val MOVE_WIDE_MASK = 0xffe00000.toInt()
@@ -206,11 +208,16 @@ internal object Arm64 {
     fun load64Offset(instruction: Int) =
         ((instruction ushr LOAD64_IMMEDIATE_SHIFT) and LOAD64_IMMEDIATE_MASK).toLong() * LOAD64_SCALE
 
-    fun branchLinkTarget(instruction: Int, address: Int) =
-        address + signExtend(instruction and BRANCH_IMMEDIATE_MASK, BRANCH_IMMEDIATE_BITS) * INSTRUCTION_BYTES
+    fun branchOffsetWords(instruction: Int) = signExtend(instruction and BRANCH_IMMEDIATE_MASK, BRANCH_IMMEDIATE_BITS)
 
-    fun testBranchOffsetWords(instruction: Int) =
-        signExtend((instruction ushr TEST_IMMEDIATE_SHIFT) and ((1 shl TEST_IMMEDIATE_BITS) - 1), TEST_IMMEDIATE_BITS)
+    fun branchLinkTarget(instruction: Int, address: Int) = address + branchOffsetWords(instruction) * INSTRUCTION_BYTES
+
+    private fun branchImmediateWords(instruction: Int, bits: Int) =
+        signExtend((instruction ushr BRANCH_IMMEDIATE_SHIFT) and ((1 shl bits) - 1), bits)
+
+    fun testBranchOffsetWords(instruction: Int) = branchImmediateWords(instruction, TEST_IMMEDIATE_BITS)
+
+    fun conditionalBranchOffsetWords(instruction: Int) = branchImmediateWords(instruction, CONDITIONAL_IMMEDIATE_BITS)
 
     fun branch(offsetWords: Int) = BRANCH or (offsetWords and BRANCH_IMMEDIATE_MASK)
 

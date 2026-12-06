@@ -2,6 +2,11 @@ name: Build
 
 on:
   workflow_dispatch:
+    inputs:
+      recompile_patches:
+        description: Measure validation with a fresh Kotlin compilation
+        type: boolean
+        default: false
   push:
     branches:
       - main
@@ -11,28 +16,139 @@ on:
       - main
       - dev
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
-  build:
-    name: Build
-    permissions:
-      contents: read
-      packages: read
+  scripts:
+    name: Script tests
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: bash .github/scripts/run_script_tests.sh
+      - uses: gradle/actions/wrapper-validation@v6
 
-      - name: Validate bundle
-        uses: ./.github/actions/validate
+  extensions:
+    name: Extensions ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/validate
+        with:
+          shard: ${{ matrix.shard }}
+          count: ${{ strategy.job-total }}
 
-      - name: Verify project compiles
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-gradle
+      - name: Run patch tests
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid clean --no-daemon
+          RECOMPILE_PATCHES: ${{ inputs.recompile_patches }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/run_gradle_tests.sh :patches:test --profile
+
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: profile-patch-tests
+          path: build/reports/profile/
+          retention-days: 7
+
+  bundle:
+    name: Android bundle
+    outputs:
+      checksum: ${{ steps.manifest.outputs.checksum }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-gradle
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          cache: npm
+      - run: npm ci --fetch-retries=3 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=15000
+      - name: Determine bundle version
+        id: bundle
+        run: |
+          git fetch --no-tags origin '+refs/notes/semantic-release*:refs/notes/semantic-release*'
+          node .github/scripts/bundle_version.mjs
+      - name: Build bundle and patch list
+        id: manifest
+        env:
+          RECOMPILE_PATCHES: ${{ inputs.recompile_patches }}
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.bundle.outputs.version }}
+        run: |
+          .github/scripts/run_gradle_tests.sh :patches:generatePatchesList :patches:prepareBundleSigner "-Pversion=$VERSION" --profile
+          jq --arg version "$VERSION" '.version = $version' patches-list.json > patches-list.tmp
+          mv patches-list.tmp patches-list.json
+          bundle="patches/build/libs/patches-$VERSION.mpp"
+          test "$(unzip -p "$bundle" bundle-version.txt)" = "$VERSION"
+          unzip -p "$bundle" META-INF/MANIFEST.MF | tr -d '\r' | grep -Fx "Version: $VERSION"
+          sha256sum "$bundle" patches/build/bundleSigner/*.jar patches-list.json > bundle.sha256
+          echo "checksum=$(sha256sum bundle.sha256 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-bundle
+          path: |
+            patches/build/libs/patches-*.mpp
+            patches/build/bundleSigner/*.jar
+            patches-list.json
+            bundle.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: profile-bundle
+          path: build/reports/profile/
+          retention-days: 7
+
+  rehearse:
+    name: Verify release preparation
+    if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev'
+    needs: [scripts, extensions, build, bundle]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/download-bundle
+        with:
+          checksum: ${{ needs.bundle.outputs.checksum }}
+      - run: npm ci --fetch-retries=3 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=15000
+      - name: Prepare and verify bundle with a temporary key
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version patches-list.json)
+          openssl genpkey -algorithm ED25519 -out "$RUNNER_TEMP/test-key.pem"
+          openssl pkey -in "$RUNNER_TEMP/test-key.pem" -pubout -outform DER | tail -c 32 | base64 > morphe-signing.pub
+          MORPHE_SIGNING_KEY=$(openssl pkey -in "$RUNNER_TEMP/test-key.pem" -outform DER | tail -c 32 | base64)
+          export MORPHE_SIGNING_KEY
+          bash .github/scripts/prepare_release.sh "$version"
+          test "$(unzip -p "patches/build/libs/patches-$version.mpp" bundle-version.txt)" = "$version"
 
   release:
     name: Release
-    needs: build
+    needs: [scripts, extensions, build, bundle]
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     permissions:
       contents: write
@@ -43,4 +159,6 @@ jobs:
       id-token: write
       attestations: write
     uses: ./.github/workflows/release.yml
+    with:
+      checksum: ${{ needs.bundle.outputs.checksum }}
     secrets: inherit

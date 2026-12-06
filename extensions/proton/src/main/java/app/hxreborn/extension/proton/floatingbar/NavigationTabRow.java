@@ -46,17 +46,17 @@ final class NavigationTabRow implements TabRowFactory {
 
     static final int LABEL_ID = View.generateViewId();
 
-    private static final int BAR_HEIGHT_DP = 64;
+    private static final int BAR_HEIGHT_DP = 56;
 
     private static final int ITEM_VERTICAL_PADDING_DP = 8;
 
-    private static final int ICON_DP = 24;
+    private static final int ICON_DP = 22;
 
-    private static final int LABEL_GAP_DP = 4;
+    private static final int LABEL_GAP_DP = 2;
 
     private static final int LABEL_SIDE_MARGIN_DP = 4;
 
-    private static final int LABEL_SP = 12;
+    private static final int LABEL_SP = 11;
 
     private static final int DOT_DP = 7;
 

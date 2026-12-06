@@ -29,6 +29,8 @@ public final class AppliedPatches {
 
     public static final String COLLECT_DAILY_COINS = "Collect daily coins";
 
+    public static final String BROWSE_TASKS = "Browse tasks";
+
     public static final String DISABLE_ANALYTICS = "Disable analytics";
 
     public static final String DISABLE_UPDATE_PROMPTS = "Disable update prompts";

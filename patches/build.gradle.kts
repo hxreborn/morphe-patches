@@ -38,6 +38,10 @@ sourceSets {
     }
 }
 
+val patcher = "app.morphe:morphe-patcher:${libs.versions.morphe.patcher.get()}"
+
+val bundleSignerClasspath = configurations.detachedConfiguration(dependencies.create(patcher))
+
 dependencies {
     implementation(libs.morphe.patches.library)
     implementation(libs.pngj)
@@ -45,14 +49,31 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.core)
     testImplementation(libs.asm)
     testImplementation(libs.arsclib)
-    testImplementation("app.morphe:morphe-patcher:${libs.versions.morphe.patcher.get()}")
-    add("toolsImplementation", "app.morphe:morphe-patcher:${libs.versions.morphe.patcher.get()}")
+    testImplementation(patcher)
+    add("toolsImplementation", patcher)
 
     signature(libs.android.api.signature) { artifact { type = "signature" } }
 }
 
 animalsniffer {
     sourceSets = emptyList()
+}
+
+val addResourcesJson = tasks.register<JavaExec>("addResourcesJson") {
+    description = "Converts the translated addresources strings to JSON"
+
+    val source = layout.projectDirectory.dir("src/main/resources/addresources")
+    val output = layout.buildDirectory.dir("generated/addresources-json")
+    inputs.dir(source)
+    outputs.dir(output)
+
+    classpath = files(sourceSets["main"].output.classesDirs, configurations.runtimeClasspath)
+    mainClass.set("app.morphe.patches.all.misc.resources.TranslationsJson")
+    args(source.asFile.path, output.get().asFile.path)
+}
+
+sourceSets.main {
+    resources.srcDir(addResourcesJson)
 }
 
 tasks {
@@ -88,6 +109,7 @@ tasks {
     }
 
     processResources {
+        exclude("addresources/values-*/*/strings.xml")
         inputs.property("version", project.version)
         filesMatching("bundle-version.txt") {
             expand("version" to project.version)
@@ -146,6 +168,11 @@ tasks {
     test {
         dependsOn(stripPayloadClasses, generatePatchCatalog)
         classpath = files(strippedPayloadsDirectory, patchCatalogDirectory) + classpath
+    }
+
+    register<Sync>("prepareBundleSigner") {
+        from(bundleSignerClasspath)
+        into(layout.buildDirectory.dir("bundleSigner"))
     }
 
     register<JavaExec>("generatePatchesList") {

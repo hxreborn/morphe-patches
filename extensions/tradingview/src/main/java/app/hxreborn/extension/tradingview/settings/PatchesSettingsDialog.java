@@ -167,6 +167,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private void openNavigationBar() {
         new NavigationBarPage.Builder(this).style(this.style)
+            .rows(this.rows)
             .preview(NavigationPreview.create(this.activity))
             .glassSettings(List.of(NavigationBarSetting.values()))
             .open();

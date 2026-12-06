@@ -25,9 +25,15 @@ import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
@@ -66,6 +72,34 @@ public final class GlassSurface extends ViewOutlineProvider {
 
     private static final int OPAQUE_ALPHA = 0xFF000000;
 
+    private static final int EDGE_REFRACTION_DP = 24;
+
+    private static final int DARK_RIM_STROKE = 0x1FFFFFFF;
+
+    private static final int LIGHT_RIM_STROKE = 0x14000000;
+
+    private static final float RIM_STRENGTH = 0.75f;
+
+    private static final int DARK_RIM_GLINT = 0x5CFFFFFF;
+
+    private static final int LIGHT_RIM_GLINT = 0xB3FFFFFF;
+
+    private static final float RIM_LIGHT_X = -1f;
+
+    private static final float RIM_LIGHT_Y = -1f;
+
+    private static final float GLOW_FLAT_ALPHA = 0.06f;
+
+    private static final float GLOW_SPOT_ALPHA = 0.12f;
+
+    private static final float GLOW_RADIUS_FRACTION = 1.2f;
+
+    private static final float[] GLOW_STOPS = { 0f, 0.5f, 0.625f, 0.75f, 0.875f, 1f };
+
+    private static final int[] GLOW_COLORS = { 0xFFFFFFFF, 0xFFFFFFFF, 0xD7FFFFFF, 0x80FFFFFF, 0x28FFFFFF, 0x00FFFFFF };
+
+    private static final int FULL_ALPHA = 255;
+
     private final Context context;
 
     private final boolean dark;
@@ -81,6 +115,24 @@ public final class GlassSurface extends ViewOutlineProvider {
     private final Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private final Paint edgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    private final Matrix glowPosition = new Matrix();
+
+    private final RectF bounds = new RectF();
+
+    private final RectF lensReach = new RectF();
+
+    private final Rect tintReach = new Rect();
+
+    private final float edgeRefraction;
+
+    private final GlassRim rim;
+
+    private RadialGradient glow;
+
+    private boolean blurred;
 
     private GlassBackdrop backdrop;
 
@@ -98,6 +150,8 @@ public final class GlassSurface extends ViewOutlineProvider {
 
     private int height;
 
+    private float shapedEdgeStrength = Float.NaN;
+
     public GlassSurface(Context context, int blurStrengthDp) {
         this.context = context;
         this.dark = NightMode.isActive(context);
@@ -108,6 +162,11 @@ public final class GlassSurface extends ViewOutlineProvider {
         this.edgePaint.setStyle(Paint.Style.STROKE);
         this.edgePaint.setStrokeWidth(Dimensions.dpExact(context, EDGE_WIDTH_DP));
         this.maxRadius = Dimensions.dpExact(context, CORNER_RADIUS_DP);
+        this.edgeRefraction = Dimensions.dpExact(context, EDGE_REFRACTION_DP);
+        this.glowPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
+        this.rim = GlassShaders.isSupported() ? GlassRim.create(context, this.edgePaint.getStrokeWidth(),
+                this.dark ? DARK_RIM_STROKE : LIGHT_RIM_STROKE, this.dark ? DARK_RIM_GLINT : LIGHT_RIM_GLINT,
+                RIM_LIGHT_X, RIM_LIGHT_Y) : null;
         setBlurStrengthDp(blurStrengthDp);
     }
 
@@ -123,7 +182,8 @@ public final class GlassSurface extends ViewOutlineProvider {
         }
         final float blurRadius = Dimensions.dpExact(this.context, blurStrengthDp);
         if (this.backdrop == null) {
-            this.backdrop = new GlassBackdrop(blurRadius);
+            this.backdrop = new GlassBackdrop(blurRadius, this.edgeRefraction);
+            this.backdrop.setShape(this.width, this.height, radius(this.height));
         } else if (blurRadius != this.blurRadius) {
             this.backdrop.setRadius(blurRadius);
         }
@@ -149,8 +209,22 @@ public final class GlassSurface extends ViewOutlineProvider {
     }
 
     public void setSize(int width, int height) {
-        this.width = width;
-        this.height = height;
+        if (width != this.width || height != this.height || this.edgeStrength != this.shapedEdgeStrength) {
+            this.width = width;
+            this.height = height;
+            this.shapedEdgeStrength = this.edgeStrength;
+            buildShapes(width, height);
+        }
+        if (this.tint != null) {
+            this.tint.setBounds(0, 0, width, height);
+        }
+        this.bounds.set(0, 0, width, height);
+        if (this.backdrop != null) {
+            this.backdrop.setShape(width, height, radius(height));
+        }
+    }
+
+    private void buildShapes(int width, int height) {
         final float radius = radius(height);
         this.capsule.reset();
         this.capsule.addRoundRect(0, 0, width, height, radius, radius, Path.Direction.CW);
@@ -161,9 +235,9 @@ public final class GlassSurface extends ViewOutlineProvider {
         this.edgePaint.setShader(
                 new LinearGradient(0, inset, 0, height - inset, scaleAlpha(this.dark ? DARK_EDGE_TOP : LIGHT_EDGE_TOP),
                         scaleAlpha(this.dark ? DARK_EDGE_BOTTOM : LIGHT_EDGE_BOTTOM), Shader.TileMode.CLAMP));
-        if (this.tint != null) {
-            this.tint.setBounds(0, 0, width, height);
-        }
+        final float glowRadius = Math.min(width, height) * GLOW_RADIUS_FRACTION;
+        this.glow = (glowRadius > 0f)
+                ? new RadialGradient(0f, 0f, glowRadius, GLOW_COLORS, GLOW_STOPS, Shader.TileMode.CLAMP) : null;
     }
 
     boolean isDark() {
@@ -188,21 +262,97 @@ public final class GlassSurface extends ViewOutlineProvider {
         }
         final int save = canvas.save();
         canvas.clipPath(this.capsule);
-        final boolean blurred = this.backdrop != null && source != null && canvas.isHardwareAccelerated()
+        this.blurred = this.backdrop != null && source != null && canvas.isHardwareAccelerated()
                 && GlassBackdrop.canBlur(source);
-        if (blurred) {
+        if (this.blurred) {
             this.backdrop.draw(canvas, source, bar, this.backdropColor);
         }
-        if (this.tint != null) {
-            final boolean translucent = blurred || (GlassBackdrop.isSupported() && !this.blurRequested);
-            this.tint.setAlpha(translucent ? this.tintAlpha : Math.max(this.tintAlpha, FALLBACK_TINT_ALPHA));
-            this.tint.draw(canvas);
-        }
+        drawTint(canvas);
         canvas.restoreToCount(save);
     }
 
+    void drawInLens(Canvas canvas, RectF lens, float strength) {
+        final boolean glass = this.blurred && canvas.isHardwareAccelerated();
+        this.lensReach.set(this.bounds);
+        this.lensReach.union(lens);
+        this.lensReach.roundOut(this.tintReach);
+        if (glass) {
+            drawTint(canvas, this.tintReach, FULL_ALPHA);
+            final int save = canvas.save();
+            final float pivot = Math.max(1f, Math.min(this.width - 1f, lens.centerX()));
+            final float scale = scaleCovering(lens, pivot);
+            canvas.scale(scale, scale, pivot, this.height / 2f);
+            this.backdrop.drawRecordedBlur(canvas);
+            canvas.restoreToCount(save);
+        }
+        final int resting = restingTintAlpha();
+        drawTint(canvas, this.tintReach, glass ? resting : Math.round(resting + (FULL_ALPHA - resting) * strength));
+        drawGlowOver(canvas, this.lensReach, lens.centerX(), strength);
+    }
+
+    private void drawTint(Canvas canvas, Rect area, int alpha) {
+        if (this.tint == null) {
+            return;
+        }
+        this.tint.setBounds(area);
+        this.tint.setAlpha(alpha);
+        this.tint.draw(canvas);
+        this.tint.setBounds(0, 0, this.width, this.height);
+    }
+
+    private float scaleCovering(RectF lens, float pivot) {
+        final float across = Math.max((pivot - lens.left) / pivot, (lens.right - pivot) / (this.width - pivot));
+        return Math.max(1f, Math.max(lens.height() / this.height, across));
+    }
+
+    void clipToCapsule(Canvas canvas) {
+        canvas.clipPath(this.capsule);
+    }
+
+    void drawGlow(Canvas canvas, float centerX, float strength) {
+        if (strength <= 0f || this.glow == null) {
+            return;
+        }
+        final int save = canvas.save();
+        canvas.clipPath(this.capsule);
+        drawGlowOver(canvas, this.bounds, centerX, strength);
+        canvas.restoreToCount(save);
+    }
+
+    private void drawGlowOver(Canvas canvas, RectF area, float centerX, float strength) {
+        if (strength <= 0f || this.glow == null) {
+            return;
+        }
+        this.glowPaint.setShader(null);
+        this.glowPaint.setColor(Color.WHITE);
+        this.glowPaint.setAlpha(Math.round(FULL_ALPHA * GLOW_FLAT_ALPHA * strength));
+        canvas.drawRect(area, this.glowPaint);
+        this.glowPosition.setTranslate(centerX, this.height / 2f);
+        this.glow.setLocalMatrix(this.glowPosition);
+        this.glowPaint.setShader(this.glow);
+        this.glowPaint.setAlpha(Math.round(FULL_ALPHA * GLOW_SPOT_ALPHA * strength));
+        canvas.drawRect(area, this.glowPaint);
+    }
+
     public void drawEdge(Canvas canvas) {
-        canvas.drawPath(this.edge, this.edgePaint);
+        if (this.rim != null && canvas.isHardwareAccelerated()) {
+            this.rim.draw(canvas, this.bounds, radius(this.height), RIM_STRENGTH * this.edgeStrength);
+        } else {
+            canvas.drawPath(this.edge, this.edgePaint);
+        }
+    }
+
+    private void drawTint(Canvas canvas) {
+        if (this.tint == null) {
+            return;
+        }
+        this.tint.setAlpha(restingTintAlpha());
+        this.tint.draw(canvas);
+    }
+
+    private int restingTintAlpha() {
+        final boolean translucent = this.blurred || (GlassBackdrop.isSupported() && !this.blurRequested);
+        return translucent ? this.tintAlpha : Math.max(this.tintAlpha, FALLBACK_TINT_ALPHA);
     }
 
     private int scaleAlpha(int color) {

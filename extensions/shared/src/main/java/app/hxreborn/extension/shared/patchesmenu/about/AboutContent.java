@@ -27,6 +27,7 @@ import java.util.List;
 import android.content.pm.PackageManager;
 import android.util.Log;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckScope;
 import app.hxreborn.extension.shared.patchesmenu.update.UpdateCheck;
@@ -74,6 +75,18 @@ final class AboutContent {
 
     static AboutContent of(AboutHost host, AboutInfoValues facts, String appVersion) {
         return new AboutContent(host, facts, appVersion);
+    }
+
+    String text(String name, String english, Object... arguments) {
+        return MenuStrings.text(this.host.activity(), name, english, arguments);
+    }
+
+    String patchName(CatalogEntry entry) {
+        return MenuStrings.patchName(this.host.activity(), entry.name);
+    }
+
+    String patchDescription(CatalogEntry entry) {
+        return MenuStrings.patchDescription(this.host.activity(), entry.name, entry.description);
     }
 
     String appLabel() {

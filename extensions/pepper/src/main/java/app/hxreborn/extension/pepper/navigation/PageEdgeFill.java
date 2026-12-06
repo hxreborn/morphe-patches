@@ -41,9 +41,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 
-final class PageEdgeFill extends Drawable {
+import app.hxreborn.extension.pepper.PatchSettings;
 
-    private static final String LOG_TAG = "hxPepper";
+final class PageEdgeFill extends Drawable {
 
     private static final int SAMPLE_ABOVE_DP = 16;
 
@@ -144,7 +144,7 @@ final class PageEdgeFill extends Drawable {
             }, new Handler(Looper.getMainLooper()));
         } catch (IllegalArgumentException ex) {
             this.copying = false;
-            Log.w(LOG_TAG, "Cannot sample the page edge from a window without a surface", ex);
+            Log.w(PatchSettings.LOG_TAG, "Cannot sample the page edge from a window without a surface", ex);
         }
     }
 

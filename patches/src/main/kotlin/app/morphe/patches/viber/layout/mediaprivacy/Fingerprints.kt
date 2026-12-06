@@ -8,6 +8,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.string
+import app.morphe.patches.viber.shared.MESSAGE_ENTITY
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 internal object ScreenshotTakenFingerprint : Fingerprint(
@@ -43,7 +44,7 @@ internal object ReadTimestampWriteFingerprint : Fingerprint(
 
 internal fun inferredReadReceiptFingerprint(writer: MethodReference) = Fingerprint(
     filters = listOf(
-        methodCall(definingClass = "Lcom/viber/voip/feature/model/main/message/MessageEntity;", name = "getTimebombInSec"),
+        methodCall(definingClass = MESSAGE_ENTITY, name = "getTimebombInSec"),
         methodCall(definingClass = writer.definingClass, name = writer.name, parameters = writer.parameterTypes.map(CharSequence::toString), returnType = "V"),
     ),
 )

@@ -142,7 +142,7 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
             message = this.activity.getApplicationInfo().loadLabel(this.activity.getPackageManager())
                     + " must restart to apply the change.";
         }
-        showConfirmation(MenuConfirmation.restart(message, prompt));
+        showConfirmation(MenuConfirmation.restart(this.activity, message, prompt));
     }
 
     protected void showConfirmation(MenuConfirmation confirmation) {
@@ -170,7 +170,7 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
     protected abstract View createContent();
 
     protected final void confirmReset(Runnable reset, Runnable refresh, Runnable afterReset) {
-        showConfirmation(MenuConfirmation.reset(PatchesMenuText.RESET_DESCRIPTION, () -> {
+        showConfirmation(MenuConfirmation.reset(this.activity, () -> {
             reset.run();
             refresh.run();
             if (afterReset != null) {

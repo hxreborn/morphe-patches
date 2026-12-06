@@ -133,7 +133,7 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
             prompt.dismissed();
             return;
         }
-        showConfirmation(MenuConfirmation.restart(restartMessage(), prompt));
+        showConfirmation(MenuConfirmation.restart(this, restartMessage(), prompt));
     }
 
     protected void showConfirmation(MenuConfirmation confirmation) {
@@ -275,7 +275,10 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
                 refreshContent();
             }
             if (!saved) {
-                Toast.makeText(this, "Couldn't reset. Try again.", Toast.LENGTH_SHORT).show();
+                Toast
+                    .makeText(this, MenuStrings.text(this, "hx_menu_reset_failed", "Couldn't reset. Try again."),
+                            Toast.LENGTH_SHORT)
+                    .show();
                 return;
             }
             confirmRestartIfPending();
@@ -283,11 +286,11 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
     }
 
     protected final void confirmReset(Runnable resetAction) {
-        showConfirmation(MenuConfirmation.reset(resetDescription(), resetAction));
+        showConfirmation(MenuConfirmation.reset(this, resetDescription(), resetAction));
     }
 
     protected String resetDescription() {
-        return PatchesMenuText.RESET_DESCRIPTION;
+        return MenuStrings.text(this, "hx_menu_reset_description", PatchesMenuText.RESET_DESCRIPTION);
     }
 
     protected boolean refreshAfterReset() {
@@ -295,8 +298,7 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
     }
 
     public int dialogTheme() {
-        return this.style.dark ? android.R.style.Theme_DeviceDefault_Dialog_Alert
-                : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
+        return this.style.dialogTheme();
     }
 
     protected final void confirmRestart() {

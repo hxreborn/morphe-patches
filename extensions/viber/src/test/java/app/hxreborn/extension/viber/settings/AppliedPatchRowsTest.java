@@ -42,6 +42,8 @@ import org.robolectric.annotation.Implementation;
 @SuppressWarnings("deprecation")
 public final class AppliedPatchRowsTest {
 
+    private static final String PATCH_NAME = "Remove chat payment actions";
+
     private static final String DESCRIPTION = "Explains the selected feature. Includes its full caveat on another line. Needs no shortened text.";
 
     private static final int NARROW_ROW_WIDTH_PX = 320;
@@ -58,7 +60,7 @@ public final class AppliedPatchRowsTest {
         app.hxreborn.extension.shared.patchesmenu.RestartReminder reminder = new app.hxreborn.extension.shared.patchesmenu.RestartReminder(
                 (prompt) -> Assert.fail("Unexpected reminder"), () -> Assert.fail("Unexpected app restart"));
         rows.switchRow(card, PatchSetting.REMOVE_CHAT_PAYMENTS.icon(), PatchSetting.REMOVE_CHAT_PAYMENTS.title(),
-                PatchSetting.REMOVE_CHAT_PAYMENTS.description(), true,
+                PatchSetting.REMOVE_CHAT_PAYMENTS.description(context), true,
                 reminder.setting(PatchSetting.REMOVE_CHAT_PAYMENTS.key, PatchSetting.REMOVE_CHAT_PAYMENTS.restartPolicy,
                         () -> true),
                 (checked) -> {
@@ -95,6 +97,11 @@ public final class AppliedPatchRowsTest {
     @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
     @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
     public static final class LongPatchDescription {
+
+        @Implementation
+        protected static String removeChatPaymentsName() {
+            return PATCH_NAME;
+        }
 
         @Implementation
         protected static String removeChatPaymentsDescription() {

@@ -31,6 +31,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.util.Log;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.viber.PatchSettings;
 import app.hxreborn.extension.viber.chats.BusinessChats;
@@ -88,9 +89,10 @@ final class BusinessChatSelection {
             this.showing = false;
             return;
         }
-        showDialog(new AlertDialog.Builder(this.activity, this.activity.dialogTheme()).setTitle("Business chats")
-            .setMessage("Could not load business chats. Try again after opening Chats.")
-            .setPositiveButton("OK", null));
+        showDialog(new AlertDialog.Builder(this.activity, this.activity.dialogTheme()).setTitle(title())
+            .setMessage(text("hx_viber_business_chats_failed",
+                    "Could not load business chats. Try again after opening Chats."))
+            .setPositiveButton(text("hx_menu_ok", "OK"), null));
     }
 
     private void showSelection(List<Chat> chats) {
@@ -99,9 +101,9 @@ final class BusinessChatSelection {
             return;
         }
         if (chats.isEmpty()) {
-            showDialog(new AlertDialog.Builder(this.activity, this.activity.dialogTheme()).setTitle("Business chats")
-                .setMessage("No business chats yet.")
-                .setPositiveButton("OK", null));
+            showDialog(new AlertDialog.Builder(this.activity, this.activity.dialogTheme()).setTitle(title())
+                .setMessage(text("hx_viber_business_chats_empty", "No business chats yet."))
+                .setPositiveButton(text("hx_menu_ok", "OK"), null));
             return;
         }
         Set<String> saved = PatchSettings.selectedBusinessChats();
@@ -114,7 +116,7 @@ final class BusinessChatSelection {
             checked[index] = saved.contains(chat.id);
         }
         showDialog(new AlertDialog.Builder(this.activity, this.activity.dialogTheme())
-            .setTitle("Filter read business chats")
+            .setTitle(text("hx_viber_business_chats_selection", "Filter read business chats"))
             .setMultiChoiceItems(names, checked, (dialog, index, enabled) -> {
                 String id = chats.get(index).id;
                 if (enabled) {
@@ -123,14 +125,22 @@ final class BusinessChatSelection {
                     selected.remove(id);
                 }
             })
-            .setPositiveButton("Save", (dialog, which) -> {
+            .setPositiveButton(text("hx_menu_save", "Save"), (dialog, which) -> {
                 if (selected.equals(saved)) {
                     return;
                 }
                 PatchSettings.setSelectedBusinessChats(selected);
                 this.change.changed();
             })
-            .setNegativeButton("Cancel", null));
+            .setNegativeButton(text("hx_menu_cancel", "Cancel"), null));
+    }
+
+    private String title() {
+        return text("hx_viber_business_chats", "Business chats");
+    }
+
+    private String text(String name, String english) {
+        return MenuStrings.text(this.activity, name, english);
     }
 
     private void showDialog(AlertDialog.Builder builder) {
