@@ -23,6 +23,7 @@
   <string name="hx_patch_name_disappearing_media_privacy">Поверителност на изчезващата мултимедия</string>
   <string name="hx_patch_name_enable_viber_plus_features">Включване на функциите на Viber Plus</string>
   <string name="hx_patch_name_explain_google_drive_errors">Обяснение на грешките в Google Drive</string>
+  <string name="hx_patch_name_fix_chat_time_after_draft">Поправка на часа на чата след чернова</string>
   <string name="hx_patch_name_filter_business_chats">Филтриране на бизнес чатовете</string>
   <string name="hx_patch_name_gmscore_support">Поддръжка на GmsCore</string>
   <string name="hx_patch_name_hide_ads">Скриване на рекламите</string>
@@ -55,6 +56,7 @@
   <string name="hx_patch_description_disappearing_media_privacy">Спира предупрежденията за снимки на екрана и известията за отваряне на изчезващи съобщения. Известията за отваряне се възобновяват, щом прочетеш по-ново съобщение в този чат.</string>
   <string name="hx_patch_description_enable_viber_plus_features">Включва иконите на приложението от Viber Plus и превключвателя за поверителност при писане. Значката Plus и Невидимият режим изискват платен абонамент.</string>
   <string name="hx_patch_description_explain_google_drive_errors">Показва как да оправиш грешките при архивиране и възстановяване в Google Drive, когато пачът \"Поддръжка на GmsCore\" не е приложен.</string>
+  <string name="hx_patch_description_fix_chat_time_after_draft">Връща часа на последното съобщение и мястото на чата в списъка, когато изтриеш чернова.</string>
   <string name="hx_patch_description_filter_business_chats">Филтрира избраните бизнес чатове след прочитане и премахва подканите за откриване във входящата кутия. Непрочетените чатове и чатовете с кодове за потвърждение остават видими.</string>
   <string name="hx_patch_description_gmscore_support">Влиза през GmsCore вместо през Google Play Services. Архивирането и възстановяването в Google Drive работят само с този пач. Изисква инсталиран GmsCore.</string>
   <string name="hx_patch_description_hide_more_screen_items">Скрива избрани елементи от главния екран и екрана Още.</string>

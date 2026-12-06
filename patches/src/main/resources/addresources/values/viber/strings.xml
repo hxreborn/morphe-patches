@@ -23,6 +23,7 @@
   <string name="hx_patch_name_disappearing_media_privacy">Disappearing media privacy</string>
   <string name="hx_patch_name_enable_viber_plus_features">Enable Viber Plus features</string>
   <string name="hx_patch_name_explain_google_drive_errors">Explain Google Drive errors</string>
+  <string name="hx_patch_name_fix_chat_time_after_draft">Fix chat time after draft</string>
   <string name="hx_patch_name_filter_business_chats">Filter business chats</string>
   <string name="hx_patch_name_gmscore_support">GmsCore support</string>
   <string name="hx_patch_name_hide_ads">Hide ads</string>
@@ -55,6 +56,7 @@
   <string name="hx_patch_description_disappearing_media_privacy">Stops screenshot alerts and opening reports for disappearing messages. Opening reports resume once you read a newer message in that chat.</string>
   <string name="hx_patch_description_enable_viber_plus_features">Enables Viber Plus app icons and the typing privacy switch. The Plus badge and Invisible Mode need a paid subscription.</string>
   <string name="hx_patch_description_explain_google_drive_errors">Shows how to fix Google Drive backup and restore errors when GmsCore support is not applied.</string>
+  <string name="hx_patch_description_fix_chat_time_after_draft">Restores a chat\'s last message time and list position when you delete its draft.</string>
   <string name="hx_patch_description_filter_business_chats">Filters selected business chats after reading and removes inbox discovery prompts. Shows unread chats and verification-code chats.</string>
   <string name="hx_patch_description_gmscore_support">Signs in through GmsCore instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires GmsCore to be installed.</string>
   <string name="hx_patch_description_hide_more_screen_items">Hides selected entries from the main screen and More screen.</string>

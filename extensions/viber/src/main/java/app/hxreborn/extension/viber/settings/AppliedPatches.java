@@ -32,7 +32,7 @@ public final class AppliedPatches {
             "ignoreAccentsInContactSearch", "removeOnlineStatusLimit", "disableAnalytics", "disableUpdatePrompts",
             "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport", "explainDriveErrors", "unlockViberPlus",
             "hidePolishMessage", "hideViberDating", "removeCallerIdPrompts", "removeLockedPlusItems",
-            "floatingNavigationBar", "keepEditHistory");
+            "floatingNavigationBar", "keepEditHistory", "fixDraftChatTime");
 
     private AppliedPatches() {
     }
