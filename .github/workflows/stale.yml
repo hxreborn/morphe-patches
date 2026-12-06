@@ -86,23 +86,26 @@ jobs:
         shell: bash
         run: |
           python3 .github/actions/triage/replies.py issue-needs-info-closed > "$RUNNER_TEMP/comment.md"
-          gh api graphql -f owner="${REPO%/*}" -f name="${REPO#*/}" -f query='query NeedsInfoIssues($owner: String!, $name: String!) {
+          gh api graphql --paginate -f owner="${REPO%/*}" -f name="${REPO#*/}" -f query='query NeedsInfoIssues($owner: String!, $name: String!, $endCursor: String) {
             repository(owner: $owner, name: $name) {
-              issues(first: 100, states: OPEN, labels: ["needs info"]) {
+              issues(first: 100, after: $endCursor, states: OPEN, labels: ["needs info"]) {
+                pageInfo { hasNextPage endCursor }
                 nodes {
                   number author { login }
-                  labels(first: 30) { nodes { name } }
+                  labels(first: 100) { totalCount nodes { name } }
                   timelineItems(last: 50, itemTypes: [LABELED_EVENT]) { nodes { ... on LabeledEvent { createdAt label { name } } } }
-                  comments(last: 100) { nodes { author { login } createdAt } }
+                  comments(last: 100) { totalCount nodes { author { login } createdAt } }
                 }
               }
             }
-          }' --jq '[.data.repository.issues.nodes[] | {
-            number, author: (.author.login // ""),
-            labels: [.labels.nodes[] | {name}],
-            labelEvents: [.timelineItems.nodes[] | {label: .label.name, createdAt}],
-            comments: [.comments.nodes[] | {author: (.author.login // ""), createdAt}]
-          }]' > "$RUNNER_TEMP/issues.json"
+          }' | jq -s '[.[].data.repository.issues.nodes[]
+            | select(.labels.totalCount == (.labels.nodes | length) and .comments.totalCount == (.comments.nodes | length))
+            | {
+              number, author: (.author.login // ""),
+              labels: [.labels.nodes[] | {name}],
+              labelEvents: [.timelineItems.nodes[] | {label: .label.name, createdAt}],
+              comments: [.comments.nodes[] | {author: (.author.login // ""), createdAt}]
+            }]' > "$RUNNER_TEMP/issues.json"
           python3 .github/actions/triage/issue_timeouts.py "$RUNNER_TEMP/issues.json" |
           while read -r n; do
             if [ "$DRY_RUN" = true ]; then echo "would close #$n"; continue; fi
