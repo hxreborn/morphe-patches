@@ -14,7 +14,8 @@ for attempt in $(seq 1 "$attempts"); do
   if [ "$status" -eq 0 ]; then
     exit 0
   fi
-  if ! grep -qE 'MavenArtifactFetcher|Received status code (429|5[0-9][0-9])' "$log"; then
+  if [[ " $* " == *' --offline '* ]]; then exit "$status"; fi
+  if ! grep -qE "MavenArtifactFetcher|Could not (GET|HEAD) |Received status code (429|5[0-9][0-9])|could not resolve plugin artifact 'app\.morphe\.patches:app\.morphe\.patches\.gradle\.plugin:" "$log"; then
     exit "$status"
   fi
   echo "::warning::A dependency download failed (attempt $attempt of $attempts)"

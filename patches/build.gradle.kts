@@ -3,6 +3,7 @@ import com.android.tools.r8.D8
 import com.android.tools.r8.D8Command
 import com.android.tools.r8.OutputMode
 import com.android.tools.r8.utils.ArchiveResourceProvider
+import org.gradle.kotlin.dsl.support.serviceOf
 import ru.vyarus.gradle.plugin.animalsniffer.AnimalSniffer
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
@@ -110,9 +111,10 @@ tasks {
 
     processResources {
         exclude("addresources/values-*/*/strings.xml")
-        inputs.property("version", project.version)
+        val bundleVersion = project.version.toString()
+        inputs.property("version", bundleVersion)
         filesMatching("bundle-version.txt") {
-            expand("version" to project.version)
+            expand("version" to bundleVersion)
         }
     }
 
@@ -128,17 +130,21 @@ tasks {
         mainClass.set("app.hxreborn.payloadtools.StripPayloadClasses")
         inputs.files(unstrippedResourcesDirectory.map { directory -> fileTree(directory) { include("**/*.mpe") } })
             .withPropertyName("payloads")
-        inputs.files(fileTree(rootProject.file("extensions")) {
+        val extensionsDirectory = rootProject.file("extensions")
+        inputs.files(fileTree(extensionsDirectory) {
             include("*/*/removed.list")
         }).withPropertyName("removedLists")
         outputs.dir(strippedPayloadsDirectory).withPropertyName("strippedPayloads")
-        doFirst {
-            delete(strippedPayloadsDirectory)
-            args(
+        argumentProviders.add {
+            listOf(
                 unstrippedResourcesDirectory.get().absolutePath,
-                rootProject.file("extensions").absolutePath,
+                extensionsDirectory.absolutePath,
                 strippedPayloadsDirectory.get().asFile.absolutePath,
             )
+        }
+        val fileSystem = serviceOf<FileSystemOperations>()
+        doFirst {
+            fileSystem.delete { delete(strippedPayloadsDirectory) }
         }
     }
 
@@ -150,10 +156,13 @@ tasks {
         val patchClasses = sourceSets["main"].output.classesDirs
         inputs.files(patchClasses).withPropertyName("patchClasses")
         outputs.dir(patchCatalogDirectory).withPropertyName("patchCatalog")
+        argumentProviders.add {
+            listOf(patchCatalogDirectory.get().file("patch-catalog.tsv").asFile.absolutePath) +
+                patchClasses.files.map { it.absolutePath }
+        }
+        val fileSystem = serviceOf<FileSystemOperations>()
         doFirst {
-            delete(patchCatalogDirectory)
-            args(listOf(patchCatalogDirectory.get().file("patch-catalog.tsv").asFile.absolutePath) +
-                patchClasses.files.map { it.absolutePath })
+            fileSystem.delete { delete(patchCatalogDirectory) }
         }
     }
 
@@ -222,7 +231,7 @@ tasks {
         description = "Checks that the patches file only uses APIs available on Android."
         group = "verification"
 
-        source(extractPatchesClasses)
+        source(files(extractPatchesClasses))
         classpath = sourceSets["main"].compileClasspath
         animalsnifferSignatures = configurations["signature"]
         animalsnifferClasspath = configurations["animalsniffer"]
@@ -237,6 +246,7 @@ tasks {
 
     named("buildAndroid") {
         dependsOn(checkAndroidApi)
+        notCompatibleWithConfigurationCache("The Morphe patches plugin reads the project while the task runs")
     }
 
     publish {

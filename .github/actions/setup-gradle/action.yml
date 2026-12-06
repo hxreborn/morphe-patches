@@ -1,5 +1,15 @@
 name: Set up Gradle
 description: Install Java and restore the Gradle cache
+inputs:
+  read-only:
+    description: Restore Gradle state without saving it
+    default: ${{ github.event_name == 'pull_request' }}
+  excludes:
+    description: Gradle user home paths supplied by another cache
+    default: ''
+  dependency-key:
+    description: Exact snapshot for an offline build
+    default: ''
 runs:
   using: composite
   steps:
@@ -12,4 +22,21 @@ runs:
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v6
       with:
-        cache-read-only: ${{ github.event_name == 'pull_request' }}
+        cache-read-only: ${{ inputs.read-only }}
+        gradle-home-cache-excludes: ${{ inputs.dependency-key && 'caches/modules-2' || inputs.excludes }}
+
+    - name: Restore Gradle dependencies
+      if: inputs.dependency-key != ''
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ runner.temp }}/extension-dependencies/gradle
+        key: ${{ inputs.dependency-key }}
+        fail-on-cache-miss: true
+
+    - name: Use shared Gradle dependencies
+      if: inputs.dependency-key != ''
+      shell: bash
+      run: |
+        modules="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2"
+        if [[ -d "$modules" ]]; then mv "$modules" "$RUNNER_TEMP/setup-gradle-modules"; fi
+        echo "GRADLE_RO_DEP_CACHE=$RUNNER_TEMP/extension-dependencies/gradle" >> "$GITHUB_ENV"

@@ -53,7 +53,7 @@ fun Project.payloadClassesTask() = extra.properties["payloadClassesTask"] as Str
 
 @Suppress("UNCHECKED_CAST")
 fun Project.payloadClassesDirectory() = extra.properties["payloadClassesDir"] as Provider<Directory>?
-    ?: provider { tasks.named(payloadClassesTask(), JavaCompile::class.java).get().destinationDirectory.get() }
+    ?: provider { tasks.named(payloadClassesTask(), JavaCompile::class.java) }.flatMap { task -> task.flatMap { it.destinationDirectory } }
 
 val extensionProjects = subprojects.filter { it.path.startsWith(":extensions:") }
 extensionProjects.filter { it.layout.projectDirectory.file("library.gradle.kts").asFile.isFile }.forEach { library ->
@@ -68,6 +68,12 @@ extensionProjects.filter { it.layout.projectDirectory.file("library.gradle.kts")
         }
     }
     library.apply(from = library.layout.projectDirectory.file("library.gradle.kts"))
+    library.extensions.configure<LibraryExtension> {
+        if (buildFeatures.buildConfig == true) {
+            buildTypes.getByName("debug").buildConfigField("String", "BUNDLE_VERSION", "\"debug\"")
+            buildTypes.getByName("release").buildConfigField("String", "BUNDLE_VERSION", "\"${library.version}\"")
+        }
+    }
 }
 
 configure(extensionProjects) {
@@ -110,6 +116,7 @@ configure(extensionProjects) {
                     val unusedList = libraryDirectory.resolve("unused.list")
                     val compiledClasses = payloadClassesDirectory()
                     val checksUnlistedClasses = !extra.has("payloadClassesTask")
+                    val projectPath = path
                     tasks.register("verifyPayloadClasses") {
                         description = "Fails when a payload class list names a missing class or a class sits in no list or in two"
                         dependsOn(payloadClassesTask())
@@ -131,7 +138,7 @@ configure(extensionProjects) {
                             val unusedAndListed = unused.intersect(owners.keys)
                             val missingUnused = unused - compiled
                             check(missing.isEmpty() && twice.isEmpty() && unlisted.isEmpty() && unusedAndListed.isEmpty() && missingUnused.isEmpty()) {
-                                "Payload class lists of ${project.path} disagree with the compiled classes: " +
+                                "Payload class lists of $projectPath disagree with the compiled classes: " +
                                     "listed but absent $missing, listed twice $twice, in no list $unlisted, " +
                                     "listed and unused $unusedAndListed, absent unused $missingUnused"
                             }
@@ -199,7 +206,7 @@ configure(extensionProjects) {
             source(checkstyleSources)
             classpath = files()
         }
-        tasks.matching { it.name == "check" }.configureEach {
+        tasks.named { it == "check" }.configureEach {
             dependsOn(checkstyle)
         }
     }
@@ -208,8 +215,17 @@ configure(extensionProjects) {
 val validationProjects = providers.gradleProperty("extensionShard").orNull?.let { shard ->
     val (index, count) = shard.split('/').map(String::toInt)
     require(index in 0 until count) { "Invalid extension shard $shard" }
-    extensionProjects.filter { module ->
-        Math.floorMod(module.path.substringAfter(":extensions:").substringBefore(':').hashCode(), count) == index
+    val families = extensionProjects.groupBy { it.path.substringAfter(":extensions:").substringBefore(':') }.toSortedMap()
+    val loads = IntArray(count)
+    families.values.map { projects ->
+        val weight = projects.sumOf { module ->
+            1 + module.fileTree("src/test").matching { include("**/*.java", "**/*.kt") }.files.size
+        }
+        projects to weight
+    }.sortedByDescending { it.second }.flatMap { (projects, weight) ->
+        val destination = loads.indices.minBy { loads[it] }
+        loads[destination] += weight
+        if (destination == index) projects else emptyList()
     }
 } ?: extensionProjects
 
@@ -221,7 +237,7 @@ tasks.register("testExtensions") {
     description = "Runs the unit tests of every extension module"
     dependsOn(
         extensionTestProjects.map { module ->
-            module.tasks.matching { it.name.startsWith("test") && it.name.endsWith("UnitTest") }
+            module.tasks.named { it.startsWith("test") && it.endsWith("UnitTest") }
         },
     )
 }
@@ -230,11 +246,12 @@ tasks.register("checkExtensions") {
     description = "Runs Checkstyle, lint and the MovieBox API level check of every extension module"
     dependsOn(
         validationProjects.map { module ->
-            module.tasks.matching {
-                it.name == "checkstyle" ||
-                    it.name == "verifyPayloadClasses" ||
-                    it.name == "checkMovieBoxApiLevel" ||
-                    (it.name == "lintRelease" && module.file("src/main/java").isDirectory)
+            val lintsRelease = module.file("src/main/java").isDirectory
+            module.tasks.named {
+                it == "checkstyle" ||
+                    it == "verifyPayloadClasses" ||
+                    it == "checkMovieBoxApiLevel" ||
+                    (it == "lintRelease" && lintsRelease)
             }
         },
     )

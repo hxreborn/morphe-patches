@@ -1,0 +1,9 @@
+plugins { id 'java' }
+dependencies { runtimeOnly libs.robolectric }
+
+tasks.register('prepareRobolectricSdks', JavaExec) {
+    classpath = configurations.runtimeClasspath
+    mainClass = file('../PrepareRobolectricSdks.java').absolutePath
+    args new File(System.getenv('RUNNER_TEMP'), 'extension-dependencies/robolectric').absolutePath
+    systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+}
