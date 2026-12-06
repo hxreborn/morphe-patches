@@ -81,6 +81,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.WALP,
         AppCompatibilities.WRITE_IT,
         AppCompatibilities.YUKA,
+        AppCompatibilities.ZERO_CLEANER,
     )
 
     execute {

@@ -2782,6 +2782,15 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "3.9.2.2", versionCode = 93, minSdk = 23)),
     )
 
+    val ZERO_CLEANER = Compatibility(
+        name = "Zero Cleaner: clear cache",
+        packageName = "com.redsoft.zerocleaner",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x9B2A35,
+        signatures = setOf("c9989cb30014e4e3cc58781ec5151369aadab6b326aeab0ebb60cdc8f5ce7b1d"),
+        targets = listOf(AppTarget(version = "26.11.1", versionCode = 49, minSdk = 26)),
+    )
+
     val USA_VPN = Compatibility(
         name = "USA VPN",
         packageName = "vpn.usa_tap2free",
