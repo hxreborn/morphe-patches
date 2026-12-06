@@ -1,3 +1,42 @@
+## [1.98.0](https://github.com/hxreborn/morphe-patches/compare/v1.97.0...v1.98.0) (2026-12-06)
+
+### Bug Fixes
+
+* **AliExpress - Collect daily coins:** report interrupted browse rounds ([0b8d6a1](https://github.com/hxreborn/morphe-patches/commit/0b8d6a14ed4eb8e5e03c30f2a444f419a20f242f))
+* **atvTools - Unlock premium:** match native targets by version code ([d55015a](https://github.com/hxreborn/morphe-patches/commit/d55015a05616898a30cbbe909a0fee5a9f4fd6cb))
+* **PCAPdroid - Unlock premium:** stop crash after tutorial ([78c3130](https://github.com/hxreborn/morphe-patches/commit/78c313075a7affe76392562e6e38291c24ee9454)), closes [#1317](https://github.com/hxreborn/morphe-patches/issues/1317)
+* **Pydroid 3 - Unlock premium:** restore installs from repository plugin ([042a7d9](https://github.com/hxreborn/morphe-patches/commit/042a7d9c8ef15ffe123034bba30b049a42b66099)), closes [#1272](https://github.com/hxreborn/morphe-patches/issues/1272)
+* **Shared - Floating navigation bar:** keep tab badges untinted ([ad83aee](https://github.com/hxreborn/morphe-patches/commit/ad83aee479b0f7cf54f85cf2b1045a76f89a37b4))
+* **Shared - Floating navigation bar:** match app menu switch style ([61f159c](https://github.com/hxreborn/morphe-patches/commit/61f159c829a3f38e61bc3cf7c9701a4381615149))
+* **Shared - Floating navigation bar:** require swipe for drag switching ([12d1901](https://github.com/hxreborn/morphe-patches/commit/12d19017204b63577bdb835f149b4a5a7948952f)), closes [#1315](https://github.com/hxreborn/morphe-patches/issues/1315)
+* **Shared - GmsCore support:** allow Google sign-in in clones ([26fcdcd](https://github.com/hxreborn/morphe-patches/commit/26fcdcdd10293320d44f00ea456d558da4f4dcba)), closes [#1328](https://github.com/hxreborn/morphe-patches/issues/1328)
+* **Viber - Floating navigation bar:** name layout hooks in full ([110e8e8](https://github.com/hxreborn/morphe-patches/commit/110e8e8b735db2ca35dee027f88764cbd064d89b))
+* **X-plore File Manager - GmsCore support:** copy to chosen Drive folder ([eafdc71](https://github.com/hxreborn/morphe-patches/commit/eafdc71da640d0c360c0e6bcfb3a6c6bff18e3f3))
+* **X-plore File Manager - Unlock premium:** fix WebDAV folders and moves ([9c76172](https://github.com/hxreborn/morphe-patches/commit/9c761726d8e3b25ece9809d9c50f33e0ec6f5b93))
+
+### New Features
+
+* **AliExpress - Collect daily coins:** claim browse and campaign coins ([391f65b](https://github.com/hxreborn/morphe-patches/commit/391f65b24c8e3545947777dcf7d95c3b602abcb3))
+* **AliExpress - Collect daily coins:** complete surprise item tasks ([88d64dc](https://github.com/hxreborn/morphe-patches/commit/88d64dce01dcd2c566e57301d028efa2b15abd1d))
+* **Glassify - Disable tracking:** stop analytics and crash reports ([404429a](https://github.com/hxreborn/morphe-patches/commit/404429a61e3978ae40bc8642911478a048040c12))
+* **Glassify - Unlock Pro:** unlock all widgets and styles, remove ads ([40a4c11](https://github.com/hxreborn/morphe-patches/commit/40a4c117e4c154925488168675e034f45797e893))
+* **Proton Pass - Skip autofill confirmation:** skip web login warning ([b0a296e](https://github.com/hxreborn/morphe-patches/commit/b0a296e0f9f3f5300a505e507b8f52dce2698e2d)), closes [#1324](https://github.com/hxreborn/morphe-patches/issues/1324)
+* **Shared - Floating navigation bar:** add glass lens on press ([648b6e4](https://github.com/hxreborn/morphe-patches/commit/648b6e4b8b8ca62c74de6a2b3063d4db933ed13b)), closes [#1308](https://github.com/hxreborn/morphe-patches/issues/1308)
+* **Shared - Floating navigation bar:** add tab switching while dragging ([45474af](https://github.com/hxreborn/morphe-patches/commit/45474afadde89a66ce3e8a86b2b3025f94de9fb8))
+* **Shared - Floating navigation bar:** lower default blur and opacity ([5576c37](https://github.com/hxreborn/morphe-patches/commit/5576c372902ad5d2aa4c082416becfda547fe806))
+* **Shared - Floating navigation bar:** spring-animate the tab highlight ([c639ab4](https://github.com/hxreborn/morphe-patches/commit/c639ab4e7866ca8c62108e9d2c65e55760cdd1cf)), closes [#1308](https://github.com/hxreborn/morphe-patches/issues/1308)
+* **Viber - Floating navigation bar:** show tabs in a glass bar ([e60c8cd](https://github.com/hxreborn/morphe-patches/commit/e60c8cd05e6c8182ba26f9a1cc7978fb4eb3cd59))
+* **Viber - Keep edit history:** export, import and clear saved versions ([7010e69](https://github.com/hxreborn/morphe-patches/commit/7010e693c460e5f0d140467133e35cef01f89214))
+* **Viber - Keep edit history:** list past versions of edited messages ([f28e381](https://github.com/hxreborn/morphe-patches/commit/f28e381d73b0c45e5039fab84952b9c26cd5663b)), closes [#1332](https://github.com/hxreborn/morphe-patches/issues/1332)
+* **Viber - Keep edit history:** save versions of own edits ([a892c46](https://github.com/hxreborn/morphe-patches/commit/a892c466ba5ca56d27719dddc195f049d553ed25))
+* **Viber - Keep edit history:** skip repeated versions on import ([b454f0a](https://github.com/hxreborn/morphe-patches/commit/b454f0ab0ccfca0c4df43e0e0e165e5b1000e29f))
+* **Viber - Patches menu:** add Bulgarian translation ([e3cc328](https://github.com/hxreborn/morphe-patches/commit/e3cc328856538e41b2c22c844664009d584ad28b))
+
+### Updated App Support
+
+* **Clip Studio Paint:** add support for `5.2.0` ([ee3041e](https://github.com/hxreborn/morphe-patches/commit/ee3041ef7cc2cc57d30abb922733a379056ef60c)), closes [#1300](https://github.com/hxreborn/morphe-patches/issues/1300)
+* **Notesnook:** add support for the GitHub release of `3.4.17` ([ee2f4de](https://github.com/hxreborn/morphe-patches/commit/ee2f4decf0c40e38c071257e585499ec2279954f)), closes [#1313](https://github.com/hxreborn/morphe-patches/issues/1313)
+
 ## [1.98.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.98.0-dev.5...v1.98.0-dev.6) (2026-12-06)
 
 ### New Features
