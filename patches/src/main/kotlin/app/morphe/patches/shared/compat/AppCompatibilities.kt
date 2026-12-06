@@ -1322,6 +1322,19 @@ internal object AppCompatibilities {
         ),
     )
 
+    val MARGINS = Compatibility(
+        name = "Margins",
+        packageName = "app.margins.margins",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x2A2A2A,
+        signatures = setOf(
+            "3dc91b5fc3d05202c169267dccbb7c8132c5cc146a6c1e9102e3eb2a942b1add",
+        ),
+        targets = listOf(
+            AppTarget(version = "2026.11.12", versionCode = 142, minSdk = 29),
+        ),
+    )
+
     val MEMONEET = Compatibility(
         name = "MemoNeet",
         packageName = "com.adithya.memoneet",
