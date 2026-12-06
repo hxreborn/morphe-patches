@@ -302,6 +302,16 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "26.20", versionCode = 27237, minSdk = 26)),
     )
 
+    val BRAIN_OUT = Compatibility(
+        name = "Brain Out",
+        packageName = "com.mind.quiz.brain.out",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "c0abc2f073e88566d4a6e2fb40640b5b62b4104b70b4fb1042d7370c43e1063b",
+        ),
+        targets = listOf(AppTarget(version = "3.5.3", versionCode = 3050301, minSdk = 23)),
+    )
+
     val BIOBIRD = Compatibility(
         name = "Biobird Flashcards",
         packageName = "com.biobird.exvee",
