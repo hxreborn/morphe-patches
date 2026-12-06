@@ -2765,6 +2765,14 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "1.0.10", versionCode = 101035, minSdk = 14)),
     )
 
+    val ZFONT = Compatibility(
+        name = "zFont 3 - Emoji & Font Changer",
+        packageName = "com.htetznaing.zfont2",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf("01bc57167a131b7fe889075d993d1b77797d3c99382b167a1170ab05678fa043"),
+        targets = listOf(AppTarget(version = "3.9.2.2", versionCode = 93, minSdk = 23)),
+    )
+
     val USA_VPN = Compatibility(
         name = "USA VPN",
         packageName = "vpn.usa_tap2free",
