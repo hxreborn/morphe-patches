@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.99.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**708 patches** across **228 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.100.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**731 patches** across **240 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -52,6 +52,22 @@
 
 ---
 
+## Afterlight (com.fueled.afterlight)
+
+<img src="https://publicmetadata.co.uk/com.fueled.afterlight" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.8 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="afterlight-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Google Drive backup and restore of Fusions work only with this patch. Requires GmsCore to be installed. |
+| <a id="afterlight-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/afterlight/misc/premium/UnlockProPatch.kt) | Unlocks Pro presets, filters, effects, frames, light leaks and texture overlays. |
+
+---
+
 ## Air Explorer (com.mobile.airexplorer)
 
 <img src="https://publicmetadata.co.uk/com.mobile.airexplorer" width="48" height="48" align="top" alt="">
@@ -64,6 +80,22 @@
 | Patch | Details |
 |---|---|
 | <a id="air-explorer-remove-pro-promotion"></a>[**Remove Pro promotion**](patches/src/main/kotlin/app/morphe/patches/airexplorer/misc/ads/RemoveProPromotionPatch.kt) | Removes the Pro promotion from the file browser. |
+
+---
+
+## Airbrush (com.magicv.airbrush)
+
+<img src="https://publicmetadata.co.uk/com.magicv.airbrush" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.22.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="airbrush-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
+| <a id="airbrush-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/airbrush/misc/premium/UnlockPremiumPatch.kt) | Unlocks Premium video filters and removes ads, upgrade prompts and the ad consent form. |
 
 ---
 
@@ -96,7 +128,7 @@
 
 | Patch | Details |
 |---|---|
-| <a id="aliexpress-collect-daily-coins"></a>[**Collect daily coins**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/coins/CollectDailyCoinsPatch.kt) | Checks in for Daily coins and completes browse tasks when the app opens. Starts after you turn it on in the Patches menu. |
+| <a id="aliexpress-collect-daily-coins"></a>[**Collect daily coins**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/coins/CollectDailyCoinsPatch.kt) | Checks in for Daily coins and completes browse tasks when the app opens. Browse tasks pause when you leave the app and resume when you return. Starts after you turn it on in the Patches menu. |
 | <a id="aliexpress-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/analytics/DisableAnalyticsPatch.kt) | Stops usage statistics and affiliate link reports. |
 | <a id="aliexpress-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/updates/DisableUpdatePromptsPatch.kt) | Removes automatic update dialogs. The Version row in Settings still checks manually. |
 | <a id="aliexpress-enable-image-saving"></a>[**Enable image saving**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/images/EnableImageSavingPatch.kt) | Shows a save button on full-screen product and review photos. |
@@ -538,6 +570,21 @@
 
 ---
 
+## Bluetooth Keyboard & Mouse (io.appground.blek)
+
+<img src="https://publicmetadata.co.uk/io.appground.blek" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 🧪&nbsp;6.26.5 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="bluetooth-keyboard-mouse-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/bluetoothkeyboard/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro layouts, themes and settings. |
+
+---
+
 ## BlurWall (apps.automan.blurwallpaper)
 
 <img src="https://publicmetadata.co.uk/apps.automan.blurwallpaper" width="48" height="48" align="top" alt="">
@@ -575,6 +622,21 @@
 | <a id="botim-remove-botim-ai"></a>[**Remove botim AI**](patches/src/main/kotlin/app/morphe/patches/botim/layout/ai/RemoveBotimAiPatch.kt) | Removes Chat with botim AI from New chat and New call. |
 | <a id="botim-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/botim/misc/signin/SpoofSignaturePatch.kt) | Lets a new phone number receive the verification code and sign in. |
 | <a id="botim-unlock-vip"></a>[**Unlock VIP**](patches/src/main/kotlin/app/morphe/patches/botim/misc/premium/UnlockVipPatch.kt) | Removes ads and upgrade prompts. Shows the VIP badge in the header. |
+
+---
+
+## Brain Out (com.mind.quiz.brain.out)
+
+<img src="https://publicmetadata.co.uk/com.mind.quiz.brain.out" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.5.3 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="brain-out-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/brainout/ads/RemoveAdsPatch.kt) | Removes banner, native, interstitial, splash and rewarded ads. Actions that waited on an ad run immediately. |
 
 ---
 
@@ -753,7 +815,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="chollometro-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="chollometro-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
-| <a id="chollometro-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="chollometro-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="chollometro-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="chollometro-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="chollometro-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
@@ -953,7 +1015,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="dealabs-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="dealabs-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
-| <a id="dealabs-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="dealabs-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="dealabs-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="dealabs-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="dealabs-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
@@ -1047,6 +1109,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dwg-fastview-block-telemetry"></a>[**Block telemetry**](patches/src/main/kotlin/app/morphe/patches/gstarmc/misc/telemetry/BlockTelemetryPatch.kt) | Blocks the Umeng, ByteDance and ad network analytics endpoints. |
 | <a id="dwg-fastview-hide-rating-dialog"></a>[**Hide rating dialog**](patches/src/main/kotlin/app/morphe/patches/gstarmc/misc/rating/HideRatingDialogPatch.kt) | Removes the prompt asking for a store review. |
 | <a id="dwg-fastview-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/gstarmc/misc/premium/UnlockPremiumPatch.kt) | Unlocks the paid drawing, annotation and measurement tools, and removes ads. |
+
+---
+
+## Earbuds for Galaxy Buds (com.aaltostudio.sa.buds.android)
+
+<img src="https://publicmetadata.co.uk/com.aaltostudio.sa.buds.android" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 🧪&nbsp;1.3.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="earbuds-for-galaxy-buds-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/buds/misc/premium/UnlockPremiumPatch.kt) | Unlocks Premium and removes the Premium wall. |
 
 ---
 
@@ -1295,7 +1372,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="glassify-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/glassify/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
-| <a id="glassify-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/glassify/misc/premium/UnlockProPatch.kt) | Unlocks all widgets and glass styles and removes ads. |
+| <a id="glassify-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/glassify/misc/update/DisableUpdatePromptsPatch.kt) | Stops the Google Play update dialog, the in-app Update available and Update ready prompts and the Widget Updates battery prompt at launch. |
+| <a id="glassify-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/glassify/misc/premium/UnlockProPatch.kt) | Unlocks all widgets and glass styles and removes ads. The Walls tab needs a root mount install on a device that passes Play Integrity. |
 
 ---
 
@@ -1406,7 +1484,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="hotukdeals-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="hotukdeals-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
-| <a id="hotukdeals-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="hotukdeals-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="hotukdeals-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="hotukdeals-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="hotukdeals-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
@@ -1829,6 +1907,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Margins (app.margins.margins)
+
+<img src="https://publicmetadata.co.uk/app.margins.margins" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2026.11.12 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="margins-unlock-member"></a>[**Unlock member**](patches/src/main/kotlin/app/morphe/patches/margins/misc/member/UnlockMemberPatch.kt) | Unlocks Member color themes and extra days for logging past reading sessions. |
+
+---
+
 ## May: Beautiful Bullet Journal (com.azeravn.bulletjournal)
 
 <img src="https://publicmetadata.co.uk/com.azeravn.bulletjournal" width="48" height="48" align="top" alt="">
@@ -2103,7 +2196,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="mydealz-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="mydealz-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
-| <a id="mydealz-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="mydealz-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="mydealz-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="mydealz-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="mydealz-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
@@ -2341,6 +2434,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## OldRoll (com.accordion.analogcam)
+
+<img src="https://publicmetadata.co.uk/com.accordion.analogcam" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.9.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="oldroll-unlock-vip"></a>[**Unlock VIP**](patches/src/main/kotlin/app/morphe/patches/oldroll/misc/premium/UnlockVipPatch.kt) | Unlocks VIP cameras, filters and editing features, and removes ads. |
+
+---
+
 ## one sec (wtf.riedel.onesec)
 
 <img src="https://publicmetadata.co.uk/wtf.riedel.onesec" width="48" height="48" align="top" alt="">
@@ -2427,6 +2535,29 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## OverPeak (com.rusergames.overpeak)
+
+<img src="https://publicmetadata.co.uk/com.rusergames.overpeak" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 0.71 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="overpeak-max-skills"></a>[**Max skills**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/skills/MaxSkillsPatch.kt) | Unlocks every skill at its highest level. |
+| <a id="overpeak-play-offline"></a>[**Play offline**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/offline/PlayOfflinePatch.kt) | Starts and plays the game without an internet connection. |
+| <a id="overpeak-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/ads/RemoveAdsPatch.kt) | Removes interstitial and rewarded ads and the ad blocker notice. Rewards that need an ad are granted at once. |
+| <a id="overpeak-skip-cutscenes"></a>[**Skip cutscenes**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/cutscenes/SkipCutscenesPatch.kt) | Shows a Skip button during the first 5 seconds of each cutscene. |
+| <a id="overpeak-skip-tutorials"></a>[**Skip tutorials**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/tutorials/SkipTutorialsPatch.kt) | Hides the tutorial pop-ups, such as Movement Tutorial. |
+| <a id="overpeak-unlimited-credits"></a>[**Unlimited credits**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/credits/UnlimitedCreditsPatch.kt) | Sets credits to 999,999 and makes purchases free. |
+| <a id="overpeak-unlimited-energy"></a>[**Unlimited energy**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/energy/UnlimitedEnergyPatch.kt) | Flight and every ability use no energy. |
+| <a id="overpeak-unlimited-health"></a>[**Unlimited health**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/health/UnlimitedHealthPatch.kt) | Peak takes no damage. |
+| <a id="overpeak-unlock-suits"></a>[**Unlock suits**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/suits/UnlockSuitsPatch.kt) | Unlocks every suit without spending credits. |
+
+---
+
 ## Patreon (com.patreon.android)
 
 <img src="https://publicmetadata.co.uk/com.patreon.android" width="48" height="48" align="top" alt="">
@@ -2486,7 +2617,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="pepper-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
-| <a id="pepper-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="pepper-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="pepper-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="pepper-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
@@ -2520,7 +2651,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-nl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="pepper-nl-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
-| <a id="pepper-nl-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="pepper-nl-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="pepper-nl-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="pepper-nl-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-nl-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
@@ -2554,7 +2685,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-pl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="pepper-pl-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
-| <a id="pepper-pl-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="pepper-pl-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="pepper-pl-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="pepper-pl-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-pl-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
@@ -2588,7 +2719,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-se-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="pepper-se-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
-| <a id="pepper-se-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="pepper-se-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="pepper-se-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="pepper-se-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-se-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
@@ -2803,7 +2934,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="preisj-ger-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="preisj-ger-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
-| <a id="preisj-ger-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="preisj-ger-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="preisj-ger-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="preisj-ger-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="preisj-ger-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
@@ -2852,7 +2983,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="promodescuentos-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="promodescuentos-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
-| <a id="promodescuentos-material-3-switches"></a>**Material 3 switches** | Styles settings switches with a Material 3 track and check and close icons. |
+| <a id="promodescuentos-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="promodescuentos-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
 | <a id="promodescuentos-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="promodescuentos-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
@@ -3536,6 +3667,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## TDM: Files Download Manager (com.tdm.manager)
+
+<img src="https://publicmetadata.co.uk/com.tdm.manager" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.2.2 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="tdm-files-download-manager-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/tdm/misc/premium/UnlockPremiumPatch.kt) | Unlocks TDM Premium and removes ads. |
+
+---
+
 ## TeraBox (com.dubox.drive)
 
 <img src="https://publicmetadata.co.uk/com.dubox.drive" width="48" height="48" align="top" alt="">
@@ -3563,6 +3709,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="terabox-sort-by-original-date"></a>[**Sort by original date**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/sort/SortByOriginalDatePatch.kt) | Sorts and displays files by their original modification dates. |
 | <a id="terabox-start-page"></a>[**Start page**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/startpage/StartPagePatch.kt) | Opens TeraBox on Home or Files.<br><sub>Options: Start page</sub> |
 | <a id="terabox-unlock-premium-plus"></a>[**Unlock Premium Plus**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/premium/UnlockPremiumPatch.kt) | Unlocks HD, 3x speed and uploads, with HD up to original quality. HD buffers faster over parallel connections. |
+
+---
+
+## The Wonder Weeks - Baby Leaps (org.twisevictory.apps.ex)
+
+<img src="https://publicmetadata.co.uk/org.twisevictory.apps.ex" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 14.0.2 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="the-wonder-weeks-baby-leaps-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/wonderweeks/misc/premium/UnlockPremiumPatch.kt) | Opens leap content without a subscription. Community needs a server-side subscription. |
 
 ---
 
@@ -4161,6 +4322,36 @@ To make your own on a rooted phone:
 | <a id="zarchiver-edit-files-in-archives"></a>[**Edit files in archives**](patches/src/main/kotlin/app/morphe/patches/zarchiver/archives/EditArchiveFilesPatch.kt) | Saves changes to files in local ZIP, 7z, and TAR archives. Requires Android 6.0 or later. |
 | <a id="zarchiver-saved-passwords"></a>[**Saved passwords**](patches/src/main/kotlin/app/morphe/patches/zarchiver/passwords/SavedPasswordsPatch.kt) | Saves and reuses archive passwords. Requires Android 6.0 or later. |
 | <a id="zarchiver-unlock-themes"></a>[**Unlock themes**](patches/src/main/kotlin/app/morphe/patches/zarchiver/theme/UnlockThemesPatch.kt) | Enables six color themes in settings. |
+
+---
+
+## Zero Cleaner: clear cache (com.redsoft.zerocleaner)
+
+<img src="https://publicmetadata.co.uk/com.redsoft.zerocleaner" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 26.11.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="zero-cleaner-clear-cache-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/zerocleaner/misc/premium/UnlockPremiumPatch.kt) | Removes ads and upgrade prompts, and enables Turbo Mode and color customization. |
+
+---
+
+## zFont 3 - Emoji & Font Changer (com.htetznaing.zfont2)
+
+<img src="https://publicmetadata.co.uk/com.htetznaing.zfont2" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.9.2.2 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="zfont-3-emoji-font-changer-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/zfont/misc/premium/UnlockProPatch.kt) | Unlocks Pro features and removes ads. |
 
 ---
 
