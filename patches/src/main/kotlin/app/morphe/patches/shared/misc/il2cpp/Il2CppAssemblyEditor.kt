@@ -16,6 +16,7 @@ private const val ARM64_ABI = "arm64-v8a"
 private const val IL2CPP_LIBRARY_NAME = "libil2cpp.so"
 private const val IL2CPP_METADATA = "assets/bin/Data/Managed/Metadata/global-metadata.dat"
 private const val CONSTRUCTOR = ".ctor"
+private const val METHOD_SEARCH_BYTES = 0x1000
 
 internal const val GAME_ASSEMBLY = "Assembly-CSharp.dll"
 
@@ -23,8 +24,9 @@ internal class Il2CppAssemblyEditor(
     private val libraryBytes: ByteArray,
     private val metadata: Il2CppMetadata,
     private val assembly: String,
+    private val library: Il2CppLibrary = Il2CppLibrary(libraryBytes, metadata),
 ) {
-    private val library = Il2CppLibrary(libraryBytes, metadata)
+    fun inAssembly(name: String) = Il2CppAssemblyEditor(libraryBytes, metadata, name, library)
 
     fun topLevelType(name: String, namespace: String = "") = metadata.topLevelType(assembly, name, namespace)
 
@@ -48,6 +50,30 @@ internal class Il2CppAssemblyEditor(
             !it.isStatic && !it.isAbstract && it.name != CONSTRUCTOR && it.parameterCount == parameterCount &&
                 (bodyPattern == null || bodyPattern.matchesAt(libraryBytes, library.methodOffset(assembly, it)))
         }
+    }
+
+    fun patternOffsetInMethod(methodOffset: Int, pattern: MaskedPattern): Int =
+        (methodOffset until minOf(methodOffset + METHOD_SEARCH_BYTES, libraryBytes.size) step Arm64.INSTRUCTION_BYTES)
+            .firstOrNull { pattern.matchesAt(libraryBytes, it) }
+            ?: throw PatchException(
+                "${pattern.name} is not in the first $METHOD_SEARCH_BYTES bytes of the method at 0x${methodOffset.toString(16)}",
+            )
+
+    fun unusedMethodBody(type: Int, name: String, instructionCount: Int): Int {
+        val offset = methodOffset(type, name)
+        val available = library.exclusiveBodyBytes(offset)
+        val needed = instructionCount * Arm64.INSTRUCTION_BYTES
+        if (needed > available) {
+            throw PatchException("${metadata.typeName(type)}.$name has $available bytes, $needed are needed")
+        }
+        return offset
+    }
+
+    fun zeroFilledTailAddress(size: Int) = library.zeroFilledTailAddress(size)
+
+    fun loadAddress(register: Int, offset: Int, target: Long): IntArray {
+        val address = library.virtualAddress(offset)
+        return intArrayOf(Arm64.adrp(register, address, target), Arm64.addPageOffset(register, register, target))
     }
 
     fun readInstruction(offset: Int, index: Int = 0) = libraryBytes.readInt(offset + index * Arm64.INSTRUCTION_BYTES)

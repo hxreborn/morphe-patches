@@ -27,10 +27,15 @@ private const val PROGRAM_HEADER_OFFSET = 0x20
 private const val PROGRAM_HEADER_SIZE = 0x36
 private const val PROGRAM_HEADER_COUNT = 0x38
 private const val PROGRAM_TYPE_OFFSET = 0x00
+private const val PROGRAM_FLAGS_OFFSET = 0x04
 private const val PROGRAM_OFFSET = 0x08
 private const val PROGRAM_VIRTUAL_ADDRESS = 0x10
 private const val PROGRAM_FILE_SIZE = 0x20
+private const val PROGRAM_MEMORY_SIZE = 0x28
 private const val PROGRAM_TYPE_LOAD = 1
+private const val PROGRAM_FLAG_WRITE = 2
+private const val SMALLEST_PAGE_BYTES = 0x1000L
+private const val SHARED_SLOT_ALIGNMENT = 16L
 
 private const val RELOCATION_SIZE = 24
 private const val RELOCATION_INFO = 8
@@ -96,6 +101,35 @@ internal class Il2CppLibrary(private val bytes: ByteArray, private val metadata:
         throw PatchException("Address 0x${address.toString(16)} is outside every loaded segment")
     }
 
+    fun exclusiveBodyBytes(offset: Int): Int {
+        val address = virtualAddress(offset)
+        val references = relocationAddends.count { it == address }
+        if (references != 1) {
+            throw PatchException("The method at 0x${offset.toString(16)} is named by $references pointers instead of 1")
+        }
+        val next = relocationAddends.filter { it > address }.minOrNull()
+            ?: throw PatchException("No code pointer follows the method at 0x${offset.toString(16)}")
+        return (next - address).toInt()
+    }
+
+    fun zeroFilledTailAddress(size: Int): Long {
+        val programs = buffer.getLong(PROGRAM_HEADER_OFFSET).toInt()
+        val segmentEnd = (0 until buffer.getShort(PROGRAM_HEADER_COUNT))
+            .map { programs + it * buffer.getShort(PROGRAM_HEADER_SIZE) }
+            .filter {
+                buffer.getInt(it + PROGRAM_TYPE_OFFSET) == PROGRAM_TYPE_LOAD &&
+                    buffer.getInt(it + PROGRAM_FLAGS_OFFSET) and PROGRAM_FLAG_WRITE != 0
+            }
+            .maxOfOrNull { buffer.getLong(it + PROGRAM_VIRTUAL_ADDRESS) + buffer.getLong(it + PROGRAM_MEMORY_SIZE) }
+            ?: throw PatchException("libil2cpp.so has no writable segment")
+        val address = alignUp(segmentEnd, SHARED_SLOT_ALIGNMENT)
+        val available = alignUp(segmentEnd, SMALLEST_PAGE_BYTES) - address
+        if (available < size) {
+            throw PatchException("libil2cpp.so has $available zero-filled bytes after its last writable segment, $size are needed")
+        }
+        return address
+    }
+
     fun readInstruction(address: Long) = buffer.getInt(fileOffset(address))
 
     fun writeInstruction(address: Long, instruction: Int) {
@@ -127,7 +161,7 @@ internal class Il2CppLibrary(private val bytes: ByteArray, private val metadata:
         return matches.singleOrNull() ?: throw PatchException("libil2cpp.so holds ${matches.size} strings equal to $value")
     }
 
-    private fun virtualAddress(offset: Int): Long {
+    fun virtualAddress(offset: Int): Long {
         val programs = buffer.getLong(PROGRAM_HEADER_OFFSET).toInt()
         for (index in 0 until buffer.getShort(PROGRAM_HEADER_COUNT)) {
             val header = programs + index * buffer.getShort(PROGRAM_HEADER_SIZE)
@@ -139,6 +173,8 @@ internal class Il2CppLibrary(private val bytes: ByteArray, private val metadata:
         }
         throw PatchException("Offset 0x${offset.toString(16)} is outside every loaded segment")
     }
+
+    private fun alignUp(value: Long, alignment: Long) = (value + alignment - 1) and (alignment - 1).inv()
 
     private fun relocationSections(): List<Int> {
         val table = buffer.getLong(SECTION_HEADER_OFFSET).toInt()

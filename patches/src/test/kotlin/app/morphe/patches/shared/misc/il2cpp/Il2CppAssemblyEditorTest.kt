@@ -74,4 +74,23 @@ class Il2CppAssemblyEditorTest {
         assertEquals(beta.topLevelType("Gate"), beta.topLevelTypeDeclaring("Other", "IsOn"))
         assertFailsWith<PatchException> { editor(39).topLevelTypeDeclaring("IsOn") }
     }
+
+    @Test
+    fun `finds a pattern inside a method body and fails when the body lacks it`() {
+        val editor = editor(39)
+        val method = offsetOf(5)
+        editor.writeInstructions(method + 8, 0x11223344, 0x55667788)
+
+        assertEquals(method + 8, editor.patternOffsetInMethod(method, MaskedPattern("pair", "44 33 22 11 ?? ?? 66 55")))
+        assertFailsWith<PatchException> { editor.patternOffsetInMethod(method, MaskedPattern("absent", "de ad be ef")) }
+    }
+
+    @Test
+    fun `accepts an unused method body only when the routine fits before the next method`() {
+        val editor = editor(39)
+        val closure = editor.nestedTypeWithField(editor.topLevelType("Helper", "Util"), "internet")
+
+        assertEquals(offsetOf(7), editor.unusedMethodBody(closure, "d", 1))
+        assertFailsWith<PatchException> { editor.unusedMethodBody(closure, "d", 1_000_000) }
+    }
 }
