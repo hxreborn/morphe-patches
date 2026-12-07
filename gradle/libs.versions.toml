@@ -18,7 +18,7 @@ json = "20260814"
 androidx-annotation = "1.9.1"
 androidx-compose = "1.7.6"
 androidx-webkit = "1.16.0"
-kotlin-stdlib = "2.4.21"
+kotlin-stdlib = "2.5.0"
 animalsniffer = "2.0.1"
 gummy-bears = "0.16.0"
 
