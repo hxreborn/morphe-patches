@@ -23,6 +23,17 @@ private val STORE_CHECK_RESULT = MaskedPattern(
     """,
 )
 
+private val READ_NETWORK_REACHABILITY = MaskedPattern(
+    "read the network reachability",
+    """
+        e0 03 1f aa
+        ?? ?? ?? 94
+        ?? ?? ?? 34
+    """,
+)
+
+private const val NO_NETWORK_BRANCH_INDEX = 2
+
 @Suppress("unused")
 val playOfflinePatch = patch(
     name = "Play offline",
@@ -36,6 +47,10 @@ val playOfflinePatch = patch(
         editIl2Cpp {
             val internetChecker = topLevelType("InternetChecker")
             writeInstructions(instanceMethodOffset(internetChecker, 1, STORE_CHECK_RESULT), Arm64.NOP)
+
+            val checkStep = methodOffset(nestedTypeWithField(internetChecker, "forceCheck"), "MoveNext")
+            val readReachability = patternOffsetInMethod(checkStep, READ_NETWORK_REACHABILITY)
+            writeInstructions(readReachability + NO_NETWORK_BRANCH_INDEX * Arm64.INSTRUCTION_BYTES, Arm64.NOP)
 
             val internetWait = nestedTypeWithField(topLevelType("SplashScreenManager"), "internet")
             writeInstructions(instanceMethodOffset(internetWait, 0), Arm64.moveWideZero(0, 1), Arm64.RETURN)
