@@ -192,16 +192,16 @@ private fun restyleComposeSwitches() {
     val (travel, _, padding, width, height) = switch.instructionMatches
     passLiteralsThrough(
         switch.method,
-        travel.index to "thumbTravelDp",
-        width.index to "trackWidthDp",
-        height.index to "trackHeightDp",
+        travel.index to "$MATERIAL_SWITCHES->thumbTravelDp(F)F",
+        width.index to "$MATERIAL_SWITCHES->trackWidthDp(F)F",
+        height.index to "$MATERIAL_SWITCHES->trackHeightDp(F)F",
     )
 
     val track = ComposeSwitchTrackFingerprint.match()
     passLiteralsThrough(
         track.method,
-        track.instructionMatches[0].index to "trackWidthDp",
-        track.instructionMatches[1].index to "trackHeightDp",
+        track.instructionMatches[0].index to "$MATERIAL_SWITCHES->trackWidthDp(F)F",
+        track.instructionMatches[1].index to "$MATERIAL_SWITCHES->trackHeightDp(F)F",
     )
 
     val colors = switch.method.parameterTypes[5].toString()
@@ -314,7 +314,7 @@ private fun restyleThumbAndTrack(thumb: Match, colors: String, padding: MethodRe
             move-result-object v$thumbModifier
         """,
     )
-    passLiteralsThrough(method, thumbSize.index to "trackHeightDp")
+    passLiteralsThrough(method, thumbSize.index to "$MATERIAL_SWITCHES->trackHeightDp(F)F")
     replaceColor(method, thumbColorInit, thumbColorBridge)
     val trackModifier = (canvas.instruction as FiveRegisterInstruction).registerE
     method.addInstructions(
@@ -350,12 +350,12 @@ private fun passLiteralsThrough(
     method: MutableMethod,
     vararg literals: Pair<Int, String>,
 ) {
-    literals.sortedByDescending { it.first }.forEach { (index, dimension) ->
+    literals.sortedByDescending { it.first }.forEach { (index, target) ->
         val register = method.getInstruction<OneRegisterInstruction>(index).registerA
         method.addInstructions(
             index + 1,
             """
-                invoke-static/range { v$register .. v$register }, $MATERIAL_SWITCHES->$dimension(F)F
+                invoke-static/range { v$register .. v$register }, $target
                 move-result v$register
             """,
         )
