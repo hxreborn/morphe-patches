@@ -432,6 +432,12 @@ def finish(code, out=""):
     sys.exit(code)
 
 
+def http_error():
+    code = state["http_errors"].pop(0)
+    print(f"gh: Request failed (HTTP {code})", file=sys.stderr)
+    finish(1)
+
+
 if args[:1] == ["api"]:
     path, rest = args[1], args[2:]
     flags = [a for a in rest if a.startswith("--")]
@@ -441,6 +447,8 @@ if args[:1] == ["api"]:
         finish(1)
     expression = rest[rest.index("--jq") + 1]
     if re.fullmatch(r"repos/[\w.-]+/[\w.-]+/issues/\d+/timeline", path):
+        if state.get("http_errors") and not state.get("fail_post"):
+            http_error()
         if state.get("timeline_fails"):
             finish(1)
         if "actor.login" in expression:
@@ -456,7 +464,13 @@ if args[:1] == ["api"]:
         finish(0, "".join(f"{i}\n" for i, body in enumerate(state["bot_comments"], 1) if marker.group(1) in body))
     finish(1)
 if args[:2] == ["issue", "comment"] and re.fullmatch(r"\d+", args[2]) and "--repo" in args and "--body-file" in args:
-    state["posted"].append(open(args[args.index("--body-file") + 1]).read())
+    body = open(args[args.index("--body-file") + 1]).read()
+    if state.get("http_errors") and state.get("fail_post"):
+        if state.get("delivered"):
+            state["posted"].append(body)
+            state["bot_comments"].append(body)
+        http_error()
+    state["posted"].append(body)
     finish(0)
 finish(1)
 '''
@@ -495,7 +509,8 @@ def run_reply(body, state="closed", closing=(), bot_comments=(), labels=("app re
     with tempfile.TemporaryDirectory() as temp:
         temp = Path(temp)
         (temp / "bin").mkdir()
-        for name, source in (("gh", FAKE_REPLY_GH), ("git", FAKE_GIT)):
+        for name, source in (("gh", FAKE_REPLY_GH), ("git", FAKE_GIT),
+                             ("sleep", '#!/bin/sh\nprintf "%s\\n" "$1" >> "$RUNNER_TEMP/sleeps"\n')):
             (temp / "bin" / name).write_text(source)
             (temp / "bin" / name).chmod(0o755)
         (temp / "state.json").write_text(json.dumps({"calls": [], "posted": [], "closing": list(closing), "bot_comments": list(bot_comments), **SHAS, **extra}))
@@ -504,6 +519,8 @@ def run_reply(body, state="closed", closing=(), bot_comments=(), labels=("app re
                "RUNNER_TEMP": str(temp), "ISSUE": "7", "REPO": "hxreborn/morphe-patches", "STATE": state, "CLOSED_AT": closed_at}
         done = subprocess.run(["bash", "-eo", "pipefail", "-c", job_script("reply")], env=env, cwd=HERE.parent.parent, capture_output=True, text=True)
         final = json.loads((temp / "state.json").read_text())
+        sleeps = temp / "sleeps"
+        assert (sleeps.read_text().splitlines() if sleeps.exists() else []) == extra.get("expected_sleeps", [])
         return done.returncode, final["posted"], final["calls"]
 
 
@@ -550,6 +567,11 @@ REPLY_CASES = [
     ("a reply on an issue the review closed gets no reply", dict(body=CRASHING, closing=["-"], closers=[BOT_LOGIN], bot_comments=[REVIEW_CLOSED], labels=("bug",)), 0, None),
     ("a reply on a review-closed issue a person closed later gets the redirect", dict(body=CRASHING, closing=["-"], closers=[BOT_LOGIN, "maintainer"], bot_comments=[REVIEW_CLOSED], labels=("bug",)), 0, CLOSED_MARKER),
     ("a reply on an issue the bot closed without a review comment gets the redirect", dict(body=CRASHING, closing=["-"], closers=[BOT_LOGIN], labels=("bug",)), 0, CLOSED_MARKER),
+    ("two transient timeline errors recover", dict(body=ETA, http_errors=[502, 503], expected_sleeps=["2", "4"]), 0, CLOSED_MARKER),
+    ("a persistent timeline error stops after three attempts", dict(body=ETA, http_errors=[504] * 3, expected_sleeps=["2", "4"]), 1, None),
+    ("a forbidden timeline fails immediately", dict(body=ETA, http_errors=[403]), 1, None),
+    ("a transient post failure retries the reply", dict(body=ETA, fail_post=True, http_errors=[502], expected_sleeps=["2"]), 0, CLOSED_MARKER),
+    ("a delivered reply survives a gateway error without a duplicate", dict(body=ETA, fail_post=True, delivered=True, http_errors=[502], expected_sleeps=["2"]), 0, CLOSED_MARKER),
     ("a failing timeline lookup fails the job", dict(body=ETA, closing=[UNRELEASED_SHA], timeline_fails=True), 1, None),
     ("a failing tag lookup fails the job", dict(body=ETA, closing=[UNRELEASED_SHA], tag_fails=True), 128, None),
 ]
