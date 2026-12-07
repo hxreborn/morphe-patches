@@ -22,6 +22,7 @@ package hx.playback;
 
 import hx.loopback.DashServer;
 import org.assertj.core.api.Assertions;
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Test;
@@ -61,6 +62,36 @@ public final class ResourceListRewriterTest {
         JSONObject item = new JSONObject(rewritten).getJSONObject("data").getJSONArray("list").getJSONObject(0);
         Assertions.assertThat(item.getString("resourceLink"))
             .isEqualTo(DashServer.buildUrl("77", 0, 0, 1080, "https://origin.example.com/a.mp4", 0, null));
+    }
+
+    @Test
+    public void dropsItemsWithoutALinkOrResourceId() throws JSONException {
+        // given
+        String body = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":1,\"resolution\":480,"
+                + "\"resourceId\":\"r1\",\"resourceLink\":\"https://origin.example.com/a.mp4\"},{\"se\":1,\"ep\":1,"
+                + "\"resolution\":1080,\"resourceId\":\"0\",\"resourceLink\":\"\"}]}}";
+
+        // when
+        String rewritten = ResourceListRewriter.rewrite(body);
+
+        // then
+        JSONArray list = new JSONObject(rewritten).getJSONObject("data").getJSONArray("list");
+        Assertions.assertThat(list.length()).isEqualTo(1);
+        Assertions.assertThat(list.getJSONObject(0).getInt("resolution")).isEqualTo(480);
+    }
+
+    @Test
+    public void keepsAnItemWithoutALinkThatHasAResourceId() throws JSONException {
+        // given
+        String body = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":1,\"resolution\":1080,"
+                + "\"resourceId\":\"r2\",\"resourceLink\":\"\"}]}}";
+
+        // when
+        String rewritten = ResourceListRewriter.rewrite(body);
+
+        // then
+        Assertions.assertThat(new JSONObject(rewritten).getJSONObject("data").getJSONArray("list").length())
+            .isEqualTo(1);
     }
 
     @Test

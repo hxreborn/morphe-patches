@@ -85,13 +85,19 @@ public final class ClientAddressInterceptorTest {
 
     private static final String FREE_PLAY_INFO = "{\"data\":{\"cdnThrottleLevel\":0,\"streams\":[]}}";
 
-    private static final String NO_LINK_WARNING = "2 of 3 rows have no link with the client address withheld";
+    private static final String EMPTY_POSITION = "{\"data\":{\"list\":[]}}";
+
+    private static final String DUTCH_VIEWER_ADDRESS = "145\\.112\\.0\\.\\d+:443";
+
+    private static final String NO_LINK_WARNING = "2 of 3 rows have no link with every profile";
 
     private final ClassLoader loader = getClass().getClassLoader();
 
     private final List<String> addressesSent = new ArrayList<>();
 
     private final List<String> clientInfosSent = new ArrayList<>();
+
+    private final List<String> viewerAddressesSent = new ArrayList<>();
 
     private String laboratoryCountry = "";
 
@@ -513,7 +519,7 @@ public final class ClientAddressInterceptorTest {
 
         // then
         Assertions.assertThat(response.body().string()).isEqualTo(ROWS_WITHOUT_HD_LINKS);
-        Assertions.assertThat(ShadowLog.getLogs()).anyMatch((entry) -> entry.msg.endsWith(NO_LINK_WARNING));
+        Assertions.assertThat(ShadowLog.getLogs()).anyMatch((entry) -> entry.msg.contains(NO_LINK_WARNING));
     }
 
     @Test
@@ -566,6 +572,111 @@ public final class ClientAddressInterceptorTest {
         Assertions.assertThat(this.addressesSent).containsExactly(ClientAddressInterceptor.WITHHELD_ADDRESS);
     }
 
+    @Test
+    public void sendsNoViewerAddressWhileLinksAreIssued() throws IOException {
+        // when
+        send(RESOURCE_LIST, true, answering(200, LINKED_ROWS));
+
+        // then
+        Assertions.assertThat(this.viewerAddressesSent).containsExactly((String) null);
+    }
+
+    @Test
+    public void triesAViewerAddressWhenLinksAreWithheld() throws IOException {
+        // when
+        Response response = send(RESOURCE_LIST, true, withholdingLinksWithoutAViewerAddress(ROWS_WITHOUT_HD_LINKS));
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(LINKED_ROWS);
+        Assertions.assertThat(this.viewerAddressesSent).hasSize(2);
+        Assertions.assertThat(this.viewerAddressesSent.get(0)).isNull();
+        Assertions.assertThat(this.viewerAddressesSent.get(1)).matches(DUTCH_VIEWER_ADDRESS);
+    }
+
+    @Test
+    public void triesTheProfileThatIssuedLinksFirstOnTheNextRequest() throws IOException {
+        // given
+        Interceptor interceptor = proxy(true);
+        send(RESOURCE_LIST, interceptor, withholdingLinksWithoutAViewerAddress(ROWS_WITHOUT_HD_LINKS));
+        this.viewerAddressesSent.clear();
+
+        // when
+        send(RESOURCE_POSITION, interceptor, withholdingLinksWithoutAViewerAddress(ROWS_WITHOUT_HD_LINKS));
+
+        // then
+        Assertions.assertThat(this.viewerAddressesSent).singleElement().asString().matches(DUTCH_VIEWER_ADDRESS);
+    }
+
+    @Test
+    public void sendsTheLearnedViewerAddressWithPlayInfo() throws IOException {
+        // given
+        Interceptor interceptor = proxy(true);
+        send(RESOURCE_LIST, interceptor, withholdingLinksWithoutAViewerAddress(ROWS_WITHOUT_HD_LINKS));
+        this.viewerAddressesSent.clear();
+
+        // when
+        send(PLAY_INFO, interceptor, answering(200, FREE_PLAY_INFO));
+
+        // then
+        Assertions.assertThat(this.viewerAddressesSent).singleElement().asString().matches(DUTCH_VIEWER_ADDRESS);
+    }
+
+    @Test
+    public void triesEveryProfileOnceWhenLinksStayWithheld() throws IOException {
+        // when
+        Response response = send(RESOURCE_LIST, true, answering(200, ROWS_WITHOUT_HD_LINKS));
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(ROWS_WITHOUT_HD_LINKS);
+        Assertions.assertThat(this.viewerAddressesSent).hasSize(LinkProfile.values().length).doesNotHaveDuplicates();
+    }
+
+    @Test
+    public void triesAViewerAddressWhenAResourcePositionIsEmpty() throws IOException {
+        // when
+        Response response = send(RESOURCE_POSITION, true, withholdingLinksWithoutAViewerAddress(EMPTY_POSITION));
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(LINKED_ROWS);
+        Assertions.assertThat(this.viewerAddressesSent).hasSize(2);
+    }
+
+    @Test
+    public void sendsAPostToALinkEndpointOnce() throws IOException {
+        // when
+        send(post(RESOURCE_LIST), proxy(true), answering(200, ROWS_WITHOUT_HD_LINKS));
+
+        // then
+        Assertions.assertThat(this.viewerAddressesSent).containsExactly((String) null);
+    }
+
+    @Test
+    public void doesNotTryOtherProfilesForAPlayInfo() throws IOException {
+        // when
+        send(PLAY_INFO, true, answering(200, FREE_PLAY_INFO));
+
+        // then
+        Assertions.assertThat(this.viewerAddressesSent).containsExactly((String) null);
+    }
+
+    @Test
+    public void sendsNoViewerAddressWithOtherRequests() throws IOException {
+        // when
+        send(HOME_FEED, true, answering(200, FEED));
+
+        // then
+        Assertions.assertThat(this.viewerAddressesSent).containsOnlyNulls();
+    }
+
+    @Test
+    public void sendsNoViewerAddressWithoutPremium() throws IOException {
+        // when
+        send(RESOURCE_LIST, false, answering(200, LINKED_ROWS));
+
+        // then
+        Assertions.assertThat(this.viewerAddressesSent).containsOnlyNulls();
+    }
+
     private Response send(String url, boolean premiumUnlocked, Interceptor server) throws IOException {
         return send(url, proxy(premiumUnlocked), server);
     }
@@ -587,6 +698,7 @@ public final class ClientAddressInterceptorTest {
         Interceptor recorder = (chain) -> {
             this.addressesSent.add(chain.request().header(ClientAddressInterceptor.FORWARDED_FOR_HEADER));
             this.clientInfosSent.add(chain.request().header(ClientAddressInterceptor.CLIENT_INFO_HEADER));
+            this.viewerAddressesSent.add(chain.request().header(ClientAddressInterceptor.VIEWER_ADDRESS_HEADER));
             return server.intercept(chain);
         };
         OkHttpClient client = new OkHttpClient.Builder().addInterceptor(appAddress)
@@ -599,6 +711,13 @@ public final class ClientAddressInterceptorTest {
     private Interceptor proxy(boolean premiumUnlocked) {
         return (Interceptor) Proxy.newProxyInstance(this.loader, new Class<?>[] { Interceptor.class },
                 new ClientAddressInterceptor(premiumUnlocked, () -> this.laboratoryCountry));
+    }
+
+    private static Interceptor withholdingLinksWithoutAViewerAddress(String withheldBody) {
+        return (chain) -> {
+            boolean located = chain.request().header(ClientAddressInterceptor.VIEWER_ADDRESS_HEADER) != null;
+            return response(chain.request(), 200, located ? LINKED_ROWS : withheldBody);
+        };
     }
 
     private static Interceptor blockingTheAppAddress() {

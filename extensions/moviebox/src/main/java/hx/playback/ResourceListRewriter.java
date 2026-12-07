@@ -29,6 +29,8 @@ import org.json.JSONObject;
 
 public final class ResourceListRewriter {
 
+    private static final String NO_RESOURCE_ID = "0";
+
     private ResourceListRewriter() {
     }
 
@@ -41,6 +43,11 @@ public final class ResourceListRewriter {
             if (subjectId.isEmpty() || list == null) {
                 return body;
             }
+            int dropped = dropRowsWithoutResource(list);
+            if (dropped > 0) {
+                Log.w(Logs.TAG,
+                        "resource list " + subjectId + ": dropped " + dropped + " items without a link or resource id");
+            }
             int routed = 0;
             for (int i = 0; i < list.length(); i++) {
                 JSONObject item = list.optJSONObject(i);
@@ -49,11 +56,29 @@ public final class ResourceListRewriter {
                 }
             }
             Log.i(Logs.TAG, "resource list " + subjectId + ": routed " + routed + " of " + list.length() + " items");
-            return (routed > 0) ? root.toString() : body;
+            return (routed > 0 || dropped > 0) ? root.toString() : body;
         } catch (JSONException ex) {
             Log.w(Logs.TAG, "resource list not rewritten: " + ex.getMessage());
             return body;
         }
+    }
+
+    private static int dropRowsWithoutResource(JSONArray list) {
+        int dropped = 0;
+        for (int i = list.length() - 1; i >= 0; i--) {
+            JSONObject item = list.optJSONObject(i);
+            if (item != null && item.has("resourceLink") && item.optString("resourceLink").isEmpty()
+                    && !hasResourceId(item)) {
+                list.remove(i);
+                dropped++;
+            }
+        }
+        return dropped;
+    }
+
+    private static boolean hasResourceId(JSONObject item) {
+        String resourceId = item.optString("resourceId", "");
+        return !resourceId.isEmpty() && !NO_RESOURCE_ID.equals(resourceId);
     }
 
     private static boolean route(String subjectId, JSONObject item) throws JSONException {
