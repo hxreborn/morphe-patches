@@ -33,10 +33,10 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.overpeak.PatchSettings;
-
 @SuppressWarnings("unused")
 public final class CutsceneSkipButton implements View.OnAttachStateChangeListener {
+
+    private static final String LOG_TAG = "hxOverPeak";
 
     private static final String LABEL = "Skip";
 
@@ -87,7 +87,7 @@ public final class CutsceneSkipButton implements View.OnAttachStateChangeListene
         new CutsceneSkipButton(activity);
     }
 
-    private static long sharedSlotAddress() {
+    private static long sharedSlotOffset() {
         return 0;
     }
 
@@ -104,14 +104,14 @@ public final class CutsceneSkipButton implements View.OnAttachStateChangeListene
     private void poll() {
         try {
             if (this.signal == null) {
-                this.signal = SkipSignal.open(sharedSlotAddress());
+                this.signal = SkipSignal.locate(sharedSlotOffset());
             }
             if (this.signal != null) {
                 showWhileWindowOpen();
             }
             this.button.postDelayed(this.poll, POLL_INTERVAL_MS);
         } catch (IOException | ReflectiveOperationException ex) {
-            Log.w(PatchSettings.LOG_TAG, "Cannot read the cutscene skip signal", ex);
+            Log.w(LOG_TAG, "Cannot read the cutscene skip signal", ex);
             this.button.setVisibility(View.GONE);
         }
     }
@@ -133,7 +133,7 @@ public final class CutsceneSkipButton implements View.OnAttachStateChangeListene
         try {
             this.signal.requestSkip();
         } catch (ReflectiveOperationException ex) {
-            Log.w(PatchSettings.LOG_TAG, "Cannot request a cutscene skip", ex);
+            Log.w(LOG_TAG, "Cannot request a cutscene skip", ex);
         }
     }
 

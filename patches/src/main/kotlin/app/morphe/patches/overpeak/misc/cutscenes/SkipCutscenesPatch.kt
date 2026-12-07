@@ -128,7 +128,7 @@ val skipCutscenesPatch = patch(
         }
 
         mutableClassDefBy(EXTENSION_CLASS).replaceStub(
-            "sharedSlotAddress",
+            "sharedSlotOffset",
             2,
             """
                 const-wide v0, 0x${sharedSlot.toString(16)}L

@@ -67,7 +67,7 @@ final class SkipSignal {
         this.slotAddress = slotAddress;
     }
 
-    static SkipSignal open(long slotOffset) throws IOException, ReflectiveOperationException {
+    static SkipSignal locate(long slotOffset) throws IOException, ReflectiveOperationException {
         long base;
         try (BufferedReader maps = new BufferedReader(new FileReader(MAPS_PATH))) {
             base = libraryBase(maps);
