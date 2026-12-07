@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.aliexpress;
 
+import java.util.Set;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
@@ -40,6 +42,9 @@ public final class PatchSettings {
     private static final String RESULT_TIME_SUFFIX = ".result_time";
 
     private static final String CONFIRMED_TIME_SUFFIX = ".confirmed_time";
+
+    private static final Set<String> OFF_BY_DEFAULT = Set.of(AppliedPatches.COLLECT_DAILY_COINS,
+            AppliedPatches.USE_DAILY_SPIN);
 
     private static volatile SharedPreferences preferences;
 
@@ -154,7 +159,8 @@ public final class PatchSettings {
 
     public static boolean isEnabled(String key) {
         SharedPreferences stored = preferences;
-        return stored == null || stored.getBoolean(key, true);
+        boolean fallback = !OFF_BY_DEFAULT.contains(key);
+        return (stored != null) ? stored.getBoolean(key, fallback) : fallback;
     }
 
     public static void setEnabled(String key, boolean enabled) {

@@ -36,7 +36,7 @@ import org.robolectric.annotation.GraphicsMode;
 import app.hxreborn.extension.ultimea.equalizer.EqualizerFixtures;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 35, qualifiers = "mdpi")
+@Config(sdk = 36, qualifiers = "mdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class EqualizerGraphTest {
 

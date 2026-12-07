@@ -27,8 +27,12 @@ assert timeout_reason(request("needs info", comments=[asked(NOW - timedelta(days
 assert timeout_reason(request("needs info", comments=[asked(NOW - timedelta(days=2)), post("reporter", NOW)]), OWNER, NOW) is None
 assert timeout_reason(request("needs info", comments=[asked(NOW - timedelta(days=2), [post("reporter", NOW)])]), OWNER, NOW) is None
 assert timeout_reason(request("needs info", comments=[post("reporter", NOW - timedelta(days=3)), asked(NOW - timedelta(days=2))]), OWNER, NOW) == "needs-info"
-assert timeout_reason(request("needs info", comments=[asked(NOW - timedelta(days=3)), asked(NOW - timedelta(hours=1))]), OWNER, NOW) is None
-assert timeout_reason(request("needs info", comments=[asked(NOW - timedelta(days=3)), post(OWNER, NOW)]), OWNER, NOW) is None
+assert timeout_reason(request("needs info", comments=[asked(NOW - timedelta(days=3)), asked(NOW - timedelta(hours=1))]), OWNER, NOW) == "needs-info"
+assert timeout_reason(request("needs info", comments=[asked(NOW - timedelta(days=3)), post(OWNER, NOW)]), OWNER, NOW) == "needs-info"
+assert timeout_reason(request("needs info", comments=[asked(NOW - timedelta(days=5)), post("reporter", NOW - timedelta(days=4)),
+                                                      asked(NOW - timedelta(hours=1))]), OWNER, NOW) is None
+assert timeout_reason(request("needs info", comments=[asked(NOW - timedelta(days=5)), post("reporter", NOW - timedelta(days=4)),
+                                                      asked(NOW - timedelta(days=2))]), OWNER, NOW) == "needs-info"
 assert timeout_reason(request("needs info", updatedAt=(NOW - timedelta(days=2)).isoformat()), OWNER, NOW) == "needs-info"
 assert timeout_reason(request("needs info"), OWNER, NOW) is None
 assert timeout_reason(request("needs info", commentsComplete=False, comments=[asked(NOW - timedelta(days=2))]), OWNER, NOW) is None

@@ -5,6 +5,6 @@ dependencies {
     add("testImplementation", catalog.findLibrary("okhttp").get())
 }
 
-tasks.matching { it.name.startsWith("check") && it.name.endsWith("AarMetadata") }.configureEach {
+tasks.named { it.startsWith("check") && it.endsWith("AarMetadata") }.configureEach {
     enabled = false
 }

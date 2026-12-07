@@ -4,17 +4,19 @@
  */
 package app.morphe.patches.echogram.misc.premium
 
+import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
     name = "Unlock premium",
-    description = "Unlocks all premium features.",
+    description = "Unlocks premium features. Cloud Sync is not unlocked.",
 ) {
     dependsOn(removePairipProtectionPatch)
     compatibleWith(AppCompatibilities.ECHOGRAM)
@@ -23,19 +25,40 @@ val unlockPremiumPatch = patch(
         val (_, entitlementStore) = EntitlementSyncFingerprint.match().instructionMatches
         val premiumStateClass = entitlementStore.fieldReference.definingClass
 
-        premiumStateInitializerFingerprint(premiumStateClass).match().apply {
-            val (mutableStateFlowCall, _, asStateFlowCall) = instructionMatches
-            val mutableStateFlowFactory = mutableStateFlowCall.methodReference
-            val register = asStateFlowCall.getInstruction<FiveRegisterInstruction>().registerC
+        val premiumStateInitializer = premiumStateInitializerFingerprint(premiumStateClass).match()
+        val (mutableStateFlowCall, entitlementStateStore, asStateFlowCall, premiumStateStore) =
+            premiumStateInitializer.instructionMatches
+        val entitlementState = entitlementStateStore.fieldReference
+        val premiumState = premiumStateStore.fieldReference
 
-            method.addInstructions(
-                asStateFlowCall.index,
-                """
-                    sget-object v$register, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-                    invoke-static { v$register }, $mutableStateFlowFactory
-                    move-result-object v$register
-                """,
-            )
+        val syncCollectorClass = SyncEngineAttachFingerprint.originalMethod.definingClass
+        val syncCategoryClass = SyncCategoryFingerprint.originalMethod.definingClass
+        val syncUserFlow = syncUserFlowFingerprint(premiumState, syncCollectorClass).match()
+        val cloudSyncScreen = cloudSyncScreenFingerprint(premiumState, syncCategoryClass).match()
+        val premiumCacheWriter = premiumCacheWriterFingerprint(premiumState, entitlementState).match()
+
+        val (syncUserFlowRead) = syncUserFlow.instructionMatches
+        val (cloudSyncScreenRead) = cloudSyncScreen.instructionMatches
+        val (_, _, premiumCacheSourceRead) = premiumCacheWriter.instructionMatches
+
+        fun Match.readEntitlementState(premiumStateRead: Match.InstructionMatch) {
+            val register = premiumStateRead.getInstruction<OneRegisterInstruction>().registerA
+            method.replaceInstruction(premiumStateRead.index, "sget-object v$register, $entitlementState")
         }
+
+        syncUserFlow.readEntitlementState(syncUserFlowRead)
+        cloudSyncScreen.readEntitlementState(cloudSyncScreenRead)
+        premiumCacheWriter.readEntitlementState(premiumCacheSourceRead)
+
+        val mutableStateFlowFactory = mutableStateFlowCall.methodReference
+        val register = asStateFlowCall.getInstruction<FiveRegisterInstruction>().registerC
+        premiumStateInitializer.method.addInstructions(
+            asStateFlowCall.index,
+            """
+                sget-object v$register, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+                invoke-static { v$register }, $mutableStateFlowFactory
+                move-result-object v$register
+            """,
+        )
     }
 }

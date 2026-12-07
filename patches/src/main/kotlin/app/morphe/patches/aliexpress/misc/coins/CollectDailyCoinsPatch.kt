@@ -25,8 +25,8 @@ private fun Fingerprint.apiVersion() =
 @Suppress("unused")
 val collectDailyCoinsPatch: Patch = patch(
     name = "Collect daily coins",
-    description = "Checks in for Daily coins and completes browse tasks when the app opens.",
-    default = false,
+    description = "Checks in for Daily coins and completes browse tasks when the app opens. " +
+        "Starts after you turn it on in the Patches menu.",
 ) {
     dependsOn(aliexpressCollectDailyCoinsExtensionPatch)
     compatibleWith(AppCompatibilities.ALIEXPRESS)

@@ -24,10 +24,7 @@ import java.lang.reflect.Method;
 
 import org.junit.Assert;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.robolectric.RobolectricTestRunner;
 
-@RunWith(RobolectricTestRunner.class)
 public final class ProtectionCrashFilterTest {
 
     private static final String START_METHOD_NAME = "start";

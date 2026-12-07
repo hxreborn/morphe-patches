@@ -22,13 +22,27 @@ package app.hxreborn.extension.aliexpress.rewards;
 
 public enum RequestFailure {
 
-    SIGN_IN_NEEDED("Failed: not signed in"), CONNECTION("Failed: connection or server error"),
-    SCENE_NOT_FOUND("Failed: task scene not found");
+    SIGN_IN_NEEDED("Failed: not signed in", false), CONNECTION("Failed: connection or server error", false),
+    SCENE_NOT_FOUND("Failed: task scene not found", false),
+    IN_BACKGROUND("Stopped: the app stayed in the background", true),
+    TURNED_OFF("Stopped: turned off in the Patches menu", true);
 
     public final String summary;
 
-    RequestFailure(String summary) {
+    public final boolean stopped;
+
+    RequestFailure(String summary, boolean stopped) {
         this.summary = summary;
+        this.stopped = stopped;
+    }
+
+    public static boolean isStop(String summary) {
+        for (RequestFailure failure : values()) {
+            if (failure.stopped && failure.summary.equals(summary)) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }

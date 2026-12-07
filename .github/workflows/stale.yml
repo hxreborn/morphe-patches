@@ -66,6 +66,54 @@ jobs:
             echo "answered $ping"
           done
 
+  needs-info:
+    if: github.event_name != 'schedule' || github.event.schedule == '0 * * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/triage/replies.py
+            .github/actions/triage/issue_timeouts.py
+            .github/actions/triage/discussion_timeouts.py
+            .github/scripts/versions.py
+          sparse-checkout-cone-mode: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry-run || false }}
+        shell: bash
+        run: |
+          python3 .github/actions/triage/replies.py issue-needs-info-closed > "$RUNNER_TEMP/comment.md"
+          gh api graphql --paginate -f owner="${REPO%/*}" -f name="${REPO#*/}" -f query='query NeedsInfoIssues($owner: String!, $name: String!, $endCursor: String) {
+            repository(owner: $owner, name: $name) {
+              issues(first: 100, after: $endCursor, states: OPEN, labels: ["needs info"]) {
+                pageInfo { hasNextPage endCursor }
+                nodes {
+                  number author { login }
+                  labels(first: 100) { totalCount nodes { name } }
+                  timelineItems(last: 50, itemTypes: [LABELED_EVENT]) { nodes { ... on LabeledEvent { createdAt label { name } } } }
+                  comments(last: 100) { totalCount nodes { author { login } createdAt } }
+                }
+              }
+            }
+          }' | jq -s '[.[].data.repository.issues.nodes[]
+            | select(.labels.totalCount == (.labels.nodes | length) and .comments.totalCount == (.comments.nodes | length))
+            | {
+              number, author: (.author.login // ""),
+              labels: [.labels.nodes[] | {name}],
+              labelEvents: [.timelineItems.nodes[] | {label: .label.name, createdAt}],
+              comments: [.comments.nodes[] | {author: (.author.login // ""), createdAt}]
+            }]' > "$RUNNER_TEMP/issues.json"
+          python3 .github/actions/triage/issue_timeouts.py "$RUNNER_TEMP/issues.json" |
+          while read -r n; do
+            if [ "$DRY_RUN" = true ]; then echo "would close #$n"; continue; fi
+            gh issue comment "$n" --repo "$REPO" --body-file "$RUNNER_TEMP/comment.md" >/dev/null
+            gh issue close "$n" --repo "$REPO" --reason "not planned" >/dev/null
+            echo "closed #$n"
+          done
+
   stale:
     if: github.event_name != 'schedule' || github.event.schedule == '0 6 * * *'
     runs-on: ubuntu-latest
@@ -80,7 +128,7 @@ jobs:
       - id: replies
         shell: bash
         run: |
-          for reply in issue-stale issue-stale-closed issue-needs-info-closed; do
+          for reply in issue-stale issue-stale-closed; do
             printf '%s<<EOF\n%s\nEOF\n' "$reply" "$(python3 .github/actions/triage/replies.py "$reply")"
           done >> "$GITHUB_OUTPUT"
       - uses: actions/stale@v11
@@ -96,20 +144,6 @@ jobs:
           exempt-all-assignees: true
           exempt-all-milestones: true
           exempt-issue-labels: "needs info,app-update,in pre-release,in progress,bot-wrong,no-stale,P0,P1,confirmed"
-          operations-per-run: 30
-      - uses: actions/stale@v11
-        with:
-          debug-only: ${{ inputs.dry-run || false }}
-          only-labels: "needs info"
-          days-before-issue-stale: 3
-          days-before-issue-close: 0
-          stale-issue-label: "stale"
-          stale-issue-message: ${{ steps.replies.outputs.issue-needs-info-closed }}
-          close-issue-reason: not_planned
-          days-before-pr-stale: -1
-          days-before-pr-close: -1
-          exempt-all-assignees: true
-          exempt-issue-labels: "bot-wrong,app-update,in pre-release,in progress,no-stale,P0,P1,confirmed"
           operations-per-run: 30
 
   lock:

@@ -1,0 +1,11 @@
+rootProject.name = 'robolectric-sdks'
+
+dependencyResolutionManagement {
+    repositories {
+        google { content { includeGroupByRegex 'androidx\\..*' } }
+        mavenCentral()
+    }
+    versionCatalogs {
+        libs { from(files('../../../gradle/libs.versions.toml')) }
+    }
+}

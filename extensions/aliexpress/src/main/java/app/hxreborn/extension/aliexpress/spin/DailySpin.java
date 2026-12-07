@@ -66,12 +66,16 @@ public final class DailySpin {
         }
         String result = spinWhenAvailable(RewardRequests.languageAndCountry(), RewardRequests.currency());
         Log.i(PatchSettings.LOG_TAG, "Daily spin: " + result);
+        boolean stopped = RequestFailure.isStop(result);
+        if (stopped) {
+            spinStarted.set(false);
+        }
         boolean confirmed = NO_SPIN_LEFT.equals(result) || SpinResponses.isPrize(result);
         if (!confirmed && PatchSettings.confirmedToday(AppliedPatches.USE_DAILY_SPIN)) {
             return;
         }
         PatchSettings.saveLastResult(AppliedPatches.USE_DAILY_SPIN, result, confirmed);
-        if (!NO_SPIN_LEFT.equals(result) && !RequestFailure.SIGN_IN_NEEDED.summary.equals(result)) {
+        if (!NO_SPIN_LEFT.equals(result) && !RequestFailure.SIGN_IN_NEEDED.summary.equals(result) && !stopped) {
             RewardToast.show("Daily spin: " + result);
         }
     }
@@ -81,7 +85,8 @@ public final class DailySpin {
         if (homeParameters == null) {
             return UNKNOWN_REGION;
         }
-        Object homeResponse = RewardRequests.request(HOME_API, HOME_API_VERSION, homeParameters, HOME_ASAC);
+        Object homeResponse = RewardRequests.request(AppliedPatches.USE_DAILY_SPIN, HOME_API, HOME_API_VERSION,
+                homeParameters, HOME_ASAC);
         if (homeResponse instanceof RequestFailure) {
             return ((RequestFailure) homeResponse).summary;
         }
@@ -92,7 +97,7 @@ public final class DailySpin {
         if (!SpinResponses.spinAvailable(home)) {
             return NO_SPIN_LEFT;
         }
-        Object prizeResponse = RewardRequests.requestOnce(SPIN_API, SPIN_API_VERSION,
+        Object prizeResponse = RewardRequests.requestOnce(AppliedPatches.USE_DAILY_SPIN, SPIN_API, SPIN_API_VERSION,
                 parameters(languageAndCountry, currency, SPIN_ASAC), SPIN_ASAC);
         if (prizeResponse instanceof RequestFailure) {
             return ((RequestFailure) prizeResponse).summary;

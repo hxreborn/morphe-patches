@@ -27,6 +27,7 @@ import java.util.Locale;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.util.Log;
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -44,13 +45,15 @@ final class BrowseTasks {
 
     private static final String NO_TASKS_OPEN = "No browse tasks open";
 
+    private static final String COUNTDOWN_INTERRUPTED = "Browse tasks interrupted during a countdown";
+
     private static final String TASK_LIST_API = "mtop.aliexpress.interactive.task.delivery.query";
 
     private static final String TASK_API = "mtop.aliexpress.social.interactive.taskplatform.icon.query";
 
     private static final String COMPLETE_API = "mtop.aliexpress.interactive.task.process.complete";
 
-    private static final String RECOMMENDATIONS_API = "mtop.relationrecommend.AliexpressRecommend.recommend";
+    private static final String PRODUCT_FEED_API = "mtop.aliexpress.fc.gateway.campaign.data";
 
     private static final String PRODUCT_EVENT_API = "mtop.aliexpress.social.interactive.event.submit";
 
@@ -60,15 +63,21 @@ final class BrowseTasks {
 
     private static final String COINS_PROJECT_KEY = "llcvfnh8tuknrw80cgstljy4h2y7i1rh";
 
-    private static final String RECOMMENDATIONS_APP_ID = "31908";
+    private static final String PRODUCT_FEED_ID = "101003160003";
 
-    private static final String RECOMMENDATIONS_SOURCE = "golden_channel";
+    private static final String PRODUCT_FEED_GROUP = "campaign-data";
 
-    private static final String DEFAULT_RECOMMENDATIONS_LOCALE = "en_US";
+    private static final String PRODUCT_FEED_NAME = "index";
+
+    private static final String PRODUCT_FEED_BUSINESS_CODE = "ug";
+
+    private static final String COINS_PAGE_ID = "coin/index";
+
+    private static final String DEFAULT_LOCALE = "en_US";
 
     private static final String ANDROID_CLIENT = "android";
 
-    private static final String PRODUCT_EVENT_PLATFORM = "app";
+    private static final String APP_PLATFORM = "app";
 
     private static final String NO_ASAC = "";
 
@@ -96,16 +105,20 @@ final class BrowseTasks {
 
     private String failure;
 
+    private boolean stopped;
+
+    private boolean foundOpenTasks;
+
     private TaskScene scene;
 
     private BrowseTasks(String ttid) {
         this.ttid = ttid;
     }
 
-    static void completeAll() {
+    static boolean completeAll() {
         String ttid = ttid();
         if (ttid == null) {
-            return;
+            return true;
         }
         BrowseTasks tasks = new BrowseTasks(ttid);
         tasks.completeRounds();
@@ -114,9 +127,10 @@ final class BrowseTasks {
         PatchSettings.saveLastResult(AppliedPatches.BROWSE_TASKS, summary, tasks.failure == null);
         if (tasks.coins > 0) {
             RewardToast.show("Browse tasks, collected " + tasks.coins + " " + DailyCoins.COINS_EMOJI);
-        } else if (tasks.failure != null) {
+        } else if (tasks.failure != null && !tasks.stopped) {
             RewardToast.show(tasks.failure);
         }
+        return !tasks.stopped;
     }
 
     private void completeRounds() {
@@ -134,29 +148,42 @@ final class BrowseTasks {
         if (tasks == null) {
             return;
         }
+        this.foundOpenTasks |= !tasks.isEmpty();
         for (BrowseTask task : tasks) {
-            if (task instanceof ProductClickTask productTask) {
+            if (!(task instanceof ProductClickTask)) {
+                completeTimedRuns(task);
+            }
+        }
+        for (BrowseTask task : tasks) {
+            if (task instanceof ProductClickTask productTask && this.failure == null) {
                 completeProductClicks(productTask);
-                continue;
             }
-            int runs = Math.min(task.remaining, MAX_RUNS_PER_TASK);
-            for (int run = 0; run < runs && this.failure == null; run++) {
-                int collected = complete(task.instanceId);
-                if (collected < 0) {
-                    break;
-                }
-                this.coins += collected;
+        }
+    }
+
+    private void completeTimedRuns(BrowseTask task) {
+        int runs = Math.min(task.remaining, MAX_RUNS_PER_TASK);
+        for (int run = 0; run < runs && this.failure == null; run++) {
+            int collected = complete(task.instanceId);
+            if (collected < 0) {
+                return;
             }
+            this.coins += collected;
         }
     }
 
     private void completeProductClicks(ProductClickTask task) {
         int rounds = Math.min(task.remaining, MAX_RUNS_PER_TASK);
         int clicksRequired = task.clicksThroughRound(rounds);
-        List<String> productIds = recommendationProductIds();
+        Object feed = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, PRODUCT_FEED_API, PRODUCT_API_VERSION,
+                productFeedParameters(RewardRequests.languageAndCountry(), RewardRequests.currency()), NO_ASAC);
+        if (feed instanceof RequestFailure requestFailure) {
+            recordRequestFailure(requestFailure);
+            return;
+        }
+        List<String> productIds = BrowseTaskReplies.feedProductIds(feed, PRODUCT_FEED_ID);
         if (productIds.size() < clicksRequired) {
-            this.failure = "Browse tasks failed: expected " + clicksRequired + " recommended items, got "
-                    + productIds.size();
+            this.failure = "Browse tasks failed: expected " + clicksRequired + " products, got " + productIds.size();
             return;
         }
         int productIndex = 0;
@@ -164,7 +191,6 @@ final class BrowseTasks {
             int clicksThroughRound = task.clicksThroughRound(round);
             for (; productIndex < clicksThroughRound; productIndex++) {
                 if (!submitProductClick(task, productIds.get(productIndex), productIndex)) {
-                    this.failure = TASK_REJECTED;
                     return;
                 }
             }
@@ -178,6 +204,9 @@ final class BrowseTasks {
                 Log.w(PatchSettings.LOG_TAG, this.failure, ex);
                 return;
             }
+            if (this.failure != null) {
+                return;
+            }
             if (observed < expected) {
                 this.failure = "Browse tasks failed: expected product round " + expected + ", got " + observed;
                 return;
@@ -187,29 +216,35 @@ final class BrowseTasks {
     }
 
     private int awaitJoinedRounds(String instanceId, int expectedJoinedRounds) throws InterruptedException {
-        int attempt = 0;
-        while (true) {
-            Object taskList = RewardRequests.requestOnce(TASK_LIST_API, TASK_LIST_API_VERSION,
-                    taskListParameters(this.scene, this.ttid), this.scene.asac);
-            int joinedRounds = BrowseTaskReplies.joinedRounds(taskList, instanceId);
-            attempt++;
-            if (joinedRounds >= expectedJoinedRounds || attempt == PRODUCT_CONFIRMATION_ATTEMPTS) {
-                return joinedRounds;
+        int joinedRounds = -1;
+        for (int attempt = 0; attempt < PRODUCT_CONFIRMATION_ATTEMPTS && joinedRounds < expectedJoinedRounds;
+                attempt++) {
+            if (attempt > 0) {
+                Thread.sleep(PRODUCT_CONFIRMATION_DELAY_MS);
             }
-            Thread.sleep(PRODUCT_CONFIRMATION_DELAY_MS);
+            Object taskList = RewardRequests.requestOnce(AppliedPatches.COLLECT_DAILY_COINS, TASK_LIST_API,
+                    TASK_LIST_API_VERSION, taskListParameters(this.scene, this.ttid), this.scene.asac);
+            if (taskList instanceof RequestFailure requestFailure) {
+                recordRequestFailure(requestFailure);
+                return -1;
+            }
+            joinedRounds = BrowseTaskReplies.joinedRounds(taskList, instanceId);
         }
-    }
-
-    private List<String> recommendationProductIds() {
-        Object response = RewardRequests.request(RECOMMENDATIONS_API, PRODUCT_API_VERSION,
-                recommendationParameters(RewardRequests.languageAndCountry()), NO_ASAC);
-        return BrowseTaskReplies.recommendationProductIds(response);
+        return joinedRounds;
     }
 
     private boolean submitProductClick(ProductClickTask task, String productId, int placeIndex) {
-        Object response = RewardRequests.requestOnce(PRODUCT_EVENT_API, PRODUCT_API_VERSION,
-                productEventParameters(task, productId, placeIndex), NO_ASAC);
-        return BrowseTaskReplies.eventAccepted(response);
+        Object response = RewardRequests.requestOnce(AppliedPatches.COLLECT_DAILY_COINS, PRODUCT_EVENT_API,
+                PRODUCT_API_VERSION, productEventParameters(task, productId, placeIndex), NO_ASAC);
+        if (response instanceof RequestFailure requestFailure) {
+            recordRequestFailure(requestFailure);
+            return false;
+        }
+        if (!BrowseTaskReplies.eventAccepted(response)) {
+            this.failure = TASK_REJECTED;
+            return false;
+        }
+        return true;
     }
 
     private List<BrowseTask> requestOpenTasks() {
@@ -217,13 +252,13 @@ final class BrowseTasks {
             if (this.scene != null && this.scene != candidate) {
                 continue;
             }
-            Object taskList = RewardRequests.request(TASK_LIST_API, TASK_LIST_API_VERSION,
-                    taskListParameters(candidate, this.ttid), candidate.asac);
+            Object taskList = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, TASK_LIST_API,
+                    TASK_LIST_API_VERSION, taskListParameters(candidate, this.ttid), candidate.asac);
             if (taskList == RequestFailure.SCENE_NOT_FOUND) {
                 continue;
             }
-            if (taskList instanceof RequestFailure) {
-                this.failure = "Browse tasks " + ((RequestFailure) taskList).summary.toLowerCase(Locale.ROOT);
+            if (taskList instanceof RequestFailure requestFailure) {
+                recordRequestFailure(requestFailure);
                 return null;
             }
             List<BrowseTask> tasks = BrowseTaskReplies.openTasks(taskList);
@@ -239,15 +274,25 @@ final class BrowseTasks {
 
     private int complete(String instanceId) {
         String idemId = String.valueOf(System.currentTimeMillis());
-        JSONObject task = BrowseTaskReplies.openedTask(RewardRequests.requestOnce(TASK_API, taskApiVersion(),
-                taskParameters(instanceId, idemId), this.scene.asac));
+        Object opened = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, TASK_API, taskApiVersion(),
+                taskParameters(instanceId, idemId), this.scene.asac);
+        if (opened instanceof RequestFailure requestFailure) {
+            recordRequestFailure(requestFailure);
+            return -1;
+        }
+        JSONObject task = BrowseTaskReplies.openedTask(opened);
         if (task == null) {
+            if (!BrowseTaskReplies.taskCompleted(opened)) {
+                this.failure = TASK_REJECTED;
+            }
             return -1;
         }
         try {
             Thread.sleep(task.optInt("duration") * MS_PER_SECOND + COUNTDOWN_MARGIN_MS);
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
+            this.failure = COUNTDOWN_INTERRUPTED;
+            Log.w(PatchSettings.LOG_TAG, this.failure, ex);
             return -1;
         }
         String asac = task.optString("asac", "");
@@ -257,19 +302,29 @@ final class BrowseTasks {
         HashMap<String, String> parameters = taskParameters(instanceId, idemId);
         parameters.put("sceneId", task.optString("sceneId"));
         parameters.put("asac", asac);
-        int collected = BrowseTaskReplies
-            .collectedCoins(RewardRequests.requestOnce(COMPLETE_API, completeApiVersion(), parameters, asac));
+        Object completion = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, COMPLETE_API,
+                completeApiVersion(), parameters, asac);
+        if (completion instanceof RequestFailure requestFailure) {
+            recordRequestFailure(requestFailure);
+            return -1;
+        }
+        int collected = BrowseTaskReplies.collectedCoins(completion);
         if (collected < 0) {
             this.failure = TASK_REJECTED;
         }
         return collected;
     }
 
+    private void recordRequestFailure(RequestFailure failure) {
+        this.failure = "Browse tasks " + failure.summary.toLowerCase(Locale.ROOT);
+        this.stopped = failure.stopped;
+    }
+
     private String summary() {
         if (this.failure != null) {
             return (this.coins > 0) ? this.failure + " after " + this.coins + " coins" : this.failure;
         }
-        if (this.scene == null) {
+        if (!this.foundOpenTasks) {
             return NO_TASKS_OPEN;
         }
         return "Browse tasks collected " + this.coins + ((this.coins == 1) ? " coin" : " coins");
@@ -301,26 +356,43 @@ final class BrowseTasks {
         return parameters;
     }
 
-    static HashMap<String, String> recommendationParameters(String languageAndCountry) {
-        String locale = (languageAndCountry != null) ? languageAndCountry : DEFAULT_RECOMMENDATIONS_LOCALE;
+    static HashMap<String, String> productFeedParameters(String languageAndCountry, String currency) {
+        String locale = (languageAndCountry != null) ? languageAndCountry : DEFAULT_LOCALE;
         String[] parts = locale.split("_");
         if (parts.length != 2) {
-            locale = DEFAULT_RECOMMENDATIONS_LOCALE;
+            locale = DEFAULT_LOCALE;
             parts = locale.split("_");
         }
+        String country = parts[1];
         JSONObject parameters = new JSONObject();
         try {
-            parameters.put("clientType", ANDROID_CLIENT);
-            parameters.put("language", parts[0]);
-            parameters.put("locale", locale);
-            parameters.put("shading_query", "");
-            parameters.put("osf", RECOMMENDATIONS_SOURCE);
-            parameters.put("shipToCountry", parts[1]);
+            JSONObject feedSettings = new JSONObject();
+            feedSettings.put("currency", currency);
+            feedSettings.put("aeCurrency", currency);
+            feedSettings.put("aeRegion", country);
+            feedSettings.put("aeLocale", locale);
+            feedSettings.put("clientType", ANDROID_CLIENT);
+            feedSettings.put("pageId", COINS_PAGE_ID);
+            feedSettings.put("platform", APP_PLATFORM);
+            JSONObject resource = new JSONObject();
+            resource.put("id", PRODUCT_FEED_ID);
+            resource.put("resourceExpandInfo", feedSettings);
+            parameters.put("shipToCountry", country);
+            parameters.put("aeDevice", APP_PLATFORM);
+            parameters.put("osType", ANDROID_CLIENT);
+            parameters.put("platform", APP_PLATFORM);
+            parameters.put("aeLocale", locale);
+            parameters.put("aeRegion", country);
+            parameters.put("aeCurrency", currency);
+            parameters.put("businessCode", PRODUCT_FEED_BUSINESS_CODE);
+            parameters.put("pageId", COINS_PAGE_ID);
+            parameters.put("resources", new JSONArray().put(resource).toString());
         } catch (JSONException ex) {
             throw new IllegalStateException(ex);
         }
         HashMap<String, String> request = new HashMap<>();
-        request.put("appId", RECOMMENDATIONS_APP_ID);
+        request.put("fcGroup", PRODUCT_FEED_GROUP);
+        request.put("fcName", PRODUCT_FEED_NAME);
         request.put("params", parameters.toString());
         return request;
     }
@@ -334,7 +406,7 @@ final class BrowseTasks {
             throw new IllegalStateException(ex);
         }
         HashMap<String, String> parameters = new HashMap<>();
-        parameters.put("platform", PRODUCT_EVENT_PLATFORM);
+        parameters.put("platform", APP_PLATFORM);
         parameters.put("p1", PRODUCT_EVENT_SOURCE);
         parameters.put("eventType", PRODUCT_CLICK_EVENT_TYPE);
         parameters.put("itemId", productId);

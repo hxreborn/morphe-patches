@@ -1,10 +1,6 @@
 val catalog = rootProject.extensions.getByType<VersionCatalogsExtension>().named("libs")
 
 extensions.configure<com.android.build.api.dsl.LibraryExtension> {
-    defaultConfig {
-        buildConfigField("String", "BUNDLE_VERSION", "\"${project.version}\"")
-    }
-
     buildFeatures {
         buildConfig = true
     }
@@ -19,6 +15,6 @@ dependencies {
     add("testImplementation", catalog.findLibrary("okhttp").get())
 }
 
-tasks.matching { it.name.startsWith("check") && it.name.endsWith("AarMetadata") }.configureEach {
+tasks.named { it.startsWith("check") && it.endsWith("AarMetadata") }.configureEach {
     enabled = false
 }

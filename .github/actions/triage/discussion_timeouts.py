@@ -34,6 +34,9 @@ def timeout_reason(request, owner, now):
         return None
     if "needs info" in labels:
         thread_posts = list(posts(request))
+        reporter = request["author"]["login"]
+        last_reply = max((timestamp(post["createdAt"]) for post in thread_posts
+                          if (post.get("author") or {}).get("login") == reporter), default=None)
         asked = []
         for post in thread_posts:
             author = (post.get("author") or {}).get("login")
@@ -41,9 +44,9 @@ def timeout_reason(request, owner, now):
                                  and "<!-- app-request-bot" in post.get("body", ""))
             if author == owner or is_triage_request:
                 asked.append(timestamp(post["createdAt"]))
-        since = max(asked) if asked else timestamp(request["updatedAt"])
-        answered = any((post.get("author") or {}).get("login") == request["author"]["login"]
-                       and timestamp(post["createdAt"]) > since for post in thread_posts)
+        pending = [when for when in asked if last_reply is None or when > last_reply]
+        since = min(pending) if pending else timestamp(request["updatedAt"])
+        answered = bool(asked) and not pending
         if not answered and since <= now - NEEDS_INFO_TIMEOUT:
             return "needs-info"
     if "other bundle" in labels and last_owner_activity(request, owner) <= now - OTHER_BUNDLE_TIMEOUT:

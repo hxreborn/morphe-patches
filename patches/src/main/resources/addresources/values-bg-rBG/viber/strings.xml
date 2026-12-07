@@ -23,6 +23,7 @@
   <string name="hx_patch_name_disappearing_media_privacy">Поверителност на изчезващата мултимедия</string>
   <string name="hx_patch_name_enable_viber_plus_features">Включване на функциите на Viber Plus</string>
   <string name="hx_patch_name_explain_google_drive_errors">Обяснение на грешките в Google Drive</string>
+  <string name="hx_patch_name_fix_chat_time_after_draft">Поправка на часа на чата след чернова</string>
   <string name="hx_patch_name_filter_business_chats">Филтриране на бизнес чатовете</string>
   <string name="hx_patch_name_gmscore_support">Поддръжка на GmsCore</string>
   <string name="hx_patch_name_hide_ads">Скриване на рекламите</string>
@@ -31,6 +32,7 @@
   <string name="hx_patch_name_floating_navigation_bar">Плаваща лента за навигация</string>
   <string name="hx_patch_name_hide_navigation_buttons">Скриване на бутоните за навигация</string>
   <string name="hx_patch_name_hide_polish_message">Скриване на AI изглаждането на съобщения</string>
+  <string name="hx_patch_name_hide_viber_dating">Скриване на Viber Dating</string>
   <string name="hx_patch_name_hide_viber_out_and_channel_promotions">Скриване на рекламите за Viber Out и канали</string>
   <string name="hx_patch_name_ignore_accents_in_contact_search">Търсене на контакти без ударения</string>
   <string name="hx_patch_name_keep_deleted_messages">Запазване на изтритите съобщения</string>
@@ -54,10 +56,12 @@
   <string name="hx_patch_description_disappearing_media_privacy">Спира предупрежденията за снимки на екрана и известията за отваряне на изчезващи съобщения. Известията за отваряне се възобновяват, щом прочетеш по-ново съобщение в този чат.</string>
   <string name="hx_patch_description_enable_viber_plus_features">Включва иконите на приложението от Viber Plus и превключвателя за поверителност при писане. Значката Plus и Невидимият режим изискват платен абонамент.</string>
   <string name="hx_patch_description_explain_google_drive_errors">Показва как да оправиш грешките при архивиране и възстановяване в Google Drive, когато пачът \"Поддръжка на GmsCore\" не е приложен.</string>
+  <string name="hx_patch_description_fix_chat_time_after_draft">Връща часа на последното съобщение и мястото на чата в списъка, когато изтриеш чернова.</string>
   <string name="hx_patch_description_filter_business_chats">Филтрира избраните бизнес чатове след прочитане и премахва подканите за откриване във входящата кутия. Непрочетените чатове и чатовете с кодове за потвърждение остават видими.</string>
   <string name="hx_patch_description_gmscore_support">Влиза през GmsCore вместо през Google Play Services. Архивирането и възстановяването в Google Drive работят само с този пач. Изисква инсталиран GmsCore.</string>
   <string name="hx_patch_description_hide_more_screen_items">Скрива избрани елементи от главния екран и екрана Още.</string>
   <string name="hx_patch_description_hide_polish_message">Скрива бутона за AI изглаждане на съобщението над полето за писане.</string>
+  <string name="hx_patch_description_hide_viber_dating">Скрива Viber Dating от Настройки и банера за запознанства в Чатове и задава иконата за запознанства в горната лента на Скриване по подразбиране.</string>
   <string name="hx_patch_description_hide_viber_out_and_channel_promotions">Скрива банерите и въведението на Viber Out в раздела Обаждания и предложенията за канали и ботове в списъка с чатове.</string>
   <string name="hx_patch_description_hide_ads">Скрива рекламите в списъка с чатове, екрана Още, Акценти, търсенето и след обаждания.</string>
   <string name="hx_patch_description_hide_image_remix">Скрива действията Remix и въвеждащия прозорец на Remix при изображенията.</string>

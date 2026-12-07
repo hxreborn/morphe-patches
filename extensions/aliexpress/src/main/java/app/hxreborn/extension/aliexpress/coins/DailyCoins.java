@@ -49,20 +49,38 @@ public final class DailyCoins {
 
     private static final AtomicBoolean checkInStarted = new AtomicBoolean();
 
+    private static final AtomicBoolean browseStarted = new AtomicBoolean();
+
+    private static volatile boolean checkedIn;
+
     private DailyCoins() {
     }
 
     public static void checkIn() {
-        if (!PatchSettings.collectDailyCoins() || !checkInStarted.compareAndSet(false, true)) {
+        if (!PatchSettings.collectDailyCoins()) {
             return;
         }
-        if (collectCheckIn() != CheckInOutcome.NOT_SIGNED_IN) {
-            new Thread(BrowseTasks::completeAll, BROWSE_TASKS_THREAD).start();
+        if (checkInStarted.compareAndSet(false, true)) {
+            CheckInOutcome outcome = collectCheckIn();
+            if (outcome.stopped()) {
+                checkInStarted.set(false);
+                return;
+            }
+            checkedIn = outcome != CheckInOutcome.NOT_SIGNED_IN;
+        }
+        if (checkedIn && browseStarted.compareAndSet(false, true)) {
+            new Thread(DailyCoins::completeBrowseTasks, BROWSE_TASKS_THREAD).start();
+        }
+    }
+
+    private static void completeBrowseTasks() {
+        if (!BrowseTasks.completeAll()) {
+            browseStarted.set(false);
         }
     }
 
     private static CheckInOutcome collectCheckIn() {
-        Object response = RewardRequests.request(CHECK_IN_API, CHECK_IN_API_VERSION,
+        Object response = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, CHECK_IN_API, CHECK_IN_API_VERSION,
                 checkInParameters(System.currentTimeMillis()), CHECK_IN_ASAC);
         CheckInOutcome outcome = CheckInOutcome.of(response);
         Log.i(PatchSettings.LOG_TAG, "Daily coins check-in: " + outcome);
@@ -74,8 +92,8 @@ public final class DailyCoins {
         String toast = (outcome == CheckInOutcome.COLLECTED) ? "Daily coins, collected " + COINS_EMOJI
                 : "Daily coins: " + summary;
         if (outcome == CheckInOutcome.COLLECTED) {
-            Object signList = RewardRequests.request(SIGN_LIST_API, CHECK_IN_API_VERSION,
-                    signListParameters(RewardRequests.currency()), CHECK_IN_ASAC);
+            Object signList = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, SIGN_LIST_API,
+                    CHECK_IN_API_VERSION, signListParameters(RewardRequests.currency()), CHECK_IN_ASAC);
             int coins = CheckInRewards.collectedCoins(signList);
             if (coins > 0) {
                 summary = CheckInRewards.collectedSummary(coins, signList);
@@ -83,7 +101,8 @@ public final class DailyCoins {
             }
         }
         PatchSettings.saveLastResult(AppliedPatches.COLLECT_DAILY_COINS, summary, confirmed);
-        if (outcome != CheckInOutcome.ALREADY_COLLECTED && outcome != CheckInOutcome.NOT_SIGNED_IN) {
+        if (outcome != CheckInOutcome.ALREADY_COLLECTED && outcome != CheckInOutcome.NOT_SIGNED_IN
+                && !outcome.stopped()) {
             RewardToast.show(toast);
         }
         return outcome;

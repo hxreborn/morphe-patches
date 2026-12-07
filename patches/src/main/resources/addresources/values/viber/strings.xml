@@ -23,6 +23,7 @@
   <string name="hx_patch_name_disappearing_media_privacy">Disappearing media privacy</string>
   <string name="hx_patch_name_enable_viber_plus_features">Enable Viber Plus features</string>
   <string name="hx_patch_name_explain_google_drive_errors">Explain Google Drive errors</string>
+  <string name="hx_patch_name_fix_chat_time_after_draft">Fix chat time after draft</string>
   <string name="hx_patch_name_filter_business_chats">Filter business chats</string>
   <string name="hx_patch_name_gmscore_support">GmsCore support</string>
   <string name="hx_patch_name_hide_ads">Hide ads</string>
@@ -31,6 +32,7 @@
   <string name="hx_patch_name_hide_more_screen_items">Hide More screen items</string>
   <string name="hx_patch_name_hide_navigation_buttons">Hide navigation buttons</string>
   <string name="hx_patch_name_hide_polish_message">Hide Polish message</string>
+  <string name="hx_patch_name_hide_viber_dating">Hide Viber Dating</string>
   <string name="hx_patch_name_hide_viber_out_and_channel_promotions">Hide Viber Out and channel promotions</string>
   <string name="hx_patch_name_ignore_accents_in_contact_search">Ignore accents in contact search</string>
   <string name="hx_patch_name_keep_deleted_messages">Keep deleted messages</string>
@@ -54,10 +56,12 @@
   <string name="hx_patch_description_disappearing_media_privacy">Stops screenshot alerts and opening reports for disappearing messages. Opening reports resume once you read a newer message in that chat.</string>
   <string name="hx_patch_description_enable_viber_plus_features">Enables Viber Plus app icons and the typing privacy switch. The Plus badge and Invisible Mode need a paid subscription.</string>
   <string name="hx_patch_description_explain_google_drive_errors">Shows how to fix Google Drive backup and restore errors when GmsCore support is not applied.</string>
+  <string name="hx_patch_description_fix_chat_time_after_draft">Restores a chat\'s last message time and list position when you delete its draft.</string>
   <string name="hx_patch_description_filter_business_chats">Filters selected business chats after reading and removes inbox discovery prompts. Shows unread chats and verification-code chats.</string>
   <string name="hx_patch_description_gmscore_support">Signs in through GmsCore instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires GmsCore to be installed.</string>
   <string name="hx_patch_description_hide_more_screen_items">Hides selected entries from the main screen and More screen.</string>
   <string name="hx_patch_description_hide_polish_message">Hides the AI Polish message button above the message input.</string>
+  <string name="hx_patch_description_hide_viber_dating">Hides the Viber Dating entry in Settings and the Start dating banner in Chats, and sets the top bar dating icon to Hide by default.</string>
   <string name="hx_patch_description_hide_viber_out_and_channel_promotions">Hides the Viber Out banners and intro on the Calls tab and the channel and bot suggestions in the chat list.</string>
   <string name="hx_patch_description_floating_navigation_bar">Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.</string>
   <string name="hx_patch_description_hide_ads">Hides ads in the chat list, the More screen, Explore, search and after calls.</string>

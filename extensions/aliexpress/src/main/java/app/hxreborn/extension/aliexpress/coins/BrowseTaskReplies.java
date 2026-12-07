@@ -49,8 +49,6 @@ final class BrowseTaskReplies {
 
     private static final String PRODUCT_CLICK_COMPONENT_QUERY = "componentType=productClick";
 
-    private static final String PRODUCT_ID_SEPARATOR = ";";
-
     private BrowseTaskReplies() {
     }
 
@@ -110,6 +108,12 @@ final class BrowseTaskReplies {
         return task;
     }
 
+    static boolean taskCompleted(Object iconReply) {
+        JSONObject reply = json(iconReply);
+        JSONObject task = (reply != null) ? reply.optJSONObject("result") : null;
+        return task != null && task.optInt("instanceStatus") == COMPLETED_STATUS;
+    }
+
     static int collectedCoins(Object completeReply) {
         JSONObject reply = json(completeReply);
         JSONObject result = (reply != null) ? reply.optJSONObject("result") : null;
@@ -128,34 +132,25 @@ final class BrowseTaskReplies {
         return coins;
     }
 
-    static List<String> recommendationProductIds(Object recommendationReply) {
-        JSONObject reply = json(recommendationReply);
-        JSONArray results = (reply != null) ? reply.optJSONArray("result") : null;
+    static List<String> feedProductIds(Object feedReply, String feedId) {
+        JSONObject reply = json(feedReply);
+        JSONObject values = (reply != null) ? reply.optJSONObject("resultValue") : null;
+        JSONObject feed = (values != null) ? values.optJSONObject(feedId) : null;
+        JSONArray pages = (feed != null) ? feed.optJSONArray("data") : null;
         Set<String> productIds = new LinkedHashSet<>();
-        for (int resultIndex = 0; results != null && resultIndex < results.length(); resultIndex++) {
-            JSONObject recommendation = results.optJSONObject(resultIndex);
-            JSONArray queries = (recommendation != null) ? recommendation.optJSONArray("querys") : null;
-            for (int queryIndex = 0; queries != null && queryIndex < queries.length(); queryIndex++) {
-                JSONObject query = queries.optJSONObject(queryIndex);
-                JSONObject traceInfo = (query != null) ? query.optJSONObject("traceInfo") : null;
-                JSONObject trackingFields = (traceInfo != null) ? traceInfo.optJSONObject("utLogMap") : null;
-                if (trackingFields == null) {
-                    continue;
+        for (int pageIndex = 0; pages != null && pageIndex < pages.length(); pageIndex++) {
+            JSONObject page = pages.optJSONObject(pageIndex);
+            JSONObject content = (page != null) ? page.optJSONObject("data") : null;
+            JSONArray items = (content != null) ? content.optJSONArray("itemList") : null;
+            for (int itemIndex = 0; items != null && itemIndex < items.length(); itemIndex++) {
+                JSONObject item = items.optJSONObject(itemIndex);
+                long productId = (item != null) ? item.optLong("mainId") : 0;
+                if (productId > 0) {
+                    productIds.add(String.valueOf(productId));
                 }
-                for (String productId : trackingFields.optString("recall_trigger_list").split(PRODUCT_ID_SEPARATOR)) {
-                    addProductId(productIds, productId);
-                }
-                addProductId(productIds, trackingFields.optString("q2i_itemId"));
-                addProductId(productIds, trackingFields.optString("tailorQ2iItemId"));
             }
         }
         return new ArrayList<>(productIds);
-    }
-
-    private static void addProductId(Set<String> productIds, String productId) {
-        if (!productId.isEmpty()) {
-            productIds.add(productId);
-        }
     }
 
     static boolean eventAccepted(Object eventReply) {

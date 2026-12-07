@@ -1,0 +1,29 @@
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
+gradle.projectsEvaluated {
+    gradle.rootProject.subprojects.findAll { it.path == ':patches' || it.path.startsWith(':extensions:') }.each { module ->
+        module.tasks.register('resolveValidationDependencies') {
+            doLast {
+                def lint = module.tasks.findByName('lintAnalyzeRelease')
+                if (lint != null) {
+                    lint.lintRuleJars.files
+                    lint.lintTool.classpath.files
+                }
+                module.configurations.findAll { configuration ->
+                    def name = configuration.name
+                    if (!configuration.canBeResolved) return false
+                    if (module.path == ':patches') {
+                        return name in ['animalsniffer', 'signature', 'patcherProvidedClasspath', 'kotlinBuildToolsApiClasspath', 'kotlinCompilerClasspath'] ||
+                            name.startsWith('kotlinCompilerPluginClasspath') ||
+                            name ==~ /(?i)(test|tools)?(compileClasspath|runtimeClasspath|annotationProcessor)/
+                    }
+                    name in ['checkstyle', 'lintClassPath'] || name ==~ /(debug|release)(UnitTest|TestFixtures)?(Compile|Runtime)Classpath/
+                }.each { configuration ->
+                    configuration.incoming.artifactView {
+                        componentFilter { it instanceof ModuleComponentIdentifier }
+                    }.files.files
+                }
+            }
+        }
+    }
+}

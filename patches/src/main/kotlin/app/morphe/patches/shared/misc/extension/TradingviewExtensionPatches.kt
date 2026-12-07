@@ -27,3 +27,7 @@ internal val tradingviewDisableAnalyticsExtensionPatch = patch {
 internal val tradingviewUnlockChartFeaturesExtensionPatch = patch {
     extendWith("extensions/hxreborn/tradingview-unlock-chart-features.mpe")
 }
+
+internal val tradingviewHideWatchlistBarExtensionPatch = patch {
+    extendWith("extensions/hxreborn/tradingview-hide-watchlist-bar.mpe")
+}

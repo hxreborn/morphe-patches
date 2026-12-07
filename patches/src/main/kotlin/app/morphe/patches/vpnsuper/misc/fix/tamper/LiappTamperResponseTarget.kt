@@ -26,6 +26,16 @@ internal object LiappTamperResponseTarget {
                 "ff c3 01 d1 c1 03 00 b0 f5 5b 01 a9 d5 03 00 90 fe 1b 00 f9 f7 63 02 a9 f7 03 00 2a",
                 "e0 03 1f 2a c0 03 5f d6 f5 5b 01 a9 d5 03 00 90 fe 1b 00 f9 f7 63 02 a9 f7 03 00 2a",
             ),
+            NativeCheck(
+                "assetDigestSeed",
+                "02 4c 4d b9 01 48 4d b9 41 00 01 4a 01 38 0d b9",
+                "61 46 96 52 e1 fa b0 72 1f 20 03 d5 01 38 0d b9",
+            ),
+            NativeCheck(
+                "assetDigestFold",
+                "43 10 40 b9 01 38 4d b9 42 18 40 b9 61 00 01 4a 21 00 02 4a 01 38 0d b9",
+                "43 10 40 b9 01 38 4d b9 42 18 40 b9 61 00 01 4a 21 00 02 4a 1f 20 03 d5",
+            ),
         ),
     )
 
