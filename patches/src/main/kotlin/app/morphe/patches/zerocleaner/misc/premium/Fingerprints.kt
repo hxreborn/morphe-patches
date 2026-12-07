@@ -84,3 +84,17 @@ internal fun adInitializationFingerprint(premiumState: FieldReference) = Fingerp
         ),
     ),
 )
+
+internal object ConsentResultFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
+        string("ALLOWED_TEMPORARY"),
+        fieldAccess(definingClass = "this", opcode = Opcode.SPUT_OBJECT),
+        string("DENIED"),
+        fieldAccess(definingClass = "this", opcode = Opcode.SPUT_OBJECT),
+    ),
+)
+
+internal fun consentResultDecisionFingerprint(consentDenied: FieldReference) = Fingerprint(
+    filters = listOf(fieldAccess(reference = consentDenied, opcode = Opcode.SGET_OBJECT)),
+)

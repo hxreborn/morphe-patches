@@ -19,7 +19,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 @Suppress("unused")
 val unlockPremiumPatch = patch(
     name = "Unlock premium",
-    description = "Removes ads and enables Turbo Mode and color customization.",
+    description = "Removes ads and upgrade prompts, and enables Turbo Mode and color customization.",
 ) {
     compatibleWith(AppCompatibilities.ZERO_CLEANER)
     dependsOn(removePairipProtectionPatch)
@@ -40,6 +40,10 @@ val unlockPremiumPatch = patch(
         val initialPremiumStateRegister =
             initialPremiumState.getInstruction<TwoRegisterInstruction>().registerA
         val adInitialization = adInitializationFingerprint(premiumState).match()
+        val (_, consentAllowedTemporary, _, consentDenied) = ConsentResultFingerprint.match().instructionMatches
+        val consentResultDecision = consentResultDecisionFingerprint(consentDenied.fieldReference).match()
+        val consentDeniedRead = consentResultDecision.instructionMatches.single()
+        val consentResultRegister = consentDeniedRead.getInstruction<OneRegisterInstruction>().registerA
 
         premiumStateRead.method.addInstruction(premiumStateValue.index, "const/4 v$premiumRegister, 0x1")
         premiumStateInitializer.method.addInstructions(
@@ -54,5 +58,9 @@ val unlockPremiumPatch = patch(
             "sget-object v$premiumStateRegister, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;",
         )
         adInitialization.method.returnEarly()
+        consentResultDecision.method.replaceInstruction(
+            consentDeniedRead.index,
+            "sget-object v$consentResultRegister, ${consentAllowedTemporary.fieldReference}",
+        )
     }
 }
