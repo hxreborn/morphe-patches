@@ -1,12 +1,11 @@
 import { appendFileSync } from 'node:fs'
-import semanticRelease from 'semantic-release'
 
-const release = await semanticRelease()
-if (release?.nextRelease?.version) {
-  appendFileSync(process.env.GITHUB_OUTPUT, [
-    'new_release_published=true',
-    `new_release_git_tag=${release.nextRelease.gitTag}`,
-    `last_release_git_tag=${release.lastRelease?.gitTag ?? ''}`,
+export function publish(_config, { env, nextRelease, lastRelease }) {
+  appendFileSync(env.GITHUB_OUTPUT, [
+    'new_release_tagged=true',
+    `new_release_git_tag=${nextRelease.gitTag}`,
+    `last_release_git_tag=${lastRelease.gitTag ?? ''}`,
     '',
   ].join('\n'))
+  return false
 }
