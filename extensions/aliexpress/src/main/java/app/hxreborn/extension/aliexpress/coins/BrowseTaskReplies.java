@@ -81,21 +81,20 @@ final class BrowseTaskReplies {
             return null;
         }
         String instanceId = material.optString("taskInstanceId", null);
-        int remaining = material.optInt("timesLimit") - material.optInt("timesJoined");
-        if (instanceId == null || remaining <= 0) {
+        if (instanceId == null || material.optInt("timesLimit") <= material.optInt("timesJoined")) {
             return null;
         }
         int type = material.optInt("type", UNKNOWN_TASK_TYPE);
         if (type == BROWSE_TASK_TYPE && APP_COMPONENT.equals(behavior.optString("componentType"))
                 && behavior.optInt("time") > 0) {
-            return new BrowseTask(instanceId, remaining);
+            return new BrowseTask(instanceId, material);
         }
         String url = behavior.optString("url");
         if (type != PRODUCT_CLICK_TASK_TYPE || !url.contains(PRODUCT_CLICK_ROUTE)
                 || !url.contains(PRODUCT_CLICK_COMPONENT_QUERY)) {
             return null;
         }
-        return ProductClickTask.fromMaterial(instanceId, remaining, material);
+        return ProductClickTask.fromMaterial(instanceId, material);
     }
 
     static JSONObject openedTask(Object iconReply) {

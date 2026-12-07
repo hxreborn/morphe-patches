@@ -66,6 +66,18 @@ public class BrowseTaskRepliesTest {
         Assert.assertEquals(1, tasks.get(1).remaining);
     }
 
+    @Test
+    public void taskProgressNamesTheTaskAndCountsRounds() {
+        String titled = material("101", 0, TIMED_BROWSE, 1, 2, 0).replaceFirst("\\{",
+                "{\"mainTitle\":\"Explore sponsored items\\\\n\",");
+        List<BrowseTask> tasks = BrowseTaskReplies
+            .openTasks(taskList(titled, material("102", 0, TIMED_BROWSE, 0, 1, 0)));
+
+        Assert.assertEquals("Explore sponsored items 1/2", tasks.get(0).progressAfter(0));
+        Assert.assertEquals("Explore sponsored items 2/2", tasks.get(0).progressAfter(1));
+        Assert.assertEquals("Browse task 0/1", tasks.get(1).progressAfter(0));
+    }
+
     private static String productMaterial(int type, String behavior, int progress) {
         return "{\"taskInstanceId\":\"401\",\"taskId\":\"1722001\",\"type\":" + type + ",\"behaviorConfig\":\""
                 + behavior + "\",\"countThreshold\":3,\"currentProgress\":" + progress + ",\"interestNum\":5,"

@@ -98,9 +98,32 @@ public class RewardRequestsTest {
     }
 
     @Test
+    public void browseRequestInTheBackgroundPausesAfterTheReturnGrace() {
+        setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED);
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(AppliedPatches.COLLECT_DAILY_COINS, true);
+
+        Object response = RewardRequests.requestInFront(AppliedPatches.COLLECT_DAILY_COINS, "api", "1.0",
+                new HashMap<>(), "");
+
+        Assert.assertEquals(RequestFailure.PAUSED, response);
+    }
+
+    @Test
+    public void browseRequestInFrontStillHonoursTheSwitch() {
+        setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND);
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(AppliedPatches.COLLECT_DAILY_COINS, false);
+
+        Assert.assertEquals(RequestFailure.TURNED_OFF, RewardRequests.requestOnceInFront(
+                AppliedPatches.COLLECT_DAILY_COINS, "api", "1.0", new HashMap<>(), ""));
+    }
+
+    @Test
     public void stopSummariesAreRecognized() {
         Assert.assertTrue(RequestFailure.isStop(RequestFailure.TURNED_OFF.summary));
         Assert.assertTrue(RequestFailure.isStop(RequestFailure.IN_BACKGROUND.summary));
+        Assert.assertTrue(RequestFailure.isStop(RequestFailure.PAUSED.summary));
         Assert.assertFalse(RequestFailure.isStop(RequestFailure.SIGN_IN_NEEDED.summary));
     }
 

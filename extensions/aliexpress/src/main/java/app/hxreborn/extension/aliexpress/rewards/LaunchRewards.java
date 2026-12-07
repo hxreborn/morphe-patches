@@ -24,6 +24,10 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import android.app.Application;
+
+import app.hxreborn.extension.aliexpress.PatchSettings;
+
 @SuppressWarnings("unused")
 public final class LaunchRewards {
 
@@ -32,12 +36,22 @@ public final class LaunchRewards {
 
     private static final AtomicBoolean queued = new AtomicBoolean();
 
+    private static final AtomicBoolean watchingReturns = new AtomicBoolean();
+
     private LaunchRewards() {
     }
 
     public static void runOnLaunch() {
+        watchReturns();
         if (queued.compareAndSet(false, true)) {
             worker.execute(LaunchRewards::collect);
+        }
+    }
+
+    private static void watchReturns() {
+        if (PatchSettings.applicationContext() instanceof Application application
+                && watchingReturns.compareAndSet(false, true)) {
+            application.registerActivityLifecycleCallbacks(new ActivityReturns());
         }
     }
 

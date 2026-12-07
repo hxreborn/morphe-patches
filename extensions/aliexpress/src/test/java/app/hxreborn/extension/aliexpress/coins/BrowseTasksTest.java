@@ -20,22 +20,74 @@
  */
 package app.hxreborn.extension.aliexpress.coins;
 
+import java.util.Collections;
 import java.util.Map;
+
+import android.app.ActivityManager;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.os.Process;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.junit.After;
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
+import app.hxreborn.extension.aliexpress.PatchSettings;
+import app.hxreborn.extension.aliexpress.rewards.RequestFailure;
+import app.hxreborn.extension.aliexpress.settings.AppliedPatches;
+import app.hxreborn.extension.aliexpress.settings.FakeHostStyle;
+
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 28, manifest = Config.NONE)
+@Config(sdk = 28, manifest = Config.NONE, shadows = FakeHostStyle.class)
 public class BrowseTasksTest {
 
     private static final String COIN_FEED_ID = "101003160003";
+
+    @After
+    public void clearPreferences() {
+        RuntimeEnvironment.getApplication()
+            .getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .clear()
+            .commit();
+    }
+
+    @Test
+    public void passInTheBackgroundPausesWithoutReplacingTheStoredResult() {
+        Context application = RuntimeEnvironment.getApplication();
+        PackageInfo info = new PackageInfo();
+        info.packageName = application.getPackageName();
+        info.versionName = "8.180.1";
+        Shadows.shadowOf(application.getPackageManager()).installPackage(info);
+        ActivityManager.RunningAppProcessInfo process = new ActivityManager.RunningAppProcessInfo();
+        process.pid = Process.myPid();
+        process.importance = ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED;
+        Shadows.shadowOf((ActivityManager) application.getSystemService(Context.ACTIVITY_SERVICE))
+            .setProcesses(Collections.singletonList(process));
+        PatchSettings.initialize(application);
+        PatchSettings.setEnabled(AppliedPatches.COLLECT_DAILY_COINS, true);
+
+        RequestFailure stop = BrowseTasks.completeAll();
+
+        Assert.assertEquals(RequestFailure.PAUSED, stop);
+        Assert.assertNull(PatchSettings.lastResult(AppliedPatches.BROWSE_TASKS));
+    }
+
+    @Test
+    public void checkpointNamesTheTaskAndWhenItResumes() {
+        Assert.assertEquals("Paused \u00B7 Explore sponsored items 1/2 \u00B7 resumes when you return",
+                BrowseTasks.pausedCheckpoint("Explore sponsored items 1/2"));
+        Assert.assertEquals("In progress \u00B7 Explore sponsored items 1/2",
+                BrowseTasks.runningCheckpoint("Explore sponsored items 1/2"));
+    }
 
     @Test
     public void productFeedParametersMatchTheCoinsPage() throws JSONException {

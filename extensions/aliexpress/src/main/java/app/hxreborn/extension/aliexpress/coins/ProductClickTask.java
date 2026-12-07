@@ -32,24 +32,21 @@ final class ProductClickTask extends BrowseTask {
 
     private final int currentProgress;
 
-    private final int joinedRounds;
-
-    private ProductClickTask(String instanceId, int remaining, String taskId, int clicksPerRound, JSONObject material) {
-        super(instanceId, remaining);
+    private ProductClickTask(String instanceId, String taskId, int clicksPerRound, JSONObject material) {
+        super(instanceId, material);
         this.taskId = taskId;
         this.clicksPerRound = clicksPerRound;
         this.currentProgress = Math.max(0, Math.min(material.optInt("currentProgress"), clicksPerRound));
         this.coinsPerRound = material.optInt("interestNum");
-        this.joinedRounds = material.optInt("timesJoined");
     }
 
-    static ProductClickTask fromMaterial(String instanceId, int remaining, JSONObject material) {
+    static ProductClickTask fromMaterial(String instanceId, JSONObject material) {
         String taskId = material.optString("taskId", null);
         int clicksPerRound = material.optInt("countThreshold");
         if (taskId == null || clicksPerRound <= 0) {
             return null;
         }
-        return new ProductClickTask(instanceId, remaining, taskId, clicksPerRound, material);
+        return new ProductClickTask(instanceId, taskId, clicksPerRound, material);
     }
 
     int clicksThroughRound(int round) {
