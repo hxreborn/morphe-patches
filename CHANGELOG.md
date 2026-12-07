@@ -1,3 +1,11 @@
+## [1.100.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.100.0-dev.1...v1.100.0-dev.2) (2026-12-07)
+
+### New Features
+
+* **APK Extractor - Unlock premium:** unlock Premium and remove ads ([95b481c](https://github.com/hxreborn/morphe-patches/commit/95b481cc4eeaa361b451bd3a4d667d8f60b6d4f1))
+* **Shotsy - GmsCore support:** sign in with Google ([f37af0c](https://github.com/hxreborn/morphe-patches/commit/f37af0ccb2b81d4a02089de2fb3d6af2019a9255))
+* **Shotsy - Unlock premium:** enable Shotsy+ and medication charts ([b446acb](https://github.com/hxreborn/morphe-patches/commit/b446acb20871c65dbccf109678e01bd1ecbbb246))
+
 ## [1.100.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.99.0...v1.100.0-dev.1) (2026-12-07)
 
 ### Bug Fixes

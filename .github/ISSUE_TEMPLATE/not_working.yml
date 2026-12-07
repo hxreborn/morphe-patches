@@ -59,6 +59,8 @@ body:
         - "AnyTracker 7.5.4"
         - "AnyTracker 7.5.6"
         - "AnyTracker (another version, type it below)"
+        - "APK Extractor & XAPK Installer 6.3"
+        - "APK Extractor & XAPK Installer (another version, type it below)"
         - "APNA Tunnel Lite APNA"
         - "APNA Tunnel Lite (another version, type it below)"
         - "Arc Player 1.4.2.141"
@@ -564,6 +566,8 @@ body:
         - "Serializd (another version, type it below)"
         - "Sheytoon 6.8"
         - "Sheytoon (another version, type it below)"
+        - "Shotsy - GLP-1 Tracker 2.9.0"
+        - "Shotsy - GLP-1 Tracker (another version, type it below)"
         - "Showly 3.70.0"
         - "Showly 3.72.0"
         - "Showly (another version, type it below)"
@@ -690,12 +694,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.100.0-dev.2"
         - "1.100.0-dev.1"
         - "1.99.0-dev.2"
         - "1.99.0-dev.1"
         - "1.99.0"
         - "1.98.0-dev.6"
-        - "1.98.0-dev.5"
         - "Older than these"
         # /generated
     validations:
@@ -782,6 +786,7 @@ body:
         - "Aloa \u00b7 Unlock premium"
         - "AlpineQuest \u00b7 Unlock full version"
         - "AnyTracker \u00b7 Unlock Platinum"
+        - "APK Extractor & XAPK Installer \u00b7 Unlock premium"
         - "APNA Tunnel Lite \u00b7 Disable tracking"
         - "APNA Tunnel Lite \u00b7 Remove ads"
         - "Arc Player \u00b7 Disable tracking"
@@ -1555,6 +1560,8 @@ body:
         - "Serializd \u00b7 Remove ads"
         - "Serializd \u00b7 Sharpen launcher icon"
         - "Sheytoon \u00b7 Unlock premium"
+        - "Shotsy - GLP-1 Tracker \u00b7 GmsCore support"
+        - "Shotsy - GLP-1 Tracker \u00b7 Unlock premium"
         - "Showly \u00b7 AMOLED dark theme"
         - "Showly \u00b7 Floating navigation bar"
         - "Showly \u00b7 Unlock premium"

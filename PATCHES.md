@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.100.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**731 patches** across **240 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.100.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**734 patches** across **242 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -222,6 +222,21 @@
 | Patch | Details |
 |---|---|
 | <a id="anytracker-unlock-platinum"></a>[**Unlock Platinum**](patches/src/main/kotlin/app/morphe/patches/anytracker/misc/premium/UnlockPlatinumPatch.kt) | Unlocks the Platinum plan with unlimited tracked items, every-minute updates, widgets, watchlists and backups. |
+
+---
+
+## APK Extractor & XAPK Installer (com.sugarapps.apkextractor)
+
+<img src="https://publicmetadata.co.uk/com.sugarapps.apkextractor" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.3 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="apk-extractor-xapk-installer-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/apkextractor/misc/premium/UnlockPremiumPatch.kt) | Unlocks Premium and removes ads. |
 
 ---
 
@@ -3533,6 +3548,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="sheytoon-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/sheytoon/misc/premium/UnlockPremiumPatch.kt) | Unlocks Sheytoon Select: unlimited likes, superlikes and quick notes, incognito mode, Second Look, and unblurred photos of the people who liked or viewed you. |
+
+---
+
+## Shotsy - GLP-1 Tracker (com.shotsy.app)
+
+<img src="https://publicmetadata.co.uk/com.shotsy.app" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.9.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="shotsy-glp-1-tracker-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
+| <a id="shotsy-glp-1-tracker-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/shotsy/misc/premium/UnlockPremiumPatch.kt) | Enables Shotsy+ and medication level charts. |
 
 ---
 
