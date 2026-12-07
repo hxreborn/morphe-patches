@@ -36,6 +36,17 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "1.8", versionCode = 18000, minSdk = 29)),
     )
 
+    val AIRBRUSH = Compatibility(
+        name = "Airbrush",
+        packageName = "com.magicv.airbrush",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xFF5834,
+        signatures = setOf(
+            "fbf80b9d1e44cc257b3ff3e51abece20d911fe76c0210b21ff58602c734c0153",
+        ),
+        targets = listOf(AppTarget(version = "8.22.0", versionCode = 108220000, minSdk = 29)),
+    )
+
     val AIR_EXPLORER = Compatibility(
         name = "Air Explorer",
         packageName = "com.mobile.airexplorer",
