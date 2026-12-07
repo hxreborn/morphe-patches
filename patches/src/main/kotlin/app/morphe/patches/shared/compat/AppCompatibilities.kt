@@ -1740,6 +1740,16 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "5.2645.1", versionCode = 72645119, minSdk = 30)),
     )
 
+    val OVERPEAK = Compatibility(
+        name = "OverPeak",
+        packageName = "com.rusergames.overpeak",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "84b0be4769aaed02350f36b21d180dd9c38e266ad45d6616d3d38383c5f75f28",
+        ),
+        targets = listOf(AppTarget(version = "0.71", versionCode = 5, minSdk = 25)),
+    )
+
     val PATREON = Compatibility(
         name = "Patreon",
         packageName = "com.patreon.android",
