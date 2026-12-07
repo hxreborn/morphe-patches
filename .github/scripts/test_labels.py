@@ -1,7 +1,9 @@
 import json
 import subprocess
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import labels
 from issue_comment import closed_issue_reply, timestamp
@@ -113,6 +115,19 @@ calls.clear()
 labels.reconcile_issue("example/repo", issue("in pre-release", "bug", state="closed"), PATCHES)
 assert calls == [("issues/9/labels/in%20pre-release", ("--method", "DELETE"))]
 print("Issue label mutations pass")
+
+with tempfile.TemporaryDirectory() as directory:
+    event_path = Path(directory) / "event.json"
+    event_path.write_text(json.dumps({"action": "closed", "number": 9, "pull_request": {"number": 9}}))
+    with patch.dict(labels.os.environ, GITHUB_REPOSITORY="example/repo", GITHUB_EVENT_PATH=str(event_path)), \
+            patch.object(labels.sys, "argv", ["labels.py", "event"]), \
+            patch.object(labels, "api", side_effect=[issue("in progress", state="closed"), None]) as request:
+        labels.main()
+    assert [call.args for call in request.call_args_list] == [
+        ("example/repo", "issues/9"),
+        ("example/repo", "issues/9/labels/in%20progress", "--method", "DELETE"),
+    ]
+print("Closed pull request event removes temporary labels")
 
 removal_error = subprocess.CalledProcessError(1, ["gh", "api"], stderr="Label removal failed")
 remaining_labels = []

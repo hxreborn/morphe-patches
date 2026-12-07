@@ -3,7 +3,7 @@ name: Maintain labels
 on:
   issues:
     types: [opened, edited, labeled, unlabeled, closed, reopened]
-  pull_request_target:
+  pull_request:
     types: [closed]
   schedule:
     - cron: "45 5 * * *"
@@ -27,6 +27,10 @@ concurrency:
 
 jobs:
   labels:
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -48,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/labels.py sync
       - name: Label issue or pull request
-        if: github.event_name == 'issues' || github.event_name == 'pull_request_target'
+        if: github.event_name == 'issues' || github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/labels.py event
