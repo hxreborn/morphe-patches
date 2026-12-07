@@ -6,14 +6,15 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parents[2] / "scripts"))
 from fields import (asks_for_additional_feature, asks_for_feature, code_span, contradicting_app, field, has_any, has_image, has_media,
-                    is_placeholder, normalize, normalize_version, parse_fields, placeholder_answers, thin_answers, word_count)
-from versions import prerelease_words, same_variant
+                    is_placeholder, normalize, parse_fields, placeholder_answers, thin_answers, word_count)
+from versions import BUILD_TAG, compare, prerelease_words, same_variant
 from replies import APK_SOURCES, BROKEN_FORMS, CLOSED_FOOTER, bundle, closed, code_list, missing, supported_downloads
 
 MIN_WORDS = 3
@@ -31,7 +32,7 @@ ANSWER_FIELDS = ("Bug description", "Device and Android version", "APK source", 
 LOG_FIELDS = ("Debug log", "Error logs", "Morphe logs", "Logs")
 SOURCE_FIELDS = ("APK source", "APK source and type", "APK source and architecture")
 BUNDLE_VERSION = r"\d+\.\d+\.\d+(?:-dev\.\d+)?"
-BUNDLE_SOURCE = re.compile(rf"^[ \t]*Source:[ \t]*hxreborn[\u2019']s patches[ \t]+v?({BUNDLE_VERSION})[ \t]*$", re.I | re.M)
+BUNDLE_SOURCE = re.compile(r"^[ \t]*Source:[ \t]*hxreborn[\u2019']s patches[ \t]+(.+?)[ \t]*$", re.I | re.M)
 
 REPACKAGERS = ("softonic", "happymod", "apkmod", "apkmody", "modyolo", "moddroid", "an1.com", "rexdl",
                "apkdone", "liteapks", "apkmb", "apk4free", "androeed", "apkrabi")
@@ -104,8 +105,32 @@ def repackager_in(text):
     return next((h for h in REPACKAGERS if re.search(rf"(?:^|[/.@\s]){re.escape(h)}(?![a-z0-9])", text.lower())), "")
 
 
-def version_cores(version):
-    return {normalize(m.group(0)) for m in re.finditer(r"(?<![\d.])\d+(?:\.\d+)+", version)}
+def app_prefix(value, name):
+    letters = [re.escape(c) for c in name if c.isalnum()]
+    return re.match(r"[\W_]*".join(letters) + r"(?=$|[\W_])", value, re.I) if letters else None
+
+
+def version_text(value):
+    text = unicodedata.normalize("NFKC", value).casefold().strip().strip("`")
+    text = "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in text)
+    text = re.sub(r"\(\s*(?:build\s+)?\d+\s*\)", " ", text)
+    text = re.sub(r"\b(?:split(?:[ -]apks?)?|apks?|apkm|xapk)\b", " ", text)
+    return re.sub(r"[(),\s]+", " ", text).strip()
+
+
+def matches_target(version, target):
+    target = version_text(target)
+    if version == target:
+        return True
+    if not same_variant(version, target) or prerelease_words(version) != prerelease_words(target):
+        return False
+    bare = re.sub(r"^(?:android )?v(?=\d)", "", BUILD_TAG.sub("", version)).strip(" _-")
+    other = re.sub(r"^(?:android )?v(?=\d)", "", BUILD_TAG.sub("", target)).strip(" _-")
+    if bare == other:
+        return True
+    if re.fullmatch(r"\d+(?:\.\d+)+", bare):
+        return bool(re.match(re.escape(bare) + r"(?![.\d])", other))
+    return bool(re.fullmatch(re.escape(other) + r"(?:-\d+| build\s*\d+)", bare))
 
 
 def version_key(version):
@@ -119,30 +144,23 @@ def newer_than_all(version, targets):
     return bool(key and target_keys and key > max(target_keys))
 
 
-def matches_target(target):
-    if prerelease_words(typed_version) != prerelease_words(target):
-        return False
-    if version_tokens & target_forms(target):
-        return True
-    cores = version_tokens | version_cores(app_version)
-    return same_variant(typed_version, target) and bool(cores & (target_forms(target) | version_cores(target)))
-
-
 def report_manifest(fields, path):
     current = json.loads(path.read_text(encoding="utf-8"))
     form_version = field(fields, "Patches version")
-    form_match = re.fullmatch(rf"v?({BUNDLE_VERSION})", form_version, re.I)
-    versions = {version.lower() for value in fields.values() for version in BUNDLE_SOURCE.findall(value)}
-    if form_match:
-        versions.add(form_match[1].lower())
-    if len(versions) > 1:
-        return current, "unverified", "The report names more than one patches version. Please confirm which one was used."
-    if not versions:
-        if form_version:
-            return current, "unverified", "Please add the exact patches version so app support can be checked."
-        return current, "current", ""
+    sources = {v.lower().removeprefix("v") for value in fields.values() for v in BUNDLE_SOURCE.findall(value)}
+    form_version = form_version.lower().removeprefix("v")
+    entries = sources.copy()
+    if form_version and (not sources or re.search(BUNDLE_VERSION, form_version)):
+        entries.add(form_version)
+    if len(entries) > 1:
+        return current, "current", "The report names more than one patches version. Please confirm which one was used."
+    version = next(iter(entries), "")
+    if not re.fullmatch(BUNDLE_VERSION, version):
+        note = "Please add the exact patches version used." if entries or has_any(fields, "Patches version") else ""
+        return current, "current", note
 
-    version = versions.pop()
+    if version == current["version"]:
+        return current, "current", ""
     result = subprocess.run(["git", "-C", path.parent, "show", f"refs/tags/v{version}:./{path.name}"],
                             capture_output=True, text=True)
     if result.returncode == 0:
@@ -151,8 +169,12 @@ def report_manifest(fields, path):
         except json.JSONDecodeError:
             tagged = None
         if isinstance(tagged, dict) and tagged.get("version") == version and isinstance(tagged.get("patches"), list):
+            newest = re.search(r"^\s*- \[x\] I repatched with the newest release of this bundle and it still happens\.\s*$",
+                               field(fields, "Acknowledgements"), re.I | re.M)
+            if newest and compare(version, current["version"]) < 0:
+                return current, "current", ""
             return tagged, "reported", ""
-    return current, "unverified", f"App support could not be checked against patches `{version}`."
+    return current, "current", f"Please confirm the patches version. The manifest for `{version}` could not be verified."
 
 
 issue_body = GLUED_LOG_HEADING.sub(r"\1\n", body_path.read_text(encoding="utf-8"))
@@ -167,19 +189,12 @@ if not has_any(fields, *DESCRIPTION_FIELDS, *STEP_FIELDS):
     description = max(fields.values(), key=len, default="")
 description_words = word_count(description)
 
-app_name = field(fields, *APP_NAME_FIELDS)
-reported_versions = [v for v in (field(fields, n) for n in APP_VERSION_FIELDS) if v]
-app_version = " ".join(reported_versions)
-typed_version = reported_versions[0] if reported_versions else ""
+manager_app = re.search(r"^Package:[ \t]*(\S+)[ \t]*\nVersion:[ \t]*(\S[^\n]*)", issue_body, re.M)
+app_name = field(fields, *APP_NAME_FIELDS) or (manager_app[1] if manager_app else "")
+typed_version = next((v for n in APP_VERSION_FIELDS if (v := field(fields, n))), app_name)
 another_version = "another version" in app_name.lower() and not field(fields, "Other version")
 shown_name = re.sub(r"\(another version, type it below\)", "", app_name, flags=re.I).strip()
 reported = " ".join(dict.fromkeys(filter(None, (shown_name, typed_version))))
-app_haystack = reported or "\n".join(fields.values())
-version_words = [t for t in re.split(r"[\s(),`]+", app_version) if t.strip()]
-version_tokens = {normalize_version(t) for t in version_words} | {
-    normalize(a) + normalize(b) for a, b in zip(version_words, version_words[1:])
-}
-version_haystack = normalize(app_haystack)
 what_happened = field(fields, "What happened")
 apk_source = field(fields, *SOURCE_FIELDS)
 source_hosts = [host(url) for url in re.findall(r"https?://\S+", apk_source, re.I)]
@@ -191,14 +206,10 @@ evidence_text = "\n".join(value for key, value in fields.items() if normalize(ke
 report_attached = bool(REPORT.search(debug_log)) or bool(STRONG_REPORT.search(evidence_text))
 
 
-def target_forms(version):
-    numbered = [w for w in version.split() if any(c.isdigit() for c in w)]
-    return {normalize_version(version)} | {normalize_version(w) for w in numbered}
-
-
 blockers = []
 flags = []
-notes = [manifest_note] if manifest_note else []
+notes = []
+compatibility = []
 labels = []
 
 if not fields:
@@ -261,23 +272,15 @@ if (fields and not shows_media and VISUAL_PROBLEM.search(visual_description)
     )
 
 matched = None
-best = (0, 0)
-normalized_app = normalize(shown_name or app_haystack)
+prefix_length = 0
 for (name, package), versions in apps.items():
-    words = [normalize(word) for word in name.split() if len(word) > 3]
-    normalized_name = normalize(name)
-    signals = [normalized_name, normalize(package)] + words
-    score = max((len(sig) for sig in signals if sig and sig in normalized_app), default=0)
-    rank = (score, normalized_name in normalized_app, -sum(word not in normalized_app for word in words))
-    if score and rank > best:
-        best, matched = rank, (name, versions)
+    for alias in (name, package):
+        prefix = app_prefix(shown_name, alias)
+        if prefix and prefix.end() > prefix_length:
+            prefix_length = prefix.end()
+            matched = (name, package, versions)
 
 contradicted = contradicting_app(matched[0], f"{title}\n{apk_source}", apps) if matched and shown_name else ""
-
-if (matched and matched[0] == "MovieBox" and not contradicted and os.environ.get("ACTION") == "opened"
-        and not report_attached and not failure.startswith(OPTIONS_CRASH)):
-    flags.append(MOVIEBOX_REPRODUCTION)
-    labels.append("needs info")
 
 if repackager_host:
     blockers.append(
@@ -292,18 +295,23 @@ elif repackager_named:
     labels.append("needs info")
 
 
-if not fields or (not matched and manifest_source == "unverified"):
-    pass
-elif not matched:
+reported_version = typed_version
+if matched and typed_version == app_name:
+    reported_version = re.sub(r"^[\W_]+", "", shown_name[prefix_length:])
+elif matched and (prefix := app_prefix(typed_version, matched[0])):
+    reported_version = re.sub(r"^[\W_]+", "", typed_version[prefix.end():])
+if manager_app and matched and manager_app[1] == matched[1] and (not reported_version or another_version):
+    reported_version = manager_app[2].strip()
+    another_version = False
+version = version_text(reported_version)
+if (fields or manager_app) and not matched:
     supported = ", ".join(sorted(name for name, _ in apps))
     lead = (
         f"{code_span(reported)} isn't supported by this bundle."
-        if reported
-        else "The report doesn't name a supported app."
+        if shown_name
+        else "Please add the app name and version."
     )
-    flags.append(
-        f"{lead} {bundle(data['version'])} supports {supported}."
-    )
+    flags.append(f"{lead} {bundle(data['version'])} supports {supported}.")
     labels.append("needs info")
 elif contradicted:
     blockers.append(
@@ -315,24 +323,34 @@ elif another_version:
         "\"Another version\" is selected, but the Other version field is empty."
     )
     labels.append("needs info")
-elif manifest_source != "unverified" and matched[1] and re.search(r"\d", app_haystack) and not (
-    any(matches_target(v) for v in matched[1]) if version_tokens
-    else any(form in version_haystack for v in matched[1] for form in target_forms(v))
-):
-    name, versions = matched
-    typed = code_span(typed_version or reported)
-    newer = newer_than_all(typed_version, versions)
+elif matched and matched[2] and re.search(r"\d(?:\.\d+)+\s*(?:[&/,]|or|and)\s*v?\d+\.\d", version):
+    flags.append("Please confirm which app version you patched.")
+    labels.append("needs info")
+elif (matched and matched[2] and re.search(r"\d", BUILD_TAG.sub("", version))
+      and not any(matches_target(version, v) for v in matched[2])):
+    name, _, versions = matched
+    typed = code_span(reported_version)
+    newer = newer_than_all(version, versions)
     lead = f"{bundle(data['version'])} supports {name} {code_list(versions)}, but not {typed}{' yet' if newer else ''}."
     if newer:
-        notes.append(
+        compatibility.append(
             f"{lead} Please either:\n\n"
             f"- patch one of the supported versions\n- open an [app update request]({NEW_ISSUE}?template=app_update.yml) for {typed}"
         )
     else:
-        notes.append(f"{lead} Please patch one of the supported versions.")
+        compatibility.append(f"{lead} Please patch one of the supported versions.")
     if downloads := supported_downloads(data, name):
-        notes.append(downloads)
+        compatibility.append(downloads)
     labels.append("untargeted version")
+
+if manifest_note and not compatibility and (matched or not shown_name):
+    flags.append(manifest_note)
+    labels.append("needs info")
+
+if (matched and matched[0] == "MovieBox" and not contradicted and not compatibility and os.environ.get("ACTION") == "opened"
+        and not report_attached and not failure.startswith(OPTIONS_CRASH)):
+    flags.append(MOVIEBOX_REPRODUCTION)
+    labels.append("needs info")
 
 if normalize(what_happened).startswith(OPTIONS_INSTALL_FAILED) and not report_attached and not log_is_prose:
     flags.append("Installation failed, but the Error logs field has no installer error.")
@@ -368,10 +386,10 @@ elif stock.startswith(OPTION_NOT_TRIED):
 if blockers:
     verdict = "close"
     labels = []
-    sections = [closed(blockers + flags, CLOSED_FOOTER)]
-elif flags or notes:
+    sections = [closed(compatibility + blockers + flags, CLOSED_FOOTER)]
+elif compatibility or flags or notes:
     verdict = "flag"
-    sections = notes + ([missing(flags)] if flags else [])
+    sections = compatibility + notes + ([missing(flags)] if flags else [])
 else:
     verdict = "pass"
     sections = []
@@ -380,6 +398,6 @@ print(json.dumps({
     "verdict": verdict,
     "labels": list(dict.fromkeys(labels)),
     "app": contradicted or (matched[0] if matched else ""),
-    "manifest": {"source": manifest_source, "version": data["version"] if manifest_source != "unverified" else None},
+    "manifest": {"source": manifest_source, "version": data["version"]},
     "comment": MARKER + "\n" + "\n\n".join(sections) if sections else "",
 }))
