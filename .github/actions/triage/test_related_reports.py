@@ -99,18 +99,11 @@ def evaluate(example, directory):
 
 class RelatedReports(unittest.TestCase):
     def test_replace_release_emoji_with_release_notes_link(self):
-        line = next(line.strip().rstrip(',') for line in (HERE.parents[2] / '.releaserc').read_text().splitlines()
-                    if line.strip().startswith('"successComment":'))
-        source = json.loads('{' + line + '}')['successComment']
-        code = source[source.index('<%') + 2:source.index('%>')]
-        script = "const body = new Function('issue', 'commits', 'nextRelease', 'branch', process.argv[1]);" \
-                 "process.stdout.write(body({number:7,title:'Example',labels:[{name:'feature'}]}," \
-                 "[],{version:'2.0.0'},{prerelease:false}));"
-        result = subprocess.run(['node', '-e', script, code + '\nreturn body;'],
-                                cwd=HERE.parents[2], capture_output=True, text=True, check=True,
-                                env={**os.environ, 'GITHUB_REPOSITORY': 'example/patches'})
-        self.assertIn('[releases page](https://github.com/example/patches/releases)', result.stdout)
-        self.assertTrue(result.stdout.isascii())
+        from release_issues import release_comment
+
+        body = release_comment({"title": "Example", "labels": ["feature"]}, [], "example/patches", "v2.0.0")
+        self.assertIn('[releases page](https://github.com/example/patches/releases)', body)
+        self.assertTrue(body.isascii())
 
     def test_check_five_cases_and_three_variants_per_seed(self):
         examples = list(cases())

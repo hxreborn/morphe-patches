@@ -1,0 +1,132 @@
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from closed_issues import closing_subjects
+from versions import targets, tracked_version
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "actions" / "triage"))
+from replies import release_notes
+
+PRERELEASE_LABEL = "in pre-release"
+ISSUES = """query($owner: String!, $name: String!, $endCursor: String) {
+  repository(owner: $owner, name: $name) {
+    issues(first: 100, after: $endCursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes { number title state labels(first: 100) { nodes { name } } }
+    }
+  }
+}"""
+
+
+def issues(repo):
+    owner, name = repo.split("/")
+    result = subprocess.check_output([
+        "gh", "api", "graphql", "--paginate", "-f", f"query={ISSUES}", "-f", f"owner={owner}", "-f", f"name={name}",
+        "--jq", ".data.repository.issues.nodes[] | {number,title,state,labels:[.labels.nodes[].name]} | @json",
+    ], text=True)
+    return [json.loads(row) for row in result.splitlines()]
+
+
+def release_comment(issue, subjects, repo, tag):
+    url = f"https://github.com/{repo}"
+    link = f"[{tag}]({url}/releases/tag/{tag})"
+    labels = issue["labels"]
+    if "-dev." in tag:
+        return (f"The change has been added in the pre-release {link}. Please try it and reply whether it works. "
+                "This issue will close when the change reaches a stable release.")
+    stable = f"available in the stable release {link}."
+    thanks = " Thanks for testing!" if PRERELEASE_LABEL in labels else ""
+    if "bug" in labels:
+        return f"The fix is {stable} Thanks for reporting" + (" and testing it!" if thanks else " it!")
+    if "app-update" in labels:
+        manifest = subprocess.check_output(["git", "show", f"{tag}:patches-list.json"], text=True)
+        apps = targets(json.loads(manifest))
+        for app, versions in apps.items():
+            version = tracked_version(issue["title"], app, apps)
+            if version in versions:
+                return f"{app} `{version}` support is {stable}{thanks}"
+    if {"feature", "enhancement"}.intersection(labels):
+        features = []
+        for subject in subjects:
+            scope = re.match(r"\w+\((.+?) - (.+?)\)!?:", subject)
+            if scope:
+                anchor = re.sub(r"[^a-z0-9]+", "-", f"{scope[1]} {scope[2]}".lower()).strip("-")
+                feature = f"[{scope[2]}]({url}/blob/{tag}/PATCHES.md#{anchor})"
+                if feature not in features:
+                    features.append(feature)
+        feature = " and ".join(features) or "The requested feature"
+        verb = "are" if len(features) > 1 else "is"
+        return f"{feature} {verb} {stable}{thanks}\n\n{release_notes(repo)}"
+    return f"The change is {stable}{thanks}"
+
+
+def already_notified(repo, number, tag):
+    comments = subprocess.check_output([
+        "gh", "api", "--paginate", f"repos/{repo}/issues/{number}/comments",
+        "--jq", '.[] | select(.user.login == "github-actions[bot]") | .body | @json',
+    ], text=True)
+    link = f"release [{tag}](https://github.com/{repo}/releases/tag/{tag})"
+    return any(link in json.loads(line) for line in comments.splitlines())
+
+
+def update_issue(repo, tag, issue, subjects, apply):
+    number = issue["number"]
+    labelled = PRERELEASE_LABEL in issue["labels"]
+
+    def change(command, *args, body=None):
+        print(f"{command} #{number} {' '.join(args)} ({tag})", flush=True)
+        if apply:
+            subprocess.run(["gh", "issue", command, str(number), "--repo", repo, *args], input=body, text=True, check=True)
+
+    if not already_notified(repo, number, tag):
+        change("comment", "--body-file", "-", body=release_comment(issue, subjects, repo, tag))
+    if "-dev." in tag:
+        if not labelled:
+            change("edit", "--add-label", PRERELEASE_LABEL)
+        return
+    if issue["state"] == "OPEN":
+        change("close", "--reason", "completed")
+    if labelled:
+        change("edit", "--remove-label", PRERELEASE_LABEL)
+
+
+def reconcile(repo, previous, tag, apply=False):
+    prerelease = "-dev." in tag
+    recent = closing_subjects(repo, f"{previous}..{tag}" if previous else tag)
+    backlog = {}
+    if previous and not prerelease:
+        backlog = closing_subjects(repo, tag)
+        for number in closing_subjects(repo, f"{tag}..refs/remotes/origin/dev"):
+            backlog.pop(number, None)
+    failed = []
+    closing = []
+    for issue in issues(repo):
+        number = issue["number"]
+        subjects = recent.get(number)
+        if not subjects and not prerelease and PRERELEASE_LABEL in issue["labels"]:
+            subjects = backlog.get(number)
+        if not subjects or (prerelease and issue["state"] != "OPEN"):
+            continue
+        if not prerelease and issue["state"] == "OPEN":
+            closing.append(number)
+        try:
+            update_issue(repo, tag, issue, subjects, apply)
+        except subprocess.CalledProcessError:
+            failed.append(str(number))
+    if failed:
+        raise SystemExit("Failed to reconcile issues " + ", ".join(failed))
+    if not apply:
+        print("Open issues to close:", ", ".join(f"#{n}" for n in closing) or "none")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("repo")
+    parser.add_argument("previous")
+    parser.add_argument("tag")
+    parser.add_argument("--apply", action="store_true")
+    reconcile(**vars(parser.parse_args()))

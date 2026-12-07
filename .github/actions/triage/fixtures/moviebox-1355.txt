@@ -1,0 +1,73 @@
+### App and version
+
+Moviebox 4.0.04.1127.03
+
+### Patches version
+
+1.9
+
+### Device and Android version
+
+Android 14
+
+### Architecture
+
+arm64-v8a
+
+### What does not work
+
+A patch does the wrong thing
+
+### Did this work before
+
+Yes, with an older patches release on the same app version
+
+### Does the unpatched app do the same thing
+
+The unpatched app works fine, only the patched one fails
+
+### APK source
+
+Uptodown
+
+### Patched with
+
+Morphe Manager
+
+### Manager, desktop or CLI version
+
+2.5
+
+### "Optimize for device architecture" in Manager's Advanced settings
+
+Off
+
+### Other bundles enabled
+
+_No response_
+
+### Steps to reproduce
+
+Please fix the patch for MovieBox version 4.0.04.1127.03. I can't download in 1080p. It always fails.
+
+### Expected behaviour
+
+Please fix the patch for MovieBox version 4.0.04.1127.03. I can't download in 1080p. It always fails.
+
+### Actual behaviour
+
+Please fix the patch for MovieBox version 4.0.04.1127.03. I can't download in 1080p. It always fails.
+
+### Screenshots
+
+_No response_
+
+### Error logs
+
+_No response_
+
+### Acknowledgements
+
+- [x] I repatched with the newest release of this bundle and it still happens.
+- [x] I uninstalled the app before installing the patched build.
+- [x] Nothing personal in my screenshots or logs.

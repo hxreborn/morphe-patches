@@ -27,6 +27,16 @@ updates:
     ignore:
       - dependency-name: "conventional-changelog-conventionalcommits"
 
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: glob
+      - dependency-name: minimatch
+      - dependency-name: tar
+
   - package-ecosystem: gradle
     commit-message:
       prefix: "ci(deps)"

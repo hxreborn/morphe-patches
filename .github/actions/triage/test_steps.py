@@ -697,9 +697,9 @@ status, issues, mutations = run({"20": issue("[Bug]: x", dev_body, labels=("bug"
                                 event_issue=dev_report, action="opened")
 
 # then
-check(status == 0 and "untargeted version" not in issues["20"]["labels"]
-      and "App support could not be checked against patches" in issues["20"]["comments"][0]["body"],
-      "a report naming a pre-release with no tag does not get a compatibility label")
+check(status == 0 and "untargeted version" in issues["20"]["labels"]
+      and "1.0.0" in issues["20"]["comments"][0]["body"],
+      "a report naming a pre-release with no tag gets the current compatibility label")
 
 stable_list = {**DEV_LIST, "version": "1.1.0"}
 stable_body = f"### App and version\n\nSupported 2.0.0\n\n### Patches version\n\n1.1.0\n\n### Bug description\n\n{LONG}\n"
@@ -712,9 +712,9 @@ conflicting = stable_body + "\n### Error logs\n\nSource: hxreborn\u2019s patches
 status, issues, mutations = run({"20": issue("Supported", conflicting, labels=("bug",))}, BUG,
                                 issue_number=20, event_issue={**dev_report, "body": conflicting},
                                 tagged_lists={"v1.1.0-dev.1": DEV_LIST, "v1.1.0": stable_list})
-check(status == 0 and "untargeted version" not in issues["20"]["labels"]
-      and "more than one patches version" in issues["20"]["comments"][0]["body"],
-      "a form and log disagreement leaves compatibility unverified")
+check(status == 0 and "untargeted version" in issues["20"]["labels"]
+      and "1.0.0" in issues["20"]["comments"][0]["body"],
+      "a form and log disagreement uses current compatibility")
 
 PREVIEW = ["Load issue for preview"]
 preview_body = (stable_body + "\n### Patch that breaks it\n\nSupported \u00b7 Sync library\n"

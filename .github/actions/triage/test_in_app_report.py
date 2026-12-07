@@ -20,7 +20,7 @@ APPS = {"version": "1.60.0", "patches": [{"compatiblePackages": [
     {"name": "Proton Mail", "packageName": "ch.protonmail.android",
      "targets": [{"version": "7.11.10"}, {"version": "7.12.11"}]},
 ]}]}
-BUNDLES = ("1.60.0", "1.60.1-dev.2")
+BUNDLES = ("1.59.0", "1.60.0", "1.60.1-dev.2")
 PROTON_MAIL_IN_APP_REPORT = """### App and version
 
 Proton Mail 7.12.11
@@ -142,7 +142,11 @@ class InAppReport(unittest.TestCase):
                "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false", "-C", str(root)]
         subprocess.run([*git, "init", "-q"], check=True)
         for version in BUNDLES:
-            cls.list_path.write_text(json.dumps({**APPS, "version": version}))
+            data = {**APPS, "version": version}
+            if version == "1.59.0":
+                data["patches"] = [{"compatiblePackages": [{"name": "Proton Mail", "packageName": "ch.protonmail.android",
+                                                            "targets": [{"version": "7.10.0"}]}]}]
+            cls.list_path.write_text(json.dumps(data))
             subprocess.run([*git, "add", "patches-list.json"], check=True)
             subprocess.run([*git, "commit", "-qm", version], check=True)
             subprocess.run([*git, "tag", f"v{version}"], check=True)
@@ -191,7 +195,7 @@ class InAppReport(unittest.TestCase):
         result = self.same_as_not_working()
         self.assertEqual("pass", result["verdict"])
         self.assertEqual("Proton Mail", result["app"])
-        self.assertEqual("reported", result["manifest"]["source"])
+        self.assertEqual("current", result["manifest"]["source"])
 
     def test_label_a_version_that_is_not_a_target(self):
         result = self.same_as_not_working(app="Proton Mail 7.12.99")
@@ -227,8 +231,84 @@ class InAppReport(unittest.TestCase):
     def test_ask_for_a_pre_release_that_has_no_tag(self):
         result = self.same_as_not_working(patches="1.95.0-dev.18")
         self.assertEqual("flag", result["verdict"])
-        self.assertEqual("unverified", result["manifest"]["source"])
+        self.assertEqual({"source": "current", "version": APPS["version"]}, result["manifest"])
+        self.assertEqual(["needs info"], result["labels"])
         self.assertIn("1.95.0-dev.18", result["comment"])
+
+    def test_check_current_targets_with_an_unverified_patches_version(self):
+        for patches in ("1.9", "v1.99", "latest", "newest", "1.99.0 dev", "2.5.0", "99.0.0", "1.95.0-dev.18",
+                        "1.60.0 / 1.59.0", "_No response_", ""):
+            with self.subTest(patches=patches):
+                result = self.triage(in_app_report(app="Proton Mail 8.0.0", patches=patches))
+                self.assertEqual(("flag", ["untargeted version"]), (result["verdict"], result["labels"]))
+                self.assertIn("8.0.0", result["comment"])
+                self.assertIn("app update request", result["comment"])
+                supported = self.triage(in_app_report(patches=patches))
+                self.assertEqual(["needs info"], supported["labels"])
+
+    def test_check_current_targets_without_a_patches_field(self):
+        fields = parse_fields(in_app_report(app="Proton Mail 7.11.11"))
+        del fields["Patches version"]
+        result = self.triage(render(fields))
+        self.assertEqual(["untargeted version"], result["labels"])
+        self.assertNotIn("app update request", result["comment"])
+
+    def test_check_an_unknown_app_with_a_partial_patches_version(self):
+        result = self.triage(in_app_report(app="Unlisted Reader 1.0", patches="1.9"))
+        self.assertEqual(["needs info"], result["labels"])
+        self.assertIn("isn't supported by this bundle", result["comment"])
+
+    def test_use_current_targets_only_for_a_checked_repatch(self):
+        body = in_app_report(app="Proton Mail 7.10.0", patches="1.59.0")
+        for marker, labels in (("[x]", ["untargeted version"]), ("[ ]", [])):
+            with self.subTest(marker=marker):
+                result = self.triage(body.replace("[x] I repatched", marker + " I repatched"))
+                self.assertEqual(labels, result["labels"])
+        result = self.triage(in_app_report(patches="1.59.0"))
+        self.assertEqual("pass", result["verdict"])
+
+    def test_check_older_between_and_newer_decorated_versions(self):
+        for version, newer in (("v7.10.0 (123)", False), ("7.11.11 (arm64)", False),
+                               ("v7.13.1 (split APK, arm64-v8a)", True)):
+            with self.subTest(version=version):
+                result = self.triage(in_app_report(app=f"pRoToNmAiL {version}", patches="latest"))
+                self.assertEqual(["untargeted version"], result["labels"])
+                self.assertEqual(newer, "app update request" in result["comment"])
+        for version in ("v7.12.11 (12345)", "7.12.11 (split APK, arm64-v8a)"):
+            with self.subTest(version=version):
+                result = self.triage(in_app_report(app=f"PROTONMAIL {version}"))
+                self.assertEqual("pass", result["verdict"])
+
+    def test_ask_which_of_two_app_versions_was_patched(self):
+        result = self.triage(in_app_report(app="Proton Mail 8.0.0 & 7.12.11", patches="latest"))
+        self.assertEqual(["needs info"], result["labels"])
+        self.assertIn("which app version", result["comment"])
+
+    def test_check_an_app_name_repeated_in_the_other_version_field(self):
+        body = not_working_report(app="Proton Mail (another version, type it below)")
+        fields = parse_fields(body)
+        fields["Other version"] = "Proton Mail 7.12.11"
+        self.assertEqual("pass", self.triage(render(fields))["verdict"])
+
+    def test_prefer_an_exact_manager_source_to_a_placeholder(self):
+        body = in_app_report(patches="latest") + "\n\n### Manager report\n\nSource: hxreborn's patches v1.60.1-dev.2"
+        result = self.triage(body)
+        self.assertEqual("pass", result["verdict"])
+        self.assertEqual({"source": "reported", "version": "1.60.1-dev.2"}, result["manifest"])
+
+    def test_check_the_manager_package_and_version_when_app_fields_are_empty(self):
+        for source in ("v1.9", "v1.95.0-dev.18", "v1.60.0"):
+            with self.subTest(source=source):
+                body = in_app_report(app="_No response_", patches="")
+                body += f"\n\n### Manager report\n\nPackage: ch.protonmail.android\nVersion: 8.0.0\nSource: hxreborn's patches {source}"
+                result = self.triage(body)
+                self.assertEqual(["untargeted version"], result["labels"])
+
+    def test_include_unsupported_version_in_an_incomplete_report_reply(self):
+        result = self.triage(in_app_report(app="Proton Mail 7.10.0", patches="1.9", device="Pixel"))
+        self.assertEqual("close", result["verdict"])
+        for text in ("Android version", "7.10.0", "7.12.11"):
+            self.assertIn(text, result["comment"])
 
     def test_pass_an_architecture_outside_the_common_four(self):
         for architecture in ("riscv64", "arm64-v8a, armeabi-v7a", "x86_64 (emulator)"):

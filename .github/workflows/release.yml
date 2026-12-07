@@ -44,36 +44,30 @@ jobs:
         run: npm ci --fetch-retries=3 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=15000
 
       - name: Release
-        run: node .github/scripts/release.mjs
+        run: ./node_modules/.bin/semantic-release
         id: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
 
       - name: Attest
-        if: steps.release.outputs.new_release_published == 'true'
+        if: "!cancelled() && steps.release.outputs.new_release_tagged == 'true'"
         uses: actions/attest-build-provenance@v4
         with:
           subject-name: 'Morphe Patches ${{ steps.release.outputs.new_release_git_tag }}'
           subject-path: patches/build/libs/patches-*.mpp
 
-      - name: Label issues fixed in the pre-release
-        if: steps.release.outputs.new_release_published == 'true' && github.ref_name == 'dev'
+      - name: Reconcile issues fixed in this release
+        if: "!cancelled() && steps.release.outputs.new_release_tagged == 'true'"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           TAG: ${{ steps.release.outputs.new_release_git_tag }}
           LAST: ${{ steps.release.outputs.last_release_git_tag }}
-        run: |
-          python3 .github/scripts/closed_issues.py "$REPO" "${LAST:+$LAST..}$TAG" |
-          while read -r n; do
-            [ "$(gh issue view "$n" --repo "$REPO" --json state --jq .state)" = OPEN ] || continue
-            gh issue edit "$n" --repo "$REPO" --add-label "in pre-release"
-            echo "labelled #$n"
-          done
+        run: python3 .github/scripts/release_issues.py "$REPO" "$LAST" "$TAG" --apply
 
       - name: Comment on app requests shipped in the pre-release
-        if: steps.release.outputs.new_release_published == 'true' && github.ref_name == 'dev'
+        if: "!cancelled() && steps.release.outputs.new_release_tagged == 'true' && github.ref_name == 'dev'"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
@@ -98,21 +92,8 @@ jobs:
             echo "commented on #$n ($app) for $TAG"
           done
 
-      - name: Remove the pre-release label from shipped issues
-        if: steps.release.outputs.new_release_published == 'true' && github.ref_name == 'main'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-          TAG: ${{ steps.release.outputs.new_release_git_tag }}
-          LAST: ${{ steps.release.outputs.last_release_git_tag }}
-        run: |
-          python3 .github/scripts/closed_issues.py "$REPO" "${LAST:+$LAST..}$TAG" |
-          while read -r n; do
-            gh issue edit "$n" --repo "$REPO" --remove-label "in pre-release" >/dev/null 2>&1 || true
-          done
-
       - name: Close shipped app requests
-        if: steps.release.outputs.new_release_published == 'true' && github.ref_name == 'main'
+        if: "!cancelled() && steps.release.outputs.new_release_tagged == 'true' && github.ref_name == 'main'"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}

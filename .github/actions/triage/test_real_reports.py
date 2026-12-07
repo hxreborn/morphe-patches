@@ -665,6 +665,14 @@ class RealReports(unittest.TestCase):
                                 capture_output=True, text=True, check=True)
         return json.loads(result.stdout)
 
+    def test_flag_moviebox_1355_on_open(self):
+        body = (HERE / "fixtures" / "moviebox-1355.txt").read_text()
+        result = self.triage(body, "bug(MovieBox): Download fails in 1080p", "opened")
+        self.assertEqual(("flag", ["untargeted version"]), (result["verdict"], result["labels"]))
+        for text in ("4.0.03.1020.03", "4.0.04.1127.03", "app update request"):
+            self.assertIn(text, result["comment"])
+        self.assertNotIn("after an hour", result["comment"])
+
     def test_never_close_a_bug_over_a_missing_screenshot(self):
         for name, body in (("1074", MOVIEBOX_15_MINUTES_1074), ("933", MOVIEBOX_WHITE_SCREEN_933)):
             with self.subTest(issue=name):
