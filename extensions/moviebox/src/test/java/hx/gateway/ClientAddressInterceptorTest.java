@@ -523,6 +523,20 @@ public final class ClientAddressInterceptorTest {
     }
 
     @Test
+    public void stopsTryingEveryProfileOnceNoneIssuesLinks() throws IOException {
+        // given
+        Interceptor interceptor = proxy(true);
+        send(RESOURCE_LIST, interceptor, answering(200, ROWS_WITHOUT_HD_LINKS));
+        this.viewerAddressesSent.clear();
+
+        // when
+        send(RESOURCE_LIST, interceptor, answering(200, ROWS_WITHOUT_HD_LINKS));
+
+        // then
+        Assertions.assertThat(this.viewerAddressesSent).hasSize(1);
+    }
+
+    @Test
     public void staysQuietWhenEveryRowHasALink() throws IOException {
         // when
         send(RESOURCE_LIST, true, answering(200, LINKED_ROWS));
