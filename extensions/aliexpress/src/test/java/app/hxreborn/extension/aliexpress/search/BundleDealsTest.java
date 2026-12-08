@@ -1,0 +1,128 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Additional term under GPLv3 Section 7(b): When conveying this material
+ * or modified versions, preserve this notice and credit hxreborn for this
+ * material in any Appropriate Legal Notices displayed by works containing it.
+ */
+package app.hxreborn.extension.aliexpress.search;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.junit.Assert;
+import org.junit.Test;
+
+public class BundleDealsTest {
+
+    private static final String BUNDLE_CHANNEL = "channelProduct";
+
+    @Test
+    public void removeBundleDealsWhileKeepingOtherProductsInOrder() {
+        Map<String, Object> first = product("first", null);
+        Map<String, Object> middle = product("middle", null);
+        Map<String, Object> last = product("last", null);
+        List<Object> products = new ArrayList<>(Arrays.asList(product("bundle-first", channel(BUNDLE_CHANNEL)), first,
+                product("bundle-adjacent", channel(BUNDLE_CHANNEL)), middle, last,
+                product("bundle-last", channel(BUNDLE_CHANNEL))));
+        Map<String, Object> source = source("content", products);
+
+        BundleDeals.filter(source, "content");
+
+        Assert.assertEquals(Arrays.asList(first, middle, last), source.get("content"));
+    }
+
+    @Test
+    public void filterEveryProductListKey() {
+        for (String key : Arrays.asList("content", "listItems", "cells")) {
+            Map<String, Object> organic = product("organic", null);
+            Map<String, Object> source = source(key,
+                    Arrays.asList(product("bundle", channel(BUNDLE_CHANNEL)), organic));
+
+            BundleDeals.filter(source, key);
+
+            Assert.assertEquals(Collections.singletonList(organic), source.get(key));
+        }
+    }
+
+    @Test
+    public void keepProductsFromOtherChannels() {
+        List<Object> products = Arrays.asList(product("other-channel", channel("superDeals")),
+                product("no-type", new HashMap<>()), product("text-label", "Bundle deals"));
+        Map<String, Object> source = source("content", products);
+
+        BundleDeals.filter(source, "content");
+
+        Assert.assertSame(products, source.get("content"));
+    }
+
+    @Test
+    public void keepNonProductRowsWithBundleChannel() {
+        Map<String, Object> header = product(null, channel(BUNDLE_CHANNEL));
+        List<Object> rows = Arrays.asList(header, null, "unrecognized row");
+        Map<String, Object> source = source("content", rows);
+
+        BundleDeals.filter(source, "content");
+
+        Assert.assertSame(rows, source.get("content"));
+    }
+
+    @Test
+    public void preserveOtherArraysContainingBundleDeals() {
+        List<Object> images = Collections.singletonList(product("image", channel(BUNDLE_CHANNEL)));
+        Map<String, Object> source = source("images", images);
+
+        BundleDeals.filter(source, "images");
+
+        Assert.assertSame(images, source.get("images"));
+    }
+
+    @Test
+    public void ignoreMissingAndNonListValues() {
+        Map<String, Object> source = new HashMap<>();
+        source.put("cells", "not a list");
+
+        BundleDeals.filter(source, "content");
+        BundleDeals.filter(source, "cells");
+
+        Assert.assertFalse(source.containsKey("content"));
+        Assert.assertEquals("not a list", source.get("cells"));
+    }
+
+    private static Map<String, Object> source(String key, List<Object> products) {
+        Map<String, Object> result = new HashMap<>();
+        result.put(key, products);
+        return result;
+    }
+
+    private static Map<String, Object> product(String productId, Object channel) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("productId", productId);
+        result.put("rainbow", channel);
+        return result;
+    }
+
+    private static Map<String, Object> channel(String type) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("rainbowType", type);
+        return result;
+    }
+
+}

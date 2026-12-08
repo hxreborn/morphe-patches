@@ -119,6 +119,10 @@ public final class PatchSettings {
         return isFeatureEnabled(AppliedPatches.removeSponsoredItems(), AppliedPatches.REMOVE_SPONSORED_ITEMS);
     }
 
+    public static boolean removeBundleDeals() {
+        return isFeatureEnabled(AppliedPatches.removeBundleDeals(), AppliedPatches.REMOVE_BUNDLE_DEALS);
+    }
+
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public static boolean disableAnalytics() {
         return isFeatureEnabled(AppliedPatches.disableAnalytics(), AppliedPatches.DISABLE_ANALYTICS);

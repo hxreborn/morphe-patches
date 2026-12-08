@@ -109,6 +109,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     AppliedPatches.removeSponsoredItemsDescription(), AppliedPatches.REMOVE_SPONSORED_ITEMS,
                     RestartPolicy.LIVE);
         }
+        if (AppliedPatches.removeBundleDeals()) {
+            addSwitch(browsing, "hx_aliexpress_ic_bundles", AppliedPatches.removeBundleDealsName(),
+                    AppliedPatches.removeBundleDealsDescription(), AppliedPatches.REMOVE_BUNDLE_DEALS,
+                    RestartPolicy.LIVE);
+        }
         if (AppliedPatches.removePromotionalPopups()) {
             addSwitch(browsing, "hx_aliexpress_ic_promotions", AppliedPatches.removePromotionalPopupsName(),
                     AppliedPatches.removePromotionalPopupsDescription(), AppliedPatches.REMOVE_PROMOTIONAL_POPUPS,
