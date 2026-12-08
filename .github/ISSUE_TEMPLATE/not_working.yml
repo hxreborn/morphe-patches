@@ -594,8 +594,6 @@ body:
         - "Symfonium 15.1.0"
         - "Symfonium 15.1.0 TV"
         - "Symfonium (another version, type it below)"
-        - "TDM: Files Download Manager 2.2.2"
-        - "TDM: Files Download Manager (another version, type it below)"
         - "TeraBox 4.29.0"
         - "TeraBox 4.30.0"
         - "TeraBox (another version, type it below)"
@@ -694,12 +692,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.100.0-dev.3"
         - "1.100.0-dev.2"
         - "1.100.0-dev.1"
         - "1.99.0-dev.2"
         - "1.99.0-dev.1"
         - "1.99.0"
-        - "1.98.0-dev.6"
         - "Older than these"
         # /generated
     validations:
@@ -1579,7 +1577,6 @@ body:
         - "Sygic \u00b7 GmsCore support"
         - "Sygic \u00b7 Unlock premium"
         - "Symfonium \u00b7 Unlock premium"
-        - "TDM: Files Download Manager \u00b7 Unlock premium"
         - "TeraBox \u00b7 Clone app"
         - "TeraBox \u00b7 Download generated files"
         - "TeraBox \u00b7 Fix Google login"

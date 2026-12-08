@@ -1,3 +1,11 @@
+## [1.100.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.100.0-dev.2...v1.100.0-dev.3) (2026-12-08)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** adapt to 08/12/2026 backend change ([6c99277](https://github.com/hxreborn/morphe-patches/commit/6c992773b16b8da11a1bd531f453bafeb5b576b7)), closes [#1358](https://github.com/hxreborn/morphe-patches/issues/1358)
+* **TDM:** remove patches ([ba50d3a](https://github.com/hxreborn/morphe-patches/commit/ba50d3ab547616c8d6e8f4b40a2b97ddaf219fef))
+* **TradingView - Floating navigation bar:** expand chart in full screen ([a4d0405](https://github.com/hxreborn/morphe-patches/commit/a4d0405fc26de90ec8f5d7c76f18adf37d184f36)), closes [#1364](https://github.com/hxreborn/morphe-patches/issues/1364)
+
 ## [1.100.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.100.0-dev.1...v1.100.0-dev.2) (2026-12-07)
 
 ### New Features

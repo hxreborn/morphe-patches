@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.100.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**734 patches** across **242 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.100.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**733 patches** across **241 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -3695,21 +3695,6 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="symfonium-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/symfonium/misc/premium/UnlockPremiumPatch.kt) | Unlocks all premium features. |
-
----
-
-## TDM: Files Download Manager (com.tdm.manager)
-
-<img src="https://publicmetadata.co.uk/com.tdm.manager" width="48" height="48" align="top" alt="">
-
-**Supported versions:**
-
-| 2.2.2 |
-| :---: |
-
-| Patch | Details |
-|---|---|
-| <a id="tdm-files-download-manager-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/tdm/misc/premium/UnlockPremiumPatch.kt) | Unlocks TDM Premium and removes ads. |
 
 ---
 
