@@ -1,3 +1,9 @@
+## [1.100.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.100.0-dev.3...v1.100.0-dev.4) (2026-12-08)
+
+### Bug Fixes
+
+* **MovieBox TV - Fix quality selection:** restore 1080p playback ([36282d7](https://github.com/hxreborn/morphe-patches/commit/36282d709462c571e0d5e3142195f20dff71a463)), closes [#1366](https://github.com/hxreborn/morphe-patches/issues/1366)
+
 ## [1.100.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.100.0-dev.2...v1.100.0-dev.3) (2026-12-08)
 
 ### Bug Fixes
