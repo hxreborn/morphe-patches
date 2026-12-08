@@ -25,7 +25,8 @@ public enum RequestFailure {
     SIGN_IN_NEEDED("Failed: not signed in", false), CONNECTION("Failed: connection or server error", false),
     SCENE_NOT_FOUND("Failed: task scene not found", false),
     IN_BACKGROUND("Stopped: the app stayed in the background", true),
-    TURNED_OFF("Stopped: turned off in the Patches menu", true);
+    TURNED_OFF("Stopped: turned off in the Patches menu", true),
+    PAUSED("Paused: the app left the screen", true);
 
     public final String summary;
 

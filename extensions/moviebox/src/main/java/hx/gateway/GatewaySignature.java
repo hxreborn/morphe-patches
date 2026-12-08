@@ -21,7 +21,6 @@
 package hx.gateway;
 
 import java.io.IOException;
-import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.NoSuchAlgorithmException;
@@ -32,6 +31,7 @@ import java.util.List;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
+import android.net.Uri;
 import android.text.TextUtils;
 import android.util.Base64;
 
@@ -70,29 +70,19 @@ final class GatewaySignature {
     }
 
     @SuppressWarnings("ComparatorCombinators")
-    private static String canonicalPath(String pathAndQuery) throws IOException {
+    private static String canonicalPath(String pathAndQuery) {
         int question = pathAndQuery.indexOf('?');
         if (question < 0) {
             return pathAndQuery;
         }
         List<String> pairs = new ArrayList<>();
-        for (String pair : pathAndQuery.substring(question + 1).split("&")) {
+        for (String pair : Uri.decode(pathAndQuery.substring(question + 1)).split("&")) {
             if (!pair.isEmpty()) {
-                pairs.add(decode(pair));
+                pairs.add(pair);
             }
         }
         Collections.sort(pairs, (a, b) -> queryKey(a).compareTo(queryKey(b)));
         return pathAndQuery.substring(0, question + 1) + TextUtils.join("&", pairs);
-    }
-
-    @SuppressWarnings("CharsetObjectCanBeUsed")
-    private static String decode(String pair) throws IOException {
-        int equals = pair.indexOf('=');
-        if (equals < 0) {
-            return URLDecoder.decode(pair, "UTF-8");
-        }
-        return URLDecoder.decode(pair.substring(0, equals), "UTF-8") + "="
-                + URLDecoder.decode(pair.substring(equals + 1), "UTF-8");
     }
 
     private static String queryKey(String pair) {

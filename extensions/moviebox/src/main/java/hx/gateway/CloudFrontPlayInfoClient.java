@@ -44,12 +44,13 @@ import android.os.SystemClock;
 import android.util.Base64;
 import android.util.Log;
 import hx.platform.InstalledApp;
+import hx.source.MobileApi;
 import hx.util.Logs;
 import hx.util.Streams;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-public final class CloudFrontPlayInfoClient implements PlayInfoLookup {
+public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi {
 
     private static final String[] API_HOSTS = { "api6.aoneroom.com", "api4sg.aoneroom.com", "api5.aoneroom.com",
             "api4.aoneroom.com", "api3.aoneroom.com" };
@@ -67,6 +68,8 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup {
     private final ConcurrentMap<String, String> tokens = new ConcurrentHashMap<>();
 
     private final Map<String, Long> hostRetryAtMs = new ConcurrentHashMap<>();
+
+    private volatile String answeringHost = API_HOSTS[0];
 
     public CloudFrontPlayInfoClient(BuildTag buildTag) {
         this.gatewayHeaders = new GatewayHeaders(ClientInfo.forInstalledApp(), buildTag);
@@ -107,6 +110,24 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup {
         return null;
     }
 
+    @Override
+    public String url(String pathAndQuery) {
+        return "https://" + this.answeringHost + "/" + pathAndQuery;
+    }
+
+    @Override
+    public String get(String url) throws IOException {
+        if (SigningKey.VALUE == null) {
+            throw new IOException("no gateway signing key");
+        }
+        URL target = new URL(url);
+        try {
+            return getWithVisitorToken(target.getHost(), target.getFile());
+        } catch (JSONException ex) {
+            throw new IOException("visitor login on " + target.getHost() + " is unreadable", ex);
+        }
+    }
+
     private List<String> hostsReadyAt(long nowMs) {
         List<String> hosts = new ArrayList<>();
         for (String host : API_HOSTS) {
@@ -118,8 +139,8 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup {
         return hosts;
     }
 
-    private BlockingQueue<Answer> startLookups(List<String> hosts, String pathAndQuery,
-            PlayInfoAcceptance acceptance, long startedMs) {
+    private BlockingQueue<Answer> startLookups(List<String> hosts, String pathAndQuery, PlayInfoAcceptance acceptance,
+            long startedMs) {
         BlockingQueue<Answer> answers = new LinkedBlockingQueue<>();
         for (String host : hosts) {
             Thread worker = new Thread(
@@ -154,17 +175,15 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup {
         this.hostRetryAtMs.put(host, SystemClock.elapsedRealtime() + RETRY_COOLDOWN_MS);
     }
 
-    private String fetchAccepted(String host, String pathAndQuery, PlayInfoAcceptance acceptance,
-            long startedMs) {
-        String token = null;
+    private String fetchAccepted(String host, String pathAndQuery, PlayInfoAcceptance acceptance, long startedMs) {
         try {
-            token = visitorToken(host);
-            String body = sendRequest("GET", host, pathAndQuery, null, token);
+            String body = getWithVisitorToken(host, pathAndQuery);
             long elapsedMs = SystemClock.elapsedRealtime() - startedMs;
             if (acceptance.accepts(body)) {
                 if (elapsedMs <= LOOKUP_BUDGET_MS) {
                     this.hostRetryAtMs.remove(host);
                 }
+                this.answeringHost = host;
                 Log.i(Logs.TAG, "play-info from " + host + ": unpaced CDN instead of Edge-Cache, " + elapsedMs + " ms");
                 return body;
             }
@@ -172,15 +191,22 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup {
             coolDown(host);
             return null;
         } catch (Throwable ex) {
-            if (token != null) {
-                this.tokens.remove(host, token);
-            }
             Log.w(Logs.TAG,
                     "play-info from " + host + " failed after " + (SystemClock.elapsedRealtime() - startedMs) + " ms",
                     ex);
         }
         coolDown(host);
         return null;
+    }
+
+    private String getWithVisitorToken(String host, String pathAndQuery) throws IOException, JSONException {
+        String token = visitorToken(host);
+        try {
+            return sendRequest("GET", host, pathAndQuery, null, token);
+        } catch (IOException ex) {
+            this.tokens.remove(host, token);
+            throw ex;
+        }
     }
 
     private String visitorToken(String host) throws IOException, JSONException {

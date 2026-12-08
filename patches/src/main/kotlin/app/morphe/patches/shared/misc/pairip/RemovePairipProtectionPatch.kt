@@ -24,6 +24,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.BITTORRENT,
         AppCompatibilities.BLOCKIT,
         AppCompatibilities.BLURWALL,
+        AppCompatibilities.BUDS,
         AppCompatibilities.CATZY,
         AppCompatibilities.CHESS_SCANNER,
         *AppCompatibilities.PEPPER_APPS,
@@ -65,12 +66,14 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.NOTEIN,
         AppCompatibilities.ONE_SEC,
         AppCompatibilities.OPAL,
+        AppCompatibilities.OVERPEAK,
         AppCompatibilities.POE,
         AppCompatibilities.PRAYER_TIMES,
         AppCompatibilities.PRAYER_TIMES_WEAR,
         AppCompatibilities.QURANIFY,
         AppCompatibilities.RATEGLANCE,
         AppCompatibilities.RUBBER_BANDS,
+        AppCompatibilities.SHOTSY,
         AppCompatibilities.STORYWISE,
         AppCompatibilities.TUNNELDOOM_VPN,
         AppCompatibilities.ULTIMATE_GUITAR,
@@ -81,6 +84,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.WALP,
         AppCompatibilities.WRITE_IT,
         AppCompatibilities.YUKA,
+        AppCompatibilities.ZERO_CLEANER,
     )
 
     execute {

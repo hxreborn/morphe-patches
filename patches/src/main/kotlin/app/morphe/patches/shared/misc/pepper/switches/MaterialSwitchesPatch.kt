@@ -4,13 +4,17 @@
  */
 package app.morphe.patches.shared.misc.pepper.switches
 
+import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pepper.copyResourceVariant
 import app.morphe.patches.shared.misc.pepper.fillVariantStub
@@ -18,10 +22,14 @@ import app.morphe.patches.shared.misc.pepper.initializeAtLaunch
 import app.morphe.patches.shared.misc.pepper.registerResourceVariants
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
+import app.morphe.patches.shared.misc.smali.addStaticMethod
+import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import app.morphe.util.findElementByAttributeValueOrThrow
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 
 private const val THUMB = "hx_pepper_switch_thumb"
@@ -45,7 +53,7 @@ private val materialSwitchesExtensionPatch = patch {
 @Suppress("unused")
 val materialSwitchesPatch: Patch = patch(
     name = "Material 3 switches",
-    description = "Styles settings switches with a Material 3 track and check and close icons.",
+    description = "Styles in-app switches as Material 3 switches.",
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
     dependsOn(patchesSettingsPatch, materialSwitchesExtensionPatch)
@@ -118,6 +126,7 @@ val materialSwitchesPatch: Patch = patch(
                 move-result v$layout
             """,
         )
+        restyleComposeSwitches()
         initializeAtLaunch(MATERIAL_SWITCHES)
         copyResources("pepper", ResourceGroup("drawable", "hx_pepper_ic_toggle_on.xml"))
         markPatchApplied("material3Switches", materialSwitchesPatch, withDescription = true)
@@ -177,3 +186,178 @@ private fun track(fill: String, border: String? = null) = """
         ${border?.let { """<stroke android:width="2dp" android:color="$it" />""" }.orEmpty()}
     </shape>
 """
+
+private fun restyleComposeSwitches() {
+    val switch = ComposeSwitchFingerprint.match()
+    val (travel, _, padding, width, height) = switch.instructionMatches
+    passLiteralsThrough(
+        switch.method,
+        travel.index to "$MATERIAL_SWITCHES->thumbTravelDp(F)F",
+        width.index to "$MATERIAL_SWITCHES->trackWidthDp(F)F",
+        height.index to "$MATERIAL_SWITCHES->trackHeightDp(F)F",
+    )
+
+    val track = ComposeSwitchTrackFingerprint.match()
+    passLiteralsThrough(
+        track.method,
+        track.instructionMatches[0].index to "$MATERIAL_SWITCHES->trackWidthDp(F)F",
+        track.instructionMatches[1].index to "$MATERIAL_SWITCHES->trackHeightDp(F)F",
+    )
+
+    val colors = switch.method.parameterTypes[5].toString()
+    val thumb = composeSwitchThumbFingerprint(switch.classDef.type, colors).match()
+    restyleThumbAndTrack(thumb, colors, padding.methodReference)
+}
+
+private fun restyleThumbAndTrack(thumb: Match, colors: String, padding: MethodReference) {
+    val method = thumb.method
+    val matches = thumb.instructionMatches
+    val trackFields = matches.take(SWITCH_STATE_COLORS).map { it.fieldReference }
+    val trackColorInit = matches[SWITCH_STATE_COLORS]
+    val canvas = matches[SWITCH_STATE_COLORS + 1]
+    val thumbFields = matches.drop(SWITCH_STATE_COLORS + 2).take(SWITCH_STATE_COLORS).map { it.fieldReference }
+    val (thumbColorInit, thumbSize, thumbSizeCall, shapeLoad, shadow) = matches.drop(2 * SWITCH_STATE_COLORS + 2)
+    val shadowCall = shadow.instruction as FiveRegisterInstruction
+    val modifier = shadow.methodReference.returnType
+    val shape = shadow.methodReference.parameterTypes[2].toString()
+    val circleShape = shapeLoad.fieldReference
+    val border = borderFingerprint(modifier, shape).originalMethod
+
+    val switches = mutableClassDefBy(MATERIAL_SWITCHES)
+    val trackColorBridge = switches.addStaticMethod(
+        name = "composeTrackColor",
+        parameters = listOf("Z", "Z", colors, "J"),
+        returnType = "J",
+        registers = 11,
+        smali = """
+            move v0, p0
+            move v1, p1
+            move-wide v2, p3
+            iget-wide v4, p2, ${descriptor(thumbFields[0])}
+            invoke-static/range { v0 .. v5 }, $MATERIAL_SWITCHES->trackColor(ZZJJ)J
+            move-result-wide v0
+            return-wide v0
+        """,
+    )
+    val thumbColorBridge = switches.addStaticMethod(
+        name = "composeThumbColor",
+        parameters = listOf("Z", "Z", colors, "J"),
+        returnType = "J",
+        registers = 13,
+        smali = """
+            move v0, p0
+            move v1, p1
+            move-wide v2, p3
+            iget-wide v4, p2, ${descriptor(thumbFields[1])}
+            iget-wide v6, p2, ${descriptor(trackFields[1])}
+            invoke-static/range { v0 .. v7 }, $MATERIAL_SWITCHES->thumbColor(ZZJJJ)J
+            move-result-wide v0
+            return-wide v0
+        """,
+    )
+    val outlineBridge = switches.addStaticMethod(
+        name = "composeTrackOutline",
+        parameters = listOf(modifier, "Z", "Z", colors),
+        returnType = modifier,
+        registers = 10,
+        smali = """
+            invoke-static {}, $MATERIAL_SWITCHES->isEnabled()Z
+            move-result v0
+            if-eqz v0, :stock
+            move v0, p1
+            move v1, p2
+            iget-wide v2, p3, ${descriptor(trackFields[1])}
+            iget-wide v4, p3, ${descriptor(thumbFields[3])}
+            invoke-static/range { v0 .. v5 }, $MATERIAL_SWITCHES->outlineColor(ZZJJ)J
+            move-result-wide v2
+            invoke-static {}, $MATERIAL_SWITCHES->trackOutlineDp()F
+            move-result v1
+            sget-object v4, ${descriptor(circleShape)}
+            invoke-static { p0, v1, v2, v3, v4 }, ${descriptor(border)}
+            move-result-object p0
+            :stock
+            return-object p0
+        """,
+    )
+    val thumbInsetBridge = switches.addStaticMethod(
+        name = "composeThumbInset",
+        parameters = listOf(modifier, "Z"),
+        returnType = modifier,
+        registers = 3,
+        smali = """
+            invoke-static {}, $MATERIAL_SWITCHES->isEnabled()Z
+            move-result v0
+            if-eqz v0, :stock
+            invoke-static { p1 }, $MATERIAL_SWITCHES->thumbInsetDp(Z)F
+            move-result v0
+            invoke-static { p0, v0 }, ${descriptor(padding)}
+            move-result-object p0
+            :stock
+            return-object p0
+        """,
+    )
+
+    method.addInstructions(
+        shadow.index,
+        """
+            invoke-static/range { v${shadowCall.registerD} .. v${shadowCall.registerD} }, $MATERIAL_SWITCHES->thumbElevationDp(F)F
+            move-result v${shadowCall.registerD}
+        """,
+    )
+    val thumbModifier = method.getInstruction<OneRegisterInstruction>(thumbSizeCall.index + 1).registerA
+    method.addInstructions(
+        thumbSizeCall.index + 2,
+        """
+            move-object/from16 t0, v$thumbModifier
+            move/from16 t1, p0
+            invoke-static/range { t0 .. t1 }, $thumbInsetBridge
+            move-result-object v$thumbModifier
+        """,
+    )
+    passLiteralsThrough(method, thumbSize.index to "$MATERIAL_SWITCHES->trackHeightDp(F)F")
+    replaceColor(method, thumbColorInit, thumbColorBridge)
+    val trackModifier = (canvas.instruction as FiveRegisterInstruction).registerE
+    method.addInstructions(
+        canvas.index,
+        """
+            move-object/from16 t0, v$trackModifier
+            move/from16 t1, p0
+            move/from16 t2, p1
+            move-object/from16 t3, p2
+            invoke-static/range { t0 .. t3 }, $outlineBridge
+            move-result-object v$trackModifier
+        """,
+    )
+    replaceColor(method, trackColorInit, trackColorBridge)
+}
+
+private fun replaceColor(method: MutableMethod, colorInit: Match.InstructionMatch, bridge: String) {
+    val color = (colorInit.instruction as FiveRegisterInstruction).registerD
+    method.addInstructions(
+        colorInit.index,
+        """
+            move/from16 t0, p0
+            move/from16 t1, p1
+            move-object/from16 t2, p2
+            move-wide/from16 t3, v$color
+            invoke-static/range { t0 .. t4 }, $bridge
+            move-result-wide v$color
+        """,
+    )
+}
+
+private fun passLiteralsThrough(
+    method: MutableMethod,
+    vararg literals: Pair<Int, String>,
+) {
+    literals.sortedByDescending { it.first }.forEach { (index, target) ->
+        val register = method.getInstruction<OneRegisterInstruction>(index).registerA
+        method.addInstructions(
+            index + 1,
+            """
+                invoke-static/range { v$register .. v$register }, $target
+                move-result v$register
+            """,
+        )
+    }
+}

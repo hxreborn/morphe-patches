@@ -146,8 +146,8 @@ public final class DashInterceptor extends ChainInterceptor {
         Uri requested = Uri.parse(url);
         String playInfo = withUnpacedCdn(requested, text);
         String subjectId = requested.getQueryParameter("subjectId");
-        int season = queryInt(requested, "se");
-        int episode = queryInt(requested, "ep");
+        int season = MovieBoxSource.queryInt(requested, "se");
+        int episode = MovieBoxSource.queryInt(requested, "ep");
         if (SignedResource.fromPlayInfo(playInfo) == null) {
             String direct = this.source.directFilePlayInfo(playInfo, subjectId, season, episode);
             if (direct != null) {
@@ -155,13 +155,9 @@ public final class DashInterceptor extends ChainInterceptor {
             }
         }
         if (this.premiumUnlocked) {
-            String fullLength = this.source.directFilePlayInfoLongerThanPreview(playInfo, subjectId, season, episode);
-            if (fullLength != null) {
-                return fullLength;
-            }
-            String taller = this.source.directFilePlayInfoTallerThanLowStream(playInfo, subjectId, season, episode);
-            if (taller != null) {
-                return taller;
+            String direct = this.source.directFilePlayInfoBeyondLimitedStream(playInfo, subjectId, season, episode);
+            if (direct != null) {
+                return direct;
             }
         }
         Object sent = Reflect.call(response, "request");
@@ -178,15 +174,6 @@ public final class DashInterceptor extends ChainInterceptor {
         String replacement = this.source
             .fetchReplacementPlayInfo(requested.getEncodedPath() + "?" + requested.getEncodedQuery());
         return (replacement != null) ? replacement : playInfo;
-    }
-
-    @SuppressWarnings("DataFlowIssue")
-    private static int queryInt(Uri uri, String name) {
-        try {
-            return Integer.parseInt(uri.getQueryParameter(name));
-        } catch (NumberFormatException ex) {
-            return -1;
-        }
     }
 
     private Object withBody(Object response, Object body, byte[] payload) throws ReflectiveOperationException {

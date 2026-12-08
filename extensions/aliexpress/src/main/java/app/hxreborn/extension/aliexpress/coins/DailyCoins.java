@@ -26,6 +26,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import android.util.Log;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
+import app.hxreborn.extension.aliexpress.rewards.RequestFailure;
 import app.hxreborn.extension.aliexpress.rewards.RewardRequests;
 import app.hxreborn.extension.aliexpress.rewards.RewardToast;
 import app.hxreborn.extension.aliexpress.settings.AppliedPatches;
@@ -68,14 +69,25 @@ public final class DailyCoins {
             }
             checkedIn = outcome != CheckInOutcome.NOT_SIGNED_IN;
         }
-        if (checkedIn && browseStarted.compareAndSet(false, true)) {
+        if (checkedIn) {
+            startBrowseTasks();
+        }
+    }
+
+    private static void startBrowseTasks() {
+        if (browseStarted.compareAndSet(false, true)) {
             new Thread(DailyCoins::completeBrowseTasks, BROWSE_TASKS_THREAD).start();
         }
     }
 
     private static void completeBrowseTasks() {
-        if (!BrowseTasks.completeAll()) {
-            browseStarted.set(false);
+        RequestFailure stop = BrowseTasks.completeAll();
+        if (stop == null) {
+            return;
+        }
+        browseStarted.set(false);
+        if (stop == RequestFailure.PAUSED && RewardRequests.inForeground() && PatchSettings.collectDailyCoins()) {
+            startBrowseTasks();
         }
     }
 

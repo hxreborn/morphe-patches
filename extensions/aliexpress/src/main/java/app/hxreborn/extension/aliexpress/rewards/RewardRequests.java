@@ -43,6 +43,10 @@ public final class RewardRequests {
 
     private static final long FOREGROUND_POLL_MS = 5000;
 
+    private static final long FOREGROUND_GRACE_MS = 3000;
+
+    private static final long FOREGROUND_GRACE_POLL_MS = 250;
+
     private static final String SCENE_NOT_FOUND_CODE = "E2-14-1";
 
     private RewardRequests() {
@@ -50,10 +54,20 @@ public final class RewardRequests {
 
     public static Object request(String feature, String api, String version, HashMap<String, String> parameters,
             String asac) {
+        return request(true, feature, api, version, parameters, asac);
+    }
+
+    public static Object requestInFront(String feature, String api, String version,
+            HashMap<String, String> parameters, String asac) {
+        return request(false, feature, api, version, parameters, asac);
+    }
+
+    private static Object request(boolean waitForFront, String feature, String api, String version,
+            HashMap<String, String> parameters, String asac) {
         long signInDeadline = 0;
         int connectionFailures = 0;
         while (true) {
-            Object response = requestOnce(feature, api, version, parameters, asac);
+            Object response = requestOnce(waitForFront, feature, api, version, parameters, asac);
             long delay;
             if (response == RequestFailure.SIGN_IN_NEEDED) {
                 long now = SystemClock.elapsedRealtime();
@@ -83,8 +97,21 @@ public final class RewardRequests {
 
     public static Object requestOnce(String feature, String api, String version, HashMap<String, String> parameters,
             String asac) {
-        if (!awaitForeground()) {
+        return requestOnce(true, feature, api, version, parameters, asac);
+    }
+
+    public static Object requestOnceInFront(String feature, String api, String version,
+            HashMap<String, String> parameters, String asac) {
+        return requestOnce(false, feature, api, version, parameters, asac);
+    }
+
+    private static Object requestOnce(boolean waitForFront, String feature, String api, String version,
+            HashMap<String, String> parameters, String asac) {
+        if (waitForFront && !awaitForeground()) {
             return RequestFailure.IN_BACKGROUND;
+        }
+        if (!waitForFront && !awaitReturnGrace()) {
+            return RequestFailure.PAUSED;
         }
         if (!PatchSettings.isEnabled(feature)) {
             return RequestFailure.TURNED_OFF;
@@ -106,10 +133,21 @@ public final class RewardRequests {
             return true;
         }
         Log.i(PatchSettings.LOG_TAG, "Reward requests wait until the app is back in front");
-        long deadline = SystemClock.elapsedRealtime() + FOREGROUND_WAIT_MS;
-        while (SystemClock.elapsedRealtime() < deadline) {
+        if (pollForeground(FOREGROUND_WAIT_MS, FOREGROUND_POLL_MS)) {
+            return true;
+        }
+        Log.i(PatchSettings.LOG_TAG, "Reward requests stopped, the app stayed in the background");
+        return false;
+    }
+
+    private static boolean awaitReturnGrace() {
+        return inForeground() || pollForeground(FOREGROUND_GRACE_MS, FOREGROUND_GRACE_POLL_MS);
+    }
+
+    private static boolean pollForeground(long limitMs, long pollMs) {
+        for (long waited = 0; waited < limitMs; waited += pollMs) {
             try {
-                Thread.sleep(FOREGROUND_POLL_MS);
+                Thread.sleep(pollMs);
             } catch (InterruptedException ex) {
                 Thread.currentThread().interrupt();
                 return false;
@@ -118,11 +156,10 @@ public final class RewardRequests {
                 return true;
             }
         }
-        Log.i(PatchSettings.LOG_TAG, "Reward requests stopped, the app stayed in the background");
         return false;
     }
 
-    static boolean inForeground() {
+    public static boolean inForeground() {
         ActivityManager.RunningAppProcessInfo state = new ActivityManager.RunningAppProcessInfo();
         ActivityManager.getMyMemoryState(state);
         return state.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;

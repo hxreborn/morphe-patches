@@ -130,7 +130,7 @@ internal object Arm64 {
 
     private const val REGISTER_MASK = 0x1f
     private const val BASE_REGISTER_SHIFT = 5
-    private const val RETURN = 0xd65f03c0.toInt()
+    const val RETURN = 0xd65f03c0.toInt()
 
     private const val ADRP_MASK = 0x9f000000.toInt()
     private const val ADRP = 0x90000000.toInt()
@@ -174,6 +174,28 @@ internal object Arm64 {
     const val NOP = 0xd503201f.toInt()
     private const val MOVE_WIDE_IMMEDIATE_SHIFT = 5
     private const val MOVE_WIDE_IMMEDIATE_MASK = 0xffff
+    private const val STORE64 = 0xf9000000.toInt()
+    private const val STORE_BYTE = 0x39000000
+    private const val STORE_IMMEDIATE_MASK = 0xfff
+    private const val MOVE_ZERO_REGISTER_W = 0x2a1f03e0
+    private const val MOVE_WIDE_KEEP_X = 0xf2800000.toInt()
+    private const val MOVE_WIDE_HALFWORD_SHIFT = 21
+    private const val HALFWORD_BITS = 16
+    private const val LOAD_BYTE_MASK = 0xffc00000.toInt()
+    private const val LOAD_BYTE = 0x39400000
+    private const val LOAD64_PRE_INDEX_MASK = 0xffe00c00.toInt()
+    private const val LOAD64_PRE_INDEX = 0xf8400c00.toInt()
+    private const val PRE_INDEX_SHIFT = 12
+    private const val PRE_INDEX_BITS = 9
+    private const val MOVE_REGISTER_X = 0xaa0003e0.toInt()
+    private const val SOURCE_REGISTER_SHIFT = 16
+    private const val COMPARE_BRANCH_ZERO_W = 0x34000000
+    private const val COMPARE_BRANCH_ZERO_X = 0xb4000000.toInt()
+    private const val CONDITIONAL_BRANCH = 0x54000000
+    private const val CONDITION_GREATER = 0xc
+    private const val CONDITIONAL_IMMEDIATE_MASK = (1 shl CONDITIONAL_IMMEDIATE_BITS) - 1
+    private const val TEST_IMMEDIATE_MASK = (1 shl TEST_IMMEDIATE_BITS) - 1
+    const val ZERO_REGISTER = 31
 
     fun isReturn(instruction: Int) = instruction == RETURN
 
@@ -182,6 +204,8 @@ internal object Arm64 {
     fun isLoad64(instruction: Int) = instruction and LOAD64_MASK == LOAD64
 
     fun isBranchLink(instruction: Int) = instruction and BRANCH_LINK_MASK == BRANCH_LINK
+
+    fun isBranch(instruction: Int) = instruction and BRANCH_LINK_MASK == BRANCH
 
     fun isTestBitZeroBranch(instruction: Int, bit: Int): Boolean {
         val testedBit = ((instruction ushr TEST_BIT_HIGH_SHIFT) shl TEST_BIT_HIGH_POSITION) or
@@ -236,6 +260,58 @@ internal object Arm64 {
     fun moveWideZero(register: Int, immediate: Int): Int {
         require(immediate in 0..MOVE_WIDE_IMMEDIATE_MASK) { "$immediate does not fit a 16-bit move" }
         return MOVE_WIDE_ZERO_X or (immediate shl MOVE_WIDE_IMMEDIATE_SHIFT) or register
+    }
+
+    fun moveImmediate32(register: Int, value: Int): IntArray {
+        val low = value and MOVE_WIDE_IMMEDIATE_MASK
+        val high = value ushr HALFWORD_BITS
+        if (high == 0) return intArrayOf(moveWideZero(register, low))
+        val moveHigh = MOVE_WIDE_KEEP_X or (1 shl MOVE_WIDE_HALFWORD_SHIFT) or (high shl MOVE_WIDE_IMMEDIATE_SHIFT) or register
+        return intArrayOf(moveWideZero(register, low), moveHigh)
+    }
+
+    fun loadByteOffset(instruction: Int): Int {
+        require(instruction and LOAD_BYTE_MASK == LOAD_BYTE) { "0x${instruction.toUInt().toString(16)} is not ldrb with an offset" }
+        return (instruction ushr LOAD64_IMMEDIATE_SHIFT) and LOAD64_IMMEDIATE_MASK
+    }
+
+    fun load64PreIndexOffset(instruction: Int): Int {
+        require(instruction and LOAD64_PRE_INDEX_MASK == LOAD64_PRE_INDEX) {
+            "0x${instruction.toUInt().toString(16)} is not a pre-indexed 64-bit ldr"
+        }
+        return signExtend((instruction ushr PRE_INDEX_SHIFT) and ((1 shl PRE_INDEX_BITS) - 1), PRE_INDEX_BITS)
+    }
+
+    fun store64(value: Int, base: Int, offset: Int) = transfer(STORE64, value, base, offset, LOAD64_SCALE)
+
+    fun storeByte(value: Int, base: Int, offset: Int) = transfer(STORE_BYTE, value, base, offset, Byte.SIZE_BYTES)
+
+    fun load64(value: Int, base: Int, offset: Int) = transfer(LOAD64, value, base, offset, LOAD64_SCALE)
+
+    fun loadByte(value: Int, base: Int, offset: Int) = transfer(LOAD_BYTE, value, base, offset, Byte.SIZE_BYTES)
+
+    fun moveRegister(destination: Int, source: Int) = MOVE_REGISTER_X or (source shl SOURCE_REGISTER_SHIFT) or destination
+
+    fun branchIfZeroW(register: Int, offsetWords: Int) =
+        COMPARE_BRANCH_ZERO_W or ((offsetWords and CONDITIONAL_IMMEDIATE_MASK) shl BRANCH_IMMEDIATE_SHIFT) or register
+
+    fun branchIfZeroX(register: Int, offsetWords: Int) =
+        COMPARE_BRANCH_ZERO_X or ((offsetWords and CONDITIONAL_IMMEDIATE_MASK) shl BRANCH_IMMEDIATE_SHIFT) or register
+
+    fun branchIfBitZero(register: Int, bit: Int, offsetWords: Int): Int {
+        require(bit in 0 until Int.SIZE_BITS) { "bit $bit is outside a 32-bit register" }
+        return TEST_BRANCH_ZERO or (bit shl TEST_BIT_LOW_SHIFT) or
+            ((offsetWords and TEST_IMMEDIATE_MASK) shl BRANCH_IMMEDIATE_SHIFT) or register
+    }
+
+    fun branchIfGreater(offsetWords: Int) =
+        CONDITIONAL_BRANCH or ((offsetWords and CONDITIONAL_IMMEDIATE_MASK) shl BRANCH_IMMEDIATE_SHIFT) or CONDITION_GREATER
+
+    fun clearW(register: Int) = MOVE_ZERO_REGISTER_W or register
+
+    private fun transfer(opcode: Int, value: Int, base: Int, offset: Int, scale: Int): Int {
+        require(offset % scale == 0 && offset / scale in 0..STORE_IMMEDIATE_MASK) { "$offset is not a valid scaled offset" }
+        return opcode or (offset / scale shl LOAD64_IMMEDIATE_SHIFT) or (base shl BASE_REGISTER_SHIFT) or value
     }
 
     fun branchLink(offsetWords: Int) = BRANCH_LINK or (offsetWords and BRANCH_IMMEDIATE_MASK)

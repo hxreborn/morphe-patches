@@ -45,6 +45,14 @@ final class BrowseTasks {
 
     private static final String NO_TASKS_OPEN = "No browse tasks open";
 
+    private static final String CHECKPOINT_SEPARATOR = " \u00B7 ";
+
+    private static final String RUNNING_LABEL = "In progress";
+
+    private static final String PAUSED_LABEL = "Paused";
+
+    private static final String RESUMES_ON_RETURN = "resumes when you return";
+
     private static final String COUNTDOWN_INTERRUPTED = "Browse tasks interrupted during a countdown";
 
     private static final String TASK_LIST_API = "mtop.aliexpress.interactive.task.delivery.query";
@@ -105,7 +113,9 @@ final class BrowseTasks {
 
     private String failure;
 
-    private boolean stopped;
+    private RequestFailure stop;
+
+    private String progress;
 
     private boolean foundOpenTasks;
 
@@ -115,22 +125,25 @@ final class BrowseTasks {
         this.ttid = ttid;
     }
 
-    static boolean completeAll() {
+    static RequestFailure completeAll() {
         String ttid = ttid();
         if (ttid == null) {
-            return true;
+            return null;
         }
         BrowseTasks tasks = new BrowseTasks(ttid);
         tasks.completeRounds();
         String summary = tasks.summary();
         Log.i(PatchSettings.LOG_TAG, summary);
-        PatchSettings.saveLastResult(AppliedPatches.BROWSE_TASKS, summary, tasks.failure == null);
+        boolean pausedBeforeAnyTask = tasks.stop == RequestFailure.PAUSED && tasks.progress == null;
+        if (!pausedBeforeAnyTask) {
+            PatchSettings.saveLastResult(AppliedPatches.BROWSE_TASKS, summary, tasks.failure == null);
+        }
         if (tasks.coins > 0) {
             RewardToast.show("Browse tasks, collected " + tasks.coins + " " + DailyCoins.COINS_EMOJI);
-        } else if (tasks.failure != null && !tasks.stopped) {
+        } else if (tasks.failure != null && tasks.stop == null) {
             RewardToast.show(tasks.failure);
         }
-        return !tasks.stopped;
+        return tasks.stop;
     }
 
     private void completeRounds() {
@@ -162,6 +175,7 @@ final class BrowseTasks {
     }
 
     private void completeTimedRuns(BrowseTask task) {
+        reportProgress(task.progressAfter(0));
         int runs = Math.min(task.remaining, MAX_RUNS_PER_TASK);
         for (int run = 0; run < runs && this.failure == null; run++) {
             int collected = complete(task.instanceId);
@@ -169,13 +183,16 @@ final class BrowseTasks {
                 return;
             }
             this.coins += collected;
+            reportProgress(task.progressAfter(run + 1));
         }
     }
 
     private void completeProductClicks(ProductClickTask task) {
+        reportProgress(task.progressAfter(0));
         int rounds = Math.min(task.remaining, MAX_RUNS_PER_TASK);
         int clicksRequired = task.clicksThroughRound(rounds);
-        Object feed = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, PRODUCT_FEED_API, PRODUCT_API_VERSION,
+        Object feed = RewardRequests.requestInFront(AppliedPatches.COLLECT_DAILY_COINS, PRODUCT_FEED_API,
+                PRODUCT_API_VERSION,
                 productFeedParameters(RewardRequests.languageAndCountry(), RewardRequests.currency()), NO_ASAC);
         if (feed instanceof RequestFailure requestFailure) {
             recordRequestFailure(requestFailure);
@@ -212,6 +229,7 @@ final class BrowseTasks {
                 return;
             }
             this.coins += task.coinsPerRound;
+            reportProgress(task.progressAfter(round));
         }
     }
 
@@ -222,7 +240,7 @@ final class BrowseTasks {
             if (attempt > 0) {
                 Thread.sleep(PRODUCT_CONFIRMATION_DELAY_MS);
             }
-            Object taskList = RewardRequests.requestOnce(AppliedPatches.COLLECT_DAILY_COINS, TASK_LIST_API,
+            Object taskList = RewardRequests.requestOnceInFront(AppliedPatches.COLLECT_DAILY_COINS, TASK_LIST_API,
                     TASK_LIST_API_VERSION, taskListParameters(this.scene, this.ttid), this.scene.asac);
             if (taskList instanceof RequestFailure requestFailure) {
                 recordRequestFailure(requestFailure);
@@ -234,7 +252,7 @@ final class BrowseTasks {
     }
 
     private boolean submitProductClick(ProductClickTask task, String productId, int placeIndex) {
-        Object response = RewardRequests.requestOnce(AppliedPatches.COLLECT_DAILY_COINS, PRODUCT_EVENT_API,
+        Object response = RewardRequests.requestOnceInFront(AppliedPatches.COLLECT_DAILY_COINS, PRODUCT_EVENT_API,
                 PRODUCT_API_VERSION, productEventParameters(task, productId, placeIndex), NO_ASAC);
         if (response instanceof RequestFailure requestFailure) {
             recordRequestFailure(requestFailure);
@@ -252,7 +270,7 @@ final class BrowseTasks {
             if (this.scene != null && this.scene != candidate) {
                 continue;
             }
-            Object taskList = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, TASK_LIST_API,
+            Object taskList = RewardRequests.requestInFront(AppliedPatches.COLLECT_DAILY_COINS, TASK_LIST_API,
                     TASK_LIST_API_VERSION, taskListParameters(candidate, this.ttid), candidate.asac);
             if (taskList == RequestFailure.SCENE_NOT_FOUND) {
                 continue;
@@ -274,7 +292,7 @@ final class BrowseTasks {
 
     private int complete(String instanceId) {
         String idemId = String.valueOf(System.currentTimeMillis());
-        Object opened = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, TASK_API, taskApiVersion(),
+        Object opened = RewardRequests.requestInFront(AppliedPatches.COLLECT_DAILY_COINS, TASK_API, taskApiVersion(),
                 taskParameters(instanceId, idemId), this.scene.asac);
         if (opened instanceof RequestFailure requestFailure) {
             recordRequestFailure(requestFailure);
@@ -302,7 +320,7 @@ final class BrowseTasks {
         HashMap<String, String> parameters = taskParameters(instanceId, idemId);
         parameters.put("sceneId", task.optString("sceneId"));
         parameters.put("asac", asac);
-        Object completion = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, COMPLETE_API,
+        Object completion = RewardRequests.requestInFront(AppliedPatches.COLLECT_DAILY_COINS, COMPLETE_API,
                 completeApiVersion(), parameters, asac);
         if (completion instanceof RequestFailure requestFailure) {
             recordRequestFailure(requestFailure);
@@ -317,10 +335,26 @@ final class BrowseTasks {
 
     private void recordRequestFailure(RequestFailure failure) {
         this.failure = "Browse tasks " + failure.summary.toLowerCase(Locale.ROOT);
-        this.stopped = failure.stopped;
+        this.stop = failure.stopped ? failure : null;
+    }
+
+    private void reportProgress(String progress) {
+        this.progress = progress;
+        PatchSettings.saveLastResult(AppliedPatches.BROWSE_TASKS, runningCheckpoint(progress), false);
+    }
+
+    static String runningCheckpoint(String progress) {
+        return RUNNING_LABEL + CHECKPOINT_SEPARATOR + progress;
+    }
+
+    static String pausedCheckpoint(String progress) {
+        return PAUSED_LABEL + CHECKPOINT_SEPARATOR + progress + CHECKPOINT_SEPARATOR + RESUMES_ON_RETURN;
     }
 
     private String summary() {
+        if (this.stop == RequestFailure.PAUSED) {
+            return pausedCheckpoint(this.progress);
+        }
         if (this.failure != null) {
             return (this.coins > 0) ? this.failure + " after " + this.coins + " coins" : this.failure;
         }

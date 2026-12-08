@@ -20,7 +20,9 @@
  */
 package hx.gateway;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -40,6 +42,8 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
     static final String FORWARDED_FOR_HEADER = "x-forwarded-for";
 
     static final String WITHHELD_ADDRESS = "unknown";
+
+    static final String VIEWER_ADDRESS_HEADER = "CloudFront-Viewer-Address";
 
     static final String CLIENT_INFO_HEADER = "X-Client-Info";
 
@@ -67,14 +71,21 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
 
     private final ChosenCountry chosenCountry;
 
+    private final LinkProfiles linkProfiles;
+
     private final Set<String> regionBlockedCountries = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     private final AtomicReference<String> loggedCountry = new AtomicReference<>(DEVICE_COUNTRY);
 
     public ClientAddressInterceptor(boolean premiumUnlocked, ChosenCountry chosenCountry) {
+        this(premiumUnlocked, chosenCountry, new LinkProfiles(System::currentTimeMillis));
+    }
+
+    ClientAddressInterceptor(boolean premiumUnlocked, ChosenCountry chosenCountry, LinkProfiles linkProfiles) {
         super("MovieBoxClientAddressInterceptor", "MovieBox client address override failed");
         this.premiumUnlocked = premiumUnlocked;
         this.chosenCountry = chosenCountry;
+        this.linkProfiles = linkProfiles;
     }
 
     @Override
@@ -85,15 +96,56 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         if (!this.premiumUnlocked || !Endpoints.limitsStreamsByLocation(path)) {
             return proceedWithCountryAddress(chain, request, country, path);
         }
-        Object response = proceed(chain, withLocationWithheld(request, path));
+        Object response = proceedWithLinkProfiles(chain, request, path);
         if (!isSuccessful(response)) {
             return resendAppRequest(chain, request, response, path);
         }
         if (Endpoints.isPlayInfo(path)) {
             return isThrottled(response) ? retryWithCountryAddress(chain, request, response, path) : response;
         }
-        warnAboutRowsWithoutLinks(path, response);
         return response;
+    }
+
+    private Object proceedWithLinkProfiles(Object chain, Object request, String path)
+            throws ReflectiveOperationException {
+        List<LinkProfile> attempts = isSafeMethod(request) ? this.linkProfiles.attemptOrder()
+                : Collections.singletonList(this.linkProfiles.preferred());
+        List<LinkProfile> withheld = new ArrayList<>();
+        Object response = null;
+        for (LinkProfile profile : attempts) {
+            if (response != null) {
+                Reflect.call(response, "close");
+            }
+            response = proceed(chain, withLocationReplaced(request, path, profile));
+            if (!isSuccessful(response)) {
+                return response;
+            }
+            JSONObject data = Endpoints.listsResourceLinks(path) ? peekedData(response) : null;
+            if (!WithheldLinks.areWithheld(path, data)) {
+                recordLinks(path, profile, withheld);
+                return response;
+            }
+            withheld.add(profile);
+            if (withheld.size() == attempts.size()) {
+                JSONArray rows = data.optJSONArray("list");
+                Log.w(Logs.TAG, path + ": " + WithheldLinks.countWithoutLink(rows) + " of " + rows.length()
+                        + " rows have no link with every profile " + withheld);
+                this.linkProfiles.recordWithheldEverywhere(withheld);
+            }
+        }
+        return response;
+    }
+
+    private void recordLinks(String path, LinkProfile issuing, List<LinkProfile> withheld) {
+        if (withheld.isEmpty()) {
+            return;
+        }
+        boolean changed = this.linkProfiles.preferred() != issuing;
+        this.linkProfiles.recordLinks(issuing, withheld);
+        if (changed) {
+            Log.i(Logs.TAG, path + ": links withheld with " + withheld + ", issued with " + issuing
+                    + ", which link requests now try first");
+        }
     }
 
     private String chosenCountryWithAddress() {
@@ -128,7 +180,7 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
     private Object proceedWithinRegion(Object chain, Object request, String country, String path)
             throws ReflectiveOperationException {
         if (this.regionBlockedCountries.contains(country)) {
-            Object response = proceed(chain, withLocationWithheld(request, path));
+            Object response = proceed(chain, withLocationReplaced(request, path, this.linkProfiles.preferred()));
             return (country.equals(DEVICE_COUNTRY) && isSafeMethod(request)
                     && isRefusal((Integer) Reflect.call(response, "code")))
                             ? resendAppRequest(chain, request, response, path) : response;
@@ -141,7 +193,7 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
                 + ", withholding the client location from now on");
         this.regionBlockedCountries.add(country);
         Reflect.call(response, "close");
-        return proceed(chain, withLocationWithheld(request, path));
+        return proceed(chain, withLocationReplaced(request, path, this.linkProfiles.preferred()));
     }
 
     private Object resendAppRequest(Object chain, Object request, Object refused, String path)
@@ -154,10 +206,10 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
 
     private Object retryWithCountryAddress(Object chain, Object request, Object throttled, String path)
             throws ReflectiveOperationException {
-        Log.w(Logs.TAG, path + " answered with a CDN throttle level, retrying with an address in "
-                + THROTTLE_RETRY_COUNTRY);
-        Object retry = proceed(chain, withForwardedFor(withLocationWithheld(request, path),
-                CountryAddresses.addressIn(THROTTLE_RETRY_COUNTRY)));
+        Log.w(Logs.TAG,
+                path + " answered with a CDN throttle level, retrying with an address in " + THROTTLE_RETRY_COUNTRY);
+        Object located = withLocationReplaced(request, path, this.linkProfiles.preferred());
+        Object retry = proceed(chain, withForwardedFor(located, CountryAddresses.addressIn(THROTTLE_RETRY_COUNTRY)));
         if (isSuccessful(retry) && !isThrottled(retry)) {
             Reflect.call(throttled, "close");
             return retry;
@@ -200,9 +252,13 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         return Reflect.call(builder, "build");
     }
 
-    private static Object withLocationWithheld(Object request, String path) throws ReflectiveOperationException {
+    private static Object withLocationReplaced(Object request, String path, LinkProfile profile)
+            throws ReflectiveOperationException {
         Object builder = Reflect.call(request, "newBuilder");
         setHeader(builder, FORWARDED_FOR_HEADER, WITHHELD_ADDRESS);
+        if (profile.viewerAddress() != null) {
+            setHeader(builder, VIEWER_ADDRESS_HEADER, profile.viewerAddress());
+        }
         String clientInfo = (String) Reflect.call(request, "header", new Class<?>[] { String.class },
                 CLIENT_INFO_HEADER);
         if (clientInfo != null && !Endpoints.isResourcePosition(path)) {
@@ -221,25 +277,6 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         } catch (JSONException ex) {
             Log.w(Logs.TAG, "cannot withhold the carrier, the client info is not a JSON object");
             return clientInfo;
-        }
-    }
-
-    private static void warnAboutRowsWithoutLinks(String path, Object response) throws ReflectiveOperationException {
-        JSONObject data = peekedData(response);
-        JSONArray rows = (data != null) ? data.optJSONArray("list") : null;
-        if (rows == null) {
-            return;
-        }
-        int withoutLink = 0;
-        for (int i = 0; i < rows.length(); i++) {
-            JSONObject row = rows.optJSONObject(i);
-            if (row != null && row.has("resourceLink") && row.optString("resourceLink").isEmpty()) {
-                withoutLink++;
-            }
-        }
-        if (withoutLink > 0) {
-            Log.w(Logs.TAG, path + ": " + withoutLink + " of " + rows.length()
-                    + " rows have no link with the client address withheld");
         }
     }
 

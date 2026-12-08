@@ -340,9 +340,9 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     private boolean hideWithNavigation(View navigation) {
         final boolean hide = navigation.getVisibility() != View.VISIBLE || isKeyboardVisible();
-        if (hide && getVisibility() == View.VISIBLE) {
+        if (hide && (getVisibility() == View.VISIBLE || this.hiddenByBar)) {
             this.hiddenByBar = true;
-            setVisibility(View.INVISIBLE);
+            setVisibility((navigation.getVisibility() == View.GONE) ? View.GONE : View.INVISIBLE);
         } else if (!hide && this.hiddenByBar) {
             this.hiddenByBar = false;
             setVisibility(View.VISIBLE);

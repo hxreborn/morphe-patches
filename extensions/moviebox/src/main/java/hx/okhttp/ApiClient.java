@@ -24,9 +24,10 @@ import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.net.HttpURLConnection;
 
+import hx.source.MobileApi;
 import hx.util.Reflect;
 
-public final class ApiClient {
+public final class ApiClient implements MobileApi {
 
     private static final String REQUEST_BUILDER = "okhttp3.Request$Builder";
 
@@ -42,10 +43,12 @@ public final class ApiClient {
         this.base = apiBase.endsWith("/") ? apiBase : apiBase + "/";
     }
 
+    @Override
     public String url(String pathAndQuery) {
         return this.base + pathAndQuery;
     }
 
+    @Override
     public String get(String url) throws IOException {
         try {
             Object response = execute(url);

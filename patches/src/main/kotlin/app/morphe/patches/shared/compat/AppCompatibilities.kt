@@ -25,6 +25,28 @@ internal object AppCompatibilities {
         ),
     )
 
+    val AFTERLIGHT = Compatibility(
+        name = "Afterlight",
+        packageName = "com.fueled.afterlight",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x090909,
+        signatures = setOf(
+            "5abcc6aa7f69add7685766b7e4bec6a8fc37d0b6bd7387c6d6ca4c2f8d6954ec",
+        ),
+        targets = listOf(AppTarget(version = "1.8", versionCode = 18000, minSdk = 29)),
+    )
+
+    val AIRBRUSH = Compatibility(
+        name = "Airbrush",
+        packageName = "com.magicv.airbrush",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xFF5834,
+        signatures = setOf(
+            "fbf80b9d1e44cc257b3ff3e51abece20d911fe76c0210b21ff58602c734c0153",
+        ),
+        targets = listOf(AppTarget(version = "8.22.0", versionCode = 108220000, minSdk = 29)),
+    )
+
     val AIR_EXPLORER = Compatibility(
         name = "Air Explorer",
         packageName = "com.mobile.airexplorer",
@@ -118,6 +140,16 @@ internal object AppCompatibilities {
             AppTarget(version = "7.5.4", versionCode = 386, minSdk = 24),
             AppTarget(version = "7.5.6", versionCode = 388, minSdk = 24),
         ),
+    )
+
+    val APK_EXTRACTOR = Compatibility(
+        name = "APK Extractor & XAPK Installer",
+        packageName = "com.sugarapps.apkextractor",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "2fdd4ebd6be15efbfd681b40abdfd46442b00cba090a43be191bb86f9a548182",
+        ),
+        targets = listOf(AppTarget(version = "6.3", versionCode = 22, minSdk = 23)),
     )
 
     val APNA_TUNNEL_LITE = Compatibility(
@@ -302,6 +334,16 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "26.20", versionCode = 27237, minSdk = 26)),
     )
 
+    val BRAIN_OUT = Compatibility(
+        name = "Brain Out",
+        packageName = "com.mind.quiz.brain.out",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "c0abc2f073e88566d4a6e2fb40640b5b62b4104b70b4fb1042d7370c43e1063b",
+        ),
+        targets = listOf(AppTarget(version = "3.5.3", versionCode = 3050301, minSdk = 23)),
+    )
+
     val BIOBIRD = Compatibility(
         name = "Biobird Flashcards",
         packageName = "com.biobird.exvee",
@@ -370,6 +412,16 @@ internal object AppCompatibilities {
         ),
     )
 
+    val BLUETOOTH_KEYBOARD_MOUSE = Compatibility(
+        name = "Bluetooth Keyboard & Mouse",
+        packageName = "io.appground.blek",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "9e42da49bc76491db6bcbe914b22f5c9aadc8f8c50dcbf90fec43bf2c7637901",
+        ),
+        targets = listOf(AppTarget(version = "6.26.5", versionCode = 269, minSdk = 29, isExperimental = true)),
+    )
+
     val BLURWALL = Compatibility(
         name = "BlurWall",
         packageName = "apps.automan.blurwallpaper",
@@ -397,6 +449,19 @@ internal object AppCompatibilities {
             AppTarget(version = "4.21.0", versionCode = 7170, minSdk = 24),
             AppTarget(version = "4.21.1", versionCode = 7171, minSdk = 24),
             AppTarget(version = "4.22.1", versionCode = 7177, minSdk = 24),
+        ),
+    )
+
+    val BUDS = Compatibility(
+        name = "Earbuds for Galaxy Buds",
+        packageName = "com.aaltostudio.sa.buds.android",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x367CF5,
+        signatures = setOf(
+            "ba1727ee0f30c576ad592973b0566c6847f59f11dcb6df29c2e0ddf68cbc3079",
+        ),
+        targets = listOf(
+            AppTarget(version = "1.3.1", versionCode = 14, minSdk = 29, isExperimental = true),
         ),
     )
 
@@ -1301,6 +1366,19 @@ internal object AppCompatibilities {
         ),
     )
 
+    val MARGINS = Compatibility(
+        name = "Margins",
+        packageName = "app.margins.margins",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x2A2A2A,
+        signatures = setOf(
+            "3dc91b5fc3d05202c169267dccbb7c8132c5cc146a6c1e9102e3eb2a942b1add",
+        ),
+        targets = listOf(
+            AppTarget(version = "2026.11.12", versionCode = 142, minSdk = 29),
+        ),
+    )
+
     val MEMONEET = Compatibility(
         name = "MemoNeet",
         packageName = "com.adithya.memoneet",
@@ -1598,6 +1676,16 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "26.10.15", versionCode = 26101501, minSdk = 24)),
     )
 
+    val OLDROLL = Compatibility(
+        name = "OldRoll",
+        packageName = "com.accordion.analogcam",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "3d5f8d5f5b5c618404377cf257f5646b401289ad8697f9d9b1324ac3d6485ac6",
+        ),
+        targets = listOf(AppTarget(version = "6.9.0", versionCode = 241, minSdk = 24)),
+    )
+
     val ONE4HOME = Compatibility(
         name = "One4Home Launcher",
         packageName = "com.one4studio.one4home",
@@ -1671,6 +1759,16 @@ internal object AppCompatibilities {
             "cc66de496bc68a04cfcdc4db906b602a1a3ee916af6c4b3e772ac2755190f50f",
         ),
         targets = listOf(AppTarget(version = "5.2645.1", versionCode = 72645119, minSdk = 30)),
+    )
+
+    val OVERPEAK = Compatibility(
+        name = "OverPeak",
+        packageName = "com.rusergames.overpeak",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "84b0be4769aaed02350f36b21d180dd9c38e266ad45d6616d3d38383c5f75f28",
+        ),
+        targets = listOf(AppTarget(version = "0.71", versionCode = 5, minSdk = 25)),
     )
 
     val PATREON = Compatibility(
@@ -2300,6 +2398,17 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "6.8", versionCode = 3034, minSdk = 26)),
     )
 
+    val SHOTSY = Compatibility(
+        name = "Shotsy - GLP-1 Tracker",
+        packageName = "com.shotsy.app",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x2D5D7A,
+        signatures = setOf(
+            "1d312e6fdcfd39ca384d76b343f12c181975c2f76018220e4ae9ae0ec08b3f8e",
+        ),
+        targets = listOf(AppTarget(version = "2.9.0", versionCode = 152, minSdk = 26)),
+    )
+
     val SHOWLY = Compatibility(
         name = "Showly",
         packageName = "com.michaldrabik.showly2",
@@ -2658,6 +2767,15 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "2.78.2", versionCode = 1515278200, minSdk = 24)),
     )
 
+    val WONDER_WEEKS = Compatibility(
+        name = "The Wonder Weeks - Baby Leaps",
+        packageName = "org.twisevictory.apps.ex",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xF0B429,
+        signatures = setOf("6b1b2d4f4413f31968919a47d6670fc0526f432e46d34bde9d9fcdb096f1a783"),
+        targets = listOf(AppTarget(version = "14.0.2", versionCode = 1629, minSdk = 32)),
+    )
+
     val WHAT3WORDS = Compatibility(
         name = "what3words",
         packageName = "com.what3words.android",
@@ -2742,6 +2860,23 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.APK,
         signatures = setOf("7727f2807764c3499b9a2c3ff804505dd7468b117feb005804efc78659544db2"),
         targets = listOf(AppTarget(version = "1.0.10", versionCode = 101035, minSdk = 14)),
+    )
+
+    val ZFONT = Compatibility(
+        name = "zFont 3 - Emoji & Font Changer",
+        packageName = "com.htetznaing.zfont2",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf("01bc57167a131b7fe889075d993d1b77797d3c99382b167a1170ab05678fa043"),
+        targets = listOf(AppTarget(version = "3.9.2.2", versionCode = 93, minSdk = 23)),
+    )
+
+    val ZERO_CLEANER = Compatibility(
+        name = "Zero Cleaner: clear cache",
+        packageName = "com.redsoft.zerocleaner",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x9B2A35,
+        signatures = setOf("c9989cb30014e4e3cc58781ec5151369aadab6b326aeab0ebb60cdc8f5ce7b1d"),
+        targets = listOf(AppTarget(version = "26.11.1", versionCode = 49, minSdk = 26)),
     )
 
     val USA_VPN = Compatibility(

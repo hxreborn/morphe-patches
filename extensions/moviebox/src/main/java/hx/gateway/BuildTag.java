@@ -26,9 +26,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 import java.util.Random;
 
-import android.content.Context;
 import android.util.Log;
-import hx.platform.HostConfig;
 import hx.platform.InstalledApp;
 import hx.util.Logs;
 import hx.util.Streams;
@@ -58,24 +56,9 @@ public final class BuildTag {
         this.random = random;
     }
 
-    public static BuildTag fromInstalledApp() {
-        BuildTagFormat format = readFormat();
-        return (format != null) ? fromInstalledApp(format) : null;
-    }
-
     public static BuildTag fromInstalledApp(BuildTagFormat format) {
         byte[] certificate = readCertificate(BuildTag.class.getClassLoader());
         return (certificate != null) ? fromCertificate(certificate, format) : null;
-    }
-
-    private static BuildTagFormat readFormat() {
-        try {
-            Context context = InstalledApp.context();
-            return (context != null) ? HostConfig.read(context).buildTagFormat() : null;
-        } catch (IOException | ReflectiveOperationException ex) {
-            Log.e(Logs.TAG, "cannot read the build tag format", ex);
-            return null;
-        }
     }
 
     static byte[] readCertificate(ClassLoader loader) {

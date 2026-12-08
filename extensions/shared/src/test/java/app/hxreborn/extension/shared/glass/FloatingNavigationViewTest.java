@@ -133,6 +133,35 @@ public class FloatingNavigationViewTest {
     }
 
     @Test
+    public void releaseSpaceWhenBarIsGone() {
+        FloatingNavigationView navigation = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null);
+        View child = new View(RuntimeEnvironment.getApplication());
+        navigation.addView(child);
+        child.setVisibility(View.GONE);
+        navigation.onPreDraw();
+        Assert.assertEquals(View.GONE, navigation.getVisibility());
+        child.setVisibility(View.VISIBLE);
+        navigation.onPreDraw();
+        Assert.assertEquals(View.VISIBLE, navigation.getVisibility());
+    }
+
+    @Test
+    public void collapseInvisibleBarWhenItBecomesGone() {
+        FloatingNavigationView navigation = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null);
+        View child = new View(RuntimeEnvironment.getApplication());
+        navigation.addView(child);
+        child.setVisibility(View.INVISIBLE);
+        navigation.onPreDraw();
+        Assert.assertEquals(View.INVISIBLE, navigation.getVisibility());
+        child.setVisibility(View.GONE);
+        navigation.onPreDraw();
+        Assert.assertEquals(View.GONE, navigation.getVisibility());
+        child.setVisibility(View.VISIBLE);
+        navigation.onPreDraw();
+        Assert.assertEquals(View.VISIBLE, navigation.getVisibility());
+    }
+
+    @Test
     public void dragReleasedAboveBarOpensTabUnderFinger() {
         Bar bar = bar();
         bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(2), -DRIFT_PX);

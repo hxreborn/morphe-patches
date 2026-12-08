@@ -20,15 +20,33 @@
  */
 package app.hxreborn.extension.aliexpress.coins;
 
+import org.json.JSONObject;
+
 class BrowseTask {
+
+    private static final String UNTITLED = "Browse task";
 
     final String instanceId;
 
     final int remaining;
 
-    BrowseTask(String instanceId, int remaining) {
+    final int joinedRounds;
+
+    private final String title;
+
+    private final int roundLimit;
+
+    BrowseTask(String instanceId, JSONObject material) {
         this.instanceId = instanceId;
-        this.remaining = remaining;
+        this.title = material.optString("mainTitle").trim();
+        this.joinedRounds = material.optInt("timesJoined");
+        this.roundLimit = material.optInt("timesLimit");
+        this.remaining = this.roundLimit - this.joinedRounds;
+    }
+
+    String progressAfter(int rounds) {
+        String name = this.title.isEmpty() ? UNTITLED : this.title;
+        return name + " " + (this.joinedRounds + rounds) + "/" + this.roundLimit;
     }
 
 }
