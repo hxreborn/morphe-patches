@@ -36,7 +36,6 @@ import java.util.regex.Pattern;
 
 import android.net.Uri;
 import android.util.Log;
-import hx.okhttp.ApiClient;
 import hx.playback.ResourceListRewriter;
 import hx.util.Logs;
 import hx.util.RemoteFile;
@@ -60,7 +59,7 @@ final class DirectFiles {
 
     private static final int ANY_HEIGHT = 0;
 
-    private final ApiClient api;
+    private final MobileApi api;
 
     private final UserUploads userUploads;
 
@@ -70,7 +69,7 @@ final class DirectFiles {
 
     private final ExecutorService sizeLookups = Executors.newCachedThreadPool();
 
-    DirectFiles(ApiClient api) {
+    DirectFiles(MobileApi api) {
         this.api = api;
         this.userUploads = new UserUploads(api);
     }

@@ -30,7 +30,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import android.util.Log;
-import hx.okhttp.ApiClient;
 import hx.playback.ResourceListRewriter;
 import hx.util.Logs;
 import org.json.JSONArray;
@@ -49,11 +48,11 @@ final class UserUploads {
 
     private static final long NO_EPISODE = -1L;
 
-    private final ApiClient api;
+    private final MobileApi api;
 
     private final Map<String, JSONObject> uploadsBySubject = new LruMap<>(SUBJECT_RETENTION);
 
-    UserUploads(ApiClient api) {
+    UserUploads(MobileApi api) {
         this.api = api;
     }
 

@@ -34,7 +34,6 @@ import hx.dash.DashFile;
 import hx.gateway.PlayInfoLookup;
 import hx.loopback.DashFileSource;
 import hx.loopback.DashServer;
-import hx.okhttp.ApiClient;
 import hx.platform.Notices;
 import hx.util.Logs;
 import hx.util.RemoteFile;
@@ -52,7 +51,7 @@ public final class MovieBoxSource implements DashFileSource {
 
     private static final String NO_STREAM = "No stream for this title";
 
-    private final ApiClient api;
+    private final MobileApi api;
 
     private final DirectFiles directFiles;
 
@@ -66,7 +65,7 @@ public final class MovieBoxSource implements DashFileSource {
 
     private final Map<String, FutureTask<DashFile>> files = new LruMap<>(FILE_RETENTION);
 
-    public MovieBoxSource(ApiClient api, PlayInfoLookup replacementLookup) {
+    public MovieBoxSource(MobileApi api, PlayInfoLookup replacementLookup) {
         this.api = api;
         this.directFiles = new DirectFiles(api);
         this.replacementLookup = replacementLookup;
@@ -138,16 +137,23 @@ public final class MovieBoxSource implements DashFileSource {
         return this.directFiles.playInfoFor(playInfo, subjectId, season, episode);
     }
 
-    public String directFilePlayInfoLongerThanPreview(String playInfo, String subjectId, int season, int episode) {
-        return this.directFiles.playInfoLongerThanPreview(playInfo, subjectId, season, episode);
-    }
-
-    public String directFilePlayInfoTallerThanLowStream(String playInfo, String subjectId, int season, int episode) {
-        return this.directFiles.playInfoTallerThanLowStream(playInfo, subjectId, season, episode);
+    public String directFilePlayInfoBeyondLimitedStream(String playInfo, String subjectId, int season, int episode) {
+        String fullLength = this.directFiles.playInfoLongerThanPreview(playInfo, subjectId, season, episode);
+        return (fullLength != null) ? fullLength
+                : this.directFiles.playInfoTallerThanLowStream(playInfo, subjectId, season, episode);
     }
 
     public String withDirectFileSizes(String resourceList) {
         return this.directFiles.withSizes(resourceList);
+    }
+
+    @SuppressWarnings("DataFlowIssue")
+    public static int queryInt(Uri uri, String name) {
+        try {
+            return Integer.parseInt(uri.getQueryParameter(name));
+        } catch (NumberFormatException ex) {
+            return -1;
+        }
     }
 
     private static boolean isUnpacedPlayInfo(String body) {

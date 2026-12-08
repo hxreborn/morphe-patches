@@ -25,8 +25,10 @@ import java.nio.charset.StandardCharsets;
 import android.net.Uri;
 import android.util.Log;
 import hx.gateway.BuildTag;
+import hx.gateway.BuildTagFormat;
 import hx.gateway.CloudFrontPlayInfoClient;
 import hx.gateway.PlayInfoLookup;
+import hx.source.MovieBoxSource;
 import hx.source.SignedResource;
 import hx.util.Logs;
 import org.json.JSONArray;
@@ -50,10 +52,10 @@ public final class TvPlayInfo {
     }
 
     public static byte[] rewrite(String url, byte[] body) {
-        return rewrite(url, body, Client.INSTANCE);
+        return rewrite(url, body, Client.INSTANCE, Client.SOURCE);
     }
 
-    static byte[] rewrite(String url, byte[] body, PlayInfoLookup lookup) {
+    static byte[] rewrite(String url, byte[] body, PlayInfoLookup lookup, MovieBoxSource source) {
         Uri request = Uri.parse(url);
         String subjectId = request.getQueryParameter("subjectId");
         String season = request.getQueryParameter("se");
@@ -74,21 +76,20 @@ public final class TvPlayInfo {
         try {
             JSONObject original = new JSONObject(new String(body, StandardCharsets.UTF_8));
             JSONObject data = original.getJSONObject("data");
-            JSONArray streams = new JSONObject(replacement).getJSONObject("data").getJSONArray("streams");
-            JSONArray signedStreams = new JSONArray();
-            for (int i = 0; i < streams.length(); i++) {
-                JSONObject stream = streams.getJSONObject(i);
-                SignedResource resource = SignedResource.fromStream(stream);
-                if (resource != null) {
-                    stream.put("url", resource.manifestUrl).put("format", "DASH");
-                    signedStreams.put(stream);
+            String directFiles = source.directFilePlayInfoBeyondLimitedStream(replacement, subjectId,
+                    MovieBoxSource.queryInt(request, "se"), MovieBoxSource.queryInt(request, "ep"));
+            JSONArray streams;
+            if (directFiles != null) {
+                streams = streamsOf(directFiles);
+                Log.i(Logs.TAG, "TV playback uses direct files");
+            } else {
+                streams = signedStreams(replacement);
+                if (streams.length() == 0) {
+                    return body;
                 }
+                Log.i(Logs.TAG, "TV playback uses signed DASH streams");
             }
-            if (signedStreams.length() == 0) {
-                return body;
-            }
-            data.put("streams", signedStreams).put("resources", new JSONArray());
-            Log.i(Logs.TAG, "TV playback uses signed DASH streams");
+            data.put("streams", streams).put("resources", new JSONArray());
             return original.toString().getBytes(StandardCharsets.UTF_8);
         } catch (JSONException ex) {
             Log.w(Logs.TAG, "TV playback response is invalid", ex);
@@ -96,10 +97,30 @@ public final class TvPlayInfo {
         }
     }
 
+    private static JSONArray streamsOf(String playInfo) throws JSONException {
+        return new JSONObject(playInfo).getJSONObject("data").getJSONArray("streams");
+    }
+
+    private static JSONArray signedStreams(String playInfo) throws JSONException {
+        JSONArray streams = streamsOf(playInfo);
+        JSONArray signedStreams = new JSONArray();
+        for (int i = 0; i < streams.length(); i++) {
+            JSONObject stream = streams.getJSONObject(i);
+            SignedResource resource = SignedResource.fromStream(stream);
+            if (resource != null) {
+                stream.put("url", resource.manifestUrl).put("format", "DASH");
+                signedStreams.put(stream);
+            }
+        }
+        return signedStreams;
+    }
+
     private static final class Client {
 
-        private static final PlayInfoLookup INSTANCE = new CloudFrontPlayInfoClient(BuildTag.fromInstalledApp(),
-                MOBILE_PLAYBACK_VERSION);
+        private static final CloudFrontPlayInfoClient INSTANCE = new CloudFrontPlayInfoClient(
+                BuildTag.fromInstalledApp(BuildTagFormat.MICROS_WITH_NONCE), MOBILE_PLAYBACK_VERSION);
+
+        private static final MovieBoxSource SOURCE = new MovieBoxSource(INSTANCE, INSTANCE);
 
     }
 

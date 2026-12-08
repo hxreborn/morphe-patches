@@ -66,6 +66,17 @@ public final class GatewaySignatureTest {
     }
 
     @Test
+    public void decodesTheWholeQueryBeforeSplittingIt() throws IOException {
+        // when
+        String signature = GatewaySignature.create(KEY, "GET",
+                "/p?subjectId=7&failUrl=https%3A%2F%2Fcdn.example.com%2Ff.mp4%3Fsign%3Dab%26t%3D9&failCode=404", null,
+                TIMESTAMP);
+
+        // then
+        Assertions.assertThat(signature).isEqualTo("1700000000123|2|MmqLtU3O8OAG2DWpbHDIIA==");
+    }
+
+    @Test
     public void keepsDuplicateKeysInTheirOriginalOrder() throws IOException {
         // when
         String signature = GatewaySignature.create(KEY, "GET", "/p?k=2&j=0&k=1", null, TIMESTAMP);
