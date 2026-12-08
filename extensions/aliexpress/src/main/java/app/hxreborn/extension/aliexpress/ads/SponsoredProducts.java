@@ -23,19 +23,22 @@ package app.hxreborn.extension.aliexpress.ads;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class SponsoredProducts {
 
-    private static final String LIST_ITEMS = "listItems";
-
-    private static final String CELLS = "cells";
+    private static final Set<String> PRODUCT_LISTS = Set.of("listItems", "cells", "content");
 
     private static final String PRODUCT_ID = "productId";
 
     private static final String SPONSORSHIP = "p4p";
+
+    private static final String PLATFORM_PROMOTION = "allPlatformInfo";
+
+    private static final String AD_TAG = "adTag";
 
     private SponsoredProducts() {
     }
@@ -47,7 +50,7 @@ public final class SponsoredProducts {
     }
 
     static void filter(Map<String, Object> source, String key) {
-        if (!LIST_ITEMS.equals(key) && !CELLS.equals(key)) {
+        if (!PRODUCT_LISTS.contains(key)) {
             return;
         }
         Object value = source.get(key);
@@ -80,7 +83,14 @@ public final class SponsoredProducts {
         if (!(item instanceof Map<?, ?> product)) {
             return false;
         }
-        return product.get(PRODUCT_ID) != null && product.get(SPONSORSHIP) instanceof Map<?, ?>;
+        if (product.get(PRODUCT_ID) == null) {
+            return false;
+        }
+        if (product.get(SPONSORSHIP) instanceof Map<?, ?>) {
+            return true;
+        }
+        return product.get(PLATFORM_PROMOTION) instanceof Map<?, ?> promotion
+                && promotion.get(AD_TAG) instanceof Map<?, ?>;
     }
 
 }
