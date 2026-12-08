@@ -692,12 +692,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
-        - "1.100.0"
+        - "1.101.0-dev.1"
         - "1.100.0-dev.4"
         - "1.100.0-dev.3"
         - "1.100.0-dev.2"
         - "1.100.0-dev.1"
-        - "1.99.0-dev.2"
+        - "1.100.0"
         - "Older than these"
         # /generated
     validations:
@@ -766,6 +766,7 @@ body:
         - "AliExpress \u00b7 Enable image saving"
         - "AliExpress \u00b7 Fix dark mode"
         - "AliExpress \u00b7 GmsCore support"
+        - "AliExpress \u00b7 Remove bundle deals"
         - "AliExpress \u00b7 Remove promotional popups"
         - "AliExpress \u00b7 Remove sponsored items"
         - "AliExpress \u00b7 Skip splash promotions"
@@ -1345,6 +1346,7 @@ body:
         - "Perplexity \u00b7 AMOLED dark theme"
         - "Perplexity \u00b7 Disable tracking"
         - "Perplexity \u00b7 GmsCore support"
+        - "Perplexity \u00b7 Hide composer buttons"
         - "Perplexity \u00b7 Hide upgrade promotions"
         - "Photo Editor Pro \u00b7 Disable push notifications"
         - "Photo Editor Pro \u00b7 Hide ads"

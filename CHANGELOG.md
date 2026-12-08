@@ -1,3 +1,14 @@
+## [1.101.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.100.0...v1.101.0-dev.1) (2026-12-08)
+
+### Bug Fixes
+
+* **AliExpress - Remove sponsored items:** hide Ad cards in search ([492cff4](https://github.com/hxreborn/morphe-patches/commit/492cff4b57ff5b869bc99acaf9ed81a35c1a3f11))
+
+### New Features
+
+* **AliExpress - Remove bundle deals:** keep search results bundle-free ([7617bf6](https://github.com/hxreborn/morphe-patches/commit/7617bf6ed8eeeb087dc6e5c759928025593ccb15)), closes [#1375](https://github.com/hxreborn/morphe-patches/issues/1375)
+* **Perplexity - Hide composer buttons:** leave only plus and Send ([335a241](https://github.com/hxreborn/morphe-patches/commit/335a241d4cbb3b330da0d70c23f528120fdf23be)), closes [#1373](https://github.com/hxreborn/morphe-patches/issues/1373)
+
 ## [1.100.0](https://github.com/hxreborn/morphe-patches/compare/v1.99.0...v1.100.0) (2026-12-08)
 
 ### Bug Fixes

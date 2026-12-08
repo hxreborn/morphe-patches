@@ -19,7 +19,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <a href="#-disclaimer"><picture><source media="(min-width: 768px)" srcset=".github/readme/disclaimer.svg" width="298" height="79"><img src=".github/readme/disclaimer.svg" width="42%" alt="Disclaimer"></picture></a>&nbsp;<a href="#-license"><picture><source media="(min-width: 768px)" srcset=".github/readme/license.svg" width="298" height="79"><img src=".github/readme/license.svg" width="42%" alt="License"></picture></a>
 </p>
 
-<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
+<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
 <!-- INDEX_END -->
 
 </div>
@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.100.0](https://github.com/hxreborn/morphe-patches/releases/tag/v1.100.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**733 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.101.0-dev.1](https://github.com/hxreborn/morphe-patches/releases/tag/v1.101.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**735 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -58,14 +58,14 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>2&nbsp;new&nbsp;patches<br>8&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>2&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>6&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>3&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>7&nbsp;fixed</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>4&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>2&nbsp;new&nbsp;patches<br>6&nbsp;fixed</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>11&nbsp;improved<br>7&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-pass-protonandroidpass"><img src="https://publicmetadata.co.uk/proton.android.pass" width="40" height="40" align="top" alt=""><br>Proton Pass</a><br><sub>1&nbsp;new&nbsp;patch<br>3&nbsp;improved<br>4&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>1&nbsp;new&nbsp;patch<br>3&nbsp;improved<br>5&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#pepper-compepperdeals"><img src="https://publicmetadata.co.uk/com.pepperdeals" width="40" height="40" align="top" alt=""><br>Pepper</a><br><sub>10&nbsp;improved<br>5&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-pass-protonandroidpass"><img src="https://publicmetadata.co.uk/proton.android.pass" width="40" height="40" align="top" alt=""><br>Proton Pass</a><br><sub>1&nbsp;new&nbsp;patch<br>2&nbsp;improved<br>4&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>3&nbsp;improved<br>2&nbsp;fixed</sub></td>
 </tr>
 </table>
 
@@ -83,7 +83,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 5 | <img src="https://publicmetadata.co.uk/com.mobile.airexplorer" width="24" height="24" align="top" alt=""> [**Air Explorer**](PATCHES.md#air-explorer-commobileairexplorer) | 1 | `1.6.0` | [`com.mobile.airexplorer`](https://play.google.com/store/apps/details?id=com.mobile.airexplorer) |
 | 6 | <img src="https://publicmetadata.co.uk/com.magicv.airbrush" width="24" height="24" align="top" alt=""> [**Airbrush**](PATCHES.md#airbrush-commagicvairbrush) | 2 | `8.22.0` | [`com.magicv.airbrush`](https://play.google.com/store/apps/details?id=com.magicv.airbrush) |
 | 7 | <img src="https://publicmetadata.co.uk/com.thesortdapp.sortd" width="24" height="24" align="top" alt=""> [**Albo**](PATCHES.md#albo-comthesortdappsortd) | 4 | `1.28.2` | [`com.thesortdapp.sortd`](https://play.google.com/store/apps/details?id=com.thesortdapp.sortd) |
-| 8 | <img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="24" height="24" align="top" alt=""> [**AliExpress**](PATCHES.md#aliexpress-comalibabaaliexpresshd) | 11 | `8.180.1` | [`com.alibaba.aliexpresshd`](https://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd) |
+| 8 | <img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="24" height="24" align="top" alt=""> [**AliExpress**](PATCHES.md#aliexpress-comalibabaaliexpresshd) | 12 | `8.180.1` | [`com.alibaba.aliexpresshd`](https://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd) |
 | 9 | <img src="https://publicmetadata.co.uk/com.allformatplayer.streamvideoplayer" width="24" height="24" align="top" alt=""> [**All Video Player App**](PATCHES.md#all-video-player-app-comallformatplayerstreamvideoplayer) | 7 | `1.4` | [`com.allformatplayer.str…`](https://play.google.com/store/apps/details?id=com.allformatplayer.streamvideoplayer "com.allformatplayer.streamvideoplayer") |
 | 10 | <img src="https://publicmetadata.co.uk/all.in.one.calculator" width="24" height="24" align="top" alt=""> [**All-In-One…**](PATCHES.md#all-in-one-calculator-allinonecalculator "All-In-One Calculator") | 2 | `3.4.0` | [`all.in.one.calculator`](https://play.google.com/store/apps/details?id=all.in.one.calculator) |
 | 11 | <img src="https://publicmetadata.co.uk/com.getaloa.app" width="24" height="24" align="top" alt=""> [**Aloa**](PATCHES.md#aloa-comgetaloaapp) | 2 | `1.3.3`, `1.3.4`&nbsp;+2 | [`com.getaloa.app`](https://play.google.com/store/apps/details?id=com.getaloa.app) |
@@ -230,7 +230,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 152 | <img src="https://publicmetadata.co.uk/com.tippingcanoe.pepperpl" width="24" height="24" align="top" alt=""> [**Pepper PL**](PATCHES.md#pepper-pl-comtippingcanoepepperpl) | 20 | `8.22.05` | [`com.tippingcanoe.pepper…`](https://play.google.com/store/apps/details?id=com.tippingcanoe.pepperpl "com.tippingcanoe.pepperpl") |
 | 153 | <img src="https://publicmetadata.co.uk/se.pepperdeals" width="24" height="24" align="top" alt=""> [**Pepper SE**](PATCHES.md#pepper-se-sepepperdeals) | 20 | `8.22.05` | [`se.pepperdeals`](https://play.google.com/store/apps/details?id=se.pepperdeals) |
 | 154 | <img src="https://publicmetadata.co.uk/com.lbrc.PeriodCalendar" width="24" height="24" align="top" alt=""> [**Period Tracker and…**](PATCHES.md#period-tracker-and-calendar-comlbrcperiodcalendar "Period Tracker and Calendar") | 1 | `13.6.0`, `13.7.0` | [`com.lbrc.PeriodCalendar`](https://play.google.com/store/apps/details?id=com.lbrc.PeriodCalendar) |
-| 155 | <img src="https://publicmetadata.co.uk/ai.perplexity.app.android" width="24" height="24" align="top" alt=""> [**Perplexity**](PATCHES.md#perplexity-aiperplexityappandroid) | 4 | `2.104.0`, `2.106.0`&nbsp;+1 | [`ai.perplexity.app.andro…`](https://play.google.com/store/apps/details?id=ai.perplexity.app.android "ai.perplexity.app.android") |
+| 155 | <img src="https://publicmetadata.co.uk/ai.perplexity.app.android" width="24" height="24" align="top" alt=""> [**Perplexity**](PATCHES.md#perplexity-aiperplexityappandroid) | 5 | `2.104.0`, `2.106.0`&nbsp;+1 | [`ai.perplexity.app.andro…`](https://play.google.com/store/apps/details?id=ai.perplexity.app.android "ai.perplexity.app.android") |
 | 156 | <img src="https://publicmetadata.co.uk/photo.editor.photoeditor.photoeditorpro" width="24" height="24" align="top" alt=""> [**Photo Editor Pro**](PATCHES.md#photo-editor-pro-photoeditorphotoeditorphotoeditorpro) | 7 | `1.791.265`&nbsp;+3 | [`photo.editor.photoedito…`](https://play.google.com/store/apps/details?id=photo.editor.photoeditor.photoeditorpro "photo.editor.photoeditor.photoeditorpro") |
 | 157 | <img src="https://publicmetadata.co.uk/io.lightray.photone" width="24" height="24" align="top" alt=""> [**Photone**](PATCHES.md#photone-iolightrayphotone) | 1 | `1.5.4` | [`io.lightray.photone`](https://play.google.com/store/apps/details?id=io.lightray.photone) |
 | 158 | <img src="https://publicmetadata.co.uk/com.pixlr.express" width="24" height="24" align="top" alt=""> [**Pixlr**](PATCHES.md#pixlr-compixlrexpress) | 4 | `3.9.3`, `3.9.4` | [`com.pixlr.express`](https://play.google.com/store/apps/details?id=com.pixlr.express) |
