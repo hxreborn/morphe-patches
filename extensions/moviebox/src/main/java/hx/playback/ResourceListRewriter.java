@@ -76,7 +76,7 @@ public final class ResourceListRewriter {
         return dropped;
     }
 
-    private static boolean hasResourceId(JSONObject item) {
+    public static boolean hasResourceId(JSONObject item) {
         String resourceId = item.optString("resourceId", "");
         return !resourceId.isEmpty() && !NO_RESOURCE_ID.equals(resourceId);
     }

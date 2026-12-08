@@ -58,6 +58,16 @@ final class LinkProfiles {
         return order;
     }
 
+    void recordWithheldEverywhere(List<LinkProfile> withheld) {
+        long retryAt = this.clock.nowMillis() + GATED_COOLDOWN_MS;
+        LinkProfile first = this.preferred.get();
+        for (LinkProfile profile : withheld) {
+            if (profile != first) {
+                this.retryAtMs.put(profile, retryAt);
+            }
+        }
+    }
+
     void recordLinks(LinkProfile issuing, List<LinkProfile> withheld) {
         long retryAt = this.clock.nowMillis() + GATED_COOLDOWN_MS;
         for (LinkProfile profile : withheld) {

@@ -130,6 +130,7 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
                 JSONArray rows = data.optJSONArray("list");
                 Log.w(Logs.TAG, path + ": " + WithheldLinks.countWithoutLink(rows) + " of " + rows.length()
                         + " rows have no link with every profile " + withheld);
+                this.linkProfiles.recordWithheldEverywhere(withheld);
             }
         }
         return response;

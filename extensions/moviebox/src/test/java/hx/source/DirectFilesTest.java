@@ -49,6 +49,10 @@ public final class DirectFilesTest {
 
     private static final String V1_LISTING = "/wefeed-mobile-bff/subject-api/resource";
 
+    private static final String UPLOAD_OF_SUBJECT = "/" + Endpoints.UPLOAD_OF_SUBJECT;
+
+    private static final String UPLOAD_DOWNLOADS = "/" + Endpoints.UPLOAD_DOWNLOADS;
+
     private static final String ORIGIN = "https://origin.example.com/o.mp4";
 
     private static final String UPGRADE_NOTICE = "https://macdn.aoneroom.com/other/2026/10/10/notice.mp4";
@@ -61,6 +65,10 @@ public final class DirectFilesTest {
 
     private static final String LOW_PLAY_INFO = "{\"data\":{\"streams\":[{\"url\":"
             + "\"https://cdn.example.com/low/480p/32924648/v1/410527/index.mpd\",\"resolutions\":\"480\","
+            + "\"duration\":2981}]}}";
+
+    private static final String LISTED_TIERS_PLAY_INFO = "{\"data\":{\"streams\":[{\"url\":"
+            + "\"https://cdn.example.com/low/480p/32924648/v1/410527/index.mpd\",\"resolutions\":\"1080,720,480\","
             + "\"duration\":2981}]}}";
 
     private static final String FULL_PLAY_INFO = "{\"data\":{\"streams\":[{\"url\":"
@@ -200,6 +208,27 @@ public final class DirectFilesTest {
     }
 
     @Test
+    public void fillsTheMissingLinkOfAResourceListItemFromItsUserUpload() throws JSONException {
+        // given
+        this.server.put(UPLOAD_OF_SUBJECT, "{\"data\":{\"ugcVideoId\":\"v1\"}}".getBytes(StandardCharsets.UTF_8));
+        this.server.put(UPLOAD_DOWNLOADS,
+                ("{\"data\":{\"items\":[{\"resources\":[{\"id\":\"u1\",\"url\":\"" + this.server.url("/f.mp4")
+                        + "\",\"resolutions\":\"1080\",\"size\":\"2048\"}]}]}}")
+                    .getBytes(StandardCharsets.UTF_8));
+        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,"
+                + "\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"2048\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONObject item = new JSONObject(filled).getJSONObject("data").getJSONArray("list").getJSONObject(0);
+        Assertions.assertThat(item.getString("resourceId")).isEqualTo("u1");
+        Assertions.assertThat(item.getString("resourceLink")).isEqualTo(this.server.url("/f.mp4"));
+        Assertions.assertThat(this.directFiles.knownUrl("u1")).isEqualTo(this.server.url("/f.mp4"));
+    }
+
+    @Test
     public void keepsTheDirectFileOfAResourceAfterManyOthersWereSized() {
         // given
         putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
@@ -305,6 +334,21 @@ public final class DirectFilesTest {
         Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("url"))
             .isEqualTo(this.server.url("/f.mp4"));
         Assertions.assertThat(data.getString("displayResolutions")).isEqualTo("1080");
+    }
+
+    @Test
+    public void readsTheLowStreamHeightFromItsPathWhenTheStreamListsTallerTiers() throws JSONException {
+        // given
+        putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
+        this.server.put(LISTING, episodeListing(2981, 1080).getBytes(StandardCharsets.UTF_8));
+
+        // when
+        String playInfo = this.directFiles.playInfoTallerThanLowStream(LISTED_TIERS_PLAY_INFO, "77", 1, 2);
+
+        // then
+        JSONObject data = new JSONObject(playInfo).getJSONObject("data");
+        Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("url"))
+            .isEqualTo(this.server.url("/f.mp4"));
     }
 
     @Test

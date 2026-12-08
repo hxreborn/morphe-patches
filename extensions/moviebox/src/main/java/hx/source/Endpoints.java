@@ -44,6 +44,12 @@ public final class Endpoints {
 
     static final String RESOURCE_LIST_V2 = "wefeed-mobile-bff/subject-api/resource/v2";
 
+    static final String UPLOAD_OF_SUBJECT = "wefeed-mobile-bff/ugc/video/first-by-subject";
+
+    static final String UPLOAD_DOWNLOADS = "wefeed-mobile-bff/ugc/video/download";
+
+    static final String UPLOAD_COLLECTION_DOWNLOADS = "wefeed-mobile-bff/ugc/collection/download-list";
+
     static final String UPGRADE_NOTICE_PATH = "aoneroom.com/other/";
 
     private static final String ESCAPED_UPGRADE_NOTICE_PATH = "aoneroom.com\\/other\\/";

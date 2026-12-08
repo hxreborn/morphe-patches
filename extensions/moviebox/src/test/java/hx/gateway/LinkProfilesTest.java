@@ -64,6 +64,27 @@ public final class LinkProfilesTest {
     }
 
     @Test
+    public void triesOnlyThePreferredProfileWhileEveryProfileIsWithheld() {
+        // when
+        this.profiles.recordWithheldEverywhere(Arrays.asList(LinkProfile.values()));
+
+        // then
+        Assertions.assertThat(this.profiles.attemptOrder()).containsExactly(LinkProfile.ADDRESS_WITHHELD);
+    }
+
+    @Test
+    public void triesEveryProfileAgainAfterTheCooldownWhenAllWereWithheld() {
+        // given
+        this.profiles.recordWithheldEverywhere(Arrays.asList(LinkProfile.values()));
+
+        // when
+        this.nowMs += LinkProfiles.GATED_COOLDOWN_MS;
+
+        // then
+        Assertions.assertThat(this.profiles.attemptOrder()).containsExactly(LinkProfile.values());
+    }
+
+    @Test
     public void keepsThePreferredProfileWhenItIssuesLinksAgain() {
         // given
         this.profiles.recordLinks(LinkProfile.VIEWER_IN_NL, Collections.singletonList(LinkProfile.ADDRESS_WITHHELD));
