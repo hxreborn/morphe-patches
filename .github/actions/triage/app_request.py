@@ -19,6 +19,8 @@ MARKER = "<!-- app-request-bot facts={} -->"
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 TITLE_PREFIX = re.compile(r"^\s*(?:\[[^\]]{0,30}\]|app\s*request\b)\s*[:|\-\u2013\u2014\uff1a]?\s*", re.I)
 MAX_TITLE = 256
+NAME_TYPO_FLOOR = 6
+PACKAGE_TYPO_FLOOR = 8
 URL = re.compile(r"https?://\S+")
 MARKDOWN_LINK = re.compile(r"\[([^\[\]]*)\]\([^)]*\)")
 REGISTRY_PAGE = "https://morphe-patches.software/#apps"
@@ -109,9 +111,26 @@ def requested_words(body, title=""):
     return []
 
 
-def same_word(a, b):
+def same_word(a, b, typo_floor=None):
     short, long = sorted((a, b), key=len)
-    return a == b or (len(long) - len(short) == 1 and long.startswith(short) and long[-1] != "s")
+    if typo_floor is not None and len(short) < typo_floor:
+        return False
+    if a == b or (len(long) - len(short) == 1 and long.startswith(short) and long[-1] != "s"):
+        return True
+    if typo_floor is None or len(long) - len(short) > 1:
+        return False
+    i = next((k for k, (x, y) in enumerate(zip(a, b)) if x != y), len(short))
+    if len(a) == len(b):
+        return len(a) - i > 2 and a[i + 1:] == b[i + 1:]
+    return long[i + 1:] == short[i:]
+
+
+def looks_like(supported_name, supported_package, name, package):
+    ours = comparable_name(supported_name)
+    if ours == name:
+        return supported_package != package
+    return same_word(ours, name, NAME_TYPO_FLOOR) or bool(package) and same_word(
+        supported_package, package, PACKAGE_TYPO_FLOOR)
 
 
 def brand_at(words):
@@ -352,7 +371,7 @@ def decide(number, body, requests, patches_list, registry=None, title="", now=No
         lookalikes = [r for r in earlier if r["state"] == "OPEN" and r not in same_package
                       and app_name(r["body"] or "", r.get("title", "")) == name]
         lookalikes += [{"number": 0, "name": n} for p, n in supported.items()
-                       if comparable_name(n) == name and p != (package or "").lower()]
+                       if looks_like(n, p, name, (package or "").lower())]
         if lookalikes:
             verdict = "flag"
             if "duplicate" not in labels:

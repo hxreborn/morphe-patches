@@ -1069,6 +1069,82 @@ for name, (number, requests, expected, duplicate_of) in APP_CASES.items():
     record(ok)
     print(f"{'ok  ' if ok else 'FAIL'} {name}: expected {(expected, duplicate_of)}, got {actual}")
 
+TYPO_SUPPORTED = {"version": "test", "patches": [{"compatiblePackages": [
+    {"name": "Duolingo", "packageName": "com.duolingo"},
+    {"name": "Kick", "packageName": "com.kick.mobile"},
+    {"name": "Pepper NL", "packageName": "com.tippingcanoe.peppernl"},
+]}]}
+DUOLINGGO_BODY = (
+    "### App\n\nDuolinggo\n\n### Package name\n\ncom.duolinggo\n\n### Where the app runs\n\nPhone or tablet\n\n"
+    "### App category\n\nLanguage learning and education\n\n### What you want\n\nSomething else\n\n"
+    "### Requested features\n\nDuolinggo on Chinese domestic devices cannot use the speech mode.\n\n"
+    "### Additional info\n\nI want to learn to speak on a Chinese domestic phone.\n\n"
+    "### Acknowledgements\n\n- [X] I searched open and closed requests and this isn't a duplicate.\n"
+    "- [X] I haven't requested this app from another patch bundle.\n"
+)
+
+
+def typo_decision(app, package, title=None):
+    body = DUOLINGGO_BODY if app is None else request(9, app, package)["body"]
+    title = title or (app or "Duolinggo doesn't speak.")
+    return decide(9, body, [{"number": 9, "title": title, "body": body, "state": "OPEN", "comments": []}],
+                  TYPO_SUPPORTED, None, title, NOW)
+
+
+TYPO_CASES = {
+    "the #1374 misspelling of Duolingo is flagged": (
+        typo_decision(None, None), ("flag", "", ["duplicate"])),
+    "a misspelled name with the exact package still closes as completed": (
+        typo_decision("Duolinggo", "com.duolingo"), ("close", "completed", [])),
+    "a misspelled package alone flags": (
+        typo_decision("Language app", "com.duolinggo"), ("flag", "", ["duplicate"])),
+    "a dropped letter in the name flags": (
+        typo_decision("Duolngo", "com.example.learn"), ("flag", "", ["duplicate"])),
+    "a substituted letter inside the name flags": (
+        typo_decision("Dualingo", "com.example.learn"), ("flag", "", ["duplicate"])),
+    "a substituted final letter is not matched": (
+        typo_decision("Duolingu", "com.example.learn"), ("pass", "", [])),
+    "a short name one edit from a supported name passes": (
+        typo_decision("Kock", "com.kock.app"), ("pass", "", [])),
+    "a different app two edits away passes": (
+        typo_decision("Duolinger", "com.example.duolinger"), ("pass", "", [])),
+    "country variants differing in the last letters pass": (
+        typo_decision("Pepper PL", "com.tippingcanoe.pepperpl"), ("pass", "", [])),
+}
+for name, (result, expected) in TYPO_CASES.items():
+    actual = (result["verdict"], result["reason"], result["labels"])
+    ok = actual == expected
+    record(ok)
+    print(f"{'ok  ' if ok else 'FAIL'} {name}: expected {expected}, got {actual}")
+
+typo_comment = typo_decision(None, None)["comment"]
+ok = ("This looks like Duolingo, which this bundle already supports. If it's a different app, edit this request and "
+      "add its package name.") in typo_comment
+record(ok)
+print(f"{'ok  ' if ok else 'FAIL'} a fuzzy hit uses the existing lookalike wording")
+
+SAME_WORD_CASES = [
+    (("duolingo", "duolingo"), True),
+    (("gallery", "galleryx"), True),
+    (("notion", "notions"), False),
+    (("duolingo", "duolinggo"), False),
+    (("duolingo", "duolinggo", 6), True),
+    (("duolingo", "duolingoo", 6), True),
+    (("duolingo", "duolngo", 6), True),
+    (("duolingo", "duolingu", 6), False),
+    (("duolingo", "duolinger", 6), False),
+    (("kick", "kock", 6), False),
+    (("peppernl", "pepperpl", 6), False),
+    (("peppernl", "pepperne", 6), False),
+    (("peppernl", "pepperdl", 6), False),
+    (("peppernl", "peppurnl", 6), True),
+]
+for args, expected in SAME_WORD_CASES:
+    actual = app_request.same_word(*args)
+    ok = actual == expected
+    record(ok)
+    print(f"{'ok  ' if ok else 'FAIL'} same_word{args}: expected {expected}, got {actual}")
+
 no_package = app_verdict(5, [request(5, "Moviebox.ph", "idk")])
 ok = no_package["package"] == "" and no_package["comment"] == ""
 record(ok)
