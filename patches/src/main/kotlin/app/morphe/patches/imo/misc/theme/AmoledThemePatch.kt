@@ -62,7 +62,7 @@ val amoledThemePatch = patch(
     name = "AMOLED dark theme",
     description = "Replaces the dark theme background with pure black.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         DRAWABLES.forEach { (name, xml) -> resourceFile("res/drawable/$name.xml").writeText(xml.trimIndent()) }

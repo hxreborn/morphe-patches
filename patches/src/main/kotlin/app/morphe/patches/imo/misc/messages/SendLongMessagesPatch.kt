@@ -23,7 +23,7 @@ val sendLongMessagesPatch = patch(
         "Privacy Chat messages are cut at 2000 characters.",
 ) {
     dependsOn(imoSendLongMessagesExtensionPatch)
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         SendTextMessageFingerprint.method.apply {

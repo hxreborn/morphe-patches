@@ -13,7 +13,7 @@ val preventScreenshotDetectionPatch = patch(
     name = "Prevent screenshot detection",
     description = "Stops chats and calls from reporting screenshots and screen recordings to the other person.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         listOf(

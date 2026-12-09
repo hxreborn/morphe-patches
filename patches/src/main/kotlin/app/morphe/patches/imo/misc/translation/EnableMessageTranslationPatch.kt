@@ -13,7 +13,7 @@ val enableMessageTranslationPatch = patch(
     name = "Enable message translation",
     description = "Enables translating received messages.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         TranslationEnabledFingerprint.method.returnEarly(true)

@@ -15,7 +15,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks imo Premium.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         storedFlagGetterFingerprint(enumConstantField("IS_PREMIUM")).method.returnEarly(true)

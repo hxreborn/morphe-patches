@@ -13,7 +13,7 @@ val enableJumpToUnreadPatch = patch(
     name = "Enable jump to first unread",
     description = "Jumps to the first unread chat when the Chats tab is double-tapped.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         EnableJumpToUnreadFingerprint.method.returnEarly(true)

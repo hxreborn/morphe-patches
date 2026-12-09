@@ -19,7 +19,7 @@ val disableAnalyticsPatch = patch(
     name = "Disable analytics",
     description = "Blocks usage statistics sent to imo, AppsFlyer, Firebase and Facebook, and the advertising ID upload.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
     dependsOn(disableAnalyticsCollectionPatch)
 
     execute {

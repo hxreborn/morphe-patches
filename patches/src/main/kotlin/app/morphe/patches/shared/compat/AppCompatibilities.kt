@@ -1100,6 +1100,19 @@ internal object AppCompatibilities {
         ),
     )
 
+    val IMO_HD = Compatibility(
+        name = "imo HD",
+        packageName = "com.imo.android.imoimhd",
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0x1B4A91,
+        signatures = setOf(
+            "44483f98c17bf49fbde08d3376af09c6fc1f9370c7a046c35a3dca45f5785150",
+        ),
+        targets = listOf(
+            AppTarget(version = "2026.10.1048", versionCode = 26101048, minSdk = 32),
+        ),
+    )
+
     val INFINITE_PAINTER = Compatibility(
         name = "Infinite Painter",
         packageName = "com.brakefield.painter",

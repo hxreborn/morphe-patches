@@ -21,7 +21,7 @@ val removeForwardingRestrictionsPatch = patch(
     name = "Remove forwarding restrictions",
     description = "Allows forwarding disappearing and view-once text messages.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         ShareAvailabilityFingerprint.method.apply {

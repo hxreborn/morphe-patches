@@ -13,7 +13,7 @@ val removeStoryNotificationLimitPatch = patch(
     name = "Remove story notification limit",
     description = "Removes the 5 minute spacing between story notifications from 18:00 to 23:59.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         StoryNotificationLimitFingerprint.method.returnEarly(false)

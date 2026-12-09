@@ -16,7 +16,7 @@ val allowStoryRecordingInCallPatch = patch(
     name = "Allow story recording during calls",
     description = "Allows recording and posting stories while a call is active.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         DisableRecordStoryInCallFingerprint.method.returnEarly(false)

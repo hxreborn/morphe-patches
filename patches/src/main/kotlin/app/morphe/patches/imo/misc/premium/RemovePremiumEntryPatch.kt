@@ -13,7 +13,7 @@ val removePremiumEntryPatch = patch(
     name = "Remove premium entry",
     description = "Removes the imo Premium entry from the Me page.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         MePagePremiumEntryFingerprint.method.returnEarly(false)

@@ -13,7 +13,7 @@ val disableUpdateCheckPatch = patch(
     name = "Disable update check",
     description = "Removes the forced update screen and the update prompts.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         UpdateDialogFingerprint.method.returnEarly(false)

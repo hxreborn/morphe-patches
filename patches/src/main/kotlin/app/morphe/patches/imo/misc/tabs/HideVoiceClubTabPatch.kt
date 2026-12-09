@@ -21,7 +21,7 @@ val hideVoiceClubTabPatch = patch(
     description = "Removes the Voice Club tab from the home screen.",
 ) {
     dependsOn(imoHideVoiceClubTabExtensionPatch)
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         HomeTabIdsFingerprint.method.apply {

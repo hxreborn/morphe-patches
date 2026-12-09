@@ -15,7 +15,7 @@ val showInvisibleFriendsInContactsPatch = patch(
     name = "Show invisible friends in contacts",
     description = "Adds the Invisible Friends entry to the contacts list. Requires at least one invisible friend.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         storedFlagGetterFingerprint(enumConstantField("ENABLE_ENTRANCE_IN_CONTACT_LIST"))

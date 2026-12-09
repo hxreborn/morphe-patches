@@ -16,7 +16,7 @@ val removeStoryVideoLimitPatch = patch(
     name = "Remove story video limit",
     description = "Removes the length limit on story videos picked from the gallery or recorded.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         StoryGalleryDurationFingerprint.method.returnEarly(GALLERY_DURATION_SECONDS)
