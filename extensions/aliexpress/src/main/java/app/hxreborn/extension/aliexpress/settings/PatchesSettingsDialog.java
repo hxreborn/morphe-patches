@@ -21,6 +21,9 @@
 package app.hxreborn.extension.aliexpress.settings;
 
 import java.util.Collection;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -37,11 +40,13 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
+import app.hxreborn.extension.aliexpress.navigation.NavigationTab;
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
 
 @SuppressWarnings("deprecation")
@@ -50,6 +55,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String FLOATING_NAVIGATION_BAR_ICON = "hx_aliexpress_ic_floating_navigation";
 
     private static final String NAVIGATION_BAR_ICON = "hx_aliexpress_ic_tune";
+
+    private static final String HIDE_NAVIGATION_BUTTONS_ICON = "hx_aliexpress_ic_bottom_navigation";
 
     private final Activity activity;
 
@@ -136,6 +143,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (AppliedPatches.floatingNavigationBar()) {
             addNavigationSettings(navigation);
         }
+        if (AppliedPatches.hideNavigationButtons()) {
+            this.rows.choiceRow(navigation, HIDE_NAVIGATION_BUTTONS_ICON, AppliedPatches.hideNavigationButtonsName(),
+                    AppliedPatches.hideNavigationButtonsDescription(),
+                    setting(AppliedPatches.HIDE_NAVIGATION_BUTTONS, RestartPolicy.REQUIRED, PatchSettings::hiddenTabs),
+                    this::showHiddenTabSelection);
+        }
         addSection(column, MenuStrings.text(this.activity, "hx_aliexpress_section_navigation", "Navigation"),
                 navigation);
         LinearLayout rewards = this.rows.card();
@@ -210,6 +223,37 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             this.rows.pageRow(card, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
                     () -> openNavigationBar(this.activity, this, this.style, this.rows));
         }
+    }
+
+    private void showHiddenTabSelection(RestartSetting change) {
+        List<NavigationTab> tabs = PatchSettings.offeredTabs();
+        Set<NavigationTab> saved = PatchSettings.hiddenTabs();
+        Set<NavigationTab> hidden = EnumSet.copyOf(saved);
+        String[] labels = new String[tabs.size()];
+        boolean[] checked = new boolean[tabs.size()];
+        for (int index = 0; index < tabs.size(); index++) {
+            labels[index] = PatchSettings.tabLabel(tabs.get(index), this.activity);
+            checked[index] = saved.contains(tabs.get(index));
+        }
+        AlertDialog selection = new AlertDialog.Builder(this.activity)
+            .setTitle(AppliedPatches.hideNavigationButtonsName())
+            .setMultiChoiceItems(labels, checked, (shown, index, enabled) -> {
+                if (enabled) {
+                    hidden.add(tabs.get(index));
+                } else {
+                    hidden.remove(tabs.get(index));
+                }
+            })
+            .setPositiveButton(MenuStrings.text(this.activity, "hx_menu_save", "Save"), (shown, which) -> {
+                if (hidden.equals(saved)) {
+                    return;
+                }
+                PatchSettings.setHiddenTabs(hidden);
+                change.changed();
+            })
+            .setNegativeButton(MenuStrings.text(this.activity, "hx_menu_cancel", "Cancel"), null)
+            .show();
+        styleConfirmation(selection);
     }
 
     private static void openNavigationBar(Activity activity, SettingsMenu menu,

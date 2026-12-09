@@ -67,3 +67,10 @@ internal object LabelVisibilityModeFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("I"),
 )
+
+internal object BuildMenuViewFingerprint : Fingerprint(
+    definingClass = "Lcom/alibaba/aliexpresshd/home/manager/AEBottomNavigationMenuView;",
+    name = "buildMenuView",
+    returnType = "V",
+    parameters = listOf(),
+)

@@ -9,3 +9,4 @@ app/hxreborn/extension/aliexpress/settings/SettingsColors
 app/hxreborn/extension/aliexpress/settings/SettingsRows
 app/hxreborn/extension/aliexpress/settings/SettingsStyle
 app/hxreborn/extension/aliexpress/theme/TemplateNodes
+app/hxreborn/extension/aliexpress/navigation/NavigationTab

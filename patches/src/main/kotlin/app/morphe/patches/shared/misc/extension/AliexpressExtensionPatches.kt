@@ -46,3 +46,8 @@ internal val aliexpressFloatingNavigationBarExtensionPatch = patch {
     dependsOn(aliexpressSettingsExtensionPatch, sharedGlassNavigationExtensionPatch)
     extendWith("extensions/hxreborn/aliexpress-floating-navigation-bar.mpe")
 }
+
+internal val aliexpressHideNavigationButtonsExtensionPatch = patch {
+    dependsOn(aliexpressSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/aliexpress-hide-navigation-buttons.mpe")
+}

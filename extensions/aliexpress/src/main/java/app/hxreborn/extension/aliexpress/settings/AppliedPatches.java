@@ -39,6 +39,8 @@ public final class AppliedPatches {
 
     public static final String FLOATING_NAVIGATION_BAR = "Floating navigation bar";
 
+    public static final String HIDE_NAVIGATION_BUTTONS = "Hide navigation buttons";
+
     public static final String REMOVE_PROMOTIONAL_POPUPS = "Remove promotional popups";
 
     public static final String REMOVE_BUNDLE_DEALS = "Remove bundle deals";
@@ -60,8 +62,8 @@ public final class AppliedPatches {
     static List<String> patchNames() {
         return Arrays.asList(collectDailyCoinsName(), disableAnalyticsName(), disableUpdatePromptsName(),
                 enableImageSavingName(), darkThemeName(), floatingNavigationBarName(), gmsCoreSupportName(),
-                removePromotionalPopupsName(), removeBundleDealsName(), removeSponsoredItemsName(),
-                skipSplashPromotionsName(), spoofSignatureName(), useDailySpinName());
+                hideNavigationButtonsName(), removePromotionalPopupsName(), removeBundleDealsName(),
+                removeSponsoredItemsName(), skipSplashPromotionsName(), spoofSignatureName(), useDailySpinName());
     }
 
     private static String metadata(String key, boolean description) {
@@ -150,6 +152,18 @@ public final class AppliedPatches {
 
     public static String floatingNavigationBarDescription() {
         return description("floatingNavigationBar");
+    }
+
+    public static boolean hideNavigationButtons() {
+        return isApplied("hideNavigationButtons");
+    }
+
+    public static String hideNavigationButtonsName() {
+        return name("hideNavigationButtons");
+    }
+
+    public static String hideNavigationButtonsDescription() {
+        return description("hideNavigationButtons");
     }
 
     public static String gmsCoreSupportName() {
