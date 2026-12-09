@@ -75,6 +75,8 @@ public class FloatingNavigationViewTest {
 
     private static final int TAB_COUNT = 4;
 
+    private static final int BADGE_ID = 0x7f0a0001;
+
     private static final int DRIFT_PX = 150;
 
     private static final int GAP_PX = 60;
@@ -142,6 +144,33 @@ public class FloatingNavigationViewTest {
         Assert.assertSame(navigation, child.getParent());
         Assert.assertSame(params, child.getLayoutParams());
         Assert.assertTrue(child.getClipToOutline());
+    }
+
+    @Test
+    public void tabWidthIgnoresBadgeChild() {
+        FrameLayout tab = badgedTab();
+
+        Assert.assertEquals(LABELLED_TAB_WIDTH_PX, FloatingNavigationView.widthWithoutBadge(tab, BADGE_ID));
+        Assert.assertEquals(LABELLED_TAB_WIDTH_PX + SIZE_PX, FloatingNavigationView.widthWithoutBadge(tab, 0));
+    }
+
+    @Test
+    public void tabWidthCountsBadgeByDefault() {
+        FrameLayout tab = badgedTab();
+
+        Assert.assertEquals(LABELLED_TAB_WIDTH_PX + SIZE_PX, FloatingNavigationView.tabWidth(tab));
+    }
+
+    @Test
+    public void nonFrameTabKeepsBadgeInWidth() {
+        LinearLayout tab = new LinearLayout(RuntimeEnvironment.getApplication());
+        tab.addView(new View(RuntimeEnvironment.getApplication()),
+                new LinearLayout.LayoutParams(LABELLED_TAB_WIDTH_PX, SIZE_PX));
+        View badge = new View(RuntimeEnvironment.getApplication());
+        badge.setId(BADGE_ID);
+        tab.addView(badge, new LinearLayout.LayoutParams(SIZE_PX, SIZE_PX));
+
+        Assert.assertEquals(LABELLED_TAB_WIDTH_PX + SIZE_PX, FloatingNavigationView.widthWithoutBadge(tab, BADGE_ID));
     }
 
     @Test
@@ -514,6 +543,18 @@ public class FloatingNavigationViewTest {
         Bar bar = bar();
         bar.row.getChildAt(2).performAccessibilityAction(AccessibilityNodeInfo.ACTION_CLICK, null);
         Assert.assertEquals(List.of(2), bar.opened);
+    }
+
+    private static FrameLayout badgedTab() {
+        FrameLayout tab = new FrameLayout(RuntimeEnvironment.getApplication());
+        tab.addView(new View(RuntimeEnvironment.getApplication()),
+                new FrameLayout.LayoutParams(LABELLED_TAB_WIDTH_PX, SIZE_PX));
+        View badge = new View(RuntimeEnvironment.getApplication());
+        badge.setId(BADGE_ID);
+        FrameLayout.LayoutParams badgeParams = new FrameLayout.LayoutParams(SIZE_PX, SIZE_PX);
+        badgeParams.leftMargin = LABELLED_TAB_WIDTH_PX;
+        tab.addView(badge, badgeParams);
+        return tab;
     }
 
     private static Bar bar() {

@@ -505,12 +505,10 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     private float narrowestFit(float narrowestSlot) {
         final boolean weighted = sharesWidthByWeight();
-        final int unspecified = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
         float widest = narrowestSlot;
         float total = 0f;
         for (View item : this.tabs.items()) {
-            item.measure(unspecified, unspecified);
-            final float slot = Math.max(narrowestSlot, item.getMeasuredWidth() + this.itemGap);
+            final float slot = Math.max(narrowestSlot, tabWidth(item) + this.itemGap);
             widest = Math.max(widest, slot);
             total += slot;
             if (weighted) {
@@ -518,6 +516,36 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             }
         }
         return weighted ? total : this.tabs.items().size() * widest;
+    }
+
+    static int tabWidth(View item) {
+        return widthWithoutBadge(item, measuresTabsWithoutBadge() ? badgeId() : 0);
+    }
+
+    private static boolean measuresTabsWithoutBadge() {
+        return false;
+    }
+
+    static int widthWithoutBadge(View item, int badgeId) {
+        final int unspecified = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
+        item.measure(unspecified, unspecified);
+        final View badge = (badgeId != 0) ? item.findViewById(badgeId) : null;
+        if (badge == null || badge.getParent() != item || !(item instanceof FrameLayout group)) {
+            return item.getMeasuredWidth();
+        }
+        int content = 0;
+        for (int index = 0; index < group.getChildCount(); index++) {
+            final View child = group.getChildAt(index);
+            if (child == badge || child.getVisibility() == View.GONE) {
+                continue;
+            }
+            int margins = 0;
+            if (child.getLayoutParams() instanceof MarginLayoutParams params) {
+                margins = params.leftMargin + params.rightMargin;
+            }
+            content = Math.max(content, child.getMeasuredWidth() + margins);
+        }
+        return Math.max(group.getMinimumWidth(), content + group.getPaddingLeft() + group.getPaddingRight());
     }
 
     private boolean sharesWidthByWeight() {
