@@ -24,6 +24,7 @@ import android.content.Context;
 import android.view.SurfaceView;
 import android.view.TextureView;
 import android.view.View;
+import android.webkit.WebView;
 import android.widget.FrameLayout;
 import org.junit.Assert;
 import org.junit.Test;
@@ -55,6 +56,12 @@ public class GlassBackdropTest {
     @Config(sdk = 34)
     public void blurOverSurfaceViewFromAndroid14() {
         Assert.assertTrue(GlassBackdrop.canBlur(page(new SurfaceView(context()))));
+    }
+
+    @Test
+    @Config(sdk = { 33, 34 })
+    public void blurOverWebViewByDefault() {
+        Assert.assertTrue(GlassBackdrop.canBlur(page(page(new WebView(context())))));
     }
 
     private static Context context() {
