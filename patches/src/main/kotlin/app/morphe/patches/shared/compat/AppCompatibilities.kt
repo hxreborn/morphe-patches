@@ -848,8 +848,8 @@ internal object AppCompatibilities {
             "9caf67d3efca4ffb9f888256a5963c6117c28051a0669bc3d8bb098291ea9f4f",
         ),
         targets = listOf(
-            AppTarget(version = "v7.8.7-Build-1-gms-release", versionCode = 7080701, minSdk = 26),
             AppTarget(version = "v7.9.0-Build-1-gms-release", versionCode = 7090001, minSdk = 26),
+            AppTarget(version = "v7.10.1-Build-1-gms-release", versionCode = 7100101, minSdk = 26),
         ),
     )
 
