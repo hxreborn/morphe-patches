@@ -1805,7 +1805,7 @@ internal object AppCompatibilities {
         signatures = setOf(
             "58474964025470a3b95e2a1e319079a787180878af8915f81a2d1e77683ae23a",
         ),
-        targets = listOf(AppTarget(version = "126.48.0.15", versionCode = 248015, minSdk = 29)),
+        targets = listOf(AppTarget(version = "126.48.0.15", versionCode = 248015, minSdk = 26)),
     )
 
     val PCAPDROID = Compatibility(
