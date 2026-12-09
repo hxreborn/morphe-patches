@@ -295,6 +295,10 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
+        clipNavigation();
+    }
+
+    private void clipNavigation() {
         final View navigation = getChildAt(0);
         if (!this.enabled || navigation == null) {
             return;
@@ -375,6 +379,13 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             }
         }
         return -1;
+    }
+
+    public static FloatingNavigationView wrap(View navigation) {
+        final FloatingNavigationView glass = new FloatingNavigationView(navigation.getContext(), null);
+        glass.addView(navigation);
+        glass.clipNavigation();
+        return glass;
     }
 
     public static void markAction(View item, boolean action) {

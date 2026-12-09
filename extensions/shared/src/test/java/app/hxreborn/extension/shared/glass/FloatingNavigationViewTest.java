@@ -133,6 +133,18 @@ public class FloatingNavigationViewTest {
     }
 
     @Test
+    public void wrapBarBuiltInCode() {
+        View child = new View(RuntimeEnvironment.getApplication());
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
+                BAR_HEIGHT_PX);
+        child.setLayoutParams(params);
+        FloatingNavigationView navigation = FloatingNavigationView.wrap(child);
+        Assert.assertSame(navigation, child.getParent());
+        Assert.assertSame(params, child.getLayoutParams());
+        Assert.assertTrue(child.getClipToOutline());
+    }
+
+    @Test
     public void releaseSpaceWhenBarIsGone() {
         FloatingNavigationView navigation = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null);
         View child = new View(RuntimeEnvironment.getApplication());
