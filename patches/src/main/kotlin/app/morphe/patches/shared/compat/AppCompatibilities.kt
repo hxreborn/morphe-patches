@@ -79,7 +79,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "4fc3b267393ea2351c4716b37e6910517f197eb479bc43d9c9a5a46d49dd700e",
         ),
-        targets = listOf(AppTarget(version = "8.180.1", versionCode = 80005998, minSdk = 21)),
+        targets = listOf(
+            AppTarget(version = "8.180.1", versionCode = 80005998, minSdk = 21),
+            AppTarget(version = "8.180.6", versionCode = 80006006, minSdk = 21),
+        ),
     )
 
     val ALL_IN_ONE_CALCULATOR = Compatibility(
