@@ -1,3 +1,9 @@
+## [1.101.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.101.0-dev.1...v1.101.0-dev.2) (2026-12-09)
+
+### Bug Fixes
+
+* **MovieBox:** show unavailable screen instead of empty results ([24f097c](https://github.com/hxreborn/morphe-patches/commit/24f097c95a9702f47f2fbbd53152e37fd838a224))
+
 ## [1.101.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.100.0...v1.101.0-dev.1) (2026-12-08)
 
 ### Bug Fixes
