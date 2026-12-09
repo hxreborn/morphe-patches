@@ -1160,7 +1160,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "8bae701239d3a6167dace90b3676b2c46a7aca80e4c136a95e2511dcec5a9fca",
         ),
-        targets = listOf(AppTarget(version = "1.1.0", versionCode = 11, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "1.1.0", versionCode = 11, minSdk = 24),
+            AppTarget(version = "1.1.1", versionCode = 12, minSdk = 24),
+        ),
     )
 
     val IVOOX = Compatibility(
