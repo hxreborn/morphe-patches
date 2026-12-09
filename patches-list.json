@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.101.1-dev.2",
+  "version": "1.102.0-dev.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -8817,6 +8817,277 @@
       "options": []
     },
     {
+      "name": "Exact times",
+      "description": "Shows the date and time on deals, discussions and comments instead of how long ago they were posted.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.chollometro",
+          "name": "Chollometro",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.04",
+              "versionCodes": {
+                "ARM64_V8A": 82204,
+                "ARMEABI_V7A": 82204,
+                "X86_64": 82204,
+                "X86": 82204
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.dealabs.apps.android",
+          "name": "Dealabs",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "b71a36cae1728721f0bfe32a5a0865b071b305c9e39c46e656aa5d83dd1a4633"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.hukd",
+          "name": "HotUKDeals",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "60be6f7d74bc074fe3bc0dae883ab4a8c5e3f1e98e7d5270510be65e296d71a0"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.mydealz",
+          "name": "Mydealz",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "535f096cdd742686a530dcd0568fe5d97c8ca8cad1bb17059533f192637e7e01"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.pepperdeals",
+          "name": "Pepper",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "92f1703507d8f73a6057fe1539abc30e30eb8fbcba42f8fc75a963164399e139"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.peppernl",
+          "name": "Pepper NL",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.pepperpl",
+          "name": "Pepper PL",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "se.pepperdeals",
+          "name": "Pepper SE",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "5ec9c6dfdd3ecea8aa33fe48017ba26832b2e67390299a80e3f1025b972166d2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.preisjaeger",
+          "name": "Preisjäger",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "d13109e38f663b598e831a16c44fc5ff095ea7684730e94f09c2dbc50318fc31"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.promodescuentos",
+          "name": "PromoDescuentos",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Explain Google Drive errors",
       "description": "Shows how to fix Google Drive backup and restore errors when GmsCore support is not applied.",
       "default": true,
@@ -9015,6 +9286,277 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Filter deals",
+      "description": "Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.chollometro",
+          "name": "Chollometro",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.04",
+              "versionCodes": {
+                "ARM64_V8A": 82204,
+                "ARMEABI_V7A": 82204,
+                "X86_64": 82204,
+                "X86": 82204
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.dealabs.apps.android",
+          "name": "Dealabs",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "b71a36cae1728721f0bfe32a5a0865b071b305c9e39c46e656aa5d83dd1a4633"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.hukd",
+          "name": "HotUKDeals",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "60be6f7d74bc074fe3bc0dae883ab4a8c5e3f1e98e7d5270510be65e296d71a0"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.mydealz",
+          "name": "Mydealz",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "535f096cdd742686a530dcd0568fe5d97c8ca8cad1bb17059533f192637e7e01"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.pepperdeals",
+          "name": "Pepper",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "92f1703507d8f73a6057fe1539abc30e30eb8fbcba42f8fc75a963164399e139"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.peppernl",
+          "name": "Pepper NL",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.pepperpl",
+          "name": "Pepper PL",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "se.pepperdeals",
+          "name": "Pepper SE",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "5ec9c6dfdd3ecea8aa33fe48017ba26832b2e67390299a80e3f1025b972166d2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.preisjaeger",
+          "name": "Preisjäger",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "d13109e38f663b598e831a16c44fc5ff095ea7684730e94f09c2dbc50318fc31"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.promodescuentos",
+          "name": "PromoDescuentos",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -23882,7 +24424,7 @@
     },
     {
       "name": "Remove deal link identifiers",
-      "description": "Removes user and device identifiers from deal links.",
+      "description": "Removes user and device identifiers from deal links and shares deals as plain page links.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -27911,6 +28453,277 @@
               },
               "isExperimental": false,
               "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show price with shipping",
+      "description": "Adds the total with shipping next to a deal's shipping cost.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.chollometro",
+          "name": "Chollometro",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.04",
+              "versionCodes": {
+                "ARM64_V8A": 82204,
+                "ARMEABI_V7A": 82204,
+                "X86_64": 82204,
+                "X86": 82204
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.dealabs.apps.android",
+          "name": "Dealabs",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "b71a36cae1728721f0bfe32a5a0865b071b305c9e39c46e656aa5d83dd1a4633"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.hukd",
+          "name": "HotUKDeals",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "60be6f7d74bc074fe3bc0dae883ab4a8c5e3f1e98e7d5270510be65e296d71a0"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.mydealz",
+          "name": "Mydealz",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "535f096cdd742686a530dcd0568fe5d97c8ca8cad1bb17059533f192637e7e01"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.pepperdeals",
+          "name": "Pepper",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "92f1703507d8f73a6057fe1539abc30e30eb8fbcba42f8fc75a963164399e139"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.peppernl",
+          "name": "Pepper NL",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.pepperpl",
+          "name": "Pepper PL",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "se.pepperdeals",
+          "name": "Pepper SE",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "5ec9c6dfdd3ecea8aa33fe48017ba26832b2e67390299a80e3f1025b972166d2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.preisjaeger",
+          "name": "Preisjäger",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "d13109e38f663b598e831a16c44fc5ff095ea7684730e94f09c2dbc50318fc31"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.promodescuentos",
+          "name": "PromoDescuentos",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]

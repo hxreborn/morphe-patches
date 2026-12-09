@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.101.1-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**742 patches** across **242 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.102.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**745 patches** across **242 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -847,6 +847,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="chollometro-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="chollometro-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="chollometro-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="chollometro-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="chollometro-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="chollometro-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="chollometro-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -856,8 +858,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="chollometro-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="chollometro-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="chollometro-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="chollometro-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="chollometro-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="chollometro-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="chollometro-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="chollometro-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -1047,6 +1050,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="dealabs-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="dealabs-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="dealabs-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="dealabs-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="dealabs-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="dealabs-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="dealabs-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -1056,8 +1061,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="dealabs-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="dealabs-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="dealabs-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="dealabs-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="dealabs-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="dealabs-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="dealabs-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="dealabs-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -1516,6 +1522,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="hotukdeals-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="hotukdeals-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="hotukdeals-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="hotukdeals-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="hotukdeals-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="hotukdeals-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="hotukdeals-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -1525,8 +1533,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="hotukdeals-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="hotukdeals-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="hotukdeals-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="hotukdeals-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="hotukdeals-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="hotukdeals-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="hotukdeals-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="hotukdeals-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -2228,6 +2237,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="mydealz-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="mydealz-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="mydealz-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="mydealz-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="mydealz-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="mydealz-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="mydealz-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -2237,8 +2248,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="mydealz-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="mydealz-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="mydealz-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="mydealz-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="mydealz-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="mydealz-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="mydealz-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="mydealz-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -2649,6 +2661,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="pepper-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="pepper-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="pepper-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -2658,8 +2672,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="pepper-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="pepper-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="pepper-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="pepper-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="pepper-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="pepper-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -2683,6 +2698,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="pepper-nl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-nl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-nl-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="pepper-nl-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-nl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="pepper-nl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-nl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -2692,8 +2709,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-nl-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-nl-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="pepper-nl-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="pepper-nl-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="pepper-nl-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="pepper-nl-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="pepper-nl-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="pepper-nl-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -2717,6 +2735,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="pepper-pl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-pl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-pl-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="pepper-pl-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-pl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="pepper-pl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-pl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -2726,8 +2746,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-pl-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-pl-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="pepper-pl-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="pepper-pl-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="pepper-pl-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="pepper-pl-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="pepper-pl-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="pepper-pl-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -2751,6 +2772,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="pepper-se-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-se-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-se-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="pepper-se-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-se-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="pepper-se-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-se-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -2760,8 +2783,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-se-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-se-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="pepper-se-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="pepper-se-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="pepper-se-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="pepper-se-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="pepper-se-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="pepper-se-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -2967,6 +2991,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="preisj-ger-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="preisj-ger-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="preisj-ger-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="preisj-ger-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="preisj-ger-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="preisj-ger-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="preisj-ger-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -2976,8 +3002,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="preisj-ger-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="preisj-ger-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="preisj-ger-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="preisj-ger-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="preisj-ger-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="preisj-ger-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="preisj-ger-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="preisj-ger-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -3016,6 +3043,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="promodescuentos-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="promodescuentos-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="promodescuentos-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="promodescuentos-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="promodescuentos-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="promodescuentos-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="promodescuentos-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -3025,8 +3054,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="promodescuentos-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="promodescuentos-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="promodescuentos-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="promodescuentos-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="promodescuentos-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="promodescuentos-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="promodescuentos-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="promodescuentos-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 

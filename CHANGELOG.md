@@ -1,3 +1,15 @@
+## [1.102.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.101.1-dev.2...v1.102.0-dev.1) (2026-12-09)
+
+### Bug Fixes
+
+* **Pepper - Remove deal link identifiers:** clean shared deal links ([d514b0a](https://github.com/hxreborn/morphe-patches/commit/d514b0a40192da4649731fcb3f29228cc9bcb799))
+
+### New Features
+
+* **Pepper - Exact times:** show dates instead of relative times ([b193ec8](https://github.com/hxreborn/morphe-patches/commit/b193ec89cc2f78929635d254e50f83aa64871b37))
+* **Pepper - Filter deals:** hide deals matching your own rules ([6ff7c27](https://github.com/hxreborn/morphe-patches/commit/6ff7c277b733d0e958b2496caaf25cd53cd4dd0c))
+* **Pepper - Show price with shipping:** add total next to shipping cost ([dbbd156](https://github.com/hxreborn/morphe-patches/commit/dbbd1568384ab88d70f9ce9d17dca13c40ecd1c9))
+
 ## [1.101.1-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.101.1-dev.1...v1.101.1-dev.2) (2026-12-09)
 
 ### Bug Fixes
