@@ -1798,7 +1798,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "cc66de496bc68a04cfcdc4db906b602a1a3ee916af6c4b3e772ac2755190f50f",
         ),
-        targets = listOf(AppTarget(version = "5.2645.1", versionCode = 72645119, minSdk = 30)),
+        targets = listOf(
+            AppTarget(version = "5.2645.1", versionCode = 72645119, minSdk = 30),
+            AppTarget(version = "5.2647.1", versionCode = 72647119, minSdk = 30),
+        ),
     )
 
     val OVERPEAK = Compatibility(

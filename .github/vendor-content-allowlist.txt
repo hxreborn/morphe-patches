@@ -1,7 +1,7 @@
 8f7a35c393558fab18ccd1a3029a182ca572b60d6a5bdd7b0a5749615ce2c1d7  patches/src/main/kotlin/app/morphe/patches/lingodeer/misc/pairip/RestoreLifecyclePatch.kt
 af89709cf28d8cc9def3315afd304c10f3a4d6e818005c2533958e431694c479  patches/src/main/kotlin/app/morphe/patches/lumo/misc/pairip/RestoreVirtualizedMethodsPatch.kt
 047f38f1ee5451727706af83782be8eeadc7de3907c3cfacacd474a8a9d02e52  patches/src/main/kotlin/app/morphe/patches/musicolet/misc/pairip/RestoreVirtualizedMethodsPatch.kt
-aec8cc09f5dedf01f391418d930939b5e22be8c5e5ad051b91e0c241735fe1f1  patches/src/main/kotlin/app/morphe/patches/outlook/misc/theme/CustomThemesPatch.kt
+5cb4d5939bbd9b166c310715833aca49f4376a03caf18da3775abf140bd5128c  patches/src/main/kotlin/app/morphe/patches/outlook/misc/theme/CustomThemesPatch.kt
 614e45493929e964456ff3190ca2b56a58441a1f8eed704d96e38656ce8d990d  patches/src/main/kotlin/app/morphe/patches/usavpn/misc/pairip/NavigationActivityOnCreate.kt
 98cabf4c4f6b52030fea3649568ea06e0944d7172641d02d1b908964e070b687  patches/src/main/kotlin/app/morphe/patches/usavpn/misc/pairip/SplashActivityOnCreate.kt
 fb44cc624c8c8ee4e986ea62eed35efc7c864662bfa4798752bf82ec831e9992  patches/src/main/resources/blossomblast/libblossomblast.so
