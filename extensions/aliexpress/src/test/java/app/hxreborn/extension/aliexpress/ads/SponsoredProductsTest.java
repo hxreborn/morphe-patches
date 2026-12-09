@@ -109,6 +109,19 @@ public class SponsoredProductsTest {
     }
 
     @Test
+    public void keepPageWhenEveryProductIsSponsored() {
+        List<Object> products = new ArrayList<>(Arrays.asList(Collections.singletonMap("title", "header"),
+                CAPTURED_PROMOTED, product("sponsored", new HashMap<>())));
+        Map<String, Object> source = new HashMap<>();
+        source.put("listItems", products);
+
+        SponsoredProducts.filter(source, "listItems");
+
+        Assert.assertSame(products, source.get("listItems"));
+        Assert.assertEquals(3, products.size());
+    }
+
+    @Test
     public void retainNonProductRowsWithSponsorshipMetadata() {
         Map<String, Object> header = product(null, new HashMap<>());
         header.remove("productId");

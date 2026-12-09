@@ -57,7 +57,7 @@ public final class SponsoredProducts {
         if (!(value instanceof List<?> products)) {
             return;
         }
-        if (!containsSponsoredProduct(products)) {
+        if (!containsSponsoredProduct(products) || !containsOrganicProduct(products)) {
             return;
         }
         List<Object> filtered = new ArrayList<>(products.size());
@@ -70,6 +70,15 @@ public final class SponsoredProducts {
         source.put(key, filtered);
     }
 
+    private static boolean containsOrganicProduct(List<?> products) {
+        for (Object product : products) {
+            if (isProduct(product) && !isSponsoredProduct(product)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static boolean containsSponsoredProduct(List<?> products) {
         for (Object product : products) {
             if (isSponsoredProduct(product)) {
@@ -77,6 +86,10 @@ public final class SponsoredProducts {
             }
         }
         return false;
+    }
+
+    private static boolean isProduct(Object item) {
+        return item instanceof Map<?, ?> product && product.get(PRODUCT_ID) != null;
     }
 
     private static boolean isSponsoredProduct(Object item) {
