@@ -58,4 +58,12 @@ public final class AppliedPatches {
         return metadata("patchesRow", false);
     }
 
+    public static boolean hotspotQr() {
+        return metadata("hotspotQr", false) != null;
+    }
+
+    public static String hotspotQrName() {
+        return metadata("hotspotQr", false);
+    }
+
 }

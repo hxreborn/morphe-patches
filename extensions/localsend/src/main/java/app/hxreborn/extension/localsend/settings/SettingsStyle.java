@@ -23,13 +23,13 @@ package app.hxreborn.extension.localsend.settings;
 import android.content.Context;
 import android.graphics.Typeface;
 
-final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
+public final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
     private static final int DARK_RIPPLE = 0x33FFFFFF;
 
     private static final int LIGHT_RIPPLE = 0x1F000000;
 
-    SettingsStyle(Context context) {
+    public SettingsStyle(Context context) {
         this(context, MenuPalette.read(context));
     }
 

@@ -1,0 +1,9 @@
+app/hxreborn/extension/localsend/hotspot/HotspotActivity
+app/hxreborn/extension/localsend/hotspot/HotspotHost
+app/hxreborn/extension/localsend/hotspot/HotspotCallback
+app/hxreborn/extension/localsend/hotspot/HotspotListener
+app/hxreborn/extension/localsend/hotspot/HotspotCredentials
+app/hxreborn/extension/localsend/hotspot/HotspotStrings
+app/hxreborn/extension/localsend/hotspot/QrCode
+app/hxreborn/extension/localsend/hotspot/BitBuffer
+app/hxreborn/extension/localsend/hotspot/WifiQrPayload

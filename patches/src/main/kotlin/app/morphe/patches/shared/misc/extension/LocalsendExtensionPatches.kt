@@ -30,3 +30,8 @@ internal val localsendSendTextExtensionPatch = patch {
     dependsOn(localsendCommonExtensionPatch)
     extendWith("extensions/hxreborn/localsend-send-text.mpe")
 }
+
+internal val localsendHotspotExtensionPatch = patch {
+    dependsOn(localsendSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/localsend-hotspot.mpe")
+}

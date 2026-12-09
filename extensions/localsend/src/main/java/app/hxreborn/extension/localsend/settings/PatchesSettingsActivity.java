@@ -26,7 +26,9 @@ import java.util.List;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.view.View;
 import android.widget.LinearLayout;
 
@@ -44,6 +46,8 @@ import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+
+    private static final String HOTSPOT_ACTIVITY = "app.hxreborn.extension.localsend.hotspot.HotspotActivity";
 
     private SettingsStyle style;
 
@@ -78,6 +82,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addSendRows(sending);
         }
         addSection(column, text("hx_localsend_menu_sending", "Sending"), sending);
+
+        LinearLayout connecting = this.rows.card();
+        if (AppliedPatches.hotspotQr() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            addHotspotRow(connecting);
+        }
+        addSection(column, text("hx_localsend_menu_connecting", "Connecting"), connecting);
 
         column.addView(this.rows.resetButton(this::confirmReset));
 
@@ -122,8 +132,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 text("hx_localsend_menu_selection_entry", "Selection menu entry"),
                 text("hx_localsend_menu_selection_entry_description",
                         "Adds Send with LocalSend to the text selection menu."),
-                PatchSettings.sendSelectionEntry(this),
-                setting(PatchSettings.SEND_SELECTION_ENTRY, RestartPolicy.LIVE,
+                PatchSettings.sendSelectionEntry(this), setting(PatchSettings.SEND_SELECTION_ENTRY, RestartPolicy.LIVE,
                         () -> PatchSettings.sendSelectionEntry(this)),
                 this::setSelectionEntry);
         this.rows.switchRow(card, "hx_localsend_ic_clipboard",
@@ -134,6 +143,14 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 setting(PatchSettings.SEND_CLIPBOARD_SHORTCUT, RestartPolicy.LIVE,
                         () -> PatchSettings.sendClipboardShortcut(this)),
                 (enabled) -> PatchSettings.setEnabled(this, PatchSettings.SEND_CLIPBOARD_SHORTCUT, enabled));
+    }
+
+    private void addHotspotRow(LinearLayout card) {
+        this.rows.pageRow(card, "hx_localsend_ic_hotspot",
+                text("hx_localsend_menu_hotspot", "Share over hotspot, no Wi-Fi needed"),
+                text("hx_localsend_menu_hotspot_description",
+                        "Starts a hotspot and shows a code the other device scans to join."),
+                () -> startActivity(new Intent().setClassName(this, HOTSPOT_ACTIVITY)));
     }
 
     private void setReceiveInBackground(boolean enabled) {
@@ -186,7 +203,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected Collection<String> extraAppliedPatchNames() {
-        return Arrays.asList(AppliedPatches.sendTextAndClipboardName(), AppliedPatches.patchesRowName());
+        return Arrays.asList(AppliedPatches.sendTextAndClipboardName(), AppliedPatches.patchesRowName(),
+                AppliedPatches.hotspotQrName());
     }
 
     @Override

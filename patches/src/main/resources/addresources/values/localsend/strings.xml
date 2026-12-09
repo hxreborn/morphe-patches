@@ -30,4 +30,19 @@
   <string name="hx_localsend_menu_clipboard_shortcut_description">Lets the Send clipboard shortcut on the app icon send what you copied.</string>
   <string name="hx_patch_description_receive_with_screen_off">Adds a quick settings tile that receives files with the screen off. A notification shows the stop time, Stop now and Add 10 min.</string>
   <string name="hx_patch_description_notify_on_received_files">Shows a notification when a file arrives while LocalSend is closed.</string>
+  <string name="hx_localsend_menu_connecting">Connecting</string>
+  <string name="hx_localsend_menu_hotspot">Share over hotspot, no Wi-Fi needed</string>
+  <string name="hx_localsend_menu_hotspot_description">Starts a hotspot and shows a code the other device scans to join.</string>
+  <string name="hx_localsend_hotspot_title">Share over hotspot</string>
+  <string name="hx_localsend_hotspot_idle">Starts a Wi-Fi hotspot on this phone. The other device scans the code to join, then you send files in LocalSend.</string>
+  <string name="hx_localsend_hotspot_scan">Scan this code with the other device\'s camera, then open LocalSend on both devices.</string>
+  <string name="hx_localsend_hotspot_start">Start hotspot</string>
+  <string name="hx_localsend_hotspot_stop">Stop hotspot</string>
+  <string name="hx_localsend_hotspot_network">Network</string>
+  <string name="hx_localsend_hotspot_password">Password</string>
+  <string name="hx_localsend_hotspot_copy">Copy</string>
+  <string name="hx_localsend_hotspot_copied">Copied</string>
+  <string name="hx_localsend_hotspot_failed">Couldn\'t start the hotspot. Turn on Wi-Fi and try again.</string>
+  <string name="hx_localsend_hotspot_not_allowed">Allow access to nearby devices and turn on location, then try again.</string>
+  <string name="hx_localsend_hotspot_note">The hotspot stops when you press Stop or close LocalSend.</string>
 </resources>
