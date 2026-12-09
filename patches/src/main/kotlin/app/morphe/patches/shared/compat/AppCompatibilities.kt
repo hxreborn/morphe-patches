@@ -2189,10 +2189,6 @@ internal object AppCompatibilities {
             "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853",
         ),
         targets = listOf(
-            AppTarget(version = "1.40.3", versionCode = 14003373, minSdk = 27),
-            AppTarget(version = "1.41.2", versionCode = 14102398, minSdk = 27),
-            AppTarget(version = "1.41.3", versionCode = 14103401, minSdk = 27),
-            AppTarget(version = "1.41.4", versionCode = 14104406, minSdk = 27),
             AppTarget(version = "1.41.5", versionCode = 14105409, minSdk = 27),
             AppTarget(version = "1.42.1", versionCode = 14201430, minSdk = 27),
             AppTarget(version = "1.43.0", versionCode = 14300433, minSdk = 27),
