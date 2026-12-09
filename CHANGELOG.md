@@ -1,3 +1,31 @@
+## [1.101.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.101.0...v1.101.1-dev.1) (2026-12-09)
+
+### Bug Fixes
+
+* **Patreon:** remove `126.46.0.14` app target ([c9f3b95](https://github.com/hxreborn/morphe-patches/commit/c9f3b95052c2d1585d9e0b65f32bab6f1571a605))
+
+### Updated App Support
+
+* **Liftoff:** add support for `2.18.6` ([302d653](https://github.com/hxreborn/morphe-patches/commit/302d6535b77ed56f03a4d5829d21b6f4aebcac6f))
+* **Magic Earth:** add support for `7.1.26.47.015A35DD.EB1E568B5` ([ccaf571](https://github.com/hxreborn/morphe-patches/commit/ccaf571cd1b4cb3fb72e2c14ec74e582e8dfa032))
+* **MangaTime:** add support for `1.27.0` ([c7cb114](https://github.com/hxreborn/morphe-patches/commit/c7cb1147535829a05c49312819931d3d48f1c830))
+* **MBC Shahid:** add support for `8.14.0` ([8c4dcac](https://github.com/hxreborn/morphe-patches/commit/8c4dcac5c2c45577ef0539c0be0b27b5396bd109))
+* **Medal:** add support for `7.7.2` ([c20ac96](https://github.com/hxreborn/morphe-patches/commit/c20ac966376ac46354703eb8d6b1cce50abb9c7f))
+* **Monet Launcher:** add support for `1.1.6` ([9b5e343](https://github.com/hxreborn/morphe-patches/commit/9b5e3438b8f87b9e57acd51fbdc749799e761643))
+* **MyScript Math:** add support for `2.0.2` ([622f7a5](https://github.com/hxreborn/morphe-patches/commit/622f7a5254953d0597d13c777976586c398a23c9))
+* **Nextdoor:** add support for `5.41.7` ([8cfcb0f](https://github.com/hxreborn/morphe-patches/commit/8cfcb0f66c397e12868b2ed598e11966852128e5))
+* **Notesnook:** add support for `3.4.18` ([0fb6d5a](https://github.com/hxreborn/morphe-patches/commit/0fb6d5ac06e46abb50d45df4fc6e45be53f4981a))
+* **One4Home Launcher:** add support for `0.5.278` ([09b560d](https://github.com/hxreborn/morphe-patches/commit/09b560d19209249c6b78d3967206eacdf07d8a53))
+* **Opal:** add support for `4.22.0` ([ad894d7](https://github.com/hxreborn/morphe-patches/commit/ad894d7a3534eb219760333df789ebc9b4e337ef))
+* **Photone:** add support for `1.6.0` ([8128791](https://github.com/hxreborn/morphe-patches/commit/81287910d44718b8688138344a6c6d21c97351b7))
+* **Proton Pass:** add support for the F-Droid build of `1.43.0` ([845fec7](https://github.com/hxreborn/morphe-patches/commit/845fec78ec02e0d809c08a69778290e755ea24e7))
+* **Proton VPN:** add support for the F-Droid build of `5.22.3.0` ([e2b1f40](https://github.com/hxreborn/morphe-patches/commit/e2b1f402e681a42ea280a759f15ca6de2d76c0b0))
+* **Psiphon:** add support for `2.5.18` ([c96bfd2](https://github.com/hxreborn/morphe-patches/commit/c96bfd2cf16fd6b698781d16ba84d0a1fbc530fb))
+* **Quick Cursor:** add support for `3.4.3` ([b07f396](https://github.com/hxreborn/morphe-patches/commit/b07f39653322691a34b120fe19180c78806de2ea))
+* **RateGlance:** add support for `1.19.4` ([6990f8d](https://github.com/hxreborn/morphe-patches/commit/6990f8d9215f312e84866a96c4161dc9fdfe7155))
+* **Ridmik Keyboard:** add support for `21.1.0` ([c125d81](https://github.com/hxreborn/morphe-patches/commit/c125d816dc7222453349cc06e7c9626727209981))
+* **Rubber Bands:** add support for `4.0` ([1023a7f](https://github.com/hxreborn/morphe-patches/commit/1023a7f0e3290b79924e131d8c6795ef13ddfaef))
+
 ## [1.101.0](https://github.com/hxreborn/morphe-patches/compare/v1.100.0...v1.101.0) (2026-12-09)
 
 ### Bug Fixes
