@@ -2340,6 +2340,7 @@ internal object AppCompatibilities {
         signatures = setOf("ddd75c66578654d085424804cb27c7b6e04fd36616045bfee140d9756ffca563"),
         targets = listOf(
             AppTarget(version = "4.8.1", versionCode = 8699018, minSdk = 24),
+            AppTarget(version = "4.8.3", versionCode = 8699020, minSdk = 24),
         ),
     )
 

@@ -18,14 +18,23 @@ import app.morphe.patches.shared.misc.extension.raindropAccentColorExtensionPatc
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/raindrop/theme/AccentColor;"
 
-private const val LIGHT_ACCENT_ENTRY = "52 88 07 3E 07"
-private const val LIGHT_ACCENT_ENTRY_TO_SILVER = "52 8F 08 3E 07"
-private const val DARK_ACCENT_ENTRY = "52 A6 08 3D 09"
-private const val DARK_ACCENT_ENTRY_TO_MAROON = "52 11 08 3D 09"
+private const val LIGHT_ACCENT_ENTRY_4_8_1 = "52 88 07 3E 07"
+private const val LIGHT_ACCENT_ENTRY_4_8_1_TO_SILVER = "52 8F 08 3E 07"
+private const val DARK_ACCENT_ENTRY_4_8_1 = "52 A6 08 3D 09"
+private const val DARK_ACCENT_ENTRY_4_8_1_TO_MAROON = "52 11 08 3D 09"
+private const val LIGHT_ACCENT_ENTRY_4_8_3 = "52 D6 07 94 07"
+private const val LIGHT_ACCENT_ENTRY_4_8_3_TO_SILVER = "52 DB 08 94 07"
+private const val DARK_ACCENT_ENTRY_4_8_3 = "52 F3 08 7D 09"
+private const val DARK_ACCENT_ENTRY_4_8_3_TO_MAROON = "52 6A 08 7D 09"
 private const val SILVER_KEYWORD_HEX = "23 63 30 63 30 63 30"
 private const val LIGHT_PLACEHOLDER = "23 31 39 38 38 65 30"
 private const val MAROON_KEYWORD_HEX = "23 38 30 30 30 30 30"
 private const val DARK_PLACEHOLDER = "23 44 43 43 32 38 46"
+
+private val KEYWORD_REPLACEMENTS = setOf(
+    SILVER_KEYWORD_HEX to LIGHT_PLACEHOLDER,
+    MAROON_KEYWORD_HEX to DARK_PLACEHOLDER,
+)
 
 private val HEX_COLOR = Regex("#(?:[0-9A-Fa-f]{2})?([0-9A-Fa-f]{6})")
 
@@ -40,11 +49,13 @@ val accentColorPatch = patch(
     dependsOn(
         hermesVariantsPatch(
             setOf(
-                LIGHT_ACCENT_ENTRY to LIGHT_ACCENT_ENTRY_TO_SILVER,
-                DARK_ACCENT_ENTRY to DARK_ACCENT_ENTRY_TO_MAROON,
-                SILVER_KEYWORD_HEX to LIGHT_PLACEHOLDER,
-                MAROON_KEYWORD_HEX to DARK_PLACEHOLDER,
-            ),
+                LIGHT_ACCENT_ENTRY_4_8_1 to LIGHT_ACCENT_ENTRY_4_8_1_TO_SILVER,
+                DARK_ACCENT_ENTRY_4_8_1 to DARK_ACCENT_ENTRY_4_8_1_TO_MAROON,
+            ) + KEYWORD_REPLACEMENTS,
+            setOf(
+                LIGHT_ACCENT_ENTRY_4_8_3 to LIGHT_ACCENT_ENTRY_4_8_3_TO_SILVER,
+                DARK_ACCENT_ENTRY_4_8_3 to DARK_ACCENT_ENTRY_4_8_3_TO_MAROON,
+            ) + KEYWORD_REPLACEMENTS,
         ),
     )
 
