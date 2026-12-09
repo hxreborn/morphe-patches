@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.101.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**735 patches** across **241 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.101.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**735 patches** across **241 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -74,8 +74,8 @@
 
 **Supported versions:**
 
-| 1.6.0 |
-| :---: |
+| 1.6.0 | 1.6.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -186,8 +186,8 @@
 
 **Supported versions:**
 
-| 1.3.3 | 1.3.4 | 1.3.5 | 1.3.6 |
-| :---: | :---: | :---: | :---: |
+| 1.3.6 | 1.3.7 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -441,8 +441,8 @@
 
 **Supported versions:**
 
-| 1.0.8 |
-| :---: |
+| 1.0.8 | 1.0.9 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -540,8 +540,8 @@
 
 **Supported versions:**
 
-| 4.0.4 | 4.0.5 | 4.0.7 |
-| :---: | :---: | :---: |
+| 4.0.7 | 4.0.8 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -624,8 +624,8 @@
 
 **Supported versions:**
 
-| 4.20.1 | 4.21.0 | 4.21.1 | 4.22.1 |
-| :---: | :---: | :---: | :---: |
+| 4.22.1 |
+| :---: |
 
 | Patch | Details |
 |---|---|
@@ -879,8 +879,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.9.2 | 2.0.2 | 2.1.2 |
-| :---: | :---: | :---: |
+| 2.1.2 | 2.1.4 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1098,7 +1098,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 6.106.6 | 6.106.7 |
+| 6.106.7 | 6.108.3 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1149,8 +1149,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 9.7 | 10.0 | 10.2 |
-| :---: | :---: | :---: |
+| 10.2 | 10.3 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1179,7 +1179,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.3.0 | 8.4.0 |
+| 8.4.0 | 8.6.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1225,7 +1225,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| v7.8.7-Build-1-gms-release | v7.9.0-Build-1-gms-release |
+| v7.9.0-Build-1-gms-release | v7.10.1-Build-1-gms-release |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1240,8 +1240,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.1 | 1.2 | 1.2.1 |
-| :---: | :---: | :---: |
+| 1.2.1 | 1.2.3 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1255,8 +1255,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.4.7 |
-| :---: |
+| 1.4.7 | 1.4.8 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1288,8 +1288,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.3.68 |
-| :---: |
+| 4.3.68 | 4.3.69 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1304,8 +1304,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.8.0 |
-| :---: |
+| 3.8.0 | 4.0.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1452,8 +1452,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 52.1.0 | 53.4.0 | 54.0.0 |
-| :---: | :---: | :---: |
+| 54.0.0 | 55.0.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1533,7 +1533,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 10.1.0 | 10.3.0 |
+| 10.3.0 | 10.4.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1567,7 +1567,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2026.10.1031 | 2026.11.1021 |
+| 2026.11.1021 | 2026.11.1031 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1739,7 +1739,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 6.7.0 | 6.9.0 |
+| 6.9.0 | 6.9.1 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1772,7 +1772,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| p5.12.1 | p5.12.3 |
+| p5.12.3 | p5.12.4 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3056,8 +3056,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.12.1 | 7.12.4 | 7.12.11 |
-| :---: | :---: | :---: |
+| 7.12.11 | 7.12.13 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|

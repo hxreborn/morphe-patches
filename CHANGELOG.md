@@ -1,3 +1,31 @@
+## [1.101.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.101.0-dev.2...v1.101.0-dev.3) (2026-12-09)
+
+### Bug Fixes
+
+* **botim:** remove `4.20.1`, `4.21.0` and `4.21.1` app targets ([e4dc389](https://github.com/hxreborn/morphe-patches/commit/e4dc389b1c32fa8f5f683df15f725ad2d869451b))
+
+### Updated App Support
+
+* **Air Explorer:** add support for `1.6.1` ([7932f09](https://github.com/hxreborn/morphe-patches/commit/7932f09002e717d279df2fb908d1d29337e533a6))
+* **Aloa:** add support for `1.3.7` ([2e4fd4d](https://github.com/hxreborn/morphe-patches/commit/2e4fd4db506606acc7487534470cebdf229a84db))
+* **BeHisabi:** add support for `1.0.9` ([02630d5](https://github.com/hxreborn/morphe-patches/commit/02630d5e2bab9ec6153f6505518f710b197ea9a1))
+* **Biwenger:** add support for `4.0.8` ([6688430](https://github.com/hxreborn/morphe-patches/commit/6688430f09ccc0f1f8a5ce3fccb8409368634922))
+* **Clink:** add support for `2.1.4` ([ebb15c9](https://github.com/hxreborn/morphe-patches/commit/ebb15c9b21b6273e297661a1c98a1fd5e23274ac))
+* **Duolingo:** add support for `6.108.3` ([e8e6e36](https://github.com/hxreborn/morphe-patches/commit/e8e6e367f76bc6dfa6c3fa0b3dff5dc885e05720))
+* **Echo Equalizer:** add support for `10.3` ([9c774d2](https://github.com/hxreborn/morphe-patches/commit/9c774d2b9c2b5c2390bb4429818faeedde82b175))
+* **Etsy:** add support for `8.6.0` ([6b6c902](https://github.com/hxreborn/morphe-patches/commit/6b6c902ca2a1573796db18cfdf648cd40525e9f4))
+* **Fddb:** add support for `v7.10.1-Build-1-gms-release` ([eba8ef8](https://github.com/hxreborn/morphe-patches/commit/eba8ef88b11c8c5cf3dd074859a27f72ce5e6ba0))
+* **Filmish:** add support for `1.2.3` ([c249560](https://github.com/hxreborn/morphe-patches/commit/c249560a237c98fe23e9d2eafae2b2b44d4876f1))
+* **Flights25:** add support for `1.4.8` ([252746a](https://github.com/hxreborn/morphe-patches/commit/252746a5a27d7b99d0b2550e080b883763eca205))
+* **Flipboard:** add support for `4.3.69` ([817826f](https://github.com/hxreborn/morphe-patches/commit/817826f3234ecc73a3b254214ef215e8eeb760b9))
+* **FocusNow:** add support for `4.0.1` ([9e6b64c](https://github.com/hxreborn/morphe-patches/commit/9e6b64c20f87dd49b329f90604173edadb5393e8))
+* **Habitify:** add support for `55.0.0` ([6f5714b](https://github.com/hxreborn/morphe-patches/commit/6f5714bfb1347eae6b4c61acf7c3ab999ae824d7))
+* **Hypic:** add support for `10.4.0` ([5e312a7](https://github.com/hxreborn/morphe-patches/commit/5e312a7456ca0b7ec81b7c74e5e5ee36b27157a0))
+* **imo:** add support for `2026.11.1031` ([6c74c18](https://github.com/hxreborn/morphe-patches/commit/6c74c18b8fa56b950169a346e07077ceb2ebb872))
+* **Keepa:** add support for `6.9.1` ([390e931](https://github.com/hxreborn/morphe-patches/commit/390e9313b21af1742e3cbe5fc751dd216bc2b1ab))
+* **Klassik Radio+:** add support for `p5.12.4` ([bf462cc](https://github.com/hxreborn/morphe-patches/commit/bf462cc381268d575dda6afa16e221ee9cadae7a))
+* **Proton Mail:** add support for `7.12.13` ([efc575e](https://github.com/hxreborn/morphe-patches/commit/efc575ed3e01995e3f97262cfbf7db34d17ef36a)), closes [#1347](https://github.com/hxreborn/morphe-patches/issues/1347)
+
 ## [1.101.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.101.0-dev.1...v1.101.0-dev.2) (2026-12-09)
 
 ### Bug Fixes
