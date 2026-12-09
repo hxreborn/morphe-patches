@@ -1,0 +1,44 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+package app.morphe.patches.monet.layout.cards
+
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.literal
+import app.morphe.patcher.methodCall
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+
+internal const val MINIMUM_CARDS = 4
+internal const val NATIVE_MAXIMUM_CARDS = 20
+
+private val COERCE_IN_PARAMETERS = listOf("I", "I", "I")
+
+internal object CardLimitClampFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "I",
+    parameters = listOf("I"),
+    filters = listOf(
+        literal(MINIMUM_CARDS),
+        literal(NATIVE_MAXIMUM_CARDS),
+        methodCall(returnType = "I", parameters = COERCE_IN_PARAMETERS),
+    ),
+)
+
+internal object NumberPickerFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "I", "I", "I", "Z", "L", "L", "L", "L", "I"),
+    filters = listOf(
+        methodCall(returnType = "I", parameters = COERCE_IN_PARAMETERS),
+    ),
+)
+
+internal fun cardPickerCallerFingerprint(picker: MethodReference) = Fingerprint(
+    filters = listOf(
+        literal(MINIMUM_CARDS),
+        literal(NATIVE_MAXIMUM_CARDS),
+        methodCall(reference = picker),
+    ),
+)
