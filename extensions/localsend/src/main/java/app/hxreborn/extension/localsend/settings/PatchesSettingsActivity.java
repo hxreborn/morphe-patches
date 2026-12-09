@@ -49,6 +49,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String HOTSPOT_ACTIVITY = "app.hxreborn.extension.localsend.hotspot.HotspotActivity";
 
+    private static final String NETWORK_ACTIVITY = "app.hxreborn.extension.localsend.network.NetworkAddressesActivity";
+
     private SettingsStyle style;
 
     private SettingsRows rows;
@@ -86,6 +88,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         LinearLayout connecting = this.rows.card();
         if (AppliedPatches.hotspotQr() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             addHotspotRow(connecting);
+        }
+        if (AppliedPatches.networkAddresses()) {
+            addNetworkAddressesRow(connecting);
         }
         addSection(column, text("hx_localsend_menu_connecting", "Connecting"), connecting);
 
@@ -143,6 +148,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 setting(PatchSettings.SEND_CLIPBOARD_SHORTCUT, RestartPolicy.LIVE,
                         () -> PatchSettings.sendClipboardShortcut(this)),
                 (enabled) -> PatchSettings.setEnabled(this, PatchSettings.SEND_CLIPBOARD_SHORTCUT, enabled));
+    }
+
+    private void addNetworkAddressesRow(LinearLayout card) {
+        this.rows.pageRow(card, "hx_localsend_ic_network",
+                text("hx_localsend_menu_network", "Show all network addresses"),
+                text("hx_localsend_menu_network_description", "Shows this device's addresses, port and network names."),
+                () -> startActivity(new Intent().setClassName(this, NETWORK_ACTIVITY)));
     }
 
     private void addHotspotRow(LinearLayout card) {
@@ -205,7 +217,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     protected Collection<String> extraAppliedPatchNames() {
         return Arrays.asList(AppliedPatches.sendTextAndClipboardName(), AppliedPatches.patchesRowName(),
                 AppliedPatches.hotspotQrName(), AppliedPatches.filePickingName(),
-                AppliedPatches.replaceExistingFilesName(), AppliedPatches.keepScreenOnName());
+                AppliedPatches.replaceExistingFilesName(), AppliedPatches.keepScreenOnName(),
+                AppliedPatches.networkAddressesName());
     }
 
     @Override

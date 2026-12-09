@@ -78,4 +78,12 @@ public final class AppliedPatches {
         return metadata("keepScreenOn", false);
     }
 
+    public static boolean networkAddresses() {
+        return metadata("networkAddresses", false) != null;
+    }
+
+    public static String networkAddressesName() {
+        return metadata("networkAddresses", false);
+    }
+
 }
