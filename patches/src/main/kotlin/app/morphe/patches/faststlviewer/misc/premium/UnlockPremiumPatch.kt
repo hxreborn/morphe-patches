@@ -15,8 +15,8 @@ import app.morphe.util.findInstructionIndicesReversed
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
-private const val PRODUCT_READER_COUNT = 2
-private const val PRO_READER_COUNT = 4
+private val PRODUCT_READER_RANGE = 2..2
+private val PRO_READER_RANGE = 4..5
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -27,20 +27,20 @@ val unlockPremiumPatch = patch(
     compatibleWith(AppCompatibilities.FAST_STL_VIEWER)
 
     execute {
-        forceBooleanFieldReadsTrue(ProductButtonTextFingerprint, PRODUCT_READER_COUNT)
-        forceBooleanFieldReadsTrue(PurchasesUpdatedFingerprint, PRO_READER_COUNT)
+        forceBooleanFieldReadsTrue(ProductButtonTextFingerprint, PRODUCT_READER_RANGE)
+        forceBooleanFieldReadsTrue(PurchasesUpdatedFingerprint, PRO_READER_RANGE)
         RequestAdConsentFingerprint.method.returnEarly()
     }
 }
 
 private fun forceBooleanFieldReadsTrue(
     fieldAccessFingerprint: Fingerprint,
-    readerCount: Int,
+    readerRange: IntRange,
 ) {
     val anchor = fieldAccessFingerprint.match()
     val (fieldRead) = anchor.instructionMatches
     val field = fieldRead.fieldReference
-    booleanFieldReadFingerprint(field).matchAll(anchor.originalClassDef, readerCount..readerCount).forEach { reader ->
+    booleanFieldReadFingerprint(field).matchAll(anchor.originalClassDef, readerRange).forEach { reader ->
         val method = reader.method
         method.findInstructionIndicesReversed(fieldAccess(field, Opcode.IGET_BOOLEAN)).forEach { index ->
             val valueRegister = method.getInstruction<TwoRegisterInstruction>(index).registerA
