@@ -10,13 +10,15 @@ import app.morphe.patcher.methodCall
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val BOOLEAN_CLASS = "Ljava/lang/Boolean;"
-private const val APPLICATION_CLASS = "Lcom/cardfeed/video_public/application/MainApplication;"
+private const val APPLICATION_CLASS = "/application/MainApplication;"
+
+internal val PLAYER_LOAD_PARAMETERS = listOf("Ljava/lang/String;", "Ljava/lang/String;", "Z", "Z", "Z", "Z")
 
 internal object PlayerLoadFingerprint : Fingerprint(
     isStatic = false,
     returnType = "Z",
-    parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;", "Z", "Z", "Z", "Z"),
     strings = listOf("youtube.com", ".m3u8", ".mpd"),
+    custom = { method, _ -> method.parameterTypes.take(PLAYER_LOAD_PARAMETERS.size) == PLAYER_LOAD_PARAMETERS },
 )
 
 internal object PlayerTogglePlaybackFingerprint : Fingerprint(

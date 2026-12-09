@@ -4,7 +4,6 @@
  */
 package app.morphe.patches.publicvideos.feed
 
-import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -13,45 +12,23 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.parameterRegister
-import app.morphe.patches.shared.misc.smali.registerWidth
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private val REMOVED_CARD_TYPES = listOf("CUSTOM_CARD", "MULTI_INFLUENCER_VIEW")
 private const val DROP_REMOVED_CARD_TYPES_METHOD = "hxDropRemovedCardTypes"
 private const val DROP_REMOVED_CARD_TYPES_REGISTERS = 8
 private const val STRING_TYPE = "Ljava/lang/String;"
 
-private val OBJECT_MOVES = setOf(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16)
-
-private fun Method.checkedParameterIndex(check: Match.InstructionMatch): Int {
+private fun Method.propertyLabelsBefore(instructionIndex: Int): Int {
     val body = checkNotNull(implementation) { "$this has no body" }
-    var checkedRegister = when (val call = check.instruction) {
-        is FiveRegisterInstruction -> call.registerC
-        is RegisterRangeInstruction -> call.startRegister
-        else -> throw PatchException("Parameter check in $this is not an invoke instruction")
+    return body.instructions.take(instructionIndex).count { instruction ->
+        instruction.opcode == Opcode.CONST_STRING &&
+            ((instruction as ReferenceInstruction).reference as StringReference).string.endsWith("=")
     }
-    val instructions = body.instructions.toList()
-    for (index in check.index - 1 downTo 0) {
-        val instruction = instructions[index]
-        if (instruction !is OneRegisterInstruction || instruction.registerA != checkedRegister || !instruction.opcode.setsRegister()) {
-            continue
-        }
-        if (instruction !is TwoRegisterInstruction || instruction.opcode !in OBJECT_MOVES) break
-        checkedRegister = instruction.registerB
-    }
-    var register = body.registerCount - parameterTypes.sumOf { it.registerWidth() }
-    parameterTypes.forEachIndexed { index, type ->
-        if (register == checkedRegister) return index
-        register += type.registerWidth()
-    }
-    throw PatchException("Register $checkedRegister checked in $this is not a parameter")
 }
 
 @Suppress("unused")
@@ -62,30 +39,33 @@ val removeFeedCardsPatch = patch(
     compatibleWith(AppCompatibilities.PUBLIC)
 
     execute {
-        val cardModel = FeedCardModelFingerprint.match()
-        val (_, cardTypeCheck) = cardModel.instructionMatches
-        val cardTypeClass = cardModel.method.parameterTypes[cardModel.method.checkedParameterIndex(cardTypeCheck)].toString()
-        val cardTypeFields = cardModel.classDef.fields.filter { it.type == cardTypeClass }
-        val cardTypeField = cardTypeFields.singleOrNull()
-            ?: throw PatchException("${cardModel.classDef.type} has ${cardTypeFields.size} fields of type $cardTypeClass, expected 1")
+        val cardModel = FeedCardModelToStringFingerprint.match()
+        val (_, cardTypeRead) = cardModel.instructionMatches
+        val cardTypeField = cardTypeRead.getInstruction<ReferenceInstruction>().reference as FieldReference
+        val cardTypeClass = cardTypeField.type
         val removedTypeFields = REMOVED_CARD_TYPES.map { constantName ->
             val (_, _, assignment) = feedCardTypeConstantFingerprint(cardTypeClass, constantName).match().instructionMatches
             assignment.getInstruction<ReferenceInstruction>().reference as FieldReference
         }
 
+        val feedStateToString = FeedStateToStringFingerprint.match()
         val feedState = FeedStateConstructorFingerprint.match()
-        FeedStatePropertyOrderFingerprint.match()
-        val (_, topicChipsCheck, _, cardListCheck) = feedState.instructionMatches
         val parameterTypes = feedState.method.parameterTypes.map(CharSequence::toString)
-        val headerIdIndex = feedState.method.checkedParameterIndex(topicChipsCheck) + 1
-        val cardListIndex = feedState.method.checkedParameterIndex(cardListCheck)
+        val topicChipsIndex = feedStateToString.method.propertyLabelsBefore(feedStateToString.instructionMatches.first().index)
+        val listType = parameterTypes.getOrNull(topicChipsIndex)
+            ?: throw PatchException("Feed state constructor has no parameter $topicChipsIndex for topicChips")
+        val headerIdIndex = topicChipsIndex + 1
         val headerIdType = parameterTypes.getOrNull(headerIdIndex)
         if (headerIdType != STRING_TYPE) {
             throw PatchException(
                 "Feed state constructor parameter $headerIdIndex after topicChips is $headerIdType, expected $STRING_TYPE",
             )
         }
-        val listType = parameterTypes[cardListIndex]
+        val listIndices = parameterTypes.indices.filter { parameterTypes[it] == listType }
+        if (listIndices.size != 2) {
+            throw PatchException("Feed state constructor has ${listIndices.size} parameters of type $listType, expected 2")
+        }
+        val cardListIndex = listIndices.last()
         val toList = toImmutableListFingerprint(listType).method
 
         val removedChecks = removedTypeFields.joinToString("\n") { field ->

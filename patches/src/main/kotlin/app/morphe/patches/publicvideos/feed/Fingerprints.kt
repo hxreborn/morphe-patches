@@ -13,41 +13,36 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
-private const val KOTLIN_INTRINSICS_CLASS = "Lkotlin/jvm/internal/Intrinsics;"
 private const val ENUM_CLASS = "Ljava/lang/Enum;"
 private const val ENUM_CONSTRUCTOR_WINDOW = 2
 private const val APPENDED_PROPERTY_WINDOW = 3
+private const val DEFAULT_CONSTRUCTOR_MARKER = "Lkotlin/jvm/internal/DefaultConstructorMarker;"
 
-private fun parameterNullCheck() = methodCall(
-    definingClass = KOTLIN_INTRINSICS_CLASS,
-    name = "checkNotNullParameter",
-    location = MatchAfterImmediately(),
-)
-
-internal object FeedStateConstructorFingerprint : Fingerprint(
-    name = "<init>",
-    filters = listOf(
-        string("topicChips"),
-        parameterNullCheck(),
-        string("cardList"),
-        parameterNullCheck(),
-    ),
-    strings = listOf("deviceId", "headerMap"),
-)
-
-internal object FeedStatePropertyOrderFingerprint : Fingerprint(
-    classFingerprint = FeedStateConstructorFingerprint,
+internal object FeedStateToStringFingerprint : Fingerprint(
     name = "toString",
+    returnType = "Ljava/lang/String;",
     filters = listOf(
         string(", topicChips="),
         string(", selectedTopicInternalId=", location = MatchAfterWithin(APPENDED_PROPERTY_WINDOW)),
+        string(", cardList="),
     ),
+    strings = listOf("VideoFeedViewState(loading="),
 )
 
-internal object FeedCardModelFingerprint : Fingerprint(
+internal object FeedStateConstructorFingerprint : Fingerprint(
+    classFingerprint = FeedStateToStringFingerprint,
     name = "<init>",
-    filters = listOf(string("cardType"), parameterNullCheck()),
-    strings = listOf("shareImageUrl", "byLineLink", "cardImageUrl"),
+    custom = { method, _ -> method.parameterTypes.lastOrNull() != DEFAULT_CONSTRUCTOR_MARKER },
+)
+
+internal object FeedCardModelToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        string(", cardType="),
+        fieldAccess(definingClass = "this", opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(APPENDED_PROPERTY_WINDOW)),
+    ),
+    strings = listOf("FeedItemUiModel(id="),
 )
 
 internal fun feedCardTypeConstantFingerprint(cardTypeClass: String, constantName: String) = Fingerprint(
@@ -69,5 +64,4 @@ internal fun toImmutableListFingerprint(listType: String) = Fingerprint(
     returnType = listType,
     parameters = listOf("Ljava/lang/Iterable;"),
     filters = listOf(checkCast(listType)),
-    strings = listOf("<this>"),
 )

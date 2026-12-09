@@ -9,7 +9,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
-private const val THEME_MODE_READ_COUNT = 2
+private val THEME_MODE_READ_COUNT = 1..2
+
+private const val THEME_MODE_LIGHT = 1
+
+private const val THEME_MODE_DARK = 2
 
 private const val MODE_NIGHT_FOLLOW_SYSTEM = -1
 
@@ -26,7 +30,12 @@ val followSystemThemePatch = patch(
     compatibleWith(AppCompatibilities.PUBLIC)
 
     execute {
-        ThemeModeReadFingerprint.matchAll(THEME_MODE_READ_COUNT..THEME_MODE_READ_COUNT).forEach { match ->
+        ThemeModeReadFingerprint.matchAll(THEME_MODE_READ_COUNT).forEach { match ->
+            val (lightValue, darkValue) = if (match.method.returnType == "I") {
+                THEME_MODE_LIGHT to THEME_MODE_DARK
+            } else {
+                0 to 1
+            }
             match.method.addInstructions(
                 0,
                 """
@@ -38,10 +47,10 @@ val followSystemThemePatch = patch(
                     and-int/lit8 v0, v0, $UI_MODE_NIGHT_MASK
                     const/16 v1, $UI_MODE_NIGHT_YES
                     if-ne v0, v1, :system_light
-                    const/4 v0, 0x1
+                    const/4 v0, $darkValue
                     return v0
                     :system_light
-                    const/4 v0, 0x0
+                    const/4 v0, $lightValue
                     return v0
                 """,
             )
