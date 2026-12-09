@@ -885,7 +885,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "0f3d745866700174774015eca5da32a5b385fd9d6d4212253ac70f5962f6105b",
         ),
-        targets = listOf(AppTarget(version = "1.4.7", versionCode = 82, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "1.4.7", versionCode = 82, minSdk = 24),
+            AppTarget(version = "1.4.8", versionCode = 86, minSdk = 24),
+        ),
     )
 
     val FLIPBOARD = Compatibility(
