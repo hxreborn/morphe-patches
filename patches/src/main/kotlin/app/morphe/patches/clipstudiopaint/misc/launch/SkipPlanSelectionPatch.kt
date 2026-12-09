@@ -93,6 +93,13 @@ private val patchSites520 = planSelectionSites(
     finishBlockHead = intArrayOf(0xb0001bb8u.toInt(), 0x91286318u.toInt()),
 )
 
+private val patchSites521 = planSelectionSites(
+    appContextPageFromExit = 0xf00035e9u,
+    appContextPageFromFinish = 0xd00034e9u,
+    loadAppContext = 0xf9453d29u,
+    finishBlockHead = intArrayOf(0xb0001bb8u.toInt(), 0x912a4318u.toInt()),
+)
+
 @Suppress("unused")
 val skipPlanSelectionPatch = patch(
     name = "Skip plan selection",
@@ -103,6 +110,6 @@ val skipPlanSelectionPatch = patch(
     availability(requireArm64)
 
     execute {
-        rewriteNativeLibrary(patchSites520, patchSites514)
+        rewriteNativeLibrary(patchSites521, patchSites520, patchSites514)
     }
 }

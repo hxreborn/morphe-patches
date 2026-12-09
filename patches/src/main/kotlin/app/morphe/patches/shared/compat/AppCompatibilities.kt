@@ -641,6 +641,7 @@ internal object AppCompatibilities {
     )
 
     val CLIP_STUDIO_PAINT = clipStudioPaint(
+        AppTarget(version = "5.2.1", versionCode = 261202150, minSdk = 33),
         AppTarget(version = "5.2.0", versionCode = 261125160, minSdk = 33),
         CLIP_STUDIO_PAINT_5_1_4,
     )

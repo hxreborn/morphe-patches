@@ -82,10 +82,16 @@ private val patchSites514 = listOf(
     allProductPlanSite,
 )
 
-private val patchSites520 = listOf(
+private fun premiumGateSites(
+    loadDoodleFlag: UInt,
+    firstLicensedTimerCall: UInt,
+    secondLicensedTimerCall: UInt,
+    firstTimeLimitFlagStore: UInt,
+    secondTimeLimitFlagStore: UInt,
+) = listOf(
     skipDoodleFlagWrite(
         intArrayOf(
-            0xb944a10au.toInt(),
+            loadDoodleFlag.toInt(),
             0x2a000149,
             0x7100013f,
             0x1a9f07e9,
@@ -94,11 +100,32 @@ private val patchSites520 = listOf(
             0x54000621,
         ),
     ),
-    branchIntoLicensedTimerFlagStore(intArrayOf(0x7100081f, 0x54000081, 0x52800020, 0x94afab95u.toInt(), 0x1400001b)),
-    branchIntoLicensedTimerFlagStore(intArrayOf(0x350000d4, 0x52800020, 0x94afab80u.toInt(), 0x14000006)),
-    PatchSite(intArrayOf(0x52800c00, 0xb9030b02u.toInt(), 0xa903a3eau.toInt()), clearDrawingTimeLimitFlagStore),
-    PatchSite(intArrayOf(0x5280002a, 0xb903092au.toInt(), 0x34000288), clearDrawingTimeLimitFlagStore),
+    branchIntoLicensedTimerFlagStore(
+        intArrayOf(0x7100081f, 0x54000081, 0x52800020, firstLicensedTimerCall.toInt(), 0x1400001b),
+    ),
+    branchIntoLicensedTimerFlagStore(intArrayOf(0x350000d4, 0x52800020, secondLicensedTimerCall.toInt(), 0x14000006)),
+    PatchSite(
+        intArrayOf(0x52800c00, firstTimeLimitFlagStore.toInt(), 0xa903a3eau.toInt()),
+        clearDrawingTimeLimitFlagStore,
+    ),
+    PatchSite(intArrayOf(0x5280002a, secondTimeLimitFlagStore.toInt(), 0x34000288), clearDrawingTimeLimitFlagStore),
     allProductPlanSite,
+)
+
+private val patchSites520 = premiumGateSites(
+    loadDoodleFlag = 0xb944a10au,
+    firstLicensedTimerCall = 0x94afab95u,
+    secondLicensedTimerCall = 0x94afab80u,
+    firstTimeLimitFlagStore = 0xb9030b02u,
+    secondTimeLimitFlagStore = 0xb903092au,
+)
+
+private val patchSites521 = premiumGateSites(
+    loadDoodleFlag = 0xb944e10au,
+    firstLicensedTimerCall = 0x94afa91au,
+    secondLicensedTimerCall = 0x94afa905u,
+    firstTimeLimitFlagStore = 0xb9034b02u,
+    secondTimeLimitFlagStore = 0xb903492au,
 )
 
 @Suppress("unused")
@@ -111,6 +138,6 @@ val unlockPremiumPatch = patch(
     availability(requireArm64)
 
     execute {
-        rewriteNativeLibrary(patchSites520, patchSites514)
+        rewriteNativeLibrary(patchSites521, patchSites520, patchSites514)
     }
 }
