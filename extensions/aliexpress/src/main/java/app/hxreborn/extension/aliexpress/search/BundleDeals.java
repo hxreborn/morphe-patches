@@ -57,7 +57,7 @@ public final class BundleDeals {
         if (!(value instanceof List<?> products)) {
             return;
         }
-        if (!containsBundleDeal(products)) {
+        if (!containsBundleDeal(products) || !containsOtherProduct(products)) {
             return;
         }
         List<Object> filtered = new ArrayList<>(products.size());
@@ -69,6 +69,15 @@ public final class BundleDeals {
         source.put(key, filtered);
     }
 
+    private static boolean containsOtherProduct(List<?> products) {
+        for (Object product : products) {
+            if (isProduct(product) && !isBundleDeal(product)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static boolean containsBundleDeal(List<?> products) {
         for (Object product : products) {
             if (isBundleDeal(product)) {
@@ -76,6 +85,10 @@ public final class BundleDeals {
             }
         }
         return false;
+    }
+
+    private static boolean isProduct(Object item) {
+        return item instanceof Map<?, ?> product && product.get(PRODUCT_ID) != null;
     }
 
     private static boolean isBundleDeal(Object item) {

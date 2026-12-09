@@ -50,6 +50,18 @@ public class BundleDealsTest {
     }
 
     @Test
+    public void keepPageWhenEveryProductIsBundleDeal() {
+        List<Object> products = new ArrayList<>(Arrays.asList(Collections.singletonMap("title", "header"),
+                product("bundle-first", channel(BUNDLE_CHANNEL)), product("bundle-last", channel(BUNDLE_CHANNEL))));
+        Map<String, Object> source = source("content", products);
+
+        BundleDeals.filter(source, "content");
+
+        Assert.assertSame(products, source.get("content"));
+        Assert.assertEquals(3, products.size());
+    }
+
+    @Test
     public void filterEveryProductListKey() {
         for (String key : Arrays.asList("content", "listItems", "cells")) {
             Map<String, Object> organic = product("organic", null);
