@@ -1313,6 +1313,16 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "2.99.426", versionCode = 690, minSdk = 26)),
     )
 
+    val LOCALSEND = Compatibility(
+        name = "LocalSend",
+        packageName = "org.localsend.localsend_app",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "bb3ee28239b1418af16ddc647d5a948a573c2d136d2b74bce47e9d8e2335304e",
+        ),
+        targets = listOf(AppTarget(version = "1.19.0", versionCode = 65, minSdk = 24)),
+    )
+
     val LUMO = Compatibility(
         name = "Proton Lumo",
         packageName = "me.proton.android.lumo",

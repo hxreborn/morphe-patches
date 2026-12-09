@@ -1,0 +1,10 @@
+app/hxreborn/extension/localsend/receive/BackgroundHold
+app/hxreborn/extension/localsend/receive/HostDestroyWatcher
+app/hxreborn/extension/localsend/receive/ReceiveLauncherActivity
+app/hxreborn/extension/localsend/receive/ReceiveNotification
+app/hxreborn/extension/localsend/receive/ReceiveService
+app/hxreborn/extension/localsend/receive/ReceiveStrings
+app/hxreborn/extension/localsend/receive/ReceiveTileService
+app/hxreborn/extension/localsend/receive/SessionLength
+app/hxreborn/extension/localsend/receive/HostPresence
+app/hxreborn/extension/localsend/receive/HostPresenceWatcher

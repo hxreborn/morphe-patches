@@ -1,0 +1,22 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+package app.morphe.patches.shared.misc.extension
+
+import app.morphe.patcher.patch.patch
+
+internal val localsendCommonExtensionPatch = patch {
+    dependsOn(morpheLibraryCoreExtensionPatch)
+    extendWith("extensions/hxreborn/localsend-common.mpe")
+}
+
+internal val localsendSettingsExtensionPatch = patch {
+    dependsOn(localsendCommonExtensionPatch, sharedPatchesMenuExtensionPatch)
+    extendWith("extensions/hxreborn/localsend-settings.mpe")
+}
+
+internal val localsendReceiveExtensionPatch = patch {
+    dependsOn(sharedActivityCallbacksAdapterExtensionPatch, localsendCommonExtensionPatch)
+    extendWith("extensions/hxreborn/localsend-receive.mpe")
+}
