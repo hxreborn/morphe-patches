@@ -61,13 +61,13 @@ internal fun ByteArray.skipOnboardingPaywall() {
     val methods = NativeMethods(this)
     val function = methods.single(ONBOARDING_PAYWALL_CLOSED_LOG)
     val dispatch = (function.start until function.end step Arm64.INSTRUCTION_BYTES)
-        .singleOrNull { readInt(it) and BRANCH_REGISTER_MASK == BRANCH_REGISTER_WITH_LINK }
-        ?: throw PatchException("Expected one dynamic call in the onboarding paywall function")
-    if (readInt(dispatch + Arm64.INSTRUCTION_BYTES) != MOVE_X1_FROM_X0) {
-        throw PatchException("Expected the onboarding paywall result to be moved out of the call result")
-    }
+        .singleOrNull {
+            readInt(it) and BRANCH_REGISTER_MASK == BRANCH_REGISTER_WITH_LINK &&
+                readInt(it + Arm64.INSTRUCTION_BYTES) == MOVE_X1_FROM_X0
+        }
+        ?: throw PatchException("Could not find the onboarding paywall call (blr followed by mov x1, x0)")
     val awaitCall = methods.calls(function).firstOrNull { it > dispatch }
-        ?: throw PatchException("Expected an await after the onboarding paywall call")
+        ?: throw PatchException("Could not find the await after the onboarding paywall call")
     writeInt(dispatch, Arm64.branch((awaitCall + Arm64.INSTRUCTION_BYTES - dispatch) / Arm64.INSTRUCTION_BYTES))
 }
 
