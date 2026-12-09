@@ -70,4 +70,8 @@ public final class AppliedPatches {
         return metadata("filePicking", false);
     }
 
+    public static String replaceExistingFilesName() {
+        return metadata("replaceExistingFiles", false);
+    }
+
 }
