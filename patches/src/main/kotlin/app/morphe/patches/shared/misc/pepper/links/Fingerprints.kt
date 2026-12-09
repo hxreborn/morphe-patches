@@ -73,3 +73,10 @@ internal object BrowserLaunchFingerprint : Fingerprint(
     parameters = listOf("Landroid/content/Context;", "Landroid/net/Uri;", "I"),
     strings = listOf("android.intent.action.VIEW", "clipboard"),
 )
+
+internal class ThreadLinkGetterFingerprint(threadClass: String, getterName: String) : Fingerprint(
+    definingClass = threadClass,
+    name = getterName,
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+)
