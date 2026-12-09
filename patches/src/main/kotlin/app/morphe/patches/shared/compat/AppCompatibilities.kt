@@ -1914,7 +1914,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "4f3a4b830ee2f3b8a79622949dbda2c2b159cb27a3c18d926672d1eaab96b88e",
         ),
-        targets = listOf(AppTarget(version = "1.5.4", versionCode = 5624, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "1.5.4", versionCode = 5624, minSdk = 24),
+            AppTarget(version = "1.6.0", versionCode = 5729, minSdk = 24),
+        ),
     )
 
     val PHOTO_EDITOR_PRO = Compatibility(
