@@ -30,6 +30,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Looper;
@@ -152,6 +153,11 @@ public class FloatingNavigationViewTest {
 
         Assert.assertEquals(LABELLED_TAB_WIDTH_PX, FloatingNavigationView.widthWithoutBadge(tab, BADGE_ID));
         Assert.assertEquals(LABELLED_TAB_WIDTH_PX + SIZE_PX, FloatingNavigationView.widthWithoutBadge(tab, 0));
+    }
+
+    @Test
+    public void tabTintBlendsByDefault() {
+        Assert.assertTrue(FloatingNavigationView.tabTint(Color.RED) instanceof PorterDuffColorFilter);
     }
 
     @Test

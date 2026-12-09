@@ -25,6 +25,8 @@ import java.util.List;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
@@ -722,16 +724,24 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         final int neutral = (other != null) ? this.tabs.labelColor(other) : 0;
         if (accent != this.accent) {
             this.accent = accent;
-            this.accentPaint.setColorFilter(opaqueTint(accent));
+            this.accentPaint.setColorFilter(tabTint(accent));
         }
         if (neutral != this.neutral) {
             this.neutral = neutral;
-            this.neutralPaint.setColorFilter(opaqueTint(neutral));
+            this.neutralPaint.setColorFilter(tabTint(neutral));
         }
     }
 
-    private static PorterDuffColorFilter opaqueTint(int color) {
+    static ColorFilter tabTint(int color) {
+        if (tintsTabsWithColorMatrix()) {
+            return new ColorMatrixColorFilter(new float[] { 0f, 0f, 0f, 0f, Color.red(color), 0f, 0f, 0f, 0f,
+                    Color.green(color), 0f, 0f, 0f, 0f, Color.blue(color), 0f, 0f, 0f, 1f, 0f });
+        }
         return new PorterDuffColorFilter(color | Color.BLACK, PorterDuff.Mode.SRC_IN);
+    }
+
+    private static boolean tintsTabsWithColorMatrix() {
+        return false;
     }
 
     @Override
