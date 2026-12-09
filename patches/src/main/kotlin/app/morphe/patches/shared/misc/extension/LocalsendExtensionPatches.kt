@@ -25,3 +25,8 @@ internal val localsendReceivedFilesExtensionPatch = patch {
     dependsOn(sharedActivityCallbacksAdapterExtensionPatch, localsendCommonExtensionPatch)
     extendWith("extensions/hxreborn/localsend-received-files.mpe")
 }
+
+internal val localsendSendTextExtensionPatch = patch {
+    dependsOn(localsendCommonExtensionPatch)
+    extendWith("extensions/hxreborn/localsend-send-text.mpe")
+}

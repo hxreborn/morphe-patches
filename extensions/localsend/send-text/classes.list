@@ -1,0 +1,5 @@
+app/hxreborn/extension/localsend/send/SendClipboardActivity
+app/hxreborn/extension/localsend/send/SendStrings
+app/hxreborn/extension/localsend/send/SendTextActivity
+app/hxreborn/extension/localsend/send/SharedText
+app/hxreborn/extension/localsend/send/SendEntries

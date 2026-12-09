@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.localsend.settings;
 
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 
 import android.app.AlertDialog;
@@ -31,6 +33,7 @@ import android.widget.LinearLayout;
 import app.hxreborn.extension.localsend.PatchSettings;
 import app.hxreborn.extension.localsend.receive.ReceiveService;
 import app.hxreborn.extension.localsend.receive.ReceiveTileService;
+import app.hxreborn.extension.localsend.send.SendEntries;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
@@ -70,6 +73,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         addSection(column, text("hx_localsend_menu_receiving", "Receiving"), receiving);
 
+        LinearLayout sending = this.rows.card();
+        if (AppliedPatches.sendTextAndClipboard()) {
+            addSendRows(sending);
+        }
+        addSection(column, text("hx_localsend_menu_sending", "Sending"), sending);
+
         column.addView(this.rows.resetButton(this::confirmReset));
 
         this.rows.addAboutSection(column, aboutRows());
@@ -108,6 +117,25 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 (enabled) -> PatchSettings.setEnabled(this, PatchSettings.RECEIVED_NOTIFICATION, enabled));
     }
 
+    private void addSendRows(LinearLayout card) {
+        this.rows.switchRow(card, "hx_localsend_ic_text",
+                text("hx_localsend_menu_selection_entry", "Selection menu entry"),
+                text("hx_localsend_menu_selection_entry_description",
+                        "Adds Send with LocalSend to the text selection menu."),
+                PatchSettings.sendSelectionEntry(this),
+                setting(PatchSettings.SEND_SELECTION_ENTRY, RestartPolicy.LIVE,
+                        () -> PatchSettings.sendSelectionEntry(this)),
+                this::setSelectionEntry);
+        this.rows.switchRow(card, "hx_localsend_ic_clipboard",
+                text("hx_localsend_menu_clipboard_shortcut", "Clipboard shortcut"),
+                text("hx_localsend_menu_clipboard_shortcut_description",
+                        "Lets the Send clipboard shortcut on the app icon send what you copied."),
+                PatchSettings.sendClipboardShortcut(this),
+                setting(PatchSettings.SEND_CLIPBOARD_SHORTCUT, RestartPolicy.LIVE,
+                        () -> PatchSettings.sendClipboardShortcut(this)),
+                (enabled) -> PatchSettings.setEnabled(this, PatchSettings.SEND_CLIPBOARD_SHORTCUT, enabled));
+    }
+
     private void setReceiveInBackground(boolean enabled) {
         PatchSettings.setEnabled(this, PatchSettings.RECEIVE_IN_BACKGROUND, enabled);
         if (!enabled && ReceiveService.isRunning()) {
@@ -115,6 +143,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         ReceiveTileService.refresh();
         refreshContent();
+    }
+
+    private void setSelectionEntry(boolean enabled) {
+        PatchSettings.setEnabled(this, PatchSettings.SEND_SELECTION_ENTRY, enabled);
+        SendEntries.syncSelectionEntry(this);
     }
 
     private void chooseSessionLength(RestartSetting setting) {
@@ -152,6 +185,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return Arrays.asList(AppliedPatches.sendTextAndClipboardName());
+    }
+
+    @Override
     protected void initializeSettings() {
     }
 
@@ -176,6 +214,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected boolean resetToDefaults() {
         boolean saved = PatchSettings.resetToDefaults(this);
+        if (AppliedPatches.sendTextAndClipboard()) {
+            SendEntries.syncSelectionEntry(this);
+        }
         if (AppliedPatches.receiveInBackground()) {
             ReceiveTileService.refresh();
         }
