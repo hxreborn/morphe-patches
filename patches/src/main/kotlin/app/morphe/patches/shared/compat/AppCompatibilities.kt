@@ -54,7 +54,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "8a2b0a2601662629983aa6562a8a4dac8ddfe0266885f61e9e4d99c07bdedec5",
         ),
-        targets = listOf(AppTarget(version = "1.6.0", versionCode = 21, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "1.6.0", versionCode = 21, minSdk = 24),
+            AppTarget(version = "1.6.1", versionCode = 22, minSdk = 24),
+        ),
     )
 
     val ALBO = Compatibility(
