@@ -307,7 +307,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "57bdbb354fcd5a663e3a88de1f308eb086411d1b2be85af6c1be89be5eeeea0e",
         ),
-        targets = listOf(AppTarget(version = "1.0.8", versionCode = 11, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "1.0.8", versionCode = 11, minSdk = 24),
+            AppTarget(version = "1.0.9", versionCode = 12, minSdk = 24),
+        ),
     )
 
     val BEREAL = Compatibility(
