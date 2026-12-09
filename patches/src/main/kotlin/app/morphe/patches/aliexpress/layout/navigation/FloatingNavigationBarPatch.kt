@@ -34,10 +34,10 @@ private const val SETTINGS_DIALOG_CLASS = "Lapp/hxreborn/extension/aliexpress/se
 private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
 private const val GLASS_BACKDROP_CLASS = "Lapp/hxreborn/extension/shared/glass/GlassBackdrop;"
 private const val UC_WEB_VIEW_CLASS = "Lcom/uc/webview/internal/android/WebViewAndroid;"
-private const val MENU_SIGNATURE = "Landroid/app/Activity;" +
-    "Lapp/hxreborn/extension/shared/patchesmenu/SettingsMenu;" +
-    "Lapp/hxreborn/extension/shared/patchesmenu/SettingsStyle;" +
-    "Lapp/hxreborn/extension/shared/patchesmenu/SettingsRows;"
+private const val MENU_ACTIVITY = "Landroid/app/Activity;"
+private const val MENU_SETTINGS = "Lapp/hxreborn/extension/shared/patchesmenu/SettingsMenu;"
+private const val MENU_STYLE = "Lapp/hxreborn/extension/shared/patchesmenu/SettingsStyle;"
+private const val MENU_ROWS = "Lapp/hxreborn/extension/shared/patchesmenu/SettingsRows;"
 private const val RECYCLER_VIEW = "Landroidx/recyclerview/widget/RecyclerView;"
 private const val NESTED_SCROLL_VIEW = "Landroidx/core/widget/NestedScrollView;"
 private const val NAVIGATION_INSET = "$EXTENSION_CLASS->navigationInset(Landroid/app/Activity;I)I"
@@ -74,7 +74,7 @@ val floatingNavigationBarPatch: Patch = patch(
             "openNavigationBar",
             4,
             """
-                invoke-static { p0, p1, p2, p3 }, $MENU_CLASS->open($MENU_SIGNATURE)V
+                invoke-static { p0, p1, p2, p3 }, $MENU_CLASS->open($MENU_ACTIVITY$MENU_SETTINGS$MENU_STYLE$MENU_ROWS)V
                 return-void
             """,
         )
