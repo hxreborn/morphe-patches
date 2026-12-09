@@ -899,7 +899,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "a6785fa9b3da2a1da4ac1a6f70656046dd7cdda0a442e9f1b50d97076905fca5",
         ),
-        targets = listOf(AppTarget(version = "4.3.68", versionCode = 5526, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "4.3.68", versionCode = 5526, minSdk = 24),
+            AppTarget(version = "4.3.69", versionCode = 5527, minSdk = 24),
+        ),
     )
 
     val FOCUS_NOW = Compatibility(
