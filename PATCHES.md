@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.101.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**735 patches** across **241 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.101.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**742 patches** across **242 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -133,8 +133,10 @@
 | <a id="aliexpress-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/updates/DisableUpdatePromptsPatch.kt) | Removes automatic update dialogs. The Version row in Settings still checks manually. |
 | <a id="aliexpress-enable-image-saving"></a>[**Enable image saving**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/images/EnableImageSavingPatch.kt) | Shows a save button on full-screen product and review photos. |
 | <a id="aliexpress-fix-dark-mode"></a>[**Fix dark mode**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/theme/DarkThemePatch.kt) | Fixes the screens and web pages the built-in Dark mode leaves white. Requires Android 10 or later. |
+| <a id="aliexpress-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="aliexpress-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
-| <a id="aliexpress-remove-bundle-deals"></a>[**Remove bundle deals**](patches/src/main/kotlin/app/morphe/patches/aliexpress/search/RemoveBundleDealsPatch.kt) | Removes Bundle deals listings from search results. |
+| <a id="aliexpress-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the chosen tabs from the bottom bar. |
+| <a id="aliexpress-remove-bundle-deals"></a>[**Remove bundle deals**](patches/src/main/kotlin/app/morphe/patches/aliexpress/search/RemoveBundleDealsPatch.kt) | Removes Bundle deals listings from search results and product feeds. |
 | <a id="aliexpress-remove-promotional-popups"></a>[**Remove promotional popups**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/promotions/RemovePromotionalPopupsPatch.kt) | Stops coupon offers opening over Home and search results. |
 | <a id="aliexpress-remove-sponsored-items"></a>[**Remove sponsored items**](patches/src/main/kotlin/app/morphe/patches/aliexpress/ads/RemoveSponsoredItemsPatch.kt) | Removes paid placements from search results and product feeds. |
 | <a id="aliexpress-skip-splash-promotions"></a>[**Skip splash promotions**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/splash/SkipSplashPromotionsPatch.kt) | Skips the full-screen promotion shown at launch. |
@@ -223,6 +225,24 @@
 | Patch | Details |
 |---|---|
 | <a id="anytracker-unlock-platinum"></a>[**Unlock Platinum**](patches/src/main/kotlin/app/morphe/patches/anytracker/misc/premium/UnlockPlatinumPatch.kt) | Unlocks the Platinum plan with unlimited tracked items, every-minute updates, widgets, watchlists and backups. |
+
+---
+
+## Apk Extractor (com.toralabs.apkextractor)
+
+<img src="https://publicmetadata.co.uk/com.toralabs.apkextractor" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.0.2 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="apk-extractor-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/toralabsapkextractor/misc/theme/AmoledThemePatch.kt) | Adds a pure black option to the dark theme. |
+| <a id="apk-extractor-follow-system-theme"></a>[**Follow system theme**](patches/src/main/kotlin/app/morphe/patches/toralabsapkextractor/misc/theme/FollowSystemThemePatch.kt) | Adds an Auto choice to the Theme dialog that follows the system theme. |
+| <a id="apk-extractor-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/toralabsapkextractor/misc/ads/RemoveAdsPatch.kt) | Removes ads and the ad consent form. |
+| <a id="apk-extractor-remove-nags"></a>[**Remove nags**](patches/src/main/kotlin/app/morphe/patches/toralabsapkextractor/misc/nags/RemoveNagsPatch.kt) | Removes the rate prompt and the rating, ad removal and support entries. |
 
 ---
 
@@ -3143,6 +3163,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="proton-vpn-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers. |
 | <a id="proton-vpn-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/MaterialSwitchesPatch.kt) | Adds check and close icons to switches. |
+| <a id="proton-vpn-pause-vpn"></a>[**Pause VPN**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/pause/PauseVpnPatch.kt) | Adds a Pause button to the connection card. The VPN disconnects for the time you pick, then reconnects to the same location. |
 | <a id="proton-vpn-remove-server-change-delay"></a>[**Remove server change delay**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/delay/RemoveServerChangeDelayPatch.kt) | Removes the wait between server changes on free plans. |
 | <a id="proton-vpn-show-free-server-locations"></a>[**Show free server locations**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/freeservers/ShowFreeServerLocationsPatch.kt) | Lists free server locations in Countries and Search and connects to the one you pick. Applies only to free plans. |
 | <a id="proton-vpn-split-tunneling-rules"></a>[**Split tunneling rules**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/splittunneling/SplitTunnelingRulesPatch.kt) | Adds category and keyword rules that include or exclude matching apps in split tunneling, new installs included. Reconnect to apply a change. |
@@ -3173,6 +3194,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-f-droid-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="proton-vpn-f-droid-hide-upgrade-promotions"></a>**Hide upgrade promotions** | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers. |
 | <a id="proton-vpn-f-droid-material-3-switches"></a>**Material 3 switches** | Adds check and close icons to switches. |
+| <a id="proton-vpn-f-droid-pause-vpn"></a>**Pause VPN** | Adds a Pause button to the connection card. The VPN disconnects for the time you pick, then reconnects to the same location. |
 | <a id="proton-vpn-f-droid-remove-server-change-delay"></a>**Remove server change delay** | Removes the wait between server changes on free plans. |
 | <a id="proton-vpn-f-droid-show-free-server-locations"></a>**Show free server locations** | Lists free server locations in Countries and Search and connects to the one you pick. Applies only to free plans. |
 | <a id="proton-vpn-f-droid-split-tunneling-rules"></a>**Split tunneling rules** | Adds category and keyword rules that include or exclude matching apps in split tunneling, new installs included. Reconnect to apply a change. |

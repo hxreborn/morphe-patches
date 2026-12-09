@@ -1,3 +1,25 @@
+## [1.101.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.101.0-dev.3...v1.101.0-dev.4) (2026-12-09)
+
+### Bug Fixes
+
+* **AliExpress - Floating navigation bar:** pass the full menu signature ([4374046](https://github.com/hxreborn/morphe-patches/commit/437404605a749af0dd342405e9b219a8bb2a10ec))
+* **AliExpress - Remove bundle deals:** stop For you failing to load ([57dd1a1](https://github.com/hxreborn/morphe-patches/commit/57dd1a1011b8ca4c4ffb5fc099caff47671a1d16))
+* **AliExpress - Remove sponsored items:** stop For you failing to load ([a36ddd1](https://github.com/hxreborn/morphe-patches/commit/a36ddd1bbda279226283cb9b314bfddba03e30e2))
+
+### New Features
+
+* **AliExpress - Floating navigation bar:** add liquid glass nav bar ([f9e212d](https://github.com/hxreborn/morphe-patches/commit/f9e212d3d6a947b74679ba2c192444f908e8cc1a))
+* **AliExpress - Hide navigation buttons:** hide chosen bottom bar tabs ([b5fec4d](https://github.com/hxreborn/morphe-patches/commit/b5fec4dba6523ba91fc8892d2e82c3e165aa70b1))
+* **Apk Extractor - AMOLED dark theme:** add toggle under Theme setting ([e2d9310](https://github.com/hxreborn/morphe-patches/commit/e2d931028dbcccdbeff250e6fd7dfc5eab931f2d))
+* **Apk Extractor - Follow system theme:** add Auto theme choice ([1ebaec3](https://github.com/hxreborn/morphe-patches/commit/1ebaec3fc9f00e91209043d61f15c7cb832a7627))
+* **Apk Extractor - Remove ads:** hide consent form and Premium upsell ([9b3ca07](https://github.com/hxreborn/morphe-patches/commit/9b3ca07cfd3c0b253202b3630e496f25edbad7c8))
+* **Apk Extractor - Remove nags:** hide rate prompt and support rows ([86b48d8](https://github.com/hxreborn/morphe-patches/commit/86b48d870ce4783e6b536614dbc66ee704a7f2e9))
+* **Proton VPN - Pause VPN:** pause for a set time, then reconnect alone ([c4ac662](https://github.com/hxreborn/morphe-patches/commit/c4ac6625fe94b21cbfe91925c1bc649ce2d60f6b)), closes [#1351](https://github.com/hxreborn/morphe-patches/issues/1351)
+* **Shared - Floating navigation bar:** add opt-in badge-free tab sizing ([85748e5](https://github.com/hxreborn/morphe-patches/commit/85748e522d5a44085b7157161dd4acd54afc9143))
+* **Shared - Floating navigation bar:** add opt-in blur skip over pages ([c901e22](https://github.com/hxreborn/morphe-patches/commit/c901e223b2abeec499c49572571e18d76dc26466))
+* **Shared - Floating navigation bar:** add opt-in dark mode tab colours ([6667dd2](https://github.com/hxreborn/morphe-patches/commit/6667dd22fbd45acd1a3f04abf54d6be5523d668f))
+* **Shared - Floating navigation bar:** add support for code-built bars ([75b95d4](https://github.com/hxreborn/morphe-patches/commit/75b95d4169220e19793a25308421f6db29cd17fa))
+
 ## [1.101.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.101.0-dev.2...v1.101.0-dev.3) (2026-12-09)
 
 ### Bug Fixes

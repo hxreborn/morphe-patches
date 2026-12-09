@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.101.0-dev.3",
+  "version": "1.101.0-dev.4",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -1107,6 +1107,40 @@
               },
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "AMOLED dark theme",
+      "description": "Adds a pure black option to the dark theme.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.toralabs.apkextractor",
+          "name": "Apk Extractor",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#0063B3",
+          "signatures": [
+            "2313780964665e41bea67ef127d11eb74630c63b1fa1c071e4c6620ff35e7f60"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.0.2",
+              "versionCodes": {
+                "ARM64_V8A": 60,
+                "ARMEABI_V7A": 60,
+                "X86_64": 60,
+                "X86": 60
+              },
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -9705,6 +9739,40 @@
     {
       "name": "Floating navigation bar",
       "description": "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.alibaba.aliexpresshd",
+          "name": "AliExpress",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FF4747",
+          "signatures": [
+            "4fc3b267393ea2351c4716b37e6910517f197eb479bc43d9c9a5a46d49dd700e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.180.1",
+              "versionCodes": {
+                "ARM64_V8A": 80005998,
+                "ARMEABI_V7A": 80005998,
+                "X86_64": 80005998,
+                "X86": 80005998
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Floating navigation bar",
+      "description": "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -10338,6 +10406,40 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Follow system theme",
+      "description": "Adds an Auto choice to the Theme dialog that follows the system theme.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.toralabs.apkextractor",
+          "name": "Apk Extractor",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#0063B3",
+          "signatures": [
+            "2313780964665e41bea67ef127d11eb74630c63b1fa1c071e4c6620ff35e7f60"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.0.2",
+              "versionCodes": {
+                "ARM64_V8A": 60,
+                "ARMEABI_V7A": 60,
+                "X86_64": 60,
+                "X86": 60
+              },
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -15239,6 +15341,40 @@
               },
               "isExperimental": false,
               "minSdk": 27,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide navigation buttons",
+      "description": "Hides the chosen tabs from the bottom bar.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.alibaba.aliexpresshd",
+          "name": "AliExpress",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FF4747",
+          "signatures": [
+            "4fc3b267393ea2351c4716b37e6910517f197eb479bc43d9c9a5a46d49dd700e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.180.1",
+              "versionCodes": {
+                "ARM64_V8A": 80005998,
+                "ARMEABI_V7A": 80005998,
+                "X86_64": 80005998,
+                "X86": 80005998
+              },
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -20241,6 +20377,77 @@
       "options": []
     },
     {
+      "name": "Pause VPN",
+      "description": "Adds a Pause button to the connection card. The VPN disconnects for the time you pick, then reconnects to the same location.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ch.protonvpn.android",
+          "name": "Proton VPN",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.21.57.0",
+              "versionCodes": {
+                "ARM64_V8A": 605215700,
+                "ARMEABI_V7A": 605215700,
+                "X86_64": 605215700,
+                "X86": 605215700
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "5.22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 605220300,
+                "ARMEABI_V7A": 605220300,
+                "X86_64": 605220300,
+                "X86": 605220300
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "ch.protonvpn.android.reproducible",
+          "name": "Proton VPN (F-Droid)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.21.57.0",
+              "versionCodes": {
+                "ARM64_V8A": 605215700,
+                "ARMEABI_V7A": 605215700,
+                "X86_64": 605215700,
+                "X86": 605215700
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Per-account notifications",
       "description": "Turns off new mail notifications for chosen signed-in accounts, with a switch for each account in the patches menu.",
       "default": true,
@@ -22914,6 +23121,40 @@
     },
     {
       "name": "Remove ads",
+      "description": "Removes ads and the ad consent form.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.toralabs.apkextractor",
+          "name": "Apk Extractor",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#0063B3",
+          "signatures": [
+            "2313780964665e41bea67ef127d11eb74630c63b1fa1c071e4c6620ff35e7f60"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.0.2",
+              "versionCodes": {
+                "ARM64_V8A": 60,
+                "ARMEABI_V7A": 60,
+                "X86_64": 60,
+                "X86": 60
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
       "description": "Removes app open, banner, interstitial and rewarded ads and the ad consent form.",
       "default": true,
       "category": null,
@@ -23358,7 +23599,7 @@
     },
     {
       "name": "Remove bundle deals",
-      "description": "Removes Bundle deals listings from search results.",
+      "description": "Removes Bundle deals listings from search results and product feeds.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -24723,6 +24964,40 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove nags",
+      "description": "Removes the rate prompt and the rating, ad removal and support entries.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.toralabs.apkextractor",
+          "name": "Apk Extractor",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#0063B3",
+          "signatures": [
+            "2313780964665e41bea67ef127d11eb74630c63b1fa1c071e4c6620ff35e7f60"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.0.2",
+              "versionCodes": {
+                "ARM64_V8A": 60,
+                "ARMEABI_V7A": 60,
+                "X86_64": 60,
+                "X86": 60
+              },
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
