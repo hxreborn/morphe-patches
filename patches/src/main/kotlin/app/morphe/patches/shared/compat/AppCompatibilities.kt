@@ -1347,9 +1347,8 @@ internal object AppCompatibilities {
             "fa91bd3a8bfa2b03bda48422b238d584f23921154a5279e721f2f90a74d38806",
         ),
         targets = listOf(
-            AppTarget(version = "7.1.26.26.21DB1F1B.3C81F7001", versionCode = 2026112516, minSdk = 28),
-            AppTarget(version = "7.1.26.38.B4684D03.6207A61BA", versionCode = 2026141716, minSdk = 28),
-            AppTarget(version = "7.1.26.42.F9918E5E.7B9203C7B", versionCode = 2026151218, minSdk = 32),
+            AppTarget(version = "7.1.26.42.F9918E5E.7B9203C7B", versionCode = 2026151218, minSdk = 28),
+            AppTarget(version = "7.1.26.47.015A35DD.EB1E568B5", versionCode = 2026161815, minSdk = 28),
         ),
     )
 
