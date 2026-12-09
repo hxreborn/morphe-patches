@@ -1,3 +1,9 @@
+## [1.101.1-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.101.1-dev.1...v1.101.1-dev.2) (2026-12-09)
+
+### Bug Fixes
+
+* **Proton VPN - Pause VPN:** crash on launch with GitHub APK 5.22.3.0 ([18a9cda](https://github.com/hxreborn/morphe-patches/commit/18a9cdab9b0cfa2d2a8f34968868b05abeb71fc0))
+
 ## [1.101.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.101.0...v1.101.1-dev.1) (2026-12-09)
 
 ### Bug Fixes
