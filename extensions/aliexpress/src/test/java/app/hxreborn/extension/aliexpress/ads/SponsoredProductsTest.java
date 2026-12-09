@@ -32,6 +32,68 @@ import org.junit.Test;
 
 public class SponsoredProductsTest {
 
+    private static final Map<String, Object> CAPTURED_CHOICE = capturedProduct("1005009536242976", "gem");
+
+    private static final Map<String, Object> CAPTURED_ORGANIC = capturedOrganic("1005013760955589");
+
+    private static final Map<String, Object> CAPTURED_SPONSORED = capturedSponsored("1005012792773530");
+
+    private static final Map<String, Object> CAPTURED_PROMOTED = capturedPromoted("1005008849299964");
+
+    private static final Map<String, Object> CAPTURED_LAST_ORGANIC = capturedOrganic("1005009716817412");
+
+    @Test
+    public void removeCapturedSearchAdsFromContentWhileKeepingOrder() {
+        List<Object> products = new ArrayList<>(Arrays.asList(CAPTURED_CHOICE, CAPTURED_ORGANIC, CAPTURED_SPONSORED,
+                CAPTURED_PROMOTED, CAPTURED_LAST_ORGANIC));
+        Map<String, Object> source = new HashMap<>();
+        source.put("content", products);
+
+        SponsoredProducts.filter(source, "content");
+
+        Assert.assertEquals(Arrays.asList(CAPTURED_CHOICE, CAPTURED_ORGANIC, CAPTURED_LAST_ORGANIC),
+                source.get("content"));
+    }
+
+    @Test
+    public void removePromotedProductsFromListItems() {
+        Map<String, Object> source = new HashMap<>();
+        source.put("listItems", Arrays.asList(CAPTURED_PROMOTED, CAPTURED_ORGANIC));
+
+        SponsoredProducts.filter(source, "listItems");
+
+        Assert.assertEquals(Collections.singletonList(CAPTURED_ORGANIC), source.get("listItems"));
+    }
+
+    @Test
+    public void retainProductsWithoutAdTagObject() {
+        Map<String, Object> textTag = capturedProduct("1005000000000001", "natural");
+        textTag.put("allPlatformInfo", Collections.singletonMap("adTag", "Ad"));
+        Map<String, Object> otherInfo = capturedProduct("1005000000000002", "natural");
+        otherInfo.put("allPlatformInfo", Collections.singletonMap("clickUrl", "//click"));
+        List<Object> products = Arrays.asList(CAPTURED_ORGANIC, textTag, otherInfo);
+        Map<String, Object> source = new HashMap<>();
+        source.put("content", products);
+
+        SponsoredProducts.filter(source, "content");
+
+        Assert.assertSame(products, source.get("content"));
+    }
+
+    @Test
+    public void retainContentRowsWithoutProductId() {
+        Map<String, Object> filterGroup = new HashMap<>();
+        filterGroup.put("paramName", "sortType");
+        filterGroup.put("allPlatformInfo", Collections.singletonMap("adTag", adTag()));
+        List<Object> rows = Arrays.asList(filterGroup, null);
+        Map<String, Object> source = new HashMap<>();
+        source.put("content", rows);
+
+        SponsoredProducts.filter(source, "content");
+
+        Assert.assertSame(rows, source.get("content"));
+    }
+
     @Test
     public void removeAdjacentSponsoredProductsWhileKeepingOrganicOrder() {
         Map<String, Object> firstProduct = product("first", null);
@@ -44,6 +106,19 @@ public class SponsoredProductsTest {
         SponsoredProducts.filter(source, "listItems");
 
         Assert.assertEquals(Arrays.asList(firstProduct, lastProduct), source.get("listItems"));
+    }
+
+    @Test
+    public void keepPageWhenEveryProductIsSponsored() {
+        List<Object> products = new ArrayList<>(Arrays.asList(Collections.singletonMap("title", "header"),
+                CAPTURED_PROMOTED, product("sponsored", new HashMap<>())));
+        Map<String, Object> source = new HashMap<>();
+        source.put("listItems", products);
+
+        SponsoredProducts.filter(source, "listItems");
+
+        Assert.assertSame(products, source.get("listItems"));
+        Assert.assertEquals(3, products.size());
     }
 
     @Test
@@ -93,6 +168,46 @@ public class SponsoredProductsTest {
         SponsoredProducts.filter(source, "cells");
 
         Assert.assertEquals(Collections.singletonList(organic), source.get("cells"));
+    }
+
+    private static Map<String, Object> capturedProduct(String productId, String productType) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("productId", productId);
+        result.put("productType", productType);
+        result.put("itemType", "productV3");
+        return result;
+    }
+
+    private static Map<String, Object> capturedOrganic(String productId) {
+        Map<String, Object> result = capturedProduct(productId, "natural");
+        result.put("allPlatformInfo", new HashMap<>());
+        return result;
+    }
+
+    private static Map<String, Object> capturedSponsored(String productId) {
+        Map<String, Object> sponsorship = new HashMap<>();
+        sponsorship.put("adTag", adTag());
+        sponsorship.put("clickUrl", "//us-click.aliexpress.com/ci_bb");
+        sponsorship.put("sessionId", "session");
+        Map<String, Object> result = capturedProduct(productId, "ad");
+        result.put("p4p", sponsorship);
+        return result;
+    }
+
+    private static Map<String, Object> capturedPromoted(String productId) {
+        Map<String, Object> promotion = new HashMap<>();
+        promotion.put("adTag", adTag());
+        promotion.put("clickUrl", "//us-click.aliexpress.com/ci_bb");
+        Map<String, Object> result = capturedProduct(productId, "natural");
+        result.put("allPlatformInfo", promotion);
+        return result;
+    }
+
+    private static Map<String, Object> adTag() {
+        Map<String, Object> result = new HashMap<>();
+        result.put("displayTagType", "text");
+        result.put("tagText", "Ad");
+        return result;
     }
 
     private static Map<String, Object> product(String productId, Object sponsorship) {

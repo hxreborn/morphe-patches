@@ -85,8 +85,19 @@ public final class GlassBackdrop {
     }
 
     public static boolean canBlur(View source) {
+        if (skipsBlurOverHostViews() && source instanceof ViewGroup group && holdsShownBlurBlocker(group)) {
+            return false;
+        }
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE || !(source instanceof ViewGroup group)
                 || !holdsSurface(group);
+    }
+
+    private static boolean skipsBlurOverHostViews() {
+        return false;
+    }
+
+    private static boolean blocksBlur(View view) {
+        return false;
     }
 
     public void setRadius(float radius) {
@@ -212,6 +223,19 @@ public final class GlassBackdrop {
     private void locate(View source, View bar) {
         source.getLocationOnScreen(this.sourcePosition);
         bar.getLocationOnScreen(this.barPosition);
+    }
+
+    private static boolean holdsShownBlurBlocker(ViewGroup group) {
+        for (int index = 0; index < group.getChildCount(); index++) {
+            final View child = group.getChildAt(index);
+            if (child.getVisibility() != View.VISIBLE) {
+                continue;
+            }
+            if (blocksBlur(child) || (child instanceof ViewGroup childGroup && holdsShownBlurBlocker(childGroup))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean holdsSurface(ViewGroup group) {

@@ -17,6 +17,11 @@ internal val aliexpressRemoveSponsoredItemsExtensionPatch = patch {
     extendWith("extensions/hxreborn/aliexpress-remove-sponsored-items.mpe")
 }
 
+internal val aliexpressRemoveBundleDealsExtensionPatch = patch {
+    dependsOn(aliexpressSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/aliexpress-remove-bundle-deals.mpe")
+}
+
 internal val aliexpressRewardsExtensionPatch = patch {
     dependsOn(aliexpressSettingsExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch)
     extendWith("extensions/hxreborn/aliexpress-rewards.mpe")
@@ -35,4 +40,14 @@ internal val aliexpressUseDailySpinExtensionPatch = patch {
 internal val aliexpressEnableImageSavingExtensionPatch = patch {
     dependsOn(aliexpressSettingsExtensionPatch)
     extendWith("extensions/hxreborn/aliexpress-enable-image-saving.mpe")
+}
+
+internal val aliexpressFloatingNavigationBarExtensionPatch = patch {
+    dependsOn(aliexpressSettingsExtensionPatch, sharedGlassNavigationExtensionPatch)
+    extendWith("extensions/hxreborn/aliexpress-floating-navigation-bar.mpe")
+}
+
+internal val aliexpressHideNavigationButtonsExtensionPatch = patch {
+    dependsOn(aliexpressSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/aliexpress-hide-navigation-buttons.mpe")
 }

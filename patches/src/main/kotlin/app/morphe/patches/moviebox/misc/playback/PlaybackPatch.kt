@@ -32,7 +32,7 @@ private const val TINKER_INTERNALS = "Lcom/tencent/tinker/loader/shareutil/Share
 
 private const val PLAY_MODE_IS_STREAM = "b"
 
-private val REGION_BLOCK_HANDLERS = listOf("i", "j", "k")
+private val WARNING_DIALOG_HANDLERS = listOf("i", "j")
 private const val BACKGROUND_REQUEST_FREEZE = "n"
 
 private const val NO_SIM = ""
@@ -84,7 +84,7 @@ internal val playbackPatch = patch {
                 names.deviceIdentity to DEVICE_IDENTITY_SIM_OPERATOR,
             ).forEach { (holder, name) -> method(holder, name).returnString(NO_SIM) }
 
-            REGION_BLOCK_HANDLERS.forEach { method(LIFE_STATUS_INTERCEPTOR, it).returnEarly() }
+            WARNING_DIALOG_HANDLERS.forEach { method(LIFE_STATUS_INTERCEPTOR, it).returnEarly() }
             method(LIFE_STATUS_INTERCEPTOR, BACKGROUND_REQUEST_FREEZE).returnEarly(false)
 
             method(TINKER_INTERNALS, "isTinkerEnabled").returnEarly(false)

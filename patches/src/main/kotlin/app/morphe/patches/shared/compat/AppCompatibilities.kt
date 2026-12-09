@@ -54,7 +54,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "8a2b0a2601662629983aa6562a8a4dac8ddfe0266885f61e9e4d99c07bdedec5",
         ),
-        targets = listOf(AppTarget(version = "1.6.0", versionCode = 21, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "1.6.0", versionCode = 21, minSdk = 24),
+            AppTarget(version = "1.6.1", versionCode = 22, minSdk = 24),
+        ),
     )
 
     val ALBO = Compatibility(
@@ -110,10 +113,8 @@ internal object AppCompatibilities {
             "48e539b414808f7a13343b5e10310d268f63030ba3cd479db290048ca0a77e8f",
         ),
         targets = listOf(
-            AppTarget(version = "1.3.3", versionCode = 29, minSdk = 24),
-            AppTarget(version = "1.3.4", versionCode = 30, minSdk = 24),
-            AppTarget(version = "1.3.5", versionCode = 31, minSdk = 24),
-            AppTarget(version = "1.3.6", versionCode = 32, minSdk = 32),
+            AppTarget(version = "1.3.6", versionCode = 32, minSdk = 24),
+            AppTarget(version = "1.3.7", versionCode = 35, minSdk = 24),
         ),
     )
 
@@ -306,7 +307,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "57bdbb354fcd5a663e3a88de1f308eb086411d1b2be85af6c1be89be5eeeea0e",
         ),
-        targets = listOf(AppTarget(version = "1.0.8", versionCode = 11, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "1.0.8", versionCode = 11, minSdk = 24),
+            AppTarget(version = "1.0.9", versionCode = 12, minSdk = 24),
+        ),
     )
 
     val BEREAL = Compatibility(
@@ -379,9 +383,8 @@ internal object AppCompatibilities {
             "b3901a058ccf0d6ffd3b825cb9ea17075c1f80a50aea5776a911aea620ec58f7",
         ),
         targets = listOf(
-            AppTarget(version = "4.0.4", versionCode = 237, minSdk = 24),
-            AppTarget(version = "4.0.5", versionCode = 238, minSdk = 24),
             AppTarget(version = "4.0.7", versionCode = 240, minSdk = 24),
+            AppTarget(version = "4.0.8", versionCode = 241, minSdk = 24),
         ),
     )
 
@@ -444,12 +447,7 @@ internal object AppCompatibilities {
         signatures = setOf(
             "4a75cf385d6aa8530a1a34ba4ed089da6bf1ae6989f62757839fd01e4f2fcd99",
         ),
-        targets = listOf(
-            AppTarget(version = "4.20.1", versionCode = 7150, minSdk = 24),
-            AppTarget(version = "4.21.0", versionCode = 7170, minSdk = 24),
-            AppTarget(version = "4.21.1", versionCode = 7171, minSdk = 24),
-            AppTarget(version = "4.22.1", versionCode = 7177, minSdk = 24),
-        ),
+        targets = listOf(AppTarget(version = "4.22.1", versionCode = 7177, minSdk = 24)),
     )
 
     val BUDS = Compatibility(
@@ -606,9 +604,8 @@ internal object AppCompatibilities {
             "8ea7bd2c094bd6d2dfbd605764c42ffd57c3d2ecf781b9aaf0135ff06b0cbde0",
         ),
         targets = listOf(
-            AppTarget(version = "1.9.2", versionCode = 194, minSdk = 28),
-            AppTarget(version = "2.0.2", versionCode = 202, minSdk = 28),
             AppTarget(version = "2.1.2", versionCode = 213, minSdk = 28),
+            AppTarget(version = "2.1.4", versionCode = 298, minSdk = 28),
         ),
     )
 
@@ -757,8 +754,8 @@ internal object AppCompatibilities {
             "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731",
         ),
         targets = listOf(
-            AppTarget(version = "6.106.6", versionCode = 2506, minSdk = 29),
             AppTarget(version = "6.106.7", versionCode = 2508, minSdk = 29),
+            AppTarget(version = "6.108.3", versionCode = 2514, minSdk = 29),
         ),
     )
 
@@ -787,9 +784,8 @@ internal object AppCompatibilities {
             "96cdac84105ee04a12a48110d37ec60888aa8fbff8220345888d7f9c12c2f3fa",
         ),
         targets = listOf(
-            AppTarget(version = "9.7", versionCode = 91, minSdk = 24),
-            AppTarget(version = "10.0", versionCode = 94, minSdk = 32),
-            AppTarget(version = "10.2", versionCode = 96, minSdk = 32),
+            AppTarget(version = "10.2", versionCode = 96, minSdk = 24),
+            AppTarget(version = "10.3", versionCode = 97, minSdk = 24),
         ),
     )
 
@@ -813,8 +809,8 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.APKS,
         appIconColor = 0xF1641E,
         targets = listOf(
-            AppTarget(version = "8.3.0", versionCode = 80300148, minSdk = 29),
-            AppTarget(version = "8.4.0", versionCode = 80400152, minSdk = 29),
+            AppTarget(version = "8.4.0", versionCode = 80400152, minSdk = 28),
+            AppTarget(version = "8.6.0", versionCode = 80600112, minSdk = 28),
         ),
     )
 
@@ -852,8 +848,8 @@ internal object AppCompatibilities {
             "9caf67d3efca4ffb9f888256a5963c6117c28051a0669bc3d8bb098291ea9f4f",
         ),
         targets = listOf(
-            AppTarget(version = "v7.8.7-Build-1-gms-release", versionCode = 7080701, minSdk = 26),
             AppTarget(version = "v7.9.0-Build-1-gms-release", versionCode = 7090001, minSdk = 26),
+            AppTarget(version = "v7.10.1-Build-1-gms-release", versionCode = 7100101, minSdk = 26),
         ),
     )
 
@@ -866,9 +862,8 @@ internal object AppCompatibilities {
             "978fffa2caaebc8f8cdf0e1423bbd2558e1a2e7716b45a50b7bb538a533b9fd4",
         ),
         targets = listOf(
-            AppTarget(version = "1.1.1", versionCode = 16, minSdk = 26),
-            AppTarget(version = "1.2", versionCode = 18, minSdk = 32),
-            AppTarget(version = "1.2.1", versionCode = 19, minSdk = 32),
+            AppTarget(version = "1.2.1", versionCode = 19, minSdk = 26),
+            AppTarget(version = "1.2.3", versionCode = 21, minSdk = 26),
         ),
     )
 
@@ -890,7 +885,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "0f3d745866700174774015eca5da32a5b385fd9d6d4212253ac70f5962f6105b",
         ),
-        targets = listOf(AppTarget(version = "1.4.7", versionCode = 82, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "1.4.7", versionCode = 82, minSdk = 24),
+            AppTarget(version = "1.4.8", versionCode = 86, minSdk = 24),
+        ),
     )
 
     val FLIPBOARD = Compatibility(
@@ -901,7 +899,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "a6785fa9b3da2a1da4ac1a6f70656046dd7cdda0a442e9f1b50d97076905fca5",
         ),
-        targets = listOf(AppTarget(version = "4.3.68", versionCode = 5526, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "4.3.68", versionCode = 5526, minSdk = 24),
+            AppTarget(version = "4.3.69", versionCode = 5527, minSdk = 24),
+        ),
     )
 
     val FOCUS_NOW = Compatibility(
@@ -912,7 +913,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "7ea799fb96bbbe7cc574ce4667a75dcb96291fe8cf5d61f31d053d4f28aea3fa",
         ),
-        targets = listOf(AppTarget(version = "3.8.0", versionCode = 237, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "3.8.0", versionCode = 237, minSdk = 24),
+            AppTarget(version = "4.0.1", versionCode = 255, minSdk = 24),
+        ),
     )
 
     val FORUS = Compatibility(
@@ -1011,9 +1015,8 @@ internal object AppCompatibilities {
             "df8b4b20196d12964c51fec02f8f83e332cc7b1bcbce8f1eb3a708c7ec051d50",
         ),
         targets = listOf(
-            AppTarget(version = "52.1.0", versionCode = 287, minSdk = 24),
-            AppTarget(version = "53.4.0", versionCode = 295, minSdk = 24),
             AppTarget(version = "54.0.0", versionCode = 297, minSdk = 24),
+            AppTarget(version = "55.0.0", versionCode = 298, minSdk = 24),
         ),
     )
 
@@ -1053,8 +1056,8 @@ internal object AppCompatibilities {
             "bb3afb81a8a2c4fd8cdb786f09afe378d29859ecbcef82365590bf3787e64a7c",
         ),
         targets = listOf(
-            AppTarget(version = "10.1.0", versionCode = 101030, minSdk = 23),
             AppTarget(version = "10.3.0", versionCode = 103030, minSdk = 23),
+            AppTarget(version = "10.4.0", versionCode = 104080, minSdk = 23),
         ),
     )
 
@@ -1092,8 +1095,8 @@ internal object AppCompatibilities {
             "44483f98c17bf49fbde08d3376af09c6fc1f9370c7a046c35a3dca45f5785150",
         ),
         targets = listOf(
-            AppTarget(version = "2026.10.1031", versionCode = 26101031, minSdk = 23),
             AppTarget(version = "2026.11.1021", versionCode = 26111021, minSdk = 23),
+            AppTarget(version = "2026.11.1031", versionCode = 26111031, minSdk = 23),
         ),
     )
 
@@ -1210,8 +1213,8 @@ internal object AppCompatibilities {
             "43329e3a67415def40f307e5a7b3343498db9a821f436785d0a5487c636b9bcd",
         ),
         targets = listOf(
-            AppTarget(version = "6.7.0", versionCode = 58741, minSdk = 30),
             AppTarget(version = "6.9.0", versionCode = 60320, minSdk = 30),
+            AppTarget(version = "6.9.1", versionCode = 64339, minSdk = 30),
         ),
     )
 
@@ -1221,8 +1224,8 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x000000,
         targets = listOf(
-            AppTarget(version = "p5.12.1", versionCode = 50141, minSdk = 24),
-            AppTarget(version = "p5.12.3", versionCode = 50147, minSdk = 32),
+            AppTarget(version = "p5.12.3", versionCode = 50147, minSdk = 24),
+            AppTarget(version = "p5.12.4", versionCode = 50150, minSdk = 24),
         ),
     )
 
@@ -2074,9 +2077,8 @@ internal object AppCompatibilities {
             "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853",
         ),
         targets = listOf(
-            AppTarget(version = "7.12.1", versionCode = 19175, minSdk = 29),
-            AppTarget(version = "7.12.4", versionCode = 19338, minSdk = 29),
             AppTarget(version = "7.12.11", versionCode = 19388, minSdk = 29),
+            AppTarget(version = "7.12.13", versionCode = 19432, minSdk = 29),
         ),
     )
 
@@ -2532,6 +2534,17 @@ internal object AppCompatibilities {
             "5f7a94bcfa985d974a41a58899a6b5f1481d266fd82d7dae904d83d9e3f60415",
         ),
         targets = listOf(AppTarget(version = "3.1.0", versionCode = 1053, minSdk = 26)),
+    )
+
+    val TORALABS_APK_EXTRACTOR = Compatibility(
+        name = "Apk Extractor",
+        packageName = "com.toralabs.apkextractor",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x0063B3,
+        signatures = setOf(
+            "2313780964665e41bea67ef127d11eb74630c63b1fa1c071e4c6620ff35e7f60",
+        ),
+        targets = listOf(AppTarget(version = "6.0.2", versionCode = 60, minSdk = 21)),
     )
 
     val TRADINGVIEW = Compatibility(

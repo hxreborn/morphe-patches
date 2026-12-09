@@ -25,6 +25,8 @@ import java.util.List;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
@@ -295,6 +297,10 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
+        clipNavigation();
+    }
+
+    private void clipNavigation() {
         final View navigation = getChildAt(0);
         if (!this.enabled || navigation == null) {
             return;
@@ -375,6 +381,13 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             }
         }
         return -1;
+    }
+
+    public static FloatingNavigationView wrap(View navigation) {
+        final FloatingNavigationView glass = new FloatingNavigationView(navigation.getContext(), null);
+        glass.addView(navigation);
+        glass.clipNavigation();
+        return glass;
     }
 
     public static void markAction(View item, boolean action) {
@@ -494,12 +507,10 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     private float narrowestFit(float narrowestSlot) {
         final boolean weighted = sharesWidthByWeight();
-        final int unspecified = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
         float widest = narrowestSlot;
         float total = 0f;
         for (View item : this.tabs.items()) {
-            item.measure(unspecified, unspecified);
-            final float slot = Math.max(narrowestSlot, item.getMeasuredWidth() + this.itemGap);
+            final float slot = Math.max(narrowestSlot, tabWidth(item) + this.itemGap);
             widest = Math.max(widest, slot);
             total += slot;
             if (weighted) {
@@ -507,6 +518,36 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
             }
         }
         return weighted ? total : this.tabs.items().size() * widest;
+    }
+
+    static int tabWidth(View item) {
+        return widthWithoutBadge(item, measuresTabsWithoutBadge() ? badgeId() : 0);
+    }
+
+    private static boolean measuresTabsWithoutBadge() {
+        return false;
+    }
+
+    static int widthWithoutBadge(View item, int badgeId) {
+        final int unspecified = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
+        item.measure(unspecified, unspecified);
+        final View badge = (badgeId != 0) ? item.findViewById(badgeId) : null;
+        if (badge == null || badge.getParent() != item || !(item instanceof FrameLayout group)) {
+            return item.getMeasuredWidth();
+        }
+        int content = 0;
+        for (int index = 0; index < group.getChildCount(); index++) {
+            final View child = group.getChildAt(index);
+            if (child == badge || child.getVisibility() == View.GONE) {
+                continue;
+            }
+            int margins = 0;
+            if (child.getLayoutParams() instanceof MarginLayoutParams params) {
+                margins = params.leftMargin + params.rightMargin;
+            }
+            content = Math.max(content, child.getMeasuredWidth() + margins);
+        }
+        return Math.max(group.getMinimumWidth(), content + group.getPaddingLeft() + group.getPaddingRight());
     }
 
     private boolean sharesWidthByWeight() {
@@ -683,16 +724,24 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         final int neutral = (other != null) ? this.tabs.labelColor(other) : 0;
         if (accent != this.accent) {
             this.accent = accent;
-            this.accentPaint.setColorFilter(opaqueTint(accent));
+            this.accentPaint.setColorFilter(tabTint(accent));
         }
         if (neutral != this.neutral) {
             this.neutral = neutral;
-            this.neutralPaint.setColorFilter(opaqueTint(neutral));
+            this.neutralPaint.setColorFilter(tabTint(neutral));
         }
     }
 
-    private static PorterDuffColorFilter opaqueTint(int color) {
+    static ColorFilter tabTint(int color) {
+        if (tintsTabsWithColorMatrix()) {
+            return new ColorMatrixColorFilter(new float[] { 0f, 0f, 0f, 0f, Color.red(color), 0f, 0f, 0f, 0f,
+                    Color.green(color), 0f, 0f, 0f, 0f, Color.blue(color), 0f, 0f, 0f, 1f, 0f });
+        }
         return new PorterDuffColorFilter(color | Color.BLACK, PorterDuff.Mode.SRC_IN);
+    }
+
+    private static boolean tintsTabsWithColorMatrix() {
+        return false;
     }
 
     @Override

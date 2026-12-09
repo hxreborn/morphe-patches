@@ -49,7 +49,7 @@ public final class VpnSettingsTest {
     public void patchedBuildListsTheVpnPatchesInDisplayOrder() {
         assertEquals(Arrays.asList("Remove server change delay", "Unlock split tunneling", "Split tunneling rules",
                 "Unlock LAN connections", "Unlock custom DNS", "Unlock NetShield", "Unlock connection preferences",
-                "Unlock profiles", "Show free server locations", "Disable telemetry", "Enable guest mode"),
+                "Unlock profiles", "Show free server locations", "Disable telemetry", "Enable guest mode", "Pause VPN"),
                 new ArrayList<>(new VpnSettings().appliedPatchIcons().keySet()));
     }
 

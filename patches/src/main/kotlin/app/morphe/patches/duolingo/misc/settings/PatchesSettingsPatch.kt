@@ -50,7 +50,6 @@ private const val PATCHES_SECTION_METHOD = "hxrebornPatchesSection"
 private const val SECTION_TITLE = "Patches"
 private const val COMPOSER_FROM_END = 2
 private const val SECTION_PARAMETER_REGISTERS = 1
-private const val HEADER_TITLE_SLOT = 0
 private const val ROW_TITLE_SLOT = 0
 private const val ROW_POSITION_SLOT = 1
 private const val FUNCTION_TYPE = "Lkotlin/jvm/functions/Function0;"
@@ -105,12 +104,17 @@ private fun addPatchesSettingsSection() {
     val composerSlot = rowParameters.lastIndex - COMPOSER_FROM_END
     val composerMoveTemplate = "move-object/from16 v%d, p0"
     val headerTarget = support.method.getInstruction<RegisterRangeInstruction>(header).getReference<MethodReference>()!!
-    val headerComposerSlot = headerTarget.parameterTypes.lastIndex - COMPOSER_FROM_END
+    val headerParameters = headerTarget.parameterTypes.map(CharSequence::toString)
+    val headerTitleSlot = headerParameters.indexOf(STRING_TYPE)
+    val headerComposerSlot = headerParameters.indexOf(rowParameters[composerSlot])
+    if (headerComposerSlot < 0) {
+        throw PatchException("No ${rowParameters[composerSlot]} parameter in the settings header call $headerTarget")
+    }
 
     val headerCall = support.method.replayCallSmali(
         header,
         mapOf(
-            HEADER_TITLE_SLOT to "const-string v$HEADER_TITLE_SLOT, \"$SECTION_TITLE\"",
+            headerTitleSlot to "const-string v$headerTitleSlot, \"$SECTION_TITLE\"",
             headerComposerSlot to composerMoveTemplate.format(headerComposerSlot),
         ),
     )

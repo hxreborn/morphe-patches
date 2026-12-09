@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="hx_aliexpress_section_navigation">Navigation</string>
+  <string name="hx_aliexpress_tab_categories">Categories</string>
+  <string name="hx_aliexpress_tab_choice">Choice</string>
+  <string name="hx_aliexpress_tab_cart">Cart</string>
+  <string name="hx_aliexpress_tab_account">Account</string>
+</resources>
