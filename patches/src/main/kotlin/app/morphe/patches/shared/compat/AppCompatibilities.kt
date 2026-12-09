@@ -2623,7 +2623,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "36987ec86e2b19ec63ff1cb1108de901d43d6ea74844a7f68f76fab74e5f73e7",
         ),
-        targets = listOf(AppTarget(version = "1.4.4", versionCode = 495, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "1.4.4", versionCode = 495, minSdk = 26),
+            AppTarget(version = "1.4.5", versionCode = 520, minSdk = 26),
+        ),
     )
 
     val ULTIMATE_GUITAR = Compatibility(
