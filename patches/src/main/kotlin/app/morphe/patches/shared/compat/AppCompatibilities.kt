@@ -2355,8 +2355,8 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.APKS,
         appIconColor = 0xFD8700,
         targets = listOf(
-            AppTarget(version = "3.19", versionCode = 306, minSdk = 29),
-            AppTarget(version = "3.22", versionCode = 309, minSdk = 29),
+            AppTarget(version = "3.22", versionCode = 309, minSdk = 26),
+            AppTarget(version = "4.0", versionCode = 310, minSdk = 26),
         ),
     )
 
