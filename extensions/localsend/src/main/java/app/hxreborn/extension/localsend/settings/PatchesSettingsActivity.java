@@ -205,7 +205,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     protected Collection<String> extraAppliedPatchNames() {
         return Arrays.asList(AppliedPatches.sendTextAndClipboardName(), AppliedPatches.patchesRowName(),
                 AppliedPatches.hotspotQrName(), AppliedPatches.filePickingName(),
-                AppliedPatches.replaceExistingFilesName());
+                AppliedPatches.replaceExistingFilesName(), AppliedPatches.keepScreenOnName());
     }
 
     @Override

@@ -74,4 +74,8 @@ public final class AppliedPatches {
         return metadata("replaceExistingFiles", false);
     }
 
+    public static String keepScreenOnName() {
+        return metadata("keepScreenOn", false);
+    }
+
 }
