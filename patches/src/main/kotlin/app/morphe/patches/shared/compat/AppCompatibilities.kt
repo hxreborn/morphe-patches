@@ -2669,7 +2669,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "f487cb84eefaf8dbd507bf5d31827969901608319c8790d670144f8bab6b9802",
         ),
-        targets = listOf(AppTarget(version = "2.8.1", versionCode = 321, minSdk = 21)),
+        targets = listOf(
+            AppTarget(version = "2.8.1", versionCode = 321, minSdk = 21),
+            AppTarget(version = "2.8.2", versionCode = 327, minSdk = 21),
+        ),
     )
 
     val U_DICTIONARY = Compatibility(
