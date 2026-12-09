@@ -6,3 +6,6 @@ package app.morphe.patches.shared.misc.extension
 
 internal val toralabsApkExtractorFollowSystemThemeExtensionPatch =
     extensionPayload("toralabsapkextractor-follow-system-theme")
+
+internal val toralabsApkExtractorAmoledDarkThemeExtensionPatch =
+    extensionPayload("toralabsapkextractor-amoled-dark-theme")
