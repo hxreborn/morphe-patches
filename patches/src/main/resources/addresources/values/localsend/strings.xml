@@ -11,10 +11,14 @@
   <string name="hx_localsend_receive_stop">Stop now</string>
   <string name="hx_localsend_receive_extend">Add %1$d min</string>
   <string name="hx_localsend_receive_started">Receiving files for %1$d min. Stop it from the notification.</string>
+  <string name="hx_localsend_received_channel">Received files</string>
+  <string name="hx_localsend_received_one">Received %1$s</string>
+  <string name="hx_localsend_received_many">Received %1$d files</string>
   <string name="hx_localsend_menu_shortcut">hxreborn patches</string>
   <string name="hx_localsend_menu_receiving">Receiving</string>
   <string name="hx_localsend_menu_receive_time">Receive time</string>
   <string name="hx_localsend_menu_receive_time_summary">How long one tap on the tile keeps receiving.</string>
   <string name="hx_localsend_menu_minutes">%1$d min</string>
   <string name="hx_patch_description_receive_with_screen_off">Adds a quick settings tile that receives files with the screen off. A notification shows the stop time, Stop now and Add 10 min.</string>
+  <string name="hx_patch_description_notify_on_received_files">Shows a notification when a file arrives while LocalSend is closed.</string>
 </resources>

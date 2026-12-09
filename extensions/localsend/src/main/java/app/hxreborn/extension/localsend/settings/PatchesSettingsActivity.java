@@ -65,6 +65,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.receiveInBackground()) {
             addReceiveInBackgroundRows(receiving);
         }
+        if (AppliedPatches.receivedFilesNotification()) {
+            addReceivedNotificationRow(receiving);
+        }
         addSection(column, text("hx_localsend_menu_receiving", "Receiving"), receiving);
 
         column.addView(this.rows.resetButton(this::confirmReset));
@@ -92,6 +95,17 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 minutesLabel(minutes),
                 setting(PatchSettings.SESSION_MINUTES, RestartPolicy.LIVE, () -> PatchSettings.sessionMinutes(this)),
                 this::chooseSessionLength);
+    }
+
+    private void addReceivedNotificationRow(LinearLayout card) {
+        String name = AppliedPatches.receivedFilesNotificationName();
+        this.rows.patchSwitchRow(card, "hx_localsend_ic_notification", name,
+                MenuStrings.patchDescription(this, name,
+                        "Shows a notification when a file arrives while LocalSend is closed."),
+                PatchSettings.receivedNotification(this),
+                setting(PatchSettings.RECEIVED_NOTIFICATION, RestartPolicy.LIVE,
+                        () -> PatchSettings.receivedNotification(this)),
+                (enabled) -> PatchSettings.setEnabled(this, PatchSettings.RECEIVED_NOTIFICATION, enabled));
     }
 
     private void setReceiveInBackground(boolean enabled) {
