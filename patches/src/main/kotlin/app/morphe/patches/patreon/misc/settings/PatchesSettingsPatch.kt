@@ -47,11 +47,14 @@ private const val SETTINGS_STYLE_CLASS = "${PATREON_EXTENSION_PACKAGE}settings/S
 private const val SETTINGS_ACTIVITY_CLASS = "app.hxreborn.extension.patreon.settings.PatchesSettingsActivity"
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
 private const val SETTINGS_ROW_METHOD = "patchesSettingsRow"
-private val ICON_RESOURCES = listOf(
+private val DRAWABLE_RESOURCES = listOf(
     "hx_patreon_ic_recommended", "hx_patreon_ic_home_tab", "hx_patreon_ic_feed",
     "hx_patreon_ic_library", "hx_patreon_ic_quip", "hx_patreon_ic_community", "hx_patreon_ic_notifications",
     "hx_patreon_ic_reset", "hx_patreon_ic_promotions",
     "hx_patreon_ic_prompts", "hx_patreon_ic_tracking", "hx_patreon_ic_quips", "hx_patreon_ic_search",
+    "hx_patreon_switch_thumb", "hx_patreon_switch_thumb_checked", "hx_patreon_switch_thumb_unchecked",
+    "hx_patreon_switch_thumb_pressed", "hx_patreon_switch_track", "hx_patreon_switch_track_decoration",
+    "hx_patreon_switch_check",
 )
 private val settingsHostActivity = ComponentHost(
     "activity",
@@ -143,10 +146,10 @@ internal val patchesSettingsPatch = patch {
         hostedComponents.patch,
         patch {
             execute {
-                ICON_RESOURCES.forEach { name ->
-                    val icon = PatreonResources::class.java.getResourceAsStream("/patreon/drawable/$name.xml")
-                        ?: throw PatchException("Missing icon resource $name")
-                    icon.use { resourceFile("res/drawable/$name.xml").outputStream().use(it::copyTo) }
+                DRAWABLE_RESOURCES.forEach { name ->
+                    val drawable = PatreonResources::class.java.getResourceAsStream("/patreon/drawable/$name.xml")
+                        ?: throw PatchException("Missing drawable resource $name")
+                    drawable.use { resourceFile("res/drawable/$name.xml").outputStream().use(it::copyTo) }
                 }
             }
             finalize {
@@ -177,13 +180,7 @@ internal val patchesSettingsPatch = patch {
 private fun replaceSettingsStyleStubs() {
     mutableClassDefBy(SETTINGS_STYLE_CLASS).replaceResourceIdStubs(
         ResourceType.DRAWABLE,
-        mapOf(
-            "backIconDrawable" to "ic_arrow_back_black_24",
-            "switchThumbDrawable" to "mtrl_switch_thumb",
-            "switchTrackDrawable" to "mtrl_switch_track",
-            "switchTrackDecorationDrawable" to "mtrl_switch_track_decoration",
-            "switchCheckDrawable" to "ic_m3_chip_check",
-        ),
+        mapOf("backIconDrawable" to "ic_arrow_back_black_24"),
     )
 }
 

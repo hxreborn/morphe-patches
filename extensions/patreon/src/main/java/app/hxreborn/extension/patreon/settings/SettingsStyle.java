@@ -77,6 +77,14 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
 
     private static final int SWITCH_ICON_DP = 16;
 
+    private static final String SWITCH_THUMB = "hx_patreon_switch_thumb";
+
+    private static final String SWITCH_TRACK = "hx_patreon_switch_track";
+
+    private static final String SWITCH_TRACK_DECORATION = "hx_patreon_switch_track_decoration";
+
+    private static final String SWITCH_CHECK = "hx_patreon_switch_check";
+
     private final int switchOnThumb;
 
     private final int switchOffTrack;
@@ -109,28 +117,16 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
         return 0;
     }
 
-    static int switchThumbDrawable() {
-        return 0;
-    }
-
-    static int switchTrackDrawable() {
-        return 0;
-    }
-
-    static int switchTrackDecorationDrawable() {
-        return 0;
-    }
-
-    static int switchCheckDrawable() {
-        return 0;
+    int switchResource(String name) {
+        return iconResource(name);
     }
 
     @SuppressWarnings("DataFlowIssue")
     void styleSwitch(Switch control) {
-        Drawable thumbShape = hostDrawable(switchThumbDrawable());
-        Drawable trackShape = hostDrawable(switchTrackDrawable());
-        Drawable trackOutline = hostDrawable(switchTrackDecorationDrawable());
-        Drawable checkIcon = hostDrawable(switchCheckDrawable());
+        Drawable thumbShape = hostDrawable(switchResource(SWITCH_THUMB));
+        Drawable trackShape = hostDrawable(switchResource(SWITCH_TRACK));
+        Drawable trackOutline = hostDrawable(switchResource(SWITCH_TRACK_DECORATION));
+        Drawable checkIcon = hostDrawable(switchResource(SWITCH_CHECK));
         thumbShape.setTintList(checkedTint(this.switchOnThumb, this.switchOffThumb));
         trackShape.setTintList(checkedTint(this.primaryText, this.switchOffTrack));
         trackOutline.setTintList(checkedTint(Color.TRANSPARENT, this.switchOffThumb));
