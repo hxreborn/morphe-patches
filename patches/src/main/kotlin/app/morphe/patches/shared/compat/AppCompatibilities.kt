@@ -1069,7 +1069,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "e4c15e30502f8da0e878e0fe73877403b8d99f8f761809507a6512ecfed84909",
         ),
-        targets = listOf(AppTarget(version = "7.28.86.1", versionCode = 529, minSdk = 21)),
+        targets = listOf(
+            AppTarget(version = "7.28.86.1", versionCode = 529, minSdk = 21),
+            AppTarget(version = "7.29.52.2", versionCode = 534, minSdk = 21),
+        ),
     )
 
     val ILOVEPDF = Compatibility(
