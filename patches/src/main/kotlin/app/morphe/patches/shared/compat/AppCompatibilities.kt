@@ -2839,7 +2839,10 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.APKS_REQUIRED,
         appIconColor = 0x42A5F5,
         signatures = setOf("6e0b1e86b7fccf5923919e2be9a58f25b29566f8daf224b8f75997b2d8e1f64b"),
-        targets = listOf(AppTarget(version = "2026.11.6", versionCode = 20261106, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "2026.11.6", versionCode = 20261106, minSdk = 24),
+            AppTarget(version = "2026.11.7", versionCode = 20261107, minSdk = 24),
+        ),
     )
 
     val XPLORE = Compatibility(
