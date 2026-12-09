@@ -571,8 +571,8 @@ internal object AppCompatibilities {
             "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769",
         ),
         targets = listOf(
-            AppTarget(version = "8.22.04", versionCode = 82204, minSdk = 26),
             AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26),
+            AppTarget(version = "8.23.02", versionCode = 82302, minSdk = 26),
         ),
     )
 
@@ -1827,7 +1827,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "92f1703507d8f73a6057fe1539abc30e30eb8fbcba42f8fc75a963164399e139",
         ),
-        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26),
+            AppTarget(version = "8.23.02", versionCode = 82302, minSdk = 26),
+        ),
     )
 
     val DEALABS = Compatibility(
@@ -1837,7 +1840,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "b71a36cae1728721f0bfe32a5a0865b071b305c9e39c46e656aa5d83dd1a4633",
         ),
-        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26),
+            AppTarget(version = "8.23.02", versionCode = 82302, minSdk = 26),
+        ),
     )
 
     val HOTUKDEALS = Compatibility(
@@ -1847,7 +1853,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "60be6f7d74bc074fe3bc0dae883ab4a8c5e3f1e98e7d5270510be65e296d71a0",
         ),
-        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26),
+            AppTarget(version = "8.23.02", versionCode = 82302, minSdk = 26),
+        ),
     )
 
     val MYDEALZ = Compatibility(
@@ -1857,7 +1866,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "535f096cdd742686a530dcd0568fe5d97c8ca8cad1bb17059533f192637e7e01",
         ),
-        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26),
+            AppTarget(version = "8.23.02", versionCode = 82302, minSdk = 26),
+        ),
     )
 
     val PEPPER_NL = Compatibility(
@@ -1867,7 +1879,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769",
         ),
-        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26),
+            AppTarget(version = "8.23.02", versionCode = 82302, minSdk = 26),
+        ),
     )
 
     val PEPPER_PL = Compatibility(
@@ -1877,7 +1892,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769",
         ),
-        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26),
+            AppTarget(version = "8.23.02", versionCode = 82302, minSdk = 26),
+        ),
     )
 
     val PEPPER_SE = Compatibility(
@@ -1887,7 +1905,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "5ec9c6dfdd3ecea8aa33fe48017ba26832b2e67390299a80e3f1025b972166d2",
         ),
-        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26),
+            AppTarget(version = "8.23.02", versionCode = 82302, minSdk = 26),
+        ),
     )
 
     val PREISJAEGER = Compatibility(
@@ -1897,7 +1918,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "d13109e38f663b598e831a16c44fc5ff095ea7684730e94f09c2dbc50318fc31",
         ),
-        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26),
+            AppTarget(version = "8.23.02", versionCode = 82302, minSdk = 26),
+        ),
     )
 
     val PROMODESCUENTOS = Compatibility(
@@ -1907,7 +1931,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769",
         ),
-        targets = listOf(AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "8.22.05", versionCode = 82205, minSdk = 26),
+            AppTarget(version = "8.23.02", versionCode = 82302, minSdk = 26),
+        ),
     )
 
     val PEPPER_APPS = arrayOf(

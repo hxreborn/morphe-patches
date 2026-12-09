@@ -16,7 +16,7 @@ internal object DealUrlIdentifiersFingerprint : Fingerprint(
     isStatic = true,
     returnType = "Landroid/net/Uri;",
     parameters = listOf(
-        "Ljava/lang/String;",
+        "L",
         "L",
         "Lcom/pepper/analytics/model/OcularContext;",
         "Ljava/lang/String;",

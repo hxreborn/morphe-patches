@@ -15,6 +15,7 @@ import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 
 private const val EXPECTED_SESSION_ID_APPEND_COUNT = 2
+private const val URI_TYPE = "Landroid/net/Uri;"
 
 private val identifierQueryKeys = listOf("user_id", "device_id", "analytics_context", "recombee_id")
 
@@ -32,14 +33,16 @@ val removeDealLinkIdentifiersPatch: Patch = patch(
     dependsOn(patchesSettingsPatch)
 
     execute {
-        DealUrlIdentifiersFingerprint.method.addInstructions(
-            0,
+        val dealUrlMethod = DealUrlIdentifiersFingerprint.method
+        val parseLink = if (dealUrlMethod.parameterTypes.first() == URI_TYPE) {
+            ""
+        } else {
             """
                 invoke-static { p0 }, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
                 move-result-object p0
-                return-object p0
-            """,
-        )
+            """
+        }
+        dealUrlMethod.addInstructions(0, "$parseLink\nreturn-object p0")
 
         DealSessionRedirectFingerprint.method.addInstructions(0, "return-object p1")
 

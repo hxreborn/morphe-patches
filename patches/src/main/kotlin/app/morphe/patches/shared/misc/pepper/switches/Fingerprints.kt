@@ -99,7 +99,6 @@ internal object ComposeSwitchTrackFingerprint : Fingerprint(
         literal(M2_TRACK_WIDTH_DP),
         literal(M2_TRACK_STROKE_DP, location = MatchAfterWithin(3)),
         methodCall(
-            parameters = listOf("L", "J", "J", "J", "F", "L", "I"),
             returnType = "V",
             opcode = Opcode.INVOKE_STATIC_RANGE,
         ),

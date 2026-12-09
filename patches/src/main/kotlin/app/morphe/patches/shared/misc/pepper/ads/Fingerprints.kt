@@ -12,11 +12,9 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val AD_LOADER = "Lcom/google/android/gms/ads/AdLoader;"
-private const val AD_VIEW_CONTAINER = "Lcom/pepper/presentation/ads/AdViewContainer;"
+private const val AD_VIEW_CONTAINER = "/AdViewContainer;"
 private const val AATKIT = "Lcom/intentsoftware/addapptr/AATKit;"
-private const val JSON_OBJECT = "Lorg/json/JSONObject;"
 private const val POB_BANNER_VIEW = "Lcom/pubmatic/sdk/openwrap/banner/POBBannerView;"
-private const val STRING = "Ljava/lang/String;"
 private const val SPONSORED_TO_AD_ITEM_WINDOW = 900
 private const val AD_ITEM_TO_LIST_ADD_WINDOW = 500
 private const val AD_ITEM_CONSTRUCTOR_WINDOW = 80
@@ -62,7 +60,6 @@ internal object GoogleMobileAdsInitFingerprint : Fingerprint(
 
 internal object SponsoredThreadAdLoadFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
-    parameters = listOf("L", STRING, STRING, STRING, JSON_OBJECT, "I", "L"),
     strings = listOf("callGoogleAdManager() loadAd() for "),
     filters = listOf(
         methodCall(

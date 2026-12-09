@@ -8,11 +8,12 @@ import app.morphe.patcher.StringComparisonType.CONTAINS
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.replaceStrings
 import app.morphe.patcher.string
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -24,14 +25,17 @@ import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 import app.morphe.patches.shared.misc.signature.spoofSignature
 import app.morphe.patches.shared.misc.smali.parameterRegister
+import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val APPLICATION_CLASS = "Lcom/pepper/apps/android/app/PepperApplication;"
-private const val DETAIL_PRIMARY_AD_PARAMETER_INDEX = 17
-private const val DETAIL_SECONDARY_AD_PARAMETER_INDEX = 18
+private const val DETAIL_AD_SLOT_COUNT = 2
 private const val SOURCE_LIST_MOVE_WINDOW = 4
+private const val ARRAY_LIST = "Ljava/util/ArrayList;"
 private const val FEED_BANNER_VISIBILITY_FILTER = "AND banners_display_type != ?\n            " +
     "AND (list_banners_metadata_hidden IS NULL OR list_banners_metadata_hidden != 1)"
 
@@ -73,12 +77,6 @@ val removeAdsPatch: Patch = patch(
             mapperMethod.getInstruction<TwoRegisterInstruction>(sponsoredTypeCheckMatch.index)
         val adTypeCheck = mapperMethod.getInstruction<TwoRegisterInstruction>(adTypeCheckMatch.index)
         val listAddCall = mapperMethod.getInstruction<FiveRegisterInstruction>(listAddMatch.index)
-        val sourceListMoveIndex = (sponsoredTypeCheckMatch.index - 1 downTo
-            sponsoredTypeCheckMatch.index - SOURCE_LIST_MOVE_WINDOW).first {
-            mapperMethod.getInstruction(it).opcode == Opcode.MOVE_OBJECT_FROM16
-        }
-        val sourceListMove = mapperMethod.getInstruction<TwoRegisterInstruction>(sourceListMoveIndex)
-        val sourceListRegister = sourceListMove.registerA
         val destinationListRegister = listAddCall.registerC
         check(
             sponsoredTypeCheck.registerB == adTypeCheck.registerB &&
@@ -87,8 +85,21 @@ val removeAdsPatch: Patch = patch(
             "Exploration item register mismatch: sponsored check v${sponsoredTypeCheck.registerB}, " +
                 "ad check v${adTypeCheck.registerB}, list add v${listAddCall.registerD}"
         }
-        check(sourceListRegister != destinationListRegister) {
-            "Exploration list register overlap: source and destination both use v$sourceListRegister"
+        val resultListRegister = mapperMethod.getInstruction<OneRegisterInstruction>(
+            mapperMethod.indexOfFirstInstructionOrThrow {
+                opcode == Opcode.NEW_INSTANCE && getReference<TypeReference>()?.type == ARRAY_LIST
+            },
+        ).registerA
+        val restoreResultList = if (destinationListRegister == resultListRegister) {
+            ""
+        } else {
+            val savedListRegister = (sponsoredTypeCheckMatch.index - 1 downTo
+                sponsoredTypeCheckMatch.index - SOURCE_LIST_MOVE_WINDOW)
+                .map { mapperMethod.getInstruction(it) }
+                .filterIsInstance<TwoRegisterInstruction>()
+                .first { it.opcode == Opcode.MOVE_OBJECT_FROM16 && it.registerB == resultListRegister }
+                .registerA
+            "move-object/from16 v$destinationListRegister, v$savedListRegister"
         }
         val continueAfterListAdd = mapperMethod.getInstruction(listAddMatch.index + 1)
         listOf("ad" to adTypeCheckMatch, "sponsored" to sponsoredTypeCheckMatch).forEach {
@@ -99,7 +110,7 @@ val removeAdsPatch: Patch = patch(
                 typeCheckMatch.index + 1,
                 """
                     if-eqz v${typeCheck.registerA}, :keep_$itemKind
-                    move-object/from16 v$destinationListRegister, v$sourceListRegister
+                    $restoreResultList
                     goto :continue_without_$itemKind
                 """,
                 ExternalLabel("keep_$itemKind", keepItemInstruction),
@@ -116,23 +127,17 @@ val removeAdsPatch: Patch = patch(
         val adItemFactoryMethod = adItemFactoryFingerprint(adItemTypes).match().method
         val detailAdSlotsMethod = detailAdSlotsFingerprint(adItemFactoryMethod).match().method
         val adPlacementType = adItemFactoryMethod.parameterTypes.first()
-        val primaryDetailAdSlotType =
-            detailAdSlotsMethod.parameterTypes[DETAIL_PRIMARY_AD_PARAMETER_INDEX].toString()
-        val secondaryDetailAdSlotType =
-            detailAdSlotsMethod.parameterTypes[DETAIL_SECONDARY_AD_PARAMETER_INDEX].toString()
-        check(secondaryDetailAdSlotType == primaryDetailAdSlotType) {
-            "Detail ad slot type mismatch: expected $primaryDetailAdSlotType, got $secondaryDetailAdSlotType"
-        }
-        val detailAdSlotSuperclass = classDefBy(primaryDetailAdSlotType).superclass
-        check(detailAdSlotSuperclass == adPlacementType) {
-            "Detail ad slot superclass mismatch: expected $adPlacementType, got $detailAdSlotSuperclass"
+        val detailAdSlotIndices = detailAdSlotsMethod.parameterTypes.withIndex()
+            .filter { (_, type) ->
+                type.startsWith("L") && classDefByOrNull(type.toString())?.superclass == adPlacementType
+            }
+            .map { it.index }
+        check(detailAdSlotIndices.size == DETAIL_AD_SLOT_COUNT) {
+            "Expected $DETAIL_AD_SLOT_COUNT detail ad slots of $adPlacementType, found $detailAdSlotIndices"
         }
         detailAdSlotsMethod.addInstructions(
             0,
-            """
-                const/16 ${detailAdSlotsMethod.parameterRegister(DETAIL_PRIMARY_AD_PARAMETER_INDEX)}, 0x0
-                const/16 ${detailAdSlotsMethod.parameterRegister(DETAIL_SECONDARY_AD_PARAMETER_INDEX)}, 0x0
-            """,
+            detailAdSlotIndices.joinToString("\n") { "const/16 ${detailAdSlotsMethod.parameterRegister(it)}, 0x0" },
         )
         markPatchApplied("removeAds", removeAdsPatch)
     }

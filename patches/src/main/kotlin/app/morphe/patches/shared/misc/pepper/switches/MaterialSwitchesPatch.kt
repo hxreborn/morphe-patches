@@ -101,7 +101,7 @@ val materialSwitchesPatch: Patch = patch(
             "preference_widget_switch_compat" to "androidx.appcompat.widget.SwitchCompat",
             "preference_widget_switch" to "Switch",
             "row_two_part_preference_switch_widget" to "androidx.appcompat.widget.SwitchCompat",
-        )
+        ).filterKeys { resourceFile("res/layout/$it.xml").exists() }
         val layouts = switchTags.keys.associateWith { "hx_pepper_${it}_material3" }
         switchTags.forEach { (layout, tag) ->
             val material = layouts.getValue(layout)
