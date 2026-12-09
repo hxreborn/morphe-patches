@@ -18,7 +18,7 @@ private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/aliexpre
 @Suppress("unused")
 val removeBundleDealsPatch: Patch = patch(
     name = "Remove bundle deals",
-    description = "Removes Bundle deals listings from search results.",
+    description = "Removes Bundle deals listings from search results and product feeds.",
 ) {
     dependsOn(aliexpressRemoveBundleDealsExtensionPatch)
     compatibleWith(AppCompatibilities.ALIEXPRESS)
