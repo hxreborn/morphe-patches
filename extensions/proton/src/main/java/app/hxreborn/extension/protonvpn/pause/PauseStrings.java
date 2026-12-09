@@ -1,0 +1,83 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Additional term under GPLv3 Section 7(b): When conveying this material
+ * or modified versions, preserve this notice and credit hxreborn for this
+ * material in any Appropriate Legal Notices displayed by works containing it.
+ */
+package app.hxreborn.extension.protonvpn.pause;
+
+import android.content.Context;
+
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
+
+final class PauseStrings {
+
+    private static final int MINUTES_PER_HOUR = 60;
+
+    private final Context context;
+
+    PauseStrings(Context context) {
+        this.context = context;
+    }
+
+    String button() {
+        return text("hx_protonvpn_pause_button", "Pause");
+    }
+
+    String title() {
+        return text("hx_protonvpn_pause_title", "Pause VPN");
+    }
+
+    String hint() {
+        return text("hx_protonvpn_pause_hint", "Disconnects now and reconnects when the time is up.");
+    }
+
+    String custom() {
+        return text("hx_protonvpn_pause_custom", "Custom");
+    }
+
+    String customHint() {
+        return text("hx_protonvpn_pause_custom_hint", "Minutes");
+    }
+
+    String cancel() {
+        return text("hx_menu_cancel", "Cancel");
+    }
+
+    String duration(int minutes) {
+        if (minutes % MINUTES_PER_HOUR == 0) {
+            final int hours = minutes / MINUTES_PER_HOUR;
+            return (hours == 1) ? text("hx_protonvpn_pause_hour", "%1$d hour", hours)
+                    : text("hx_protonvpn_pause_hours", "%1$d hours", hours);
+        }
+        return (minutes == 1) ? text("hx_protonvpn_pause_minute", "%1$d minute", minutes)
+                : text("hx_protonvpn_pause_minutes", "%1$d minutes", minutes);
+    }
+
+    String pausedUntil(String time) {
+        return text("hx_protonvpn_pause_paused_until", "VPN paused until %1$s", time);
+    }
+
+    String resumeAt(String time) {
+        return text("hx_protonvpn_pause_resume_at", "Resume (auto at %1$s)", time);
+    }
+
+    private String text(String name, String english, Object... arguments) {
+        return MenuStrings.text(this.context, name, english, arguments);
+    }
+
+}

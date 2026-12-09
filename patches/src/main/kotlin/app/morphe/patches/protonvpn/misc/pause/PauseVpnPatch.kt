@@ -1,0 +1,251 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+package app.morphe.patches.protonvpn.misc.pause
+
+import app.morphe.patcher.Match.InstructionMatch
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patches.all.misc.resources.addAppResources
+import app.morphe.patches.all.misc.resources.addResourcesPatch
+import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
+import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.protonPauseVpnExtensionPatch
+import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
+import app.morphe.patches.shared.misc.proton.markPatchApplied
+import app.morphe.patches.shared.misc.smali.descriptor
+import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.adoptChild
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
+
+private const val PAUSE_VPN = "Lapp/hxreborn/extension/protonvpn/pause/PauseVpn;"
+private const val ON_CONNECT = "$PAUSE_VPN->onConnect(Ljava/lang/Object;Ljava/lang/Object;)V"
+private const val ON_RECEIVE =
+    "$PAUSE_VPN->onReceive(Ljava/lang/Object;Landroid/content/Context;Landroid/content/Intent;)V"
+private const val PAUSE_LABEL = "$PAUSE_VPN->pauseLabel()Ljava/lang/String;"
+private const val CONNECT_LABEL = "$PAUSE_VPN->connectLabel(Ljava/lang/String;)Ljava/lang/String;"
+private const val CLICK_ACTION = "$PAUSE_VPN->clickAction(Ljava/lang/Class;)Ljava/lang/Object;"
+private const val USE_EXACT_ALARM_PERMISSION = "android.permission.USE_EXACT_ALARM"
+private const val SCHEDULE_EXACT_ALARM_PERMISSION = "android.permission.SCHEDULE_EXACT_ALARM"
+private const val LAST_SCHEDULE_EXACT_ALARM_SDK = "32"
+private const val STRING = "Ljava/lang/String;"
+private const val SPACER_HEIGHT_DP = 8
+private const val BUTTON_CHANGED_STATIC_MODIFIER = 0x180
+private const val BUTTON_DEFAULT_ENABLED = 0x18
+private const val BUTTON_PARAMETER_COUNT = 7
+private const val CONNECT_WITHOUT_DELEGATE_PARAMETERS = 2
+private const val RESUME_TRIGGER = "Reconnect after pause"
+
+private fun addPauseButton() {
+    val match = ConnectionCardButtonsFingerprint.match()
+    val (_, tagCall, disconnectButton, _, connectText) = match.instructionMatches
+    val (heightCall, spacerCall) = match.instructionMatches.takeLast(2)
+    val modifierType = tagCall.methodReference.returnType
+    val height = descriptor(heightCall.methodReference)
+    val spacer = spacerCall.methodReference
+    val spacerParameters = spacer.parameterTypes.map(CharSequence::toString)
+    val composerType = spacerParameters.single { it != modifierType }
+    val button = disconnectButton.methodReference
+    val buttonFunction = descriptor(button)
+    val parameters = button.parameterTypes.map(CharSequence::toString)
+    if (parameters.size != BUTTON_PARAMETER_COUNT) {
+        throw PatchException("Unexpected button signature $buttonFunction")
+    }
+    val clickType = parameters.single { it != modifierType && it != composerType && it.startsWith("L") && it != STRING }
+
+    val call = match.method.getInstruction<RegisterRangeInstruction>(disconnectButton.index)
+    fun register(parameter: Int) = "v${call.startRegister + parameter}"
+    val changed = register(0)
+    val defaults = register(1)
+    val modifier = register(parameters.indexOf(modifierType))
+    val composer = register(parameters.indexOf(composerType))
+    val text = register(parameters.indexOf(STRING))
+    val onClick = register(parameters.indexOf(clickType))
+    val enabled = register(parameters.indexOf("Z"))
+    val last = register(parameters.lastIndex)
+
+    val connectLabel = match.method.getInstruction<OneRegisterInstruction>(connectText.index).registerA
+    match.method.addInstructions(
+        connectText.index + 1,
+        """
+            invoke-static/range { v$connectLabel .. v$connectLabel }, $CONNECT_LABEL
+            move-result-object v$connectLabel
+        """,
+    )
+
+    match.method.addInstructions(
+        disconnectButton.index + 1,
+        """
+            const/16 $changed, $SPACER_HEIGHT_DP
+            int-to-float $changed, $changed
+            invoke-static { $modifier, $changed }, $height
+            move-result-object $defaults
+            invoke-static { ${spacerParameters.joinToString { if (it == modifierType) defaults else composer }} }, ${descriptor(spacer)}
+            invoke-static { }, $PAUSE_LABEL
+            move-result-object $text
+            const-class $onClick, $clickType
+            invoke-static { $onClick }, $CLICK_ACTION
+            move-result-object $onClick
+            check-cast $onClick, $clickType
+            const/16 $changed, $BUTTON_CHANGED_STATIC_MODIFIER
+            const/16 $defaults, $BUTTON_DEFAULT_ENABLED
+            const/4 $enabled, 0x0
+            invoke-static/range { v${call.startRegister} .. $last }, $buttonFunction
+        """,
+    )
+}
+
+private fun backgroundDelegateRead(method: MutableMethod, call: InstructionMatch, managerType: String): String? {
+    if (call.methodReference.parameterTypes.size == CONNECT_WITHOUT_DELEGATE_PARAMETERS) return null
+    val read = method.getInstruction(call.index - 1)
+    val field = read.getReference<FieldReference>()
+    if (read.opcode != Opcode.IGET_OBJECT || field?.definingClass != managerType) {
+        throw PatchException("No background delegate read before the connect call at ${call.index} in $method")
+    }
+    return descriptor(field)
+}
+
+private fun connectInBackgroundCall(connect: String, delegate: String?) = if (delegate == null) {
+    "invoke-virtual { p0, v1, v0 }, $connect"
+} else {
+    """
+        iget-object v4, p0, $delegate
+        invoke-virtual { p0, v4, v1, v0 }, $connect
+    """
+}
+
+private fun addExactAlarmPermissions() {
+    document("AndroidManifest.xml").use { document ->
+        document.documentElement.apply {
+            adoptChild("uses-permission") { setAttribute("android:name", USE_EXACT_ALARM_PERMISSION) }
+            adoptChild("uses-permission") {
+                setAttribute("android:name", SCHEDULE_EXACT_ALARM_PERMISSION)
+                setAttribute("android:maxSdkVersion", LAST_SCHEDULE_EXACT_ALARM_SDK)
+            }
+        }
+    }
+}
+
+private fun addManagerHooks() {
+    val connect = ConnectionManagerConnectFingerprint.match()
+    val managerType = connect.classDef.type
+    val (_, guestCheck, lastIntentStore) = connect.instructionMatches
+    val guestType = guestCheck.instruction.getReference<TypeReference>()!!.type
+    val lastIntent = lastIntentStore.fieldReference
+    val intentType = lastIntent.type
+    connect.method.addInstructions(0, "invoke-static { p0, p2 }, $ON_CONNECT")
+
+    val trigger = ConnectionCardTriggerFingerprint.match()
+    val (_, _, triggerStore) = trigger.instructionMatches
+    val triggerField = triggerStore.fieldReference
+    val triggerBase = trigger.classDef.superclass
+        ?: throw PatchException("The connection card trigger ${trigger.classDef.type} has no superclass")
+    val disconnect = connectionDisconnectFingerprint(triggerBase).match()
+
+    val smartProtocol = SmartProtocolConnectFingerprint.match()
+    val (toAnyCall, newTrigger, _, triggerEnumRead, triggerConstructorCall) = smartProtocol.instructionMatches
+    val connectCall = smartProtocol.instructionMatches.last()
+    val toAnyConnectIntent = descriptor(toAnyCall.methodReference)
+    val triggerType = newTrigger.instruction.getReference<TypeReference>()!!.type
+    val triggerEnum = descriptor(triggerEnumRead.fieldReference)
+    val triggerConstructor = descriptor(triggerConstructorCall.methodReference)
+    val connectInBackground = descriptor(connectCall.methodReference)
+    val backgroundDelegate = backgroundDelegateRead(smartProtocol.method, connectCall, managerType)
+
+    val toData = descriptor(connectIntentToDataFingerprint(intentType).match().method)
+
+    val receiver = NotificationReceiverFingerprint.match()
+    val receiverType = receiver.classDef.type
+    val managerField = receiver.classDef.fields.single { it.type == managerType }
+    val afterInjection = receiver.instructionMatches.first().index + 1
+    receiver.method.addInstructions(afterInjection, "invoke-static { p0, p1, p2 }, $ON_RECEIVE")
+
+    mutableClassDefBy(PAUSE_VPN).apply {
+        replaceStub("receiverClass", 1, "const-class v0, $receiverType\nreturn-object v0")
+        replaceStub("isGuestHole", 2, "instance-of v0, p0, $guestType\nreturn v0")
+        replaceStub(
+            "lastConnectIntent",
+            2,
+            """
+                check-cast p0, $managerType
+                iget-object v0, p0, ${descriptor(lastIntent)}
+                return-object v0
+            """,
+        )
+        replaceStub(
+            "connectIntentData",
+            2,
+            """
+                check-cast p0, $intentType
+                invoke-static { p0 }, $toData
+                move-result-object v0
+                return-object v0
+            """,
+        )
+        replaceStub(
+            "disconnect",
+            2,
+            """
+                check-cast p0, $managerType
+                sget-object v0, ${descriptor(triggerField)}
+                invoke-virtual { p0, v0 }, ${descriptor(disconnect.method)}
+                return-void
+            """,
+        )
+        replaceStub(
+            "connect",
+            7,
+            """
+                check-cast p0, $managerType
+                check-cast p1, $CONNECT_INTENT_DATA
+                invoke-static { p1 }, $toAnyConnectIntent
+                move-result-object v1
+                new-instance v0, $triggerType
+                const-string v2, "$RESUME_TRIGGER"
+                sget-object v3, $triggerEnum
+                invoke-direct { v0, v3, v2 }, $triggerConstructor
+                ${connectInBackgroundCall(connectInBackground, backgroundDelegate)}
+                return-void
+            """,
+        )
+        replaceStub(
+            "receiverConnectionManager",
+            2,
+            """
+                check-cast p0, $receiverType
+                iget-object v0, p0, ${descriptor(managerField)}
+                return-object v0
+            """,
+        )
+    }
+}
+
+@Suppress("unused")
+val pauseVpnPatch: Patch = patch(
+    name = "Pause VPN",
+    description = "Adds a Pause button to the connection card. The VPN disconnects for the time you pick, " +
+        "then reconnects to the same location.",
+) {
+    compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)
+    dependsOn(patchesSettingsPatch, protonPauseVpnExtensionPatch, addResourcesPatch)
+
+    execute {
+        addAppResources("protonvpn")
+        markPatchApplied(VPN_SETTINGS_CLASS, "pauseVpn", pauseVpnPatch)
+        addExactAlarmPermissions()
+        addPauseButton()
+        addManagerHooks()
+    }
+}

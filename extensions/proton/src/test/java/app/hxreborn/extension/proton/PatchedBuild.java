@@ -365,6 +365,16 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean pauseVpn() {
+            return true;
+        }
+
+        @Implementation
+        public static String pauseVpnName() {
+            return "Pause VPN";
+        }
+
+        @Implementation
         public static boolean unlockLanConnections() {
             return true;
         }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="hx_protonvpn_pause_button">Pause</string>
+  <string name="hx_protonvpn_pause_title">Pause VPN</string>
+  <string name="hx_protonvpn_pause_hint">Disconnects now and reconnects when the time is up.</string>
+  <string name="hx_protonvpn_pause_custom">Custom</string>
+  <string name="hx_protonvpn_pause_custom_hint">Minutes</string>
+  <string name="hx_protonvpn_pause_minute">%1$d minute</string>
+  <string name="hx_protonvpn_pause_minutes">%1$d minutes</string>
+  <string name="hx_protonvpn_pause_hour">%1$d hour</string>
+  <string name="hx_protonvpn_pause_hours">%1$d hours</string>
+  <string name="hx_protonvpn_pause_paused_until">VPN paused until %1$s</string>
+  <string name="hx_protonvpn_pause_resume_at">Resume (auto at %1$s)</string>
+</resources>

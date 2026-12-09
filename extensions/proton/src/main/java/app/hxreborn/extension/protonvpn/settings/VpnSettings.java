@@ -47,6 +47,10 @@ public final class VpnSettings implements AppSettings {
         return false;
     }
 
+    public static boolean pauseVpn() {
+        return false;
+    }
+
     public static boolean unlockLanConnections() {
         return false;
     }
@@ -88,6 +92,10 @@ public final class VpnSettings implements AppSettings {
     }
 
     public static String splitTunnelingRulesName() {
+        return null;
+    }
+
+    public static String pauseVpnName() {
         return null;
     }
 
@@ -179,6 +187,9 @@ public final class VpnSettings implements AppSettings {
         }
         if (enableGuestMode()) {
             icons.put(enableGuestModeName(), PatchesIcons.PERSON);
+        }
+        if (pauseVpn()) {
+            icons.put(pauseVpnName(), PatchesIcons.MORE_TIME);
         }
         return icons;
     }

@@ -158,3 +158,8 @@ internal val protonSplitTunnelingRulesExtensionPatch = patch {
     dependsOn(protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch)
     extendWith("extensions/hxreborn/proton-split-tunneling-rules.mpe")
 }
+
+internal val protonPauseVpnExtensionPatch = patch {
+    dependsOn(protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch, sharedProxyHandlerExtensionPatch)
+    extendWith("extensions/hxreborn/proton-pause-vpn.mpe")
+}
