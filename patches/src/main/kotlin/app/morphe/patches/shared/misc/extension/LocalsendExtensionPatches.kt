@@ -35,3 +35,8 @@ internal val localsendHotspotExtensionPatch = patch {
     dependsOn(localsendSettingsExtensionPatch)
     extendWith("extensions/hxreborn/localsend-hotspot.mpe")
 }
+
+internal val localsendPickerExtensionPatch = patch {
+    dependsOn(localsendCommonExtensionPatch)
+    extendWith("extensions/hxreborn/localsend-picker.mpe")
+}

@@ -66,4 +66,8 @@ public final class AppliedPatches {
         return metadata("hotspotQr", false);
     }
 
+    public static String filePickingName() {
+        return metadata("filePicking", false);
+    }
+
 }

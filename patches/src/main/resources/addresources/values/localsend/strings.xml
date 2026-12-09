@@ -45,4 +45,5 @@
   <string name="hx_localsend_hotspot_failed">Couldn\'t start the hotspot. Turn on Wi-Fi and try again.</string>
   <string name="hx_localsend_hotspot_not_allowed">Allow access to nearby devices and turn on location, then try again.</string>
   <string name="hx_localsend_hotspot_note">The hotspot stops when you press Stop or close LocalSend.</string>
+  <string name="hx_localsend_picker_missing">No app on this device can pick files. Install a file manager and try again.</string>
 </resources>
