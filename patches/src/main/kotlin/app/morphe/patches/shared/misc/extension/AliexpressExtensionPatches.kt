@@ -41,3 +41,8 @@ internal val aliexpressEnableImageSavingExtensionPatch = patch {
     dependsOn(aliexpressSettingsExtensionPatch)
     extendWith("extensions/hxreborn/aliexpress-enable-image-saving.mpe")
 }
+
+internal val aliexpressFloatingNavigationBarExtensionPatch = patch {
+    dependsOn(aliexpressSettingsExtensionPatch, sharedGlassNavigationExtensionPatch)
+    extendWith("extensions/hxreborn/aliexpress-floating-navigation-bar.mpe")
+}

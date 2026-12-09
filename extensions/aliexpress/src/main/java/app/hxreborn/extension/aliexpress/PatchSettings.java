@@ -115,6 +115,10 @@ public final class PatchSettings {
         return "Checked " + DateUtils.formatDateTime(context, time, fields) + ": " + result;
     }
 
+    public static boolean floatingNavigationBar() {
+        return isFeatureEnabled(AppliedPatches.floatingNavigationBar(), AppliedPatches.FLOATING_NAVIGATION_BAR);
+    }
+
     public static boolean removeSponsoredItems() {
         return isFeatureEnabled(AppliedPatches.removeSponsoredItems(), AppliedPatches.REMOVE_SPONSORED_ITEMS);
     }

@@ -222,6 +222,7 @@ SHOWCASE_APPS = [
     "com.tradingview.tradingviewapp",
     "com.michaldrabik.showly2",
     "com.viber.voip",
+    "com.alibaba.aliexpresshd",
     "com.pepperdeals",
 ]
 SHOWCASE_LABELS = {"com.pepperdeals": "the Pepper apps"}

@@ -37,12 +37,19 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
+import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
 
 @SuppressWarnings("deprecation")
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
+
+    private static final String FLOATING_NAVIGATION_BAR_ICON = "hx_aliexpress_ic_floating_navigation";
+
+    private static final String NAVIGATION_BAR_ICON = "hx_aliexpress_ic_tune";
 
     private final Activity activity;
 
@@ -125,6 +132,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     RestartPolicy.LIVE);
         }
         addSection(column, "Browsing", browsing);
+        LinearLayout navigation = this.rows.card();
+        if (AppliedPatches.floatingNavigationBar()) {
+            addNavigationSettings(navigation);
+        }
+        addSection(column, MenuStrings.text(this.activity, "hx_aliexpress_section_navigation", "Navigation"),
+                navigation);
         LinearLayout rewards = this.rows.card();
         if (AppliedPatches.collectDailyCoins()) {
             addSwitch(rewards, "hx_aliexpress_ic_coins", AppliedPatches.collectDailyCoinsName(),
@@ -182,6 +195,26 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         this.rows.patchSwitchRow(card, icon, title, description, PatchSettings.isEnabled(key),
                 setting(key, policy, () -> PatchSettings.isEnabled(key)),
                 (checked) -> PatchSettings.setEnabled(key, checked));
+    }
+
+    private void addNavigationSettings(LinearLayout card) {
+        String key = AppliedPatches.FLOATING_NAVIGATION_BAR;
+        this.rows.patchSwitchRow(card, FLOATING_NAVIGATION_BAR_ICON, AppliedPatches.floatingNavigationBarName(),
+                AppliedPatches.floatingNavigationBarDescription(), PatchSettings.isEnabled(key),
+                setting(key, RestartPolicy.REQUIRED, () -> PatchSettings.isEnabled(key)), (checked) -> {
+                    PatchSettings.setEnabled(key, checked);
+                    card.removeAllViews();
+                    addNavigationSettings(card);
+                });
+        if (PatchSettings.isEnabled(key)) {
+            this.rows.pageRow(card, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
+                    () -> openNavigationBar(this.activity, this, this.style, this.rows));
+        }
+    }
+
+    private static void openNavigationBar(Activity activity, SettingsMenu menu,
+            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style,
+            app.hxreborn.extension.shared.patchesmenu.SettingsRows rows) {
     }
 
     private static String withLastResult(String description, String key) {

@@ -37,6 +37,8 @@ public final class AppliedPatches {
 
     public static final String ENABLE_IMAGE_SAVING = "Enable image saving";
 
+    public static final String FLOATING_NAVIGATION_BAR = "Floating navigation bar";
+
     public static final String REMOVE_PROMOTIONAL_POPUPS = "Remove promotional popups";
 
     public static final String REMOVE_BUNDLE_DEALS = "Remove bundle deals";
@@ -47,18 +49,19 @@ public final class AppliedPatches {
 
     public static final String USE_DAILY_SPIN = "Use daily spin";
 
-    public static final List<String> SWITCH_KEYS = Collections.unmodifiableList(Arrays.asList(REMOVE_SPONSORED_ITEMS,
-            REMOVE_BUNDLE_DEALS, DISABLE_ANALYTICS, DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING,
-            REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS, COLLECT_DAILY_COINS, USE_DAILY_SPIN));
+    public static final List<String> SWITCH_KEYS = Collections
+        .unmodifiableList(Arrays.asList(REMOVE_SPONSORED_ITEMS, REMOVE_BUNDLE_DEALS, DISABLE_ANALYTICS,
+                DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING, REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS,
+                COLLECT_DAILY_COINS, USE_DAILY_SPIN, FLOATING_NAVIGATION_BAR));
 
     private AppliedPatches() {
     }
 
     static List<String> patchNames() {
         return Arrays.asList(collectDailyCoinsName(), disableAnalyticsName(), disableUpdatePromptsName(),
-                enableImageSavingName(), darkThemeName(), gmsCoreSupportName(), removePromotionalPopupsName(),
-                removeBundleDealsName(), removeSponsoredItemsName(), skipSplashPromotionsName(), spoofSignatureName(),
-                useDailySpinName());
+                enableImageSavingName(), darkThemeName(), floatingNavigationBarName(), gmsCoreSupportName(),
+                removePromotionalPopupsName(), removeBundleDealsName(), removeSponsoredItemsName(),
+                skipSplashPromotionsName(), spoofSignatureName(), useDailySpinName());
     }
 
     private static String metadata(String key, boolean description) {
@@ -135,6 +138,18 @@ public final class AppliedPatches {
 
     public static String darkThemeDescription() {
         return description("darkTheme");
+    }
+
+    public static boolean floatingNavigationBar() {
+        return isApplied("floatingNavigationBar");
+    }
+
+    public static String floatingNavigationBarName() {
+        return name("floatingNavigationBar");
+    }
+
+    public static String floatingNavigationBarDescription() {
+        return description("floatingNavigationBar");
     }
 
     public static String gmsCoreSupportName() {

@@ -18,6 +18,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
+import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
@@ -35,7 +36,8 @@ private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/aliexpress/Pat
 private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/AppliedPatches;"
 private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/PatchesMenu;"
 
-private val ICON_NAMES = listOf("coins", "spin", "promotions", "splash", "sponsored", "bundles", "images", "analytics", "updates", "reset", "back")
+private val ICON_NAMES = listOf("coins", "spin", "promotions", "splash", "sponsored", "bundles", "images", "analytics", "updates", "reset", "back") +
+    FLOATING_BAR_ICONS + listOf("floating_navigation", "tune", "blur", "opacity", "labels", "choice")
 
 internal fun markPatchApplied(key: String, patch: Patch) =
     addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)
