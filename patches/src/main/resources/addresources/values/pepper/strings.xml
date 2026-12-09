@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="hx_pepper_filter_categories">Categories</string>
+  <string name="hx_pepper_filter_categories_summary">Hides deals whose main category is in this list.</string>
+  <string name="hx_pepper_filter_hide_expired">Hide expired deals</string>
+  <string name="hx_pepper_filter_hide_expired_summary">Hides deals marked as expired.</string>
+  <string name="hx_pepper_filter_invalid_number">Enter a number.</string>
+  <string name="hx_pepper_filter_keywords">Keywords</string>
+  <string name="hx_pepper_filter_keywords_summary">Hides deals and discussions with these words in the title.</string>
+  <string name="hx_pepper_filter_list_hint">One entry per line.</string>
+  <string name="hx_pepper_filter_max_price">Maximum price</string>
+  <string name="hx_pepper_filter_max_price_summary">Hides deals that cost more.</string>
+  <string name="hx_pepper_filter_members">Members</string>
+  <string name="hx_pepper_filter_members_summary">Hides deals and discussions these members posted.</string>
+  <string name="hx_pepper_filter_min_temperature">Minimum temperature</string>
+  <string name="hx_pepper_filter_min_temperature_summary">Hides deals colder than this.</string>
+  <string name="hx_pepper_filter_no_rules">No rules</string>
+  <string name="hx_pepper_filter_note">Rules ignore letter case. Lists already on screen change after a refresh.</string>
+  <string name="hx_pepper_filter_number_hint">Leave empty to turn this rule off.</string>
+  <string name="hx_pepper_filter_off">Off</string>
+  <string name="hx_pepper_filter_one_rule">1 rule</string>
+  <string name="hx_pepper_filter_online_only">Online deals only</string>
+  <string name="hx_pepper_filter_online_only_summary">Hides in-store and local deals.</string>
+  <string name="hx_pepper_filter_rule_count">%1$d rules</string>
+  <string name="hx_pepper_filter_section">Hide deals</string>
+  <string name="hx_pepper_filter_stores">Stores</string>
+  <string name="hx_pepper_filter_stores_summary">Hides deals from these stores.</string>
+  <string name="hx_pepper_filter_title">Filter deals</string>
+</resources>

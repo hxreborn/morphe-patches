@@ -48,6 +48,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String SECTION_TITLE = "Appearance";
 
+    private static final String FEED_SECTION_TITLE = "Feed";
+
     private static final String ACCENT_ICON = "hx_pepper_ic_accent";
 
     private static final String ACCENT_TITLE = "Accent colour";
@@ -135,6 +137,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             addRuntimePatchRow(appearance, patch);
         }
         addSection(column, SECTION_TITLE, appearance);
+        LinearLayout feed = this.rows.card();
+        addFilterDealsRow(feed, this, () -> refreshContent(this.scroll));
+        addSection(column, FEED_SECTION_TITLE, feed);
         addNavigationSection(column, this);
         if (column.getChildCount() > 0) {
             addResetButton(column);
@@ -166,6 +171,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     private static void addCardDensityRow(LinearLayout card, PatchesSettingsDialogBase menu, Runnable refreshMenu) {
+    }
+
+    private static void addFilterDealsRow(LinearLayout card, PatchesSettingsDialogBase menu, Runnable refreshMenu) {
     }
 
     private static void addNavigationSection(LinearLayout column, PatchesSettingsDialogBase menu) {
