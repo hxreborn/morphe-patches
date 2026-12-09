@@ -186,7 +186,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected Collection<String> extraAppliedPatchNames() {
-        return Arrays.asList(AppliedPatches.sendTextAndClipboardName());
+        return Arrays.asList(AppliedPatches.sendTextAndClipboardName(), AppliedPatches.patchesRowName());
     }
 
     @Override

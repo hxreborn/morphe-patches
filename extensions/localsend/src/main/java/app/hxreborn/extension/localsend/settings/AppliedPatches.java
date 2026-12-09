@@ -54,4 +54,8 @@ public final class AppliedPatches {
         return metadata("sendTextAndClipboard", false);
     }
 
+    public static String patchesRowName() {
+        return metadata("patchesRow", false);
+    }
+
 }

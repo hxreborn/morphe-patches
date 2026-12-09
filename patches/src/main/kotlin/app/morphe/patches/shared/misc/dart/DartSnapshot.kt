@@ -14,6 +14,7 @@ import java.nio.ByteOrder
 private val SNAPSHOT_SYMBOLS = setOf("_kDartIsolateSnapshotData", "_kDartSnapshotData")
 private const val SNAPSHOT_VERSION = "97ff04a728735e6b6b098bdf983faaba"
 private const val COMBINED_SNAPSHOT_VERSION = "0451907c2eaa8467e848c0067bfe8ed4"
+private const val DART_3_11_SNAPSHOT_VERSION = "78da37fed6bf1489361a312568249f3f"
 private const val SNAPSHOT_HEADER_BYTES = 20
 private const val SNAPSHOT_VERSION_BYTES = 32
 private const val SNAPSHOT_LENGTH = 4
@@ -116,7 +117,9 @@ internal class DartSnapshot(private val bytes: ByteArray) {
         if (bytes.readInt(snapshot) != SNAPSHOT_MAGIC || limit > bytes.size || start <= snapshot) {
             throw PatchException("Invalid Dart snapshot header")
         }
-        if (version != SNAPSHOT_VERSION && !combinedSnapshot) throw PatchException("Unsupported Dart snapshot version $version")
+        if (version != SNAPSHOT_VERSION && version != DART_3_11_SNAPSHOT_VERSION && !combinedSnapshot) {
+            throw PatchException("Unsupported Dart snapshot version $version")
+        }
         val features = String(bytes, snapshot + SNAPSHOT_HEADER_BYTES + SNAPSHOT_VERSION_BYTES,
             start - snapshot - SNAPSHOT_HEADER_BYTES - SNAPSHOT_VERSION_BYTES - 1, Charsets.US_ASCII)
         if ("compressed-pointers" !in features.split(' ')) throw PatchException("Dart snapshot requires compressed pointers")
