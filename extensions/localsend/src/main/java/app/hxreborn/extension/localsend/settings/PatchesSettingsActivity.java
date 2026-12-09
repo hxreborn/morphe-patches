@@ -218,7 +218,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return Arrays.asList(AppliedPatches.sendTextAndClipboardName(), AppliedPatches.patchesRowName(),
                 AppliedPatches.hotspotQrName(), AppliedPatches.filePickingName(),
                 AppliedPatches.replaceExistingFilesName(), AppliedPatches.keepScreenOnName(),
-                AppliedPatches.networkAddressesName());
+                AppliedPatches.networkAddressesName(), AppliedPatches.fullIpAddressName());
     }
 
     @Override

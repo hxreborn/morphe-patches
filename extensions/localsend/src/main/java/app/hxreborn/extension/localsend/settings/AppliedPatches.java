@@ -86,4 +86,8 @@ public final class AppliedPatches {
         return metadata("networkAddresses", false);
     }
 
+    public static String fullIpAddressName() {
+        return metadata("fullIpAddress", false);
+    }
+
 }
