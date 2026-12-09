@@ -1324,7 +1324,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "3d8af320f40dd64ccda47de3e5df39569440627c2ea1d4e3ce288e2790f8d5ab",
         ),
-        targets = listOf(AppTarget(version = "7.6.1", versionCode = 838, minSdk = 29)),
+        targets = listOf(
+            AppTarget(version = "7.6.1", versionCode = 838, minSdk = 26),
+            AppTarget(version = "7.7.2", versionCode = 841, minSdk = 26),
+        ),
     )
 
     val MEDICNEET = Compatibility(
