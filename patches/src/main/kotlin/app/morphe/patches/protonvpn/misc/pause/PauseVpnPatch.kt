@@ -85,26 +85,59 @@ private fun addPauseButton() {
         """,
     )
 
+    val spacerArguments = spacerParameters.map { if (it == modifierType) text else composer }
     match.method.addInstructions(
         disconnectButton.index + 1,
-        """
-            const/16 $changed, $SPACER_HEIGHT_DP
-            int-to-float $changed, $changed
-            invoke-static { $modifier, $changed }, $height
-            move-result-object $defaults
-            invoke-static { ${spacerParameters.joinToString { if (it == modifierType) defaults else composer }} }, ${descriptor(spacer)}
-            invoke-static { }, $PAUSE_LABEL
-            move-result-object $text
-            const-class $onClick, $clickType
-            invoke-static { $onClick }, $CLICK_ACTION
-            move-result-object $onClick
-            check-cast $onClick, $clickType
-            const/16 $changed, $BUTTON_CHANGED_STATIC_MODIFIER
-            const/16 $defaults, $BUTTON_DEFAULT_ENABLED
-            const/4 $enabled, 0x0
-            invoke-static/range { v${call.startRegister} .. $last }, $buttonFunction
-        """,
+        pauseButtonSmali(
+            PauseButtonRegisters(changed, defaults, text, onClick, enabled, modifier, last),
+            spacerArguments,
+            PauseButtonCalls(height, descriptor(spacer), buttonFunction, clickType),
+        ),
     )
+}
+
+internal class PauseButtonRegisters(
+    val changed: String,
+    val defaults: String,
+    val text: String,
+    val onClick: String,
+    val enabled: String,
+    val modifier: String,
+    val last: String,
+)
+
+internal class PauseButtonCalls(
+    val height: String,
+    val spacer: String,
+    val button: String,
+    val clickType: String,
+)
+
+internal fun pauseButtonSmali(
+    registers: PauseButtonRegisters,
+    spacerArguments: List<String>,
+    calls: PauseButtonCalls,
+): String = with(registers) {
+    val (firstSpacerArgument, secondSpacerArgument) = spacerArguments
+    """
+        move-object/from16 $changed, $modifier
+        const $defaults, ${SPACER_HEIGHT_DP.toFloat().toRawBits()}
+        invoke-static/range { $changed .. $defaults }, ${calls.height}
+        move-result-object $text
+        move-object/from16 $changed, $firstSpacerArgument
+        move-object/from16 $defaults, $secondSpacerArgument
+        invoke-static/range { $changed .. $defaults }, ${calls.spacer}
+        invoke-static { }, $PAUSE_LABEL
+        move-result-object $text
+        const-class $onClick, ${calls.clickType}
+        invoke-static/range { $onClick .. $onClick }, $CLICK_ACTION
+        move-result-object $onClick
+        check-cast $onClick, ${calls.clickType}
+        const/16 $changed, $BUTTON_CHANGED_STATIC_MODIFIER
+        const/16 $defaults, $BUTTON_DEFAULT_ENABLED
+        const/16 $enabled, 0x0
+        invoke-static/range { $changed .. $last }, ${calls.button}
+    """
 }
 
 private fun backgroundDelegateRead(method: MutableMethod, call: InstructionMatch, managerType: String): String? {
