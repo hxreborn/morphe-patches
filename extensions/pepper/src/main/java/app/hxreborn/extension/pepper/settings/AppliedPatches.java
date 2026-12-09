@@ -33,7 +33,7 @@ final class AppliedPatches {
             "disableTrackingVendors", "enableDebugMenu", "filterDeals", "floatingNavigationBar", "keepEventIcon",
             "localKeywordAlerts", "material3LoadingIndicator", "material3Switches", MATERIAL_YOU_ACCENT,
             "openDealLinksDirectly", "randomizeHardwareId", "removeAds", "removeDealLinkIdentifiers", "showEventIcons",
-            "skipConsentScreen", "unlockTierIcons"));
+            "showPriceWithShipping", "skipConsentScreen", "unlockTierIcons"));
 
     private AppliedPatches() {
     }
