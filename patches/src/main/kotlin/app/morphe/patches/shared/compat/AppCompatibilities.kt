@@ -2536,6 +2536,17 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "3.1.0", versionCode = 1053, minSdk = 26)),
     )
 
+    val TORALABS_APK_EXTRACTOR = Compatibility(
+        name = "Apk Extractor",
+        packageName = "com.toralabs.apkextractor",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x0063B3,
+        signatures = setOf(
+            "2313780964665e41bea67ef127d11eb74630c63b1fa1c071e4c6620ff35e7f60",
+        ),
+        targets = listOf(AppTarget(version = "6.0.2", versionCode = 60, minSdk = 21)),
+    )
+
     val TRADINGVIEW = Compatibility(
         name = "TradingView",
         packageName = "com.tradingview.tradingviewapp",
