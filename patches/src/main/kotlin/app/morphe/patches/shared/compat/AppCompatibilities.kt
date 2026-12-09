@@ -913,7 +913,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "7ea799fb96bbbe7cc574ce4667a75dcb96291fe8cf5d61f31d053d4f28aea3fa",
         ),
-        targets = listOf(AppTarget(version = "3.8.0", versionCode = 237, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "3.8.0", versionCode = 237, minSdk = 24),
+            AppTarget(version = "4.0.1", versionCode = 255, minSdk = 24),
+        ),
     )
 
     val FORUS = Compatibility(
