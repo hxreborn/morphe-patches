@@ -41,6 +41,7 @@ NON_DEX_PACKAGES = {
     "tech.coddy.coddyapp",
 }
 UNCHECKED_PACKAGES = {
+    "app.threesome.dating",
     "com.biobird.exvee",
     "com.community.oneroom",
     "com.darinsoft.vimo",
@@ -457,15 +458,17 @@ def parse_patch_log(log, exit_code):
     applied = sorted(set(re.findall(r"^INFO: Applied: (.+)$", log, re.M)))
     failed = sorted(set(re.findall(r"^ERROR: Failed: (.+)$", log, re.M)))
     skipped = sorted(set(re.findall(r"^INFO: Skipping disabled: (.+) \(default\)$", log, re.M)))
+    caught = sorted(set(re.findall(r"^WARNING: (.*Failed to match the fingerprint.*)$", log, re.M)))
     reasons = {name: OBJECT_HASH.sub("", reason).strip() for name, reason in PATCH_FAILURE.findall(log)}
     errors = "\n".join(line.strip() for line in log.splitlines() if line.startswith("SEVERE") or "Exception" in line)
-    return {"applied": applied, "failed": failed, "skipped": skipped, "reasons": reasons, "exit": exit_code,
+    return {"applied": applied, "failed": failed, "skipped": skipped, "caught": caught, "reasons": reasons, "exit": exit_code,
             "tail": "" if exit_code == 0 else errors[-1500:]}
 
 
-def patch_check(apk, ctx, workdir):
+def patch_check(apk, ctx, workdir, patches):
     java = shutil.which("java")
-    args = [java, "-jar", ctx["cli"], "patch", "-p", ctx["mpp"], "-f",
+    enabled = [arg for name in patches for arg in ("-e", name)]
+    args = [java, "-jar", ctx["cli"], "patch", "-p", ctx["mpp"], "-f", *enabled,
             "-o", str(workdir / "patched.apk"), "-t", str(workdir / "cli-tmp"), str(apk)]
     try:
         done = subprocess.run(args, capture_output=True, text=True, timeout=PATCH_TIMEOUT)
@@ -490,7 +493,7 @@ def verify(app, version, sources, ctx):
     if play.get("version") and compare(play["version"], version) == 0:
         facts = mark_checks(app, {k: v for k, v in play.items() if k != "path"}, version, set(app["signatures"]))
         if ctx.get("cli"):
-            facts["patch_check"] = patch_check(Path(play["path"]), ctx, Path(play["path"]).parent)
+            facts["patch_check"] = patch_check(Path(play["path"]), ctx, Path(play["path"]).parent, app["patches"])
         return [facts]
     order = [s for s in ("github", "fdroid", "aptoide", "apkpure", "apkmirror", "uptodown", "apkcombo")
              if s in sources and compare(sources[s].get("version"), version) == 0]
@@ -502,7 +505,7 @@ def verify(app, version, sources, ctx):
             facts["source"] = source
             mark_checks(app, facts, version, reference)
             if ctx.get("cli") and facts["package_ok"] and facts["version_ok"]:
-                facts["patch_check"] = patch_check(Path(facts["path"]), ctx, workdir)
+                facts["patch_check"] = patch_check(Path(facts["path"]), ctx, workdir, app["patches"])
             attempts.append(facts)
             if facts["package_ok"] and facts["version_ok"] and facts["cert_ok"] is not False:
                 break
@@ -601,10 +604,12 @@ def readiness(app, record):
     check = checks[0]
     if check.get("error"):
         return "patch check error"
-    expected = set(app["patches"]) - set(check["skipped"])
+    expected = set(app["patches"])
     applied = set(check["applied"])
     if check["failed"]:
         return f"needs work: {len(check['failed'])} failed"
+    if check.get("caught"):
+        return f"needs work: {len(check['caught'])} fingerprints missed"
     if check["exit"]:
         return f"patch run failed (exit {check['exit']})"
     if not expected <= applied:

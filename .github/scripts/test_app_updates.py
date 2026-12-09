@@ -183,7 +183,15 @@ assert "- [ ] Device check" in clean_body and "not reached" not in clean_body an
 assert "Remove Friends of Friends tab" not in clean_body, clean_body
 newer_bundle_body = app_updates.issue_body({**bereal_app, "patches": [*BEREAL_PATCHES, "Added after the checked bundle"]}, clean_record)
 assert "- [ ] Added after the checked bundle not in the checked bundle\n" in newer_bundle_body and "Device check" not in newer_bundle_body, newer_bundle_body
-assert app_updates.readiness({"patches": BEREAL_PATCHES}, {"status": "update", "candidate": "3.99.1", "verification": clean_record["verification"]}) == "ready"
+assert app_updates.readiness({"patches": BEREAL_PATCHES}, {"status": "update", "candidate": "3.99.1", "verification": clean_record["verification"]}) == "needs work: 1 not applied"
+enabled_check = app_updates.parse_patch_log(clean_log.replace("INFO: Skipping disabled: Remove Friends of Friends tab (default)", "INFO: Applied: Remove Friends of Friends tab")
+                                            + "\nINFO: Applied: Save friends' BeReals\nINFO: Applied: Show friends' posts before posting\n", 0)
+enabled_record = {"candidate": "3.99.1", "verification": {"3.99.1": [{**bereal_record["verification"]["3.99.1"][0], "patch_check": enabled_check}]}}
+assert app_updates.readiness({"patches": BEREAL_PATCHES}, {"status": "update", "candidate": "3.99.1", "verification": enabled_record["verification"]}) == "ready"
+caught_check = {**enabled_check, **app_updates.parse_patch_log("WARNING: Skipped the hxreborn patches section: Failed to match the fingerprint: app.morphe.patches.duolingo.misc.settings.SupportSectionFingerprint@4bd96e90\n", 0)}
+caught_check["applied"] = enabled_check["applied"]
+caught_record = {"candidate": "3.99.1", "verification": {"3.99.1": [{**bereal_record["verification"]["3.99.1"][0], "patch_check": caught_check}]}}
+assert app_updates.readiness({"patches": BEREAL_PATCHES}, {"status": "update", "candidate": "3.99.1", "verification": caught_record["verification"]}) == "needs work: 1 fingerprints missed"
 crash_check = app_updates.parse_patch_log("INFO: Applied: Back up memories\nSEVERE: Exception in thread main\n", 1)
 crash_body = app_updates.issue_body(bereal_app, {"candidate": "3.99.1", "verification": {"3.99.1": [{**bereal_record["verification"]["3.99.1"][0], "patch_check": crash_check}]}})
 assert "### Failure\n\n<details open>" in crash_body and "| Patch | Error |" not in crash_body and "fails to apply" not in crash_body, crash_body
