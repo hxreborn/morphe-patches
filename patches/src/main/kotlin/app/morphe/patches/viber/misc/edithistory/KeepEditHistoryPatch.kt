@@ -27,11 +27,16 @@ import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
 import app.morphe.patches.viber.shared.EDIT_INFO
 import app.morphe.patches.viber.shared.MESSAGE_ENTITY
 import app.morphe.patches.viber.shared.markPatchApplied
+import app.morphe.util.findInstructionIndicesReversedOrThrow
+import app.morphe.util.indexOfFirstInstructionReversed
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/viber/chats/EditHistory;"
 private const val ACTIVITY = "Landroid/app/Activity;"
@@ -202,7 +207,7 @@ private fun captureEdits() {
 
 private fun addMenuItem() {
     val menu = MessageMenuFingerprint.match()
-    val registration = menu.instructionMatches.last()
+    val registrationMethod = menu.instructionMatches.last().instruction.getReference<MethodReference>()!!
     val item = MessageInfoMenuItemFingerprint.instructionMatches
     val titleCall = item[TITLE_CALL_FILTER].instruction.getReference<MethodReference>()!!
     val menuField = item[MENU_READ_FILTER].instruction.getReference<FieldReference>()!!
@@ -255,16 +260,30 @@ private fun addMenuItem() {
         """,
     )
 
-    val registrationCall = registration.instruction as FiveRegisterInstruction
-    menu.method.addInstructions(
-        registration.index + 1,
-        """
-            move-object/from16 t0, v${registrationCall.registerE}
-            iget t0, t0, ${descriptor(orderField)}
-            move-object/from16 t1, v${registrationCall.registerC}
-            invoke-virtual {t1, t0}, ${menuClass.type}->$ADD_ITEM_METHOD(I)V
-        """,
-    )
+    val itemType = MessageInfoMenuItemFingerprint.classDef.type
+    val itemRegistrations = menu.method.findInstructionIndicesReversedOrThrow {
+        opcode == Opcode.INVOKE_VIRTUAL && getReference<MethodReference>() == registrationMethod
+    }.filter { index ->
+        val listener = menu.method.getInstruction<FiveRegisterInstruction>(index).registerE
+        val listenerCreation = menu.method.indexOfFirstInstructionReversed(index) {
+            opcode == Opcode.NEW_INSTANCE && (this as OneRegisterInstruction).registerA == listener
+        }
+        listenerCreation >= 0 &&
+            menu.method.getInstruction<Instruction>(listenerCreation).getReference<TypeReference>()?.type == itemType
+    }
+    if (itemRegistrations.isEmpty()) throw PatchException("No Message info registration in ${menuClass.type}")
+    itemRegistrations.forEach { index ->
+        val registrationCall = menu.method.getInstruction<FiveRegisterInstruction>(index)
+        menu.method.addInstructions(
+            index + 1,
+            """
+                move-object/from16 t0, v${registrationCall.registerE}
+                iget t0, t0, ${descriptor(orderField)}
+                move-object/from16 t1, v${registrationCall.registerC}
+                invoke-virtual {t1, t0}, ${menuClass.type}->$ADD_ITEM_METHOD(I)V
+            """,
+        )
+    }
     MessageMenuClickFingerprint.method.addInstructions(
         0,
         """

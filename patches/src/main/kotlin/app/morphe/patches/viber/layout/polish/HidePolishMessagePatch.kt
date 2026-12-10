@@ -25,7 +25,7 @@ val hidePolishMessagePatch: Patch = patch(
     execute {
         markPatchApplied("hidePolishMessage", hidePolishMessagePatch)
         PolishMessagesFlagFingerprint.match().apply {
-            val (_, _, flagValue) = instructionMatches
+            val flagValue = instructionMatches.last()
             val register = method.getInstruction<OneRegisterInstruction>(flagValue.index).registerA
             method.addInstruction(
                 flagValue.index + 1,
