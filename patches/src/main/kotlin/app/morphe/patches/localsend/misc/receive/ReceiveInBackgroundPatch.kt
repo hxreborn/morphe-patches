@@ -107,7 +107,7 @@ private fun holdTaskInBackgroundOnFinish(hostActivityName: String) {
 val receiveInBackgroundPatch: Patch = patch(
     name = "Receive with screen off",
     description = "Adds a quick settings tile that keeps LocalSend receiving files with the screen off for a " +
-        "set time. A running session shows a notification with its stop time, Stop now and Add 10 min.",
+        "set time. A running session shows a notification with its stop time plus Stop now and Add 10 min.",
 ) {
     compatibleWith(AppCompatibilities.LOCALSEND)
     availability(requireStandardInstall)

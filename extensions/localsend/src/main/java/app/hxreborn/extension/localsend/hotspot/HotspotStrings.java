@@ -38,13 +38,13 @@ final class HotspotStrings {
 
     String idle() {
         return text("hx_localsend_hotspot_idle",
-                "Starts a Wi-Fi hotspot on this phone. The other device scans the code to join, "
-                        + "then you send files in LocalSend.");
+                "Starts a Wi-Fi hotspot on this phone. The other device scans the code to join. "
+                        + "Then you send files in LocalSend.");
     }
 
     String scan() {
         return text("hx_localsend_hotspot_scan",
-                "Scan this code with the other device's camera, then open LocalSend on both devices.");
+                "Scan this code with the other device's camera. Then open LocalSend on both devices.");
     }
 
     String start() {
@@ -77,7 +77,7 @@ final class HotspotStrings {
 
     String notAllowed() {
         return text("hx_localsend_hotspot_not_allowed",
-                "Allow access to nearby devices and turn on location, then try again.");
+                "Allow access to nearby devices and turn on location. Then try again.");
     }
 
     String note() {

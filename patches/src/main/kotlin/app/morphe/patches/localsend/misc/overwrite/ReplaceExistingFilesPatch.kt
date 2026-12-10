@@ -43,7 +43,7 @@ private fun ByteArray.replaceExistingFiles() {
 val replaceExistingFilesPatch: Patch = patch(
     name = "Overwrite files with same name",
     description = "Saves a received file over a file with the same name instead of adding a number to its name. " +
-        "Applies to the Downloads folder and other folders on the phone's storage, not to a folder picked with " +
+        "Applies to the Downloads folder and other folders on the phone's storage but not to a folder picked with " +
         "the system file manager.",
     default = false,
 ) {

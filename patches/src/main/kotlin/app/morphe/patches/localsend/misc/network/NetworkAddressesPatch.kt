@@ -26,7 +26,7 @@ private const val NETWORK_ACTIVITY = "app.hxreborn.extension.localsend.network.N
 val networkAddressesPatch: Patch = patch(
     name = "Show all network addresses",
     description = "Adds a row in hxreborn patches that lists each address of this device with its port and " +
-        "network name, and a copy button.",
+        "network name. Each address has a copy button.",
 ) {
     compatibleWith(AppCompatibilities.LOCALSEND)
     availability(requireStandardInstall)

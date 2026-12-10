@@ -46,7 +46,7 @@ private fun fileProviderAuthority() = document("AndroidManifest.xml").use { mani
 val receivedFilesNotificationPatch: Patch = patch(
     name = "Notify on received files",
     description = "Shows a notification when a file arrives while LocalSend is closed. " +
-        "Tapping it opens the file, or LocalSend for gallery photos and several files.",
+        "Tapping it opens the file. Gallery photos and several files open LocalSend.",
 ) {
     compatibleWith(AppCompatibilities.LOCALSEND)
     dependsOn(localsendReceivedFilesExtensionPatch, addResourcesPatch, patchesSettingsPatch)

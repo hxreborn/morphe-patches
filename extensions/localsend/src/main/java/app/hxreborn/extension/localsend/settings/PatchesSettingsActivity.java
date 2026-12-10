@@ -106,7 +106,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         this.rows.patchSwitchRow(card, "hx_localsend_ic_receive", name,
                 MenuStrings.patchDescription(this, name,
                         "Adds a quick settings tile that receives files with the screen off. "
-                                + "A notification shows the stop time, Stop now and Add 10 min."),
+                                + "A notification shows the stop time plus Stop now and Add 10 min."),
                 enabled, setting(PatchSettings.RECEIVE_IN_BACKGROUND, RestartPolicy.LIVE,
                         () -> PatchSettings.receiveInBackground(this)),
                 this::setReceiveInBackground);
@@ -153,13 +153,14 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private void addNetworkAddressesRow(LinearLayout card) {
         this.rows.pageRow(card, "hx_localsend_ic_network",
                 text("hx_localsend_menu_network", "Show all network addresses"),
-                text("hx_localsend_menu_network_description", "Shows this device's addresses, port and network names."),
+                text("hx_localsend_menu_network_description",
+                        "Shows this device's addresses with their port and network names."),
                 () -> startActivity(new Intent().setClassName(this, NETWORK_ACTIVITY)));
     }
 
     private void addHotspotRow(LinearLayout card) {
         this.rows.pageRow(card, "hx_localsend_ic_hotspot",
-                text("hx_localsend_menu_hotspot", "Share over hotspot, no Wi-Fi needed"),
+                text("hx_localsend_menu_hotspot", "Share over hotspot"),
                 text("hx_localsend_menu_hotspot_description",
                         "Starts a hotspot and shows a code the other device scans to join."),
                 () -> startActivity(new Intent().setClassName(this, HOTSPOT_ACTIVITY)));

@@ -72,7 +72,7 @@ private fun ByteArray.putAddressesOnSeparateLines(stringsByPoolOffset: Map<Int, 
 @Suppress("unused")
 val fullIpAddressPatch: Patch = patch(
     name = "Show full IP addresses",
-    description = "Shows each IP address of this device in full, one per line, on the Receive tab.",
+    description = "Shows each IP address of this device in full on the Receive tab with one address per line.",
 ) {
     compatibleWith(AppCompatibilities.LOCALSEND)
     dependsOn(patchesSettingsPatch)

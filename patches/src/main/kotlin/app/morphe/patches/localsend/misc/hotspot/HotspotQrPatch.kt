@@ -52,9 +52,9 @@ private fun Document.declareHotspotComponents() {
 
 @Suppress("unused")
 val hotspotQrPatch: Patch = patch(
-    name = "Share over hotspot, no Wi-Fi needed",
-    description = "Adds a row in hxreborn patches that starts a Wi-Fi hotspot and shows a QR code. " +
-        "The other device scans it to join, then both send files without a router.",
+    name = "Share over hotspot",
+    description = "Starts a hotspot on this phone and shows a QR code that the other device scans to join. " +
+        "Two phones then share files where there is no Wi-Fi network.",
 ) {
     compatibleWith(AppCompatibilities.LOCALSEND)
     availability(requireStandardInstall)

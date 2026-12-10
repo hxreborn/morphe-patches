@@ -66,7 +66,7 @@ final class ReceiveStrings {
 
     String notificationDetails(String until) {
         return String.format(Locale.ROOT, text("hx_localsend_receive_details",
-                "Stops at %1$s. Accepts files from favorites, or from anyone when Quick Save is on."), until);
+                "Stops at %1$s. Accepts files from favorites or from anyone when Quick Save is on."), until);
     }
 
     String stop() {
