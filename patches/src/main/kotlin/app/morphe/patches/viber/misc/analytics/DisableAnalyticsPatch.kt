@@ -24,7 +24,8 @@ private val ADID_COLLECTION_SITES = 2..2
 @Suppress("unused")
 val disableAnalyticsPatch: Patch = patch(
     name = "Disable analytics",
-    description = "Stops Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data.",
+    description = "Stops Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending " +
+        "usage data, and stops Meta Audience Network from starting with the app.",
 ) {
     compatibleWith(AppCompatibilities.VIBER)
     dependsOn(spoofSignaturePatch, patchesSettingsPatch)
@@ -32,6 +33,7 @@ val disableAnalyticsPatch: Patch = patch(
         markPatchApplied("disableAnalytics", disableAnalyticsPatch)
         TrackerAllowedFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disableAnalytics()Z")
         SnapKitInitFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disableAnalytics()Z")
+        AudienceNetworkInitFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disableAnalytics()Z")
         FirebaseSessionsEnabledFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disableAnalytics()Z")
         CrashlyticsEnabledFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disableAnalytics()Z")
         TrackerConsentFingerprint.match().apply {

@@ -51,7 +51,7 @@
   <string name="hx_patch_name_start_folder">Start folder</string>
   <string name="hx_patch_name_unfiled_chats">Unfiled chats</string>
   <string name="hx_patch_description_disable_ai_features">Removes AI and inline Translate.</string>
-  <string name="hx_patch_description_disable_analytics">Stops Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data.</string>
+  <string name="hx_patch_description_disable_analytics">Stops Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data, and stops Meta Audience Network from starting with the app.</string>
   <string name="hx_patch_description_disable_update_prompts">Stops the Google Play update dialog, the suggested and required upgrade dialogs and the update request on links this version can\'t open. Viber\'s servers can still stop serving an old version.</string>
   <string name="hx_patch_description_disappearing_media_privacy">Stops screenshot alerts and opening reports for disappearing messages. Opening reports resume once you read a newer message in that chat.</string>
   <string name="hx_patch_description_enable_viber_plus_features">Enables Viber Plus app icons and the typing privacy switch. The Plus badge and Invisible Mode need a paid subscription.</string>

@@ -62,6 +62,18 @@ internal object SnapKitInitFingerprint : Fingerprint(
     parameters = listOf(),
 )
 
+internal object AudienceNetworkInitFingerprint : Fingerprint(
+    definingClass = "Lcom/facebook/ads/internal/dynamicloading/DynamicLoaderFactory;",
+    name = "initialize",
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/content/Context;",
+        "Lcom/facebook/ads/internal/settings/MultithreadedBundleWrapper;",
+        "Lcom/facebook/ads/AudienceNetworkAds\$InitListener;",
+        "Z",
+    ),
+)
+
 internal object FirebaseSessionsEnabledFingerprint : Fingerprint(
     returnType = "Ljava/lang/Boolean;",
     filters = listOf(string("firebase_sessions_enabled")),
