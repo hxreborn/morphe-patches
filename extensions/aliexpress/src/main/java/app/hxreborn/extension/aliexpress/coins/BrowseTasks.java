@@ -178,7 +178,7 @@ final class BrowseTasks {
         reportProgress(task.progressAfter(0));
         int runs = Math.min(task.remaining, MAX_RUNS_PER_TASK);
         for (int run = 0; run < runs && this.failure == null; run++) {
-            int collected = complete(task.instanceId);
+            int collected = complete(task);
             if (collected < 0) {
                 return;
             }
@@ -290,35 +290,23 @@ final class BrowseTasks {
         return null;
     }
 
-    private int complete(String instanceId) {
+    private int complete(BrowseTask task) {
         String idemId = String.valueOf(System.currentTimeMillis());
-        Object opened = RewardRequests.requestInFront(AppliedPatches.COLLECT_DAILY_COINS, TASK_API, taskApiVersion(),
-                taskParameters(instanceId, idemId), this.scene.asac);
-        if (opened instanceof RequestFailure requestFailure) {
-            recordRequestFailure(requestFailure);
-            return -1;
-        }
-        JSONObject task = BrowseTaskReplies.openedTask(opened);
-        if (task == null) {
-            if (!BrowseTaskReplies.taskCompleted(opened)) {
-                this.failure = TASK_REJECTED;
+        String sceneId = this.scene.id;
+        String asac = this.scene.asac;
+        if (task.needsCountdown) {
+            JSONObject opened = openTaskAndAwaitCountdown(task.instanceId, idemId);
+            if (opened == null) {
+                return -1;
             }
-            return -1;
+            sceneId = opened.optString("sceneId");
+            asac = opened.optString("asac", "");
+            if (asac.isEmpty()) {
+                asac = this.scene.asac;
+            }
         }
-        try {
-            Thread.sleep(task.optInt("duration") * MS_PER_SECOND + COUNTDOWN_MARGIN_MS);
-        } catch (InterruptedException ex) {
-            Thread.currentThread().interrupt();
-            this.failure = COUNTDOWN_INTERRUPTED;
-            Log.w(PatchSettings.LOG_TAG, this.failure, ex);
-            return -1;
-        }
-        String asac = task.optString("asac", "");
-        if (asac.isEmpty()) {
-            asac = this.scene.asac;
-        }
-        HashMap<String, String> parameters = taskParameters(instanceId, idemId);
-        parameters.put("sceneId", task.optString("sceneId"));
+        HashMap<String, String> parameters = taskParameters(task.instanceId, idemId);
+        parameters.put("sceneId", sceneId);
         parameters.put("asac", asac);
         Object completion = RewardRequests.requestInFront(AppliedPatches.COLLECT_DAILY_COINS, COMPLETE_API,
                 completeApiVersion(), parameters, asac);
@@ -331,6 +319,31 @@ final class BrowseTasks {
             this.failure = TASK_REJECTED;
         }
         return collected;
+    }
+
+    private JSONObject openTaskAndAwaitCountdown(String instanceId, String idemId) {
+        Object opened = RewardRequests.requestInFront(AppliedPatches.COLLECT_DAILY_COINS, TASK_API, taskApiVersion(),
+                taskParameters(instanceId, idemId), this.scene.asac);
+        if (opened instanceof RequestFailure requestFailure) {
+            recordRequestFailure(requestFailure);
+            return null;
+        }
+        JSONObject task = BrowseTaskReplies.openedTask(opened);
+        if (task == null) {
+            if (!BrowseTaskReplies.taskCompleted(opened)) {
+                this.failure = TASK_REJECTED;
+            }
+            return null;
+        }
+        try {
+            Thread.sleep(task.optInt("duration") * MS_PER_SECOND + COUNTDOWN_MARGIN_MS);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            this.failure = COUNTDOWN_INTERRUPTED;
+            Log.w(PatchSettings.LOG_TAG, this.failure, ex);
+            return null;
+        }
+        return task;
     }
 
     private void recordRequestFailure(RequestFailure failure) {

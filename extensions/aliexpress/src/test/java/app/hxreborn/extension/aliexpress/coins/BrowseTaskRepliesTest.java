@@ -35,6 +35,10 @@ public class BrowseTaskRepliesTest {
 
     private static final String TIMED_BROWSE = "{\\\"componentType\\\":\\\"app\\\",\\\"time\\\":15}";
 
+    private static final String PAGE_BROWSE = "{\\\"componentType\\\":\\\"page\\\",\\\"time\\\":1}";
+
+    private static final String NO_BEHAVIOR = "{}";
+
     private static final String LINK = "{\\\"url\\\":\\\"https://example.invalid\\\"}";
 
     private static final String PRODUCT_CLICKS = "{\\\"url\\\":\\\"https://m.aliexpress.com/p/coin-index/"
@@ -64,6 +68,24 @@ public class BrowseTaskRepliesTest {
         Assert.assertEquals(4, tasks.get(0).remaining);
         Assert.assertEquals(BrowseTask.class, tasks.get(0).getClass());
         Assert.assertEquals(1, tasks.get(1).remaining);
+    }
+
+    @Test
+    public void pageBrowseTaskIsListedAsTimedBrowse() {
+        List<BrowseTask> tasks = BrowseTaskReplies.openTasks(taskList(material("103", 0, PAGE_BROWSE, 0, 1, 0)));
+
+        Assert.assertEquals(1, tasks.size());
+        Assert.assertTrue(tasks.get(0).needsCountdown);
+    }
+
+    @Test
+    public void checkInTaskIsListedWithoutCountdown() {
+        List<BrowseTask> tasks = BrowseTaskReplies.openTasks(taskList(material("104", 15, NO_BEHAVIOR, 0, 1, 0),
+                material("105", 15, NO_BEHAVIOR, 1, 1, 2)));
+
+        Assert.assertEquals(1, tasks.size());
+        Assert.assertEquals("104", tasks.get(0).instanceId);
+        Assert.assertFalse(tasks.get(0).needsCountdown);
     }
 
     @Test
@@ -115,7 +137,7 @@ public class BrowseTaskRepliesTest {
     @Test
     public void tasksWithoutATimedBrowseAreSkipped() {
         List<BrowseTask> tasks = BrowseTaskReplies.openTasks(taskList(material("201", 26, LINK, 0, 2, 0),
-                material("202", 0, LINK, 0, 1, 0), material("203", 15, "{}", 0, 1, 0)));
+                material("202", 0, LINK, 0, 1, 0), material("203", 30, LINK, 0, 1, 0)));
 
         Assert.assertTrue(tasks.isEmpty());
     }

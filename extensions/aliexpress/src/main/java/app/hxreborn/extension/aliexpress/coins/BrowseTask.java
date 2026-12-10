@@ -32,12 +32,15 @@ class BrowseTask {
 
     final int joinedRounds;
 
+    final boolean needsCountdown;
+
     private final String title;
 
     private final int roundLimit;
 
-    BrowseTask(String instanceId, JSONObject material) {
+    BrowseTask(String instanceId, JSONObject material, boolean needsCountdown) {
         this.instanceId = instanceId;
+        this.needsCountdown = needsCountdown;
         this.title = material.optString("mainTitle").trim();
         this.joinedRounds = material.optInt("timesJoined");
         this.roundLimit = material.optInt("timesLimit");
