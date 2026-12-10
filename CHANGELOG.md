@@ -1,3 +1,10 @@
+## [1.103.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.102.0...v1.103.0-dev.1) (2026-12-10)
+
+### New Features
+
+* **Proton VPN - Pause VPN:** count down time left on Resume button ([4d1f1fe](https://github.com/hxreborn/morphe-patches/commit/4d1f1fedd467325979d63a4504ca553a274ede3f))
+* **Proton VPN - Pause VPN:** start default pause with one tap ([0744bd4](https://github.com/hxreborn/morphe-patches/commit/0744bd4358dbe45d13448d814e9511d381f8494b))
+
 ## [1.102.0](https://github.com/hxreborn/morphe-patches/compare/v1.101.0...v1.102.0) (2026-12-10)
 
 ### Bug Fixes

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.102.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**757 patches** across **244 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.103.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**757 patches** across **244 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -3264,7 +3264,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="proton-vpn-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers. |
 | <a id="proton-vpn-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/MaterialSwitchesPatch.kt) | Adds check and close icons to switches. |
-| <a id="proton-vpn-pause-vpn"></a>[**Pause VPN**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/pause/PauseVpnPatch.kt) | Adds a Pause button to the connection card. The VPN disconnects for the time you pick, then reconnects to the same location. |
+| <a id="proton-vpn-pause-vpn"></a>[**Pause VPN**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/pause/PauseVpnPatch.kt) | Adds a Pause button to the connection card. A tap disconnects for the default time and a long press offers other times. The VPN reconnects to the same location when the time is up. |
 | <a id="proton-vpn-remove-server-change-delay"></a>[**Remove server change delay**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/delay/RemoveServerChangeDelayPatch.kt) | Removes the wait between server changes on free plans. |
 | <a id="proton-vpn-show-free-server-locations"></a>[**Show free server locations**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/freeservers/ShowFreeServerLocationsPatch.kt) | Lists free server locations in Countries and Search and connects to the one you pick. Applies only to free plans. |
 | <a id="proton-vpn-split-tunneling-rules"></a>[**Split tunneling rules**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/splittunneling/SplitTunnelingRulesPatch.kt) | Adds category and keyword rules that include or exclude matching apps in split tunneling, new installs included. Reconnect to apply a change. |
@@ -3295,7 +3295,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-f-droid-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="proton-vpn-f-droid-hide-upgrade-promotions"></a>**Hide upgrade promotions** | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers. |
 | <a id="proton-vpn-f-droid-material-3-switches"></a>**Material 3 switches** | Adds check and close icons to switches. |
-| <a id="proton-vpn-f-droid-pause-vpn"></a>**Pause VPN** | Adds a Pause button to the connection card. The VPN disconnects for the time you pick, then reconnects to the same location. |
+| <a id="proton-vpn-f-droid-pause-vpn"></a>**Pause VPN** | Adds a Pause button to the connection card. A tap disconnects for the default time and a long press offers other times. The VPN reconnects to the same location when the time is up. |
 | <a id="proton-vpn-f-droid-remove-server-change-delay"></a>**Remove server change delay** | Removes the wait between server changes on free plans. |
 | <a id="proton-vpn-f-droid-show-free-server-locations"></a>**Show free server locations** | Lists free server locations in Countries and Search and connects to the one you pick. Applies only to free plans. |
 | <a id="proton-vpn-f-droid-split-tunneling-rules"></a>**Split tunneling rules** | Adds category and keyword rules that include or exclude matching apps in split tunneling, new installs included. Reconnect to apply a change. |
