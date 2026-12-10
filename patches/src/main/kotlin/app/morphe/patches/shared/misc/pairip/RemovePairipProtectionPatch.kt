@@ -16,6 +16,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.ALOA,
         AppCompatibilities.ANYTRACKER,
         AppCompatibilities.ARDUINODROID,
+        AppCompatibilities.AT_THEME_STUDIO,
         AppCompatibilities.AUDIOBOOK_UNLIMITED,
         AppCompatibilities.AUDIOLAB,
         AppCompatibilities.BANGLA_CALENDAR,

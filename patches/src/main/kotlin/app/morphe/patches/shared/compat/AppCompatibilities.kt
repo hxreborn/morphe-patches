@@ -193,6 +193,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val AT_THEME_STUDIO = Compatibility(
+        name = "AT Theme Studio",
+        packageName = "com.at.studio",
+        apkFileType = ApkFileType.XAPK_REQUIRED,
+        appIconColor = 0x7659F2,
+        signatures = setOf(
+            "f9151fa206dddd75b42e90ac9443556645cbea9024eae1bf1b5e3e82eeafab14",
+        ),
+        targets = listOf(AppTarget(version = "1.2.0", versionCode = 13, minSdk = 33)),
+    )
+
     val ATHAN = Compatibility(
         name = "Athan",
         packageName = "com.athan",
