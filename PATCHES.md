@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.103.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**757 patches** across **244 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.103.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**759 patches** across **245 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -306,6 +306,21 @@
 | Patch | Details |
 |---|---|
 | <a id="arduinodroid-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/arduinodroid/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium features, removes ads and removes flashing limits. |
+
+---
+
+## AT Theme Studio (com.at.studio)
+
+<img src="https://publicmetadata.co.uk/com.at.studio" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.2.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="at-theme-studio-unlock-pro-plus"></a>[**Unlock Pro Plus**](patches/src/main/kotlin/app/morphe/patches/atstudio/misc/premium/UnlockProPlusPatch.kt) | Unlocks Pro and Pro Plus themes, widgets, wallpapers, volume panels and unlock animations, plus Depth Lock Screen, Dynamic Wallpaper, Now Bar and Fluid notifications. |
 
 ---
 
@@ -1962,6 +1977,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="localsend-fix-file-and-folder-picker"></a>[**Fix file and folder picker**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/picker/FilePickingPatch.kt) | Fixes picking files and folders on phones whose file manager returns incomplete file details or refuses permanent access. Shows a message instead of crashing when no file manager is installed. |
+| <a id="localsend-keep-received-file-prompt-open"></a>[**Keep received file prompt open**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/openfile/KeepOpenFilePromptPatch.kt) | Keeps the Open file prompt on screen after a Quick Save until you close it. LocalSend closes it after 5 seconds without this patch. |
 | <a id="localsend-keep-screen-on-during-transfers"></a>[**Keep screen on during transfers**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/awake/KeepScreenOnPatch.kt) | Keeps the screen on while LocalSend sends or receives files. |
 | <a id="localsend-notify-on-received-files"></a>[**Notify on received files**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/received/ReceivedFilesNotificationPatch.kt) | Shows a notification when a file arrives while LocalSend is closed. Tapping it opens the file. Gallery photos and several files open LocalSend. |
 | <a id="localsend-overwrite-files-with-same-name"></a>[**Overwrite files with same name**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/overwrite/ReplaceExistingFilesPatch.kt) | Saves a received file over a file with the same name instead of adding a number to its name. Applies to the Downloads folder and other folders on the phone's storage but not to a folder picked with the system file manager. |
@@ -4037,13 +4053,13 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 29.6.0.0 | 29.3.1.0 |
+| 29.8.1.0 | 29.6.0.0 |
 | :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="viber-disable-ai-features"></a>[**Disable AI features**](patches/src/main/kotlin/app/morphe/patches/viber/layout/ai/DisableAiFeaturesPatch.kt) | Removes AI and inline Translate. |
-| <a id="viber-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/viber/misc/analytics/DisableAnalyticsPatch.kt) | Stops Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data. |
+| <a id="viber-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/viber/misc/analytics/DisableAnalyticsPatch.kt) | Stops Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data, and stops Meta Audience Network from starting with the app. |
 | <a id="viber-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/viber/misc/updates/DisableUpdatePromptsPatch.kt) | Stops the Google Play update dialog, the suggested and required upgrade dialogs and the update request on links this version can't open. Viber's servers can still stop serving an old version. |
 | <a id="viber-disappearing-media-privacy"></a>[**Disappearing media privacy**](patches/src/main/kotlin/app/morphe/patches/viber/layout/mediaprivacy/DisappearingMediaPrivacyPatch.kt) | Stops screenshot alerts and opening reports for disappearing messages. Opening reports resume once you read a newer message in that chat. |
 | <a id="viber-enable-viber-plus-features"></a>[**Enable Viber Plus features**](patches/src/main/kotlin/app/morphe/patches/viber/misc/premium/UnlockViberPlusPatch.kt) | Enables Viber Plus app icons and the typing privacy switch. The Plus badge and Invisible Mode need a paid subscription. |

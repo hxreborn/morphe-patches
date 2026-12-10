@@ -1,3 +1,19 @@
+## [1.103.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.103.0-dev.1...v1.103.0-dev.2) (2026-12-10)
+
+### Bug Fixes
+
+* **MovieBox TV - Fix quality selection:** show subtitles again ([d374f97](https://github.com/hxreborn/morphe-patches/commit/d374f9732b05d8db61aa48f81da59a8abdb2b523)), closes [#1395](https://github.com/hxreborn/morphe-patches/issues/1395)
+
+### New Features
+
+* **AT Theme Studio - Unlock Pro Plus:** unlock themes and widgets ([9046870](https://github.com/hxreborn/morphe-patches/commit/90468701ed5a1e659a8d2335355dd4dd3c99c5e1))
+* **LocalSend - Keep received file prompt open:** drop Close countdown ([7494d7e](https://github.com/hxreborn/morphe-patches/commit/7494d7eacc49cf8cbde3d54191f062870905b617)), closes [#1404](https://github.com/hxreborn/morphe-patches/issues/1404)
+* **Viber - Disable analytics:** stop Meta Audience Network at launch ([1d11114](https://github.com/hxreborn/morphe-patches/commit/1d11114e0a6fc5f04ba2928d17866c841c4c4fd7)), closes [#1399](https://github.com/hxreborn/morphe-patches/issues/1399)
+
+### Updated App Support
+
+* **Viber:** add support for `29.8.1.0` ([7a1b664](https://github.com/hxreborn/morphe-patches/commit/7a1b66464a43f6d9c6338e92b701d7970a99b823))
+
 ## [1.103.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.102.0...v1.103.0-dev.1) (2026-12-10)
 
 ### New Features

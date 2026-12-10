@@ -71,6 +71,8 @@ body:
         - "ArduinoDroid 9.7.6"
         - "ArduinoDroid 9.8.0"
         - "ArduinoDroid (another version, type it below)"
+        - "AT Theme Studio 1.2.0"
+        - "AT Theme Studio (another version, type it below)"
         - "Athan 11.0.8"
         - "Athan 11.0.9"
         - "Athan (another version, type it below)"
@@ -623,8 +625,8 @@ body:
         - "UPTCL (another version, type it below)"
         - "USA VPN 1.176"
         - "USA VPN (another version, type it below)"
-        - "Viber 29.3.1.0"
         - "Viber 29.6.0.0"
+        - "Viber 29.8.1.0"
         - "Viber (another version, type it below)"
         - "Video Editor 1.631.200.I"
         - "Video Editor (another version, type it below)"
@@ -700,11 +702,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.103.0-dev.2"
         - "1.103.0-dev.1"
         - "1.102.0-dev.5"
         - "1.102.0-dev.4"
         - "1.102.0-dev.3"
-        - "1.102.0-dev.2"
         - "1.102.0"
         - "Older than these"
         # /generated
@@ -806,6 +808,7 @@ body:
         - "Arc Player \u00b7 Remove rating prompts"
         - "Arc Player \u00b7 Unlock premium"
         - "ArduinoDroid \u00b7 Unlock premium"
+        - "AT Theme Studio \u00b7 Unlock Pro Plus"
         - "Athan \u00b7 Dark theme"
         - "Athan \u00b7 Disable tracking"
         - "Athan \u00b7 GmsCore support"
@@ -1172,6 +1175,7 @@ body:
         - "LingoDeer \u00b7 Skip sign-in prompt"
         - "LingoDeer \u00b7 Unlock premium"
         - "LocalSend \u00b7 Fix file and folder picker"
+        - "LocalSend \u00b7 Keep received file prompt open"
         - "LocalSend \u00b7 Keep screen on during transfers"
         - "LocalSend \u00b7 Notify on received files"
         - "LocalSend \u00b7 Overwrite files with same name"
