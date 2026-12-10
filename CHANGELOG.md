@@ -1,3 +1,9 @@
+## [1.102.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.102.0-dev.2...v1.102.0-dev.3) (2026-12-10)
+
+### Bug Fixes
+
+* **AliExpress - Floating navigation bar:** apply to AppGallery 8.180.1 ([866adb0](https://github.com/hxreborn/morphe-patches/commit/866adb0381a47b0a6686b4a97c0b04ee84623057))
+
 ## [1.102.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.102.0-dev.1...v1.102.0-dev.2) (2026-12-10)
 
 ### Bug Fixes
