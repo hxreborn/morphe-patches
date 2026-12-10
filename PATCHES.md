@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.102.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**756 patches** across **244 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.102.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**757 patches** across **244 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -315,8 +315,8 @@
 
 **Supported versions:**
 
-| 11.0.8 |
-| :---: |
+| 11.0.8 | 11.0.9 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -835,7 +835,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.04 | 8.22.05 |
+| 8.22.05 | 8.23.02 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1038,8 +1038,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1510,8 +1510,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2144,6 +2144,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="monet-launcher-increase-displayed-cards-limit"></a>[**Increase displayed cards limit**](patches/src/main/kotlin/app/morphe/patches/monet/layout/cards/IncreaseCardLimitPatch.kt) | Raises the Displayed cards maximum of media rows from 20 to 100. |
 | <a id="monet-launcher-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/monet/misc/premium/UnlockPremiumPatch.kt) | Unlocks Monet Premium. |
 
 ---
@@ -2294,8 +2295,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2718,8 +2719,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2755,8 +2756,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2792,8 +2793,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2829,8 +2830,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3049,8 +3050,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3101,8 +3102,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3649,7 +3650,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.992 | 1.1002 |
+| 1.1002 | 1.1003 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3697,7 +3698,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.70.0 | 3.72.0 |
+| 3.72.0 | 3.73.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3795,8 +3796,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 26.6.1-120585 | 26.6.2-121046 | 26.7.1-123008 |
-| :---: | :---: | :---: |
+| 26.7.1-123008 | 26.7.2-123554 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3858,8 +3859,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 14.0.2 |
-| :---: |
+| 14.0.2 | 14.0.3 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3901,7 +3902,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 441.0.0.185329 | 443.0.0.186294 |
+| 443.0.0.186294 | 445.0.0.187228 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3979,8 +3980,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.4.4 |
-| :---: |
+| 1.4.4 | 1.4.5 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4036,7 +4037,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 🧪&nbsp;29.6.0.0 | 29.3.1.0 |
+| 29.6.0.0 | 29.3.1.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -4114,8 +4115,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 2.8.1 |
-| :---: |
+| 2.8.1 | 2.8.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4145,7 +4146,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 5.2.1 | 5.2.2 |
+| 5.2.2 | 5.2.4 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -4191,8 +4192,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 2.3.0 |
-| :---: |
+| 2.3.0 | 2.3.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4269,7 +4270,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 11.43.4 | 11.44.0 |
+| 11.44.0 | 11.45.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -4317,8 +4318,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 2026.11.6 |
-| :---: |
+| 2026.11.6 | 2026.11.7 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4348,8 +4349,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 7.28.86.1 |
-| :---: |
+| 7.28.86.1 | 7.29.52.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4396,7 +4397,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 5.2.1_20261110 | 5.2.2_20261124 |
+| 5.2.2_20261124 | 5.2.3_20261208 |
 | :---: | :---: |
 
 | Patch | Details |
