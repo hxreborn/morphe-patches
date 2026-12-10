@@ -1,3 +1,9 @@
+## [1.102.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.102.0-dev.4...v1.102.0-dev.5) (2026-12-10)
+
+### Bug Fixes
+
+* **LocalSend - Share over hotspot:** shorten patch name ([9f3d7cd](https://github.com/hxreborn/morphe-patches/commit/9f3d7cd736ba7ba2dd09c196c8cf3a91f5de55b1))
+
 ## [1.102.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.102.0-dev.3...v1.102.0-dev.4) (2026-12-10)
 
 ### Bug Fixes

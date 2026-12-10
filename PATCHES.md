@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.102.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**757 patches** across **244 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.102.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**757 patches** across **244 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1963,14 +1963,14 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="localsend-fix-file-and-folder-picker"></a>[**Fix file and folder picker**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/picker/FilePickingPatch.kt) | Fixes picking files and folders on phones whose file manager returns incomplete file details or refuses permanent access. Shows a message instead of crashing when no file manager is installed. |
 | <a id="localsend-keep-screen-on-during-transfers"></a>[**Keep screen on during transfers**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/awake/KeepScreenOnPatch.kt) | Keeps the screen on while LocalSend sends or receives files. |
-| <a id="localsend-notify-on-received-files"></a>[**Notify on received files**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/received/ReceivedFilesNotificationPatch.kt) | Shows a notification when a file arrives while LocalSend is closed. Tapping it opens the file, or LocalSend for gallery photos and several files. |
-| <a id="localsend-overwrite-files-with-same-name"></a>[**Overwrite files with same name**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/overwrite/ReplaceExistingFilesPatch.kt) | Saves a received file over a file with the same name instead of adding a number to its name. Applies to the Downloads folder and other folders on the phone's storage, not to a folder picked with the system file manager. |
+| <a id="localsend-notify-on-received-files"></a>[**Notify on received files**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/received/ReceivedFilesNotificationPatch.kt) | Shows a notification when a file arrives while LocalSend is closed. Tapping it opens the file. Gallery photos and several files open LocalSend. |
+| <a id="localsend-overwrite-files-with-same-name"></a>[**Overwrite files with same name**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/overwrite/ReplaceExistingFilesPatch.kt) | Saves a received file over a file with the same name instead of adding a number to its name. Applies to the Downloads folder and other folders on the phone's storage but not to a folder picked with the system file manager. |
 | <a id="localsend-patches-menu-in-settings"></a>[**Patches menu in Settings**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/settings/PatchesRowPatch.kt) | Adds a "hxreborn patches" row to LocalSend's Settings tab that opens the patches menu. |
-| <a id="localsend-receive-with-screen-off"></a>[**Receive with screen off**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/receive/ReceiveInBackgroundPatch.kt) | Adds a quick settings tile that keeps LocalSend receiving files with the screen off for a set time. A running session shows a notification with its stop time, Stop now and Add 10 min. |
-| <a id="localsend-share-over-hotspot-no-wi-fi-needed"></a>[**Share over hotspot, no Wi-Fi needed**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/hotspot/HotspotQrPatch.kt) | Adds a row in hxreborn patches that starts a Wi-Fi hotspot and shows a QR code. The other device scans it to join, then both send files without a router. |
+| <a id="localsend-receive-with-screen-off"></a>[**Receive with screen off**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/receive/ReceiveInBackgroundPatch.kt) | Adds a quick settings tile that keeps LocalSend receiving files with the screen off for a set time. A running session shows a notification with its stop time plus Stop now and Add 10 min. |
+| <a id="localsend-share-over-hotspot"></a>[**Share over hotspot**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/hotspot/HotspotQrPatch.kt) | Starts a hotspot on this phone and shows a QR code that the other device scans to join. Two phones then share files where there is no Wi-Fi network. |
 | <a id="localsend-share-text-and-clipboard"></a>[**Share text and clipboard**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/send/SendTextPatch.kt) | Adds Send with LocalSend to the text selection menu and Send clipboard to the app icon menu. Both open LocalSend with the text ready to send. |
-| <a id="localsend-show-all-network-addresses"></a>[**Show all network addresses**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/network/NetworkAddressesPatch.kt) | Adds a row in hxreborn patches that lists each address of this device with its port and network name, and a copy button. |
-| <a id="localsend-show-full-ip-addresses"></a>[**Show full IP addresses**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/address/FullIpAddressPatch.kt) | Shows each IP address of this device in full, one per line, on the Receive tab. |
+| <a id="localsend-show-all-network-addresses"></a>[**Show all network addresses**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/network/NetworkAddressesPatch.kt) | Adds a row in hxreborn patches that lists each address of this device with its port and network name. Each address has a copy button. |
+| <a id="localsend-show-full-ip-addresses"></a>[**Show full IP addresses**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/address/FullIpAddressPatch.kt) | Shows each IP address of this device in full on the Receive tab with one address per line. |
 
 ---
 

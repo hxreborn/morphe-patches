@@ -700,11 +700,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.102.0-dev.5"
         - "1.102.0-dev.4"
         - "1.102.0-dev.3"
         - "1.102.0-dev.2"
         - "1.102.0-dev.1"
-        - "1.101.1-dev.2"
         - "1.101.0"
         - "Older than these"
         # /generated
@@ -1177,7 +1177,7 @@ body:
         - "LocalSend \u00b7 Overwrite files with same name"
         - "LocalSend \u00b7 Patches menu in Settings"
         - "LocalSend \u00b7 Receive with screen off"
-        - "LocalSend \u00b7 Share over hotspot, no Wi-Fi needed"
+        - "LocalSend \u00b7 Share over hotspot"
         - "LocalSend \u00b7 Share text and clipboard"
         - "LocalSend \u00b7 Show all network addresses"
         - "LocalSend \u00b7 Show full IP addresses"
