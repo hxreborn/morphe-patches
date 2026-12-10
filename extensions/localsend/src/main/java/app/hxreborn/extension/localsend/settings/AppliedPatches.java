@@ -54,6 +54,14 @@ public final class AppliedPatches {
         return metadata("sendTextAndClipboard", false);
     }
 
+    public static boolean keepOpenFilePrompt() {
+        return metadata("keepOpenFilePrompt", false) != null;
+    }
+
+    public static String keepOpenFilePromptName() {
+        return metadata("keepOpenFilePrompt", false);
+    }
+
     public static String patchesRowName() {
         return metadata("patchesRow", false);
     }

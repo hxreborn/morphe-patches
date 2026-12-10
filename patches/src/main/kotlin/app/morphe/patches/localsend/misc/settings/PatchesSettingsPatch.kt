@@ -44,6 +44,7 @@ private val ICONS = arrayOf(
     "hx_localsend_ic_text.xml",
     "hx_localsend_ic_clipboard.xml",
     "hx_localsend_ic_tile.xml",
+    "hx_localsend_ic_pin.xml",
 )
 
 internal fun markPatchApplied(key: String, patch: Patch) = addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch, withDescription = false)
