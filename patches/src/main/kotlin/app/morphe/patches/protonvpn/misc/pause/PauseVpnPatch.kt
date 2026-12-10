@@ -22,6 +22,7 @@ import app.morphe.patches.shared.misc.extension.protonPauseVpnExtensionPatch
 import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.markPatchApplied
 import app.morphe.patches.shared.misc.smali.descriptor
+import app.morphe.patches.shared.misc.smali.forwardStub
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.adoptChild
 import com.android.tools.smali.dexlib2.Opcode
@@ -35,7 +36,8 @@ private const val ON_CONNECT = "$PAUSE_VPN->onConnect(Ljava/lang/Object;Ljava/la
 private const val ON_RECEIVE =
     "$PAUSE_VPN->onReceive(Ljava/lang/Object;Landroid/content/Context;Landroid/content/Intent;)V"
 private const val PAUSE_COUNTDOWN = "Lapp/hxreborn/extension/protonvpn/pause/PauseCountdown;"
-private const val PAUSE_LABEL = "$PAUSE_VPN->pauseLabel()Ljava/lang/String;"
+private const val PAUSE_VPN_ROWS = "Lapp/hxreborn/extension/protonvpn/pause/PauseVpnRows;"
+private const val PREPARE_PAUSE_BUTTON = "$PAUSE_VPN->preparePauseButton()Ljava/lang/String;"
 private const val CONNECT_LABEL = "$PAUSE_VPN->connectLabel(Ljava/lang/String;)Ljava/lang/String;"
 private const val CLICK_ACTION = "$PAUSE_VPN->clickAction(Ljava/lang/Class;)Ljava/lang/Object;"
 private const val USE_EXACT_ALARM_PERMISSION = "android.permission.USE_EXACT_ALARM"
@@ -128,7 +130,7 @@ internal fun pauseButtonSmali(
         move-object/from16 $changed, $firstSpacerArgument
         move-object/from16 $defaults, $secondSpacerArgument
         invoke-static/range { $changed .. $defaults }, ${calls.spacer}
-        invoke-static { }, $PAUSE_LABEL
+        invoke-static { }, $PREPARE_PAUSE_BUTTON
         move-result-object $text
         const-class $onClick, ${calls.clickType}
         invoke-static/range { $onClick .. $onClick }, $CLICK_ACTION
@@ -309,8 +311,8 @@ private fun addCountdownState() {
 @Suppress("unused")
 val pauseVpnPatch: Patch = patch(
     name = "Pause VPN",
-    description = "Adds a Pause button to the connection card. The VPN disconnects for the time you pick, " +
-        "then reconnects to the same location.",
+    description = "Adds a Pause button to the connection card. A tap disconnects for the default time and a long " +
+        "press offers other times. The VPN reconnects to the same location when the time is up.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)
     dependsOn(patchesSettingsPatch, protonPauseVpnExtensionPatch, addResourcesPatch)
@@ -322,5 +324,6 @@ val pauseVpnPatch: Patch = patch(
         addPauseButton()
         addCountdownState()
         addManagerHooks()
+        forwardStub(VPN_SETTINGS_CLASS, "addPauseVpnRows", PAUSE_VPN_ROWS)
     }
 }

@@ -44,7 +44,28 @@ final class PauseStrings {
     }
 
     String hint() {
-        return text("hx_protonvpn_pause_hint", "Disconnects now and reconnects when the time is up.");
+        return text("hx_protonvpn_pause_hint", "Tap a time to disconnect now. The VPN reconnects when it runs out.");
+    }
+
+    String defaultTitle() {
+        return text("hx_protonvpn_pause_default_title", "Default pause");
+    }
+
+    String defaultHint() {
+        return text("hx_protonvpn_pause_default_hint",
+                "A tap on Pause disconnects for this time. Hold Pause to pick another.");
+    }
+
+    String defaultBadge() {
+        return text("hx_protonvpn_pause_default", "Default");
+    }
+
+    String makeDefault() {
+        return text("hx_protonvpn_pause_make_default", "Make it the default");
+    }
+
+    String set() {
+        return text("hx_protonvpn_pause_set", "Set");
     }
 
     String custom() {

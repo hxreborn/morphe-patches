@@ -20,8 +20,8 @@
  */
 package app.hxreborn.extension.protonvpn.pause;
 
-interface PauseAction {
+interface DurationChoice {
 
-    void pause(int minutes);
+    void chosen(int minutes);
 
 }

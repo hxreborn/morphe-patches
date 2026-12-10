@@ -28,6 +28,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
+import android.view.HapticFeedbackConstants;
 import android.widget.Toast;
 import app.morphe.extension.shared.Utils;
 
@@ -54,7 +55,8 @@ public final class PauseVpn {
         }
     }
 
-    public static String pauseLabel() {
+    public static String preparePauseButton() {
+        PauseButtonPress.attach(PatchContext.resumedActivity());
         final Context context = Utils.getContext();
         return (context != null) ? new PauseStrings(context).button() : "Pause";
     }
@@ -106,14 +108,20 @@ public final class PauseVpn {
         Toast.makeText(context, new PauseStrings(context).pausedFor(minutes), Toast.LENGTH_LONG).show();
     }
 
-    private static void showPicker() {
+    private static void onPauseClick() {
         final Activity activity = PatchContext.resumedActivity();
         final Object manager = connectionManager;
         if (activity == null || manager == null) {
-            Log.w(VpnSettings.LOG_TAG, "No screen or connection manager for the pause picker");
+            Log.w(VpnSettings.LOG_TAG, "No screen or connection manager for the pause button");
             return;
         }
-        PauseDialog.show(activity, (minutes) -> pause(activity.getApplicationContext(), manager, minutes));
+        final Context context = activity.getApplicationContext();
+        if (!PauseButtonPress.isLongPress()) {
+            pause(context, manager, new PauseDefaults(context).defaultMinutes());
+            return;
+        }
+        activity.getWindow().getDecorView().performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+        PauseDialog.show(activity, PauseDialogMode.PAUSE, (minutes) -> pause(context, manager, minutes));
     }
 
     static Class<?> receiverClass() {
@@ -148,7 +156,7 @@ public final class PauseVpn {
 
         @Override
         protected Object handle(Method method, Object[] args) {
-            showPicker();
+            onPauseClick();
             return null;
         }
 
