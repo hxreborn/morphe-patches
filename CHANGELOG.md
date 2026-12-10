@@ -1,3 +1,25 @@
+## [1.102.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.102.0-dev.1...v1.102.0-dev.2) (2026-12-10)
+
+### Bug Fixes
+
+* **imo - Remove chat protection:** copy and forward Privacy Chat texts ([506603d](https://github.com/hxreborn/morphe-patches/commit/506603dbf12eda5e8ff50ae5ec402f990e0eb2b0))
+* **LocalSend - Patches menu in Settings:** work with any patch selection ([8dd9f09](https://github.com/hxreborn/morphe-patches/commit/8dd9f099fc10a93a86a1ca5642dd27de06a3269d))
+
+### New Features
+
+* **imo:** add support for imo HD ([3640b8c](https://github.com/hxreborn/morphe-patches/commit/3640b8c233baea2c652289b4bdcc414c7a858b81)), closes [#1391](https://github.com/hxreborn/morphe-patches/issues/1391)
+* **LocalSend - Fix file and folder picker:** stop errors on phones, TVs ([2f7dce9](https://github.com/hxreborn/morphe-patches/commit/2f7dce9ed3d85fd4d70d091d483ef90508c4951e))
+* **LocalSend - Keep screen on during transfers:** stop screen timeout ([3d8a2e6](https://github.com/hxreborn/morphe-patches/commit/3d8a2e6cdc8af207ed9744e2fd5b4040dc640304))
+* **LocalSend - Notify on received files:** open file from notification ([1954a8f](https://github.com/hxreborn/morphe-patches/commit/1954a8f7abdb9ded84cf64da8bf2c7dd23b22b13))
+* **LocalSend - Overwrite files with same name:** skip numbered copies ([9a4bdd5](https://github.com/hxreborn/morphe-patches/commit/9a4bdd5cf9e5d339eaa9ccb76559868f4713b25d))
+* **LocalSend - Patches menu in Settings:** add hxreborn patches row ([38c5bd7](https://github.com/hxreborn/morphe-patches/commit/38c5bd795967511c13c7da8600847e872f2cb117))
+* **LocalSend - Receive with screen off:** add tile and stop-time notice ([cb5ef81](https://github.com/hxreborn/morphe-patches/commit/cb5ef818812220dfc0f857eeac9dc00da47297bb))
+* **LocalSend - Share over hotspot, no Wi-Fi needed:** add join QR code ([47f5191](https://github.com/hxreborn/morphe-patches/commit/47f51916cd1c9763c9f0e7ad3ae32b473749160e))
+* **LocalSend - Share text and clipboard:** add menu entry and shortcut ([0d9bf67](https://github.com/hxreborn/morphe-patches/commit/0d9bf67b0e0e7d2e81cb2be59334b89f73b5d677))
+* **LocalSend - Show all network addresses:** list port and interface ([657db57](https://github.com/hxreborn/morphe-patches/commit/657db5761f64c8d1e6ecc392823ab952d0b201f7))
+* **LocalSend - Show full IP addresses:** replace [#tags](https://github.com/hxreborn/morphe-patches/issues/tags) on Receive tab ([a1f4aef](https://github.com/hxreborn/morphe-patches/commit/a1f4aef1fa195decf2d8e445fd666f0cdb10e486))
+* **Perplexity:** hide mode and voice buttons separately ([53b8a27](https://github.com/hxreborn/morphe-patches/commit/53b8a2737e1614669bb9b9c0f6b12455e070a0b1)), closes [#1390](https://github.com/hxreborn/morphe-patches/issues/1390)
+
 ## [1.102.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.101.1-dev.2...v1.102.0-dev.1) (2026-12-09)
 
 ### Bug Fixes

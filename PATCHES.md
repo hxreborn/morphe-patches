@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.102.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**745 patches** across **242 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.102.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**756 patches** across **244 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1635,6 +1635,51 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## imo HD (com.imo.android.imoimhd)
+
+<img src="https://publicmetadata.co.uk/com.imo.android.imoimhd" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2026.10.1048 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="imo-hd-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
+| <a id="imo-hd-allow-sending-apk-files"></a>**Allow sending APK files** | Adds the Apps option to the chat file menu for sending installed apps as APK files. |
+| <a id="imo-hd-allow-story-recording-during-calls"></a>**Allow story recording during calls** | Allows recording and posting stories while a call is active. |
+| <a id="imo-hd-disable-analytics"></a>**Disable analytics** | Blocks usage statistics sent to imo, AppsFlyer, Firebase and Facebook, and the advertising ID upload. |
+| <a id="imo-hd-disable-update-check"></a>**Disable update check** | Removes the forced update screen and the update prompts. |
+| <a id="imo-hd-enable-burn-after-read-messages"></a>**Enable burn-after-read messages** | Adds the burn-after-read option to voice messages in private and group chats. |
+| <a id="imo-hd-enable-chat-search-results"></a>**Enable chat search results** | Adds a results list to in-chat search. |
+| <a id="imo-hd-enable-jump-to-first-unread"></a>**Enable jump to first unread** | Jumps to the first unread chat when the Chats tab is double-tapped. |
+| <a id="imo-hd-enable-message-translation"></a>**Enable message translation** | Enables translating received messages. |
+| <a id="imo-hd-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
+| <a id="imo-hd-hide-voice-club-tab"></a>**Hide Voice Club tab** | Removes the Voice Club tab from the home screen. |
+| <a id="imo-hd-hide-ads"></a>**Hide ads** | Removes splash, chat list, story and end-of-call ads, and skips the ad consent form. |
+| <a id="imo-hd-hide-invite-prompts"></a>**Hide invite prompts** | Hides the invite friends dialog, the invite entry in the chat list, the call sharing banner and the Invite to Official imo dialog for unregistered numbers. |
+| <a id="imo-hd-keep-screen-on-while-recording"></a>**Keep screen on while recording** | Keeps the screen on while recording a voice message. |
+| <a id="imo-hd-prevent-screenshot-detection"></a>**Prevent screenshot detection** | Stops chats and calls from reporting screenshots and screen recordings to the other person. |
+| <a id="imo-hd-raise-gif-size-limit"></a>**Raise GIF size limit** | Raises the size limit on GIFs picked for custom stickers to 100 MB. |
+| <a id="imo-hd-raise-time-machine-erase-limit"></a>**Raise Time Machine erase limit** | Raises the limit on messages erased at once with Time Machine to 1000. |
+| <a id="imo-hd-raise-channel-video-limit"></a>**Raise channel video limit** | Raises the length limit on videos posted to a channel to 24 hours. |
+| <a id="imo-hd-raise-media-sending-limit"></a>**Raise media sending limit** | Raises the limit on photos, videos and files sent at once to 100 and the size of each photo and video to 3 GB. |
+| <a id="imo-hd-remove-chat-protection"></a>**Remove chat protection** | Allows copying, sharing, forwarding and downloading messages in chats with chat privacy or Time Machine turned on. |
+| <a id="imo-hd-remove-contact-selection-limit"></a>**Remove contact selection limit** | Raises the limit on contacts selected for iBubble close friends, Family Guard invites and group calls to 999. Experimental. |
+| <a id="imo-hd-remove-forwarding-restrictions"></a>**Remove forwarding restrictions** | Allows forwarding disappearing and view-once text messages. |
+| <a id="imo-hd-remove-premium-entry"></a>**Remove premium entry** | Removes the imo Premium entry from the Me page. |
+| <a id="imo-hd-remove-screenshot-restriction"></a>**Remove screenshot restriction** | Allows screenshots and screen recording in chats, calls, media and profiles. |
+| <a id="imo-hd-remove-story-notification-limit"></a>**Remove story notification limit** | Removes the 5 minute spacing between story notifications from 18:00 to 23:59. |
+| <a id="imo-hd-remove-story-video-limit"></a>**Remove story video limit** | Removes the length limit on story videos picked from the gallery or recorded. |
+| <a id="imo-hd-send-long-messages"></a>**Send long messages** | Sends text longer than 2000 characters as consecutive messages. Raises the chat input limit to 10000 characters. Privacy Chat messages are cut at 2000 characters. |
+| <a id="imo-hd-show-full-profile-photos"></a>**Show full profile photos** | Opens profile photos in full size when their owner restricts it. |
+| <a id="imo-hd-show-invisible-friends-in-contacts"></a>**Show invisible friends in contacts** | Adds the Invisible Friends entry to the contacts list. Requires at least one invisible friend. |
+| <a id="imo-hd-spoof-signature"></a>**Spoof signature** | Restores phone verification by call when signing in and lets the app get its push token. |
+| <a id="imo-hd-unlock-premium"></a>**Unlock premium** | Unlocks imo Premium. |
+
+---
+
 ## Infinite Painter (com.brakefield.painter)
 
 <img src="https://publicmetadata.co.uk/com.brakefield.painter" width="48" height="48" align="top" alt="">
@@ -1902,6 +1947,30 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="lingodeer-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="lingodeer-skip-sign-in-prompt"></a>[**Skip sign-in prompt**](patches/src/main/kotlin/app/morphe/patches/lingodeer/misc/signin/SkipSignInPromptPatch.kt) | Opens lessons past the second unit without an account. |
 | <a id="lingodeer-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/lingodeer/misc/premium/UnlockPremiumPatch.kt) | Unlocks every course, lesson and practice mode. |
+
+---
+
+## LocalSend (org.localsend.localsend_app)
+
+<img src="https://publicmetadata.co.uk/org.localsend.localsend_app" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.19.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="localsend-fix-file-and-folder-picker"></a>[**Fix file and folder picker**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/picker/FilePickingPatch.kt) | Fixes picking files and folders on phones whose file manager returns incomplete file details or refuses permanent access. Shows a message instead of crashing when no file manager is installed. |
+| <a id="localsend-keep-screen-on-during-transfers"></a>[**Keep screen on during transfers**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/awake/KeepScreenOnPatch.kt) | Keeps the screen on while LocalSend sends or receives files. |
+| <a id="localsend-notify-on-received-files"></a>[**Notify on received files**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/received/ReceivedFilesNotificationPatch.kt) | Shows a notification when a file arrives while LocalSend is closed. Tapping it opens the file, or LocalSend for gallery photos and several files. |
+| <a id="localsend-overwrite-files-with-same-name"></a>[**Overwrite files with same name**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/overwrite/ReplaceExistingFilesPatch.kt) | Saves a received file over a file with the same name instead of adding a number to its name. Applies to the Downloads folder and other folders on the phone's storage, not to a folder picked with the system file manager. |
+| <a id="localsend-patches-menu-in-settings"></a>[**Patches menu in Settings**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/settings/PatchesRowPatch.kt) | Adds a "hxreborn patches" row to LocalSend's Settings tab that opens the patches menu. |
+| <a id="localsend-receive-with-screen-off"></a>[**Receive with screen off**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/receive/ReceiveInBackgroundPatch.kt) | Adds a quick settings tile that keeps LocalSend receiving files with the screen off for a set time. A running session shows a notification with its stop time, Stop now and Add 10 min. |
+| <a id="localsend-share-over-hotspot-no-wi-fi-needed"></a>[**Share over hotspot, no Wi-Fi needed**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/hotspot/HotspotQrPatch.kt) | Adds a row in hxreborn patches that starts a Wi-Fi hotspot and shows a QR code. The other device scans it to join, then both send files without a router. |
+| <a id="localsend-share-text-and-clipboard"></a>[**Share text and clipboard**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/send/SendTextPatch.kt) | Adds Send with LocalSend to the text selection menu and Send clipboard to the app icon menu. Both open LocalSend with the text ready to send. |
+| <a id="localsend-show-all-network-addresses"></a>[**Show all network addresses**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/network/NetworkAddressesPatch.kt) | Adds a row in hxreborn patches that lists each address of this device with its port and network name, and a copy button. |
+| <a id="localsend-show-full-ip-addresses"></a>[**Show full IP addresses**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/address/FullIpAddressPatch.kt) | Shows each IP address of this device in full, one per line, on the Receive tab. |
 
 ---
 
@@ -2820,8 +2889,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="perplexity-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="perplexity-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/tracking/DisableTrackingPatch.kt) | Stops usage events, crash reports and performance data from reaching Perplexity, Singular and Firebase. |
 | <a id="perplexity-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
-| <a id="perplexity-hide-composer-buttons"></a>[**Hide composer buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideComposerButtonsPatch.kt) | Hides the search mode switch, model picker, microphone and voice mode buttons below the ask box. Keeps the plus and Send buttons. |
+| <a id="perplexity-hide-search-mode-and-model-buttons"></a>[**Hide search mode and model buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideModeAndModelButtonsPatch.kt) | Hides the search mode switch and the model picker below the ask box. Keeps the plus, microphone, voice mode and Send buttons. |
 | <a id="perplexity-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the subscription offer after signing in, the Upgrade plan banner, home screen promotions and upgrade cards in answers. Plan limits still apply. |
+| <a id="perplexity-hide-voice-buttons"></a>[**Hide voice buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideVoiceButtonsPatch.kt) | Hides the microphone and voice mode buttons below the ask box. Keeps the plus, search mode, model and Send buttons. |
 
 ---
 
