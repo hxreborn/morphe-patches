@@ -64,9 +64,10 @@ public final class PauseVpn {
         if (context == null) {
             return original;
         }
-        final PauseSchedule schedule = new PauseSchedule(context, receiverClass());
-        final long resumeAt = schedule.resumeAt();
-        return (resumeAt == 0L) ? original : new PauseStrings(context).resumeAt(schedule.resumeTime(resumeAt));
+        final long resumeAt = new PauseSchedule(context, receiverClass()).resumeAt();
+        PauseCountdown.subscribe(resumeAt);
+        return (resumeAt == 0L) ? original
+                : new PauseStrings(context).resumeCountdown(resumeAt - System.currentTimeMillis());
     }
 
     public static Object clickAction(Class<?> functionType) {
@@ -100,11 +101,9 @@ public final class PauseVpn {
             Log.w(VpnSettings.LOG_TAG, "No connection to pause");
             return;
         }
-        final PauseSchedule schedule = new PauseSchedule(context, receiverClass());
-        final long resumeAt = schedule.schedule(minutes, connectIntentData(connectIntent));
+        new PauseSchedule(context, receiverClass()).schedule(minutes, connectIntentData(connectIntent));
         disconnect(manager);
-        Toast.makeText(context, new PauseStrings(context).pausedUntil(schedule.resumeTime(resumeAt)), Toast.LENGTH_LONG)
-            .show();
+        Toast.makeText(context, new PauseStrings(context).pausedFor(minutes), Toast.LENGTH_LONG).show();
     }
 
     private static void showPicker() {

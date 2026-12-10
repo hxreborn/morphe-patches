@@ -9,6 +9,6 @@
   <string name="hx_protonvpn_pause_minutes">%1$d minutes</string>
   <string name="hx_protonvpn_pause_hour">%1$d hour</string>
   <string name="hx_protonvpn_pause_hours">%1$d hours</string>
-  <string name="hx_protonvpn_pause_paused_until">VPN paused until %1$s</string>
-  <string name="hx_protonvpn_pause_resume_at">Resume (auto at %1$s)</string>
+  <string name="hx_protonvpn_pause_paused_for">VPN paused for %1$s</string>
+  <string name="hx_protonvpn_pause_resume_countdown">Resume (%1$s left)</string>
 </resources>

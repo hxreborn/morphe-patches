@@ -34,6 +34,7 @@ private const val PAUSE_VPN = "Lapp/hxreborn/extension/protonvpn/pause/PauseVpn;
 private const val ON_CONNECT = "$PAUSE_VPN->onConnect(Ljava/lang/Object;Ljava/lang/Object;)V"
 private const val ON_RECEIVE =
     "$PAUSE_VPN->onReceive(Ljava/lang/Object;Landroid/content/Context;Landroid/content/Intent;)V"
+private const val PAUSE_COUNTDOWN = "Lapp/hxreborn/extension/protonvpn/pause/PauseCountdown;"
 private const val PAUSE_LABEL = "$PAUSE_VPN->pauseLabel()Ljava/lang/String;"
 private const val CONNECT_LABEL = "$PAUSE_VPN->connectLabel(Ljava/lang/String;)Ljava/lang/String;"
 private const val CLICK_ACTION = "$PAUSE_VPN->clickAction(Ljava/lang/Class;)Ljava/lang/Object;"
@@ -265,6 +266,46 @@ private fun addManagerHooks() {
     }
 }
 
+private fun addCountdownState() {
+    val parcel = SnapshotStateParcelFingerprint.match()
+    val (valueRead, policyRead) = parcel.instructionMatches
+    val stateType = parcel.classDef.type
+    val constructor = SnapshotStateConstructorFingerprint.method
+    val setValue = SnapshotStateSetValueFingerprint.method
+
+    mutableClassDefBy(PAUSE_COUNTDOWN).apply {
+        replaceStub(
+            "newState",
+            3,
+            """
+                new-instance v0, $stateType
+                const/4 v1, 0x0
+                sget-object v2, ${descriptor(policyRead.fieldReference)}
+                invoke-direct { v0, v1, v2 }, ${descriptor(constructor)}
+                return-object v0
+            """,
+        )
+        replaceStub(
+            "readState",
+            1,
+            """
+                check-cast p0, $stateType
+                invoke-virtual { p0 }, ${descriptor(valueRead.methodReference)}
+                return-void
+            """,
+        )
+        replaceStub(
+            "setStateValue",
+            2,
+            """
+                check-cast p0, $stateType
+                invoke-virtual { p0, p1 }, ${descriptor(setValue)}
+                return-void
+            """,
+        )
+    }
+}
+
 @Suppress("unused")
 val pauseVpnPatch: Patch = patch(
     name = "Pause VPN",
@@ -279,6 +320,7 @@ val pauseVpnPatch: Patch = patch(
         markPatchApplied(VPN_SETTINGS_CLASS, "pauseVpn", pauseVpnPatch)
         addExactAlarmPermissions()
         addPauseButton()
+        addCountdownState()
         addManagerHooks()
     }
 }

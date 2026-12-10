@@ -21,6 +21,7 @@
 package app.hxreborn.extension.protonvpn.pause;
 
 import android.content.Context;
+import android.text.format.DateUtils;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 
@@ -68,12 +69,13 @@ final class PauseStrings {
                 : text("hx_protonvpn_pause_minutes", "%1$d minutes", minutes);
     }
 
-    String pausedUntil(String time) {
-        return text("hx_protonvpn_pause_paused_until", "VPN paused until %1$s", time);
+    String pausedFor(int minutes) {
+        return text("hx_protonvpn_pause_paused_for", "VPN paused for %1$s", duration(minutes));
     }
 
-    String resumeAt(String time) {
-        return text("hx_protonvpn_pause_resume_at", "Resume (auto at %1$s)", time);
+    String resumeCountdown(long millisLeft) {
+        return text("hx_protonvpn_pause_resume_countdown", "Resume (%1$s left)",
+                DateUtils.formatElapsedTime(PauseCountdown.secondsLeft(millisLeft)));
     }
 
     private String text(String name, String english, Object... arguments) {

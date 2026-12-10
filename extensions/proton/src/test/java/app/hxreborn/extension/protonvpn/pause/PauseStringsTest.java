@@ -52,9 +52,15 @@ public final class PauseStringsTest {
     }
 
     @Test
-    public void formatsTheResumeTimeIntoTheLabelAndToast() {
-        assertEquals("Resume (auto at 9:20 AM)", this.strings.resumeAt("9:20 AM"));
-        assertEquals("VPN paused until 9:20 AM", this.strings.pausedUntil("9:20 AM"));
+    public void countsDownTheTimeLeftOnTheResumeLabel() {
+        assertEquals("Resume (14:59 left)", this.strings.resumeCountdown(14 * 60_000L + 58_001L));
+        assertEquals("Resume (1:00:00 left)", this.strings.resumeCountdown(60 * 60_000L));
+        assertEquals("Resume (00:01 left)", this.strings.resumeCountdown(1L));
+    }
+
+    @Test
+    public void namesTheDurationInTheToast() {
+        assertEquals("VPN paused for 15 minutes", this.strings.pausedFor(15));
     }
 
 }

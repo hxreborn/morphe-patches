@@ -21,7 +21,6 @@
 package app.hxreborn.extension.protonvpn.pause;
 
 import java.io.Serializable;
-import java.util.Date;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -30,7 +29,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.SystemClock;
-import android.text.format.DateFormat;
 
 final class PauseSchedule {
 
@@ -81,10 +79,6 @@ final class PauseSchedule {
     long resumeAt() {
         final long resumeAt = preferences().getLong(RESUME_AT_KEY, 0L);
         return (resumeAt > System.currentTimeMillis()) ? resumeAt : 0L;
-    }
-
-    String resumeTime(long resumeAt) {
-        return DateFormat.getTimeFormat(this.context).format(new Date(resumeAt));
     }
 
     private void setAlarm(long triggerAtElapsed, PendingIntent pending) {
