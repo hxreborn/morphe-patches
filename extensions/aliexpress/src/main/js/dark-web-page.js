@@ -7,6 +7,11 @@
   var PRIMARY_TEXT_LIGHTNESS = 0xE8 / 255;
   var NIGHT_STATE = 'hxNight';
   var OPAQUE_ALPHA = 0.5;
+  var DARK_TEXT_MAX_LIGHTNESS = 0.4;
+  var DARK_SURFACE_MAX_LIGHTNESS = 0.5;
+  var PALE_SURFACE_MIN_LIGHTNESS = 0.65;
+  var LIGHT_TEXT_MIN_LIGHTNESS = 0.8;
+  var ACCENT_TEXT_LIGHTNESS = 0x19 / 255;
 
   function parseRgba(color) {
     var match = /rgba?\(([^)]+)\)/.exec(color);
@@ -109,7 +114,9 @@
       } else {
         var color = parseRgba(style.backgroundColor);
         if (color && color.a > OPAQUE_ALPHA) {
-          verdict = isLightSurface(toHsl(color)) ? 'light' : 'dark';
+          var lightness = toHsl(color).l;
+          verdict = lightness > PALE_SURFACE_MIN_LIGHTNESS ? 'pale'
+            : lightness > DARK_SURFACE_MAX_LIGHTNESS ? 'light' : 'dark';
         } else if (style.backgroundImage.indexOf('gradient') >= 0) {
           verdict = 'light';
         }
@@ -149,6 +156,7 @@
       if (isLightSurface(hsl)) {
         writes.properties.push(['background-color', nightSurface(hsl)]);
         writes.darkSurface = color.a > OPAQUE_ALPHA;
+        if (writes.darkSurface && hasUrlImage(style)) writes.properties.push(['background-blend-mode', 'multiply']);
       }
     }
     var image = style.backgroundImage;
@@ -179,8 +187,11 @@
     var color = parseRgba(getComputedStyle(element).color);
     if (!color) return null;
     var hsl = toHsl(color);
-    if (hsl.l >= 0.4 || batch.surfaceBehind(element) !== 'dark') return null;
-    return nightText(hsl);
+    var isDarkText = hsl.l < DARK_TEXT_MAX_LIGHTNESS;
+    if (!isDarkText && hsl.l <= LIGHT_TEXT_MIN_LIGHTNESS) return null;
+    var surface = batch.surfaceBehind(element);
+    if (isDarkText) return surface === 'dark' ? nightText(hsl) : null;
+    return surface === 'pale' ? hslToCss(hsl.h, hsl.s, ACCENT_TEXT_LIGHTNESS, hsl.a) : null;
   }
 
   function setNightProperty(element, property, value) {
