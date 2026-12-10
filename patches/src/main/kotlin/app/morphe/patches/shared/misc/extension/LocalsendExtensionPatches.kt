@@ -11,11 +11,6 @@ internal val localsendCommonExtensionPatch = patch {
     extendWith("extensions/hxreborn/localsend-common.mpe")
 }
 
-internal val localsendSettingsExtensionPatch = patch {
-    dependsOn(localsendCommonExtensionPatch, sharedPatchesMenuExtensionPatch)
-    extendWith("extensions/hxreborn/localsend-settings.mpe")
-}
-
 internal val localsendReceiveExtensionPatch = patch {
     dependsOn(sharedActivityCallbacksAdapterExtensionPatch, localsendCommonExtensionPatch)
     extendWith("extensions/hxreborn/localsend-receive.mpe")
@@ -29,6 +24,16 @@ internal val localsendReceivedFilesExtensionPatch = patch {
 internal val localsendSendTextExtensionPatch = patch {
     dependsOn(localsendCommonExtensionPatch)
     extendWith("extensions/hxreborn/localsend-send-text.mpe")
+}
+
+internal val localsendSettingsExtensionPatch = patch {
+    dependsOn(
+        localsendCommonExtensionPatch,
+        sharedPatchesMenuExtensionPatch,
+        localsendReceiveExtensionPatch,
+        localsendSendTextExtensionPatch,
+    )
+    extendWith("extensions/hxreborn/localsend-settings.mpe")
 }
 
 internal val localsendHotspotExtensionPatch = patch {
