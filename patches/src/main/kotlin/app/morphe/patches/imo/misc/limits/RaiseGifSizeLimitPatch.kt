@@ -15,7 +15,7 @@ val raiseGifSizeLimitPatch = patch(
     name = "Raise GIF size limit",
     description = "Raises the size limit on GIFs picked for custom stickers to 100 MB.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         EmojiUploadGifLimitFingerprint.method.returnEarly(GIF_LIMIT_BYTES)

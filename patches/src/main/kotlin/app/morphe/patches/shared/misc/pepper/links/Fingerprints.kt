@@ -16,7 +16,7 @@ internal object DealUrlIdentifiersFingerprint : Fingerprint(
     isStatic = true,
     returnType = "Landroid/net/Uri;",
     parameters = listOf(
-        "Ljava/lang/String;",
+        "L",
         "L",
         "Lcom/pepper/analytics/model/OcularContext;",
         "Ljava/lang/String;",
@@ -72,4 +72,11 @@ internal object BrowserLaunchFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf("Landroid/content/Context;", "Landroid/net/Uri;", "I"),
     strings = listOf("android.intent.action.VIEW", "clipboard"),
+)
+
+internal class ThreadLinkGetterFingerprint(threadClass: String, getterName: String) : Fingerprint(
+    definingClass = threadClass,
+    name = getterName,
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
 )

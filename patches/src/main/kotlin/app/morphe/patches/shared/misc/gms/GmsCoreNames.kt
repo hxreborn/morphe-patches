@@ -331,12 +331,13 @@ internal fun gmsCoreSupportPatchFor(
     default: Boolean = false,
     description: String = "Signs in through GmsCore instead of Google Play Services. " +
         "Requires GmsCore to be installed.",
+    additionalCompatibilities: List<Compatibility> = emptyList(),
 ) = patch(
     name = "GmsCore support",
     description = description,
     default = default,
 ) {
-    compatibleWith(compatibility)
+    compatibleWith(compatibility, *additionalCompatibilities.toTypedArray())
 
     availability { installer, _ ->
         when {

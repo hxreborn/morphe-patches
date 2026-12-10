@@ -15,7 +15,7 @@ val raiseChannelVideoLimitPatch = patch(
     name = "Raise channel video limit",
     description = "Raises the length limit on videos posted to a channel to 24 hours.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         ChannelVideoDurationFingerprint.method.returnEarly(CHANNEL_VIDEO_MINUTES)

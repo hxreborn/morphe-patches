@@ -14,7 +14,6 @@ import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.util.findMutableMethodOf
@@ -74,18 +73,15 @@ private fun removeMicrophoneButtons(classDef: ClassDef, method: Method, iconGett
 }
 
 @Suppress("unused")
-val hideComposerButtonsPatch = patch(
-    name = "Hide composer buttons",
-    description = "Hides the search mode switch, model picker, microphone and voice mode buttons below the ask box. " +
-        "Keeps the plus and Send buttons.",
+val hideVoiceButtonsPatch = patch(
+    name = "Hide voice buttons",
+    description = "Hides the microphone and voice mode buttons below the ask box. " +
+        "Keeps the plus, search mode, model and Send buttons.",
     default = false,
 ) {
     compatibleWith(AppCompatibilities.PERPLEXITY)
 
     execute {
-        ModeToggleFingerprint.method.returnEarly()
-        ModelSelectorFingerprint.method.returnEarly()
-
         val iconGetters = microphoneIconGetters()
         val taggedClasses = classDefByStrings(MICROPHONE_TAG).map { it.type }.toSet()
         var microphoneButtons = 0

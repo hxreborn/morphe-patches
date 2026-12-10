@@ -19,7 +19,7 @@ val hideInvitePromptsPatch = patch(
     description = "Hides the invite friends dialog, the invite entry in the chat list, the call sharing banner " +
         "and the Invite to Official imo dialog for unregistered numbers.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         inviteDialogCooldownFingerprint().match().apply {

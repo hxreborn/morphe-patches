@@ -23,7 +23,7 @@ val removeContactSelectionLimitPatch = patch(
     description = "Raises the limit on contacts selected for iBubble close friends, Family Guard invites and " +
         "group calls to 999. Experimental.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         CloseFriendLimitFingerprint.method.apply {

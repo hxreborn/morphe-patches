@@ -17,7 +17,7 @@ val raiseMediaSendingLimitPatch = patch(
     description = "Raises the limit on photos, videos and files sent at once to 100 " +
         "and the size of each photo and video to 3 GB.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         GalleryMediaLimitFingerprint.method.returnEarly(MEDIA_LIMIT)

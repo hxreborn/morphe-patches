@@ -13,7 +13,7 @@ val keepScreenOnWhileRecordingPatch = patch(
     name = "Keep screen on while recording",
     description = "Keeps the screen on while recording a voice message.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         RecordDisableScreenOffFingerprint.method.returnEarly(true)

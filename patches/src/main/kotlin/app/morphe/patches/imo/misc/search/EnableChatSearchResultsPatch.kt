@@ -13,7 +13,7 @@ val enableChatSearchResultsPatch = patch(
     name = "Enable chat search results",
     description = "Adds a results list to in-chat search.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         ChatRecordSearchFingerprint.method.returnEarly(true)

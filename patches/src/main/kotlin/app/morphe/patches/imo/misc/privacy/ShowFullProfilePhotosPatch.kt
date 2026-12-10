@@ -19,7 +19,7 @@ val showFullProfilePhotosPatch = patch(
     name = "Show full profile photos",
     description = "Opens profile photos in full size when their owner restricts it.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         ProfileAvatarFlagsFingerprint.method.apply {

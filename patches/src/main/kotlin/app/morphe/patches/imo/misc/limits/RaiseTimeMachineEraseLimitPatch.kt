@@ -15,7 +15,7 @@ val raiseTimeMachineEraseLimitPatch = patch(
     name = "Raise Time Machine erase limit",
     description = "Raises the limit on messages erased at once with Time Machine to 1000.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         TimeMachineEraseLimitFingerprint.method.returnEarly(TIME_MACHINE_ERASE_LIMIT)

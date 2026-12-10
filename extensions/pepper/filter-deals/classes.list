@@ -1,0 +1,8 @@
+app/hxreborn/extension/pepper/filter/DealFilter
+app/hxreborn/extension/pepper/filter/EntrySaveListener
+app/hxreborn/extension/pepper/filter/FilterDealsPage
+app/hxreborn/extension/pepper/filter/FilterRules
+app/hxreborn/extension/pepper/filter/HiddenThreads
+app/hxreborn/extension/pepper/filter/ListedThread
+app/hxreborn/extension/pepper/filter/RowSize
+app/hxreborn/extension/pepper/filter/TextEntryDialog

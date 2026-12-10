@@ -45,6 +45,7 @@ internal class AppliedPatchMarkerTest {
         AppCompatibilities.SHOWLY,
         AppCompatibilities.TERABOX,
         AppCompatibilities.TRADINGVIEW,
+        AppCompatibilities.LOCALSEND,
         AppCompatibilities.ULTIMEA,
         AppCompatibilities.UTORRENT,
         AppCompatibilities.VIBER,

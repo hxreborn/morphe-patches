@@ -37,4 +37,9 @@ private val accountChooserPatch = patch {
 }
 
 @Suppress("unused")
-val gmsCoreSupportPatch = gmsCoreSupportPatchFor(AppCompatibilities.IMO, spoofSignaturePatch, accountChooserPatch)
+val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
+    AppCompatibilities.IMO,
+    spoofSignaturePatch,
+    accountChooserPatch,
+    additionalCompatibilities = listOf(AppCompatibilities.IMO_HD),
+)

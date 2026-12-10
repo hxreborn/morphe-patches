@@ -12,8 +12,10 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 private val SNAPSHOT_SYMBOLS = setOf("_kDartIsolateSnapshotData", "_kDartSnapshotData")
+private val VM_SNAPSHOT_SYMBOLS = setOf("_kDartVmSnapshotData")
 private const val SNAPSHOT_VERSION = "97ff04a728735e6b6b098bdf983faaba"
 private const val COMBINED_SNAPSHOT_VERSION = "0451907c2eaa8467e848c0067bfe8ed4"
+private const val DART_3_11_SNAPSHOT_VERSION = "78da37fed6bf1489361a312568249f3f"
 private const val SNAPSHOT_HEADER_BYTES = 20
 private const val SNAPSHOT_VERSION_BYTES = 32
 private const val SNAPSHOT_LENGTH = 4
@@ -79,7 +81,7 @@ private const val ELF_SEGMENT_SIZE = 32
 
 internal class DartSnapshot(private val bytes: ByteArray) {
     private val buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
-    private val snapshot = findSnapshot()
+    private val snapshot = findSnapshot(SNAPSHOT_SYMBOLS) ?: throw PatchException("Expected one Dart isolate snapshot symbol")
     private val version = String(bytes, snapshot + SNAPSHOT_HEADER_BYTES, SNAPSHOT_VERSION_BYTES, Charsets.US_ASCII)
     private val combinedSnapshot = version == COMBINED_SNAPSHOT_VERSION
     private val limit = snapshot + buffer.getLong(snapshot + SNAPSHOT_LENGTH).toInt() + Int.SIZE_BYTES
@@ -101,6 +103,11 @@ internal class DartSnapshot(private val bytes: ByteArray) {
 
     val stringsByPoolOffset: Map<Int, String>
 
+    val baseStringsByPoolOffset: Map<Int, String> by lazy {
+        val strings = readBaseStrings()
+        poolReferences.mapNotNull { (offset, id) -> strings[id]?.let { offset to it } }.toMap()
+    }
+
     val executableOffsets: IntRange
         get() {
             val programs = buffer.getLong(ELF_PROGRAM_TABLE).toInt()
@@ -116,7 +123,9 @@ internal class DartSnapshot(private val bytes: ByteArray) {
         if (bytes.readInt(snapshot) != SNAPSHOT_MAGIC || limit > bytes.size || start <= snapshot) {
             throw PatchException("Invalid Dart snapshot header")
         }
-        if (version != SNAPSHOT_VERSION && !combinedSnapshot) throw PatchException("Unsupported Dart snapshot version $version")
+        if (version != SNAPSHOT_VERSION && version != DART_3_11_SNAPSHOT_VERSION && !combinedSnapshot) {
+            throw PatchException("Unsupported Dart snapshot version $version")
+        }
         val features = String(bytes, snapshot + SNAPSHOT_HEADER_BYTES + SNAPSHOT_VERSION_BYTES,
             start - snapshot - SNAPSHOT_HEADER_BYTES - SNAPSHOT_VERSION_BYTES - 1, Charsets.US_ASCII)
         if ("compressed-pointers" !in features.split(' ')) throw PatchException("Dart snapshot requires compressed pointers")
@@ -128,32 +137,11 @@ internal class DartSnapshot(private val bytes: ByteArray) {
             throw PatchException("Expected leading canonical Dart string cluster")
         }
         if (combinedSnapshot) {
-            val starts = positions(encoded(strings.lengths.first()), allocationCursor.position,
-                minOf(limit, allocationCursor.position + STRING_FILL_WINDOW)).filter { offset ->
-                parseCandidate {
-                    val cursor = Cursor(offset)
-                    strings.lengths.all { length ->
-                        if (cursor.unsigned().toInt() != length) false else {
-                            cursor.advance(stringBytes(length))
-                            true
-                        }
-                    }
-                } == true
-            }
-            allocationCursor.position = starts.singleOrNull()
+            allocationCursor.position = findStringFill(strings.lengths, allocationCursor.position,
+                minOf(limit, allocationCursor.position + STRING_FILL_WINDOW), snapshot, limit)
                 ?: throw PatchException("Expected one canonical Dart string fill")
         }
-        stringsById = strings.lengths.mapIndexed { index, length ->
-            if (allocationCursor.unsigned().toInt() != length) {
-                throw PatchException("Dart string fill differs from allocation")
-            }
-            val size = stringBytes(length)
-            allocationCursor.requireBytes(size)
-            val value = String(bytes, allocationCursor.position, size,
-                if (length and 1 == 0) Charsets.ISO_8859_1 else Charsets.UTF_16LE)
-            allocationCursor.advance(size)
-            strings.firstId + index to value
-        }.toMap()
+        stringsById = allocationCursor.readStrings(strings.lengths, strings.firstId)
         stringFillEnd = allocationCursor.position
         nonReferenceRanges += snapshot until stringFillEnd
         val pool = allocations.singleOrNull { it.cid == OBJECT_POOL_CLASS && it.count == 1 && it.lengths?.singleOrNull() != 0 }
@@ -375,7 +363,53 @@ internal class DartSnapshot(private val bytes: ByteArray) {
         return result.takeIf { it.isNotEmpty() }?.let { PoolFill(it, nonReferences) }
     }
 
-    private fun findSnapshot(): Int {
+    private fun readBaseStrings(): Map<Int, String> {
+        val vmSnapshot = findSnapshot(VM_SNAPSHOT_SYMBOLS) ?: return emptyMap()
+        val vmLimit = vmSnapshot + buffer.getLong(vmSnapshot + SNAPSHOT_LENGTH).toInt() + Int.SIZE_BYTES
+        if (bytes.readInt(vmSnapshot) != SNAPSHOT_MAGIC || vmLimit > bytes.size) {
+            throw PatchException("Invalid Dart VM snapshot header")
+        }
+        val vmStart = bytes.indexOf(0.toByte(), vmSnapshot + SNAPSHOT_HEADER_BYTES + SNAPSHOT_VERSION_BYTES) + 1
+        val cursor = Cursor(vmStart, vmSnapshot, vmLimit)
+        val vmHeader = List(header.size) { cursor.unsigned().toInt() }
+        if (vmHeader[1] != header.first()) {
+            throw PatchException("Dart VM snapshot object count differs from the isolate base object count")
+        }
+        val tags = cursor.signed().toInt()
+        if (tags ushr CLASS_SHIFT != STRING_CLASS || tags and CANONICAL_BIT == 0) {
+            throw PatchException("Expected leading canonical Dart VM string cluster")
+        }
+        val lengths = IntArray(cursor.unsigned().toInt()) { cursor.unsigned().toInt() }
+        if (lengths.isEmpty()) return emptyMap()
+        val fill = findStringFill(lengths, cursor.position, vmLimit, vmSnapshot, vmLimit)
+            ?: throw PatchException("Expected one Dart VM string fill")
+        return Cursor(fill, vmSnapshot, vmLimit).readStrings(lengths, vmHeader.first() + 1)
+    }
+
+    private fun findStringFill(lengths: IntArray, from: Int, to: Int, lower: Int, upper: Int): Int? =
+        positions(encoded(lengths.first()), from, to).singleOrNull { offset ->
+            parseCandidate {
+                val cursor = Cursor(offset, lower, upper)
+                lengths.all { length ->
+                    if (cursor.unsigned().toInt() != length) false else {
+                        cursor.advance(stringBytes(length))
+                        true
+                    }
+                }
+            } == true
+        }
+
+    private fun Cursor.readStrings(lengths: IntArray, firstId: Int): Map<Int, String> =
+        lengths.mapIndexed { index, length ->
+            if (unsigned().toInt() != length) throw PatchException("Dart string fill differs from allocation")
+            val size = stringBytes(length)
+            requireBytes(size)
+            val value = String(bytes, position, size, if (length and 1 == 0) Charsets.ISO_8859_1 else Charsets.UTF_16LE)
+            advance(size)
+            firstId + index to value
+        }.toMap()
+
+    private fun findSnapshot(symbolNames: Set<String>): Int? {
         val sections = buffer.getLong(ELF_SECTION_TABLE).toInt()
         val sectionSize = bytes.readShort(ELF_SECTION_ENTRY_SIZE)
         val symbols = (0 until bytes.readShort(ELF_SECTION_COUNT)).map { sections + it * sectionSize }
@@ -385,10 +419,10 @@ internal class DartSnapshot(private val bytes: ByteArray) {
         val symbolsStart = buffer.getLong(symbols + ELF_SECTION_OFFSET).toInt()
         val symbolSize = buffer.getLong(symbols + ELF_SECTION_ITEM_SIZE).toInt()
         val symbolCount = (buffer.getLong(symbols + ELF_SECTION_SIZE) / symbolSize).toInt()
-        val symbol = (0 until symbolCount).map { symbolsStart + it * symbolSize }.single { entry ->
+        val symbol = (0 until symbolCount).map { symbolsStart + it * symbolSize }.singleOrNull { entry ->
             val name = names + bytes.readInt(entry)
-            String(bytes, name, bytes.indexOf(0.toByte(), name) - name, Charsets.US_ASCII) in SNAPSHOT_SYMBOLS
-        }
+            String(bytes, name, bytes.indexOf(0.toByte(), name) - name, Charsets.US_ASCII) in symbolNames
+        } ?: return null
         val address = buffer.getLong(symbol + ELF_SYMBOL_VALUE)
         val programs = buffer.getLong(ELF_PROGRAM_TABLE).toInt()
         val programSize = bytes.readShort(ELF_PROGRAM_ENTRY_SIZE)
@@ -433,9 +467,9 @@ internal class DartSnapshot(private val bytes: ByteArray) {
         null
     }
 
-    private inner class Cursor(var position: Int) {
+    private inner class Cursor(var position: Int, private val lower: Int = snapshot, private val upper: Int = limit) {
         fun requireBytes(count: Int) {
-            if (count < 0 || position < snapshot || position > limit - count) throw InvalidSnapshot()
+            if (count < 0 || position < lower || position > upper - count) throw InvalidSnapshot()
         }
 
         fun advance(count: Int) {

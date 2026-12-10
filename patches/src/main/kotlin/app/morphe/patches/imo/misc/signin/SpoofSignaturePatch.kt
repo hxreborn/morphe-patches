@@ -74,7 +74,7 @@ val spoofSignaturePatch = patch(
     description = "Restores phone verification by call when signing in and lets the app get its push token.",
 ) {
     dependsOn(sharedSignatureExtensionPatch)
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
     availability(requireArm64)
 
     dependsOn(spoofSecurityLibrarySignaturePatch)

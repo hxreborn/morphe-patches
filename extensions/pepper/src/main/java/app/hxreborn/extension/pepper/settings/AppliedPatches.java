@@ -31,9 +31,10 @@ final class AppliedPatches {
     private static final List<String> KEYS = Collections
         .unmodifiableList(Arrays.asList("amoledDarkTheme", "compactDealCards", "disableAnalytics",
                 "disableBrowsingHistory", "disableTrackingVendorStartup", "disableTrackingVendors", "enableDebugMenu",
-                "floatingNavigationBar", "keepEventIcon", "localKeywordAlerts", "material3LoadingIndicator",
-                "material3Switches", MATERIAL_YOU_ACCENT, "openDealLinksDirectly", "randomizeHardwareId", "removeAds",
-                "removeDealLinkIdentifiers", "showEventIcons", "skipConsentScreen", "unlockTierIcons"));
+                "exactTimes", "filterDeals", "floatingNavigationBar", "keepEventIcon", "localKeywordAlerts",
+                "material3LoadingIndicator", "material3Switches", MATERIAL_YOU_ACCENT, "openDealLinksDirectly",
+                "randomizeHardwareId", "removeAds", "removeDealLinkIdentifiers", "showEventIcons",
+                "showPriceWithShipping", "skipConsentScreen", "unlockTierIcons"));
 
     private AppliedPatches() {
     }

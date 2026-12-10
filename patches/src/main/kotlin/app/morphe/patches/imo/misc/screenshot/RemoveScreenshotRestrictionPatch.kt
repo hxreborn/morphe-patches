@@ -22,7 +22,7 @@ val removeScreenshotRestrictionPatch = patch(
     description = "Allows screenshots and screen recording in chats, calls, media and profiles.",
 ) {
     dependsOn(sharedRemoveScreenshotRestrictionExtensionPatch)
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         routeWindowFlagsCalls(AddWindowFlagsFingerprint, "addFlags(Landroid/view/Window;I)V")

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.101.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**742 patches** across **242 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.102.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**757 patches** across **244 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -315,8 +315,8 @@
 
 **Supported versions:**
 
-| 11.0.8 |
-| :---: |
+| 11.0.8 | 11.0.9 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -835,7 +835,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.04 | 8.22.05 |
+| 8.22.05 | 8.23.02 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -847,6 +847,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="chollometro-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="chollometro-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="chollometro-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="chollometro-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="chollometro-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="chollometro-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="chollometro-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -856,8 +858,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="chollometro-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="chollometro-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="chollometro-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="chollometro-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="chollometro-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="chollometro-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="chollometro-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="chollometro-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -1035,8 +1038,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1047,6 +1050,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="dealabs-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="dealabs-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="dealabs-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="dealabs-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="dealabs-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="dealabs-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="dealabs-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -1056,8 +1061,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="dealabs-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="dealabs-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="dealabs-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="dealabs-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="dealabs-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="dealabs-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="dealabs-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="dealabs-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -1504,8 +1510,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1516,6 +1522,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="hotukdeals-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="hotukdeals-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="hotukdeals-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="hotukdeals-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="hotukdeals-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="hotukdeals-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="hotukdeals-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -1525,8 +1533,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="hotukdeals-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="hotukdeals-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="hotukdeals-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="hotukdeals-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="hotukdeals-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="hotukdeals-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="hotukdeals-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="hotukdeals-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -1623,6 +1632,51 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="imo-show-invisible-friends-in-contacts"></a>[**Show invisible friends in contacts**](patches/src/main/kotlin/app/morphe/patches/imo/misc/invisiblefriends/ShowInvisibleFriendsInContactsPatch.kt) | Adds the Invisible Friends entry to the contacts list. Requires at least one invisible friend. |
 | <a id="imo-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/imo/misc/signin/SpoofSignaturePatch.kt) | Restores phone verification by call when signing in and lets the app get its push token. |
 | <a id="imo-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/imo/misc/premium/UnlockPremiumPatch.kt) | Unlocks imo Premium. |
+
+---
+
+## imo HD (com.imo.android.imoimhd)
+
+<img src="https://publicmetadata.co.uk/com.imo.android.imoimhd" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2026.10.1048 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="imo-hd-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. |
+| <a id="imo-hd-allow-sending-apk-files"></a>**Allow sending APK files** | Adds the Apps option to the chat file menu for sending installed apps as APK files. |
+| <a id="imo-hd-allow-story-recording-during-calls"></a>**Allow story recording during calls** | Allows recording and posting stories while a call is active. |
+| <a id="imo-hd-disable-analytics"></a>**Disable analytics** | Blocks usage statistics sent to imo, AppsFlyer, Firebase and Facebook, and the advertising ID upload. |
+| <a id="imo-hd-disable-update-check"></a>**Disable update check** | Removes the forced update screen and the update prompts. |
+| <a id="imo-hd-enable-burn-after-read-messages"></a>**Enable burn-after-read messages** | Adds the burn-after-read option to voice messages in private and group chats. |
+| <a id="imo-hd-enable-chat-search-results"></a>**Enable chat search results** | Adds a results list to in-chat search. |
+| <a id="imo-hd-enable-jump-to-first-unread"></a>**Enable jump to first unread** | Jumps to the first unread chat when the Chats tab is double-tapped. |
+| <a id="imo-hd-enable-message-translation"></a>**Enable message translation** | Enables translating received messages. |
+| <a id="imo-hd-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
+| <a id="imo-hd-hide-voice-club-tab"></a>**Hide Voice Club tab** | Removes the Voice Club tab from the home screen. |
+| <a id="imo-hd-hide-ads"></a>**Hide ads** | Removes splash, chat list, story and end-of-call ads, and skips the ad consent form. |
+| <a id="imo-hd-hide-invite-prompts"></a>**Hide invite prompts** | Hides the invite friends dialog, the invite entry in the chat list, the call sharing banner and the Invite to Official imo dialog for unregistered numbers. |
+| <a id="imo-hd-keep-screen-on-while-recording"></a>**Keep screen on while recording** | Keeps the screen on while recording a voice message. |
+| <a id="imo-hd-prevent-screenshot-detection"></a>**Prevent screenshot detection** | Stops chats and calls from reporting screenshots and screen recordings to the other person. |
+| <a id="imo-hd-raise-gif-size-limit"></a>**Raise GIF size limit** | Raises the size limit on GIFs picked for custom stickers to 100 MB. |
+| <a id="imo-hd-raise-time-machine-erase-limit"></a>**Raise Time Machine erase limit** | Raises the limit on messages erased at once with Time Machine to 1000. |
+| <a id="imo-hd-raise-channel-video-limit"></a>**Raise channel video limit** | Raises the length limit on videos posted to a channel to 24 hours. |
+| <a id="imo-hd-raise-media-sending-limit"></a>**Raise media sending limit** | Raises the limit on photos, videos and files sent at once to 100 and the size of each photo and video to 3 GB. |
+| <a id="imo-hd-remove-chat-protection"></a>**Remove chat protection** | Allows copying, sharing, forwarding and downloading messages in chats with chat privacy or Time Machine turned on. |
+| <a id="imo-hd-remove-contact-selection-limit"></a>**Remove contact selection limit** | Raises the limit on contacts selected for iBubble close friends, Family Guard invites and group calls to 999. Experimental. |
+| <a id="imo-hd-remove-forwarding-restrictions"></a>**Remove forwarding restrictions** | Allows forwarding disappearing and view-once text messages. |
+| <a id="imo-hd-remove-premium-entry"></a>**Remove premium entry** | Removes the imo Premium entry from the Me page. |
+| <a id="imo-hd-remove-screenshot-restriction"></a>**Remove screenshot restriction** | Allows screenshots and screen recording in chats, calls, media and profiles. |
+| <a id="imo-hd-remove-story-notification-limit"></a>**Remove story notification limit** | Removes the 5 minute spacing between story notifications from 18:00 to 23:59. |
+| <a id="imo-hd-remove-story-video-limit"></a>**Remove story video limit** | Removes the length limit on story videos picked from the gallery or recorded. |
+| <a id="imo-hd-send-long-messages"></a>**Send long messages** | Sends text longer than 2000 characters as consecutive messages. Raises the chat input limit to 10000 characters. Privacy Chat messages are cut at 2000 characters. |
+| <a id="imo-hd-show-full-profile-photos"></a>**Show full profile photos** | Opens profile photos in full size when their owner restricts it. |
+| <a id="imo-hd-show-invisible-friends-in-contacts"></a>**Show invisible friends in contacts** | Adds the Invisible Friends entry to the contacts list. Requires at least one invisible friend. |
+| <a id="imo-hd-spoof-signature"></a>**Spoof signature** | Restores phone verification by call when signing in and lets the app get its push token. |
+| <a id="imo-hd-unlock-premium"></a>**Unlock premium** | Unlocks imo Premium. |
 
 ---
 
@@ -1869,8 +1923,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.17.5 | 2.18.0 | 2.18.4 |
-| :---: | :---: | :---: |
+| 2.18.4 | 2.18.6 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1896,14 +1950,38 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## LocalSend (org.localsend.localsend_app)
+
+<img src="https://publicmetadata.co.uk/org.localsend.localsend_app" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.19.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="localsend-fix-file-and-folder-picker"></a>[**Fix file and folder picker**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/picker/FilePickingPatch.kt) | Fixes picking files and folders on phones whose file manager returns incomplete file details or refuses permanent access. Shows a message instead of crashing when no file manager is installed. |
+| <a id="localsend-keep-screen-on-during-transfers"></a>[**Keep screen on during transfers**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/awake/KeepScreenOnPatch.kt) | Keeps the screen on while LocalSend sends or receives files. |
+| <a id="localsend-notify-on-received-files"></a>[**Notify on received files**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/received/ReceivedFilesNotificationPatch.kt) | Shows a notification when a file arrives while LocalSend is closed. Tapping it opens the file. Gallery photos and several files open LocalSend. |
+| <a id="localsend-overwrite-files-with-same-name"></a>[**Overwrite files with same name**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/overwrite/ReplaceExistingFilesPatch.kt) | Saves a received file over a file with the same name instead of adding a number to its name. Applies to the Downloads folder and other folders on the phone's storage but not to a folder picked with the system file manager. |
+| <a id="localsend-patches-menu-in-settings"></a>[**Patches menu in Settings**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/settings/PatchesRowPatch.kt) | Adds a "hxreborn patches" row to LocalSend's Settings tab that opens the patches menu. |
+| <a id="localsend-receive-with-screen-off"></a>[**Receive with screen off**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/receive/ReceiveInBackgroundPatch.kt) | Adds a quick settings tile that keeps LocalSend receiving files with the screen off for a set time. A running session shows a notification with its stop time plus Stop now and Add 10 min. |
+| <a id="localsend-share-over-hotspot"></a>[**Share over hotspot**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/hotspot/HotspotQrPatch.kt) | Starts a hotspot on this phone and shows a QR code that the other device scans to join. Two phones then share files where there is no Wi-Fi network. |
+| <a id="localsend-share-text-and-clipboard"></a>[**Share text and clipboard**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/send/SendTextPatch.kt) | Adds Send with LocalSend to the text selection menu and Send clipboard to the app icon menu. Both open LocalSend with the text ready to send. |
+| <a id="localsend-show-all-network-addresses"></a>[**Show all network addresses**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/network/NetworkAddressesPatch.kt) | Adds a row in hxreborn patches that lists each address of this device with its port and network name. Each address has a copy button. |
+| <a id="localsend-show-full-ip-addresses"></a>[**Show full IP addresses**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/address/FullIpAddressPatch.kt) | Shows each IP address of this device in full on the Receive tab with one address per line. |
+
+---
+
 ## Magic Earth (com.generalmagic.magicearth)
 
 <img src="https://publicmetadata.co.uk/com.generalmagic.magicearth" width="48" height="48" align="top" alt="">
 
 **Supported versions:**
 
-| 7.1.26.26.21DB1F1B.3C81F7001 | 7.1.26.38.B4684D03.6207A61BA | 7.1.26.42.F9918E5E.7B9203C7B |
-| :---: | :---: | :---: |
+| 7.1.26.42.F9918E5E.7B9203C7B | 7.1.26.47.015A35DD.EB1E568B5 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1933,8 +2011,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.24.5 | 1.25.3 | 1.26.4 |
-| :---: | :---: | :---: |
+| 1.26.4 | 1.27.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1979,8 +2057,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.11.0 | 8.12.2 | 8.13.1 |
-| :---: | :---: | :---: |
+| 8.13.1 | 8.14.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1999,8 +2077,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.6.1 |
-| :---: |
+| 7.6.1 | 7.7.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2061,11 +2139,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.1 | 1.1.2 |
+| 1.1.2 | 1.1.6 |
 | :---: | :---: |
 
 | Patch | Details |
 |---|---|
+| <a id="monet-launcher-increase-displayed-cards-limit"></a>[**Increase displayed cards limit**](patches/src/main/kotlin/app/morphe/patches/monet/layout/cards/IncreaseCardLimitPatch.kt) | Raises the Displayed cards maximum of media rows from 20 to 100. |
 | <a id="monet-launcher-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/monet/misc/premium/UnlockPremiumPatch.kt) | Unlocks Monet Premium. |
 
 ---
@@ -2216,8 +2295,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2228,6 +2307,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="mydealz-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="mydealz-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="mydealz-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="mydealz-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="mydealz-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="mydealz-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="mydealz-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -2237,8 +2318,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="mydealz-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="mydealz-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="mydealz-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="mydealz-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="mydealz-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="mydealz-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="mydealz-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="mydealz-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -2266,7 +2348,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.0.0 | 2.0.1 |
+| 2.0.1 | 2.0.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2412,7 +2494,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.38.1 | 5.39.2 |
+| 5.39.2 | 5.41.7 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2445,8 +2527,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.4.12 | 3.4.13 | 3.4.14 | 3.4.15 | 3.4.17 |
-| :---: | :---: | :---: | :---: | :---: |
+| 3.4.17 | 3.4.18 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2506,8 +2588,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 0.5.145 | 0.5.190 | 0.5.230 | 0.5.239 |
-| :---: | :---: | :---: | :---: |
+| 0.5.239 | 0.5.278 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2521,8 +2603,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.17.0 | 4.19.1 | 4.21.1 |
-| :---: | :---: | :---: |
+| 4.21.1 | 4.22.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2600,8 +2682,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 126.46.0.14 | 126.48.0.15 |
-| :---: | :---: |
+| 126.48.0.15 |
+| :---: |
 
 | Patch | Details |
 |---|---|
@@ -2637,8 +2719,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2649,6 +2731,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="pepper-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="pepper-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="pepper-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -2658,8 +2742,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="pepper-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="pepper-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="pepper-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="pepper-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="pepper-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="pepper-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -2671,8 +2756,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2683,6 +2768,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="pepper-nl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-nl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-nl-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="pepper-nl-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-nl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="pepper-nl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-nl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -2692,8 +2779,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-nl-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-nl-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="pepper-nl-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="pepper-nl-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="pepper-nl-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="pepper-nl-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="pepper-nl-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="pepper-nl-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -2705,8 +2793,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2717,6 +2805,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="pepper-pl-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-pl-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-pl-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="pepper-pl-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-pl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="pepper-pl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-pl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -2726,8 +2816,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-pl-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-pl-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="pepper-pl-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="pepper-pl-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="pepper-pl-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="pepper-pl-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="pepper-pl-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="pepper-pl-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -2739,8 +2830,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2751,6 +2842,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="pepper-se-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="pepper-se-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="pepper-se-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="pepper-se-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-se-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="pepper-se-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-se-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -2760,8 +2853,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="pepper-se-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="pepper-se-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="pepper-se-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="pepper-se-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="pepper-se-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="pepper-se-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="pepper-se-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="pepper-se-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -2796,8 +2890,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="perplexity-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="perplexity-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/tracking/DisableTrackingPatch.kt) | Stops usage events, crash reports and performance data from reaching Perplexity, Singular and Firebase. |
 | <a id="perplexity-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
-| <a id="perplexity-hide-composer-buttons"></a>[**Hide composer buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideComposerButtonsPatch.kt) | Hides the search mode switch, model picker, microphone and voice mode buttons below the ask box. Keeps the plus and Send buttons. |
+| <a id="perplexity-hide-search-mode-and-model-buttons"></a>[**Hide search mode and model buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideModeAndModelButtonsPatch.kt) | Hides the search mode switch and the model picker below the ask box. Keeps the plus, microphone, voice mode and Send buttons. |
 | <a id="perplexity-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the subscription offer after signing in, the Upgrade plan banner, home screen promotions and upgrade cards in answers. Plan limits still apply. |
+| <a id="perplexity-hide-voice-buttons"></a>[**Hide voice buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideVoiceButtonsPatch.kt) | Hides the microphone and voice mode buttons below the ask box. Keeps the plus, search mode, model and Send buttons. |
 
 ---
 
@@ -2828,8 +2923,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.5.4 |
-| :---: |
+| 1.5.4 | 1.6.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2955,8 +3050,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2967,6 +3062,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="preisj-ger-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="preisj-ger-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="preisj-ger-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="preisj-ger-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="preisj-ger-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="preisj-ger-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="preisj-ger-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -2976,8 +3073,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="preisj-ger-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="preisj-ger-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="preisj-ger-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="preisj-ger-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="preisj-ger-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="preisj-ger-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="preisj-ger-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="preisj-ger-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -3004,8 +3102,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.22.05 |
-| :---: |
+| 8.22.05 | 8.23.02 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3016,6 +3114,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-disable-tracking-vendor-startup"></a>**Disable tracking vendor startup** | Stops the Vungle, Adjust and Facebook Audience Network startup providers and Google's background event upload jobs from running. |
 | <a id="promodescuentos-disable-tracking-vendors"></a>**Disable tracking vendors** | Blocks optional tracking vendors and SDKs, keeps their privacy switches off and withholds the advertising ID. |
 | <a id="promodescuentos-enable-debug-menu"></a>**Enable debug menu** | Shows the hidden developer menu in the main screen. |
+| <a id="promodescuentos-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
+| <a id="promodescuentos-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="promodescuentos-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="promodescuentos-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="promodescuentos-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
@@ -3025,8 +3125,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-open-deal-links-directly"></a>**Open deal links directly** | Opens the store page without the deal redirect and drops affiliate tags. |
 | <a id="promodescuentos-randomize-hardware-id"></a>**Randomize hardware ID** | Replaces the device-derived Pepper ID with one random ID per app installation. |
 | <a id="promodescuentos-remove-ads"></a>**Remove ads** | Removes ad placements and sponsored deals. |
-| <a id="promodescuentos-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links. |
+| <a id="promodescuentos-remove-deal-link-identifiers"></a>**Remove deal link identifiers** | Removes user and device identifiers from deal links and shares deals as plain page links. |
 | <a id="promodescuentos-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
+| <a id="promodescuentos-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="promodescuentos-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
 | <a id="promodescuentos-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
@@ -3127,8 +3228,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.41.5 |
-| :---: |
+| 1.41.5 | 1.43.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3182,8 +3283,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.21.57.0 |
-| :---: |
+| 5.21.57.0 | 5.22.3.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3213,8 +3314,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.5.13 |
-| :---: |
+| 2.5.13 | 2.5.18 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3285,8 +3386,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.0.2 | 3.1.0 | 3.4.2 |
-| :---: | :---: | :---: |
+| 3.4.2 | 3.4.3 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3367,8 +3468,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.17.6 | 1.18.6 | 1.19.3 |
-| :---: | :---: | :---: |
+| 1.19.3 | 1.19.4 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3486,8 +3587,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 20.0.0 |
-| :---: |
+| 20.0.0 | 21.1.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3534,7 +3635,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.19 | 3.22 |
+| 3.22 | 4.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3549,7 +3650,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.992 | 1.1002 |
+| 1.1002 | 1.1003 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3597,7 +3698,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.70.0 | 3.72.0 |
+| 3.72.0 | 3.73.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3695,8 +3796,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 26.6.1-120585 | 26.6.2-121046 | 26.7.1-123008 |
-| :---: | :---: | :---: |
+| 26.7.1-123008 | 26.7.2-123554 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3758,8 +3859,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 14.0.2 |
-| :---: |
+| 14.0.2 | 14.0.3 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3801,7 +3902,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 441.0.0.185329 | 443.0.0.186294 |
+| 443.0.0.186294 | 445.0.0.187228 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3879,8 +3980,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.4.4 |
-| :---: |
+| 1.4.4 | 1.4.5 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3936,7 +4037,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 🧪&nbsp;29.6.0.0 | 29.3.1.0 |
+| 29.6.0.0 | 29.3.1.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -4014,8 +4115,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 2.8.1 |
-| :---: |
+| 2.8.1 | 2.8.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4045,7 +4146,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 5.2.1 | 5.2.2 |
+| 5.2.2 | 5.2.4 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -4091,8 +4192,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 2.3.0 |
-| :---: |
+| 2.3.0 | 2.3.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4169,7 +4270,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 11.43.4 | 11.44.0 |
+| 11.44.0 | 11.45.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -4217,8 +4318,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 2026.11.6 |
-| :---: |
+| 2026.11.6 | 2026.11.7 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4248,8 +4349,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 7.28.86.1 |
-| :---: |
+| 7.28.86.1 | 7.29.52.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4296,7 +4397,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 5.2.1_20261110 | 5.2.2_20261124 |
+| 5.2.2_20261124 | 5.2.3_20261208 |
 | :---: | :---: |
 
 | Patch | Details |

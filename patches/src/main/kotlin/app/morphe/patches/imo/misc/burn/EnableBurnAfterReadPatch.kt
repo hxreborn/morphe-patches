@@ -13,7 +13,7 @@ val enableBurnAfterReadPatch = patch(
     name = "Enable burn-after-read messages",
     description = "Adds the burn-after-read option to voice messages in private and group chats.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         EnableBurnAfterReadForSendFingerprint.methodUnlessRetired()?.returnEarly(true)

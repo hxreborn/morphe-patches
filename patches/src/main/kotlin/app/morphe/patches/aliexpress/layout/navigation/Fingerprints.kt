@@ -11,7 +11,6 @@ import app.morphe.patcher.newInstance
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val MAIN_ACTIVITY = "Lcom/alibaba/aliexpresshd/home/ui/MainActivity;"
@@ -38,13 +37,10 @@ internal object MainLayoutFingerprint : Fingerprint(
 )
 
 internal object NavigationInsetsFingerprint : Fingerprint(
-    definingClass = MAIN_ACTIVITY,
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = WINDOW_INSETS,
-    parameters = listOf(MAIN_ACTIVITY, "Landroid/view/View;", WINDOW_INSETS),
     filters = listOf(
         string("windowInsets.getInsets(W…Compat.Type.systemBars())"),
-        fieldAccess(definingClass = "this", type = "I", opcode = Opcode.IPUT),
+        fieldAccess(definingClass = MAIN_ACTIVITY, type = "I", opcode = Opcode.IPUT),
         resourceLiteral(ResourceType.ID, "navigation_choice"),
         contentBottomMargin,
     ),

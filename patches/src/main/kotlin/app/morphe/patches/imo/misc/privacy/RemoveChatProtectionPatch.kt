@@ -6,6 +6,7 @@ package app.morphe.patches.imo.misc.privacy
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
@@ -21,7 +22,7 @@ val removeChatProtectionPatch = patch(
     name = "Remove chat protection",
     description = "Allows copying, sharing, forwarding and downloading messages in chats with chat privacy or Time Machine turned on.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         val protectedMessage = ProtectedMessageFingerprint.match()
@@ -33,10 +34,16 @@ val removeChatProtectionPatch = patch(
         }
         protectedMessage.method.returnEarly(false)
 
-        copyAvailabilityFingerprint(enumConstantField("COPY_DISABLE_BY_PRIVACY")).match().apply {
+        val copyAvailability = copyAvailabilityFingerprint(enumConstantField("COPY_DISABLE_BY_PRIVACY")).match().apply {
             val (_, copyCheckResult) = instructionMatches
             val register = copyCheckResult.getInstruction<OneRegisterInstruction>().registerA
             method.addInstruction(copyCheckResult.index + 1, "const/4 v$register, 0x0")
+        }
+
+        privacyChatSettingReadFingerprint(copyAvailability.method.definingClass).matchAllMethodIndicesForEach { index ->
+            val resultIndex = index + 1
+            val register = getInstruction<OneRegisterInstruction>(resultIndex).registerA
+            replaceInstruction(resultIndex, "const/4 v$register, 0x0")
         }
     }
 }

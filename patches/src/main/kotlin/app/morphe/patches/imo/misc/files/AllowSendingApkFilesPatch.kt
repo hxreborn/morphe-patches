@@ -13,7 +13,7 @@ val allowSendingApkFilesPatch = patch(
     name = "Allow sending APK files",
     description = "Adds the Apps option to the chat file menu for sending installed apps as APK files.",
 ) {
-    compatibleWith(AppCompatibilities.IMO)
+    compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
         HideSendApkFingerprint.method.returnEarly(false)

@@ -55,6 +55,8 @@ internal object VoiceRoomFullAvatarFingerprint : Fingerprint(
 
 private const val CHAT_IDENTITY = "Lcom/imo/android/imoim/im/domain/ChatIdentity"
 
+private const val IMO_SETTINGS_DELEGATE = "Lcom/imo/android/imoim/setting/IMOSettingsDelegate;"
+
 private const val PROTECTION_FLAG_READ_DISTANCE = 20
 
 internal object ProtectedMessageFingerprint : Fingerprint(
@@ -75,5 +77,12 @@ internal fun copyAvailabilityFingerprint(copyDisabledConstant: FieldReference) =
         methodCall(returnType = "Z", parameters = listOf("L")),
         opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
         fieldAccess(copyDisabledConstant, Opcode.SGET_OBJECT),
+    ),
+)
+
+internal fun privacyChatSettingReadFingerprint(actionBuilderClass: String) = Fingerprint(
+    definingClass = actionBuilderClass,
+    filters = listOf(
+        methodCall(definingClass = IMO_SETTINGS_DELEGATE, name = "enableSecretPrivacyChat", returnType = "Z"),
     ),
 )
