@@ -4,18 +4,23 @@
  */
 package app.morphe.patches.viber.layout.ai
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.viber.layout.business.ChatSelectionFingerprint
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
 import app.morphe.patches.viber.shared.VIBER_SETTINGS_CLASS
+import app.morphe.patches.viber.shared.addFilterCall
 import app.morphe.patches.viber.shared.addFilterCallAfter
 import app.morphe.patches.viber.shared.markPatchApplied
 import app.morphe.patches.viber.shared.redirectPreferences
 import app.morphe.patches.viber.shared.returnWhenEnabled
 import app.morphe.patches.shared.misc.extension.viberDisableAiFeaturesExtensionPatch
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/chats/AiPreferences;"
 private const val PREFERENCE_KEY_OVERRIDE = "$EXTENSION_CLASS_DESCRIPTOR->preferenceKey(Ljava/lang/String;)Ljava/lang/String;"
@@ -24,7 +29,7 @@ private val AI_FEATURES_BANNER_PREFERENCE_SITES = 2..2
 @Suppress("unused")
 val disableAiFeaturesPatch: Patch = patch(
     name = "Disable AI features",
-    description = "Removes AI and inline Translate.",
+    description = "Removes AI, Dailies and inline Translate.",
 ) {
     dependsOn(viberDisableAiFeaturesExtensionPatch)
     compatibleWith(AppCompatibilities.VIBER)
@@ -47,6 +52,30 @@ val disableAiFeaturesPatch: Patch = patch(
         InlineTranslateVisibilityFingerprint.match().apply {
             val (_, visibility, _, _) = instructionMatches
             method.addFilterCallAfter(visibility.index, "$EXTENSION_CLASS_DESCRIPTOR->showFeature(Z)Z")
+        }
+        MoreScreenDailiesGateFingerprint.matchOrNull()?.apply {
+            val (_, _, availability, dailiesRow) = instructionMatches
+            val availabilityRegister = method.getInstruction<OneRegisterInstruction>(availability.index).registerA
+            method.addFilterCall(
+                dailiesRow.index,
+                "v$availabilityRegister",
+                "$EXTENSION_CLASS_DESCRIPTOR->showFeature(Z)Z",
+            )
+        }
+        DailiesActivityCreateFingerprint.matchOrNull()?.apply {
+            val (superCall) = instructionMatches
+            val afterSuperCall = superCall.index + 1
+            method.addInstructions(
+                afterSuperCall,
+                """
+                    invoke-static {}, $VIBER_SETTINGS_CLASS->disableAiFeatures()Z
+                    move-result t0
+                    if-eqz t0, :original
+                    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+                    return-void
+                """,
+                ExternalLabel("original", afterSuperCall),
+            )
         }
         ImageRemixIntroductionFingerprint.method.returnWhenEnabled(
             "$VIBER_SETTINGS_CLASS->disableAiFeatures()Z",
