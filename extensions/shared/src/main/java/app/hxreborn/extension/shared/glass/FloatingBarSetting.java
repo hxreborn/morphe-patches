@@ -45,6 +45,8 @@ public enum FloatingBarSetting implements SliderSetting {
 
     private static final int FULL_PERCENT = 100;
 
+    private static final String AUTO_LABEL = "Auto";
+
     private final String suffix;
 
     private final String title;
@@ -108,6 +110,24 @@ public enum FloatingBarSetting implements SliderSetting {
     @Override
     public String description() {
         return this.description;
+    }
+
+    @Override
+    public String title(Context context) {
+        return NavigationBarText.text(context, this.suffix, this.title);
+    }
+
+    @Override
+    public String description(Context context) {
+        return NavigationBarText.description(context, this.suffix, this.description);
+    }
+
+    @Override
+    public String label(Context context, int value) {
+        if (this == BUTTON_SPACING && value + this.min + this.offset == 0) {
+            return NavigationBarText.text(context, "auto", AUTO_LABEL);
+        }
+        return label(value);
     }
 
     @Override

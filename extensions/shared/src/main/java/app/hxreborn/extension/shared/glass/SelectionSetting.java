@@ -83,13 +83,29 @@ enum SelectionSetting {
         return isSupported() ? this.description : LENS_UNSUPPORTED_DESCRIPTION;
     }
 
+    String requirement() {
+        return (this.requiredSetting != null)
+                ? REQUIREMENT_PREFIX + this.requiredSetting.title + REQUIREMENT_SUFFIX : null;
+    }
+
+    String title(Context context) {
+        return NavigationBarText.text(context, this.keySuffix, this.title);
+    }
+
+    String description(Context context) {
+        if (!isSupported()) {
+            return NavigationBarText.text(context, "requires_android_13", LENS_UNSUPPORTED_DESCRIPTION);
+        }
+        return NavigationBarText.description(context, this.keySuffix, this.description);
+    }
+
     SelectionSetting requiredSetting() {
         return this.requiredSetting;
     }
 
-    String requirement() {
-        return (this.requiredSetting != null)
-                ? REQUIREMENT_PREFIX + this.requiredSetting.title + REQUIREMENT_SUFFIX : null;
+    String requirement(Context context) {
+        return (this.requiredSetting != null) ? NavigationBarText.text(context, "requires",
+                REQUIREMENT_PREFIX + "%1$s" + REQUIREMENT_SUFFIX, this.requiredSetting.title(context)) : null;
     }
 
     String iconName() {

@@ -85,4 +85,12 @@
   <string name="hx_patch_description_unfiled_chats">Добавя раздел с папка за чатовете извън твоите папки.</string>
   <string name="hx_viber_edit_history_summary">Експортира, импортира или изчиства запазените версии.</string>
   <string name="hx_viber_edit_history_note">Локална SQLite база данни, извън резервните копия на Viber. Експортът записва некриптиран JSON.</string>
+  <string name="hx_viber_tab_calls">Обаждания</string>
+  <string name="hx_viber_tab_chatgpt">ChatGPT</string>
+  <string name="hx_viber_tab_explore">Акценти</string>
+  <string name="hx_viber_tab_marketplace">Пазар</string>
+  <string name="hx_viber_tab_pay">Pay</string>
+  <string name="hx_viber_tab_shortica">Shortica</string>
+  <string name="hx_viber_unfiled_empty_title">Няма чатове извън папки</string>
+  <string name="hx_viber_unfiled_empty_subtitle">Чатовете от папките ти се показват във Всички.</string>
 </resources>

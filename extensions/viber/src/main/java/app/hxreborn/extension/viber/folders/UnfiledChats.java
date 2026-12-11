@@ -29,6 +29,7 @@ import android.annotation.SuppressLint;
 import android.view.View;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.viber.PatchSettings;
 
 @SuppressWarnings("unused")
@@ -122,10 +123,11 @@ public final class UnfiledChats {
         TextView title = root.findViewById(emptyTitleId());
         TextView subtitle = root.findViewById(emptySubtitleId());
         if (title != null) {
-            title.setText("No unfiled chats");
+            title.setText(MenuStrings.text(root.getContext(), "hx_viber_unfiled_empty_title", "No unfiled chats"));
         }
         if (subtitle != null) {
-            subtitle.setText("Chats in your folders appear in All.");
+            subtitle.setText(MenuStrings.text(root.getContext(), "hx_viber_unfiled_empty_subtitle",
+                    "Chats in your folders appear in All."));
         }
     }
 

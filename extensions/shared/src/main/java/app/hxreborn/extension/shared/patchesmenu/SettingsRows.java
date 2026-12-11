@@ -114,7 +114,7 @@ public abstract class SettingsRows {
 
     private static final float UNSUPPORTED_ROW_ALPHA = 0.5f;
 
-    private static final String RESET_PREFIX = "Reset ";
+    private static final String RESET_FORMAT = "Reset %1$s";
 
     private final Context context;
 
@@ -340,7 +340,8 @@ public abstract class SettingsRows {
         LinearLayout heading = new LinearLayout(this.context);
         heading.setGravity(Gravity.CENTER_VERTICAL);
         addLeadingIcon(heading, this.style.iconResource(slider.iconName()));
-        addTitleAndDescription(heading, slider.title(), slider.description());
+        String title = slider.title(this.context);
+        addTitleAndDescription(heading, title, slider.description(this.context));
         TextView value = addTrailingValue(heading);
         row.addView(heading);
 
@@ -352,7 +353,8 @@ public abstract class SettingsRows {
         int padding = this.style.dp(ICON_BUTTON_PADDING_DP);
         reset.setPadding(padding, padding, padding, padding);
         reset.setBackground(this.style.ripple(ICON_BUTTON_DP / 2));
-        reset.setContentDescription(RESET_PREFIX + slider.title());
+        reset.setContentDescription(
+                MenuStrings.text(this.context, "hx_menu_reset_setting", RESET_FORMAT, title));
         reset.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         controls.addView(reset,
                 new LinearLayout.LayoutParams(this.style.dp(ICON_BUTTON_DP), this.style.dp(ICON_BUTTON_DP)));
@@ -364,12 +366,12 @@ public abstract class SettingsRows {
 
         int current = slider.read(this.context);
         bar.setProgress(current);
-        showValue(slider, bar, value, reset, current);
+        showValue(slider, title, bar, value, reset, current);
         bar.setOnSeekBarChangeListener(sliderListener(setting, new SeekBar.OnSeekBarChangeListener() {
 
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                showValue(slider, seekBar, value, reset, progress);
+                showValue(slider, title, seekBar, value, reset, progress);
                 if (fromUser) {
                     slider.write(SettingsRows.this.context, progress);
                     onChange.run();
@@ -575,9 +577,10 @@ public abstract class SettingsRows {
         return bar;
     }
 
-    private void showValue(SliderSetting slider, SeekBar bar, TextView value, ImageView reset, int progress) {
-        value.setText(slider.label(progress));
-        bar.setContentDescription(slider.title() + ". " + value.getText());
+    private void showValue(SliderSetting slider, String title, SeekBar bar, TextView value, ImageView reset,
+            int progress) {
+        value.setText(slider.label(this.context, progress));
+        bar.setContentDescription(title + ". " + value.getText());
         boolean changed = slider.isSupported() && progress != slider.defaultValue();
         reset.setEnabled(changed);
         reset.setImageAlpha(changed ? ENABLED_ICON_ALPHA : DISABLED_ICON_ALPHA);

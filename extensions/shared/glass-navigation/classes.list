@@ -14,6 +14,7 @@ app/hxreborn/extension/shared/glass/LensLayer
 app/hxreborn/extension/shared/glass/NavigationBarPage
 app/hxreborn/extension/shared/glass/NavigationBarPage$Builder
 app/hxreborn/extension/shared/glass/NavigationBarRows
+app/hxreborn/extension/shared/glass/NavigationBarText
 app/hxreborn/extension/shared/glass/NavigationTabs
 app/hxreborn/extension/shared/glass/SelectionSetting
 app/hxreborn/extension/shared/glass/Spring
