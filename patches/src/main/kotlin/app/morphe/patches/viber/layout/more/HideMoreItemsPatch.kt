@@ -11,9 +11,11 @@ import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resource.hasResourceId
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.descriptor
@@ -70,8 +72,16 @@ val hideMoreItemsPatch: Patch = patch(
         )
     }
 
+    val hideDailies = booleanOption(
+        key = "hideDailies",
+        default = true,
+        title = "Hide Dailies",
+        description = "Hides Dailies from the More screen and turns off its links.",
+    )
+
     execute {
         markPatchApplied("hideMoreItems", hideMoreItemsPatch)
+        if (hideDailies.value == true && hasResourceId(ResourceType.ID, "ai_bot_hub")) disableDailies()
         val selectedItems = hideItemOptions.filterValues { it.value == true }.keys
         val hiddenMoreIds = selectedItems.filter { it.surface == ItemSurface.MORE }
             .map { resourceId(ResourceType.ID, it.resourceName) }
@@ -80,6 +90,12 @@ val hideMoreItemsPatch: Patch = patch(
         if (hiddenMoreIds.isNotEmpty()) filterMoreItems(hiddenMoreIds)
         if (hiddenMainIds.isNotEmpty()) filterMainMenuItems(hiddenMainIds)
     }
+}
+
+private fun disableDailies() {
+    val (_, gateCall) = MoreDailiesGateFingerprint.match().instructionMatches
+    val gate = gateCall.instruction.getReference<MethodReference>()!!
+    dailiesGateFingerprint(gate.definingClass, gate.name).method.returnEarly(false)
 }
 
 private fun filterMoreItems(hiddenIds: List<Long>) {
