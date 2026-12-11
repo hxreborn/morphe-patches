@@ -102,4 +102,8 @@ public final class AppliedPatches {
         return name("amoledDarkTheme");
     }
 
+    public static String preventScreenshotDetectionName() {
+        return name("preventScreenshotDetection");
+    }
+
 }
