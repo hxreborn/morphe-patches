@@ -15,7 +15,6 @@ import app.morphe.patcher.resource.hasResourceId
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.descriptor
@@ -37,10 +36,16 @@ private enum class ItemSurface(val label: String) {
     MORE("More screen"),
 }
 
-private enum class MoreItem(val label: String, val resourceName: String, val surface: ItemSurface = ItemSurface.MORE) {
+private enum class MoreItem(
+    val label: String,
+    val resourceName: String,
+    val surface: ItemSurface = ItemSurface.MORE,
+    val optional: Boolean = false,
+) {
     ABOUT_AND_FAQ("About and FAQ", "about"),
     BUSINESS_ACCOUNT("Business Account", "business_account"),
     CALLER_ID("Caller ID", "caller_id"),
+    DAILIES("Dailies", "ai_bot_hub", optional = true),
     DATING("Viber Dating", "dating"),
     ESIM("eSIM", "esim"),
     FREE_STICKERS("Get free stickers", "get_free_stickers"),
@@ -72,30 +77,19 @@ val hideMoreItemsPatch: Patch = patch(
         )
     }
 
-    val hideDailies = booleanOption(
-        key = "hideDailies",
-        default = true,
-        title = "Hide Dailies",
-        description = "Hides Dailies from the More screen and turns off its links.",
-    )
-
     execute {
         markPatchApplied("hideMoreItems", hideMoreItemsPatch)
-        if (hideDailies.value == true && hasResourceId(ResourceType.ID, "ai_bot_hub")) disableDailies()
         val selectedItems = hideItemOptions.filterValues { it.value == true }.keys
-        val hiddenMoreIds = selectedItems.filter { it.surface == ItemSurface.MORE }
-            .map { resourceId(ResourceType.ID, it.resourceName) }
-        val hiddenMainIds = selectedItems.filter { it.surface == ItemSurface.MAIN }
-            .map { resourceId(ResourceType.ID, it.resourceName) }
+        val hiddenMoreIds = selectedItems.filter { it.surface == ItemSurface.MORE }.mapNotNull(::hiddenItemId)
+        val hiddenMainIds = selectedItems.filter { it.surface == ItemSurface.MAIN }.mapNotNull(::hiddenItemId)
         if (hiddenMoreIds.isNotEmpty()) filterMoreItems(hiddenMoreIds)
         if (hiddenMainIds.isNotEmpty()) filterMainMenuItems(hiddenMainIds)
     }
 }
 
-private fun disableDailies() {
-    val (_, gateCall) = MoreDailiesGateFingerprint.match().instructionMatches
-    val gate = gateCall.instruction.getReference<MethodReference>()!!
-    dailiesGateFingerprint(gate.definingClass, gate.name).method.returnEarly(false)
+private fun hiddenItemId(item: MoreItem): Long? {
+    if (item.optional && !hasResourceId(ResourceType.ID, item.resourceName)) return null
+    return resourceId(ResourceType.ID, item.resourceName)
 }
 
 private fun filterMoreItems(hiddenIds: List<Long>) {

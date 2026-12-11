@@ -6,15 +6,12 @@ package app.morphe.patches.viber.layout.more
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-
-private const val DAILIES_GATE_WINDOW = 8
 
 internal object BuildMoreItemsFingerprint : Fingerprint(
     returnType = "Ljava/util/List;",
@@ -94,24 +91,4 @@ internal object MainMenuItemVisibilityFingerprint : Fingerprint(
             returnType = "Landroid/view/MenuItem;",
         ),
     ),
-)
-
-internal object MoreDailiesGateFingerprint : Fingerprint(
-    definingClass = "Lcom/viber/voip/user/more/MoreFragment;",
-    filters = listOf(
-        fieldAccess(name = "mAiBotHubDepProvider", opcode = Opcode.IGET_OBJECT),
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            parameters = listOf(),
-            returnType = "Z",
-            location = MatchAfterWithin(DAILIES_GATE_WINDOW),
-        ),
-    ),
-)
-
-internal fun dailiesGateFingerprint(gateType: String, gateName: String) = Fingerprint(
-    definingClass = gateType,
-    name = gateName,
-    returnType = "Z",
-    parameters = listOf(),
 )
