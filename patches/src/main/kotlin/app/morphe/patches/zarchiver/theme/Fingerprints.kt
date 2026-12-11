@@ -3,6 +3,7 @@ package app.morphe.patches.zarchiver.theme
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
@@ -38,7 +39,11 @@ internal object ThemePreferenceFingerprint : Fingerprint(
         opcode(Opcode.ADD_INT_2ADDR, location = MatchAfterImmediately()),
         literal(E_INK_THEME_INDEX, location = MatchAfterImmediately()),
         opcode(Opcode.IF_EQ, location = MatchAfterImmediately()),
-        literal(DEFAULT_THEME_INDEX, location = MatchAfterImmediately()),
+        anyInstruction(
+            literal(DEFAULT_THEME_INDEX),
+            opcode(Opcode.MOVE),
+            location = MatchAfterImmediately(),
+        ),
     ),
 )
 

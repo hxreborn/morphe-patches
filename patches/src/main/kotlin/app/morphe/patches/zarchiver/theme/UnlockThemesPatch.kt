@@ -1,7 +1,6 @@
 package app.morphe.patches.zarchiver.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
-import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
@@ -9,7 +8,7 @@ import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.replaceMethod
-import app.morphe.util.findElementByAttributeValueOrThrow
+import app.morphe.patches.zarchiver.editPreferences
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 internal const val THEME_PREFERENCE_KEY = "iTheme"
@@ -84,15 +83,11 @@ val unlockThemesPatch = patch(
             """,
         )
 
-        for (directory in listOf("xml", "xml-v21", "xml-v33")) {
-            document("res/$directory/pref_gui.xml").use { document ->
-                val preference = document.getElementsByTagName("ListPreference")
-                    .findElementByAttributeValueOrThrow("android:key", THEME_PREFERENCE_KEY)
-                preference.removeAttribute("android:enabled")
-                preference.setAttribute("android:entryValues", "@array/OPT_LIST_THEME_VALUE")
-                preference.setAttribute("android:summary", "%s")
-                preference.setAttribute("android:dialogTitle", "@string/OPT_THEME")
-            }
+        editPreferences("pref_gui.xml", listOf("ListPreference"), THEME_PREFERENCE_KEY) { preference ->
+            preference.removeAttribute("android:enabled")
+            preference.setAttribute("android:entryValues", "@array/OPT_LIST_THEME_VALUE")
+            preference.setAttribute("android:summary", "%s")
+            preference.setAttribute("android:dialogTitle", "@string/OPT_THEME")
         }
         fixFabIconContrast()
     }
