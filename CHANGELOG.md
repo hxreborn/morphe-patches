@@ -1,3 +1,11 @@
+## [1.103.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.103.0-dev.2...v1.103.0-dev.3) (2026-12-11)
+
+### Bug Fixes
+
+* **AliExpress - Collect daily coins:** complete check-in and search task ([50857d1](https://github.com/hxreborn/morphe-patches/commit/50857d10ece8a4d9877b0f4e9ca41fd33c5b5eb3))
+* **AliExpress - Fix dark mode:** keep accent and image card text legible ([94eeac6](https://github.com/hxreborn/morphe-patches/commit/94eeac6ae68cbf203ceb0d367d52ddcd7b13a5da))
+* **AliExpress - Fix dark mode:** make Coins and other web pages readable ([2e98e55](https://github.com/hxreborn/morphe-patches/commit/2e98e5546dd73974957abaf3320e8b3b8af35509))
+
 ## [1.103.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.103.0-dev.1...v1.103.0-dev.2) (2026-12-10)
 
 ### Bug Fixes
