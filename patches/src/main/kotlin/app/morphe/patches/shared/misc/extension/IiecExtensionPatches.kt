@@ -16,3 +16,7 @@ internal val iiecRepositoryPluginAccessExtensionPatch = patch {
     dependsOn(sharedActivityCallbacksAdapterExtensionPatch)
     extendWith("extensions/hxreborn/iiec-repository-plugin-access.mpe")
 }
+
+internal val iiecOpenMultipleFilesExtensionPatch = patch {
+    extendWith("extensions/hxreborn/iiec-open-multiple-files.mpe")
+}

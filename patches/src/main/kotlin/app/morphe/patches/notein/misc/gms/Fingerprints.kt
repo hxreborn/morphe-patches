@@ -7,8 +7,7 @@ package app.morphe.patches.notein.misc.gms
 import app.morphe.patcher.Fingerprint
 
 internal object MakeGooglePlayServicesAvailableFingerprint : Fingerprint(
-    definingClass = "Lcom/google/android/gms/common/GoogleApiAvailability;",
-    name = "makeGooglePlayServicesAvailable",
     returnType = "Lcom/google/android/gms/tasks/Task;",
-    parameters = listOf("Landroid/app/Activity;"),
+    parameters = listOf("L"),
+    strings = listOf("makeGooglePlayServicesAvailable must be called from the main thread"),
 )

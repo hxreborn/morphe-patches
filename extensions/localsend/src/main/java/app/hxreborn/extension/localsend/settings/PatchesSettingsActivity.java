@@ -77,6 +77,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.receivedFilesNotification()) {
             addReceivedNotificationRow(receiving);
         }
+        if (AppliedPatches.keepOpenFilePrompt()) {
+            addKeepOpenFilePromptRow(receiving);
+        }
         addSection(column, text("hx_localsend_menu_receiving", "Receiving"), receiving);
 
         LinearLayout sending = this.rows.card();
@@ -130,6 +133,17 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 setting(PatchSettings.RECEIVED_NOTIFICATION, RestartPolicy.LIVE,
                         () -> PatchSettings.receivedNotification(this)),
                 (enabled) -> PatchSettings.setEnabled(this, PatchSettings.RECEIVED_NOTIFICATION, enabled));
+    }
+
+    private void addKeepOpenFilePromptRow(LinearLayout card) {
+        String name = AppliedPatches.keepOpenFilePromptName();
+        this.rows.patchSwitchRow(card, "hx_localsend_ic_pin", name,
+                MenuStrings.patchDescription(this, name,
+                        "Keeps the Open file prompt on screen after a Quick Save until you close it."),
+                PatchSettings.keepOpenFilePrompt(this),
+                setting(PatchSettings.KEEP_OPEN_FILE_PROMPT, RestartPolicy.LIVE,
+                        () -> PatchSettings.keepOpenFilePrompt(this)),
+                (enabled) -> PatchSettings.setKeepOpenFilePrompt(this, enabled));
     }
 
     private void addSendRows(LinearLayout card) {

@@ -21,10 +21,13 @@ internal object OutlookApplicationCreateFingerprint : Fingerprint(
     parameters = emptyList(),
 )
 
+private const val SETTINGS_COMPONENTS_GETTER_PREFIX = "getComponents\$SettingsUi"
+
 internal object SettingsComponentsFingerprint : Fingerprint(
     definingClass = "$SETTINGS_UI_PACKAGE/componenthelpers/SettingsComponentHelper;",
-    name = "getComponents\$SettingsUi_release",
     returnType = "Ljava/util/List;",
+    parameters = emptyList(),
+    custom = { method, _ -> method.name.startsWith(SETTINGS_COMPONENTS_GETTER_PREFIX) },
     filters = listOf(
         fieldAccess(definingClass = "$SETTINGS_UI_PACKAGE/Category;", name = "GENERAL", opcode = Opcode.SGET_OBJECT),
         fieldAccess(definingClass = "$SETTINGS_UI_PACKAGE/SettingName;", name = "SETTINGS_MAIL", opcode = Opcode.SGET_OBJECT),

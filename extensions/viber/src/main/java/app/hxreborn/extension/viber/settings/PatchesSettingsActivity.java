@@ -187,7 +187,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     }
                 });
         if (setting == PatchSetting.FLOATING_NAVIGATION_BAR && PatchSettings.isEnabled(setting.key)) {
-            this.rows.pageRow(card, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
+            this.rows.pageRow(card, NAVIGATION_BAR_ICON,
+                    MenuStrings.text(this, "hx_navbar_title", NavigationBarPage.TITLE),
+                    MenuStrings.text(this, "hx_navbar_summary", NavigationBarPage.SUMMARY),
                     () -> openNavigationBar(this, this.style, this.rows));
         }
         if (setting == PatchSetting.FILTER_BUSINESS_CHATS) {
@@ -244,10 +246,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         String[] labels = new String[tabs.size()];
         boolean[] checked = new boolean[tabs.size()];
         for (int index = 0; index < tabs.size(); index++) {
-            labels[index] = tabs.get(index).label();
+            labels[index] = tabs.get(index).label(this);
             checked[index] = saved.contains(tabs.get(index));
         }
-        showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(setting.title())
+        showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(setting.title(this))
             .setMultiChoiceItems(labels, checked, (dialog, index, enabled) -> {
                 if (enabled) {
                     hidden.add(tabs.get(index));
@@ -255,14 +257,14 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     hidden.remove(tabs.get(index));
                 }
             })
-            .setPositiveButton("Save", (dialog, which) -> {
+            .setPositiveButton(MenuStrings.text(this, "hx_menu_save", "Save"), (dialog, which) -> {
                 if (hidden.equals(saved)) {
                     return;
                 }
                 PatchSettings.setHiddenTabs(hidden);
                 change.changed();
             })
-            .setNegativeButton("Cancel", null));
+            .setNegativeButton(MenuStrings.text(this, "hx_menu_cancel", "Cancel"), null));
     }
 
     @Override

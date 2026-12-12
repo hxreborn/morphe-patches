@@ -121,13 +121,6 @@ public final class PauseScheduleTest {
         assertEquals(0L, this.schedule.resumeAt());
     }
 
-    @Test
-    public void formatsTheResumeTimeForTheLabel() {
-        final long resumeAt = this.schedule.schedule(5, CONNECT_INTENT);
-
-        assertTrue(this.schedule.resumeTime(resumeAt).length() > 0);
-    }
-
     private static final class TestReceiver extends BroadcastReceiver {
 
         @Override

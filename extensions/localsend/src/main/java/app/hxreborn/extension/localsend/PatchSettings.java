@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.localsend;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -47,7 +49,11 @@ public final class PatchSettings {
 
     public static final String SEND_CLIPBOARD_SHORTCUT = "send_clipboard_shortcut";
 
+    public static final String KEEP_OPEN_FILE_PROMPT = "keep_open_file_prompt";
+
     public static final int DEFAULT_SESSION_MINUTES = 10;
+
+    private static final String OPEN_FILE_AUTO_CLOSE_FILE = "hx_localsend_open_file_auto_close";
 
     private static final List<Integer> SESSION_MINUTES_CHOICES = Collections
         .unmodifiableList(Arrays.asList(5, DEFAULT_SESSION_MINUTES, 30, 60));
@@ -80,6 +86,23 @@ public final class PatchSettings {
         return AppliedPatches.sendTextAndClipboard() && isEnabled(context, SEND_CLIPBOARD_SHORTCUT);
     }
 
+    public static boolean keepOpenFilePrompt(Context context) {
+        return AppliedPatches.keepOpenFilePrompt() && !openFileAutoCloseFile(context).exists();
+    }
+
+    public static void setKeepOpenFilePrompt(Context context, boolean enabled) {
+        File autoClose = openFileAutoCloseFile(context);
+        try {
+            if (enabled ? (!autoClose.exists() || autoClose.delete())
+                    : (autoClose.exists() || autoClose.createNewFile())) {
+                return;
+            }
+            Log.e(LOG_TAG, "Open file prompt setting could not be saved");
+        } catch (IOException ex) {
+            Log.e(LOG_TAG, "Open file prompt setting could not be saved", ex);
+        }
+    }
+
     public static boolean isEnabled(Context context, String key) {
         return preferences(context).getBoolean(key, true);
     }
@@ -94,6 +117,7 @@ public final class PatchSettings {
 
     @SuppressLint("ApplySharedPref")
     public static boolean resetToDefaults(Context context) {
+        setKeepOpenFilePrompt(context, true);
         boolean saved = preferences(context).edit().clear().commit();
         if (!saved) {
             Log.e(LOG_TAG, "Patch settings reset could not be saved");
@@ -106,6 +130,10 @@ public final class PatchSettings {
         if (!editor.commit()) {
             Log.e(LOG_TAG, "Patch setting could not be saved: " + key);
         }
+    }
+
+    private static File openFileAutoCloseFile(Context context) {
+        return new File(context.getFilesDir(), OPEN_FILE_AUTO_CLOSE_FILE);
     }
 
     private static SharedPreferences preferences(Context context) {

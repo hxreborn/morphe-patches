@@ -22,10 +22,16 @@ package app.hxreborn.extension.viber.settings;
 
 import java.util.Locale;
 
+import android.content.Context;
+
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
+
 public enum HomeTab {
 
     CALLS("Calls", false), CHATGPT("ChatGPT", true), EXPLORE("Explore", true), MARKETPLACE("Marketplace", true),
     PAY("Pay", true), SHORTICA("Shortica", true);
+
+    private static final String LABEL_PREFIX = "hx_viber_tab_";
 
     private final String label;
 
@@ -44,8 +50,8 @@ public enum HomeTab {
         return this.hiddenByDefault;
     }
 
-    String label() {
-        return this.label;
+    String label(Context context) {
+        return MenuStrings.text(context, MenuStrings.resourceName(LABEL_PREFIX, name()), this.label);
     }
 
 }

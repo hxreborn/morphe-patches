@@ -10,8 +10,8 @@ import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 
 internal object ThemeModeReadFingerprint : Fingerprint(
-    returnType = "Z",
     parameters = emptyList(),
+    custom = { method, _ -> method.returnType == "Z" || method.returnType == "I" },
     filters = listOf(
         string("THEME_MODE"),
         methodCall(definingClass = "Landroid/content/SharedPreferences;", name = "getInt"),

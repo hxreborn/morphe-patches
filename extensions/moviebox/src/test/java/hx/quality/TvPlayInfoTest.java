@@ -50,7 +50,11 @@ public final class TvPlayInfoTest {
     private static final String MANIFEST = "https://cdn.example.com/movie/index.mpd";
 
     private static final byte[] ORIGINAL = ("{\"code\":0,\"data\":{\"title\":\"Episode\","
-            + "\"resources\":[{\"resolution\":\"1080p\",\"url\":\"preview.mp4\"}]}}")
+            + "\"resources\":[{\"resolution\":\"360p\",\"resourceId\":\"0\",\"url\":\"preview.mp4\"},"
+            + "{\"resolution\":\"1080p\",\"resourceId\":\"tv1080\",\"url\":\"preview.mp4\"}]}}")
+        .getBytes(StandardCharsets.UTF_8);
+
+    private static final byte[] ORIGINAL_WITHOUT_RESOURCES = "{\"code\":0,\"data\":{\"title\":\"Episode\"}}"
         .getBytes(StandardCharsets.UTF_8);
 
     private static final String LOW_STREAM_PREFIX = "https://cdn.example.com/low/480p/77/v1/5/";
@@ -115,13 +119,43 @@ public final class TvPlayInfoTest {
 
         // then
         JSONObject data = dataOf(rewritten);
-        JSONArray streams = data.getJSONArray("streams");
-        Assertions.assertThat(streams.length()).isEqualTo(2);
-        Assertions.assertThat(streams.getJSONObject(0).getString("url")).isEqualTo(this.server.url("/480.mp4"));
-        Assertions.assertThat(streams.getJSONObject(1).getString("resolutions")).isEqualTo("1080");
-        Assertions.assertThat(streams.getJSONObject(1).getString("url")).isEqualTo(this.server.url("/1080.mp4"));
-        Assertions.assertThat(streams.getJSONObject(1).getString("format")).isEqualTo("MP4");
-        Assertions.assertThat(data.getJSONArray("resources").length()).isZero();
+        JSONArray resources = data.getJSONArray("resources");
+        Assertions.assertThat(data.getJSONArray("streams").length()).isZero();
+        Assertions.assertThat(resources.length()).isEqualTo(2);
+        Assertions.assertThat(resources.getJSONObject(0).getString("url")).isEqualTo(this.server.url("/480.mp4"));
+        Assertions.assertThat(resources.getJSONObject(0).getString("resolution")).isEqualTo("480p");
+        Assertions.assertThat(resources.getJSONObject(1).getString("resolution")).isEqualTo("1080p");
+        Assertions.assertThat(resources.getJSONObject(1).getString("url")).isEqualTo(this.server.url("/1080.mp4"));
+    }
+
+    @Test
+    public void keysTheUploadedFilesToTheTvResourceForSubtitles() throws Exception {
+        // given
+        putEpisodeFiles(UPLOAD_SIZE);
+
+        // when
+        byte[] rewritten = TvPlayInfo.rewrite(REQUEST, ORIGINAL,
+                (path, acceptance) -> signedPlayInfo(LOW_STREAM_PREFIX, EPISODE_SECONDS), this.source);
+
+        // then
+        JSONArray resources = dataOf(rewritten).getJSONArray("resources");
+        Assertions.assertThat(resources.getJSONObject(0).getString("resourceId")).isEqualTo("tv1080");
+        Assertions.assertThat(resources.getJSONObject(1).getString("resourceId")).isEqualTo("tv1080");
+    }
+
+    @Test
+    public void keysTheUploadedFilesToTheirOwnIdWithoutTvResources() throws Exception {
+        // given
+        putEpisodeFiles(UPLOAD_SIZE);
+
+        // when
+        byte[] rewritten = TvPlayInfo.rewrite(REQUEST, ORIGINAL_WITHOUT_RESOURCES,
+                (path, acceptance) -> signedPlayInfo(LOW_STREAM_PREFIX, EPISODE_SECONDS), this.source);
+
+        // then
+        JSONArray resources = dataOf(rewritten).getJSONArray("resources");
+        Assertions.assertThat(resources.getJSONObject(0).getString("resourceId")).isEqualTo("r480");
+        Assertions.assertThat(resources.getJSONObject(1).getString("resourceId")).isEqualTo("u1");
     }
 
     @Test
@@ -134,10 +168,10 @@ public final class TvPlayInfoTest {
                 (path, acceptance) -> signedPlayInfo(PREVIEW_PREFIX, PREVIEW_SECONDS), this.source);
 
         // then
-        JSONArray streams = dataOf(rewritten).getJSONArray("streams");
-        Assertions.assertThat(streams.length()).isEqualTo(2);
-        Assertions.assertThat(streams.getJSONObject(1).getString("url")).isEqualTo(this.server.url("/1080.mp4"));
-        Assertions.assertThat(streams.getJSONObject(1).getInt("duration")).isEqualTo(EPISODE_SECONDS);
+        JSONArray resources = dataOf(rewritten).getJSONArray("resources");
+        Assertions.assertThat(resources.length()).isEqualTo(2);
+        Assertions.assertThat(resources.getJSONObject(1).getString("url")).isEqualTo(this.server.url("/1080.mp4"));
+        Assertions.assertThat(resources.getJSONObject(1).getInt("duration")).isEqualTo(EPISODE_SECONDS);
     }
 
     @Test

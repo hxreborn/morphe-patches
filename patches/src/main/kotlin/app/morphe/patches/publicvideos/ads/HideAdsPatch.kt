@@ -38,7 +38,7 @@ val hideAdsPatch = patch(
             val (_, _, imageUrlResult) = instructionMatches
             val index = imageUrlResult.index
             val register = imageUrlResult.getInstruction<OneRegisterInstruction>().registerA
-            method.addInstruction(index + 1, "const/4 v$register, 0x0")
+            method.addInstruction(index + 1, "const-string v$register, \"\"")
         }
     }
 }

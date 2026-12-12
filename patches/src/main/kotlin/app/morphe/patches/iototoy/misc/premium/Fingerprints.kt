@@ -5,15 +5,16 @@
 package app.morphe.patches.iototoy.misc.premium
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.string
+
+private const val PRODUCT_LIST_TO_CONTAINS_WINDOW = 2
 
 internal object IsProductPurchasedFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf("Ljava/lang/String;"),
     filters = listOf(
-        methodCall(definingClass = "Lcom/android/billingclient/api/Purchase;", returnType = "Ljava/util/ArrayList;"),
-        methodCall(definingClass = "Ljava/util/ArrayList;", name = "contains"),
-        string("purchaseState"),
+        methodCall(parameters = emptyList(), returnType = "Ljava/util/ArrayList;"),
+        methodCall(definingClass = "Ljava/util/ArrayList;", name = "contains", location = MatchAfterWithin(PRODUCT_LIST_TO_CONTAINS_WINDOW)),
     ),
 )

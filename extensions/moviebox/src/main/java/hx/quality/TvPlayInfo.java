@@ -44,6 +44,8 @@ public final class TvPlayInfo {
 
     private static final int MOBILE_PLAYBACK_VERSION = 50020132;
 
+    private static final String NO_RESOURCE_ID = "0";
+
     private TvPlayInfo() {
     }
 
@@ -78,18 +80,18 @@ public final class TvPlayInfo {
             JSONObject data = original.getJSONObject("data");
             String directFiles = source.directFilePlayInfoBeyondLimitedStream(replacement, subjectId,
                     MovieBoxSource.queryInt(request, "se"), MovieBoxSource.queryInt(request, "ep"));
-            JSONArray streams;
             if (directFiles != null) {
-                streams = streamsOf(directFiles);
+                JSONArray resources = resourcesOf(streamsOf(directFiles), data.optJSONArray("resources"));
+                data.put("streams", new JSONArray()).put("resources", resources);
                 Log.i(Logs.TAG, "TV playback uses direct files");
             } else {
-                streams = signedStreams(replacement);
+                JSONArray streams = signedStreams(replacement);
                 if (streams.length() == 0) {
                     return body;
                 }
+                data.put("streams", streams).put("resources", new JSONArray());
                 Log.i(Logs.TAG, "TV playback uses signed DASH streams");
             }
-            data.put("streams", streams).put("resources", new JSONArray());
             return original.toString().getBytes(StandardCharsets.UTF_8);
         } catch (JSONException ex) {
             Log.w(Logs.TAG, "TV playback response is invalid", ex);
@@ -99,6 +101,34 @@ public final class TvPlayInfo {
 
     private static JSONArray streamsOf(String playInfo) throws JSONException {
         return new JSONObject(playInfo).getJSONObject("data").getJSONArray("streams");
+    }
+
+    private static JSONArray resourcesOf(JSONArray directStreams, JSONArray tvResources) throws JSONException {
+        String captionResourceId = captionResourceId(tvResources);
+        JSONArray resources = new JSONArray();
+        for (int i = 0; i < directStreams.length(); i++) {
+            JSONObject stream = directStreams.getJSONObject(i);
+            resources.put(new JSONObject()
+                .put("resourceId", (captionResourceId != null) ? captionResourceId : stream.getString("id"))
+                .put("url", stream.getString("url"))
+                .put("resolution", stream.getString("resolutions") + "p")
+                .put("duration", stream.optInt("duration")));
+        }
+        return resources;
+    }
+
+    private static String captionResourceId(JSONArray tvResources) {
+        if (tvResources == null) {
+            return null;
+        }
+        for (int i = 0; i < tvResources.length(); i++) {
+            JSONObject resource = tvResources.optJSONObject(i);
+            String id = (resource != null) ? resource.optString("resourceId") : "";
+            if (!id.isEmpty() && !NO_RESOURCE_ID.equals(id)) {
+                return id;
+            }
+        }
+        return null;
     }
 
     private static JSONArray signedStreams(String playInfo) throws JSONException {

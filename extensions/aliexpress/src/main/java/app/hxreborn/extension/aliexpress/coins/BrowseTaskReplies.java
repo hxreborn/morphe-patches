@@ -27,9 +27,12 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import android.util.Log;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import app.hxreborn.extension.aliexpress.PatchSettings;
 
 final class BrowseTaskReplies {
 
@@ -39,11 +42,13 @@ final class BrowseTaskReplies {
 
     private static final int BROWSE_TASK_TYPE = 0;
 
+    private static final int CHECK_IN_TASK_TYPE = 15;
+
     private static final int PRODUCT_CLICK_TASK_TYPE = 26;
 
     private static final int COMPLETED_STATUS = 2;
 
-    private static final String APP_COMPONENT = "app";
+    private static final Set<String> TIMED_COMPONENTS = Set.of("app", "page");
 
     private static final String PRODUCT_CLICK_ROUTE = "/coin-index/adclick.html";
 
@@ -85,13 +90,18 @@ final class BrowseTaskReplies {
             return null;
         }
         int type = material.optInt("type", UNKNOWN_TASK_TYPE);
-        if (type == BROWSE_TASK_TYPE && APP_COMPONENT.equals(behavior.optString("componentType"))
+        if (type == CHECK_IN_TASK_TYPE) {
+            return new BrowseTask(instanceId, material, false);
+        }
+        if (type == BROWSE_TASK_TYPE && TIMED_COMPONENTS.contains(behavior.optString("componentType"))
                 && behavior.optInt("time") > 0) {
-            return new BrowseTask(instanceId, material);
+            return new BrowseTask(instanceId, material, true);
         }
         String url = behavior.optString("url");
         if (type != PRODUCT_CLICK_TASK_TYPE || !url.contains(PRODUCT_CLICK_ROUTE)
                 || !url.contains(PRODUCT_CLICK_COMPONENT_QUERY)) {
+            Log.i(PatchSettings.LOG_TAG, "Skipped coins task of type " + type + " ("
+                    + behavior.optString("componentType", "no component") + ")");
             return null;
         }
         return ProductClickTask.fromMaterial(instanceId, material);

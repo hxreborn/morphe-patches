@@ -19,9 +19,9 @@ import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-private fun Match.removeRequestEnqueue(enqueue: MethodReference) {
+private fun Match.removeRequestEnqueue(enqueues: Set<MethodReference>) {
     val enqueueIndex = method.indexOfFirstInstructionOrThrow(instructionMatches.last().index) {
-        getReference<MethodReference>() == enqueue
+        getReference<MethodReference>() in enqueues
     }
     method.removeInstruction(enqueueIndex)
 }
@@ -41,8 +41,9 @@ val disableTrackingPatch = patch(
         val (_, _, _, fullSentenceEnqueue) = fullSentenceSender.instructionMatches
         val enqueue = fullSentenceEnqueue.getInstruction<ReferenceInstruction>().reference as MethodReference
         fullSentenceSender.method.removeInstruction(fullSentenceEnqueue.index)
+        val enqueues = setOfNotNull(enqueue, RequestQueuePostFingerprint.methodOrNull)
 
-        EventBatchSenderFingerprint.matchAll(2..2).forEach { it.removeRequestEnqueue(enqueue) }
+        EventBatchSenderFingerprint.matchAll(2..2).forEach { it.removeRequestEnqueue(enqueues) }
         listOf(
             InstallSenderFingerprint,
             KeyboardActiveSenderFingerprint,
@@ -59,14 +60,14 @@ val disableTrackingPatch = patch(
             AppSizeSenderFingerprint,
             UserHistorySenderFingerprint,
             SetupDeviceInfoSenderFingerprint,
-        ).forEach { it.match().removeRequestEnqueue(enqueue) }
+        ).forEach { it.match().removeRequestEnqueue(enqueues) }
         listOf(EmojiSuggestionSenderFingerprint, SettingsSearchSenderFingerprint).forEach {
-            it.matchOrNull()?.removeRequestEnqueue(enqueue)
+            it.matchOrNull()?.removeRequestEnqueue(enqueues)
         }
 
         KeystrokeSuggestionSenderFingerprint.match().let { match ->
-            val (_, _, requestTagWrite) = match.instructionMatches
-            match.method.addInstruction(requestTagWrite.index + 1, "return-void")
+            val (_, _, requestPost) = match.instructionMatches
+            match.method.addInstruction(requestPost.index, "return-void")
         }
 
         val (pingerConstructorCall, _) = HeartbeatPingerFingerprint.match().instructionMatches

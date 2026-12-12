@@ -21,6 +21,8 @@
 package app.hxreborn.extension.protonvpn.pause;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -45,6 +47,14 @@ public final class PauseDurationsTest {
         assertEquals(PauseDurations.MAX_MINUTES, PauseDurations.parseCustomMinutes("1440"));
         assertEquals(0, PauseDurations.parseCustomMinutes("1441"));
         assertEquals(0, PauseDurations.parseCustomMinutes("99999999999"));
+    }
+
+    @Test
+    public void acceptsMinutesFromOneToADay() {
+        assertTrue(PauseDurations.isValid(1));
+        assertTrue(PauseDurations.isValid(PauseDurations.MAX_MINUTES));
+        assertFalse(PauseDurations.isValid(0));
+        assertFalse(PauseDurations.isValid(PauseDurations.MAX_MINUTES + 1));
     }
 
 }

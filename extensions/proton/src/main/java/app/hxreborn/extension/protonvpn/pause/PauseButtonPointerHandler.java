@@ -20,8 +20,16 @@
  */
 package app.hxreborn.extension.protonvpn.pause;
 
-interface PauseAction {
+import java.lang.reflect.Method;
 
-    void pause(int minutes);
+import app.hxreborn.extension.shared.proxy.ProxyHandler;
+
+final class PauseButtonPointerHandler extends ProxyHandler {
+
+    @Override
+    protected Object handle(Method method, Object[] args) {
+        PauseButtonPress.onButtonTouched();
+        return null;
+    }
 
 }

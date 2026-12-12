@@ -23,6 +23,7 @@ package app.hxreborn.extension.shared.glass;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
 
 public enum GlassSetting implements SliderSetting {
@@ -33,6 +34,8 @@ public enum GlassSetting implements SliderSetting {
             40, 100);
 
     private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 12 or later.";
+
+    private static final String OFF_LABEL = "Off";
 
     private final String keySuffix;
 
@@ -73,6 +76,27 @@ public enum GlassSetting implements SliderSetting {
     @Override
     public String description() {
         return isSupported() ? this.description : BLUR_UNSUPPORTED_DESCRIPTION;
+    }
+
+    @Override
+    public String title(Context context) {
+        return NavigationBarText.text(context, this.keySuffix, this.title);
+    }
+
+    @Override
+    public String description(Context context) {
+        if (!isSupported()) {
+            return NavigationBarText.text(context, "requires_android_12", BLUR_UNSUPPORTED_DESCRIPTION);
+        }
+        return NavigationBarText.description(context, this.keySuffix, this.description);
+    }
+
+    @Override
+    public String label(Context context, int value) {
+        if (this == BLUR_RADIUS && value == 0) {
+            return MenuStrings.text(context, "hx_menu_off", OFF_LABEL);
+        }
+        return label(value);
     }
 
     @Override

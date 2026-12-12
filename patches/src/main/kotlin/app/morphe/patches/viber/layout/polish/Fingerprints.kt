@@ -12,11 +12,16 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
+private const val FLAG_LOOKUP_WINDOW = 6
 private const val FLAG_VALUE_READ_WINDOW = 2
 
 internal object PolishMessagesFlagFingerprint : Fingerprint(
     filters = listOf(
         string("core_chats_aipolishmessages"),
+        methodCall(
+            parameters = listOf("Ljava/lang/Object;", "Ljava/lang/String;", "Lkotlin/jvm/functions/Function1;"),
+            location = MatchAfterWithin(FLAG_LOOKUP_WINDOW),
+        ),
         methodCall(
             parameters = listOf("Z"),
             returnType = "Ljava/lang/Object;",

@@ -9,7 +9,6 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patches.viber.shared.EDIT_INFO
@@ -19,6 +18,7 @@ import com.android.tools.smali.dexlib2.Opcode
 internal const val MESSAGE_INFO_TITLE = "message_info_title"
 private const val MSG_INFO = "Lcom/viber/voip/flatbuffers/model/msginfo/MsgInfo;"
 private const val EDIT_TOKEN_WRITE_WINDOW = 2
+private const val MENU_REGISTRATION_WINDOW = 3
 
 internal object EditApplyFingerprint : Fingerprint(
     filters = listOf(
@@ -52,10 +52,13 @@ internal object EditInfoReadFingerprint : Fingerprint(
 internal object MessageMenuFingerprint : Fingerprint(
     name = "<init>",
     filters = listOf(
-        opcode(Opcode.NEW_INSTANCE),
-        opcode(Opcode.INVOKE_DIRECT, location = MatchAfterImmediately()),
-        resourceLiteral(ResourceType.ID, "menu_view_message_info", location = MatchAfterImmediately()),
-        opcode(Opcode.INVOKE_VIRTUAL, location = MatchAfterImmediately()),
+        resourceLiteral(ResourceType.ID, "menu_view_message_info"),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "this",
+            returnType = "V",
+            location = MatchAfterWithin(MENU_REGISTRATION_WINDOW),
+        ),
     ),
 )
 

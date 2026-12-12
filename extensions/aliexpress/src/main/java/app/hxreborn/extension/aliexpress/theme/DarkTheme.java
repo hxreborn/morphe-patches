@@ -21,6 +21,8 @@
 
 package app.hxreborn.extension.aliexpress.theme;
 
+import java.util.Locale;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -39,6 +41,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
+import app.hxreborn.extension.aliexpress.WebAssets;
 
 @SuppressWarnings("unused")
 public final class DarkTheme {
@@ -63,10 +66,17 @@ public final class DarkTheme {
 
     private static final int BAR_MIN_ASPECT = 4;
 
-    private static final String PAGE_STYLE_SCRIPT = "var style = document.createElement('style');"
-            + "style.textContent = '.header-navbar:not(.header-navbar-fixed)"
-            + "{background-color:#2B2B2B;background-blend-mode:multiply}';"
-            + "document.documentElement.appendChild(style);";
+    private static final String PAGE_SURFACE_PLACEHOLDER = "__PAGE_SURFACE__";
+
+    private static final String HEADER_SURFACE_PLACEHOLDER = "__HEADER_SURFACE__";
+
+    private static final String CSS_COLOR_FORMAT = "#%06X";
+
+    private static final int RGB_MASK = 0xFFFFFF;
+
+    private static final String PAGE_NIGHT_SCRIPT = WebAssets.DARK_WEB_PAGE
+        .replace(PAGE_SURFACE_PLACEHOLDER, cssColor(DarkColors.pageSurface()))
+        .replace(HEADER_SURFACE_PLACEHOLDER, cssColor(DarkColors.fillSurface()));
 
     private static volatile boolean hostDarkMode;
 
@@ -185,21 +195,25 @@ public final class DarkTheme {
         if (message.what != PAGE_LOADED_MESSAGE || !darkScreensActive()) {
             return;
         }
-        darkenPageHeader(page);
+        applyPageNightColors(page);
         View status = pageStatus(page);
         if (status != null) {
             uncover(status, PAGE_SETTLE_MS);
         }
     }
 
-    private static void darkenPageHeader(View page) {
+    private static void applyPageNightColors(View page) {
         try {
             page.getClass()
                 .getMethod("evaluateJavascript", String.class, ValueCallback.class)
-                .invoke(page, PAGE_STYLE_SCRIPT, null);
+                .invoke(page, PAGE_NIGHT_SCRIPT, null);
         } catch (ReflectiveOperationException ex) {
             Log.w(PatchSettings.LOG_TAG, "Page style injection failed", ex);
         }
+    }
+
+    private static String cssColor(int argb) {
+        return String.format(Locale.ROOT, CSS_COLOR_FORMAT, argb & RGB_MASK);
     }
 
     private static void uncover(View status, long delayMs) {

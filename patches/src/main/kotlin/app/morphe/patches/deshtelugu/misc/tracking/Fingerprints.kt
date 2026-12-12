@@ -6,7 +6,6 @@ package app.morphe.patches.deshtelugu.misc.tracking
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -114,7 +113,7 @@ internal object KeystrokeSuggestionSenderFingerprint : Fingerprint(
     filters = listOf(
         string(SUPABASE_REST_URL + "keystroke_suggestions"),
         string("KeystrokeSuggestionAnalytics"),
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(returnType = "V", parameters = listOf("Ljava/lang/Runnable;")),
     ),
 )
 
@@ -150,4 +149,15 @@ internal object MetaRetentionPingFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("J", "L", "L"),
     strings = listOf("facebook_sdk_logger_crash", "fb_mobile_level_achieved"),
+)
+
+internal object RequestQueuePostFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf("L", "L", "L"),
+    filters = listOf(
+        methodCall(definingClass = "Ljava/lang/Object;", name = "getClass"),
+        methodCall(opcode = Opcode.INVOKE_STATIC, returnType = "V", parameters = listOf("Ljava/lang/Runnable;")),
+    ),
+    custom = { method, _ -> method.parameterTypes[0] == method.parameterTypes[2] },
 )

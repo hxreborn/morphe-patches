@@ -26,7 +26,7 @@ internal class PauseButtonSmaliTest {
         return pauseButtonSmali(
             registers,
             spacerArguments(registers),
-            PauseButtonCalls("Lheight;->h(LL;F)LL;", "Lspacer;->s(LL;LC;)V", "Lbutton;->b()V", "LClick;"),
+            PauseButtonCalls("Lheight;->h(LL;F)LL;", "Lspacer;->s(LL;LC;)V", "Lbutton;->b()V", "LClick;", "LL;"),
         )
     }
 

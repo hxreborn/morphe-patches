@@ -33,7 +33,7 @@ final class ProductClickTask extends BrowseTask {
     private final int currentProgress;
 
     private ProductClickTask(String instanceId, String taskId, int clicksPerRound, JSONObject material) {
-        super(instanceId, material);
+        super(instanceId, material, false);
         this.taskId = taskId;
         this.clicksPerRound = clicksPerRound;
         this.currentProgress = Math.max(0, Math.min(material.optInt("currentProgress"), clicksPerRound));

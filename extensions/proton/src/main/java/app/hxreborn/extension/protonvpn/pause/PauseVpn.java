@@ -28,7 +28,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
-import android.widget.Toast;
+import android.view.HapticFeedbackConstants;
 import app.morphe.extension.shared.Utils;
 
 import app.hxreborn.extension.proton.settings.PatchContext;
@@ -54,9 +54,14 @@ public final class PauseVpn {
         }
     }
 
-    public static String pauseLabel() {
+    public static String preparePauseButton() {
+        PauseButtonPress.attach(PatchContext.resumedActivity());
         final Context context = Utils.getContext();
         return (context != null) ? new PauseStrings(context).button() : "Pause";
+    }
+
+    public static Object pauseButtonModifier(Object modifier) {
+        return PauseButtonPress.watchTouches(modifier);
     }
 
     public static String connectLabel(String original) {
@@ -64,9 +69,10 @@ public final class PauseVpn {
         if (context == null) {
             return original;
         }
-        final PauseSchedule schedule = new PauseSchedule(context, receiverClass());
-        final long resumeAt = schedule.resumeAt();
-        return (resumeAt == 0L) ? original : new PauseStrings(context).resumeAt(schedule.resumeTime(resumeAt));
+        final long resumeAt = new PauseSchedule(context, receiverClass()).resumeAt();
+        PauseCountdown.subscribe(resumeAt);
+        return (resumeAt == 0L) ? original
+                : new PauseStrings(context).resumeCountdown(resumeAt - System.currentTimeMillis());
     }
 
     public static Object clickAction(Class<?> functionType) {
@@ -100,21 +106,34 @@ public final class PauseVpn {
             Log.w(VpnSettings.LOG_TAG, "No connection to pause");
             return;
         }
-        final PauseSchedule schedule = new PauseSchedule(context, receiverClass());
-        final long resumeAt = schedule.schedule(minutes, connectIntentData(connectIntent));
+        new PauseSchedule(context, receiverClass()).schedule(minutes, connectIntentData(connectIntent));
         disconnect(manager);
-        Toast.makeText(context, new PauseStrings(context).pausedUntil(schedule.resumeTime(resumeAt)), Toast.LENGTH_LONG)
-            .show();
+        Utils.showToastLong(new PauseStrings(context).pausedFor(minutes));
     }
 
-    private static void showPicker() {
+    static void openOptions() {
         final Activity activity = PatchContext.resumedActivity();
         final Object manager = connectionManager;
         if (activity == null || manager == null) {
-            Log.w(VpnSettings.LOG_TAG, "No screen or connection manager for the pause picker");
+            Log.w(VpnSettings.LOG_TAG, "No screen or connection manager for the pause options");
             return;
         }
-        PauseDialog.show(activity, (minutes) -> pause(activity.getApplicationContext(), manager, minutes));
+        final Context context = activity.getApplicationContext();
+        activity.getWindow().getDecorView().performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+        PauseDialog.showPause(activity, (minutes) -> pause(context, manager, minutes));
+    }
+
+    private static void onPauseClick() {
+        if (PauseButtonPress.consumeClickAfterOptions()) {
+            return;
+        }
+        final Context context = Utils.getContext();
+        final Object manager = connectionManager;
+        if (context == null || manager == null) {
+            Log.w(VpnSettings.LOG_TAG, "No connection manager for the pause button");
+            return;
+        }
+        pause(context, manager, new PausePreferences(context).defaultMinutes());
     }
 
     static Class<?> receiverClass() {
@@ -149,7 +168,7 @@ public final class PauseVpn {
 
         @Override
         protected Object handle(Method method, Object[] args) {
-            showPicker();
+            onPauseClick();
             return null;
         }
 

@@ -146,22 +146,7 @@ public final class PatchesMenuAboutTest {
     public static final class SwitchDrawables {
 
         @Implementation
-        protected static int switchThumbDrawable() {
-            return android.R.drawable.ic_menu_add;
-        }
-
-        @Implementation
-        protected static int switchTrackDrawable() {
-            return android.R.drawable.ic_menu_add;
-        }
-
-        @Implementation
-        protected static int switchTrackDecorationDrawable() {
-            return android.R.drawable.ic_menu_add;
-        }
-
-        @Implementation
-        protected static int switchCheckDrawable() {
+        protected int switchResource(String name) {
             return android.R.drawable.ic_menu_add;
         }
 

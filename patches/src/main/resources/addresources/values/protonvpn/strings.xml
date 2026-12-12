@@ -2,13 +2,21 @@
 <resources>
   <string name="hx_protonvpn_pause_button">Pause</string>
   <string name="hx_protonvpn_pause_title">Pause VPN</string>
-  <string name="hx_protonvpn_pause_hint">Disconnects now and reconnects when the time is up.</string>
+  <string name="hx_protonvpn_pause_hint">Tap a time to disconnect now. The VPN reconnects when it runs out.</string>
+  <string name="hx_protonvpn_pause_default_title">Default pause</string>
+  <string name="hx_protonvpn_pause_default_hint">A tap on Pause disconnects for this time. Hold Pause to pick another.</string>
+  <string name="hx_protonvpn_pause_default">Default</string>
+  <string name="hx_protonvpn_pause_make_default">Make it the default</string>
+  <string name="hx_protonvpn_pause_set">Set</string>
   <string name="hx_protonvpn_pause_custom">Custom</string>
   <string name="hx_protonvpn_pause_custom_hint">Minutes</string>
   <string name="hx_protonvpn_pause_minute">%1$d minute</string>
   <string name="hx_protonvpn_pause_minutes">%1$d minutes</string>
   <string name="hx_protonvpn_pause_hour">%1$d hour</string>
   <string name="hx_protonvpn_pause_hours">%1$d hours</string>
-  <string name="hx_protonvpn_pause_paused_until">VPN paused until %1$s</string>
-  <string name="hx_protonvpn_pause_resume_at">Resume (auto at %1$s)</string>
+  <string name="hx_protonvpn_pause_paused_for">VPN paused for %1$s</string>
+  <string name="hx_protonvpn_pause_resume_countdown">Resume (%1$s left)</string>
+  <string name="hx_protonvpn_pause_notification_title">VPN paused</string>
+  <string name="hx_protonvpn_pause_notification_text">Reconnects when the timer runs out.</string>
+  <string name="hx_protonvpn_pause_resume">Resume</string>
 </resources>

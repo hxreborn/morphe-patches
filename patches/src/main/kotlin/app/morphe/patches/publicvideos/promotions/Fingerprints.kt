@@ -16,8 +16,9 @@ private val profileToolPrefStrings = listOf(
 )
 
 internal object BottomBarCtaImageFingerprint : Fingerprint(
+    isStatic = true,
     returnType = "V",
-    strings = listOf("bottomBarCtaClicked", "CTA Image"),
+    strings = listOf("CTA Image"),
 )
 
 internal object ProfileHeaderToolsFingerprint : Fingerprint(

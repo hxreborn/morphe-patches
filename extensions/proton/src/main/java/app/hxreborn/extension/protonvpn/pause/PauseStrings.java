@@ -21,6 +21,7 @@
 package app.hxreborn.extension.protonvpn.pause;
 
 import android.content.Context;
+import android.text.format.DateUtils;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 
@@ -43,7 +44,28 @@ final class PauseStrings {
     }
 
     String hint() {
-        return text("hx_protonvpn_pause_hint", "Disconnects now and reconnects when the time is up.");
+        return text("hx_protonvpn_pause_hint", "Tap a time to disconnect now. The VPN reconnects when it runs out.");
+    }
+
+    String defaultTitle() {
+        return text("hx_protonvpn_pause_default_title", "Default pause");
+    }
+
+    String defaultHint() {
+        return text("hx_protonvpn_pause_default_hint",
+                "A tap on Pause disconnects for this time. Hold Pause to pick another.");
+    }
+
+    String defaultBadge() {
+        return text("hx_protonvpn_pause_default", "Default");
+    }
+
+    String makeDefault() {
+        return text("hx_protonvpn_pause_make_default", "Make it the default");
+    }
+
+    String set() {
+        return text("hx_protonvpn_pause_set", "Set");
     }
 
     String custom() {
@@ -68,12 +90,25 @@ final class PauseStrings {
                 : text("hx_protonvpn_pause_minutes", "%1$d minutes", minutes);
     }
 
-    String pausedUntil(String time) {
-        return text("hx_protonvpn_pause_paused_until", "VPN paused until %1$s", time);
+    String pausedFor(int minutes) {
+        return text("hx_protonvpn_pause_paused_for", "VPN paused for %1$s", duration(minutes));
     }
 
-    String resumeAt(String time) {
-        return text("hx_protonvpn_pause_resume_at", "Resume (auto at %1$s)", time);
+    String resumeCountdown(long millisLeft) {
+        return text("hx_protonvpn_pause_resume_countdown", "Resume (%1$s left)",
+                DateUtils.formatElapsedTime(PauseCountdown.secondsLeft(millisLeft)));
+    }
+
+    String notificationTitle() {
+        return text("hx_protonvpn_pause_notification_title", "VPN paused");
+    }
+
+    String notificationText() {
+        return text("hx_protonvpn_pause_notification_text", "Reconnects when the timer runs out.");
+    }
+
+    String resume() {
+        return text("hx_protonvpn_pause_resume", "Resume");
     }
 
     private String text(String name, String english, Object... arguments) {

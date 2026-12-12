@@ -48,7 +48,11 @@ final class PauseDurations {
             }
             minutes = minutes * 10 + (digit - '0');
         }
-        return (minutes > MAX_MINUTES) ? 0 : minutes;
+        return (isValid(minutes)) ? minutes : 0;
+    }
+
+    static boolean isValid(int minutes) {
+        return minutes > 0 && minutes <= MAX_MINUTES;
     }
 
 }

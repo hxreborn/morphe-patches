@@ -85,7 +85,7 @@ public final class GlassPreview extends FrameLayout {
         this.outline.setCornerRadius(dp(PREVIEW_RADIUS_DP));
         setBackground(this.outline);
         setClipToOutline(true);
-        setContentDescription("Navigation bar preview");
+        setContentDescription(NavigationBarText.text(getContext(), "preview", "Navigation bar preview"));
         update();
     }
 

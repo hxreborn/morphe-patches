@@ -53,7 +53,7 @@ private const val OUTLOOK_THEME = "Lcom/microsoft/office/outlook/uicomposekit/th
 private const val THEME_COLOR_SET = "Lcom/microsoft/office/outlook/uicomposekit/theme/ThemeColorSet;"
 private const val BRAND_COLORS = "Lcom/microsoft/office/outlook/uicomposekit/theme/BrandSemanticColors;"
 private const val BRAND_COLORS_KT = "Lcom/microsoft/office/outlook/uicomposekit/theme/BrandSemanticColorsKt;"
-private const val THEME_PALETTE_GETTER = "getThemePalette\$Compose_release"
+private const val THEME_PALETTE_GETTER_PREFIX = "getThemePalette\$Compose"
 private const val TAB_COLORS_FACTORY = "colors-zjMxDiM"
 private const val PILL_SWITCH_COLORS_FACTORY = "colors-oq7We08"
 private const val SEMANTIC_COLORS_READ_FLAGS = 0x6
@@ -220,13 +220,17 @@ private fun hostMethod(definingClass: String, name: String) =
     classDefBy(definingClass).methods.singleOrNull { it.name == name }?.let(::descriptor)
         ?: throw PatchException("No single method $name in $definingClass")
 
-private fun lightModeBrandColorsSmali(composer: String) = """
+private fun findThemePaletteGetter() = classDefBy(SEMANTIC_COLORS).methods.singleOrNull {
+    it.name.startsWith(THEME_PALETTE_GETTER_PREFIX) && it.parameterTypes.isEmpty() && it.returnType == THEME_PALETTE
+}?.name ?: throw PatchException("No single $THEME_PALETTE_GETTER_PREFIX getter in $SEMANTIC_COLORS")
+
+private fun lightModeBrandColorsSmali(composer: String, themePaletteGetter: String) = """
     sget-object v0, $OUTLOOK_THEME->INSTANCE:$OUTLOOK_THEME
     const/4 v1, $SEMANTIC_COLORS_READ_FLAGS
     move-object/from16 v2, p1
     invoke-virtual { v0, v2, v1 }, $OUTLOOK_THEME->getSemanticColors(${composer}I)$SEMANTIC_COLORS
     move-result-object v0
-    invoke-virtual { v0 }, $SEMANTIC_COLORS->$THEME_PALETTE_GETTER()$THEME_PALETTE
+    invoke-virtual { v0 }, $SEMANTIC_COLORS->$themePaletteGetter()$THEME_PALETTE
     move-result-object v2
     invoke-virtual { v0 }, $SEMANTIC_COLORS->getDarkTheme()Z
     move-result v1
@@ -278,6 +282,7 @@ val customThemesPatch: Patch = patch(
     )
 
     execute {
+        val themePaletteGetter = findThemePaletteGetter()
         markPatchApplied("addCustomThemes", customThemesPatch)
         mutableClassDefBy(THEME_STYLE).addCustomThemeStyle()
         mutableClassDefBy(THEME_COLOR_OPTION).addCustomThemeOptions()
@@ -305,7 +310,7 @@ val customThemesPatch: Patch = patch(
             addInstructions(
                 0,
                 """
-                    invoke-virtual { p0 }, $SEMANTIC_COLORS->$THEME_PALETTE_GETTER()$THEME_PALETTE
+                    invoke-virtual { p0 }, $SEMANTIC_COLORS->$themePaletteGetter()$THEME_PALETTE
                     move-result-object v$palette
                     invoke-virtual { p0 }, $SEMANTIC_COLORS->getDarkTheme()Z
                     move-result v$flag
@@ -329,7 +334,7 @@ val customThemesPatch: Patch = patch(
             requireLocalRegisters(TAB_COLORS_HOOK_REGISTERS)
             addInstructions(
                 0,
-                lightModeBrandColorsSmali(parameterTypes.first().toString()) + """
+                lightModeBrandColorsSmali(parameterTypes.first().toString(), themePaletteGetter) + """
                     invoke-virtual { v0 }, $BRAND_COLORS->getBrandForeground1-0d7_KjU()J
                     move-result-wide v3
                     invoke-virtual { v0 }, $BRAND_COLORS->getBrandBackground2-0d7_KjU()J
@@ -353,7 +358,7 @@ val customThemesPatch: Patch = patch(
             requireLocalRegisters(PILL_SWITCH_COLORS_HOOK_REGISTERS)
             addInstructions(
                 0,
-                lightModeBrandColorsSmali(parameterTypes.first().toString()) + """
+                lightModeBrandColorsSmali(parameterTypes.first().toString(), themePaletteGetter) + """
                     invoke-virtual { v0 }, $BRAND_COLORS->getBrandBackground2-0d7_KjU()J
                     move-result-wide v4
                     invoke-virtual { v0 }, $BRAND_COLORS->getBrandForeground1-0d7_KjU()J
@@ -388,7 +393,7 @@ val customThemesPatch: Patch = patch(
                     const/4 v1, $SEMANTIC_COLORS_READ_FLAGS
                     invoke-virtual { v0, p4, v1 }, $OUTLOOK_THEME->getSemanticColors(${parameterTypes[4]}I)$SEMANTIC_COLORS
                     move-result-object v0
-                    invoke-virtual { v0 }, $SEMANTIC_COLORS->$THEME_PALETTE_GETTER()$THEME_PALETTE
+                    invoke-virtual { v0 }, $SEMANTIC_COLORS->$themePaletteGetter()$THEME_PALETTE
                     move-result-object v1
                     invoke-virtual { v0 }, $SEMANTIC_COLORS->getDarkTheme()Z
                     move-result v0

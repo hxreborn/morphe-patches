@@ -104,11 +104,15 @@ public final class NavigationBarPage {
         this.settingsColumn = MenuLayout.createColumn(this.context);
     }
 
+    private String text(String name, String english) {
+        return NavigationBarText.text(this.context, name, english);
+    }
+
     View create() {
         LinearLayout page = MenuLayout.createColumn(this.context);
         page.setBackgroundColor(this.style.screenBackground);
         page.setOnApplyWindowInsetsListener(NavigationBarPage::applySystemBarInsets);
-        page.addView(this.style.appBar(TITLE, this.menu::closePage));
+        page.addView(this.style.appBar(text("title", TITLE), this.menu::closePage));
         int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -126,18 +130,19 @@ public final class NavigationBarPage {
 
     private void showSettings() {
         this.settingsColumn.removeAllViews();
-        this.settingsColumn.addView(this.rows.note(NOTE), spaced(NOTE_TOP_MARGIN_DP));
-        addSliders(GLASS_GROUP, this.glassSettings);
+        this.settingsColumn.addView(this.rows.note(text("note", NOTE)), spaced(NOTE_TOP_MARGIN_DP));
+        addSliders(text("group_glass", GLASS_GROUP), this.glassSettings);
         RestartSetting labels = setting(LabelsSetting.key(), () -> LabelsSetting.isShown(this.context));
         LinearLayout labelsGroup = this.rows.card();
-        this.rows.switchRow(labelsGroup, LabelsSetting.iconName(), LABELS_TITLE, LABELS_DESCRIPTION,
+        this.rows.switchRow(labelsGroup, LabelsSetting.iconName(), text("labels_title", LABELS_TITLE),
+                text("labels_description", LABELS_DESCRIPTION),
                 LabelsSetting.isShown(this.context),
                 savingThenNotifying((shown) -> LabelsSetting.setShown(this.context, shown), labels));
-        this.settingsColumn.addView(this.rows.sectionHeader(LABELS_GROUP));
+        this.settingsColumn.addView(this.rows.sectionHeader(text("group_labels", LABELS_GROUP)));
         this.settingsColumn.addView(labelsGroup);
         addSelectionRows();
-        addSliders(SIZE_GROUP, this.sizeSettings);
-        this.settingsColumn.addView(this.rows.resetButton(RESET_TITLE, this::confirmReset));
+        addSliders(text("group_size", SIZE_GROUP), this.sizeSettings);
+        this.settingsColumn.addView(this.rows.resetButton(text("reset_title", RESET_TITLE), this::confirmReset));
     }
 
     private void addSelectionRows() {
@@ -145,19 +150,20 @@ public final class NavigationBarPage {
         this.dependentRows.clear();
         for (SelectionSetting selection : SelectionSetting.values()) {
             if (!selection.isSupported()) {
-                this.rows.unsupportedSwitchRow(group, selection.iconName(), selection.title(), selection.description());
+                this.rows.unsupportedSwitchRow(group, selection.iconName(), selection.title(this.context),
+                        selection.description(this.context));
                 continue;
             }
             RestartSetting restart = setting(selection.key(), () -> selection.isEnabled(this.context));
-            LinearLayout row = this.rows.switchRow(group, selection.iconName(), selection.title(),
-                    selection.description(), selection.isEnabled(this.context),
+            LinearLayout row = this.rows.switchRow(group, selection.iconName(), selection.title(this.context),
+                    selection.description(this.context), selection.isEnabled(this.context),
                     savingThenNotifying((enabled) -> saveSelection(selection, enabled), restart));
             if (selection.requiredSetting() != null) {
                 this.dependentRows.put(selection, row);
                 showAvailability(selection, row, selection.requiredSetting().isActive(this.context));
             }
         }
-        this.settingsColumn.addView(this.rows.sectionHeader(SELECTION_GROUP));
+        this.settingsColumn.addView(this.rows.sectionHeader(text("group_selection", SELECTION_GROUP)));
         this.settingsColumn.addView(group);
     }
 
@@ -171,8 +177,8 @@ public final class NavigationBarPage {
     }
 
     private void showAvailability(SelectionSetting selection, LinearLayout row, boolean available) {
-        this.rows.showAvailability(row, selection.title(),
-                available ? selection.description() : selection.requirement(), available);
+        this.rows.showAvailability(row, selection.title(this.context),
+                available ? selection.description(this.context) : selection.requirement(this.context), available);
     }
 
     private SwitchChangeListener savingThenNotifying(SwitchChangeListener save, RestartSetting restart) {
@@ -205,7 +211,8 @@ public final class NavigationBarPage {
     }
 
     private void confirmReset() {
-        this.menu.confirm(MenuConfirmation.reset(this.context, RESET_QUESTION, null, this::reset));
+        this.menu.confirm(
+                MenuConfirmation.reset(this.context, text("reset_question", RESET_QUESTION), null, this::reset));
     }
 
     private void reset() {

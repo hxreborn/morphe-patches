@@ -138,9 +138,13 @@ public final class VpnSettings implements AppSettings {
     @Override
     public void generalRows(SettingsScreen screen, List<View> rows) {
         addSplitTunnelingRuleRows(screen, rows);
+        addPauseVpnRows(screen, rows);
     }
 
     public static void addSplitTunnelingRuleRows(SettingsScreen screen, List<View> rows) {
+    }
+
+    public static void addPauseVpnRows(SettingsScreen screen, List<View> rows) {
     }
 
     @Override

@@ -74,7 +74,6 @@ internal object ThemePaletteFingerprint : Fingerprint(
     isStatic = true,
     returnType = THEME_PALETTE,
     parameters = listOf(THEME_STYLE, CONTEXT, "L", "L"),
-    filters = listOf(newInstance("Lkotlin/NoWhenBranchMatchedException;")),
 )
 
 internal object ThemeSelectionFingerprint : Fingerprint(

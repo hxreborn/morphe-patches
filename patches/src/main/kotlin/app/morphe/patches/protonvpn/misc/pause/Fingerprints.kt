@@ -23,7 +23,9 @@ private const val SMART_PROTOCOL_WINDOW = 8
 private const val CONNECTION_CARD_TRIGGER = "connection card"
 private const val SMART_PROTOCOL_CONNECT = "Enable Smart protocol from notification"
 private const val SMART_PROTOCOL_ACTION = "SMART_PROTOCOL_ACTION"
+private const val UNKNOWN_STATE_POLICY = "Only known types of MutableState's SnapshotMutationPolicy are supported"
 internal const val CONNECT_INTENT_DATA = "Lcom/protonvpn/android/redesign/recents/data/ConnectIntentData;"
+internal const val POINTER_INPUT_HANDLER = "Landroidx/compose/ui/input/pointer/PointerInputEventHandler;"
 
 internal object ConnectionCardButtonsFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
@@ -136,4 +138,39 @@ internal object NotificationReceiverFingerprint : Fingerprint(
         ),
         string(SMART_PROTOCOL_ACTION),
     ),
+)
+
+internal object SnapshotStateParcelFingerprint : Fingerprint(
+    name = "writeToParcel",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Parcel;", "I"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "this",
+            parameters = emptyList(),
+            returnType = "Ljava/lang/Object;",
+        ),
+        fieldAccess(opcode = Opcode.SGET_OBJECT),
+        string(UNKNOWN_STATE_POLICY),
+    ),
+)
+
+internal object SnapshotStateConstructorFingerprint : Fingerprint(
+    classFingerprint = SnapshotStateParcelFingerprint,
+    name = "<init>",
+    parameters = listOf("Ljava/lang/Object;", "L"),
+)
+
+internal object SnapshotStateSetValueFingerprint : Fingerprint(
+    classFingerprint = SnapshotStateParcelFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;"),
+)
+
+internal object PointerInputModifierFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "L",
+    parameters = listOf("L", "Ljava/lang/Object;", POINTER_INPUT_HANDLER),
 )

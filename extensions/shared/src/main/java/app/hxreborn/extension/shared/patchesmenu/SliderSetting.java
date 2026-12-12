@@ -44,4 +44,16 @@ public interface SliderSetting {
 
     boolean isSupported();
 
+    default String title(Context context) {
+        return title();
+    }
+
+    default String description(Context context) {
+        return description();
+    }
+
+    default String label(Context context, int value) {
+        return label(value);
+    }
+
 }
