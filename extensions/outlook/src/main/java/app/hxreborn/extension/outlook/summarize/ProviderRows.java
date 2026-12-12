@@ -43,6 +43,7 @@ import android.widget.Toast;
 import app.hxreborn.extension.outlook.settings.AppliedPatches;
 import app.hxreborn.extension.outlook.settings.PatchSettings;
 import app.hxreborn.extension.outlook.summarize.chat.ChatBackend;
+import app.hxreborn.extension.outlook.summarize.chat.Conversation;
 import app.hxreborn.extension.outlook.summarize.chat.ModelList;
 import app.hxreborn.extension.outlook.summarize.provider.ApiKeySaveResult;
 import app.hxreborn.extension.outlook.summarize.provider.BaseUrlSaveResult;
@@ -77,6 +78,8 @@ public final class ProviderRows {
 
     private static final String INSTRUCTIONS_ICON = "hx_outlook_ic_instructions";
 
+    private static final String SYSTEM_PROMPT_ICON = "hx_outlook_ic_templates";
+
     private static final String TEST_ICON = "hx_outlook_ic_test_connection";
 
     private static final String LOG_ICON = "hx_outlook_ic_request_log";
@@ -88,6 +91,8 @@ public final class ProviderRows {
     private static final String API_KEY_SETTING = "ai_provider_api_key";
 
     private static final String INSTRUCTIONS_SETTING = "ai_provider_custom_instructions";
+
+    private static final String SYSTEM_PROMPT_SETTING = "ai_provider_system_prompt";
 
     private static final int SENTENCE_MAX_LINES = 4;
 
@@ -125,6 +130,8 @@ public final class ProviderRows {
 
     private final RestartSetting instructionsSetting;
 
+    private final RestartSetting systemPromptSetting;
+
     private final Map<String, ModelList> modelLists = new HashMap<>();
 
     private final List<View> dependentRows = new ArrayList<>();
@@ -149,6 +156,8 @@ public final class ProviderRows {
 
     private TextView instructionsSummary;
 
+    private TextView systemPromptSummary;
+
     private TextView logSummary;
 
     private boolean keyUnreadable;
@@ -168,6 +177,8 @@ public final class ProviderRows {
         this.apiKeySetting = screen.setting(API_KEY_SETTING, RestartPolicy.LIVE, this.settings::hasApiKey);
         this.instructionsSetting = screen.setting(INSTRUCTIONS_SETTING, RestartPolicy.LIVE,
                 this.settings::customInstructions);
+        this.systemPromptSetting = screen.setting(SYSTEM_PROMPT_SETTING, RestartPolicy.LIVE,
+                this.settings::systemPrompt);
     }
 
     public static void add(PatchesMenuScreen screen, LinearLayout card) {
@@ -223,6 +234,8 @@ public final class ProviderRows {
         this.baseUrlSummary = dependentRow(card, BASE_URL_ICON, this.strings.baseUrlTitle(), this::editBaseUrl);
         this.modelSummary = dependentRow(card, MODEL_ICON, this.strings.modelTitle(), this::chooseModel);
         this.apiKeySummary = dependentRow(card, API_KEY_ICON, this.strings.apiKeyTitle(), this::editApiKey);
+        this.systemPromptSummary = dependentRow(card, SYSTEM_PROMPT_ICON, this.strings.systemPromptTitle(),
+                this::editSystemPrompt);
         this.instructionsSummary = dependentRow(card, INSTRUCTIONS_ICON, this.strings.instructionsTitle(),
                 this::editInstructions);
         showSentence(dependentRow(card, TEST_ICON, this.strings.testTitle(), this::testConnection),
@@ -414,6 +427,23 @@ public final class ProviderRows {
                 });
     }
 
+    private void editSystemPrompt() {
+        String defaultPrompt = Conversation.defaultSystemPrompt(Conversation.replyLanguage());
+        String saved = this.settings.systemPrompt();
+        this.textDialog.editResettable(this.strings.systemPromptTitle(), this.strings.systemPromptMessage(),
+                saved.isEmpty() ? defaultPrompt : saved, ProviderSettings.MAX_SYSTEM_PROMPT_CHARS,
+                (text) -> saveSystemPrompt(text.trim().equals(defaultPrompt) ? "" : text),
+                saved.isEmpty() ? null : () -> saveSystemPrompt(""));
+    }
+
+    private void saveSystemPrompt(String text) {
+        if (!this.settings.setSystemPrompt(text)) {
+            toast(this.strings.systemPromptFailed());
+        }
+        showValues();
+        this.systemPromptSetting.changed();
+    }
+
     private void showRequestLog() {
         this.screen.openPage(new RequestLogPage(this.screen, this.strings, this.backend.requestLog(),
                 ProviderEndpoint.host(this.settings.baseUrl()), this::showLogCount)
@@ -449,6 +479,9 @@ public final class ProviderRows {
         String model = this.settings.model();
         showValue(this.modelSummary, model.isEmpty() ? this.strings.notSet() : model, TextUtils.TruncateAt.MIDDLE);
         showApiKey(host);
+        showValue(this.systemPromptSummary,
+                this.settings.systemPrompt().isEmpty() ? this.strings.systemPromptDefault() : this.strings.custom(),
+                TextUtils.TruncateAt.END);
         String instructions = this.settings.customInstructions();
         showValue(this.instructionsSummary, instructions.isEmpty() ? this.strings.none() : firstLine(instructions),
                 TextUtils.TruncateAt.END);

@@ -187,16 +187,32 @@ public final class ProviderTextDialog {
 
     public void editMultiLine(String title, String message, String hint, String text, int maxLength,
             TextEntryListener listener) {
+        EditText editor = multiLineEditor(title, text, maxLength);
+        editor.setHint(hint);
+        show(build(title, message, editor, inset(field(title, editor), null), listener));
+    }
+
+    public void editResettable(String title, String message, String text, int maxLength, TextEntryListener listener,
+            Runnable onReset) {
+        EditText editor = multiLineEditor(title, text, maxLength);
+        AlertDialog dialog = build(title, message, editor, inset(field(title, editor), null), listener);
+        if (onReset != null) {
+            dialog.setButton(AlertDialog.BUTTON_NEUTRAL, this.strings.resetToDefault(),
+                    (shown, which) -> onReset.run());
+        }
+        show(dialog);
+    }
+
+    private EditText multiLineEditor(String title, String text, int maxLength) {
         EditText editor = editor(title, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
                 | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, null);
         editor.setFilters(new InputFilter[] { new InputFilter.LengthFilter(maxLength) });
-        editor.setHint(hint);
         editor.setGravity(Gravity.TOP | Gravity.START);
         editor.setMinLines(MULTI_LINE_MIN_LINES);
         editor.setMaxLines(MULTI_LINE_MAX_LINES);
         editor.setText(text);
         editor.setSelection(editor.length());
-        show(build(title, message, editor, inset(field(title, editor), null), listener));
+        return editor;
     }
 
     public void editSecret(String title, String message, String savedHint, TextEntryListener listener,

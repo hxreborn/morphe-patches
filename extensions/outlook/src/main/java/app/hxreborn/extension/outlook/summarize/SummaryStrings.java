@@ -352,6 +352,28 @@ public final class SummaryStrings {
                 "The provider does not list its models here. Type the model name instead.");
     }
 
+    String systemPromptTitle() {
+        return text("hx_outlook_ai_system_prompt_title", "System prompt");
+    }
+
+    String systemPromptMessage() {
+        return text("hx_outlook_ai_system_prompt_message",
+                "Tells the AI how to write summaries. Your custom instructions and the email safety rules are "
+                        + "always added after it.");
+    }
+
+    String systemPromptDefault() {
+        return text("hx_outlook_ai_system_prompt_default", "Default");
+    }
+
+    String systemPromptFailed() {
+        return text("hx_outlook_ai_system_prompt_failed", "Could not save the system prompt.");
+    }
+
+    public String resetToDefault() {
+        return text("hx_outlook_ai_reset_to_default", "Reset to default");
+    }
+
     String instructionsTitle() {
         return text("hx_outlook_ai_instructions_title", "Custom instructions");
     }
