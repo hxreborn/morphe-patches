@@ -172,8 +172,11 @@ public final class LoggedRequest {
     }
 
     public boolean hasUsage() {
-        return this.totalTokens != Exchange.NOT_REPORTED || this.promptTokens != Exchange.NOT_REPORTED
-                || this.completionTokens != Exchange.NOT_REPORTED;
+        return usage().isReported();
+    }
+
+    private TokenUsage usage() {
+        return new TokenUsage(this.promptTokens, this.completionTokens, this.totalTokens);
     }
 
     public int promptTokens() {
@@ -189,10 +192,7 @@ public final class LoggedRequest {
     }
 
     public int tokenTotal() {
-        if (this.totalTokens >= 0) {
-            return this.totalTokens;
-        }
-        return Math.max(this.promptTokens, 0) + Math.max(this.completionTokens, 0);
+        return Math.max(usage().total(), 0);
     }
 
     public String details() {

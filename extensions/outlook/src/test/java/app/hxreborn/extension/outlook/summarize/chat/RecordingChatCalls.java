@@ -48,8 +48,14 @@ public final class RecordingChatCalls implements ChatCallFactory {
 
     private int modelListRequests;
 
+    private final Deque<TokenUsage> usages = new ArrayDeque<>();
+
     public void replyWith(ChatReply reply) {
         this.replies.add(reply);
+    }
+
+    public void reportUsage(TokenUsage usage) {
+        this.usages.add(usage);
     }
 
     public void duringNextRequest(Runnable action) {
@@ -126,6 +132,12 @@ public final class RecordingChatCalls implements ChatCallFactory {
             @Override
             public void recordExchange(Exchange exchange) {
                 exchange.method = "POST";
+                TokenUsage usage = RecordingChatCalls.this.usages.poll();
+                if (usage != null) {
+                    exchange.promptTokens = usage.promptTokens();
+                    exchange.completionTokens = usage.completionTokens();
+                    exchange.totalTokens = usage.totalTokens();
+                }
             }
 
             @Override

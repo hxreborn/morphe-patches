@@ -159,6 +159,8 @@
   <string name="hx_outlook_ai_quick_prompt_text">Prompt</string>
   <string name="hx_outlook_ai_quick_prompt_delete">Delete</string>
   <string name="hx_outlook_ai_quick_prompts_failed">Could not save quick prompts.</string>
+  <string name="hx_outlook_summarize_tokens">%1$d tokens: %2$d prompt, %3$d reply</string>
+  <string name="hx_outlook_summarize_tokens_total">%1$d tokens</string>
   <string name="hx_outlook_ai_saved_title">Saved summaries</string>
   <string name="hx_outlook_ai_saved_none">None saved</string>
   <string name="hx_outlook_ai_saved_one">1 message</string>

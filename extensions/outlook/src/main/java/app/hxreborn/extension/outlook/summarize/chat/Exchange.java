@@ -216,13 +216,7 @@ public final class Exchange {
     }
 
     public int tokenTotal() {
-        if (this.totalTokens >= 0) {
-            return this.totalTokens;
-        }
-        if (this.promptTokens < 0 && this.completionTokens < 0) {
-            return NOT_REPORTED;
-        }
-        return Math.max(this.promptTokens, 0) + Math.max(this.completionTokens, 0);
+        return TokenUsage.of(this).total();
     }
 
 }

@@ -71,6 +71,7 @@ import app.hxreborn.extension.outlook.summarize.chat.Conversation;
 import app.hxreborn.extension.outlook.summarize.chat.RequestKind;
 import app.hxreborn.extension.outlook.summarize.chat.SavedSummaries;
 import app.hxreborn.extension.outlook.summarize.chat.SavedTurn;
+import app.hxreborn.extension.outlook.summarize.chat.TokenUsage;
 import app.hxreborn.extension.outlook.summarize.message.MessageRead;
 import app.hxreborn.extension.outlook.summarize.message.MessageSource;
 import app.hxreborn.extension.outlook.summarize.message.MessageStatus;
@@ -274,7 +275,7 @@ public final class SummaryPanel {
                 MessageRead read = this.message.read();
                 if (read.status() != MessageStatus.READABLE
                         || !restoreSaved(requestGeneration, entry, read, systemPrompt, snapshot)) {
-                    post(requestGeneration, () -> showReply(entry, ChatReply.failure(blocked)));
+                    post(requestGeneration, () -> showReply(entry, ChatReply.failure(blocked), TokenUsage.NONE));
                 }
                 return;
             }
@@ -297,7 +298,8 @@ public final class SummaryPanel {
                 this.savedKey = key;
             });
             ChatReply reply = streamReply(snapshot, started.messages(), chatRequest);
-            post(requestGeneration, () -> showReply(entry, reply));
+            TokenUsage usage = TokenUsage.of(chatRequest.lastExchange());
+            post(requestGeneration, () -> showReply(entry, reply, usage));
         });
     }
 
@@ -311,22 +313,22 @@ public final class SummaryPanel {
         Conversation restored = new Conversation(read.email(), this.replyLanguage, systemPrompt,
                 snapshot.customInstructions());
         restored.restore(saved);
-        post(requestGeneration, () -> showSaved(entry, restored, key));
+        post(requestGeneration, () -> showSaved(entry, restored, saved, key));
         return true;
     }
 
-    private void showSaved(AnswerEntry entry, Conversation restored, String key) {
+    private void showSaved(AnswerEntry entry, Conversation restored, List<SavedTurn> saved, String key) {
         finishRequest();
         entry.finish();
         this.entries.removeView(entry.view());
         this.pending = null;
         this.conversation = restored;
         this.savedKey = key;
-        for (SavedTurn turn : restored.turns()) {
+        for (SavedTurn turn : saved) {
             View bubble = (turn.question() != null) ? appendQuestion(turn.question()) : null;
             AnswerEntry shown = new AnswerEntry(this.context, this.style, this.strings, turn.question(), bubble);
             addEntry(shown);
-            showCommitted(shown, turn.answer(), "", false);
+            showCommitted(shown, turn.answer(), "", false, turn.usage());
         }
         scrollToBottom();
     }
@@ -412,7 +414,7 @@ public final class SummaryPanel {
         String text = chatRequest.answer().trim();
         if (!text.isEmpty() && this.conversation != null) {
             replaceRegenerated();
-            commit(entry, text, chatRequest.thinking(), true);
+            commit(entry, text, chatRequest.thinking(), true, TokenUsage.of(chatRequest.lastExchange()));
             return;
         }
         if (this.regenerating != null) {
@@ -452,7 +454,8 @@ public final class SummaryPanel {
         ProviderConfig snapshot = this.config;
         this.backend.runInBackground(() -> {
             ChatReply reply = streamReply(snapshot, messages, chatRequest);
-            post(requestGeneration, () -> showReply(entry, reply));
+            TokenUsage usage = TokenUsage.of(chatRequest.lastExchange());
+            post(requestGeneration, () -> showReply(entry, reply, usage));
         });
     }
 
@@ -517,12 +520,12 @@ public final class SummaryPanel {
         this.destination.setVisibility(View.VISIBLE);
     }
 
-    private void showReply(AnswerEntry entry, ChatReply reply) {
+    private void showReply(AnswerEntry entry, ChatReply reply, TokenUsage usage) {
         finishRequest();
         entry.finish();
         if (reply.isSuccess()) {
             replaceRegenerated();
-            commit(entry, reply.text(), reply.thinking(), false);
+            commit(entry, reply.text(), reply.thinking(), false, usage);
             announce((entry.question == null) ? this.strings.summaryReady() : this.strings.answerReady());
             return;
         }
@@ -543,20 +546,35 @@ public final class SummaryPanel {
         showFailure(reply, () -> retry(entry));
     }
 
-    private void commit(AnswerEntry entry, String text, String thinking, boolean stopped) {
+    private void commit(AnswerEntry entry, String text, String thinking, boolean stopped, TokenUsage usage) {
         if (entry.question == null) {
             this.conversation.commitSummary(text);
         } else {
             this.conversation.commitAnswer(entry.question, text);
         }
-        if (this.savedKey != null) {
-            this.backend.savedSummaries().save(this.savedKey, this.conversation.turns());
-        }
-        showCommitted(entry, text, thinking, stopped);
+        showCommitted(entry, text, thinking, stopped, usage);
+        save();
     }
 
-    private void showCommitted(AnswerEntry entry, String text, String thinking, boolean stopped) {
+    private void save() {
+        if (this.savedKey == null) {
+            return;
+        }
+        List<SavedTurn> turns = this.conversation.turns();
+        if (turns.size() != this.answers.size()) {
+            return;
+        }
+        List<SavedTurn> saved = new ArrayList<>();
+        for (int index = 0; index < turns.size(); index++) {
+            SavedTurn turn = turns.get(index);
+            saved.add(new SavedTurn(turn.question(), turn.answer(), this.answers.get(index).usage()));
+        }
+        this.backend.savedSummaries().save(this.savedKey, saved);
+    }
+
+    private void showCommitted(AnswerEntry entry, String text, String thinking, boolean stopped, TokenUsage usage) {
         entry.show(thinking, text);
+        entry.showUsage(usage, usage.isReported() ? this.strings.tokenUsage(usage) : "");
         this.pending = null;
         this.answers.add(entry);
         if (stopped) {

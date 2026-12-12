@@ -29,13 +29,26 @@ public final class SavedTurn {
 
     private static final String ANSWER_FIELD = "answer";
 
+    private static final String PROMPT_TOKENS_FIELD = "prompt_tokens";
+
+    private static final String COMPLETION_TOKENS_FIELD = "completion_tokens";
+
+    private static final String TOTAL_TOKENS_FIELD = "total_tokens";
+
     private final String question;
 
     private final String answer;
 
+    private final TokenUsage usage;
+
     public SavedTurn(String question, String answer) {
+        this(question, answer, TokenUsage.NONE);
+    }
+
+    public SavedTurn(String question, String answer, TokenUsage usage) {
         this.question = question;
         this.answer = answer;
+        this.usage = usage;
     }
 
     static SavedTurn fromJson(JSONObject json) {
@@ -44,13 +57,21 @@ public final class SavedTurn {
             return null;
         }
         String question = json.has(QUESTION_FIELD) ? json.optString(QUESTION_FIELD) : null;
-        return new SavedTurn(question, answer);
+        TokenUsage usage = new TokenUsage(json.optInt(PROMPT_TOKENS_FIELD, Exchange.NOT_REPORTED),
+                json.optInt(COMPLETION_TOKENS_FIELD, Exchange.NOT_REPORTED),
+                json.optInt(TOTAL_TOKENS_FIELD, Exchange.NOT_REPORTED));
+        return new SavedTurn(question, answer, usage);
     }
 
     JSONObject toJson() throws JSONException {
         JSONObject json = new JSONObject().put(ANSWER_FIELD, this.answer);
         if (this.question != null) {
             json.put(QUESTION_FIELD, this.question);
+        }
+        if (this.usage.isReported()) {
+            json.put(PROMPT_TOKENS_FIELD, this.usage.promptTokens())
+                .put(COMPLETION_TOKENS_FIELD, this.usage.completionTokens())
+                .put(TOTAL_TOKENS_FIELD, this.usage.totalTokens());
         }
         return json;
     }
@@ -61,6 +82,10 @@ public final class SavedTurn {
 
     public String answer() {
         return this.answer;
+    }
+
+    public TokenUsage usage() {
+        return this.usage;
     }
 
 }

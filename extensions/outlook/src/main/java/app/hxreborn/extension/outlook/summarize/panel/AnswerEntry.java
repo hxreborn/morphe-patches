@@ -32,6 +32,7 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.outlook.summarize.PanelStyle;
 import app.hxreborn.extension.outlook.summarize.SummaryStrings;
+import app.hxreborn.extension.outlook.summarize.chat.TokenUsage;
 
 final class AnswerEntry {
 
@@ -42,6 +43,8 @@ final class AnswerEntry {
     private static final int THINKING_GAP_DP = 8;
 
     private static final int NOTE_GAP_DP = 8;
+
+    private static final int USAGE_GAP_DP = 4;
 
     private static final int CHEVRON_SIZE_DP = 20;
 
@@ -80,6 +83,10 @@ final class AnswerEntry {
     private final TextView answer;
 
     private final TextView status;
+
+    private final TextView usageLine;
+
+    private TokenUsage usage = TokenUsage.NONE;
 
     private final Runnable tick = this::tick;
 
@@ -128,6 +135,7 @@ final class AnswerEntry {
         this.thinkingBody.setBackground(style.rounded(style.fieldSurface(), THINKING_RADIUS_DP));
         this.answer = style.body("");
         this.status = style.text("", PanelStyle.SUPPORTING_SP, style.primaryText(), null);
+        this.usageLine = style.note("");
         this.actions = new WrappingRow(context);
         this.copy = style.textButton(strings.copy());
         this.regenerate = style.textButton(strings.regenerate());
@@ -136,11 +144,13 @@ final class AnswerEntry {
         this.view.addView(this.thinkingHeader, PanelStyle.wrap());
         this.view.addView(this.thinkingBody, PanelStyle.matchWidth(0));
         this.view.addView(this.answer, PanelStyle.matchWidth(0));
+        this.view.addView(this.usageLine, PanelStyle.matchWidth(style.dp(USAGE_GAP_DP)));
         this.view.addView(this.status, PanelStyle.matchWidth(0));
         LinearLayout.LayoutParams actionParams = PanelStyle.matchWidth(0);
         actionParams.setMarginStart(-this.copy.getPaddingStart());
         this.view.addView(this.actions, actionParams);
         this.status.setVisibility(View.GONE);
+        this.usageLine.setVisibility(View.GONE);
         this.thinkingHeader.setVisibility(View.GONE);
         this.thinkingBody.setVisibility(View.GONE);
         this.answer.setVisibility(View.GONE);
@@ -180,6 +190,16 @@ final class AnswerEntry {
         this.copy.setOnClickListener((button) -> copyAction.run());
         this.regenerate.setOnClickListener((button) -> regenerateAction.run());
         this.actions.setVisibility(View.VISIBLE);
+    }
+
+    void showUsage(TokenUsage reported, String text) {
+        this.usage = reported;
+        this.usageLine.setText(text);
+        this.usageLine.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    TokenUsage usage() {
+        return this.usage;
     }
 
     void showStatus(String text) {

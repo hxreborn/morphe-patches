@@ -62,6 +62,7 @@ import app.hxreborn.extension.outlook.summarize.chat.QueuedBackgroundExecutor;
 import app.hxreborn.extension.outlook.summarize.chat.RecordingChatCalls;
 import app.hxreborn.extension.outlook.summarize.chat.RequestKind;
 import app.hxreborn.extension.outlook.summarize.chat.SavedSummaries;
+import app.hxreborn.extension.outlook.summarize.chat.TokenUsage;
 import app.hxreborn.extension.outlook.summarize.message.MessageFields;
 import app.hxreborn.extension.outlook.summarize.message.MessageFixtures;
 import app.hxreborn.extension.outlook.summarize.message.MessageRead;
@@ -293,6 +294,64 @@ public final class SummaryPanelTest {
         // then
         List<String> shown = visibleTexts();
         assertTrue(shown.indexOf("Tone") > shown.indexOf("Translate"));
+    }
+
+    @Test
+    public void answersShowTheTokensTheProviderReported() {
+        // given
+        givenProvider();
+        this.calls.reportUsage(new TokenUsage(1200, 80, 1280));
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+        givenPanel(message(BODY));
+        this.calls.reportUsage(new TokenUsage(1300, 20, -1));
+
+        // when
+        ask(FIRST_QUESTION);
+
+        // then
+        assertEquals(1, countVisible("1280 tokens: 1200 prompt, 80 reply"));
+        assertEquals(1, countVisible("1320 tokens: 1300 prompt, 20 reply"));
+    }
+
+    @Test
+    public void answersWithoutReportedTokensShowNoUsageLine() {
+        // when
+        givenSummarized();
+
+        // then
+        for (String text : visibleTexts()) {
+            assertFalse(text, text.endsWith("tokens") || text.contains("tokens:"));
+        }
+    }
+
+    @Test
+    public void totalOnlyUsageShowsTheTotal() {
+        // given
+        givenProvider();
+        this.calls.reportUsage(new TokenUsage(-1, -1, 512));
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+
+        // when
+        givenPanel(message(BODY));
+
+        // then
+        assertEquals(1, countVisible("512 tokens"));
+    }
+
+    @Test
+    public void savedConversationKeepsItsTokenUsage() {
+        // given
+        givenProvider();
+        this.calls.reportUsage(new TokenUsage(1200, 80, 1280));
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+        givenPanel(messageWithId(MESSAGE_ID));
+        this.dialog.dismiss();
+
+        // when
+        givenPanel(messageWithId(MESSAGE_ID));
+
+        // then
+        assertEquals(1, countVisible("1280 tokens: 1200 prompt, 80 reply"));
     }
 
     @Test

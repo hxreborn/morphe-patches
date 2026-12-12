@@ -20,6 +20,7 @@ app/hxreborn/extension/outlook/summarize/chat/RequestKind
 app/hxreborn/extension/outlook/summarize/chat/RequestLog
 app/hxreborn/extension/outlook/summarize/chat/SavedSummaries
 app/hxreborn/extension/outlook/summarize/chat/SavedTurn
+app/hxreborn/extension/outlook/summarize/chat/TokenUsage
 app/hxreborn/extension/outlook/summarize/message/EmailText
 app/hxreborn/extension/outlook/summarize/message/HtmlText
 app/hxreborn/extension/outlook/summarize/message/MessageFields

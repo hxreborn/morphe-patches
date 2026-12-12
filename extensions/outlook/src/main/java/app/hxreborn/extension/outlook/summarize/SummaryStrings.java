@@ -23,6 +23,7 @@ package app.hxreborn.extension.outlook.summarize;
 import android.content.Context;
 
 import app.hxreborn.extension.outlook.summarize.chat.ChatReply;
+import app.hxreborn.extension.outlook.summarize.chat.TokenUsage;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 
 public final class SummaryStrings {
@@ -85,6 +86,14 @@ public final class SummaryStrings {
 
     public String truncatedNote() {
         return text("hx_outlook_summarize_truncated_note", "Only the first part of this long message was sent.");
+    }
+
+    public String tokenUsage(TokenUsage usage) {
+        if (usage.promptTokens() < 0 || usage.completionTokens() < 0) {
+            return text("hx_outlook_summarize_tokens_total", "%1$d tokens", usage.total());
+        }
+        return text("hx_outlook_summarize_tokens", "%1$d tokens: %2$d prompt, %3$d reply", usage.total(),
+                usage.promptTokens(), usage.completionTokens());
     }
 
     public String actionItemsChip() {
