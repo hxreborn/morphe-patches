@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T23:01:52",
-  "description": "## [1.104.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.103.0...v1.104.0-dev.1) (2026-12-12)\n\n### Bug Fixes\n\n* **AliExpress - Floating navigation bar:** apply to APKMirror bundle ([1276ae6](https://github.com/hxreborn/morphe-patches/commit/1276ae6677f742b29095f5888b3651a3bd33d4db)), closes [#1302](https://github.com/hxreborn/morphe-patches/issues/1302) [#1429](https://github.com/hxreborn/morphe-patches/issues/1429)\n\n### New Features\n\n* **Outlook - Summarize messages with AI BYOK:** ask follow-up questions ([b11f8c4](https://github.com/hxreborn/morphe-patches/commit/b11f8c4f993c060359fd5cecf3ec54a3c63a3369)), closes [#1407](https://github.com/hxreborn/morphe-patches/issues/1407)\n* **Showly - Disable analytics:** stop crash reports and ad tracking ([e7702a9](https://github.com/hxreborn/morphe-patches/commit/e7702a93b870deae60958bb27a3c7aa950961aaa)), closes [#1432](https://github.com/hxreborn/morphe-patches/issues/1432)",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.104.0-dev.1/patches-1.104.0-dev.1.mpp",
+  "created_at": "2026-12-12T23:06:56",
+  "description": "## [1.104.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.1...v1.104.0-dev.2) (2026-12-12)\n\n### Bug Fixes\n\n* **Outlook - Summarize messages with AI BYOK:** connect to OpenCode Go ([fdd8488](https://github.com/hxreborn/morphe-patches/commit/fdd8488ef8005aa59c100eaa9224b9889f235a2d))\n\n### New Features\n\n* **Outlook - Summarize messages with AI BYOK:** edit system prompt ([2644543](https://github.com/hxreborn/morphe-patches/commit/2644543ed4bb299dc887d69a2872ba5bee967cdf))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.104.0-dev.2/patches-1.104.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.104.0-dev.1"
+  "version": "1.104.0-dev.2"
 }
