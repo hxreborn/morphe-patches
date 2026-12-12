@@ -32,7 +32,7 @@ RESTORED_CODE_MAGICS = (b"dex\n", b"\x7fELF")
 ENCODED_RUN = re.compile(r"[A-Za-z0-9+/]{4096,}={0,2}|[0-9a-fA-F]{4096,}")
 SMALI_LINE = re.compile(
     r"^\s*(?:invoke-(?:virtual|direct|static|interface|super|polymorphic|custom)(?:/range)?|const(?:-\w+|/\w+)?|"
-    r"move(?:-\w+|/\w+)*|[is](?:get|put)(?:-\w+)?|a(?:get|put)(?:-\w+)?|if-\w+|goto(?:/\d+)?\s+:|return-\w+|return\s+[vp]\d+|"
+    r"move(?:-\w+|/\w+)*|[is](?:get|put)(?:-\w+)?|a(?:get|put)(?:-\w+)?|if-\w+|goto(?:/\d+)?\s+:[\w$]+|return-\w+|return\s+[vp]\d+|"
     r"new-(?:instance|array)|check-cast|instance-of|array-length|throw\s+[vp]\d+|monitor-(?:enter|exit)|"
     r"(?:add|sub|mul|div|rem|and|or|xor|shl|shr|ushr|neg|not)-\w+|(?:int|long|float|double)-to-\w+|cmp\w*-\w+)\b.*$",
     re.M,
