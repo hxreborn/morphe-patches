@@ -39,6 +39,10 @@ public final class ProviderFixtures {
         return new ProviderSettings(preferences, new UnreadableCipher());
     }
 
+    public static ProviderSettings settingsUnableToRead(SharedPreferences preferences, String unreadableKey) {
+        return new ProviderSettings(preferences, new SelectiveCipher(unreadableKey));
+    }
+
     public static ProviderConfig config(String baseUrl, String model, String apiKey, KeyState keyState) {
         return new ProviderConfig(baseUrl, model, apiKey, keyState, "");
     }
@@ -53,6 +57,34 @@ public final class ProviderFixtures {
         @Override
         public String decrypt(String stored) {
             return new StringBuilder(stored).reverse().toString();
+        }
+
+        @Override
+        public void reset() {
+        }
+
+    }
+
+    private static final class SelectiveCipher implements KeyCipher {
+
+        private final String unreadableKey;
+
+        SelectiveCipher(String unreadableKey) {
+            this.unreadableKey = unreadableKey;
+        }
+
+        @Override
+        public String encrypt(String plainText) {
+            return new StringBuilder(plainText).reverse().toString();
+        }
+
+        @Override
+        public String decrypt(String stored) throws GeneralSecurityException {
+            String plainText = new StringBuilder(stored).reverse().toString();
+            if (plainText.equals(this.unreadableKey)) {
+                throw new GeneralSecurityException("broken alias");
+            }
+            return plainText;
         }
 
         @Override

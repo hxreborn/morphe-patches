@@ -41,6 +41,8 @@ public final class ModelList {
 
     private static final String NAME_FIELD = "name";
 
+    private static final String HAS_MORE_FIELD = "has_more";
+
     private static final String PRICING_FIELD = "pricing";
 
     private static final String PROMPT_PRICE_FIELD = "prompt";
@@ -67,6 +69,8 @@ public final class ModelList {
 
     final ChatReply failure;
 
+    private final boolean complete;
+
     private final Map<String, String> names;
 
     private final Set<String> free;
@@ -74,8 +78,9 @@ public final class ModelList {
     private final Set<String> thinking;
 
     private ModelList(List<String> ids, Map<String, String> names, Set<String> free, Set<String> thinking,
-            ChatReply failure) {
+            ChatReply failure, boolean complete) {
         this.ids = ids;
+        this.complete = complete;
         this.names = names;
         this.free = free;
         this.thinking = thinking;
@@ -83,29 +88,31 @@ public final class ModelList {
     }
 
     static ModelList of(Collection<String> found) {
-        return new ModelList(capped(found), Collections.<String, String>emptyMap(), Collections.<String>emptySet(),
-                Collections.<String>emptySet(), null);
+        List<String> kept = capped(found);
+        return new ModelList(kept, Collections.<String, String>emptyMap(), Collections.<String>emptySet(),
+                Collections.<String>emptySet(), null, fitsCap(found));
     }
 
     static ModelList failure(ChatReply failure) {
         return new ModelList(Collections.<String>emptyList(), Collections.<String, String>emptyMap(),
-                Collections.<String>emptySet(), Collections.<String>emptySet(), failure);
+                Collections.<String>emptySet(), Collections.<String>emptySet(), failure, true);
     }
 
     static ModelList parse(Object root) {
         if (root instanceof JSONArray) {
-            return fromEntries((JSONArray) root, ID_FIELD, false);
+            return fromEntries((JSONArray) root, ID_FIELD, false, true);
         }
         if (!(root instanceof JSONObject)) {
             return null;
         }
         JSONObject object = (JSONObject) root;
         JSONArray data = object.optJSONArray("data");
+        boolean complete = !object.optBoolean(HAS_MORE_FIELD);
         if (data != null) {
-            return fromEntries(data, ID_FIELD, true);
+            return fromEntries(data, ID_FIELD, true, complete);
         }
         JSONArray models = object.optJSONArray("models");
-        return (models != null) ? fromEntries(models, NAME_FIELD, false) : null;
+        return (models != null) ? fromEntries(models, NAME_FIELD, false, complete) : null;
     }
 
     public boolean isSuccess() {
@@ -125,7 +132,7 @@ public final class ModelList {
         return this.thinking.contains(id);
     }
 
-    private static ModelList fromEntries(JSONArray array, String idField, boolean readsDetails) {
+    private static ModelList fromEntries(JSONArray array, String idField, boolean readsDetails, boolean complete) {
         List<String> ids = new ArrayList<>();
         Map<String, String> names = new HashMap<>();
         Set<String> free = new HashSet<>();
@@ -159,7 +166,8 @@ public final class ModelList {
                 thinking.add(id);
             }
         }
-        return new ModelList(capped(ids), names, free, thinking, null);
+        List<String> kept = capped(ids);
+        return new ModelList(kept, names, free, thinking, null, complete && fitsCap(ids));
     }
 
     private static boolean outputsOnlyText(JSONObject entry) {
@@ -224,6 +232,10 @@ public final class ModelList {
         return false;
     }
 
+    private static boolean fitsCap(Collection<String> found) {
+        return new HashSet<>(found).size() <= MAX_MODELS;
+    }
+
     private static List<String> capped(Collection<String> found) {
         List<String> unique = new ArrayList<>(new LinkedHashSet<>(found));
         List<String> kept = (unique.size() > MAX_MODELS) ? new ArrayList<>(unique.subList(0, MAX_MODELS)) : unique;
@@ -232,6 +244,10 @@ public final class ModelList {
 
     public List<String> ids() {
         return this.ids;
+    }
+
+    public boolean isComplete() {
+        return this.complete;
     }
 
     public ChatReply failure() {

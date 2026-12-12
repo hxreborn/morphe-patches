@@ -37,6 +37,8 @@ final class ReplyAssembler {
 
     private static final String FINISH_LENGTH = "length";
 
+    private static final String FINISH_ERROR = "error";
+
     private final ChatProgressListener progress;
 
     private final StringBuilder answer = new StringBuilder();
@@ -50,6 +52,10 @@ final class ReplyAssembler {
     private boolean insideThink;
 
     private boolean answerFull;
+
+    private boolean thinkingFull;
+
+    private boolean refusalFull;
 
     private String finishReason = "";
 
@@ -80,6 +86,10 @@ final class ReplyAssembler {
         return !this.finishReason.isEmpty();
     }
 
+    boolean finishedWithError() {
+        return FINISH_ERROR.equals(this.finishReason);
+    }
+
     boolean isAnswerFull() {
         return this.answerFull;
     }
@@ -101,7 +111,7 @@ final class ReplyAssembler {
     }
 
     ChatReply failed(ChatReply failure) {
-        flushPending();
+        this.pending.setLength(0);
         return failure.withPartial(this.answer.toString().trim(), this.thinking.toString().trim());
     }
 
@@ -110,24 +120,26 @@ final class ReplyAssembler {
             return;
         }
         this.pending.append(delta);
-        while (this.pending.length() > 0) {
+        int start = 0;
+        while (start < this.pending.length()) {
             String tag = this.insideThink ? THINK_CLOSE : THINK_OPEN;
-            int found = this.pending.indexOf(tag);
-            int end = (found >= 0) ? found : this.pending.length() - partialTagLength(tag);
-            if (end > 0) {
-                appendClassified(this.pending.substring(0, end));
+            int found = this.pending.indexOf(tag, start);
+            int end = (found >= 0) ? found : this.pending.length() - partialTagLength(tag, start);
+            if (end > start) {
+                appendClassified(this.pending.substring(start, end));
             }
             if (found < 0) {
                 this.pending.delete(0, end);
                 return;
             }
-            this.pending.delete(0, found + tag.length());
+            start = found + tag.length();
             this.insideThink = !this.insideThink;
         }
+        this.pending.setLength(0);
     }
 
-    private int partialTagLength(String tag) {
-        int longest = Math.min(tag.length() - 1, this.pending.length());
+    private int partialTagLength(String tag, int start) {
+        int longest = Math.min(tag.length() - 1, this.pending.length() - start);
         for (int length = longest; length > 0; length--) {
             if (pendingEndsWithTagPrefix(tag, length)) {
                 return length;
@@ -180,9 +192,12 @@ final class ReplyAssembler {
     }
 
     private void appendThinking(String text) {
-        String piece = (this.thinking.length() == 0) ? withoutLeadingWhitespace(text) : text;
-        int room = MAX_THINKING_CHARS - this.thinking.length();
-        piece = PlainText.prefix(piece, room);
+        if (this.thinkingFull) {
+            return;
+        }
+        String whole = (this.thinking.length() == 0) ? withoutLeadingWhitespace(text) : text;
+        String piece = PlainText.prefix(whole, MAX_THINKING_CHARS - this.thinking.length());
+        this.thinkingFull = piece.length() < whole.length();
         if (piece.isEmpty()) {
             return;
         }
@@ -193,8 +208,12 @@ final class ReplyAssembler {
     }
 
     private void appendRefusal(String text) {
-        int room = ChatClient.MAX_ANSWER_CHARS - this.refusal.length();
-        this.refusal.append(PlainText.prefix(text, room));
+        if (this.refusalFull) {
+            return;
+        }
+        String piece = PlainText.prefix(text, ChatClient.MAX_ANSWER_CHARS - this.refusal.length());
+        this.refusalFull = piece.length() < text.length();
+        this.refusal.append(piece);
     }
 
     private static String contentText(Object content) {

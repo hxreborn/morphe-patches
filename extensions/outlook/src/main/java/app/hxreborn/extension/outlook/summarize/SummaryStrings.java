@@ -286,6 +286,10 @@ public final class SummaryStrings {
                         + "from the provider's list.");
     }
 
+    String modelFailed() {
+        return text("hx_outlook_ai_model_failed", "Could not save the model.");
+    }
+
     public String apiKeyTitle() {
         return text("hx_outlook_ai_api_key_title", "API key");
     }
@@ -526,7 +530,7 @@ public final class SummaryStrings {
 
     public String instructionsHint() {
         return text("hx_outlook_ai_instructions_hint",
-                "For example: Answer in Spanish. Keep it under five bullet points.");
+                "For example: Answer in Japanese. Keep it under five bullet points.");
     }
 
     public String baseUrlCleartext() {
@@ -588,8 +592,8 @@ public final class SummaryStrings {
 
     public String logNote() {
         return text("hx_outlook_ai_log_note",
-                "Requests and answers, including message text, are kept on this device until you clear the log. "
-                        + "Your API key is never kept.");
+                "The newest 50 requests and answers, including message text, are kept on this device until you "
+                        + "clear the log. Your API key is never kept.");
     }
 
     public String logNoneYet() {
@@ -650,6 +654,10 @@ public final class SummaryStrings {
 
     public String logFailed() {
         return text("hx_outlook_ai_log_failed", "Failed");
+    }
+
+    public String logClearFailed() {
+        return text("hx_outlook_ai_log_clear_failed", "Could not clear the request log.");
     }
 
     public String logDuration(long durationMs) {

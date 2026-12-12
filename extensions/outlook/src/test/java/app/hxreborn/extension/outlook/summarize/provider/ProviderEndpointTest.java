@@ -157,6 +157,21 @@ public final class ProviderEndpointTest {
     }
 
     @Test
+    public void opencodeIsRecognizedWithItsSubdomainsOnly() {
+        assertTrue(ProviderEndpoint.isOpencode("https://opencode.ai/zen/go/v1"));
+        assertTrue(ProviderEndpoint.isOpencode("https://API.opencode.ai/v1"));
+        assertFalse(ProviderEndpoint.isOpencode("https://openrouter.ai/api/v1"));
+        assertFalse(ProviderEndpoint.isOpencode("https://notopencode.ai/v1"));
+        assertFalse(ProviderEndpoint.isOpencode(""));
+    }
+
+    @Test
+    public void normalizeKeepsATrailingSlashInTheQuery() {
+        assertEquals("https://api.example.com/v1?route=team/",
+                ProviderEndpoint.normalize("https://api.example.com/v1/?route=team/"));
+    }
+
+    @Test
     public void originIgnoresPathCaseAndDefaultPort() {
         assertEquals(ProviderEndpoint.origin("https://api.example.com/v1"),
                 ProviderEndpoint.origin("HTTPS://API.Example.com:443/v2?x=1"));

@@ -46,6 +46,7 @@ import app.hxreborn.extension.outlook.summarize.PanelStyle;
 import app.hxreborn.extension.outlook.summarize.SummaryStrings;
 import app.hxreborn.extension.outlook.summarize.chat.ChatBackend;
 import app.hxreborn.extension.outlook.summarize.chat.ChatCall;
+import app.hxreborn.extension.outlook.summarize.chat.ChatFailure;
 import app.hxreborn.extension.outlook.summarize.chat.ChatMessage;
 import app.hxreborn.extension.outlook.summarize.chat.ChatReply;
 import app.hxreborn.extension.outlook.summarize.chat.ChatRequest;
@@ -128,6 +129,8 @@ public final class TestConnectionDialog {
     private Exchange checkedExchange;
 
     private boolean keyAccepted;
+
+    private String keyRejection;
 
     private boolean sending;
 
@@ -215,7 +218,7 @@ public final class TestConnectionDialog {
             if (this.message.isClosed()) {
                 return;
             }
-            ProviderConfig config = this.backend.settings().readConfig();
+            ProviderConfig config = this.backend.settings().readConfig().withSession(ProviderConfig.newSessionId());
             ChatCall call = this.backend.newCall(config);
             ChatReply reply = this.message.complete(call,
                     Collections.singletonList(new ChatMessage(ChatMessage.USER, TEST_REQUEST)));
@@ -235,16 +238,12 @@ public final class TestConnectionDialog {
         this.checkGroup.removeAllViews();
         if (models.isSuccess()) {
             addItem(this.checkGroup, PASS, this.strings.testAddressLabel(), answered(exchange));
-            if (this.keyAccepted) {
-                addItem(this.checkGroup, PASS, this.strings.apiKeyTitle(), this.strings.testKeyAccepted());
-            } else {
-                addItem(this.checkGroup, UNCHECKED, this.strings.apiKeyTitle(), this.strings.testNotChecked());
-            }
+            addKeyItem();
             int count = models.ids().size();
             String available = this.strings.testModelsAvailable(count);
             addItem(this.checkGroup, (count > 0) ? PASS : FAIL, this.strings.testModelsLabel(),
                     (count > 0) ? available : advice(available, this.strings.noModels()));
-            addModelItem(config.model(), models.ids());
+            addModelItem(config.model(), models);
         } else {
             ChatReply reply = models.failure();
             String hint = this.strings.failure(reply, config.model());
@@ -253,11 +252,22 @@ public final class TestConnectionDialog {
                 case UNAUTHORIZED:
                 case FORBIDDEN:
                     addItem(this.checkGroup, PASS, this.strings.testAddressLabel(), answered(exchange));
-                    addItem(this.checkGroup, FAIL, this.strings.apiKeyTitle(),
-                            advice(this.strings.testKeyRejected(exchange.status()), hint));
+                    String rejected = this.strings.testKeyRejected(exchange.status());
+                    if (reply.failure() == ChatFailure.FORBIDDEN) {
+                        addKeyItem();
+                        addItem(this.checkGroup, FAIL, this.strings.testModelsLabel(), advice(rejected, hint));
+                    } else if (this.keyAccepted || this.keyRejection != null) {
+                        addKeyItem();
+                        addItem(this.checkGroup, FAIL, this.strings.testModelsLabel(), rejected);
+                    } else {
+                        addItem(this.checkGroup, FAIL, this.strings.apiKeyTitle(), advice(rejected, hint));
+                    }
                     break;
                 case NOT_FOUND:
                     addItem(this.checkGroup, PASS, this.strings.testAddressLabel(), answered(exchange));
+                    if (this.keyAccepted || this.keyRejection != null) {
+                        addKeyItem();
+                    }
                     addItem(this.checkGroup, UNCHECKED, this.strings.testModelsLabel(), this.strings.testNoModelList());
                     break;
                 default:
@@ -267,14 +277,25 @@ public final class TestConnectionDialog {
         addDetails(this.checkGroup, exchange);
     }
 
-    private void addModelItem(String model, List<String> ids) {
+    private void addKeyItem() {
+        if (this.keyAccepted) {
+            addItem(this.checkGroup, PASS, this.strings.apiKeyTitle(), this.strings.testKeyAccepted());
+        } else if (this.keyRejection != null) {
+            addItem(this.checkGroup, FAIL, this.strings.apiKeyTitle(), this.keyRejection);
+        } else {
+            addItem(this.checkGroup, UNCHECKED, this.strings.apiKeyTitle(), this.strings.testNotChecked());
+        }
+    }
+
+    private void addModelItem(String model, ModelList models) {
+        List<String> ids = models.ids();
         if (model.isEmpty()) {
             addItem(this.checkGroup, FAIL, this.strings.modelTitle(),
                     advice(this.strings.notSet(), this.strings.testModelNotSetHint()));
         } else if (ids.contains(model)) {
             addItem(this.checkGroup, PASS, model, this.strings.testModelListed());
-        } else if (ids.size() >= ModelList.MAX_MODELS) {
-            addItem(this.checkGroup, UNCHECKED, model, this.strings.testModelBeyondList(ModelList.MAX_MODELS));
+        } else if (!models.isComplete()) {
+            addItem(this.checkGroup, UNCHECKED, model, this.strings.testModelBeyondList(ids.size()));
         } else {
             addItem(this.checkGroup, FAIL, model,
                     advice(this.strings.testModelMissing(), this.strings.testModelMissingHint()));
@@ -285,7 +306,7 @@ public final class TestConnectionDialog {
         this.sending = false;
         this.messageGroup.removeAllViews();
         if (reply.isSuccess()) {
-            String replyText = Exchange.redact(reply.text(), config.apiKey()).replaceAll("\\s+", " ").trim();
+            String replyText = exchange.redactSecrets(reply.text(), config.apiKey()).replaceAll("\\s+", " ").trim();
             String shown = PlainText.prefix(replyText, MAX_REPLY_CHARS);
             String value = (exchange.durationMs() >= 0)
                     ? this.strings.testReplyIn(shown, duration(exchange.durationMs())) : shown;
@@ -294,20 +315,31 @@ public final class TestConnectionDialog {
                     (tokens != null) ? value + "\n" + tokens : value);
             if (!config.apiKey().isEmpty() && !this.keyAccepted) {
                 this.keyAccepted = true;
-                if (this.checkedModels != null && this.checkedModels.isSuccess()) {
-                    showCheck(this.checkedConfig, this.checkedModels, this.checkedExchange);
-                }
+                this.keyRejection = null;
+                showCheckAgain();
             }
         } else {
             addItem(this.messageGroup, FAIL, this.strings.testReplyLabel(),
                     advice(answered(exchange), this.strings.failure(reply, config.model())));
+            if (!config.apiKey().isEmpty()
+                    && (reply.failure() == ChatFailure.UNAUTHORIZED || reply.failure() == ChatFailure.FORBIDDEN)) {
+                this.keyAccepted = false;
+                this.keyRejection = this.strings.testKeyRejected(exchange.status());
+                showCheckAgain();
+            }
         }
         addDetails(this.messageGroup, exchange);
         this.sendAgain.setVisibility(View.VISIBLE);
     }
 
+    private void showCheckAgain() {
+        if (this.checkedModels != null) {
+            showCheck(this.checkedConfig, this.checkedModels, this.checkedExchange);
+        }
+    }
+
     private String tokens(Exchange exchange) {
-        int total = (exchange.totalTokens() >= 0) ? exchange.totalTokens() : exchange.completionTokens();
+        int total = exchange.tokenTotal();
         if (total < 0) {
             return null;
         }

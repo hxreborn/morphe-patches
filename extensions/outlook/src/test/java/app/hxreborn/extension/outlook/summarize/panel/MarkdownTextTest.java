@@ -64,6 +64,23 @@ public final class MarkdownTextTest {
         assertEquals(1, spans.length);
         assertEquals(4, result.getSpanStart(spans[0]));
         assertEquals(10, result.getSpanEnd(spans[0]));
+        assertEquals(Typeface.BOLD, spans[0].getStyle());
+    }
+
+    @Test
+    public void asterisksInsideCodeDoNotCloseBold() {
+        // when
+        Spanned result = (Spanned) MarkdownText.render("**Use `**` here** and **Friday**");
+
+        // then
+        assertEquals("Use ** here and Friday", result.toString());
+        StyleSpan[] bold = result.getSpans(0, result.length(), StyleSpan.class);
+        assertEquals(2, bold.length);
+        assertEquals(0, result.getSpanStart(bold[0]));
+        assertEquals("Use ** here".length(), result.getSpanEnd(bold[0]));
+        TypefaceSpan[] code = result.getSpans(0, result.length(), TypefaceSpan.class);
+        assertEquals(1, code.length);
+        assertEquals("Use ".length(), result.getSpanStart(code[0]));
     }
 
     @Test
@@ -100,6 +117,74 @@ public final class MarkdownTextTest {
         assertEquals(2, spans.length);
         assertEquals(0, result.getSpans(0, result.length(), StyleSpan.class).length);
         assertEquals("Before\n".length(), result.getSpanStart(spans[0]));
+    }
+
+    @Test
+    public void fenceIndentedFourSpacesStaysCode() {
+        // when
+        Spanned result = (Spanned) MarkdownText.render("```\nexample:\n    ```\n**code**\n```\nAfter");
+
+        // then
+        assertEquals("example:\n    ```\n**code**\nAfter", result.toString());
+        assertEquals(0, result.getSpans(0, result.length(), StyleSpan.class).length);
+    }
+
+    @Test
+    public void fenceOpenedInsideAListClosesAtTheSameIndent() {
+        // when
+        Spanned result = (Spanned) MarkdownText.render("- step\n    ```\n    code\n    ```\n**After**");
+
+        // then
+        assertEquals(BULLET + " step\n    code\nAfter", result.toString());
+        assertEquals(1, result.getSpans(0, result.length(), StyleSpan.class).length);
+    }
+
+    @Test
+    public void shorterFenceInsideALongerFenceStaysCode() {
+        // when
+        Spanned result = (Spanned) MarkdownText.render("````md\n```\n**code**\n````\nAfter");
+
+        // then
+        assertEquals("```\n**code**\nAfter", result.toString());
+        TypefaceSpan[] spans = result.getSpans(0, result.length(), TypefaceSpan.class);
+        assertEquals(2, spans.length);
+        assertEquals(0, result.getSpans(0, result.length(), StyleSpan.class).length);
+    }
+
+    @Test
+    public void lineStartingWithInlineCodeIsNoFence() {
+        // when
+        Spanned result = (Spanned) MarkdownText.render("```Friday``` is the deadline.\nBring the form.");
+
+        // then
+        assertEquals("Friday is the deadline.\nBring the form.", result.toString());
+        TypefaceSpan[] spans = result.getSpans(0, result.length(), TypefaceSpan.class);
+        assertEquals(1, spans.length);
+        assertEquals(0, result.getSpanStart(spans[0]));
+        assertEquals("Friday".length(), result.getSpanEnd(spans[0]));
+    }
+
+    @Test
+    public void inlineCodeClosesOnlyOnARunOfTheSameLength() {
+        // when
+        Spanned result = (Spanned) MarkdownText.render("Use ``a`b`` here");
+
+        // then
+        assertEquals("Use a`b here", result.toString());
+        TypefaceSpan[] spans = result.getSpans(0, result.length(), TypefaceSpan.class);
+        assertEquals(1, spans.length);
+        assertEquals("Use ".length(), result.getSpanStart(spans[0]));
+        assertEquals("Use a`b".length(), result.getSpanEnd(spans[0]));
+    }
+
+    @Test
+    public void unmatchedBacktickRunStaysLiteral() {
+        // when
+        Spanned result = (Spanned) MarkdownText.render("A ``b` c");
+
+        // then
+        assertEquals("A ``b` c", result.toString());
+        assertEquals(0, result.getSpans(0, result.length(), TypefaceSpan.class).length);
     }
 
     @Test

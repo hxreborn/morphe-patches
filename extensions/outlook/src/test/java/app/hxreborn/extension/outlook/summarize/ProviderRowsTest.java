@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.outlook.summarize;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -29,6 +30,7 @@ import java.util.Map;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
@@ -43,6 +45,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -112,6 +115,10 @@ public final class ProviderRowsTest {
     private static final String PLAIN_KEY = "sk-test-0123456789";
 
     private static final String MASKED_KEY = "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u20226789";
+
+    private static final String REPLACEMENT_KEY = "sk-replacement-24680";
+
+    private static final String REPLACEMENT_MASKED_KEY = "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u20224680";
 
     private SharedPreferences preferences;
 
@@ -762,6 +769,90 @@ public final class ProviderRowsTest {
     }
 
     @Test
+    public void keyCheckFinishedAfterANewKeyIsSavedLeavesTheNewKeyReadable() {
+        // given
+        this.settings = ProviderFixtures.settingsUnableToRead(this.preferences, PLAIN_KEY);
+        givenProvider();
+        givenRows();
+        openEditor(API_KEY_ROW).setText(REPLACEMENT_KEY);
+        ShadowAlertDialog.getLatestAlertDialog().getButton(DialogInterface.BUTTON_POSITIVE).performClick();
+
+        // when
+        settle();
+
+        // then
+        assertEquals(REPLACEMENT_MASKED_KEY, summary(API_KEY_ROW));
+    }
+
+    @Test
+    public void failedKeyReplacementChecksTheKeptKeyAgain() {
+        // given
+        this.settings = ProviderFixtures.settingsUnableToRead(this.preferences, PLAIN_KEY);
+        givenProvider();
+        givenRows();
+        File directory = sharedPreferencesDirectory();
+        assertTrue(directory.setWritable(false));
+
+        // when
+        try {
+            saveInRow(API_KEY_ROW, REPLACEMENT_KEY);
+        } finally {
+            directory.setWritable(true);
+        }
+        settle();
+
+        // then
+        assertEquals("Could not store the API key on this device.", ShadowToast.getTextOfLatestToast());
+        assertEquals("The key saved for llm.example.com can no longer be read on this device. Enter it again.",
+                summary(API_KEY_ROW));
+    }
+
+    @Test
+    public void savingANewKeyFetchesTheModelListAgain() {
+        // given
+        givenProvider();
+        this.calls.listModelsWith(ChatFixtures.models(Arrays.asList("listed-model")));
+        givenRows();
+        AlertDialog picker = openPicker();
+        settle();
+        picker.dismiss();
+
+        // when
+        saveInRow(API_KEY_ROW, REPLACEMENT_KEY);
+        openPicker();
+        settle();
+
+        // then
+        assertEquals(2, this.calls.modelListRequests());
+    }
+
+    @Test
+    public void keySaveThatFailsToReachTheFileStillFetchesTheModelListAgain() {
+        // given
+        givenProvider();
+        this.calls.listModelsWith(ChatFixtures.models(Arrays.asList("listed-model")));
+        givenRows();
+        AlertDialog picker = openPicker();
+        settle();
+        picker.dismiss();
+        File directory = sharedPreferencesDirectory();
+        assertTrue(directory.setWritable(false));
+
+        // when
+        try {
+            saveInRow(API_KEY_ROW, REPLACEMENT_KEY);
+        } finally {
+            directory.setWritable(true);
+        }
+        openPicker();
+        settle();
+
+        // then
+        assertEquals("Could not store the API key on this device.", ShadowToast.getTextOfLatestToast());
+        assertEquals(2, this.calls.modelListRequests());
+    }
+
+    @Test
     public void keyWithInvalidCharactersIsRefusedWithAMessage() {
         // given
         this.settings.setBaseUrl(BASE_URL);
@@ -972,6 +1063,53 @@ public final class ProviderRowsTest {
         assertEquals("Test connection", Shadows.shadowOf(ShadowAlertDialog.getLatestAlertDialog()).getTitle());
         assertEquals(1, this.calls.modelListRequests());
         assertEquals(0, this.calls.requests.size());
+    }
+
+    @Test
+    public void modelSaveThatFailsToReachTheFileKeepsTheSavedModel() {
+        // given
+        givenProvider();
+        this.calls.listModelsWith(ChatFixtures.models(Arrays.asList("listed-model")));
+        givenRows();
+        AlertDialog picker = openPicker();
+        settle();
+        ListView list = findList(picker.getWindow().getDecorView());
+        File directory = sharedPreferencesDirectory();
+        assertTrue(directory.setWritable(false));
+
+        // when
+        try {
+            list.performItemClick(list.getAdapter().getView(0, null, list), 0, 0);
+            ShadowLooper.idleMainLooper();
+        } finally {
+            directory.setWritable(true);
+        }
+
+        // then
+        assertEquals("Could not save the model.", ShadowToast.getTextOfLatestToast());
+        assertEquals(MODEL, this.settings.model());
+        assertEquals(MODEL, summary(MODEL_ROW));
+    }
+
+    @Test
+    public void providerPickerRowsExposeWhichProviderIsChecked() {
+        // given
+        givenProvider();
+        givenRows();
+
+        // when
+        this.card.getChildAt(PRESET_ROW).performClick();
+        ListView list = ShadowAlertDialog.getLatestAlertDialog().getListView();
+        AccessibilityNodeInfo first = list.getAdapter().getView(0, null, list).createAccessibilityNodeInfo();
+        AccessibilityNodeInfo custom = list.getAdapter()
+            .getView(list.getAdapter().getCount() - 1, null, list)
+            .createAccessibilityNodeInfo();
+
+        // then
+        assertTrue(first.isCheckable());
+        assertFalse(first.isChecked());
+        assertTrue(custom.isCheckable());
+        assertTrue(custom.isChecked());
     }
 
     @Test
@@ -1251,10 +1389,10 @@ public final class ProviderRowsTest {
         assertTrue(listed.contains("No tokens"));
         assertTrue(listed.contains("Tokens not reported"));
         assertTrue(listed.contains("1 ms"));
-        assertTrue(listed.contains(DateUtils.formatDateTime(this.activity, System.currentTimeMillis(),
+        assertTrue(listed.contains(DateUtils.formatDateTime(this.activity, log.entries().get(0).timeMs(),
                 DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR | DateUtils.FORMAT_ABBREV_MONTH)));
         assertTrue(listed.contains(
-                "Requests and answers, including message text, are kept on this device until you clear the log. Your API key is never kept."));
+                "The newest 50 requests and answers, including message text, are kept on this device until you clear the log. Your API key is never kept."));
         for (String text : listed) {
             assertFalse(text.contains("\u00b7"));
         }
@@ -1285,6 +1423,31 @@ public final class ProviderRowsTest {
     }
 
     @Test
+    public void copiedRequestDetailsHideTheKey() {
+        // given
+        givenProvider();
+        ChatFixtures.recordKeyedRequest(ChatFixtures.requestLog(), RequestKind.SUMMARY, this.settings.readConfig());
+        View page = openLogPage();
+        View card = findText(page, "Summary");
+        while (!card.isClickable()) {
+            card = (View) card.getParent();
+        }
+        card.performClick();
+        View details = ((ViewGroup) card).getChildAt(((ViewGroup) card).getChildCount() - 1);
+
+        // when
+        findText(details, "Copy").performClick();
+
+        // then
+        String copied = clipboard();
+        assertTrue(copied, copied.contains("Authorization: Bearer " + ChatFixtures.REDACTED_KEY));
+        assertFalse(copied.contains(PLAIN_KEY));
+        for (String shown : ViewTexts.texts(details)) {
+            assertFalse(shown.contains(PLAIN_KEY));
+        }
+    }
+
+    @Test
     public void requestLogSaysNoTokensForRequestsThatFailedWithoutAnAnswer() {
         // given
         RequestLog log = ChatFixtures.requestLog();
@@ -1300,6 +1463,67 @@ public final class ProviderRowsTest {
         assertTrue(listed.contains("Failed"));
         assertTrue(listed.contains("401"));
         assertEquals(2, count(listed, "No tokens"));
+    }
+
+    @Test
+    public void requestLogCannotRuleOutTokensForATimedOutRequest() {
+        // given
+        RequestLog log = ChatFixtures.requestLog();
+        ChatFixtures.recordFailedRequest(log, RequestKind.SUMMARY, this.settings.readConfig(), 0,
+                ChatFixtures.failure(ChatFailure.TIMEOUT, 0));
+
+        // when
+        List<String> listed = ViewTexts.texts(openLogPage());
+
+        // then
+        assertTrue(listed.contains("Tokens not reported"));
+        assertFalse(listed.contains("No tokens"));
+    }
+
+    @Test
+    public void requestLogCannotRuleOutTokensForAnUnreachableRequest() {
+        // given
+        RequestLog log = ChatFixtures.requestLog();
+        ChatFixtures.recordFailedRequest(log, RequestKind.SUMMARY, this.settings.readConfig(), 0,
+                ChatFixtures.failure(ChatFailure.UNREACHABLE, 0));
+
+        // when
+        List<String> listed = ViewTexts.texts(openLogPage());
+
+        // then
+        assertTrue(listed.contains("Tokens not reported"));
+        assertFalse(listed.contains("No tokens"));
+    }
+
+    @Test
+    public void openRequestLogShowsARequestLoggedAfterItOpened() {
+        // given
+        View page = openLogPage();
+        List<String> before = ViewTexts.texts(page);
+
+        // when
+        ChatFixtures.recordSentRequest(ChatFixtures.requestLog(), RequestKind.SUMMARY, this.settings.readConfig(), 200);
+        ShadowLooper.idleMainLooper();
+
+        // then
+        assertTrue(before.contains("No requests yet."));
+        assertTrue(ViewTexts.texts(page).contains("Summary"));
+    }
+
+    @Test
+    public void regeneratedFollowUpIsCountedAsAFollowUp() {
+        // given
+        RequestLog log = ChatFixtures.requestLog();
+        ChatFixtures.recordSentRequest(log, RequestKind.SUMMARY, this.settings.readConfig(), 200);
+        ChatFixtures.recordSentRequest(log, RequestKind.REGENERATE_FOLLOW_UP, this.settings.readConfig(), 200);
+
+        // when
+        List<String> listed = ViewTexts.texts(openLogPage());
+
+        // then
+        assertTrue(listed.contains("Summaries 1"));
+        assertTrue(listed.contains("Follow-ups 1"));
+        assertTrue(listed.contains("Regenerate"));
     }
 
     @Test
@@ -1362,6 +1586,32 @@ public final class ProviderRowsTest {
         assertTrue(ViewTexts.texts(page).contains("All 0"));
         assertFalse(findDescribed(page, "Clear log").isEnabled());
         assertEquals("No requests logged", summary(LOG_ROW));
+    }
+
+    @Test
+    public void requestLogClearThatFailsToReachTheFileKeepsTheEntriesAndClear() {
+        // given
+        RequestLog log = ChatFixtures.requestLog();
+        ChatFixtures.recordSentRequest(log, RequestKind.SUMMARY, this.settings.readConfig(), 200);
+        View page = openLogPage();
+        File directory = sharedPreferencesDirectory();
+        assertTrue(directory.setWritable(false));
+
+        // when
+        try {
+            findDescribed(page, "Clear log").performClick();
+            ShadowAlertDialog.getLatestAlertDialog().getButton(DialogInterface.BUTTON_POSITIVE).performClick();
+            ShadowLooper.idleMainLooper();
+        } finally {
+            directory.setWritable(true);
+        }
+
+        // then
+        assertEquals("Could not clear the request log.", ShadowToast.getTextOfLatestToast());
+        assertEquals(1, log.size());
+        assertTrue(ViewTexts.texts(page).contains("All 1"));
+        assertTrue(findDescribed(page, "Clear log").isEnabled());
+        log.clear();
     }
 
     @Test
@@ -1455,6 +1705,12 @@ public final class ProviderRowsTest {
         return ViewTexts.texts(menu.getChildAt(0)).get(1);
     }
 
+    private static String clipboard() {
+        ClipboardManager clipboard = (ClipboardManager) RuntimeEnvironment.getApplication()
+            .getSystemService(Context.CLIPBOARD_SERVICE);
+        return clipboard.getPrimaryClip().getItemAt(0).getText().toString();
+    }
+
     private void givenProvider() {
         this.settings.setBaseUrl(BASE_URL);
         this.settings.setModel(MODEL);
@@ -1467,6 +1723,10 @@ public final class ProviderRowsTest {
 
     private TextView summaryView(int row) {
         return findText(this.card.getChildAt(row), summary(row));
+    }
+
+    private static File sharedPreferencesDirectory() {
+        return new File(RuntimeEnvironment.getApplication().getApplicationInfo().dataDir, "shared_prefs");
     }
 
     private void settle() {

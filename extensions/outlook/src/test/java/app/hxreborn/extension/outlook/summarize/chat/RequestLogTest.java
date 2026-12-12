@@ -246,6 +246,24 @@ public final class RequestLogTest {
     }
 
     @Test
+    public void usageChunkWithOnlyATotalKeepsTheEarlierCounts() {
+        // given
+        this.server.respondWithEvents(
+                "data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Done\"},\"finish_reason\":\"stop\"}]}\n\n",
+                "data: {\"choices\":[],\"usage\":{\"prompt_tokens\":30,\"completion_tokens\":4}}\n\n",
+                "data: {\"choices\":[],\"usage\":{\"total_tokens\":34}}\n\n", "data: [DONE]\n\n");
+
+        // when
+        request(RequestKind.SUMMARY).stream(client(), messages());
+
+        // then
+        LoggedRequest entry = this.log.entries().get(0);
+        assertEquals(30, entry.promptTokens());
+        assertEquals(4, entry.completionTokens());
+        assertEquals(34, entry.totalTokens());
+    }
+
+    @Test
     public void logKeepsTheNewestEntriesUpToTheCap() {
         // given
         ProviderConfig config = config();

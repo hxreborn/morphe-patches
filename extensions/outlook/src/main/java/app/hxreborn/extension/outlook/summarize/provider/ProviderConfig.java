@@ -20,7 +20,14 @@
  */
 package app.hxreborn.extension.outlook.summarize.provider;
 
+import java.security.SecureRandom;
+import java.util.Locale;
+
 public final class ProviderConfig {
+
+    private static final String SESSION_ID_PREFIX = "ses_";
+
+    private static final int SESSION_ID_BYTES = 16;
 
     final String baseUrl;
 
@@ -32,12 +39,35 @@ public final class ProviderConfig {
 
     final String customInstructions;
 
+    final String sessionId;
+
     ProviderConfig(String baseUrl, String model, String apiKey, KeyState keyState, String customInstructions) {
+        this(baseUrl, model, apiKey, keyState, customInstructions, "");
+    }
+
+    private ProviderConfig(String baseUrl, String model, String apiKey, KeyState keyState, String customInstructions,
+            String sessionId) {
         this.baseUrl = (baseUrl != null) ? baseUrl.trim() : "";
         this.model = (model != null) ? model.trim() : "";
         this.apiKey = (keyState == KeyState.SAVED && apiKey != null) ? apiKey : "";
         this.keyState = (keyState != null) ? keyState : KeyState.NONE;
         this.customInstructions = (customInstructions != null) ? customInstructions.trim() : "";
+        this.sessionId = (sessionId != null) ? sessionId : "";
+    }
+
+    public static String newSessionId() {
+        byte[] bytes = new byte[SESSION_ID_BYTES];
+        new SecureRandom().nextBytes(bytes);
+        StringBuilder id = new StringBuilder(SESSION_ID_PREFIX);
+        for (byte value : bytes) {
+            id.append(String.format(Locale.ROOT, "%02x", value & 0xFF));
+        }
+        return id.toString();
+    }
+
+    public ProviderConfig withSession(String sessionId) {
+        return new ProviderConfig(this.baseUrl, this.model, this.apiKey, this.keyState, this.customInstructions,
+                sessionId);
     }
 
     public boolean isConfigured() {
@@ -62,6 +92,10 @@ public final class ProviderConfig {
 
     public String customInstructions() {
         return this.customInstructions;
+    }
+
+    public String sessionId() {
+        return this.sessionId;
     }
 
 }

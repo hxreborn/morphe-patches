@@ -38,6 +38,8 @@ final class MarkdownText {
 
     private static final int MAX_HEADING_LEVEL = 6;
 
+    private static final int MAX_FENCE_INDENT = 3;
+
     private static final char BULLET = (char) 0x2022;
 
     private static final String DASH_MARKER = "- ";
@@ -53,18 +55,27 @@ final class MarkdownText {
             return output;
         }
         String[] lines = markdown.replace("\r\n", "\n").replace('\r', '\n').split("\n", -1);
-        boolean inFence = false;
+        int fenceLength = 0;
+        int fenceIndent = 0;
         boolean firstLine = true;
         for (String line : lines) {
-            if (line.trim().startsWith(FENCE)) {
-                inFence = !inFence;
+            String trimmed = line.trim();
+            if (fenceLength == 0 && trimmed.startsWith(FENCE)
+                    && trimmed.indexOf(CODE_MARK, codeMarkRun(trimmed, 0)) < 0) {
+                fenceLength = codeMarkRun(trimmed, 0);
+                fenceIndent = leadingSpaces(line);
+                continue;
+            }
+            if (fenceLength > 0 && trimmed.length() >= fenceLength && codeMarkRun(trimmed, 0) == trimmed.length()
+                    && leadingSpaces(line) <= Math.max(fenceIndent, MAX_FENCE_INDENT)) {
+                fenceLength = 0;
                 continue;
             }
             if (!firstLine) {
                 output.append('\n');
             }
             firstLine = false;
-            if (inFence) {
+            if (fenceLength > 0) {
                 appendSpanned(output, line, new TypefaceSpan(MONOSPACE_FAMILY));
             } else {
                 appendLine(output, line);
@@ -87,6 +98,14 @@ final class MarkdownText {
         }
     }
 
+    private static int leadingSpaces(String line) {
+        int count = 0;
+        while (count < line.length() && line.charAt(count) == ' ') {
+            count++;
+        }
+        return count;
+    }
+
     private static int leadingHashes(String line) {
         int count = 0;
         while (count < line.length() && line.charAt(count) == '#') {
@@ -101,28 +120,69 @@ final class MarkdownText {
         int plainStart = 0;
         while (index < text.length()) {
             if (text.startsWith(BOLD_MARK, index)) {
-                int close = text.indexOf(BOLD_MARK, index + BOLD_MARK.length());
+                int close = boldClose(text, index + BOLD_MARK.length());
                 if (close > index + BOLD_MARK.length()) {
                     output.append(text, plainStart, index);
-                    appendSpanned(output, text.substring(index + BOLD_MARK.length(), close),
-                            new StyleSpan(Typeface.BOLD));
+                    int start = output.length();
+                    appendInline(output, text.substring(index + BOLD_MARK.length(), close));
+                    setSpan(output, new StyleSpan(Typeface.BOLD), start, output.length());
                     index = close + BOLD_MARK.length();
                     plainStart = index;
                     continue;
                 }
             } else if (text.charAt(index) == CODE_MARK) {
-                int close = text.indexOf(CODE_MARK, index + 1);
-                if (close > index + 1) {
+                int run = codeMarkRun(text, index);
+                int close = closingCodeRun(text, index + run, run);
+                if (close > index + run) {
                     output.append(text, plainStart, index);
-                    appendSpanned(output, text.substring(index + 1, close), new TypefaceSpan(MONOSPACE_FAMILY));
-                    index = close + 1;
+                    appendSpanned(output, text.substring(index + run, close), new TypefaceSpan(MONOSPACE_FAMILY));
+                    index = close + run;
                     plainStart = index;
-                    continue;
+                } else {
+                    index += run;
                 }
+                continue;
             }
             index++;
         }
         output.append(text, plainStart, text.length());
+    }
+
+    private static int boldClose(String text, int from) {
+        int index = from;
+        while (index < text.length()) {
+            if (text.startsWith(BOLD_MARK, index)) {
+                return index;
+            }
+            if (text.charAt(index) == CODE_MARK) {
+                int run = codeMarkRun(text, index);
+                int close = closingCodeRun(text, index + run, run);
+                index = (close > index + run) ? close + run : index + run;
+                continue;
+            }
+            index++;
+        }
+        return -1;
+    }
+
+    private static int codeMarkRun(String text, int start) {
+        int end = start;
+        while (end < text.length() && text.charAt(end) == CODE_MARK) {
+            end++;
+        }
+        return end - start;
+    }
+
+    private static int closingCodeRun(String text, int from, int length) {
+        int index = text.indexOf(CODE_MARK, from);
+        while (index >= 0) {
+            int run = codeMarkRun(text, index);
+            if (run == length) {
+                return index;
+            }
+            index = text.indexOf(CODE_MARK, index + run);
+        }
+        return -1;
     }
 
     private static void appendSpanned(SpannableStringBuilder output, String text, Object span) {

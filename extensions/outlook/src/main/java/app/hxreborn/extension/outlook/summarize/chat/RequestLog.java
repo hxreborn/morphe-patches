@@ -23,6 +23,7 @@ package app.hxreborn.extension.outlook.summarize.chat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -138,17 +139,32 @@ public final class RequestLog {
         if (exchange.hasResponse()) {
             text = text + "\n\n" + exchange.responseText();
         }
-        return Exchange.redact(text, apiKey);
+        return exchange.redactSecrets(text, apiKey);
     }
 
     public boolean clear() {
         synchronized (STORE_LOCK) {
+            Map<String, ?> before = this.preferences.getAll();
             if (!this.preferences.edit().remove(ENTRIES_KEY).remove(COUNT_KEY).commit()) {
                 Log.w(PatchSettings.LOG_TAG, "Request log could not be cleared");
+                restore(before);
                 return false;
             }
             return true;
         }
+    }
+
+    private void restore(Map<String, ?> before) {
+        SharedPreferences.Editor restore = this.preferences.edit();
+        Object entries = before.get(ENTRIES_KEY);
+        if (entries instanceof String) {
+            restore.putString(ENTRIES_KEY, (String) entries);
+        }
+        Object count = before.get(COUNT_KEY);
+        if (count instanceof Integer) {
+            restore.putInt(COUNT_KEY, (Integer) count);
+        }
+        restore.apply();
     }
 
     private JSONArray readArray() {

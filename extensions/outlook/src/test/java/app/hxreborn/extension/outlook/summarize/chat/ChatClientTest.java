@@ -21,13 +21,19 @@
 package app.hxreborn.extension.outlook.summarize.chat;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.Proxy;
 import java.net.ProxySelector;
 import java.net.ServerSocket;
+import java.net.Socket;
 import java.net.SocketAddress;
 import java.net.URI;
+import java.net.URL;
+import java.net.URLConnection;
+import java.net.URLStreamHandler;
+import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -36,7 +42,10 @@ import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -53,6 +62,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowLog;
 
 import app.hxreborn.extension.outlook.summarize.provider.KeyState;
+import app.hxreborn.extension.outlook.summarize.provider.ProviderConfig;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderFixtures;
 
 import static org.junit.Assert.assertEquals;
@@ -96,6 +106,28 @@ public final class ChatClientTest {
     private static final int CANCEL_TIMEOUT_MS = 2_000;
 
     private static final long JOIN_TIMEOUT_MS = 10_000;
+
+    private static final int LONGER_THAN_JOIN_TIMEOUT_MS = 60_000;
+
+    private static final int OVER_DEEP_NESTING = 100;
+
+    private static final int STREAM_BUDGET_LEFT_AFTER_FILLER = 20;
+
+    private static final int FILLER_LINE_BYTES = 512 * 1024;
+
+    private static final long FINAL_CHUNK_PAUSE_MS = 300;
+
+    private static final String QUERY_SECRET = "query-secret-0123";
+
+    private static final String REFUSING_LOOPBACK = "127.0.0.2";
+
+    private static final Pattern CONTENT_LENGTH = Pattern.compile("(?i)content-length: *(\\d+)");
+
+    private static final String ANDROID_HTTP_HANDLER = "com.android.okhttp.HttpHandler";
+
+    private static final String UNRESOLVABLE_HOST = "llm.example.invalid";
+
+    private static final String SESSION_ID = "ses_0123456789abcdef0123456789abcdef";
 
     private static final long POLL_INTERVAL_MS = 10;
 
@@ -154,7 +186,7 @@ public final class ChatClientTest {
         this.server.respondWith(401, UNAUTHORIZED_BODY);
 
         // when
-        ChatReply reply = client(this.server.baseUrl(), MODEL, API_KEY).complete(MESSAGES);
+        ChatReply reply = androidClient(this.server.baseUrl()).complete(MESSAGES);
 
         // then
         assertEquals(ChatFailure.UNAUTHORIZED, reply.failure);
@@ -904,6 +936,224 @@ public final class ChatClientTest {
     }
 
     @Test
+    public void streamErrorFinishReasonWithoutAnErrorObjectKeepsThePartialAnswer() {
+        // given
+        this.server.respondWithEvents(event(delta(CONTENT, "Half an answer")), event(delta(CONTENT, "", "error")),
+                DONE);
+
+        // when
+        ChatReply reply = client(this.server.baseUrl(), MODEL, API_KEY).stream(MESSAGES, new RecordingProgress());
+
+        // then
+        assertEquals(ChatFailure.PROVIDER_ERROR, reply.failure);
+        assertEquals(200, reply.httpStatus);
+        assertEquals("Half an answer", reply.partialText);
+        assertNull(reply.text);
+    }
+
+    @Test
+    public void completionWithAnErrorFinishReasonKeepsThePartialAnswer() {
+        // given
+        this.server.respondWith(200,
+                "{\"choices\":[{\"finish_reason\":\"error\",\"message\":{\"content\":\"Half an answer\"}}]}");
+
+        // when
+        ChatReply reply = client(this.server.baseUrl(), MODEL, API_KEY).complete(MESSAGES);
+
+        // then
+        assertEquals(ChatFailure.PROVIDER_ERROR, reply.failure);
+        assertEquals(200, reply.httpStatus);
+        assertEquals("Half an answer", reply.partialText);
+        assertNull(reply.text);
+    }
+
+    @Test
+    public void cleartextRequestConnectsToTheAddressTheCheckAccepted() {
+        // given
+        this.server.respondWith(200, completion(REPLY_TEXT));
+        List<String> lookups = new CopyOnWriteArrayList<>();
+        AddressResolver resolver = (host) -> {
+            lookups.add(host);
+            return new InetAddress[] { InetAddress.getLoopbackAddress() };
+        };
+        String baseUrl = "http://" + UNRESOLVABLE_HOST + ":" + this.server.port() + "/v1";
+        ChatClient client = new ChatClient(ProviderFixtures.config(baseUrl, MODEL, API_KEY, KeyState.SAVED),
+                CANCEL_TIMEOUT_MS, CANCEL_TIMEOUT_MS, new QueuedBackgroundExecutor(), resolver);
+
+        // when
+        ChatReply reply = client.complete(MESSAGES);
+
+        // then
+        assertEquals(REPLY_TEXT, reply.text);
+        assertEquals(Collections.singletonList(UNRESOLVABLE_HOST), lookups);
+        assertEquals(1, this.server.requestCount());
+    }
+
+    @Test
+    public void cleartextHostWithAPublicAddressAmongItsAddressesSendsNothing() throws UnknownHostException {
+        // given
+        InetAddress[] addresses = { InetAddress.getLoopbackAddress(), InetAddress.getByName("8.8.8.8") };
+        String baseUrl = "http://" + UNRESOLVABLE_HOST + ":" + this.server.port() + "/v1";
+        ChatClient client = new ChatClient(ProviderFixtures.config(baseUrl, MODEL, API_KEY, KeyState.SAVED),
+                CANCEL_TIMEOUT_MS, CANCEL_TIMEOUT_MS, new QueuedBackgroundExecutor(), (host) -> addresses);
+
+        Exchange exchange = new Exchange();
+        client.recordExchange(exchange);
+
+        // when
+        ChatReply reply = client.complete(MESSAGES);
+
+        // then
+        assertEquals(ChatFailure.CLEARTEXT_NOT_ALLOWED, reply.failure);
+        assertEquals(0, this.server.requestCount());
+        assertFalse(exchange.wasSent());
+    }
+
+    @Test
+    public void opencodeChatCarriesTheSessionAndItsOwnUserAgent() {
+        // given
+        this.server.respondWith(200, completion(REPLY_TEXT));
+        ChatClient client = clientFor("opencode.ai", SESSION_ID);
+        Exchange exchange = new Exchange();
+        client.recordExchange(exchange);
+
+        // when
+        ChatReply reply = client.complete(MESSAGES);
+
+        // then
+        assertEquals(REPLY_TEXT, reply.text);
+        assertEquals(SESSION_ID, this.server.header("x-opencode-session"));
+        assertTrue(this.server.header("user-agent").startsWith("hxreborn-outlook-summary/"));
+        assertTrue(exchange.requestText().contains("x-opencode-session: " + SESSION_ID));
+    }
+
+    @Test
+    public void otherProvidersGetNoSessionHeader() {
+        // given
+        this.server.respondWith(200, completion(REPLY_TEXT));
+
+        // when
+        clientFor("openrouter.ai", SESSION_ID).complete(MESSAGES);
+
+        // then
+        assertNull(this.server.header("x-opencode-session"));
+        assertFalse(this.server.header("user-agent").startsWith("hxreborn-outlook-summary/"));
+    }
+
+    @Test
+    public void streamStartingWithAByteOrderMarkIsRead() {
+        // given
+        this.server.respondWithEvents("\uFEFF" + event(delta(CONTENT, REPLY_TEXT)), DONE);
+
+        // when
+        ChatReply reply = client(this.server.baseUrl(), MODEL, API_KEY).stream(MESSAGES, new RecordingProgress());
+
+        // then
+        assertEquals(REPLY_TEXT, reply.text);
+    }
+
+    @Test
+    public void loggedUrlHidesQueryValuesButTheRequestKeepsThem() {
+        // given
+        this.server.respondWith(200, completion(REPLY_TEXT));
+        String baseUrl = this.server.baseUrl() + "?token=query-secret&api-version=1";
+        ChatClient client = client(baseUrl, MODEL, API_KEY);
+        Exchange exchange = new Exchange();
+        client.recordExchange(exchange);
+
+        // when
+        client.complete(MESSAGES);
+
+        // then
+        assertTrue(this.server.requestLine().contains("token=query-secret&api-version=1"));
+        assertTrue(exchange.url.endsWith("/chat/completions?token=<redacted>&api-version=<redacted>"));
+        assertFalse(exchange.url.contains("query-secret"));
+    }
+
+    @Test
+    public void unauthorizedStatusSurvivesAStalledErrorBody() {
+        // given
+        this.server.respondWithHeldBody(401, "{\"error\":");
+        ChatClient client = new ChatClient(
+                ProviderFixtures.config(this.server.baseUrl(), MODEL, API_KEY, KeyState.SAVED), SHORT_TIMEOUT_MS,
+                SHORT_TIMEOUT_MS);
+
+        // when
+        ChatReply reply = client.complete(MESSAGES);
+
+        // then
+        assertEquals(ChatFailure.UNAUTHORIZED, reply.failure);
+        assertEquals(401, reply.httpStatus);
+    }
+
+    @Test
+    public void cancelBeforeTheStreamEndsIsNeverASuccess() {
+        // given
+        this.server.respondWithEvents("data: " + delta(CONTENT, REPLY_TEXT, "stop"));
+        AtomicReference<ChatClient> client = new AtomicReference<>();
+        client.set(new ChatClient(ProviderFixtures.config(this.server.baseUrl(), MODEL, API_KEY, KeyState.SAVED),
+                CANCEL_TIMEOUT_MS, CANCEL_TIMEOUT_MS, new QueuedBackgroundExecutor()));
+        ChatProgressListener cancelOnAnswer = new ChatProgressListener() {
+            @Override
+            public void onThinking(String delta) {
+            }
+
+            @Override
+            public void onAnswer(String delta) {
+                client.get().cancel();
+            }
+        };
+
+        // when
+        ChatReply reply = client.get().stream(MESSAGES, cancelOnAnswer);
+
+        // then
+        assertEquals(ChatFailure.CANCELLED, reply.failure);
+        assertEquals(REPLY_TEXT, reply.partialText);
+    }
+
+    @Test
+    public void cancelDuringAJsonReplyToAStreamIsNeverASuccess() {
+        // given
+        this.server.respondWith(200, SUCCESS_BODY);
+        AtomicReference<ChatClient> client = new AtomicReference<>();
+        client.set(new ChatClient(ProviderFixtures.config(this.server.baseUrl(), MODEL, API_KEY, KeyState.SAVED),
+                CANCEL_TIMEOUT_MS, CANCEL_TIMEOUT_MS, new QueuedBackgroundExecutor()));
+        ChatProgressListener cancelOnAnswer = new ChatProgressListener() {
+            @Override
+            public void onThinking(String delta) {
+            }
+
+            @Override
+            public void onAnswer(String delta) {
+                client.get().cancel();
+            }
+        };
+
+        // when
+        ChatReply reply = client.get().stream(MESSAGES, cancelOnAnswer);
+
+        // then
+        assertEquals(ChatFailure.CANCELLED, reply.failure);
+        assertEquals(REPLY_TEXT, reply.partialText);
+    }
+
+    @Test
+    public void providerMessageHidesAnEchoedQueryValue() {
+        // given
+        this.server.respondWith(400, "{\"error\":{\"message\":\"Bad token " + QUERY_SECRET + "\"}}");
+        String baseUrl = this.server.baseUrl() + "?token=" + QUERY_SECRET;
+        ChatClient client = client(baseUrl, MODEL, API_KEY);
+        client.recordExchange(new Exchange());
+
+        // when
+        ChatReply reply = client.complete(MESSAGES);
+
+        // then
+        assertEquals("Bad token <redacted>", reply.providerMessage);
+    }
+
+    @Test
     public void streamChoiceErrorIsProviderError() {
         // given
         this.server.respondWithEvents(event("{\"choices\":[{\"error\":{\"message\":\"Model crashed\"}}]}"));
@@ -940,7 +1190,8 @@ public final class ChatClientTest {
         this.server.holdAfterEvents();
         ChatClient client = new ChatClient(
                 ProviderFixtures.config(this.server.baseUrl(), MODEL, API_KEY, KeyState.SAVED), CANCEL_TIMEOUT_MS,
-                CANCEL_TIMEOUT_MS);
+                LONGER_THAN_JOIN_TIMEOUT_MS, (task) -> new Thread(task).start(), InetAddress::getAllByName,
+                ChatClientTest::openWithAndroidHttp);
         RecordingProgress progress = new RecordingProgress();
         AtomicReference<ChatReply> result = new AtomicReference<>();
         Thread worker = new Thread(() -> result.set(client.stream(MESSAGES, progress)));
@@ -988,6 +1239,29 @@ public final class ChatClientTest {
         for (ShadowLog.LogItem item : ShadowLog.getLogs()) {
             assertFalse(item.msg.contains("failed to reach"));
         }
+        log.clear();
+    }
+
+    @Test
+    public void closeCancelsEveryOverlappingModelFetch() {
+        // given
+        RecordingChatCalls calls = new RecordingChatCalls();
+        ProviderConfig config = ProviderFixtures.config(this.server.baseUrl(), MODEL, API_KEY, KeyState.SAVED);
+        RequestLog log = ChatFixtures.requestLog();
+        log.clear();
+        ChatRequest request = new ChatRequest(new Handler(Looper.getMainLooper()), null, log, RequestKind.MODEL_LIST);
+        ChatCall first = calls.create(config);
+        ChatCall second = calls.create(config);
+        calls.duringNextRequest(() -> {
+            calls.duringNextRequest(request::close);
+            request.listModels(second);
+        });
+
+        // when
+        request.listModels(first);
+
+        // then
+        assertEquals(2, calls.cancellations());
         log.clear();
     }
 
@@ -1058,7 +1332,7 @@ public final class ChatClientTest {
         // given
         this.server.respondWithEvents(event(delta(CONTENT, "First")), event(delta(CONTENT, " second")),
                 event(delta(CONTENT, " third")), DONE);
-        this.server.delayEventsBy(SHORT_TIMEOUT_MS);
+        this.server.holdAfterFirstEvent();
         QueuedBackgroundExecutor closer = new QueuedBackgroundExecutor();
         ChatClient client = new ChatClient(
                 ProviderFixtures.config(this.server.baseUrl(), MODEL, API_KEY, KeyState.SAVED), CANCEL_TIMEOUT_MS,
@@ -1073,6 +1347,7 @@ public final class ChatClientTest {
         client.cancel();
         int pendingCloses = closer.pending();
         List<String> deltasAtCancel = progress.answerDeltas();
+        this.server.releaseHeldEvents();
         worker.join(JOIN_TIMEOUT_MS);
         closer.runAll();
 
@@ -1314,6 +1589,57 @@ public final class ChatClientTest {
         // then
         assertEquals(ModelList.MAX_MODELS, models.ids.size());
         assertEquals("model-0000", models.ids.get(0));
+    }
+
+    @Test
+    public void modelListOfExactlyTheCapIsComplete() throws JSONException {
+        // given
+        JSONArray data = new JSONArray();
+        for (int index = 0; index < ModelList.MAX_MODELS; index++) {
+            data.put(new JSONObject().put("id", String.format(Locale.ROOT, "model-%04d", index)));
+        }
+        this.server.respondWith(200, new JSONObject().put("data", data).toString());
+
+        // when
+        ModelList models = client(this.server.baseUrl(), MODEL, API_KEY).listModels();
+
+        // then
+        assertEquals(ModelList.MAX_MODELS, models.ids.size());
+        assertTrue(models.isComplete());
+    }
+
+    @Test
+    public void modelListOverTheCapIsIncomplete() throws JSONException {
+        // given
+        JSONArray data = new JSONArray();
+        for (int index = 0; index <= ModelList.MAX_MODELS; index++) {
+            data.put(new JSONObject().put("id", String.format(Locale.ROOT, "model-%04d", index)));
+        }
+        this.server.respondWith(200, new JSONObject().put("data", data).toString());
+
+        // when
+        ModelList models = client(this.server.baseUrl(), MODEL, API_KEY).listModels();
+
+        // then
+        assertFalse(models.isComplete());
+    }
+
+    @Test
+    public void streamedAnswerIsKeptInTheRequestLog() {
+        // given
+        this.server.respondWithEvents(event(delta(CONTENT, "The ")), event(delta(CONTENT, "summary."), "stop"), DONE);
+        RequestLog log = ChatFixtures.requestLog();
+        log.clear();
+        ChatRequest request = new ChatRequest(new Handler(Looper.getMainLooper()), null, log, RequestKind.SUMMARY);
+
+        // when
+        request.stream(client(this.server.baseUrl(), MODEL, API_KEY), MESSAGES);
+
+        // then
+        String details = log.entries().get(0).details();
+        assertTrue(details, details.contains("HTTP 200"));
+        assertTrue(details, details.contains("The summary."));
+        log.clear();
     }
 
     @Test
@@ -1572,6 +1898,300 @@ public final class ChatClientTest {
         } finally {
             ProxySelector.setDefault(original);
         }
+    }
+
+    @Test
+    public void overDeepSuccessBodyIsMalformedAndKeepsTheStatus() {
+        // given
+        this.server.respondWith(200, withDeepField(completion(REPLY_TEXT)));
+
+        // when
+        ChatReply reply = client(this.server.baseUrl(), MODEL, API_KEY).complete(MESSAGES);
+
+        // then
+        assertEquals(ChatFailure.MALFORMED_REPLY, reply.failure);
+        assertEquals(200, reply.httpStatus);
+    }
+
+    @Test
+    public void overDeepStreamChunkIsMalformed() {
+        // given
+        this.server.respondWithEvents(event(withDeepField(delta(CONTENT, REPLY_TEXT, "stop"))), DONE);
+
+        // when
+        ChatReply reply = client(this.server.baseUrl(), MODEL, API_KEY).stream(MESSAGES, new RecordingProgress());
+
+        // then
+        assertEquals(ChatFailure.MALFORMED_REPLY, reply.failure);
+    }
+
+    @Test
+    public void overDeepModelListIsMalformed() {
+        // given
+        this.server.respondWith(200, withDeepField("{\"object\":\"list\",\"data\":[{\"id\":\"" + MODEL + "\"}]}"));
+
+        // when
+        ModelList models = client(this.server.baseUrl(), MODEL, API_KEY).listModels();
+
+        // then
+        assertEquals(ChatFailure.MALFORMED_REPLY, models.failure.failure);
+    }
+
+    @Test
+    public void overDeepErrorBodyKeepsTheStatusAndIsRecordedAsSent() {
+        // given
+        String body = withDeepField("{\"error\":{\"message\":\"Deep failure\"}}");
+        this.server.respondWith(500, body);
+        ChatClient client = client(this.server.baseUrl(), MODEL, API_KEY);
+        Exchange exchange = new Exchange();
+        client.recordExchange(exchange);
+
+        // when
+        ChatReply reply = client.complete(MESSAGES);
+
+        // then
+        assertEquals(ChatFailure.PROVIDER_ERROR, reply.failure);
+        assertEquals(500, reply.httpStatus);
+        assertEquals("", reply.providerMessage);
+        assertEquals(body, exchange.responseBody);
+    }
+
+    @Test
+    public void nestingHiddenBehindAndroidCommentSyntaxIsMalformed() {
+        // given
+        String body = completion(REPLY_TEXT);
+        this.server.respondWith(200, body.substring(0, body.length() - 1) + ",\"x\":[/*\"*/" + nested() + "]}");
+
+        // when
+        ChatReply reply = client(this.server.baseUrl(), MODEL, API_KEY).complete(MESSAGES);
+
+        // then
+        assertEquals(ChatFailure.MALFORMED_REPLY, reply.failure);
+    }
+
+    @Test
+    public void bracketsInsideStringsAreNotNesting() {
+        // given
+        String content = repeat('[', OVER_DEEP_NESTING) + " \\\"quoted\\\" " + repeat('{', OVER_DEEP_NESTING);
+        this.server.respondWith(200, "{\"choices\":[{\"message\":{\"content\":\"" + content + "\"}}]}");
+
+        // when
+        ChatReply reply = client(this.server.baseUrl(), MODEL, API_KEY).complete(MESSAGES);
+
+        // then
+        assertTrue(reply.isSuccess());
+        assertTrue(reply.text.startsWith(repeat('[', OVER_DEEP_NESTING) + " \"quoted\""));
+    }
+
+    @Test
+    public void refusedFirstAddressFallsBackToTheNextValidatedAddress() throws UnknownHostException {
+        // given
+        ChatClient client = clientResolvingTo(InetAddress.getByName(REFUSING_LOOPBACK),
+                InetAddress.getLoopbackAddress());
+
+        // when
+        ChatReply reply = client.complete(MESSAGES);
+
+        // then
+        assertEquals(REPLY_TEXT, reply.text);
+        assertEquals(1, this.server.requestCount());
+    }
+
+    @Test
+    public void modelListFallsBackToTheNextValidatedAddress() throws UnknownHostException {
+        // given
+        this.server.respondWith(200, "{\"object\":\"list\",\"data\":[{\"id\":\"" + MODEL + "\"}]}");
+        ChatClient client = clientResolvingTo(InetAddress.getByName(REFUSING_LOOPBACK),
+                InetAddress.getLoopbackAddress());
+
+        // when
+        ModelList models = client.listModels();
+
+        // then
+        assertTrue(models.isSuccess());
+        assertEquals(1, this.server.requestCount());
+    }
+
+    @Test
+    public void writtenRequestIsNeverResentToAnotherAddress() throws IOException, InterruptedException {
+        // given
+        InetAddress first = InetAddress.getByName(REFUSING_LOOPBACK);
+        try (ServerSocket dropper = new ServerSocket(this.server.port(), 50, first)) {
+            AtomicInteger requests = new AtomicInteger();
+            Thread dropping = new Thread(() -> dropEveryRequest(dropper, requests));
+            dropping.start();
+            ChatClient client = clientResolvingTo(first, InetAddress.getLoopbackAddress());
+
+            // when
+            ChatReply reply = client.complete(MESSAGES);
+
+            // then
+            assertEquals(ChatFailure.UNREACHABLE, reply.failure);
+            assertEquals(1, requests.get());
+            assertEquals(0, this.server.requestCount());
+        }
+    }
+
+    @Test
+    public void cancelOnTheDeltaThatFillsTheAnswerIsCancelled() {
+        // given
+        this.server.respondWithEvents(event(delta(CONTENT, repeat('b', ChatClient.MAX_ANSWER_CHARS + 10))));
+        this.server.holdAfterEvents();
+        AtomicReference<ChatClient> client = new AtomicReference<>();
+        client.set(new ChatClient(ProviderFixtures.config(this.server.baseUrl(), MODEL, API_KEY, KeyState.SAVED),
+                CANCEL_TIMEOUT_MS, CANCEL_TIMEOUT_MS, new QueuedBackgroundExecutor()));
+        ChatProgressListener cancelOnAnswer = new ChatProgressListener() {
+            @Override
+            public void onThinking(String delta) {
+            }
+
+            @Override
+            public void onAnswer(String delta) {
+                client.get().cancel();
+            }
+        };
+
+        // when
+        ChatReply reply = client.get().stream(MESSAGES, cancelOnAnswer);
+
+        // then
+        assertEquals(ChatFailure.CANCELLED, reply.failure);
+        assertEquals(ChatClient.MAX_ANSWER_CHARS, reply.partialText.length());
+    }
+
+    @Test
+    public void echoedQueryValuesNeverReachTheRequestLog() {
+        // given
+        this.server.respondWithReason(400, "Bad token " + QUERY_SECRET,
+                "Unknown request /v1/chat/completions?token=" + QUERY_SECRET + "&api-version=1");
+        String baseUrl = this.server.baseUrl() + "?token=" + QUERY_SECRET + "&api-version=1";
+        RequestLog log = ChatFixtures.requestLog();
+        log.clear();
+        ChatRequest request = new ChatRequest(new Handler(Looper.getMainLooper()), null, log, RequestKind.SUMMARY);
+
+        // when
+        request.complete(client(baseUrl, MODEL, API_KEY), MESSAGES);
+
+        // then
+        String details = log.entries().get(0).details();
+        assertFalse(details, details.contains(QUERY_SECRET));
+        assertTrue(details, details.contains("Bad token <redacted>"));
+        assertTrue(details, details.contains("api-version=1"));
+        log.clear();
+    }
+
+    @Test
+    public void echoedQueryValuesInAJsonErrorNeverReachTheRequestLog() {
+        // given
+        this.server.respondWith(401,
+                "{\"error\":{\"message\":\"Bad token in https:\\/\\/host\\/v1?token=" + QUERY_SECRET + "\"}}");
+        String baseUrl = this.server.baseUrl() + "?token=" + QUERY_SECRET;
+        RequestLog log = ChatFixtures.requestLog();
+        log.clear();
+        ChatRequest request = new ChatRequest(new Handler(Looper.getMainLooper()), null, log, RequestKind.SUMMARY);
+
+        // when
+        request.complete(androidClient(baseUrl), MESSAGES);
+
+        // then
+        String details = log.entries().get(0).details();
+        assertFalse(details, details.contains(QUERY_SECRET));
+        assertTrue(details, details.contains("Bad token in https://host/v1?token=<redacted>"));
+        log.clear();
+    }
+
+    @Test
+    public void doneWithinTheByteCapCompletesDespiteSurplusInTheSameRead() {
+        // given
+        String start = event(delta(CONTENT, REPLY_TEXT));
+        String filler = commentLines(
+                ChatClient.MAX_STREAM_BODY_BYTES - STREAM_BUDGET_LEFT_AFTER_FILLER - start.length());
+        String finalChunk = "data: [DONE]\n\n: " + repeat('s', 100) + "\n";
+        this.server.respondWithEvents(start, filler, finalChunk);
+        this.server.delayEventsBy(FINAL_CHUNK_PAUSE_MS);
+
+        // when
+        ChatReply reply = client(this.server.baseUrl(), MODEL, API_KEY).stream(MESSAGES, new RecordingProgress());
+
+        // then
+        assertNull(reply.failure);
+        assertEquals(REPLY_TEXT, reply.text);
+    }
+
+    private ChatClient clientResolvingTo(InetAddress... addresses) {
+        String baseUrl = "http://" + UNRESOLVABLE_HOST + ":" + this.server.port() + "/v1";
+        return new ChatClient(ProviderFixtures.config(baseUrl, MODEL, API_KEY, KeyState.SAVED), CANCEL_TIMEOUT_MS,
+                CANCEL_TIMEOUT_MS, new QueuedBackgroundExecutor(), (host) -> addresses);
+    }
+
+    private static URLConnection openWithAndroidHttp(URL target) throws IOException {
+        try {
+            URLStreamHandler android = (URLStreamHandler) Class.forName(ANDROID_HTTP_HANDLER)
+                .getDeclaredConstructor()
+                .newInstance();
+            return new URL(null, target.toString(), android).openConnection(Proxy.NO_PROXY);
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    private static void dropEveryRequest(ServerSocket dropper, AtomicInteger requests) {
+        while (!dropper.isClosed()) {
+            try (Socket connection = dropper.accept()) {
+                InputStream input = connection.getInputStream();
+                StringBuilder headers = new StringBuilder();
+                while (!headers.toString().endsWith("\r\n\r\n")) {
+                    int next = input.read();
+                    if (next < 0) {
+                        break;
+                    }
+                    headers.append((char) next);
+                }
+                Matcher length = CONTENT_LENGTH.matcher(headers);
+                int remaining = length.find() ? Integer.parseInt(length.group(1)) : 0;
+                while (remaining > 0 && input.read() >= 0) {
+                    remaining--;
+                }
+                requests.incrementAndGet();
+            } catch (IOException ex) {
+                return;
+            }
+        }
+    }
+
+    private static String commentLines(int bytes) {
+        StringBuilder lines = new StringBuilder(bytes);
+        int remaining = bytes;
+        while (remaining > 0) {
+            int length = Math.min(remaining, FILLER_LINE_BYTES);
+            if (remaining - length == 1) {
+                length--;
+            }
+            lines.append(':').append(repeat('x', length - 2)).append('\n');
+            remaining -= length;
+        }
+        return lines.toString();
+    }
+
+    private static String nested() {
+        return repeat('[', OVER_DEEP_NESTING) + repeat(']', OVER_DEEP_NESTING);
+    }
+
+    private static String withDeepField(String json) {
+        return json.substring(0, json.length() - 1) + ",\"deep\":" + nested() + "}";
+    }
+
+    private ChatClient clientFor(String host, String sessionId) {
+        String baseUrl = "http://" + host + ":" + this.server.port() + "/v1";
+        return new ChatClient(ProviderFixtures.config(baseUrl, MODEL, API_KEY, KeyState.SAVED).withSession(sessionId),
+                CANCEL_TIMEOUT_MS, CANCEL_TIMEOUT_MS, new QueuedBackgroundExecutor(),
+                (lookup) -> new InetAddress[] { InetAddress.getLoopbackAddress() });
+    }
+
+    private static ChatClient androidClient(String baseUrl) {
+        return new ChatClient(ProviderFixtures.config(baseUrl, MODEL, API_KEY, KeyState.SAVED), CANCEL_TIMEOUT_MS,
+                CANCEL_TIMEOUT_MS, new QueuedBackgroundExecutor(), InetAddress::getAllByName,
+                ChatClientTest::openWithAndroidHttp);
     }
 
     private static ChatClient client(String baseUrl, String model, String apiKey) {

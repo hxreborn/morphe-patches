@@ -22,6 +22,7 @@ package app.hxreborn.extension.outlook.summarize.panel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -63,6 +64,7 @@ import app.hxreborn.extension.outlook.summarize.chat.RequestKind;
 import app.hxreborn.extension.outlook.summarize.message.MessageFields;
 import app.hxreborn.extension.outlook.summarize.message.MessageRead;
 import app.hxreborn.extension.outlook.summarize.message.MessageSource;
+import app.hxreborn.extension.outlook.summarize.provider.ProviderConfig;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderFixtures;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderSettings;
 
@@ -132,6 +134,8 @@ public final class SummaryPanelTest {
 
     private static final String REGENERATE = "Regenerate";
 
+    private static final String REGENERATED = "Second take.";
+
     private SharedPreferences preferences;
 
     private ProviderSettings settings;
@@ -169,7 +173,7 @@ public final class SummaryPanelTest {
         settle();
 
         // then
-        assertEquals(Arrays.asList(RequestKind.REGENERATE, RequestKind.FOLLOW_UP, RequestKind.SUMMARY),
+        assertEquals(Arrays.asList(RequestKind.REGENERATE_FOLLOW_UP, RequestKind.FOLLOW_UP, RequestKind.SUMMARY),
                 ChatFixtures.loggedKinds());
     }
 
@@ -751,6 +755,21 @@ public final class SummaryPanelTest {
     }
 
     @Test
+    public void followUpTooLargeBeforeAnyTextKeepsRegenerateOnTheSummary() {
+        // given
+        givenSummarized();
+        this.calls.replyWith(ChatReply.failure(ChatFailure.TOO_LARGE));
+
+        // when
+        ask(FIRST_QUESTION);
+
+        // then
+        assertEquals(1, countVisible(REGENERATE));
+        assertEquals(FIRST_QUESTION, questionField().getText().toString());
+        assertEquals(1, countVisible(FIRST_QUESTION));
+    }
+
+    @Test
     public void stopBeforeTheSummaryOffersRetry() {
         // given
         givenProvider();
@@ -820,6 +839,107 @@ public final class SummaryPanelTest {
     }
 
     @Test
+    public void regenerateFailureBeforeAnyTokenRestoresTheAnswerAndRetryRegeneratesOnce() {
+        // given
+        givenSummarized();
+        ask(FIRST_QUESTION);
+        this.calls.replyWith(ChatReply.failure(ChatFailure.UNREACHABLE));
+        click(REGENERATE);
+        settle();
+        List<String> afterFailure = visibleTexts();
+        this.calls.replyWith(ChatFixtures.success(REGENERATED, ""));
+
+        // when
+        click(RETRY);
+        settle();
+
+        // then
+        assertTrue(afterFailure.contains(RecordingChatCalls.DEFAULT_ANSWER));
+        assertTrue(afterFailure.contains(UNREACHABLE));
+        assertEquals(1, Collections.frequency(afterFailure, REGENERATE));
+        assertEquals(4, this.calls.requests.size());
+        assertSameMessages(this.calls.requests.get(1), this.calls.requests.get(2));
+        assertSameMessages(this.calls.requests.get(1), this.calls.requests.get(3));
+        assertFalse(visibleTexts().contains(RecordingChatCalls.DEFAULT_ANSWER));
+        assertEquals(1, countVisible(REGENERATED));
+        assertEquals(1, countVisible(FIRST_QUESTION));
+        ask(SECOND_QUESTION);
+        List<ChatMessage> next = this.calls.requests.get(4);
+        assertAlternating(next);
+        assertEquals(REGENERATED, ChatFixtures.content(next.get(4)));
+    }
+
+    @Test
+    public void regenerateKeepsTheAnswerUntilTheFirstTokenThenReplacesItOnce() {
+        // given
+        givenSummarized();
+        ask(FIRST_QUESTION);
+        List<Boolean> previousShown = new ArrayList<>();
+        this.calls.duringNextRequest(() -> {
+            previousShown.add(visibleTexts().contains(RecordingChatCalls.DEFAULT_ANSWER));
+            this.calls.sendAnswer(REGENERATED);
+            advance();
+            previousShown.add(visibleTexts().contains(RecordingChatCalls.DEFAULT_ANSWER));
+        });
+        this.calls.replyWith(ChatFixtures.success(REGENERATED, ""));
+
+        // when
+        click(REGENERATE);
+        settle();
+
+        // then
+        assertEquals(Arrays.asList(true, false), previousShown);
+        assertFalse(visibleTexts().contains(RecordingChatCalls.DEFAULT_ANSWER));
+        assertEquals(1, countVisible(REGENERATED));
+        assertEquals(1, countVisible(FIRST_QUESTION));
+        assertEquals(1, countVisible(REGENERATE));
+        assertEquals(2, countVisible(COPY));
+        ask(SECOND_QUESTION);
+        List<ChatMessage> next = this.calls.requests.get(3);
+        assertAlternating(next);
+        assertEquals(REGENERATED, ChatFixtures.content(next.get(4)));
+    }
+
+    @Test
+    public void stopBeforeAnyTokenKeepsTheAnswerBeingRegenerated() {
+        // given
+        givenSummarized();
+        this.calls.duringNextRequest(this::pressStop);
+
+        // when
+        click(REGENERATE);
+        settle();
+
+        // then
+        assertTrue(visibleTexts().contains(SUMMARY));
+        assertEquals(1, countVisible(REGENERATE));
+        assertEquals(1, countVisible(ACCURACY_NOTE));
+        assertTrue(questionField().isEnabled());
+    }
+
+    @Test
+    public void onePanelSendsOneSessionAndANewPanelGetsAnother() {
+        // given
+        givenSummarized();
+        ask(FIRST_QUESTION);
+        List<String> firstPanel = new ArrayList<>();
+        for (ProviderConfig config : this.calls.configs) {
+            firstPanel.add(config.sessionId());
+        }
+
+        // when
+        givenPanel(message(BODY));
+
+        // then
+        assertEquals(2, firstPanel.size());
+        assertTrue(firstPanel.get(0), firstPanel.get(0).matches("ses_[0-9a-f]{32}"));
+        assertEquals(firstPanel.get(0), firstPanel.get(1));
+        String secondPanel = this.calls.configs.get(this.calls.configs.size() - 1).sessionId();
+        assertTrue(secondPanel.matches("ses_[0-9a-f]{32}"));
+        assertFalse(firstPanel.get(0).equals(secondPanel));
+    }
+
+    @Test
     public void regeneratingTheSummaryResendsTheFirstRequest() {
         // given
         givenSummarized();
@@ -863,6 +983,9 @@ public final class SummaryPanelTest {
         click(COPY);
 
         // then
+        ClipboardManager clipboard = (ClipboardManager) RuntimeEnvironment.getApplication()
+            .getSystemService(Context.CLIPBOARD_SERVICE);
+        assertEquals(SUMMARY, clipboard.getPrimaryClip().getItemAt(0).getText().toString());
         assertNull(ShadowToast.getLatestToast());
     }
 

@@ -59,15 +59,15 @@ final class SheetDrag implements View.OnTouchListener {
             case MotionEvent.ACTION_DOWN:
                 this.startY = event.getRawY();
                 this.dragging = false;
-                this.sheet.animate().cancel();
                 return true;
             case MotionEvent.ACTION_MOVE:
-                float offset = Math.max(0, event.getRawY() - this.startY);
-                if (!this.dragging && offset > this.touchSlop) {
+                if (!this.dragging && event.getRawY() - this.startY > this.touchSlop) {
                     this.dragging = true;
+                    this.sheet.animate().cancel();
+                    this.startY = event.getRawY() - this.sheet.getTranslationY();
                 }
                 if (this.dragging) {
-                    this.sheet.setTranslationY(offset);
+                    this.sheet.setTranslationY(Math.max(0, event.getRawY() - this.startY));
                 }
                 return true;
             case MotionEvent.ACTION_UP:
@@ -78,7 +78,9 @@ final class SheetDrag implements View.OnTouchListener {
                 release();
                 return true;
             case MotionEvent.ACTION_CANCEL:
-                settle();
+                if (this.dragging) {
+                    settle();
+                }
                 return true;
             default:
                 return false;

@@ -85,6 +85,8 @@ public final class ProviderEndpoint {
 
     private static final int IPV6_LINK_LOCAL_SECOND_BYTE = 0x80;
 
+    private static final String OPENCODE_HOST = "opencode.ai";
+
     private static final Pattern IPV4_LITERAL = Pattern.compile("\\d{1,3}(\\.\\d{1,3}){3}");
 
     private ProviderEndpoint() {
@@ -94,7 +96,10 @@ public final class ProviderEndpoint {
         if (baseUrl == null) {
             return "";
         }
-        String trimmed = withoutTrailingSlashes(baseUrl.trim());
+        String trimmed = baseUrl.trim();
+        int query = trimmed.indexOf('?');
+        trimmed = (query < 0) ? withoutTrailingSlashes(trimmed)
+                : withoutTrailingSlashes(trimmed.substring(0, query)) + trimmed.substring(query);
         if (trimmed.isEmpty() || hasScheme(trimmed)) {
             return trimmed;
         }
@@ -191,6 +196,15 @@ public final class ProviderEndpoint {
             return isPrivateIpv4(bytes[0] & BYTE_MASK, bytes[1] & BYTE_MASK);
         }
         return bytes.length == IPV6_LENGTH && isPrivateIpv6(bytes);
+    }
+
+    public static boolean isOpencode(String baseUrl) {
+        URI uri = parse(baseUrl);
+        if (uri == null) {
+            return false;
+        }
+        String host = uri.getHost().toLowerCase(Locale.ROOT);
+        return host.equals(OPENCODE_HOST) || host.endsWith("." + OPENCODE_HOST);
     }
 
     public static String hostForLookup(String host) {

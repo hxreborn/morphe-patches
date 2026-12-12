@@ -36,6 +36,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.autofill.AutofillManager;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -177,9 +178,11 @@ public final class ProviderTextDialog {
     }
 
     static boolean isSavableAddress(String text) {
+        if (text.trim().isEmpty()) {
+            return true;
+        }
         String normalized = ProviderEndpoint.normalize(text);
-        return normalized.isEmpty()
-                || (ProviderEndpoint.requestUrl(normalized) != null && ProviderEndpoint.allowsCleartext(normalized));
+        return ProviderEndpoint.requestUrl(normalized) != null && ProviderEndpoint.allowsCleartext(normalized);
     }
 
     public void editMultiLine(String title, String message, String hint, String text, int maxLength,
@@ -227,6 +230,14 @@ public final class ProviderTextDialog {
         row.setMinimumHeight(style.dp(PanelStyle.TOUCH_TARGET_DP));
         int vertical = style.dp(ITEM_VERTICAL_PADDING_DP);
         row.setPaddingRelative(horizontalInset, vertical, horizontalInset, vertical);
+        row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override
+            public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setCheckable(true);
+                info.setChecked(checked);
+            }
+        });
         RadioButton radio = new RadioButton(activity);
         radio.setChecked(checked);
         radio.setClickable(false);

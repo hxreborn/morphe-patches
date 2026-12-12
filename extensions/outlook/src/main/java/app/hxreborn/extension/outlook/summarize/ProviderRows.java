@@ -153,6 +153,8 @@ public final class ProviderRows {
 
     private boolean keyUnreadable;
 
+    private int keyCheckGeneration;
+
     ProviderRows(PatchesMenuScreen screen, ChatBackend backend) {
         this.screen = screen;
         this.backend = backend;
@@ -341,7 +343,9 @@ public final class ProviderRows {
     }
 
     private void saveModel(String model) {
-        this.settings.setModel(model);
+        if (!this.settings.setModel(model)) {
+            toast(this.strings.modelFailed());
+        }
         showValues();
         this.modelSetting.changed();
     }
@@ -362,22 +366,31 @@ public final class ProviderRows {
             toast(this.strings.apiKeyInvalid());
         } else if (result == ApiKeySaveResult.NO_BASE_URL) {
             toast(this.strings.baseUrlFirst());
-        } else if (result == ApiKeySaveResult.STORAGE_FAILED) {
-            toast(this.strings.apiKeyFailed());
         } else {
-            this.keyUnreadable = false;
+            if (result == ApiKeySaveResult.STORAGE_FAILED) {
+                toast(this.strings.apiKeyFailed());
+                checkSavedKey();
+            } else {
+                this.keyUnreadable = false;
+                this.keyCheckGeneration++;
+            }
+            this.modelLists.clear();
         }
         showValues();
         this.apiKeySetting.changed();
     }
 
     private void checkSavedKey() {
+        int generation = ++this.keyCheckGeneration;
         if (!this.settings.hasApiKey()) {
             return;
         }
         this.backend.runInBackground(() -> {
             KeyState state = this.settings.checkSavedKey();
             this.mainThread.post(() -> {
+                if (generation != this.keyCheckGeneration) {
+                    return;
+                }
                 this.keyUnreadable = state == KeyState.UNREADABLE;
                 showValues();
             });

@@ -24,15 +24,19 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.net.InetAddress;
 import java.net.MalformedURLException;
 import java.net.Proxy;
 import java.net.SocketTimeoutException;
 import java.net.URL;
+import java.net.URLDecoder;
 import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.Executor;
@@ -43,6 +47,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 
+import app.hxreborn.extension.outlook.BuildConfig;
 import app.hxreborn.extension.outlook.settings.PatchSettings;
 import app.hxreborn.extension.outlook.summarize.message.PlainText;
 import app.hxreborn.extension.outlook.summarize.provider.KeyState;
@@ -69,6 +74,8 @@ final class ChatClient implements ChatCall {
     static final int MODEL_LIST_TIMEOUT_MS = 10_000;
 
     static final String REDACTED_KEY = "[API key]";
+
+    static final String REDACTED_QUERY_VALUE = "<redacted>";
 
     private static final int CONNECT_TIMEOUT_MS = 15_000;
 
@@ -116,6 +123,16 @@ final class ChatClient implements ChatCall {
 
     private static final String DONE_MARKER = "[DONE]";
 
+    private static final String BYTE_ORDER_MARK = "\uFEFF";
+
+    private static final String HOST_HEADER = "Host";
+
+    private static final String SESSION_HEADER = "x-opencode-session";
+
+    private static final String USER_AGENT = "hxreborn-outlook-summary/" + BuildConfig.BUNDLE_VERSION;
+
+    private static final int MIN_HIDDEN_QUERY_VALUE_CHARS = 8;
+
     private static final String INSUFFICIENT_QUOTA = "insufficient_quota";
 
     private static final String CLOSER_THREAD_NAME = "hxOutlookSummaryClose";
@@ -132,6 +149,10 @@ final class ChatClient implements ChatCall {
     private final int readTimeoutMs;
 
     private final Executor closer;
+
+    private final AddressResolver resolver;
+
+    private final ConnectionOpener opener;
 
     private final Object connectionLock = new Object();
 
@@ -152,10 +173,23 @@ final class ChatClient implements ChatCall {
     }
 
     ChatClient(ProviderConfig config, int connectTimeoutMs, int readTimeoutMs, Executor closer) {
+        this(config, connectTimeoutMs, readTimeoutMs, closer, InetAddress::getAllByName);
+    }
+
+    ChatClient(ProviderConfig config, int connectTimeoutMs, int readTimeoutMs, Executor closer,
+            AddressResolver resolver) {
+        this(config, connectTimeoutMs, readTimeoutMs, closer, resolver,
+                (target) -> target.openConnection(Proxy.NO_PROXY));
+    }
+
+    ChatClient(ProviderConfig config, int connectTimeoutMs, int readTimeoutMs, Executor closer,
+            AddressResolver resolver, ConnectionOpener opener) {
         this.config = config;
         this.connectTimeoutMs = connectTimeoutMs;
         this.readTimeoutMs = readTimeoutMs;
         this.closer = closer;
+        this.resolver = resolver;
+        this.opener = opener;
     }
 
     @Override
@@ -203,14 +237,32 @@ final class ChatClient implements ChatCall {
         beginExchange("GET", url, null);
         HttpURLConnection connection = null;
         try {
-            if (!isCleartextAllowed(url)) {
+            List<URL> targets = connectionUrls(url);
+            if (targets.isEmpty()) {
+                discardExchange();
                 return ModelList.failure(ChatReply.failure(ChatFailure.CLEARTEXT_NOT_ALLOWED));
             }
-            connection = openConnection(url);
-            if (!register(connection)) {
-                return ModelList.failure(ChatReply.failure(ChatFailure.CANCELLED));
+            for (int index = 0;; index++) {
+                connection = openConnection(targets.get(index), url);
+                if (!register(connection)) {
+                    return ModelList.failure(ChatReply.failure(ChatFailure.CANCELLED));
+                }
+                ChatReply refused = configureRequest(connection, "GET", JSON_TYPE,
+                        Math.min(this.connectTimeoutMs, MODEL_LIST_TIMEOUT_MS),
+                        Math.min(this.readTimeoutMs, MODEL_LIST_TIMEOUT_MS));
+                if (refused != null) {
+                    return ModelList.failure(refused);
+                }
+                if (isCancelled()) {
+                    return ModelList.failure(ChatReply.failure(ChatFailure.CANCELLED));
+                }
+                if (connect(connection, index + 1 < targets.size())) {
+                    return fetchModels(connection);
+                }
+                unregister();
+                connection.disconnect();
+                connection = null;
             }
-            return fetchModels(connection);
         } catch (IOException | SecurityException ex) {
             return ModelList.failure(transportFailure(ex, url, "Model list request"));
         } finally {
@@ -242,14 +294,31 @@ final class ChatClient implements ChatCall {
         beginExchange("POST", url, body);
         HttpURLConnection connection = null;
         try {
-            if (!isCleartextAllowed(url)) {
+            List<URL> targets = connectionUrls(url);
+            if (targets.isEmpty()) {
+                discardExchange();
                 return ChatReply.failure(ChatFailure.CLEARTEXT_NOT_ALLOWED);
             }
-            connection = openConnection(url);
-            if (!register(connection)) {
-                return ChatReply.failure(ChatFailure.CANCELLED);
+            for (int index = 0;; index++) {
+                connection = openConnection(targets.get(index), url);
+                if (!register(connection)) {
+                    return ChatReply.failure(ChatFailure.CANCELLED);
+                }
+                ChatReply refused = prepareChat(connection, streamed);
+                if (refused != null) {
+                    return refused;
+                }
+                connection.setFixedLengthStreamingMode(body.length);
+                if (isCancelled()) {
+                    return ChatReply.failure(ChatFailure.CANCELLED);
+                }
+                if (connect(connection, index + 1 < targets.size())) {
+                    return postChat(connection, body, assembler);
+                }
+                unregister();
+                connection.disconnect();
+                connection = null;
             }
-            return postChat(connection, body, assembler, streamed);
         } catch (IOException | SecurityException ex) {
             return assembler.failed(transportFailure(ex, url, "Chat request"));
         } finally {
@@ -258,6 +327,19 @@ final class ChatClient implements ChatCall {
                 unregister();
                 connection.disconnect();
             }
+        }
+    }
+
+    private boolean connect(HttpURLConnection connection, boolean hasFallback) throws IOException {
+        try {
+            connection.connect();
+            return true;
+        } catch (IOException ex) {
+            if (!hasFallback || isCancelled()) {
+                throw ex;
+            }
+            Log.w(PatchSettings.LOG_TAG, "Provider address refused the connection, trying the next address");
+            return false;
         }
     }
 
@@ -328,10 +410,17 @@ final class ChatClient implements ChatCall {
             return;
         }
         this.exchange.method = method;
-        this.exchange.url = Exchange.redact(url.toString(), this.config.apiKey());
+        this.exchange.hideValues(queryValues(url));
+        this.exchange.url = Exchange.redact(withoutQueryValues(url), this.config.apiKey());
         this.exchange.setRequestBody((body != null) ? new String(body, StandardCharsets.UTF_8) : "",
                 this.config.apiKey());
         this.exchangeStartedAt = System.nanoTime();
+    }
+
+    private void discardExchange() {
+        if (this.exchange != null) {
+            this.exchange.method = "";
+        }
     }
 
     private void recordRequestHeader(String line) {
@@ -346,11 +435,13 @@ final class ChatClient implements ChatCall {
         }
         this.exchange.status = status;
         String message = connection.getResponseMessage();
-        this.exchange.statusMessage = (message != null) ? Exchange.redact(message, this.config.apiKey()) : "";
+        this.exchange.statusMessage = (message != null) ? this.exchange.redactSecrets(message, this.config.apiKey())
+                : "";
         for (String name : RECORDED_RESPONSE_HEADERS) {
             String value = connection.getHeaderField(name);
             if (value != null) {
-                this.exchange.responseHeaders.add(name + ": " + Exchange.redact(value, this.config.apiKey()));
+                this.exchange.responseHeaders
+                    .add(name + ": " + this.exchange.redactSecrets(value, this.config.apiKey()));
             }
         }
     }
@@ -401,28 +492,74 @@ final class ChatClient implements ChatCall {
         }
     }
 
-    private static HttpURLConnection openConnection(URL url) throws IOException {
-        if (ProviderEndpoint.HTTP.equals(url.getProtocol())) {
-            return (HttpURLConnection) url.openConnection(Proxy.NO_PROXY);
+    private HttpURLConnection openConnection(URL target, URL url) throws IOException {
+        if (!ProviderEndpoint.HTTP.equals(url.getProtocol())) {
+            return (HttpURLConnection) url.openConnection();
         }
-        return (HttpURLConnection) url.openConnection();
+        HttpURLConnection connection = (HttpURLConnection) this.opener.open(target);
+        connection.setRequestProperty(HOST_HEADER, (url.getPort() < 0) ? url.getHost() : url.getAuthority());
+        return connection;
     }
 
-    private static boolean isCleartextAllowed(URL url) throws IOException {
-        return !ProviderEndpoint.HTTP.equals(url.getProtocol()) || resolvesOnlyToPrivateAddresses(url.getHost());
-    }
-
-    private static boolean resolvesOnlyToPrivateAddresses(String host) throws IOException {
-        InetAddress[] addresses = InetAddress.getAllByName(ProviderEndpoint.hostForLookup(host));
-        if (addresses.length == 0) {
-            return false;
+    private List<URL> connectionUrls(URL url) throws IOException {
+        if (!ProviderEndpoint.HTTP.equals(url.getProtocol())) {
+            return Collections.singletonList(url);
         }
+        InetAddress[] addresses = this.resolver.resolve(ProviderEndpoint.hostForLookup(url.getHost()));
+        if (addresses == null) {
+            return Collections.emptyList();
+        }
+        List<URL> targets = new ArrayList<>();
         for (InetAddress address : addresses) {
             if (!ProviderEndpoint.isPrivateAddress(address)) {
-                return false;
+                return Collections.emptyList();
+            }
+            targets.add(new URL(url.getProtocol(), address.getHostAddress(), url.getPort(), url.getFile()));
+        }
+        return targets;
+    }
+
+    private static List<String> queryValues(URL url) {
+        List<String> values = new ArrayList<>();
+        String query = url.getQuery();
+        if (query == null) {
+            return values;
+        }
+        for (String parameter : query.split("&")) {
+            String value = parameter.substring(parameter.indexOf('=') + 1);
+            if (value.length() < MIN_HIDDEN_QUERY_VALUE_CHARS) {
+                continue;
+            }
+            values.add(value);
+            try {
+                String decoded = URLDecoder.decode(value, StandardCharsets.UTF_8.name());
+                if (!decoded.equals(value)) {
+                    values.add(decoded);
+                }
+            } catch (UnsupportedEncodingException | IllegalArgumentException ex) {
+                Log.w(PatchSettings.LOG_TAG, "Provider URL query value is not URL-encoded");
             }
         }
-        return true;
+        return values;
+    }
+
+    private static String withoutQueryValues(URL url) {
+        String text = url.toString();
+        int query = text.indexOf('?');
+        if (query < 0) {
+            return text;
+        }
+        StringBuilder redacted = new StringBuilder(text.substring(0, query + 1));
+        String[] parameters = text.substring(query + 1).split("&", -1);
+        for (int index = 0; index < parameters.length; index++) {
+            if (index > 0) {
+                redacted.append('&');
+            }
+            int equals = parameters[index].indexOf('=');
+            redacted.append((equals < 0) ? parameters[index]
+                    : parameters[index].substring(0, equals + 1) + REDACTED_QUERY_VALUE);
+        }
+        return redacted.toString();
     }
 
     private byte[] requestBody(List<ChatMessage> messages, boolean streamed) {
@@ -443,12 +580,19 @@ final class ChatClient implements ChatCall {
 
     private ChatReply configureRequest(HttpURLConnection connection, String method, String accept, int connectTimeoutMs,
             int readTimeoutMs) throws IOException {
+        if (this.exchange != null) {
+            this.exchange.requestHeaders.clear();
+        }
         connection.setConnectTimeout(connectTimeoutMs);
         connection.setReadTimeout(readTimeoutMs);
         connection.setInstanceFollowRedirects(false);
         connection.setRequestMethod(method);
         connection.setRequestProperty("Accept", accept);
         recordRequestHeader("Accept: " + accept);
+        if (ProviderEndpoint.isOpencode(this.config.baseUrl())) {
+            connection.setRequestProperty("User-Agent", USER_AGENT);
+            recordRequestHeader("User-Agent: " + USER_AGENT);
+        }
         if (!this.config.apiKey().isEmpty()) {
             recordRequestHeader(Exchange.HIDDEN_AUTHORIZATION);
             try {
@@ -461,8 +605,7 @@ final class ChatClient implements ChatCall {
         return null;
     }
 
-    private ChatReply postChat(HttpURLConnection connection, byte[] body, ReplyAssembler assembler, boolean streamed)
-            throws IOException {
+    private ChatReply prepareChat(HttpURLConnection connection, boolean streamed) throws IOException {
         ChatReply refused = configureRequest(connection, "POST", streamed ? STREAM_ACCEPT : JSON_TYPE,
                 this.connectTimeoutMs, this.readTimeoutMs);
         if (refused != null) {
@@ -471,9 +614,14 @@ final class ChatClient implements ChatCall {
         connection.setDoOutput(true);
         connection.setRequestProperty("Content-Type", JSON_TYPE);
         recordRequestHeader("Content-Type: " + JSON_TYPE);
-        if (isCancelled()) {
-            return ChatReply.failure(ChatFailure.CANCELLED);
+        if (ProviderEndpoint.isOpencode(this.config.baseUrl()) && !this.config.sessionId().isEmpty()) {
+            connection.setRequestProperty(SESSION_HEADER, this.config.sessionId());
+            recordRequestHeader(SESSION_HEADER + ": " + this.config.sessionId());
         }
+        return null;
+    }
+
+    private ChatReply postChat(HttpURLConnection connection, byte[] body, ReplyAssembler assembler) throws IOException {
         try (OutputStream output = connection.getOutputStream()) {
             output.write(body);
         }
@@ -481,7 +629,11 @@ final class ChatClient implements ChatCall {
         recordStatus(connection, status);
         if (status >= HTTP_SUCCESS_MIN && status <= HTTP_SUCCESS_MAX) {
             if (isEventStream(connection.getContentType())) {
-                return readEventStream(status, connection, assembler);
+                ChatReply streamed = readEventStream(status, connection, assembler);
+                if (streamed.isSuccess() && this.exchange != null) {
+                    this.exchange.setResponseBody(streamed.text(), this.config.apiKey());
+                }
+                return streamed;
             }
             return successReply(status, connection, assembler);
         }
@@ -492,15 +644,6 @@ final class ChatClient implements ChatCall {
     }
 
     private ModelList fetchModels(HttpURLConnection connection) throws IOException {
-        ChatReply refused = configureRequest(connection, "GET", JSON_TYPE,
-                Math.min(this.connectTimeoutMs, MODEL_LIST_TIMEOUT_MS),
-                Math.min(this.readTimeoutMs, MODEL_LIST_TIMEOUT_MS));
-        if (refused != null) {
-            return ModelList.failure(refused);
-        }
-        if (isCancelled()) {
-            return ModelList.failure(ChatReply.failure(ChatFailure.CANCELLED));
-        }
         int status = connection.getResponseCode();
         recordStatus(connection, status);
         if (status >= HTTP_SUCCESS_MIN && status <= HTTP_SUCCESS_MAX) {
@@ -517,6 +660,10 @@ final class ChatClient implements ChatCall {
     }
 
     private ModelList parseModels(int status, String body) {
+        if (!JsonDepth.isWithinLimit(body)) {
+            Log.w(PatchSettings.LOG_TAG, "Model list is nested too deeply");
+            return ModelList.failure(ChatReply.failure(ChatFailure.MALFORMED_REPLY, status, ""));
+        }
         Object root;
         try {
             root = new JSONTokener(body).nextValue();
@@ -560,6 +707,7 @@ final class ChatClient implements ChatCall {
         try (InputStream input = connection.getInputStream()) {
             ByteArrayOutputStream line = new ByteArrayOutputStream();
             StringBuilder event = new StringBuilder();
+            boolean streamStart = true;
             byte[] buffer = new byte[READ_BUFFER_BYTES];
             boolean afterCarriageReturn = false;
             int total = 0;
@@ -568,16 +716,15 @@ final class ChatClient implements ChatCall {
                 if (count < 0) {
                     break;
                 }
-                total += count;
-                if (total > MAX_STREAM_BODY_BYTES) {
-                    return assembler.failed(ChatReply.failure(ChatFailure.TOO_LARGE, status, ""));
-                }
+                boolean overBudget = count > MAX_STREAM_BODY_BYTES - total;
+                int usable = overBudget ? MAX_STREAM_BODY_BYTES - total : count;
+                total += usable;
                 int index = 0;
-                while (index < count) {
+                while (index < usable) {
                     byte current = buffer[index];
                     if (current != LINE_FEED && current != CARRIAGE_RETURN) {
                         int runEnd = index + 1;
-                        while (runEnd < count && buffer[runEnd] != LINE_FEED && buffer[runEnd] != CARRIAGE_RETURN) {
+                        while (runEnd < usable && buffer[runEnd] != LINE_FEED && buffer[runEnd] != CARRIAGE_RETURN) {
                             runEnd++;
                         }
                         if (line.size() + (runEnd - index) > MAX_EVENT_LINE_BYTES) {
@@ -597,19 +744,27 @@ final class ChatClient implements ChatCall {
                     if (isCancelled()) {
                         return assembler.failed(ChatReply.failure(ChatFailure.CANCELLED));
                     }
-                    ChatReply ended = readEventLine(status, lineText(line), event, assembler);
+                    ChatReply ended = readEventLine(status, lineText(line, streamStart), event, assembler);
+                    streamStart = false;
                     line.reset();
                     if (ended != null) {
-                        return ended;
+                        return isCancelled() ? assembler.failed(ChatReply.failure(ChatFailure.CANCELLED)) : ended;
                     }
                 }
                 if (isCancelled()) {
                     return assembler.failed(ChatReply.failure(ChatFailure.CANCELLED));
                 }
+                if (overBudget) {
+                    return assembler.failed(ChatReply.failure(ChatFailure.TOO_LARGE, status, ""));
+                }
             }
-            ChatReply ended = (line.size() > 0) ? readEventLine(status, lineText(line), event, assembler) : null;
+            ChatReply ended = (line.size() > 0) ? readEventLine(status, lineText(line, streamStart), event, assembler)
+                    : null;
             if (ended == null) {
                 ended = dispatchEvent(status, event, assembler);
+            }
+            if (isCancelled()) {
+                return assembler.failed(ChatReply.failure(ChatFailure.CANCELLED));
             }
             if (ended != null) {
                 return ended;
@@ -655,6 +810,10 @@ final class ChatClient implements ChatCall {
         if (DONE_MARKER.equals(data)) {
             return assembler.reply();
         }
+        if (!JsonDepth.isWithinLimit(data)) {
+            Log.w(PatchSettings.LOG_TAG, "Provider stream chunk is nested too deeply");
+            return assembler.failed(ChatReply.failure(ChatFailure.MALFORMED_REPLY, status, ""));
+        }
         JSONObject chunk;
         try {
             chunk = new JSONObject(data);
@@ -685,11 +844,23 @@ final class ChatClient implements ChatCall {
         JSONObject delta = first.optJSONObject("delta");
         assembler.add((delta != null) ? delta : first.optJSONObject("message"));
         assembler.finishWith(stringValue(first.opt("finish_reason")));
+        if (assembler.finishedWithError()) {
+            return assembler.failed(ChatReply.failure(ChatFailure.PROVIDER_ERROR, status, ""));
+        }
         return assembler.isAnswerFull() ? assembler.reply() : null;
     }
 
-    private ChatReply errorReply(int status, HttpURLConnection connection) throws IOException {
-        byte[] bytes = readAtMost(connection.getErrorStream(), MAX_ERROR_BODY_BYTES);
+    private ChatReply errorReply(int status, HttpURLConnection connection) {
+        byte[] bytes;
+        try {
+            bytes = readAtMost(connection.getErrorStream(), MAX_ERROR_BODY_BYTES);
+        } catch (IOException ex) {
+            if (isCancelled()) {
+                return ChatReply.failure(ChatFailure.CANCELLED);
+            }
+            Log.w(PatchSettings.LOG_TAG, "Provider error body could not be read");
+            bytes = new byte[0];
+        }
         recordResponseBody(bytes);
         Object error = errorValue(new String(bytes, StandardCharsets.UTF_8));
         String message = providerMessage(error);
@@ -735,6 +906,10 @@ final class ChatClient implements ChatCall {
     }
 
     private ChatReply parseSuccess(int status, String body, ReplyAssembler assembler) {
+        if (!JsonDepth.isWithinLimit(body)) {
+            Log.w(PatchSettings.LOG_TAG, "Provider reply is nested too deeply");
+            return ChatReply.failure(ChatFailure.MALFORMED_REPLY, status, "");
+        }
         JSONObject root;
         try {
             root = new JSONObject(body);
@@ -760,6 +935,12 @@ final class ChatClient implements ChatCall {
         if (this.exchange != null) {
             this.exchange.setUsage(root.optJSONObject("usage"));
         }
+        if (isCancelled()) {
+            return assembler.failed(ChatReply.failure(ChatFailure.CANCELLED));
+        }
+        if (assembler.finishedWithError()) {
+            return assembler.failed(ChatReply.failure(ChatFailure.PROVIDER_ERROR, status, ""));
+        }
         return assembler.reply();
     }
 
@@ -772,8 +953,9 @@ final class ChatClient implements ChatCall {
         return contentType != null && contentType.trim().toLowerCase(Locale.ROOT).startsWith(EVENT_STREAM_TYPE);
     }
 
-    private static String lineText(ByteArrayOutputStream line) {
-        return new String(line.toByteArray(), StandardCharsets.UTF_8);
+    private static String lineText(ByteArrayOutputStream line, boolean streamStart) {
+        String text = new String(line.toByteArray(), StandardCharsets.UTF_8);
+        return (streamStart && text.startsWith(BYTE_ORDER_MARK)) ? text.substring(1) : text;
     }
 
     private static String dataValue(String line) {
@@ -789,7 +971,7 @@ final class ChatClient implements ChatCall {
 
     private static JSONObject completeChunk(String data) {
         String trimmed = data.trim();
-        if (!trimmed.startsWith("{") || !trimmed.endsWith("}")) {
+        if (!trimmed.startsWith("{") || !trimmed.endsWith("}") || !JsonDepth.isWithinLimit(trimmed)) {
             return null;
         }
         try {
@@ -809,6 +991,10 @@ final class ChatClient implements ChatCall {
         if (body.trim().isEmpty()) {
             return null;
         }
+        if (!JsonDepth.isWithinLimit(body)) {
+            Log.w(PatchSettings.LOG_TAG, "Provider error reply is nested too deeply");
+            return null;
+        }
         try {
             return new JSONObject(body).opt("error");
         } catch (JSONException ex) {
@@ -824,9 +1010,8 @@ final class ChatClient implements ChatCall {
         } else if (error instanceof String) {
             message = (String) error;
         }
-        if (!this.config.apiKey().isEmpty()) {
-            message = message.replace(this.config.apiKey(), REDACTED_KEY);
-        }
+        message = (this.exchange != null) ? this.exchange.redactSecrets(message, this.config.apiKey())
+                : Exchange.redact(message, this.config.apiKey());
         String line = message.replaceAll("\\s+", " ").trim();
         return PlainText.prefix(line, PROVIDER_MESSAGE_MAX_CHARS);
     }

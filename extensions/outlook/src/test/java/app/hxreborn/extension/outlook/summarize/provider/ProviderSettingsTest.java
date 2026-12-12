@@ -204,18 +204,43 @@ public final class ProviderSettingsTest {
         // given
         ResettableCipher cipher = new ResettableCipher();
         ProviderSettings settings = new ProviderSettings(this.preferences, cipher);
+        settings.setBaseUrl(OTHER_URL);
+        settings.setApiKey(OTHER_KEY, settings.baseUrl());
         settings.setBaseUrl(BASE_URL);
         settings.setApiKey(PLAIN_KEY, settings.baseUrl());
         cipher.transientFailure = true;
 
         // when
-        ApiKeySaveResult result = settings.setApiKey(OTHER_KEY, settings.baseUrl());
+        ApiKeySaveResult result = settings.setApiKey("sk-new-1357924680", settings.baseUrl());
         cipher.transientFailure = false;
 
         // then
         assertEquals(ApiKeySaveResult.STORAGE_FAILED, result);
         assertEquals(0, cipher.resets);
         assertEquals(PLAIN_KEY, settings.readConfig().apiKey);
+        settings.setBaseUrl(OTHER_URL);
+        assertEquals(OTHER_KEY, settings.readConfig().apiKey);
+    }
+
+    @Test
+    public void aliasResetMakesKeysFromTheOldAliasUnreadable() {
+        // given
+        ResettableCipher cipher = new ResettableCipher();
+        ProviderSettings settings = new ProviderSettings(this.preferences, cipher);
+        settings.setBaseUrl(OTHER_URL);
+        settings.setApiKey(OTHER_KEY, settings.baseUrl());
+        settings.setBaseUrl(BASE_URL);
+        cipher.broken = true;
+
+        // when
+        ApiKeySaveResult result = settings.setApiKey(PLAIN_KEY, settings.baseUrl());
+
+        // then
+        assertEquals(ApiKeySaveResult.SAVED, result);
+        assertEquals(1, cipher.resets);
+        assertEquals(PLAIN_KEY, settings.readConfig().apiKey);
+        settings.setBaseUrl(OTHER_URL);
+        assertEquals(KeyState.UNREADABLE, settings.checkSavedKey());
     }
 
     @Test
@@ -344,6 +369,72 @@ public final class ProviderSettingsTest {
         // then
         assertEquals(BaseUrlSaveResult.STORAGE_FAILED, result);
         assertEquals("", settings.baseUrl());
+    }
+
+    @Test
+    public void failedBaseUrlWriteKeepsThePreviousAddressInUse() {
+        // given
+        new ProviderSettings(this.preferences, new ReversingCipher()).setBaseUrl(BASE_URL);
+        ProviderSettings settings = new ProviderSettings(new ScriptedPreferences(this.preferences, true),
+                new ReversingCipher());
+
+        // when
+        BaseUrlSaveResult result = settings.setBaseUrl("https://other.example.com/v1");
+
+        // then
+        assertEquals(BaseUrlSaveResult.STORAGE_FAILED, result);
+        assertEquals(BASE_URL, settings.baseUrl());
+    }
+
+    @Test
+    public void failedKeyWriteKeepsThePreviousKey() {
+        // given
+        ProviderSettings writable = new ProviderSettings(this.preferences, new ReversingCipher());
+        writable.setBaseUrl(BASE_URL);
+        writable.setApiKey(PLAIN_KEY, BASE_URL);
+        ProviderSettings settings = new ProviderSettings(new ScriptedPreferences(this.preferences, true),
+                new ReversingCipher());
+
+        // when
+        ApiKeySaveResult replaced = settings.setApiKey(OTHER_KEY, BASE_URL);
+        ApiKeySaveResult removed = settings.setApiKey("", BASE_URL);
+
+        // then
+        assertEquals(ApiKeySaveResult.STORAGE_FAILED, replaced);
+        assertEquals(ApiKeySaveResult.STORAGE_FAILED, removed);
+        assertEquals(PLAIN_KEY, settings.readConfig().apiKey);
+    }
+
+    @Test
+    public void failedCustomInstructionsWriteKeepsThePreviousInstructions() {
+        // given
+        new ProviderSettings(this.preferences, new ReversingCipher()).setCustomInstructions("Use bullets.");
+        ProviderSettings settings = new ProviderSettings(new ScriptedPreferences(this.preferences, true),
+                new ReversingCipher());
+
+        // when
+        boolean saved = settings.setCustomInstructions("Use one line.");
+
+        // then
+        assertFalse(saved);
+        assertEquals("Use bullets.", settings.customInstructions());
+    }
+
+    @Test
+    public void failedModelWriteKeepsThePreviousModel() {
+        // given
+        ProviderSettings writable = new ProviderSettings(this.preferences, new ReversingCipher());
+        writable.setBaseUrl(BASE_URL);
+        writable.setModel("model-a");
+        ProviderSettings settings = new ProviderSettings(new ScriptedPreferences(this.preferences, true),
+                new ReversingCipher());
+
+        // when
+        boolean saved = settings.setModel("model-b");
+
+        // then
+        assertFalse(saved);
+        assertEquals("model-a", settings.model());
     }
 
     @Test
@@ -824,29 +915,39 @@ public final class ProviderSettingsTest {
 
         private int resets;
 
+        private int aliasGeneration;
+
         @Override
         public String encrypt(String plainText) throws GeneralSecurityException {
-            if (this.broken) {
-                throw new UnrecoverableKeyException("unusable alias");
+            if (this.broken || this.transientFailure) {
+                throw new UnrecoverableKeyException("alias lookup failed");
             }
-            if (this.failEncrypt || this.transientFailure) {
+            if (this.failEncrypt) {
                 throw new GeneralSecurityException("keystore busy");
             }
-            return "ok:" + new StringBuilder(plainText).reverse();
+            return prefix() + new StringBuilder(plainText).reverse();
         }
 
         @Override
         public String decrypt(String stored) throws GeneralSecurityException {
-            if (this.broken || this.transientFailure || !stored.startsWith("ok:")) {
+            if (this.broken || this.transientFailure || !stored.startsWith(prefix())) {
                 throw new GeneralSecurityException("unusable alias");
             }
-            return new StringBuilder(stored.substring("ok:".length())).reverse().toString();
+            return new StringBuilder(stored.substring(prefix().length())).reverse().toString();
         }
 
         @Override
-        public void reset() {
+        public void reset() throws GeneralSecurityException {
+            if (this.transientFailure) {
+                throw new GeneralSecurityException("keystore unavailable");
+            }
             this.resets++;
+            this.aliasGeneration++;
             this.broken = false;
+        }
+
+        private String prefix() {
+            return "ok" + this.aliasGeneration + ":";
         }
 
     }
@@ -912,7 +1013,7 @@ public final class ProviderSettingsTest {
 
         @Override
         public Editor edit() {
-            return this.refuseWrites ? new RefusingEditor() : this.delegate.edit();
+            return this.refuseWrites ? new RefusingEditor(this.delegate.edit()) : this.delegate.edit();
         }
 
         @Override
@@ -927,53 +1028,69 @@ public final class ProviderSettingsTest {
 
     private static final class RefusingEditor implements SharedPreferences.Editor {
 
+        private final SharedPreferences.Editor live;
+
+        RefusingEditor(SharedPreferences.Editor live) {
+            this.live = live;
+        }
+
         @Override
         public SharedPreferences.Editor putString(String key, String value) {
+            this.live.putString(key, value);
             return this;
         }
 
         @Override
         public SharedPreferences.Editor putStringSet(String key, Set<String> values) {
+            this.live.putStringSet(key, values);
             return this;
         }
 
         @Override
         public SharedPreferences.Editor putInt(String key, int value) {
+            this.live.putInt(key, value);
             return this;
         }
 
         @Override
         public SharedPreferences.Editor putLong(String key, long value) {
+            this.live.putLong(key, value);
             return this;
         }
 
         @Override
         public SharedPreferences.Editor putFloat(String key, float value) {
+            this.live.putFloat(key, value);
             return this;
         }
 
         @Override
         public SharedPreferences.Editor putBoolean(String key, boolean value) {
+            this.live.putBoolean(key, value);
             return this;
         }
 
         @Override
         public SharedPreferences.Editor remove(String key) {
+            this.live.remove(key);
             return this;
         }
 
         @Override
         public SharedPreferences.Editor clear() {
+            this.live.clear();
             return this;
         }
 
         @Override
         public boolean commit() {
+            this.live.apply();
             return false;
         }
 
         @Override
         public void apply() {
+            this.live.apply();
         }
 
     }

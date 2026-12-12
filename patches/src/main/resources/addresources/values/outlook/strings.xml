@@ -50,6 +50,7 @@
   <string name="hx_outlook_ai_base_url_hint">https://api.example.com/v1</string>
   <string name="hx_outlook_ai_base_url_failed">Could not save the base URL.</string>
   <string name="hx_outlook_ai_model_title">Model</string>
+  <string name="hx_outlook_ai_model_failed">Could not save the model.</string>
   <string name="hx_outlook_ai_model_summary">The AI model that writes the summary. Enter its name exactly as your provider lists it, or pick it from the provider\'s list.</string>
   <string name="hx_outlook_ai_api_key_title">API key</string>
   <string name="hx_outlook_ai_api_key_summary">Your secret key from the provider. It is stored encrypted on this device and sent only to the base URL.</string>
@@ -58,7 +59,7 @@
   <string name="hx_outlook_ai_api_key_invalid">The key has characters that an API key cannot contain. Nothing was saved.</string>
   <string name="hx_outlook_ai_instructions_title">Custom instructions</string>
   <string name="hx_outlook_ai_instructions_summary">Extra directions for the AI, such as the language or length of the answer. They apply to every summary and follow-up.</string>
-  <string name="hx_outlook_ai_instructions_hint">For example: Answer in Spanish. Keep it under five bullet points.</string>
+  <string name="hx_outlook_ai_instructions_hint">For example: Answer in Japanese. Keep it under five bullet points.</string>
   <string name="hx_outlook_ai_instructions_message">Leave it empty to turn them off.</string>
   <string name="hx_outlook_ai_instructions_failed">Could not save the custom instructions.</string>
   <string name="hx_outlook_ai_test_title">Test connection</string>
@@ -135,7 +136,7 @@
   <string name="hx_outlook_ai_log_empty">No requests logged</string>
   <string name="hx_outlook_ai_log_one">1 request logged</string>
   <string name="hx_outlook_ai_log_count">%1$d requests logged</string>
-  <string name="hx_outlook_ai_log_note">Requests and answers, including message text, are kept on this device until you clear the log. Your API key is never kept.</string>
+  <string name="hx_outlook_ai_log_note">The newest 50 requests and answers, including message text, are kept on this device until you clear the log. Your API key is never kept.</string>
   <string name="hx_outlook_ai_log_none_yet">No requests yet.</string>
   <string name="hx_outlook_ai_log_filter_all">All %1$d</string>
   <string name="hx_outlook_ai_log_filter_summaries">Summaries %1$d</string>
@@ -143,6 +144,7 @@
   <string name="hx_outlook_ai_log_filter_checks">Checks %1$d</string>
   <string name="hx_outlook_ai_log_clear">Clear log</string>
   <string name="hx_outlook_ai_log_clear_confirm">Clear the request log? This removes every entry.</string>
+  <string name="hx_outlook_ai_log_clear_failed">Could not clear the request log.</string>
   <string name="hx_outlook_ai_log_kind_summary">Summary</string>
   <string name="hx_outlook_ai_log_kind_follow_up">Follow-up</string>
   <string name="hx_outlook_ai_log_kind_test_message">Test</string>

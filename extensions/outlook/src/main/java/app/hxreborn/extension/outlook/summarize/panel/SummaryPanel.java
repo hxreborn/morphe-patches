@@ -142,6 +142,8 @@ public final class SummaryPanel {
 
     private final List<AnswerEntry> answers = new ArrayList<>();
 
+    private final String sessionId = ProviderConfig.newSessionId();
+
     private final LinearLayout root;
 
     private final LinearLayout sheet;
@@ -169,6 +171,8 @@ public final class SummaryPanel {
     private Conversation conversation;
 
     private AnswerEntry pending;
+
+    private AnswerEntry regenerating;
 
     private ChatRequest activeRequest;
 
@@ -260,7 +264,7 @@ public final class SummaryPanel {
             if (chatRequest.isClosed()) {
                 return;
             }
-            ProviderConfig snapshot = this.backend.settings().readConfig();
+            ProviderConfig snapshot = this.backend.settings().readConfig().withSession(this.sessionId);
             post(requestGeneration, () -> showDestination(snapshot));
             ChatFailure blocked = ChatBackend.failureBeforeSending(snapshot);
             if (blocked != null) {
@@ -325,10 +329,27 @@ public final class SummaryPanel {
         if (this.running || this.dismissed || this.pending != null || lastAnswer() != entry) {
             return;
         }
-        String asked = this.conversation.retractLastAnswer();
-        this.answers.remove(entry);
+        this.regenerating = entry;
+        startTurn(this.conversation.messagesBeforeLastAnswer(), entry.question, entry.bubble,
+                (entry.question != null) ? RequestKind.REGENERATE_FOLLOW_UP : RequestKind.REGENERATE);
+    }
+
+    private void replaceRegenerated() {
+        if (this.regenerating == null) {
+            return;
+        }
+        this.conversation.retractLastAnswer();
+        this.answers.remove(this.regenerating);
+        this.entries.removeView(this.regenerating.view());
+        this.regenerating = null;
+    }
+
+    private AnswerEntry restoreRegenerated(AnswerEntry entry) {
+        AnswerEntry previous = this.regenerating;
+        this.regenerating = null;
         this.entries.removeView(entry.view());
-        requestTurn(asked, entry.bubble, RequestKind.REGENERATE);
+        this.pending = null;
+        return previous;
     }
 
     private void stop() {
@@ -345,7 +366,13 @@ public final class SummaryPanel {
         this.status.removeAllViews();
         String text = chatRequest.answer().trim();
         if (!text.isEmpty() && this.conversation != null) {
+            replaceRegenerated();
             commit(entry, text, chatRequest.thinking(), true);
+            return;
+        }
+        if (this.regenerating != null) {
+            AnswerEntry previous = restoreRegenerated(entry);
+            showStatus(this.strings.stopped(), this.style.secondaryText(), () -> regenerate(previous), false);
             return;
         }
         discardPending();
@@ -353,11 +380,15 @@ public final class SummaryPanel {
             showStatus(this.strings.stopped(), this.style.secondaryText(), this::restartSummary, false);
             return;
         }
+        restoreQuestion(entry);
+        updateInput();
+    }
+
+    private void restoreQuestion(AnswerEntry entry) {
         if (this.question.getText().toString().trim().isEmpty()) {
             this.question.setText(entry.question);
             this.question.setSelection(this.question.length());
         }
-        updateInput();
     }
 
     private void requestTurn(String asked, View bubble, RequestKind kind) {
@@ -366,6 +397,10 @@ public final class SummaryPanel {
         }
         List<ChatMessage> messages = (asked != null) ? this.conversation.messagesWith(asked)
                 : this.conversation.messages();
+        startTurn(messages, asked, bubble, kind);
+    }
+
+    private void startTurn(List<ChatMessage> messages, String asked, View bubble, RequestKind kind) {
         AnswerEntry entry = beginTurn(asked, bubble, kind);
         int requestGeneration = this.generation;
         ChatRequest chatRequest = this.activeRequest;
@@ -414,6 +449,9 @@ public final class SummaryPanel {
         String thinking = this.activeRequest.thinking();
         String answerText = this.activeRequest.answer();
         entry.show(thinking, answerText);
+        if (!answerText.isEmpty()) {
+            replaceRegenerated();
+        }
         if (!thinking.isEmpty() || !answerText.isEmpty()) {
             this.status.removeAllViews();
         }
@@ -434,13 +472,24 @@ public final class SummaryPanel {
         finishRequest();
         entry.finish();
         if (reply.isSuccess()) {
+            replaceRegenerated();
             commit(entry, reply.text(), reply.thinking(), false);
             announce((entry.question == null) ? this.strings.summaryReady() : this.strings.answerReady());
             return;
         }
+        if (this.regenerating != null && reply.partialText().isEmpty()) {
+            AnswerEntry previous = restoreRegenerated(entry);
+            showFailure(reply, () -> regenerate(previous));
+            return;
+        }
+        replaceRegenerated();
         entry.show(reply.thinking(), reply.partialText());
         if (!entry.hasAnswer() && reply.thinking().isEmpty()) {
             this.entries.removeView(entry.view());
+            if (!isRetryable(reply) && entry.bubble != null) {
+                discardPending();
+                restoreQuestion(entry);
+            }
         }
         showFailure(reply, () -> retry(entry));
     }

@@ -62,6 +62,8 @@ public final class LocalChatServer implements AutoCloseable {
 
     private final CountDownLatch release = new CountDownLatch(1);
 
+    private final CountDownLatch heldEvents = new CountDownLatch(1);
+
     private volatile int status = 200;
 
     private volatile String reason = "Status";
@@ -78,6 +80,8 @@ public final class LocalChatServer implements AutoCloseable {
 
     private volatile boolean breakAfterEvents;
 
+    private volatile boolean holdAfterFirstEvent;
+
     private volatile boolean holdAfterEvents;
 
     private volatile String requestLine = "";
@@ -92,6 +96,7 @@ public final class LocalChatServer implements AutoCloseable {
     public void respondWith(int status, String body) {
         this.status = status;
         this.responseBody = body.getBytes(StandardCharsets.UTF_8);
+        this.events = null;
     }
 
     public void respondWithReason(int status, String reason, String body) {
@@ -104,6 +109,12 @@ public final class LocalChatServer implements AutoCloseable {
         this.events = Arrays.asList(events);
     }
 
+    void respondWithHeldBody(int status, String start) {
+        this.status = status;
+        this.events = Arrays.asList(start);
+        this.holdAfterEvents = true;
+    }
+
     void delayEventsBy(long delayMs) {
         this.eventDelayMs = delayMs;
     }
@@ -114,6 +125,14 @@ public final class LocalChatServer implements AutoCloseable {
 
     void holdAfterEvents() {
         this.holdAfterEvents = true;
+    }
+
+    void holdAfterFirstEvent() {
+        this.holdAfterFirstEvent = true;
+    }
+
+    void releaseHeldEvents() {
+        this.heldEvents.countDown();
     }
 
     void addResponseHeader(String name, String value) {
@@ -171,6 +190,7 @@ public final class LocalChatServer implements AutoCloseable {
     @Override
     public void close() {
         this.release.countDown();
+        this.heldEvents.countDown();
         try {
             this.socket.close();
         } catch (IOException ex) {
@@ -255,6 +275,9 @@ public final class LocalChatServer implements AutoCloseable {
         for (int index = 0; index < written.size(); index++) {
             if (index > 0 && this.eventDelayMs > 0) {
                 Thread.sleep(this.eventDelayMs);
+            }
+            if (index == 1 && this.holdAfterFirstEvent) {
+                this.heldEvents.await();
             }
             byte[] bytes = written.get(index).getBytes(StandardCharsets.UTF_8);
             out.write((Integer.toHexString(bytes.length) + "\r\n").getBytes(StandardCharsets.ISO_8859_1));

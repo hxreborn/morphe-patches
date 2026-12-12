@@ -71,6 +71,8 @@ public final class Exchange {
 
     int reasoningTokens = NOT_REPORTED;
 
+    private final List<String> hiddenValues = new ArrayList<>();
+
     public boolean wasSent() {
         return !this.method.isEmpty();
     }
@@ -93,34 +95,56 @@ public final class Exchange {
         this.responseBody = PlainText.prefix(text, MAX_BODY_CHARS);
     }
 
+    void hideValues(List<String> values) {
+        this.hiddenValues.clear();
+        this.hiddenValues.addAll(values);
+    }
+
+    public String redactSecrets(String text, String apiKey) {
+        String redacted = redact(text, apiKey);
+        for (String value : this.hiddenValues) {
+            redacted = replaceSecret(redacted, value, ChatClient.REDACTED_QUERY_VALUE);
+        }
+        return redacted;
+    }
+
     void setUsage(JSONObject usage) {
         if (usage == null) {
             return;
         }
-        this.promptTokens = usage.optInt("prompt_tokens", NOT_REPORTED);
-        this.completionTokens = usage.optInt("completion_tokens", NOT_REPORTED);
-        this.totalTokens = usage.optInt("total_tokens", NOT_REPORTED);
+        this.promptTokens = usage.optInt("prompt_tokens", this.promptTokens);
+        this.completionTokens = usage.optInt("completion_tokens", this.completionTokens);
+        this.totalTokens = usage.optInt("total_tokens", this.totalTokens);
         JSONObject details = usage.optJSONObject("completion_tokens_details");
-        this.reasoningTokens = (details != null) ? details.optInt("reasoning_tokens", NOT_REPORTED) : NOT_REPORTED;
+        if (details != null) {
+            this.reasoningTokens = details.optInt("reasoning_tokens", this.reasoningTokens);
+        }
     }
 
     public static String redact(String text, String apiKey) {
-        if (apiKey.isEmpty()) {
-            return text;
-        }
-        String quoted = JSONObject.quote(apiKey);
-        String escaped = quoted.substring(1, quoted.length() - 1);
-        return text.replace(apiKey, ChatClient.REDACTED_KEY)
-            .replace(escaped, ChatClient.REDACTED_KEY)
-            .replace(escaped.replace(ESCAPED_SLASH, "/"), ChatClient.REDACTED_KEY);
+        return replaceSecret(text, apiKey, ChatClient.REDACTED_KEY);
     }
 
-    private static String readable(String raw, String apiKey) {
-        return redact(prettyJson(raw), apiKey);
+    private static String replaceSecret(String text, String secret, String replacement) {
+        if (secret.isEmpty()) {
+            return text;
+        }
+        String quoted = JSONObject.quote(secret);
+        String escaped = quoted.substring(1, quoted.length() - 1);
+        return text.replace(secret, replacement)
+            .replace(escaped, replacement)
+            .replace(escaped.replace(ESCAPED_SLASH, "/"), replacement);
+    }
+
+    private String readable(String raw, String apiKey) {
+        return redactSecrets(prettyJson(raw), apiKey);
     }
 
     private static String prettyJson(String raw) {
         String trimmed = raw.trim();
+        if (trimmed.length() > MAX_BODY_CHARS || !JsonDepth.isWithinLimit(trimmed)) {
+            return raw;
+        }
         try {
             if (trimmed.startsWith("{")) {
                 return new JSONObject(trimmed).toString(JSON_INDENT).replace(ESCAPED_SLASH, "/");
@@ -189,6 +213,16 @@ public final class Exchange {
 
     public int totalTokens() {
         return this.totalTokens;
+    }
+
+    public int tokenTotal() {
+        if (this.totalTokens >= 0) {
+            return this.totalTokens;
+        }
+        if (this.promptTokens < 0 && this.completionTokens < 0) {
+            return NOT_REPORTED;
+        }
+        return Math.max(this.promptTokens, 0) + Math.max(this.completionTokens, 0);
     }
 
 }

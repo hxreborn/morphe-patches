@@ -39,6 +39,12 @@ public final class ReplyAssemblerTest {
 
     private static final long WHITESPACE_TIMEOUT_MS = 10_000;
 
+    private static final int ADJACENT_THINK_PAIRS = 100_000;
+
+    private static final String EMOJI = "\uD83D\uDE00";
+
+    private static final long THINK_PAIRS_TIMEOUT_MS = 10_000;
+
     @Test
     public void everyThinkBlockIsMovedToThinking() throws JSONException {
         // given
@@ -140,6 +146,72 @@ public final class ReplyAssemblerTest {
         assertEquals("answer", progress.answer.toString());
     }
 
+    @Test(timeout = THINK_PAIRS_TIMEOUT_MS)
+    public void manyAdjacentThinkPairsInOneDeltaAreScannedOnce() throws JSONException {
+        // given
+        ReplyAssembler assembler = new ReplyAssembler(null);
+        StringBuilder delta = new StringBuilder();
+        for (int index = 0; index < ADJACENT_THINK_PAIRS; index++) {
+            delta.append("<think></think>");
+        }
+        delta.append("answer");
+
+        // when
+        assembler.add(content(delta.toString()));
+        ChatReply reply = assembler.reply();
+
+        // then
+        assertEquals("answer", reply.text);
+        assertEquals("", reply.thinking);
+    }
+
+    @Test
+    public void errorFinishReasonIsReported() {
+        // given
+        ReplyAssembler assembler = new ReplyAssembler(null);
+
+        // when
+        assembler.finishWith("stop");
+        boolean afterStop = assembler.finishedWithError();
+        assembler.finishWith("error");
+
+        // then
+        assertFalse(afterStop);
+        assertTrue(assembler.finishedWithError());
+    }
+
+    @Test
+    public void failureDropsAHeldBackTagStart() throws JSONException {
+        // given
+        ReplyAssembler assembler = new ReplyAssembler(null);
+        assembler.add(content("Summary <thi"));
+
+        // when
+        ChatReply reply = assembler.failed(ChatReply.failure(ChatFailure.PROVIDER_ERROR));
+
+        // then
+        assertEquals("Summary", reply.partialText);
+    }
+
+    @Test
+    public void thinkingStaysCutWhereAnEmojiFirstDidNotFit() throws JSONException {
+        // given
+        String filler = repeat(ReplyAssembler.MAX_THINKING_CHARS - 1);
+        ReplyAssembler split = new ReplyAssembler(null);
+        ReplyAssembler joined = new ReplyAssembler(null);
+
+        // when
+        split.add(reasoning(filler));
+        split.add(reasoning(EMOJI));
+        split.add(reasoning("z"));
+        joined.add(reasoning(filler));
+        joined.add(reasoning(EMOJI + "z"));
+
+        // then
+        assertEquals(filler, split.failed(ChatReply.failure(ChatFailure.PROVIDER_ERROR)).thinking);
+        assertEquals(filler, joined.failed(ChatReply.failure(ChatFailure.PROVIDER_ERROR)).thinking);
+    }
+
     @Test
     public void finishReasonIsTracked() {
         // given
@@ -159,6 +231,18 @@ public final class ReplyAssemblerTest {
 
     private static JSONObject content(String text) throws JSONException {
         return new JSONObject().put("content", text);
+    }
+
+    private static JSONObject reasoning(String text) throws JSONException {
+        return new JSONObject().put("reasoning_content", text);
+    }
+
+    private static String repeat(int count) {
+        StringBuilder text = new StringBuilder();
+        for (int index = 0; index < count; index++) {
+            text.append('a');
+        }
+        return text.toString();
     }
 
     private static final class RecordingProgress implements ChatProgressListener {

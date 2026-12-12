@@ -69,6 +69,15 @@ public final class ChatFixtures {
         log.record(kind, config, exchange, ChatReply.success("", ""), "");
     }
 
+    public static void recordKeyedRequest(RequestLog log, RequestKind kind, ProviderConfig config) {
+        Exchange exchange = new Exchange();
+        exchange.method = "POST";
+        exchange.requestHeaders.add("Authorization: Bearer " + config.apiKey());
+        exchange.status = 200;
+        exchange.durationMs = 1;
+        log.record(kind, config, exchange, ChatReply.success("", ""), "");
+    }
+
     public static void recordFailedRequest(RequestLog log, RequestKind kind, ProviderConfig config, int status,
             ChatReply reply) {
         Exchange exchange = new Exchange();

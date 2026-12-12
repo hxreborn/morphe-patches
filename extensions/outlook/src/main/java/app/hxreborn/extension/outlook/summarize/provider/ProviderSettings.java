@@ -168,7 +168,7 @@ public final class ProviderSettings {
             migrateLegacyKey();
             migrateLegacyModel();
             previousOrigin = ProviderEndpoint.origin(baseUrl());
-            if (!this.preferences.edit().putString(BASE_URL_KEY, normalized).commit()) {
+            if (!commitOrRestore(this.preferences.edit().putString(BASE_URL_KEY, normalized), BASE_URL_KEY)) {
                 Log.w(PatchSettings.LOG_TAG, "Provider base URL could not be saved");
                 return BaseUrlSaveResult.STORAGE_FAILED;
             }
@@ -193,20 +193,24 @@ public final class ProviderSettings {
         if (trimmed.length() > MAX_CUSTOM_INSTRUCTIONS_CHARS) {
             trimmed = PlainText.prefix(trimmed, MAX_CUSTOM_INSTRUCTIONS_CHARS).trim();
         }
-        if (!this.preferences.edit().putString(CUSTOM_INSTRUCTIONS_KEY, trimmed).commit()) {
+        if (!commitOrRestore(this.preferences.edit().putString(CUSTOM_INSTRUCTIONS_KEY, trimmed),
+                CUSTOM_INSTRUCTIONS_KEY)) {
             Log.w(PatchSettings.LOG_TAG, "Custom instructions could not be saved");
             return false;
         }
         return true;
     }
 
-    public void setModel(String model) {
+    public boolean setModel(String model) {
         synchronized (STORE_LOCK) {
             migrateLegacyModel();
             String slot = slot(MODEL_SLOT_PREFIX, baseUrl());
-            this.preferences.edit()
-                .putString((slot != null) ? slot : MODEL_KEY, (model != null) ? model.trim() : "")
-                .apply();
+            String key = (slot != null) ? slot : MODEL_KEY;
+            if (!commitOrRestore(this.preferences.edit().putString(key, (model != null) ? model.trim() : ""), key)) {
+                Log.w(PatchSettings.LOG_TAG, "Model could not be saved");
+                return false;
+            }
+            return true;
         }
     }
 
@@ -223,7 +227,8 @@ public final class ProviderSettings {
 
     private ApiKeySaveResult storeKey(String cleaned, String slot, String tailSlot) {
         if (cleaned.isEmpty()) {
-            if (slot != null && !this.preferences.edit().remove(slot).remove(tailSlot).commit()) {
+            if (slot != null
+                    && !commitOrRestore(this.preferences.edit().remove(slot).remove(tailSlot), slot, tailSlot)) {
                 Log.w(PatchSettings.LOG_TAG, "API key could not be removed");
                 return ApiKeySaveResult.STORAGE_FAILED;
             }
@@ -236,8 +241,9 @@ public final class ProviderSettings {
             return ApiKeySaveResult.INVALID_CHARACTERS;
         }
         String encrypted = encryptOrRecover(cleaned);
-        if (encrypted == null
-                || !this.preferences.edit().putString(slot, encrypted).putString(tailSlot, tailOf(cleaned)).commit()) {
+        if (encrypted == null || !commitOrRestore(
+                this.preferences.edit().putString(slot, encrypted).putString(tailSlot, tailOf(cleaned)), slot,
+                tailSlot)) {
             Log.w(PatchSettings.LOG_TAG, "API key could not be stored");
             return ApiKeySaveResult.STORAGE_FAILED;
         }
@@ -397,6 +403,24 @@ public final class ProviderSettings {
             Log.w(PatchSettings.LOG_TAG, "Unusable API key alias could not be deleted");
             return false;
         }
+    }
+
+    private boolean commitOrRestore(SharedPreferences.Editor editor, String... keys) {
+        Map<String, ?> before = this.preferences.getAll();
+        if (editor.commit()) {
+            return true;
+        }
+        SharedPreferences.Editor restore = this.preferences.edit();
+        for (String key : keys) {
+            Object value = before.get(key);
+            if (value instanceof String) {
+                restore.putString(key, (String) value);
+            } else {
+                restore.remove(key);
+            }
+        }
+        restore.apply();
+        return false;
     }
 
     private String read(String key) {

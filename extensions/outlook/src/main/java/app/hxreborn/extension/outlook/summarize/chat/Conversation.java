@@ -38,6 +38,8 @@ public final class Conversation {
 
     private static final int DELIMITER_RUN = 3;
 
+    private static final String DELIMITER_WORD = EMAIL_START.substring(DELIMITER_RUN);
+
     private static final int FIRST_REQUEST_SIZE = 2;
 
     private final List<ChatMessage> messages = new ArrayList<>();
@@ -67,6 +69,15 @@ public final class Conversation {
     public List<ChatMessage> messagesWith(String pendingQuestion) {
         List<ChatMessage> snapshot = messages();
         snapshot.add(new ChatMessage(ChatMessage.USER, pendingQuestion));
+        return snapshot;
+    }
+
+    public List<ChatMessage> messagesBeforeLastAnswer() {
+        if (!this.summarized) {
+            throw new IllegalStateException("There is no answer to regenerate");
+        }
+        List<ChatMessage> snapshot = messages();
+        snapshot.remove(snapshot.size() - 1);
         return snapshot;
     }
 
@@ -137,16 +148,27 @@ public final class Conversation {
 
     private static String withoutDelimiters(String text) {
         StringBuilder safe = new StringBuilder(text.length());
-        int run = 0;
-        char previous = 0;
-        for (int index = 0; index < text.length(); index++) {
+        int index = 0;
+        while (index < text.length()) {
             char current = text.charAt(index);
-            boolean angle = current == '<' || current == '>';
-            run = (angle && current == previous) ? run + 1 : 1;
-            previous = current;
-            if (!angle || run < DELIMITER_RUN) {
+            if (current != '<' && current != '>') {
+                safe.append(current);
+                index++;
+                continue;
+            }
+            int end = index;
+            while (end < text.length() && text.charAt(end) == current) {
+                end++;
+            }
+            boolean delimiter = (current == '<')
+                    ? text.regionMatches(true, end, DELIMITER_WORD, 0, DELIMITER_WORD.length())
+                    : index >= DELIMITER_WORD.length() && text.regionMatches(true, index - DELIMITER_WORD.length(),
+                            DELIMITER_WORD, 0, DELIMITER_WORD.length());
+            int kept = delimiter ? Math.min(end - index, DELIMITER_RUN - 1) : end - index;
+            for (int count = 0; count < kept; count++) {
                 safe.append(current);
             }
+            index = end;
         }
         return safe.toString();
     }

@@ -28,6 +28,7 @@ import java.util.Locale;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -39,10 +40,12 @@ import android.view.ViewGroup;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import app.hxreborn.extension.outlook.summarize.PanelStyle;
 import app.hxreborn.extension.outlook.summarize.ProviderRows;
 import app.hxreborn.extension.outlook.summarize.SummaryStrings;
+import app.hxreborn.extension.outlook.summarize.chat.ChatFailure;
 import app.hxreborn.extension.outlook.summarize.chat.LoggedRequest;
 import app.hxreborn.extension.outlook.summarize.chat.RequestKind;
 import app.hxreborn.extension.outlook.summarize.chat.RequestLog;
@@ -147,6 +150,8 @@ public final class RequestLogPage {
 
     private View clear;
 
+    private final SharedPreferences.OnSharedPreferenceChangeListener logWatcher = (changed, key) -> show();
+
     private int filter = FILTER_ALL;
 
     public RequestLogPage(PatchesMenuScreen screen, SummaryStrings strings, RequestLog log, String currentHost,
@@ -180,6 +185,18 @@ public final class RequestLogPage {
         this.clear = this.style.appBarAction(this.colors.icon(PanelStyle.clearIcon(), this.style.primaryText),
                 this.strings.logClear(), this::confirmClear);
         show();
+        body.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(View attached) {
+                RequestLogPage.this.log.watch(RequestLogPage.this.logWatcher);
+                show();
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View detached) {
+                RequestLogPage.this.log.unwatch(RequestLogPage.this.logWatcher);
+            }
+        });
         return ProviderRows.page(this.screen, this.strings.logTitle(), this.clear, body);
     }
 
@@ -407,13 +424,23 @@ public final class RequestLogPage {
     }
 
     private static boolean failedWithoutAnswer(LoggedRequest entry) {
-        return entry.failure() != null && (entry.status() <= 0 || entry.status() >= HTTP_ERROR_STATUS);
+        ChatFailure failure = entry.failure();
+        if (failure == null) {
+            return false;
+        }
+        if (entry.status() >= HTTP_ERROR_STATUS) {
+            return true;
+        }
+        return entry.status() <= 0
+                && (failure == ChatFailure.HOST_NOT_FOUND || failure == ChatFailure.CLEARTEXT_NOT_ALLOWED);
     }
 
     private void confirmClear() {
         AlertDialog confirmation = new AlertDialog.Builder(this.activity).setMessage(this.strings.logClearConfirm())
             .setPositiveButton(this.strings.logClear(), (shown, which) -> {
-                this.log.clear();
+                if (!this.log.clear()) {
+                    Toast.makeText(this.activity, this.strings.logClearFailed(), Toast.LENGTH_SHORT).show();
+                }
                 this.filter = FILTER_ALL;
                 show();
                 this.onChanged.run();
@@ -433,6 +460,7 @@ public final class RequestLogPage {
             case REGENERATE:
                 return FILTER_SUMMARIES;
             case FOLLOW_UP:
+            case REGENERATE_FOLLOW_UP:
                 return FILTER_FOLLOW_UPS;
             default:
                 return FILTER_CHECKS;
@@ -444,6 +472,7 @@ public final class RequestLogPage {
             case FOLLOW_UP:
                 return this.strings.logFollowUp();
             case REGENERATE:
+            case REGENERATE_FOLLOW_UP:
                 return this.strings.regenerate();
             case TEST_MESSAGE:
                 return this.strings.logTestMessage();

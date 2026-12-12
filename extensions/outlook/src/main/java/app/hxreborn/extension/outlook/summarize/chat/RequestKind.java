@@ -28,6 +28,8 @@ public enum RequestKind {
 
     REGENERATE(true),
 
+    REGENERATE_FOLLOW_UP(true),
+
     TEST_MESSAGE(true),
 
     MODEL_LIST(false),

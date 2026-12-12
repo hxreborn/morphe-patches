@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.outlook.summarize.chat;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import android.os.Handler;
@@ -51,7 +52,7 @@ public final class ChatRequest implements ChatProgressListener {
 
     private volatile Exchange lastExchange;
 
-    private ChatCall call;
+    private final List<ChatCall> calls = new ArrayList<>();
 
     private boolean scheduled;
 
@@ -114,7 +115,7 @@ public final class ChatRequest implements ChatProgressListener {
             found = call.listModels();
             return found;
         } finally {
-            detach();
+            detach(call);
             ChatReply failure = (found != null) ? found.failure() : null;
             this.log.record(this.kind, call.config(), exchange, failure,
                     (found != null && failure == null) ? "" : endedBy(failure));
@@ -135,7 +136,7 @@ public final class ChatRequest implements ChatProgressListener {
             reply = streamed ? call.stream(messages, this) : call.complete(messages);
             return reply;
         } finally {
-            detach();
+            detach(call);
             this.log.record(this.kind, call.config(), exchange, reply, endedBy(reply));
         }
     }
@@ -151,12 +152,12 @@ public final class ChatRequest implements ChatProgressListener {
         if (this.closed) {
             return false;
         }
-        this.call = attached;
+        this.calls.add(attached);
         return true;
     }
 
-    private synchronized void detach() {
-        this.call = null;
+    private synchronized void detach(ChatCall detached) {
+        this.calls.remove(detached);
     }
 
     public void stop() {
@@ -174,15 +175,15 @@ public final class ChatRequest implements ChatProgressListener {
     }
 
     public void close() {
-        ChatCall attached;
+        List<ChatCall> attached;
         synchronized (this) {
             this.closed = true;
-            attached = this.call;
-            this.call = null;
+            attached = new ArrayList<>(this.calls);
+            this.calls.clear();
             this.mainThread.removeCallbacks(this.deliver);
         }
-        if (attached != null) {
-            attached.cancel();
+        for (ChatCall call : attached) {
+            call.cancel();
         }
     }
 

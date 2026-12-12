@@ -86,6 +86,20 @@ public final class ConversationTest {
     }
 
     @Test
+    public void angleBracketRunsAwayFromTheMarkersStayUnchanged() {
+        // given
+        String body = "int shifted = value >>> 2;\n>>> quoted reply\nEnd " + Conversation.EMAIL_END + " <<<email";
+        Conversation conversation = new Conversation(MessageFixtures.email("Ana", "s", body, false), LANGUAGE, "");
+
+        // when
+        String request = conversation.messages().get(1).content;
+
+        // then
+        assertTrue(request.contains("int shifted = value >>> 2;\n>>> quoted reply\nEnd EMAIL>> <<email"));
+        assertEquals(request.indexOf(Conversation.EMAIL_END), request.lastIndexOf(Conversation.EMAIL_END));
+    }
+
+    @Test
     public void pendingQuestionIsSentButNotCommitted() {
         // given
         Conversation conversation = new Conversation(EMAIL, LANGUAGE, "");

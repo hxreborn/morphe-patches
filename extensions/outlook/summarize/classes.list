@@ -1,3 +1,4 @@
+app/hxreborn/extension/outlook/summarize/chat/AddressResolver
 app/hxreborn/extension/outlook/summarize/chat/ChatBackend
 app/hxreborn/extension/outlook/summarize/chat/ChatCall
 app/hxreborn/extension/outlook/summarize/chat/ChatCallFactory
@@ -8,8 +9,10 @@ app/hxreborn/extension/outlook/summarize/chat/ChatMessage
 app/hxreborn/extension/outlook/summarize/chat/ChatProgressListener
 app/hxreborn/extension/outlook/summarize/chat/ChatReply
 app/hxreborn/extension/outlook/summarize/chat/ChatRequest
+app/hxreborn/extension/outlook/summarize/chat/ConnectionOpener
 app/hxreborn/extension/outlook/summarize/chat/Conversation
 app/hxreborn/extension/outlook/summarize/chat/Exchange
+app/hxreborn/extension/outlook/summarize/chat/JsonDepth
 app/hxreborn/extension/outlook/summarize/chat/LoggedRequest
 app/hxreborn/extension/outlook/summarize/chat/ModelList
 app/hxreborn/extension/outlook/summarize/chat/ReplyAssembler
@@ -54,8 +57,10 @@ app/hxreborn/extension/outlook/summarize/settings/ModelPicker$3
 app/hxreborn/extension/outlook/summarize/settings/ProviderTextDialog
 app/hxreborn/extension/outlook/summarize/settings/ProviderTextDialog$1
 app/hxreborn/extension/outlook/summarize/settings/ProviderTextDialog$2
+app/hxreborn/extension/outlook/summarize/settings/ProviderTextDialog$3
 app/hxreborn/extension/outlook/summarize/settings/RequestLogPage
 app/hxreborn/extension/outlook/summarize/settings/RequestLogPage$1
+app/hxreborn/extension/outlook/summarize/settings/RequestLogPage$2
 app/hxreborn/extension/outlook/summarize/settings/TestConnectionDialog
 app/hxreborn/extension/outlook/summarize/settings/TestConnectionDialog$1
 app/hxreborn/extension/outlook/summarize/settings/TestConnectionDialog$2

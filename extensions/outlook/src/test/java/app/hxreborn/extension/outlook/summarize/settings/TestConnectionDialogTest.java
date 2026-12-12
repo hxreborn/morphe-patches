@@ -73,11 +73,15 @@ import static org.junit.Assert.assertTrue;
 @Config(sdk = 30)
 public final class TestConnectionDialogTest {
 
+    private static final String QUERY_SECRET = "query-secret-0123";
+
     private static final String MODEL = "model-a";
 
     private static final String API_KEY = "sk-test-0123456789";
 
     private static final String SEND_MESSAGE = "Send test message";
+
+    private static final String DURATION = "(\\d+ ms|\\d+\\.\\d s)";
 
     private static final String SHOW_DETAILS = "Request and response";
 
@@ -124,7 +128,7 @@ public final class TestConnectionDialogTest {
         open(realClient());
 
         // then
-        assertTrue(value("Server").matches("HTTP 200 in \\d+ ms"));
+        assertTrue(value("Server").matches("HTTP 200 in " + DURATION));
         assertEquals("Not checked", value("API key"));
         assertEquals("2 available", value("Models"));
         assertEquals("Available", value(MODEL));
@@ -188,6 +192,46 @@ public final class TestConnectionDialogTest {
     }
 
     @Test
+    public void deniedModelListIsReportedOnTheModelsRowUntilATestMessageAcceptsTheKey() throws JSONException {
+        // given
+        this.settings.setApiKey(API_KEY, this.settings.baseUrl());
+        this.server.respondWith(403, "{\"error\":{\"message\":\"Missing scope model.read\"}}");
+        open(realClient());
+        String keyBefore = value("API key");
+        String models = value("Models");
+        this.server.respondWith(200, completion("OK").toString());
+
+        // when
+        click(SEND_MESSAGE);
+        settle();
+
+        // then
+        assertEquals("Not checked", keyBefore);
+        assertEquals("Rejected (403)\nThe API key has no access to this model or endpoint.", models);
+        assertEquals("Accepted", value("API key"));
+        assertEquals(models, value("Models"));
+    }
+
+    @Test
+    public void keyAcceptedByATestMessageMovesAModelListRejectionToTheModelsRow() throws JSONException {
+        // given
+        this.settings.setApiKey(API_KEY, this.settings.baseUrl());
+        this.server.respondWith(401, "{\"error\":{\"message\":\"Invalid key\"}}");
+        open(realClient());
+        String keyBefore = value("API key");
+        this.server.respondWith(200, completion("OK").toString());
+
+        // when
+        click(SEND_MESSAGE);
+        settle();
+
+        // then
+        assertEquals("Rejected (401)\n" + REJECTED_KEY, keyBefore);
+        assertEquals("Accepted", value("API key"));
+        assertEquals("Rejected (401)", value("Models"));
+    }
+
+    @Test
     public void unreachableAddressSaysNoResponseWithTheFailureLine() throws IOException {
         // given
         int closedPort;
@@ -219,6 +263,58 @@ public final class TestConnectionDialogTest {
     }
 
     @Test
+    public void keyAcceptedByATestMessageIsShownWithoutAModelList() throws JSONException {
+        // given
+        this.settings.setApiKey(API_KEY, this.settings.baseUrl());
+        this.server.respondWith(404, "");
+        open(realClient());
+        this.server.respondWith(200, completion("OK").toString());
+
+        // when
+        click(SEND_MESSAGE);
+        settle();
+
+        // then
+        assertEquals("Accepted", value("API key"));
+        assertEquals("No list at this address", value("Models"));
+    }
+
+    @Test
+    public void keyRejectedByATestMessageReplacesTheModelListRejection() throws JSONException {
+        // given
+        this.settings.setApiKey(API_KEY, this.settings.baseUrl());
+        this.server.respondWith(401, "{\"error\":{\"message\":\"Invalid key\"}}");
+        open(realClient());
+        this.server.respondWith(403, "{\"error\":{\"message\":\"No access\"}}");
+
+        // when
+        click(SEND_MESSAGE);
+        settle();
+
+        // then
+        assertEquals("Rejected (403)", value("API key"));
+        assertEquals("Rejected (401)", value("Models"));
+    }
+
+    @Test
+    public void keyRejectedAgainByATestMessageKeepsTheHintOnTheReply() {
+        // given
+        this.settings.setApiKey(API_KEY, this.settings.baseUrl());
+        this.server.respondWith(401, "{\"error\":{\"message\":\"Invalid key\"}}");
+        open(realClient());
+        this.server.respondWith(401, "{\"error\":{\"message\":\"Invalid key\"}}");
+
+        // when
+        click(SEND_MESSAGE);
+        settle();
+
+        // then
+        assertEquals("Rejected (401)", value("API key"));
+        assertEquals("Rejected (401)", value("Models"));
+        assertTrue(value("Reply"), value("Reply").endsWith(REJECTED_KEY));
+    }
+
+    @Test
     public void testMessageShowsOneReplyRow() throws JSONException {
         // given
         this.server.respondWith(200, models(MODEL));
@@ -234,7 +330,7 @@ public final class TestConnectionDialogTest {
 
         // then
         String reply = value("Reply");
-        assertTrue(reply, reply.matches("OK in \\d+ ms\n15 tokens"));
+        assertTrue(reply, reply.matches("OK in " + DURATION + "\n15 tokens"));
         assertTrue(texts().contains("Send again"));
         assertFalse(sendButton().isShown());
         assertTrue(this.server.requestBody().contains(TestConnectionDialog.TEST_REQUEST));
@@ -304,6 +400,68 @@ public final class TestConnectionDialogTest {
 
         // then
         assertTrue(value("Reply").endsWith("\n142 tokens, 121 for thinking"));
+    }
+
+    @Test
+    public void replyTokensAddPromptAndCompletionWhenTheTotalIsMissing() throws JSONException {
+        // given
+        this.server.respondWith(200, models(MODEL));
+        open(realClient());
+        JSONObject usage = new JSONObject().put("prompt_tokens", 12).put("completion_tokens", 3);
+        this.server.respondWith(200, completion("OK").put("usage", usage).toString());
+
+        // when
+        click(SEND_MESSAGE);
+        settle();
+
+        // then
+        assertTrue(value("Reply").endsWith("\n15 tokens"));
+    }
+
+    @Test
+    public void laterRejectedTestMessageClearsTheAcceptedKeyUntilASuccess() throws JSONException {
+        // given
+        this.settings.setApiKey(API_KEY, this.settings.baseUrl());
+        this.server.respondWith(200, models(MODEL));
+        open(realClient());
+        this.server.respondWith(200, completion("OK").toString());
+        click(SEND_MESSAGE);
+        settle();
+        String accepted = value("API key");
+        this.server.respondWith(401, "{\"error\":{\"message\":\"Key revoked\"}}");
+
+        // when
+        click("Send again");
+        settle();
+        String rejected = value("API key");
+        this.server.respondWith(200, completion("OK").toString());
+        click("Send again");
+        settle();
+
+        // then
+        assertEquals("Accepted", accepted);
+        assertEquals("Rejected (401)", rejected);
+        assertEquals("Accepted", value("API key"));
+    }
+
+    @Test
+    public void transportFailureAfterAcceptanceKeepsTheKeyAccepted() throws JSONException {
+        // given
+        this.settings.setApiKey(API_KEY, this.settings.baseUrl());
+        this.server.respondWith(200, models(MODEL));
+        open(realClient());
+        this.server.respondWith(200, completion("OK").toString());
+        click(SEND_MESSAGE);
+        settle();
+        this.server.close();
+
+        // when
+        click("Send again");
+        settle();
+
+        // then
+        assertTrue(value("Reply").startsWith("No response"));
+        assertEquals("Accepted", value("API key"));
     }
 
     @Test
@@ -412,6 +570,34 @@ public final class TestConnectionDialogTest {
         assertTrue(copiedCheck.contains("HTTP 200 OK for " + ChatFixtures.REDACTED_KEY));
         assertTrue(copiedMessage.contains("HTTP 200 OK for " + ChatFixtures.REDACTED_KEY));
         assertFalse(copiedMessage.contains(API_KEY));
+    }
+
+    @Test
+    public void replyNeverShowsAnEchoedQueryValue() throws JSONException {
+        // given
+        this.settings.setBaseUrl(this.server.baseUrl() + "?token=" + QUERY_SECRET);
+        this.server.respondWith(200, models(MODEL));
+        open(realClient());
+        this.server.respondWith(200, completion("Token " + QUERY_SECRET).toString());
+
+        // when
+        click(SEND_MESSAGE);
+        settle();
+
+        // then
+        assertTrue(value("Reply").startsWith("Token <redacted>"));
+    }
+
+    @Test
+    public void modelMissingFromAPartialListIsNotCalledUnavailable() throws JSONException {
+        // given
+        this.server.respondWith(200, new JSONObject(models("model-b")).put("has_more", true).toString());
+
+        // when
+        open(realClient());
+
+        // then
+        assertEquals("Not in the first 1", value(MODEL));
     }
 
     @Test
