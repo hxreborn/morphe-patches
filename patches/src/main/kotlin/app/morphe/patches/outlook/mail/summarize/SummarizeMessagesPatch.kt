@@ -42,6 +42,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 
@@ -242,7 +243,46 @@ private fun publicPaletteApply(): String {
     return descriptor(apply)
 }
 
+private fun publicMethod(reference: MethodReference): String {
+    val method = classDefBy(reference.definingClass).methods.singleOrNull {
+        descriptor(it) == descriptor(reference)
+    } ?: throw PatchException("${descriptor(reference)} is missing")
+    requirePublic(reference.definingClass, descriptor(method), method.accessFlags)
+    return descriptor(method)
+}
+
+private fun MutableClass.replaceReplyStub() {
+    val (replyCall, launchCall) = MessageReplyLaunchFingerprint.instructionMatches
+    val reply = publicMethod(replyCall.instruction.getReference<MethodReference>()!!)
+    val launch = publicMethod(launchCall.instruction.getReference<MethodReference>()!!)
+    val initialBody = ComposeInitialBodyFingerprint.method
+    val bodyField = ComposeInitialBodyFingerprint.instructionMatches.single().instruction.getReference<FieldReference>()
+    val replyBodyField = ComposeReplyBodyFingerprint.instructionMatches.first().instruction.getReference<FieldReference>()
+    if (descriptor(bodyField!!) != descriptor(replyBodyField!!)) {
+        throw PatchException("$COMPOSE_INTENT_BUILDER no longer passes its initial body to a reply")
+    }
+    requirePublic(COMPOSE_INTENT_BUILDER, descriptor(initialBody), initialBody.accessFlags)
+    replaceStub(
+        "hostOpenReply",
+        5,
+        """
+            new-instance v0, $COMPOSE_INTENT_BUILDER
+            invoke-direct { v0, p0 }, ${publicConstructor(COMPOSE_INTENT_BUILDER, "Landroid/content/Context;")}
+            invoke-virtual { v0, p2 }, ${descriptor(initialBody)}
+            move-result-object v0
+            check-cast p1, $MESSAGE
+            invoke-virtual { v0, p1 }, $reply
+            move-result-object v0
+            const/4 v1, 0x0
+            invoke-static { p0, v0, v1 }, $launch
+            const/4 v0, 0x1
+            return v0
+        """,
+    )
+}
+
 private fun fillOpenMessage() = mutableClassDefBy(OPEN_MESSAGE).apply {
+    replaceReplyStub()
     replaceMessageGetterStub("hostSubject", "getSubject", STRING)
     replaceMessageGetterStub("hostFullBody", "getFullBody", STRING)
     replaceMessageGetterStub("hostTrimmedBody", "getTrimmedBody", STRING)

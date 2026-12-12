@@ -87,6 +87,8 @@
   <string name="hx_outlook_summarize_thinking_show">Show thinking</string>
   <string name="hx_outlook_summarize_thinking_hide">Hide thinking</string>
   <string name="hx_outlook_summarize_copy">Copy</string>
+  <string name="hx_outlook_summarize_use_as_reply">Use as reply</string>
+  <string name="hx_outlook_summarize_reply_failed">Couldn\'t open a reply</string>
   <string name="hx_outlook_summarize_regenerate">Regenerate</string>
   <string name="hx_outlook_ai_api_key_unreadable_for">The key saved for %1$s can no longer be read on this device. Enter it again.</string>
   <string name="hx_outlook_ai_base_url_first">A key belongs to one base URL. Set the base URL first.</string>

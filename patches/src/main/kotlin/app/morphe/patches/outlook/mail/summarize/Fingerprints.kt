@@ -21,6 +21,11 @@ private const val COLOR_PALETTE_MANAGER = "Lcom/microsoft/office/outlook/uikit/a
 private const val THEME_COLOR_OPTION = "Lcom/microsoft/office/outlook/uikit/accessibility/ThemeColorOption;"
 private const val CONTEXT = "Landroid/content/Context;"
 internal const val MESSAGE = "Lcom/microsoft/office/outlook/olmcore/model/interfaces/Message;"
+internal const val COMPOSE_INTENT_BUILDER = "Lcom/microsoft/office/outlook/compose/ComposeIntentBuilder;"
+private const val INTENT = "Landroid/content/Intent;"
+private const val STRING = "Ljava/lang/String;"
+private const val SEND_TYPE = "Lcom/microsoft/office/outlook/olmcore/enums/SendType;"
+private const val INITIAL_DATA = "Lcom/microsoft/office/outlook/compose/InitialData;"
 
 internal object MessageActionsMenuFingerprint : Fingerprint(
     filters = listOf(
@@ -141,5 +146,41 @@ internal object ReadingPaneLatestMessageFingerprint : Fingerprint(
     parameters = emptyList(),
     filters = listOf(
         fieldAccess(definingClass = READING_PANE_TOOLBAR_HOST, type = MESSAGE, opcode = Opcode.IGET_OBJECT),
+    ),
+)
+
+internal object MessageReplyLaunchFingerprint : Fingerprint(
+    definingClass = MESSAGE_ACTIONS_DIALOG,
+    name = "onMenuItemSelected",
+    returnType = "Z",
+    parameters = listOf("L", "Landroid/view/MenuItem;"),
+    filters = listOf(
+        methodCall(definingClass = COMPOSE_INTENT_BUILDER, name = "reply", parameters = listOf(MESSAGE), returnType = INTENT),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            name = "startActivityMultiWindowAware",
+            parameters = listOf(CONTEXT, INTENT, "Z"),
+            returnType = "V",
+        ),
+    ),
+)
+
+internal object ComposeInitialBodyFingerprint : Fingerprint(
+    definingClass = COMPOSE_INTENT_BUILDER,
+    name = "initialBody",
+    returnType = COMPOSE_INTENT_BUILDER,
+    parameters = listOf(STRING),
+    filters = listOf(
+        fieldAccess(definingClass = COMPOSE_INTENT_BUILDER, type = STRING, opcode = Opcode.IPUT_OBJECT),
+    ),
+)
+
+internal object ComposeReplyBodyFingerprint : Fingerprint(
+    definingClass = COMPOSE_INTENT_BUILDER,
+    returnType = INTENT,
+    parameters = listOf(MESSAGE, SEND_TYPE),
+    filters = listOf(
+        fieldAccess(definingClass = COMPOSE_INTENT_BUILDER, type = STRING, opcode = Opcode.IGET_OBJECT),
+        methodCall(definingClass = INITIAL_DATA, name = "<init>"),
     ),
 )

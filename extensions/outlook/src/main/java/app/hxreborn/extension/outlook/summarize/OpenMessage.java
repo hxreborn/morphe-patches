@@ -20,6 +20,10 @@
  */
 package app.hxreborn.extension.outlook.summarize;
 
+import android.app.Activity;
+import android.util.Log;
+
+import app.hxreborn.extension.outlook.settings.PatchSettings;
 import app.hxreborn.extension.outlook.summarize.message.MessageFields;
 import app.hxreborn.extension.outlook.summarize.message.MessageRead;
 import app.hxreborn.extension.outlook.summarize.message.MessageSource;
@@ -36,6 +40,16 @@ final class OpenMessage implements MessageFields, MessageSource {
     @Override
     public MessageRead read() {
         return MessageRead.from(this);
+    }
+
+    @Override
+    public boolean openReply(Activity activity, String body) {
+        try {
+            return hostOpenReply(activity, this.message, body);
+        } catch (RuntimeException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Reply compose failed to open");
+            return false;
+        }
     }
 
     @Override
@@ -91,6 +105,10 @@ final class OpenMessage implements MessageFields, MessageSource {
     @Override
     public String messageId() {
         return hostMessageId(this.message);
+    }
+
+    private static boolean hostOpenReply(Activity activity, Object message, String body) {
+        return false;
     }
 
     private static String hostSender(Object message) {

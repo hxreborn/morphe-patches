@@ -96,6 +96,8 @@ final class AnswerEntry {
 
     private final Button copy;
 
+    private final Button reply;
+
     private final Button regenerate;
 
     private String shownThinking = "";
@@ -138,8 +140,10 @@ final class AnswerEntry {
         this.usageLine = style.note("");
         this.actions = new WrappingRow(context);
         this.copy = style.textButton(strings.copy());
+        this.reply = style.textButton(strings.useAsReply());
         this.regenerate = style.textButton(strings.regenerate());
         this.actions.addView(this.copy, PanelStyle.wrap());
+        this.actions.addView(this.reply, PanelStyle.wrap());
         this.actions.addView(this.regenerate, PanelStyle.wrap());
         this.view.addView(this.thinkingHeader, PanelStyle.wrap());
         this.view.addView(this.thinkingBody, PanelStyle.matchWidth(0));
@@ -186,8 +190,9 @@ final class AnswerEntry {
         return this.answer.getText().toString();
     }
 
-    void showActions(Runnable copyAction, Runnable regenerateAction) {
+    void showActions(Runnable copyAction, Runnable replyAction, Runnable regenerateAction) {
         this.copy.setOnClickListener((button) -> copyAction.run());
+        this.reply.setOnClickListener((button) -> replyAction.run());
         this.regenerate.setOnClickListener((button) -> regenerateAction.run());
         this.actions.setVisibility(View.VISIBLE);
     }

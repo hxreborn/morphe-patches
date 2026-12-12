@@ -58,6 +58,7 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import app.hxreborn.extension.outlook.settings.PatchesMenu;
 import app.hxreborn.extension.outlook.summarize.PanelStyle;
@@ -580,7 +581,7 @@ public final class SummaryPanel {
         if (stopped) {
             entry.showStatus(this.strings.stopped());
         }
-        entry.showActions(() -> copy(entry), () -> regenerate(entry));
+        entry.showActions(() -> copy(entry), () -> openReply(entry), () -> regenerate(entry));
         if (entry.question == null) {
             entry.addNote(this.strings.accuracyNote());
             if (this.conversation.isEmailTruncated()) {
@@ -622,6 +623,12 @@ public final class SummaryPanel {
 
     private void copy(AnswerEntry entry) {
         PanelStyle.copy(this.activity, this.strings.action(), entry.shownText(), this.strings.copied());
+    }
+
+    private void openReply(AnswerEntry entry) {
+        if (!this.message.openReply(this.activity, entry.shownText())) {
+            Toast.makeText(this.activity, this.strings.replyFailed(), Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void discardPending() {

@@ -20,8 +20,12 @@
  */
 package app.hxreborn.extension.outlook.summarize.message;
 
+import android.app.Activity;
+
 public interface MessageSource {
 
     MessageRead read();
+
+    boolean openReply(Activity activity, String body);
 
 }

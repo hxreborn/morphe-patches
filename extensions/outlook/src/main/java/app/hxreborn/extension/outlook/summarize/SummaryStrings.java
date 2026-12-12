@@ -164,6 +164,14 @@ public final class SummaryStrings {
         return text("hx_menu_copied", "Copied");
     }
 
+    public String useAsReply() {
+        return text("hx_outlook_summarize_use_as_reply", "Use as reply");
+    }
+
+    public String replyFailed() {
+        return text("hx_outlook_summarize_reply_failed", "Couldn't open a reply");
+    }
+
     public String regenerate() {
         return text("hx_outlook_summarize_regenerate", "Regenerate");
     }

@@ -20,15 +20,21 @@
  */
 package app.hxreborn.extension.outlook.summarize;
 
+import android.app.Activity;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.outlook.summarize.message.MessageRead;
 import app.hxreborn.extension.outlook.summarize.message.MessageStatus;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 30)
@@ -41,6 +47,19 @@ public final class OpenMessageTest {
 
         // then
         assertEquals(MessageStatus.EMPTY, read.status());
+    }
+
+    @Test
+    public void unpatchedOpenMessageOpensNoReply() {
+        // given
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        // when
+        boolean opened = new OpenMessage(new Object()).openReply(activity, "Thanks, Ana.");
+
+        // then
+        assertFalse(opened);
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
     }
 
 }

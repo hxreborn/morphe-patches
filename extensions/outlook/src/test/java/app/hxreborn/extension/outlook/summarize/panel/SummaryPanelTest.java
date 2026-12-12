@@ -136,6 +136,8 @@ public final class SummaryPanelTest {
 
     private static final String COPY = "Copy";
 
+    private static final String USE_AS_REPLY = "Use as reply";
+
     private static final String REGENERATE = "Regenerate";
 
     private static final String REGENERATED = "Second take.";
@@ -1164,6 +1166,57 @@ public final class SummaryPanelTest {
     }
 
     @Test
+    public void useAsReplyOpensAReplyWithTheShownTextWithoutMarkdown() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success("**Ana** asks.", ""));
+        FixedMessage source = new FixedMessage(BODY, false, false);
+        givenPanel(source);
+
+        // when
+        click(USE_AS_REPLY);
+
+        // then
+        assertEquals(Collections.singletonList("Ana asks."), source.replies);
+        assertNotNull(source.replyActivity);
+        assertNull(ShadowToast.getLatestToast());
+    }
+
+    @Test
+    public void useAsReplyOnAFollowUpAnswerSendsThatAnswer() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+        FixedMessage source = new FixedMessage(BODY, false, false);
+        givenPanel(source);
+        this.calls.replyWith(ChatFixtures.success(ANSWER, ""));
+        ask(FIRST_QUESTION);
+
+        // when
+        lastVisible(USE_AS_REPLY).performClick();
+
+        // then
+        assertEquals(Collections.singletonList(ANSWER), source.replies);
+    }
+
+    @Test
+    public void useAsReplyShowsAToastWhenTheReplyCannotOpen() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+        FixedMessage source = new FixedMessage(BODY, false, false);
+        source.replyOpens = false;
+        givenPanel(source);
+
+        // when
+        click(USE_AS_REPLY);
+
+        // then
+        assertEquals(Collections.singletonList(SUMMARY), source.replies);
+        assertEquals("Couldn't open a reply", ShadowToast.getTextOfLatestToast());
+    }
+
+    @Test
     @Config(sdk = 33)
     public void copyLeavesTheConfirmationToTheSystemFromAndroid13() {
         // given
@@ -1386,6 +1439,17 @@ public final class SummaryPanelTest {
         return found;
     }
 
+    private View lastVisible(String text) {
+        View found = null;
+        for (View view : allViews(this.dialog.getWindow().getDecorView())) {
+            if (view instanceof TextView && text.equals(((TextView) view).getText().toString()) && isVisible(view)) {
+                found = view;
+            }
+        }
+        assertNotNull(text, found);
+        return found;
+    }
+
     private EditText questionField() {
         return (EditText) findType(this.dialog.getWindow().getDecorView(), EditText.class);
     }
@@ -1480,6 +1544,12 @@ public final class SummaryPanelTest {
 
         private final String messageId;
 
+        private final List<String> replies = new ArrayList<>();
+
+        private Activity replyActivity;
+
+        private boolean replyOpens = true;
+
         FixedMessage(String body, boolean rightsProtected, boolean failing) {
             this(body, rightsProtected, failing, null);
         }
@@ -1494,6 +1564,13 @@ public final class SummaryPanelTest {
         @Override
         public MessageRead read() {
             return MessageRead.from(this);
+        }
+
+        @Override
+        public boolean openReply(Activity activity, String body) {
+            this.replyActivity = activity;
+            this.replies.add(body);
+            return this.replyOpens;
         }
 
         @Override
