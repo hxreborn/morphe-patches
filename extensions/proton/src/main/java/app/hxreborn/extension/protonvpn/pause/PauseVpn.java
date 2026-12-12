@@ -38,6 +38,8 @@ import app.hxreborn.extension.shared.proxy.ProxyHandler;
 @SuppressWarnings("unused")
 public final class PauseVpn {
 
+    static final String NO_OPTIONS_HOST = "No screen or connection manager for the pause options";
+
     private static volatile Object connectionManager;
 
     private static volatile Object cachedClickAction;
@@ -115,7 +117,7 @@ public final class PauseVpn {
         final Activity activity = PatchContext.resumedActivity();
         final Object manager = connectionManager;
         if (activity == null || manager == null) {
-            Log.w(VpnSettings.LOG_TAG, "No screen or connection manager for the pause options");
+            Log.w(VpnSettings.LOG_TAG, NO_OPTIONS_HOST);
             return;
         }
         final Context context = activity.getApplicationContext();

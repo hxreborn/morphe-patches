@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.protonvpn.pause;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
@@ -39,6 +40,9 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.shadows.ShadowLog;
+
+import app.hxreborn.extension.protonvpn.settings.VpnSettings;
 
 @RunWith(RobolectricTestRunner.class)
 public final class PauseButtonPressTest {
@@ -53,6 +57,10 @@ public final class PauseButtonPressTest {
 
     private static final long LONG_AFTER_RELEASE_MS = 5_000L;
 
+    private static final long FRAME_MS = 16L;
+
+    private static final float WITHIN_SLOP_PX = 1f;
+
     private Activity activity;
 
     private Window window;
@@ -65,6 +73,7 @@ public final class PauseButtonPressTest {
         PauseButtonPress.attach(this.activity);
         this.window = this.activity.getWindow();
         PauseButtonPress.consumeClickAfterOptions();
+        ShadowLog.clear();
     }
 
     @Test
@@ -75,6 +84,20 @@ public final class PauseButtonPressTest {
         touch(MotionEvent.ACTION_UP, TOUCH_X);
 
         assertTrue(PauseButtonPress.consumeClickAfterOptions());
+    }
+
+    @Test
+    public void opensOptionsOnceWhileTheButtonReportsEveryMove() {
+        touchDown();
+        PauseButtonPress.onButtonTouched();
+        for (long held = 0; held < ViewConfiguration.getLongPressTimeout() * 2L; held += FRAME_MS) {
+            touch(MotionEvent.ACTION_MOVE, TOUCH_X + WITHIN_SLOP_PX);
+            PauseButtonPress.onButtonTouched();
+            waitFor(FRAME_MS);
+        }
+        touch(MotionEvent.ACTION_UP, TOUCH_X);
+
+        assertEquals(1, optionsOpenAttempts());
     }
 
     @Test
@@ -102,6 +125,7 @@ public final class PauseButtonPressTest {
         touchDown();
         PauseButtonPress.onButtonTouched();
         touch(MotionEvent.ACTION_MOVE, TOUCH_X + FAR_AWAY_PX);
+        PauseButtonPress.onButtonTouched();
         waitFor(ViewConfiguration.getLongPressTimeout() + SHORT_PRESS_MS);
         touch(MotionEvent.ACTION_UP, TOUCH_X + FAR_AWAY_PX);
 
@@ -136,6 +160,16 @@ public final class PauseButtonPressTest {
     private void touch(int action, float x) {
         this.window.getCallback()
             .dispatchTouchEvent(MotionEvent.obtain(this.downTime, SystemClock.uptimeMillis(), action, x, TOUCH_Y, 0));
+    }
+
+    private static int optionsOpenAttempts() {
+        int count = 0;
+        for (ShadowLog.LogItem item : ShadowLog.getLogsForTag(VpnSettings.LOG_TAG)) {
+            if (PauseVpn.NO_OPTIONS_HOST.equals(item.msg)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private static void waitFor(long millis) {

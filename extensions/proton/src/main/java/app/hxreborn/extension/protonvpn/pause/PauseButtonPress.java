@@ -53,6 +53,8 @@ final class PauseButtonPress implements InvocationHandler {
 
     private static boolean fingerDown;
 
+    private static boolean movedAway;
+
     private static long downTime;
 
     private static float downX;
@@ -117,6 +119,7 @@ final class PauseButtonPress implements InvocationHandler {
             case MotionEvent.ACTION_DOWN -> {
                 MAIN_THREAD.removeCallbacks(OPEN_OPTIONS);
                 fingerDown = true;
+                movedAway = false;
                 optionsOpened = false;
                 downTime = event.getDownTime();
                 downX = event.getX();
@@ -124,6 +127,7 @@ final class PauseButtonPress implements InvocationHandler {
             }
             case MotionEvent.ACTION_MOVE -> {
                 if (Math.hypot(event.getX() - downX, event.getY() - downY) > touchSlop) {
+                    movedAway = true;
                     MAIN_THREAD.removeCallbacks(OPEN_OPTIONS);
                 }
             }
@@ -140,7 +144,8 @@ final class PauseButtonPress implements InvocationHandler {
         if (buttonTouchState != null) {
             SnapshotStates.write(buttonTouchState, buttonTouchCount);
         }
-        if (fingerDown) {
+        if (fingerDown && !movedAway && !optionsOpened) {
+            MAIN_THREAD.removeCallbacks(OPEN_OPTIONS);
             MAIN_THREAD.postAtTime(OPEN_OPTIONS, downTime + ViewConfiguration.getLongPressTimeout());
         }
     }
