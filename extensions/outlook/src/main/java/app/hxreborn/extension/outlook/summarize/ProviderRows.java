@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
@@ -84,6 +85,8 @@ public final class ProviderRows {
 
     private static final String LOG_ICON = "hx_outlook_ic_request_log";
 
+    private static final String SAVED_ICON = "hx_outlook_ic_saved_summaries";
+
     private static final String BASE_URL_SETTING = "ai_provider_base_url";
 
     private static final String MODEL_SETTING = "ai_provider_model";
@@ -141,6 +144,7 @@ public final class ProviderRows {
     private final ViewTreeObserver.OnWindowFocusChangeListener focusWatcher = (focused) -> {
         if (focused) {
             showLogCount();
+            showSavedCount();
         }
     };
 
@@ -159,6 +163,8 @@ public final class ProviderRows {
     private TextView systemPromptSummary;
 
     private TextView logSummary;
+
+    private TextView savedSummary;
 
     private boolean keyUnreadable;
 
@@ -243,6 +249,9 @@ public final class ProviderRows {
         String logCount = RequestLogPage.summary(this.strings, this.backend.requestLog().size());
         rows.actionRow(card, LOG_ICON, this.strings.logTitle(), logCount, this::showRequestLog);
         this.logSummary = summaryOf(card.getChildAt(card.getChildCount() - 1), logCount);
+        String savedCount = this.strings.savedCount(this.backend.savedSummaries().size());
+        rows.actionRow(card, SAVED_ICON, this.strings.savedTitle(), savedCount, this::confirmDeleteSaved);
+        this.savedSummary = summaryOf(card.getChildAt(card.getChildCount() - 1), savedCount);
         LinearLayout.LayoutParams noteParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         noteParams.topMargin = this.screen.style().dp(NOTE_TOP_MARGIN_DP);
@@ -256,6 +265,7 @@ public final class ProviderRows {
                 ProviderRows.this.backend.requestLog().watch(ProviderRows.this.logWatcher);
                 attached.getViewTreeObserver().addOnWindowFocusChangeListener(ProviderRows.this.focusWatcher);
                 showLogCount();
+                showSavedCount();
             }
 
             @Override
@@ -453,6 +463,29 @@ public final class ProviderRows {
     private void showLogCount() {
         if (this.logSummary != null) {
             this.logSummary.setText(RequestLogPage.summary(this.strings, this.backend.requestLog().size()));
+        }
+    }
+
+    private void confirmDeleteSaved() {
+        if (this.backend.savedSummaries().size() == 0) {
+            return;
+        }
+        Activity activity = this.screen.activity();
+        AlertDialog confirmation = new AlertDialog.Builder(activity).setMessage(this.strings.savedDeleteConfirm())
+            .setPositiveButton(this.strings.savedDelete(), (shown, which) -> {
+                if (!this.backend.savedSummaries().clear()) {
+                    toast(this.strings.savedDeleteFailed());
+                }
+                showSavedCount();
+            })
+            .setNegativeButton(this.strings.cancel(), null)
+            .show();
+        new PanelStyle(activity).styleDialog(confirmation, this.screen.style());
+    }
+
+    private void showSavedCount() {
+        if (this.savedSummary != null) {
+            this.savedSummary.setText(this.strings.savedCount(this.backend.savedSummaries().size()));
         }
     }
 

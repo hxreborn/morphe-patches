@@ -69,6 +69,8 @@ import app.hxreborn.extension.outlook.summarize.chat.ChatReply;
 import app.hxreborn.extension.outlook.summarize.chat.ChatRequest;
 import app.hxreborn.extension.outlook.summarize.chat.Conversation;
 import app.hxreborn.extension.outlook.summarize.chat.RequestKind;
+import app.hxreborn.extension.outlook.summarize.chat.SavedSummaries;
+import app.hxreborn.extension.outlook.summarize.chat.SavedTurn;
 import app.hxreborn.extension.outlook.summarize.message.MessageRead;
 import app.hxreborn.extension.outlook.summarize.message.MessageSource;
 import app.hxreborn.extension.outlook.summarize.message.MessageStatus;
@@ -166,6 +168,8 @@ public final class SummaryPanel {
     private ProviderConfig config;
 
     private Conversation conversation;
+
+    private String savedKey;
 
     private AnswerEntry pending;
 
@@ -266,7 +270,11 @@ public final class SummaryPanel {
             post(requestGeneration, () -> showDestination(snapshot));
             ChatFailure blocked = ChatBackend.failureBeforeSending(snapshot);
             if (blocked != null) {
-                post(requestGeneration, () -> showReply(entry, ChatReply.failure(blocked)));
+                MessageRead read = this.message.read();
+                if (read.status() != MessageStatus.READABLE
+                        || !restoreSaved(requestGeneration, entry, read, systemPrompt, snapshot)) {
+                    post(requestGeneration, () -> showReply(entry, ChatReply.failure(blocked)));
+                }
                 return;
             }
             if (chatRequest.isClosed()) {
@@ -277,12 +285,49 @@ public final class SummaryPanel {
                 post(requestGeneration, () -> showMessageError(read.status()));
                 return;
             }
+            if (restoreSaved(requestGeneration, entry, read, systemPrompt, snapshot)) {
+                return;
+            }
             Conversation started = new Conversation(read.email(), this.replyLanguage, systemPrompt,
                     snapshot.customInstructions());
-            post(requestGeneration, () -> this.conversation = started);
+            String key = SavedSummaries.keyFor(read.email());
+            post(requestGeneration, () -> {
+                this.conversation = started;
+                this.savedKey = key;
+            });
             ChatReply reply = streamReply(snapshot, started.messages(), chatRequest);
             post(requestGeneration, () -> showReply(entry, reply));
         });
+    }
+
+    private boolean restoreSaved(int requestGeneration, AnswerEntry entry, MessageRead read, String systemPrompt,
+            ProviderConfig snapshot) {
+        String key = SavedSummaries.keyFor(read.email());
+        List<SavedTurn> saved = this.backend.savedSummaries().find(key);
+        if (saved.isEmpty()) {
+            return false;
+        }
+        Conversation restored = new Conversation(read.email(), this.replyLanguage, systemPrompt,
+                snapshot.customInstructions());
+        restored.restore(saved);
+        post(requestGeneration, () -> showSaved(entry, restored, key));
+        return true;
+    }
+
+    private void showSaved(AnswerEntry entry, Conversation restored, String key) {
+        finishRequest();
+        entry.finish();
+        this.entries.removeView(entry.view());
+        this.pending = null;
+        this.conversation = restored;
+        this.savedKey = key;
+        for (SavedTurn turn : restored.turns()) {
+            View bubble = (turn.question() != null) ? appendQuestion(turn.question()) : null;
+            AnswerEntry shown = new AnswerEntry(this.context, this.style, this.strings, turn.question(), bubble);
+            addEntry(shown);
+            showCommitted(shown, turn.answer(), "", false);
+        }
+        scrollToBottom();
     }
 
     private void restartSummary() {
@@ -423,11 +468,7 @@ public final class SummaryPanel {
         this.requestStartedAt = SystemClock.uptimeMillis();
         int requestGeneration = this.generation;
         AnswerEntry entry = new AnswerEntry(this.context, this.style, this.strings, asked, bubble);
-        LinearLayout.LayoutParams params = PanelStyle.matchWidth(0);
-        if (this.entries.getChildCount() > 0) {
-            params.topMargin = this.style.dp(ENTRY_GAP_DP);
-        }
-        this.entries.addView(entry.view(), params);
+        addEntry(entry);
         this.pending = entry;
         this.activeRequest = new ChatRequest(this.mainThread, () -> render(requestGeneration, entry),
                 this.backend.requestLog(), kind);
@@ -438,6 +479,14 @@ public final class SummaryPanel {
         updateInput();
         scrollToBottom();
         return entry;
+    }
+
+    private void addEntry(AnswerEntry entry) {
+        LinearLayout.LayoutParams params = PanelStyle.matchWidth(0);
+        if (this.entries.getChildCount() > 0) {
+            params.topMargin = this.style.dp(ENTRY_GAP_DP);
+        }
+        this.entries.addView(entry.view(), params);
     }
 
     private void render(int requestGeneration, AnswerEntry entry) {
@@ -499,6 +548,13 @@ public final class SummaryPanel {
         } else {
             this.conversation.commitAnswer(entry.question, text);
         }
+        if (this.savedKey != null) {
+            this.backend.savedSummaries().save(this.savedKey, this.conversation.turns());
+        }
+        showCommitted(entry, text, thinking, stopped);
+    }
+
+    private void showCommitted(AnswerEntry entry, String text, String thinking, boolean stopped) {
         entry.show(thinking, text);
         this.pending = null;
         this.answers.add(entry);

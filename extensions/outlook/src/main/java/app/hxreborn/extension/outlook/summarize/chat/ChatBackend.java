@@ -40,17 +40,21 @@ public final class ChatBackend {
 
     private final RequestLog requestLog;
 
+    private final SavedSummaries savedSummaries;
+
     ChatBackend(ProviderSettings settings, ChatCallFactory callFactory, Executor backgroundExecutor,
-            RequestLog requestLog) {
+            RequestLog requestLog, SavedSummaries savedSummaries) {
         this.settings = settings;
         this.callFactory = callFactory;
         this.backgroundExecutor = backgroundExecutor;
         this.requestLog = requestLog;
+        this.savedSummaries = savedSummaries;
     }
 
     public static ChatBackend forContext(Context context) {
         return new ChatBackend(new ProviderSettings(context), ChatClient::new,
-                (task) -> new Thread(task, BACKGROUND_THREAD_NAME).start(), RequestLog.forContext(context));
+                (task) -> new Thread(task, BACKGROUND_THREAD_NAME).start(), RequestLog.forContext(context),
+                SavedSummaries.forContext(context));
     }
 
     public ProviderSettings settings() {
@@ -59,6 +63,10 @@ public final class ChatBackend {
 
     public RequestLog requestLog() {
         return this.requestLog;
+    }
+
+    public SavedSummaries savedSummaries() {
+        return this.savedSummaries;
     }
 
     public ChatCall newCall(ProviderConfig config) {

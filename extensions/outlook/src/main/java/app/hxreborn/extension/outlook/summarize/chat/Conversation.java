@@ -109,6 +109,28 @@ public final class Conversation {
         this.messages.add(new ChatMessage(ChatMessage.ASSISTANT, answer));
     }
 
+    public List<SavedTurn> turns() {
+        List<SavedTurn> turns = new ArrayList<>();
+        if (!this.summarized) {
+            return turns;
+        }
+        turns.add(new SavedTurn(null, this.messages.get(FIRST_REQUEST_SIZE).content));
+        for (int index = FIRST_REQUEST_SIZE + 1; index + 1 < this.messages.size(); index += 2) {
+            turns.add(new SavedTurn(this.messages.get(index).content, this.messages.get(index + 1).content));
+        }
+        return turns;
+    }
+
+    public void restore(List<SavedTurn> turns) {
+        for (SavedTurn turn : turns) {
+            if (turn.question() == null) {
+                commitSummary(turn.answer());
+            } else {
+                commitAnswer(turn.question(), turn.answer());
+            }
+        }
+    }
+
     public String retractLastAnswer() {
         if (!this.summarized) {
             throw new IllegalStateException("There is no answer to retract");

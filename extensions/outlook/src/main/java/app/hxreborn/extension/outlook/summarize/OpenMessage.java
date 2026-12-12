@@ -88,6 +88,11 @@ final class OpenMessage implements MessageFields, MessageSource {
         return hostIsHtml(this.message);
     }
 
+    @Override
+    public String messageId() {
+        return hostMessageId(this.message);
+    }
+
     private static String hostSender(Object message) {
         return null;
     }
@@ -105,6 +110,10 @@ final class OpenMessage implements MessageFields, MessageSource {
     }
 
     private static String hostSnippet(Object message) {
+        return null;
+    }
+
+    private static String hostMessageId(Object message) {
         return null;
     }
 

@@ -75,6 +75,7 @@ import app.hxreborn.extension.outlook.summarize.chat.QueuedBackgroundExecutor;
 import app.hxreborn.extension.outlook.summarize.chat.RecordingChatCalls;
 import app.hxreborn.extension.outlook.summarize.chat.RequestKind;
 import app.hxreborn.extension.outlook.summarize.chat.RequestLog;
+import app.hxreborn.extension.outlook.summarize.chat.SavedTurn;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderFixtures;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderPreset;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderSettings;
@@ -108,6 +109,8 @@ public final class ProviderRowsTest {
     private static final int TEST_ROW = 7;
 
     private static final int LOG_ROW = 8;
+
+    private static final int SAVED_ROW = 9;
 
     private static final String HOST = "llm.example.com";
 
@@ -156,6 +159,7 @@ public final class ProviderRowsTest {
         this.preferences.edit().clear().commit();
         PatchSettings.setSummarizeMessagesWithAi(true);
         ChatFixtures.requestLog().clear();
+        ChatFixtures.savedSummaries().clear();
     }
 
     @Test
@@ -1102,6 +1106,49 @@ public final class ProviderRowsTest {
         assertEquals(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS, content.getImportantForAutofill());
         assertFalse(editor.isImportantForAutofill());
         assertNull(editor.getAutofillHints());
+    }
+
+    @Test
+    public void savedSummariesRowCountsSavedMessages() {
+        // given
+        ChatFixtures.savedSummaries().save("message:a", Collections.singletonList(new SavedTurn(null, "One.")));
+        ChatFixtures.savedSummaries().save("message:b", Collections.singletonList(new SavedTurn(null, "Two.")));
+
+        // when
+        givenRows();
+
+        // then
+        assertEquals("Saved summaries", ViewTexts.texts(this.card.getChildAt(SAVED_ROW)).get(0));
+        assertEquals("2 messages", summary(SAVED_ROW));
+    }
+
+    @Test
+    public void deletingSavedSummariesEmptiesTheStore() {
+        // given
+        ChatFixtures.savedSummaries().save("message:a", Collections.singletonList(new SavedTurn(null, "One.")));
+        givenRows();
+        TextView count = summaryView(SAVED_ROW);
+
+        // when
+        this.card.getChildAt(SAVED_ROW).performClick();
+        ShadowAlertDialog.getLatestAlertDialog().getButton(DialogInterface.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper();
+
+        // then
+        assertEquals(0, ChatFixtures.savedSummaries().size());
+        assertEquals("None saved", count.getText().toString());
+    }
+
+    @Test
+    public void privacyNoteSaysSummariesStayOnTheDevice() {
+        // when
+        givenRows();
+
+        // then
+        TextView note = (TextView) this.card.getChildAt(this.card.getChildCount() - 1);
+        assertTrue(note.getText()
+            .toString()
+            .endsWith("Summaries and answers for your last 50 messages are saved on " + "this device."));
     }
 
     @Test

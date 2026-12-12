@@ -69,6 +69,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_outlook_ic_instructions.xml",
     "hx_outlook_ic_test_connection.xml",
     "hx_outlook_ic_request_log.xml",
+    "hx_outlook_ic_saved_summaries.xml",
 )
 
 private fun hostGetter(type: String, name: String, returnType: String): String =
@@ -245,6 +246,7 @@ private fun fillOpenMessage() = mutableClassDefBy(OPEN_MESSAGE).apply {
     replaceMessageGetterStub("hostFullBody", "getFullBody", STRING)
     replaceMessageGetterStub("hostTrimmedBody", "getTrimmedBody", STRING)
     replaceMessageGetterStub("hostSnippet", "getSnippetBody", STRING)
+    replaceMessageGetterStub("hostMessageId", "getMessageID", STRING)
     replaceMessageGetterStub("hostIsHtml", "isHTML", "Z")
     replaceMessageGetterStub("hostRightsProtected", "isIRMProtected", "Z")
     replaceMessageGetterStub("hostEncrypted", "isEncrypted", "Z")

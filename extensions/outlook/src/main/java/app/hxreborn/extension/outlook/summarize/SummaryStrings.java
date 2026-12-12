@@ -510,7 +510,8 @@ public final class SummaryStrings {
     String privacyNote() {
         return text("hx_outlook_ai_privacy_note",
                 "The sender, subject and text of the message, your follow-up questions and your custom instructions "
-                        + "are sent only to the base URL you set. The API key is stored encrypted on this device.");
+                        + "are sent only to the base URL you set. The API key is stored encrypted on this device. "
+                        + "Summaries and answers for your last 50 messages are saved on this device.");
     }
 
     public String notSet() {
@@ -640,6 +641,31 @@ public final class SummaryStrings {
 
     public String logClear() {
         return text("hx_outlook_ai_log_clear", "Clear log");
+    }
+
+    String savedTitle() {
+        return text("hx_outlook_ai_saved_title", "Saved summaries");
+    }
+
+    String savedCount(int count) {
+        if (count == 0) {
+            return text("hx_outlook_ai_saved_none", "None saved");
+        }
+        return (count == 1) ? text("hx_outlook_ai_saved_one", "1 message")
+                : text("hx_outlook_ai_saved_count", "%1$d messages", count);
+    }
+
+    String savedDelete() {
+        return text("hx_outlook_ai_saved_delete", "Delete");
+    }
+
+    String savedDeleteConfirm() {
+        return text("hx_outlook_ai_saved_delete_confirm",
+                "Delete saved summaries? Messages are summarized again when you open them.");
+    }
+
+    String savedDeleteFailed() {
+        return text("hx_outlook_ai_saved_delete_failed", "Could not delete saved summaries.");
     }
 
     public String logClearConfirm() {

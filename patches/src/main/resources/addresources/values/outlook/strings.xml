@@ -69,7 +69,7 @@
   <string name="hx_outlook_ai_instructions_failed">Could not save the custom instructions.</string>
   <string name="hx_outlook_ai_test_title">Test connection</string>
   <string name="hx_outlook_ai_test_summary">Checks the base URL, API key and model without using tokens. A real test message is optional.</string>
-  <string name="hx_outlook_ai_privacy_note">The sender, subject and text of the message, your follow-up questions and your custom instructions are sent only to the base URL you set. The API key is stored encrypted on this device.</string>
+  <string name="hx_outlook_ai_privacy_note">The sender, subject and text of the message, your follow-up questions and your custom instructions are sent only to the base URL you set. The API key is stored encrypted on this device. Summaries and answers for your last 50 messages are saved on this device.</string>
   <string name="hx_outlook_ai_not_set">Not set</string>
   <string name="hx_outlook_summarize_rate_limited_second">The provider is limiting requests. Retry in 1 second.</string>
   <string name="hx_outlook_summarize_rate_limited_seconds">The provider is limiting requests. Retry in %1$d seconds.</string>
@@ -148,6 +148,13 @@
   <string name="hx_outlook_ai_log_filter_follow_ups">Follow-ups %1$d</string>
   <string name="hx_outlook_ai_log_filter_checks">Checks %1$d</string>
   <string name="hx_outlook_ai_log_clear">Clear log</string>
+  <string name="hx_outlook_ai_saved_title">Saved summaries</string>
+  <string name="hx_outlook_ai_saved_none">None saved</string>
+  <string name="hx_outlook_ai_saved_one">1 message</string>
+  <string name="hx_outlook_ai_saved_count">%1$d messages</string>
+  <string name="hx_outlook_ai_saved_delete">Delete</string>
+  <string name="hx_outlook_ai_saved_delete_confirm">Delete saved summaries? Messages are summarized again when you open them.</string>
+  <string name="hx_outlook_ai_saved_delete_failed">Could not delete saved summaries.</string>
   <string name="hx_outlook_ai_log_clear_confirm">Clear the request log? This removes every entry.</string>
   <string name="hx_outlook_ai_log_clear_failed">Could not clear the request log.</string>
   <string name="hx_outlook_ai_log_kind_summary">Summary</string>

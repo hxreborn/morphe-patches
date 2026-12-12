@@ -42,4 +42,6 @@ public interface MessageFields {
 
     boolean isHtml();
 
+    String messageId();
+
 }

@@ -299,6 +299,11 @@ public final class MessageReadTest {
             return this.html;
         }
 
+        @Override
+        public String messageId() {
+            return null;
+        }
+
         private String content(String value) {
             this.contentReads++;
             if (this.contentFailure) {

@@ -69,7 +69,8 @@ public final class MessageRead {
         if (text == null) {
             return new MessageRead(MessageStatus.EMPTY, null);
         }
-        EmailText email = new EmailText(fields.sender(), fields.subject(), text.text, text.truncated);
+        EmailText email = new EmailText(fields.sender(), fields.subject(), text.text, text.truncated,
+                fields.messageId());
         return new MessageRead(MessageStatus.READABLE, email);
     }
 

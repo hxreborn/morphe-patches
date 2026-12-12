@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executor;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import org.json.JSONException;
 import org.json.JSONTokener;
 import org.robolectric.RuntimeEnvironment;
@@ -50,11 +52,11 @@ public final class ChatFixtures {
 
     public static ChatBackend backend(ProviderSettings settings, RecordingChatCalls calls,
             Executor backgroundExecutor) {
-        return new ChatBackend(settings, calls, backgroundExecutor, requestLog());
+        return new ChatBackend(settings, calls, backgroundExecutor, requestLog(), savedSummaries());
     }
 
     public static ChatBackend backend(ProviderSettings settings, Executor backgroundExecutor) {
-        return new ChatBackend(settings, ChatClient::new, backgroundExecutor, requestLog());
+        return new ChatBackend(settings, ChatClient::new, backgroundExecutor, requestLog(), savedSummaries());
     }
 
     public static ModelList parsedModels(String json) throws JSONException {
@@ -89,6 +91,15 @@ public final class ChatFixtures {
 
     public static RequestLog requestLog() {
         return RequestLog.forContext(RuntimeEnvironment.getApplication());
+    }
+
+    public static SavedSummaries savedSummaries() {
+        return SavedSummaries.forContext(RuntimeEnvironment.getApplication());
+    }
+
+    public static SharedPreferences savedSummariesPreferences() {
+        return RuntimeEnvironment.getApplication()
+            .getSharedPreferences(SavedSummaries.PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
     public static List<RequestKind> loggedKinds() {

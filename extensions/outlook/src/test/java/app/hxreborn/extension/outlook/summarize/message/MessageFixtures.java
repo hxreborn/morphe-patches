@@ -26,7 +26,11 @@ public final class MessageFixtures {
     }
 
     public static EmailText email(String sender, String subject, String body, boolean truncated) {
-        return new EmailText(sender, subject, body, truncated);
+        return new EmailText(sender, subject, body, truncated, "");
+    }
+
+    public static EmailText email(String sender, String subject, String body, String messageId) {
+        return new EmailText(sender, subject, body, false, messageId);
     }
 
 }

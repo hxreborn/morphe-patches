@@ -61,7 +61,9 @@ import app.hxreborn.extension.outlook.summarize.chat.LoggedRequest;
 import app.hxreborn.extension.outlook.summarize.chat.QueuedBackgroundExecutor;
 import app.hxreborn.extension.outlook.summarize.chat.RecordingChatCalls;
 import app.hxreborn.extension.outlook.summarize.chat.RequestKind;
+import app.hxreborn.extension.outlook.summarize.chat.SavedSummaries;
 import app.hxreborn.extension.outlook.summarize.message.MessageFields;
+import app.hxreborn.extension.outlook.summarize.message.MessageFixtures;
 import app.hxreborn.extension.outlook.summarize.message.MessageRead;
 import app.hxreborn.extension.outlook.summarize.message.MessageSource;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderConfig;
@@ -136,6 +138,10 @@ public final class SummaryPanelTest {
 
     private static final String REGENERATED = "Second take.";
 
+    private static final String ANSWER = "Ana is the account manager.";
+
+    private static final String MESSAGE_ID = "1 2b5f-message";
+
     private SharedPreferences preferences;
 
     private ProviderSettings settings;
@@ -154,12 +160,109 @@ public final class SummaryPanelTest {
         this.calls = new RecordingChatCalls();
         this.backgroundExecutor = new QueuedBackgroundExecutor();
         ChatFixtures.requestLog().clear();
+        ChatFixtures.savedSummaries().clear();
     }
 
     @After
     public void clearSettings() {
         this.preferences.edit().clear().commit();
         ChatFixtures.requestLog().clear();
+        ChatFixtures.savedSummaries().clear();
+    }
+
+    @Test
+    public void reopenedMessageShowsTheSavedConversationWithoutARequest() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+        givenPanel(messageWithId(MESSAGE_ID));
+        this.calls.replyWith(ChatFixtures.success(ANSWER, ""));
+        ask(FIRST_QUESTION);
+        int sent = this.calls.requests.size();
+        this.dialog.dismiss();
+
+        // when
+        givenPanel(messageWithId(MESSAGE_ID));
+
+        // then
+        assertEquals(sent, this.calls.requests.size());
+        assertEquals(1, countVisible(SUMMARY));
+        assertEquals(1, countVisible(FIRST_QUESTION));
+        assertEquals(1, countVisible(ANSWER));
+        assertEquals(1, countVisible(REGENERATE));
+        assertEquals(1, countVisible(ACCURACY_NOTE));
+    }
+
+    @Test
+    public void savedSummarySurvivesAModelChange() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+        givenPanel(messageWithId(MESSAGE_ID));
+        this.dialog.dismiss();
+        this.settings.setModel("model-b");
+
+        // when
+        givenPanel(messageWithId(MESSAGE_ID));
+
+        // then
+        assertEquals(1, this.calls.requests.size());
+        assertEquals(1, countVisible(SUMMARY));
+    }
+
+    @Test
+    public void otherMessageIsSummarizedAgain() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+        givenPanel(messageWithId(MESSAGE_ID));
+        this.dialog.dismiss();
+        this.calls.replyWith(ChatFixtures.success(REGENERATED, ""));
+
+        // when
+        givenPanel(messageWithId("other-id"));
+
+        // then
+        assertEquals(2, this.calls.requests.size());
+        assertEquals(1, countVisible(REGENERATED));
+        assertEquals(0, countVisible(SUMMARY));
+    }
+
+    @Test
+    public void followUpOnSavedConversationSendsTheSavedTurns() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+        givenPanel(messageWithId(MESSAGE_ID));
+        this.dialog.dismiss();
+        givenPanel(messageWithId(MESSAGE_ID));
+
+        // when
+        ask(SECOND_QUESTION);
+
+        // then
+        List<ChatMessage> sent = this.calls.requests.get(this.calls.requests.size() - 1);
+        assertEquals(4, sent.size());
+        assertEquals(SUMMARY, ChatFixtures.content(sent.get(2)));
+        assertEquals(SECOND_QUESTION, ChatFixtures.content(sent.get(3)));
+    }
+
+    @Test
+    public void regeneratedSummaryReplacesTheSavedOne() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+        givenPanel(messageWithId(MESSAGE_ID));
+        this.dialog.dismiss();
+        givenPanel(messageWithId(MESSAGE_ID));
+        this.calls.replyWith(ChatFixtures.success(REGENERATED, ""));
+
+        // when
+        click(REGENERATE);
+        settle();
+
+        // then
+        assertEquals(REGENERATED, ChatFixtures.savedSummaries().find(savedKey()).get(0).answer());
     }
 
     @Test
@@ -928,7 +1031,7 @@ public final class SummaryPanelTest {
         }
 
         // when
-        givenPanel(message(BODY));
+        givenPanel(message(SECOND_QUESTION));
 
         // then
         assertEquals(2, firstPanel.size());
@@ -1210,6 +1313,14 @@ public final class SummaryPanelTest {
         return new FixedMessage(body, false, false);
     }
 
+    private static MessageSource messageWithId(String messageId) {
+        return new FixedMessage(BODY, false, false, messageId);
+    }
+
+    private static String savedKey() {
+        return SavedSummaries.keyFor(MessageFixtures.email("Ana <ana@example.com>", "Contract", BODY, MESSAGE_ID));
+    }
+
     private static void assertSameMessages(List<ChatMessage> expected, List<ChatMessage> actual) {
         assertEquals(expected.size(), actual.size());
         for (int index = 0; index < expected.size(); index++) {
@@ -1278,10 +1389,17 @@ public final class SummaryPanelTest {
 
         private final boolean failing;
 
+        private final String messageId;
+
         FixedMessage(String body, boolean rightsProtected, boolean failing) {
+            this(body, rightsProtected, failing, null);
+        }
+
+        FixedMessage(String body, boolean rightsProtected, boolean failing, String messageId) {
             this.body = body;
             this.rightsProtected = rightsProtected;
             this.failing = failing;
+            this.messageId = messageId;
         }
 
         @Override
@@ -1337,6 +1455,11 @@ public final class SummaryPanelTest {
         @Override
         public boolean isHtml() {
             return false;
+        }
+
+        @Override
+        public String messageId() {
+            return this.messageId;
         }
 
         private String content(String value) {

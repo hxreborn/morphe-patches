@@ -30,11 +30,14 @@ public final class EmailText {
 
     final boolean truncated;
 
-    EmailText(String sender, String subject, String body, boolean truncated) {
+    final String messageId;
+
+    EmailText(String sender, String subject, String body, boolean truncated, String messageId) {
         this.sender = (sender != null) ? sender : "";
         this.subject = (subject != null) ? subject : "";
         this.body = (body != null) ? body : "";
         this.truncated = truncated;
+        this.messageId = (messageId != null) ? messageId : "";
     }
 
     public String sender() {
@@ -51,6 +54,10 @@ public final class EmailText {
 
     public boolean isTruncated() {
         return this.truncated;
+    }
+
+    public String messageId() {
+        return this.messageId;
     }
 
 }
