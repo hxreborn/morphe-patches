@@ -51,7 +51,6 @@ internal object SelectTabFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf("I"),
     filters = listOf(
-        resourceLiteral(ResourceType.ID, "fragment_container"),
         resourceLiteral(ResourceType.ID, "navigation_choice"),
         contentBottomMargin,
     ),
