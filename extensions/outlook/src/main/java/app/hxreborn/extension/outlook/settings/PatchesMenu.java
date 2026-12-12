@@ -79,6 +79,14 @@ public final class PatchesMenu {
         return null;
     }
 
+    public static void open(Activity activity) {
+        if (activity == null || activity.isFinishing()) {
+            Log.w(PatchSettings.LOG_TAG, "No open activity to show the patches menu in");
+            return;
+        }
+        new PatchesSettingsDialog(activity).show();
+    }
+
     private static Object settingsRow() {
         return null;
     }
@@ -99,12 +107,7 @@ public final class PatchesMenu {
     }
 
     private static void show() {
-        Activity activity = PatchContext.resumedActivity();
-        if (activity == null || activity.isFinishing()) {
-            Log.w(PatchSettings.LOG_TAG, "No resumed activity to show the patches menu in");
-            return;
-        }
-        new PatchesSettingsDialog(activity).show();
+        open(PatchContext.resumedActivity());
     }
 
     private static Object proxy(Class<?> type, InvocationHandler handler) {

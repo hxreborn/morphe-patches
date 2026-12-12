@@ -39,3 +39,8 @@ internal val outlookLoadingIndicatorExtensionPatch = patch {
     dependsOn(outlookSettingsExtensionPatch, sharedLoadingIndicatorViewExtensionPatch)
     extendWith("extensions/hxreborn/outlook-loading-indicator.mpe")
 }
+
+internal val outlookSummarizeExtensionPatch = patch {
+    dependsOn(outlookSettingsExtensionPatch, sharedDimensionsExtensionPatch)
+    extendWith("extensions/hxreborn/outlook-summarize.mpe")
+}
