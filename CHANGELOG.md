@@ -1,3 +1,14 @@
+## [1.103.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.103.0-dev.4...v1.103.0-dev.5) (2026-12-12)
+
+### Bug Fixes
+
+* **Proton VPN - Pause VPN:** prefill Custom field with custom default ([81881bd](https://github.com/hxreborn/morphe-patches/commit/81881bd7cf0f1c0cd5414db79caa77021f6350eb))
+
+### New Features
+
+* **Proton VPN - Pause VPN:** show countdown notification with Resume ([3c4b304](https://github.com/hxreborn/morphe-patches/commit/3c4b304bfec7ab23010f5b8db3c32a4f95aa3360))
+* **Proton VPN - Pause VPN:** show other times while holding Pause ([1957a87](https://github.com/hxreborn/morphe-patches/commit/1957a87b9b58e55583f1e56896a372a613608146))
+
 ## [1.103.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.103.0-dev.3...v1.103.0-dev.4) (2026-12-12)
 
 ### Bug Fixes
