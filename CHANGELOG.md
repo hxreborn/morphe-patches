@@ -1,3 +1,13 @@
+## [1.104.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.1...v1.104.0-dev.2) (2026-12-12)
+
+### Bug Fixes
+
+* **Outlook - Summarize messages with AI BYOK:** connect to OpenCode Go ([fdd8488](https://github.com/hxreborn/morphe-patches/commit/fdd8488ef8005aa59c100eaa9224b9889f235a2d))
+
+### New Features
+
+* **Outlook - Summarize messages with AI BYOK:** edit system prompt ([2644543](https://github.com/hxreborn/morphe-patches/commit/2644543ed4bb299dc887d69a2872ba5bee967cdf))
+
 ## [1.104.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.103.0...v1.104.0-dev.1) (2026-12-12)
 
 ### Bug Fixes
