@@ -59,13 +59,13 @@ final class PauseDialog {
 
     private final Activity activity;
 
-    private final PauseDialogMode mode;
+    private final boolean choosingDefault;
 
     private final DurationChoice onChoice;
 
     private final PauseStrings strings;
 
-    private final PauseDefaults defaults;
+    private final PausePreferences preferences;
 
     private final int textNormColor;
 
@@ -81,41 +81,48 @@ final class PauseDialog {
 
     private CheckBox makeDefaultBox;
 
-    private PauseDialog(Activity activity, PauseDialogMode mode, DurationChoice onChoice) {
+    private PauseDialog(Activity activity, boolean choosingDefault, DurationChoice onChoice) {
         this.activity = activity;
-        this.mode = mode;
+        this.choosingDefault = choosingDefault;
         this.onChoice = onChoice;
         this.strings = new PauseStrings(activity);
-        this.defaults = new PauseDefaults(activity);
+        this.preferences = new PausePreferences(activity);
         this.textNormColor = PatchesTheme.textNorm(activity);
         this.textWeakColor = PatchesTheme.textWeak(activity);
         this.accentColor = AccentColor.getAccentColor(PatchesTheme.isDark(PatchesTheme.backgroundSecondary(activity)));
     }
 
-    static void show(Activity activity, PauseDialogMode mode, DurationChoice onChoice) {
+    static void showPause(Activity activity, DurationChoice onChoice) {
+        show(activity, false, onChoice);
+    }
+
+    static void showChooseDefault(Activity activity, DurationChoice onChoice) {
+        show(activity, true, onChoice);
+    }
+
+    private static void show(Activity activity, boolean choosingDefault, DurationChoice onChoice) {
         if (activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
-        new PauseDialog(activity, mode, onChoice).open();
+        new PauseDialog(activity, choosingDefault, onChoice).open();
     }
 
     private void open() {
-        final boolean choosingDefault = this.mode == PauseDialogMode.CHOOSE_DEFAULT;
         final LinearLayout surface = PatchesDialog.createContentLayout(this.activity);
         surface.addView(PatchesDialog.createTitle(this.activity,
-                (choosingDefault) ? this.strings.defaultTitle() : this.strings.title()));
+                (this.choosingDefault) ? this.strings.defaultTitle() : this.strings.title()));
         surface.addView(PatchesDialog.createTextView(this.activity,
-                (choosingDefault) ? this.strings.defaultHint() : this.strings.hint(), BODY_SP, this.textWeakColor),
+                (this.choosingDefault) ? this.strings.defaultHint() : this.strings.hint(), BODY_SP, this.textWeakColor),
                 topMargin(ROW_GAP_DP));
 
-        final int defaultMinutes = this.defaults.defaultMinutes();
+        final int defaultMinutes = this.preferences.defaultMinutes();
         final LinearLayout options = new LinearLayout(this.activity);
         options.setOrientation(LinearLayout.VERTICAL);
         for (int minutes : PauseDurations.PRESET_MINUTES) {
             options.addView(durationRow(minutes, minutes == defaultMinutes));
         }
-        options.addView(customRow(!PauseDurations.PRESET_MINUTES.contains(defaultMinutes)));
-        if (!choosingDefault) {
+        options.addView(customRow(defaultMinutes));
+        if (!this.choosingDefault) {
             options.addView(makeDefaultRow());
         }
         surface.addView(options, topMargin(SECTION_GAP_DP));
@@ -138,19 +145,20 @@ final class PauseDialog {
         return row;
     }
 
-    private View customRow(boolean isDefault) {
+    private View customRow(int defaultMinutes) {
+        final boolean isDefault = !PauseDurations.PRESET_MINUTES.contains(defaultMinutes);
         final LinearLayout row = optionRow(this.strings.custom(), isDefault);
-        row.addView(customInput(), new LinearLayout.LayoutParams(PatchesTheme.dpToPx(this.activity, INPUT_WIDTH_DP),
-                ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(customInput((isDefault) ? defaultMinutes : this.preferences.customMinutes()),
+                new LinearLayout.LayoutParams(PatchesTheme.dpToPx(this.activity, INPUT_WIDTH_DP),
+                        ViewGroup.LayoutParams.WRAP_CONTENT));
         this.customAction = PatchesDialog.createTextView(this.activity,
-                (this.mode == PauseDialogMode.CHOOSE_DEFAULT) ? this.strings.set() : this.strings.button(), BUTTON_SP,
-                this.accentColor);
+                (this.choosingDefault) ? this.strings.set() : this.strings.button(), BUTTON_SP, this.accentColor);
         row.addView(PatchesDialog.configureActionButton(this.activity, this.customAction, this::chooseCustom));
         row.setOnClickListener((ignored) -> this.customInput.requestFocus());
         return row;
     }
 
-    private EditText customInput() {
+    private EditText customInput(int prefilledMinutes) {
         this.customInput = new EditText(this.activity);
         this.customInput.setInputType(InputType.TYPE_CLASS_NUMBER);
         this.customInput.setImeOptions(EditorInfo.IME_ACTION_DONE);
@@ -160,9 +168,8 @@ final class PauseDialog {
         this.customInput.setHintTextColor(this.textWeakColor);
         this.customInput.setTextSize(LABEL_SP);
         this.customInput.setGravity(Gravity.END);
-        final int lastCustom = this.defaults.customMinutes();
-        if (lastCustom > 0) {
-            this.customInput.setText(String.valueOf(lastCustom));
+        if (prefilledMinutes > 0) {
+            this.customInput.setText(String.valueOf(prefilledMinutes));
         }
         PatchesTheme.tintTextInput(this.customInput, this.accentColor);
         this.customInput.setOnEditorActionListener((view, actionId, event) -> {
@@ -222,14 +229,14 @@ final class PauseDialog {
     private void chooseCustom() {
         final int minutes = PauseDurations.parseCustomMinutes(this.customInput.getText());
         if (minutes > 0) {
-            this.defaults.setCustomMinutes(minutes);
+            this.preferences.setCustomMinutes(minutes);
             choose(minutes);
         }
     }
 
     private void choose(int minutes) {
-        if (this.mode == PauseDialogMode.CHOOSE_DEFAULT || this.makeDefaultBox.isChecked()) {
-            this.defaults.setDefaultMinutes(minutes);
+        if (this.choosingDefault || this.makeDefaultBox.isChecked()) {
+            this.preferences.setDefaultMinutes(minutes);
         }
         this.dialog.dismiss();
         this.onChoice.chosen(minutes);

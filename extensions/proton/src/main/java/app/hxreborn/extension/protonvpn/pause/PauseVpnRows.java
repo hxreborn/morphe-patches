@@ -38,12 +38,12 @@ public final class PauseVpnRows {
 
     public static void add(SettingsScreen screen, List<View> rows) {
         final Activity activity = screen.activity();
-        final PauseDefaults defaults = new PauseDefaults(activity);
+        final PausePreferences preferences = new PausePreferences(activity);
         final PauseStrings strings = new PauseStrings(activity);
         rows.add(screen.choiceRow(PatchesIcons.MORE_TIME, strings.defaultTitle(),
-                strings.duration(defaults.defaultMinutes()),
-                screen.setting(PauseDefaults.DEFAULT_MINUTES_KEY, RestartPolicy.LIVE, defaults::defaultMinutes),
-                (change) -> PauseDialog.show(activity, PauseDialogMode.CHOOSE_DEFAULT, (minutes) -> {
+                strings.duration(preferences.defaultMinutes()),
+                screen.setting(PausePreferences.DEFAULT_MINUTES_KEY, RestartPolicy.LIVE, preferences::defaultMinutes),
+                (change) -> PauseDialog.showChooseDefault(activity, (minutes) -> {
                     screen.recreateContent();
                     change.changed();
                 })));

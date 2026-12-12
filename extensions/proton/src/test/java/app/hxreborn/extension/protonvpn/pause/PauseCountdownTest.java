@@ -38,7 +38,7 @@ public final class PauseCountdownTest {
     }
 
     @Test
-    public void ticksWhenTheShownSecondChanges() {
+    public void waitsUntilTheShownSecondChanges() {
         assertEquals(250L, PauseCountdown.delayToNextSecond(5_250L));
         assertEquals(1_000L, PauseCountdown.delayToNextSecond(5_000L));
     }

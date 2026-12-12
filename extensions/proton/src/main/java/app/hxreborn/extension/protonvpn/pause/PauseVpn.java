@@ -29,7 +29,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
 import android.view.HapticFeedbackConstants;
-import android.widget.Toast;
 import app.morphe.extension.shared.Utils;
 
 import app.hxreborn.extension.proton.settings.PatchContext;
@@ -105,7 +104,7 @@ public final class PauseVpn {
         }
         new PauseSchedule(context, receiverClass()).schedule(minutes, connectIntentData(connectIntent));
         disconnect(manager);
-        Toast.makeText(context, new PauseStrings(context).pausedFor(minutes), Toast.LENGTH_LONG).show();
+        Utils.showToastLong(new PauseStrings(context).pausedFor(minutes));
     }
 
     private static void onPauseClick() {
@@ -117,11 +116,11 @@ public final class PauseVpn {
         }
         final Context context = activity.getApplicationContext();
         if (!PauseButtonPress.isLongPress()) {
-            pause(context, manager, new PauseDefaults(context).defaultMinutes());
+            pause(context, manager, new PausePreferences(context).defaultMinutes());
             return;
         }
         activity.getWindow().getDecorView().performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-        PauseDialog.show(activity, PauseDialogMode.PAUSE, (minutes) -> pause(context, manager, minutes));
+        PauseDialog.showPause(activity, (minutes) -> pause(context, manager, minutes));
     }
 
     static Class<?> receiverClass() {

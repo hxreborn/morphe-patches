@@ -25,7 +25,7 @@ import android.content.SharedPreferences;
 
 import app.hxreborn.extension.proton.PatchSettings;
 
-final class PauseDefaults {
+final class PausePreferences {
 
     static final String DEFAULT_MINUTES_KEY = "vpn_pause_default_minutes";
 
@@ -33,7 +33,7 @@ final class PauseDefaults {
 
     private final SharedPreferences preferences;
 
-    PauseDefaults(Context context) {
+    PausePreferences(Context context) {
         this.preferences = context.getApplicationContext()
             .getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE);
     }

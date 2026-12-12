@@ -37,9 +37,7 @@ final class PauseButtonPress implements InvocationHandler {
 
     private static final long CLICK_AFTER_RELEASE_MS = 500L;
 
-    private static long lastReleaseTime;
-
-    private static long lastPressDuration;
+    private static long lastLongPressReleaseTime;
 
     private final Window.Callback target;
 
@@ -62,10 +60,10 @@ final class PauseButtonPress implements InvocationHandler {
     }
 
     static boolean isLongPress() {
-        final boolean releasedForThisClick = lastReleaseTime != 0L
-                && SystemClock.uptimeMillis() - lastReleaseTime <= CLICK_AFTER_RELEASE_MS;
-        lastReleaseTime = 0L;
-        return releasedForThisClick && lastPressDuration >= ViewConfiguration.getLongPressTimeout();
+        final boolean longPressReleasedForThisClick = lastLongPressReleaseTime != 0L
+                && SystemClock.uptimeMillis() - lastLongPressReleaseTime <= CLICK_AFTER_RELEASE_MS;
+        lastLongPressReleaseTime = 0L;
+        return longPressReleasedForThisClick;
     }
 
     @Override
@@ -83,10 +81,10 @@ final class PauseButtonPress implements InvocationHandler {
     private static void recordPress(MotionEvent event) {
         final int action = event.getActionMasked();
         if (action == MotionEvent.ACTION_UP) {
-            lastPressDuration = event.getEventTime() - event.getDownTime();
-            lastReleaseTime = event.getEventTime();
+            final boolean held = event.getEventTime() - event.getDownTime() >= ViewConfiguration.getLongPressTimeout();
+            lastLongPressReleaseTime = (held) ? event.getEventTime() : 0L;
         } else if (action == MotionEvent.ACTION_CANCEL) {
-            lastReleaseTime = 0L;
+            lastLongPressReleaseTime = 0L;
         }
     }
 

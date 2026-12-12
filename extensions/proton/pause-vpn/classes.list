@@ -1,11 +1,10 @@
 app/hxreborn/extension/protonvpn/pause/DurationChoice
 app/hxreborn/extension/protonvpn/pause/PauseButtonPress
 app/hxreborn/extension/protonvpn/pause/PauseCountdown
-app/hxreborn/extension/protonvpn/pause/PauseDefaults
 app/hxreborn/extension/protonvpn/pause/PauseDialog
 app/hxreborn/extension/protonvpn/pause/PauseDialog$1
-app/hxreborn/extension/protonvpn/pause/PauseDialogMode
 app/hxreborn/extension/protonvpn/pause/PauseDurations
+app/hxreborn/extension/protonvpn/pause/PausePreferences
 app/hxreborn/extension/protonvpn/pause/PauseSchedule
 app/hxreborn/extension/protonvpn/pause/PauseStrings
 app/hxreborn/extension/protonvpn/pause/PauseVpn

@@ -34,16 +34,16 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 
 @RunWith(RobolectricTestRunner.class)
-public final class PauseDefaultsTest {
+public final class PausePreferencesTest {
 
     private Context context;
 
-    private PauseDefaults defaults;
+    private PausePreferences preferences;
 
     @Before
-    public void createDefaults() {
+    public void createPreferences() {
         this.context = PatchedBuild.useApplicationContext();
-        this.defaults = new PauseDefaults(this.context);
+        this.preferences = new PausePreferences(this.context);
     }
 
     @After
@@ -53,34 +53,34 @@ public final class PauseDefaultsTest {
 
     @Test
     public void defaultsToFifteenMinutes() {
-        assertEquals(PauseDurations.DEFAULT_MINUTES, this.defaults.defaultMinutes());
+        assertEquals(PauseDurations.DEFAULT_MINUTES, this.preferences.defaultMinutes());
     }
 
     @Test
     public void keepsTheChosenDefaultAcrossInstances() {
-        this.defaults.setDefaultMinutes(45);
+        this.preferences.setDefaultMinutes(45);
 
-        final int minutes = new PauseDefaults(this.context).defaultMinutes();
+        final int minutes = new PausePreferences(this.context).defaultMinutes();
 
         assertEquals(45, minutes);
     }
 
     @Test
     public void ignoresAStoredDefaultOutsideTheAllowedRange() {
-        this.defaults.setDefaultMinutes(PauseDurations.MAX_MINUTES + 1);
+        this.preferences.setDefaultMinutes(PauseDurations.MAX_MINUTES + 1);
 
-        final int minutes = this.defaults.defaultMinutes();
+        final int minutes = this.preferences.defaultMinutes();
 
         assertEquals(PauseDurations.DEFAULT_MINUTES, minutes);
     }
 
     @Test
     public void remembersTheLastCustomMinutes() {
-        assertEquals(0, this.defaults.customMinutes());
+        assertEquals(0, this.preferences.customMinutes());
 
-        this.defaults.setCustomMinutes(7);
+        this.preferences.setCustomMinutes(7);
 
-        assertEquals(7, this.defaults.customMinutes());
+        assertEquals(7, this.preferences.customMinutes());
     }
 
 }
