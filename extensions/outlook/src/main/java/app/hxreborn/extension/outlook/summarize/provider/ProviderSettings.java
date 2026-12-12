@@ -42,6 +42,8 @@ public final class ProviderSettings {
 
     public static final int MAX_CUSTOM_INSTRUCTIONS_CHARS = 1000;
 
+    public static final int MAX_SYSTEM_PROMPT_CHARS = 4000;
+
     static final String PREFERENCES_NAME = "hx_outlook_ai_provider";
 
     private static final String BASE_URL_KEY = "base_url";
@@ -69,6 +71,8 @@ public final class ProviderSettings {
     private static final int NIBBLE_MASK = 0xF;
 
     private static final String CUSTOM_INSTRUCTIONS_KEY = "custom_instructions";
+
+    private static final String SYSTEM_PROMPT_KEY = "system_prompt";
 
     private static final String BEARER_PREFIX = "bearer ";
 
@@ -144,6 +148,10 @@ public final class ProviderSettings {
         return read(CUSTOM_INSTRUCTIONS_KEY);
     }
 
+    public String systemPrompt() {
+        return read(SYSTEM_PROMPT_KEY);
+    }
+
     public ProviderConfig readConfig() {
         String baseUrl;
         String model;
@@ -196,6 +204,24 @@ public final class ProviderSettings {
         if (!commitOrRestore(this.preferences.edit().putString(CUSTOM_INSTRUCTIONS_KEY, trimmed),
                 CUSTOM_INSTRUCTIONS_KEY)) {
             Log.w(PatchSettings.LOG_TAG, "Custom instructions could not be saved");
+            return false;
+        }
+        return true;
+    }
+
+    public boolean setSystemPrompt(String prompt) {
+        String trimmed = (prompt != null) ? prompt.trim() : "";
+        if (trimmed.length() > MAX_SYSTEM_PROMPT_CHARS) {
+            trimmed = PlainText.prefix(trimmed, MAX_SYSTEM_PROMPT_CHARS).trim();
+        }
+        SharedPreferences.Editor editor = this.preferences.edit();
+        if (trimmed.isEmpty()) {
+            editor.remove(SYSTEM_PROMPT_KEY);
+        } else {
+            editor.putString(SYSTEM_PROMPT_KEY, trimmed);
+        }
+        if (!commitOrRestore(editor, SYSTEM_PROMPT_KEY)) {
+            Log.w(PatchSettings.LOG_TAG, "System prompt could not be saved");
             return false;
         }
         return true;

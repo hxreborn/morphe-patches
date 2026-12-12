@@ -466,6 +466,49 @@ public final class ProviderSettingsTest {
     }
 
     @Test
+    public void emptySystemPromptIsStoredAsUnset() {
+        // given
+        ProviderSettings settings = new ProviderSettings(this.preferences, new ReversingCipher());
+        settings.setSystemPrompt("List three bullets.");
+
+        // when
+        boolean saved = settings.setSystemPrompt("   ");
+
+        // then
+        assertTrue(saved);
+        assertEquals("", settings.systemPrompt());
+        assertFalse(this.preferences.getAll().containsValue("List three bullets."));
+    }
+
+    @Test
+    public void failedSystemPromptWriteKeepsThePreviousPrompt() {
+        // given
+        new ProviderSettings(this.preferences, new ReversingCipher()).setSystemPrompt("List three bullets.");
+        ProviderSettings settings = new ProviderSettings(new ScriptedPreferences(this.preferences, true),
+                new ReversingCipher());
+
+        // when
+        boolean saved = settings.setSystemPrompt("Answer in one line.");
+
+        // then
+        assertFalse(saved);
+        assertEquals("List three bullets.", settings.systemPrompt());
+    }
+
+    @Test
+    public void systemPromptIsTrimmedAndCappedAtTheLimit() {
+        // given
+        ProviderSettings settings = new ProviderSettings(this.preferences, new ReversingCipher());
+        String tooLong = new String(new char[ProviderSettings.MAX_SYSTEM_PROMPT_CHARS + 50]).replace('\0', 'a');
+
+        // when
+        settings.setSystemPrompt("  " + tooLong);
+
+        // then
+        assertEquals(ProviderSettings.MAX_SYSTEM_PROMPT_CHARS, settings.systemPrompt().length());
+    }
+
+    @Test
     public void emptyCustomInstructionsTurnThemOff() {
         // given
         ProviderSettings settings = new ProviderSettings(this.preferences, new ReversingCipher());

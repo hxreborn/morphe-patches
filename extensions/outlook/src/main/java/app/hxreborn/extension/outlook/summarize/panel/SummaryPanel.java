@@ -22,7 +22,6 @@ package app.hxreborn.extension.outlook.summarize.panel;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -118,8 +117,6 @@ public final class SummaryPanel {
 
     private static final int BOTTOM_SLOP_DP = 24;
 
-    private static final String DEFAULT_REPLY_LANGUAGE = "English";
-
     private final Activity activity;
 
     private final MessageSource message;
@@ -209,7 +206,7 @@ public final class SummaryPanel {
         this.context = this.dialog.getContext();
         this.style = new PanelStyle(this.context);
         this.strings = new SummaryStrings(activity);
-        this.replyLanguage = replyLanguage();
+        this.replyLanguage = Conversation.replyLanguage();
         this.ownerLifecycle = new ActivityCallbacksAdapter() {
             @Override
             public void onActivityDestroyed(Activity destroyed) {
@@ -265,6 +262,7 @@ public final class SummaryPanel {
                 return;
             }
             ProviderConfig snapshot = this.backend.settings().readConfig().withSession(this.sessionId);
+            String systemPrompt = this.backend.settings().systemPrompt();
             post(requestGeneration, () -> showDestination(snapshot));
             ChatFailure blocked = ChatBackend.failureBeforeSending(snapshot);
             if (blocked != null) {
@@ -279,7 +277,8 @@ public final class SummaryPanel {
                 post(requestGeneration, () -> showMessageError(read.status()));
                 return;
             }
-            Conversation started = new Conversation(read.email(), this.replyLanguage, snapshot.customInstructions());
+            Conversation started = new Conversation(read.email(), this.replyLanguage, systemPrompt,
+                    snapshot.customInstructions());
             post(requestGeneration, () -> this.conversation = started);
             ChatReply reply = streamReply(snapshot, started.messages(), chatRequest);
             post(requestGeneration, () -> showReply(entry, reply));
@@ -951,11 +950,6 @@ public final class SummaryPanel {
             default:
                 return false;
         }
-    }
-
-    private static String replyLanguage() {
-        String language = Locale.getDefault().getDisplayLanguage(Locale.ENGLISH);
-        return language.isEmpty() ? DEFAULT_REPLY_LANGUAGE : language;
     }
 
 }

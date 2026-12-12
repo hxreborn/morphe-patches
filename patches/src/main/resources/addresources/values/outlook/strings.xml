@@ -57,6 +57,11 @@
   <string name="hx_outlook_ai_api_key_message">Leave it empty to keep the saved key.</string>
   <string name="hx_outlook_ai_api_key_failed">Could not store the API key on this device.</string>
   <string name="hx_outlook_ai_api_key_invalid">The key has characters that an API key cannot contain. Nothing was saved.</string>
+  <string name="hx_outlook_ai_system_prompt_title">System prompt</string>
+  <string name="hx_outlook_ai_system_prompt_message">Tells the AI how to write summaries. Your custom instructions and the email safety rules are always added after it.</string>
+  <string name="hx_outlook_ai_system_prompt_default">Default</string>
+  <string name="hx_outlook_ai_system_prompt_failed">Could not save the system prompt.</string>
+  <string name="hx_outlook_ai_reset_to_default">Reset to default</string>
   <string name="hx_outlook_ai_instructions_title">Custom instructions</string>
   <string name="hx_outlook_ai_instructions_summary">Extra directions for the AI, such as the language or length of the answer. They apply to every summary and follow-up.</string>
   <string name="hx_outlook_ai_instructions_hint">For example: Answer in Japanese. Keep it under five bullet points.</string>

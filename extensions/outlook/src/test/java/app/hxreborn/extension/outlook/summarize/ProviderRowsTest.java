@@ -70,6 +70,7 @@ import org.robolectric.shadows.ShadowToast;
 import app.hxreborn.extension.outlook.settings.PatchSettings;
 import app.hxreborn.extension.outlook.summarize.chat.ChatFailure;
 import app.hxreborn.extension.outlook.summarize.chat.ChatFixtures;
+import app.hxreborn.extension.outlook.summarize.chat.Conversation;
 import app.hxreborn.extension.outlook.summarize.chat.QueuedBackgroundExecutor;
 import app.hxreborn.extension.outlook.summarize.chat.RecordingChatCalls;
 import app.hxreborn.extension.outlook.summarize.chat.RequestKind;
@@ -100,11 +101,13 @@ public final class ProviderRowsTest {
 
     private static final int API_KEY_ROW = 4;
 
-    private static final int INSTRUCTIONS_ROW = 5;
+    private static final int SYSTEM_PROMPT_ROW = 5;
 
-    private static final int TEST_ROW = 6;
+    private static final int INSTRUCTIONS_ROW = 6;
 
-    private static final int LOG_ROW = 7;
+    private static final int TEST_ROW = 7;
+
+    private static final int LOG_ROW = 8;
 
     private static final String HOST = "llm.example.com";
 
@@ -227,6 +230,7 @@ public final class ProviderRowsTest {
         assertEquals("Not set", summary(BASE_URL_ROW));
         assertEquals("Not set", summary(MODEL_ROW));
         assertEquals("None", summary(INSTRUCTIONS_ROW));
+        assertEquals("Default", summary(SYSTEM_PROMPT_ROW));
     }
 
     @Test
@@ -892,6 +896,70 @@ public final class ProviderRowsTest {
         // then
         assertEquals("Use bullet points.", summary(INSTRUCTIONS_ROW));
         assertEquals("Use bullet points.\nKeep it short.", this.settings.customInstructions());
+    }
+
+    @Test
+    public void systemPromptOpensWithTheBuiltInPromptAndSaysDefault() {
+        // given
+        givenRows();
+        String before = summary(SYSTEM_PROMPT_ROW);
+
+        // when
+        EditText editor = openEditor(SYSTEM_PROMPT_ROW);
+
+        // then
+        assertEquals("Default", before);
+        assertEquals(Conversation.defaultSystemPrompt(Conversation.replyLanguage()), editor.getText().toString());
+        AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+        assertEquals(View.GONE, dialog.getButton(DialogInterface.BUTTON_NEUTRAL).getVisibility());
+    }
+
+    @Test
+    public void editedSystemPromptIsSavedAndSaysCustom() {
+        // given
+        givenRows();
+
+        // when
+        saveInRow(SYSTEM_PROMPT_ROW, "List three bullets.");
+
+        // then
+        assertEquals("Custom", summary(SYSTEM_PROMPT_ROW));
+        assertEquals("List three bullets.", this.settings.systemPrompt());
+    }
+
+    @Test
+    public void savingTheUnchangedBuiltInPromptKeepsItUnset() {
+        // given
+        givenRows();
+        openEditor(SYSTEM_PROMPT_ROW);
+
+        // when
+        ShadowAlertDialog.getLatestAlertDialog().getButton(DialogInterface.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper();
+
+        // then
+        assertEquals("Default", summary(SYSTEM_PROMPT_ROW));
+        assertEquals("", this.settings.systemPrompt());
+    }
+
+    @Test
+    public void resetToDefaultClearsTheSystemPrompt() {
+        // given
+        this.settings.setSystemPrompt("List three bullets.");
+        givenRows();
+        EditText editor = openEditor(SYSTEM_PROMPT_ROW);
+        String shown = editor.getText().toString();
+        Button reset = ShadowAlertDialog.getLatestAlertDialog().getButton(DialogInterface.BUTTON_NEUTRAL);
+
+        // when
+        reset.performClick();
+        ShadowLooper.idleMainLooper();
+
+        // then
+        assertEquals("List three bullets.", shown);
+        assertEquals("Reset to default", reset.getText().toString());
+        assertEquals("Default", summary(SYSTEM_PROMPT_ROW));
+        assertEquals("", this.settings.systemPrompt());
     }
 
     @Test

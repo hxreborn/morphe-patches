@@ -22,6 +22,7 @@ package app.hxreborn.extension.outlook.summarize.chat;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import app.hxreborn.extension.outlook.summarize.message.EmailText;
 import app.hxreborn.extension.outlook.summarize.message.PlainText;
@@ -36,6 +37,8 @@ public final class Conversation {
 
     static final String EMAIL_END = "EMAIL>>>";
 
+    private static final String DEFAULT_REPLY_LANGUAGE = "English";
+
     private static final int DELIMITER_RUN = 3;
 
     private static final String DELIMITER_WORD = EMAIL_START.substring(DELIMITER_RUN);
@@ -48,7 +51,7 @@ public final class Conversation {
 
     private boolean summarized;
 
-    public Conversation(EmailText email, String replyLanguage, String customInstructions) {
+    public Conversation(EmailText email, String replyLanguage, String systemPrompt, String customInstructions) {
         String body = withoutDelimiters(email.body());
         boolean cut = body.length() > MAX_BODY_CHARS;
         if (cut) {
@@ -58,7 +61,8 @@ public final class Conversation {
         if (this.emailTruncated) {
             body = body + TRUNCATION_MARKER;
         }
-        this.messages.add(new ChatMessage(ChatMessage.SYSTEM, systemPrompt(replyLanguage, customInstructions)));
+        this.messages.add(
+                new ChatMessage(ChatMessage.SYSTEM, fullSystemPrompt(replyLanguage, systemPrompt, customInstructions)));
         this.messages.add(new ChatMessage(ChatMessage.USER, firstRequest(email, body)));
     }
 
@@ -117,7 +121,12 @@ public final class Conversation {
         return this.messages.remove(this.messages.size() - 1).content;
     }
 
-    private static String systemPrompt(String replyLanguage, String customInstructions) {
+    public static String replyLanguage() {
+        String language = Locale.getDefault().getDisplayLanguage(Locale.ENGLISH);
+        return language.isEmpty() ? DEFAULT_REPLY_LANGUAGE : language;
+    }
+
+    public static String defaultSystemPrompt(String replyLanguage) {
         StringBuilder prompt = new StringBuilder();
         prompt.append("You summarize one email for the person who received it. Start with one sentence that says what ")
             .append("the email is and who sent it. Then list the key points as short bullets. If the email asks ")
@@ -128,6 +137,12 @@ public final class Conversation {
             .append(replyLanguage)
             .append(". Answer a later question in the language it is asked in. Use plain, short Markdown without ")
             .append("tables, links or images.");
+        return prompt.toString();
+    }
+
+    private static String fullSystemPrompt(String replyLanguage, String systemPrompt, String customInstructions) {
+        String edited = (systemPrompt != null) ? withoutDelimiters(systemPrompt.trim()) : "";
+        StringBuilder prompt = new StringBuilder(edited.isEmpty() ? defaultSystemPrompt(replyLanguage) : edited);
         String custom = (customInstructions != null) ? withoutDelimiters(customInstructions.trim()) : "";
         if (!custom.isEmpty()) {
             prompt.append("\n\nThe person who received the email added these instructions:\n").append(custom);
