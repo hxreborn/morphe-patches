@@ -25,6 +25,7 @@ import android.app.AlertDialog;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Looper;
+import android.widget.Button;
 import android.widget.CheckedTextView;
 import android.widget.ListView;
 
@@ -68,6 +69,18 @@ public final class MaterialDialogStyleTest {
             Assert.assertEquals(SECONDARY_TEXT,
                     choice.getCompoundDrawableTintList().getColorForState(UNCHECKED_STATE, 0));
         }
+    }
+
+    @Test
+    public void neutralActionUsesSentenceCaseAndTheAccent() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        AlertDialog dialog = new AlertDialog.Builder(activity).setNeutralButton("Clear log", null).show();
+
+        MaterialDialogStyle.apply(dialog, style(activity));
+        Button neutral = dialog.getButton(AlertDialog.BUTTON_NEUTRAL);
+
+        Assert.assertNull(neutral.getTransformationMethod());
+        Assert.assertEquals(ACCENT, neutral.getCurrentTextColor());
     }
 
     private static SettingsStyle style(Activity activity) {
