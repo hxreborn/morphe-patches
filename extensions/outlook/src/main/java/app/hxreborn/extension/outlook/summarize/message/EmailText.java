@@ -32,12 +32,19 @@ public final class EmailText {
 
     final String messageId;
 
+    final long sentAt;
+
     EmailText(String sender, String subject, String body, boolean truncated, String messageId) {
+        this(sender, subject, body, truncated, messageId, 0L);
+    }
+
+    EmailText(String sender, String subject, String body, boolean truncated, String messageId, long sentAt) {
         this.sender = (sender != null) ? sender : "";
         this.subject = (subject != null) ? subject : "";
         this.body = (body != null) ? body : "";
         this.truncated = truncated;
         this.messageId = (messageId != null) ? messageId : "";
+        this.sentAt = sentAt;
     }
 
     public String sender() {
@@ -58,6 +65,10 @@ public final class EmailText {
 
     public String messageId() {
         return this.messageId;
+    }
+
+    public long sentAt() {
+        return this.sentAt;
     }
 
 }

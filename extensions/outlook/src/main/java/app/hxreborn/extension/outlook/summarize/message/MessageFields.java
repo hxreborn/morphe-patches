@@ -44,4 +44,6 @@ public interface MessageFields {
 
     String messageId();
 
+    long sentTimestamp();
+
 }

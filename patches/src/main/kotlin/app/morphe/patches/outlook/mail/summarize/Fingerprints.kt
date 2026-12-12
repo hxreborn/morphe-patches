@@ -10,6 +10,8 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val MESSAGE_ACTIONS_MENU = "menu_message_header_actions"
@@ -26,6 +28,8 @@ private const val INTENT = "Landroid/content/Intent;"
 private const val STRING = "Ljava/lang/String;"
 private const val SEND_TYPE = "Lcom/microsoft/office/outlook/olmcore/enums/SendType;"
 private const val INITIAL_DATA = "Lcom/microsoft/office/outlook/compose/InitialData;"
+internal const val CONVERSATION_FRAGMENT = "Lcom/acompli/acompli/ui/conversation/v3/ConversationFragmentV3;"
+private const val LIST = "Ljava/util/List;"
 
 internal object MessageActionsMenuFingerprint : Fingerprint(
     filters = listOf(
@@ -182,5 +186,26 @@ internal object ComposeReplyBodyFingerprint : Fingerprint(
     filters = listOf(
         fieldAccess(definingClass = COMPOSE_INTENT_BUILDER, type = STRING, opcode = Opcode.IGET_OBJECT),
         methodCall(definingClass = INITIAL_DATA, name = "<init>"),
+    ),
+)
+
+internal object ReadingPaneMessagesFingerprint : Fingerprint(
+    definingClass = READING_PANE_TOOLBAR_HOST,
+    name = "getMessages",
+    returnType = LIST,
+    parameters = emptyList(),
+    filters = listOf(
+        fieldAccess(definingClass = READING_PANE_TOOLBAR_HOST, type = LIST, opcode = Opcode.IGET_OBJECT),
+    ),
+)
+
+internal object ConversationMessagesFingerprint : Fingerprint(
+    definingClass = CONVERSATION_FRAGMENT,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf(CONVERSATION_FRAGMENT, LIST),
+    filters = listOf(
+        string("setMessages"),
+        fieldAccess(definingClass = CONVERSATION_FRAGMENT, type = LIST, opcode = Opcode.IPUT_OBJECT),
     ),
 )

@@ -37,6 +37,7 @@ import org.json.JSONObject;
 
 import app.hxreborn.extension.outlook.settings.PatchSettings;
 import app.hxreborn.extension.outlook.summarize.message.EmailText;
+import app.hxreborn.extension.outlook.summarize.message.ThreadRead;
 
 public final class SavedSummaries {
 
@@ -55,6 +56,8 @@ public final class SavedSummaries {
     private static final String MESSAGE_SCOPE = "message:";
 
     private static final String TEXT_SCOPE = "text:";
+
+    private static final String THREAD_SCOPE = "thread:";
 
     private static final String DIGEST = "SHA-256";
 
@@ -76,6 +79,14 @@ public final class SavedSummaries {
             return MESSAGE_SCOPE + digest(email.messageId());
         }
         return TEXT_SCOPE + digest(email.sender() + "\n" + email.subject() + "\n" + email.body());
+    }
+
+    public static String keyFor(ThreadRead thread) {
+        StringBuilder identity = new StringBuilder(thread.threadId());
+        for (EmailText email : thread.emails()) {
+            identity.append('\n').append(keyFor(email));
+        }
+        return THREAD_SCOPE + digest(identity.toString());
     }
 
     static String digest(String text) {

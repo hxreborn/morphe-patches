@@ -28,4 +28,8 @@ public interface MessageSource {
 
     boolean openReply(Activity activity, String body);
 
+    boolean hasThread();
+
+    ThreadRead readThread();
+
 }

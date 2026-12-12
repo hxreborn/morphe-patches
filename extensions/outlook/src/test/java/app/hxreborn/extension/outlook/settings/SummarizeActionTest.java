@@ -162,7 +162,7 @@ public final class SummarizeActionTest {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
 
         // when
-        SummarizeAction.open(activity, null);
+        SummarizeAction.openFromDialog(activity, null, null);
 
         // then
         assertTrue(ViewTexts.latestDialogTexts().contains(STILL_LOADING));
@@ -171,7 +171,7 @@ public final class SummarizeActionTest {
     @Test
     public void opensNoPanelWithoutAnActivity() {
         // when
-        SummarizeAction.open(null, new Object());
+        SummarizeAction.openFromDialog(null, new Object(), new Object());
 
         // then
         assertNull(ShadowDialog.getLatestDialog());

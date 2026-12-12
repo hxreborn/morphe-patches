@@ -96,6 +96,14 @@ public final class SummaryStrings {
                 usage.promptTokens(), usage.completionTokens());
     }
 
+    public String threadTruncatedNote() {
+        return text("hx_outlook_summarize_thread_truncated_note", "Only part of this long thread was sent.");
+    }
+
+    public String threadChip() {
+        return text("hx_outlook_summarize_chip_thread", "Summarize thread");
+    }
+
     public String actionItemsChip() {
         return text("hx_outlook_summarize_chip_action_items", "Action items");
     }

@@ -20,6 +20,10 @@
  */
 package app.hxreborn.extension.outlook.summarize;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
@@ -50,8 +54,32 @@ public final class SummarizeAction {
 
     public Object invoke(Object clicked) {
         Activity activity = (clicked instanceof View) ? activityOf(((View) clicked).getContext()) : null;
-        open(activity, sheetMessage(this.sheetHost));
+        open(activity, sheetMessage(this.sheetHost), sheetThread(this.sheetHost));
         return null;
+    }
+
+    private static List<Object> sheetThread(Object sheetHost) {
+        try {
+            List<?> platformMessages = sheetMessages(sheetHost);
+            if (platformMessages == null) {
+                return Collections.emptyList();
+            }
+            List<Object> thread = new ArrayList<>(platformMessages.size());
+            for (Object platformMessage : platformMessages) {
+                Object message = olmMessage(platformMessage);
+                if (message != null) {
+                    thread.add(message);
+                }
+            }
+            return thread;
+        } catch (RuntimeException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Reading the reading pane thread failed");
+            return Collections.emptyList();
+        }
+    }
+
+    private static List<Object> loadedThread(List<?> messages) {
+        return (messages != null) ? new ArrayList<>(messages) : Collections.emptyList();
     }
 
     static Activity activityOf(Context context) {
@@ -82,13 +110,24 @@ public final class SummarizeAction {
         return item != null && id != 0 && item.getItemId() == id;
     }
 
-    public static void open(Activity activity, Object message) {
+    public static void openFromDialog(Activity activity, Object message, Object dialog) {
+        List<Object> thread;
+        try {
+            thread = loadedThread(dialogThread(dialog));
+        } catch (RuntimeException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Reading the conversation thread failed");
+            thread = Collections.emptyList();
+        }
+        open(activity, message, thread);
+    }
+
+    private static void open(Activity activity, Object message, List<Object> thread) {
         if (activity == null || activity.isFinishing()) {
             Log.w(PatchSettings.LOG_TAG, "Summary panel has no activity to open in");
             return;
         }
         try {
-            SummaryPanel.show(activity, (message != null) ? new OpenMessage(message) : null);
+            SummaryPanel.show(activity, (message != null) ? new OpenMessage(message, thread) : null);
         } catch (RuntimeException ex) {
             Log.w(PatchSettings.LOG_TAG, "Summary panel failed to open");
         }
@@ -103,6 +142,18 @@ public final class SummarizeAction {
     }
 
     private static Object sheetMessage(Object sheetHost) {
+        return null;
+    }
+
+    private static List<?> sheetMessages(Object sheetHost) {
+        return null;
+    }
+
+    private static Object olmMessage(Object platformMessage) {
+        return null;
+    }
+
+    private static List<?> dialogThread(Object dialog) {
         return null;
     }
 

@@ -67,6 +67,7 @@ import app.hxreborn.extension.outlook.summarize.message.MessageFields;
 import app.hxreborn.extension.outlook.summarize.message.MessageFixtures;
 import app.hxreborn.extension.outlook.summarize.message.MessageRead;
 import app.hxreborn.extension.outlook.summarize.message.MessageSource;
+import app.hxreborn.extension.outlook.summarize.message.ThreadRead;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderConfig;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderFixtures;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderSettings;
@@ -146,6 +147,14 @@ public final class SummaryPanelTest {
 
     private static final String MESSAGE_ID = "1 2b5f-message";
 
+    private static final String THREAD_CHIP = "Summarize thread";
+
+    private static final String THREAD_SUMMARY = "Ana asked for the contract and Ben sent it.";
+
+    private static final String REPLY_BODY = "Signed and sent back.";
+
+    private static final String PROTECTED_BODY = "Protected text";
+
     private SharedPreferences preferences;
 
     private ProviderSettings settings;
@@ -172,6 +181,84 @@ public final class SummaryPanelTest {
         this.preferences.edit().clear().commit();
         ChatFixtures.requestLog().clear();
         ChatFixtures.savedSummaries().clear();
+    }
+
+    @Test
+    public void singleMessageOffersNoThreadChip() {
+        // when
+        givenSummarized();
+
+        // then
+        assertEquals(0, countVisible(THREAD_CHIP));
+    }
+
+    @Test
+    public void threadChipSendsEveryReadableMessageOldestFirst() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+        givenPanel(threadMessage());
+        this.calls.replyWith(ChatFixtures.success(THREAD_SUMMARY, ""));
+
+        // when
+        click(THREAD_CHIP);
+        settle();
+
+        // then
+        List<ChatMessage> sent = this.calls.requests.get(this.calls.requests.size() - 1);
+        assertEquals(2, sent.size());
+        String request = ChatFixtures.content(sent.get(1));
+        assertTrue(request.startsWith("Summarize this email thread."));
+        assertTrue(request.indexOf(BODY) < request.indexOf(REPLY_BODY));
+        assertTrue(request.contains("From: Ben <ben@example.com>"));
+        assertFalse(request.contains(PROTECTED_BODY));
+        assertEquals(1, countVisible(THREAD_SUMMARY));
+        assertEquals(1, countVisible(THREAD_CHIP));
+    }
+
+    @Test
+    public void followUpAfterThreadSummaryAsksAboutTheThread() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+        givenPanel(threadMessage());
+        this.calls.replyWith(ChatFixtures.success(THREAD_SUMMARY, ""));
+        click(THREAD_CHIP);
+        settle();
+        this.calls.replyWith(ChatFixtures.success(ANSWER, ""));
+
+        // when
+        ask(FIRST_QUESTION);
+
+        // then
+        List<ChatMessage> sent = this.calls.requests.get(this.calls.requests.size() - 1);
+        assertEquals(4, sent.size());
+        assertTrue(ChatFixtures.content(sent.get(1)).startsWith("Summarize this email thread."));
+        assertEquals(THREAD_SUMMARY, ChatFixtures.content(sent.get(2)));
+        assertEquals(FIRST_QUESTION, ChatFixtures.content(sent.get(3)));
+    }
+
+    @Test
+    public void reopenedThreadSummaryComesBackWithoutARequest() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success(SUMMARY, ""));
+        givenPanel(threadMessage());
+        this.calls.replyWith(ChatFixtures.success(THREAD_SUMMARY, ""));
+        click(THREAD_CHIP);
+        settle();
+        int sent = this.calls.requests.size();
+        this.dialog.dismiss();
+        givenPanel(threadMessage());
+
+        // when
+        click(THREAD_CHIP);
+        settle();
+
+        // then
+        assertEquals(sent, this.calls.requests.size());
+        assertEquals(1, countVisible(SUMMARY));
+        assertEquals(1, countVisible(THREAD_SUMMARY));
     }
 
     @Test
@@ -1470,6 +1557,13 @@ public final class SummaryPanelTest {
         return new FixedMessage(BODY, false, false, messageId);
     }
 
+    private static MessageSource threadMessage() {
+        return new FixedMessage(BODY, false, false, MESSAGE_ID,
+                Arrays.asList(MessageFixtures.threadMessage("Ben <ben@example.com>", REPLY_BODY, "reply-id", 2_000L),
+                        MessageFixtures.protectedThreadMessage("protected-id", 1_500L),
+                        MessageFixtures.threadMessage("Ana <ana@example.com>", BODY, MESSAGE_ID, 1_000L)));
+    }
+
     private static String savedKey() {
         return SavedSummaries.keyFor(MessageFixtures.email("Ana <ana@example.com>", "Contract", BODY, MESSAGE_ID));
     }
@@ -1544,6 +1638,8 @@ public final class SummaryPanelTest {
 
         private final String messageId;
 
+        private final List<MessageFields> thread;
+
         private final List<String> replies = new ArrayList<>();
 
         private Activity replyActivity;
@@ -1555,10 +1651,16 @@ public final class SummaryPanelTest {
         }
 
         FixedMessage(String body, boolean rightsProtected, boolean failing, String messageId) {
+            this(body, rightsProtected, failing, messageId, Collections.emptyList());
+        }
+
+        FixedMessage(String body, boolean rightsProtected, boolean failing, String messageId,
+                List<MessageFields> thread) {
             this.body = body;
             this.rightsProtected = rightsProtected;
             this.failing = failing;
             this.messageId = messageId;
+            this.thread = thread;
         }
 
         @Override
@@ -1571,6 +1673,16 @@ public final class SummaryPanelTest {
             this.replyActivity = activity;
             this.replies.add(body);
             return this.replyOpens;
+        }
+
+        @Override
+        public boolean hasThread() {
+            return this.thread.size() > 1;
+        }
+
+        @Override
+        public ThreadRead readThread() {
+            return ThreadRead.from("thread-1", this.thread);
         }
 
         @Override
@@ -1626,6 +1738,11 @@ public final class SummaryPanelTest {
         @Override
         public String messageId() {
             return this.messageId;
+        }
+
+        @Override
+        public long sentTimestamp() {
+            return 0L;
         }
 
         private String content(String value) {

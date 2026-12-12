@@ -70,7 +70,7 @@ public final class MessageRead {
             return new MessageRead(MessageStatus.EMPTY, null);
         }
         EmailText email = new EmailText(fields.sender(), fields.subject(), text.text, text.truncated,
-                fields.messageId());
+                fields.messageId(), fields.sentTimestamp());
         return new MessageRead(MessageStatus.READABLE, email);
     }
 

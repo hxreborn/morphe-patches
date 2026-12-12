@@ -55,6 +55,7 @@ private const val DRAWABLE_IMAGE = "Lcom/microsoft/office/outlook/platform/sdk/D
 private const val MESSAGE_IMPL = "Lcom/microsoft/office/outlook/platform/contracts/mail/MessageImpl;"
 private const val WEAK_REFERENCE = "Ljava/lang/ref/WeakReference;"
 private const val OBJECT = "Ljava/lang/Object;"
+private const val FRAGMENT = "Landroidx/fragment/app/Fragment;"
 private const val SUMMARIZE_ACTION_TITLE = "hx_outlook_summarize_action"
 private const val RECIPIENT = "Lcom/microsoft/office/outlook/olmcore/model/interfaces/Recipient;"
 private const val STRING = "Ljava/lang/String;"
@@ -138,6 +139,8 @@ private fun addSummarizeSheetEntry(icon: Int, title: Int) {
     requirePublic(READING_PANE_ACTION_HOST, descriptor(toolbarGetter), toolbarGetter.accessFlags)
     requirePublic(READING_PANE_TOOLBAR_HOST, descriptor(latestMessage), latestMessage.accessFlags)
     val toOlm = hostGetter(MESSAGE_IMPL, "toOlm", MESSAGE)
+    val messagesGetter = ReadingPaneMessagesFingerprint.method
+    requirePublic(READING_PANE_TOOLBAR_HOST, descriptor(messagesGetter), messagesGetter.accessFlags)
     val snapshot = publicConstructor(
         ACTION_SHEET_ENTRY_SNAPSHOT,
         "ILcom/microsoft/office/outlook/platform/sdk/Image;I$STRING$STRING",
@@ -215,6 +218,39 @@ private fun addSummarizeSheetEntry(icon: Int, title: Int) {
                 return-object v0
             """,
         )
+        replaceStub(
+            "sheetMessages",
+            3,
+            """
+                check-cast p0, $READING_PANE_ACTION_HOST
+                invoke-virtual { p0 }, ${descriptor(toolbarGetter)}
+                move-result-object v0
+                instance-of v1, v0, $READING_PANE_TOOLBAR_HOST
+                if-eqz v1, :none
+                check-cast v0, $READING_PANE_TOOLBAR_HOST
+                invoke-virtual { v0 }, ${descriptor(messagesGetter)}
+                move-result-object v0
+                return-object v0
+                :none
+                const/4 v0, 0x0
+                return-object v0
+            """,
+        )
+        replaceStub(
+            "olmMessage",
+            3,
+            """
+                instance-of v1, p0, $MESSAGE_IMPL
+                if-eqz v1, :none
+                check-cast p0, $MESSAGE_IMPL
+                invoke-virtual { p0 }, $toOlm
+                move-result-object v0
+                return-object v0
+                :none
+                const/4 v0, 0x0
+                return-object v0
+            """,
+        )
     }
     val instructions = entries.method.implementation!!.instructions.toList()
     val returnIndex = instructions.indexOfLast { it.opcode == Opcode.RETURN_OBJECT }
@@ -233,6 +269,32 @@ private fun addSummarizeSheetEntry(icon: Int, title: Int) {
             invoke-interface { v$listRegister, t1, t0 }, Ljava/util/List;->add(I$OBJECT)V
             :stock_entries
             nop
+        """,
+    )
+}
+
+private fun addDialogThreadReader() {
+    val messagesField = ConversationMessagesFingerprint.instructionMatches.last().instruction
+        .getReference<FieldReference>()!!
+    val field = classDefBy(CONVERSATION_FRAGMENT).fields.single {
+        it.name == messagesField.name && it.type == messagesField.type
+    }
+    requirePublic(CONVERSATION_FRAGMENT, descriptor(messagesField), field.accessFlags)
+    mutableClassDefBy(SUMMARIZE_ACTION).replaceStub(
+        "dialogThread",
+        2,
+        """
+            check-cast p0, $FRAGMENT
+            invoke-virtual { p0 }, ${hostGetter(FRAGMENT, "getParentFragment", FRAGMENT)}
+            move-result-object p0
+            instance-of v0, p0, $CONVERSATION_FRAGMENT
+            if-eqz v0, :none
+            check-cast p0, $CONVERSATION_FRAGMENT
+            iget-object p0, p0, ${descriptor(messagesField)}
+            return-object p0
+            :none
+            const/4 p0, 0x0
+            return-object p0
         """,
     )
 }
@@ -293,6 +355,17 @@ private fun fillOpenMessage() = mutableClassDefBy(OPEN_MESSAGE).apply {
     replaceMessageGetterStub("hostEncrypted", "isEncrypted", "Z")
     replaceMessageGetterStub("hostSignedOrEncrypted", "isSignedOrEncrypted", "Z")
     replaceMessageGetterStub("hostSmimeUnpacked", "isSmimeUnpacked", "Z")
+    replaceMessageGetterStub("hostThreadId", "getThreadID", STRING)
+    replaceStub(
+        "hostSentTimestamp",
+        3,
+        """
+            check-cast p0, $MESSAGE
+            invoke-interface {p0}, ${hostGetter(MESSAGE, "getSentTimestamp", "J")}
+            move-result-wide v0
+            return-wide v0
+        """,
+    )
     replaceStub(
         "hostSender",
         2,
@@ -338,6 +411,7 @@ val summarizeMessagesPatch: Patch = patch(
         addSummarizeMenuItem()
         mutableClassDefBy(SUMMARIZE_ACTION).methods.single { it.name == "itemId" }.returnEarly(itemId)
         fillOpenMessage()
+        addDialogThreadReader()
         addSummarizeSheetEntry(resourceId(ResourceType.DRAWABLE, SUMMARIZE_ITEM_ICON).toInt(), titleId)
         mutableClassDefBy(PANEL_STYLE).apply {
             replaceResourceIdStubs(ResourceType.STYLE, mapOf("sheetTheme" to "Theme.Outlook.BottomSheetDialog"))
@@ -400,7 +474,7 @@ val summarizeMessagesPatch: Patch = patch(
                     invoke-virtual { t1 }, ${descriptor(activityGetter)}
                     move-result-object t0
                     iget-object t2, t1, ${descriptor(messageField)}
-                    invoke-static { t0, t2 }, $SUMMARIZE_ACTION->open(Landroid/app/Activity;Ljava/lang/Object;)V
+                    invoke-static { t0, t2, t1 }, $SUMMARIZE_ACTION->openFromDialog(Landroid/app/Activity;$OBJECT$OBJECT)V
                     invoke-virtual { t1 }, ${descriptor(dismiss)}
                     const/4 t0, 0x1
                     return t0

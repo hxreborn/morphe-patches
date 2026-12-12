@@ -20,12 +20,15 @@
  */
 package app.hxreborn.extension.outlook.summarize.chat;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
 import app.hxreborn.extension.outlook.summarize.message.EmailText;
 import app.hxreborn.extension.outlook.summarize.message.PlainText;
+import app.hxreborn.extension.outlook.summarize.message.ThreadRead;
 
 public final class Conversation {
 
@@ -36,6 +39,12 @@ public final class Conversation {
     static final String EMAIL_START = "<<<EMAIL";
 
     static final String EMAIL_END = "EMAIL>>>";
+
+    static final String EARLIER_LEFT_OUT = "[Earlier messages left out]\n\n";
+
+    static final String MESSAGE_SEPARATOR = "\n\n---\n\n";
+
+    static final String DATE_PATTERN = "yyyy-MM-dd HH:mm Z";
 
     private static final String DEFAULT_REPLY_LANGUAGE = "English";
 
@@ -49,6 +58,8 @@ public final class Conversation {
 
     private final boolean emailTruncated;
 
+    private final boolean thread;
+
     private boolean summarized;
 
     public Conversation(EmailText email, String replyLanguage, String systemPrompt, String customInstructions) {
@@ -61,9 +72,70 @@ public final class Conversation {
         if (this.emailTruncated) {
             body = body + TRUNCATION_MARKER;
         }
+        this.thread = false;
         this.messages.add(
                 new ChatMessage(ChatMessage.SYSTEM, fullSystemPrompt(replyLanguage, systemPrompt, customInstructions)));
         this.messages.add(new ChatMessage(ChatMessage.USER, firstRequest(email, body)));
+    }
+
+    private Conversation(String request, boolean truncated, String replyLanguage, String systemPrompt,
+            String customInstructions) {
+        this.emailTruncated = truncated;
+        this.thread = true;
+        this.messages.add(
+                new ChatMessage(ChatMessage.SYSTEM, fullSystemPrompt(replyLanguage, systemPrompt, customInstructions)));
+        this.messages.add(new ChatMessage(ChatMessage.USER, request));
+    }
+
+    public static Conversation forThread(ThreadRead thread, String replyLanguage, String systemPrompt,
+            String customInstructions) {
+        List<EmailText> emails = thread.emails();
+        SimpleDateFormat dates = new SimpleDateFormat(DATE_PATTERN, Locale.ROOT);
+        int budget = MAX_BODY_CHARS - EARLIER_LEFT_OUT.length();
+        List<String> kept = new ArrayList<>();
+        int length = 0;
+        boolean truncated = false;
+        for (int index = emails.size() - 1; index >= 0; index--) {
+            EmailText email = emails.get(index);
+            String block = threadBlock(email, dates);
+            int added = block.length() + (kept.isEmpty() ? 0 : MESSAGE_SEPARATOR.length());
+            if (length + added > budget) {
+                if (kept.isEmpty()) {
+                    kept.add(PlainText.prefix(block, budget) + TRUNCATION_MARKER);
+                    truncated = true;
+                }
+                break;
+            }
+            kept.add(0, block);
+            length += added;
+            truncated = truncated || email.isTruncated();
+        }
+        StringBuilder body = new StringBuilder();
+        if (kept.size() < emails.size()) {
+            truncated = true;
+            body.append(EARLIER_LEFT_OUT);
+        }
+        for (int index = 0; index < kept.size(); index++) {
+            if (index > 0) {
+                body.append(MESSAGE_SEPARATOR);
+            }
+            body.append(kept.get(index));
+        }
+        String request = "Summarize this email thread. The messages are oldest first, each with its sender and "
+                + "date.\n\n" + EMAIL_START + "\n" + body + "\n" + EMAIL_END;
+        return new Conversation(request, truncated, replyLanguage, systemPrompt, customInstructions);
+    }
+
+    private static String threadBlock(EmailText email, SimpleDateFormat dates) {
+        StringBuilder block = new StringBuilder("From: ").append(withoutDelimiters(email.sender()));
+        if (email.sentAt() > 0) {
+            block.append("\nDate: ").append(dates.format(new Date(email.sentAt())));
+        }
+        return block.append("\nSubject: ")
+            .append(withoutDelimiters(email.subject()))
+            .append("\n\n")
+            .append(withoutDelimiters(email.body()))
+            .toString();
     }
 
     public List<ChatMessage> messages() {
@@ -91,6 +163,10 @@ public final class Conversation {
 
     public boolean isEmailTruncated() {
         return this.emailTruncated;
+    }
+
+    public boolean isThread() {
+        return this.thread;
     }
 
     public void commitSummary(String summary) {

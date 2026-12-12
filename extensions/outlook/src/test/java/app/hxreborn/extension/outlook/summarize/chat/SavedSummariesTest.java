@@ -31,6 +31,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.outlook.summarize.message.MessageFixtures;
+import app.hxreborn.extension.outlook.summarize.message.ThreadRead;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
@@ -121,6 +122,29 @@ public final class SavedSummariesTest {
         assertEquals(first, same);
         assertNotEquals(first, other);
         assertTrue(first.startsWith("text:"));
+    }
+
+    @Test
+    public void threadKeyChangesWhenAReplyArrives() {
+        // given
+        ThreadRead thread = ThreadRead.from("thread-1",
+                Arrays.asList(MessageFixtures.threadMessage(SENDER, BODY, "id-1", 1L),
+                        MessageFixtures.threadMessage(SENDER, "Sent.", "id-2", 2L)));
+        ThreadRead same = ThreadRead.from("thread-1",
+                Arrays.asList(MessageFixtures.threadMessage(SENDER, BODY, "id-1", 1L),
+                        MessageFixtures.threadMessage(SENDER, "Sent.", "id-2", 2L)));
+        ThreadRead replied = ThreadRead.from("thread-1",
+                Arrays.asList(MessageFixtures.threadMessage(SENDER, BODY, "id-1", 1L),
+                        MessageFixtures.threadMessage(SENDER, "Sent.", "id-2", 2L),
+                        MessageFixtures.threadMessage(SENDER, "Thanks.", "id-3", 3L)));
+
+        // when
+        String key = SavedSummaries.keyFor(thread);
+
+        // then
+        assertTrue(key.startsWith("thread:"));
+        assertEquals(key, SavedSummaries.keyFor(same));
+        assertNotEquals(key, SavedSummaries.keyFor(replied));
     }
 
     @Test

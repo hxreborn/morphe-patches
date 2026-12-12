@@ -304,6 +304,11 @@ public final class MessageReadTest {
             return null;
         }
 
+        @Override
+        public long sentTimestamp() {
+            return 0L;
+        }
+
         private String content(String value) {
             this.contentReads++;
             if (this.contentFailure) {

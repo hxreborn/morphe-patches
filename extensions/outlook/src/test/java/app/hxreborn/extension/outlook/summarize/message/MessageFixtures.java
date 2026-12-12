@@ -33,4 +33,16 @@ public final class MessageFixtures {
         return new EmailText(sender, subject, body, false, messageId);
     }
 
+    public static EmailText email(String sender, String body, String messageId, long sentAt) {
+        return new EmailText(sender, "Contract", body, false, messageId, sentAt);
+    }
+
+    public static MessageFields threadMessage(String sender, String body, String messageId, long sentAt) {
+        return new ThreadMessage(sender, body, messageId, sentAt, false);
+    }
+
+    public static MessageFields protectedThreadMessage(String messageId, long sentAt) {
+        return new ThreadMessage("Ana <ana@example.com>", "Protected text", messageId, sentAt, true);
+    }
+
 }

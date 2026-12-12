@@ -13,6 +13,8 @@
   <string name="hx_outlook_summarize_answer_ready">Answer ready</string>
   <string name="hx_outlook_summarize_accuracy_note">AI can be wrong. Each answer uses your provider\'s tokens.</string>
   <string name="hx_outlook_summarize_truncated_note">Only the first part of this long message was sent.</string>
+  <string name="hx_outlook_summarize_thread_truncated_note">Only part of this long thread was sent.</string>
+  <string name="hx_outlook_summarize_chip_thread">Summarize thread</string>
   <string name="hx_outlook_summarize_chip_action_items">Action items</string>
   <string name="hx_outlook_summarize_question_action_items">What do I need to do, and by when?</string>
   <string name="hx_outlook_summarize_chip_deadlines">Deadlines</string>

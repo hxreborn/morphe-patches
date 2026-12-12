@@ -20,6 +20,10 @@
  */
 package app.hxreborn.extension.outlook.summarize;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import android.app.Activity;
 import android.util.Log;
 
@@ -27,14 +31,20 @@ import app.hxreborn.extension.outlook.settings.PatchSettings;
 import app.hxreborn.extension.outlook.summarize.message.MessageFields;
 import app.hxreborn.extension.outlook.summarize.message.MessageRead;
 import app.hxreborn.extension.outlook.summarize.message.MessageSource;
+import app.hxreborn.extension.outlook.summarize.message.ThreadRead;
 
 @SuppressWarnings("unused")
 final class OpenMessage implements MessageFields, MessageSource {
 
+    private static final int MIN_THREAD_SIZE = 2;
+
     private final Object message;
 
-    OpenMessage(Object message) {
+    private final List<Object> thread;
+
+    OpenMessage(Object message, List<Object> thread) {
         this.message = message;
+        this.thread = thread;
     }
 
     @Override
@@ -50,6 +60,43 @@ final class OpenMessage implements MessageFields, MessageSource {
             Log.w(PatchSettings.LOG_TAG, "Reply compose failed to open");
             return false;
         }
+    }
+
+    @Override
+    public boolean hasThread() {
+        if (this.thread.size() < MIN_THREAD_SIZE) {
+            return false;
+        }
+        try {
+            String id = hostMessageId(this.message);
+            if (id == null || id.isEmpty()) {
+                return false;
+            }
+            for (Object threadMessage : this.thread) {
+                if (id.equals(hostMessageId(threadMessage))) {
+                    return true;
+                }
+            }
+        } catch (RuntimeException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Thread membership check failed");
+        }
+        return false;
+    }
+
+    @Override
+    public ThreadRead readThread() {
+        List<OpenMessage> fields = new ArrayList<>(this.thread.size());
+        for (Object threadMessage : this.thread) {
+            fields.add(new OpenMessage(threadMessage, Collections.emptyList()));
+        }
+        String threadId;
+        try {
+            threadId = hostThreadId(this.message);
+        } catch (RuntimeException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Reading the thread id failed");
+            threadId = null;
+        }
+        return ThreadRead.from(threadId, fields);
     }
 
     @Override
@@ -107,6 +154,11 @@ final class OpenMessage implements MessageFields, MessageSource {
         return hostMessageId(this.message);
     }
 
+    @Override
+    public long sentTimestamp() {
+        return hostSentTimestamp(this.message);
+    }
+
     private static boolean hostOpenReply(Activity activity, Object message, String body) {
         return false;
     }
@@ -133,6 +185,14 @@ final class OpenMessage implements MessageFields, MessageSource {
 
     private static String hostMessageId(Object message) {
         return null;
+    }
+
+    private static String hostThreadId(Object message) {
+        return null;
+    }
+
+    private static long hostSentTimestamp(Object message) {
+        return 0L;
     }
 
     private static boolean hostIsHtml(Object message) {

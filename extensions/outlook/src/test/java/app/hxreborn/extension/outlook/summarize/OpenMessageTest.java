@@ -20,6 +20,9 @@
  */
 package app.hxreborn.extension.outlook.summarize;
 
+import java.util.Arrays;
+import java.util.Collections;
+
 import android.app.Activity;
 
 import org.junit.Test;
@@ -43,7 +46,7 @@ public final class OpenMessageTest {
     @Test
     public void unpatchedOpenMessageReadsAsEmpty() {
         // when
-        MessageRead read = new OpenMessage(new Object()).read();
+        MessageRead read = new OpenMessage(new Object(), Collections.emptyList()).read();
 
         // then
         assertEquals(MessageStatus.EMPTY, read.status());
@@ -55,11 +58,22 @@ public final class OpenMessageTest {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
 
         // when
-        boolean opened = new OpenMessage(new Object()).openReply(activity, "Thanks, Ana.");
+        boolean opened = new OpenMessage(new Object(), Collections.emptyList()).openReply(activity, "Thanks, Ana.");
 
         // then
         assertFalse(opened);
         assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+    }
+
+    @Test
+    public void unpatchedOpenMessageOffersNoThread() {
+        // given
+        Object message = new Object();
+        OpenMessage open = new OpenMessage(message, Arrays.asList(message, new Object()));
+
+        // then
+        assertFalse(open.hasThread());
+        assertEquals(MessageStatus.EMPTY, open.readThread().status());
     }
 
 }

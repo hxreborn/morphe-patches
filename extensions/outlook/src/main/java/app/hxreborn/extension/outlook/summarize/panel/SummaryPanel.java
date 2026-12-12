@@ -76,6 +76,7 @@ import app.hxreborn.extension.outlook.summarize.chat.TokenUsage;
 import app.hxreborn.extension.outlook.summarize.message.MessageRead;
 import app.hxreborn.extension.outlook.summarize.message.MessageSource;
 import app.hxreborn.extension.outlook.summarize.message.MessageStatus;
+import app.hxreborn.extension.outlook.summarize.message.ThreadRead;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderConfig;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderEndpoint;
 import app.hxreborn.extension.outlook.summarize.provider.QuickPrompt;
@@ -173,6 +174,10 @@ public final class SummaryPanel {
     private Conversation conversation;
 
     private String savedKey;
+
+    private Button threadChip;
+
+    private boolean threadMode;
 
     private AnswerEntry pending;
 
@@ -274,8 +279,8 @@ public final class SummaryPanel {
             ChatFailure blocked = ChatBackend.failureBeforeSending(snapshot);
             if (blocked != null) {
                 MessageRead read = this.message.read();
-                if (read.status() != MessageStatus.READABLE
-                        || !restoreSaved(requestGeneration, entry, read, systemPrompt, snapshot)) {
+                if (read.status() != MessageStatus.READABLE || !restoreSaved(requestGeneration, entry,
+                        SavedSummaries.keyFor(read.email()), newConversation(read, systemPrompt, snapshot))) {
                     post(requestGeneration, () -> showReply(entry, ChatReply.failure(blocked), TokenUsage.NONE));
                 }
                 return;
@@ -288,34 +293,94 @@ public final class SummaryPanel {
                 post(requestGeneration, () -> showMessageError(read.status()));
                 return;
             }
-            if (restoreSaved(requestGeneration, entry, read, systemPrompt, snapshot)) {
+            String key = SavedSummaries.keyFor(read.email());
+            Conversation started = newConversation(read, systemPrompt, snapshot);
+            if (restoreSaved(requestGeneration, entry, key, started)) {
                 return;
             }
-            Conversation started = new Conversation(read.email(), this.replyLanguage, systemPrompt,
-                    snapshot.customInstructions());
-            String key = SavedSummaries.keyFor(read.email());
-            post(requestGeneration, () -> {
-                this.conversation = started;
-                this.savedKey = key;
-            });
+            post(requestGeneration, () -> useConversation(started, key));
             ChatReply reply = streamReply(snapshot, started.messages(), chatRequest);
             TokenUsage usage = TokenUsage.of(chatRequest.lastExchange());
             post(requestGeneration, () -> showReply(entry, reply, usage));
         });
     }
 
-    private boolean restoreSaved(int requestGeneration, AnswerEntry entry, MessageRead read, String systemPrompt,
-            ProviderConfig snapshot) {
-        String key = SavedSummaries.keyFor(read.email());
+    private Conversation newConversation(MessageRead read, String systemPrompt, ProviderConfig snapshot) {
+        return new Conversation(read.email(), this.replyLanguage, systemPrompt, snapshot.customInstructions());
+    }
+
+    private void summarizeThread() {
+        if (this.running || this.dismissed || !isReady()) {
+            return;
+        }
+        discardPending();
+        appendQuestion(this.strings.threadChip());
+        Conversation previous = this.conversation;
+        String previousKey = this.savedKey;
+        this.threadMode = true;
+        this.threadChip.setVisibility(View.GONE);
+        this.conversation = null;
+        this.savedKey = null;
+        startThreadSummary(previous, previousKey);
+    }
+
+    private void startThreadSummary(Conversation previous, String previousKey) {
+        AnswerEntry entry = beginTurn(null, null, RequestKind.SUMMARY);
+        int requestGeneration = this.generation;
+        ChatRequest chatRequest = this.activeRequest;
+        ProviderConfig snapshot = this.config;
+        this.backend.runInBackground(() -> {
+            if (chatRequest.isClosed()) {
+                return;
+            }
+            String systemPrompt = this.backend.settings().systemPrompt();
+            ThreadRead thread = this.message.readThread();
+            if (thread.status() != MessageStatus.READABLE) {
+                post(requestGeneration, () -> {
+                    if (previous != null) {
+                        leaveThread(previous, previousKey);
+                    }
+                    showMessageError(thread.status());
+                });
+                return;
+            }
+            String key = SavedSummaries.keyFor(thread);
+            Conversation started = Conversation.forThread(thread, this.replyLanguage, systemPrompt,
+                    snapshot.customInstructions());
+            if (restoreSaved(requestGeneration, entry, key, started)) {
+                return;
+            }
+            post(requestGeneration, () -> useConversation(started, key));
+            ChatReply reply = streamReply(snapshot, started.messages(), chatRequest);
+            TokenUsage usage = TokenUsage.of(chatRequest.lastExchange());
+            post(requestGeneration, () -> showReply(entry, reply, usage));
+        });
+    }
+
+    private void leaveThread(Conversation previous, String previousKey) {
+        this.threadMode = false;
+        this.threadChip.setVisibility(View.VISIBLE);
+        this.conversation = previous;
+        this.savedKey = previousKey;
+    }
+
+    private boolean restoreSaved(int requestGeneration, AnswerEntry entry, String key, Conversation fresh) {
         List<SavedTurn> saved = this.backend.savedSummaries().find(key);
         if (saved.isEmpty()) {
             return false;
         }
-        Conversation restored = new Conversation(read.email(), this.replyLanguage, systemPrompt,
-                snapshot.customInstructions());
-        restored.restore(saved);
-        post(requestGeneration, () -> showSaved(entry, restored, saved, key));
+        fresh.restore(saved);
+        post(requestGeneration, () -> showSaved(entry, fresh, saved, key));
         return true;
+    }
+
+    private void useConversation(Conversation started, String key) {
+        this.conversation = started;
+        this.savedKey = key;
+        for (AnswerEntry answer : this.answers) {
+            answer.setRegenerateVisible(false);
+        }
+        this.answers.clear();
     }
 
     private void showSaved(AnswerEntry entry, Conversation restored, List<SavedTurn> saved, String key) {
@@ -323,8 +388,7 @@ public final class SummaryPanel {
         entry.finish();
         this.entries.removeView(entry.view());
         this.pending = null;
-        this.conversation = restored;
-        this.savedKey = key;
+        useConversation(restored, key);
         for (SavedTurn turn : saved) {
             View bubble = (turn.question() != null) ? appendQuestion(turn.question()) : null;
             AnswerEntry shown = new AnswerEntry(this.context, this.style, this.strings, turn.question(), bubble);
@@ -338,11 +402,13 @@ public final class SummaryPanel {
         if (this.running || this.dismissed) {
             return;
         }
-        if (this.conversation == null) {
+        if (this.conversation != null) {
+            requestTurn(null, null, RequestKind.SUMMARY);
+        } else if (this.threadMode) {
+            startThreadSummary(null, null);
+        } else {
             startSummary();
-            return;
         }
-        requestTurn(null, null, RequestKind.SUMMARY);
     }
 
     private void ask(String text) {
@@ -585,7 +651,8 @@ public final class SummaryPanel {
         if (entry.question == null) {
             entry.addNote(this.strings.accuracyNote());
             if (this.conversation.isEmailTruncated()) {
-                entry.addNote(this.strings.truncatedNote());
+                entry.addNote(this.conversation.isThread() ? this.strings.threadTruncatedNote()
+                        : this.strings.truncatedNote());
             }
         }
         updateInput();
@@ -854,6 +921,11 @@ public final class SummaryPanel {
         addSuggestion(this.strings.translateChip(), this.strings.translateQuestion(this.replyLanguage));
         for (QuickPrompt prompt : this.backend.settings().quickPrompts()) {
             addSuggestion(prompt.label(), prompt.text());
+        }
+        if (this.message != null && this.message.hasThread()) {
+            this.threadChip = this.style.chip(this.strings.threadChip());
+            this.threadChip.setOnClickListener((view) -> summarizeThread());
+            this.suggestions.addView(this.threadChip, PanelStyle.wrap());
         }
         this.suggestions.setVisibility(View.GONE);
         LinearLayout.LayoutParams suggestionParams = PanelStyle.matchWidth(0);

@@ -28,6 +28,7 @@ app/hxreborn/extension/outlook/summarize/message/MessageRead
 app/hxreborn/extension/outlook/summarize/message/MessageSource
 app/hxreborn/extension/outlook/summarize/message/MessageStatus
 app/hxreborn/extension/outlook/summarize/message/PlainText
+app/hxreborn/extension/outlook/summarize/message/ThreadRead
 app/hxreborn/extension/outlook/summarize/OpenMessage
 app/hxreborn/extension/outlook/summarize/panel/AnswerEntry
 app/hxreborn/extension/outlook/summarize/panel/MarkdownText
