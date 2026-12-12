@@ -1,3 +1,9 @@
+## [1.104.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.2...v1.104.0-dev.3) (2026-12-12)
+
+### Bug Fixes
+
+* **Proton VPN - Pause VPN:** show other times once per hold ([66741ca](https://github.com/hxreborn/morphe-patches/commit/66741cac2fef5df9a8df3690f23dc3407cfc8b72))
+
 ## [1.104.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.1...v1.104.0-dev.2) (2026-12-12)
 
 ### Bug Fixes
