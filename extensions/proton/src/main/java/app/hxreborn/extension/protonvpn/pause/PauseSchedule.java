@@ -62,6 +62,7 @@ final class PauseSchedule {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         setAlarm(SystemClock.elapsedRealtime() + delay, pending);
         preferences().edit().putLong(RESUME_AT_KEY, resumeAt).commit();
+        new PauseNotification(this.context).show(resumeAt, pending);
         return resumeAt;
     }
 
@@ -74,6 +75,7 @@ final class PauseSchedule {
             pending.cancel();
         }
         preferences().edit().remove(RESUME_AT_KEY).commit();
+        new PauseNotification(this.context).cancel();
     }
 
     long resumeAt() {

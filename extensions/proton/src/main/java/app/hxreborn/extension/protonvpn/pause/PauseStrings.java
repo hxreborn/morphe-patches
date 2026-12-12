@@ -99,6 +99,18 @@ final class PauseStrings {
                 DateUtils.formatElapsedTime(PauseCountdown.secondsLeft(millisLeft)));
     }
 
+    String notificationTitle() {
+        return text("hx_protonvpn_pause_notification_title", "VPN paused");
+    }
+
+    String notificationText() {
+        return text("hx_protonvpn_pause_notification_text", "Reconnects when the timer runs out.");
+    }
+
+    String resume() {
+        return text("hx_protonvpn_pause_resume", "Resume");
+    }
+
     private String text(String name, String english, Object... arguments) {
         return MenuStrings.text(this.context, name, english, arguments);
     }

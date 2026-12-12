@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.all.misc.resources.addAppResources
@@ -23,6 +24,7 @@ import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.markPatchApplied
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.forwardStub
+import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.adoptChild
 import com.android.tools.smali.dexlib2.Opcode
@@ -37,11 +39,13 @@ private const val ON_RECEIVE =
     "$PAUSE_VPN->onReceive(Ljava/lang/Object;Landroid/content/Context;Landroid/content/Intent;)V"
 private const val SNAPSHOT_STATES = "Lapp/hxreborn/extension/protonvpn/pause/SnapshotStates;"
 private const val PAUSE_BUTTON_PRESS = "Lapp/hxreborn/extension/protonvpn/pause/PauseButtonPress;"
+private const val PAUSE_NOTIFICATION = "Lapp/hxreborn/extension/protonvpn/pause/PauseNotification;"
 private const val PAUSE_VPN_ROWS = "Lapp/hxreborn/extension/protonvpn/pause/PauseVpnRows;"
 private const val PREPARE_PAUSE_BUTTON = "$PAUSE_VPN->preparePauseButton()Ljava/lang/String;"
 private const val CONNECT_LABEL = "$PAUSE_VPN->connectLabel(Ljava/lang/String;)Ljava/lang/String;"
 private const val CLICK_ACTION = "$PAUSE_VPN->clickAction(Ljava/lang/Class;)Ljava/lang/Object;"
 private const val PAUSE_BUTTON_MODIFIER = "$PAUSE_VPN->pauseButtonModifier(Ljava/lang/Object;)Ljava/lang/Object;"
+private const val PAUSED_NOTIFICATION_ICON = "ic_vpn_status_disconnected"
 private const val USE_EXACT_ALARM_PERMISSION = "android.permission.USE_EXACT_ALARM"
 private const val SCHEDULE_EXACT_ALARM_PERMISSION = "android.permission.SCHEDULE_EXACT_ALARM"
 private const val LAST_SCHEDULE_EXACT_ALARM_SDK = "32"
@@ -340,7 +344,8 @@ private fun addSnapshotStates() {
 val pauseVpnPatch: Patch = patch(
     name = "Pause VPN",
     description = "Adds a Pause button to the connection card. A tap disconnects for the default time, and holding it " +
-        "shows other times. The VPN reconnects to the same location when the time is up.",
+        "shows other times. A notification counts down to the reconnect and has a Resume button. The VPN reconnects " +
+        "to the same location when the time is up.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)
     dependsOn(patchesSettingsPatch, protonPauseVpnExtensionPatch, addResourcesPatch)
@@ -352,6 +357,10 @@ val pauseVpnPatch: Patch = patch(
         addPauseButton()
         addSnapshotStates()
         addManagerHooks()
+        mutableClassDefBy(PAUSE_NOTIFICATION).replaceResourceIdStubs(
+            ResourceType.DRAWABLE,
+            mapOf("smallIcon" to PAUSED_NOTIFICATION_ICON),
+        )
         forwardStub(VPN_SETTINGS_CLASS, "addPauseVpnRows", PAUSE_VPN_ROWS)
     }
 }
