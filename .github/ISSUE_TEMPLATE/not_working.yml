@@ -706,12 +706,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
-        - "1.103.0"
+        - "1.104.0-dev.1"
         - "1.103.0-dev.6"
         - "1.103.0-dev.5"
         - "1.103.0-dev.4"
         - "1.103.0-dev.3"
-        - "1.103.0-dev.2"
+        - "1.103.0"
         - "Older than these"
         # /generated
     validations:
@@ -1321,6 +1321,7 @@ body:
         - "Outlook \u00b7 Open email templates"
         - "Outlook \u00b7 Remove inbox ads"
         - "Outlook \u00b7 Select multiple search results"
+        - "Outlook \u00b7 Summarize messages with AI (BYOK)"
         - "OverPeak \u00b7 Max skills"
         - "OverPeak \u00b7 Play offline"
         - "OverPeak \u00b7 Remove ads"
@@ -1662,6 +1663,7 @@ body:
         - "Shotsy - GLP-1 Tracker \u00b7 GmsCore support"
         - "Shotsy - GLP-1 Tracker \u00b7 Unlock premium"
         - "Showly \u00b7 AMOLED dark theme"
+        - "Showly \u00b7 Disable analytics"
         - "Showly \u00b7 Floating navigation bar"
         - "Showly \u00b7 Unlock premium"
         - "SHTTPS Marketless \u00b7 Unlock PLUS"

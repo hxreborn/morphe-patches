@@ -19,7 +19,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <a href="#-disclaimer"><picture><source media="(min-width: 768px)" srcset=".github/readme/disclaimer.svg" width="298" height="79"><img src=".github/readme/disclaimer.svg" width="42%" alt="Disclaimer"></picture></a>&nbsp;<a href="#-license"><picture><source media="(min-width: 768px)" srcset=".github/readme/license.svg" width="298" height="79"><img src=".github/readme/license.svg" width="42%" alt="License"></picture></a>
 </p>
 
-<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
+<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
 <!-- INDEX_END -->
 
 </div>
@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.103.0](https://github.com/hxreborn/morphe-patches/releases/tag/v1.103.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**761 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.104.0-dev.1](https://github.com/hxreborn/morphe-patches/releases/tag/v1.104.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**763 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -47,7 +47,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <td align="center" valign="top" width="100"><a href="PATCHES.md#proton-pass-protonandroidpass"><img src="https://publicmetadata.co.uk/proton.android.pass" width="40" height="40" align="top" alt=""><br>Proton Pass</a><br><sub>11&nbsp;patches</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>11&nbsp;patches</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>12&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#bereal-comberealft"><img src="https://publicmetadata.co.uk/com.bereal.ft" width="40" height="40" align="top" alt=""><br>BeReal</a><br><sub>22&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>33&nbsp;patches</sub></td>
 </tr>
@@ -58,8 +58,8 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>4&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>2&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>3&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>12&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>2&nbsp;new&nbsp;patches<br>8&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#localsend-orglocalsendlocalsend_app"><img src="https://publicmetadata.co.uk/org.localsend.localsend_app" width="40" height="40" align="top" alt=""><br>LocalSend</a><br><sub>11&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>2&nbsp;fixed</sub></td>
 </tr>
 <tr>
@@ -225,7 +225,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 147 | <img src="https://publicmetadata.co.uk/com.one4studio.one4home" width="24" height="24" align="top" alt=""> [**One4Home Launcher**](PATCHES.md#one4home-launcher-comone4studioone4home) | 1 | `0.5.239`, `0.5.278` | [`com.one4studio.one4home`](https://play.google.com/store/apps/details?id=com.one4studio.one4home) |
 | 148 | <img src="https://publicmetadata.co.uk/com.withopal.opal" width="24" height="24" align="top" alt=""> [**Opal**](PATCHES.md#opal-comwithopalopal) | 2 | `4.21.1`, `4.22.0` | [`com.withopal.opal`](https://play.google.com/store/apps/details?id=com.withopal.opal) |
 | 149 | <img src="https://publicmetadata.co.uk/com.piyush.music" width="24" height="24" align="top" alt=""> [**Oto Music**](PATCHES.md#oto-music-compiyushmusic) | 1 | `5.1.8` | [`com.piyush.music`](https://play.google.com/store/apps/details?id=com.piyush.music) |
-| 150 | <img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="24" height="24" align="top" alt=""> [**Outlook**](PATCHES.md#outlook-commicrosoftofficeoutlook) | 11 | `5.2645.1`&nbsp;+1 | [`com.microsoft.office.ou…`](https://play.google.com/store/apps/details?id=com.microsoft.office.outlook "com.microsoft.office.outlook") |
+| 150 | <img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="24" height="24" align="top" alt=""> [**Outlook**](PATCHES.md#outlook-commicrosoftofficeoutlook) | 12 | `5.2645.1`&nbsp;+1 | [`com.microsoft.office.ou…`](https://play.google.com/store/apps/details?id=com.microsoft.office.outlook "com.microsoft.office.outlook") |
 | 151 | <img src="https://publicmetadata.co.uk/com.rusergames.overpeak" width="24" height="24" align="top" alt=""> [**OverPeak**](PATCHES.md#overpeak-comrusergamesoverpeak) | 9 | `0.71` | [`com.rusergames.overpeak`](https://play.google.com/store/apps/details?id=com.rusergames.overpeak) |
 | 152 | <img src="https://publicmetadata.co.uk/com.patreon.android" width="24" height="24" align="top" alt=""> [**Patreon**](PATCHES.md#patreon-compatreonandroid) | 8 | `126.48.0.15`&nbsp;+1 | [`com.patreon.android`](https://play.google.com/store/apps/details?id=com.patreon.android) |
 | 153 | <img src="https://publicmetadata.co.uk/com.emanuelef.remote_capture" width="24" height="24" align="top" alt=""> [**PCAPdroid**](PATCHES.md#pcapdroid-comemanuelefremote_capture) | 1 | `2.0.5` | [`com.emanuelef.remote_ca…`](https://play.google.com/store/apps/details?id=com.emanuelef.remote_capture "com.emanuelef.remote_capture") |
@@ -276,7 +276,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 198 | <img src="https://publicmetadata.co.uk/com.serializdmobile" width="24" height="24" align="top" alt=""> [**Serializd**](PATCHES.md#serializd-comserializdmobile) | 3 | `1.1002`, `1.1003` | [`com.serializdmobile`](https://play.google.com/store/apps/details?id=com.serializdmobile) |
 | 199 | <img src="https://publicmetadata.co.uk/com.triovent.datingapp" width="24" height="24" align="top" alt=""> [**Sheytoon**](PATCHES.md#sheytoon-comtrioventdatingapp) | 1 | `6.8` | [`com.triovent.datingapp`](https://play.google.com/store/apps/details?id=com.triovent.datingapp) |
 | 200 | <img src="https://publicmetadata.co.uk/com.shotsy.app" width="24" height="24" align="top" alt=""> [**Shotsy - GLP-1…**](PATCHES.md#shotsy---glp-1-tracker-comshotsyapp "Shotsy - GLP-1 Tracker") | 2 | `2.9.0` | [`com.shotsy.app`](https://play.google.com/store/apps/details?id=com.shotsy.app) |
-| 201 | <img src="https://publicmetadata.co.uk/com.michaldrabik.showly2" width="24" height="24" align="top" alt=""> [**Showly**](PATCHES.md#showly-commichaldrabikshowly2) | 3 | `3.72.0`, `3.73.0` | [`com.michaldrabik.showly2`](https://play.google.com/store/apps/details?id=com.michaldrabik.showly2) |
+| 201 | <img src="https://publicmetadata.co.uk/com.michaldrabik.showly2" width="24" height="24" align="top" alt=""> [**Showly**](PATCHES.md#showly-commichaldrabikshowly2) | 4 | `3.72.0`, `3.73.0` | [`com.michaldrabik.showly2`](https://play.google.com/store/apps/details?id=com.michaldrabik.showly2) |
 | 202 | <img src="https://publicmetadata.co.uk/com.phlox.simpleserver.marketless" width="24" height="24" align="top" alt=""> [**SHTTPS Marketless**](PATCHES.md#shttps-marketless-comphloxsimpleservermarketless) | 1 | `3.4.7`, `3.5.0` | [`com.phlox.simpleserver.…`](https://play.google.com/store/apps/details?id=com.phlox.simpleserver.marketless "com.phlox.simpleserver.marketless") |
 | 203 | <img src="https://publicmetadata.co.uk/crocusgames.com.spikestats" width="24" height="24" align="top" alt=""> [**Spike Stats…**](PATCHES.md#spike-stats---valorant-tracker-crocusgamescomspikestats "Spike Stats - Valorant Tracker") | 1 | `1.0.554` | [`crocusgames.com.spikest…`](https://play.google.com/store/apps/details?id=crocusgames.com.spikestats "crocusgames.com.spikestats") |
 | 204 | <img src="https://publicmetadata.co.uk/com.sqcom.shangqing" width="24" height="24" align="top" alt=""> [**SQCOM**](PATCHES.md#sqcom-comsqcomshangqing) | 2 | `1.1.0` | [`com.sqcom.shangqing`](https://play.google.com/store/apps/details?id=com.sqcom.shangqing) |

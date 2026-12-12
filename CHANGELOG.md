@@ -1,3 +1,14 @@
+## [1.104.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.103.0...v1.104.0-dev.1) (2026-12-12)
+
+### Bug Fixes
+
+* **AliExpress - Floating navigation bar:** apply to APKMirror bundle ([1276ae6](https://github.com/hxreborn/morphe-patches/commit/1276ae6677f742b29095f5888b3651a3bd33d4db)), closes [#1302](https://github.com/hxreborn/morphe-patches/issues/1302) [#1429](https://github.com/hxreborn/morphe-patches/issues/1429)
+
+### New Features
+
+* **Outlook - Summarize messages with AI BYOK:** ask follow-up questions ([b11f8c4](https://github.com/hxreborn/morphe-patches/commit/b11f8c4f993c060359fd5cecf3ec54a3c63a3369)), closes [#1407](https://github.com/hxreborn/morphe-patches/issues/1407)
+* **Showly - Disable analytics:** stop crash reports and ad tracking ([e7702a9](https://github.com/hxreborn/morphe-patches/commit/e7702a93b870deae60958bb27a3c7aa950961aaa)), closes [#1432](https://github.com/hxreborn/morphe-patches/issues/1432)
+
 ## [1.103.0](https://github.com/hxreborn/morphe-patches/compare/v1.102.0...v1.103.0) (2026-12-12)
 
 ### Bug Fixes
