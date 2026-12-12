@@ -37,6 +37,7 @@ import android.widget.ScrollView;
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -147,6 +148,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
                             () -> PatchSettings.isEnabled(PatchSettings.OPEN_EMAIL_TEMPLATES)),
                     (enabled) -> PatchSettings.setEnabled(PatchSettings.OPEN_EMAIL_TEMPLATES, enabled));
         }
+        if (AppliedPatches.isApplied(AppliedPatches.SUMMARIZE_MESSAGES_WITH_AI)) {
+            addProviderRows(this, mail);
+        }
         addSection(column, "Mail", mail);
 
         LinearLayout search = this.rows.card();
@@ -234,6 +238,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     @Override
     protected Collection<String> extraAppliedPatchNames() {
         return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
+    }
+
+    static void addProviderRows(PatchesMenuScreen screen, LinearLayout card) {
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {
