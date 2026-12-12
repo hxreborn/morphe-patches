@@ -1,3 +1,36 @@
+## [1.103.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.103.0-dev.3...v1.103.0-dev.4) (2026-12-12)
+
+### Bug Fixes
+
+* **Proton Pass:** remove app targets older than `1.41.5` ([9d5af12](https://github.com/hxreborn/morphe-patches/commit/9d5af12ef35131e5fa6948b86245559b22ff795f))
+* **vpnify - Disable rating prompt:** patch universal APK ([6f19f47](https://github.com/hxreborn/morphe-patches/commit/6f19f479dabf185bdc4bdc750e042e2febee79d5)), closes [#1406](https://github.com/hxreborn/morphe-patches/issues/1406)
+* **ZArchiver - Archive image thumbnails:** patch Android 6+ APK ([4fb9b9b](https://github.com/hxreborn/morphe-patches/commit/4fb9b9b1a6dc66ebf67ea5842b896e823e475443)), closes [#1405](https://github.com/hxreborn/morphe-patches/issues/1405)
+
+### New Features
+
+* **Duolingo - Prevent screenshot detection:** keep lessons on screen ([6edc005](https://github.com/hxreborn/morphe-patches/commit/6edc005fa4d8b4df8f6b11c4c70eca16bfd3d932)), closes [#1408](https://github.com/hxreborn/morphe-patches/issues/1408)
+* **Pydroid 3 - Multi-select files in Open:** load one tab per file ([e9da07c](https://github.com/hxreborn/morphe-patches/commit/e9da07c1e60201d6286c90873418663f2c5432e1)), closes [#1387](https://github.com/hxreborn/morphe-patches/issues/1387)
+* **Viber - Disable AI features:** hide Dailies entry and screen ([79a8efc](https://github.com/hxreborn/morphe-patches/commit/79a8efc3c187d44d2c9e1344eea4baa1193c8c96)), closes [#1410](https://github.com/hxreborn/morphe-patches/issues/1410)
+* **Viber - Hide More screen items:** add Dailies ([52bd2de](https://github.com/hxreborn/morphe-patches/commit/52bd2de3ef7f4b1c311d4c5e1e63677b59b80e70)), closes [#1410](https://github.com/hxreborn/morphe-patches/issues/1410)
+* **Viber - Hide More screen items:** add runtime toggle for Dailies ([67aa021](https://github.com/hxreborn/morphe-patches/commit/67aa021e883443b082181271839f29179d9ccf6e))
+* **Viber - Patches menu:** add Bulgarian navigation bar translations ([55f4dc7](https://github.com/hxreborn/morphe-patches/commit/55f4dc7c43d68d25550b987d0086326b63de6aa5))
+
+### Updated App Support
+
+* **AliExpress:** add support for `8.180.6` ([654def4](https://github.com/hxreborn/morphe-patches/commit/654def442492c5ea93d9d57b87e85305087e02f8)), closes [#1302](https://github.com/hxreborn/morphe-patches/issues/1302)
+* **ClassDojo:** add support for `9.18.0` ([e2a78a5](https://github.com/hxreborn/morphe-patches/commit/e2a78a59ca8add72918b603c34f9f6604e1b0f2b))
+* **Clip Studio Paint:** add support for `5.2.1` ([a40f213](https://github.com/hxreborn/morphe-patches/commit/a40f213215a9664b651917c0d489edd503c804f0)), closes [#1352](https://github.com/hxreborn/morphe-patches/issues/1352)
+* **Desh Telugu Keyboard:** add support for `17.7.6` ([b5832ca](https://github.com/hxreborn/morphe-patches/commit/b5832ca462bf35f8c1ce1a5d936ca7ed40fb0872))
+* **Fast STL Viewer:** add support for `3.01` ([647aeca](https://github.com/hxreborn/morphe-patches/commit/647aecafd78499274988b788aeb6323703316a99))
+* **Freedom:** add support for `7.21.0` ([94785e9](https://github.com/hxreborn/morphe-patches/commit/94785e96bc814fd5bbce039996ed6a652184da73))
+* **IoToToy:** add support for `1.1.1` ([cb09714](https://github.com/hxreborn/morphe-patches/commit/cb09714df40d668ecaa1258938e987e062d570e1))
+* **Notein:** add support for `v2.1.80.0` ([0e925b8](https://github.com/hxreborn/morphe-patches/commit/0e925b809a42b9b14c250432462b0c3544ef012d))
+* **Outlook:** add support for `5.2647.1` ([c851ad8](https://github.com/hxreborn/morphe-patches/commit/c851ad868713dd91b9ceb7818266a15b6b460dbd))
+* **Patreon:** add support for `126.49.0.14` ([4eb8bda](https://github.com/hxreborn/morphe-patches/commit/4eb8bda1f4cfd8ffabe1f30a09248458e6a0b226))
+* **Perplexity:** add support for `2.107.0` ([1ab3874](https://github.com/hxreborn/morphe-patches/commit/1ab38747ba4d10f235f309495b3ac655b5d18e07))
+* **Public:** add support for `3.4.5` ([83ae9d2](https://github.com/hxreborn/morphe-patches/commit/83ae9d2c408e6ceecaa911a7882c56ad86c9fe5b))
+* **Raindrop.io:** add support for `4.8.3` ([ff0a703](https://github.com/hxreborn/morphe-patches/commit/ff0a70328ba390d7d01b075a488f6a87fe687fc7))
+
 ## [1.103.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.103.0-dev.2...v1.103.0-dev.3) (2026-12-11)
 
 ### Bug Fixes
