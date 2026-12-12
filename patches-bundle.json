@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T23:06:56",
-  "description": "## [1.104.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.1...v1.104.0-dev.2) (2026-12-12)\n\n### Bug Fixes\n\n* **Outlook - Summarize messages with AI BYOK:** connect to OpenCode Go ([fdd8488](https://github.com/hxreborn/morphe-patches/commit/fdd8488ef8005aa59c100eaa9224b9889f235a2d))\n\n### New Features\n\n* **Outlook - Summarize messages with AI BYOK:** edit system prompt ([2644543](https://github.com/hxreborn/morphe-patches/commit/2644543ed4bb299dc887d69a2872ba5bee967cdf))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.104.0-dev.2/patches-1.104.0-dev.2.mpp",
+  "created_at": "2026-12-12T23:34:07",
+  "description": "## [1.104.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.2...v1.104.0-dev.3) (2026-12-12)\n\n### Bug Fixes\n\n* **Proton VPN - Pause VPN:** show other times once per hold ([66741ca](https://github.com/hxreborn/morphe-patches/commit/66741cac2fef5df9a8df3690f23dc3407cfc8b72))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.104.0-dev.3/patches-1.104.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.104.0-dev.2"
+  "version": "1.104.0-dev.3"
 }
