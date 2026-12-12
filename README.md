@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.103.0-dev.5](https://github.com/hxreborn/morphe-patches/releases/tag/v1.103.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**761 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.103.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.103.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**761 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -64,8 +64,8 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 </tr>
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>1&nbsp;new&nbsp;patch<br>2&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#duolingo-comduolingo"><img src="https://publicmetadata.co.uk/com.duolingo" width="40" height="40" align="top" alt=""><br>Duolingo</a><br><sub>1&nbsp;new&nbsp;patch<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#overpeak-comrusergamesoverpeak"><img src="https://publicmetadata.co.uk/com.rusergames.overpeak" width="40" height="40" align="top" alt=""><br>OverPeak</a><br><sub>9&nbsp;new&nbsp;patches<br>1&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>3&nbsp;fixed</sub></td>
 </tr>
 </table>
 

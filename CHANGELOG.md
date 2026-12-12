@@ -1,3 +1,9 @@
+## [1.103.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.103.0-dev.5...v1.103.0-dev.6) (2026-12-12)
+
+### Bug Fixes
+
+* **Duolingo:** receive push notifications ([86386d4](https://github.com/hxreborn/morphe-patches/commit/86386d400544bf4346ee2824aab6a53174d1fe0d)), closes [#1420](https://github.com/hxreborn/morphe-patches/issues/1420)
+
 ## [1.103.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.103.0-dev.4...v1.103.0-dev.5) (2026-12-12)
 
 ### Bug Fixes
