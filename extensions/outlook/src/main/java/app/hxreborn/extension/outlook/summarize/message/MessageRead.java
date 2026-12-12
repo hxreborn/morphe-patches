@@ -52,6 +52,10 @@ public final class MessageRead {
         }
     }
 
+    public static MessageRead unreadable() {
+        return new MessageRead(MessageStatus.UNREADABLE, null);
+    }
+
     private static boolean isProtected(MessageFields fields) {
         return fields.isRightsProtected() || fields.isEncrypted()
                 || (fields.isSignedOrEncrypted() && !fields.isSmimeUnpacked());

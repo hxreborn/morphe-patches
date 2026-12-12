@@ -75,10 +75,16 @@ private val ICON_RESOURCES = arrayOf(
     "hx_outlook_ic_quick_prompts.xml",
 )
 
-private fun hostGetter(type: String, name: String, returnType: String): String =
+internal fun hostGetter(type: String, name: String, returnType: String): String =
     classDefBy(type).methods.singleOrNull {
         it.name == name && it.parameterTypes.isEmpty() && it.returnType == returnType
     }?.let(::descriptor) ?: throw PatchException("$type has no $name() returning $returnType")
+
+internal fun hostMethod(type: String, name: String, parameters: String, returnType: String): String =
+    classDefBy(type).methods.singleOrNull {
+        it.name == name && it.parameterTypes.joinToString("") == parameters && it.returnType == returnType
+    }?.also { requirePublic(type, descriptor(it), it.accessFlags) }?.let(::descriptor)
+        ?: throw PatchException("$type has no $name($parameters) returning $returnType")
 
 private fun MutableClass.replaceMessageGetterStub(stub: String, getter: String, returnType: String) {
     val (moveResult, returnValue) =
@@ -112,7 +118,7 @@ private fun addSummarizeMenuItem() = document(MESSAGE_ACTIONS_MENU_FILE).use { m
     firstItem.parentNode.insertBefore(item, firstItem)
 }
 
-private fun requirePublic(type: String, member: String, accessFlags: Int) {
+internal fun requirePublic(type: String, member: String, accessFlags: Int) {
     if (!AccessFlags.PUBLIC.isSet(accessFlags) || !AccessFlags.PUBLIC.isSet(classDefBy(type).accessFlags)) {
         throw PatchException("$member is not public, so the extension cannot call it")
     }
@@ -160,9 +166,7 @@ private fun addSummarizeSheetEntry(icon: Int, title: Int) {
                 invoke-virtual { v1 }, $WEAK_REFERENCE->get()$OBJECT
                 move-result-object v1
                 :unwrapped
-                instance-of v0, v1, $READING_PANE_ACTION_HOST
-                if-eqz v0, :none
-                invoke-static { }, $SUMMARIZE_ACTION->showsInSheet()Z
+                invoke-static { v1 }, $SUMMARIZE_ACTION->showsInSheet($OBJECT)Z
                 move-result v0
                 if-eqz v0, :none
                 new-instance v4, $DRAWABLE_IMAGE
@@ -199,6 +203,8 @@ private fun addSummarizeSheetEntry(icon: Int, title: Int) {
             "sheetMessage",
             3,
             """
+                instance-of v1, p0, $READING_PANE_ACTION_HOST
+                if-eqz v1, :none
                 check-cast p0, $READING_PANE_ACTION_HOST
                 invoke-virtual { p0 }, ${descriptor(toolbarGetter)}
                 move-result-object v0
@@ -222,6 +228,8 @@ private fun addSummarizeSheetEntry(icon: Int, title: Int) {
             "sheetMessages",
             3,
             """
+                instance-of v1, p0, $READING_PANE_ACTION_HOST
+                if-eqz v1, :none
                 check-cast p0, $READING_PANE_ACTION_HOST
                 invoke-virtual { p0 }, ${descriptor(toolbarGetter)}
                 move-result-object v0
@@ -251,6 +259,15 @@ private fun addSummarizeSheetEntry(icon: Int, title: Int) {
                 return-object v0
             """,
         )
+        replaceStub(
+            "isReadingPaneHost",
+            2,
+            """
+                instance-of v0, p0, $READING_PANE_ACTION_HOST
+                return v0
+            """,
+        )
+        replaceListSelectionStub()
     }
     val instructions = entries.method.implementation!!.instructions.toList()
     val returnIndex = instructions.indexOfLast { it.opcode == Opcode.RETURN_OBJECT }
@@ -387,7 +404,8 @@ private fun fillOpenMessage() = mutableClassDefBy(OPEN_MESSAGE).apply {
 @Suppress("unused")
 val summarizeMessagesPatch: Patch = patch(
     name = "Summarize messages with AI (BYOK)",
-    description = "Adds Summarize with AI to the three-dot menu of an open email. The panel summarizes the email " +
+    description = "Adds Summarize with AI to the three-dot menu of an open email and to the More menu when you " +
+        "select one email in the list. The panel summarizes the email " +
         "and answers follow-up questions with any OpenAI-compatible provider and your own API key. Set the " +
         "provider, model, key and custom instructions in Outlook settings, hxreborn patches, AI summary.",
     default = false,
@@ -412,6 +430,7 @@ val summarizeMessagesPatch: Patch = patch(
         mutableClassDefBy(SUMMARIZE_ACTION).methods.single { it.name == "itemId" }.returnEarly(itemId)
         fillOpenMessage()
         addDialogThreadReader()
+        fillListMessage()
         addSummarizeSheetEntry(resourceId(ResourceType.DRAWABLE, SUMMARIZE_ITEM_ICON).toInt(), titleId)
         mutableClassDefBy(PANEL_STYLE).apply {
             replaceResourceIdStubs(ResourceType.STYLE, mapOf("sheetTheme" to "Theme.Outlook.BottomSheetDialog"))

@@ -6,6 +6,8 @@ package app.morphe.patches.outlook.mail.summarize
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.resource.ResourceType
@@ -207,5 +209,26 @@ internal object ConversationMessagesFingerprint : Fingerprint(
     filters = listOf(
         string("setMessages"),
         fieldAccess(definingClass = CONVERSATION_FRAGMENT, type = LIST, opcode = Opcode.IPUT_OBJECT),
+    ),
+)
+
+internal const val MAIL_ENTRY_POINT =
+    "Lcom/microsoft/office/outlook/previewer/officepreviewersdk/OfficePreviewerSdkEntryPoint;"
+private const val PREVIEWER_HOST_ACTIVITY =
+    "Lcom/microsoft/office/outlook/previewer/officepreviewersdk/OfficePreviewerHostActivity;"
+private const val PREVIEWER_SESSION =
+    "Lcom/microsoft/office/outlook/previewer/officepreviewersdk/host/OfficePreviewerSession;"
+
+internal object MailEntryPointFingerprint : Fingerprint(
+    definingClass = PREVIEWER_HOST_ACTIVITY,
+    returnType = PREVIEWER_SESSION,
+    parameters = emptyList(),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf(CONTEXT, "Ljava/lang/Class;"),
+            returnType = "Ljava/lang/Object;",
+        ),
+        checkCast(MAIL_ENTRY_POINT, location = MatchAfterWithin(1)),
     ),
 )

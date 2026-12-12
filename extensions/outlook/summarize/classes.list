@@ -22,6 +22,7 @@ app/hxreborn/extension/outlook/summarize/chat/SavedSummaries
 app/hxreborn/extension/outlook/summarize/chat/SavedTurn
 app/hxreborn/extension/outlook/summarize/chat/TokenUsage
 app/hxreborn/extension/outlook/summarize/message/EmailText
+app/hxreborn/extension/outlook/summarize/message/FetchedMessage
 app/hxreborn/extension/outlook/summarize/message/HtmlText
 app/hxreborn/extension/outlook/summarize/message/MessageFields
 app/hxreborn/extension/outlook/summarize/message/MessageRead
@@ -29,6 +30,7 @@ app/hxreborn/extension/outlook/summarize/message/MessageSource
 app/hxreborn/extension/outlook/summarize/message/MessageStatus
 app/hxreborn/extension/outlook/summarize/message/PlainText
 app/hxreborn/extension/outlook/summarize/message/ThreadRead
+app/hxreborn/extension/outlook/summarize/ListMessage
 app/hxreborn/extension/outlook/summarize/OpenMessage
 app/hxreborn/extension/outlook/summarize/panel/AnswerEntry
 app/hxreborn/extension/outlook/summarize/panel/MarkdownText

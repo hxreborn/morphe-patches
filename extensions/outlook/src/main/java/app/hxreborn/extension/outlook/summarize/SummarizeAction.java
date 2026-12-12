@@ -21,6 +21,7 @@
 package app.hxreborn.extension.outlook.summarize;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
@@ -33,6 +34,7 @@ import android.view.MenuItem;
 import android.view.View;
 
 import app.hxreborn.extension.outlook.settings.PatchSettings;
+import app.hxreborn.extension.outlook.summarize.message.MessageSource;
 import app.hxreborn.extension.outlook.summarize.panel.SummaryPanel;
 
 @SuppressWarnings("unused")
@@ -48,13 +50,27 @@ public final class SummarizeAction {
         return new SummarizeAction(sheetHost);
     }
 
-    public static boolean showsInSheet() {
-        return PatchSettings.summarizeMessagesWithAi();
+    public static boolean showsInSheet(Object sheetHost) {
+        return showsInSheet(PatchSettings.summarizeMessagesWithAi(), isReadingPaneHost(sheetHost),
+                listSelection(sheetHost));
+    }
+
+    static boolean showsInSheet(boolean enabled, boolean readingPane, Collection<?> selection) {
+        return enabled && (readingPane || isSingleSelection(selection));
+    }
+
+    private static boolean isSingleSelection(Collection<?> selection) {
+        return selection != null && selection.size() == 1;
     }
 
     public Object invoke(Object clicked) {
         Activity activity = (clicked instanceof View) ? activityOf(((View) clicked).getContext()) : null;
-        open(activity, sheetMessage(this.sheetHost), sheetThread(this.sheetHost));
+        Collection<?> selection = listSelection(this.sheetHost);
+        if (isSingleSelection(selection)) {
+            show(activity, new ListMessage(selection.iterator().next(), activity));
+        } else {
+            open(activity, sheetMessage(this.sheetHost), sheetThread(this.sheetHost));
+        }
         return null;
     }
 
@@ -122,12 +138,16 @@ public final class SummarizeAction {
     }
 
     private static void open(Activity activity, Object message, List<Object> thread) {
+        show(activity, (message != null) ? new OpenMessage(message, thread) : null);
+    }
+
+    private static void show(Activity activity, MessageSource message) {
         if (activity == null || activity.isFinishing()) {
             Log.w(PatchSettings.LOG_TAG, "Summary panel has no activity to open in");
             return;
         }
         try {
-            SummaryPanel.show(activity, (message != null) ? new OpenMessage(message, thread) : null);
+            SummaryPanel.show(activity, message);
         } catch (RuntimeException ex) {
             Log.w(PatchSettings.LOG_TAG, "Summary panel failed to open");
         }
@@ -154,6 +174,14 @@ public final class SummarizeAction {
     }
 
     private static List<?> dialogThread(Object dialog) {
+        return null;
+    }
+
+    private static boolean isReadingPaneHost(Object sheetHost) {
+        return false;
+    }
+
+    private static Collection<?> listSelection(Object sheetHost) {
         return null;
     }
 

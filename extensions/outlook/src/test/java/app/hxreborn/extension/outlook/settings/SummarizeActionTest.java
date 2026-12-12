@@ -143,20 +143,6 @@ public final class SummarizeActionTest {
     }
 
     @Test
-    public void sheetEntryFollowsTheSwitch() {
-        // given
-        PatchSettings.setEnabled(PatchSettings.SUMMARIZE_MESSAGES_WITH_AI, false);
-        boolean whileOff = SummarizeAction.showsInSheet();
-
-        // when
-        PatchSettings.setEnabled(PatchSettings.SUMMARIZE_MESSAGES_WITH_AI, true);
-
-        // then
-        assertFalse(whileOff);
-        assertTrue(SummarizeAction.showsInSheet());
-    }
-
-    @Test
     public void saysTheMessageIsStillLoadingWhenItIsMissing() {
         // given
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
