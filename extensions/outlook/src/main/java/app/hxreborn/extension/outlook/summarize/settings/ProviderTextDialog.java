@@ -50,6 +50,7 @@ import app.hxreborn.extension.outlook.summarize.PanelStyle;
 import app.hxreborn.extension.outlook.summarize.SummaryStrings;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderEndpoint;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderPreset;
+import app.hxreborn.extension.outlook.summarize.provider.QuickPrompt;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 public final class ProviderTextDialog {
@@ -63,6 +64,8 @@ public final class ProviderTextDialog {
     private static final int ITEM_VERTICAL_PADDING_DP = 10;
 
     private static final int RADIO_GAP_DP = 12;
+
+    private static final int FIELD_GAP_DP = 12;
 
     private final Activity activity;
 
@@ -201,6 +204,47 @@ public final class ProviderTextDialog {
                     (shown, which) -> onReset.run());
         }
         show(dialog);
+    }
+
+    public void editQuickPrompt(String title, String label, String text, QuickPromptListener listener,
+            Runnable onDelete) {
+        EditText labelEditor = editor(this.strings.quickPromptLabel(),
+                InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, label);
+        labelEditor.setFilters(new InputFilter[] { new InputFilter.LengthFilter(QuickPrompt.MAX_LABEL_CHARS) });
+        labelEditor.setSingleLine(true);
+        EditText textEditor = multiLineEditor(this.strings.quickPromptText(), (text != null) ? text : "",
+                QuickPrompt.MAX_TEXT_CHARS);
+        LinearLayout content = inset(field(this.strings.quickPromptLabel(), labelEditor), null);
+        LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        textParams.topMargin = this.style.dp(FIELD_GAP_DP);
+        content.addView(field(this.strings.quickPromptText(), textEditor), textParams);
+        AlertDialog dialog = build(title, null, textEditor, content,
+                (typed) -> listener.onSave(labelEditor.getText().toString(), typed));
+        if (onDelete != null) {
+            dialog.setButton(AlertDialog.BUTTON_NEUTRAL, this.strings.quickPromptDelete(),
+                    (shown, which) -> onDelete.run());
+        }
+        show(dialog);
+        Button save = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        TextWatcher watcher = new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence typed, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence typed, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable typed) {
+                save.setEnabled(
+                        QuickPrompt.of(labelEditor.getText().toString(), textEditor.getText().toString()) != null);
+            }
+        };
+        labelEditor.addTextChangedListener(watcher);
+        textEditor.addTextChangedListener(watcher);
+        watcher.afterTextChanged(null);
     }
 
     private EditText multiLineEditor(String title, String text, int maxLength) {

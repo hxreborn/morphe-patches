@@ -69,6 +69,7 @@ import app.hxreborn.extension.outlook.summarize.message.MessageSource;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderConfig;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderFixtures;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderSettings;
+import app.hxreborn.extension.outlook.summarize.provider.QuickPrompt;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -263,6 +264,35 @@ public final class SummaryPanelTest {
 
         // then
         assertEquals(REGENERATED, ChatFixtures.savedSummaries().find(savedKey()).get(0).answer());
+    }
+
+    @Test
+    public void quickPromptChipSendsItsTextAsAFollowUp() {
+        // given
+        this.settings.setQuickPrompts(Collections.singletonList(QuickPrompt.of("Tone", "What is the tone?")));
+        givenSummarized();
+
+        // when
+        click("Tone");
+        settle();
+
+        // then
+        List<ChatMessage> sent = this.calls.requests.get(this.calls.requests.size() - 1);
+        assertEquals("What is the tone?", ChatFixtures.content(sent.get(sent.size() - 1)));
+        assertEquals(1, countVisible("What is the tone?"));
+    }
+
+    @Test
+    public void quickPromptChipsFollowTheBuiltInChips() {
+        // given
+        this.settings.setQuickPrompts(Collections.singletonList(QuickPrompt.of("Tone", "What is the tone?")));
+
+        // when
+        givenSummarized();
+
+        // then
+        List<String> shown = visibleTexts();
+        assertTrue(shown.indexOf("Tone") > shown.indexOf("Translate"));
     }
 
     @Test

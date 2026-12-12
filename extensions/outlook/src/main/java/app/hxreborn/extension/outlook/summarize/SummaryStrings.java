@@ -509,9 +509,10 @@ public final class SummaryStrings {
 
     String privacyNote() {
         return text("hx_outlook_ai_privacy_note",
-                "The sender, subject and text of the message, your follow-up questions and your custom instructions "
-                        + "are sent only to the base URL you set. The API key is stored encrypted on this device. "
-                        + "Summaries and answers for your last 50 messages are saved on this device.");
+                "The sender, subject and text of the message, your follow-up questions, your quick prompts and "
+                        + "your custom instructions are sent only to the base URL you set. The API key is stored "
+                        + "encrypted on this device. Summaries and answers for your last 50 messages are saved on "
+                        + "this device.");
     }
 
     public String notSet() {
@@ -666,6 +667,50 @@ public final class SummaryStrings {
 
     String savedDeleteFailed() {
         return text("hx_outlook_ai_saved_delete_failed", "Could not delete saved summaries.");
+    }
+
+    public String quickPromptsTitle() {
+        return text("hx_outlook_ai_quick_prompts_title", "Quick prompts");
+    }
+
+    public String quickPromptsSummary() {
+        return text("hx_outlook_ai_quick_prompts_summary", "Shown as chips in the summary panel.");
+    }
+
+    public String quickPromptsNone() {
+        return text("hx_outlook_ai_quick_prompts_none", "None");
+    }
+
+    public String quickPromptsOne() {
+        return text("hx_outlook_ai_quick_prompts_one", "1 prompt");
+    }
+
+    public String quickPromptsCount(int count) {
+        return text("hx_outlook_ai_quick_prompts_count", "%1$d prompts", count);
+    }
+
+    public String quickPromptAdd() {
+        return text("hx_outlook_ai_quick_prompt_add", "Add prompt");
+    }
+
+    public String quickPromptEdit() {
+        return text("hx_outlook_ai_quick_prompt_edit", "Edit prompt");
+    }
+
+    public String quickPromptLabel() {
+        return text("hx_outlook_ai_quick_prompt_label", "Chip label");
+    }
+
+    public String quickPromptText() {
+        return text("hx_outlook_ai_quick_prompt_text", "Prompt");
+    }
+
+    public String quickPromptDelete() {
+        return text("hx_outlook_ai_quick_prompt_delete", "Delete");
+    }
+
+    public String quickPromptsFailed() {
+        return text("hx_outlook_ai_quick_prompts_failed", "Could not save quick prompts.");
     }
 
     public String logClearConfirm() {

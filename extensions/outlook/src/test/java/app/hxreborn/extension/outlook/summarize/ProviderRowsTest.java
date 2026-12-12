@@ -79,6 +79,7 @@ import app.hxreborn.extension.outlook.summarize.chat.SavedTurn;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderFixtures;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderPreset;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderSettings;
+import app.hxreborn.extension.outlook.summarize.provider.QuickPrompt;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
@@ -106,11 +107,13 @@ public final class ProviderRowsTest {
 
     private static final int INSTRUCTIONS_ROW = 6;
 
-    private static final int TEST_ROW = 7;
+    private static final int QUICK_PROMPTS_ROW = 7;
 
-    private static final int LOG_ROW = 8;
+    private static final int TEST_ROW = 8;
 
-    private static final int SAVED_ROW = 9;
+    private static final int LOG_ROW = 9;
+
+    private static final int SAVED_ROW = 10;
 
     private static final String HOST = "llm.example.com";
 
@@ -1109,6 +1112,73 @@ public final class ProviderRowsTest {
     }
 
     @Test
+    public void quickPromptsRowCountsSavedPrompts() {
+        // given
+        this.settings.setQuickPrompts(Arrays.asList(QuickPrompt.of("Tone", "What is the tone?"),
+                QuickPrompt.of("People", "Who is mentioned?")));
+
+        // when
+        givenRows();
+
+        // then
+        assertEquals("Quick prompts", ViewTexts.texts(this.card.getChildAt(QUICK_PROMPTS_ROW)).get(0));
+        assertEquals("2 prompts", summary(QUICK_PROMPTS_ROW));
+    }
+
+    @Test
+    public void addingAQuickPromptSavesItAndUpdatesTheRow() {
+        // given
+        View page = openQuickPromptsPage();
+
+        // when
+        clickRow(page, "Add prompt");
+        AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+        List<EditText> editors = editors(dialog.getWindow().getDecorView());
+        editors.get(0).setText("Tone");
+        editors.get(1).setText("What is the tone of this email?");
+        dialog.getButton(DialogInterface.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper();
+
+        // then
+        List<QuickPrompt> prompts = this.settings.quickPrompts();
+        assertEquals(1, prompts.size());
+        assertEquals("Tone", prompts.get(0).label());
+        assertEquals("What is the tone of this email?", prompts.get(0).text());
+        assertEquals("1 prompt", summary(QUICK_PROMPTS_ROW));
+        assertTrue(findText(page, "Tone") != null);
+    }
+
+    @Test
+    public void quickPromptNeedsALabelAndText() {
+        // given
+        View page = openQuickPromptsPage();
+
+        // when
+        clickRow(page, "Add prompt");
+        AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+        editors(dialog.getWindow().getDecorView()).get(0).setText("Tone");
+
+        // then
+        assertFalse(dialog.getButton(DialogInterface.BUTTON_POSITIVE).isEnabled());
+    }
+
+    @Test
+    public void deletingAQuickPromptRemovesIt() {
+        // given
+        this.settings.setQuickPrompts(Arrays.asList(QuickPrompt.of("Tone", "What is the tone?")));
+        View page = openQuickPromptsPage();
+
+        // when
+        clickRow(page, "Tone");
+        ShadowAlertDialog.getLatestAlertDialog().getButton(DialogInterface.BUTTON_NEUTRAL).performClick();
+        ShadowLooper.idleMainLooper();
+
+        // then
+        assertTrue(this.settings.quickPrompts().isEmpty());
+        assertEquals("None", summary(QUICK_PROMPTS_ROW));
+    }
+
+    @Test
     public void savedSummariesRowCountsSavedMessages() {
         // given
         ChatFixtures.savedSummaries().save("message:a", Collections.singletonList(new SavedTurn(null, "One.")));
@@ -1737,6 +1807,38 @@ public final class ProviderRowsTest {
         // then
         assertTrue(ViewTexts.texts(page).contains("No requests yet."));
         assertFalse(findDescribed(page, "Clear log").isEnabled());
+    }
+
+    private View openQuickPromptsPage() {
+        givenMenu();
+        this.rows.openPage();
+        FrameLayout content = this.screen.menuDialog().findViewById(android.R.id.content);
+        this.card = findCard(content);
+        this.card.getChildAt(QUICK_PROMPTS_ROW).performClick();
+        ShadowLooper.idleMainLooper();
+        return content.getChildAt(0);
+    }
+
+    private static void clickRow(View page, String title) {
+        View row = findText(page, title);
+        while (row != null && !row.isClickable()) {
+            row = (View) row.getParent();
+        }
+        assertTrue(title, row != null);
+        row.performClick();
+    }
+
+    private static List<EditText> editors(View view) {
+        List<EditText> found = new ArrayList<>();
+        if (view instanceof EditText) {
+            found.add((EditText) view);
+        } else if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int index = 0; index < group.getChildCount(); index++) {
+                found.addAll(editors(group.getChildAt(index)));
+            }
+        }
+        return found;
     }
 
     private View openLogPage() {

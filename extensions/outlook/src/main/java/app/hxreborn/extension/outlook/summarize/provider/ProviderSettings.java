@@ -25,7 +25,10 @@ import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.UnrecoverableKeyException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
@@ -34,6 +37,9 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.security.keystore.KeyPermanentlyInvalidatedException;
 import android.util.Log;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import app.hxreborn.extension.outlook.settings.PatchSettings;
 import app.hxreborn.extension.outlook.summarize.message.PlainText;
@@ -43,6 +49,8 @@ public final class ProviderSettings {
     public static final int MAX_CUSTOM_INSTRUCTIONS_CHARS = 1000;
 
     public static final int MAX_SYSTEM_PROMPT_CHARS = 4000;
+
+    public static final int MAX_QUICK_PROMPTS = 10;
 
     static final String PREFERENCES_NAME = "hx_outlook_ai_provider";
 
@@ -73,6 +81,12 @@ public final class ProviderSettings {
     private static final String CUSTOM_INSTRUCTIONS_KEY = "custom_instructions";
 
     private static final String SYSTEM_PROMPT_KEY = "system_prompt";
+
+    private static final String QUICK_PROMPTS_KEY = "quick_prompts";
+
+    private static final String LABEL_FIELD = "label";
+
+    private static final String TEXT_FIELD = "text";
 
     private static final String BEARER_PREFIX = "bearer ";
 
@@ -222,6 +236,62 @@ public final class ProviderSettings {
         }
         if (!commitOrRestore(editor, SYSTEM_PROMPT_KEY)) {
             Log.w(PatchSettings.LOG_TAG, "System prompt could not be saved");
+            return false;
+        }
+        return true;
+    }
+
+    public List<QuickPrompt> quickPrompts() {
+        String stored;
+        try {
+            stored = read(QUICK_PROMPTS_KEY);
+        } catch (ClassCastException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Quick prompts have an unexpected type");
+            return Collections.emptyList();
+        }
+        if (stored.isEmpty()) {
+            return Collections.emptyList();
+        }
+        JSONArray array;
+        try {
+            array = new JSONArray(stored);
+        } catch (JSONException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Quick prompts are not valid JSON");
+            return Collections.emptyList();
+        }
+        List<QuickPrompt> prompts = new ArrayList<>();
+        for (int index = 0; index < array.length() && prompts.size() < MAX_QUICK_PROMPTS; index++) {
+            JSONObject json = array.optJSONObject(index);
+            QuickPrompt prompt = (json != null)
+                    ? QuickPrompt.of(json.optString(LABEL_FIELD), json.optString(TEXT_FIELD)) : null;
+            if (prompt != null) {
+                prompts.add(prompt);
+            }
+        }
+        return Collections.unmodifiableList(prompts);
+    }
+
+    public boolean setQuickPrompts(List<QuickPrompt> prompts) {
+        JSONArray array = new JSONArray();
+        try {
+            for (QuickPrompt prompt : prompts) {
+                if (array.length() >= MAX_QUICK_PROMPTS) {
+                    break;
+                }
+                array.put(new JSONObject().put(LABEL_FIELD, prompt.label()).put(TEXT_FIELD, prompt.text()));
+            }
+        } catch (JSONException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Quick prompts could not be written");
+            return false;
+        }
+        SharedPreferences.Editor editor = this.preferences.edit();
+        if (array.length() == 0) {
+            editor.remove(QUICK_PROMPTS_KEY);
+        } else {
+            editor.putString(QUICK_PROMPTS_KEY, array.toString());
+        }
+        if (!commitOrRestore(editor, QUICK_PROMPTS_KEY)) {
+            Log.w(PatchSettings.LOG_TAG, "Quick prompts could not be saved");
             return false;
         }
         return true;

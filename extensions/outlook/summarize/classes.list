@@ -49,6 +49,7 @@ app/hxreborn/extension/outlook/summarize/provider/ProviderConfig
 app/hxreborn/extension/outlook/summarize/provider/ProviderEndpoint
 app/hxreborn/extension/outlook/summarize/provider/ProviderPreset
 app/hxreborn/extension/outlook/summarize/provider/ProviderSettings
+app/hxreborn/extension/outlook/summarize/provider/QuickPrompt
 app/hxreborn/extension/outlook/summarize/ProviderRows
 app/hxreborn/extension/outlook/summarize/ProviderRows$1
 app/hxreborn/extension/outlook/summarize/ProviderRows$2
@@ -60,6 +61,9 @@ app/hxreborn/extension/outlook/summarize/settings/ProviderTextDialog
 app/hxreborn/extension/outlook/summarize/settings/ProviderTextDialog$1
 app/hxreborn/extension/outlook/summarize/settings/ProviderTextDialog$2
 app/hxreborn/extension/outlook/summarize/settings/ProviderTextDialog$3
+app/hxreborn/extension/outlook/summarize/settings/ProviderTextDialog$4
+app/hxreborn/extension/outlook/summarize/settings/QuickPromptListener
+app/hxreborn/extension/outlook/summarize/settings/QuickPromptsPage
 app/hxreborn/extension/outlook/summarize/settings/RequestLogPage
 app/hxreborn/extension/outlook/summarize/settings/RequestLogPage$1
 app/hxreborn/extension/outlook/summarize/settings/RequestLogPage$2

@@ -70,6 +70,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_outlook_ic_test_connection.xml",
     "hx_outlook_ic_request_log.xml",
     "hx_outlook_ic_saved_summaries.xml",
+    "hx_outlook_ic_quick_prompts.xml",
 )
 
 private fun hostGetter(type: String, name: String, returnType: String): String =

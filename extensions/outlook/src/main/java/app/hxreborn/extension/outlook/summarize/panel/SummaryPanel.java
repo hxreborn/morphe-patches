@@ -76,6 +76,7 @@ import app.hxreborn.extension.outlook.summarize.message.MessageSource;
 import app.hxreborn.extension.outlook.summarize.message.MessageStatus;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderConfig;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderEndpoint;
+import app.hxreborn.extension.outlook.summarize.provider.QuickPrompt;
 import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
@@ -826,6 +827,9 @@ public final class SummaryPanel {
         addSuggestion(this.strings.deadlinesChip(), this.strings.deadlinesQuestion());
         addSuggestion(this.strings.draftReplyChip(), this.strings.draftReplyQuestion());
         addSuggestion(this.strings.translateChip(), this.strings.translateQuestion(this.replyLanguage));
+        for (QuickPrompt prompt : this.backend.settings().quickPrompts()) {
+            addSuggestion(prompt.label(), prompt.text());
+        }
         this.suggestions.setVisibility(View.GONE);
         LinearLayout.LayoutParams suggestionParams = PanelStyle.matchWidth(0);
         suggestionParams.topMargin = this.style.dp(NOTE_GAP_DP);

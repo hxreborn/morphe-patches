@@ -22,6 +22,9 @@ package app.hxreborn.extension.outlook.summarize.provider;
 
 import java.security.GeneralSecurityException;
 import java.security.UnrecoverableKeyException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -71,6 +74,56 @@ public final class ProviderSettingsTest {
     @After
     public void clearPreferences() {
         this.preferences.edit().clear().commit();
+    }
+
+    @Test
+    public void quickPromptsRoundTrip() {
+        // given
+        ProviderSettings settings = new ProviderSettings(this.preferences, new ReversingCipher());
+
+        // when
+        boolean saved = settings.setQuickPrompts(Arrays.asList(QuickPrompt.of(" Tone ", " What is the tone? ")));
+
+        // then
+        assertTrue(saved);
+        assertEquals(1, settings.quickPrompts().size());
+        assertEquals("Tone", settings.quickPrompts().get(0).label());
+        assertEquals("What is the tone?", settings.quickPrompts().get(0).text());
+    }
+
+    @Test
+    public void quickPromptsKeepTheFirstTen() {
+        // given
+        ProviderSettings settings = new ProviderSettings(this.preferences, new ReversingCipher());
+        List<QuickPrompt> prompts = new ArrayList<>();
+        for (int index = 0; index < ProviderSettings.MAX_QUICK_PROMPTS + 2; index++) {
+            prompts.add(QuickPrompt.of("Chip " + index, "Prompt " + index));
+        }
+
+        // when
+        settings.setQuickPrompts(prompts);
+
+        // then
+        assertEquals(ProviderSettings.MAX_QUICK_PROMPTS, settings.quickPrompts().size());
+        assertEquals("Chip 0", settings.quickPrompts().get(0).label());
+    }
+
+    @Test
+    public void blankQuickPromptIsRejected() {
+        // then
+        assertNull(QuickPrompt.of("Tone", "  "));
+        assertNull(QuickPrompt.of("", "What is the tone?"));
+        assertEquals(QuickPrompt.MAX_LABEL_CHARS, QuickPrompt.of("x".repeat(40), "text").label().length());
+    }
+
+    @Test
+    public void malformedQuickPromptsReadAsNone() {
+        // given
+        this.preferences.edit().putString("quick_prompts", "[{oops").commit();
+        ProviderSettings settings = new ProviderSettings(this.preferences, new ReversingCipher());
+
+        // then
+        assertTrue(settings.quickPrompts().isEmpty());
     }
 
     @Test

@@ -54,6 +54,7 @@ import app.hxreborn.extension.outlook.summarize.provider.ProviderPreset;
 import app.hxreborn.extension.outlook.summarize.provider.ProviderSettings;
 import app.hxreborn.extension.outlook.summarize.settings.ModelPicker;
 import app.hxreborn.extension.outlook.summarize.settings.ProviderTextDialog;
+import app.hxreborn.extension.outlook.summarize.settings.QuickPromptsPage;
 import app.hxreborn.extension.outlook.summarize.settings.RequestLogPage;
 import app.hxreborn.extension.outlook.summarize.settings.TestConnectionDialog;
 import app.hxreborn.extension.shared.patchesmenu.LargeTopAppBar;
@@ -86,6 +87,8 @@ public final class ProviderRows {
     private static final String LOG_ICON = "hx_outlook_ic_request_log";
 
     private static final String SAVED_ICON = "hx_outlook_ic_saved_summaries";
+
+    private static final String QUICK_PROMPTS_ICON = "hx_outlook_ic_quick_prompts";
 
     private static final String BASE_URL_SETTING = "ai_provider_base_url";
 
@@ -161,6 +164,8 @@ public final class ProviderRows {
     private TextView instructionsSummary;
 
     private TextView systemPromptSummary;
+
+    private TextView quickPromptsSummary;
 
     private TextView logSummary;
 
@@ -244,6 +249,8 @@ public final class ProviderRows {
                 this::editSystemPrompt);
         this.instructionsSummary = dependentRow(card, INSTRUCTIONS_ICON, this.strings.instructionsTitle(),
                 this::editInstructions);
+        this.quickPromptsSummary = dependentRow(card, QUICK_PROMPTS_ICON, this.strings.quickPromptsTitle(),
+                this::openQuickPrompts);
         showSentence(dependentRow(card, TEST_ICON, this.strings.testTitle(), this::testConnection),
                 this.strings.testSummary());
         String logCount = RequestLogPage.summary(this.strings, this.backend.requestLog().size());
@@ -454,6 +461,12 @@ public final class ProviderRows {
         this.systemPromptSetting.changed();
     }
 
+    private void openQuickPrompts() {
+        this.screen
+            .openPage(new QuickPromptsPage(this.screen, this.strings, this.settings, this.textDialog, this::showValues)
+                .create());
+    }
+
     private void showRequestLog() {
         this.screen.openPage(new RequestLogPage(this.screen, this.strings, this.backend.requestLog(),
                 ProviderEndpoint.host(this.settings.baseUrl()), this::showLogCount)
@@ -517,6 +530,8 @@ public final class ProviderRows {
                 TextUtils.TruncateAt.END);
         String instructions = this.settings.customInstructions();
         showValue(this.instructionsSummary, instructions.isEmpty() ? this.strings.none() : firstLine(instructions),
+                TextUtils.TruncateAt.END);
+        showValue(this.quickPromptsSummary, QuickPromptsPage.summary(this.strings, this.settings.quickPrompts().size()),
                 TextUtils.TruncateAt.END);
         showPageSummary();
     }
