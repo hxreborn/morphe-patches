@@ -26,6 +26,8 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 
 import android.app.Activity;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
@@ -37,7 +39,29 @@ final class PauseButtonPress implements InvocationHandler {
 
     private static final long CLICK_AFTER_RELEASE_MS = 500L;
 
-    private static long lastLongPressReleaseTime;
+    private static final Handler MAIN_THREAD = new Handler(Looper.getMainLooper());
+
+    private static final Runnable OPEN_OPTIONS = PauseButtonPress::openOptions;
+
+    private static Object buttonTouchState;
+
+    private static Object pointerInputHandler;
+
+    private static long buttonTouchCount;
+
+    private static int touchSlop;
+
+    private static boolean fingerDown;
+
+    private static long downTime;
+
+    private static float downX;
+
+    private static float downY;
+
+    private static boolean optionsOpened;
+
+    private static long releaseTime;
 
     private final Window.Callback target;
 
@@ -55,21 +79,31 @@ final class PauseButtonPress implements InvocationHandler {
                 && Proxy.getInvocationHandler(callback) instanceof PauseButtonPress)) {
             return;
         }
+        touchSlop = ViewConfiguration.get(activity).getScaledTouchSlop();
         window.setCallback((Window.Callback) Proxy.newProxyInstance(PauseButtonPress.class.getClassLoader(),
                 new Class<?>[] { Window.Callback.class }, new PauseButtonPress(callback)));
     }
 
-    static boolean isLongPress() {
-        final boolean longPressReleasedForThisClick = lastLongPressReleaseTime != 0L
-                && SystemClock.uptimeMillis() - lastLongPressReleaseTime <= CLICK_AFTER_RELEASE_MS;
-        lastLongPressReleaseTime = 0L;
-        return longPressReleasedForThisClick;
+    static Object watchTouches(Object modifier) {
+        buttonTouchState = SnapshotStates.observe(buttonTouchState);
+        if (pointerInputHandler == null) {
+            pointerInputHandler = Proxy.newProxyInstance(PauseButtonPress.class.getClassLoader(),
+                    new Class<?>[] { pointerInputHandlerType() }, new PauseButtonPointerHandler());
+        }
+        return addPointerInput(modifier, buttonTouchCount, pointerInputHandler);
+    }
+
+    static boolean consumeClickAfterOptions() {
+        final boolean releasedAfterOptions = optionsOpened && !fingerDown
+                && SystemClock.uptimeMillis() - releaseTime <= CLICK_AFTER_RELEASE_MS;
+        optionsOpened = false;
+        return releasedAfterOptions;
     }
 
     @Override
     public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
         if (DISPATCH_TOUCH_EVENT.equals(method.getName()) && args[0] instanceof MotionEvent) {
-            recordPress((MotionEvent) args[0]);
+            recordTouch((MotionEvent) args[0]);
         }
         try {
             return method.invoke(this.target, args);
@@ -78,14 +112,52 @@ final class PauseButtonPress implements InvocationHandler {
         }
     }
 
-    private static void recordPress(MotionEvent event) {
-        final int action = event.getActionMasked();
-        if (action == MotionEvent.ACTION_UP) {
-            final boolean held = event.getEventTime() - event.getDownTime() >= ViewConfiguration.getLongPressTimeout();
-            lastLongPressReleaseTime = (held) ? event.getEventTime() : 0L;
-        } else if (action == MotionEvent.ACTION_CANCEL) {
-            lastLongPressReleaseTime = 0L;
+    private static void recordTouch(MotionEvent event) {
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN -> {
+                MAIN_THREAD.removeCallbacks(OPEN_OPTIONS);
+                fingerDown = true;
+                optionsOpened = false;
+                downTime = event.getDownTime();
+                downX = event.getX();
+                downY = event.getY();
+            }
+            case MotionEvent.ACTION_MOVE -> {
+                if (Math.hypot(event.getX() - downX, event.getY() - downY) > touchSlop) {
+                    MAIN_THREAD.removeCallbacks(OPEN_OPTIONS);
+                }
+            }
+            case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                MAIN_THREAD.removeCallbacks(OPEN_OPTIONS);
+                fingerDown = false;
+                releaseTime = event.getEventTime();
+            }
         }
+    }
+
+    static void onButtonTouched() {
+        buttonTouchCount++;
+        if (buttonTouchState != null) {
+            SnapshotStates.write(buttonTouchState, buttonTouchCount);
+        }
+        if (fingerDown) {
+            MAIN_THREAD.postAtTime(OPEN_OPTIONS, downTime + ViewConfiguration.getLongPressTimeout());
+        }
+    }
+
+    private static void openOptions() {
+        if (fingerDown) {
+            optionsOpened = true;
+            PauseVpn.openOptions();
+        }
+    }
+
+    static Class<?> pointerInputHandlerType() {
+        return null;
+    }
+
+    static Object addPointerInput(Object modifier, Object key, Object handler) {
+        return modifier;
     }
 
 }

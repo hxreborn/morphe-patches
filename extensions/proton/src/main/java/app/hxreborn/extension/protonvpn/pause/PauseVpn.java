@@ -60,6 +60,10 @@ public final class PauseVpn {
         return (context != null) ? new PauseStrings(context).button() : "Pause";
     }
 
+    public static Object pauseButtonModifier(Object modifier) {
+        return PauseButtonPress.watchTouches(modifier);
+    }
+
     public static String connectLabel(String original) {
         final Context context = Utils.getContext();
         if (context == null) {
@@ -107,20 +111,29 @@ public final class PauseVpn {
         Utils.showToastLong(new PauseStrings(context).pausedFor(minutes));
     }
 
-    private static void onPauseClick() {
+    static void openOptions() {
         final Activity activity = PatchContext.resumedActivity();
         final Object manager = connectionManager;
         if (activity == null || manager == null) {
-            Log.w(VpnSettings.LOG_TAG, "No screen or connection manager for the pause button");
+            Log.w(VpnSettings.LOG_TAG, "No screen or connection manager for the pause options");
             return;
         }
         final Context context = activity.getApplicationContext();
-        if (!PauseButtonPress.isLongPress()) {
-            pause(context, manager, new PausePreferences(context).defaultMinutes());
-            return;
-        }
         activity.getWindow().getDecorView().performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
         PauseDialog.showPause(activity, (minutes) -> pause(context, manager, minutes));
+    }
+
+    private static void onPauseClick() {
+        if (PauseButtonPress.consumeClickAfterOptions()) {
+            return;
+        }
+        final Context context = Utils.getContext();
+        final Object manager = connectionManager;
+        if (context == null || manager == null) {
+            Log.w(VpnSettings.LOG_TAG, "No connection manager for the pause button");
+            return;
+        }
+        pause(context, manager, new PausePreferences(context).defaultMinutes());
     }
 
     static Class<?> receiverClass() {

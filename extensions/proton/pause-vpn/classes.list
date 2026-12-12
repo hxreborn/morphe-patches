@@ -1,4 +1,5 @@
 app/hxreborn/extension/protonvpn/pause/DurationChoice
+app/hxreborn/extension/protonvpn/pause/PauseButtonPointerHandler
 app/hxreborn/extension/protonvpn/pause/PauseButtonPress
 app/hxreborn/extension/protonvpn/pause/PauseCountdown
 app/hxreborn/extension/protonvpn/pause/PauseDialog
@@ -10,3 +11,4 @@ app/hxreborn/extension/protonvpn/pause/PauseStrings
 app/hxreborn/extension/protonvpn/pause/PauseVpn
 app/hxreborn/extension/protonvpn/pause/PauseVpn$ClickHandler
 app/hxreborn/extension/protonvpn/pause/PauseVpnRows
+app/hxreborn/extension/protonvpn/pause/SnapshotStates

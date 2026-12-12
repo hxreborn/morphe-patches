@@ -25,6 +25,7 @@ private const val SMART_PROTOCOL_CONNECT = "Enable Smart protocol from notificat
 private const val SMART_PROTOCOL_ACTION = "SMART_PROTOCOL_ACTION"
 private const val UNKNOWN_STATE_POLICY = "Only known types of MutableState's SnapshotMutationPolicy are supported"
 internal const val CONNECT_INTENT_DATA = "Lcom/protonvpn/android/redesign/recents/data/ConnectIntentData;"
+internal const val POINTER_INPUT_HANDLER = "Landroidx/compose/ui/input/pointer/PointerInputEventHandler;"
 
 internal object ConnectionCardButtonsFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
@@ -166,4 +167,10 @@ internal object SnapshotStateSetValueFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("Ljava/lang/Object;"),
+)
+
+internal object PointerInputModifierFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "L",
+    parameters = listOf("L", "Ljava/lang/Object;", POINTER_INPUT_HANDLER),
 )

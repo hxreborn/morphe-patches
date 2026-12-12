@@ -23,10 +23,12 @@ package app.hxreborn.extension.protonvpn.pause;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
+import static org.robolectric.Shadows.shadowOf;
 
 import java.time.Duration;
 
 import android.app.Activity;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
@@ -37,7 +39,6 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
-import org.robolectric.shadows.ShadowSystemClock;
 
 @RunWith(RobolectricTestRunner.class)
 public final class PauseButtonPressTest {
@@ -46,40 +47,76 @@ public final class PauseButtonPressTest {
 
     private static final float TOUCH_Y = 20f;
 
+    private static final float FAR_AWAY_PX = 200f;
+
     private static final long SHORT_PRESS_MS = 50L;
+
+    private static final long LONG_AFTER_RELEASE_MS = 5_000L;
 
     private Activity activity;
 
     private Window window;
+
+    private long downTime;
 
     @Before
     public void attachToActivity() {
         this.activity = Robolectric.buildActivity(Activity.class).setup().get();
         PauseButtonPress.attach(this.activity);
         this.window = this.activity.getWindow();
-        PauseButtonPress.isLongPress();
+        PauseButtonPress.consumeClickAfterOptions();
     }
 
     @Test
-    public void reportsAPressHeldPastTheLongPressTimeout() {
-        press(ViewConfiguration.getLongPressTimeout() + SHORT_PRESS_MS);
+    public void opensOptionsWhileAHoldOnTheButtonContinues() {
+        touchDown();
+        PauseButtonPress.onButtonTouched();
+        waitFor(ViewConfiguration.getLongPressTimeout() + SHORT_PRESS_MS);
+        touch(MotionEvent.ACTION_UP, TOUCH_X);
 
-        assertTrue(PauseButtonPress.isLongPress());
+        assertTrue(PauseButtonPress.consumeClickAfterOptions());
     }
 
     @Test
-    public void reportsAShortTapAsATap() {
-        press(SHORT_PRESS_MS);
+    public void treatsAShortTapOnTheButtonAsAClick() {
+        touchDown();
+        PauseButtonPress.onButtonTouched();
+        waitFor(SHORT_PRESS_MS);
+        touch(MotionEvent.ACTION_UP, TOUCH_X);
+        waitFor(ViewConfiguration.getLongPressTimeout());
 
-        assertFalse(PauseButtonPress.isLongPress());
+        assertFalse(PauseButtonPress.consumeClickAfterOptions());
     }
 
     @Test
-    public void reportsAClickWithoutARecentReleaseAsATap() {
-        press(ViewConfiguration.getLongPressTimeout() + SHORT_PRESS_MS);
-        ShadowSystemClock.advanceBy(Duration.ofSeconds(5));
+    public void ignoresAHoldThatStartedOutsideTheButton() {
+        touchDown();
+        waitFor(ViewConfiguration.getLongPressTimeout() + SHORT_PRESS_MS);
+        touch(MotionEvent.ACTION_UP, TOUCH_X);
 
-        assertFalse(PauseButtonPress.isLongPress());
+        assertFalse(PauseButtonPress.consumeClickAfterOptions());
+    }
+
+    @Test
+    public void cancelsTheHoldWhenTheFingerMovesAway() {
+        touchDown();
+        PauseButtonPress.onButtonTouched();
+        touch(MotionEvent.ACTION_MOVE, TOUCH_X + FAR_AWAY_PX);
+        waitFor(ViewConfiguration.getLongPressTimeout() + SHORT_PRESS_MS);
+        touch(MotionEvent.ACTION_UP, TOUCH_X + FAR_AWAY_PX);
+
+        assertFalse(PauseButtonPress.consumeClickAfterOptions());
+    }
+
+    @Test
+    public void treatsALaterClickAfterTheHoldAsAClick() {
+        touchDown();
+        PauseButtonPress.onButtonTouched();
+        waitFor(ViewConfiguration.getLongPressTimeout() + SHORT_PRESS_MS);
+        touch(MotionEvent.ACTION_UP, TOUCH_X);
+        waitFor(LONG_AFTER_RELEASE_MS);
+
+        assertFalse(PauseButtonPress.consumeClickAfterOptions());
     }
 
     @Test
@@ -91,14 +128,18 @@ public final class PauseButtonPressTest {
         assertSame(first, this.window.getCallback());
     }
 
-    private void press(long durationMs) {
-        final long downTime = SystemClock.uptimeMillis();
+    private void touchDown() {
+        this.downTime = SystemClock.uptimeMillis();
+        touch(MotionEvent.ACTION_DOWN, TOUCH_X);
+    }
+
+    private void touch(int action, float x) {
         this.window.getCallback()
-            .dispatchTouchEvent(MotionEvent.obtain(downTime, downTime, MotionEvent.ACTION_DOWN, TOUCH_X, TOUCH_Y, 0));
-        ShadowSystemClock.advanceBy(Duration.ofMillis(durationMs));
-        final long upTime = SystemClock.uptimeMillis();
-        this.window.getCallback()
-            .dispatchTouchEvent(MotionEvent.obtain(downTime, upTime, MotionEvent.ACTION_UP, TOUCH_X, TOUCH_Y, 0));
+            .dispatchTouchEvent(MotionEvent.obtain(this.downTime, SystemClock.uptimeMillis(), action, x, TOUCH_Y, 0));
+    }
+
+    private static void waitFor(long millis) {
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(millis));
     }
 
 }

@@ -43,12 +43,7 @@ final class PauseCountdown {
     }
 
     static void subscribe(long pauseEndsAt) {
-        if (state == null) {
-            state = newState();
-        }
-        if (state != null) {
-            readState(state);
-        }
+        state = SnapshotStates.observe(state);
         resumeAt = pauseEndsAt;
         if (pauseEndsAt == 0L) {
             return;
@@ -71,25 +66,13 @@ final class PauseCountdown {
             return;
         }
         readSinceTick = false;
-        setStateValue(state, SystemClock.uptimeMillis());
+        SnapshotStates.write(state, SystemClock.uptimeMillis());
         scheduleTick();
     }
 
     private static void scheduleTick() {
         MAIN_THREAD.removeCallbacks(TICK);
         MAIN_THREAD.postDelayed(TICK, delayToNextSecond(resumeAt - System.currentTimeMillis()));
-    }
-
-    static Object newState() {
-        return null;
-    }
-
-    static void readState(Object state) {
-
-    }
-
-    static void setStateValue(Object state, Object value) {
-
     }
 
 }
