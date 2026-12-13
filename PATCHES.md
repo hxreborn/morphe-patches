@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.104.1-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**766 patches** across **246 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.105.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**766 patches** across **246 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -3740,7 +3740,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="showly-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/showly/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
-| <a id="showly-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/showly/misc/analytics/DisableAnalyticsPatch.kt) | Stops Firebase Analytics, Crashlytics and Sessions, Qonversion crash reports and Facebook attribution, and advertising ID collection. |
+| <a id="showly-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/showly/misc/analytics/DisableAnalyticsPatch.kt) | Stops Firebase Analytics, Crashlytics and Sessions, Play Billing diagnostics, Qonversion crash reports and Facebook attribution, advertising ID and install referrer collection, and Play Store update checks. Drops the permission to change network state. |
 | <a id="showly-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/showly/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page, with an option for a glass search bar. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="showly-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/showly/misc/premium/UnlockPremiumPatch.kt) | Unlocks ad removal, light theme, custom images, list view types, quick ratings, transparent widgets, and the News feed. |
 

@@ -1,3 +1,9 @@
+## [1.105.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.104.1-dev.1...v1.105.0-dev.1) (2026-12-13)
+
+### New Features
+
+* **Showly - Disable analytics:** stop Play Billing diagnostics ([872be8a](https://github.com/hxreborn/morphe-patches/commit/872be8a0bdcd842ddf3ea65222835fd73635a9bb)), closes [#1432](https://github.com/hxreborn/morphe-patches/issues/1432)
+
 ## [1.104.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.104.0...v1.104.1-dev.1) (2026-12-13)
 
 ### Bug Fixes
