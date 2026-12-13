@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.104.0-dev.7** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**765 patches** across **245 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.104.0-dev.8** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**766 patches** across **246 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -137,7 +137,7 @@
 | <a id="aliexpress-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="aliexpress-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="aliexpress-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the chosen tabs from the bottom bar. |
-| <a id="aliexpress-remove-bundle-deals"></a>[**Remove bundle deals**](patches/src/main/kotlin/app/morphe/patches/aliexpress/search/RemoveBundleDealsPatch.kt) | Removes Bundle deals listings from search results and product feeds, and the Bundle deals box on Home. |
+| <a id="aliexpress-remove-bundle-deals"></a>[**Remove bundle deals**](patches/src/main/kotlin/app/morphe/patches/aliexpress/search/RemoveBundleDealsPatch.kt) | Removes Bundle deals listings from search results and product feeds, plus the Bundle deals box and tile on Home. |
 | <a id="aliexpress-remove-promotional-popups"></a>[**Remove promotional popups**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/promotions/RemovePromotionalPopupsPatch.kt) | Stops coupon offers opening over Home and search results. |
 | <a id="aliexpress-remove-sponsored-items"></a>[**Remove sponsored items**](patches/src/main/kotlin/app/morphe/patches/aliexpress/ads/RemoveSponsoredItemsPatch.kt) | Removes paid placements from search results and product feeds. |
 | <a id="aliexpress-skip-splash-promotions"></a>[**Skip splash promotions**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/splash/SkipSplashPromotionsPatch.kt) | Skips the full-screen promotion shown at launch. |
@@ -842,6 +842,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="chess-scanner-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/chessscanner/misc/premium/UnlockPremiumPatch.kt) | Unlocks Chess Scanner Pro. |
+
+---
+
+## Chipolo (chipolo.net.v3)
+
+<img src="https://publicmetadata.co.uk/chipolo.net.v3" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 5.13.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="chipolo-gmscore-support"></a>**GmsCore support** | Opens Chipolo with its map and Google sign-in on phones without Google Play Services. Requires GmsCore to be installed. |
 
 ---
 
@@ -2669,7 +2684,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="outlook-open-email-templates"></a>[**Open email templates**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/templates/OpenEmailTemplatesPatch.kt) | Opens .oft template attachments as new drafts without a Microsoft 365 subscription. |
 | <a id="outlook-remove-inbox-ads"></a>[**Remove inbox ads**](patches/src/main/kotlin/app/morphe/patches/outlook/ads/RemoveInboxAdsPatch.kt) | Removes sponsored messages from Focused and Other. |
 | <a id="outlook-select-multiple-search-results"></a>[**Select multiple search results**](patches/src/main/kotlin/app/morphe/patches/outlook/search/bulkactions/SelectMultipleSearchResultsPatch.kt) | Long-press search results to select several, then mark, move or delete them together. Mail tab of search only. |
-| <a id="outlook-summarize-messages-with-ai-byok"></a>[**Summarize messages with AI (BYOK)**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/summarize/SummarizeMessagesPatch.kt) | Adds Summarize with AI to the three-dot menu of an open email. The panel summarizes the email and answers follow-up questions with any OpenAI-compatible provider and your own API key. Set the provider, model, key and custom instructions in Outlook settings, hxreborn patches, AI summary. |
+| <a id="outlook-summarize-messages-with-ai-byok"></a>[**Summarize messages with AI (BYOK)**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/summarize/SummarizeMessagesPatch.kt) | Adds Summarize with AI to the three-dot menu of an open email and to the More menu when you select one email in the list. The panel summarizes the email and answers follow-up questions with any OpenAI-compatible provider and your own API key. Set the provider, model, key and custom instructions in Outlook settings, hxreborn patches, AI summary. |
 
 ---
 

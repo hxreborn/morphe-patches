@@ -158,6 +158,8 @@ body:
         - "Chess Scanner 1.8.33"
         - "Chess Scanner 1.8.36"
         - "Chess Scanner (another version, type it below)"
+        - "Chipolo 5.13.0"
+        - "Chipolo (another version, type it below)"
         - "Chollometro 8.22.05"
         - "Chollometro 8.23.02"
         - "Chollometro (another version, type it below)"
@@ -712,11 +714,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.104.0-dev.8"
         - "1.104.0-dev.7"
         - "1.104.0-dev.6"
         - "1.104.0-dev.5"
         - "1.104.0-dev.4"
-        - "1.104.0-dev.3"
         - "1.103.0"
         - "Older than these"
         # /generated
@@ -932,6 +934,7 @@ body:
         - "Catzy \u00b7 Unlimited cat coins"
         - "Catzy \u00b7 Unlock premium"
         - "Chess Scanner \u00b7 Unlock premium"
+        - "Chipolo \u00b7 GmsCore support"
         - "Chollometro \u00b7 AMOLED dark theme"
         - "Chollometro \u00b7 Compact deal cards"
         - "Chollometro \u00b7 Disable analytics"

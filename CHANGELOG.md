@@ -1,3 +1,21 @@
+## [1.104.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.7...v1.104.0-dev.8) (2026-12-13)
+
+### Bug Fixes
+
+* **vpnify:** connect when servers send no domain ([117cb13](https://github.com/hxreborn/morphe-patches/commit/117cb135e9da3cd58040e793e14b09cfad98a852)), closes [#1422](https://github.com/hxreborn/morphe-patches/issues/1422)
+
+### New Features
+
+* **AliExpress - Remove bundle deals:** hide tile beside SuperDeals ([747bc51](https://github.com/hxreborn/morphe-patches/commit/747bc51f28bbbebb1fc3db3c26949c37249ed250)), closes [#1388](https://github.com/hxreborn/morphe-patches/issues/1388)
+* **Chipolo - GmsCore support:** run on phones without Google services ([da3f112](https://github.com/hxreborn/morphe-patches/commit/da3f1127105df0495d84e6eb01f5fde06990317d))
+* **Outlook - Summarize messages with AI BYOK:** add quick prompts ([9f3633e](https://github.com/hxreborn/morphe-patches/commit/9f3633ee7c63a183d4056a95d04e1c6ccbc70a39))
+* **Outlook - Summarize messages with AI BYOK:** add thread summaries ([39bc7f0](https://github.com/hxreborn/morphe-patches/commit/39bc7f07f6dcbcbe276ccd631961891c69a67267))
+* **Outlook - Summarize messages with AI BYOK:** remember summaries ([cfe3540](https://github.com/hxreborn/morphe-patches/commit/cfe3540710023cf1903e235734c2511ce59f91a2))
+* **Outlook - Summarize messages with AI BYOK:** show token usage ([b7d949f](https://github.com/hxreborn/morphe-patches/commit/b7d949fd23cba778f387e8e53370c287412ee39f))
+* **Outlook - Summarize messages with AI BYOK:** summarize from inbox ([265221c](https://github.com/hxreborn/morphe-patches/commit/265221cda839321983ef932e772fe045bf43bb46))
+* **Outlook - Summarize messages with AI BYOK:** use answer as reply ([f81da54](https://github.com/hxreborn/morphe-patches/commit/f81da54817917a61951e7758e2e74b2d42050407))
+* update to Patcher 2.9.0 ([29ee699](https://github.com/hxreborn/morphe-patches/commit/29ee6994bc365a728476a66a74818239e16f5689))
+
 ## [1.104.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.6...v1.104.0-dev.7) (2026-12-13)
 
 ### New Features
