@@ -1,3 +1,9 @@
+## [1.105.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.1...v1.105.0-dev.2) (2026-12-13)
+
+### New Features
+
+* **Viber - Patches menu:** add Russian translation ([8287bce](https://github.com/hxreborn/morphe-patches/commit/8287bce80a050ed2d3921e080cc8a38564f130b3)), closes [#1452](https://github.com/hxreborn/morphe-patches/issues/1452)
+
 ## [1.105.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.104.1-dev.1...v1.105.0-dev.1) (2026-12-13)
 
 ### New Features
