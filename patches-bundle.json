@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T00:38:21",
-  "description": "## [1.104.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.3...v1.104.0-dev.4) (2026-12-13)\n\n### New Features\n\n* **MBC Shahid - Android TV support:** open home screen in phone layout ([bf3bac2](https://github.com/hxreborn/morphe-patches/commit/bf3bac291ad63e527c5f0dac26b562cd8235ad0f)), closes [#1425](https://github.com/hxreborn/morphe-patches/issues/1425)\n\n### Updated App Support\n\n* **blockit:** add support for `2.3.5` and `2.3.6` ([892e558](https://github.com/hxreborn/morphe-patches/commit/892e5580da60b12736ed273fe6352e531b80b639)), closes [#1418](https://github.com/hxreborn/morphe-patches/issues/1418)\n* **Ground News:** add support for `5.3.0` ([d9ee9c5](https://github.com/hxreborn/morphe-patches/commit/d9ee9c5ec9ab42820e86e08b46cd718711e48051)), closes [#1413](https://github.com/hxreborn/morphe-patches/issues/1413)",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.104.0-dev.4/patches-1.104.0-dev.4.mpp",
+  "created_at": "2026-12-13T01:19:35",
+  "description": "## [1.104.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.4...v1.104.0-dev.5) (2026-12-13)\n\n### Updated App Support\n\n* **All-In-One Calculator:** add support for `3.4.4` ([cdab23c](https://github.com/hxreborn/morphe-patches/commit/cdab23c53c0c9c429ef5ba09a9e02143a6511012)), closes [#1370](https://github.com/hxreborn/morphe-patches/issues/1370)\n* **vpnify:** add support for `2.3.2` ([f2f328a](https://github.com/hxreborn/morphe-patches/commit/f2f328a85d4fbf3d36d16d16495bf7be434958a5)), closes [#1422](https://github.com/hxreborn/morphe-patches/issues/1422)",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.104.0-dev.5/patches-1.104.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.104.0-dev.4"
+  "version": "1.104.0-dev.5"
 }
