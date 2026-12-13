@@ -1,3 +1,9 @@
+## [1.104.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.104.0...v1.104.1-dev.1) (2026-12-13)
+
+### Bug Fixes
+
+* **Outlook - Summarize messages with AI BYOK:** add to selection menu ([8e0ec61](https://github.com/hxreborn/morphe-patches/commit/8e0ec614a5d54259a59823bb9daa598c502a5472))
+
 ## [1.104.0](https://github.com/hxreborn/morphe-patches/compare/v1.103.0...v1.104.0) (2026-12-13)
 
 ### Bug Fixes

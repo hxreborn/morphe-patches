@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.104.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**766 patches** across **246 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.104.1-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**766 patches** across **246 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -2684,7 +2684,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="outlook-open-email-templates"></a>[**Open email templates**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/templates/OpenEmailTemplatesPatch.kt) | Opens .oft template attachments as new drafts without a Microsoft 365 subscription. |
 | <a id="outlook-remove-inbox-ads"></a>[**Remove inbox ads**](patches/src/main/kotlin/app/morphe/patches/outlook/ads/RemoveInboxAdsPatch.kt) | Removes sponsored messages from Focused and Other. |
 | <a id="outlook-select-multiple-search-results"></a>[**Select multiple search results**](patches/src/main/kotlin/app/morphe/patches/outlook/search/bulkactions/SelectMultipleSearchResultsPatch.kt) | Long-press search results to select several, then mark, move or delete them together. Mail tab of search only. |
-| <a id="outlook-summarize-messages-with-ai-byok"></a>[**Summarize messages with AI (BYOK)**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/summarize/SummarizeMessagesPatch.kt) | Adds Summarize with AI to the three-dot menu of an open email and to the More menu when you select one email in the list. The panel summarizes the email and answers follow-up questions with any OpenAI-compatible provider and your own API key. Set the provider, model, key and custom instructions in Outlook settings, hxreborn patches, AI summary. |
+| <a id="outlook-summarize-messages-with-ai-byok"></a>[**Summarize messages with AI (BYOK)**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/summarize/SummarizeMessagesPatch.kt) | Adds Summarize with AI to the three-dot menu of an open email and to the menus that appear when you select emails in the inbox. The panel summarizes one email, or several selected emails together, and answers follow-up questions with any OpenAI-compatible provider and your own API key. Set the provider, model, key and custom instructions in Outlook settings, hxreborn patches, AI summary. |
 
 ---
 
