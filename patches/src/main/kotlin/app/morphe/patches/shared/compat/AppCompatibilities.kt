@@ -738,6 +738,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val DEEPSEEK = Compatibility(
+        name = "DeepSeek",
+        packageName = "com.deepseek.chat",
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0x4D6BFE,
+        signatures = setOf(
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa",
+        ),
+        targets = listOf(AppTarget(version = null, minSdk = 24)),
+    )
+
     val DEPTHPIX = Compatibility(
         name = "DepthPix",
         packageName = "com.androholic.wallpapersdepthpix",
