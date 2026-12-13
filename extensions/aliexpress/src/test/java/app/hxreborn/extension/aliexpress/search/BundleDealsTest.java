@@ -124,6 +124,44 @@ public class BundleDealsTest {
     }
 
     @Test
+    public void findHomeTileInEitherRowSlot() {
+        Assert.assertEquals(0, BundleDeals
+            .bundleCellIndex(row(cell("nnJumpUrl", BUNDLE_PAGE_URL), cell("dealsJumpUrl", SUPER_DEALS_URL))));
+        Assert.assertEquals(1, BundleDeals
+            .bundleCellIndex(row(cell("dealsJumpUrl", SUPER_DEALS_URL), cell("dealsJumpUrl", BUNDLE_PAGE_URL))));
+    }
+
+    @Test
+    public void keepRowsWithoutExactlyOneBundleTile() {
+        Map<String, Object> bundleTile = cell("nnJumpUrl", BUNDLE_PAGE_URL);
+        Map<String, Object> superDeals = cell("dealsJumpUrl", SUPER_DEALS_URL);
+
+        Assert.assertEquals(BundleDeals.NO_TILE,
+                BundleDeals.bundleCellIndex(row(superDeals, cell("nnJumpUrl", SUPER_DEALS_URL))));
+        Assert.assertEquals(BundleDeals.NO_TILE,
+                BundleDeals.bundleCellIndex(row(bundleTile, cell("nnJumpUrl", BUNDLE_PAGE_URL))));
+        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.bundleCellIndex(row(bundleTile, superDeals, superDeals)));
+        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.bundleCellIndex(row(bundleTile)));
+        Assert.assertEquals(BundleDeals.NO_TILE,
+                BundleDeals.bundleCellIndex(row(cell("trackUrl", BUNDLE_PAGE_URL), superDeals)));
+        Assert.assertEquals(BundleDeals.NO_TILE,
+                BundleDeals.bundleCellIndex(Collections.singletonMap("data", "not a list")));
+        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.bundleCellIndex(null));
+    }
+
+    @Test
+    public void findHomeTileInRowOfTwoWeightedCells() {
+        Assert.assertEquals(0, BundleDeals.homeTileIndex(tileRow(1, 1)));
+    }
+
+    @Test
+    public void ignoreRowsShapedUnlikeTheHomeRow() {
+        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.homeTileIndex(tileRow(0, 0)));
+        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.homeTileIndex(tileRow(0, 1)));
+        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.homeTileIndex(tileRow(1, 1).add(new FakeTemplateNode(1))));
+    }
+
+    @Test
     public void recognizeHomeBundleFloorByItsLink() {
         Map<String, Object> bundleFloor = new HashMap<>();
         bundleFloor.put("title", "Bundle deals");
@@ -138,6 +176,28 @@ public class BundleDealsTest {
         Assert.assertFalse(BundleDeals.isBundleFloor(mentionsBundlePage));
         Assert.assertFalse(BundleDeals.isBundleFloor(new HashMap<>()));
         Assert.assertFalse(BundleDeals.isBundleFloor(null));
+    }
+
+    private static FakeTemplateNode tileRow(double firstWeight, double secondWeight) {
+        return new FakeTemplateNode(0)
+            .withTemplateData(row(cell("nnJumpUrl", BUNDLE_PAGE_URL), cell("dealsJumpUrl", SUPER_DEALS_URL)))
+            .add(new FakeTemplateNode(firstWeight))
+            .add(new FakeTemplateNode(secondWeight));
+    }
+
+    @SafeVarargs
+    private static Map<String, Object> row(Map<String, Object>... cells) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("data", new ArrayList<Object>(Arrays.asList(cells)));
+        return result;
+    }
+
+    private static Map<String, Object> cell(String linkKey, String link) {
+        Map<String, Object> fields = new HashMap<>();
+        fields.put(linkKey, link);
+        Map<String, Object> result = new HashMap<>();
+        result.put("fields", fields);
+        return result;
     }
 
     private static Map<String, Object> source(String key, List<Object> products) {

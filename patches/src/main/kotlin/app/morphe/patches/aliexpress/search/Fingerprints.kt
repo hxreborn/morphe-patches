@@ -6,8 +6,10 @@ package app.morphe.patches.aliexpress.search
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.Opcode
 
 internal object HomeFloorListFingerprint : Fingerprint(
     parameters = listOf(),
@@ -18,4 +20,23 @@ internal object HomeFloorListFingerprint : Fingerprint(
         ),
         string("header", location = MatchAfterWithin(2)),
     ),
+)
+
+private const val LINEAR_LAYOUT_NODE = "Lcom/ahe/android/hybridengine/widget/AHELinearLayoutWidgetNode;"
+
+internal object LinearLayoutMeasureFingerprint : Fingerprint(
+    definingClass = LINEAR_LAYOUT_NODE,
+    name = "onMeasure",
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf("I", "I"),
+    filters = listOf(
+        fieldAccess(definingClass = LINEAR_LAYOUT_NODE, name = "mOrientation", type = "I", opcode = Opcode.IGET),
+    ),
+)
+
+internal object TemplateDataFingerprint : Fingerprint(
+    definingClass = "Lcom/ahe/android/hybridengine/AHERuntimeContext;",
+    returnType = "Lcom/alibaba/fastjson/JSONObject;",
+    parameters = listOf(),
 )

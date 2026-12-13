@@ -13,7 +13,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val BASE_ACTIVITY = "Lcom/aliexpress/framework/AlgBaseActivity;"
-private const val TEMPLATE_NODE = "Lcom/ahe/android/hybridengine/widget/AHEWidgetNode;"
+internal const val TEMPLATE_NODE = "Lcom/ahe/android/hybridengine/widget/AHEWidgetNode;"
 internal const val SET_DEFAULT_NIGHT_MODE = "Landroidx/appcompat/app/AppCompatDelegate;->setDefaultNightMode(I)V"
 
 internal object ActivityConfigurationFingerprint : Fingerprint(

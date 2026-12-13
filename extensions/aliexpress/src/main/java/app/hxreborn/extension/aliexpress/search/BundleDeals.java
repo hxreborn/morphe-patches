@@ -30,6 +30,8 @@ import app.hxreborn.extension.aliexpress.PatchSettings;
 @SuppressWarnings("unused")
 public final class BundleDeals {
 
+    static final int NO_TILE = -1;
+
     private static final Set<String> PRODUCT_LISTS = Set.of("content", "listItems", "cells");
 
     private static final String PRODUCT_ID = "productId";
@@ -44,6 +46,18 @@ public final class BundleDeals {
 
     private static final String FLOOR_LINK = "url";
 
+    private static final String ROW_CELLS = "data";
+
+    private static final String CELL_FIELDS = "fields";
+
+    private static final String CELL_LINK_SUFFIX = "JumpUrl";
+
+    private static final int ROW_CELL_COUNT = 2;
+
+    private static final int NODE_GONE = 2;
+
+    private static final int HORIZONTAL = 0;
+
     private BundleDeals() {
     }
 
@@ -55,6 +69,53 @@ public final class BundleDeals {
 
     public static boolean isHiddenHomeFloor(Map<String, Object> fields) {
         return isBundleFloor(fields) && PatchSettings.removeBundleDeals();
+    }
+
+    public static void hideHomeTileIfEnabled(Object node, int orientation) {
+        if (orientation != HORIZONTAL || !(node instanceof TemplateNode row)) {
+            return;
+        }
+        int tile = homeTileIndex(row);
+        if (tile != NO_TILE && PatchSettings.removeBundleDeals()) {
+            ((TemplateNode) row.patch_getChildren().get(tile)).patch_setVisibility(NODE_GONE);
+        }
+    }
+
+    static int homeTileIndex(TemplateNode row) {
+        List<?> cells = row.patch_getChildren();
+        if (cells == null || cells.size() != ROW_CELL_COUNT) {
+            return NO_TILE;
+        }
+        for (Object cell : cells) {
+            if (!(cell instanceof TemplateNode node) || node.patch_getWeight() <= 0) {
+                return NO_TILE;
+            }
+        }
+        return bundleCellIndex(row.patch_getTemplateData());
+    }
+
+    static int bundleCellIndex(Map<String, Object> floor) {
+        if (floor == null || !(floor.get(ROW_CELLS) instanceof List<?> cells) || cells.size() != ROW_CELL_COUNT) {
+            return NO_TILE;
+        }
+        boolean firstIsBundle = isBundleCell(cells.get(0));
+        if (firstIsBundle == isBundleCell(cells.get(1))) {
+            return NO_TILE;
+        }
+        return firstIsBundle ? 0 : 1;
+    }
+
+    private static boolean isBundleCell(Object cell) {
+        if (!(cell instanceof Map<?, ?> cellData) || !(cellData.get(CELL_FIELDS) instanceof Map<?, ?> fields)) {
+            return false;
+        }
+        for (Map.Entry<?, ?> field : fields.entrySet()) {
+            if (field.getKey() instanceof String key && key.endsWith(CELL_LINK_SUFFIX)
+                    && field.getValue() instanceof String link && link.contains(BUNDLE_PAGE)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     static boolean isBundleFloor(Map<String, Object> fields) {
