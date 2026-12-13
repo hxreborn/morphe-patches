@@ -1,5 +1,5 @@
 [versions]
-morphe-patcher = "2.8.2"
+morphe-patcher = "2.9.0"
 morphe-patches-library = "2.3.3"
 morphe-extensions-library = "2.3.3"
 #noinspection GradleDependency
