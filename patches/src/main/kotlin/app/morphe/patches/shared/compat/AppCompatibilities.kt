@@ -1480,6 +1480,7 @@ internal object AppCompatibilities {
         ),
         targets = listOf(
             AppTarget(version = "63.3", versionCode = 633, minSdk = 24),
+            AppTarget(version = "64.2", versionCode = 642, minSdk = 24),
         ),
     )
 
