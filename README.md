@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.104.0-dev.5](https://github.com/hxreborn/morphe-patches/releases/tag/v1.104.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**764 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.104.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.104.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**764 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -185,7 +185,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 107 | <img src="https://www.launchbox-app.com/apple-touch-icon-120x120.png" width="24" height="24" align="top" alt=""> [**LaunchBox**](PATCHES.md#launchbox-comunbrokensoftwarelaunchbox) | 1 | `1.23` | [`com.unbrokensoftware.la…`](https://play.google.com/store/apps/details?id=com.unbrokensoftware.launchbox "com.unbrokensoftware.launchbox") |
 | 108 | <img src="https://publicmetadata.co.uk/com.ledblinker" width="24" height="24" align="top" alt=""> [**LED Blinker**](PATCHES.md#led-blinker-comledblinker) | 1 | `26.01.08` | [`com.ledblinker`](https://play.google.com/store/apps/details?id=com.ledblinker) |
 | 109 | <img src="https://publicmetadata.co.uk/com.gymbros.app" width="24" height="24" align="top" alt=""> [**Liftoff**](PATCHES.md#liftoff-comgymbrosapp) | 2 | `2.18.4`, `2.18.6` | [`com.gymbros.app`](https://play.google.com/store/apps/details?id=com.gymbros.app) |
-| 110 | <img src="https://publicmetadata.co.uk/com.lingodeer" width="24" height="24" align="top" alt=""> [**LingoDeer**](PATCHES.md#lingodeer-comlingodeer) | 3 | `2.99.426` | [`com.lingodeer`](https://play.google.com/store/apps/details?id=com.lingodeer) |
+| 110 | <img src="https://publicmetadata.co.uk/com.lingodeer" width="24" height="24" align="top" alt=""> [**LingoDeer**](PATCHES.md#lingodeer-comlingodeer) | 3 | `2.99.426`&nbsp;+1 | [`com.lingodeer`](https://play.google.com/store/apps/details?id=com.lingodeer) |
 | 111 | <img src="https://publicmetadata.co.uk/org.localsend.localsend_app" width="24" height="24" align="top" alt=""> [**LocalSend**](PATCHES.md#localsend-orglocalsendlocalsend_app) | 11 | `1.19.0` | [`org.localsend.localsend…`](https://play.google.com/store/apps/details?id=org.localsend.localsend_app "org.localsend.localsend_app") |
 | 112 | <img src="https://publicmetadata.co.uk/com.generalmagic.magicearth" width="24" height="24" align="top" alt=""> [**Magic Earth**](PATCHES.md#magic-earth-comgeneralmagicmagicearth) | 1 | `7.1.26.42.F9918…`&nbsp;+1 | [`com.generalmagic.magice…`](https://play.google.com/store/apps/details?id=com.generalmagic.magicearth "com.generalmagic.magicearth") |
 | 113 | <img src="https://publicmetadata.co.uk/com.magicposernew" width="24" height="24" align="top" alt=""> [**Magic Poser**](PATCHES.md#magic-poser-commagicposernew) | 2 | `3.1` | [`com.magicposernew`](https://play.google.com/store/apps/details?id=com.magicposernew) |

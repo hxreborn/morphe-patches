@@ -1,3 +1,9 @@
+## [1.104.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.5...v1.104.0-dev.6) (2026-12-13)
+
+### Updated App Support
+
+* **LingoDeer:** add support for `2.99.428` ([5c9fee2](https://github.com/hxreborn/morphe-patches/commit/5c9fee2e3585a484eb387c6167ac7d6f0a116f77)), closes [#1353](https://github.com/hxreborn/morphe-patches/issues/1353)
+
 ## [1.104.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.4...v1.104.0-dev.5) (2026-12-13)
 
 ### Updated App Support
