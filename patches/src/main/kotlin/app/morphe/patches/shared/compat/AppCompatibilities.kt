@@ -93,7 +93,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "e84de8a3c91c9806d2eefe29e4caf433d2672dcdcc8def0c5d55e98da40138bd",
         ),
-        targets = listOf(AppTarget(version = "3.4.0", versionCode = 340, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "3.4.0", versionCode = 340, minSdk = 24),
+            AppTarget(version = "3.4.4", versionCode = 344, minSdk = 32),
+        ),
     )
 
     val ALL_VIDEO_PLAYER = Compatibility(

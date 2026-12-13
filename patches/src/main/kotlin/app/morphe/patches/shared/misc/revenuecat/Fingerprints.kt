@@ -7,7 +7,7 @@ package app.morphe.patches.shared.misc.revenuecat
 import app.morphe.patcher.Fingerprint
 
 internal object BuildCustomerInfoFingerprint : Fingerprint(
-    strings = listOf("non_subscriptions", "original_app_user_id", "first_seen", "request_date"),
+    strings = listOf("non_subscriptions", "original_app_user_id", "first_seen"),
     custom = { method, _ -> method.parameterTypes.firstOrNull() == "Lorg/json/JSONObject;" },
 )
 
