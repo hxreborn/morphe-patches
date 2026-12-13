@@ -43,8 +43,7 @@ private const val STOCK_BAR_OFFSET_DP = 100_000f
 private const val NAVIGATION_INSET_HEIGHT = """
     invoke-static { }, $FLOATING_BAR_CLASS->navigationInsetDp()F
     move-result v2
-    move/from16 v3, p2
-    add-float/2addr v2, v3
+    add-float/2addr v2, p2
 """
 
 private val SETTING_STUBS = mapOf(
@@ -62,7 +61,7 @@ private val ID_STUBS = mapOf(
 internal fun hideFloatingBarUnderModalSheets() {
     modalSheetScrimFingerprint(ModalSheetStringsFingerprint.method).method.addInstruction(
         0,
-        "invoke-static/range { p$SCRIM_VISIBLE_REGISTER .. p$SCRIM_VISIBLE_REGISTER }, $FLOATING_BAR_CLASS->setSheetVisible(Z)V",
+        "invoke-static { p$SCRIM_VISIBLE_REGISTER }, $FLOATING_BAR_CLASS->setSheetVisible(Z)V",
     )
 }
 

@@ -23,10 +23,9 @@ val removeReinstallPromptPatch = patch(
         RiskResponseInterceptorFingerprint.method.addInstructions(
             0,
             """
-                move-object/from16 v0, p1
-                invoke-interface { v0 }, $INTERCEPTOR_CHAIN->request()Lcom/bytedance/retrofit2/client/Request;
+                invoke-interface { p1 }, $INTERCEPTOR_CHAIN->request()Lcom/bytedance/retrofit2/client/Request;
                 move-result-object v1
-                invoke-interface { v0, v1 }, $INTERCEPTOR_CHAIN->proceed(Lcom/bytedance/retrofit2/client/Request;)Lcom/bytedance/retrofit2/SsResponse;
+                invoke-interface { p1, v1 }, $INTERCEPTOR_CHAIN->proceed(Lcom/bytedance/retrofit2/client/Request;)Lcom/bytedance/retrofit2/SsResponse;
                 move-result-object v1
                 return-object v1
             """,

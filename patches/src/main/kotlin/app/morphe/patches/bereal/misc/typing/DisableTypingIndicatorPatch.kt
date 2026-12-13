@@ -35,7 +35,7 @@ val disableTypingIndicatorPatch: Patch = patch(
         match.method.addInstructions(
             moveResult + 1,
             """
-                invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->shouldSend(Z)Z
+                invoke-static { v$register }, $EXTENSION_CLASS->shouldSend(Z)Z
                 move-result v$register
             """,
         )

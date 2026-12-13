@@ -67,11 +67,11 @@ internal val patchesSettingsPatch = run {
             addAboutRow(AppCompatibilities.LIFTOFF)
             applicationOnCreateFingerprint(applicationType).method.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, $LIFTOFF_PATCH_CONTEXT_CLASS->attach(Landroid/app/Application;)V",
+                "invoke-static { p0 }, $LIFTOFF_PATCH_CONTEXT_CLASS->attach(Landroid/app/Application;)V",
             )
             ScrollViewLayoutFingerprint.method.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, $LIFTOFF_PATCHES_MENU_CLASS->onScrollLayout(Landroid/widget/ScrollView;)V",
+                "invoke-static { p0 }, $LIFTOFF_PATCHES_MENU_CLASS->onScrollLayout(Landroid/widget/ScrollView;)V",
             )
             val invalidation = InvalidateCustomerInfoCacheFingerprint.method
             mutableClassDefBy(LIFTOFF_PATCH_SETTINGS_CLASS).replaceStub(

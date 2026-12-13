@@ -97,7 +97,7 @@ val hideVoiceButtonsPatch = patch(
         ComposerTrailingActionsFingerprint.match().apply {
             val call = instructionMatches.single { it.filter === microphoneVisibilityCall }
             val visibleRegister = (call.instruction as RegisterRangeInstruction).startRegister
-            method.addInstruction(call.index, "const/16 v$visibleRegister, 0x0")
+            method.addInstruction(call.index, "const/4 v$visibleRegister, 0x0")
         }
 
         val variantEnum = SubmitButtonVariantEnumFingerprint.match()

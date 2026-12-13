@@ -20,7 +20,7 @@ val skipSplashDelayPatch = patch(
         SplashDelayFingerprint.match().apply {
             val (delay) = instructionMatches
             val register = delay.getInstruction<OneRegisterInstruction>().registerA
-            method.replaceInstruction(delay.index, "const/16 v$register, 0x0")
+            method.replaceInstruction(delay.index, "const/4 v$register, 0x0")
         }
     }
 }

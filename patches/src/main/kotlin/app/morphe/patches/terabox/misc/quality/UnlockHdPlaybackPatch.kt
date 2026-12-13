@@ -152,9 +152,7 @@ internal val unlockHdPlaybackPatch = patch {
                 addInstructions(
                     switchIndex,
                     """
-                        move-object/from16 t0, p0
-                        move-object/from16 t1, p2
-                        invoke-direct { t0, t1 }, ${presenter.type}->$RELOAD_METHOD($VIDEO_PLAY_RESOLUTION_CLASS)Z
+                        invoke-direct { p0, p2 }, ${presenter.type}->$RELOAD_METHOD($VIDEO_PLAY_RESOLUTION_CLASS)Z
                         move-result t0
                         if-nez t0, :switched
                     """,

@@ -52,7 +52,7 @@ internal fun fixFabIconContrast() {
         val (resourcesRead, _, _, _, styleLoad) = match.instructionMatches
         val viewRegister = resourcesRead.getInstruction<FiveRegisterInstruction>().registerC
         val styleRegister = styleLoad.getInstruction<OneRegisterInstruction>().registerA
-        match.method.replaceInstruction(styleLoad.index, "invoke-static/range {v$viewRegister .. v$viewRegister}, $iconStyle")
+        match.method.replaceInstruction(styleLoad.index, "invoke-static {v$viewRegister}, $iconStyle")
         match.method.addInstruction(styleLoad.index + 1, "move-result v$styleRegister")
     }
 }

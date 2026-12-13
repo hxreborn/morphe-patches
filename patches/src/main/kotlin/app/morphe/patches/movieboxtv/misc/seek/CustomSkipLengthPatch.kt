@@ -91,7 +91,7 @@ val customSkipLengthPatch = patch(
         listOf(DpadSkipFingerprint, MediaKeySkipFingerprint).forEach { fingerprint ->
             val (stockSkip) = fingerprint.instructionMatches
             val register = stockSkip.getInstruction<OneRegisterInstruction>().registerA
-            fingerprint.method.replaceInstruction(stockSkip.index, "invoke-static/range { p0 .. p0 }, $skipLengthMillis")
+            fingerprint.method.replaceInstruction(stockSkip.index, "invoke-static { p0 }, $skipLengthMillis")
             fingerprint.method.addInstruction(stockSkip.index + 1, "move-result-wide v$register")
         }
 
@@ -124,7 +124,7 @@ val customSkipLengthPatch = patch(
         val (_, speedOptionsReturn) = SpeedOptionsFingerprint.instructionMatches
         val list = speedOptionsReturn.getInstruction<OneRegisterInstruction>().registerA
         val fragmentRegister = if (list == 0) 1 else 0
-        SpeedOptionsFingerprint.method.replaceInstruction(speedOptionsReturn.index, "move-object/from16 v$fragmentRegister, p0")
+        SpeedOptionsFingerprint.method.replaceInstruction(speedOptionsReturn.index, "move-object v$fragmentRegister, p0")
         SpeedOptionsFingerprint.method.addInstructions(
             speedOptionsReturn.index + 1,
             """
@@ -176,12 +176,10 @@ val customSkipLengthPatch = patch(
         selected.addInstructions(
             0,
             """
-                move-object/from16 v0, p0
-                move-object/from16 v1, p2
-                invoke-static { v0, v1 }, $selectSkipLength
-                move-result v1
-                if-eqz v1, :stock
-                invoke-virtual { v0 }, ${descriptor(refreshSpeedOptions)}
+                invoke-static { p0, p2 }, $selectSkipLength
+                move-result t0
+                if-eqz t0, :stock
+                invoke-virtual { p0 }, ${descriptor(refreshSpeedOptions)}
                 return-void
             """,
             ExternalLabel("stock", selected.getInstruction(0)),

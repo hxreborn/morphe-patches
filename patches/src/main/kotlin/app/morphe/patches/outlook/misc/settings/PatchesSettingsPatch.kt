@@ -162,7 +162,7 @@ private fun settingsRowSmali(
             iconParameter -> proxy(parameter, SETTINGS_ROW_ICON_FACTORY)
             deepLinkParameter -> "const-string $register, \"$SETTINGS_ROW_PATH\""
             searchTermsParameter -> "invoke-static {}, $searchExclusion\nmove-result-object v0\nmove-object/from16 $register, v0"
-            else -> "const/16 $register, 0x0"
+            else -> "const/4 $register, 0x0"
         }
     }
     val mask = defaultMask(
@@ -173,7 +173,7 @@ private fun settingsRowSmali(
     val smali = """
         $arguments
         const v${parameterCount + 1}, $mask
-        const/16 v$lastRegister, 0x0
+        const/4 v$lastRegister, 0x0
         new-instance v0, ${rowConstructor.definingClass}
         invoke-direct/range {v0 .. v$lastRegister}, ${descriptor(rowConstructor)}
         return-object v0
@@ -211,7 +211,7 @@ internal val patchesSettingsPatch = patch {
         addAboutRow(AppCompatibilities.OUTLOOK)
         OutlookApplicationCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $PATCH_CONTEXT_CLASS->attach(Landroid/app/Application;)V",
+            "invoke-static { p0 }, $PATCH_CONTEXT_CLASS->attach(Landroid/app/Application;)V",
         )
         copyResources("outlook", ResourceGroup("drawable", *ICON_RESOURCES))
 
@@ -288,7 +288,7 @@ private fun addSettingsRow() {
     components.method.addInstructions(
         componentsReturn.index,
         """
-            invoke-static/range { v$componentsRegister .. v$componentsRegister }, $PATCHES_MENU_CLASS->addSettingsRow(Ljava/util/List;)Ljava/util/List;
+            invoke-static { v$componentsRegister }, $PATCHES_MENU_CLASS->addSettingsRow(Ljava/util/List;)Ljava/util/List;
             move-result-object v$componentsRegister
         """,
     )

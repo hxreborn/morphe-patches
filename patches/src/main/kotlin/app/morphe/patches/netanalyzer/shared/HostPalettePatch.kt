@@ -81,7 +81,7 @@ internal val hostPalettePatch = patch {
 
         theme.method.addInstructions(
             schemeConstructor.index + 1,
-            "invoke-static/range { v${constructorCall.startRegister} .. v${constructorCall.startRegister} }, ${descriptor(captureMethod)}",
+            "invoke-static { v${constructorCall.startRegister} }, ${descriptor(captureMethod)}",
         )
     }
 }

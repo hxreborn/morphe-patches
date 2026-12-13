@@ -42,7 +42,7 @@ val skipSplashPromotionsPatch: Patch = patch(
             match.method.addInstructions(
                 skipSplash.index + 1,
                 """
-                    invoke-static/range { v$register .. v$register }, $PATCH_SETTINGS_CLASS->skipSplashRequested(Z)Z
+                    invoke-static { v$register }, $PATCH_SETTINGS_CLASS->skipSplashRequested(Z)Z
                     move-result v$register
                 """.trimIndent(),
             )

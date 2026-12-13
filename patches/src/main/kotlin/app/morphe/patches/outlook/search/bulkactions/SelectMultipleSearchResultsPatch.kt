@@ -42,7 +42,7 @@ val selectMultipleSearchResultsPatch: Patch = patch(
                 addInstructions(
                     featureCheckResult.index + 1,
                     """
-                        invoke-static/range { v$featureRegister .. v$featureRegister }, $OUTLOOK_PATCH_SETTINGS_CLASS->searchActionBarEnabled(Z)Z
+                        invoke-static { v$featureRegister }, $OUTLOOK_PATCH_SETTINGS_CLASS->searchActionBarEnabled(Z)Z
                         move-result v$featureRegister
                     """,
                 )

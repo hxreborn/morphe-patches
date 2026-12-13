@@ -30,6 +30,6 @@ val unlockPlusPatch = patch(
         mutableClassDefBy(licenseKeyCheck.definingClass).findMutableMethodOf(licenseKeyCheck).returnEarly(true)
 
         val confirmedRegister = confirmedResult.getInstruction<OneRegisterInstruction>().registerA
-        startupCheck.method.replaceInstruction(confirmedResult.index, "const/16 v$confirmedRegister, 0x1")
+        startupCheck.method.replaceInstruction(confirmedResult.index, "const/4 v$confirmedRegister, 0x1")
     }
 }

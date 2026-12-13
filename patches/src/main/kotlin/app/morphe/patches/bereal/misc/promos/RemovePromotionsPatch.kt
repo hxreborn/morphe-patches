@@ -23,7 +23,7 @@ private const val EXTENSION_CLASS = "${BEREAL_EXTENSION_PACKAGE}promos/Promotion
 private fun MutableMethod.filterBoolean(index: Int, register: String, filter: String) = addInstructions(
     index,
     """
-        invoke-static/range { $register .. $register }, $EXTENSION_CLASS->$filter(Z)Z
+        invoke-static { $register }, $EXTENSION_CLASS->$filter(Z)Z
         move-result $register
     """,
 )

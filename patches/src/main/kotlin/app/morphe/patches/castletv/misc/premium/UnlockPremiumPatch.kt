@@ -49,7 +49,7 @@ val unlockPremiumPatch = patch(
         VideoBodyConstructorFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p4 .. p4 }, $FULL_HD_PLAYLIST_CLASS->resolution(Ljava/lang/Integer;)Ljava/lang/Integer;
+                invoke-static { p4 }, $FULL_HD_PLAYLIST_CLASS->resolution(Ljava/lang/Integer;)Ljava/lang/Integer;
                 move-result-object p4
             """,
         )

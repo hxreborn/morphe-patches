@@ -27,7 +27,7 @@ private const val VIP_EXPIRY_MILLIS = 4102358400000L
 private fun MutableMethod.overwriteFieldAfter(index: Int, literal: String) {
     val write = getInstruction<TwoRegisterInstruction>(index)
     val field = getInstruction<ReferenceInstruction>(index).getReference<FieldReference>()!!
-    val (constant, store) = if (field.type == "J") "const-wide" to "iput-wide" else "const/16" to "iput-boolean"
+    val (constant, store) = if (field.type == "J") "const-wide" to "iput-wide" else "const/4" to "iput-boolean"
 
     addInstructions(
         index + 1,
@@ -121,7 +121,7 @@ val unlockPremiumPatch = patch(
             val (_, _, _, offerCheck) = instructionMatches
             val register = offerCheck.getInstruction<OneRegisterInstruction>().registerA
 
-            method.addInstruction(offerCheck.index + 1, "const/16 v$register, 0x0")
+            method.addInstruction(offerCheck.index + 1, "const/4 v$register, 0x0")
         }
     }
 }

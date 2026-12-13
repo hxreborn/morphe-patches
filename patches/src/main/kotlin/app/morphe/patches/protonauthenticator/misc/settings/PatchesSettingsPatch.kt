@@ -97,7 +97,7 @@ private fun addPatchesSettingsRow() {
     val composer = rowCall.startRegister + COMPOSER_PARAMETER
     row.method.addInstruction(
         rowIndex + 1,
-        "invoke-static/range { v$composer .. v$composer }, ${descriptor(settingsRow)}",
+        "invoke-static { v$composer }, ${descriptor(settingsRow)}",
     )
 }
 

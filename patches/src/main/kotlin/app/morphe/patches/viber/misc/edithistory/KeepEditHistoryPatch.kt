@@ -185,21 +185,19 @@ private fun captureEdits() {
         match.method.addInstructions(
             editTokenWrite.index + 1,
             """
-                move-object/from16 t0, v$message
-                move-object/from16 t1, v$edit
-                invoke-static {t0, t1}, $EXTENSION_CLASS->captureAfterEdit(Ljava/lang/Object;Ljava/lang/Object;)V
+                move-object/from16 t0, v$edit
+                invoke-static {v$message, t0}, $EXTENSION_CLASS->captureAfterEdit(Ljava/lang/Object;Ljava/lang/Object;)V
             """,
         )
         match.method.addInstructionsAtControlFlowLabel(
             flagRemoval.index,
-            "invoke-static/range {v$message .. v$message}, $EXTENSION_CLASS->captureBeforeEdit(Ljava/lang/Object;)V",
+            "invoke-static {v$message}, $EXTENSION_CLASS->captureBeforeEdit(Ljava/lang/Object;)V",
         )
         match.method.addInstructions(
             messageLookup.index + 2,
             """
-                move-object/from16 t0, v$message
-                move-object/from16 t1, v$edit
-                invoke-static {t0, t1}, $EXTENSION_CLASS->captureOlderEdit(Ljava/lang/Object;Ljava/lang/Object;)V
+                move-object/from16 t0, v$edit
+                invoke-static {v$message, t0}, $EXTENSION_CLASS->captureOlderEdit(Ljava/lang/Object;Ljava/lang/Object;)V
             """,
         )
     }
@@ -277,10 +275,8 @@ private fun addMenuItem() {
         menu.method.addInstructions(
             index + 1,
             """
-                move-object/from16 t0, v${registrationCall.registerE}
-                iget t0, t0, ${descriptor(orderField)}
-                move-object/from16 t1, v${registrationCall.registerC}
-                invoke-virtual {t1, t0}, ${menuClass.type}->$ADD_ITEM_METHOD(I)V
+                iget t0, v${registrationCall.registerE}, ${descriptor(orderField)}
+                invoke-virtual {v${registrationCall.registerC}, t0}, ${menuClass.type}->$ADD_ITEM_METHOD(I)V
             """,
         )
     }

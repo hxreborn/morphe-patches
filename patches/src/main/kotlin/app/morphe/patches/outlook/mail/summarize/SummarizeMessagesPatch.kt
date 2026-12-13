@@ -485,16 +485,14 @@ val summarizeMessagesPatch: Patch = patch(
             addInstructions(
                 0,
                 """
-                    move-object/from16 t0, p2
-                    invoke-static { t0 }, $SUMMARIZE_ACTION->isSummarizeItem(Landroid/view/MenuItem;)Z
+                    invoke-static { p2 }, $SUMMARIZE_ACTION->isSummarizeItem(Landroid/view/MenuItem;)Z
                     move-result t0
                     if-eqz t0, :stock_action
-                    move-object/from16 t1, p0
-                    invoke-virtual { t1 }, ${descriptor(activityGetter)}
+                    invoke-virtual { p0 }, ${descriptor(activityGetter)}
                     move-result-object t0
-                    iget-object t2, t1, ${descriptor(messageField)}
-                    invoke-static { t0, t2, t1 }, $SUMMARIZE_ACTION->openFromDialog(Landroid/app/Activity;$OBJECT$OBJECT)V
-                    invoke-virtual { t1 }, ${descriptor(dismiss)}
+                    iget-object t2, p0, ${descriptor(messageField)}
+                    invoke-static { t0, t2, p0 }, $SUMMARIZE_ACTION->openFromDialog(Landroid/app/Activity;$OBJECT$OBJECT)V
+                    invoke-virtual { p0 }, ${descriptor(dismiss)}
                     const/4 t0, 0x1
                     return t0
                 """,

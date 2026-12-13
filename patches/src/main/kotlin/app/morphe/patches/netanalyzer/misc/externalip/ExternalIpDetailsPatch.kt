@@ -15,7 +15,6 @@ import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
 import app.morphe.patches.netanalyzer.shared.addFeatureActivity
 import app.morphe.patches.netanalyzer.shared.composableParameters
 import app.morphe.patches.netanalyzer.shared.patchesMenuPatch
-import app.morphe.patches.netanalyzer.shared.requireNibbleRegisters
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -59,7 +58,6 @@ val externalIpDetailsPatch: Patch = patch(
             throw PatchException("$EXTERNAL_IP_ROW does not take $EXTERNAL_IP_ROW_IPV6 as its first parameter")
         }
         val ipv6Register = method.implementation!!.registerCount - MethodUtil.getParameterRegisterCount(method)
-        requireNibbleRegisters(labelRegister, onClickRegister, stateRegister, ipv6Register)
 
         method.addInstructions(
             callIndex,

@@ -63,5 +63,5 @@ val unlockPremiumPatch = patch(
 
 private fun MutableMethod.readFlagAsTrue(read: InstructionMatch) {
     val register = read.getInstruction<OneRegisterInstruction>().registerA
-    replaceInstruction(read.index, "const/16 v$register, 0x1")
+    replaceInstruction(read.index, "const/4 v$register, 0x1")
 }

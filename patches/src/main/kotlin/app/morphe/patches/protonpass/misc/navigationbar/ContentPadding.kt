@@ -110,7 +110,7 @@ internal fun installFloatingContentPadding(content: Match) {
         val (_, result) = clearedContent.instructionMatches
         val register = result.getInstruction<OneRegisterInstruction>().registerA
         clearedContent.method.addInstructions(result.index + 1, """
-            invoke-static/range { v$register .. v$register }, $append
+            invoke-static { v$register }, $append
             move-result-object v$register
         """)
     }
@@ -129,7 +129,7 @@ internal fun installFloatingContentPadding(content: Match) {
     if (bannerIndex >= 0) {
         val bannerPadding = content.method.getInstruction<RegisterRangeInstruction>(bannerIndex).startRegister + BANNER_PADDING_ARGUMENT
         content.method.addInstructions(bannerIndex, """
-            invoke-static/range { v$bannerPadding .. v$bannerPadding }, $banner
+            invoke-static { v$bannerPadding }, $banner
             move-result v$bannerPadding
         """)
     }
@@ -158,12 +158,8 @@ internal fun installFloatingContentPadding(content: Match) {
         new-instance v4, $paddingImpl
         invoke-direct { v4, v0, v1, v2, v3 }, $paddingImpl-><init>(FFFF)V
         move-object/from16 p$LIST_CONTENT_PADDING_ARGUMENT, v4
-        move/from16 v0, p${count - 1}
-        and-int/lit8 v0, v0, ${DEFAULT_LIST_PADDING.inv()}
-        move/16 p${count - 1}, v0
-        move/from16 v0, p${count - 2}
-        and-int/lit16 v0, v0, ${LIST_PADDING_STABILITY.inv()}
-        move/16 p${count - 2}, v0
+        and-int/lit8 p${count - 1}, p${count - 1}, ${DEFAULT_LIST_PADDING.inv()}
+        and-int/lit16 p${count - 2}, p${count - 2}, ${LIST_PADDING_STABILITY.inv()}
         :original
         invoke-static/range { p0 .. p${count - 1} }, ${descriptor(native)}
         return-void

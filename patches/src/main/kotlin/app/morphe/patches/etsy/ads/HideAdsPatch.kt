@@ -44,6 +44,6 @@ val hideAdsPatch = patch(
             )
         }
 
-        SearchHeaderFingerprint.method.addInstructions(0, "const/16 p2, 0x0")
+        SearchHeaderFingerprint.method.addInstructions(0, "const/4 p2, 0x0")
     }
 }

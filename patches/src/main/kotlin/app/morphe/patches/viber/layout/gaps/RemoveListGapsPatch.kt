@@ -37,7 +37,7 @@ val removeListGapsPatch: Patch = patch(
                 val (_, _, list) = instructionMatches
                 val register = (list.instruction as OneRegisterInstruction).registerA
                 method.addInstructions(list.index + 1, """
-                    invoke-static/range {v$register .. v$register}, $EXTENSION_CLASS_DESCRIPTOR->observeList(Landroid/view/View;)V
+                    invoke-static {v$register}, $EXTENSION_CLASS_DESCRIPTOR->observeList(Landroid/view/View;)V
                 """)
             }
         }

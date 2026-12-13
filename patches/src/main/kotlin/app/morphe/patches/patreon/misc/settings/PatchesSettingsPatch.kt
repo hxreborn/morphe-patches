@@ -126,7 +126,7 @@ private fun addPatchesSettingsRow() {
             ${(parameterTypes.indices - assigned).joinToString("\n") { "const/4 v$it, 0x0" }}
             const-string v$ROW_TITLE_PARAMETER, "$SETTINGS_ROW_TITLE"
             const-class v$onClickParameter, $onClickType
-            invoke-static/range { v$onClickParameter .. v$onClickParameter }, $PATCHES_MENU_CLASS->settingsRowOnClick(Ljava/lang/Class;)Ljava/lang/Object;
+            invoke-static { v$onClickParameter }, $PATCHES_MENU_CLASS->settingsRowOnClick(Ljava/lang/Class;)Ljava/lang/Object;
             move-result-object v$onClickParameter
             check-cast v$onClickParameter, $onClickType
             move-object/from16 v$composerParameter, p0
@@ -136,7 +136,7 @@ private fun addPatchesSettingsRow() {
         """,
     )
 
-    section.addInstruction(rowIndex + 1, "invoke-static/range { v$composer .. v$composer }, ${descriptor(settingsRow)}")
+    section.addInstruction(rowIndex + 1, "invoke-static { v$composer }, ${descriptor(settingsRow)}")
 }
 
 internal val patchesSettingsPatch = patch {

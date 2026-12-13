@@ -69,10 +69,9 @@ val loadingIndicatorPatch: Patch = patch(
                 invoke-static { }, $LOADING_INDICATOR_CLASS->isEnabled()Z
                 move-result t1
                 if-eqz t1, :original
-                move-object/from16 t0, p1
                 const/4 t1, 0x1
                 const/4 t2, 0x0
-                invoke-static { t0, t1, t2 }, $SHOW_LOADING_INDICATOR
+                invoke-static { p1, t1, t2 }, $SHOW_LOADING_INDICATOR
                 return-void
             """,
             ExternalLabel("original", 0),
@@ -86,7 +85,7 @@ val loadingIndicatorPatch: Patch = patch(
                 invoke-static { }, $LOADING_INDICATOR_CLASS->isEnabled()Z
                 move-result t0
                 if-eqz t0, :image
-                const/16 v${composerRegister + 1}, 0x0
+                const/4 v${composerRegister + 1}, 0x0
                 move/from16 v${composerRegister + 2}, v$rotationRegister
                 invoke-static/range { v$composerRegister .. v${composerRegister + 2} }, $SHOW_LOADING_INDICATOR
                 goto :drawn

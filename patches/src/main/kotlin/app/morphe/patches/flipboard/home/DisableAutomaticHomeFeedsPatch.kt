@@ -28,7 +28,6 @@ val disableAutomaticHomeFeedsPatch = patch(
         val dynamicFeed = classDefBy(FEED_SECTION).instanceFields.single {
             it.name == "dynamicFeed" && it.type == "Z" && PUBLIC.isSet(it.accessFlags)
         }
-        check(section < 16) { "The Home section register requires a wider field read" }
         val loop = converter.method.getInstruction<BuilderOffsetInstruction>(repeat.index).target.location
         check(loop.index == hasNext.index) { "The Home conversion loop target changed" }
         val conversion = feedSection.index + 1
@@ -37,7 +36,7 @@ val disableAutomaticHomeFeedsPatch = patch(
             """
                 iget-boolean t0, v$section, $dynamicFeed
                 if-eqz t0, :convert_feed
-                invoke-static/range {v$section .. v$section}, $wasRestored
+                invoke-static {v$section}, $wasRestored
                 move-result t0
                 if-eqz t0, :next_feed
             """,

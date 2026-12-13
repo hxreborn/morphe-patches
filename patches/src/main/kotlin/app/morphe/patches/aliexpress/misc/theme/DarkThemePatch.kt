@@ -77,7 +77,7 @@ val darkThemePatch: Patch = patch(
                 serverFlag.addInstructionsAtControlFlowLabel(
                     index,
                     """
-                        invoke-static/range { v$register .. v$register }, $DARK_THEME_CLASS->enableDarkMode(Z)Z
+                        invoke-static { v$register }, $DARK_THEME_CLASS->enableDarkMode(Z)Z
                         move-result v$register
                     """.trimIndent(),
                 )

@@ -65,7 +65,7 @@ val sortByOriginalDatePatch: Patch = patch(
                 method.addInstructions(
                     index,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS_DESCRIPTOR->timeSortOrder(Ljava/lang/String;)Ljava/lang/String;
+                        invoke-static { v$register }, $EXTENSION_CLASS_DESCRIPTOR->timeSortOrder(Ljava/lang/String;)Ljava/lang/String;
                         move-result-object v$register
                     """,
                 )

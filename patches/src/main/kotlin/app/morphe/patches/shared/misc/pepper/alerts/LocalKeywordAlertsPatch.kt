@@ -86,7 +86,7 @@ val localKeywordAlertsPatch: Patch = patch(
 
         PepperApplicationOnCreateFingerprint.method.addInstructions(
             0,
-            "invoke-static/range { p0 .. p0 }, $LOCAL_ALERTS->initialize(Landroid/app/Application;)V",
+            "invoke-static { p0 }, $LOCAL_ALERTS->initialize(Landroid/app/Application;)V",
         )
         markPatchApplied("localKeywordAlerts", localKeywordAlertsPatch)
     }
@@ -96,15 +96,14 @@ private fun hookGuestRegistrationPrompt() {
     GuestRegistrationPromptFingerprint.method.addInstructions(
         0,
         """
-            move-object/from16 t1, p5
-            instance-of t0, t1, $CARD_PAYLOAD
+            instance-of t0, p5, $CARD_PAYLOAD
             if-eqz t0, :plain
             const/4 t0, 0x2
             goto :decide
             :plain
-            instance-of t0, t1, $KEYWORD_PAYLOAD
+            instance-of t0, p5, $KEYWORD_PAYLOAD
             if-nez t0, :plain_kind
-            instance-of t0, t1, $EMPTY_SEARCH_PAYLOAD
+            instance-of t0, p5, $EMPTY_SEARCH_PAYLOAD
             if-eqz t0, :unknown
             :plain_kind
             const/4 t0, 0x1
@@ -112,7 +111,7 @@ private fun hookGuestRegistrationPrompt() {
             :unknown
             const/4 t0, 0x0
             :decide
-            invoke-static { t1, t0 }, $LOCAL_ALERTS->handleSignInPrompt(Landroid/os/Parcelable;I)Z
+            invoke-static { p5, t0 }, $LOCAL_ALERTS->handleSignInPrompt(Landroid/os/Parcelable;I)Z
             move-result t0
             if-eqz t0, :stock
             return-void
@@ -184,7 +183,7 @@ private fun hookCloudflareSecret() {
     )
     constructor.addInstructions(
         loadedStoreIndex + 1,
-        "invoke-static/range { v${loadedStore.registerB} .. v${loadedStore.registerB} }, $rememberSecret",
+        "invoke-static { v${loadedStore.registerB} }, $rememberSecret",
     )
 }
 

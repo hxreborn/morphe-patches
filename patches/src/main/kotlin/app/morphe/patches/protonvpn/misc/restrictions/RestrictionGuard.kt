@@ -74,7 +74,7 @@ internal fun unlockUserSetting(viewState: Fingerprint, restriction: Fingerprint)
         if (titleSlot < 1 || slotTypes[titleSlot] != "I" || slotTypes[titleSlot - 1] != "Z") {
             throw PatchException("No restricted flag beside the title resource in the super constructor call of $method")
         }
-        method.addInstruction(superCallIndex, "const/16 v${arguments[titleSlot - 1]}, 0x0")
+        method.addInstruction(superCallIndex, "const/4 v${arguments[titleSlot - 1]}, 0x0")
     }
     keepUserSetting(restriction)
 }

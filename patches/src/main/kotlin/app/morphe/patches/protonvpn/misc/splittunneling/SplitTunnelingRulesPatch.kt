@@ -72,13 +72,13 @@ private fun addRulesRowAndSummary() {
 
     val row = match.method.getInstruction<RegisterRangeInstruction>(rowCall.index)
     val composer = row.startRegister + COMPOSER_PARAMETER
-    match.method.addInstructions(rowCall.index + 1, "invoke-static/range { v$composer .. v$composer }, $rowMethod")
+    match.method.addInstructions(rowCall.index + 1, "invoke-static { v$composer }, $rowMethod")
 
     val summary = match.method.getInstruction<OneRegisterInstruction>(summaryCall.index + 1).registerA
     match.method.addInstructions(
         summaryCall.index + 2,
         """
-            invoke-static/range { v$summary .. v$summary }, $APPS_SUMMARY
+            invoke-static { v$summary }, $APPS_SUMMARY
             move-result-object v$summary
         """,
     )
@@ -106,7 +106,7 @@ private fun captureSplitTunnelingResultHandler() {
     )
     match.method.addInstructions(
         ipsRead,
-        "invoke-static/range { v$handler .. v$handler }, $CAPTURE_RESULT_HANDLER",
+        "invoke-static { v$handler }, $CAPTURE_RESULT_HANDLER",
     )
 }
 
@@ -151,7 +151,7 @@ val splitTunnelingRulesPatch: Patch = patch(
                 addInstructions(
                     read + 2,
                     """
-                        invoke-static/range { v$list .. v$list }, $WITH_MATCHING_APPS
+                        invoke-static { v$list }, $WITH_MATCHING_APPS
                         move-result-object v$list
                     """,
                 )

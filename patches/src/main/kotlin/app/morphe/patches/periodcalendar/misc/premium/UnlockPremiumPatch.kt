@@ -26,6 +26,6 @@ val unlockPremiumPatch = patch(
         val (_, ownershipResult) = workbook.instructionMatches
         val ownershipCheckIndex = ownershipResult.index
         val ownedRegister = workbook.method.getInstruction<OneRegisterInstruction>(ownershipCheckIndex).registerA
-        workbook.method.addInstruction(ownershipCheckIndex + 1, "const/16 v$ownedRegister, 0x1")
+        workbook.method.addInstruction(ownershipCheckIndex + 1, "const/4 v$ownedRegister, 0x1")
     }
 }

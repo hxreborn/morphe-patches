@@ -103,14 +103,14 @@ internal val patchesSettingsPatch = patch {
         }
         ApplicationOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $PATCH_SETTINGS_CLASS->initialize(Landroid/content/Context;)V",
+            "invoke-static { p0 }, $PATCH_SETTINGS_CLASS->initialize(Landroid/content/Context;)V",
         )
         SettingsViewFingerprint.method.apply {
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
                 val viewRegister = getInstruction<OneRegisterInstruction>(index).registerA
                 addInstructionsAtControlFlowLabel(
                     index,
-                    "invoke-static/range { v$viewRegister .. v$viewRegister }, $PATCHES_MENU_CLASS->attach(Landroid/view/View;)V",
+                    "invoke-static { v$viewRegister }, $PATCHES_MENU_CLASS->attach(Landroid/view/View;)V",
                 )
             }
         }

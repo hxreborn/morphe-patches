@@ -145,7 +145,7 @@ private fun MutableMethod.reportMeasuredList() {
         throw PatchException("${descriptor(this)} overwrites its receiver register")
     }
     instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_VOID }.map { it.index }.reversed().forEach {
-        replaceInstruction(it, "invoke-static/range { v$list .. v$list }, $NAVIGATION_BAR_CLASS->onListMeasured(Ljava/lang/Object;)V")
+        replaceInstruction(it, "invoke-static { v$list }, $NAVIGATION_BAR_CLASS->onListMeasured(Ljava/lang/Object;)V")
         addInstruction(it + 1, "return-void")
     }
 }
@@ -239,7 +239,7 @@ private fun MutableMethod.hookContentPadding(match: Match, nestedScroll: String,
     addInstructions(
         paddingCallIndex,
         """
-            invoke-static/range { v$bottom .. v$bottom }, $NAVIGATION_BAR_CLASS->contentBottomPadding(F)F
+            invoke-static { v$bottom }, $NAVIGATION_BAR_CLASS->contentBottomPadding(F)F
             move-result v$bottom
         """,
     )

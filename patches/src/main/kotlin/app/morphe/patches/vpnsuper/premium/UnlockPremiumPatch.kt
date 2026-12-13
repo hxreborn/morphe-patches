@@ -173,7 +173,7 @@ val unlockPremiumPatch: Patch = patch(
             .apply {
                 val premiumIndex = indexOfFirstInstructionOrThrow(filter = writes(isPremium))
                 val premiumRegister = getInstruction<TwoRegisterInstruction>(premiumIndex).registerA
-                addInstructions(premiumIndex, "const/16 v$premiumRegister, 0x1")
+                addInstructions(premiumIndex, "const/4 v$premiumRegister, 0x1")
 
                 val stateIndex = indexOfFirstInstructionOrThrow(filter = writes(userState))
                 val stateRegister = getInstruction<TwoRegisterInstruction>(stateIndex).registerA

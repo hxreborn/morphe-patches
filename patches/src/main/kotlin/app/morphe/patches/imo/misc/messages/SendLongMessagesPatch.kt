@@ -34,8 +34,7 @@ val sendLongMessagesPatch = patch(
                     move-result-object t0
                     if-eqz t0, :send_single
                     array-length t3, t0
-                    move-object/from16 t1, p4
-                    invoke-static { t1, t3 }, $EXTENSION_CLASS->imdataPerPart(Lorg/json/JSONObject;I)[Lorg/json/JSONObject;
+                    invoke-static { p4, t3 }, $EXTENSION_CLASS->imdataPerPart(Lorg/json/JSONObject;I)[Lorg/json/JSONObject;
                     move-result-object t1
                     const/4 t2, 0x0
                     :send_part

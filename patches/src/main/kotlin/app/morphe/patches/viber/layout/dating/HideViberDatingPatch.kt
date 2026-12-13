@@ -31,7 +31,7 @@ val hideViberDatingPatch: Patch = patch(
         DatingSettingsRowFingerprint.match().apply {
             val (optOutEnabled) = instructionMatches
             val register = optOutEnabled.getInstruction<OneRegisterInstruction>().registerA
-            method.addInstruction(optOutEnabled.index + 1, "const/16 v$register, 0x0")
+            method.addInstruction(optOutEnabled.index + 1, "const/4 v$register, 0x0")
         }
         DatingTopBarIconPreferenceFingerprint.match().apply {
             val (_, preferenceInit) = instructionMatches

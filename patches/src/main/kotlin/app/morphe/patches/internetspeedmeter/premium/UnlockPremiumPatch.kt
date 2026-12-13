@@ -196,8 +196,7 @@ val unlockPremiumPatch = patch(
             addInstructions(
                 buyDialogIndex,
                 """
-                    move-object/from16 v$rowViewRegister, p2
-                    invoke-static { v$rowViewRegister }, $SETTINGS_CLASS_DESCRIPTOR->onRowClick(Landroid/view/View;)Z
+                    invoke-static { p2 }, $SETTINGS_CLASS_DESCRIPTOR->onRowClick(Landroid/view/View;)Z
                     move-result v$rowViewRegister
                     if-eqz v$rowViewRegister, :buy_dialog
                     return-void

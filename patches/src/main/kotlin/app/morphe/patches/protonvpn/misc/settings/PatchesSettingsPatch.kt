@@ -57,7 +57,7 @@ private fun addPatchesSettingsRow() {
 
     val row = match.method.getInstruction<RegisterRangeInstruction>(rowIndex)
     val composer = row.startRegister + COMPOSER_PARAMETER
-    match.method.addInstructions(rowIndex + 1, "invoke-static/range { v$composer .. v$composer }, $settingsRowMethod")
+    match.method.addInstructions(rowIndex + 1, "invoke-static { v$composer }, $settingsRowMethod")
 }
 
 internal val patchesSettingsPatch = patch {

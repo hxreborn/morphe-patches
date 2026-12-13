@@ -23,7 +23,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 internal fun initializeAtLaunch(extensionClass: String) =
     PepperApplicationOnCreateFingerprint.method.addInstructions(
         0,
-        "invoke-static/range { p0 .. p0 }, $extensionClass->initialize(Landroid/app/Application;)V",
+        "invoke-static { p0 }, $extensionClass->initialize(Landroid/app/Application;)V",
     )
 
 internal fun copyResourceVariant(type: ResourceType, stock: String, variant: String) =
@@ -67,7 +67,7 @@ internal fun redirectResourceLiterals(literals: Map<ResourceType, Collection<Str
         addInstructions(
             index + 1,
             """
-                invoke-static/range { v$register .. v$register }, $redirect
+                invoke-static { v$register }, $redirect
                 move-result v$register
             """,
         )

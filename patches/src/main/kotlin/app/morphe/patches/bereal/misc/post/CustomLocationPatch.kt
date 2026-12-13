@@ -6,7 +6,6 @@ package app.morphe.patches.bereal.misc.post
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
@@ -46,7 +45,6 @@ val customLocationPatch: Patch = patch(
         builder.method.apply {
             val locationIndex = locationRead.index
             val location = locationRead.getInstruction<OneRegisterInstruction>().registerA
-            if (location > 15) throw PatchException("Location register v$location exceeds v15")
             addInstructions(
                 locationIndex + 1,
                 """

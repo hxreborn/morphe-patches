@@ -85,7 +85,7 @@ val hideNavigationButtonsPatch: Patch = patch(
                 addInstructions(
                     callIndex,
                     """
-                        invoke-static/range { v$arrayRegister .. v$arrayRegister }, $NAVIGATION_BUTTONS_CLASS->visibleTabs([Ljava/lang/Object;)[Ljava/lang/Object;
+                        invoke-static { v$arrayRegister }, $NAVIGATION_BUTTONS_CLASS->visibleTabs([Ljava/lang/Object;)[Ljava/lang/Object;
                         move-result-object v$arrayRegister
                     """,
                 )

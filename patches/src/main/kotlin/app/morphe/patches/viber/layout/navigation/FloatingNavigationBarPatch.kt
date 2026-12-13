@@ -182,13 +182,13 @@ val floatingNavigationBarPatch: Patch = patch(
         InflateHomeTabsFingerprint.match().swapLayout("$EXTENSION_CLASS->itemLayout(I)I")
         BindHomeTabsFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->attach(Landroid/view/View;)V",
+            "invoke-static { p0 }, $EXTENSION_CLASS->attach(Landroid/view/View;)V",
         )
         BottomNavigationMeasureFingerprint.method.apply {
             addInstructionsWithLabels(
                 0,
                 """
-                    invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->measuresFreely(Landroid/view/View;)Z
+                    invoke-static { p0 }, $EXTENSION_CLASS->measuresFreely(Landroid/view/View;)Z
                     move-result t0
                     if-eqz t0, :stock
                     invoke-super/range { p0 .. p2 }, Landroid/widget/LinearLayout;->onMeasure(II)V

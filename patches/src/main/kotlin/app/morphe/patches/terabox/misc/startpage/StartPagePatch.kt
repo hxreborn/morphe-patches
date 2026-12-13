@@ -44,7 +44,7 @@ val startPagePatch: Patch = patch(
             initialTab.method.addInstructions(
                 defaultTab.index + 1,
                 """
-                    invoke-static/range { v$register .. v$register }, $START_PAGE_CLASS->startTab(Ljava/lang/String;)Ljava/lang/String;
+                    invoke-static { v$register }, $START_PAGE_CLASS->startTab(Ljava/lang/String;)Ljava/lang/String;
                     move-result-object v$register
                 """,
             )

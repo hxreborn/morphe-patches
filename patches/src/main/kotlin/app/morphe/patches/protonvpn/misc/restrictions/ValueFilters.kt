@@ -23,7 +23,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 internal fun MutableMethod.filterReturnValue(filter: String) {
     findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
         val register = getInstruction<OneRegisterInstruction>(index).registerA
-        replaceInstruction(index, "invoke-static/range { v$register .. v$register }, $filter")
+        replaceInstruction(index, "invoke-static { v$register }, $filter")
         addInstructions(
             index + 1,
             """
@@ -68,7 +68,7 @@ internal fun filterConstructorProperty(toString: Fingerprint, property: String, 
     constructor.addInstructions(
         0,
         """
-            invoke-static/range { $parameter .. $parameter }, $filter
+            invoke-static { $parameter }, $filter
             $filterResult
         """,
     )
@@ -77,5 +77,5 @@ internal fun filterConstructorProperty(toString: Fingerprint, property: String, 
 internal fun clearConstructorProperty(toString: Fingerprint, property: String) {
     val (constructor, field) = propertyConstructor(toString, property)
     if (field.type != "Z") throw PatchException("$field is not a boolean")
-    constructor.addInstructions(0, "const/16 ${constructor.parameterAssignedTo(field)}, 0x0")
+    constructor.addInstructions(0, "const/4 ${constructor.parameterAssignedTo(field)}, 0x0")
 }

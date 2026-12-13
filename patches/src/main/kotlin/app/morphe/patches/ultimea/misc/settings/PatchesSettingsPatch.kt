@@ -116,25 +116,21 @@ internal val patchesSettingsPatch = patch {
         method.addInstructions(
             0,
             """
-                move-object/from16 v0, p1
-                iget-object v1, v0, $callType->${methodField.name}:Ljava/lang/String;
-                move-object/from16 v0, p0
-                iget-object v0, v0, ${method.definingClass}->${context.name}:Landroid/content/Context;
+                iget-object v1, p1, $callType->${methodField.name}:Ljava/lang/String;
+                iget-object v0, p0, ${method.definingClass}->${context.name}:Landroid/content/Context;
                 invoke-static { v0, v1 }, $MENU->open(Landroid/content/Context;Ljava/lang/String;)Z
                 move-result v0
                 if-eqz v0, :checkTracking
                 const/4 v1, 0x0
-                move-object/from16 v0, p2
-                invoke-interface { v0, v1 }, $resultType->${success.name}(Ljava/lang/Object;)V
+                invoke-interface { p2, v1 }, $resultType->${success.name}(Ljava/lang/Object;)V
                 return-void
                 :checkTracking
                 invoke-static {}, ${ULTIMEA_EXTENSION}settings/AppliedPatches;->disableTracking()Z
                 move-result v0
                 if-eqz v0, :originalLogan
-                move-object/from16 v0, p2
                 invoke-static { v1 }, $MENU->suppressedLoganResult(Ljava/lang/String;)Ljava/lang/Object;
                 move-result-object v1
-                invoke-interface { v0, v1 }, $resultType->${success.name}(Ljava/lang/Object;)V
+                invoke-interface { p2, v1 }, $resultType->${success.name}(Ljava/lang/Object;)V
                 return-void
             """,
             ExternalLabel("originalLogan", method.getInstruction(0)),

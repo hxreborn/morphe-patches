@@ -70,9 +70,8 @@ private fun hookPreferenceClick() {
     match.method.addInstructions(
         afterClick,
         """
-            move-object/from16 t0, p0
-            iget-object t1, t0, ${descriptor(key)}
-            iget-object t0, t0, ${descriptor(context)}
+            iget-object t1, p0, ${descriptor(key)}
+            iget-object t0, p0, ${descriptor(context)}
             invoke-static { t1, t0 }, $PATCHES_MENU->openPreference(Ljava/lang/String;$CONTEXT)Z
             move-result t0
             if-eqz t0, :stock

@@ -49,7 +49,6 @@ private const val WRAPPED_VPN_USER_ARGUMENT = 2
 private const val WRAPPED_EXCLUDED_LOCATIONS_ARGUMENT = 5
 private const val SELECTOR_VPN_USER_ARGUMENT = 2
 private const val SELECTION_EXCLUDED_LOCATIONS_ARGUMENT = 3
-private const val MAX_INVOKE_REGISTER = 15
 
 @Suppress("unused")
 val unlockConnectionPreferencesPatch: Patch = patch(
@@ -223,10 +222,6 @@ private fun excludeLocationsFromFreeUserConnections() {
         return
     }
     val (match, resultIndex, server, vpnUser, excludedLocations) = bestServer
-    if (maxOf(server, vpnUser, excludedLocations) > MAX_INVOKE_REGISTER) {
-        logger.warning("Skipped excluding locations from free-user connections: registers do not fit an invoke")
-        return
-    }
     match.method.addInstructions(
         resultIndex + 1,
         """
@@ -272,7 +267,7 @@ private fun clearRecentsRecordingFreeUserCheck() {
     val site = sites.singleOrNull()
         ?: throw PatchException("Expected one Recents recording branch in $method, found ${sites.size}")
     val register = (instructions[site + 1] as OneRegisterInstruction).registerA
-    method.addInstruction(site + 2, "const/16 v$register, 0x0")
+    method.addInstruction(site + 2, "const/4 v$register, 0x0")
 }
 
 private fun Match.requireThisInP0() {
@@ -305,5 +300,5 @@ private fun clearLastFreeUserCheckBefore(anchor: Match) {
     }
     if (callIndex < 0) throw PatchException("No free-user check before the anchor in ${anchor.method}")
     val register = (instructions[callIndex + 1] as OneRegisterInstruction).registerA
-    anchor.method.addInstruction(callIndex + 2, "const/16 v$register, 0x0")
+    anchor.method.addInstruction(callIndex + 2, "const/4 v$register, 0x0")
 }

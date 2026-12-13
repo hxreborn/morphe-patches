@@ -56,7 +56,7 @@ val materialYouAccentPatch: Patch = patch(
         resolvePalette()
         PepperApplicationOnCreateFingerprint.method.addInstructions(
             0,
-            "invoke-static/range { p0 .. p0 }, $MATERIAL_YOU_ACCENT->initialize(Landroid/app/Application;)V",
+            "invoke-static { p0 }, $MATERIAL_YOU_ACCENT->initialize(Landroid/app/Application;)V",
         )
         markPatchApplied("materialYouAccent", materialYouAccentPatch)
         copyResources("pepper", ResourceGroup("drawable", "hx_pepper_ic_accent.xml"))

@@ -43,7 +43,7 @@ internal fun freeUserCheckFingerprint(
 private fun Match.clearFreeUserResult() {
     val freeUserResult = instructionMatches[1]
     val register = freeUserResult.getInstruction<OneRegisterInstruction>().registerA
-    method.addInstruction(freeUserResult.index + 1, "const/16 v$register, 0x0")
+    method.addInstruction(freeUserResult.index + 1, "const/4 v$register, 0x0")
 }
 
 internal fun clearFreeUserCheck(check: Fingerprint) = check.match().clearFreeUserResult()

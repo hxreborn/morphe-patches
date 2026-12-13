@@ -54,12 +54,10 @@ val lanDeviceDetailsPatch: Patch = patch(
         screen.addInstructions(
             0,
             """
-                move-object/from16 v1, p$callbackIndex
                 const-class v0, $callbackType
-                invoke-static { v0, v1 }, $FEATURES_CLASS->wrapLanDeviceClick(Ljava/lang/Class;Ljava/lang/Object;)Ljava/lang/Object;
-                move-result-object v1
-                check-cast v1, $callbackType
-                move-object/from16 p$callbackIndex, v1
+                invoke-static { v0, p$callbackIndex }, $FEATURES_CLASS->wrapLanDeviceClick(Ljava/lang/Class;Ljava/lang/Object;)Ljava/lang/Object;
+                move-result-object p$callbackIndex
+                check-cast p$callbackIndex, $callbackType
             """,
         )
     }

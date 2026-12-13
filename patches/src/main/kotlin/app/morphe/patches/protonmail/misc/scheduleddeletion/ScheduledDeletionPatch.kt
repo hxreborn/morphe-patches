@@ -80,7 +80,7 @@ val scheduledDeletionPatch: Patch = patch(
             match.method.addInstructions(
                 bannerTextIndex + 1,
                 """
-                    invoke-static/range { v$bannerTextRegister .. v$bannerTextRegister }, $BANNER_CLASS->textResource(I)I
+                    invoke-static { v$bannerTextRegister }, $BANNER_CLASS->textResource(I)I
                     move-result v$bannerTextRegister
                 """,
             )
@@ -88,7 +88,7 @@ val scheduledDeletionPatch: Patch = patch(
             match.method.addInstructions(
                 enabledIndex + 1,
                 """
-                    invoke-static/range { v$enabledRegister .. v$enabledRegister }, $BANNER_CLASS->isAutoDeleteEnabled(Z)Z
+                    invoke-static { v$enabledRegister }, $BANNER_CLASS->isAutoDeleteEnabled(Z)Z
                     move-result v$enabledRegister
                 """,
             )
@@ -98,7 +98,7 @@ val scheduledDeletionPatch: Patch = patch(
             .forEach { fingerprint ->
                 fingerprint.method.addInstructions(
                     0,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onMailboxShown(Ljava/lang/Object;)V",
+                    "invoke-static { p0 }, $EXTENSION_CLASS->onMailboxShown(Ljava/lang/Object;)V",
                 )
             }
 
@@ -109,9 +109,6 @@ val scheduledDeletionPatch: Patch = patch(
             val sessionRegister = match.method.getFreeRegisterProvider(
                 newMailboxCall.index, 1, newMailboxInvoke.registerC, newMailboxInvoke.registerD, resultRegister,
             ).getFreeRegister()
-            if (sessionRegister > 15 || resultRegister > 15) {
-                throw PatchException("Mailbox capture registers exceed invoke-static encoding limit")
-            }
 
             match.method.addInstructions(
                 mailboxResult.index + 1,
@@ -126,7 +123,7 @@ val scheduledDeletionPatch: Patch = patch(
 
         StartBackgroundExecutionFingerprint.method.addInstructions(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onBackgroundExecution(Ljava/lang/Object;)V",
+            "invoke-static { p0 }, $EXTENSION_CLASS->onBackgroundExecution(Ljava/lang/Object;)V",
         )
     }
 }

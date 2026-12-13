@@ -37,7 +37,7 @@ val showFriendsPostsPatch: Patch = patch(
         flow.method.addInstructions(
             resultIndex + 1,
             """
-                invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->blurred(Z)Z
+                invoke-static { v$register }, $EXTENSION_CLASS->blurred(Z)Z
                 move-result v$register
             """,
         )

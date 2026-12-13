@@ -63,12 +63,12 @@ val galleryPhotosPatch: Patch = patch(
             addInstructions(
                 0,
                 """
-                    invoke-static/range { p2 .. p2 }, ${BEREAL_EXTENSION_PACKAGE}gallery/GalleryPhotos;->replace(Z)Landroid/graphics/Bitmap;
+                    invoke-static { p2 }, ${BEREAL_EXTENSION_PACKAGE}gallery/GalleryPhotos;->replace(Z)Landroid/graphics/Bitmap;
                     move-result-object v0
                     if-eqz v0, :camera
-                    move-object/from16 p0, v0
-                    const/16 p1, 0x0
-                    const/16 p2, 0x0
+                    move-object p0, v0
+                    const/4 p1, 0x0
+                    const/4 p2, 0x0
                 """,
                 ExternalLabel("camera", getInstruction(0)),
             )

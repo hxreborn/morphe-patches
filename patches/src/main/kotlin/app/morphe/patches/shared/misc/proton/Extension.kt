@@ -44,7 +44,7 @@ internal fun attachPatchContext(applicationClass: String) =
         .single { it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" }
         .addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $PATCH_CONTEXT_CLASS->attach(Landroid/app/Application;)V",
+            "invoke-static { p0 }, $PATCH_CONTEXT_CLASS->attach(Landroid/app/Application;)V",
         )
 
 internal fun markFeaturePatched(featureClass: String) = returnTrueFrom(featureClass, "isPatched")

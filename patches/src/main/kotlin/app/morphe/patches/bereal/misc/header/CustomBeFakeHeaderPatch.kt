@@ -55,7 +55,7 @@ private fun Fingerprint.insertLogoSelector(selectorMethod: String) {
     match.method.addInstructions(
         drawableLiteral.index + 1,
         """
-            invoke-static/range {v$register .. v$register}, $EXTENSION_CLASS_DESCRIPTOR->$selectorMethod(I)I
+            invoke-static { v$register }, $EXTENSION_CLASS_DESCRIPTOR->$selectorMethod(I)I
             move-result v$register
         """,
     )

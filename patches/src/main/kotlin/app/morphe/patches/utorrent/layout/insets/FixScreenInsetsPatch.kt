@@ -37,20 +37,20 @@ val fixScreenInsetsPatch: Patch = patch(
         val (contentView) = match.instructionMatches
         match.method.addInstruction(
             contentView.index + 1,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS_DESCRIPTOR->attach(Landroid/app/Activity;)V",
+            "invoke-static { p0 }, $EXTENSION_CLASS_DESCRIPTOR->attach(Landroid/app/Activity;)V",
         )
         val audio = AudioActivityFingerprint.match()
         val (_, audioContentView) = audio.instructionMatches
         audio.method.addInstruction(
             audioContentView.index + 1,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS_DESCRIPTOR->attachAudio(Landroid/app/Activity;)V",
+            "invoke-static { p0 }, $EXTENSION_CLASS_DESCRIPTOR->attachAudio(Landroid/app/Activity;)V",
         )
         val queueOwner = QueueLayoutFingerprint.match().classDef.type
         val queue = queueWindowFingerprint(queueOwner).match()
         val (queueLayout) = queue.instructionMatches
         queue.method.addInstruction(
             queueLayout.index + 1,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS_DESCRIPTOR->attachQueue(Landroid/app/Dialog;)V",
+            "invoke-static { p0 }, $EXTENSION_CLASS_DESCRIPTOR->attachQueue(Landroid/app/Dialog;)V",
         )
     }
 

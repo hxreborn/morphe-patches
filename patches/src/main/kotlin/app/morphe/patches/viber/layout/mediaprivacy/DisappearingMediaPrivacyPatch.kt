@@ -51,7 +51,7 @@ val disappearingMediaPrivacyPatch: Patch = patch(
         SecretEventSendFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { $SCREENSHOT_EVENT_PARAMETER .. $SCREENSHOT_EVENT_PARAMETER }, $EXTENSION_CLASS->blockScreenshot(I)Z
+                invoke-static { $SCREENSHOT_EVENT_PARAMETER }, $EXTENSION_CLASS->blockScreenshot(I)Z
                 move-result t0
                 if-eqz t0, :original
                 return-void
@@ -74,7 +74,7 @@ val disappearingMediaPrivacyPatch: Patch = patch(
             addInstructions(
                 selectionConstant.index + 1,
                 """
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->inferredReadSelection(Ljava/lang/String;)Ljava/lang/String;
+                    invoke-static { v$register }, $EXTENSION_CLASS->inferredReadSelection(Ljava/lang/String;)Ljava/lang/String;
                     move-result-object v$register
                 """,
             )

@@ -114,7 +114,7 @@ val filterPostsPatch: Patch = patch(
         }
         ApplicationCreateFingerprint.method.addInstruction(
             ApplicationCreateFingerprint.instructionMatches.single().index + 1,
-            "invoke-static/range { p0 .. p0 }, $SETTINGS_CLASS_DESCRIPTOR->initialize(Landroid/content/Context;)V",
+            "invoke-static { p0 }, $SETTINGS_CLASS_DESCRIPTOR->initialize(Landroid/content/Context;)V",
         )
 
         val postClass = PostToStringFingerprint.classDef

@@ -62,7 +62,7 @@ private fun addPatchesSettingsRow() {
         addInstructions(
             dividerIndex + 1,
             """
-                invoke-static/range { v$composer .. v$composer }, $settingsRowMethod
+                invoke-static { v$composer }, $settingsRowMethod
                 invoke-static { ${dividerRegisters.joinToString { "v$it" }} }, ${descriptor(dividerReference)}
             """,
         )

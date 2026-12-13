@@ -105,7 +105,7 @@ private fun tintEmptyStatePlaceholder() {
     image.method.addInstructions(
         imageIndex,
         """
-            invoke-static/range { v$composer .. v$composer }, ${descriptor(colorFilterMethod)}
+            invoke-static { v$composer }, ${descriptor(colorFilterMethod)}
             move-result-object v${imageCall.startRegister + COLOR_FILTER_PARAMETER}
             and-int/lit16 v$defaultsMask, v$defaultsMask, ${(1 shl COLOR_FILTER_PARAMETER).inv()}
         """,

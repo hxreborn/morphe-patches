@@ -31,12 +31,12 @@ val unlockCustomizationsPatch: Patch = patch(
         markPatchApplied("unlockCustomizations", unlockCustomizationsPatch)
         NetworkResponseReceivedFingerprint.method.addInstructions(
             0,
-            "invoke-static/range { p4 .. p4 }, $EXTENSION_CLASS->onResponse(Ljava/lang/String;)V",
+            "invoke-static { p4 }, $EXTENSION_CLASS->onResponse(Ljava/lang/String;)V",
         )
         TextResponseReceivedFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p2 .. p2 }, $EXTENSION_CLASS->rewriteBody(Ljava/lang/String;)Ljava/lang/String;
+                invoke-static { p2 }, $EXTENSION_CLASS->rewriteBody(Ljava/lang/String;)Ljava/lang/String;
                 move-result-object p2
             """,
         )
@@ -47,7 +47,7 @@ val unlockCustomizationsPatch: Patch = patch(
             method.addInstructions(
                 bytesResult.index + 1,
                 """
-                    invoke-static/range { v$bytesRegister .. v$bytesRegister }, $EXTENSION_CLASS->rewriteBody([B)[B
+                    invoke-static { v$bytesRegister }, $EXTENSION_CLASS->rewriteBody([B)[B
                     move-result-object v$bytesRegister
                 """,
             )

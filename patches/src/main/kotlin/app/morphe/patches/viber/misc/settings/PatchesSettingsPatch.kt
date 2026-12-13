@@ -180,13 +180,13 @@ internal val patchesSettingsPatch = patch {
             val toggle = match.method.getInstruction<FiveRegisterInstruction>(setChecked.index).registerC
             match.method.addInstruction(
                 setChecked.index + 1,
-                "invoke-static/range { v$toggle .. v$toggle }, $PLUS_AD_ROW->bind(Landroid/widget/CompoundButton;)V",
+                "invoke-static { v$toggle }, $PLUS_AD_ROW->bind(Landroid/widget/CompoundButton;)V",
             )
         }
         addMoreEntry()
         ApplicationContextFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p1 .. p1 }, $VIBER_SETTINGS_CLASS->initialize(Landroid/content/Context;)V",
+            "invoke-static { p1 }, $VIBER_SETTINGS_CLASS->initialize(Landroid/content/Context;)V",
         )
     }
 }

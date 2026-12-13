@@ -85,12 +85,12 @@ internal val patchesSettingsPatch = patch {
         }
         ApplicationCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, Lapp/morphe/extension/shared/Utils;->setContext(Landroid/content/Context;)V",
+            "invoke-static { p0 }, Lapp/morphe/extension/shared/Utils;->setContext(Landroid/content/Context;)V",
         )
         SettingsViewFingerprint.method.apply {
             addInstruction(
                 implementation!!.instructions.lastIndex,
-                "invoke-static/range { p0 .. p0 }, $TERABOX_PATCHES_MENU_CLASS->attach(Landroid/app/Activity;)V",
+                "invoke-static { p0 }, $TERABOX_PATCHES_MENU_CLASS->attach(Landroid/app/Activity;)V",
             )
         }
     }

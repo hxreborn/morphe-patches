@@ -30,7 +30,7 @@ private fun Match.filterBackupPermissions() {
     method.addInstructionsAtControlFlowLabel(
         permissionsStore.index,
         """
-            invoke-static/range { v$register .. v$register }, $VIBER_SETTINGS_CLASS->filterBackupPermissions([Ljava/lang/String;)[Ljava/lang/String;
+            invoke-static { v$register }, $VIBER_SETTINGS_CLASS->filterBackupPermissions([Ljava/lang/String;)[Ljava/lang/String;
             move-result-object v$register
         """,
     )

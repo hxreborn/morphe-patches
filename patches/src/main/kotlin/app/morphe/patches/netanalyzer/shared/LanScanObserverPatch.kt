@@ -38,11 +38,7 @@ internal val lanScanObserverPatch = patch {
         method.addInstructions(
             0,
             """
-                move/from16 t0, v${firstParameter + runningIndex}
-                move-object/from16 t1, v${firstParameter + scanInfoIndex}
-                move-object/from16 t2, v${firstParameter + onStartIndex}
-                move-object/from16 t3, v${firstParameter + onStopIndex}
-                invoke-static { t0, t1, t2, t3 }, $FEATURES_CLASS->observeLanScan(ZLjava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+                invoke-static { v${firstParameter + runningIndex}, v${firstParameter + scanInfoIndex}, v${firstParameter + onStartIndex}, v${firstParameter + onStopIndex} }, $FEATURES_CLASS->observeLanScan(ZLjava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
             """,
         )
 

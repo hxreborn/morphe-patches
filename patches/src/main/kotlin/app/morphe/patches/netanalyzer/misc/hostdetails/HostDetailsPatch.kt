@@ -116,11 +116,9 @@ val hostDetailsPatch: Patch = patch(
         row.method.addInstructions(
             resultIndex + 1,
             """
-                move-object/from16 t0, v$modifierRegister
-                move-object/from16 t1, v$probeRegister
-                invoke-static { t0, t1 }, ${descriptor(clickableRow)}
-                move-result-object t0
-                move-object/from16 v$modifierRegister, t0
+                move-object/from16 t0, v$probeRegister
+                invoke-static { v$modifierRegister, t0 }, ${descriptor(clickableRow)}
+                move-result-object v$modifierRegister
             """,
         )
     }

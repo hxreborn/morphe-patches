@@ -80,7 +80,7 @@ internal fun resizeLoadingIndicatorContainer(
     method.addInstructions(
         sizeCall.index,
         """
-            invoke-static/range { v$sizeRegister .. v$sizeRegister }, $indicatorClass->containerSize(F)F
+            invoke-static { v$sizeRegister }, $indicatorClass->containerSize(F)F
             move-result v$sizeRegister
         """,
     )

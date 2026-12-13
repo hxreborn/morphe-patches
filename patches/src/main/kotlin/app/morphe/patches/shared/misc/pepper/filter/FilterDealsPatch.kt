@@ -161,14 +161,13 @@ private fun MutableClass.addClassifyThreadsMethod() = addStaticMethod(
     returnType = "V",
     registers = 18,
     smali = """
-        move-object/from16 v0, p0
-        if-eqz v0, :done
-        invoke-interface { v0 }, $LIST->size()I
+        if-eqz p0, :done
+        invoke-interface { p0 }, $LIST->size()I
         move-result v2
         const/4 v1, 0x0
         :next_thread
         if-ge v1, v2, :done
-        invoke-interface { v0, v1 }, $LIST->get(I)Ljava/lang/Object;
+        invoke-interface { p0, v1 }, $LIST->get(I)Ljava/lang/Object;
         move-result-object v3
         check-cast v3, $THREAD
         invoke-virtual { v3 }, $THREAD->getId()J
@@ -178,7 +177,7 @@ private fun MutableClass.addClassifyThreadsMethod() = addStaticMethod(
         invoke-virtual { v3 }, $THREAD->getMerchant()$MERCHANT
         move-result-object v16
         if-eqz v16, :merchant_display_name
-        invoke-virtual/range { v16 .. v16 }, $MERCHANT->getName()$STRING
+        invoke-virtual { v16 }, $MERCHANT->getName()$STRING
         move-result-object v7
         goto :poster
         :merchant_display_name
@@ -189,14 +188,14 @@ private fun MutableClass.addClassifyThreadsMethod() = addStaticMethod(
         invoke-virtual { v3 }, $THREAD->getUser()$USER
         move-result-object v16
         if-eqz v16, :category
-        invoke-virtual/range { v16 .. v16 }, $USER->getUsername()$STRING
+        invoke-virtual { v16 }, $USER->getUsername()$STRING
         move-result-object v8
         :category
         const/4 v9, 0x0
         invoke-virtual { v3 }, $THREAD->getMainGroup()$GROUP
         move-result-object v16
         if-eqz v16, :values
-        invoke-virtual/range { v16 .. v16 }, $GROUP->getName()$STRING
+        invoke-virtual { v16 }, $GROUP->getName()$STRING
         move-result-object v9
         :values
         invoke-virtual { v3 }, $THREAD->getPrice()Ljava/lang/Double;
@@ -211,7 +210,7 @@ private fun MutableClass.addClassifyThreadsMethod() = addStaticMethod(
         invoke-virtual { v3 }, $THREAD->getType()$THREAD_TYPE
         move-result-object v16
         if-eqz v16, :check
-        invoke-virtual/range { v16 .. v16 }, $THREAD_TYPE->getId()J
+        invoke-virtual { v16 }, $THREAD_TYPE->getId()J
         move-result-wide v14
         :check
         invoke-static/range { v4 .. v15 }, $DEAL_FILTER->classifyThread(J$STRING$STRING$STRING${STRING}Ljava/lang/Double;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;J)V

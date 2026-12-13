@@ -63,7 +63,7 @@ private fun Match.preserveAndResolveUpgradeAvailable() {
         upgradeAvailableWrite.index,
         """
             iput-boolean v${put.registerA}, v${put.registerB}, $originalUpgradeAvailableField
-            invoke-static/range { v${put.registerA} .. v${put.registerA} }, $UPSELLING_VISIBILITY_CLASS->resolveUpgradeAvailable(Z)Z
+            invoke-static { v${put.registerA} }, $UPSELLING_VISIBILITY_CLASS->resolveUpgradeAvailable(Z)Z
             move-result v${put.registerA}
         """,
     )
@@ -143,11 +143,9 @@ private fun hideDarkWebMonitoringUpsell() {
             invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z
             move-result t0
             if-eqz t0, :shown
-            move-object/from16 t0, p2
-            instance-of t0, t0, ${noBreaches.type}
+            instance-of t0, p2, ${noBreaches.type}
             if-nez t0, :hidden
-            move-object/from16 t0, p2
-            instance-of t0, t0, ${loading.type}
+            instance-of t0, p2, ${loading.type}
             if-eqz t0, :shown
             :hidden
             return-void

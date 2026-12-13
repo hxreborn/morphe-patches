@@ -42,8 +42,7 @@ private fun SecShellPayload.completeRewardedActions() {
     rewardFlow.addInstructions(
         0,
         """
-            move-object/from16 v0, p0
-            iget-object v0, v0, ${descriptor(listener)}
+            iget-object v0, p0, ${descriptor(listener)}
             if-eqz v0, :done
             invoke-interface { v0 }, ${descriptor(complete)}
             :done

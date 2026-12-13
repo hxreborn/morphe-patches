@@ -208,7 +208,7 @@ private fun MutableMethod.replaceCachedMessageBackground() {
     addInstructions(
         index + 1,
         """
-            invoke-static/range {v$register .. v$register}, $WEB_CONTENT_BACKGROUND_CLASS->replaceBackground(Ljava/io/InputStream;)Ljava/io/InputStream;
+            invoke-static { v$register }, $WEB_CONTENT_BACKGROUND_CLASS->replaceBackground(Ljava/io/InputStream;)Ljava/io/InputStream;
             move-result-object v$register
         """,
     )
@@ -220,7 +220,7 @@ private fun MutableMethod.replaceInlineMessageBackground(index: Int) {
     addInstructions(
         index,
         """
-            invoke-static/range {v$register .. v$register}, $WEB_CONTENT_BACKGROUND_CLASS->replaceBackground(Ljava/lang/String;)Ljava/lang/String;
+            invoke-static { v$register }, $WEB_CONTENT_BACKGROUND_CLASS->replaceBackground(Ljava/lang/String;)Ljava/lang/String;
             move-result-object v$register
         """,
     )
@@ -276,7 +276,7 @@ val amoledThemePatch: Patch = patch(
             match.method.addInstructions(
                 inputStreamResult.index + 1,
                 """
-                    invoke-static/range { v$register .. v$register }, $WEB_CONTENT_BACKGROUND_CLASS->replaceBackground(Ljava/io/InputStream;)Ljava/io/InputStream;
+                    invoke-static { v$register }, $WEB_CONTENT_BACKGROUND_CLASS->replaceBackground(Ljava/io/InputStream;)Ljava/io/InputStream;
                     move-result-object v$register
                 """,
             )

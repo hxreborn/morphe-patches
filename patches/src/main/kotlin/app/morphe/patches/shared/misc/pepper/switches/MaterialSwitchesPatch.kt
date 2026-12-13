@@ -122,7 +122,7 @@ val materialSwitchesPatch: Patch = patch(
         inflate.method.addInstructions(
             call.index,
             """
-                invoke-static/range { v$layout .. v$layout }, $MATERIAL_SWITCHES->widgetLayout(I)I
+                invoke-static { v$layout }, $MATERIAL_SWITCHES->widgetLayout(I)I
                 move-result v$layout
             """,
         )
@@ -300,7 +300,7 @@ private fun restyleThumbAndTrack(thumb: Match, colors: String, padding: MethodRe
     method.addInstructions(
         shadow.index,
         """
-            invoke-static/range { v${shadowCall.registerD} .. v${shadowCall.registerD} }, $MATERIAL_SWITCHES->thumbElevationDp(F)F
+            invoke-static { v${shadowCall.registerD} }, $MATERIAL_SWITCHES->thumbElevationDp(F)F
             move-result v${shadowCall.registerD}
         """,
     )
@@ -355,7 +355,7 @@ private fun passLiteralsThrough(
         method.addInstructions(
             index + 1,
             """
-                invoke-static/range { v$register .. v$register }, $target
+                invoke-static { v$register }, $target
                 move-result v$register
             """,
         )

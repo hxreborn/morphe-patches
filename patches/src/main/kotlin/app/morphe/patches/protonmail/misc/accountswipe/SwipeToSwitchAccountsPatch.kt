@@ -70,9 +70,6 @@ val swipeToSwitchAccountsPatch: Patch = patch(
                 is FiveRegisterInstruction -> buttonCall.registerC to buttonCall.registerD
                 else -> throw PatchException("Unexpected account avatar button call: ${buttonCall.opcode}")
             }
-            if (onClickRegister > 15 || modifierRegister > 15) {
-                throw PatchException("Account avatar button arguments exceed invoke encoding limit")
-            }
 
             val avatarSizeField = getInstruction<ReferenceInstruction>(
                 indexOfFirstInstructionReversedOrThrow(buttonCallIndex) {
@@ -119,7 +116,7 @@ val swipeToSwitchAccountsPatch: Patch = patch(
 
         WatchAccountsFingerprint.method.addInstructions(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->captureMailSession(Ljava/lang/Object;)V",
+            "invoke-static { p0 }, $EXTENSION_CLASS->captureMailSession(Ljava/lang/Object;)V",
         )
     }
 }

@@ -35,10 +35,9 @@ val disableAnalyticsPatch = patch(
                 0,
                 """
                     if-eqz p2, :done
-                    move-object/from16 v0, p2
                     new-instance v1, Lorg/json/JSONObject;
                     invoke-direct { v1 }, Lorg/json/JSONObject;-><init>()V
-                    invoke-virtual { v0, v1 }, $callback
+                    invoke-virtual { p2, v1 }, $callback
                     :done
                     return-void
                 """,

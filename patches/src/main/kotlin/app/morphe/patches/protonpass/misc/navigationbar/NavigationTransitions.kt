@@ -25,7 +25,7 @@ internal fun removeNavigationTransitions() {
                 invoke.addInstructions(
                     index + 1,
                     """
-                        invoke-static/range { v$register .. v$register }, $FLOATING_BAR_CLASS->navigationTransitionMs(I)I
+                        invoke-static { v$register }, $FLOATING_BAR_CLASS->navigationTransitionMs(I)I
                         move-result v$register
                     """,
                 )

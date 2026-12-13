@@ -210,7 +210,7 @@ internal val patchesMenuPatch = patch {
 
         aboutSection.method.insertBeforeStringLoad(
             sectionLabelIndex,
-            "invoke-static/range { v$composerRegister .. v$composerRegister }, ${descriptor(rowsMethod)}",
+            "invoke-static { v$composerRegister }, ${descriptor(rowsMethod)}",
         )
     }
 }

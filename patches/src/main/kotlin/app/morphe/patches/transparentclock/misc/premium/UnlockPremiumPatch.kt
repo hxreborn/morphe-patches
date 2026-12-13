@@ -33,10 +33,10 @@ val unlockPremiumPatch = patch(
         val (_, _, _, adFreeStore) = adFreeRead.instructionMatches
         val adFreeField = adFreeStore.getInstruction<ReferenceInstruction>().getReference<FieldReference>()!!
         val adFreeRegister = adFreeStore.getInstruction<TwoRegisterInstruction>().registerA
-        adFreeRead.method.addInstruction(adFreeStore.index, "const v$adFreeRegister, 0x1")
+        adFreeRead.method.addInstruction(adFreeStore.index, "const/4 v$adFreeRegister, 0x1")
 
         adFreeSetterFingerprint(adFreeField.definingClass).method.apply {
-            addInstruction(0, "const ${parameterRegister(parameterTypes.lastIndex)}, 0x1")
+            addInstruction(0, "const/4 ${parameterRegister(parameterTypes.lastIndex)}, 0x1")
         }
     }
 }

@@ -35,11 +35,3 @@ internal fun MutableMethod.insertBeforeStringLoad(index: Int, smali: String) {
     replaceInstruction(index, smali)
     addInstruction(index + 1, "const-string v${load.registerA}, \"${string.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
 }
-
-private const val NIBBLE_REGISTER_LIMIT = 15
-
-internal fun requireNibbleRegisters(vararg registers: Int) {
-    registers.firstOrNull { it > NIBBLE_REGISTER_LIMIT }?.let {
-        throw PatchException("Register v$it does not fit a non-range invoke")
-    }
-}

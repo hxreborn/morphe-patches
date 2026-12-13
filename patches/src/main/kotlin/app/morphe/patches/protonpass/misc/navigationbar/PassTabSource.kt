@@ -181,7 +181,7 @@ internal fun installPassIconRecorders() {
     )
     security.method.addInstructionsAtControlFlowLabel(
         iconCall,
-        "invoke-static/range { v$iconRegister .. v$iconRegister }, $PASS_NAVIGATION_BAR_CLASS->showSecurityIcon(I)V",
+        "invoke-static { v$iconRegister }, $PASS_NAVIGATION_BAR_CLASS->showSecurityIcon(I)V",
     )
     val profile = profileIconFingerprint(painter).match()
     val (indicator, _, user) = profile.instructionMatches

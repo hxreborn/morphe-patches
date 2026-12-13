@@ -40,7 +40,7 @@ val accountNotificationsPatch: Patch = patch(
         PostNotificationFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p2 .. p2 }, $EXTENSION_CLASS->shouldPost(Landroid/app/Notification;)Z
+                invoke-static { p2 }, $EXTENSION_CLASS->shouldPost(Landroid/app/Notification;)Z
                 move-result t0
                 if-nez t0, :post
                 return-void
@@ -50,7 +50,7 @@ val accountNotificationsPatch: Patch = patch(
 
         WatchAccountsFingerprint.method.addInstructions(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->captureMailSession(Ljava/lang/Object;)V",
+            "invoke-static { p0 }, $EXTENSION_CLASS->captureMailSession(Ljava/lang/Object;)V",
         )
     }
 }

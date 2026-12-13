@@ -162,7 +162,7 @@ val removeSponsoredCardsPatch = patch(
         ReplaceSectionItemsFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range {p1 .. p1}, $filterSponsoredItems
+                invoke-static {p1}, $filterSponsoredItems
                 move-result-object p1
             """,
         )
@@ -177,7 +177,7 @@ val removeSponsoredCardsPatch = patch(
                 addInstructions(
                     returnItems.index,
                     """
-                        invoke-static/range {v$items .. v$items}, $filterSponsoredItems
+                        invoke-static {v$items}, $filterSponsoredItems
                         move-result-object v$items
                     """,
                 )
@@ -257,10 +257,9 @@ private fun skipAmazonLayoutBid() {
     layout.method.addInstructions(
         0,
         """
-            move-object/from16 v0, p1
             sget-object v1, $emptyBidField
-            invoke-virtual {v0, v1}, $emitBidMethod
-            invoke-virtual {v0}, $completeBidMethod
+            invoke-virtual {p1, v1}, $emitBidMethod
+            invoke-virtual {p1}, $completeBidMethod
             return-void
         """,
     )

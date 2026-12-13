@@ -50,7 +50,7 @@ val hideLayoutComponentsPatch: Patch = patch(
         SettingsSectionFingerprint.method.addInstructions(
             0,
             """
-                invoke-interface/range { p1 .. p1 }, Ljava/util/List;->isEmpty()Z
+                invoke-interface { p1 }, Ljava/util/List;->isEmpty()Z
                 move-result t0
                 if-eqz t0, :show
                 return-void
@@ -64,7 +64,7 @@ val hideLayoutComponentsPatch: Patch = patch(
             method.addInstructions(
                 rowsResult.index + NEXT_INSTRUCTION,
                 """
-                    invoke-static/range { v$rows .. v$rows }, $SETTINGS_SECTIONS_CLASS->spreadTheWordRows(Ljava/util/List;)Ljava/util/List;
+                    invoke-static { v$rows }, $SETTINGS_SECTIONS_CLASS->spreadTheWordRows(Ljava/util/List;)Ljava/util/List;
                     move-result-object v$rows
                 """,
             )

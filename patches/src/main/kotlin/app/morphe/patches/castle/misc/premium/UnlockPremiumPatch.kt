@@ -80,7 +80,7 @@ private const val USE_SWITCHED_GUID = """
 """
 
 private const val REQUEST_HD_RESOLUTION = """
-    invoke-static/range { p4 .. p4 }, $FULL_HD_PLAYLIST_CLASS->resolution(Ljava/lang/Integer;)Ljava/lang/Integer;
+    invoke-static { p4 }, $FULL_HD_PLAYLIST_CLASS->resolution(Ljava/lang/Integer;)Ljava/lang/Integer;
     move-result-object p4
 """
 
@@ -133,7 +133,7 @@ val unlockPremiumPatch = patch(
                     val response = getInstruction<OneRegisterInstruction>(index + 1).registerA
                     check(getInstruction(index + 1).opcode == Opcode.MOVE_RESULT_OBJECT)
                     val chain = getFreeRegisterProvider(index, 1, response, call.registerC, call.registerD)
-                        .getFreeRegister4Bit()
+                        .getFreeRegister()
                     addInstructions(
                         index + 2,
                         """
