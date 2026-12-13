@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.104.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.104.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**764 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.104.0-dev.7](https://github.com/hxreborn/morphe-patches/releases/tag/v1.104.0-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**765 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -58,7 +58,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>3&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>12&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>4&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>12&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>2&nbsp;new&nbsp;patches<br>8&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#localsend-orglocalsendlocalsend_app"><img src="https://publicmetadata.co.uk/org.localsend.localsend_app" width="40" height="40" align="top" alt=""><br>LocalSend</a><br><sub>11&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>2&nbsp;fixed</sub></td>
 </tr>
@@ -83,7 +83,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 5 | <img src="https://publicmetadata.co.uk/com.mobile.airexplorer" width="24" height="24" align="top" alt=""> [**Air Explorer**](PATCHES.md#air-explorer-commobileairexplorer) | 1 | `1.6.0`, `1.6.1` | [`com.mobile.airexplorer`](https://play.google.com/store/apps/details?id=com.mobile.airexplorer) |
 | 6 | <img src="https://publicmetadata.co.uk/com.magicv.airbrush" width="24" height="24" align="top" alt=""> [**Airbrush**](PATCHES.md#airbrush-commagicvairbrush) | 2 | `8.22.0` | [`com.magicv.airbrush`](https://play.google.com/store/apps/details?id=com.magicv.airbrush) |
 | 7 | <img src="https://publicmetadata.co.uk/com.thesortdapp.sortd" width="24" height="24" align="top" alt=""> [**Albo**](PATCHES.md#albo-comthesortdappsortd) | 4 | `1.28.2` | [`com.thesortdapp.sortd`](https://play.google.com/store/apps/details?id=com.thesortdapp.sortd) |
-| 8 | <img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="24" height="24" align="top" alt=""> [**AliExpress**](PATCHES.md#aliexpress-comalibabaaliexpresshd) | 14 | `8.180.1`, `8.180.6` | [`com.alibaba.aliexpresshd`](https://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd) |
+| 8 | <img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="24" height="24" align="top" alt=""> [**AliExpress**](PATCHES.md#aliexpress-comalibabaaliexpresshd) | 15 | `8.180.1`, `8.180.6` | [`com.alibaba.aliexpresshd`](https://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd) |
 | 9 | <img src="https://publicmetadata.co.uk/com.allformatplayer.streamvideoplayer" width="24" height="24" align="top" alt=""> [**All Video Player App**](PATCHES.md#all-video-player-app-comallformatplayerstreamvideoplayer) | 7 | `1.4` | [`com.allformatplayer.str…`](https://play.google.com/store/apps/details?id=com.allformatplayer.streamvideoplayer "com.allformatplayer.streamvideoplayer") |
 | 10 | <img src="https://publicmetadata.co.uk/all.in.one.calculator" width="24" height="24" align="top" alt=""> [**All-In-One…**](PATCHES.md#all-in-one-calculator-allinonecalculator "All-In-One Calculator") | 2 | `3.4.0`, `3.4.4` | [`all.in.one.calculator`](https://play.google.com/store/apps/details?id=all.in.one.calculator) |
 | 11 | <img src="https://publicmetadata.co.uk/com.getaloa.app" width="24" height="24" align="top" alt=""> [**Aloa**](PATCHES.md#aloa-comgetaloaapp) | 2 | `1.3.6`, `1.3.7` | [`com.getaloa.app`](https://play.google.com/store/apps/details?id=com.getaloa.app) |

@@ -1,3 +1,10 @@
+## [1.104.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.6...v1.104.0-dev.7) (2026-12-13)
+
+### New Features
+
+* **AliExpress - Claim GoGo Match check-in:** collect reward on launch ([9eff1cb](https://github.com/hxreborn/morphe-patches/commit/9eff1cb7658409e689ea44c4e1525ee67fb2626b)), closes [#1428](https://github.com/hxreborn/morphe-patches/issues/1428)
+* **AliExpress - Remove bundle deals:** hide box on Home ([c9938cc](https://github.com/hxreborn/morphe-patches/commit/c9938cc79f11ae9ffac2d0768603dbaefb17fa23))
+
 ## [1.104.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.5...v1.104.0-dev.6) (2026-12-13)
 
 ### Updated App Support

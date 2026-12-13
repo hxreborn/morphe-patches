@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.104.0-dev.6",
+  "version": "1.104.0-dev.7",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -2441,6 +2441,52 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Claim GoGo Match check-in",
+      "description": "Claims the GoGo Match daily check-in reward when the app opens. Starts after you turn it on in the Patches menu.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.alibaba.aliexpresshd",
+          "name": "AliExpress",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FF4747",
+          "signatures": [
+            "4fc3b267393ea2351c4716b37e6910517f197eb479bc43d9c9a5a46d49dd700e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.180.1",
+              "versionCodes": {
+                "ARM64_V8A": 80005998,
+                "ARMEABI_V7A": 80005998,
+                "X86_64": 80005998,
+                "X86": 80005998
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "8.180.6",
+              "versionCodes": {
+                "ARM64_V8A": 80006006,
+                "ARMEABI_V7A": 80006006,
+                "X86_64": 80006006,
+                "X86": 80006006
+              },
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -27326,7 +27372,7 @@
     },
     {
       "name": "Remove bundle deals",
-      "description": "Removes Bundle deals listings from search results and product feeds.",
+      "description": "Removes Bundle deals listings from search results and product feeds, and the Bundle deals box on Home.",
       "default": true,
       "category": null,
       "compatiblePackages": [

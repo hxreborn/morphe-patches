@@ -712,11 +712,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.104.0-dev.7"
         - "1.104.0-dev.6"
         - "1.104.0-dev.5"
         - "1.104.0-dev.4"
         - "1.104.0-dev.3"
-        - "1.104.0-dev.2"
         - "1.103.0"
         - "Older than these"
         # /generated
@@ -780,6 +780,7 @@ body:
         - "Albo \u00b7 GmsCore support"
         - "Albo \u00b7 Remove bulk import limit"
         - "Albo \u00b7 Unlock premium"
+        - "AliExpress \u00b7 Claim GoGo Match check-in"
         - "AliExpress \u00b7 Collect daily coins"
         - "AliExpress \u00b7 Disable analytics"
         - "AliExpress \u00b7 Disable update prompts"
