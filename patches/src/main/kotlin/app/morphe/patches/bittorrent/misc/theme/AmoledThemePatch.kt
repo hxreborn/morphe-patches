@@ -76,7 +76,7 @@ val amoledThemePatch = patch(
     execute {
         val (drawableIds, switchLayoutId) = amoledResourceIds
         val darkMode = DarkModeFingerprint.method
-        darkMode.addInstructions(0, "invoke-static/range { p0 .. p0 }, $SETTINGS_CLASS->initialize(Landroid/content/Context;)V")
+        darkMode.addInstructions(0, "invoke-static { p0 }, $SETTINGS_CLASS->initialize(Landroid/content/Context;)V")
         mutableClassDefBy(SETTINGS_CLASS).replaceStub(
             "isDark", 2,
             """
@@ -114,7 +114,7 @@ val amoledThemePatch = patch(
             surfaceResourceFingerprint(resourceName).matchAllMethodIndicesForEach { index ->
                 val register = getInstruction<OneRegisterInstruction>(index).registerA
                 addInstructions(index + 1, """
-                    invoke-static/range { v$register .. v$register }, $THEME_CLASS->resourceId(I)I
+                    invoke-static { v$register }, $THEME_CLASS->resourceId(I)I
                     move-result v$register
                 """)
                 reads++
@@ -126,7 +126,7 @@ val amoledThemePatch = patch(
 
         SettingsResumeFingerprint.method.addInstructions(
             0,
-            "invoke-static/range { p0 .. p0 }, $MENU_CLASS->attach(Landroid/app/Activity;)V",
+            "invoke-static { p0 }, $MENU_CLASS->attach(Landroid/app/Activity;)V",
         )
         mutableClassDefBy(MENU_CLASS).replaceResourceIdStubs(ResourceType.ID, mapOf("incomingPortTitleId" to ANCHOR_ROW_ID))
         mutableClassDefBy("${EXTENSION_PACKAGE}settings/SettingsStyle;").apply {

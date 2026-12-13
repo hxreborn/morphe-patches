@@ -63,12 +63,11 @@ val libraryViewModesPatch = patch(
                     addInstructions(
                         returnIndex,
                         """
-                            move-object/from16 t0, p1
                             const t1, $filterItemId
                             invoke-static { }, ${CurrentViewModeFingerprint.method}
                             move-result-object t2
                             iget t2, t2, $viewModeItemId
-                            invoke-static { t0, t1, t2 }, $EXTENSION_CLASS_DESCRIPTOR->show(Landroid/view/Menu;II)V
+                            invoke-static { p1, t1, t2 }, $EXTENSION_CLASS_DESCRIPTOR->show(Landroid/view/Menu;II)V
                         """,
                     )
                 }

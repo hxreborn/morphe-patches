@@ -48,7 +48,7 @@ val removeBannerAdsPatch = patch(
         val inlineAdMatch = MatchDetailsInlineAdFingerprint.match()
         val (_, inlineAdEnabledResult, _) = inlineAdMatch.instructionMatches
         val inlineAdEnabledRegister = inlineAdEnabledResult.getInstruction<OneRegisterInstruction>().registerA
-        inlineAdMatch.method.replaceInstruction(inlineAdEnabledResult.index, "const/16 v$inlineAdEnabledRegister, 0x0")
+        inlineAdMatch.method.replaceInstruction(inlineAdEnabledResult.index, "const/4 v$inlineAdEnabledRegister, 0x0")
 
         listOf("res/layout/activity_match_summaries.xml", "res/layout/activity_match_details.xml").forEach { layoutPath ->
             document(layoutPath).use { layout ->

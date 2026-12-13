@@ -67,7 +67,7 @@ val preferHighestResolutionPatch = patch(
         defaultStream.addInstructions(
             0,
             """
-                invoke-virtual/range { p0 .. p0 }, ${descriptor(savedResolution.methodReference)}
+                invoke-virtual { p0 }, ${descriptor(savedResolution.methodReference)}
                 move-result-object v0
                 if-nez v0, :stock
                 invoke-virtual/range { p0 .. p1 }, ${descriptor(playableStreams.methodReference)}

@@ -27,22 +27,22 @@ private fun injectGrants(
     enabledMethod: String? = null,
 ) {
     BuildCustomerInfoFingerprint.method.apply {
+        val customerInfoJson = customerInfoJsonParameter()
         val grants = entitlements.joinToString("\n") { (entitlement, product) ->
             """
                 const-string t1, "$entitlement"
                 const-string t2, "$product"
-                invoke-static { t0, t1, t2 }, $grant
+                invoke-static { $customerInfoJson, t1, t2 }, $grant
             """
         }
 
-        val injection = "move-object/from16 t0, ${customerInfoJsonParameter()}\n$grants"
         addInstructions(
             0,
-            if (enabledMethod == null) injection else """
+            if (enabledMethod == null) grants else """
                 invoke-static {}, $enabledMethod
                 move-result t0
                 if-eqz t0, :skip_grants
-                $injection
+                $grants
                 :skip_grants
                 nop
             """,

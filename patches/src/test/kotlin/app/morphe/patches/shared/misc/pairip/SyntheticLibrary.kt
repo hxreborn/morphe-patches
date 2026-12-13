@@ -9,7 +9,11 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.security.MessageDigest
 
-internal class SyntheticLibrary(val wide: Boolean, val machine: Int = if (wide) AARCH64 else ARM) {
+internal class SyntheticLibrary(
+    val wide: Boolean,
+    val machine: Int = if (wide) AARCH64 else ARM,
+    private val sectionNamesAfterSegment: Boolean = false,
+) {
     val wordSize = if (wide) 8 else 4
     val jumpSlotType = when (machine) {
         AARCH64 -> 1026L
@@ -86,20 +90,23 @@ internal class SyntheticLibrary(val wide: Boolean, val machine: Int = if (wide) 
 
         val offsets = mutableListOf<Int>()
         var at = headerSize + 2 * programSize
-        listOf(strings.size, symbols.size, versions.size, hashTable.size, relocations.size, TEXT_LENGTH + PADDING_LENGTH, dynamicCapacity * dynamicEntrySize, nameBlob.size)
+        listOf(strings.size, symbols.size, versions.size, hashTable.size, relocations.size, TEXT_LENGTH + PADDING_LENGTH, dynamicCapacity * dynamicEntrySize)
             .forEach { size ->
                 at = (at + 7) / 8 * 8
                 offsets += at
                 at += size
             }
-        val segmentEnd = (at + 7) / 8 * 8
+        val nameBlobOffset = (at + 7) / 8 * 8
+        offsets += nameBlobOffset
+        val sectionTableOffset = (nameBlobOffset + nameBlob.size + 7) / 8 * 8
+        val segmentEnd = if (sectionNamesAfterSegment) nameBlobOffset else sectionTableOffset
         textOffset = offsets[5]
 
-        val image = ByteBuffer.allocate(segmentEnd + sectionNames.size * sectionSize).order(ByteOrder.LITTLE_ENDIAN)
+        val image = ByteBuffer.allocate(sectionTableOffset + sectionNames.size * sectionSize).order(ByteOrder.LITTLE_ENDIAN)
         image.put(byteArrayOf(0x7F, 'E'.code.toByte(), 'L'.code.toByte(), 'F'.code.toByte(), if (wide) 2 else 1, 1, 1))
         image.putShort(0x10, 3).putShort(0x12, machine.toShort())
         val fieldsAt = if (wide) 0x36 else 0x2A
-        if (wide) image.putLong(0x20, headerSize.toLong()).putLong(0x28, segmentEnd.toLong()) else image.putInt(0x1C, headerSize).putInt(0x20, segmentEnd)
+        if (wide) image.putLong(0x20, headerSize.toLong()).putLong(0x28, sectionTableOffset.toLong()) else image.putInt(0x1C, headerSize).putInt(0x20, sectionTableOffset)
         image.putShort(fieldsAt, programSize.toShort()).putShort(fieldsAt + 2, 2).putShort(fieldsAt + 4, sectionSize.toShort())
             .putShort(fieldsAt + 6, sectionNames.size.toShort()).putShort(fieldsAt + 8, (sectionNames.size - 1).toShort())
         putSegment(image, headerSize, 1, 6, 0, segmentEnd)
@@ -117,7 +124,7 @@ internal class SyntheticLibrary(val wide: Boolean, val machine: Int = if (wide) 
 
         val sectionSizes = listOf(0, strings.size, symbols.size, versions.size, hashTable.size, relocations.size, TEXT_LENGTH + PADDING_LENGTH, dynamicCapacity * dynamicEntrySize, nameBlob.size)
         val sectionOffsets = listOf(0) + offsets
-        image.position(segmentEnd)
+        image.position(sectionTableOffset)
         sectionNames.indices.forEach { index ->
             val flags = if (index == 0 || index == sectionNames.lastIndex) 0L else 2L
             putSection(image, nameOffsets[index], if (index == 0) 0 else if (index == sectionNames.lastIndex) 3 else 1, flags, sectionOffsets[index], sectionSizes[index])

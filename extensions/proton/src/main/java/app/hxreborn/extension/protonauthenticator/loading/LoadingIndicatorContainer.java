@@ -20,7 +20,10 @@
  */
 package app.hxreborn.extension.protonauthenticator.loading;
 
+import android.annotation.TargetApi;
 import android.graphics.Color;
+import android.graphics.ColorSpace;
+import android.os.Build;
 
 import app.hxreborn.extension.proton.loading.LoadingIndicator;
 
@@ -48,7 +51,7 @@ public final class LoadingIndicatorContainer {
     }
 
     public static long containerColor(long surfaceColor, long accentColor) {
-        if (!LoadingIndicator.isEnabled()) {
+        if (!LoadingIndicator.isEnabled() || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             return surfaceColor;
         }
 
@@ -58,8 +61,15 @@ public final class LoadingIndicatorContainer {
     }
 
     @SuppressWarnings("SameParameterValue")
+    @TargetApi(Build.VERSION_CODES.O)
     static int toneWithMaxChroma(int argb, float maxChroma, float tone) {
-        return argb;
+        final ColorSpace lab = ColorSpace.get(ColorSpace.Named.CIE_LAB);
+        final float[] components = Color.valueOf(argb).convert(lab).getComponents();
+        final double chroma = Math.hypot(components[1], components[2]);
+        final float scale = (chroma > maxChroma) ? (float) (maxChroma / chroma) : 1f;
+        return Color.valueOf(tone, components[1] * scale, components[2] * scale, 1f, lab)
+            .convert(ColorSpace.get(ColorSpace.Named.SRGB))
+            .toArgb();
     }
 
     private static boolean isLight(int argb) {

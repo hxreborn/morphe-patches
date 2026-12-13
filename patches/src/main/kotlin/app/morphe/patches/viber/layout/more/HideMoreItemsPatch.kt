@@ -112,7 +112,7 @@ private fun filterMoreItems(hiddenIds: List<Long>) {
         findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
             val register = getInstruction<OneRegisterInstruction>(index).registerA
             addInstructionsAtControlFlowLabel(index, """
-                invoke-static/range {v$register .. v$register}, $VIBER_SETTINGS_CLASS->filterMoreItems(Ljava/util/List;)Ljava/util/List;
+                invoke-static {v$register}, $VIBER_SETTINGS_CLASS->filterMoreItems(Ljava/util/List;)Ljava/util/List;
                 move-result-object v$register
             """)
         }
@@ -130,7 +130,7 @@ private fun filterMoreItems(hiddenIds: List<Long>) {
         if-eqz t0, :original
         check-cast t0, ${setItems.definingClass}
         iget-object t1, p0, ${descriptor(repositoryField)}
-        invoke-virtual/range {t1 .. t1}, ${descriptor(listItems.method)}
+        invoke-virtual {t1}, ${descriptor(listItems.method)}
         move-result-object t1
         invoke-interface/range {t0 .. t1}, ${descriptor(setItems)}
     """, ExternalLabel("original", refreshIndex))

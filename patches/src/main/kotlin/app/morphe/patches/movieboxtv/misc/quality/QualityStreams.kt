@@ -52,7 +52,7 @@ internal fun installQualityStreams() {
     )
     returns.reversed().forEach { (index, instruction) ->
         val register = (instruction as OneRegisterInstruction).registerA
-        intercept.replaceInstruction(index, "invoke-static/range { v$register .. v$register }, $rewrite")
+        intercept.replaceInstruction(index, "invoke-static { v$register }, $rewrite")
         intercept.addInstructions(
             index + 1,
             """

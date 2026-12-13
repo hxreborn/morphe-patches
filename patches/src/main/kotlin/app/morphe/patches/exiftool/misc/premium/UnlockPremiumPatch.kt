@@ -34,7 +34,7 @@ val unlockPremiumPatch = patch(
         val mapActivityCreate = MapActivityCreateFingerprint.match()
         mapActivityCreate.method.addInstructions(
             mapActivityCreate.instructionMatches.last().index,
-            "invoke-static/range {p0 .. p0}, $MAP_PICKER_CLASS->show(Landroid/app/Activity;)V",
+            "invoke-static {p0}, $MAP_PICKER_CLASS->show(Landroid/app/Activity;)V",
         )
 
         mutableClassDefBy(MAP_PICKER_CLASS).replaceStub("save", 9, """
@@ -87,7 +87,7 @@ val unlockPremiumPatch = patch(
         } else {
             photoMapList.addInstructions(
                 photoListStore.index + 1,
-                "invoke-static/range {p0 .. p0}, $PHOTO_MAP_CLASS->update(Ljava/lang/Object;)V",
+                "invoke-static {p0}, $PHOTO_MAP_CLASS->update(Ljava/lang/Object;)V",
             )
         }
 

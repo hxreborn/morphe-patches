@@ -27,7 +27,7 @@ val unlockPremiumPatch = patch(
                 0,
                 """
                     invoke-super/range {p0 .. p1}, $baseType->onCreate(Landroid/os/Bundle;)V
-                    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->finish()V
+                    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
                     return-void
                 """,
             )

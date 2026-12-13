@@ -84,8 +84,8 @@ private fun addSettingsRow() {
             const v$first, ${resourceId(ResourceType.DRAWABLE, SETTINGS_ROW_ICON)}
             const-string v${first + 1}, "$SETTINGS_ROW_TITLE"
             sget-object v${first + 2}, $debugScreenReference
-            const/16 v${first + 3}, 0x0
-            const/16 v${first + 4}, 0x0
+            const/4 v${first + 3}, 0x0
+            const/4 v${first + 4}, 0x0
             const-string v${first + 5}, "$SETTINGS_ROW_TAG"
             invoke-static/range { v$first .. v${first + 5} }, $rowFactory
             move-result-object v$emptySlot

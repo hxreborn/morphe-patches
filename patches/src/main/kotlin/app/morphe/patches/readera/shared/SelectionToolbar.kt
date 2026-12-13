@@ -92,10 +92,9 @@ internal fun addSelectionAction(actionClass: String) {
     val quoteMenu = quoteMenuWrite.instruction.getReference<FieldReference>()!!
     menus.method.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { returnIndex ->
         menus.method.addInstructionsAtControlFlowLabel(returnIndex, """
-            move-object/from16 t0, p0
-            iget-object t1, t0, ${descriptor(selectionMenu)}
-            iget-object t2, t0, ${descriptor(quoteMenu)}
-            invoke-static {t0, t1, t2}, $actionClass->attach($SELECTION_TOOLBAR$SCROLL_VIEW$SCROLL_VIEW)V
+            iget-object t1, p0, ${descriptor(selectionMenu)}
+            iget-object t2, p0, ${descriptor(quoteMenu)}
+            invoke-static {p0, t1, t2}, $actionClass->attach($SELECTION_TOOLBAR$SCROLL_VIEW$SCROLL_VIEW)V
         """)
     }
 }

@@ -37,6 +37,11 @@ internal val aliexpressUseDailySpinExtensionPatch = patch {
     extendWith("extensions/hxreborn/aliexpress-use-daily-spin.mpe")
 }
 
+internal val aliexpressClaimGoGoMatchCheckInExtensionPatch = patch {
+    dependsOn(aliexpressRewardsExtensionPatch)
+    extendWith("extensions/hxreborn/aliexpress-claim-gogo-match-check-in.mpe")
+}
+
 internal val aliexpressEnableImageSavingExtensionPatch = patch {
     dependsOn(aliexpressSettingsExtensionPatch)
     extendWith("extensions/hxreborn/aliexpress-enable-image-saving.mpe")

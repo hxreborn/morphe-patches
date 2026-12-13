@@ -37,7 +37,7 @@ val randomizeHardwareIdPatch: Patch = patch(
     execute {
         PepperApplicationOnCreateFingerprint.method.addInstructions(
             0,
-            "invoke-static/range { p0 .. p0 }, $HARDWARE_ID_EXTENSION->initialize(Landroid/content/Context;)V",
+            "invoke-static { p0 }, $HARDWARE_ID_EXTENSION->initialize(Landroid/content/Context;)V",
         )
         randomizeRegisteredHardwareId()
         randomizeHeaderHardwareId()

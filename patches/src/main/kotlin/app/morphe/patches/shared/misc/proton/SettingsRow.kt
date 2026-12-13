@@ -111,11 +111,11 @@ internal fun MutableClass.addSettingsRowMethod(
         parameterTypes.size + 1,
         """
             $summarySmali
-            ${(parameterTypes.indices - assignedParameters).joinToString("\n") { "const v$it, 0x0" }}
+            ${(parameterTypes.indices - assignedParameters).joinToString("\n") { "const/4 v$it, 0x0" }}
             ${icon?.let { "const v${it.parameter}, ${it.resourceId}" } ?: ""}
             const-string v$titleParameter, "${spec.title}"
             const-class v$onClickParameter, $onClickType
-            invoke-static/range { v$onClickParameter .. v$onClickParameter }, ${spec.onClickCall}
+            invoke-static { v$onClickParameter }, ${spec.onClickCall}
             move-result-object v$onClickParameter
             check-cast v$onClickParameter, $onClickType
             move-object/from16 v$composerParameter, p0

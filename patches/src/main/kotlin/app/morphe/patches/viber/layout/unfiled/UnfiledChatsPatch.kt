@@ -90,7 +90,7 @@ val unfiledChatsPatch: Patch = patch(
         )
 
         FolderSelectionFingerprint.method.addInstruction(
-            0, "invoke-static/range {p1 .. p1}, $EXTENSION_CLASS_DESCRIPTOR->selectFolder(Ljava/lang/Object;)V",
+            0, "invoke-static {p1}, $EXTENSION_CLASS_DESCRIPTOR->selectFolder(Ljava/lang/Object;)V",
         )
         val (selectedIdRead, _) = UnreadFolderFingerprint.match().instructionMatches
         val selectedIdField = selectedIdRead.instruction.getReference<FieldReference>()!!
@@ -107,7 +107,7 @@ val unfiledChatsPatch: Patch = patch(
         """)
         paramsMethod.addInstructions(folderRead.index + parameterMoves + 1, """
             move-object/from16 v$savedFolderRegister, v$originalFolderRegister
-            invoke-static/range {v$originalFolderRegister .. v$originalFolderRegister}, $EXTENSION_CLASS_DESCRIPTOR->queryFolder(Ljava/lang/String;)Ljava/lang/String;
+            invoke-static {v$originalFolderRegister}, $EXTENSION_CLASS_DESCRIPTOR->queryFolder(Ljava/lang/String;)Ljava/lang/String;
             move-result-object v$originalFolderRegister
         """)
 
@@ -124,9 +124,7 @@ val unfiledChatsPatch: Patch = patch(
         dispatcher.findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
             val returned = dispatcher.getInstruction<OneRegisterInstruction>(index).registerA
             dispatcher.addInstructionsAtControlFlowLabel(index, """
-                move-object/from16 t0, p0
-                move-object/from16 t1, v$returned
-                invoke-static/range {t0 .. t1}, $EXTENSION_CLASS_DESCRIPTOR->filterSelection(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+                invoke-static {p0, v$returned}, $EXTENSION_CLASS_DESCRIPTOR->filterSelection(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
                 move-result-object v$returned
             """)
         }
@@ -136,9 +134,9 @@ val unfiledChatsPatch: Patch = patch(
         val receiver = expanded.p0Register
         expanded.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
             expanded.addInstructionsAtControlFlowLabel(index, """
-                invoke-virtual/range {v$receiver .. v$receiver}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
+                invoke-virtual {v$receiver}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
                 move-result-object v$viewRegister
-                invoke-static/range {v$viewRegister .. v$viewRegister}, $EXTENSION_CLASS_DESCRIPTOR->updateEmptyView(Landroid/view/View;)V
+                invoke-static {v$viewRegister}, $EXTENSION_CLASS_DESCRIPTOR->updateEmptyView(Landroid/view/View;)V
             """)
         }
         markPatchApplied("unfiledChats", unfiledChatsPatch)

@@ -42,7 +42,7 @@ val removeFriendSuggestionsPatch: Patch = patch(
         relationshipSectionsConstructorFingerprint(sectionsType).method.addInstructions(
             0,
             """
-                invoke-static/range { p7 .. p7 }, $EXTENSION_CLASS->suggestions(Ljava/util/List;)Ljava/util/List;
+                invoke-static { p7 }, $EXTENSION_CLASS->suggestions(Ljava/util/List;)Ljava/util/List;
                 move-result-object p7
             """,
         )
@@ -55,7 +55,7 @@ val removeFriendSuggestionsPatch: Patch = patch(
                     $IS_REMOVED
                     move-result t0
                     if-eqz t0, :keep
-                    const/16 v$register, 0x0
+                    const/4 v$register, 0x0
                 """
             }
         }
@@ -64,7 +64,7 @@ val removeFriendSuggestionsPatch: Patch = patch(
         feedWidgetConstructorFingerprint(widgetType).method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->shouldDisplay(Z)Z
+                invoke-static { p1 }, $EXTENSION_CLASS->shouldDisplay(Z)Z
                 move-result p1
             """,
         )

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.103.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**761 patches** across **245 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.104.0-dev.9** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**766 patches** across **246 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -128,6 +128,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="aliexpress-claim-gogo-match-check-in"></a>[**Claim GoGo Match check-in**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/gogomatch/ClaimGoGoMatchCheckInPatch.kt) | Claims the GoGo Match daily check-in reward when the app opens. Starts after you turn it on in the Patches menu. |
 | <a id="aliexpress-collect-daily-coins"></a>[**Collect daily coins**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/coins/CollectDailyCoinsPatch.kt) | Checks in for Daily coins and completes browse tasks when the app opens. Browse tasks pause when you leave the app and resume when you return. Starts after you turn it on in the Patches menu. |
 | <a id="aliexpress-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/analytics/DisableAnalyticsPatch.kt) | Stops usage statistics and affiliate link reports. |
 | <a id="aliexpress-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/updates/DisableUpdatePromptsPatch.kt) | Removes automatic update dialogs. The Version row in Settings still checks manually. |
@@ -136,7 +137,7 @@
 | <a id="aliexpress-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="aliexpress-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="aliexpress-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the chosen tabs from the bottom bar. |
-| <a id="aliexpress-remove-bundle-deals"></a>[**Remove bundle deals**](patches/src/main/kotlin/app/morphe/patches/aliexpress/search/RemoveBundleDealsPatch.kt) | Removes Bundle deals listings from search results and product feeds. |
+| <a id="aliexpress-remove-bundle-deals"></a>[**Remove bundle deals**](patches/src/main/kotlin/app/morphe/patches/aliexpress/search/RemoveBundleDealsPatch.kt) | Removes Bundle deals listings from search results and product feeds, plus the Bundle deals box and tile on Home, with a switch to hide the SuperDeals tile too. |
 | <a id="aliexpress-remove-promotional-popups"></a>[**Remove promotional popups**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/promotions/RemovePromotionalPopupsPatch.kt) | Stops coupon offers opening over Home and search results. |
 | <a id="aliexpress-remove-sponsored-items"></a>[**Remove sponsored items**](patches/src/main/kotlin/app/morphe/patches/aliexpress/ads/RemoveSponsoredItemsPatch.kt) | Removes paid placements from search results and product feeds. |
 | <a id="aliexpress-skip-splash-promotions"></a>[**Skip splash promotions**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/splash/SkipSplashPromotionsPatch.kt) | Skips the full-screen promotion shown at launch. |
@@ -172,8 +173,8 @@
 
 **Supported versions:**
 
-| 3.4.0 |
-| :---: |
+| 3.4.0 | 3.4.4 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -592,8 +593,8 @@
 
 **Supported versions:**
 
-| 2.2.9 |
-| :---: |
+| 2.2.9 | 2.3.5 | 2.3.6 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -841,6 +842,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="chess-scanner-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/chessscanner/misc/premium/UnlockPremiumPatch.kt) | Unlocks Chess Scanner Pro. |
+
+---
+
+## Chipolo (chipolo.net.v3)
+
+<img src="https://publicmetadata.co.uk/chipolo.net.v3" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 5.13.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="chipolo-gmscore-support"></a>**GmsCore support** | Opens Chipolo with its map and Google sign-in on phones without Google Play Services. Requires GmsCore to be installed. |
 
 ---
 
@@ -1461,8 +1477,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.2.0 |
-| :---: |
+| 5.2.0 | 5.3.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1955,8 +1971,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.99.426 |
-| :---: |
+| 2.99.426 | 2.99.428 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2079,6 +2095,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="mbc-shahid-android-tv-support"></a>[**Android TV support**](patches/src/main/kotlin/app/morphe/patches/shahid/misc/tv/AndroidTvSupportPatch.kt) | Opens the app on Android TV in the phone layout. |
 | <a id="mbc-shahid-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/shahid/misc/tracking/DisableTrackingPatch.kt) | Stops AppsFlyer, mParticle, CleverTap, NPAW, Bugsnag, Firebase Analytics and Facebook from collecting usage data. |
 | <a id="mbc-shahid-fix-sign-in"></a>[**Fix sign-in**](patches/src/main/kotlin/app/morphe/patches/shahid/misc/signin/FixSignInPatch.kt) | Fixes signing in with an email, phone number or social account. |
 | <a id="mbc-shahid-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
@@ -2667,6 +2684,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="outlook-open-email-templates"></a>[**Open email templates**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/templates/OpenEmailTemplatesPatch.kt) | Opens .oft template attachments as new drafts without a Microsoft 365 subscription. |
 | <a id="outlook-remove-inbox-ads"></a>[**Remove inbox ads**](patches/src/main/kotlin/app/morphe/patches/outlook/ads/RemoveInboxAdsPatch.kt) | Removes sponsored messages from Focused and Other. |
 | <a id="outlook-select-multiple-search-results"></a>[**Select multiple search results**](patches/src/main/kotlin/app/morphe/patches/outlook/search/bulkactions/SelectMultipleSearchResultsPatch.kt) | Long-press search results to select several, then mark, move or delete them together. Mail tab of search only. |
+| <a id="outlook-summarize-messages-with-ai-byok"></a>[**Summarize messages with AI (BYOK)**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/summarize/SummarizeMessagesPatch.kt) | Adds Summarize with AI to the three-dot menu of an open email and to the More menu when you select one email in the list. The panel summarizes the email and answers follow-up questions with any OpenAI-compatible provider and your own API key. Set the provider, model, key and custom instructions in Outlook settings, hxreborn patches, AI summary. |
 
 ---
 
@@ -3156,8 +3174,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.3.10 |
-| :---: |
+| 1.3.10 | 1.4.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3722,6 +3740,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="showly-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/showly/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
+| <a id="showly-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/showly/misc/analytics/DisableAnalyticsPatch.kt) | Stops Firebase Analytics, Crashlytics and Sessions, Qonversion crash reports and Facebook attribution, and advertising ID collection. |
 | <a id="showly-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/showly/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page, with an option for a glass search bar. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="showly-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/showly/misc/premium/UnlockPremiumPatch.kt) | Unlocks ad removal, light theme, custom images, list view types, quick ratings, transparent widgets, and the News feed. |
 
@@ -4210,8 +4229,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 2.3.0 | 2.3.1 |
-| :---: | :---: |
+| 2.3.0 | 2.3.1 | 2.3.2 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|

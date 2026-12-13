@@ -167,6 +167,7 @@ tasks {
     }
 
     jar {
+        notCompatibleWithConfigurationCache("morphe-patches-gradle-plugin adds a doLast action that captures the Project")
         from(generatePatchCatalog)
         from(stripPayloadClasses)
         eachFile {

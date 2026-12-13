@@ -87,7 +87,7 @@ val amoledThemePatch = patch(
         val (drawableIds, switchLayoutId) = amoledResourceIds
         val themeClass = surfaceResourceFingerprint("color_controller_bg_dark").match().classDef.type
         val darkMode = darkModeFingerprint(themeClass).method
-        darkMode.addInstructions(0, "invoke-static/range { p0 .. p0 }, $SETTINGS_CLASS->initialize(Landroid/content/Context;)V")
+        darkMode.addInstructions(0, "invoke-static { p0 }, $SETTINGS_CLASS->initialize(Landroid/content/Context;)V")
         mutableClassDefBy(SETTINGS_CLASS).replaceStub(
             "isDark", 2,
             """
@@ -125,7 +125,7 @@ val amoledThemePatch = patch(
             surfaceResourceFingerprint(resourceName).matchAllMethodIndicesForEach { index ->
                 val register = getInstruction<OneRegisterInstruction>(index).registerA
                 addInstructions(index + 1, """
-                    invoke-static/range { v$register .. v$register }, $THEME_CLASS->resourceId(I)I
+                    invoke-static { v$register }, $THEME_CLASS->resourceId(I)I
                     move-result v$register
                 """)
                 reads++
@@ -137,14 +137,14 @@ val amoledThemePatch = patch(
 
         val banner = LowPowerBannerFingerprint.method
         banner.addInstructions(banner.implementation!!.instructions.lastIndex,
-            "invoke-static/range { p0 .. p0 }, $THEME_CLASS->lowPowerBanner(Landroid/view/View;)V")
+            "invoke-static { p0 }, $THEME_CLASS->lowPowerBanner(Landroid/view/View;)V")
 
         val settingsTheme = SettingsThemeFingerprint.method
         val returns = settingsTheme.implementation!!.instructions.withIndex()
             .filter { it.value.opcode == Opcode.RETURN_VOID }.map { it.index }
         if (returns.size != 1) throw PatchException("Expected one settings theme return")
         settingsTheme.addInstructions(returns.single(),
-            "invoke-static/range { p0 .. p0 }, $MENU_CLASS->attach(Landroid/app/Activity;)V")
+            "invoke-static { p0 }, $MENU_CLASS->attach(Landroid/app/Activity;)V")
         mutableClassDefBy(MENU_CLASS).replaceResourceIdStubs(ResourceType.ID, mapOf(
             "downloadFolderRowId" to "rl_download_folder", "downloadFolderLabelId" to "tv_default_folder",
         ))

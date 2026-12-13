@@ -6,6 +6,7 @@ package app.morphe.patches.aliexpress.misc.theme
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
@@ -13,8 +14,11 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val BASE_ACTIVITY = "Lcom/aliexpress/framework/AlgBaseActivity;"
-private const val TEMPLATE_NODE = "Lcom/ahe/android/hybridengine/widget/AHEWidgetNode;"
+internal const val TEMPLATE_NODE = "Lcom/ahe/android/hybridengine/widget/AHEWidgetNode;"
 internal const val SET_DEFAULT_NIGHT_MODE = "Landroidx/appcompat/app/AppCompatDelegate;->setDefaultNightMode(I)V"
+private const val SET_SYSTEM_UI_VISIBILITY = "Landroid/view/View;->setSystemUiVisibility(I)V"
+private const val DARK_STATUS_BAR_ICONS_FLAGS = 0x2400
+private const val LIGHT_STATUS_BAR_ICONS_FLAGS = 0x400
 
 internal object ActivityConfigurationFingerprint : Fingerprint(
     definingClass = BASE_ACTIVITY,
@@ -143,4 +147,25 @@ internal object DarkModeServerFlagFingerprint : Fingerprint(
     returnType = "Z",
     parameters = emptyList(),
     strings = listOf("global_enable_dark_mode_v2"),
+)
+
+internal object DarkStatusBarIconsFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf("Landroid/app/Activity;"),
+    filters = listOf(
+        literal(DARK_STATUS_BAR_ICONS_FLAGS),
+        methodCall(smali = SET_SYSTEM_UI_VISIBILITY),
+    ),
+)
+
+internal object LightStatusBarIconsFingerprint : Fingerprint(
+    classFingerprint = DarkStatusBarIconsFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf("Landroid/app/Activity;"),
+    filters = listOf(
+        literal(LIGHT_STATUS_BAR_ICONS_FLAGS),
+        methodCall(smali = SET_SYSTEM_UI_VISIBILITY),
+    ),
 )

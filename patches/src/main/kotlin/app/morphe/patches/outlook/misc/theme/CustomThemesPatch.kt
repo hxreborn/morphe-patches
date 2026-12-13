@@ -411,7 +411,7 @@ val customThemesPatch: Patch = patch(
             addInstructions(
                 stockLayoutRead.index,
                 """
-                    invoke-virtual/range { p0 .. p0 }, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
+                    invoke-virtual { p0 }, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
                     move-result-object v$layout
                     invoke-static { v$layout }, $CUSTOM_THEME_CLASS->customSearchPillLayout(Landroid/content/Context;)I
                     move-result v$layout
@@ -798,7 +798,7 @@ private fun customPaletteSmali(): String {
             appendLine("move-result-wide v$register")
         }
         appendLine("new-instance v1, $TOKENS_CLASS")
-        appendLine("const/16 v$TOKEN_MARKER_REGISTER, 0x0")
+        appendLine("const/4 v$TOKEN_MARKER_REGISTER, 0x0")
         appendLine("invoke-direct/range { v1 .. v$TOKEN_MARKER_REGISTER }, $TOKENS_CLASS-><init>(${"J".repeat(TOKEN_COUNT)}Lkotlin/jvm/internal/DefaultConstructorMarker;)V")
         appendLine("new-instance v0, $COMPOSE_THEME_CLASS")
         appendLine("invoke-direct { v0, v1 }, $COMPOSE_THEME_CLASS-><init>($TOKENS_CLASS)V")

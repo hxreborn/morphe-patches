@@ -7,7 +7,6 @@ package app.morphe.patches.ivoox.misc.premium
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
@@ -16,8 +15,6 @@ import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-
-private const val NIBBLE_REGISTER_LIMIT = 16
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -34,9 +31,6 @@ val unlockPremiumPatch = patch(
         StoredUserSkillsFingerprint.match().apply {
             val (_, _, readStoredKeys) = instructionMatches
             val keysRegister = readStoredKeys.getInstruction<OneRegisterInstruction>().registerA
-            if (keysRegister >= NIBBLE_REGISTER_LIMIT) {
-                throw PatchException("Stored skill keys register v$keysRegister needs a range call")
-            }
             val insertIndex = readStoredKeys.index + 1
             val addSubscriberKeysSmali = SUBSCRIBER_SKILL_KEYS.joinToString("\n") { key ->
                 """

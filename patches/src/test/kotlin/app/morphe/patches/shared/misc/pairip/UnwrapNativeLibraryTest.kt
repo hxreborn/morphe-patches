@@ -44,6 +44,11 @@ internal class UnwrapNativeLibraryTest {
     }
 
     @Test
+    fun `drops the pairip runtime from a library with section names after its last segment`() {
+        assertDropsRuntime(SyntheticLibrary(wide = true, sectionNamesAfterSegment = true))
+    }
+
+    @Test
     fun `unwraps each architecture to its pinned output`() {
         PINNED_OUTPUTS.forEach { (library, digest, size) ->
             // given

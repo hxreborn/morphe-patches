@@ -94,14 +94,9 @@ public class DarkThemeTest {
 
     @Test
     public void refuseDarkWhenNativeSwitchWasTurnedOff() {
-        Context application = RuntimeEnvironment.getApplication();
-        application.getSharedPreferences(DarkTheme.NATIVE_PREFERENCES_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putString(DarkTheme.NATIVE_CHOICE_MADE_KEY, "true")
-            .putString(DarkTheme.NATIVE_CHOICE_KEY, "false")
-            .commit();
+        turnNativeSwitchOff();
 
-        Assert.assertFalse(DarkTheme.nativeSwitchAllowsDark(application));
+        Assert.assertFalse(DarkTheme.nativeSwitchAllowsDark(RuntimeEnvironment.getApplication()));
     }
 
     @Test
@@ -111,12 +106,7 @@ public class DarkThemeTest {
 
     @Test
     public void ignoreDarkModeWhenNativeSwitchWasTurnedOff() {
-        RuntimeEnvironment.getApplication()
-            .getSharedPreferences(DarkTheme.NATIVE_PREFERENCES_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putString(DarkTheme.NATIVE_CHOICE_MADE_KEY, "true")
-            .putString(DarkTheme.NATIVE_CHOICE_KEY, "false")
-            .commit();
+        turnNativeSwitchOff();
 
         Assert.assertFalse(DarkTheme.followsDarkMode());
     }
@@ -191,6 +181,30 @@ public class DarkThemeTest {
         ShadowLooper.idleMainLooper();
 
         Assert.assertNull(image.getColorFilter());
+    }
+
+    @Test
+    @Config(qualifiers = "night")
+    public void showLightStatusBarIconsAtNight() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        Assert.assertTrue(DarkTheme.showsLightStatusBarIcons(activity));
+    }
+
+    @Test
+    public void keepDarkStatusBarIconsByDay() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        Assert.assertFalse(DarkTheme.showsLightStatusBarIcons(activity));
+    }
+
+    @Test
+    @Config(qualifiers = "night")
+    public void keepDarkStatusBarIconsWhenNativeSwitchWasTurnedOff() {
+        turnNativeSwitchOff();
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        Assert.assertFalse(DarkTheme.showsLightStatusBarIcons(activity));
     }
 
     @Test
@@ -276,6 +290,15 @@ public class DarkThemeTest {
         DarkTheme.darkenQuantityControl(control);
 
         Assert.assertEquals(0xFF191919, count.getCurrentTextColor());
+    }
+
+    private static void turnNativeSwitchOff() {
+        RuntimeEnvironment.getApplication()
+            .getSharedPreferences(DarkTheme.NATIVE_PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putString(DarkTheme.NATIVE_CHOICE_MADE_KEY, "true")
+            .putString(DarkTheme.NATIVE_CHOICE_KEY, "false")
+            .commit();
     }
 
     private static Message pageLoadedMessage() {

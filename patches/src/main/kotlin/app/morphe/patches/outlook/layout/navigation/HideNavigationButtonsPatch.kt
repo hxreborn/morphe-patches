@@ -107,8 +107,7 @@ val hideNavigationButtonsPatch: Patch = patch(
                 addInstructions(
                     tabsReturn,
                     """
-                        move-object/from16 t0, p0
-                        iget-object t0, t0, ${descriptor(menuViewField)}
+                        iget-object t0, p0, ${descriptor(menuViewField)}
                         invoke-virtual {t0}, $MENU_VIEW_CLASS->getMenu()Landroid/view/Menu;
                         move-result-object t0
                         invoke-static {t0}, $NAVIGATION_TABS_CLASS->hideAppsTab(Landroid/view/Menu;)V
@@ -164,7 +163,7 @@ val hideNavigationButtonsPatch: Patch = patch(
                 addInstructions(
                     visibleResult.index + 1,
                     """
-                        invoke-static/range {v$suiteType .. v$suiteType}, $isNavigationRailMethod
+                        invoke-static {v$suiteType}, $isNavigationRailMethod
                         move-result t0
                         invoke-static {v$suiteState, t0}, $NAVIGATION_TABS_CLASS->setNavigationRail(Ljava/lang/Object;Z)V
                         invoke-static {v$suiteState, v$visible}, $NAVIGATION_TABS_CLASS->navigationSuiteVisible(Ljava/lang/Object;Z)Z
@@ -180,7 +179,7 @@ val hideNavigationButtonsPatch: Patch = patch(
             actionBar.method.addInstructions(
                 visibleResult.index + 1,
                 """
-                    invoke-static/range {v$visible .. v$visible}, $NAVIGATION_TABS_CLASS->navigationBarVisible(Z)Z
+                    invoke-static {v$visible}, $NAVIGATION_TABS_CLASS->navigationBarVisible(Z)Z
                     move-result v$visible
                 """,
             )

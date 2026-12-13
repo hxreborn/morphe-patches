@@ -76,7 +76,7 @@ private fun MutableMethod.loadPlatinumPlan(planReadIndex: Int) {
     addInstructions(
         planReadIndex + 1,
         """
-            invoke-static/range { v$register .. v$register }, $PLAN_CLASS->valueOf(Ljava/lang/String;)$PLAN_CLASS
+            invoke-static { v$register }, $PLAN_CLASS->valueOf(Ljava/lang/String;)$PLAN_CLASS
             move-result-object v$register
         """,
     )

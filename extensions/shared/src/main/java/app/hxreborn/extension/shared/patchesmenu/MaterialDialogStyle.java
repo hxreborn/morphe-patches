@@ -76,6 +76,7 @@ public final class MaterialDialogStyle {
         }
         styleAction(dialog.getButton(AlertDialog.BUTTON_POSITIVE), style);
         styleAction(dialog.getButton(AlertDialog.BUTTON_NEGATIVE), style);
+        styleAction(dialog.getButton(AlertDialog.BUTTON_NEUTRAL), style);
         tintChoices(dialog, style);
     }
 

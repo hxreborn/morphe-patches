@@ -20,7 +20,6 @@ import app.morphe.patches.netanalyzer.shared.addMenuEntry
 import app.morphe.patches.netanalyzer.shared.composableFingerprint
 import app.morphe.patches.netanalyzer.shared.composableParameters
 import app.morphe.patches.netanalyzer.shared.patchesMenuPatch
-import app.morphe.patches.netanalyzer.shared.requireNibbleRegisters
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 import com.android.tools.smali.dexlib2.Opcode
@@ -58,7 +57,7 @@ val channelUsagePatch: Patch = patch(
             throw PatchException("$WIFI_PAGER_MENU has a wide parameter before $HAS_USAGE_PAGE")
         }
         val usagePageRegister = method.implementation!!.registerCount - MethodUtil.getParameterRegisterCount(method) + usagePageIndex
-        method.addInstruction(0, "const/16 v$usagePageRegister, $SHOW_USAGE_PAGE")
+        method.addInstruction(0, "const/4 v$usagePageRegister, $SHOW_USAGE_PAGE")
 
         val usageItem = ChannelUsageMenuItemFingerprint.match()
         val (_, _, itemCall) = usageItem.instructionMatches
@@ -70,7 +69,6 @@ val channelUsagePatch: Patch = patch(
         val selection = pageSelectionFingerprint(onClickType).match()
         val (pageLiteral, selectPage, savePage) = selection.instructionMatches
         val register = pageLiteral.getInstruction<OneRegisterInstruction>().registerA
-        requireNibbleRegisters(register)
         selection.method.replaceInstruction(
             pageLiteral.index,
             "const-string v$register, \"$CHANNEL_USAGE_ACTIVITY\"",

@@ -77,7 +77,7 @@ val removeAdsPatch: Patch = patch(
             loop.method.addInstructions(
                 iteratorCall.index,
                 """
-                    invoke-static/range { v$items .. v$items }, ${BEREAL_EXTENSION_PACKAGE}feed/SponsoredPosts;->withoutSponsored(Ljava/lang/Iterable;)Ljava/lang/Iterable;
+                    invoke-static { v$items }, ${BEREAL_EXTENSION_PACKAGE}feed/SponsoredPosts;->withoutSponsored(Ljava/lang/Iterable;)Ljava/lang/Iterable;
                     move-result-object v$items
                 """,
             )
@@ -88,7 +88,7 @@ val removeAdsPatch: Patch = patch(
         val adsConfigType = AdsInFeedConfigToStringFingerprint.match().classDef.type
         serverFeedAdsRequestFingerprint(adsConfigType).method.apply {
             val adsConfig = parameterRegister(parameterTypes.indexOfFirst { it.toString() == adsConfigType })
-            addInstructions(0, "const/16 $adsConfig, 0x0")
+            addInstructions(0, "const/4 $adsConfig, 0x0")
         }
     }
 }

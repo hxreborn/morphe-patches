@@ -84,7 +84,7 @@ val removeSponsoredPostsPatch = patch(
             tileConstructorMatch.index + 1,
             """
                 if-eqz v$adRegister, :keep_tile
-                const/16 v$tileRegister, 0x0
+                const/4 v$tileRegister, 0x0
             """,
             ExternalLabel("keep_tile", gridRollup.method.getInstruction(tileConstructorMatch.index + 1)),
         )
@@ -126,7 +126,7 @@ val removeSponsoredPostsPatch = patch(
                 $adItemChecks
                 goto :keep_item
                 :drop_ad_item
-                const/16 v$scratchRegister, 0x0
+                const/4 v$scratchRegister, 0x0
                 return-object v$scratchRegister
             """,
             ExternalLabel("keep_item", itemConverter.method.getInstruction(switchMapMatch.index)),

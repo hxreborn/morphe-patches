@@ -68,7 +68,6 @@ private const val CALLBACK_ARGUMENT = 1
 private const val LIST_CONTENT_PADDING_ARGUMENT = 2
 private const val PROFILE_BUTTON_COUNT = 2
 private const val CLEAR_DEFAULT_CONTENT_PADDING = -5
-private const val MAX_NARROW_REGISTER = 15
 
 private class NavigationTab(val target: String, val icon: String, val selectedIcon: String, val label: String)
 
@@ -349,7 +348,7 @@ private fun installFloatingContentPadding(navType: String, modifierType: String)
     content.method.addInstructionsAtControlFlowLabel(
         paddingCall.index,
         """
-            invoke-static/range { v$register .. v$register }, $wrapper
+            invoke-static { v$register }, $wrapper
             move-result-object v$register
         """.trimIndent(),
     )
@@ -398,7 +397,7 @@ private fun installContentClearance(modifier: String, padding: String, footprint
     """)
     fun transformArgument(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod, index: Int, register: Int, bridge: String) {
         method.addInstructions(index, """
-            invoke-static/range { v$register .. v$register }, $bridge
+            invoke-static { v$register }, $bridge
             move-result-object v$register
         """)
     }
@@ -454,7 +453,7 @@ private fun installContentClearance(modifier: String, padding: String, footprint
             invoke-static {}, $FLOATING_BAR_CLASS->isEnabled()Z
             move-result v0
             if-eqz v0, :original
-            invoke-static/range { p$LIST_CONTENT_PADDING_ARGUMENT .. p$LIST_CONTENT_PADDING_ARGUMENT }, $reserve
+            invoke-static { p$LIST_CONTENT_PADDING_ARGUMENT }, $reserve
             move-result-object p$LIST_CONTENT_PADDING_ARGUMENT
             and-int/lit8 p${listParameters.lastIndex}, p${listParameters.lastIndex}, $CLEAR_DEFAULT_CONTENT_PADDING
             :original
@@ -478,10 +477,6 @@ private fun reserveRecentsHeight(recentsList: MethodReference, footprintHeight: 
     val (toPx, _, _, rounded) = home.instructionMatches
     val density = toPx.instruction as FiveRegisterInstruction
     val height = rounded.getInstruction<OneRegisterInstruction>().registerA
-    if (density.registerC > MAX_NARROW_REGISTER || height > MAX_NARROW_REGISTER) {
-        logger.warning("Skipped the home card clearance: wide registers")
-        return
-    }
     val toPxCall = toPx.methodReference
     val invoke = if (toPx.instruction.opcode == Opcode.INVOKE_INTERFACE) "invoke-interface" else "invoke-virtual"
     val reserveHeight = mutableClassDefBy(CONTENT_PADDING_CLASS).addStaticMethod(

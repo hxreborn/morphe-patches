@@ -19,7 +19,6 @@ import app.morphe.patches.netanalyzer.shared.addMenuEntry
 import app.morphe.patches.netanalyzer.shared.addToolbarIcon
 import app.morphe.patches.netanalyzer.shared.patchesMenuPatch
 import app.morphe.patches.netanalyzer.shared.propertyFields
-import app.morphe.patches.netanalyzer.shared.requireNibbleRegisters
 import app.morphe.patches.netanalyzer.shared.textButtonSlot
 import app.morphe.patches.netanalyzer.shared.toolbarActionsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -60,7 +59,6 @@ val toolOptionsPatch: Patch = patch(
         val (_, _, itemReturn) = normaliser.instructionMatches
         val returnIndex = itemReturn.index
         val itemRegister = itemReturn.getInstruction<OneRegisterInstruction>().registerA
-        requireNibbleRegisters(itemRegister)
         normaliser.method.addInstructions(
             returnIndex,
             """

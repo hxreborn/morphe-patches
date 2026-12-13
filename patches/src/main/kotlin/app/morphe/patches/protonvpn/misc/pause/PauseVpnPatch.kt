@@ -89,7 +89,7 @@ private fun addPauseButton() {
     match.method.addInstructions(
         connectText.index + 1,
         """
-            invoke-static/range { v$connectLabel .. v$connectLabel }, $CONNECT_LABEL
+            invoke-static { v$connectLabel }, $CONNECT_LABEL
             move-result-object v$connectLabel
         """,
     )

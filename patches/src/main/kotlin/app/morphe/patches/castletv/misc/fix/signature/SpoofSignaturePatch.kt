@@ -90,9 +90,8 @@ private fun MutableMethod.addSignedRequestRetry() {
                 invoke-interface { v$response }, Ljava/io/Closeable;->close()V
                 new-instance t0, $definingClass
                 const t1, $signerKey
-                invoke-direct/range { t0 .. t1 }, $definingClass-><init>(I)V
-                move-object/from16 t1, v$savedChain
-                invoke-virtual/range { t0 .. t1 }, $definingClass->$name($chainType)$returnType
+                invoke-direct { t0, t1 }, $definingClass-><init>(I)V
+                invoke-virtual { t0, v$savedChain }, $definingClass->$name($chainType)$returnType
                 move-result-object v$response
                 :signed_once_$index
                 nop

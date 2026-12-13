@@ -36,7 +36,7 @@ private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/aliexpress/Pat
 private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/AppliedPatches;"
 private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/PatchesMenu;"
 
-private val ICON_NAMES = listOf("coins", "spin", "promotions", "splash", "sponsored", "bundles", "images", "analytics", "updates", "reset", "back") +
+private val ICON_NAMES = listOf("coins", "spin", "check_in", "promotions", "splash", "sponsored", "bundles", "deals", "images", "analytics", "updates", "reset", "back") +
     FLOATING_BAR_ICONS + listOf("floating_navigation", "tune", "blur", "opacity", "labels", "choice", "bottom_navigation")
 
 internal fun markPatchApplied(key: String, patch: Patch) =
@@ -103,14 +103,14 @@ internal val patchesSettingsPatch = patch {
         }
         ApplicationOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $PATCH_SETTINGS_CLASS->initialize(Landroid/content/Context;)V",
+            "invoke-static { p0 }, $PATCH_SETTINGS_CLASS->initialize(Landroid/content/Context;)V",
         )
         SettingsViewFingerprint.method.apply {
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
                 val viewRegister = getInstruction<OneRegisterInstruction>(index).registerA
                 addInstructionsAtControlFlowLabel(
                     index,
-                    "invoke-static/range { v$viewRegister .. v$viewRegister }, $PATCHES_MENU_CLASS->attach(Landroid/view/View;)V",
+                    "invoke-static { v$viewRegister }, $PATCHES_MENU_CLASS->attach(Landroid/view/View;)V",
                 )
             }
         }

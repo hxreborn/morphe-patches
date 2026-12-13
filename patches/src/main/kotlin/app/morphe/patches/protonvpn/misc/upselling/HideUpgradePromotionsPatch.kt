@@ -58,7 +58,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
                 0,
                 """
                     if-eqz p4, :shown
-                    invoke-virtual/range { p4 .. p4 }, Ljava/lang/Integer;->intValue()I
+                    invoke-virtual { p4 }, Ljava/lang/Integer;->intValue()I
                     move-result v0
                     const v1, $plusBadgeId
                     if-ne v0, v1, :shown
@@ -82,7 +82,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
                 method.addInstructions(
                     sorted.index + 1,
                     """
-                        invoke-static/range { v$register .. v$register }, $PROMOTIONS_CLASS->withoutPromoNotifications(Ljava/util/List;)Ljava/util/List;
+                        invoke-static { v$register }, $PROMOTIONS_CLASS->withoutPromoNotifications(Ljava/util/List;)Ljava/util/List;
                         move-result-object v$register
                     """,
                 )
@@ -132,10 +132,10 @@ val hideUpgradePromotionsPatch: Patch = patch(
             method.addInstructions(
                 superOnCreate.index + 1,
                 """
-                    invoke-static/range { p0 .. p0 }, $PROMOTIONS_CLASS->hidesOnboardingUpgrade(Landroid/app/Activity;)Z
+                    invoke-static { p0 }, $PROMOTIONS_CLASS->hidesOnboardingUpgrade(Landroid/app/Activity;)Z
                     move-result t0
                     if-eqz t0, :shown
-                    invoke-virtual/range { p0 .. p0 }, Landroid/app/Activity;->finish()V
+                    invoke-virtual { p0 }, Landroid/app/Activity;->finish()V
                     return-void
                 """,
                 ExternalLabel("shown", superOnCreate.index + 1),
@@ -191,7 +191,7 @@ private fun hideRestrictedSettingsItems() {
     }
     val readIsRestricted = if (isRestrictedGetter != null) {
         """
-            invoke-virtual/range { p0 .. p0 }, $settingViewState->${isRestrictedGetter.name}()Z
+            invoke-virtual { p0 }, $settingViewState->${isRestrictedGetter.name}()Z
             move-result v0
         """
     } else {

@@ -79,22 +79,19 @@ val floatingNavigationBarPatch: Patch = patch(
             """,
         )
 
-        val (badgeId, choiceIconId) = PublicXmlManager(resourceFile("res/values/public.xml")).use { publicIds ->
+        val definedIds = PublicXmlManager(resourceFile("res/values/public.xml")).use { publicIds ->
             publicIds.createPublicId("id", BADGE_ID)
             publicIds.createPublicId("drawable", CHOICE_ICON)
-            val defined = publicIds.getDefinedIds()
-            defined.getValue("id" to BADGE_ID) to defined.getValue("drawable" to CHOICE_ICON)
+            publicIds.getDefinedIds()
         }
-        val returnBadgeId = """
-            const v0, $badgeId
-            return v0
-        """
+        val badgeId = definedIds.getValue("id" to BADGE_ID)
+        val choiceIconId = definedIds.getValue("drawable" to CHOICE_ICON)
+        val contentId = definedIds.getValue("id" to "fragment_container")
 
         mutableClassDefBy(EXTENSION_CLASS).apply {
             replaceResourceIdStubs(
                 ResourceType.ID,
                 mapOf(
-                    "contentId" to "fragment_container",
                     "navigationId" to "navigation",
                     "choiceTabId" to "navigation_choice",
                     "tabOverlayId" to "tab_overlay_container",
@@ -102,15 +99,9 @@ val floatingNavigationBarPatch: Patch = patch(
                     "labelsGroupId" to LABELS_GROUP_ID,
                 ),
             )
-            replaceStub("badgeId", 1, returnBadgeId)
-            replaceStub(
-                "choiceIconId",
-                1,
-                """
-                    const v0, $choiceIconId
-                    return v0
-                """,
-            )
+            replaceStub("contentId", 1, returnConstant(contentId))
+            replaceStub("badgeId", 1, returnConstant(badgeId))
+            replaceStub("choiceIconId", 1, returnConstant(choiceIconId))
             replaceStub(
                 "isHostList",
                 2,
@@ -167,9 +158,10 @@ val floatingNavigationBarPatch: Patch = patch(
         mutableClassDefBy(NAVIGATION_VIEW_CLASS).apply {
             replaceResourceIdStubs(
                 ResourceType.ID,
-                mapOf("sourceId" to "fragment_container", "iconId" to ICON_VIEW_ID, "labelId" to LABELS_GROUP_ID),
+                mapOf("iconId" to ICON_VIEW_ID, "labelId" to LABELS_GROUP_ID),
             )
-            replaceStub("badgeId", 1, returnBadgeId)
+            replaceStub("sourceId", 1, returnConstant(contentId))
+            replaceStub("badgeId", 1, returnConstant(badgeId))
             replaceStub("measuresTabsWithoutBadge", 1, returnTrue)
             replaceStub("tintsTabsWithColorMatrix", 1, returnTrue)
             replaceStub(
@@ -235,3 +227,8 @@ val floatingNavigationBarPatch: Patch = patch(
         )
     }
 }
+
+private fun returnConstant(value: Int) = """
+    const v0, $value
+    return v0
+"""

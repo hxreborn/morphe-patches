@@ -155,7 +155,7 @@ private fun replaceComposeSpinners() {
         spinner.addInstructions(
             size.index + 1,
             """
-                invoke-static/range { v$sizeRegister .. v$sizeRegister }, $LOADING_INDICATOR->composeIndicatorSizeDp(F)F
+                invoke-static { v$sizeRegister }, $LOADING_INDICATOR->composeIndicatorSizeDp(F)F
                 move-result v$sizeRegister
             """,
         )

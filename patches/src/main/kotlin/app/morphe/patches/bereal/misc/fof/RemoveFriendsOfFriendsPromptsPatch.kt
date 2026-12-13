@@ -37,7 +37,7 @@ val removeFriendsOfFriendsPromptsPatch: Patch = patch(
         footer.method.addInstructions(
             flagIndex + 1,
             """
-                invoke-static/range { v$flag .. v$flag }, $EXTENSION_CLASS->showFooter(Z)Z
+                invoke-static { v$flag }, $EXTENSION_CLASS->showFooter(Z)Z
                 move-result v$flag
             """,
         )

@@ -45,14 +45,14 @@ val fixScreenInsetsPatch: Patch = patch(
         val (_, contentView) = match.instructionMatches
         match.method.addInstruction(
             contentView.index + 1,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS_DESCRIPTOR->attach(Landroid/app/Activity;)V",
+            "invoke-static { p0 }, $EXTENSION_CLASS_DESCRIPTOR->attach(Landroid/app/Activity;)V",
         )
         val sheet = PlaylistSheetFingerprint.match()
         val (_, _, inflatedView) = sheet.instructionMatches
         val view = (inflatedView.instruction as OneRegisterInstruction).registerA
         sheet.method.addInstruction(
             inflatedView.index + 1,
-            "invoke-static/range { v$view .. v$view }, $EXTENSION_CLASS_DESCRIPTOR->attachSheet(Landroid/view/View;)V",
+            "invoke-static { v$view }, $EXTENSION_CLASS_DESCRIPTOR->attachSheet(Landroid/view/View;)V",
         )
     }
 

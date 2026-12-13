@@ -125,7 +125,7 @@ val materialControlsPatch = patch(
             val method = match.method
             check(method.instructions.count { it.opcode == Opcode.RETURN_VOID } == 1)
             val hook = if (widget == "SwitchCompat") {
-                "invoke-static/range { p0 .. p0 }, $styleSwitch"
+                "invoke-static { p0 }, $styleSwitch"
             } else {
                 val radio = if (widget == "AppCompatRadioButton") "0x1" else "0x0"
                 """

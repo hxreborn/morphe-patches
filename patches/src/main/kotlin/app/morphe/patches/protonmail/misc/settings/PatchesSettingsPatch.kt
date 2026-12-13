@@ -146,14 +146,14 @@ internal val patchesSettingsPatch = patch {
                 insertIndex,
                 """
                     const-class v${register(0)}, $onClickType
-                    invoke-static/range { v${register(0)} .. v${register(0)} }, $PATCHES_MENU_CLASS->settingsRowOnClick(Ljava/lang/Class;)Ljava/lang/Object;
+                    invoke-static { v${register(0)} }, $PATCHES_MENU_CLASS->settingsRowOnClick(Ljava/lang/Class;)Ljava/lang/Object;
                     move-result-object v${register(onClickParameter)}
                     check-cast v${register(onClickParameter)}, $onClickType
-                    const v${register(0)}, 0x0
+                    const/4 v${register(0)}, 0x0
                     const-string v${register(nameParameter)}, "$SETTINGS_ROW_TITLE"
                     const v${register(iconParameter)}, $iconId
-                    const v${register(badgeParameter)}, 0x0
-                    const v${last - 1}, 0x0
+                    const/4 v${register(badgeParameter)}, 0x0
+                    const/4 v${last - 1}, 0x0
                     const v$last, $defaultArgumentsMask
                     invoke-static/range { v$first .. v$last }, ${descriptor(reference)}
                     invoke-static { v${dividerCall.registerC}, v${dividerCall.registerD} }, ${descriptor(dividerReference)}

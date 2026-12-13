@@ -17,8 +17,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import app.morphe.patches.shared.misc.extension.sharedGmsSignInExtensionPatch
 
-private const val MAX_INVOKE_REGISTER = 15
-
 private val GOTO_OPCODES = setOf(Opcode.GOTO, Opcode.GOTO_16, Opcode.GOTO_32)
 
 private fun requireInlinedSignInSafe(
@@ -81,9 +79,6 @@ internal val getCredentialGmsCoreSignInPatch = patch {
         val serverClientIdRegister = method.getInstruction<FiveRegisterInstruction>(clientIdCheck).registerC
         val activityRegister = method.getInstruction<OneRegisterInstruction>(activityCheck).registerA
         val callbackRegister = method.getInstruction<FiveRegisterInstruction>(callbackCall).registerC
-        if (listOf(activityRegister, serverClientIdRegister, callbackRegister).any { it > MAX_INVOKE_REGISTER }) {
-            throw PatchException("Credential sign-in registers exceed the invoke limit")
-        }
         if (originalMatch == null) {
             requireInlinedSignInSafe(match, serverClientIdRegister, activityRegister, callbackRegister)
         }

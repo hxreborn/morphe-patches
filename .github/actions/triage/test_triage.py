@@ -1196,12 +1196,30 @@ record(ok)
 print(f"{'ok  ' if ok else 'FAIL'} a maintainer's own thread without the form is left open")
 
 registry_hit = app_verdict(9, [request(9, "Proton VPN", "ch.protonvpn.android")])
-ok = (registry_hit["matches"] == ["someone/patches"] and registry_hit["verdict"] == "flag"
-      and registry_hit["labels"] == ["needs info", "other bundle"]
-      and "[Someone's patches](https://github.com/someone/patches) already patches `ch.protonvpn.android`. "
-          "To keep work from being split across bundles" in registry_hit["comment"])
+ok = ((registry_hit["verdict"], registry_hit["reason"], registry_hit["duplicate_of"], registry_hit["labels"],
+       registry_hit["matches"]) == ("close", "duplicate", 0, ["other bundle"], ["someone/patches"])
+      and registry_hit["comment"].split("\n", 1)[1]
+      == "[Someone's patches](https://github.com/someone/patches) already patches `ch.protonvpn.android`. "
+         "Requests for that app, missing features and broken patches go to that bundle's repo.")
 record(ok)
-print(f"{'ok  ' if ok else 'FAIL'} app another bundle already patches asks which features it lacks, not closed")
+print(f"{'ok  ' if ok else 'FAIL'} app another bundle already patches is closed as a duplicate pointing to that bundle")
+
+TWO_BUNDLES = {"bundles": [
+    {"repo": "someone/patches", "name": "Someone's patches", "source": "github", "stars": 42,
+     "targetApps": ["ch.protonvpn.android"]},
+    {"repo": "gitlab-user/patches", "name": "Gitlab patches", "source": "gitlab", "stars": 7,
+     "targetApps": ["ch.protonvpn.android"]},
+]}
+this = request(9, "Proton VPN", "ch.protonvpn.android")
+several = decide(9, this["body"], [this], SUPPORTED, TWO_BUNDLES, this["title"], NOW)
+ok = ((several["verdict"], several["reason"], several["labels"], several["matches"])
+      == ("close", "duplicate", ["other bundle"], ["someone/patches", "gitlab-user/patches"])
+      and several["comment"].split("\n", 1)[1]
+      == "These bundles already patch `ch.protonvpn.android`:\n\n- [Someone's patches](https://github.com/someone/patches)\n"
+         "- [Gitlab patches](https://gitlab.com/gitlab-user/patches)\n\n"
+         "Requests for that app, missing features and broken patches go to their repos.")
+record(ok)
+print(f"{'ok  ' if ok else 'FAIL'} an app several bundles patch is closed as a duplicate listing each of them")
 
 SODA = "com.king.candycrushsodasaga"
 PATCHED_REGISTRY = {
@@ -1225,23 +1243,29 @@ def soda_verdict(features, previous=""):
 
 
 lacking = soda_verdict("Unlock booster slots\r\nUnlimited lives\r\nHide ads\r\nextra moves\r\nboosters")
-ok = (lacking["labels"] == ["other bundle"]
-      and "but it has no patch for:\n\n- `Unlock booster slots`\n- `Unlimited lives`\n- `extra moves`\n- `boosters`\n\n"
-          "This request is kept open for those." in lacking["comment"]
-      and "closes after 1 day" not in lacking["comment"])
-record(ok)
-print(f"{'ok  ' if ok else 'FAIL'} requested features the other bundle lacks keep the request open without asking")
-
 covered = soda_verdict("- No ads\n- block analytics, thanks")
-ok = covered["labels"] == ["needs info", "other bundle"] and "reply here and name the feature" in covered["comment"]
+ok = all((r["verdict"], r["reason"], r["labels"]) == ("close", "duplicate", ["other bundle"]) for r in (lacking, covered)) \
+    and all("closes after 1 day" not in r["comment"] and "reply here" not in r["comment"] and "kept open" not in r["comment"]
+            for r in (lacking, covered))
 record(ok)
-print(f"{'ok  ' if ok else 'FAIL'} features the other bundle already has still ask which features it lacks")
+print(f"{'ok  ' if ok else 'FAIL'} requested features the other bundle lacks or has do not keep the request open")
 
 rerun = soda_verdict("Unlimited lives", previous=soda_verdict("Unlimited lives")["comment"])
-answered = soda_verdict("Unlimited lives", previous=registry_hit["comment"])
-ok = rerun["labels"] == ["other bundle"] and answered["labels"] == ["needs info", "other bundle"]
+ok = rerun["facts"] == lacking["facts"] == covered["facts"] and rerun["comment"] == lacking["comment"]
 record(ok)
-print(f"{'ok  ' if ok else 'FAIL'} a request already asked which features it lacks keeps that reply on reruns")
+print(f"{'ok  ' if ok else 'FAIL'} the same bundle close keeps the same facts hash on reruns")
+
+old_comment = "<!-- app-request-bot facts=0a1b2c3d4e5f -->\nThese bundles list patches for the app."
+after_old_rule = soda_verdict("Unlimited lives", previous=old_comment)
+ok = after_old_rule["verdict"] == "close" and after_old_rule["facts"] != "0a1b2c3d4e5f" and after_old_rule["comment"]
+record(ok)
+print(f"{'ok  ' if ok else 'FAIL'} a request answered under the old rule gets a new facts hash and a new comment")
+
+unmatched = app_verdict(9, [request(9, "Some New App", "com.some.newapp")])
+ok = (unmatched["verdict"], unmatched["labels"], unmatched["matches"], unmatched["cross_posts"], unmatched["comment"]) \
+    == ("pass", [], [], [], "")
+record(ok)
+print(f"{'ok  ' if ok else 'FAIL'} a request no bundle patches and nobody else requested stays open")
 
 
 def posted(repo, number, title, body=""):
@@ -1254,10 +1278,20 @@ def cross_posted(app, package, elsewhere, registry=REGISTRY, previous=""):
 
 
 musicolet = cross_posted("Musicolet", "", [posted("someone/patches", 1099, "feat: new app [Musicolet]")])
-ok = (musicolet["verdict"], musicolet["labels"], musicolet["cross_posts"]) == ("flag", ["other bundle"], ["someone/patches#1099"]) \
-    and "This app is also requested at [someone/patches#1099](https://github.com/someone/patches/issues/1099). " in musicolet["comment"]
+ok = (musicolet["verdict"], musicolet["reason"], musicolet["labels"], musicolet["cross_posts"]) \
+    == ("close", "duplicate", ["other bundle"], ["someone/patches#1099"]) \
+    and musicolet["comment"].split("\n", 1)[1] \
+    == "This app is already requested at [someone/patches#1099](https://github.com/someone/patches/issues/1099)."
 record(ok)
-print(f"{'ok  ' if ok else 'FAIL'} the requester's issue in a listed bundle naming the app is linked and labelled")
+print(f"{'ok  ' if ok else 'FAIL'} the requester's issue in a listed bundle naming the app is linked and the request closed")
+
+several_posts = cross_posted("Musicolet", "", [posted("someone/patches", 1099, "feat: new app [Musicolet]"),
+                                               posted("someone/patches", 1100, "[Musicolet]")])
+ok = several_posts["verdict"] == "close" and several_posts["comment"].split("\n", 1)[1] == \
+    "This app is already requested at [someone/patches#1099](https://github.com/someone/patches/issues/1099), " \
+    "[someone/patches#1100](https://github.com/someone/patches/issues/1100)."
+record(ok)
+print(f"{'ok  ' if ok else 'FAIL'} several cross-posts are all linked in one short comment")
 
 by_package = cross_posted("Some Reader", "com.some.reader", [posted("someone/patches", 5, "Request", "Package: com.some.reader")])
 ok = by_package["cross_posts"] == ["someone/patches#5"]
@@ -1310,8 +1344,8 @@ earlier = "<!-- app-request-bot -->\nThis app was also requested at " \
           "[someone/patches#1099](https://github.com/someone/patches/issues/1099), " \
           "[stranger/kodi#3](https://github.com/stranger/kodi/issues/3)."
 kept = cross_posted("Musicolet", "", [], previous=earlier)
-ok = kept["cross_posts"] == ["someone/patches#1099"] and \
-    "requested at [someone/patches#1099](https://github.com/someone/patches/issues/1099). " in kept["comment"] \
+ok = kept["cross_posts"] == ["someone/patches#1099"] and kept["verdict"] == "close" and \
+    "requested at [someone/patches#1099](https://github.com/someone/patches/issues/1099)." in kept["comment"] \
     and "stranger/kodi" not in kept["comment"]
 record(ok)
 print(f"{'ok  ' if ok else 'FAIL'} a cross-post found earlier is kept after it leaves the event feed, unlisted repos dropped")

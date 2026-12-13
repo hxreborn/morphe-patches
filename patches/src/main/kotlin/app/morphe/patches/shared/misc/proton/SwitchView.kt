@@ -28,11 +28,12 @@ internal fun drawSwitchAsView(
     modifierCompanion: FieldReference?,
     androidViewFingerprint: (function: String, modifier: String, composer: String) -> Fingerprint,
     enabledParameter: Int = ENABLED_PARAMETER,
+    enabledDefaultParameter: Int = enabledParameter,
     colorsParameter: Int? = null,
     checkedThumbColorField: String = "checkedThumbColor",
 ) {
     val modifierDefaultBit = 1 shl MODIFIER_PARAMETER
-    val enabledDefaultBit = 1 shl enabledParameter
+    val enabledDefaultBit = 1 shl enabledDefaultParameter
     val function = method.parameterTypes[ON_CHECKED_CHANGE_PARAMETER].toString()
     val androidView = androidViewFingerprint(
         function,

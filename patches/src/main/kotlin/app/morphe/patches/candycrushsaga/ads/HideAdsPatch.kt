@@ -48,7 +48,7 @@ val hideAdsPatch = patch(
             0,
             """
                 iput-wide p1, p0, $MODULE_CLASS->mAdProviderAddress:J
-                const/16 p1, $NO_FILL_ERROR_CODE
+                const/4 p1, $NO_FILL_ERROR_CODE
                 const-string p2, "$DISABLED_MESSAGE"
                 invoke-virtual { p0, p1, p2 }, $MODULE_CLASS->onLoadFailed(ILjava/lang/String;)V
                 return-void

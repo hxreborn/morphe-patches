@@ -37,7 +37,7 @@ val customRetakeCountPatch: Patch = patch(
         CreatePostRetakeCounterSetterFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, ${BEREAL_EXTENSION_PACKAGE}camera/RetakeCount;->retakeCount(I)I
+                invoke-static { p1 }, ${BEREAL_EXTENSION_PACKAGE}camera/RetakeCount;->retakeCount(I)I
                 move-result p1
             """,
         )

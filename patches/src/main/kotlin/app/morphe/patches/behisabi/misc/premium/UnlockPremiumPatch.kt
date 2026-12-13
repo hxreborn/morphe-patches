@@ -45,7 +45,7 @@ val unlockPremiumPatch = patch(
                 const/4 t1, 0x1
                 sget-object t2, $lifetime
                 invoke-direct {t0, t1, t2, t1, t2}, $ledgerType-><init>(Z${lifetime.type}Z${lifetime.type})V
-                move-object/from16 p1, t0
+                move-object p1, t0
             """,
         )
     }

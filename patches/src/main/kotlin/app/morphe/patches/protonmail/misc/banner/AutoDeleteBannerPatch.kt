@@ -81,7 +81,7 @@ val autoDeleteBannerStatePatch = patch {
                 addInstructions(
                     index + 1,
                     """
-                        invoke-static/range { v$register .. v$register }, $AUTO_DELETE_BANNER_EXTENSION_CLASS->resolveState(Ljava/lang/Object;)Ljava/lang/Object;
+                        invoke-static { v$register }, $AUTO_DELETE_BANNER_EXTENSION_CLASS->resolveState(Ljava/lang/Object;)Ljava/lang/Object;
                         move-result-object v$register
                         check-cast v$register, $stateType
                     """,

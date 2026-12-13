@@ -93,7 +93,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "e84de8a3c91c9806d2eefe29e4caf433d2672dcdcc8def0c5d55e98da40138bd",
         ),
-        targets = listOf(AppTarget(version = "3.4.0", versionCode = 340, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "3.4.0", versionCode = 340, minSdk = 24),
+            AppTarget(version = "3.4.4", versionCode = 344, minSdk = 32),
+        ),
     )
 
     val ALL_VIDEO_PLAYER = Compatibility(
@@ -415,6 +418,8 @@ internal object AppCompatibilities {
         ),
         targets = listOf(
             AppTarget(version = "2.2.9", versionCode = 154, minSdk = 28),
+            AppTarget(version = "2.3.5", versionCode = 160, minSdk = 28),
+            AppTarget(version = "2.3.6", versionCode = 161, minSdk = 28),
         ),
     )
 
@@ -575,6 +580,17 @@ internal object AppCompatibilities {
             AppTarget(version = "1.8.33", versionCode = 81, minSdk = 26),
             AppTarget(version = "1.8.36", versionCode = 84, minSdk = 26),
         ),
+    )
+
+    val CHIPOLO = Compatibility(
+        name = "Chipolo",
+        packageName = "chipolo.net.v3",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x0CC85C,
+        signatures = setOf(
+            "235616801ec4707a2f05c8470ac60ea181bd7e1b396dcba15b1fa55b46b7c8b7",
+        ),
+        targets = listOf(AppTarget(version = "5.13.0", versionCode = 5130006, minSdk = 31)),
     )
 
     val CHOLLOMETRO = Compatibility(
@@ -1336,7 +1352,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "b341b1d855ee55eb2c6c9287eaafc6449c0b34065e170af7bf5bc21a03f05bf2",
         ),
-        targets = listOf(AppTarget(version = "2.99.426", versionCode = 690, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "2.99.426", versionCode = 690, minSdk = 26),
+            AppTarget(version = "2.99.428", versionCode = 692, minSdk = 32),
+        ),
     )
 
     val LOCALSEND = Compatibility(
@@ -2167,6 +2186,7 @@ internal object AppCompatibilities {
         ),
         targets = listOf(
             AppTarget(version = "1.3.10", versionCode = 10310372, minSdk = 27),
+            AppTarget(version = "1.4.0", versionCode = 10400442, minSdk = 32),
         ),
     )
 
@@ -2800,6 +2820,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "2.3.0", minSdk = 24),
             AppTarget(version = "2.3.1", minSdk = 24),
+            AppTarget(version = "2.3.2", minSdk = 24),
         ),
     )
 
@@ -3014,7 +3035,10 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.APK,
         appIconColor = 0x111111,
         signatures = setOf("2d064f962bf658ca5a445219e9fb3e1afbc4fcf9592148d011f8b638ec9e6507"),
-        targets = listOf(AppTarget(version = "5.2.0", versionCode = 1232, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "5.2.0", versionCode = 1232, minSdk = 24),
+            AppTarget(version = "5.3.0", versionCode = 1239, minSdk = 24),
+        ),
     )
 
     val GRAPH_MESSENGER = Compatibility(

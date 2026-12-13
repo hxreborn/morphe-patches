@@ -36,7 +36,7 @@ val removeHomeSectionsPatch = patch(
                     "Expected boolean showSearchBar at parameter $SEARCH_BAR_PARAMETER_INDEX, got $searchBarType",
                 )
             }
-            addInstructions(0, "const/16 ${parameterRegister(SEARCH_BAR_PARAMETER_INDEX)}, 0x0")
+            addInstructions(0, "const/4 ${parameterRegister(SEARCH_BAR_PARAMETER_INDEX)}, 0x0")
         }
 
         SduiCollectionItemsFingerprint.method.apply {

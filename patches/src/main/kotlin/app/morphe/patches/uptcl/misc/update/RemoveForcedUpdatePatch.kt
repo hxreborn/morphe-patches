@@ -34,7 +34,7 @@ val removeForcedUpdatePatch = patch(
                 addInstructions(
                     index,
                     """
-                        invoke-static/range { v$codeRegister .. v$codeRegister }, $EXTENSION_CLASS_DESCRIPTOR->replaceUpdateCode(Ljava/lang/String;)Ljava/lang/String;
+                        invoke-static { v$codeRegister }, $EXTENSION_CLASS_DESCRIPTOR->replaceUpdateCode(Ljava/lang/String;)Ljava/lang/String;
                         move-result-object v$codeRegister
                     """,
                 )

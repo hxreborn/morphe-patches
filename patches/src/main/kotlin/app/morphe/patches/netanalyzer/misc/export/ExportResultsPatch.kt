@@ -93,8 +93,7 @@ private fun recordPortScanStarts() {
         0,
         """
             const-class t0, ${start.definingClass}
-            move-object/from16 t1, p0
-            invoke-static { t0, t1 }, $PORT_SCAN_EXPORT_CLASS->recordStart(Ljava/lang/Class;Ljava/lang/String;)V
+            invoke-static { t0, p0 }, $PORT_SCAN_EXPORT_CLASS->recordStart(Ljava/lang/Class;Ljava/lang/String;)V
         """,
     )
 }
@@ -176,8 +175,7 @@ private fun observeWhoisResults() {
     method.addInstructions(
         0,
         """
-            move-object/from16 t0, v${firstParameter + itemIndex}
-            invoke-static { t0 }, $WHOIS_EXPORT_CLASS->observe(Ljava/lang/Object;)V
+            invoke-static { v${firstParameter + itemIndex} }, $WHOIS_EXPORT_CLASS->observe(Ljava/lang/Object;)V
         """,
     )
     registerAtLaunch("$WHOIS_EXPORT_CLASS->register(Ljava/lang/String;)V", registration)

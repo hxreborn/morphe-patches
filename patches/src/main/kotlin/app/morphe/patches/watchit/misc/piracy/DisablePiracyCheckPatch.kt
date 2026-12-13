@@ -19,8 +19,7 @@ internal val disablePiracyCheckPatch = patch {
         start.method.addInstructions(
             0,
             """
-                move-object/from16 v0, p0
-                iget-object v0, v0, ${descriptor(allowCallbackField)}
+                iget-object v0, p0, ${descriptor(allowCallbackField)}
                 if-eqz v0, :skip
                 invoke-virtual { v0 }, ${descriptor(allowCallbackCall.methodReference)}
                 :skip

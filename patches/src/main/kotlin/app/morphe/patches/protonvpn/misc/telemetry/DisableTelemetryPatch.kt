@@ -36,7 +36,7 @@ val disableTelemetryPatch: Patch = patch(
             val (_, _, flagRead) = it.instructionMatches
             it.method.addInstructions(
                 flagRead.index + 1,
-                "const/16 v${flagRead.getInstruction<OneRegisterInstruction>().registerA}, 0x0",
+                "const/4 v${flagRead.getInstruction<OneRegisterInstruction>().registerA}, 0x0",
             )
         }
         val returnUnit = """

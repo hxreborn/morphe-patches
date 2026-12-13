@@ -83,7 +83,7 @@ val enableImageSavingPatch: Patch = patch(
             match.method.addInstructions(
                 saveButtonState.index + 1,
                 """
-                    invoke-static/range { v$register .. v$register }, $PATCH_SETTINGS_CLASS->saveButtonHidden(Z)Z
+                    invoke-static { v$register }, $PATCH_SETTINGS_CLASS->saveButtonHidden(Z)Z
                     move-result v$register
                 """.trimIndent(),
             )
@@ -93,7 +93,7 @@ val enableImageSavingPatch: Patch = patch(
             val register = match.method.getInstruction<OneRegisterInstruction>(shareButton.index).registerA
             match.method.addInstructions(
                 shareButton.index + 1,
-                "invoke-static/range { v$register .. v$register }, $VIEWER_SAVE_BUTTON_CLASS->attach(Landroid/view/View;)V",
+                "invoke-static { v$register }, $VIEWER_SAVE_BUTTON_CLASS->attach(Landroid/view/View;)V",
             )
         }
         val imageUrlGetter = RemoteImageUrlFingerprint.method

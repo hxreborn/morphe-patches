@@ -198,7 +198,7 @@ private fun addIconButton(
     toolbarActionMethods["${slot.classDef.type}$clickFactory$clickArgument"] = method
     slot.method.addInstructions(
         slot.index,
-        "invoke-static/range { v${slot.composerRegister} .. v${slot.composerRegister} }, ${descriptor(method)}",
+        "invoke-static { v${slot.composerRegister} }, ${descriptor(method)}",
     )
 }
 
@@ -225,7 +225,7 @@ internal fun addToolbarAction(slot: ToolbarSlot, label: String, activity: String
     val actionMethod = toolbarActionMethod(slot.classDef, label, activity)
     slot.method.addInstructions(
         slot.index,
-        "invoke-static/range { v${slot.composerRegister} .. v${slot.composerRegister} }, ${descriptor(actionMethod)}",
+        "invoke-static { v${slot.composerRegister} }, ${descriptor(actionMethod)}",
     )
 }
 
@@ -357,7 +357,7 @@ private fun toolbarActionMethod(classDef: MutableClass, label: String, activity:
                     modifierIndex, references.colorIndex, references.fontSizeIndex -> Unit
                     composerIndex -> appendLine("move-object/from16 v$register, v$composerRegister")
                     maskIndex -> appendLine("const v$register, $mask")
-                    else -> appendLine(if (type.isWide()) "const-wide/16 v$register, 0x0" else "const/16 v$register, 0x0")
+                    else -> appendLine(if (type.isWide()) "const-wide/16 v$register, 0x0" else "const/4 v$register, 0x0")
                 }
             }
             appendLine("invoke-static/range { v$textStart .. v${textStart + references.textRegisters - 1} }, ${descriptor(references.textComposable)}")

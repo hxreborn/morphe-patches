@@ -33,5 +33,5 @@ val removeAdsPatch = patch(
 
 private fun Match.setResultTrue(result: InstructionMatch) {
     val register = result.getInstruction<OneRegisterInstruction>().registerA
-    method.addInstruction(result.index + 1, "const/16 v$register, $DEX_TRUE")
+    method.addInstruction(result.index + 1, "const/4 v$register, $DEX_TRUE")
 }

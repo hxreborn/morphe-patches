@@ -2,6 +2,27 @@ import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.LibraryExtension
 import com.android.build.api.variant.AndroidComponentsExtension
 
+plugins {
+    alias(libs.plugins.spotless)
+}
+
+spotless {
+    val excludedFromHeaders = arrayOf("**/build/**") + providers.fileContents(layout.projectDirectory.file("spotless/header-exempt.txt"))
+        .asText.get().lines().filter { it.isNotBlank() }
+
+    kotlin {
+        target("patches/**/*.kt")
+        targetExclude(*excludedFromHeaders)
+        licenseHeaderFile("spotless/copyright-kotlin.txt", "package ")
+    }
+
+    java {
+        target("extensions/**/*.java")
+        targetExclude(*excludedFromHeaders)
+        licenseHeaderFile("spotless/copyright-java.txt", "package ")
+    }
+}
+
 abstract class GenerateWebAssets : DefaultTask() {
 
     @get:InputDirectory

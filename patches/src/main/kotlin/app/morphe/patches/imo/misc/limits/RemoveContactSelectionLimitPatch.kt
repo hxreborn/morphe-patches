@@ -34,7 +34,7 @@ val removeContactSelectionLimitPatch = patch(
         CloseFriendPreselectionFingerprint.method.apply {
             val countIndex = indexOfFirstInstructionOrThrow(preselectionCountCall)
             val limitRegister = getInstruction<FiveRegisterInstruction>(countIndex).registerC
-            addInstruction(countIndex, "const/16 v$limitRegister, $STOCK_CLOSE_FRIEND_LIMIT")
+            addInstruction(countIndex, "const/4 v$limitRegister, $STOCK_CLOSE_FRIEND_LIMIT")
         }
         FamilyGuardContactLimitFingerprint.method.returnEarly(CONTACT_LIMIT)
         GroupCallParticipantLimitFingerprint.method.returnEarly(CONTACT_LIMIT)

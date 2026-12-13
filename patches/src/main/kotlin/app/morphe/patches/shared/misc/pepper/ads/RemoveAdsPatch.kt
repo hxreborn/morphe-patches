@@ -137,7 +137,7 @@ val removeAdsPatch: Patch = patch(
         }
         detailAdSlotsMethod.addInstructions(
             0,
-            detailAdSlotIndices.joinToString("\n") { "const/16 ${detailAdSlotsMethod.parameterRegister(it)}, 0x0" },
+            detailAdSlotIndices.joinToString("\n") { "const/4 ${detailAdSlotsMethod.parameterRegister(it)}, 0x0" },
         )
         markPatchApplied("removeAds", removeAdsPatch)
     }

@@ -26,7 +26,7 @@ val disableTrackingPatch = patch(
         TransportEventScheduleFingerprint.match().apply {
             val (_, _, backendCheck) = instructionMatches
             val backendRegister = backendCheck.getInstruction<OneRegisterInstruction>().registerA
-            method.addInstruction(backendCheck.index, "const/16 v$backendRegister, 0x0")
+            method.addInstruction(backendCheck.index, "const/4 v$backendRegister, 0x0")
         }
     }
 }

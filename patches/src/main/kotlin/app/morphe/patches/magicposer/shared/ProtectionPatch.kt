@@ -62,7 +62,7 @@ internal val magicPoserProtectionPatch = patch {
                 method.removeInstruction(makeTextResult.index)
                 method.removeInstruction(makeText.index)
                 method.removeInstruction(unboxResult.index)
-                method.replaceInstruction(unbox.index, "const/16 v$unboxedRegister, 0x0")
+                method.replaceInstruction(unbox.index, "const/4 v$unboxedRegister, 0x0")
                 crashBlocks++
             }
         }

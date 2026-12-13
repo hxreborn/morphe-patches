@@ -157,7 +157,7 @@ private fun hookLoadingFragment(fragmentClass: String) {
 
         val floorIndex = indexOfFirstLiteralInstructionOrThrow(STOCK_PROGRESS_FLOOR)
         val floorRegister = getInstruction<OneRegisterInstruction>(floorIndex).registerA
-        replaceInstruction(floorIndex, "const/16 v$floorRegister, 0x0")
+        replaceInstruction(floorIndex, "const/4 v$floorRegister, 0x0")
 
         addInstructions(
             0,

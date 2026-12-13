@@ -40,8 +40,7 @@ private fun MutableMethod.injectKeep(index: Int, lookupResult: Match.Instruction
     addInstructions(
         index,
         """
-            move-object/from16 t0, p0
-            invoke-virtual {t0, v$entity}, $keep
+            invoke-virtual {p0, v$entity}, $keep
             move-result t0
             if-eqz t0, :original
             return-void

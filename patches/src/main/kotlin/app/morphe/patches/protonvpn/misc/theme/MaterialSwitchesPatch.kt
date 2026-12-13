@@ -178,7 +178,7 @@ private fun injectCheckedIconColor() {
     match.method.addInstructions(
         callIndex,
         """
-            invoke-static/range { v$composer .. v$composer }, $checkedIconColor
+            invoke-static { v$composer }, $checkedIconColor
             move-result-wide v${parameterRegisters[CHECKED_ICON_COLOR_PARAMETER]}
             move-wide/from16 v${parameterRegisters[UNCHECKED_ICON_COLOR_PARAMETER]}, v${parameterRegisters[UNCHECKED_TRACK_COLOR_PARAMETER]}
             const v$defaultMask, ${defaults and iconColorDefaults.inv()}
@@ -212,8 +212,7 @@ private fun injectThumbContent() {
             if-nez p$THUMB_CONTENT_PARAMETER, :original
             :inject
             const-class t0, $thumbContentType
-            move/from16 t1, p0
-            invoke-static { t0, t1 }, $SWITCH_THUMB_ICON_CLASS->thumbContent(Ljava/lang/Class;Z)Ljava/lang/Object;
+            invoke-static { t0, p0 }, $SWITCH_THUMB_ICON_CLASS->thumbContent(Ljava/lang/Class;Z)Ljava/lang/Object;
             move-result-object t0
             check-cast t0, $thumbContentType
             move-object/from16 p$THUMB_CONTENT_PARAMETER, t0
@@ -284,7 +283,7 @@ private fun injectThumbIconIntoSwitchImpl() {
     )
     switchImpl.addInstructions(
         lastUpdaterCall + 1,
-        "invoke-static/range { v$composerRegister .. v$composerRegister }, " +
+        "invoke-static { v$composerRegister }, " +
             "$SWITCH_THUMB_ICON_CLASS->drawThumbIcon(Ljava/lang/Object;)V",
     )
     switchImpl.addInstructions(0, "invoke-static/range { p0 .. p${parameters.lastIndex} }, $rememberSwitchState")
@@ -325,7 +324,7 @@ private fun styleSettingsSwitchViews() {
             return-void
         """,
     )
-    match.method.addInstructions(castIndex + 1, "invoke-static/range { v$switchRegister .. v$switchRegister }, $styleSwitch")
+    match.method.addInstructions(castIndex + 1, "invoke-static { v$switchRegister }, $styleSwitch")
 }
 
 @Suppress("unused")

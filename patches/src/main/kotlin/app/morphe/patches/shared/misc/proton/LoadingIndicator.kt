@@ -5,13 +5,10 @@
 package app.morphe.patches.shared.misc.proton
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.getReference
@@ -20,7 +17,6 @@ import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
@@ -29,11 +25,9 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 internal const val LOADING_INDICATOR_CLASS = "${PROTON_EXTENSION_PACKAGE}loading/LoadingIndicator;"
 internal const val SHOW_LOADING_INDICATOR = "$LOADING_INDICATOR_CLASS->show(Ljava/lang/Object;ZF)V"
-private const val SIZE_MODIFIERS_CLASS = "Landroidx/compose/foundation/layout/SizeKt;"
 private const val VIEW_INTEROP_PACKAGE = "Landroidx/compose/ui/viewinterop/"
 private const val COMPOSE_COMPOSER = "Landroidx/compose/runtime/Composer;"
 private const val COMPOSE_MODIFIER = "Landroidx/compose/ui/Modifier;"
-private const val MODIFIER_COMPANION = "Landroidx/compose/ui/Modifier\$Companion;"
 private const val ANDROID_VIEW_FACTORY_PARAMETER = 0
 private const val ANDROID_VIEW_UPDATE_PARAMETER = 2
 private const val ANDROID_VIEW_COMPOSER_PARAMETER = 3
@@ -54,21 +48,6 @@ internal fun androidViewFingerprint(modifier: String, composer: String, paramete
     },
 )
 
-internal fun pullRefreshContentFingerprint(progressIndicatorClass: String, pullRefreshClass: String) = Fingerprint(
-    filters = listOf(
-        fieldAccess(type = MODIFIER_COMPANION, opcode = Opcode.SGET_OBJECT),
-        methodCall(definingClass = progressIndicatorClass, returnType = "V"),
-        methodCall(definingClass = pullRefreshClass, returnType = "V"),
-    ),
-)
-
-internal fun sizeModifierCall(location: InstructionLocation) = methodCall(
-    definingClass = SIZE_MODIFIERS_CLASS,
-    parameters = listOf(COMPOSE_MODIFIER, "F"),
-    returnType = COMPOSE_MODIFIER,
-    location = location,
-)
-
 internal fun resizeLoadingIndicatorContainer(
     method: MutableMethod,
     sizeCall: Match.InstructionMatch,
@@ -80,7 +59,7 @@ internal fun resizeLoadingIndicatorContainer(
     method.addInstructions(
         sizeCall.index,
         """
-            invoke-static/range { v$sizeRegister .. v$sizeRegister }, $indicatorClass->containerSize(F)F
+            invoke-static { v$sizeRegister }, $indicatorClass->containerSize(F)F
             move-result v$sizeRegister
         """,
     )

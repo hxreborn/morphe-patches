@@ -154,14 +154,14 @@ val removeDeletedMessagesPatch: Patch = patch(
         deleted.method.addInstructions(
             mimeConstant.index + 1,
             """
-                invoke-static/range {v$mimeRegister .. v$mimeRegister}, $MIME_UNLESS_REMOVING
+                invoke-static {v$mimeRegister}, $MIME_UNLESS_REMOVING
                 move-result v$mimeRegister
             """,
         )
         deleted.method.addInstructions(
             bodyResult.index + 1,
             """
-                invoke-static/range {v$bodyRegister .. v$bodyRegister}, $BODY_UNLESS_REMOVING
+                invoke-static {v$bodyRegister}, $BODY_UNLESS_REMOVING
                 move-result-object v$bodyRegister
             """,
         )

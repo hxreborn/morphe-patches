@@ -48,7 +48,7 @@ private val systemAccountChooserPatch = patch {
             addInstructions(
                 returnIndex,
                 """
-                    invoke-static/range { v$intentRegister .. v$intentRegister }, $EXTENSION_CLASS->fromGmsPickerIntent(Landroid/content/Intent;)Landroid/content/Intent;
+                    invoke-static { v$intentRegister }, $EXTENSION_CLASS->fromGmsPickerIntent(Landroid/content/Intent;)Landroid/content/Intent;
                     move-result-object v$intentRegister
                 """,
             )

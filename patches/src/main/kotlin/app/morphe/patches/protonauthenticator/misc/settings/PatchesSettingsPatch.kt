@@ -6,14 +6,12 @@ package app.morphe.patches.protonauthenticator.misc.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.protonauthenticator.shared.ThemeColor
 import app.morphe.patches.protonauthenticator.shared.themeColorReadInstructions
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
-import app.morphe.patches.shared.misc.proton.COMPOSER_TYPE
 import app.morphe.patches.shared.misc.proton.PROTON_SCOPE
 import app.morphe.patches.shared.misc.proton.PATCHES_MENU_CLASS
 import app.morphe.patches.shared.misc.proton.SETTINGS_ROW_TITLE
@@ -44,7 +42,6 @@ private const val COMPOSER_PARAMETER = 5
 private const val CHANGED_PARAMETER = 6
 private const val DEFAULTS_PARAMETER = 7
 private const val ROW_REGISTER_COUNT = 9
-private const val MENU_LIST_BORDER_COLOR = "menuListBorder"
 
 private fun addPatchesSettingsRow() {
     val row = ViewLogsRowFingerprint.match()
@@ -53,20 +50,20 @@ private fun addPatchesSettingsRow() {
     val rowCall = row.method.getInstruction<RegisterRangeInstruction>(rowIndex)
     val navigationRow = rowCall.getReference<MethodReference>()!!
     val titleType = navigationRow.parameterTypes[TITLE_PARAMETER].toString()
-    val dynamicTitleType = titleType.removeSuffix(";") + "\$Dynamic;"
-    classDefByOrNull(dynamicTitleType) ?: throw PatchException("No class $dynamicTitleType")
+    val dynamicTitleType = dynamicTextFingerprint(titleType).originalClassDef.type
+    val composerType = navigationRow.parameterTypes[COMPOSER_PARAMETER].toString()
     val onClickType = navigationRow.parameterTypes[ON_CLICK_PARAMETER].toString()
     val changedFlags = row.method.literalWrittenTo(rowCall.startRegister + CHANGED_PARAMETER, rowIndex)
     val defaultsMask = row.method.literalWrittenTo(rowCall.startRegister + DEFAULTS_PARAMETER, rowIndex)
 
     val settingsRow = row.classDef.addMethod(
         SETTINGS_ROW_METHOD,
-        listOf(COMPOSER_TYPE),
+        listOf(composerType),
         "V",
         AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
         ROW_REGISTER_COUNT,
         """
-            ${themeColorReadInstructions(MENU_LIST_BORDER_COLOR)}
+            ${themeColorReadInstructions(ThemeColor.MENU_LIST_BORDER, composerType)}
             move-wide v2, v0
             const/4 v0, 0x0
             const/4 v1, 0x0
@@ -97,7 +94,7 @@ private fun addPatchesSettingsRow() {
     val composer = rowCall.startRegister + COMPOSER_PARAMETER
     row.method.addInstruction(
         rowIndex + 1,
-        "invoke-static/range { v$composer .. v$composer }, ${descriptor(settingsRow)}",
+        "invoke-static { v$composer }, ${descriptor(settingsRow)}",
     )
 }
 

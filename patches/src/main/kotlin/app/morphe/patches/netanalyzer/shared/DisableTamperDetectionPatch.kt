@@ -32,7 +32,7 @@ internal val disableTamperDetectionPatch = patch {
 
         val writeIndex = check.instructionMatches.first().index
         val flagRegister = check.method.getInstruction<OneRegisterInstruction>(writeIndex).registerA
-        check.method.replaceInstruction(writeIndex, "const/16 v$flagRegister, $SIGNATURE_VERIFIED")
+        check.method.replaceInstruction(writeIndex, "const/4 v$flagRegister, $SIGNATURE_VERIFIED")
         check.method.addInstruction(
             writeIndex + 1,
             "sput-boolean v$flagRegister, ${tamperClass.type}->${signatureMatched.name}:Z",

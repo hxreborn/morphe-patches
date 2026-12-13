@@ -41,7 +41,7 @@ val amoledThemePatch = patch(
 private fun Match.clearTranslucentStatusFlag(flagFilter: InstructionFilter) {
     val index = instructionMatches.single { it.filter === flagFilter }.index
     val register = method.getInstruction<OneRegisterInstruction>(index).registerA
-    method.replaceInstruction(index, "const/16 v$register, 0x0")
+    method.replaceInstruction(index, "const/4 v$register, 0x0")
 }
 
 private fun Match.replaceColorString(argb: Int) {

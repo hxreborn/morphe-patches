@@ -26,6 +26,6 @@ val removeForcedUpdatePatch = patch(
         val (_, _, forcedUpdateVersionResult) = match.instructionMatches
         val moveResult = forcedUpdateVersionResult.index
         val register = forcedUpdateVersionResult.getInstruction<OneRegisterInstruction>().registerA
-        match.method.addInstruction(moveResult + 1, "const/16 v$register, 0x0")
+        match.method.addInstruction(moveResult + 1, "const/4 v$register, 0x0")
     }
 }

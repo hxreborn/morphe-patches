@@ -24,6 +24,7 @@ package app.hxreborn.extension.aliexpress.theme;
 import java.util.Locale;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
@@ -231,6 +232,10 @@ public final class DarkTheme {
     private static boolean darkScreensActive() {
         Context context = PatchSettings.applicationContext();
         return context != null && PatchSettings.darkTheme() && nightActive(context);
+    }
+
+    public static boolean showsLightStatusBarIcons(Activity activity) {
+        return PatchSettings.darkTheme() && nightActive(activity);
     }
 
     public static void fillNavigationBar(View filler, int color) {

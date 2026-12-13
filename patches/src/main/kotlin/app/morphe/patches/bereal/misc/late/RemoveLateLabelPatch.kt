@@ -92,7 +92,7 @@ val removeLateLabelPatch: Patch = patch(
         getter.method.addInstructions(
             read.index + 1,
             """
-                invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->lateSeconds(Ljava/lang/Integer;)Ljava/lang/Integer;
+                invoke-static { v$register }, $EXTENSION_CLASS->lateSeconds(Ljava/lang/Integer;)Ljava/lang/Integer;
                 move-result-object v$register
             """,
         )

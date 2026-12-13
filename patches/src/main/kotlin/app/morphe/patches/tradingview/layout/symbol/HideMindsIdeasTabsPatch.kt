@@ -27,7 +27,7 @@ private val SHOWN_TABS = listOf("OVERVIEW", "NEWS")
 
 private fun keepTabs(register: Int) =
     """
-        invoke-static/range { v$register .. v$register }, $KEEP_TABS
+        invoke-static { v$register }, $KEEP_TABS
         move-result-object v$register
     """
 

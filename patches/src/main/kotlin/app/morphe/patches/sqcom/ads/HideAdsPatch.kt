@@ -23,7 +23,7 @@ val hideAdsPatch = patch(
         val adListResponse = AdListResponseFingerprint.match()
         val (_, _, adListResult) = adListResponse.instructionMatches
         val adListRegister = adListResult.getInstruction<OneRegisterInstruction>().registerA
-        adListResponse.method.addInstruction(adListResult.index + 1, "const/16 v$adListRegister, 0x0")
+        adListResponse.method.addInstruction(adListResult.index + 1, "const/4 v$adListRegister, 0x0")
 
         val consentRequest = ConsentRequestFingerprint.method
         val listenerType = consentRequest.parameterTypes.last().toString()

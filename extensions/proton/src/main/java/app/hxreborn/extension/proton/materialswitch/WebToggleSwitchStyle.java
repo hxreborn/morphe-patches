@@ -38,6 +38,7 @@ import android.util.StateSet;
 import android.view.Gravity;
 import android.widget.Switch;
 
+import app.hxreborn.extension.proton.accent.AccentColor;
 import app.hxreborn.extension.proton.theme.PatchesTheme;
 
 final class WebToggleSwitchStyle {
@@ -81,9 +82,10 @@ final class WebToggleSwitchStyle {
         final int surface = night ? DARK_SURFACE : LIGHT_SURFACE;
         final int travel = dp(context, TRACK_WIDTH_DP - THUMB_DP - 2 * THUMB_INSET_DP);
         final int thumbOverhang = (dp(context, THUMB_DP) - travel) / 2;
+        final int accent = AccentColor.transformBrandColorArgb(INTERACTION_NORM);
 
         final StateListDrawable trackStates = new StateListDrawable();
-        trackStates.addState(CHECKED, track(context, INTERACTION_NORM, 0, INTERACTION_NORM));
+        trackStates.addState(CHECKED, track(context, accent, 0, accent));
         trackStates.addState(StateSet.WILD_CARD, track(context, (outline & 0x00FFFFFF) | (UNCHECKED_TRACK_ALPHA << 24),
                 dp(context, OUTLINE_DP), outline));
         final LayerDrawable track = new LayerDrawable(new Drawable[] { trackStates });
@@ -92,7 +94,7 @@ final class WebToggleSwitchStyle {
 
         final StateListDrawable thumb = new StateListDrawable();
         thumb.addState(CHECKED,
-                thumb(context, checkedThumbColor(context), new MarkDrawable(INTERACTION_NORM, true), thumbOverhang));
+                thumb(context, checkedThumbColor(context), new MarkDrawable(accent, true), thumbOverhang));
         thumb.addState(StateSet.WILD_CARD, thumb(context, outline, new MarkDrawable(surface, false), thumbOverhang));
 
         control.setShowText(false);

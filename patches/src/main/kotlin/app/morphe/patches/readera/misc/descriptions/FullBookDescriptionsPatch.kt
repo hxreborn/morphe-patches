@@ -31,7 +31,7 @@ val fullBookDescriptionsPatch = patch(
         val minimumRegister = (minimumLength.instruction as OneRegisterInstruction).registerA
         val maximumRegister = (maximumLength.instruction as OneRegisterInstruction).registerA
         match.method.apply {
-            replaceInstruction(minimumLength.index, "const/16 v$minimumRegister, 0x0")
+            replaceInstruction(minimumLength.index, "const/4 v$minimumRegister, 0x0")
             replaceInstruction(maximumLength.index, "const v$maximumRegister, ${Int.MAX_VALUE}")
         }
     }

@@ -28,7 +28,7 @@ val unlockPremiumPatch = patch(
 
     execute {
         YukaUserConstructorFingerprint.method.apply {
-            addInstructions(0, "const/16 ${parameterRegister(parameterTypes.lastIndex)}, 0x1")
+            addInstructions(0, "const/4 ${parameterRegister(parameterTypes.lastIndex)}, 0x1")
         }
 
         CachedPremiumFingerprint.method.returnEarly(true)

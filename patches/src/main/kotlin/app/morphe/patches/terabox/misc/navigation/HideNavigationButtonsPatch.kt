@@ -88,7 +88,7 @@ val hideNavigationButtonsPatch: Patch = patch(
                 method.addInstructions(
                     index + 2,
                     """
-                        invoke-static/range { v$register .. v$register }, $filter
+                        invoke-static { v$register }, $filter
                         move-result v$register
                     """,
                 )
@@ -116,7 +116,7 @@ val hideNavigationButtonsPatch: Patch = patch(
         selectTabFingerprint(tabBar).method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, $NAVIGATION_BUTTONS_CLASS->availableTab(Ljava/lang/String;)Ljava/lang/String;
+                invoke-static { p1 }, $NAVIGATION_BUTTONS_CLASS->availableTab(Ljava/lang/String;)Ljava/lang/String;
                 move-result-object p1
             """,
         )

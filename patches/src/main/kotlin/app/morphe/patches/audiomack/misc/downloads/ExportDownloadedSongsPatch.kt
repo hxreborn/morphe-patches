@@ -31,7 +31,6 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/audiomack/downloads/ExportActions;"
 private const val ROW_CLASS = "Lapp/hxreborn/extension/audiomack/downloads/ExportRow;"
-private const val MAX_INVOKE_REGISTER = 15
 
 private val exportRowLabelsPatch = patch {
     execute {
@@ -161,9 +160,6 @@ val exportDownloadedSongsPatch: Patch = patch(
             val music = musicRead.getInstruction<TwoRegisterInstruction>().registerB
             val downloaded = rowInit.getInstruction<FiveRegisterInstruction>().registerD
             val rows = rowAdd.getInstruction<FiveRegisterInstruction>().registerC
-            if (maxOf(music, downloaded, rows) > MAX_INVOKE_REGISTER) {
-                throw PatchException("Download row registers exceed the invoke-static encoding limit")
-            }
             match.method.addInstruction(
                 rowAdd.index + 1,
                 "invoke-static {v${rows}, v${music}, v${downloaded}}, " +
@@ -174,9 +170,6 @@ val exportDownloadedSongsPatch: Patch = patch(
         actionClickFingerprint(rowBaseType).match().let { match ->
             val (rowRead, _, unitRead) = match.instructionMatches
             val row = rowRead.getInstruction<TwoRegisterInstruction>().registerA
-            if (row > MAX_INVOKE_REGISTER) {
-                throw PatchException("Row click registers exceed the invoke-static encoding limit")
-            }
             match.method.addInstructions(
                 rowRead.index + 1,
                 """

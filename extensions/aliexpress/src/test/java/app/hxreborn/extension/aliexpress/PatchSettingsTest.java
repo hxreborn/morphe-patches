@@ -58,12 +58,15 @@ public class PatchSettingsTest {
     }
 
     private static final List<String> REWARD_KEYS = List.of(AppliedPatches.COLLECT_DAILY_COINS,
-            AppliedPatches.USE_DAILY_SPIN);
+            AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN);
+
+    private static final List<String> OFF_BY_DEFAULT_KEYS = List.of(AppliedPatches.COLLECT_DAILY_COINS,
+            AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN, AppliedPatches.HIDE_SUPER_DEALS);
 
     @Test
-    public void enableAppliedFeaturesExceptRewardsByDefault() {
+    public void enableAppliedFeaturesExceptOptInOnesByDefault() {
         for (String key : AppliedPatches.SWITCH_KEYS) {
-            Assert.assertEquals(key, !REWARD_KEYS.contains(key), PatchSettings.isFeatureEnabled(true, key));
+            Assert.assertEquals(key, !OFF_BY_DEFAULT_KEYS.contains(key), PatchSettings.isFeatureEnabled(true, key));
             Assert.assertFalse(PatchSettings.isFeatureEnabled(false, key));
         }
     }

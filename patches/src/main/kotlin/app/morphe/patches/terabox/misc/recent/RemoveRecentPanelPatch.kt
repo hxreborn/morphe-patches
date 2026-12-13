@@ -37,7 +37,7 @@ val removeRecentPanelPatch: Patch = patch(
         homeViewCreatedFingerprint(fragment.type).method.apply {
             addInstruction(
                 0,
-                "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS_DESCRIPTOR->updateRecentPanel(Landroid/view/View;)V",
+                "invoke-static { p1 }, $EXTENSION_CLASS_DESCRIPTOR->updateRecentPanel(Landroid/view/View;)V",
             )
         }
         homeResumeFingerprint(fragment.type).method.apply {
@@ -46,7 +46,7 @@ val removeRecentPanelPatch: Patch = patch(
                 """
                     invoke-virtual { p0 }, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
                     move-result-object t0
-                    invoke-static/range { t0 .. t0 }, $EXTENSION_CLASS_DESCRIPTOR->updateRecentPanel(Landroid/view/View;)V
+                    invoke-static { t0 }, $EXTENSION_CLASS_DESCRIPTOR->updateRecentPanel(Landroid/view/View;)V
                 """,
             )
         }

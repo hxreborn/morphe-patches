@@ -70,7 +70,7 @@ private fun resource(path: String) = DuolingoBundleResources::class.java.getReso
 private fun attachPatchContext() =
     mutableClassDefBy(APPLICATION_CLASS).methods
         .single { it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" }
-        .addInstruction(0, "invoke-static/range { p0 .. p0 }, $PATCH_CONTEXT_CLASS->attach(Landroid/app/Application;)V")
+        .addInstruction(0, "invoke-static { p0 }, $PATCH_CONTEXT_CLASS->attach(Landroid/app/Application;)V")
 
 private fun MutableMethod.lastInstructionWriting(callIndex: Int, register: Int) =
     (callIndex - 1 downTo 0).map { getInstruction<Instruction>(it) }.firstOrNull {
@@ -129,7 +129,7 @@ private fun addPatchesSettingsSection() {
             tag to "const-string v$tag, \"$PATCHES_ROW_TAG\"",
             onClick to """
                 new-instance v$onClick, $PATCHES_MENU_CLASS
-                invoke-direct/range { v$onClick .. v$onClick }, $PATCHES_MENU_CLASS-><init>()V
+                invoke-direct { v$onClick }, $PATCHES_MENU_CLASS-><init>()V
             """.trimIndent(),
             composerSlot to composerMoveTemplate.format(composerSlot),
         ),
@@ -161,7 +161,7 @@ private fun addPatchesSettingsSection() {
         val composerRegister = caller.method.getInstruction<FiveRegisterInstruction>(callIndex).registerE
         caller.method.addInstruction(
             callIndex + 1,
-            "invoke-static/range { v$composerRegister .. v$composerRegister }, ${descriptor(section)}",
+            "invoke-static { v$composerRegister }, ${descriptor(section)}",
         )
     }
 }

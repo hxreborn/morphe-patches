@@ -25,9 +25,10 @@ val unlockPremiumPatch = patch(
     dependsOn(removePairipVirtualizationPatch, removePairipProtectionPatch, spoofSignaturePatch)
 
     execute {
-        val match = PremiumStateFingerprint.match()
-        val (_, _, _, isEmptyResult) = match.instructionMatches
-        val register = isEmptyResult.getInstruction<OneRegisterInstruction>().registerA
-        match.method.replaceInstruction(isEmptyResult.index, "const/4 v$register, 0x0")
+        val (match, forcedResult) = PremiumStateFingerprint.matchOrNull()?.let { it to 0 }
+            ?: (AccountPremiumStateFingerprint.match() to 1)
+        val (_, _, _, accountCheckResult) = match.instructionMatches
+        val register = accountCheckResult.getInstruction<OneRegisterInstruction>().registerA
+        match.method.replaceInstruction(accountCheckResult.index, "const/4 v$register, 0x$forcedResult")
     }
 }

@@ -12,6 +12,7 @@ private const val PT_LOAD = 1
 private const val PT_DYNAMIC = 2
 private const val PF_WRITE = 2
 private const val SHT_NOBITS = 8
+private const val SHF_ALLOC = 2L
 
 private const val DT_NULL = 0L
 private const val DT_NEEDED = 1L
@@ -160,10 +161,22 @@ internal class ElfImage(private val bytes: ByteArray) {
             lastLoad.flags and PF_WRITE != 0 && lastLoad.offset <= dynamic.offset &&
                 dynamic.offset + dynamicCapacity * dynamicEntrySize <= segmentEnd && lastLoad.memorySize == lastLoad.fileSize,
         ) { "The last segment does not hold .dynamic" }
-        check(sectionOffset.toLong() == segmentEnd && bytes.size.toLong() == segmentEnd + sectionCount * sectionEntrySize) {
-            "Unexpected layout after the last segment"
+        val trailingSections = sections
+            .filter { it.offset >= segmentEnd && it.size > 0 && it.type != SHT_NOBITS && it.flags and SHF_ALLOC == 0L }
+            .sortedBy { it.offset }
+        val trailingEnd = trailingSections.fold(segmentEnd) { end, section ->
+            check(section.offset >= end && isZeroFilled(end, section.offset)) {
+                "Unexpected bytes between 0x${end.toString(16)} and the section at 0x${section.offset.toString(16)}"
+            }
+            section.offset + section.size
         }
-        check(sections.none { it.offset + it.size > segmentEnd && it.type != SHT_NOBITS }) { "A section lies past the last segment" }
+        check(
+            sectionOffset >= trailingEnd && isZeroFilled(trailingEnd, sectionOffset.toLong()) &&
+                bytes.size.toLong() == sectionOffset.toLong() + sectionCount * sectionEntrySize,
+        ) { "Unexpected layout between the last section at 0x${trailingEnd.toString(16)} and the section table at 0x${sectionOffset.toString(16)}" }
+        check(sections.none { it.offset + it.size > segmentEnd && it.type != SHT_NOBITS && it !in trailingSections }) {
+            "A section lies past the last segment"
+        }
 
         val tail = ByteArrayOutputStream()
         val placed = mutableMapOf<String, Placement>()
@@ -208,6 +221,12 @@ internal class ElfImage(private val bytes: ByteArray) {
         val output = ByteArrayOutputStream()
         output.write(bytes, 0, segmentEnd.toInt())
         output.write(tail.toByteArray())
+        trailingSections.forEach { section ->
+            output.write(ByteArray((alignUp(output.size().toLong(), maxOf(section.addressAlign, 1L)) - output.size()).toInt()))
+            val sourceOffset = section.offset.toInt()
+            section.offset = output.size().toLong()
+            output.write(bytes, sourceOffset, section.size.toInt())
+        }
         output.write(ByteArray((wordSize - output.size() % wordSize) % wordSize))
         return appendHeaderTables(output)
     }
@@ -275,6 +294,8 @@ internal class ElfImage(private val bytes: ByteArray) {
     private fun sectionBytes(name: String) = section(name).let { bytes.copyOfRange(it.offset.toInt(), (it.offset + it.size).toInt()) }
 
     private fun following(section: Section) = sections.filter { it.offset > section.offset && it.flags != 0L }.minOf { it.offset }
+
+    private fun isZeroFilled(from: Long, to: Long) = (from until to).all { bytes[it.toInt()].toInt() == 0 }
 
     private fun u16(at: Int) = buffer.getShort(at).toInt() and 0xFFFF
 

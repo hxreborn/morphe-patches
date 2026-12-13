@@ -29,6 +29,8 @@ public final class PatchSettings {
 
     public static final String LOG_TAG = "hxOutlook";
 
+    public static final String SUMMARIZE_MESSAGES_WITH_AI = "summarize_messages_with_ai";
+
     static final String KEEP_MESSAGES_UNREAD = "keep_messages_unread";
 
     static final String REMOVE_INBOX_ADS = "remove_inbox_ads";
@@ -106,6 +108,14 @@ public final class PatchSettings {
 
     public static boolean material3LoadingIndicator() {
         return isEnabled(MATERIAL3_LOADING_INDICATOR);
+    }
+
+    public static boolean summarizeMessagesWithAi() {
+        return isEnabled(SUMMARIZE_MESSAGES_WITH_AI);
+    }
+
+    public static boolean setSummarizeMessagesWithAi(boolean enabled) {
+        return setEnabled(SUMMARIZE_MESSAGES_WITH_AI, enabled);
     }
 
     static void updateUnreadShortcut(Context context) {
