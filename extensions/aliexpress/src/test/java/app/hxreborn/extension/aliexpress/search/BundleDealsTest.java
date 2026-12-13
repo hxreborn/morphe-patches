@@ -34,6 +34,11 @@ public class BundleDealsTest {
 
     private static final String BUNDLE_CHANNEL = "channelProduct";
 
+    private static final String BUNDLE_PAGE_URL = "https://www.aliexpress.com/ssr/300000512/BundleDealsDutyCovered"
+            + "?disableNav=YES&pha_manifest=ssr";
+
+    private static final String SUPER_DEALS_URL = "https://www.aliexpress.com/ssr/300003081/dYfhSPzDmR?disableNav=YES";
+
     @Test
     public void removeBundleDealsWhileKeepingOtherProductsInOrder() {
         Map<String, Object> first = product("first", null);
@@ -116,6 +121,23 @@ public class BundleDealsTest {
 
         Assert.assertFalse(source.containsKey("content"));
         Assert.assertEquals("not a list", source.get("cells"));
+    }
+
+    @Test
+    public void recognizeHomeBundleFloorByItsLink() {
+        Map<String, Object> bundleFloor = new HashMap<>();
+        bundleFloor.put("title", "Bundle deals");
+        bundleFloor.put("url", BUNDLE_PAGE_URL + "?disableNav=YES&businessCode=guide");
+        Map<String, Object> superDeals = new HashMap<>();
+        superDeals.put("url", SUPER_DEALS_URL);
+        Map<String, Object> mentionsBundlePage = new HashMap<>();
+        mentionsBundlePage.put("trackUrl", BUNDLE_PAGE_URL);
+
+        Assert.assertTrue(BundleDeals.isBundleFloor(bundleFloor));
+        Assert.assertFalse(BundleDeals.isBundleFloor(superDeals));
+        Assert.assertFalse(BundleDeals.isBundleFloor(mentionsBundlePage));
+        Assert.assertFalse(BundleDeals.isBundleFloor(new HashMap<>()));
+        Assert.assertFalse(BundleDeals.isBundleFloor(null));
     }
 
     private static Map<String, Object> source(String key, List<Object> products) {

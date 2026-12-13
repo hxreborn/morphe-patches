@@ -40,6 +40,10 @@ public final class BundleDeals {
 
     private static final String BUNDLE_CHANNEL = "channelProduct";
 
+    private static final String BUNDLE_PAGE = "/BundleDealsDutyCovered";
+
+    private static final String FLOOR_LINK = "url";
+
     private BundleDeals() {
     }
 
@@ -47,6 +51,14 @@ public final class BundleDeals {
         if (PatchSettings.removeBundleDeals()) {
             filter(source, key);
         }
+    }
+
+    public static boolean isHiddenHomeFloor(Map<String, Object> fields) {
+        return isBundleFloor(fields) && PatchSettings.removeBundleDeals();
+    }
+
+    static boolean isBundleFloor(Map<String, Object> fields) {
+        return fields != null && fields.get(FLOOR_LINK) instanceof String link && link.contains(BUNDLE_PAGE);
     }
 
     static void filter(Map<String, Object> source, String key) {
