@@ -37,6 +37,9 @@ public class BundleDealsTest {
     private static final String BUNDLE_PAGE_URL = "https://www.aliexpress.com/ssr/300000512/BundleDealsDutyCovered"
             + "?disableNav=YES&pha_manifest=ssr";
 
+    private static final String RENAMED_BUNDLE_PAGE_URL = "https://www.aliexpress.com/ssr/300000512/BundleDeals2"
+            + "?disableNav=YES&pha_manifest=ssr";
+
     private static final String SUPER_DEALS_URL = "https://www.aliexpress.com/ssr/300003081/dYfhSPzDmR?disableNav=YES";
 
     @Test
@@ -132,6 +135,14 @@ public class BundleDealsTest {
     }
 
     @Test
+    public void findRenamedBundleTileInEitherRowSlot() {
+        Assert.assertEquals(0, BundleDeals
+            .bundleCellIndex(row(cell("nnJumpUrl", RENAMED_BUNDLE_PAGE_URL), cell("dealsJumpUrl", SUPER_DEALS_URL))));
+        Assert.assertEquals(1, BundleDeals
+            .bundleCellIndex(row(cell("dealsJumpUrl", SUPER_DEALS_URL), cell("nnJumpUrl", RENAMED_BUNDLE_PAGE_URL))));
+    }
+
+    @Test
     public void keepRowsWithoutExactlyOneBundleTile() {
         Map<String, Object> bundleTile = cell("nnJumpUrl", BUNDLE_PAGE_URL);
         Map<String, Object> superDeals = cell("dealsJumpUrl", SUPER_DEALS_URL);
@@ -170,8 +181,10 @@ public class BundleDealsTest {
         superDeals.put("url", SUPER_DEALS_URL);
         Map<String, Object> mentionsBundlePage = new HashMap<>();
         mentionsBundlePage.put("trackUrl", BUNDLE_PAGE_URL);
+        Map<String, Object> renamedBundleFloor = Collections.singletonMap("url", RENAMED_BUNDLE_PAGE_URL);
 
         Assert.assertTrue(BundleDeals.isBundleFloor(bundleFloor));
+        Assert.assertTrue(BundleDeals.isBundleFloor(renamedBundleFloor));
         Assert.assertFalse(BundleDeals.isBundleFloor(superDeals));
         Assert.assertFalse(BundleDeals.isBundleFloor(mentionsBundlePage));
         Assert.assertFalse(BundleDeals.isBundleFloor(new HashMap<>()));

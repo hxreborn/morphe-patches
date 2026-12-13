@@ -42,7 +42,7 @@ public final class BundleDeals {
 
     private static final String BUNDLE_CHANNEL = "channelProduct";
 
-    private static final String BUNDLE_PAGE = "/BundleDealsDutyCovered";
+    private static final String BUNDLE_PAGE = "/ssr/300000512/";
 
     private static final String FLOOR_LINK = "url";
 
