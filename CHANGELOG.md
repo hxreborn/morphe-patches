@@ -1,3 +1,10 @@
+## [1.104.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.4...v1.104.0-dev.5) (2026-12-13)
+
+### Updated App Support
+
+* **All-In-One Calculator:** add support for `3.4.4` ([cdab23c](https://github.com/hxreborn/morphe-patches/commit/cdab23c53c0c9c429ef5ba09a9e02143a6511012)), closes [#1370](https://github.com/hxreborn/morphe-patches/issues/1370)
+* **vpnify:** add support for `2.3.2` ([f2f328a](https://github.com/hxreborn/morphe-patches/commit/f2f328a85d4fbf3d36d16d16495bf7be434958a5)), closes [#1422](https://github.com/hxreborn/morphe-patches/issues/1422)
+
 ## [1.104.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.3...v1.104.0-dev.4) (2026-12-13)
 
 ### New Features

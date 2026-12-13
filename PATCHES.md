@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.104.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**764 patches** across **245 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.104.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**764 patches** across **245 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -172,8 +172,8 @@
 
 **Supported versions:**
 
-| 3.4.0 |
-| :---: |
+| 3.4.0 | 3.4.4 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4213,8 +4213,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 2.3.0 | 2.3.1 |
-| :---: | :---: |
+| 2.3.0 | 2.3.1 | 2.3.2 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|

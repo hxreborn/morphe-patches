@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.104.0-dev.4",
+  "version": "1.104.0-dev.5",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -5476,6 +5476,13 @@
             },
             {
               "version": "2.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "2.3.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
@@ -12952,6 +12959,18 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "3.4.4",
+              "versionCodes": {
+                "ARM64_V8A": 344,
+                "ARMEABI_V7A": 344,
+                "X86_64": 344,
+                "X86": 344
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -36634,6 +36653,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "3.4.4",
+              "versionCodes": {
+                "ARM64_V8A": 344,
+                "ARMEABI_V7A": 344,
+                "X86_64": 344,
+                "X86": 344
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
             }
           ]
         }
@@ -42151,6 +42182,13 @@
             },
             {
               "version": "2.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "2.3.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
