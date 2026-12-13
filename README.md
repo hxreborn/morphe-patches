@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.104.0-dev.8](https://github.com/hxreborn/morphe-patches/releases/tag/v1.104.0-dev.8)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**766 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.104.0-dev.9](https://github.com/hxreborn/morphe-patches/releases/tag/v1.104.0-dev.9)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**766 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -58,7 +58,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>4&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>12&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>4&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>14&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>2&nbsp;new&nbsp;patches<br>5&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#localsend-orglocalsendlocalsend_app"><img src="https://publicmetadata.co.uk/org.localsend.localsend_app" width="40" height="40" align="top" alt=""><br>LocalSend</a><br><sub>11&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>2&nbsp;fixed</sub></td>
 </tr>
@@ -248,7 +248,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 170 | <img src="https://publicmetadata.co.uk/com.preisjaeger" width="24" height="24" align="top" alt=""> [**Preisjäger**](PATCHES.md#preisjäger-compreisjaeger) | 23 | `8.22.05`, `8.23.02` | [`com.preisjaeger`](https://play.google.com/store/apps/details?id=com.preisjaeger) |
 | 171 | <img src="https://publicmetadata.co.uk/app.privacynotes" width="24" height="24" align="top" alt=""> [**Privacy Notes**](PATCHES.md#privacy-notes-appprivacynotes) | 1 | `0.654.2` | [`app.privacynotes`](https://play.google.com/store/apps/details?id=app.privacynotes) |
 | 172 | <img src="https://publicmetadata.co.uk/com.tippingcanoe.promodescuentos" width="24" height="24" align="top" alt=""> [**PromoDescuentos**](PATCHES.md#promodescuentos-comtippingcanoepromodescuentos) | 23 | `8.22.05`, `8.23.02` | [`com.tippingcanoe.promod…`](https://play.google.com/store/apps/details?id=com.tippingcanoe.promodescuentos "com.tippingcanoe.promodescuentos") |
-| 173 | <img src="https://publicmetadata.co.uk/proton.android.authenticator" width="24" height="24" align="top" alt=""> [**Proton Authenticator**](PATCHES.md#proton-authenticator-protonandroidauthenticator) | 5 | `1.3.10` | [`proton.android.authenti…`](https://play.google.com/store/apps/details?id=proton.android.authenticator "proton.android.authenticator") |
+| 173 | <img src="https://publicmetadata.co.uk/proton.android.authenticator" width="24" height="24" align="top" alt=""> [**Proton Authenticator**](PATCHES.md#proton-authenticator-protonandroidauthenticator) | 5 | `1.3.10`, `1.4.0` | [`proton.android.authenti…`](https://play.google.com/store/apps/details?id=proton.android.authenticator "proton.android.authenticator") |
 | 174 | <img src="https://publicmetadata.co.uk/me.proton.android.lumo" width="24" height="24" align="top" alt=""> [**Proton Lumo**](PATCHES.md#proton-lumo-meprotonandroidlumo) | 5 | `2.2.0-gms`&nbsp;+1 | [`me.proton.android.lumo`](https://play.google.com/store/apps/details?id=me.proton.android.lumo) |
 | 175 | <img src="https://publicmetadata.co.uk/ch.protonmail.android" width="24" height="24" align="top" alt=""> [**Proton Mail**](PATCHES.md#proton-mail-chprotonmailandroid) | 12 | `7.12.11`, `7.12.13` | [`ch.protonmail.android`](https://play.google.com/store/apps/details?id=ch.protonmail.android) |
 | 176 | <img src="https://publicmetadata.co.uk/proton.android.pass" width="24" height="24" align="top" alt=""> [**Proton Pass**](PATCHES.md#proton-pass-protonandroidpass) | 11 | `1.41.5`, `1.42.1`&nbsp;+1 | [`proton.android.pass`](https://play.google.com/store/apps/details?id=proton.android.pass) |

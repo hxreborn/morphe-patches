@@ -502,6 +502,7 @@ body:
         - "PromoDescuentos 8.23.02"
         - "PromoDescuentos (another version, type it below)"
         - "Proton Authenticator 1.3.10"
+        - "Proton Authenticator 1.4.0"
         - "Proton Authenticator (another version, type it below)"
         - "Proton Lumo 2.2.0-gms"
         - "Proton Lumo 2.2.0-nogms"
@@ -714,11 +715,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.104.0-dev.9"
         - "1.104.0-dev.8"
         - "1.104.0-dev.7"
         - "1.104.0-dev.6"
         - "1.104.0-dev.5"
-        - "1.104.0-dev.4"
         - "1.103.0"
         - "Older than these"
         # /generated

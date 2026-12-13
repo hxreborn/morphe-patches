@@ -520,6 +520,7 @@ body:
         - "PromoDescuentos 8.23.02"
         - "PromoDescuentos (another version, type it below)"
         - "Proton Authenticator 1.3.10"
+        - "Proton Authenticator 1.4.0"
         - "Proton Authenticator (another version, type it below)"
         - "Proton Lumo 2.2.0-gms"
         - "Proton Lumo 2.2.0-nogms"

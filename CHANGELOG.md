@@ -1,3 +1,18 @@
+## [1.104.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.8...v1.104.0-dev.9) (2026-12-13)
+
+### Bug Fixes
+
+* **AliExpress - Fix dark mode:** show white status bar clock and icons ([4d62400](https://github.com/hxreborn/morphe-patches/commit/4d62400c9c443d5c1e09d4c8b1aaa16f78827ec9))
+* **AliExpress - Remove bundle deals:** hide Home tile in UK and US ([23eac55](https://github.com/hxreborn/morphe-patches/commit/23eac55fbe8db786c2701af90d7e7cd73fc238a5)), closes [#1388](https://github.com/hxreborn/morphe-patches/issues/1388)
+
+### New Features
+
+* **AliExpress - Remove bundle deals:** add switch to hide SuperDeals ([679e413](https://github.com/hxreborn/morphe-patches/commit/679e413a0e8ba1d45f0b890310e1907b08220ea2))
+
+### Updated App Support
+
+* **Proton Authenticator:** add support for `1.4.0` ([9f0f18b](https://github.com/hxreborn/morphe-patches/commit/9f0f18b26bf657a0085b85cde27ece019b9ff70d)), closes [#1447](https://github.com/hxreborn/morphe-patches/issues/1447)
+
 ## [1.104.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.7...v1.104.0-dev.8) (2026-12-13)
 
 ### Bug Fixes
