@@ -7,6 +7,7 @@ package app.morphe.patches.vpnify.misc.premium
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
@@ -41,6 +42,11 @@ internal object PremiumActivatedTitleFingerprint : Fingerprint(
 internal fun premiumActivatedCallbackFingerprint(premiumActivatedType: String) = Fingerprint(
     filters = listOf(
         fieldAccess(type = premiumActivatedType, opcode = Opcode.SGET_OBJECT),
-        opcode(Opcode.INVOKE_INTERFACE, InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            parameters = listOf("Ljava/lang/Object;"),
+            returnType = "Ljava/lang/Object;",
+            opcodes = listOf(Opcode.INVOKE_INTERFACE, Opcode.INVOKE_VIRTUAL),
+            location = InstructionLocation.MatchAfterImmediately(),
+        ),
     ),
 )
