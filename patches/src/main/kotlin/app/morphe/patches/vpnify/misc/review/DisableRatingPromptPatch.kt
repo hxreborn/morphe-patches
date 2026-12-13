@@ -7,6 +7,7 @@ package app.morphe.patches.vpnify.misc.review
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.vpnify.misc.fix.server.optionalServerDomainPatch
 import app.morphe.patches.vpnify.misc.fix.signature.spoofSignaturePatch
 
 @Suppress("unused")
@@ -15,7 +16,7 @@ val disableRatingPromptPatch = patch(
     description = "Stops the Google Play rating prompt from appearing.",
 ) {
     compatibleWith(AppCompatibilities.VPNIFY)
-    dependsOn(spoofSignaturePatch)
+    dependsOn(optionalServerDomainPatch, spoofSignaturePatch)
 
     execute {
         RequestReviewFingerprint.method.returnEarly()

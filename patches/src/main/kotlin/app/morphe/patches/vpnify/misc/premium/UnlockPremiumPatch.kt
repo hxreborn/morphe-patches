@@ -9,6 +9,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.vpnify.misc.fix.server.optionalServerDomainPatch
 import app.morphe.patches.vpnify.misc.fix.signature.spoofSignaturePatch
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -19,7 +20,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks premium, removes ads and the free session time limit.",
 ) {
     compatibleWith(AppCompatibilities.VPNIFY)
-    dependsOn(spoofSignaturePatch)
+    dependsOn(optionalServerDomainPatch, spoofSignaturePatch)
 
     execute {
         SubscriptionActiveFingerprint.method.returnEarly(true)
