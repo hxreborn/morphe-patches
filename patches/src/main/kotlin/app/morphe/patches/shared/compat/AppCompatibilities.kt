@@ -582,6 +582,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val CHIPOLO = Compatibility(
+        name = "Chipolo",
+        packageName = "chipolo.net.v3",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x0CC85C,
+        signatures = setOf(
+            "235616801ec4707a2f05c8470ac60ea181bd7e1b396dcba15b1fa55b46b7c8b7",
+        ),
+        targets = listOf(AppTarget(version = "5.13.0", versionCode = 5130006, minSdk = 31)),
+    )
+
     val CHOLLOMETRO = Compatibility(
         name = "Chollometro",
         packageName = "com.chollometro",
