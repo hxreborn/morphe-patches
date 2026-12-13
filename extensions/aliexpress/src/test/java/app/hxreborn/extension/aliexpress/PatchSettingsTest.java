@@ -58,7 +58,7 @@ public class PatchSettingsTest {
     }
 
     private static final List<String> REWARD_KEYS = List.of(AppliedPatches.COLLECT_DAILY_COINS,
-            AppliedPatches.USE_DAILY_SPIN);
+            AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN);
 
     @Test
     public void enableAppliedFeaturesExceptRewardsByDefault() {

@@ -59,12 +59,16 @@ public final class LaunchRewards {
         queued.set(false);
         collectDailyCoins();
         useDailySpin();
+        claimGoGoMatchCheckIn();
     }
 
     private static void collectDailyCoins() {
     }
 
     private static void useDailySpin() {
+    }
+
+    private static void claimGoGoMatchCheckIn() {
     }
 
 }

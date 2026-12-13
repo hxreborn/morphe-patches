@@ -53,7 +53,7 @@ public final class PatchSettings {
     private static final String TAB_TITLE_PREFIX = "navigation_tab_title_";
 
     private static final Set<String> OFF_BY_DEFAULT = Set.of(AppliedPatches.COLLECT_DAILY_COINS,
-            AppliedPatches.USE_DAILY_SPIN);
+            AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN);
 
     private static volatile SharedPreferences preferences;
 
@@ -85,6 +85,10 @@ public final class PatchSettings {
 
     public static boolean collectDailyCoins() {
         return isFeatureEnabled(AppliedPatches.collectDailyCoins(), AppliedPatches.COLLECT_DAILY_COINS);
+    }
+
+    public static boolean claimGoGoMatchCheckIn() {
+        return isFeatureEnabled(AppliedPatches.claimGoGoMatchCheckIn(), AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN);
     }
 
     public static boolean useDailySpin() {

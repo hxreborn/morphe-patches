@@ -163,6 +163,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     withLastResult(AppliedPatches.useDailySpinDescription(), AppliedPatches.USE_DAILY_SPIN),
                     AppliedPatches.USE_DAILY_SPIN, RestartPolicy.LIVE);
         }
+        if (AppliedPatches.claimGoGoMatchCheckIn()) {
+            addSwitch(rewards, "hx_aliexpress_ic_check_in", AppliedPatches.claimGoGoMatchCheckInName(),
+                    withLastResult(AppliedPatches.claimGoGoMatchCheckInDescription(),
+                            AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN),
+                    AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN, RestartPolicy.LIVE);
+        }
         addSection(column, "Rewards", rewards);
         LinearLayout launch = this.rows.card();
         if (AppliedPatches.skipSplashPromotions()) {

@@ -111,6 +111,7 @@ internal val rewardRequestsPatch = patch {
                     const/4 v5, 0x1
                     invoke-direct/range { v0 .. v5 }, ${descriptor(sceneConstructor)}
                     iput-boolean v5, v0, ${descriptor(mteeHeaderFlag)}
+                    if-eqz p3, :request_start
                     new-instance v1, $headerBuilder
                     invoke-direct { v1 }, $headerBuilder-><init>()V
                     const-string v2, "asac"
