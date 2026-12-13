@@ -217,8 +217,8 @@ def branches(seed):
         def request(mode='new', **changes):
             return {'kind': 'request', 'mode': mode, **changes}
         if number in {54, 235}:
-            external = branch('other bundle coverage', request('other_bundle', expected='flag', labels=['needs info', 'other bundle']), [
-                request('other_bundle', repo=repo, source=source, expected='flag', labels=['needs info', 'other bundle'])
+            external = branch('other bundle coverage', request('other_bundle', expected='close', labels=['other bundle']), [
+                request('other_bundle', repo=repo, source=source, expected='close', labels=['other bundle'])
                 for repo, source in (('example/second-patches', 'github'), ('example/third-patches', 'gitlab'), ('another/patches', 'github'))])
         else:
             external = branch('open duplicate', request('open_duplicate', expected='close'), [request('open_duplicate', app=value, expected='close') for value in ('New Notes', 'New Calendar', 'New Tasks')])

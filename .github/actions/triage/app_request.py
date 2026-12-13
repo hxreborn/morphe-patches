@@ -13,7 +13,6 @@ from urllib.parse import parse_qs, urlparse
 sys.path.insert(0, str(Path(__file__).parent))
 from fields import code_span, field, normalize, parse_fields
 from replies import ALL_FORMS
-from discussion_ai import review as review_discussion
 
 MARKER = "<!-- app-request-bot facts={} -->"
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
@@ -45,14 +44,7 @@ QUIET_DAYS = 14
 OPEN_LIMIT = 3
 EXEMPT_ASSOCIATIONS = {"OWNER", "MEMBER", "COLLABORATOR"}
 CHECKBOX = re.compile(r"^\s*[-*]\s+\[([ xX])\]", re.M)
-FEATURE_SEPARATOR = re.compile(r"[\n,;]|\band\b|^\s*[-*\u2022]\s*", re.I | re.M)
-FEATURE_FILLER = {"the", "a", "an", "of", "to", "for", "and", "all", "in", "on", "my", "app", "game", "feature",
-                  "features", "please", "option", "hide", "remove", "block", "disable", "stop", "no", "unlock",
-                  "enable", "add", "get", "skip", "free", "thank", "thanks", "you"}
-FEATURE_SYNONYMS = {"analytic": "tracking", "telemetry": "tracking", "tracker": "tracking", "advert": "ad",
-                    "advertisement": "ad"}
-MAX_FEATURE_WORDS = 6
-KEPT_OPEN_FOR_LACKING = "This request is kept open for those."
+RETIRED_FACTS = (False, [], "")
 PLATFORM_FIELD = "Where the app runs"
 CATEGORY_FIELD = "App category"
 WANTS_FIELD = "What you want"
@@ -209,46 +201,6 @@ def bundle_name(bundle):
     return re.sub(r"[^A-Za-z0-9 .'+&-]", "", str(bundle.get("name") or ""))[:60].strip() or bundle["repo"]
 
 
-def feature_words(text):
-    words = {normalize(w) for w in re.findall(r"\w+", text)}
-    singular = {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words if w and w not in FEATURE_FILLER}
-    return {FEATURE_SYNONYMS.get(w, w) for w in singular}
-
-
-def requested_features(body):
-    lines = field(parse_fields(body), "Requested features").splitlines()
-    candidates = []
-    for line in lines:
-        if re.search(r"<img\b|<video\b|!\[|https?://", line, re.I):
-            continue
-        if len(line.split()) > MAX_FEATURE_WORDS:
-            continue
-        candidates.append(line)
-    items = (" ".join(item.split()) for line in candidates for item in FEATURE_SEPARATOR.split(line))
-    return [item for item in items if feature_words(item) and len(item.split()) <= MAX_FEATURE_WORDS
-            and not item.endswith(":") and not re.search(r"[<>]", item)]
-
-
-def bundle_patch_names(registry, bundle, package):
-    compatibilities = registry.get("compatibilities")
-    if not isinstance(compatibilities, list):
-        return []
-    names = []
-    for patch in bundle.get("patches") or []:
-        key = patch.get("compatiblePackagesKey") if isinstance(patch, dict) else None
-        packages = compatibilities[key] if isinstance(key, int) and 0 <= key < len(compatibilities) else []
-        if any(isinstance(p, dict) and p.get("packageName") == package for p in packages or []):
-            names.append(str(patch.get("name") or ""))
-    return names
-
-
-def features_no_bundle_has(body, registry, bundles, package):
-    patched = [words for b in bundles for words in map(feature_words, bundle_patch_names(registry, b, package)) if words]
-    if not patched:
-        return []
-    return [item for item in requested_features(body) if not any(words <= feature_words(item) for words in patched)]
-
-
 def author(issue):
     return (issue.get("author") or {}).get("login") or ""
 
@@ -289,7 +241,7 @@ def open_requests_at_limit(this, requests):
 
 
 def decide(number, body, requests, patches_list, registry=None, title="", now=None, elsewhere=(), previous="",
-           enforce_limit=False, ai_review=None, ai_marker=""):
+           enforce_limit=False):
     package = find_package(body)
     name = app_name(body, title)
     supported = supported_apps(patches_list)
@@ -389,7 +341,7 @@ def decide(number, body, requests, patches_list, registry=None, title="", now=No
                     f"add its package name. If it's the same app, please upvote {request_links} instead."
                 )
 
-    bundles, lacking = [], []
+    bundles = []
     if package and verdict in ("pass", "flag") and registry:
         bundles = listed_bundles(registry, package)
         if bundles:
@@ -400,86 +352,32 @@ def decide(number, body, requests, patches_list, registry=None, title="", now=No
             ]
             if len(bundles) > MAX_LISTED:
                 rows.append(f"- [{len(bundles) - MAX_LISTED} more]({REGISTRY_PAGE})")
-            if verdict == "pass":
-                verdict = "flag"
-            checks_features = not previous or KEPT_OPEN_FOR_LACKING in previous
-            patched_names = [name for bundle in bundles for name in bundle_patch_names(registry, bundle, package)]
-            lacking = [item for item in ai_review["uncovered"]
-                       if not any(feature_words(item) <= feature_words(name) for name in patched_names)] if ai_review else \
-                (features_no_bundle_has(body, registry, bundles, package) if checks_features else [])
-            reported_broken = bool(ai_review and ai_review["reported_broken"])
-            wanted = ("other bundle",) if lacking or reported_broken else ("needs info", "other bundle")
-            labels += [label for label in wanted if label not in labels]
-            lacking_rows = "\n".join(f"- {code_span(item, 60)}" for item in lacking)
-            if reported_broken:
-                features = ai_review["features"]
-                reported = ", ".join(code_span(item, 60) for item in features)
-                lines.append(
-                    f"These bundles list patches for `{package}`:\n\n" + "\n".join(rows)
-                    + "\n\nThe requester reports that existing patches fail"
-                    + (f" for {reported}" if reported else "")
-                    + " on the app version they tested. This request is kept open for that reported failure."
-                    + (f"\n\nTheir patch lists also do not name coverage for:\n\n{lacking_rows}" if lacking else "")
-                )
-            elif ai_review and lacking:
-                lines.append(
-                    f"These bundles list patches for `{package}`:\n\n" + "\n".join(rows)
-                    + f"\n\nTheir patch lists do not name coverage for:\n\n{lacking_rows}\n\n"
-                    "This request is kept open for those features."
-                )
-            elif len(bundles) == 1 and lacking:
-                lines.append(
-                    f"{rows[0][2:]} already patches `{package}`, but it has no patch for:\n\n{lacking_rows}\n\n"
-                    f"{KEPT_OPEN_FOR_LACKING} If that bundle doesn't support your app version or a patch "
-                    "broke, open an issue on that bundle.\n\nThis doesn't guarantee the request gets picked up."
-                )
-            elif lacking:
-                lines.append(
-                    f"These bundles already patch `{package}`:\n\n" + "\n".join(rows)
-                    + f"\n\nNone of them has a patch for:\n\n{lacking_rows}\n\n{KEPT_OPEN_FOR_LACKING} "
-                    "If they don't support your app version or a patch broke, open an issue on one of them.\n\n"
-                    "This doesn't guarantee the request gets picked up."
-                )
-            elif len(bundles) == 1:
-                lines.append(
-                    f"{rows[0][2:]} already patches `{package}`. To keep work from being split across bundles, a request "
-                    "for an app another bundle covers is kept open only for what that bundle lacks.\n\n"
-                    "- **It doesn't support your app version, or a patch broke:** open an issue on that bundle\n"
-                    "- **It's missing a feature you need:** reply here and name the feature\n\n"
-                    "A reply doesn't guarantee the request gets picked up."
-                )
+            verdict, reason, duplicate_of, labels = "close", "duplicate", 0, ["other bundle"]
+            if len(bundles) == 1:
+                lines = [
+                    f"{rows[0][2:]} already patches `{package}`. Requests for that app, missing features and broken "
+                    "patches go to that bundle's repo."
+                ]
             else:
-                lines.append(
+                lines = [
                     f"These bundles already patch `{package}`:\n\n" + "\n".join(rows)
-                    + "\n\nTo keep work from being split across bundles, a request for an app other bundles cover "
-                    "is kept open only for what none of them has.\n\n"
-                    "- **They don't support your app version, or a patch broke:** open an issue on one of them\n"
-                    "- **None of them has a feature you need:** reply here and name the feature\n\n"
-                    "A reply doesn't guarantee the request gets picked up."
-                )
+                    + "\n\nRequests for that app, missing features and broken patches go to their repos."
+                ]
 
     posts = []
     if verdict in ("pass", "flag") and registry:
         posts = cross_posts(registry, package, requested_words(body, title), elsewhere, previous)[:MAX_LISTED]
         if posts:
-            verdict = "flag"
-            if "other bundle" not in labels:
-                labels.append("other bundle")
+            verdict, reason, duplicate_of, labels = "close", "duplicate", 0, ["other bundle"]
             refs = ", ".join(f"[{repo}#{number}](https://github.com/{repo}/issues/{number})" for repo, number in posts)
-            lines.append(
-                f"This app is also requested at {refs}. Keeping one request open helps developers avoid building the "
-                "same patches twice.\n\n- **Fine with the other one:** close this discussion\n"
-                f"- **Prefer this one:** close {'that one' if len(posts) == 1 else 'the others'} and reply here\n\n"
-                "Thanks for helping keep requests in one place!"
-            )
+            lines = [f"This app is already requested at {refs}."]
 
     if "needs info" in labels:
         lines.append("This discussion closes after 1 day without a reply.")
 
     facts = hashlib.sha256(json.dumps([
         package, verdict, reason, duplicate_of, sorted(labels), [b["repo"] for b in bundles], posts,
-        *([lacking] if lacking else []), ai_review["reported_broken"] if ai_review else False,
-        ai_review["features"] if ai_review else [], ai_marker,
+        *RETIRED_FACTS,
         [r["number"] for r in open_by_author], [line.split("\n")[0] for line in lines if line.startswith("This looks like")],
     ]).encode()).hexdigest()[:12]
     return {
@@ -492,7 +390,7 @@ def decide(number, body, requests, patches_list, registry=None, title="", now=No
         "matches": [b["repo"] for b in bundles],
         "cross_posts": [f"{repo}#{number}" for repo, number in posts],
         "title": canonical_title(title, body),
-        "comment": MARKER.format(facts) + ("\n" + ai_marker if ai_marker else "") + "\n" + "\n\n".join(lines) if lines else "",
+        "comment": MARKER.format(facts) + "\n" + "\n\n".join(lines) if lines else "",
     }
 
 
@@ -518,17 +416,5 @@ if __name__ == "__main__":
         elsewhere = [json.loads(line) for line in posted.read_text(encoding="utf-8").splitlines() if line.strip()]
     previous = Path(sys.argv[7]).read_text(encoding="utf-8") if len(sys.argv) > 7 else ""
     enforce_limit = os.environ.get("ACTION") == "created" and os.environ.get("ASSOCIATION") not in EXEMPT_ASSOCIATIONS
-    package = find_package(body)
-    ai_review, ai_marker = None, ""
-    if registry and package and package.lower() not in supported_apps(patches_list):
-        bundles = listed_bundles(registry, package)
-        if bundles:
-            patch_names = [name for bundle in bundles for name in bundle_patch_names(registry, bundle, package)]
-            ai_review, ai_marker = review_discussion(body, this, patch_names, previous)
-            if os.environ.get("OPENROUTER_API_KEY") and ai_review is None \
-                    and field(parse_fields(body), "Requested features") and this.get("commentsComplete", True):
-                print(json.dumps({"verdict": "hold"}))
-                sys.exit(0)
     print(json.dumps(decide(number, body, requests, patches_list, registry, this.get("title", ""),
-                            elsewhere=elsewhere, previous=previous, enforce_limit=enforce_limit,
-                            ai_review=ai_review, ai_marker=ai_marker)))
+                            elsewhere=elsewhere, previous=previous, enforce_limit=enforce_limit)))

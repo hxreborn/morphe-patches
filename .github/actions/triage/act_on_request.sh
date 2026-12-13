@@ -37,7 +37,7 @@ fi
 previous_facts=$(head -n 1 <<< "$previous" | sed -n 's/^<!-- app-request-bot facts=\([0-9a-f]*\) -->$/\1/p')
 if [ -n "$previous_facts" ]; then
   [ "$facts" = "$previous_facts" ] && unchanged=true || unchanged=false
-elif [ -n "$previous" ] && [ "$verdict" != pass ]; then
+elif [ -n "$previous" ] && [ "$verdict" != pass ] && ! jq -e '.labels | index("other bundle")' verdict.json >/dev/null; then
   unchanged=true
 elif [ -n "$previous" ]; then
   grep -q 'passes the automated checks' <<< "$previous" && unchanged=true || unchanged=false

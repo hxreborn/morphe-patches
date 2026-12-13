@@ -174,6 +174,11 @@ def request(app, package):
     return f"### App\n\n{app}\n\n### Package name\n\n{package}\n\n### Requested features\n\nUnlock premium\n\n{ACKNOWLEDGED}"
 
 
+def request_without_package(app):
+    return (f"### App\n\n{app}\n\n### Package name\n\n_No response_\n\n### Where the app runs\n\nPhone\n\n"
+            f"### Requested features\n\nUnlock premium\n\n{ACKNOWLEDGED}")
+
+
 def labeled(label, actor):
     return {"event": "labeled", "label": {"name": label}, "actor": {"login": actor}}
 
@@ -261,8 +266,10 @@ status, issues, mutations = run({**pair(), "14": issue("[App Request]: Other", r
 
 # then
 check(status == 0 and issues["11"]["state"] == "CLOSED" and issues["11"]["closed_as"] == "DUPLICATE"
-      and issues["10"]["state"] == "OPEN" and "needs info" in issues["14"]["labels"] and len(issues["14"]["comments"]) == 1,
-      "the sweep closes a later duplicate and flags a request another bundle covers")
+      and issues["10"]["state"] == "OPEN" and issues["14"]["state"] == "CLOSED" and issues["14"]["closed_as"] == "DUPLICATE"
+      and issues["14"]["labels"] == ["app request", "other bundle"] and issues["14"].get("locked")
+      and len(issues["14"]["comments"]) == 1 and "closes after" not in issues["14"]["comments"][0]["body"],
+      "the sweep closes a later duplicate and a request another bundle covers")
 
 # when
 status, _, mutations = run(issues, SWEEP)
@@ -330,7 +337,7 @@ status, issues, _ = run({**pair(), "14": issue("[App Request]: Other", request("
                         fail_on="id=D11")
 
 # then
-check(status != 0 and issues["11"]["state"] == "OPEN" and "needs info" in issues["14"]["labels"],
+check(status != 0 and issues["11"]["state"] == "OPEN" and issues["14"]["state"] == "CLOSED",
       "a failure on one request does not stop the requests after it")
 
 # given
@@ -345,7 +352,7 @@ check(status == 0 and mutations == [] and "needs info" in issues["14"]["labels"]
       "flagged requests are left alone while the registry is unavailable")
 
 # given
-_, issues, _ = run({"14": issue("[App Request]: Other", request("Other", "com.other.app"))}, SWEEP)
+_, issues, _ = run({"14": issue("[App Request]: Other", request_without_package("Other"))}, SWEEP)
 issues["14"]["labels"].remove("needs info")
 
 # when
@@ -365,9 +372,13 @@ status, issues, mutations = run(posted, SWEEP, events=elsewhere)
 
 # then
 check(status == 0 and "other bundle" in issues["15"]["labels"] and len(issues["15"]["comments"]) == 1
+      and issues["15"]["state"] == "CLOSED" and issues["15"]["closed_as"] == "DUPLICATE"
       and "[other/patches#1099](https://github.com/other/patches/issues/1099)" in issues["15"]["comments"][0]["body"]
       and "stranger/kodi" not in issues["15"]["comments"][0]["body"],
-      "the sweep labels and links a request its author also filed in a listed bundle")
+      "the sweep closes and links a request its author also filed in a listed bundle")
+
+# given
+issues["15"]["state"] = "OPEN"
 
 # when
 status, issues, mutations = run(issues, SWEEP, events={})
@@ -382,6 +393,54 @@ status, issues, mutations = run(issues, SWEEP, fail_on="users/poster/events")
 # then
 check(status == 0 and mutations == [] and "other bundle" in issues["15"]["labels"],
       "a flagged request is left alone while its author's other requests cannot be read")
+
+# given
+OLD_FLAG = ("[Other](https://github.com/other/patches) already patches `com.other.app`. "
+            "To keep work from being split across bundles, a request for an app another bundle covers is kept open "
+            "only for what that bundle lacks.\n\nThis discussion closes after 1 day without a reply.")
+OLD_CROSS = ("This app is also requested at [other/patches#1099](https://github.com/other/patches/issues/1099). "
+             "Keeping one request open helps developers avoid building the same patches twice.")
+HASHED = "<!-- app-request-bot facts=0a1b2c3d4e5f -->"
+UNHASHED = "<!-- app-request-bot -->"
+
+for marker, name in ((HASHED, "its old facts hash"), (UNHASHED, "no facts hash")):
+    old = {"16": issue("[App Request]: Other", request("Other", "com.other.app"),
+                       labels=("app request", "needs info", "other bundle"), comments=[f"{marker}\n{OLD_FLAG}"])}
+
+    # when
+    status, issues, mutations = run(old, SWEEP)
+
+    # then
+    check(status == 0 and issues["16"]["state"] == "CLOSED" and issues["16"]["closed_as"] == "DUPLICATE"
+          and issues["16"].get("locked") and issues["16"]["labels"] == ["app request", "other bundle"]
+          and len(issues["16"]["comments"]) == 2 and "already patches" in issues["16"]["comments"][1]["body"]
+          and "kept open" not in issues["16"]["comments"][1]["body"],
+          f"the daily sweep comments and closes a bundle-covered request answered under the old rule with {name}")
+
+# given
+old = {"16": {**issue("[App Request]: Musicolet", request("Musicolet", "_No response_"), labels=("app request", "other bundle"),
+                      comments=[f"{HASHED}\n{OLD_CROSS}"]), "author": "poster"}}
+
+# when
+status, issues, mutations = run(old, SWEEP, events=elsewhere)
+
+# then
+check(status == 0 and issues["16"]["state"] == "CLOSED" and issues["16"]["closed_as"] == "DUPLICATE"
+      and len(issues["16"]["comments"]) == 2 and "Keeping one request open" not in issues["16"]["comments"][1]["body"]
+      and "[other/patches#1099](https://github.com/other/patches/issues/1099)" in issues["16"]["comments"][1]["body"],
+      "the daily sweep comments and closes a cross-posted request answered under the old rule")
+
+# given
+_, closed_once, _ = run({"16": issue("[App Request]: Other", request("Other", "com.other.app"),
+                                     labels=("app request", "needs info", "other bundle"), comments=[f"{HASHED}\n{OLD_FLAG}"])}, SWEEP)
+closed_once["16"]["state"] = "OPEN"
+
+# when
+status, issues, mutations = run(closed_once, SWEEP)
+
+# then
+check(status == 0 and issues["16"]["state"] == "OPEN" and mutations == [] and len(issues["16"]["comments"]) == 2,
+      "a request reopened after the sweep closed it for another bundle is left alone")
 
 
 
