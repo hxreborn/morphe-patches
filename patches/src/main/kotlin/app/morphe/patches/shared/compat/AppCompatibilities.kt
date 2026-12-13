@@ -1374,7 +1374,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "bb3ee28239b1418af16ddc647d5a948a573c2d136d2b74bce47e9d8e2335304e",
         ),
-        targets = listOf(AppTarget(version = "1.19.0", versionCode = 65, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "1.19.0", versionCode = 65, minSdk = 24),
+            AppTarget(version = "1.19.1", versionCode = 66, minSdk = 24),
+        ),
     )
 
     val LUMO = Compatibility(
