@@ -10,6 +10,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
@@ -230,5 +231,42 @@ internal object MailEntryPointFingerprint : Fingerprint(
             returnType = "Ljava/lang/Object;",
         ),
         checkCast(MAIL_ENTRY_POINT, location = MatchAfterWithin(1)),
+    ),
+)
+
+internal const val ACTION_MODE_CALLBACK =
+    "Lcom/microsoft/office/outlook/platform/navigation/ActionModeContributionComposer\$bind\$actionModeCallback\$1;"
+private const val UI_UTILS = "Lcom/microsoft/office/outlook/uikit/util/UiUtils;"
+private const val MENU = "Landroid/view/Menu;"
+
+internal object ActionModePrepareFingerprint : Fingerprint(
+    definingClass = ACTION_MODE_CALLBACK,
+    name = "onPrepareActionMode",
+    returnType = "Z",
+    parameters = listOf("L", MENU),
+    filters = listOf(
+        methodCall(
+            definingClass = UI_UTILS,
+            name = "showMenuIconsInOverflowMenu",
+            parameters = listOf(MENU, "Z"),
+            returnType = "V",
+        ),
+    ),
+)
+
+internal object ActionModeCreateFingerprint : Fingerprint(
+    definingClass = ACTION_MODE_CALLBACK,
+    name = "onCreateActionMode",
+    returnType = "Z",
+    parameters = listOf("L", MENU),
+    filters = listOf(
+        fieldAccess(
+            definingClass = ACTION_MODE_CALLBACK,
+            name = "\$partnerToolbarComposer",
+            opcode = Opcode.IGET_OBJECT,
+        ),
+        fieldAccess(type = "Ljava/lang/Object;", opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+        opcode(Opcode.CHECK_CAST, location = MatchAfterImmediately()),
+        methodCall(parameters = listOf(MENU, "L"), returnType = "V"),
     ),
 )

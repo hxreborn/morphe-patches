@@ -28,6 +28,8 @@ import java.util.List;
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -56,22 +58,31 @@ public final class SummarizeAction {
     }
 
     static boolean showsInSheet(boolean enabled, boolean readingPane, Collection<?> selection) {
-        return enabled && (readingPane || isSingleSelection(selection));
+        return enabled && (readingPane || hasSelection(selection));
     }
 
-    private static boolean isSingleSelection(Collection<?> selection) {
-        return selection != null && selection.size() == 1;
+    static boolean showsInSelectionMenu(boolean enabled, Collection<?> selection) {
+        return enabled && hasSelection(selection);
+    }
+
+    private static boolean hasSelection(Collection<?> selection) {
+        return selection != null && !selection.isEmpty();
     }
 
     public Object invoke(Object clicked) {
         Activity activity = (clicked instanceof View) ? activityOf(((View) clicked).getContext()) : null;
-        Collection<?> selection = listSelection(this.sheetHost);
-        if (isSingleSelection(selection)) {
-            show(activity, new ListMessage(selection.iterator().next(), activity));
-        } else {
+        if (!showSelection(activity, listSelection(this.sheetHost))) {
             open(activity, sheetMessage(this.sheetHost), sheetThread(this.sheetHost));
         }
         return null;
+    }
+
+    private static boolean showSelection(Activity activity, Collection<?> selection) {
+        if (!hasSelection(selection)) {
+            return false;
+        }
+        show(activity, new ListMessage(new ArrayList<>(selection), activity));
+        return true;
     }
 
     private static List<Object> sheetThread(Object sheetHost) {
@@ -119,6 +130,52 @@ public final class SummarizeAction {
             return;
         }
         item.setVisible(PatchSettings.summarizeMessagesWithAi());
+    }
+
+    public static void prepareSelectionMenu(Menu menu, Object composer) {
+        int itemId = itemId();
+        Collection<?> selection = actionModeSelection(composer);
+        if (menu == null || selection == null || itemId == 0) {
+            return;
+        }
+        boolean visible = showsInSelectionMenu(PatchSettings.summarizeMessagesWithAi(), selection);
+        MenuItem item = menu.findItem(itemId);
+        if (item != null) {
+            item.setVisible(visible);
+        } else if (visible) {
+            addSelectionItem(menu, composer, itemId);
+        }
+    }
+
+    private static void addSelectionItem(Menu menu, Object composer, int itemId) {
+        Activity activity = actionModeActivity(composer);
+        if (activity == null) {
+            Log.w(PatchSettings.LOG_TAG, "Selection menu has no activity");
+            return;
+        }
+        MenuItem item = menu.add(Menu.NONE, itemId, Menu.NONE, new SummaryStrings(activity).action());
+        item.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        item.setIcon(overflowIcon(activity));
+        item.setOnMenuItemClickListener((clicked) -> {
+            showSelection(actionModeActivity(composer), actionModeSelection(composer));
+            return true;
+        });
+    }
+
+    private static Drawable overflowIcon(Context context) {
+        Drawable icon = context.getDrawable(itemIcon());
+        if (icon == null) {
+            return null;
+        }
+        Drawable drawable = icon.mutate();
+        Drawable frame = context.getDrawable(overflowIconFrame());
+        if (frame instanceof LayerDrawable) {
+            LayerDrawable layers = (LayerDrawable) frame.mutate();
+            layers.setDrawableByLayerId(overflowIconLayer(), drawable);
+            drawable = layers;
+        }
+        drawable.setTintList(context.getColorStateList(overflowIconTint()));
+        return drawable;
     }
 
     public static boolean isSummarizeItem(MenuItem item) {
@@ -183,6 +240,30 @@ public final class SummarizeAction {
 
     private static Collection<?> listSelection(Object sheetHost) {
         return null;
+    }
+
+    private static Collection<?> actionModeSelection(Object composer) {
+        return null;
+    }
+
+    private static Activity actionModeActivity(Object composer) {
+        return null;
+    }
+
+    private static int itemIcon() {
+        return 0;
+    }
+
+    private static int overflowIconFrame() {
+        return 0;
+    }
+
+    private static int overflowIconLayer() {
+        return 0;
+    }
+
+    private static int overflowIconTint() {
+        return 0;
     }
 
 }

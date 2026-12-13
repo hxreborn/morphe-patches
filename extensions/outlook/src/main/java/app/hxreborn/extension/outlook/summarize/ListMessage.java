@@ -20,26 +20,32 @@
  */
 package app.hxreborn.extension.outlook.summarize;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 import android.app.Activity;
 import android.content.Context;
 import android.util.Log;
 
 import app.hxreborn.extension.outlook.settings.PatchSettings;
+import app.hxreborn.extension.outlook.summarize.chat.Conversation;
 import app.hxreborn.extension.outlook.summarize.message.FetchedMessage;
 import app.hxreborn.extension.outlook.summarize.message.MessageRead;
 import app.hxreborn.extension.outlook.summarize.message.MessageSource;
+import app.hxreborn.extension.outlook.summarize.message.MessageStatus;
 import app.hxreborn.extension.outlook.summarize.message.ThreadRead;
 
 @SuppressWarnings("unused")
 final class ListMessage implements MessageSource {
 
-    private final Object selected;
+    private final List<?> selected;
 
     private final Context context;
 
-    ListMessage(Object selected, Context context) {
+    private volatile OpenMessage newest;
+
+    ListMessage(List<?> selected, Context context) {
         this.selected = selected;
         this.context = context;
     }
@@ -56,14 +62,16 @@ final class ListMessage implements MessageSource {
 
     @Override
     public boolean openReply(Activity activity, String body) {
-        Object message;
-        try {
-            message = selectedMessage(hostMailManager(this.context));
-        } catch (RuntimeException ex) {
-            Log.w(PatchSettings.LOG_TAG, "Loading the selected message for a reply failed");
-            return false;
+        OpenMessage target = this.newest;
+        if (target == null) {
+            try {
+                target = newestOf(loadNewestFirst(hostMailManager(this.context)));
+            } catch (RuntimeException ex) {
+                Log.w(PatchSettings.LOG_TAG, "Loading the selected message for a reply failed");
+                return false;
+            }
         }
-        return message != null && new OpenMessage(message, Collections.emptyList()).openReply(activity, body);
+        return target != null && target.openReply(activity, body);
     }
 
     @Override
@@ -72,27 +80,69 @@ final class ListMessage implements MessageSource {
     }
 
     @Override
+    public boolean startsWithThread() {
+        return this.selected.size() > 1;
+    }
+
+    @Override
     public ThreadRead readThread() {
-        return ThreadRead.from(null, Collections.emptyList());
+        try {
+            return readSelectedThread();
+        } catch (RuntimeException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Loading the selected messages failed");
+            return ThreadRead.from(null, Collections.emptyList());
+        }
     }
 
     private MessageRead readSelected() {
         Object mailManager = hostMailManager(this.context);
-        Object message = selectedMessage(mailManager);
-        if (message == null) {
-            return MessageRead.unreadable();
-        }
-        Object messageId = hostMessageId(this.selected);
-        String body = hostFetchBody(mailManager, messageId, message);
-        if (body == null) {
-            Log.w(PatchSettings.LOG_TAG, "Selected message body did not load");
-            return MessageRead.unreadable();
-        }
-        return MessageRead.from(new FetchedMessage(new OpenMessage(message, Collections.emptyList()), body));
+        List<SelectedMessage> messages = loadNewestFirst(mailManager);
+        this.newest = newestOf(messages);
+        FetchedMessage fetched = messages.isEmpty() ? null : fetch(mailManager, messages.get(0));
+        return (fetched != null) ? MessageRead.from(fetched) : MessageRead.unreadable();
     }
 
-    private Object selectedMessage(Object mailManager) {
-        Object messageId = hostMessageId(this.selected);
+    private ThreadRead readSelectedThread() {
+        Object mailManager = hostMailManager(this.context);
+        List<SelectedMessage> messages = loadNewestFirst(mailManager);
+        this.newest = newestOf(messages);
+        List<FetchedMessage> fetched = new ArrayList<>();
+        int length = 0;
+        for (SelectedMessage message : messages) {
+            if (length > Conversation.MAX_BODY_CHARS) {
+                break;
+            }
+            FetchedMessage fetchedMessage = fetch(mailManager, message);
+            if (fetchedMessage == null) {
+                continue;
+            }
+            MessageRead read = MessageRead.from(fetchedMessage);
+            if (read.status() == MessageStatus.READABLE) {
+                length += read.email().body().length();
+            }
+            fetched.add(fetchedMessage);
+        }
+        return ThreadRead.from(null, fetched);
+    }
+
+    private static OpenMessage newestOf(List<SelectedMessage> newestFirst) {
+        return newestFirst.isEmpty() ? null : newestFirst.get(0).fields;
+    }
+
+    private List<SelectedMessage> loadNewestFirst(Object mailManager) {
+        List<SelectedMessage> messages = new ArrayList<>(this.selected.size());
+        for (Object selection : this.selected) {
+            Object messageId = hostMessageId(selection);
+            Object message = loadMessage(mailManager, messageId);
+            if (message != null) {
+                messages.add(new SelectedMessage(messageId, message));
+            }
+        }
+        Collections.sort(messages, (first, second) -> Long.compare(second.sentAt, first.sentAt));
+        return messages;
+    }
+
+    private static Object loadMessage(Object mailManager, Object messageId) {
         if (mailManager == null || messageId == null) {
             Log.w(PatchSettings.LOG_TAG, "Selected message has no id or mail manager");
             return null;
@@ -102,6 +152,15 @@ final class ListMessage implements MessageSource {
             Log.w(PatchSettings.LOG_TAG, "Selected message is missing from the mail store");
         }
         return message;
+    }
+
+    private static FetchedMessage fetch(Object mailManager, SelectedMessage selected) {
+        String body = hostFetchBody(mailManager, selected.messageId, selected.hostMessage);
+        if (body == null) {
+            Log.w(PatchSettings.LOG_TAG, "Selected message body did not load");
+            return null;
+        }
+        return new FetchedMessage(selected.fields, body);
     }
 
     private static Object hostMailManager(Context context) {

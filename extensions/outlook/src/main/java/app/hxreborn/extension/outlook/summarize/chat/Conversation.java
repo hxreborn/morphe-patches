@@ -32,7 +32,7 @@ import app.hxreborn.extension.outlook.summarize.message.ThreadRead;
 
 public final class Conversation {
 
-    static final int MAX_BODY_CHARS = 24_000;
+    public static final int MAX_BODY_CHARS = 24_000;
 
     static final String TRUNCATION_MARKER = "\n[Email truncated]";
 

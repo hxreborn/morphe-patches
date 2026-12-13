@@ -269,6 +269,7 @@ public final class SummaryPanel {
         AnswerEntry entry = beginTurn(null, null, RequestKind.SUMMARY);
         int requestGeneration = this.generation;
         ChatRequest chatRequest = this.activeRequest;
+        boolean startsWithThread = this.message.startsWithThread();
         this.backend.runInBackground(() -> {
             if (chatRequest.isClosed()) {
                 return;
@@ -277,6 +278,10 @@ public final class SummaryPanel {
             String systemPrompt = this.backend.settings().systemPrompt();
             post(requestGeneration, () -> showDestination(snapshot));
             ChatFailure blocked = ChatBackend.failureBeforeSending(snapshot);
+            if (startsWithThread) {
+                runThreadSummary(requestGeneration, entry, chatRequest, snapshot, systemPrompt, blocked, null, null);
+                return;
+            }
             if (blocked != null) {
                 MessageRead read = this.message.read();
                 if (read.status() != MessageStatus.READABLE || !restoreSaved(requestGeneration, entry,
@@ -333,28 +338,39 @@ public final class SummaryPanel {
             if (chatRequest.isClosed()) {
                 return;
             }
-            String systemPrompt = this.backend.settings().systemPrompt();
-            ThreadRead thread = this.message.readThread();
-            if (thread.status() != MessageStatus.READABLE) {
-                post(requestGeneration, () -> {
-                    if (previous != null) {
-                        leaveThread(previous, previousKey);
-                    }
-                    showMessageError(thread.status());
-                });
-                return;
-            }
-            String key = SavedSummaries.keyFor(thread);
-            Conversation started = Conversation.forThread(thread, this.replyLanguage, systemPrompt,
-                    snapshot.customInstructions());
-            if (restoreSaved(requestGeneration, entry, key, started)) {
-                return;
-            }
-            post(requestGeneration, () -> useConversation(started, key));
-            ChatReply reply = streamReply(snapshot, started.messages(), chatRequest);
-            TokenUsage usage = TokenUsage.of(chatRequest.lastExchange());
-            post(requestGeneration, () -> showReply(entry, reply, usage));
+            runThreadSummary(requestGeneration, entry, chatRequest, snapshot, this.backend.settings().systemPrompt(),
+                    null, previous, previousKey);
         });
+    }
+
+    private void runThreadSummary(int requestGeneration, AnswerEntry entry, ChatRequest chatRequest,
+            ProviderConfig snapshot, String systemPrompt, ChatFailure blocked, Conversation previous,
+            String previousKey) {
+        ThreadRead thread = this.message.readThread();
+        boolean readable = thread.status() == MessageStatus.READABLE;
+        String key = readable ? SavedSummaries.keyFor(thread) : null;
+        Conversation started = readable ? Conversation.forThread(thread, this.replyLanguage, systemPrompt,
+                snapshot.customInstructions()) : null;
+        if (readable && restoreSaved(requestGeneration, entry, key, started)) {
+            return;
+        }
+        if (blocked != null) {
+            post(requestGeneration, () -> showReply(entry, ChatReply.failure(blocked), TokenUsage.NONE));
+            return;
+        }
+        if (!readable) {
+            post(requestGeneration, () -> {
+                if (previous != null) {
+                    leaveThread(previous, previousKey);
+                }
+                showMessageError(thread.status());
+            });
+            return;
+        }
+        post(requestGeneration, () -> useConversation(started, key));
+        ChatReply reply = streamReply(snapshot, started.messages(), chatRequest);
+        TokenUsage usage = TokenUsage.of(chatRequest.lastExchange());
+        post(requestGeneration, () -> showReply(entry, reply, usage));
     }
 
     private void leaveThread(Conversation previous, String previousKey) {
