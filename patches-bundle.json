@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T13:35:28",
-  "description": "## [1.104.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.104.0...v1.104.1-dev.1) (2026-12-13)\n\n### Bug Fixes\n\n* **Outlook - Summarize messages with AI BYOK:** add to selection menu ([8e0ec61](https://github.com/hxreborn/morphe-patches/commit/8e0ec614a5d54259a59823bb9daa598c502a5472))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.104.1-dev.1/patches-1.104.1-dev.1.mpp",
+  "created_at": "2026-12-13T16:05:01",
+  "description": "## [1.105.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.104.1-dev.1...v1.105.0-dev.1) (2026-12-13)\n\n### New Features\n\n* **Showly - Disable analytics:** stop Play Billing diagnostics ([872be8a](https://github.com/hxreborn/morphe-patches/commit/872be8a0bdcd842ddf3ea65222835fd73635a9bb)), closes [#1432](https://github.com/hxreborn/morphe-patches/issues/1432)",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.105.0-dev.1/patches-1.105.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.104.1-dev.1"
+  "version": "1.105.0-dev.1"
 }
