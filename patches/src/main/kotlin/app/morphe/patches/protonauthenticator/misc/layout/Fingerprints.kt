@@ -7,34 +7,46 @@ package app.morphe.patches.protonauthenticator.misc.layout
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import app.morphe.patches.shared.misc.proton.COMPOSER_TYPE
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patches.protonauthenticator.shared.resourceIdRead
 import com.android.tools.smali.dexlib2.Opcode
 
-internal object DiscoverSectionVisibilityFingerprint : Fingerprint(
-    name = "getShouldShowDiscoverSection\$master_release",
-    returnType = "Z",
-    parameters = emptyList(),
+private const val SECTION_CALL_DISTANCE = 3
+
+internal object DiscoverModelToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    strings = listOf("SettingsMasterDiscoverModel(uninstalledProtonApps="),
+)
+
+internal object DiscoverModelConstructorFingerprint : Fingerprint(
+    classFingerprint = DiscoverModelToStringFingerprint,
+    name = "<init>",
+    custom = { method, _ -> method.parameterTypes.firstOrNull() == "Ljava/util/List;" },
 )
 
 internal object PassBannerFingerprint : Fingerprint(
     returnType = "V",
-    filters = listOf(fieldAccess(name = "settings_pass_banner_description", type = "I", opcode = Opcode.SGET)),
+    filters = listOf(resourceIdRead(ResourceType.STRING, "settings_pass_banner_description")),
 )
 
 internal object SpreadTheWordRowsFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        fieldAccess(name = "settings_spread_the_word_section", type = "I", opcode = Opcode.SGET),
-        methodCall(name = "listOf", opcode = Opcode.INVOKE_STATIC, location = MatchAfterWithin(30)),
+        resourceIdRead(ResourceType.STRING, "settings_spread_the_word_section"),
+        methodCall(
+            parameters = listOf("[Ljava/lang/Object;"),
+            returnType = "Ljava/util/List;",
+            opcode = Opcode.INVOKE_STATIC,
+            location = MatchAfterWithin(30),
+        ),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            parameters = listOf("Ljava/lang/String;", "Ljava/util/List;", "L", "I"),
+            returnType = "V",
+            location = MatchAfterWithin(SECTION_CALL_DISTANCE),
+        ),
     ),
-)
-
-internal object SettingsSectionFingerprint : Fingerprint(
-    name = "SettingsSection",
-    returnType = "V",
-    parameters = listOf("Ljava/lang/String;", "Ljava/util/List;", COMPOSER_TYPE, "I"),
 )

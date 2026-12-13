@@ -7,6 +7,7 @@ package app.morphe.patches.protonauthenticator.misc.layout
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.protonauthenticator.misc.settings.patchesSettingsPatch
@@ -15,6 +16,7 @@ import app.morphe.patches.shared.misc.proton.markFeaturePatched
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.proton.returnVoidWhen
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val SETTINGS_SECTIONS_CLASS = "Lapp/hxreborn/extension/protonauthenticator/layout/SettingsSections;"
 private const val NEXT_INSTRUCTION = 1
@@ -35,19 +37,22 @@ val hideLayoutComponentsPatch: Patch = patch(
         PassBannerFingerprint.method
             .returnVoidWhen("$SETTINGS_SECTIONS_CLASS->isPassBannerHidden()Z")
 
-        DiscoverSectionVisibilityFingerprint.method.addInstructions(
+        DiscoverModelConstructorFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $SETTINGS_SECTIONS_CLASS->isDiscoverProtonHidden()Z
                 move-result t0
                 if-eqz t0, :show
-                const/4 t0, 0x0
-                return t0
+                invoke-static { }, Ljava/util/Collections;->emptyList()Ljava/util/List;
+                move-result-object p1
             """,
             ExternalLabel("show", 0),
         )
 
-        SettingsSectionFingerprint.method.addInstructions(
+        val spreadTheWord = SpreadTheWordRowsFingerprint.match()
+        val (_, _, rowsResult, sectionCall) = spreadTheWord.instructionMatches
+        val section = sectionCall.methodReference
+        mutableClassDefBy(section.definingClass).methods.single { MethodUtil.methodSignaturesMatch(it, section) }.addInstructions(
             0,
             """
                 invoke-interface { p1 }, Ljava/util/List;->isEmpty()Z
@@ -58,16 +63,13 @@ val hideLayoutComponentsPatch: Patch = patch(
             ExternalLabel("show", 0),
         )
 
-        SpreadTheWordRowsFingerprint.match().apply {
-            val (_, _, rowsResult) = instructionMatches
-            val rows = rowsResult.getInstruction<OneRegisterInstruction>().registerA
-            method.addInstructions(
-                rowsResult.index + NEXT_INSTRUCTION,
-                """
-                    invoke-static { v$rows }, $SETTINGS_SECTIONS_CLASS->spreadTheWordRows(Ljava/util/List;)Ljava/util/List;
-                    move-result-object v$rows
-                """,
-            )
-        }
+        val rows = rowsResult.getInstruction<OneRegisterInstruction>().registerA
+        spreadTheWord.method.addInstructions(
+            rowsResult.index + NEXT_INSTRUCTION,
+            """
+                invoke-static { v$rows }, $SETTINGS_SECTIONS_CLASS->spreadTheWordRows(Ljava/util/List;)Ljava/util/List;
+                move-result-object v$rows
+            """,
+        )
     }
 }

@@ -38,6 +38,7 @@ private val logger = Logger.getLogger("PatchesSettings")
 internal const val SETTINGS_ROW_TITLE = "hxreborn patches"
 private const val SETTINGS_ACTIVITY_CLASS = "app.hxreborn.extension.proton.settings.PatchesSettingsActivity"
 private const val PATCHES_THEME_CLASS = "${PROTON_EXTENSION_PACKAGE}theme/PatchesTheme;"
+private const val CHEVRON_RIGHT_DRAWABLE = "ic_proton_chevron_right"
 private const val APP_COMPAT_MODE_NIGHT_NO = 1
 private const val APP_COMPAT_MODE_NIGHT_YES = 2
 private val ICON_RESOURCES = arrayOf(
@@ -160,11 +161,13 @@ private fun replacePatchesThemeStubs() {
         }
         replaceResourceIdStubs(
             ResourceType.DRAWABLE,
-            mapOf(
-                "backArrowDrawable" to backArrow,
-                "chevronRightDrawable" to "ic_proton_chevron_right",
-                "checkmarkDrawable" to "ic_proton_checkmark",
-            ),
+            buildMap {
+                put("backArrowDrawable", backArrow)
+                if (hasResourceId(ResourceType.DRAWABLE, CHEVRON_RIGHT_DRAWABLE)) {
+                    put("chevronRightDrawable", CHEVRON_RIGHT_DRAWABLE)
+                }
+                put("checkmarkDrawable", "ic_proton_checkmark")
+            },
         )
     }
 }

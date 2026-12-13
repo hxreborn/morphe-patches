@@ -5,22 +5,33 @@
 package app.morphe.patches.protonauthenticator.misc.settings
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patches.protonauthenticator.shared.resourceIdRead
 import com.android.tools.smali.dexlib2.Opcode
+
+private const val HORIZONTAL_DIVIDER_GROUP_KEY = 0x47a9d25
 
 internal object ViewLogsRowFingerprint : Fingerprint(
     filters = listOf(
-        fieldAccess(name = "settings_application_title_view_logs", type = "I", opcode = Opcode.SGET),
+        resourceIdRead(ResourceType.STRING, "settings_application_title_view_logs"),
         methodCall(
-            name = "NavigationRow",
             returnType = "V",
+            parameters = listOf("L", "L", "L", "L", "Z", "L", "I", "I"),
             opcode = Opcode.INVOKE_STATIC_RANGE,
         ),
     ),
 )
 
 internal object HorizontalDividerFingerprint : Fingerprint(
-    definingClass = "Landroidx/compose/material3/DividerKt;",
-    name = "HorizontalDivider-9IZ8Weo",
+    returnType = "V",
+    parameters = listOf("L", "F", "J", "L", "I", "I"),
+    filters = listOf(literal(HORIZONTAL_DIVIDER_GROUP_KEY)),
+)
+
+internal fun dynamicTextFingerprint(textType: String) = Fingerprint(
+    name = "<init>",
+    parameters = listOf("Ljava/lang/String;", "Ljava/util/List;"),
+    custom = { _, classDef -> classDef.superclass == textType || textType in classDef.interfaces },
 )

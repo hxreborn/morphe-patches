@@ -6,35 +6,32 @@ package app.morphe.patches.protonauthenticator.misc.theme
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patches.protonauthenticator.shared.resourceIdRead
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
-internal const val BACKGROUND_GRADIENT_TOP_FIELD = "backgroundGradientTop"
-private const val BACKGROUND_GRADIENT_BOTTOM_FIELD = "backgroundGradientBottom"
-private const val BACKGROUND_TOP_BAR_FIELD = "backgroundTopBar"
-internal val RAISED_SURFACE_FIELDS = listOf("iconBackground", "menuListBackground", "surfaceContainerHigh")
 private const val BUTTON_SHADOW_COLOR = 0x40995EFF
-
-internal object ThemeColorsInitializerFingerprint : Fingerprint(
-    name = "<clinit>",
-    filters = (
-        listOf(BACKGROUND_GRADIENT_TOP_FIELD, BACKGROUND_GRADIENT_BOTTOM_FIELD, BACKGROUND_TOP_BAR_FIELD) +
-            RAISED_SURFACE_FIELDS
-        ).map { fieldAccess(name = it, type = "J", opcode = Opcode.SPUT_WIDE) },
-)
+private const val MATERIAL_SWITCH_GROUP_KEY = -0xfb23c9f
 
 internal object EmptyStateImageFingerprint : Fingerprint(
     filters = listOf(
-        fieldAccess(name = "ic_placeholder_saturn", type = "I", opcode = Opcode.SGET),
+        resourceIdRead(ResourceType.DRAWABLE, "ic_placeholder_saturn"),
         methodCall(
-            definingClass = "Landroidx/compose/foundation/ImageKt;",
-            name = "Image",
+            returnType = "V",
+            parameters = listOf("L", "Ljava/lang/String;", "L", "L", "L", "F", "L", "L", "I", "I"),
             opcode = Opcode.INVOKE_STATIC_RANGE,
         ),
     ),
+)
+
+internal object BlendModeColorFilterFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    strings = listOf("BlendModeColorFilter(color="),
 )
 
 internal object ButtonShadowColorFingerprint : Fingerprint(
@@ -42,36 +39,17 @@ internal object ButtonShadowColorFingerprint : Fingerprint(
     filters = listOf(
         literal(BUTTON_SHADOW_COLOR.toLong()),
         methodCall(
-            definingClass = "Landroidx/compose/ui/graphics/ColorKt;",
-            name = "Color",
             parameters = listOf("I"),
+            returnType = "J",
+            opcode = Opcode.INVOKE_STATIC,
             location = MatchAfterImmediately(),
         ),
     ),
 )
 
 internal object MaterialSwitchFingerprint : Fingerprint(
-    definingClass = "Landroidx/compose/material3/SwitchKt;",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-    name = "Switch",
     returnType = "V",
-    parameters = listOf(
-        "Z",
-        "Lkotlin/jvm/functions/Function1;",
-        "Landroidx/compose/ui/Modifier;",
-        "Lkotlin/jvm/functions/Function2;",
-        "Z",
-        "Landroidx/compose/material3/SwitchColors;",
-        "Landroidx/compose/foundation/interaction/MutableInteractionSource;",
-        "Landroidx/compose/runtime/Composer;",
-        "I",
-        "I",
-    ),
-)
-
-internal fun androidViewFingerprint(function: String, modifier: String, composer: String) = Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-    name = "AndroidView",
-    returnType = "V",
-    parameters = listOf(function, modifier, function, composer, "I", "I"),
+    filters = listOf(literal(MATERIAL_SWITCH_GROUP_KEY)),
+    custom = { method, _ -> method.parameterTypes.firstOrNull() == "Z" },
 )
