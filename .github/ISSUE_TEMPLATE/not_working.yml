@@ -120,6 +120,8 @@ body:
         - "Biwenger 4.0.8"
         - "Biwenger (another version, type it below)"
         - "blockit 2.2.9"
+        - "blockit 2.3.5"
+        - "blockit 2.3.6"
         - "blockit (another version, type it below)"
         - "Blossom Blast Saga 100.234.0.1"
         - "Blossom Blast Saga 100.235.1.0"
@@ -264,6 +266,7 @@ body:
         - "Graph Messenger 13.2.2.2"
         - "Graph Messenger (another version, type it below)"
         - "Ground News 5.2.0"
+        - "Ground News 5.3.0"
         - "Ground News (another version, type it below)"
         - "GSMArena 1.9.1"
         - "GSMArena (another version, type it below)"
@@ -706,11 +709,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.104.0-dev.4"
         - "1.104.0-dev.3"
         - "1.104.0-dev.2"
         - "1.104.0-dev.1"
         - "1.103.0-dev.6"
-        - "1.103.0-dev.5"
         - "1.103.0"
         - "Older than these"
         # /generated
@@ -1197,6 +1200,7 @@ body:
         - "MangaTime \u00b7 Unlock premium"
         - "Margins \u00b7 Unlock member"
         - "May: Beautiful Bullet Journal \u00b7 Unlock premium"
+        - "MBC Shahid \u00b7 Android TV support"
         - "MBC Shahid \u00b7 Disable tracking"
         - "MBC Shahid \u00b7 Fix sign-in"
         - "MBC Shahid \u00b7 GmsCore support"

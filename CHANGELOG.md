@@ -1,3 +1,14 @@
+## [1.104.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.3...v1.104.0-dev.4) (2026-12-13)
+
+### New Features
+
+* **MBC Shahid - Android TV support:** open home screen in phone layout ([bf3bac2](https://github.com/hxreborn/morphe-patches/commit/bf3bac291ad63e527c5f0dac26b562cd8235ad0f)), closes [#1425](https://github.com/hxreborn/morphe-patches/issues/1425)
+
+### Updated App Support
+
+* **blockit:** add support for `2.3.5` and `2.3.6` ([892e558](https://github.com/hxreborn/morphe-patches/commit/892e5580da60b12736ed273fe6352e531b80b639)), closes [#1418](https://github.com/hxreborn/morphe-patches/issues/1418)
+* **Ground News:** add support for `5.3.0` ([d9ee9c5](https://github.com/hxreborn/morphe-patches/commit/d9ee9c5ec9ab42820e86e08b46cd718711e48051)), closes [#1413](https://github.com/hxreborn/morphe-patches/issues/1413)
+
 ## [1.104.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.104.0-dev.2...v1.104.0-dev.3) (2026-12-12)
 
 ### Bug Fixes

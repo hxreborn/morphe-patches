@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.104.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**763 patches** across **245 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.104.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**764 patches** across **245 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -592,8 +592,8 @@
 
 **Supported versions:**
 
-| 2.2.9 |
-| :---: |
+| 2.2.9 | 2.3.5 | 2.3.6 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1461,8 +1461,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.2.0 |
-| :---: |
+| 5.2.0 | 5.3.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2079,6 +2079,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="mbc-shahid-android-tv-support"></a>[**Android TV support**](patches/src/main/kotlin/app/morphe/patches/shahid/misc/tv/AndroidTvSupportPatch.kt) | Opens the app on Android TV in the phone layout. |
 | <a id="mbc-shahid-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/shahid/misc/tracking/DisableTrackingPatch.kt) | Stops AppsFlyer, mParticle, CleverTap, NPAW, Bugsnag, Firebase Analytics and Facebook from collecting usage data. |
 | <a id="mbc-shahid-fix-sign-in"></a>[**Fix sign-in**](patches/src/main/kotlin/app/morphe/patches/shahid/misc/signin/FixSignInPatch.kt) | Fixes signing in with an email, phone number or social account. |
 | <a id="mbc-shahid-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
