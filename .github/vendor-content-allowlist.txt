@@ -1,4 +1,4 @@
-8f7a35c393558fab18ccd1a3029a182ca572b60d6a5bdd7b0a5749615ce2c1d7  patches/src/main/kotlin/app/morphe/patches/lingodeer/misc/pairip/RestoreLifecyclePatch.kt
+e86020668fe48fd7f7f0744e178897e5bc0e2297cda50d5b0c16460a7e686d60  patches/src/main/kotlin/app/morphe/patches/lingodeer/misc/pairip/RestoreLifecyclePatch.kt
 af89709cf28d8cc9def3315afd304c10f3a4d6e818005c2533958e431694c479  patches/src/main/kotlin/app/morphe/patches/lumo/misc/pairip/RestoreVirtualizedMethodsPatch.kt
 047f38f1ee5451727706af83782be8eeadc7de3907c3cfacacd474a8a9d02e52  patches/src/main/kotlin/app/morphe/patches/musicolet/misc/pairip/RestoreVirtualizedMethodsPatch.kt
 5cb4d5939bbd9b166c310715833aca49f4376a03caf18da3775abf140bd5128c  patches/src/main/kotlin/app/morphe/patches/outlook/misc/theme/CustomThemesPatch.kt

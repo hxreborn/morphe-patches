@@ -1341,7 +1341,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "b341b1d855ee55eb2c6c9287eaafc6449c0b34065e170af7bf5bc21a03f05bf2",
         ),
-        targets = listOf(AppTarget(version = "2.99.426", versionCode = 690, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "2.99.426", versionCode = 690, minSdk = 26),
+            AppTarget(version = "2.99.428", versionCode = 692, minSdk = 32),
+        ),
     )
 
     val LOCALSEND = Compatibility(

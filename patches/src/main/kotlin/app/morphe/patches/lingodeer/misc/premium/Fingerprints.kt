@@ -19,3 +19,13 @@ internal object PremiumStateFingerprint : Fingerprint(
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
     ),
 )
+
+internal object AccountPremiumStateFingerprint : Fingerprint(
+    name = "invokeSuspend",
+    filters = listOf(
+        methodCall(definingClass = "Lcom/lingodeer/data/model/BillingStatusKt;", name = "asExternalModel"),
+        opcode(Opcode.CMP_LONG),
+        methodCall(definingClass = "Ljava/lang/String;", name = "length"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+    ),
+)
