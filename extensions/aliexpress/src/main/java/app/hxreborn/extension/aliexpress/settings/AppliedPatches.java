@@ -45,6 +45,8 @@ public final class AppliedPatches {
 
     public static final String REMOVE_BUNDLE_DEALS = "Remove bundle deals";
 
+    public static final String HIDE_SUPER_DEALS = "Hide SuperDeals";
+
     public static final String REMOVE_SPONSORED_ITEMS = "Remove sponsored items";
 
     public static final String SKIP_SPLASH_PROMOTIONS = "Skip splash promotions";
@@ -53,10 +55,10 @@ public final class AppliedPatches {
 
     public static final String CLAIM_GOGO_MATCH_CHECK_IN = "Claim GoGo Match check-in";
 
-    public static final List<String> SWITCH_KEYS = Collections
-        .unmodifiableList(Arrays.asList(REMOVE_SPONSORED_ITEMS, REMOVE_BUNDLE_DEALS, DISABLE_ANALYTICS,
-                DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING, REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS,
-                COLLECT_DAILY_COINS, USE_DAILY_SPIN, CLAIM_GOGO_MATCH_CHECK_IN, FLOATING_NAVIGATION_BAR));
+    public static final List<String> SWITCH_KEYS = Collections.unmodifiableList(
+            Arrays.asList(REMOVE_SPONSORED_ITEMS, REMOVE_BUNDLE_DEALS, HIDE_SUPER_DEALS, DISABLE_ANALYTICS,
+                    DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING, REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS,
+                    COLLECT_DAILY_COINS, USE_DAILY_SPIN, CLAIM_GOGO_MATCH_CHECK_IN, FLOATING_NAVIGATION_BAR));
 
     private AppliedPatches() {
     }

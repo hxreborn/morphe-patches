@@ -127,6 +127,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             addSwitch(browsing, "hx_aliexpress_ic_bundles", AppliedPatches.removeBundleDealsName(),
                     AppliedPatches.removeBundleDealsDescription(), AppliedPatches.REMOVE_BUNDLE_DEALS,
                     RestartPolicy.LIVE);
+            addSuperDealsSwitch(browsing);
         }
         if (AppliedPatches.removePromotionalPopups()) {
             addSwitch(browsing, "hx_aliexpress_ic_promotions", AppliedPatches.removePromotionalPopupsName(),
@@ -213,6 +214,16 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             RestartPolicy policy) {
         this.rows.patchSwitchRow(card, icon, title, description, PatchSettings.isEnabled(key),
                 setting(key, policy, () -> PatchSettings.isEnabled(key)),
+                (checked) -> PatchSettings.setEnabled(key, checked));
+    }
+
+    private void addSuperDealsSwitch(LinearLayout card) {
+        String key = AppliedPatches.HIDE_SUPER_DEALS;
+        this.rows.switchRow(card, "hx_aliexpress_ic_deals",
+                MenuStrings.text(this.activity, "hx_aliexpress_hide_super_deals", "Hide SuperDeals"),
+                MenuStrings.text(this.activity, "hx_aliexpress_hide_super_deals_summary",
+                        "Hides the SuperDeals tile on Home."),
+                PatchSettings.isEnabled(key), setting(key, RestartPolicy.LIVE, () -> PatchSettings.isEnabled(key)),
                 (checked) -> PatchSettings.setEnabled(key, checked));
     }
 

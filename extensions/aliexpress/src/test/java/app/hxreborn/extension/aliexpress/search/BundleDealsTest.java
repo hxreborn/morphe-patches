@@ -128,18 +128,36 @@ public class BundleDealsTest {
 
     @Test
     public void findHomeTileInEitherRowSlot() {
-        Assert.assertEquals(0, BundleDeals
-            .bundleCellIndex(row(cell("nnJumpUrl", BUNDLE_PAGE_URL), cell("dealsJumpUrl", SUPER_DEALS_URL))));
-        Assert.assertEquals(1, BundleDeals
-            .bundleCellIndex(row(cell("dealsJumpUrl", SUPER_DEALS_URL), cell("dealsJumpUrl", BUNDLE_PAGE_URL))));
+        Assert.assertEquals(0,
+                BundleDeals.cellIndex(row(cell("nnJumpUrl", BUNDLE_PAGE_URL), cell("dealsJumpUrl", SUPER_DEALS_URL)),
+                        BundleDeals.BUNDLE_PAGE));
+        Assert.assertEquals(1,
+                BundleDeals.cellIndex(row(cell("dealsJumpUrl", SUPER_DEALS_URL), cell("dealsJumpUrl", BUNDLE_PAGE_URL)),
+                        BundleDeals.BUNDLE_PAGE));
     }
 
     @Test
     public void findRenamedBundleTileInEitherRowSlot() {
-        Assert.assertEquals(0, BundleDeals
-            .bundleCellIndex(row(cell("nnJumpUrl", RENAMED_BUNDLE_PAGE_URL), cell("dealsJumpUrl", SUPER_DEALS_URL))));
-        Assert.assertEquals(1, BundleDeals
-            .bundleCellIndex(row(cell("dealsJumpUrl", SUPER_DEALS_URL), cell("nnJumpUrl", RENAMED_BUNDLE_PAGE_URL))));
+        Assert.assertEquals(0,
+                BundleDeals.cellIndex(
+                        row(cell("nnJumpUrl", RENAMED_BUNDLE_PAGE_URL), cell("dealsJumpUrl", SUPER_DEALS_URL)),
+                        BundleDeals.BUNDLE_PAGE));
+        Assert.assertEquals(1,
+                BundleDeals.cellIndex(
+                        row(cell("dealsJumpUrl", SUPER_DEALS_URL), cell("nnJumpUrl", RENAMED_BUNDLE_PAGE_URL)),
+                        BundleDeals.BUNDLE_PAGE));
+    }
+
+    @Test
+    public void findSuperDealsTileInEitherRowSlot() {
+        Assert.assertEquals(1,
+                BundleDeals.cellIndex(
+                        row(cell("nnJumpUrl", RENAMED_BUNDLE_PAGE_URL), cell("dealsJumpUrl", SUPER_DEALS_URL)),
+                        BundleDeals.SUPER_DEALS_PAGE));
+        Assert.assertEquals(0,
+                BundleDeals.cellIndex(row(cell("dealsJumpUrl", SUPER_DEALS_URL), cell("nnJumpUrl", BUNDLE_PAGE_URL)),
+                        BundleDeals.SUPER_DEALS_PAGE));
+        Assert.assertEquals(1, BundleDeals.homeTileIndex(tileRow(1, 1), BundleDeals.SUPER_DEALS_PAGE));
     }
 
     @Test
@@ -148,28 +166,30 @@ public class BundleDealsTest {
         Map<String, Object> superDeals = cell("dealsJumpUrl", SUPER_DEALS_URL);
 
         Assert.assertEquals(BundleDeals.NO_TILE,
-                BundleDeals.bundleCellIndex(row(superDeals, cell("nnJumpUrl", SUPER_DEALS_URL))));
+                BundleDeals.cellIndex(row(superDeals, cell("nnJumpUrl", SUPER_DEALS_URL)), BundleDeals.BUNDLE_PAGE));
         Assert.assertEquals(BundleDeals.NO_TILE,
-                BundleDeals.bundleCellIndex(row(bundleTile, cell("nnJumpUrl", BUNDLE_PAGE_URL))));
-        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.bundleCellIndex(row(bundleTile, superDeals, superDeals)));
-        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.bundleCellIndex(row(bundleTile)));
+                BundleDeals.cellIndex(row(bundleTile, cell("nnJumpUrl", BUNDLE_PAGE_URL)), BundleDeals.BUNDLE_PAGE));
         Assert.assertEquals(BundleDeals.NO_TILE,
-                BundleDeals.bundleCellIndex(row(cell("trackUrl", BUNDLE_PAGE_URL), superDeals)));
+                BundleDeals.cellIndex(row(bundleTile, superDeals, superDeals), BundleDeals.BUNDLE_PAGE));
+        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.cellIndex(row(bundleTile), BundleDeals.BUNDLE_PAGE));
         Assert.assertEquals(BundleDeals.NO_TILE,
-                BundleDeals.bundleCellIndex(Collections.singletonMap("data", "not a list")));
-        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.bundleCellIndex(null));
+                BundleDeals.cellIndex(row(cell("trackUrl", BUNDLE_PAGE_URL), superDeals), BundleDeals.BUNDLE_PAGE));
+        Assert.assertEquals(BundleDeals.NO_TILE,
+                BundleDeals.cellIndex(Collections.singletonMap("data", "not a list"), BundleDeals.BUNDLE_PAGE));
+        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.cellIndex(null, BundleDeals.BUNDLE_PAGE));
     }
 
     @Test
     public void findHomeTileInRowOfTwoWeightedCells() {
-        Assert.assertEquals(0, BundleDeals.homeTileIndex(tileRow(1, 1)));
+        Assert.assertEquals(0, BundleDeals.homeTileIndex(tileRow(1, 1), BundleDeals.BUNDLE_PAGE));
     }
 
     @Test
     public void ignoreRowsShapedUnlikeTheHomeRow() {
-        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.homeTileIndex(tileRow(0, 0)));
-        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.homeTileIndex(tileRow(0, 1)));
-        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.homeTileIndex(tileRow(1, 1).add(new FakeTemplateNode(1))));
+        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.homeTileIndex(tileRow(0, 0), BundleDeals.BUNDLE_PAGE));
+        Assert.assertEquals(BundleDeals.NO_TILE, BundleDeals.homeTileIndex(tileRow(0, 1), BundleDeals.BUNDLE_PAGE));
+        Assert.assertEquals(BundleDeals.NO_TILE,
+                BundleDeals.homeTileIndex(tileRow(1, 1).add(new FakeTemplateNode(1)), BundleDeals.BUNDLE_PAGE));
     }
 
     @Test

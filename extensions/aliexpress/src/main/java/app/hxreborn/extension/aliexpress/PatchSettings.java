@@ -53,7 +53,7 @@ public final class PatchSettings {
     private static final String TAB_TITLE_PREFIX = "navigation_tab_title_";
 
     private static final Set<String> OFF_BY_DEFAULT = Set.of(AppliedPatches.COLLECT_DAILY_COINS,
-            AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN);
+            AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN, AppliedPatches.HIDE_SUPER_DEALS);
 
     private static volatile SharedPreferences preferences;
 
@@ -138,6 +138,10 @@ public final class PatchSettings {
 
     public static boolean removeBundleDeals() {
         return isFeatureEnabled(AppliedPatches.removeBundleDeals(), AppliedPatches.REMOVE_BUNDLE_DEALS);
+    }
+
+    public static boolean hideSuperDeals() {
+        return isFeatureEnabled(AppliedPatches.removeBundleDeals(), AppliedPatches.HIDE_SUPER_DEALS);
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")

@@ -36,7 +36,7 @@ private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/aliexpress/Pat
 private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/AppliedPatches;"
 private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/PatchesMenu;"
 
-private val ICON_NAMES = listOf("coins", "spin", "check_in", "promotions", "splash", "sponsored", "bundles", "images", "analytics", "updates", "reset", "back") +
+private val ICON_NAMES = listOf("coins", "spin", "check_in", "promotions", "splash", "sponsored", "bundles", "deals", "images", "analytics", "updates", "reset", "back") +
     FLOATING_BAR_ICONS + listOf("floating_navigation", "tune", "blur", "opacity", "labels", "choice", "bottom_navigation")
 
 internal fun markPatchApplied(key: String, patch: Patch) =

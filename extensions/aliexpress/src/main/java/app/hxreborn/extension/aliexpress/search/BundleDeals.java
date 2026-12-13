@@ -32,6 +32,10 @@ public final class BundleDeals {
 
     static final int NO_TILE = -1;
 
+    static final String BUNDLE_PAGE = "/ssr/300000512/";
+
+    static final String SUPER_DEALS_PAGE = "/ssr/300003081/";
+
     private static final Set<String> PRODUCT_LISTS = Set.of("content", "listItems", "cells");
 
     private static final String PRODUCT_ID = "productId";
@@ -41,8 +45,6 @@ public final class BundleDeals {
     private static final String CHANNEL_TYPE = "rainbowType";
 
     private static final String BUNDLE_CHANNEL = "channelProduct";
-
-    private static final String BUNDLE_PAGE = "/ssr/300000512/";
 
     private static final String FLOOR_LINK = "url";
 
@@ -75,13 +77,22 @@ public final class BundleDeals {
         if (orientation != HORIZONTAL || !(node instanceof TemplateNode row)) {
             return;
         }
-        int tile = homeTileIndex(row);
-        if (tile != NO_TILE && PatchSettings.removeBundleDeals()) {
+        if (PatchSettings.removeBundleDeals()) {
+            hideHomeTile(row, BUNDLE_PAGE);
+        }
+        if (PatchSettings.hideSuperDeals()) {
+            hideHomeTile(row, SUPER_DEALS_PAGE);
+        }
+    }
+
+    private static void hideHomeTile(TemplateNode row, String page) {
+        int tile = homeTileIndex(row, page);
+        if (tile != NO_TILE) {
             ((TemplateNode) row.patch_getChildren().get(tile)).patch_setVisibility(NODE_GONE);
         }
     }
 
-    static int homeTileIndex(TemplateNode row) {
+    static int homeTileIndex(TemplateNode row, String page) {
         List<?> cells = row.patch_getChildren();
         if (cells == null || cells.size() != ROW_CELL_COUNT) {
             return NO_TILE;
@@ -91,27 +102,27 @@ public final class BundleDeals {
                 return NO_TILE;
             }
         }
-        return bundleCellIndex(row.patch_getTemplateData());
+        return cellIndex(row.patch_getTemplateData(), page);
     }
 
-    static int bundleCellIndex(Map<String, Object> floor) {
+    static int cellIndex(Map<String, Object> floor, String page) {
         if (floor == null || !(floor.get(ROW_CELLS) instanceof List<?> cells) || cells.size() != ROW_CELL_COUNT) {
             return NO_TILE;
         }
-        boolean firstIsBundle = isBundleCell(cells.get(0));
-        if (firstIsBundle == isBundleCell(cells.get(1))) {
+        boolean firstLinksPage = linksTo(cells.get(0), page);
+        if (firstLinksPage == linksTo(cells.get(1), page)) {
             return NO_TILE;
         }
-        return firstIsBundle ? 0 : 1;
+        return firstLinksPage ? 0 : 1;
     }
 
-    private static boolean isBundleCell(Object cell) {
+    private static boolean linksTo(Object cell, String page) {
         if (!(cell instanceof Map<?, ?> cellData) || !(cellData.get(CELL_FIELDS) instanceof Map<?, ?> fields)) {
             return false;
         }
         for (Map.Entry<?, ?> field : fields.entrySet()) {
             if (field.getKey() instanceof String key && key.endsWith(CELL_LINK_SUFFIX)
-                    && field.getValue() instanceof String link && link.contains(BUNDLE_PAGE)) {
+                    && field.getValue() instanceof String link && link.contains(page)) {
                 return true;
             }
         }
