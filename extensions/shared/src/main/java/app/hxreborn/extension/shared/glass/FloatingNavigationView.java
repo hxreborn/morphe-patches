@@ -235,6 +235,10 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         return true;
     }
 
+    private static boolean isExpanded(View navigation) {
+        return false;
+    }
+
     private static int sourceId() {
         return 0;
     }
@@ -315,7 +319,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     @Override
     public boolean onPreDraw() {
         final View navigation = getChildAt(0);
-        if (navigation == null) {
+        if (navigation == null || isExpanded(navigation)) {
             return true;
         }
         moveBackgroundToTint(navigation);
@@ -433,7 +437,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         final View navigation = getChildAt(0);
-        if (!this.enabled || navigation == null) {
+        if (!this.enabled || navigation == null || isExpanded(navigation)) {
             super.onMeasure(widthMeasureSpec, heightMeasureSpec);
             return;
         }
@@ -576,7 +580,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     @Override
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
         final View navigation = getChildAt(0);
-        if (!this.enabled || navigation == null) {
+        if (!this.enabled || navigation == null || isExpanded(navigation)) {
             super.onLayout(changed, left, top, right, bottom);
             return;
         }
@@ -589,7 +593,8 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     @Override
     protected void dispatchDraw(Canvas canvas) {
         final View navigation = getChildAt(0);
-        if (!this.enabled || navigation == null || navigation.getWidth() <= 0 || navigation.getHeight() <= 0) {
+        if (!this.enabled || navigation == null || isExpanded(navigation) || navigation.getWidth() <= 0
+                || navigation.getHeight() <= 0) {
             super.dispatchDraw(canvas);
             return;
         }
@@ -732,6 +737,14 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         }
     }
 
+    public float capsuleRadius() {
+        return this.surface.cornerRadius();
+    }
+
+    public int accentTabColor() {
+        return this.accent;
+    }
+
     static ColorFilter tabTint(int color) {
         if (tintsTabsWithColorMatrix()) {
             return new ColorMatrixColorFilter(new float[] { 0f, 0f, 0f, 0f, Color.red(color), 0f, 0f, 0f, 0f,
@@ -746,7 +759,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     @Override
     public boolean onInterceptTouchEvent(MotionEvent event) {
-        if (!this.enabled) {
+        if (!this.enabled || isExpanded(getChildAt(0))) {
             return false;
         }
         switch (event.getActionMasked()) {
@@ -786,7 +799,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        if (!this.enabled) {
+        if (!this.enabled || isExpanded(getChildAt(0))) {
             return super.onTouchEvent(event);
         }
         switch (event.getActionMasked()) {

@@ -31,6 +31,8 @@ public final class PatchSettings {
 
     public static final String SUMMARIZE_MESSAGES_WITH_AI = "summarize_messages_with_ai";
 
+    public static final String FLOATING_NAVIGATION_BAR = "floating_navigation_bar";
+
     static final String KEEP_MESSAGES_UNREAD = "keep_messages_unread";
 
     static final String REMOVE_INBOX_ADS = "remove_inbox_ads";
@@ -116,6 +118,19 @@ public final class PatchSettings {
 
     public static boolean setSummarizeMessagesWithAi(boolean enabled) {
         return setEnabled(SUMMARIZE_MESSAGES_WITH_AI, enabled);
+    }
+
+    public static boolean floatingNavigationBar() {
+        return isEnabled(FLOATING_NAVIGATION_BAR);
+    }
+
+    public static boolean setFloatingNavigationBar(boolean enabled) {
+        return setEnabled(FLOATING_NAVIGATION_BAR, enabled);
+    }
+
+    public static SharedPreferences preferences(Context context) {
+        initialize(context);
+        return preferences;
     }
 
     static void updateUnreadShortcut(Context context) {

@@ -114,3 +114,8 @@ internal val sharedGlassNavigationExtensionPatch = patch {
     dependsOn(sharedDimensionsExtensionPatch, sharedNightModeExtensionPatch, sharedPatchesMenuExtensionPatch)
     extendWith("extensions/hxreborn/shared-glass-navigation.mpe")
 }
+
+internal val sharedGlassActionButtonExtensionPatch = patch {
+    dependsOn(sharedGlassNavigationExtensionPatch)
+    extendWith("extensions/hxreborn/shared-glass-action-button.mpe")
+}
