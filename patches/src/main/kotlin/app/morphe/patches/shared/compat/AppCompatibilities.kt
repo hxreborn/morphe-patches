@@ -207,7 +207,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "f9151fa206dddd75b42e90ac9443556645cbea9024eae1bf1b5e3e82eeafab14",
         ),
-        targets = listOf(AppTarget(version = "1.2.0", versionCode = 13, minSdk = 33)),
+        targets = listOf(
+            AppTarget(version = "1.2.0", versionCode = 13, minSdk = 33),
+            AppTarget(version = "1.3.0", versionCode = 14, minSdk = 33),
+        ),
     )
 
     val ATHAN = Compatibility(
