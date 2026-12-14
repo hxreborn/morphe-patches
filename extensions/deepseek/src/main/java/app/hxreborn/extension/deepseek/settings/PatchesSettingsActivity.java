@@ -67,6 +67,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String MODEL_SUGGESTIONS_ICON = "hx_deepseek_ic_chat_off";
 
+    private static final String THINKING_CODE_ICON = "hx_deepseek_ic_code";
+
     private final ConfirmationTouchGuard touchGuard = new ConfirmationTouchGuard();
 
     private SettingsStyle style;
@@ -150,6 +152,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addSwitchRow(chat, MODEL_SUGGESTIONS_ICON, PatchSettings.REMOVE_MODEL_SWITCH_SUGGESTIONS,
                     AppliedPatches.removeModelSwitchSuggestionsName(),
                     AppliedPatches.removeModelSwitchSuggestionsDescription(), RestartPolicy.LIVE);
+        }
+        if (AppliedPatches.thinkingCodeCopy()) {
+            addSwitchRow(chat, THINKING_CODE_ICON, PatchSettings.THINKING_CODE_COPY,
+                    AppliedPatches.thinkingCodeCopyName(), AppliedPatches.thinkingCodeCopyDescription(),
+                    RestartPolicy.REQUIRED);
         }
         if (AppliedPatches.customGreeting()) {
             addCustomGreetingRow(chat, this, this::refreshContent);

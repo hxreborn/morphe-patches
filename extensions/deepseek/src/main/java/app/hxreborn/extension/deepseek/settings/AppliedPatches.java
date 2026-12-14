@@ -102,6 +102,18 @@ public final class AppliedPatches {
         return metadata("amoledTheme", true);
     }
 
+    public static boolean thinkingCodeCopy() {
+        return metadata("thinkingCodeCopy", false) != null;
+    }
+
+    public static String thinkingCodeCopyName() {
+        return metadata("thinkingCodeCopy", false);
+    }
+
+    public static String thinkingCodeCopyDescription() {
+        return metadata("thinkingCodeCopy", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

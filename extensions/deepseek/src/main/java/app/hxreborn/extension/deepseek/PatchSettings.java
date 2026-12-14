@@ -41,6 +41,8 @@ public final class PatchSettings {
 
     public static final String REMOVE_MODEL_SWITCH_SUGGESTIONS = "remove_model_switch_suggestions";
 
+    public static final String THINKING_CODE_COPY = "thinking_code_copy";
+
     public static final String CUSTOM_GREETING = "custom_greeting";
 
     public static final String AMOLED_THEME = "amoled_theme";
@@ -104,6 +106,10 @@ public final class PatchSettings {
 
     public static boolean removeModelSwitchSuggestions() {
         return AppliedPatches.removeModelSwitchSuggestions() && isEnabled(REMOVE_MODEL_SWITCH_SUGGESTIONS);
+    }
+
+    public static boolean thinkingCodeCopy() {
+        return AppliedPatches.thinkingCodeCopy() && isEnabled(THINKING_CODE_COPY);
     }
 
     public static boolean amoledTheme() {
