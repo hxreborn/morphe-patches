@@ -61,3 +61,7 @@ internal val deepseekStatisticsExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWith("extensions/hxreborn/deepseek-statistics.mpe")
 }
+internal val deepseekBubbleExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/deepseek-bubble.mpe")
+}

@@ -73,4 +73,12 @@
   <string name="hx_deepseek_statistics_unreadable">Couldn\'t read the chat database. Try again</string>
   <string name="hx_deepseek_statistics_local_only">Counted on this device. Nothing is uploaded</string>
   <string name="hx_patch_description_show_chat_statistics">Counts chats, messages, text</string>
+  <string name="hx_deepseek_bubble_default">Default</string>
+  <string name="hx_deepseek_bubble_light">Light</string>
+  <string name="hx_deepseek_bubble_dark">Dark</string>
+  <string name="hx_deepseek_bubble_light_label">Light theme</string>
+  <string name="hx_deepseek_bubble_dark_label">Dark theme</string>
+  <string name="hx_deepseek_bubble_invalid">Use six hex digits like 1B5E20</string>
+  <string name="hx_deepseek_bubble_clear">Clear</string>
+  <string name="hx_patch_description_custom_user_message_color">Recolors your message bubbles</string>
 </resources>

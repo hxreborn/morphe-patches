@@ -246,6 +246,18 @@ public final class AppliedPatches {
         return metadata("chatStatistics", true);
     }
 
+    public static boolean customUserMessageColor() {
+        return metadata("customUserMessageColor", false) != null;
+    }
+
+    public static String customUserMessageColorName() {
+        return metadata("customUserMessageColor", false);
+    }
+
+    public static String customUserMessageColorDescription() {
+        return metadata("customUserMessageColor", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

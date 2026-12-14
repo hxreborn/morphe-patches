@@ -169,6 +169,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     AppliedPatches.loginScreenPatchesButtonName(), AppliedPatches.loginScreenPatchesButtonDescription(),
                     RestartPolicy.LIVE);
         }
+        if (AppliedPatches.customUserMessageColor()) {
+            addUserBubbleColorRow(appearance, this, this::refreshContent);
+        }
         LinearLayout chat = this.rows.card();
         if (AppliedPatches.removeModelSwitchSuggestions()) {
             addSwitchRow(chat, MODEL_SUGGESTIONS_ICON, PatchSettings.REMOVE_MODEL_SWITCH_SUGGESTIONS,
@@ -284,6 +287,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void addChatStatisticsRow(LinearLayout card, PatchesMenuScreen menu) {
+    }
+
+    private static void addUserBubbleColorRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
     }
 
     @Override

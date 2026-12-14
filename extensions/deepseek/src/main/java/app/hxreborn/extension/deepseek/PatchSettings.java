@@ -62,6 +62,9 @@ public final class PatchSettings {
     public static final String LOGIN_SCREEN_BUTTON = "login_screen_button";
     public static final String ATTACH_LONG_PASTED_TEXT = "attach_long_pasted_text";
     public static final String COPY_REPLY_AS_MARKDOWN = "copy_reply_as_markdown";
+    public static final String USER_BUBBLE_COLOR_LIGHT = "user_bubble_color_light";
+
+    public static final String USER_BUBBLE_COLOR_DARK = "user_bubble_color_dark";
 
     private static volatile SharedPreferences preferences;
 
@@ -111,6 +114,13 @@ public final class PatchSettings {
     public static boolean setText(String key, String value) {
         SharedPreferences saved = preferences;
         return (saved != null) && saved.edit().putString(key, value).commit();
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static boolean setTexts(String firstKey, String firstValue, String secondKey, String secondValue) {
+        SharedPreferences saved = preferences;
+        return (saved != null)
+                && saved.edit().putString(firstKey, firstValue).putString(secondKey, secondValue).commit();
     }
 
     @SuppressLint("ApplySharedPref")
