@@ -94,3 +94,8 @@ internal val deepseekAvatarExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch, sharedPatchesSavedDataExtensionPatch)
     extendWith("extensions/hxreborn/deepseek-avatar.mpe")
 }
+
+internal val deepseekBehaviorExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/deepseek-behavior.mpe")
+}

@@ -378,6 +378,18 @@ public final class AppliedPatches {
         return metadata("chatWallpaper", true);
     }
 
+    public static boolean chatBehaviorOptions() {
+        return metadata("chatBehaviorOptions", false) != null;
+    }
+
+    public static String chatBehaviorOptionsName() {
+        return metadata("chatBehaviorOptions", false);
+    }
+
+    public static String chatBehaviorOptionsDescription() {
+        return metadata("chatBehaviorOptions", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

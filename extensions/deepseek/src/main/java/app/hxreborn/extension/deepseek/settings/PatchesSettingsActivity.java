@@ -315,6 +315,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.customGreeting()) {
             addCustomGreetingRow(chat, this, this::refreshContent);
         }
+        if (AppliedPatches.chatBehaviorOptions()) {
+            addChatBehaviorRows(chat, this, this::refreshContent);
+        }
         LinearLayout voice = this.rows.card();
         if (AppliedPatches.voiceRecordingTiming()) {
             addVoiceRows(voice, this, this::refreshContent);
@@ -398,6 +401,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void addCustomAccentRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
+    }
+
+    private static void addChatBehaviorRows(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
     }
 
     private static void addVoiceRows(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
