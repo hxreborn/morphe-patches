@@ -18,4 +18,8 @@
   <string name="hx_patch_description_show_standard_home_greeting">Shows the default chat heading</string>
   <string name="hx_patch_name_remove_attachment_prompt_suggestions">Remove attachment suggestions</string>
   <string name="hx_patch_description_remove_attachment_prompt_suggestions">Removes attachment suggestions</string>
+  <string name="hx_deepseek_section_storage">Storage</string>
+  <string name="hx_deepseek_cache_off">Off</string>
+  <string name="hx_deepseek_cache_days">%1$d days</string>
+  <string name="hx_patch_description_clear_old_cached_images">Deletes cached images by age</string>
 </resources>

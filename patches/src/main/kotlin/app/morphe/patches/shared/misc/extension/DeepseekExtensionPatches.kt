@@ -30,3 +30,8 @@ internal val deepseekGreetingExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWith("extensions/hxreborn/deepseek-greeting.mpe")
 }
+
+internal val deepseekCacheExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/deepseek-cache.mpe")
+}

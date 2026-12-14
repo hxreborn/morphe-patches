@@ -1,0 +1,4 @@
+app/hxreborn/extension/deepseek/cache/CacheAge
+app/hxreborn/extension/deepseek/cache/CacheCleanup
+app/hxreborn/extension/deepseek/cache/CacheRow
+app/hxreborn/extension/deepseek/cache/StaleFiles

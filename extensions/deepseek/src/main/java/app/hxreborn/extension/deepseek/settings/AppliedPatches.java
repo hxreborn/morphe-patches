@@ -138,6 +138,18 @@ public final class AppliedPatches {
         return metadata("thinkingCodeCopy", true);
     }
 
+    public static boolean clearOldCachedImages() {
+        return metadata("clearOldCachedImages", false) != null;
+    }
+
+    public static String clearOldCachedImagesName() {
+        return metadata("clearOldCachedImages", false);
+    }
+
+    public static String clearOldCachedImagesDescription() {
+        return metadata("clearOldCachedImages", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

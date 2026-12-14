@@ -65,6 +65,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String CHAT_SECTION = "Chat";
 
+    private static final String STORAGE_SECTION = "Storage";
+
     private static final String MODEL_SUGGESTIONS_ICON = "hx_deepseek_ic_chat_off";
 
     private static final String THINKING_CODE_ICON = "hx_deepseek_ic_code";
@@ -191,11 +193,17 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     AppliedPatches.disableUpdatePromptsName(), AppliedPatches.disableUpdatePromptsDescription(),
                     RestartPolicy.LIVE);
         }
+        LinearLayout storage = this.rows.card();
+        if (AppliedPatches.clearOldCachedImages()) {
+            addCacheRow(storage, this, this::refreshContent);
+        }
         addSection(column, CHAT_SECTION, chat);
         addSection(column, APPEARANCE_SECTION, appearance);
         addSection(column, PRIVACY_SECTION, privacy);
+        addSection(column, STORAGE_SECTION, storage);
         addSection(column, UPDATES_SECTION, updates);
-        if (chat.getChildCount() + appearance.getChildCount() + privacy.getChildCount() + updates.getChildCount() > 0) {
+        if (chat.getChildCount() + appearance.getChildCount() + privacy.getChildCount() + storage.getChildCount()
+                + updates.getChildCount() > 0) {
             column.addView(this.rows.resetButton(this::confirmReset));
         }
 
@@ -219,6 +227,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void addCustomGreetingRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
+    }
+
+    private static void addCacheRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
     }
 
     @Override

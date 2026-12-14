@@ -51,6 +51,10 @@ public final class PatchSettings {
 
     public static final String AMOLED_THEME = "amoled_theme";
 
+    public static final String CACHE_CLEANUP_DAYS = "cache_cleanup_days";
+
+    public static final String CACHE_LAST_CLEANUP = "cache_last_cleanup";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -77,6 +81,17 @@ public final class PatchSettings {
     public static boolean setEnabled(String key, boolean enabled) {
         SharedPreferences saved = preferences;
         return (saved != null) && saved.edit().putBoolean(key, enabled).commit();
+    }
+
+    public static int integer(String key, int fallback) {
+        SharedPreferences saved = preferences;
+        return (saved != null) ? saved.getInt(key, fallback) : fallback;
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static boolean setInteger(String key, int value) {
+        SharedPreferences saved = preferences;
+        return (saved != null) && saved.edit().putInt(key, value).commit();
     }
 
     public static String text(String key) {
