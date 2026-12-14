@@ -6,6 +6,7 @@ package app.morphe.patches.audible.startup
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation
+import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
@@ -21,7 +22,11 @@ internal object NextActivityRouterFingerprint : Fingerprint(
     filters = listOf(
         methodCall(definingClass = "Ljava/lang/String;", name = "toLowerCase"),
         opcode(Opcode.SPARSE_SWITCH, InstructionLocation.MatchAfterWithin(ACTION_SWITCH_WINDOW)),
-        opcode(Opcode.MOVE, InstructionLocation.MatchAfterImmediately()),
+        anyInstruction(
+            opcode(Opcode.MOVE),
+            opcode(Opcode.CONST_4),
+            location = InstructionLocation.MatchAfterImmediately(),
+        ),
         string("my_library"),
         opcode(Opcode.PACKED_SWITCH),
     ),
