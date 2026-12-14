@@ -124,6 +124,10 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_palette.xml",
                         "hx_deepseek_ic_training_off.xml",
                         "hx_deepseek_ic_login_button.xml",
+                        "hx_deepseek_ic_touch.xml",
+                        "hx_deepseek_ic_timer.xml",
+                        "hx_deepseek_ic_mic_off.xml",
+                        "hx_deepseek_ic_graphic_eq.xml",
                     ),
                 )
             }

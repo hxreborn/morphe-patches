@@ -45,3 +45,7 @@ internal val deepseekTrainingExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWith("extensions/hxreborn/deepseek-training.mpe")
 }
+internal val deepseekVoiceExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/deepseek-voice.mpe")
+}

@@ -37,4 +37,19 @@
   <string name="hx_patch_description_continue_paused_replies_automatically">Taps Continue on paused replies</string>
   <string name="hx_deepseek_login_entry_label">Patches</string>
   <string name="hx_patch_description_open_patches_from_sign_in">Adds a Patches sign-in button</string>
+  <string name="hx_deepseek_section_voice_input">Voice input</string>
+  <string name="hx_deepseek_voice_default">App default</string>
+  <string name="hx_deepseek_voice_off">Off</string>
+  <string name="hx_deepseek_voice_milliseconds">%1$d ms</string>
+  <string name="hx_deepseek_voice_seconds">%1$d s</string>
+  <string name="hx_deepseek_voice_kilobits">%1$d kbps</string>
+  <string name="hx_deepseek_voice_hold_title">Press-and-hold time</string>
+  <string name="hx_deepseek_voice_hold_description">Hold time on the input field</string>
+  <string name="hx_deepseek_voice_release_title">Record after release</string>
+  <string name="hx_deepseek_voice_release_description">Keep recording after release</string>
+  <string name="hx_deepseek_voice_silent_title">Silent microphone timeout</string>
+  <string name="hx_deepseek_voice_silent_description">Wait before no sound error</string>
+  <string name="hx_deepseek_voice_bitrate_title">Voice upload bitrate</string>
+  <string name="hx_deepseek_voice_bitrate_description">Bitrate of the voice upload</string>
+  <string name="hx_patch_description_voice_input_timing_and_bitrate">Hold, release, silence, bitrate</string>
 </resources>

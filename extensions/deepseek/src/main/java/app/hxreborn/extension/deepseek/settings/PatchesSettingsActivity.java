@@ -62,6 +62,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static final String APPEARANCE_ICON = "hx_deepseek_ic_dark_mode";
 
     private static final String LOGIN_BUTTON_ICON = "hx_deepseek_ic_login_button";
+    private static final String VOICE_SECTION = "Voice input";
 
     private static final String UPDATES_SECTION = "Updates";
 
@@ -194,6 +195,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.customGreeting()) {
             addCustomGreetingRow(chat, this, this::refreshContent);
         }
+        LinearLayout voice = this.rows.card();
+        if (AppliedPatches.voiceRecordingTiming()) {
+            addVoiceRows(voice, this, this::refreshContent);
+        }
         LinearLayout privacy = this.rows.card();
         if (AppliedPatches.disableRootChecks()) {
             addSwitchRow(privacy, ROOT_CHECKS_ICON, PatchSettings.DISABLE_ROOT_CHECKS,
@@ -220,12 +225,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addCacheRow(storage, this, this::refreshContent);
         }
         addSection(column, CHAT_SECTION, chat);
+        addSection(column, VOICE_SECTION, voice);
         addSection(column, APPEARANCE_SECTION, appearance);
         addSection(column, PRIVACY_SECTION, privacy);
         addSection(column, STORAGE_SECTION, storage);
         addSection(column, UPDATES_SECTION, updates);
-        if (chat.getChildCount() + appearance.getChildCount() + privacy.getChildCount() + storage.getChildCount()
-                + updates.getChildCount() > 0) {
+        if (chat.getChildCount() + voice.getChildCount() + appearance.getChildCount() + privacy.getChildCount()
+                + storage.getChildCount() + updates.getChildCount() > 0) {
             column.addView(this.rows.resetButton(this::confirmReset));
         }
 
@@ -255,6 +261,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void addCustomAccentRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
+    }
+
+    private static void addVoiceRows(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
     }
 
     @Override

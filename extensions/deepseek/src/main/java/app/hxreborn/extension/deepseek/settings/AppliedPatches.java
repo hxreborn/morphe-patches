@@ -198,6 +198,18 @@ public final class AppliedPatches {
         return metadata("loginScreenPatchesButton", true);
     }
 
+    public static boolean voiceRecordingTiming() {
+        return metadata("voiceRecordingTiming", false) != null;
+    }
+
+    public static String voiceRecordingTimingName() {
+        return metadata("voiceRecordingTiming", false);
+    }
+
+    public static String voiceRecordingTimingDescription() {
+        return metadata("voiceRecordingTiming", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

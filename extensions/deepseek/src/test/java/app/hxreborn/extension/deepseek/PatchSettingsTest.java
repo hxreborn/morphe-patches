@@ -142,6 +142,32 @@ public final class PatchSettingsTest {
     }
 
     @Test
+    public void returnTheFallbackForAMissingNumber() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertEquals(-1, PatchSettings.integer(UNKNOWN_KEY, -1));
+    }
+
+    @Test
+    public void keepASavedNumberAcrossInitializing() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        Assert.assertTrue(PatchSettings.setInteger(UNKNOWN_KEY, 0));
+
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertEquals(0, PatchSettings.integer(UNKNOWN_KEY, -1));
+    }
+
+    @Test
+    public void forgetASavedNumberAfterReset() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setInteger(UNKNOWN_KEY, 250);
+        PatchSettings.resetToDefaults();
+
+        Assert.assertEquals(-1, PatchSettings.integer(UNKNOWN_KEY, -1));
+    }
+
+    @Test
     public void runTheUpdateCheckWhenThePatchIsNotApplied() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
 
