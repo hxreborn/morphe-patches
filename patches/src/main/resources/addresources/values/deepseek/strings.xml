@@ -16,4 +16,6 @@
   <string name="hx_patch_name_show_copy_button_on_code_in_reasoning">Copy button on reasoning code</string>
   <string name="hx_patch_description_show_copy_button_on_code_in_reasoning">Adds label, Copy, full screen</string>
   <string name="hx_patch_description_show_standard_home_greeting">Shows the default chat heading</string>
+  <string name="hx_patch_name_remove_attachment_prompt_suggestions">Remove attachment suggestions</string>
+  <string name="hx_patch_description_remove_attachment_prompt_suggestions">Removes attachment suggestions</string>
 </resources>

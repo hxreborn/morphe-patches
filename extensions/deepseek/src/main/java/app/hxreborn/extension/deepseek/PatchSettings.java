@@ -43,6 +43,8 @@ public final class PatchSettings {
 
     public static final String THINKING_CODE_COPY = "thinking_code_copy";
 
+    public static final String REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS = "remove_attachment_prompt_suggestions";
+
     public static final String CUSTOM_GREETING = "custom_greeting";
 
     public static final String STANDARD_HOME_GREETING = "standard_home_greeting";
@@ -116,6 +118,10 @@ public final class PatchSettings {
 
     public static boolean standardHomeGreeting() {
         return AppliedPatches.standardHomeGreeting() && isEnabled(STANDARD_HOME_GREETING);
+    }
+
+    public static boolean removeAttachmentPromptSuggestions() {
+        return AppliedPatches.removeAttachmentPromptSuggestions() && isEnabled(REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS);
     }
 
     public static boolean amoledTheme() {

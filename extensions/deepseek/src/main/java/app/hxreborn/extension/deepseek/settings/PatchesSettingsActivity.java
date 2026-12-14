@@ -71,6 +71,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String STANDARD_GREETING_ICON = "hx_deepseek_ic_greeting";
 
+    private static final String ATTACHMENT_SUGGESTIONS_ICON = "hx_deepseek_ic_attachment_off";
+
     private final ConfirmationTouchGuard touchGuard = new ConfirmationTouchGuard();
 
     private SettingsStyle style;
@@ -164,6 +166,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addSwitchRow(chat, STANDARD_GREETING_ICON, PatchSettings.STANDARD_HOME_GREETING,
                     AppliedPatches.standardHomeGreetingName(), AppliedPatches.standardHomeGreetingDescription(),
                     RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.removeAttachmentPromptSuggestions()) {
+            addSwitchRow(chat, ATTACHMENT_SUGGESTIONS_ICON, PatchSettings.REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS,
+                    AppliedPatches.removeAttachmentPromptSuggestionsName(),
+                    AppliedPatches.removeAttachmentPromptSuggestionsDescription(), RestartPolicy.LIVE);
         }
         if (AppliedPatches.customGreeting()) {
             addCustomGreetingRow(chat, this, this::refreshContent);

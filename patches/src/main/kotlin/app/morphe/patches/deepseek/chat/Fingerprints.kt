@@ -33,3 +33,19 @@ internal object AssistantThinkingItemFingerprint : Fingerprint(
         ),
     ),
 )
+
+internal object PromptTemplateSectionFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "V",
+    parameters = listOf("L", "L", "L", "Ljava/lang/String;", "L", "L", "Z", "J", "L", "L", "I", "I"),
+    filters = listOf(
+        string(
+            "com.deepseek.chat.ui.pages.chat.session.input.prompt.PromptTemplateSection (PromptTemplateSection.kt:",
+            StringComparisonType.STARTS_WITH,
+        ),
+        string(
+            "com.deepseek.chat.ui.pages.chat.session.input.prompt.rememberPromptTemplateSectionState (",
+            StringComparisonType.STARTS_WITH,
+        ),
+    ),
+)

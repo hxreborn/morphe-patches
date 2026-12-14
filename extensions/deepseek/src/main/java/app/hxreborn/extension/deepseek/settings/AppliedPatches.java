@@ -78,6 +78,18 @@ public final class AppliedPatches {
         return metadata("removeModelSwitchSuggestions", true);
     }
 
+    public static boolean removeAttachmentPromptSuggestions() {
+        return metadata("removeAttachmentPromptSuggestions", false) != null;
+    }
+
+    public static String removeAttachmentPromptSuggestionsName() {
+        return metadata("removeAttachmentPromptSuggestions", false);
+    }
+
+    public static String removeAttachmentPromptSuggestionsDescription() {
+        return metadata("removeAttachmentPromptSuggestions", true);
+    }
+
     public static boolean customGreeting() {
         return metadata("customGreeting", false) != null;
     }
