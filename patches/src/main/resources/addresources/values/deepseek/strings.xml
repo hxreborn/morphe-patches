@@ -8,4 +8,7 @@
   <string name="hx_patch_description_disable_tracking">Stops analytics and telemetry</string>
   <string name="hx_deepseek_section_chat">Chat</string>
   <string name="hx_patch_description_remove_model_switch_suggestions">Removes model switch banners</string>
+  <string name="hx_deepseek_greeting_hint">Enter a greeting</string>
+  <string name="hx_deepseek_greeting_unset">Not set</string>
+  <string name="hx_patch_description_custom_home_greeting">Replaces the home greeting</string>
 </resources>

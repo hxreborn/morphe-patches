@@ -78,6 +78,18 @@ public final class AppliedPatches {
         return metadata("removeModelSwitchSuggestions", true);
     }
 
+    public static boolean customGreeting() {
+        return metadata("customGreeting", false) != null;
+    }
+
+    public static String customGreetingName() {
+        return metadata("customGreeting", false);
+    }
+
+    public static String customGreetingDescription() {
+        return metadata("customGreeting", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

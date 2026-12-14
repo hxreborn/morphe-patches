@@ -38,6 +38,7 @@ import android.widget.ScrollView;
 import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
@@ -141,6 +142,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     AppliedPatches.removeModelSwitchSuggestionsName(),
                     AppliedPatches.removeModelSwitchSuggestionsDescription(), RestartPolicy.LIVE);
         }
+        if (AppliedPatches.customGreeting()) {
+            addCustomGreetingRow(chat, this, this::refreshContent);
+        }
         LinearLayout privacy = this.rows.card();
         if (AppliedPatches.disableRootChecks()) {
             addSwitchRow(privacy, ROOT_CHECKS_ICON, PatchSettings.DISABLE_ROOT_CHECKS,
@@ -181,6 +185,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         this.rows.savedPatchSwitchRow(card, icon, name, MenuStrings.patchDescription(this, name, description),
                 PatchSettings.isEnabled(key), setting(key, policy, () -> PatchSettings.isEnabled(key)),
                 (enabled) -> PatchSettings.setEnabled(key, enabled));
+    }
+
+    private static void addCustomGreetingRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
     }
 
     @Override

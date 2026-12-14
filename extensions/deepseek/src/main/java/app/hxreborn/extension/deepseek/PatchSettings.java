@@ -41,6 +41,8 @@ public final class PatchSettings {
 
     public static final String REMOVE_MODEL_SWITCH_SUGGESTIONS = "remove_model_switch_suggestions";
 
+    public static final String CUSTOM_GREETING = "custom_greeting";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -67,6 +69,17 @@ public final class PatchSettings {
     public static boolean setEnabled(String key, boolean enabled) {
         SharedPreferences saved = preferences;
         return (saved != null) && saved.edit().putBoolean(key, enabled).commit();
+    }
+
+    public static String text(String key) {
+        SharedPreferences saved = preferences;
+        return (saved != null) ? saved.getString(key, "") : "";
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static boolean setText(String key, String value) {
+        SharedPreferences saved = preferences;
+        return (saved != null) && saved.edit().putString(key, value).commit();
     }
 
     @SuppressLint("ApplySharedPref")
