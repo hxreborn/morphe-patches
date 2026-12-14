@@ -5,3 +5,10 @@ app/hxreborn/extension/deepseek/chat/menu/MenuClick
 app/hxreborn/extension/deepseek/chat/menu/MenuRow
 app/hxreborn/extension/deepseek/chat/menu/MessageMenu
 app/hxreborn/extension/deepseek/chat/menu/IdentityKey
+app/hxreborn/extension/deepseek/chat/menu/DetailsRow
+app/hxreborn/extension/deepseek/chat/menu/DetailsDialog
+app/hxreborn/extension/deepseek/chat/menu/DetailLine
+app/hxreborn/extension/deepseek/chat/menu/DetailLabels
+app/hxreborn/extension/deepseek/chat/menu/MessageFacts
+app/hxreborn/extension/deepseek/chat/menu/HostMessage
+app/hxreborn/extension/deepseek/chat/menu/ClipboardCopy

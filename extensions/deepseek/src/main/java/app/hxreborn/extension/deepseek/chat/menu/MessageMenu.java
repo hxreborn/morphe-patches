@@ -27,13 +27,22 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import android.content.Context;
+
+import app.hxreborn.extension.deepseek.PatchSettings;
+
 @SuppressWarnings("unused")
 public final class MessageMenu {
 
-    private static final List<MenuRow> ASSISTANT_ROWS = Collections
-        .unmodifiableList(Arrays.<MenuRow>asList(new MarkdownCopyRow()));
+    private static final String STRING_TYPE = "string";
 
-    private static final List<MenuRow> USER_ROWS = Collections.emptyList();
+    private static final MenuRow DETAILS = new DetailsRow();
+
+    private static final List<MenuRow> ASSISTANT_ROWS = Collections
+        .unmodifiableList(Arrays.<MenuRow>asList(new MarkdownCopyRow(), DETAILS));
+
+    private static final List<MenuRow> USER_ROWS = Collections
+        .unmodifiableList(Arrays.<MenuRow>asList(DETAILS));
 
     private static final Map<IdentityKey, Map<MenuRow, Object>> ITEMS = new HashMap<>();
 
@@ -67,6 +76,14 @@ public final class MessageMenu {
 
     static Object item(Object icon, int labelResource, Object message, Object session, MenuAction action) {
         return hostItem(icon, labelResource, new MenuClick(message, session, action));
+    }
+
+    static int labelResource(String name) {
+        Context context = PatchSettings.applicationContext();
+        if (context == null) {
+            return 0;
+        }
+        return context.getResources().getIdentifier(name, STRING_TYPE, context.getPackageName());
     }
 
     static Object copyIcon() {

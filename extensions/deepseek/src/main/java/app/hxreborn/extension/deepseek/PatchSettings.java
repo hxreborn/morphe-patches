@@ -24,6 +24,7 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import app.hxreborn.extension.deepseek.host.ForegroundActivity;
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
 
 @SuppressWarnings("unused")
@@ -73,6 +74,8 @@ public final class PatchSettings {
 
     public static final String WHALE_SPIN_SPEED = "whale_spin_speed";
 
+    public static final String MESSAGE_DETAILS = "message_details";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -86,6 +89,9 @@ public final class PatchSettings {
         preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
         Context application = context.getApplicationContext();
         applicationContext = (application != null) ? application : context;
+        if (AppliedPatches.messageDetails()) {
+            ForegroundActivity.register(applicationContext);
+        }
     }
 
     public static void pause() {
@@ -217,6 +223,10 @@ public final class PatchSettings {
 
     public static boolean spinHomeWhale() {
         return AppliedPatches.spinHomeWhale() && active(SPIN_HOME_WHALE);
+    }
+
+    public static boolean messageDetails() {
+        return AppliedPatches.messageDetails() && active(MESSAGE_DETAILS);
     }
 
 }

@@ -15,3 +15,5 @@ app/hxreborn/extension/deepseek/settings/PatchesSettingsActivity$1
 app/hxreborn/extension/deepseek/settings/SettingsRows
 app/hxreborn/extension/deepseek/settings/SettingsStyle
 app/hxreborn/extension/deepseek/settings/StatusStrip
+app/hxreborn/extension/deepseek/host/ForegroundActivity
+app/hxreborn/extension/deepseek/host/ForegroundCallbacks

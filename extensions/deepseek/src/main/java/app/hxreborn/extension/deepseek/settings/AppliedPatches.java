@@ -306,6 +306,18 @@ public final class AppliedPatches {
         return metadata("spinHomeWhale", true);
     }
 
+    public static boolean messageDetails() {
+        return metadata("messageDetails", false) != null;
+    }
+
+    public static String messageDetailsName() {
+        return metadata("messageDetails", false);
+    }
+
+    public static String messageDetailsDescription() {
+        return metadata("messageDetails", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

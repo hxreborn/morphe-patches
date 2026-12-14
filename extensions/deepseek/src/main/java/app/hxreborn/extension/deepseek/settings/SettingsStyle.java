@@ -22,9 +22,9 @@ package app.hxreborn.extension.deepseek.settings;
 
 import android.content.Context;
 
-final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
+public final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
-    SettingsStyle(Context context) {
+    public SettingsStyle(Context context) {
         this(context, MenuPalette.read(context));
     }
 

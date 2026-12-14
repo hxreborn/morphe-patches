@@ -137,6 +137,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_apps.xml",
                         "hx_deepseek_ic_whale_spin.xml",
                         "hx_deepseek_ic_speed.xml",
+                        "hx_deepseek_ic_message_details.xml",
                     ),
                 )
             }

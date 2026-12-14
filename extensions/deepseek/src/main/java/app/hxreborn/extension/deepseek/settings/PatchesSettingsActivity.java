@@ -88,6 +88,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static final String COPY_MARKDOWN_ICON = "hx_deepseek_ic_copy_markdown";
     private static final String SWIPE_ICON = "hx_deepseek_ic_swipe";
 
+    private static final String MESSAGE_DETAILS_ICON = "hx_deepseek_ic_message_details";
+
     private final ConfirmationTouchGuard touchGuard = new ConfirmationTouchGuard();
 
     private SettingsStyle style;
@@ -221,6 +223,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.swipeToOpenSettings()) {
             addSwitchRow(chat, SWIPE_ICON, PatchSettings.SWIPE_TO_SETTINGS, AppliedPatches.swipeToOpenSettingsName(),
                     AppliedPatches.swipeToOpenSettingsDescription(), RestartPolicy.LIVE);
+        }
+        if (AppliedPatches.messageDetails()) {
+            addSwitchRow(chat, MESSAGE_DETAILS_ICON, PatchSettings.MESSAGE_DETAILS,
+                    AppliedPatches.messageDetailsName(), AppliedPatches.messageDetailsDescription(),
+                    RestartPolicy.REQUIRED);
         }
         if (AppliedPatches.customGreeting()) {
             addCustomGreetingRow(chat, this, this::refreshContent);

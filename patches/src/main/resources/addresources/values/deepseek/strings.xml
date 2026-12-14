@@ -98,4 +98,21 @@
   <string name="hx_deepseek_whale_speed_medium">Medium</string>
   <string name="hx_deepseek_whale_speed_fast">Fast</string>
   <string name="hx_patch_description_spinning_home_whale_logo">Spins the chat home whale</string>
+  <string name="hx_deepseek_message_details">Details</string>
+  <string name="hx_deepseek_details_sent">Sent</string>
+  <string name="hx_deepseek_details_id">Message ID</string>
+  <string name="hx_deepseek_details_parent">Parent ID</string>
+  <string name="hx_deepseek_details_role">Role</string>
+  <string name="hx_deepseek_details_status">Status</string>
+  <string name="hx_deepseek_details_thinking">Thinking</string>
+  <string name="hx_deepseek_details_tokens">Tokens</string>
+  <string name="hx_deepseek_details_yes">Yes</string>
+  <string name="hx_deepseek_details_no">No</string>
+  <string name="hx_deepseek_details_pending">Pending</string>
+  <string name="hx_deepseek_details_none">None</string>
+  <string name="hx_deepseek_details_unknown">Unknown</string>
+  <string name="hx_deepseek_details_copy">Copy</string>
+  <string name="hx_deepseek_details_close">Close</string>
+  <string name="hx_deepseek_details_copied">Copied details</string>
+  <string name="hx_patch_description_show_message_details">Details row in message menu</string>
 </resources>

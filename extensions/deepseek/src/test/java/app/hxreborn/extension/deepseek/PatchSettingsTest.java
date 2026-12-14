@@ -420,9 +420,38 @@ public final class PatchSettingsTest {
         return (value instanceof Boolean) ? (Boolean) value : !((String) value).isEmpty();
     }
 
+    @Test
+    public void keepMessageDetailsOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.messageDetails());
+    }
+
+    @Test
+    @Config(shadows = AppliedMessageDetails.class)
+    public void addMessageDetailsWhenThePatchIsApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.messageDetails());
+    }
+
+    @Test
+    @Config(shadows = AppliedMessageDetails.class)
+    public void removeMessageDetailsWhenTheSwitchIsOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.MESSAGE_DETAILS, false);
+
+        Assert.assertFalse(PatchSettings.messageDetails());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedEveryPatch {
+
+        @Implementation
+        protected static boolean messageDetails() {
+            return true;
+        }
 
         @Implementation
         protected static boolean spinHomeWhale() {
@@ -501,6 +530,17 @@ public final class PatchSettingsTest {
 
         @Implementation
         protected static boolean swipeToOpenSettings() {
+            return true;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedMessageDetails {
+
+        @Implementation
+        protected static boolean messageDetails() {
             return true;
         }
 

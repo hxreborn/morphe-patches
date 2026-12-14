@@ -12,6 +12,7 @@ internal val deepseekSettingsExtensionPatch = patch {
         sharedHostedComponentsExtensionPatch,
         sharedNightModeExtensionPatch,
         sharedDimensionsExtensionPatch,
+        sharedActivityCallbacksAdapterExtensionPatch,
     )
     extendWith("extensions/hxreborn/deepseek-settings.mpe")
 }

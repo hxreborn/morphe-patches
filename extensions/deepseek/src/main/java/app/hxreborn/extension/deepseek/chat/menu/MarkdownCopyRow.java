@@ -35,8 +35,6 @@ final class MarkdownCopyRow implements MenuRow {
 
     private static final String LABEL_RESOURCE = "hx_deepseek_copy_markdown";
 
-    private static final String STRING_TYPE = "string";
-
     private static final String COPIED_MESSAGE = "hx_deepseek_copied_markdown";
 
     private static final String COPIED_TEXT = "Copied as Markdown";
@@ -48,11 +46,7 @@ final class MarkdownCopyRow implements MenuRow {
 
     @Override
     public Object item(Object message, Object session) {
-        Context context = PatchSettings.applicationContext();
-        if (context == null) {
-            return null;
-        }
-        int label = context.getResources().getIdentifier(LABEL_RESOURCE, STRING_TYPE, context.getPackageName());
+        int label = MessageMenu.labelResource(LABEL_RESOURCE);
         if (label == 0) {
             return null;
         }
