@@ -39,17 +39,26 @@ public final class DocumentRequest extends Fragment {
 
     private DocumentReceiver receiver;
 
-    static void create(Activity activity, String mimeType, String fileName, DocumentReceiver receiver) {
-        start(activity,
-                new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                    .setType(mimeType)
-                    .putExtra(Intent.EXTRA_TITLE, fileName),
-                receiver);
+    public static void create(Activity activity, String mimeType, String fileName, DocumentReceiver receiver) {
+        start(activity, createIntent(mimeType, fileName), receiver);
     }
 
     static void open(Activity activity, DocumentReceiver receiver) {
-        start(activity, new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(ANY_TYPE),
-                receiver);
+        open(activity, ANY_TYPE, receiver);
+    }
+
+    public static void open(Activity activity, String mimeType, DocumentReceiver receiver) {
+        start(activity, openIntent(mimeType), receiver);
+    }
+
+    static Intent createIntent(String mimeType, String fileName) {
+        return new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+            .setType(mimeType)
+            .putExtra(Intent.EXTRA_TITLE, fileName);
+    }
+
+    static Intent openIntent(String mimeType) {
+        return new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(mimeType);
     }
 
     private static void start(Activity activity, Intent intent, DocumentReceiver receiver) {

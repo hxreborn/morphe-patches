@@ -22,7 +22,7 @@ package app.hxreborn.extension.shared.patchesmenu.storage;
 
 import android.net.Uri;
 
-interface DocumentReceiver {
+public interface DocumentReceiver {
 
     void documentPicked(Uri document);
 
