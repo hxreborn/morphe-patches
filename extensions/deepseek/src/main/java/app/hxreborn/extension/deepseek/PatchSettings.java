@@ -61,6 +61,7 @@ public final class PatchSettings {
     public static final String AUTO_CONTINUE = "auto_continue";
     public static final String LOGIN_SCREEN_BUTTON = "login_screen_button";
     public static final String ATTACH_LONG_PASTED_TEXT = "attach_long_pasted_text";
+    public static final String COPY_REPLY_AS_MARKDOWN = "copy_reply_as_markdown";
 
     private static volatile SharedPreferences preferences;
 
@@ -168,6 +169,10 @@ public final class PatchSettings {
 
     public static boolean attachLongPastedText() {
         return AppliedPatches.attachLongPastedText() && isEnabled(ATTACH_LONG_PASTED_TEXT);
+    }
+
+    public static boolean copyReplyAsMarkdown() {
+        return AppliedPatches.copyReplyAsMarkdown() && isEnabled(COPY_REPLY_AS_MARKDOWN);
     }
 
 }

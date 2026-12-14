@@ -54,4 +54,7 @@
   <string name="hx_patch_description_voice_input_timing_and_bitrate">Hold, release, silence, bitrate</string>
   <string name="hx_patch_name_attach_long_pasted_text_as_a_file">Attach long pastes as files</string>
   <string name="hx_patch_description_attach_long_pasted_text_as_a_file">Pastes long text as a file chip</string>
+  <string name="hx_deepseek_copy_markdown">Copy as Markdown</string>
+  <string name="hx_deepseek_copied_markdown">Copied as Markdown</string>
+  <string name="hx_patch_description_copy_reply_as_markdown">Adds Copy as Markdown row</string>
 </resources>

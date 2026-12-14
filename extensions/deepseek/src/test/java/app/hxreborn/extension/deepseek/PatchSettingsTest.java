@@ -307,6 +307,41 @@ public final class PatchSettingsTest {
         Assert.assertFalse(PatchSettings.loginScreenButton());
     }
 
+    @Test
+    public void keepReplyCopyAsMarkdownOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.copyReplyAsMarkdown());
+    }
+
+    @Test
+    @Config(shadows = AppliedCopyReplyAsMarkdown.class)
+    public void addReplyCopyAsMarkdownWhenThePatchIsApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.copyReplyAsMarkdown());
+    }
+
+    @Test
+    @Config(shadows = AppliedCopyReplyAsMarkdown.class)
+    public void removeReplyCopyAsMarkdownWhenTheSwitchIsOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.COPY_REPLY_AS_MARKDOWN, false);
+
+        Assert.assertFalse(PatchSettings.copyReplyAsMarkdown());
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedCopyReplyAsMarkdown {
+
+        @Implementation
+        protected static boolean copyReplyAsMarkdown() {
+            return true;
+        }
+
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedLoginScreenButton {

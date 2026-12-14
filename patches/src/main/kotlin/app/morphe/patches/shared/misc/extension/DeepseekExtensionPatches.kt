@@ -53,3 +53,7 @@ internal val deepseekPasteExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWith("extensions/hxreborn/deepseek-paste.mpe")
 }
+internal val deepseekMessageMenuExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/deepseek-message-menu.mpe")
+}

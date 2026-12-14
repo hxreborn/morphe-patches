@@ -1,0 +1,62 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+package app.morphe.patches.deepseek.chat.menu
+
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.StringComparisonType
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
+import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+
+private const val MENU_PACKAGE = "com.deepseek.chat.ui.pages.chat.session.components.message_items.menu."
+
+private fun menuItemsFilters(builder: String) = listOf(
+    string("$MENU_PACKAGE$builder (ContextMenu.kt:", StringComparisonType.STARTS_WITH),
+    methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("Ljava/util/List;")),
+    opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+    methodCall(
+        opcode = Opcode.INVOKE_STATIC,
+        parameters = listOf("Ljava/lang/Iterable;"),
+        location = MatchAfterImmediately(),
+    ),
+)
+
+private fun menuActionFilters(action: String) = listOf(
+    string("$MENU_PACKAGE$action (ContextMenu.kt:", StringComparisonType.STARTS_WITH),
+)
+
+internal object AssistantMenuItemsFingerprint : Fingerprint(
+    isStatic = true,
+    filters = menuItemsFilters("buildAssistantMenuItems"),
+)
+
+internal object UserMenuItemsFingerprint : Fingerprint(
+    isStatic = true,
+    filters = menuItemsFilters("buildUserMenuItems"),
+)
+
+internal object SelectTextActionFingerprint : Fingerprint(
+    isStatic = true,
+    filters = menuActionFilters("buildSelectTextAction") + listOf(
+        opcode(Opcode.NEW_INSTANCE),
+        methodCall(name = "<init>", opcode = Opcode.INVOKE_DIRECT_RANGE, location = MatchAfterWithin(8)),
+    ),
+)
+
+internal object CopyActionFingerprint : Fingerprint(
+    isStatic = true,
+    filters = menuActionFilters("buildCopyAction"),
+)
+
+internal object MessageTextFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    filters = listOf(string("USER")),
+)

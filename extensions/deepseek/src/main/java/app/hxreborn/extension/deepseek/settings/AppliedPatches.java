@@ -222,6 +222,18 @@ public final class AppliedPatches {
         return metadata("attachLongPastedText", true);
     }
 
+    public static boolean copyReplyAsMarkdown() {
+        return metadata("copyReplyAsMarkdown", false) != null;
+    }
+
+    public static String copyReplyAsMarkdownName() {
+        return metadata("copyReplyAsMarkdown", false);
+    }
+
+    public static String copyReplyAsMarkdownDescription() {
+        return metadata("copyReplyAsMarkdown", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

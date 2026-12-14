@@ -81,6 +81,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static final String ATTACHMENT_SUGGESTIONS_ICON = "hx_deepseek_ic_attachment_off";
     private static final String AUTO_CONTINUE_ICON = "hx_deepseek_ic_continue";
     private static final String LONG_PASTE_ICON = "hx_deepseek_ic_text_file";
+    private static final String COPY_MARKDOWN_ICON = "hx_deepseek_ic_copy_markdown";
 
     private final ConfirmationTouchGuard touchGuard = new ConfirmationTouchGuard();
 
@@ -197,6 +198,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addSwitchRow(chat, LONG_PASTE_ICON, PatchSettings.ATTACH_LONG_PASTED_TEXT,
                     AppliedPatches.attachLongPastedTextName(), AppliedPatches.attachLongPastedTextDescription(),
                     RestartPolicy.LIVE);
+        }
+        if (AppliedPatches.copyReplyAsMarkdown()) {
+            addSwitchRow(chat, COPY_MARKDOWN_ICON, PatchSettings.COPY_REPLY_AS_MARKDOWN,
+                    AppliedPatches.copyReplyAsMarkdownName(), AppliedPatches.copyReplyAsMarkdownDescription(),
+                    RestartPolicy.REQUIRED);
         }
         if (AppliedPatches.customGreeting()) {
             addCustomGreetingRow(chat, this, this::refreshContent);
