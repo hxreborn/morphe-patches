@@ -90,3 +90,11 @@ internal object ViberOutBannerVisibilityFingerprint : Fingerprint(
             location = InstructionLocation.MatchAfterImmediately()),
     ),
 )
+
+internal object KeypadPromoAttachFingerprint : Fingerprint(
+    definingClass = "Lcom/viber/voip/calls/ui/KeypadFragment;",
+    name = "createViewPresenters",
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;"),
+    filters = listOf(methodCall(opcode = Opcode.INVOKE_VIRTUAL, name = "addMvpView")),
+)
