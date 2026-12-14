@@ -1,3 +1,17 @@
+## [1.105.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.3...v1.105.0-dev.4) (2026-12-14)
+
+### Updated App Support
+
+* **AT Theme Studio:** add support for `1.3.0` ([3d504a3](https://github.com/hxreborn/morphe-patches/commit/3d504a37847b2e21608ad648ce947817f9764e36)), closes [#1459](https://github.com/hxreborn/morphe-patches/issues/1459)
+* **botim:** add support for `4.23.1` ([3466b4c](https://github.com/hxreborn/morphe-patches/commit/3466b4c842367b3f961cf7788a9ccb40581d5087)), closes [#1465](https://github.com/hxreborn/morphe-patches/issues/1465)
+* **ExifTool for photo and video:** add support for `5.1.5-gms` ([d8d5997](https://github.com/hxreborn/morphe-patches/commit/d8d5997506e32abfcedd06025634552a60d26f76)), closes [#1471](https://github.com/hxreborn/morphe-patches/issues/1471)
+* **Fddb:** add support for `v7.11.1-Build-1-gms-release` ([e3565ce](https://github.com/hxreborn/morphe-patches/commit/e3565cebd9615308cb0c11dea9c8c89e409c2f79)), closes [#1472](https://github.com/hxreborn/morphe-patches/issues/1472)
+* **Film(ish):** add support for `1.2.4` ([c1e3c66](https://github.com/hxreborn/morphe-patches/commit/c1e3c6674147484421a9c62f9e754a51e9bb26f9)), closes [#1473](https://github.com/hxreborn/morphe-patches/issues/1473)
+* **Habitify:** add support for `56.0.0` ([d367db7](https://github.com/hxreborn/morphe-patches/commit/d367db77ded6b90e92030bcba25c3898b54eac61)), closes [#1476](https://github.com/hxreborn/morphe-patches/issues/1476)
+* **Hypic:** add support for `10.5.0` ([298b7b3](https://github.com/hxreborn/morphe-patches/commit/298b7b39a8a5312788859d4cd3445b84c8b064c3)), closes [#1477](https://github.com/hxreborn/morphe-patches/issues/1477)
+* **LocalSend:** add support for `1.19.1` ([2a8a04d](https://github.com/hxreborn/morphe-patches/commit/2a8a04d37675e181121f9f94cb50b7c6eddf04b6)), closes [#1480](https://github.com/hxreborn/morphe-patches/issues/1480)
+* **MangaTime:** add support for `1.27.2` ([3002a6a](https://github.com/hxreborn/morphe-patches/commit/3002a6ad71d0a1b0221b4ae6132e876af0ac94e4)), closes [#1481](https://github.com/hxreborn/morphe-patches/issues/1481)
+
 ## [1.105.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.2...v1.105.0-dev.3) (2026-12-14)
 
 ### Bug Fixes
