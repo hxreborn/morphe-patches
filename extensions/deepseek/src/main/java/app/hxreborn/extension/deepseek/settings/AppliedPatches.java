@@ -42,6 +42,18 @@ public final class AppliedPatches {
         return metadata("disableRootChecks", true);
     }
 
+    public static boolean disableUpdatePrompts() {
+        return metadata("disableUpdatePrompts", false) != null;
+    }
+
+    public static String disableUpdatePromptsName() {
+        return metadata("disableUpdatePrompts", false);
+    }
+
+    public static String disableUpdatePromptsDescription() {
+        return metadata("disableUpdatePrompts", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

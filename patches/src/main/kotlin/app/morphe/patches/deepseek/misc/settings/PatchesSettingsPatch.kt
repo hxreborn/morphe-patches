@@ -111,6 +111,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_arrow_back.xml",
                         "hx_deepseek_ic_restart_alt.xml",
                         "hx_deepseek_ic_shield.xml",
+                        "hx_deepseek_ic_update.xml",
                     ),
                 )
             }

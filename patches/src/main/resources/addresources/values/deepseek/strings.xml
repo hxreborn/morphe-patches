@@ -3,4 +3,6 @@
   <string name="hx_deepseek_restart_message">DeepSeek must restart to apply the change</string>
   <string name="hx_deepseek_section_privacy">Privacy</string>
   <string name="hx_patch_description_disable_root_checks">Native checks are always off</string>
+  <string name="hx_deepseek_section_updates">Updates</string>
+  <string name="hx_patch_description_disable_update_prompts">Skips automatic update checks</string>
 </resources>

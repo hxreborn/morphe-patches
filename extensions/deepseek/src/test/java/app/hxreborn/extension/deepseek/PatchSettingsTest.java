@@ -141,12 +141,58 @@ public final class PatchSettingsTest {
         Assert.assertTrue(PatchSettings.disableRootChecks());
     }
 
+    @Test
+    public void runTheUpdateCheckWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.disableUpdatePrompts());
+    }
+
+    @Test
+    @Config(shadows = AppliedDisableUpdatePrompts.class)
+    public void skipTheUpdateCheckWhenThePatchIsAppliedByDefault() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.disableUpdatePrompts());
+    }
+
+    @Test
+    @Config(shadows = AppliedDisableUpdatePrompts.class)
+    public void runTheUpdateCheckWhenTheSwitchIsOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.DISABLE_UPDATE_PROMPTS, false);
+
+        Assert.assertFalse(PatchSettings.disableUpdatePrompts());
+    }
+
+    @Test
+    @Config(shadows = AppliedDisableUpdatePrompts.class)
+    public void skipTheUpdateCheckAfterResettingDefaults() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.DISABLE_UPDATE_PROMPTS, false);
+
+        Assert.assertTrue(PatchSettings.resetToDefaults());
+
+        Assert.assertTrue(PatchSettings.disableUpdatePrompts());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedDisableRootChecks {
 
         @Implementation
         protected static boolean disableRootChecks() {
+            return true;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedDisableUpdatePrompts {
+
+        @Implementation
+        protected static boolean disableUpdatePrompts() {
             return true;
         }
 

@@ -52,6 +52,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String ROOT_CHECKS_ICON = "hx_deepseek_ic_shield";
 
+    private static final String UPDATES_SECTION = "Updates";
+
+    private static final String UPDATES_ICON = "hx_deepseek_ic_update";
+
     private final ConfirmationTouchGuard touchGuard = new ConfirmationTouchGuard();
 
     private SettingsStyle style;
@@ -129,15 +133,36 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.disableRootChecks()) {
             addSkipSuAndMagiskChecksRow(privacy);
         }
-        if (privacy.getChildCount() > 0) {
-            String sectionName = MenuStrings.resourceName(SECTION_PREFIX, PRIVACY_SECTION);
-            column.addView(this.rows.sectionHeader(MenuStrings.text(this, sectionName, PRIVACY_SECTION)));
-            column.addView(privacy);
+        LinearLayout updates = this.rows.card();
+        if (AppliedPatches.disableUpdatePrompts()) {
+            addDisableUpdatePromptsRow(updates);
+        }
+        addSection(column, PRIVACY_SECTION, privacy);
+        addSection(column, UPDATES_SECTION, updates);
+        if (privacy.getChildCount() + updates.getChildCount() > 0) {
             column.addView(this.rows.resetButton(this::confirmReset));
         }
 
         this.rows.addAboutSection(column, aboutRows());
         return column;
+    }
+
+    private void addSection(LinearLayout column, String title, LinearLayout card) {
+        if (card.getChildCount() > 0) {
+            String sectionName = MenuStrings.resourceName(SECTION_PREFIX, title);
+            column.addView(this.rows.sectionHeader(MenuStrings.text(this, sectionName, title)));
+            column.addView(card);
+        }
+    }
+
+    private void addDisableUpdatePromptsRow(LinearLayout card) {
+        String name = AppliedPatches.disableUpdatePromptsName();
+        this.rows.patchSwitchRow(card, UPDATES_ICON, name,
+                MenuStrings.patchDescription(this, name, AppliedPatches.disableUpdatePromptsDescription()),
+                PatchSettings.isEnabled(PatchSettings.DISABLE_UPDATE_PROMPTS),
+                setting(PatchSettings.DISABLE_UPDATE_PROMPTS, RestartPolicy.LIVE,
+                        () -> PatchSettings.isEnabled(PatchSettings.DISABLE_UPDATE_PROMPTS)),
+                (enabled) -> PatchSettings.setEnabled(PatchSettings.DISABLE_UPDATE_PROMPTS, enabled));
     }
 
     private void addSkipSuAndMagiskChecksRow(LinearLayout card) {

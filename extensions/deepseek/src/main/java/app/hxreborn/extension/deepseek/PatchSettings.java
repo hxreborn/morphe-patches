@@ -35,6 +35,8 @@ public final class PatchSettings {
 
     public static final String DISABLE_ROOT_CHECKS = "skip_su_and_magisk_checks";
 
+    public static final String DISABLE_UPDATE_PROMPTS = "disable_update_prompts";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -71,6 +73,10 @@ public final class PatchSettings {
 
     public static boolean disableRootChecks() {
         return AppliedPatches.disableRootChecks() && isEnabled(DISABLE_ROOT_CHECKS);
+    }
+
+    public static boolean disableUpdatePrompts() {
+        return AppliedPatches.disableUpdatePrompts() && isEnabled(DISABLE_UPDATE_PROMPTS);
     }
 
 }
