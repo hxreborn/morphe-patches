@@ -58,6 +58,7 @@ public final class PatchSettings {
     public static final String CACHE_LAST_CLEANUP = "cache_last_cleanup";
 
     public static final String ACCENT_COLOR = "accent_color";
+    public static final String AUTO_CONTINUE = "auto_continue";
 
     private static volatile SharedPreferences preferences;
 
@@ -153,6 +154,10 @@ public final class PatchSettings {
 
     public static String accentColor() {
         return AppliedPatches.customAccentColor() ? text(ACCENT_COLOR) : "";
+    }
+
+    public static boolean autoContinue() {
+        return AppliedPatches.autoContinue() && isEnabled(AUTO_CONTINUE);
     }
 
 }

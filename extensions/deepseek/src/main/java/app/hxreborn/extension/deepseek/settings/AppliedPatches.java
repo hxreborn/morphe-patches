@@ -174,6 +174,18 @@ public final class AppliedPatches {
         return metadata("customAccentColor", true);
     }
 
+    public static boolean autoContinue() {
+        return metadata("autoContinue", false) != null;
+    }
+
+    public static String autoContinueName() {
+        return metadata("autoContinue", false);
+    }
+
+    public static String autoContinueDescription() {
+        return metadata("autoContinue", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

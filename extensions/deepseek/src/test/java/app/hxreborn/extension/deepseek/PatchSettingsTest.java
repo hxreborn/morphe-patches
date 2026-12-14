@@ -233,6 +233,41 @@ public final class PatchSettingsTest {
         Assert.assertFalse(PatchSettings.amoledTheme());
     }
 
+    @Test
+    public void keepAutoContinueOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.autoContinue());
+    }
+
+    @Test
+    @Config(shadows = AppliedAutoContinue.class)
+    public void applyAutoContinueWhenThePatchIsApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.autoContinue());
+    }
+
+    @Test
+    @Config(shadows = AppliedAutoContinue.class)
+    public void keepAutoContinueOffWhenTheSwitchIsOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.AUTO_CONTINUE, false);
+
+        Assert.assertFalse(PatchSettings.autoContinue());
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedAutoContinue {
+
+        @Implementation
+        protected static boolean autoContinue() {
+            return true;
+        }
+
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedAmoledTheme {

@@ -1,3 +1,6 @@
 app/hxreborn/extension/deepseek/chat/AttachmentPromptSuggestions
+app/hxreborn/extension/deepseek/autocontinue/AutoContinue
+app/hxreborn/extension/deepseek/autocontinue/ContinueEntry
+app/hxreborn/extension/deepseek/autocontinue/ContinueLedger
 app/hxreborn/extension/deepseek/chat/ModelSwitchSuggestions
 app/hxreborn/extension/deepseek/chat/ThinkingCodeBlocks
