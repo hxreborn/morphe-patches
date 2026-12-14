@@ -1,0 +1,13 @@
+app/hxreborn/extension/outlook/navigation/BottomOffset
+app/hxreborn/extension/outlook/navigation/ComposeButtonGlass
+app/hxreborn/extension/outlook/navigation/ContentReserve
+app/hxreborn/extension/outlook/navigation/FloatingBarRows
+app/hxreborn/extension/outlook/navigation/FloatingNavigationBar
+app/hxreborn/extension/outlook/navigation/FooterButtonLayout
+app/hxreborn/extension/outlook/navigation/FooterInsets
+app/hxreborn/extension/outlook/navigation/GlassBar
+app/hxreborn/extension/outlook/navigation/GlassFillVisibilityListener
+app/hxreborn/extension/outlook/navigation/NavigationPreview
+app/hxreborn/extension/outlook/navigation/PreviewTab
+app/hxreborn/extension/outlook/navigation/SheetPanel
+app/hxreborn/extension/outlook/navigation/SheetPlacement

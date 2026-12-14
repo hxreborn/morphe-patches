@@ -474,36 +474,45 @@ private fun reserveRecentsHeight(recentsList: MethodReference, footprintHeight: 
         logger.warning("Skipped the home card clearance: no recents height")
         return
     }
-    val (toPx, _, _, rounded) = home.instructionMatches
-    val density = toPx.instruction as FiveRegisterInstruction
-    val height = rounded.getInstruction<OneRegisterInstruction>().registerA
+    val (toPx, _, _, rounded, maxHeightState) = home.instructionMatches
+    val maxHeightCall = home.instructionMatches[5]
+    val expandStateType = maxHeightState.fieldReference.definingClass
+    val peekHeight = recentsPeekHeightFingerprint(expandStateType).matchOrNull()
+    if (maxHeightState.fieldReference.type != maxHeightCall.methodReference.definingClass || peekHeight == null) {
+        logger.warning("Skipped the home card clearance: no recents peek height setter")
+        return
+    }
     val toPxCall = toPx.methodReference
     val invoke = if (toPx.instruction.opcode == Opcode.INVOKE_INTERFACE) "invoke-interface" else "invoke-virtual"
-    val reserveHeight = mutableClassDefBy(CONTENT_PADDING_CLASS).addStaticMethod(
-        "reserveMaxHeight",
-        listOf("I", OBJECT),
-        "I",
-        3,
+    val extension = mutableClassDefBy(CONTENT_PADDING_CLASS)
+    val densityField = ImmutableField(extension.type, "recentsDensity", toPxCall.definingClass, AccessFlags.PRIVATE.value or AccessFlags.STATIC.value, null, null, null)
+    extension.fields.add(densityField.toMutable())
+    val saveDensity = extension.addStaticMethod("saveRecentsDensity", listOf(OBJECT), "V", 1, """
+        check-cast p0, ${toPxCall.definingClass}
+        sput-object p0, ${descriptor(densityField)}
+        return-void
+    """)
+    val reservePeekHeight = extension.addStaticMethod("reservePeekHeight", listOf("I"), "I", 3, """
+        invoke-static {}, $FLOATING_BAR_CLASS->isEnabled()Z
+        move-result v0
+        if-eqz v0, :original
+        sget-object v0, ${descriptor(densityField)}
+        if-eqz v0, :original
+        invoke-static {}, $footprintHeight
+        move-result v1
+        $invoke { v0, v1 }, ${descriptor(toPxCall)}
+        move-result v0
+        float-to-int v0, v0
+        add-int/2addr p0, v0
+        :original
+        return p0
+    """)
+    home.method.addInstructions(rounded.index + 1, "invoke-static { v${toPx.instruction.argumentRegister(0)} }, $saveDensity")
+    peekHeight.method.addInstructions(
+        0,
         """
-            invoke-static {}, $FLOATING_BAR_CLASS->isEnabled()Z
-            move-result v0
-            if-eqz v0, :original
-            invoke-static {}, $footprintHeight
-            move-result v0
-            check-cast p1, ${toPxCall.definingClass}
-            $invoke { p1, v0 }, ${descriptor(toPxCall)}
-            move-result v0
-            float-to-int v0, v0
-            sub-int/2addr p0, v0
-            :original
-            return p0
-        """,
-    )
-    home.method.addInstructions(
-        rounded.index + 1,
-        """
-            invoke-static { v$height, v${density.registerC} }, $reserveHeight
-            move-result v$height
+            invoke-static { p1 }, $reservePeekHeight
+            move-result p1
         """,
     )
 }

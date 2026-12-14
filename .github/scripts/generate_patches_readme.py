@@ -224,6 +224,7 @@ SHOWCASE_APPS = [
     "com.viber.voip",
     "com.alibaba.aliexpresshd",
     "com.pepperdeals",
+    "com.microsoft.office.outlook",
 ]
 SHOWCASE_LABELS = {"com.pepperdeals": "the Pepper apps"}
 HOT_LIMIT = 6

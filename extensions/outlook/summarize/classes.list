@@ -57,6 +57,7 @@ app/hxreborn/extension/outlook/summarize/provider/QuickPrompt
 app/hxreborn/extension/outlook/summarize/ProviderRows
 app/hxreborn/extension/outlook/summarize/ProviderRows$1
 app/hxreborn/extension/outlook/summarize/ProviderRows$2
+app/hxreborn/extension/outlook/summarize/SelectedMessage
 app/hxreborn/extension/outlook/summarize/settings/ModelPicker
 app/hxreborn/extension/outlook/summarize/settings/ModelPicker$1
 app/hxreborn/extension/outlook/summarize/settings/ModelPicker$2

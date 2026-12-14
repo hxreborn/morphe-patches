@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.showly.misc.analytics
 
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
@@ -17,18 +18,21 @@ import app.morphe.patches.shared.misc.extension.showlyAppliedPatchesExtensionPat
 import app.morphe.patches.shared.misc.manifest.removeUsesPermissions
 import app.morphe.patches.showly.misc.settings.markPatchApplied
 
-private val advertisingIdPermissions = setOf(
+private val removedPermissions = setOf(
     "com.google.android.gms.permission.AD_ID",
     "android.permission.ACCESS_ADSERVICES_AD_ID",
     "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
     "android.permission.ACCESS_ADSERVICES_TOPICS",
+    "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+    "android.permission.CHANGE_NETWORK_STATE",
 )
 
 @Suppress("unused")
 val disableAnalyticsPatch: Patch = patch(
     name = "Disable analytics",
-    description = "Stops Firebase Analytics, Crashlytics and Sessions, Qonversion crash reports and " +
-        "Facebook attribution, and advertising ID collection.",
+    description = "Stops Firebase Analytics, Crashlytics and Sessions, Play Billing diagnostics, " +
+        "Qonversion crash reports and Facebook attribution, advertising ID and install referrer " +
+        "collection, and Play Store update checks. Drops the permission to change network state.",
 ) {
     compatibleWith(AppCompatibilities.SHOWLY)
     dependsOn(
@@ -45,6 +49,10 @@ val disableAnalyticsPatch: Patch = patch(
         QonversionCrashReporterFingerprint.method.returnEarly()
         QonversionFacebookAttributionFingerprint.method.returnEarly()
         QonversionKidsModeFingerprint.method.returnEarly(true)
-        document("AndroidManifest.xml").use { it.removeUsesPermissions(advertisingIdPermissions) }
+        BillingLoggerSendFingerprint.method.returnEarly()
+        InAppUpdateCreateFingerprint.method.returnEarly()
+        InAppUpdateDestroyFingerprint.method.returnEarly()
+        NetworkStatusStartFingerprint.match().apply { method.removeInstruction(instructionMatches.single().index) }
+        document("AndroidManifest.xml").use { it.removeUsesPermissions(removedPermissions) }
     }
 }

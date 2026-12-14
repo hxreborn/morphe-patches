@@ -404,9 +404,9 @@ private fun fillOpenMessage() = mutableClassDefBy(OPEN_MESSAGE).apply {
 @Suppress("unused")
 val summarizeMessagesPatch: Patch = patch(
     name = "Summarize messages with AI (BYOK)",
-    description = "Adds Summarize with AI to the three-dot menu of an open email and to the More menu when you " +
-        "select one email in the list. The panel summarizes the email " +
-        "and answers follow-up questions with any OpenAI-compatible provider and your own API key. Set the " +
+    description = "Adds Summarize with AI to the three-dot menu of an open email and to the menus that appear " +
+        "when you select emails in the inbox. The panel summarizes one email, or several selected emails " +
+        "together, and answers follow-up questions with any OpenAI-compatible provider and your own API key. Set the " +
         "provider, model, key and custom instructions in Outlook settings, hxreborn patches, AI summary.",
     default = false,
 ) {
@@ -432,6 +432,7 @@ val summarizeMessagesPatch: Patch = patch(
         addDialogThreadReader()
         fillListMessage()
         addSummarizeSheetEntry(resourceId(ResourceType.DRAWABLE, SUMMARIZE_ITEM_ICON).toInt(), titleId)
+        addSelectionMenuItem(SUMMARIZE_ITEM_ICON)
         mutableClassDefBy(PANEL_STYLE).apply {
             replaceResourceIdStubs(ResourceType.STYLE, mapOf("sheetTheme" to "Theme.Outlook.BottomSheetDialog"))
             replaceResourceIdStubs(ResourceType.DIMEN, mapOf("cornerRadius" to "bottom_sheet_corner_radius"))

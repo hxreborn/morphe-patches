@@ -149,6 +149,13 @@ val darkThemePatch: Patch = patch(
             0,
             "invoke-static { p0, p2 }, $DARK_THEME_CLASS->dimSearchBackdropImage(Ljava/lang/Object;Landroid/view/View;)V",
         )
+        LightStatusBarAppearanceFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p1 }, $DARK_THEME_CLASS->lightStatusBars(Z)Z
+                move-result p1
+            """.trimIndent(),
+        )
         DarkStatusBarIconsFingerprint.method.addInstructions(
             0,
             """

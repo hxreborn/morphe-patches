@@ -19,6 +19,8 @@ internal const val SET_DEFAULT_NIGHT_MODE = "Landroidx/appcompat/app/AppCompatDe
 private const val SET_SYSTEM_UI_VISIBILITY = "Landroid/view/View;->setSystemUiVisibility(I)V"
 private const val DARK_STATUS_BAR_ICONS_FLAGS = 0x2400
 private const val LIGHT_STATUS_BAR_ICONS_FLAGS = 0x400
+private const val LIGHT_STATUS_BAR_FLAG = 0x2000
+private const val WINDOW_INSETS_CONTROLLER = "Landroid/view/WindowInsetsController;"
 
 internal object ActivityConfigurationFingerprint : Fingerprint(
     definingClass = BASE_ACTIVITY,
@@ -156,6 +158,16 @@ internal object DarkStatusBarIconsFingerprint : Fingerprint(
     filters = listOf(
         literal(DARK_STATUS_BAR_ICONS_FLAGS),
         methodCall(smali = SET_SYSTEM_UI_VISIBILITY),
+    ),
+)
+
+internal object LightStatusBarAppearanceFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Z"),
+    filters = listOf(
+        literal(LIGHT_STATUS_BAR_FLAG),
+        methodCall(smali = SET_SYSTEM_UI_VISIBILITY),
+        fieldAccess(type = WINDOW_INSETS_CONTROLLER),
     ),
 )
 

@@ -207,7 +207,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "f9151fa206dddd75b42e90ac9443556645cbea9024eae1bf1b5e3e82eeafab14",
         ),
-        targets = listOf(AppTarget(version = "1.2.0", versionCode = 13, minSdk = 33)),
+        targets = listOf(
+            AppTarget(version = "1.2.0", versionCode = 13, minSdk = 33),
+            AppTarget(version = "1.3.0", versionCode = 14, minSdk = 33),
+        ),
     )
 
     val ATHAN = Compatibility(
@@ -469,7 +472,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "4a75cf385d6aa8530a1a34ba4ed089da6bf1ae6989f62757839fd01e4f2fcd99",
         ),
-        targets = listOf(AppTarget(version = "4.22.1", versionCode = 7177, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "4.22.1", versionCode = 7177, minSdk = 24),
+            AppTarget(version = "4.23.1", versionCode = 7212, minSdk = 24),
+        ),
     )
 
     val BUDS = Compatibility(
@@ -821,6 +827,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "10.2", versionCode = 96, minSdk = 24),
             AppTarget(version = "10.3", versionCode = 97, minSdk = 24),
+            AppTarget(version = "10.4", versionCode = 98, minSdk = 32),
         ),
     )
 
@@ -857,6 +864,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "5.1.1-gms", versionCode = 88, minSdk = 24),
             AppTarget(version = "5.1.2-gms", versionCode = 89, minSdk = 24),
+            AppTarget(version = "5.1.5-gms", versionCode = 92, minSdk = 32),
         ),
     )
 
@@ -885,6 +893,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "v7.9.0-Build-1-gms-release", versionCode = 7090001, minSdk = 26),
             AppTarget(version = "v7.10.1-Build-1-gms-release", versionCode = 7100101, minSdk = 26),
+            AppTarget(version = "v7.11.1-Build-1-gms-release", versionCode = 7110101, minSdk = 26),
         ),
     )
 
@@ -899,6 +908,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "1.2.1", versionCode = 19, minSdk = 26),
             AppTarget(version = "1.2.3", versionCode = 21, minSdk = 26),
+            AppTarget(version = "1.2.4", versionCode = 22, minSdk = 32),
         ),
     )
 
@@ -1053,7 +1063,19 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "54.0.0", versionCode = 297, minSdk = 24),
             AppTarget(version = "55.0.0", versionCode = 298, minSdk = 24),
+            AppTarget(version = "56.0.0", versionCode = 301, minSdk = 32),
         ),
+    )
+
+    val HIDDEN_SETTINGS = Compatibility(
+        name = "Hidden Settings",
+        packageName = "com.ceyhan.sets",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x2C303B,
+        signatures = setOf(
+            "31aeaa6f13229c52a014b2cc058d4ab8e2cd327d5542c88fddb59bae81e1b333",
+        ),
+        targets = listOf(AppTarget(version = "7.47", versionCode = 1021747, minSdk = 28)),
     )
 
     val HINDU_CALENDAR = Compatibility(
@@ -1094,6 +1116,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "10.3.0", versionCode = 103030, minSdk = 23),
             AppTarget(version = "10.4.0", versionCode = 104080, minSdk = 23),
+            AppTarget(version = "10.5.0", versionCode = 105030, minSdk = 23),
         ),
     )
 
@@ -1136,6 +1159,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "2026.11.1021", versionCode = 26111021, minSdk = 23),
             AppTarget(version = "2026.11.1031", versionCode = 26111031, minSdk = 23),
+            AppTarget(version = "2026.11.1041", versionCode = 26111041, minSdk = 21),
         ),
     )
 
@@ -1341,6 +1365,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "2.18.4", versionCode = 664, minSdk = 26),
             AppTarget(version = "2.18.6", versionCode = 667, minSdk = 26),
+            AppTarget(version = "2.18.7", versionCode = 672, minSdk = 26),
         ),
     )
 
@@ -1365,7 +1390,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "bb3ee28239b1418af16ddc647d5a948a573c2d136d2b74bce47e9d8e2335304e",
         ),
-        targets = listOf(AppTarget(version = "1.19.0", versionCode = 65, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "1.19.0", versionCode = 65, minSdk = 24),
+            AppTarget(version = "1.19.1", versionCode = 66, minSdk = 24),
+        ),
     )
 
     val LUMO = Compatibility(
@@ -1395,6 +1423,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "7.6.1", versionCode = 838, minSdk = 26),
             AppTarget(version = "7.7.2", versionCode = 841, minSdk = 26),
+            AppTarget(version = "7.8.0", versionCode = 842, minSdk = 32),
         ),
     )
 
@@ -1434,6 +1463,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "1.26.4", versionCode = 235, minSdk = 24),
             AppTarget(version = "1.27.0", versionCode = 237, minSdk = 24),
+            AppTarget(version = "1.27.2", versionCode = 239, minSdk = 29),
         ),
     )
 
@@ -1461,6 +1491,7 @@ internal object AppCompatibilities {
         ),
         targets = listOf(
             AppTarget(version = "63.3", versionCode = 633, minSdk = 24),
+            AppTarget(version = "64.2", versionCode = 642, minSdk = 24),
         ),
     )
 
@@ -1486,6 +1517,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "1.1.2", versionCode = 136, minSdk = 26),
             AppTarget(version = "1.1.6", versionCode = 140, minSdk = 26),
+            AppTarget(version = "1.1.8", versionCode = 142, minSdk = 26),
         ),
     )
 
@@ -2173,6 +2205,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "7.12.11", versionCode = 19388, minSdk = 29),
             AppTarget(version = "7.12.13", versionCode = 19432, minSdk = 29),
+            AppTarget(version = "7.12.14", versionCode = 19532, minSdk = 29),
         ),
     )
 

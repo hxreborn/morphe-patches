@@ -13,13 +13,14 @@ import app.morphe.patches.viber.shared.VIBER_SETTINGS_CLASS
 import app.morphe.patches.viber.shared.addFilterCall
 import app.morphe.patches.viber.shared.addFilterCallAfter
 import app.morphe.patches.viber.shared.markPatchApplied
+import app.morphe.patches.viber.shared.returnWhenEnabled
 
 private const val SHOW_PROMOTION = "$VIBER_SETTINGS_CLASS->showPromotion(Z)Z"
 
 @Suppress("unused")
 val hidePromotionsPatch: Patch = patch(
     name = "Hide Viber Out and channel promotions",
-    description = "Hides the Viber Out banners and intro on the Calls tab and the channel and bot suggestions in the chat list.",
+    description = "Hides the Viber Out banners and intro on the Calls tab and keypad, and the channel and bot suggestions in the chat list.",
 ) {
     compatibleWith(AppCompatibilities.VIBER)
     dependsOn(spoofSignaturePatch, patchesSettingsPatch)
@@ -38,6 +39,7 @@ val hidePromotionsPatch: Patch = patch(
             val (_, banner2Visible, _, bannerVisible, _) = instructionMatches
             listOf(bannerVisible, banner2Visible).forEach { method.addFilterCallAfter(it.index, SHOW_PROMOTION) }
         }
+        KeypadPromoAttachFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->hidePromotions()Z")
         CallsIntroFingerprint.match().apply {
             val (_, flagResult, _) = instructionMatches
             method.addFilterCallAfter(flagResult.index, SHOW_PROMOTION)

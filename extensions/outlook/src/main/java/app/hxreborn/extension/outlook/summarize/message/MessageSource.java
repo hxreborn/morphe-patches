@@ -30,6 +30,8 @@ public interface MessageSource {
 
     boolean hasThread();
 
+    boolean startsWithThread();
+
     ThreadRead readThread();
 
 }

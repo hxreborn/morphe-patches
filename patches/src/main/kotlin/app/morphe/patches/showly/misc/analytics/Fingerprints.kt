@@ -42,3 +42,26 @@ internal object QonversionKidsModeFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf(),
 )
+
+internal object BillingLoggerSendFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf("Skipping logging since initialization failed.", "logging failed."),
+)
+
+internal object NetworkStatusStartFingerprint : Fingerprint(
+    name = "onStart",
+    returnType = "V",
+    filters = listOf(methodCall(definingClass = "Landroid/net/ConnectivityManager;", name = "requestNetwork")),
+)
+
+internal object InAppUpdateCreateFingerprint : Fingerprint(
+    name = "onCreate",
+    returnType = "V",
+    strings = listOf("in_app_update_enabled"),
+)
+
+internal object InAppUpdateDestroyFingerprint : Fingerprint(
+    classFingerprint = InAppUpdateCreateFingerprint,
+    name = "onDestroy",
+    returnType = "V",
+)

@@ -44,7 +44,7 @@ internal val localesEnglish = listOf(
     AppLocale("", ""),
 )
 
-internal val localesViber = localesEnglish + AppLocale("bg-rBG", "bg", false)
+internal val localesViber = localesEnglish + AppLocale("bg-rBG", "bg", false) + AppLocale("ru-rRU", "ru", false)
 
 internal class AppLocale(
     private val srcLocale: String,

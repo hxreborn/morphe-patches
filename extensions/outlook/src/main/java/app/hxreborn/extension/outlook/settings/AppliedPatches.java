@@ -47,10 +47,12 @@ public final class AppliedPatches {
 
     public static final String SUMMARIZE_MESSAGES_WITH_AI = "summarizeMessagesWithAi";
 
-    private static final List<String> KEYS = Collections
-        .unmodifiableList(Arrays.asList("fixSignIn", REMOVE_INBOX_ADS, KEEP_MESSAGES_UNREAD, ADD_UNREAD_SHORTCUT,
-                OPEN_EMAIL_TEMPLATES, SUMMARIZE_MESSAGES_WITH_AI, HIDE_COPILOT, SELECT_MULTIPLE_SEARCH_RESULTS,
-                HIDE_NAVIGATION_BUTTONS, ADD_CUSTOM_THEMES, MATERIAL3_LOADING_INDICATOR, "gmsCoreSupport"));
+    public static final String FLOATING_NAVIGATION_BAR = "floatingNavigationBar";
+
+    private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList("fixSignIn", REMOVE_INBOX_ADS,
+            KEEP_MESSAGES_UNREAD, ADD_UNREAD_SHORTCUT, OPEN_EMAIL_TEMPLATES, SUMMARIZE_MESSAGES_WITH_AI, HIDE_COPILOT,
+            SELECT_MULTIPLE_SEARCH_RESULTS, HIDE_NAVIGATION_BUTTONS, FLOATING_NAVIGATION_BAR, ADD_CUSTOM_THEMES,
+            MATERIAL3_LOADING_INDICATOR, "gmsCoreSupport"));
 
     private AppliedPatches() {
     }

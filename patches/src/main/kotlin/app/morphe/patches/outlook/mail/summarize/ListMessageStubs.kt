@@ -30,11 +30,27 @@ private const val GROUP_ID = "Lcom/microsoft/office/outlook/olmcore/model/interf
 private const val MAIL_MANAGER = "Lcom/microsoft/office/outlook/olmcore/managers/interfaces/MailManager;"
 private const val BODY_LOAD_FAILURE = "Lcom/microsoft/office/outlook/olmcore/cache/render/LoadMessageBodyException;"
 
+internal fun noArgumentMethod(type: String, name: String) =
+    classDefBy(type).methods.singleOrNull { it.name == name && it.parameterTypes.isEmpty() }
+        ?: throw PatchException("$type has no $name()")
+
+internal fun returnSelectionOfState(stateFlowType: String) =
+    """
+        invoke-interface { v0 }, ${hostGetter(stateFlowType, "getValue", OBJECT)}
+        move-result-object v0
+        instance-of v1, v0, $SELECTION_STATE
+        if-eqz v1, :none
+        check-cast v0, $SELECTION_STATE
+        invoke-virtual { v0 }, ${hostGetter(SELECTION_STATE, "getSelection", COLLECTION)}
+        move-result-object v0
+        return-object v0
+        :none
+        const/4 v0, 0x0
+        return-object v0
+    """
+
 internal fun MutableClass.replaceListSelectionStub() {
-    val conversationState = classDefBy(MAIL_TRIAGE_HOST).methods.singleOrNull {
-        it.name == "getConversationState" && it.parameterTypes.isEmpty()
-    } ?: throw PatchException("$MAIL_TRIAGE_HOST has no getConversationState()")
-    val stateValue = hostGetter(conversationState.returnType, "getValue", OBJECT)
+    val conversationState = noArgumentMethod(MAIL_TRIAGE_HOST, "getConversationState")
     classDefBy(ACTION_TARGET).fields.singleOrNull { it.name == LIST_SELECTION_TARGET && it.type == ACTION_TARGET }
         ?: throw PatchException("$ACTION_TARGET has no $LIST_SELECTION_TARGET")
     replaceStub(
@@ -51,17 +67,7 @@ internal fun MutableClass.replaceListSelectionStub() {
             invoke-interface { p0 }, ${descriptor(conversationState)}
             move-result-object v0
             if-eqz v0, :none
-            invoke-interface { v0 }, $stateValue
-            move-result-object v0
-            instance-of v1, v0, $SELECTION_STATE
-            if-eqz v1, :none
-            check-cast v0, $SELECTION_STATE
-            invoke-virtual { v0 }, ${hostGetter(SELECTION_STATE, "getSelection", COLLECTION)}
-            move-result-object v0
-            return-object v0
-            :none
-            const/4 v0, 0x0
-            return-object v0
+            ${returnSelectionOfState(conversationState.returnType)}
         """,
     )
 }

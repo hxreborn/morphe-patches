@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.104.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**766 patches** across **246 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.105.0-dev.7** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**771 patches** across **247 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -137,7 +137,7 @@
 | <a id="aliexpress-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="aliexpress-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="aliexpress-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the chosen tabs from the bottom bar. |
-| <a id="aliexpress-remove-bundle-deals"></a>[**Remove bundle deals**](patches/src/main/kotlin/app/morphe/patches/aliexpress/search/RemoveBundleDealsPatch.kt) | Removes Bundle deals listings from search results and product feeds, plus the Bundle deals box and tile on Home, with a switch to hide the SuperDeals tile too. |
+| <a id="aliexpress-remove-bundle-deals"></a>[**Remove bundle deals**](patches/src/main/kotlin/app/morphe/patches/aliexpress/search/RemoveBundleDealsPatch.kt) | Removes Bundle deals listings from search results and product feeds, plus the Bundle deals box and tile on Home, and the SuperDeals tile, which has its own switch. |
 | <a id="aliexpress-remove-promotional-popups"></a>[**Remove promotional popups**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/promotions/RemovePromotionalPopupsPatch.kt) | Stops coupon offers opening over Home and search results. |
 | <a id="aliexpress-remove-sponsored-items"></a>[**Remove sponsored items**](patches/src/main/kotlin/app/morphe/patches/aliexpress/ads/RemoveSponsoredItemsPatch.kt) | Removes paid placements from search results and product feeds. |
 | <a id="aliexpress-skip-splash-promotions"></a>[**Skip splash promotions**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/splash/SkipSplashPromotionsPatch.kt) | Skips the full-screen promotion shown at launch. |
@@ -316,8 +316,8 @@
 
 **Supported versions:**
 
-| 1.2.0 |
-| :---: |
+| 1.2.0 | 1.3.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -660,8 +660,8 @@
 
 **Supported versions:**
 
-| 4.22.1 |
-| :---: |
+| 4.22.1 | 4.23.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1207,8 +1207,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 10.2 | 10.3 |
-| :---: | :---: |
+| 10.2 | 10.3 | 10.4 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1252,8 +1252,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.1.1-gms | 5.1.2-gms |
-| :---: | :---: |
+| 5.1.1-gms | 5.1.2-gms | 5.1.5-gms |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1283,8 +1283,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| v7.9.0-Build-1-gms-release | v7.10.1-Build-1-gms-release |
-| :---: | :---: |
+| v7.9.0-Build-1-gms-release | v7.10.1-Build-1-gms-release | v7.11.1-Build-1-gms-release |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1298,8 +1298,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.2.1 | 1.2.3 |
-| :---: | :---: |
+| 1.2.1 | 1.2.3 | 1.2.4 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1510,13 +1510,30 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 54.0.0 | 55.0.0 |
-| :---: | :---: |
+| 54.0.0 | 55.0.0 | 56.0.0 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="habitify-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="habitify-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/habitify/misc/premium/UnlockPremiumPatch.kt) | Unlocks lifetime Pro features and unlimited habits. Requires a signed-in account. |
+
+---
+
+## Hidden Settings (com.ceyhan.sets)
+
+<img src="https://publicmetadata.co.uk/com.ceyhan.sets" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 7.47 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="hidden-settings-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
+| <a id="hidden-settings-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/hiddensettings/ads/RemoveAdsPatch.kt) | Removes banner and interstitial ads and the ad consent form. Rewarded ads the app offers for a feature are left untouched. |
+| <a id="hidden-settings-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/hiddensettings/misc/premium/UnlockPremiumPatch.kt) | Unlocks Hidden Settings Premium features, including the AI assistant. |
 
 ---
 
@@ -1594,8 +1611,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 10.3.0 | 10.4.0 |
-| :---: | :---: |
+| 10.3.0 | 10.4.0 | 10.5.0 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1628,8 +1645,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2026.11.1021 | 2026.11.1031 |
-| :---: | :---: |
+| 2026.11.1021 | 2026.11.1031 | 2026.11.1041 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1955,8 +1972,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.18.4 | 2.18.6 |
-| :---: | :---: |
+| 2.18.4 | 2.18.6 | 2.18.7 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1988,8 +2005,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.19.0 |
-| :---: |
+| 1.19.0 | 1.19.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2044,8 +2061,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.26.4 | 1.27.0 |
-| :---: | :---: |
+| 1.26.4 | 1.27.0 | 1.27.2 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2111,8 +2128,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.6.1 | 7.7.2 |
-| :---: | :---: |
+| 7.6.1 | 7.7.2 | 7.8.0 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2142,8 +2159,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 63.3 |
-| :---: |
+| 63.3 | 64.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2173,8 +2190,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.2 | 1.1.6 |
-| :---: | :---: |
+| 1.1.2 | 1.1.6 | 1.1.8 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2676,6 +2693,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="outlook-add-custom-themes"></a>[**Add custom themes**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/theme/CustomThemesPatch.kt) | Adds Custom color and Custom picture to Outlook's theme picker. Pick any color on a color wheel or any photo from the gallery. |
 | <a id="outlook-add-unread-shortcut"></a>[**Add unread shortcut**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/shortcut/AddUnreadShortcutPatch.kt) | Adds an Unread shortcut to the Outlook icon that opens unread mail from every account. |
 | <a id="outlook-fix-sign-in"></a>[**Fix sign-in**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/fix/signin/FixSignInPatch.kt) | Fixes signing in with Microsoft accounts. |
+| <a id="outlook-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/outlook/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="outlook-gmscore-support"></a>[**GmsCore support**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/gms/GmsCoreSupportPatch.kt) | Signs in to Google accounts through GmsCore instead of Google Play Services. Requires GmsCore. |
 | <a id="outlook-hide-copilot"></a>[**Hide Copilot**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/copilot/HideCopilotPatch.kt) | Hides Copilot chat, summaries, scheduling and writing help on all accounts, regardless of the Copilot setting in Outlook. |
 | <a id="outlook-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/outlook/layout/navigation/HideNavigationButtonsPatch.kt) | Hides Calendar, Apps or the whole bottom bar. Choose which in the patches menu. |
@@ -2684,7 +2702,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="outlook-open-email-templates"></a>[**Open email templates**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/templates/OpenEmailTemplatesPatch.kt) | Opens .oft template attachments as new drafts without a Microsoft 365 subscription. |
 | <a id="outlook-remove-inbox-ads"></a>[**Remove inbox ads**](patches/src/main/kotlin/app/morphe/patches/outlook/ads/RemoveInboxAdsPatch.kt) | Removes sponsored messages from Focused and Other. |
 | <a id="outlook-select-multiple-search-results"></a>[**Select multiple search results**](patches/src/main/kotlin/app/morphe/patches/outlook/search/bulkactions/SelectMultipleSearchResultsPatch.kt) | Long-press search results to select several, then mark, move or delete them together. Mail tab of search only. |
-| <a id="outlook-summarize-messages-with-ai-byok"></a>[**Summarize messages with AI (BYOK)**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/summarize/SummarizeMessagesPatch.kt) | Adds Summarize with AI to the three-dot menu of an open email and to the More menu when you select one email in the list. The panel summarizes the email and answers follow-up questions with any OpenAI-compatible provider and your own API key. Set the provider, model, key and custom instructions in Outlook settings, hxreborn patches, AI summary. |
+| <a id="outlook-summarize-messages-with-ai-byok"></a>[**Summarize messages with AI (BYOK)**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/summarize/SummarizeMessagesPatch.kt) | Adds Summarize with AI to the three-dot menu of an open email and to the menus that appear when you select emails in the inbox. The panel summarizes one email, or several selected emails together, and answers follow-up questions with any OpenAI-compatible provider and your own API key. Set the provider, model, key and custom instructions in Outlook settings, hxreborn patches, AI summary. |
 
 ---
 
@@ -3212,8 +3230,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.12.11 | 7.12.13 |
-| :---: | :---: |
+| 7.12.11 | 7.12.13 | 7.12.14 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3374,7 +3392,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="public-disable-video-preloading"></a>[**Disable video preloading**](patches/src/main/kotlin/app/morphe/patches/publicvideos/misc/preload/DisableVideoPreloadingPatch.kt) | Stops preloading upcoming videos in the feed and in dramas. |
 | <a id="public-follow-system-theme"></a>[**Follow system theme**](patches/src/main/kotlin/app/morphe/patches/publicvideos/misc/theme/FollowSystemThemePatch.kt) | Switches the app between light and dark with the system theme. The app's Night Mode setting has no effect. |
 | <a id="public-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
-| <a id="public-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/publicvideos/ads/HideAdsPatch.kt) | Removes ads from the feed, app open, interstitial and rewarded placements, and the sponsor banner on the launch screen. |
+| <a id="public-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/publicvideos/ads/HideAdsPatch.kt) | Removes ads from the feed and under posts, plus app open, interstitial and rewarded placements and the sponsor banner on the launch screen. |
 | <a id="public-load-videos-on-tap"></a>[**Load videos on tap**](patches/src/main/kotlin/app/morphe/patches/publicvideos/misc/thumbnails/LoadVideosOnTapPatch.kt) | Loads feed videos only after a tap when Autoplay is set to Off in the app's settings. YouTube videos are not affected. |
 | <a id="public-remove-feed-cards"></a>[**Remove feed cards**](patches/src/main/kotlin/app/morphe/patches/publicvideos/feed/RemoveFeedCardsPatch.kt) | Removes follow suggestion cards and custom cards from the For You feed. |
 | <a id="public-remove-promotions"></a>[**Remove promotions**](patches/src/main/kotlin/app/morphe/patches/publicvideos/promotions/RemovePromotionsPatch.kt) | Removes advertiser banners under posts, the VIP package and advertising offers on the profile, and the pop-ups over bottom bar tabs. |
@@ -3740,7 +3758,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="showly-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/showly/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
-| <a id="showly-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/showly/misc/analytics/DisableAnalyticsPatch.kt) | Stops Firebase Analytics, Crashlytics and Sessions, Qonversion crash reports and Facebook attribution, and advertising ID collection. |
+| <a id="showly-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/showly/misc/analytics/DisableAnalyticsPatch.kt) | Stops Firebase Analytics, Crashlytics and Sessions, Play Billing diagnostics, Qonversion crash reports and Facebook attribution, advertising ID and install referrer collection, and Play Store update checks. Drops the permission to change network state. |
 | <a id="showly-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/showly/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page, with an option for a glass search bar. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="showly-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/showly/misc/premium/UnlockPremiumPatch.kt) | Unlocks ad removal, light theme, custom images, list view types, quick ratings, transparent widgets, and the News feed. |
 
@@ -3929,6 +3947,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="tradingview-hide-watchlist-bar"></a>[**Hide watchlist bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/watchlist/HideWatchlistBarPatch.kt) | Hides Add list on free and signed-out accounts, and the watchlist bar when only one watchlist exists. Paid plans keep the bar. |
 | <a id="tradingview-skip-chart-tour"></a>[**Skip chart tour**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/tutorial/SkipChartTourPatch.kt) | Skips the toolbar tour that covers the chart on first use and after app updates. |
 | <a id="tradingview-skip-sign-up-screen"></a>[**Skip sign-up screen**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/onboarding/SkipSignUpPatch.kt) | Opens the app without signing in. Sign in later from the menu. |
+| <a id="tradingview-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/fix/signature/SpoofSignaturePatch.kt) | Enables push notifications for alerts. |
 | <a id="tradingview-unlock-chart-features"></a>[**Unlock chart features**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/UnlockChartFeaturesPatch.kt) | Unlocks layouts with up to 8 charts, more than 3 indicators per chart, bar replay on intraday timeframes and the Renko, Kagi, Point &amp; Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. |
 
 ---
@@ -4092,7 +4111,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="viber-hide-more-screen-items"></a>[**Hide More screen items**](patches/src/main/kotlin/app/morphe/patches/viber/layout/more/HideMoreItemsPatch.kt) | Hides selected entries from the main screen and More screen.<br><sub>Options: Hide About and FAQ, Hide Business Account, Hide Caller ID, +12 more</sub> |
 | <a id="viber-hide-polish-message"></a>[**Hide Polish message**](patches/src/main/kotlin/app/morphe/patches/viber/layout/polish/HidePolishMessagePatch.kt) | Hides the AI Polish message button above the message input. |
 | <a id="viber-hide-viber-dating"></a>[**Hide Viber Dating**](patches/src/main/kotlin/app/morphe/patches/viber/layout/dating/HideViberDatingPatch.kt) | Hides the Viber Dating entry in Settings and the Start dating banner in Chats, and sets the top bar dating icon to Hide by default. |
-| <a id="viber-hide-viber-out-and-channel-promotions"></a>[**Hide Viber Out and channel promotions**](patches/src/main/kotlin/app/morphe/patches/viber/layout/promotions/HidePromotionsPatch.kt) | Hides the Viber Out banners and intro on the Calls tab and the channel and bot suggestions in the chat list. |
+| <a id="viber-hide-viber-out-and-channel-promotions"></a>[**Hide Viber Out and channel promotions**](patches/src/main/kotlin/app/morphe/patches/viber/layout/promotions/HidePromotionsPatch.kt) | Hides the Viber Out banners and intro on the Calls tab and keypad, and the channel and bot suggestions in the chat list. |
 | <a id="viber-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/viber/ads/HideAdsPatch.kt) | Hides ads in the chat list, the More screen, Explore, search and after calls. |
 | <a id="viber-hide-image-remix"></a>[**Hide image remix**](patches/src/main/kotlin/app/morphe/patches/viber/layout/remix/HideImageRemixPatch.kt) | Hides Remix actions and the Remix introduction popup on images. |
 | <a id="viber-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/viber/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the chosen tabs from the bottom bar. |

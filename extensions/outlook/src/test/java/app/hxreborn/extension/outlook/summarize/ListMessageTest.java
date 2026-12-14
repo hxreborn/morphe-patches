@@ -20,6 +20,10 @@
  */
 package app.hxreborn.extension.outlook.summarize;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 import android.app.Activity;
 
 import org.junit.Test;
@@ -32,19 +36,25 @@ import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.outlook.summarize.message.MessageRead;
 import app.hxreborn.extension.outlook.summarize.message.MessageStatus;
+import app.hxreborn.extension.outlook.summarize.message.ThreadRead;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 30)
 public final class ListMessageTest {
 
+    private static final List<Object> ONE_SELECTED = Collections.singletonList(new Object());
+
+    private static final List<Object> TWO_SELECTED = Arrays.asList(new Object(), new Object());
+
     @Test
     public void unpatchedListMessageReadsAsUnreadable() {
         // when
-        MessageRead read = new ListMessage(new Object(), RuntimeEnvironment.getApplication()).read();
+        MessageRead read = new ListMessage(ONE_SELECTED, RuntimeEnvironment.getApplication()).read();
 
         // then
         assertEquals(MessageStatus.UNREADABLE, read.status());
@@ -57,7 +67,7 @@ public final class ListMessageTest {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
 
         // when
-        boolean opened = new ListMessage(new Object(), activity).openReply(activity, "Thanks, Ana.");
+        boolean opened = new ListMessage(ONE_SELECTED, activity).openReply(activity, "Thanks, Ana.");
 
         // then
         assertFalse(opened);
@@ -65,13 +75,33 @@ public final class ListMessageTest {
     }
 
     @Test
-    public void listMessageOffersNoThread() {
+    public void oneSelectedMessageStartsWithTheMessage() {
         // given
-        ListMessage message = new ListMessage(new Object(), RuntimeEnvironment.getApplication());
+        ListMessage message = new ListMessage(ONE_SELECTED, RuntimeEnvironment.getApplication());
 
         // then
         assertFalse(message.hasThread());
-        assertEquals(MessageStatus.EMPTY, message.readThread().status());
+        assertFalse(message.startsWithThread());
+    }
+
+    @Test
+    public void twoSelectedMessagesStartWithTheThread() {
+        // given
+        ListMessage message = new ListMessage(TWO_SELECTED, RuntimeEnvironment.getApplication());
+
+        // then
+        assertFalse(message.hasThread());
+        assertTrue(message.startsWithThread());
+    }
+
+    @Test
+    public void unpatchedSelectionReadsAsEmptyThread() {
+        // when
+        ThreadRead thread = new ListMessage(TWO_SELECTED, RuntimeEnvironment.getApplication()).readThread();
+
+        // then
+        assertEquals(MessageStatus.EMPTY, thread.status());
+        assertTrue(thread.emails().isEmpty());
     }
 
 }

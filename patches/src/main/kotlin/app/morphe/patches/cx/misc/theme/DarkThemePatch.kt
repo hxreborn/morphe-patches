@@ -6,6 +6,8 @@ package app.morphe.patches.cx.misc.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -15,6 +17,7 @@ import app.morphe.util.findMutableMethodOf
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.cxDarkThemeExtensionPatch
@@ -22,12 +25,18 @@ import app.morphe.patches.shared.misc.extension.cxDarkThemeExtensionPatch
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/cx/theme/DarkTheme;"
 private const val CONTEXT_CLASS = "Landroid/content/Context;"
 
-private fun List<Instruction>.indexOfDroppedMoveResult(reference: MethodReference): Int {
+private class DroppedResult(val callIndex: Int, val consumerIndex: Int)
+
+private val CONSTANT_OPCODES = setOf(Opcode.CONST_4, Opcode.CONST_16, Opcode.CONST, Opcode.CONST_HIGH16)
+
+private fun List<Instruction>.findDroppedResult(reference: MethodReference): DroppedResult? {
     forEachIndexed { index, instruction ->
         if (instruction.opcode != Opcode.INVOKE_STATIC) return@forEachIndexed
         if ((instruction as ReferenceInstruction).reference != reference) return@forEachIndexed
 
-        val consumer = getOrNull(index + 1) ?: return@forEachIndexed
+        val consumerIndex = (index + 1 until size).firstOrNull { this[it].opcode !in CONSTANT_OPCODES }
+            ?: return@forEachIndexed
+        val consumer = this[consumerIndex]
         if (consumer.opcode != Opcode.INVOKE_STATIC) return@forEachIndexed
 
         val consumed = (consumer as ReferenceInstruction).reference
@@ -35,11 +44,11 @@ private fun List<Instruction>.indexOfDroppedMoveResult(reference: MethodReferenc
             consumed.returnType == "V" &&
             consumed.parameterTypes.singleOrNull()?.toString() == "I"
         ) {
-            return index
+            return DroppedResult(index, consumerIndex)
         }
     }
 
-    return -1
+    return null
 }
 
 @Suppress("unused")
@@ -67,20 +76,33 @@ val darkThemePatch = patch(
             """,
         )
 
+        var restoredResults = 0
+
         classDefForEach { classDef ->
             val mutableClassDef by lazy { mutableClassDefBy(classDef) }
 
             classDef.methods.forEach { method ->
                 val instructions = method.implementation?.instructions?.toList() ?: return@forEach
-                val index = instructions.indexOfDroppedMoveResult(nightMode)
-                if (index < 0) return@forEach
+                val dropped = instructions.findDroppedResult(nightMode) ?: return@forEach
 
                 mutableClassDef.findMutableMethodOf(method).apply {
-                    val register = getInstruction<FiveRegisterInstruction>(index + 1).registerC
+                    val register = getInstruction<FiveRegisterInstruction>(dropped.consumerIndex).registerC
 
-                    addInstructions(index + 1, "move-result v$register")
+                    for (index in dropped.consumerIndex - 1 downTo dropped.callIndex + 1) {
+                        if (getInstruction<OneRegisterInstruction>(index).registerA == register) {
+                            removeInstruction(index)
+                        }
+                    }
+
+                    addInstructions(dropped.callIndex + 1, "move-result v$register")
                 }
+
+                restoredResults++
             }
+        }
+
+        if (restoredResults == 0) {
+            throw PatchException("Could not find the startup night mode call to restore")
         }
     }
 }

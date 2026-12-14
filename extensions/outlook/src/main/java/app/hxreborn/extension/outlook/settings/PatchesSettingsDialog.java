@@ -217,6 +217,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
             this.rows.setRowEnabled(calendarRow, !PatchSettings.hideNavigationBar());
             this.rows.setRowEnabled(appsRow, !PatchSettings.hideNavigationBar());
         }
+        addFloatingBarRows(this, navigation, () -> refreshContent(this.scroll));
         addSection(column, "Bottom bar", navigation);
 
         column.addView(this.rows.resetButton(this::confirmReset));
@@ -241,6 +242,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     }
 
     static void addProviderRows(PatchesMenuScreen screen, LinearLayout card) {
+    }
+
+    static void addFloatingBarRows(PatchesMenuScreen screen, LinearLayout card, Runnable refresh) {
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {

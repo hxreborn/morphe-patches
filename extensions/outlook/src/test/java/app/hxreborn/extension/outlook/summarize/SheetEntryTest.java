@@ -24,11 +24,16 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import android.view.Menu;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.fakes.RoboMenu;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -46,8 +51,8 @@ public final class SheetEntryTest {
     }
 
     @Test
-    public void twoSelectedMessagesHideTheEntry() {
-        assertFalse(SummarizeAction.showsInSheet(true, false, TWO_SELECTED));
+    public void twoSelectedMessagesShowTheEntry() {
+        assertTrue(SummarizeAction.showsInSheet(true, false, TWO_SELECTED));
     }
 
     @Test
@@ -74,6 +79,30 @@ public final class SheetEntryTest {
     @Test
     public void unpatchedSheetHostHidesTheEntry() {
         assertFalse(SummarizeAction.showsInSheet(new Object()));
+    }
+
+    @Test
+    public void selectionMenuShowsTheEntryForOneOrMoreMessages() {
+        assertTrue(SummarizeAction.showsInSelectionMenu(true, ONE_SELECTED));
+        assertTrue(SummarizeAction.showsInSelectionMenu(true, TWO_SELECTED));
+    }
+
+    @Test
+    public void selectionMenuHidesTheEntryWithoutSelectionOrSwitch() {
+        assertFalse(SummarizeAction.showsInSelectionMenu(true, Collections.emptyList()));
+        assertFalse(SummarizeAction.showsInSelectionMenu(false, TWO_SELECTED));
+    }
+
+    @Test
+    public void unpatchedSelectionMenuStaysUnchanged() {
+        // given
+        Menu menu = new RoboMenu(RuntimeEnvironment.getApplication());
+
+        // when
+        SummarizeAction.prepareSelectionMenu(menu, new Object());
+
+        // then
+        assertEquals(0, menu.size());
     }
 
 }

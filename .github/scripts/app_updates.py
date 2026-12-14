@@ -33,6 +33,8 @@ LOOKUP_TIMEOUT = 120
 DOWNLOAD_TIMEOUT = 600
 PATCH_TIMEOUT = 900
 
+PAIRIP_TABLES = Path(__file__).resolve().parents[2] / "patches" / "src" / "main" / "resources" / "pairip"
+
 ISSUE_LABEL = "app-update"
 NON_DEX_LABEL = "non-dex"
 NON_DEX_PACKAGES = {
@@ -46,13 +48,20 @@ UNCHECKED_PACKAGES = {
     "com.community.oneroom",
     "com.darinsoft.vimo",
     "com.fengeon.resprite_desktop",
+    "com.king.blossomblast",
+    "com.king.candycrushsaga",
+    "com.king.candycrushsodasaga",
     "com.lingodeer",
     "com.oneletters.audiobooksai",
+    "com.poe.android",
     "com.thesortdapp.sortd",
     "io.yuka.android",
     "ipnossoft.rma.free",
+    "ir.ilmili.telegraph",
+    "org.kustom.widget",
     "org.readera",
-}
+    "tech.coddy.coddyapp",
+} | {table.name.rsplit("-", 1)[0] for table in PAIRIP_TABLES.glob("*.tsv")}
 
 
 def load_inventory(path):

@@ -238,6 +238,10 @@ public final class DarkTheme {
         return PatchSettings.darkTheme() && nightActive(activity);
     }
 
+    public static boolean lightStatusBars(boolean requested) {
+        return requested && !darkScreensActive();
+    }
+
     public static void fillNavigationBar(View filler, int color) {
         filler.setBackgroundColor(hostWhiteBackground(filler.getContext(), color));
     }

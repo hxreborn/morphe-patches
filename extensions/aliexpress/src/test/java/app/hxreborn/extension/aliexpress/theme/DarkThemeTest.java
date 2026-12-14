@@ -192,6 +192,31 @@ public class DarkThemeTest {
     }
 
     @Test
+    @Config(qualifiers = "night")
+    public void refuseHostLightStatusBarsAtNight() {
+        Assert.assertFalse(DarkTheme.lightStatusBars(true));
+    }
+
+    @Test
+    public void keepHostLightStatusBarsByDay() {
+        Assert.assertTrue(DarkTheme.lightStatusBars(true));
+    }
+
+    @Test
+    @Config(qualifiers = "night")
+    public void keepHostLightStatusBarsWhenNativeSwitchWasTurnedOff() {
+        turnNativeSwitchOff();
+
+        Assert.assertTrue(DarkTheme.lightStatusBars(true));
+    }
+
+    @Test
+    @Config(qualifiers = "night")
+    public void keepHostDarkStatusBarsAtNight() {
+        Assert.assertFalse(DarkTheme.lightStatusBars(false));
+    }
+
+    @Test
     public void keepDarkStatusBarIconsByDay() {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
 

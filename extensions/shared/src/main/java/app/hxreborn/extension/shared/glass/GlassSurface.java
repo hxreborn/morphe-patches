@@ -373,6 +373,10 @@ public final class GlassSurface extends ViewOutlineProvider {
         }
     }
 
+    public float cornerRadius() {
+        return radius(this.height);
+    }
+
     private float radius(int height) {
         return Math.min(this.maxRadius, height / 2f);
     }

@@ -84,6 +84,11 @@ final class OpenMessage implements MessageFields, MessageSource {
     }
 
     @Override
+    public boolean startsWithThread() {
+        return false;
+    }
+
+    @Override
     public ThreadRead readThread() {
         List<OpenMessage> fields = new ArrayList<>(this.thread.size());
         for (Object threadMessage : this.thread) {

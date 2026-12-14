@@ -44,3 +44,13 @@ internal val outlookSummarizeExtensionPatch = patch {
     dependsOn(outlookSettingsExtensionPatch, sharedDimensionsExtensionPatch)
     extendWith("extensions/hxreborn/outlook-summarize.mpe")
 }
+
+internal val outlookFloatingNavigationBarExtensionPatch = patch {
+    dependsOn(
+        outlookSettingsExtensionPatch,
+        sharedGlassNavigationExtensionPatch,
+        sharedGlassActionButtonExtensionPatch,
+        sharedActivityCallbacksAdapterExtensionPatch,
+    )
+    extendWith("extensions/hxreborn/outlook-floating-navigation-bar.mpe")
+}

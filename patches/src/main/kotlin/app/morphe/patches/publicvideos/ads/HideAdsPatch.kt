@@ -8,14 +8,17 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+
+private val AD_SOURCE_TYPES = listOf("InlineAdSource", "InterstitialAdSource", "RewardedAdSource", "AppOpenAdSource")
 
 @Suppress("unused")
 val hideAdsPatch = patch(
     name = "Hide ads",
-    description = "Removes ads from the feed, app open, interstitial and rewarded placements, " +
-        "and the sponsor banner on the launch screen.",
+    description = "Removes ads from the feed and under posts, plus app open, interstitial and rewarded " +
+        "placements and the sponsor banner on the launch screen.",
 ) {
     compatibleWith(AppCompatibilities.PUBLIC)
 
@@ -33,6 +36,9 @@ val hideAdsPatch = patch(
 
         val audienceNetwork = InitializeAudienceNetworkFingerprint.match()
         audienceNetwork.method.removeInstruction(audienceNetwork.instructionMatches.single().index)
+
+        AD_SOURCE_TYPES.forEach { adSourceLookupFingerprint(it).method.returnEarly(null) }
+        InitializeAdsSdkMobileAdsFingerprint.method.returnEarly()
 
         SplashForegroundImageFingerprint.match().apply {
             val (_, _, imageUrlResult) = instructionMatches

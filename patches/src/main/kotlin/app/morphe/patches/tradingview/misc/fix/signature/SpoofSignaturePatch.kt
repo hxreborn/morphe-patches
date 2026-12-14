@@ -4,17 +4,25 @@
  */
 package app.morphe.patches.tradingview.misc.fix.signature
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.signature.spoofSignature
 import app.morphe.patches.shared.misc.extension.sharedSignatureExtensionPatch
+import app.morphe.patches.tradingview.misc.settings.markPatchApplied
+import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
 
 private const val APPLICATION_CLASS = "Lcom/tradingview/tradingviewapp/TradingViewApp;"
 
-val spoofSignaturePatch = patch {
-    dependsOn(sharedSignatureExtensionPatch)
+@Suppress("unused")
+val spoofSignaturePatch: Patch = patch(
+    name = "Spoof signature",
+    description = "Enables push notifications for alerts.",
+) {
+    dependsOn(sharedSignatureExtensionPatch, patchesSettingsPatch)
     compatibleWith(AppCompatibilities.TRADINGVIEW)
     execute {
+        markPatchApplied("spoofSignature", spoofSignaturePatch)
         spoofSignature(APPLICATION_CLASS)
     }
 }

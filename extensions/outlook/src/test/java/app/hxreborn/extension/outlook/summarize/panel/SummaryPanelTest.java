@@ -217,6 +217,73 @@ public final class SummaryPanelTest {
     }
 
     @Test
+    public void selectionStartsWithTheThreadSummary() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success(THREAD_SUMMARY, ""));
+
+        // when
+        givenPanel(selectedMessages());
+
+        // then
+        assertEquals(1, this.calls.requests.size());
+        String request = ChatFixtures.content(this.calls.requests.get(0).get(1));
+        assertTrue(request.startsWith("Summarize this email thread."));
+        assertTrue(request.indexOf(BODY) < request.indexOf(REPLY_BODY));
+        assertEquals(1, countVisible(THREAD_SUMMARY));
+        assertEquals(0, countVisible(THREAD_CHIP));
+    }
+
+    @Test
+    public void regeneratedSelectionSummaryResendsTheThread() {
+        // given
+        givenProvider();
+        this.calls.replyWith(ChatFixtures.success(THREAD_SUMMARY, ""));
+        givenPanel(selectedMessages());
+        this.calls.replyWith(ChatFixtures.success(REGENERATED, ""));
+
+        // when
+        click(REGENERATE);
+        settle();
+
+        // then
+        assertEquals(2, this.calls.requests.size());
+        assertTrue(ChatFixtures.content(this.calls.requests.get(1).get(1)).startsWith("Summarize this email thread."));
+        assertEquals(1, countVisible(REGENERATED));
+    }
+
+    @Test
+    public void selectionWithUnreadableKeySendsNothing() {
+        // given
+        givenProvider();
+        this.settings = ProviderFixtures.unreadableSettings(this.preferences);
+
+        // when
+        givenPanel(selectedMessages());
+
+        // then
+        assertEquals(0, this.calls.requests.size());
+        assertTrue(texts().contains(KEY_UNREADABLE));
+        assertFalse(texts().contains(RETRY));
+    }
+
+    @Test
+    public void unreadableSelectionSendsNothing() {
+        // given
+        givenProvider();
+        FixedMessage selection = new FixedMessage(BODY, false, false, MESSAGE_ID,
+                Collections.singletonList(MessageFixtures.protectedThreadMessage("protected-id", 1_500L)));
+        selection.startsWithThread = true;
+
+        // when
+        givenPanel(selection);
+
+        // then
+        assertEquals(0, this.calls.requests.size());
+        assertTrue(texts().contains(PROTECTED));
+    }
+
+    @Test
     public void followUpAfterThreadSummaryAsksAboutTheThread() {
         // given
         givenProvider();
@@ -1564,6 +1631,12 @@ public final class SummaryPanelTest {
                         MessageFixtures.threadMessage("Ana <ana@example.com>", BODY, MESSAGE_ID, 1_000L)));
     }
 
+    private static MessageSource selectedMessages() {
+        FixedMessage selection = (FixedMessage) threadMessage();
+        selection.startsWithThread = true;
+        return selection;
+    }
+
     private static String savedKey() {
         return SavedSummaries.keyFor(MessageFixtures.email("Ana <ana@example.com>", "Contract", BODY, MESSAGE_ID));
     }
@@ -1646,6 +1719,8 @@ public final class SummaryPanelTest {
 
         private boolean replyOpens = true;
 
+        private boolean startsWithThread;
+
         FixedMessage(String body, boolean rightsProtected, boolean failing) {
             this(body, rightsProtected, failing, null);
         }
@@ -1677,7 +1752,12 @@ public final class SummaryPanelTest {
 
         @Override
         public boolean hasThread() {
-            return this.thread.size() > 1;
+            return !this.startsWithThread && this.thread.size() > 1;
+        }
+
+        @Override
+        public boolean startsWithThread() {
+            return this.startsWithThread;
         }
 
         @Override
