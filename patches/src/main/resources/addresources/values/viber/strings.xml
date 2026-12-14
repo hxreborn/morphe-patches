@@ -47,6 +47,7 @@
   <string name="hx_patch_name_remove_online_status_limit">Remove online status limit</string>
   <string name="hx_patch_name_remove_typing_privacy_banner">Remove typing privacy banner</string>
   <string name="hx_patch_name_save_disappearing_media">Save disappearing media</string>
+  <string name="hx_patch_name_show_who_called_in_groups">Show who called in groups</string>
   <string name="hx_patch_name_spoof_signature">Spoof signature</string>
   <string name="hx_patch_name_start_folder">Start folder</string>
   <string name="hx_patch_name_unfiled_chats">Unfiled chats</string>
@@ -80,6 +81,7 @@
   <string name="hx_patch_description_remove_online_status_limit">Removes the 24-hour wait between online status changes.</string>
   <string name="hx_patch_description_remove_typing_privacy_banner">Removes typing privacy promotions.</string>
   <string name="hx_patch_description_save_disappearing_media">Shows Save to gallery for disappearing photos and videos.</string>
+  <string name="hx_patch_description_show_who_called_in_groups">Shows the caller\'s name under missed and answered calls in group chats.</string>
   <string name="hx_patch_description_spoof_signature">Lets the app send and receive messages and get its push token.</string>
   <string name="hx_patch_description_start_folder">Opens Chats in the selected folder.</string>
   <string name="hx_patch_description_unfiled_chats">Adds a folder tab for chats outside your custom folders.</string>

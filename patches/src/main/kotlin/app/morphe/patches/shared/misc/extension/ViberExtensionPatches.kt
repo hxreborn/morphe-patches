@@ -45,6 +45,10 @@ internal val viberFixDraftChatTimeExtensionPatch = patch {
     extendWith("extensions/hxreborn/viber-fix-draft-chat-time.mpe")
 }
 
+internal val viberShowWhoCalledInGroupsExtensionPatch = patch {
+    extendWith("extensions/hxreborn/viber-show-who-called-in-groups.mpe")
+}
+
 internal val viberKeepEditHistoryExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch, sharedDimensionsExtensionPatch, sharedPatchesSavedDataExtensionPatch)
     extendWith("extensions/hxreborn/viber-keep-edit-history.mpe")
