@@ -14,7 +14,8 @@ internal val disableTamperResponsePatch = patch {
 
     execute {
         val presentLibraries = LiappTamperResponseTarget.targets
-            .map { it to resourceFile(it.libraryPath, true) }
+            .groupBy { it.libraryPath }
+            .map { (path, variants) -> variants to resourceFile(path, true) }
             .filter { (_, library) -> library.exists() }
 
         if (presentLibraries.isEmpty()) {
@@ -24,8 +25,11 @@ internal val disableTamperResponsePatch = patch {
             )
         }
 
-        presentLibraries.forEach { (target, library) ->
+        presentLibraries.forEach { (variants, library) ->
             val bytes = library.readBytes()
+            val target = variants.singleOrNull()
+                ?: variants.firstOrNull { it.matches(bytes) }
+                ?: throw PatchException("${variants.first().libraryPath} matches no known LIAPP library build")
             target.applyTo(bytes)
             library.writeBytes(bytes)
         }

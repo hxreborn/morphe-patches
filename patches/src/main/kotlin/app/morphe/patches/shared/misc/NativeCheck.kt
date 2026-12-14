@@ -19,6 +19,8 @@ internal class NativeCheck(val name: String, patternHex: String, replacementHex:
         }
     }
 
+    fun matchesOnce(library: ByteArray) = library.indicesOf(pattern).size == 1
+
     fun applyTo(library: ByteArray) {
         val sites = library.indicesOf(pattern)
         val site = sites.singleOrNull()
@@ -32,6 +34,8 @@ internal class NativeCheck(val name: String, patternHex: String, replacementHex:
 }
 
 internal class AbiTarget(val libraryPath: String, val checks: List<NativeCheck>) {
+    fun matches(library: ByteArray) = checks.all { it.matchesOnce(library) }
+
     fun applyTo(library: ByteArray) = checks.forEach { it.applyTo(library) }
 }
 
