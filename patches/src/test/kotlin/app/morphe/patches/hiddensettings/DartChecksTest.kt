@@ -5,6 +5,9 @@
 package app.morphe.patches.hiddensettings
 
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patches.hiddensettings.ads.AD_LOAD_CHECKS
+import app.morphe.patches.hiddensettings.ads.BANNER_AD_LOAD
+import app.morphe.patches.hiddensettings.ads.INTERSTITIAL_AD_LOAD
 import app.morphe.patches.hiddensettings.misc.premium.DART_CHECKS
 import app.morphe.patches.hiddensettings.misc.premium.PURCHASE_MANAGER_DEFAULT
 import app.morphe.patches.hiddensettings.misc.premium.STORED_PREMIUM_READ
@@ -19,7 +22,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 internal class DartChecksTest {
-    private val allChecks = DART_CHECKS
+    private val allChecks = DART_CHECKS + AD_LOAD_CHECKS
 
     private val noise: Byte = 0x2A
 
@@ -78,6 +81,18 @@ internal class DartChecksTest {
         patch(PURCHASE_MANAGER_DEFAULT, library)
 
         assertEquals(0x910082c0.toInt(), word(library.readBytes(), at))
+    }
+
+    @Test
+    fun `ad loads call nothing and await null`() {
+        listOf(BANNER_AD_LOAD, INTERSTITIAL_AD_LOAD).forEach { check ->
+            val at = 2048
+            val library = libraryOf(at to check.pattern)
+            patch(check, library)
+
+            val (offset) = check.replacements.keys.toList()
+            assertEquals(0xaa1603e0.toInt(), word(library.readBytes(), at + offset), check.name)
+        }
     }
 
     @Test
