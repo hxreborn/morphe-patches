@@ -1,3 +1,14 @@
+## [1.105.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.2...v1.105.0-dev.3) (2026-12-14)
+
+### Bug Fixes
+
+* **Proton VPN - Floating navigation bar:** match stock Home scrolling ([7e4fbe4](https://github.com/hxreborn/morphe-patches/commit/7e4fbe4e387755cc33a51654fa6bc50181db2678)), closes [#1510](https://github.com/hxreborn/morphe-patches/issues/1510)
+
+### New Features
+
+* **Outlook - Floating navigation bar:** show tabs in glass bar ([b2a5b2d](https://github.com/hxreborn/morphe-patches/commit/b2a5b2db3faa9a1f650fd7d7499b2a34c740018d)), closes [#1444](https://github.com/hxreborn/morphe-patches/issues/1444)
+* **Viber - Hide Viber Out and channel promotions:** hide keypad banner ([83254db](https://github.com/hxreborn/morphe-patches/commit/83254dba9609ab0f23decab728f22b842aa9f407)), closes [#1506](https://github.com/hxreborn/morphe-patches/issues/1506)
+
 ## [1.105.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.1...v1.105.0-dev.2) (2026-12-13)
 
 ### New Features

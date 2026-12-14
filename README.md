@@ -27,13 +27,13 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.105.0-dev.2](https://github.com/hxreborn/morphe-patches/releases/tag/v1.105.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**766 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.105.0-dev.3](https://github.com/hxreborn/morphe-patches/releases/tag/v1.105.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**767 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
 <p align="center">Make even a 2013 app look like it was designed in 2026.</p>
 
-<p align="center">Available for <a href="PATCHES.md#proton-vpn-chprotonvpnandroid">Proton VPN</a>, <a href="PATCHES.md#proton-pass-protonandroidpass">Proton Pass</a>, <a href="PATCHES.md#tradingview-comtradingviewtradingviewapp">TradingView</a>, <a href="PATCHES.md#showly-commichaldrabikshowly2">Showly</a>, <a href="PATCHES.md#viber-comvibervoip">Viber</a>, <a href="PATCHES.md#aliexpress-comalibabaaliexpresshd">AliExpress</a> and <a href="PATCHES.md#pepper-compepperdeals">the Pepper apps</a>.</p>
+<p align="center">Available for <a href="PATCHES.md#proton-vpn-chprotonvpnandroid">Proton VPN</a>, <a href="PATCHES.md#proton-pass-protonandroidpass">Proton Pass</a>, <a href="PATCHES.md#tradingview-comtradingviewtradingviewapp">TradingView</a>, <a href="PATCHES.md#showly-commichaldrabikshowly2">Showly</a>, <a href="PATCHES.md#viber-comvibervoip">Viber</a>, <a href="PATCHES.md#aliexpress-comalibabaaliexpresshd">AliExpress</a>, <a href="PATCHES.md#pepper-compepperdeals">the Pepper apps</a> and <a href="PATCHES.md#outlook-commicrosoftofficeoutlook">Outlook</a>.</p>
 
 <p align="center"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/floating-navigation-bar.gif" width="300" alt="Floating navigation bar in Proton VPN"></a></p>
 
@@ -47,7 +47,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <td align="center" valign="top" width="100"><a href="PATCHES.md#proton-pass-protonandroidpass"><img src="https://publicmetadata.co.uk/proton.android.pass" width="40" height="40" align="top" alt=""><br>Proton Pass</a><br><sub>11&nbsp;patches</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>12&nbsp;patches</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>13&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#bereal-comberealft"><img src="https://publicmetadata.co.uk/com.bereal.ft" width="40" height="40" align="top" alt=""><br>BeReal</a><br><sub>22&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>33&nbsp;patches</sub></td>
 </tr>
@@ -59,12 +59,12 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <table align="center">
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>4&nbsp;new&nbsp;patches<br>12&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>2&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#localsend-orglocalsendlocalsend_app"><img src="https://publicmetadata.co.uk/org.localsend.localsend_app" width="40" height="40" align="top" alt=""><br>LocalSend</a><br><sub>11&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>2&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>7&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>2&nbsp;new&nbsp;patches<br>8&nbsp;improved<br>2&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>1&nbsp;new&nbsp;patch<br>8&nbsp;improved<br>2&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>1&nbsp;new&nbsp;patch<br>3&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#localsend-orglocalsendlocalsend_app"><img src="https://publicmetadata.co.uk/org.localsend.localsend_app" width="40" height="40" align="top" alt=""><br>LocalSend</a><br><sub>11&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>2&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>1&nbsp;new&nbsp;patch<br>4&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#duolingo-comduolingo"><img src="https://publicmetadata.co.uk/com.duolingo" width="40" height="40" align="top" alt=""><br>Duolingo</a><br><sub>1&nbsp;new&nbsp;patch<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 </table>
@@ -226,7 +226,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 148 | <img src="https://publicmetadata.co.uk/com.one4studio.one4home" width="24" height="24" align="top" alt=""> [**One4Home Launcher**](PATCHES.md#one4home-launcher-comone4studioone4home) | 1 | `0.5.239`, `0.5.278` | [`com.one4studio.one4home`](https://play.google.com/store/apps/details?id=com.one4studio.one4home) |
 | 149 | <img src="https://publicmetadata.co.uk/com.withopal.opal" width="24" height="24" align="top" alt=""> [**Opal**](PATCHES.md#opal-comwithopalopal) | 2 | `4.21.1`, `4.22.0` | [`com.withopal.opal`](https://play.google.com/store/apps/details?id=com.withopal.opal) |
 | 150 | <img src="https://publicmetadata.co.uk/com.piyush.music" width="24" height="24" align="top" alt=""> [**Oto Music**](PATCHES.md#oto-music-compiyushmusic) | 1 | `5.1.8` | [`com.piyush.music`](https://play.google.com/store/apps/details?id=com.piyush.music) |
-| 151 | <img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="24" height="24" align="top" alt=""> [**Outlook**](PATCHES.md#outlook-commicrosoftofficeoutlook) | 12 | `5.2645.1`&nbsp;+1 | [`com.microsoft.office.ou…`](https://play.google.com/store/apps/details?id=com.microsoft.office.outlook "com.microsoft.office.outlook") |
+| 151 | <img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="24" height="24" align="top" alt=""> [**Outlook**](PATCHES.md#outlook-commicrosoftofficeoutlook) | 13 | `5.2645.1`&nbsp;+1 | [`com.microsoft.office.ou…`](https://play.google.com/store/apps/details?id=com.microsoft.office.outlook "com.microsoft.office.outlook") |
 | 152 | <img src="https://publicmetadata.co.uk/com.rusergames.overpeak" width="24" height="24" align="top" alt=""> [**OverPeak**](PATCHES.md#overpeak-comrusergamesoverpeak) | 9 | `0.71` | [`com.rusergames.overpeak`](https://play.google.com/store/apps/details?id=com.rusergames.overpeak) |
 | 153 | <img src="https://publicmetadata.co.uk/com.patreon.android" width="24" height="24" align="top" alt=""> [**Patreon**](PATCHES.md#patreon-compatreonandroid) | 8 | `126.48.0.15`&nbsp;+1 | [`com.patreon.android`](https://play.google.com/store/apps/details?id=com.patreon.android) |
 | 154 | <img src="https://publicmetadata.co.uk/com.emanuelef.remote_capture" width="24" height="24" align="top" alt=""> [**PCAPdroid**](PATCHES.md#pcapdroid-comemanuelefremote_capture) | 1 | `2.0.5` | [`com.emanuelef.remote_ca…`](https://play.google.com/store/apps/details?id=com.emanuelef.remote_capture "com.emanuelef.remote_capture") |

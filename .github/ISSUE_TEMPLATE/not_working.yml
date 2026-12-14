@@ -715,11 +715,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.105.0-dev.3"
         - "1.105.0-dev.2"
         - "1.105.0-dev.1"
         - "1.104.1-dev.1"
         - "1.104.0-dev.9"
-        - "1.104.0-dev.8"
         - "1.104.0"
         - "Older than these"
         # /generated
@@ -1325,6 +1325,7 @@ body:
         - "Outlook \u00b7 Add custom themes"
         - "Outlook \u00b7 Add unread shortcut"
         - "Outlook \u00b7 Fix sign-in"
+        - "Outlook \u00b7 Floating navigation bar"
         - "Outlook \u00b7 GmsCore support"
         - "Outlook \u00b7 Hide Copilot"
         - "Outlook \u00b7 Hide navigation buttons"

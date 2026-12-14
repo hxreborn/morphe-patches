@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.105.0-dev.2",
+  "version": "1.105.0-dev.3",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -11936,6 +11936,52 @@
     {
       "name": "Floating navigation bar",
       "description": "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.microsoft.office.outlook",
+          "name": "Outlook",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#0078D4",
+          "signatures": [
+            "cc66de496bc68a04cfcdc4db906b602a1a3ee916af6c4b3e772ac2755190f50f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.2645.1",
+              "versionCodes": {
+                "ARM64_V8A": 72645119,
+                "ARMEABI_V7A": 72645119,
+                "X86_64": 72645119,
+                "X86": 72645119
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "5.2647.1",
+              "versionCodes": {
+                "ARM64_V8A": 72647119,
+                "ARMEABI_V7A": 72647119,
+                "X86_64": 72647119,
+                "X86": 72647119
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Floating navigation bar",
+      "description": "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -15677,7 +15723,7 @@
     },
     {
       "name": "Hide Viber Out and channel promotions",
-      "description": "Hides the Viber Out banners and intro on the Calls tab and the channel and bot suggestions in the chat list.",
+      "description": "Hides the Viber Out banners and intro on the Calls tab and keypad, and the channel and bot suggestions in the chat list.",
       "default": true,
       "category": null,
       "compatiblePackages": [
