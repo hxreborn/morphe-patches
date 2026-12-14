@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T12:50:43",
-  "description": "## [1.105.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.5...v1.105.0-dev.6) (2026-12-14)\n\n### Bug Fixes\n\n* **Cx File Explorer - Dark theme:** keep chosen theme after restart ([98e8dff](https://github.com/hxreborn/morphe-patches/commit/98e8dff17eda6bd70bb0fc012e3932b1e34f1418)), closes [#1518](https://github.com/hxreborn/morphe-patches/issues/1518)",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.105.0-dev.6/patches-1.105.0-dev.6.mpp",
+  "created_at": "2026-12-14T16:19:10",
+  "description": "## [1.105.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.6...v1.105.0-dev.7) (2026-12-14)\n\n### Bug Fixes\n\n* **AliExpress - Fix dark mode:** keep status bar icons white ([dfbd421](https://github.com/hxreborn/morphe-patches/commit/dfbd42120a8d41806a91f55c1ed768dfa476d530))\n* **Public - Hide ads:** keep feed clear of under-post and full-page ads ([113c10e](https://github.com/hxreborn/morphe-patches/commit/113c10e12b59df9151e5112ca1d689a1345683c2)), closes [#1513](https://github.com/hxreborn/morphe-patches/issues/1513)\n* **TradingView - Spoof signature:** receive alert notifications ([b66f4a7](https://github.com/hxreborn/morphe-patches/commit/b66f4a76dc0201eec40a0cfefd3e531b4c2c3468)), closes [#1517](https://github.com/hxreborn/morphe-patches/issues/1517)\n\n### New Features\n\n* **AliExpress - Remove bundle deals:** hide SuperDeals by default ([48175c9](https://github.com/hxreborn/morphe-patches/commit/48175c9c931a1aeef17781d1f510df46c9f4c89c))\n* **Hidden Settings - GmsCore support:** sign in with Google ([f0e6700](https://github.com/hxreborn/morphe-patches/commit/f0e67007014d65d2c4ce0ddbbfcb4ead9fdc1ba4))\n* **Hidden Settings - Remove ads:** hide banner and interstitial ads ([75cc0d7](https://github.com/hxreborn/morphe-patches/commit/75cc0d76aee9f526446b8276b454a8ed494b040f))\n* **Hidden Settings - Unlock premium:** unlock AI assistant and premium ([520333b](https://github.com/hxreborn/morphe-patches/commit/520333b7b1ab788fd55ac3ad6b9ec3e4daeec0ac))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.105.0-dev.7/patches-1.105.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.105.0-dev.6"
+  "version": "1.105.0-dev.7"
 }
