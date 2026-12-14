@@ -37,10 +37,10 @@ public final class AppliedPatches {
 
     public static final String FLOATING_NAVIGATION_BAR = "floatingNavigationBar";
 
-    private static final List<String> KEYS = Collections
-        .unmodifiableList(Arrays.asList("disableAnalytics", "fixGoogleSignIn", FLOATING_NAVIGATION_BAR,
-                "gmsCoreSupport", "hideAds", HIDE_BROKER_UI, HIDE_COMMUNITY_TAB, HIDE_MENU_ROWS, HIDE_MINDS_IDEAS_TABS,
-                "hideUpgradePromotions", "hideWatchlistBar", "skipChartTour", "skipSignUp", "unlockChartFeatures"));
+    private static final List<String> KEYS = Collections.unmodifiableList(
+            Arrays.asList("disableAnalytics", "fixGoogleSignIn", FLOATING_NAVIGATION_BAR, "gmsCoreSupport", "hideAds",
+                    HIDE_BROKER_UI, HIDE_COMMUNITY_TAB, HIDE_MENU_ROWS, HIDE_MINDS_IDEAS_TABS, "hideUpgradePromotions",
+                    "hideWatchlistBar", "skipChartTour", "skipSignUp", "spoofSignature", "unlockChartFeatures"));
 
     private AppliedPatches() {
     }
