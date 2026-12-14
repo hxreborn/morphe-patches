@@ -115,4 +115,7 @@
   <string name="hx_deepseek_details_close">Close</string>
   <string name="hx_deepseek_details_copied">Copied details</string>
   <string name="hx_patch_description_show_message_details">Details row in message menu</string>
+  <string name="hx_deepseek_copy_reasoning">Copy reasoning</string>
+  <string name="hx_deepseek_copied_reasoning">Copied reasoning</string>
+  <string name="hx_patch_description_copy_reply_reasoning">Copy reasoning in reply menu</string>
 </resources>

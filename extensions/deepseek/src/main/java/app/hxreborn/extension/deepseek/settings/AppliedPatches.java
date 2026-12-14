@@ -318,6 +318,18 @@ public final class AppliedPatches {
         return metadata("messageDetails", true);
     }
 
+    public static boolean copyReplyReasoning() {
+        return metadata("copyReplyReasoning", false) != null;
+    }
+
+    public static String copyReplyReasoningName() {
+        return metadata("copyReplyReasoning", false);
+    }
+
+    public static String copyReplyReasoningDescription() {
+        return metadata("copyReplyReasoning", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

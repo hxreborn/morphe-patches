@@ -76,6 +76,8 @@ public final class PatchSettings {
 
     public static final String MESSAGE_DETAILS = "message_details";
 
+    public static final String COPY_REPLY_REASONING = "copy_reply_reasoning";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -227,6 +229,10 @@ public final class PatchSettings {
 
     public static boolean messageDetails() {
         return AppliedPatches.messageDetails() && active(MESSAGE_DETAILS);
+    }
+
+    public static boolean copyReplyReasoning() {
+        return AppliedPatches.copyReplyReasoning() && active(COPY_REPLY_REASONING);
     }
 
 }

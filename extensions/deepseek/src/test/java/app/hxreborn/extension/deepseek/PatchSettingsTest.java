@@ -444,9 +444,38 @@ public final class PatchSettingsTest {
         Assert.assertFalse(PatchSettings.messageDetails());
     }
 
+    @Test
+    public void keepReplyReasoningCopyOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.copyReplyReasoning());
+    }
+
+    @Test
+    @Config(shadows = AppliedCopyReplyReasoning.class)
+    public void addReplyReasoningCopyWhenThePatchIsApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.copyReplyReasoning());
+    }
+
+    @Test
+    @Config(shadows = AppliedCopyReplyReasoning.class)
+    public void removeReplyReasoningCopyWhenTheSwitchIsOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.COPY_REPLY_REASONING, false);
+
+        Assert.assertFalse(PatchSettings.copyReplyReasoning());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedEveryPatch {
+
+        @Implementation
+        protected static boolean copyReplyReasoning() {
+            return true;
+        }
 
         @Implementation
         protected static boolean messageDetails() {
@@ -541,6 +570,17 @@ public final class PatchSettingsTest {
 
         @Implementation
         protected static boolean messageDetails() {
+            return true;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedCopyReplyReasoning {
+
+        @Implementation
+        protected static boolean copyReplyReasoning() {
             return true;
         }
 

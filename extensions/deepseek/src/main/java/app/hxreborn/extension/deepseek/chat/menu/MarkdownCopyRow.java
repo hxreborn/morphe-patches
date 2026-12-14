@@ -20,14 +20,7 @@
  */
 package app.hxreborn.extension.deepseek.chat.menu;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
-import android.os.Build;
-import android.widget.Toast;
-
 import app.hxreborn.extension.deepseek.PatchSettings;
-import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 
 final class MarkdownCopyRow implements MenuRow {
 
@@ -54,19 +47,8 @@ final class MarkdownCopyRow implements MenuRow {
     }
 
     private static void copy(Object message, Object session) {
-        Context context = PatchSettings.applicationContext();
         String markdown = MarkdownText.forClipboard(MessageMenu.messageText(message));
-        if (context == null || markdown.isEmpty()) {
-            return;
-        }
-        ClipboardManager clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
-        if (clipboard == null) {
-            return;
-        }
-        clipboard.setPrimaryClip(ClipData.newPlainText(CLIP_LABEL, markdown));
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            Toast.makeText(context, MenuStrings.text(context, COPIED_MESSAGE, COPIED_TEXT), Toast.LENGTH_SHORT).show();
-        }
+        ClipboardCopy.copy(CLIP_LABEL, markdown, COPIED_MESSAGE, COPIED_TEXT);
     }
 
 }

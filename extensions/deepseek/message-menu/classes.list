@@ -11,4 +11,6 @@ app/hxreborn/extension/deepseek/chat/menu/DetailLine
 app/hxreborn/extension/deepseek/chat/menu/DetailLabels
 app/hxreborn/extension/deepseek/chat/menu/MessageFacts
 app/hxreborn/extension/deepseek/chat/menu/HostMessage
+app/hxreborn/extension/deepseek/chat/menu/ReasoningCopyRow
+app/hxreborn/extension/deepseek/chat/menu/ReasoningText
 app/hxreborn/extension/deepseek/chat/menu/ClipboardCopy

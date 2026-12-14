@@ -61,6 +61,10 @@ internal const val ICON_STUB_REGISTERS = 1
 
 private const val MESSAGE_TEXT_STUB_REGISTERS = 2
 
+private const val FRAGMENTS_STUB_REGISTERS = 2
+
+private const val REASONING_STUB_REGISTERS = 2
+
 private data class HostRow(
     val constructor: MethodReference,
     val iconType: String,
@@ -165,6 +169,54 @@ private fun fillRowStubs(row: HostRow, messageType: String) {
             check-cast p0, $messageType
             invoke-virtual { p0 }, ${descriptor(MessageTextFingerprint.originalMethod)}
             move-result-object v0
+            return-object v0
+        """,
+    )
+}
+
+internal fun fillReasoningStubs(messageType: String) {
+    val (fragmentsCall) = MessageFragmentsFingerprint.instructionMatches
+    val fragments = fragmentsCall.instruction.getReference<MethodReference>()!!
+    val fragmentsType = classDefBy(fragments.returnType)
+    if (fragments.definingClass != messageType || fragments.parameterTypes.isNotEmpty() ||
+        fragmentsType.interfaces.none { it == "Ljava/util/List;" }
+    ) {
+        throw PatchException("Message fragments getter has unexpected shape: ${descriptor(fragments)}")
+    }
+
+    val reasoningType = ReasoningFragmentFingerprint.classDef
+    if (!AccessFlags.ABSTRACT.isSet(reasoningType.accessFlags)) {
+        throw PatchException("Reasoning fragment ${reasoningType.type} is not abstract")
+    }
+    val (_, _, textCall) = ReasoningFragmentFingerprint.instructionMatches
+    val text = textCall.instruction.getReference<MethodReference>()!!
+    if (text.definingClass != reasoningType.type) {
+        throw PatchException("Reasoning text getter is not on ${reasoningType.type}: ${descriptor(text)}")
+    }
+
+    val menu = mutableClassDefBy(MESSAGE_MENU_CLASS)
+    menu.replaceStub(
+        "fragments",
+        FRAGMENTS_STUB_REGISTERS,
+        """
+            check-cast p0, $messageType
+            invoke-virtual { p0 }, ${descriptor(fragments)}
+            move-result-object v0
+            return-object v0
+        """,
+    )
+    menu.replaceStub(
+        "reasoningOf",
+        REASONING_STUB_REGISTERS,
+        """
+            instance-of v0, p0, ${reasoningType.type}
+            if-eqz v0, :other
+            check-cast p0, ${reasoningType.type}
+            invoke-virtual { p0 }, ${descriptor(text)}
+            move-result-object v0
+            return-object v0
+            :other
+            const/4 v0, 0x0
             return-object v0
         """,
     )

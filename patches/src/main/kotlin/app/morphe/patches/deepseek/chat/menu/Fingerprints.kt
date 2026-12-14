@@ -60,3 +60,49 @@ internal object MessageTextFingerprint : Fingerprint(
     parameters = emptyList(),
     filters = listOf(string("USER")),
 )
+
+internal object MessageFragmentsFingerprint : Fingerprint(
+    classFingerprint = MessageTextFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = emptyList()),
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, name = "size", parameters = emptyList()),
+        string(""),
+        opcode(Opcode.INSTANCE_OF),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = emptyList(),
+            returnType = "Ljava/lang/String;",
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;"),
+            returnType = "Ljava/lang/String;",
+        ),
+    ),
+)
+
+internal object ReasoningFragmentFingerprint : Fingerprint(
+    name = "hashCode",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "I",
+    parameters = emptyList(),
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = emptyList(), returnType = "Ljava/lang/Float;"),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            definingClass = "Ljava/lang/Float;",
+            name = "hashCode",
+            parameters = listOf("F"),
+        ),
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = emptyList(), returnType = "Ljava/lang/String;"),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "Ljava/lang/String;",
+            name = "hashCode",
+            parameters = emptyList(),
+        ),
+    ),
+)

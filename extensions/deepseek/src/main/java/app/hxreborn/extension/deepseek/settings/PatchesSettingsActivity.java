@@ -90,6 +90,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String MESSAGE_DETAILS_ICON = "hx_deepseek_ic_message_details";
 
+    private static final String COPY_REASONING_ICON = "hx_deepseek_ic_copy_reasoning";
+
     private final ConfirmationTouchGuard touchGuard = new ConfirmationTouchGuard();
 
     private SettingsStyle style;
@@ -227,6 +229,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.messageDetails()) {
             addSwitchRow(chat, MESSAGE_DETAILS_ICON, PatchSettings.MESSAGE_DETAILS,
                     AppliedPatches.messageDetailsName(), AppliedPatches.messageDetailsDescription(),
+                    RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.copyReplyReasoning()) {
+            addSwitchRow(chat, COPY_REASONING_ICON, PatchSettings.COPY_REPLY_REASONING,
+                    AppliedPatches.copyReplyReasoningName(), AppliedPatches.copyReplyReasoningDescription(),
                     RestartPolicy.REQUIRED);
         }
         if (AppliedPatches.customGreeting()) {

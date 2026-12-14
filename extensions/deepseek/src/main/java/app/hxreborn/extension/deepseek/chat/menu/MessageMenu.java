@@ -39,7 +39,7 @@ public final class MessageMenu {
     private static final MenuRow DETAILS = new DetailsRow();
 
     private static final List<MenuRow> ASSISTANT_ROWS = Collections
-        .unmodifiableList(Arrays.<MenuRow>asList(new MarkdownCopyRow(), DETAILS));
+        .unmodifiableList(Arrays.<MenuRow>asList(new MarkdownCopyRow(), new ReasoningCopyRow(), DETAILS));
 
     private static final List<MenuRow> USER_ROWS = Collections
         .unmodifiableList(Arrays.<MenuRow>asList(DETAILS));
@@ -91,6 +91,14 @@ public final class MessageMenu {
     }
 
     static String messageText(Object message) {
+        return null;
+    }
+
+    static List<?> fragments(Object message) {
+        return Collections.emptyList();
+    }
+
+    static String reasoningOf(Object fragment) {
         return null;
     }
 
