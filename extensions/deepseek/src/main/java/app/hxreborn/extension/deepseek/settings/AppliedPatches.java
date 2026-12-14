@@ -66,6 +66,18 @@ public final class AppliedPatches {
         return metadata("disableTracking", true);
     }
 
+    public static boolean removeModelSwitchSuggestions() {
+        return metadata("removeModelSwitchSuggestions", false) != null;
+    }
+
+    public static String removeModelSwitchSuggestionsName() {
+        return metadata("removeModelSwitchSuggestions", false);
+    }
+
+    public static String removeModelSwitchSuggestionsDescription() {
+        return metadata("removeModelSwitchSuggestions", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

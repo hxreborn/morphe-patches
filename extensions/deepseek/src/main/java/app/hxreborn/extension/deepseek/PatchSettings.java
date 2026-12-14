@@ -39,6 +39,8 @@ public final class PatchSettings {
 
     public static final String DISABLE_TRACKING = "disable_tracking";
 
+    public static final String REMOVE_MODEL_SWITCH_SUGGESTIONS = "remove_model_switch_suggestions";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -83,6 +85,10 @@ public final class PatchSettings {
 
     public static boolean disableTracking() {
         return AppliedPatches.disableTracking() && isEnabled(DISABLE_TRACKING);
+    }
+
+    public static boolean removeModelSwitchSuggestions() {
+        return AppliedPatches.removeModelSwitchSuggestions() && isEnabled(REMOVE_MODEL_SWITCH_SUGGESTIONS);
     }
 
 }

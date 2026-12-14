@@ -58,6 +58,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String UPDATES_ICON = "hx_deepseek_ic_update";
 
+    private static final String CHAT_SECTION = "Chat";
+
+    private static final String MODEL_SUGGESTIONS_ICON = "hx_deepseek_ic_chat_off";
+
     private final ConfirmationTouchGuard touchGuard = new ConfirmationTouchGuard();
 
     private SettingsStyle style;
@@ -131,6 +135,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
                 this.style.dp(CONTENT_BOTTOM_PADDING_DP));
 
+        LinearLayout chat = this.rows.card();
+        if (AppliedPatches.removeModelSwitchSuggestions()) {
+            addSwitchRow(chat, MODEL_SUGGESTIONS_ICON, PatchSettings.REMOVE_MODEL_SWITCH_SUGGESTIONS,
+                    AppliedPatches.removeModelSwitchSuggestionsName(),
+                    AppliedPatches.removeModelSwitchSuggestionsDescription(), RestartPolicy.LIVE);
+        }
         LinearLayout privacy = this.rows.card();
         if (AppliedPatches.disableRootChecks()) {
             addSwitchRow(privacy, ROOT_CHECKS_ICON, PatchSettings.DISABLE_ROOT_CHECKS,
@@ -147,9 +157,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     AppliedPatches.disableUpdatePromptsName(), AppliedPatches.disableUpdatePromptsDescription(),
                     RestartPolicy.LIVE);
         }
+        addSection(column, CHAT_SECTION, chat);
         addSection(column, PRIVACY_SECTION, privacy);
         addSection(column, UPDATES_SECTION, updates);
-        if (privacy.getChildCount() + updates.getChildCount() > 0) {
+        if (chat.getChildCount() + privacy.getChildCount() + updates.getChildCount() > 0) {
             column.addView(this.rows.resetButton(this::confirmReset));
         }
 
