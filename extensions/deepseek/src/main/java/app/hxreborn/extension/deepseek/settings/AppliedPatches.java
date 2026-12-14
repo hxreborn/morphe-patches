@@ -270,6 +270,18 @@ public final class AppliedPatches {
         return metadata("pausePatchesAfterCrash", true);
     }
 
+    public static boolean swipeToOpenSettings() {
+        return metadata("swipeToOpenSettings", false) != null;
+    }
+
+    public static String swipeToOpenSettingsName() {
+        return metadata("swipeToOpenSettings", false);
+    }
+
+    public static String swipeToOpenSettingsDescription() {
+        return metadata("swipeToOpenSettings", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

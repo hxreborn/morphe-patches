@@ -494,6 +494,11 @@ public final class PatchSettingsTest {
             return true;
         }
 
+        @Implementation
+        protected static boolean swipeToOpenSettings() {
+            return true;
+        }
+
     }
 
     @Implements(AppliedPatches.class)
@@ -565,12 +570,42 @@ public final class PatchSettingsTest {
         Assert.assertEquals("", PatchSettings.accentColor());
     }
 
+    @Test
+    public void keepSwipeToSettingsOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.swipeToSettings());
+    }
+
+    @Test
+    @Config(shadows = AppliedSwipeToOpenSettings.class)
+    public void swipeToSettingsFollowsTheSwitchWhenThePatchIsApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.swipeToSettings());
+
+        PatchSettings.setEnabled(PatchSettings.SWIPE_TO_SETTINGS, false);
+
+        Assert.assertFalse(PatchSettings.swipeToSettings());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedCustomAccentColor {
 
         @Implementation
         protected static boolean customAccentColor() {
+            return true;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedSwipeToOpenSettings {
+
+        @Implementation
+        protected static boolean swipeToOpenSettings() {
             return true;
         }
 

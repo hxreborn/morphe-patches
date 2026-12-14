@@ -67,6 +67,8 @@ public final class PatchSettings {
     public static final String USER_BUBBLE_COLOR_DARK = "user_bubble_color_dark";
     public static final String PAUSE_PATCHES_AFTER_CRASH = "pause_patches_after_crash";
 
+    public static final String SWIPE_TO_SETTINGS = "swipe_to_settings";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -203,6 +205,10 @@ public final class PatchSettings {
 
     public static boolean copyReplyAsMarkdown() {
         return AppliedPatches.copyReplyAsMarkdown() && active(COPY_REPLY_AS_MARKDOWN);
+    }
+
+    public static boolean swipeToSettings() {
+        return AppliedPatches.swipeToOpenSettings() && active(SWIPE_TO_SETTINGS);
     }
 
 }

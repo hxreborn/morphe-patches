@@ -86,4 +86,5 @@
   <string name="hx_deepseek_safe_mode_message">DeepSeek closed unexpectedly a moment ago, so the hxreborn patch switches are paused for this launch. Restart DeepSeek to turn them back on</string>
   <string name="hx_deepseek_safe_mode_button">OK</string>
   <string name="hx_patch_description_pause_patches_after_a_crash">Pauses patches after a crash</string>
+  <string name="hx_patch_description_swipe_to_open_settings">Swipe left from the right edge</string>
 </resources>

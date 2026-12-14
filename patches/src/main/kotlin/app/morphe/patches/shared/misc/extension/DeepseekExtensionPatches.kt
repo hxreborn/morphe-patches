@@ -69,3 +69,7 @@ internal val deepseekSafeModeExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch)
     extendWith("extensions/hxreborn/deepseek-safemode.mpe")
 }
+internal val deepseekSwipeExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/deepseek-swipe.mpe")
+}
