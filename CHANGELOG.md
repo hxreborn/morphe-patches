@@ -1,3 +1,15 @@
+## [1.105.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.4...v1.105.0-dev.5) (2026-12-14)
+
+### Updated App Support
+
+* **Echo Equalizer:** add support for `10.4` ([f747f64](https://github.com/hxreborn/morphe-patches/commit/f747f64de9703d083558cdd773eab5bc45d73768)), closes [#1470](https://github.com/hxreborn/morphe-patches/issues/1470)
+* **imo:** add support for `2026.11.1041` ([5bdeaed](https://github.com/hxreborn/morphe-patches/commit/5bdeaedd459ad4a4b8baa54adb0623aebe2814e6)), closes [#1478](https://github.com/hxreborn/morphe-patches/issues/1478)
+* **Liftoff:** add support for `2.18.7` ([98532f9](https://github.com/hxreborn/morphe-patches/commit/98532f9a0275ddb293e61881d30b5ee689ae2108)), closes [#1479](https://github.com/hxreborn/morphe-patches/issues/1479)
+* **Medal:** add support for `7.8.0` ([ef0dc90](https://github.com/hxreborn/morphe-patches/commit/ef0dc90ab0c95f186f9edbc054b49e5ba25861b6)), closes [#1482](https://github.com/hxreborn/morphe-patches/issues/1482)
+* **MemoNeet:** add support for `64.2` ([842e351](https://github.com/hxreborn/morphe-patches/commit/842e351b108957340fa33ccfe59c86477cf84d9c)), closes [#1483](https://github.com/hxreborn/morphe-patches/issues/1483)
+* **Monet Launcher:** add support for `1.1.8` ([fdaf557](https://github.com/hxreborn/morphe-patches/commit/fdaf5573a18d23efe14085875f1a704a8060b3dd)), closes [#1484](https://github.com/hxreborn/morphe-patches/issues/1484)
+* **Proton Mail:** add support for `7.12.14` ([10b181b](https://github.com/hxreborn/morphe-patches/commit/10b181b93c2455dfdf21b54d22c50fbc51777841)), closes [#1488](https://github.com/hxreborn/morphe-patches/issues/1488)
+
 ## [1.105.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.3...v1.105.0-dev.4) (2026-12-14)
 
 ### Updated App Support

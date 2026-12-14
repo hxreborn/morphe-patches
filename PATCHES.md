@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.105.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**767 patches** across **246 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.105.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**767 patches** across **246 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1207,8 +1207,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 10.2 | 10.3 |
-| :---: | :---: |
+| 10.2 | 10.3 | 10.4 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1628,8 +1628,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2026.11.1021 | 2026.11.1031 |
-| :---: | :---: |
+| 2026.11.1021 | 2026.11.1031 | 2026.11.1041 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1955,8 +1955,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.18.4 | 2.18.6 |
-| :---: | :---: |
+| 2.18.4 | 2.18.6 | 2.18.7 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2111,8 +2111,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.6.1 | 7.7.2 |
-| :---: | :---: |
+| 7.6.1 | 7.7.2 | 7.8.0 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2142,8 +2142,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 63.3 |
-| :---: |
+| 63.3 | 64.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2173,8 +2173,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.2 | 1.1.6 |
-| :---: | :---: |
+| 1.1.2 | 1.1.6 | 1.1.8 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3213,8 +3213,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.12.11 | 7.12.13 |
-| :---: | :---: |
+| 7.12.11 | 7.12.13 | 7.12.14 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
