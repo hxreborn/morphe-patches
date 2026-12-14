@@ -44,3 +44,17 @@ internal object SplashForegroundImageFingerprint : Fingerprint(
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
     ),
 )
+
+private const val ADS_SDK_PACKAGE = "Lcom/inshorts/sdk/ads"
+
+internal fun adSourceLookupFingerprint(sourceType: String) = Fingerprint(
+    definingClass = "$ADS_SDK_PACKAGE/internal/mediator/AdsMediator;",
+    returnType = "$ADS_SDK_PACKAGE/api/$sourceType;",
+    parameters = listOf("Ljava/lang/String;"),
+)
+
+internal object InitializeAdsSdkMobileAdsFingerprint : Fingerprint(
+    definingClass = "$ADS_SDK_PACKAGE/internal/GoogleMobileAdsInitializer;",
+    name = "initialize",
+    returnType = "V",
+)
