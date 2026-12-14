@@ -1,0 +1,14 @@
+app/hxreborn/extension/deepseek/PatchSettings
+app/hxreborn/extension/deepseek/settings/AppliedPatches
+app/hxreborn/extension/deepseek/settings/ConfirmationTouchGuard
+app/hxreborn/extension/deepseek/settings/ConfirmationTouchGuard$1
+app/hxreborn/extension/deepseek/settings/HostTheme
+app/hxreborn/extension/deepseek/settings/MenuPalette
+app/hxreborn/extension/deepseek/settings/PatchesRowClick
+app/hxreborn/extension/deepseek/settings/PatchesRowIcon
+app/hxreborn/extension/deepseek/settings/PatchesRowTitle
+app/hxreborn/extension/deepseek/settings/PatchesSettingsActivity
+app/hxreborn/extension/deepseek/settings/PatchesSettingsActivity$1
+app/hxreborn/extension/deepseek/settings/SettingsRows
+app/hxreborn/extension/deepseek/settings/SettingsStyle
+app/hxreborn/extension/deepseek/settings/StatusStrip

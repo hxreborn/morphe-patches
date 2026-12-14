@@ -27,6 +27,7 @@ internal class AppliedPatchMarkerTest {
         AppCompatibilities.ALIEXPRESS,
         AppCompatibilities.BEREAL,
         AppCompatibilities.BITTORRENT,
+        AppCompatibilities.DEEPSEEK,
         AppCompatibilities.DUOLINGO,
         AppCompatibilities.HIDDEN_SETTINGS,
         AppCompatibilities.LIFTOFF,

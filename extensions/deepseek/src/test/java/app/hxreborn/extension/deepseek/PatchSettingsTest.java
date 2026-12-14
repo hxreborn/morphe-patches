@@ -1,0 +1,155 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Additional term under GPLv3 Section 7(b): When conveying this material
+ * or modified versions, preserve this notice and credit hxreborn for this
+ * material in any Appropriate Legal Notices displayed by works containing it.
+ */
+package app.hxreborn.extension.deepseek;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
+
+import android.content.SharedPreferences;
+
+import org.junit.After;
+import org.junit.Assert;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
+
+import app.hxreborn.extension.deepseek.settings.AppliedPatches;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(manifest = Config.NONE, sdk = 28)
+public final class PatchSettingsTest {
+
+    private static final String UNKNOWN_KEY = "unknown_key";
+
+    @After
+    public void resetPreferences() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.resetToDefaults();
+    }
+
+    @Test
+    public void enableEverySettingByDefault() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.isEnabled(UNKNOWN_KEY));
+    }
+
+    @Test
+    public void keepSavedSwitchAfterInitializingAgain() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.DISABLE_ROOT_CHECKS, false);
+
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.isEnabled(PatchSettings.DISABLE_ROOT_CHECKS));
+    }
+
+    @Test
+    public void reportSavedSwitchAsSaved() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.setEnabled(PatchSettings.DISABLE_ROOT_CHECKS, false));
+    }
+
+    @Test
+    public void reportSwitchAsNotSavedWhenCommitFails() throws ReflectiveOperationException {
+        Field preferences = PatchSettings.class.getDeclaredField("preferences");
+        preferences.setAccessible(true);
+        preferences.set(null, failingPreferences());
+
+        Assert.assertFalse(PatchSettings.setEnabled(PatchSettings.DISABLE_ROOT_CHECKS, false));
+    }
+
+    private static SharedPreferences failingPreferences() {
+        InvocationHandler editor = (proxy, method, args) -> {
+            if (method.getName().equals("commit")) {
+                return false;
+            }
+            return method.getReturnType().isInstance(proxy) ? proxy : null;
+        };
+        SharedPreferences.Editor failingEditor = (SharedPreferences.Editor) Proxy.newProxyInstance(
+                PatchSettingsTest.class.getClassLoader(), new Class<?>[] { SharedPreferences.Editor.class }, editor);
+        return (SharedPreferences) Proxy.newProxyInstance(PatchSettingsTest.class.getClassLoader(),
+                new Class<?>[] { SharedPreferences.class }, (proxy, method, args) -> {
+                    if (method.getName().equals("edit")) {
+                        return failingEditor;
+                    }
+                    return method.getReturnType() == boolean.class ? args[1] : null;
+                });
+    }
+
+    @Test
+    public void restoreDefaultsAfterReset() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.DISABLE_ROOT_CHECKS, false);
+
+        Assert.assertTrue(PatchSettings.resetToDefaults());
+
+        Assert.assertTrue(PatchSettings.isEnabled(PatchSettings.DISABLE_ROOT_CHECKS));
+    }
+
+    @Test
+    public void keepRootChecksOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.disableRootChecks());
+    }
+
+    @Test
+    @Config(shadows = AppliedDisableRootChecks.class)
+    public void disableRootChecksWhenThePatchIsAppliedByDefault() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.disableRootChecks());
+    }
+
+    @Test
+    @Config(shadows = AppliedDisableRootChecks.class)
+    public void showRootTracesWhenTheSwitchIsOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.DISABLE_ROOT_CHECKS, false);
+
+        Assert.assertFalse(PatchSettings.disableRootChecks());
+    }
+
+    @Test
+    @Config(shadows = AppliedDisableRootChecks.class)
+    public void disableRootChecksBeforeInitialization() {
+        Assert.assertTrue(PatchSettings.disableRootChecks());
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedDisableRootChecks {
+
+        @Implementation
+        protected static boolean disableRootChecks() {
+            return true;
+        }
+
+    }
+
+}

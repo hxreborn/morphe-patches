@@ -747,6 +747,15 @@ internal object AppCompatibilities {
             "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
             "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa",
         ),
+        targets = listOf(AppTarget(version = "2.10.1", versionCode = 304, minSdk = 32)),
+    )
+
+    val DEEPSEEK_ANY_VERSION = Compatibility(
+        name = DEEPSEEK.name!!,
+        packageName = DEEPSEEK.packageName!!,
+        apkFileType = DEEPSEEK.apkFileType,
+        appIconColor = DEEPSEEK.appIconColor,
+        signatures = DEEPSEEK.signatures,
         targets = listOf(AppTarget(version = null, minSdk = 24)),
     )
 

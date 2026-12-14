@@ -1,0 +1,76 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Additional term under GPLv3 Section 7(b): When conveying this material
+ * or modified versions, preserve this notice and credit hxreborn for this
+ * material in any Appropriate Legal Notices displayed by works containing it.
+ */
+package app.hxreborn.extension.deepseek;
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import app.hxreborn.extension.deepseek.settings.AppliedPatches;
+
+@SuppressWarnings("unused")
+public final class PatchSettings {
+
+    public static final String LOG_TAG = "hxDeepSeek";
+
+    public static final String PREFERENCES_NAME = "hx_deepseek_patches";
+
+    public static final String DISABLE_ROOT_CHECKS = "skip_su_and_magisk_checks";
+
+    private static volatile SharedPreferences preferences;
+
+    private static volatile Context applicationContext;
+
+    private PatchSettings() {
+    }
+
+    public static void initialize(Context context) {
+        preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        Context application = context.getApplicationContext();
+        applicationContext = (application != null) ? application : context;
+    }
+
+    public static Context applicationContext() {
+        return applicationContext;
+    }
+
+    public static boolean isEnabled(String key) {
+        SharedPreferences saved = preferences;
+        return (saved == null) || saved.getBoolean(key, true);
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static boolean setEnabled(String key, boolean enabled) {
+        SharedPreferences saved = preferences;
+        return (saved != null) && saved.edit().putBoolean(key, enabled).commit();
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static boolean resetToDefaults() {
+        SharedPreferences saved = preferences;
+        return (saved != null) && saved.edit().clear().commit();
+    }
+
+    public static boolean disableRootChecks() {
+        return AppliedPatches.disableRootChecks() && isEnabled(DISABLE_ROOT_CHECKS);
+    }
+
+}

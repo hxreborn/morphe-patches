@@ -152,6 +152,12 @@ public abstract class SettingsStyle {
     }
 
     protected SettingsStyle(Context context, boolean dark, int screenBackground, int cardSurface, int divider,
+            int primaryText, int secondaryText, int accent) {
+        this(context, dark, screenBackground, cardSurface, divider, primaryText, secondaryText, accent,
+                dark ? DARK_RIPPLE : LIGHT_RIPPLE, Typeface.create("sans-serif-medium", Typeface.NORMAL));
+    }
+
+    protected SettingsStyle(Context context, boolean dark, int screenBackground, int cardSurface, int divider,
             int primaryText, int secondaryText, int accent, int rippleColor, Typeface medium) {
         this.context = context;
         this.dark = dark;

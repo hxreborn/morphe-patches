@@ -55,4 +55,24 @@ internal class AvailabilityTest {
     fun `excludes an arm patch from an x86_64 install`() {
         assertEquals(PatchAvailability.UNAVAILABLE, requireArm.resolve(InstallerType.STANDARD, ApkArchitecture.X86_64))
     }
+
+    @Test
+    fun `excludes an unselected arm64 patch from a mount install`() {
+        assertEquals(PatchAvailability.UNAVAILABLE, unselectedArm64StandardInstall.resolve(InstallerType.MOUNT, ApkArchitecture.ARM64_V8A))
+    }
+
+    @Test
+    fun `leaves an unselected arm64 patch disabled on an arm64 standard install`() {
+        assertEquals(PatchAvailability.DISABLED, unselectedArm64StandardInstall.resolve(InstallerType.STANDARD, ApkArchitecture.ARM64_V8A))
+    }
+
+    @Test
+    fun `leaves an unselected arm64 patch disabled on a universal standard install`() {
+        assertEquals(PatchAvailability.DISABLED, unselectedArm64StandardInstall.resolve(InstallerType.STANDARD, ApkArchitecture.UNIVERSAL))
+    }
+
+    @Test
+    fun `excludes an unselected arm64 patch from a 32-bit standard install`() {
+        assertEquals(PatchAvailability.UNAVAILABLE, unselectedArm64StandardInstall.resolve(InstallerType.STANDARD, ApkArchitecture.ARMEABI_V7A))
+    }
 }

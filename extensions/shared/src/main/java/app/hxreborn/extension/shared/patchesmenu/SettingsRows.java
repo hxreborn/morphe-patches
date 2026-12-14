@@ -179,6 +179,17 @@ public abstract class SettingsRows {
         });
     }
 
+    public LinearLayout savedPatchSwitchRow(LinearLayout card, String iconName, String patchName, String description,
+            boolean checked, RestartSetting setting, SwitchSaveListener listener) {
+        this.patchStates.trackSwitch(patchName, setting);
+        return createSwitchRow(card, iconName, MenuStrings.patchName(this.context, patchName), description, checked,
+                (enabled) -> {
+                    if (listener.onSave(enabled)) {
+                        setting.changed();
+                    }
+                });
+    }
+
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String description,
             boolean checked, RestartSetting setting, SwitchChangeListener listener) {
         return patchSwitchRow(card, iconId, patchName, MenuStrings.patchName(this.context, patchName), description,
