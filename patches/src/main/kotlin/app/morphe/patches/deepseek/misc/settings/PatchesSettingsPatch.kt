@@ -128,6 +128,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_timer.xml",
                         "hx_deepseek_ic_mic_off.xml",
                         "hx_deepseek_ic_graphic_eq.xml",
+                        "hx_deepseek_ic_text_file.xml",
                     ),
                 )
             }

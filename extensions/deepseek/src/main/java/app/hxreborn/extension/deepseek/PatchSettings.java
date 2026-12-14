@@ -60,6 +60,7 @@ public final class PatchSettings {
     public static final String ACCENT_COLOR = "accent_color";
     public static final String AUTO_CONTINUE = "auto_continue";
     public static final String LOGIN_SCREEN_BUTTON = "login_screen_button";
+    public static final String ATTACH_LONG_PASTED_TEXT = "attach_long_pasted_text";
 
     private static volatile SharedPreferences preferences;
 
@@ -163,6 +164,10 @@ public final class PatchSettings {
 
     public static boolean loginScreenButton() {
         return AppliedPatches.loginScreenPatchesButton() && isEnabled(LOGIN_SCREEN_BUTTON);
+    }
+
+    public static boolean attachLongPastedText() {
+        return AppliedPatches.attachLongPastedText() && isEnabled(ATTACH_LONG_PASTED_TEXT);
     }
 
 }

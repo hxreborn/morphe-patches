@@ -210,6 +210,18 @@ public final class AppliedPatches {
         return metadata("voiceRecordingTiming", true);
     }
 
+    public static boolean attachLongPastedText() {
+        return metadata("attachLongPastedText", false) != null;
+    }
+
+    public static String attachLongPastedTextName() {
+        return metadata("attachLongPastedText", false);
+    }
+
+    public static String attachLongPastedTextDescription() {
+        return metadata("attachLongPastedText", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

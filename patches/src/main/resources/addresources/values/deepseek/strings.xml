@@ -52,4 +52,6 @@
   <string name="hx_deepseek_voice_bitrate_title">Voice upload bitrate</string>
   <string name="hx_deepseek_voice_bitrate_description">Bitrate of the voice upload</string>
   <string name="hx_patch_description_voice_input_timing_and_bitrate">Hold, release, silence, bitrate</string>
+  <string name="hx_patch_name_attach_long_pasted_text_as_a_file">Attach long pastes as files</string>
+  <string name="hx_patch_description_attach_long_pasted_text_as_a_file">Pastes long text as a file chip</string>
 </resources>
