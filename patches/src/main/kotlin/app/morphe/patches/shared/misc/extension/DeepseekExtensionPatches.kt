@@ -103,3 +103,7 @@ internal val deepseekTextWaveExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWith("extensions/hxreborn/deepseek-textwave.mpe")
 }
+internal val deepseekKeywordRainExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/deepseek-keywordrain.mpe")
+}

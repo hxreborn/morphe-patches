@@ -402,6 +402,18 @@ public final class AppliedPatches {
         return metadata("animatedReplyTextWave", true);
     }
 
+    public static boolean keywordRain() {
+        return metadata("keywordRain", false) != null;
+    }
+
+    public static String keywordRainName() {
+        return metadata("keywordRain", false);
+    }
+
+    public static String keywordRainDescription() {
+        return metadata("keywordRain", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

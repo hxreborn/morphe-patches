@@ -326,6 +326,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.chatBehaviorOptions()) {
             addChatBehaviorRows(chat, this, this::refreshContent);
         }
+        if (AppliedPatches.keywordRain()) {
+            addKeywordRainRow(chat, this, this::refreshContent);
+        }
         LinearLayout voice = this.rows.card();
         if (AppliedPatches.voiceRecordingTiming()) {
             addVoiceRows(voice, this, this::refreshContent);
@@ -449,6 +452,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void addWaveSpeedRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
+    }
+
+    private static void addKeywordRainRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
     }
 
     @Override

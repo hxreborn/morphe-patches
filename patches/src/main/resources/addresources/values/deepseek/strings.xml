@@ -186,4 +186,8 @@
   <string name="hx_deepseek_wave_speed_normal">Normal</string>
   <string name="hx_deepseek_wave_speed_fast">Fast</string>
   <string name="hx_patch_description_animated_reply_text_wave">Sweeps light across chat text</string>
+  <string name="hx_deepseek_rain_hint">word=emoji</string>
+  <string name="hx_deepseek_rain_unset">Not set</string>
+  <string name="hx_deepseek_rain_rejected">Not saved. Fix lines: %1$s. Use word=emoji, up to %2$d rules</string>
+  <string name="hx_patch_description_emoji_rain_on_keywords">Rain emoji on your keywords</string>
 </resources>

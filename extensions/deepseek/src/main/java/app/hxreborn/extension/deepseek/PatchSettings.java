@@ -52,6 +52,8 @@ public final class PatchSettings {
 
     public static final String STANDARD_HOME_GREETING = "standard_home_greeting";
 
+    public static final String KEYWORD_RAIN = "keyword_rain";
+
     public static final String AMOLED_THEME = "amoled_theme";
 
     public static final String CACHE_CLEANUP_DAYS = "cache_cleanup_days";
