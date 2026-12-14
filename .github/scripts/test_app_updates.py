@@ -87,6 +87,12 @@ app_updates.sync_issues(apps, [{**record, "package": "tech.coddy.coddyapp", "can
 created = [c for c in calls if c[:2] == ("issue", "create")]
 assert [[c[i + 1] for i, a in enumerate(c) if a == "--label"] for c in created] == [["app-update", "non-dex"], ["app-update"]], created
 print("Bot update issues for non-dex apps carry the non-dex label")
+checked = {package for package in ("com.nieruo.healthapp", "org.kustom.widget", "com.poe.android", "tech.coddy.coddyapp",
+                                    "com.community.oneroom", "com.king.candycrushsaga", "ir.ilmili.telegraph",
+                                    "ch.protonmail.android")
+           if app_updates.should_check_sources({"package": package, "shared_package": False})}
+assert checked == {"ch.protonmail.android"}, checked
+print("Apps with PairIP tables or kept on one version skip update checks")
 sys.path.insert(0, str(Path(".github/actions/triage").resolve()))
 from app_update import form_options
 from test_real_reports import DUOLINGO_UPDATE_1048
