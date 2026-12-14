@@ -234,6 +234,18 @@ public final class AppliedPatches {
         return metadata("copyReplyAsMarkdown", true);
     }
 
+    public static boolean chatStatistics() {
+        return metadata("chatStatistics", false) != null;
+    }
+
+    public static String chatStatisticsName() {
+        return metadata("chatStatistics", false);
+    }
+
+    public static String chatStatisticsDescription() {
+        return metadata("chatStatistics", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

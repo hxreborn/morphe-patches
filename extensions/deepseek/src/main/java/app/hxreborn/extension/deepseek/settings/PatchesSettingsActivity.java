@@ -211,6 +211,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.voiceRecordingTiming()) {
             addVoiceRows(voice, this, this::refreshContent);
         }
+        int actionOnlyRows = 0;
+        if (AppliedPatches.chatStatistics()) {
+            addChatStatisticsRow(chat, this);
+            actionOnlyRows++;
+        }
         LinearLayout privacy = this.rows.card();
         if (AppliedPatches.disableRootChecks()) {
             addSwitchRow(privacy, ROOT_CHECKS_ICON, PatchSettings.DISABLE_ROOT_CHECKS,
@@ -243,7 +248,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         addSection(column, STORAGE_SECTION, storage);
         addSection(column, UPDATES_SECTION, updates);
         if (chat.getChildCount() + voice.getChildCount() + appearance.getChildCount() + privacy.getChildCount()
-                + storage.getChildCount() + updates.getChildCount() > 0) {
+                + storage.getChildCount() + updates.getChildCount() - actionOnlyRows > 0) {
             column.addView(this.rows.resetButton(this::confirmReset));
         }
 
@@ -276,6 +281,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void addVoiceRows(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
+    }
+
+    private static void addChatStatisticsRow(LinearLayout card, PatchesMenuScreen menu) {
     }
 
     @Override

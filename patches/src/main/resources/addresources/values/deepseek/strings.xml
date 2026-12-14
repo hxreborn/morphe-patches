@@ -57,4 +57,20 @@
   <string name="hx_deepseek_copy_markdown">Copy as Markdown</string>
   <string name="hx_deepseek_copied_markdown">Copied as Markdown</string>
   <string name="hx_patch_description_copy_reply_as_markdown">Adds Copy as Markdown row</string>
+  <string name="hx_deepseek_statistics_reading">Counting chats...</string>
+  <string name="hx_deepseek_statistics_empty">Nothing stored on this device yet</string>
+  <string name="hx_deepseek_statistics_chats">Chats: %1$s</string>
+  <string name="hx_deepseek_statistics_stored_chats">Chats with messages stored here: %1$s</string>
+  <string name="hx_deepseek_statistics_your_messages">Your messages: %1$s</string>
+  <string name="hx_deepseek_statistics_replies">Replies: %1$s</string>
+  <string name="hx_deepseek_statistics_your_characters">Characters you wrote: %1$s</string>
+  <string name="hx_deepseek_statistics_reply_characters">Characters in replies: %1$s</string>
+  <string name="hx_deepseek_statistics_reasoning_characters">Characters in reasoning: %1$s</string>
+  <string name="hx_deepseek_statistics_oldest">Oldest chat: %1$s</string>
+  <string name="hx_deepseek_statistics_account">%1$s: %2$s chats, %3$s messages, %4$s characters</string>
+  <string name="hx_deepseek_statistics_account_number">Account %1$d</string>
+  <string name="hx_deepseek_statistics_account_uncounted">%1$s: %2$s chats, no messages counted on this device</string>
+  <string name="hx_deepseek_statistics_unreadable">Couldn\'t read the chat database. Try again</string>
+  <string name="hx_deepseek_statistics_local_only">Counted on this device. Nothing is uploaded</string>
+  <string name="hx_patch_description_show_chat_statistics">Counts chats, messages, text</string>
 </resources>

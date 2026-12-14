@@ -130,6 +130,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_graphic_eq.xml",
                         "hx_deepseek_ic_text_file.xml",
                         "hx_deepseek_ic_copy_markdown.xml",
+                        "hx_deepseek_ic_stats.xml",
                     ),
                 )
             }
