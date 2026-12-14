@@ -215,6 +215,13 @@ public final class PatchSettingsTest {
     }
 
     @Test
+    public void keepChatWallpaperOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.chatWallpaper());
+    }
+
+    @Test
     public void keepTrackingOnWhenThePatchIsNotApplied() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
 
@@ -504,6 +511,11 @@ public final class PatchSettingsTest {
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedEveryPatch {
+
+        @Implementation
+        protected static boolean chatWallpaper() {
+            return true;
+        }
 
         @Implementation
         protected static boolean saveChatAsMarkdown() {

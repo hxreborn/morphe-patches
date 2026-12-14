@@ -20,9 +20,13 @@
  */
 package app.hxreborn.extension.deepseek.settings;
 
+import java.lang.ref.WeakReference;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -34,6 +38,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.Toast;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
@@ -41,6 +46,7 @@ import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
@@ -94,6 +100,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String SAVE_MARKDOWN_ICON = "hx_deepseek_ic_save_markdown";
 
+    private static WeakReference<PatchesSettingsActivity> live = new WeakReference<>(null);
+
+    private static final Map<String, SettingValue> pendingImportValues = new LinkedHashMap<>();
+
+    private static final Map<String, String> pendingImportFailures = new LinkedHashMap<>();
+
     private final ConfirmationTouchGuard touchGuard = new ConfirmationTouchGuard();
 
     private SettingsStyle style;
@@ -104,6 +116,57 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().setBackgroundDrawable(new ColorDrawable(this.style.screenBackground));
+        live = new WeakReference<>(this);
+        Map<String, SettingValue> values = new LinkedHashMap<>(pendingImportValues);
+        Map<String, String> failures = new LinkedHashMap<>(pendingImportFailures);
+        pendingImportValues.clear();
+        pendingImportFailures.clear();
+        for (Map.Entry<String, SettingValue> entry : values.entrySet()) {
+            applyImport(entry.getKey(), entry.getValue(), null);
+        }
+        for (Map.Entry<String, String> entry : failures.entrySet()) {
+            applyImport(entry.getKey(), null, entry.getValue());
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (live.get() == this) {
+            live.clear();
+        }
+        super.onDestroy();
+    }
+
+    public static PatchesSettingsActivity live() {
+        PatchesSettingsActivity activity = live.get();
+        return (activity != null && !activity.isFinishing() && !activity.isDestroyed()) ? activity : null;
+    }
+
+    public static void deliverImport(String key, SettingValue value, String failure) {
+        discardImport(key);
+        PatchesSettingsActivity activity = live();
+        if (activity != null) {
+            activity.applyImport(key, value, failure);
+        } else if (failure != null) {
+            pendingImportFailures.put(key, failure);
+        } else {
+            pendingImportValues.put(key, value);
+        }
+    }
+
+    public static void discardImport(String key) {
+        pendingImportValues.remove(key);
+        pendingImportFailures.remove(key);
+    }
+
+    private void applyImport(String key, SettingValue value, String failure) {
+        if (failure != null) {
+            Toast.makeText(this, failure, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        setting(key, RestartPolicy.REQUIRED, value);
+        refreshContent();
+        confirmRestartIfPending();
     }
 
     @Override
@@ -188,6 +251,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         if (AppliedPatches.spinHomeWhale()) {
             addWhaleRows(appearance, this, this::refreshContent);
+        }
+        if (AppliedPatches.chatWallpaper()) {
+            addChatWallpaperRows(appearance, this, this::refreshContent);
         }
         LinearLayout chat = this.rows.card();
         if (AppliedPatches.removeModelSwitchSuggestions()) {
@@ -353,6 +419,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static void addChatBackupRow(LinearLayout card, PatchesMenuScreen menu) {
     }
 
+    private static void addChatWallpaperRows(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
+    }
+
+    private static void removeChatWallpaperPicture(Activity activity) {
+    }
+
     @Override
     protected Collection<String> extraAppliedPatchNames() {
         return Collections.singletonList(AppliedPatches.gmsCoreSupportName());
@@ -383,6 +455,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected boolean resetToDefaults() {
         boolean saved = PatchSettings.resetToDefaults();
+        if (saved && AppliedPatches.chatWallpaper()) {
+            removeChatWallpaperPicture(this);
+        }
         boolean restored = !AppliedPatches.chooseLauncherIcon() || restoreLauncherIcon(this);
         return saved && restored;
     }

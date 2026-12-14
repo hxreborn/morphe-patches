@@ -80,6 +80,14 @@ public final class PatchSettings {
 
     public static final String SAVE_CHAT_AS_MARKDOWN = "save_chat_as_markdown";
 
+    public static final String CHAT_WALLPAPER = "chat_wallpaper";
+
+    public static final String CHAT_WALLPAPER_PICTURE = "chat_wallpaper_picture";
+
+    public static final String CHAT_WALLPAPER_VISIBILITY = "chat_wallpaper_visibility";
+
+    public static final String CHAT_WALLPAPER_FIT = "chat_wallpaper_fit";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -239,6 +247,10 @@ public final class PatchSettings {
 
     public static boolean saveChatAsMarkdown() {
         return AppliedPatches.saveChatAsMarkdown() && active(SAVE_CHAT_AS_MARKDOWN);
+    }
+
+    public static boolean chatWallpaper() {
+        return AppliedPatches.chatWallpaper() && active(CHAT_WALLPAPER);
     }
 
 }

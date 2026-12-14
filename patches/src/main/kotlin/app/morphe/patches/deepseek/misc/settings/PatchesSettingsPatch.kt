@@ -141,6 +141,9 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_message_details.xml",
                         "hx_deepseek_ic_copy_reasoning.xml",
                         "hx_deepseek_ic_save_markdown.xml",
+                        "hx_deepseek_ic_wallpaper.xml",
+                        "hx_deepseek_ic_opacity.xml",
+                        "hx_deepseek_ic_fit.xml",
                     ),
                 )
             }

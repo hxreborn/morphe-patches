@@ -354,6 +354,18 @@ public final class AppliedPatches {
         return metadata("saveChatAsMarkdown", true);
     }
 
+    public static boolean chatWallpaper() {
+        return metadata("chatWallpaper", false) != null;
+    }
+
+    public static String chatWallpaperName() {
+        return metadata("chatWallpaper", false);
+    }
+
+    public static String chatWallpaperDescription() {
+        return metadata("chatWallpaper", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

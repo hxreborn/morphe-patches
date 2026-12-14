@@ -86,3 +86,7 @@ internal val deepseekBackupExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch, sharedDocumentPickerExtensionPatch)
     extendWith("extensions/hxreborn/deepseek-backup.mpe")
 }
+internal val deepseekWallpaperExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch, sharedPatchesSavedDataExtensionPatch)
+    extendWith("extensions/hxreborn/deepseek-wallpaper.mpe")
+}

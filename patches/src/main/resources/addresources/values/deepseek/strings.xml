@@ -132,4 +132,17 @@
   <string name="hx_deepseek_backup_none">No chat database found</string>
   <string name="hx_deepseek_backup_failed">Chat backup failed</string>
   <string name="hx_patch_description_export_chat_database_backup">Zips the chats opened here</string>
+  <string name="hx_deepseek_wallpaper_choose">Choose a picture</string>
+  <string name="hx_deepseek_wallpaper_remove">Remove picture</string>
+  <string name="hx_deepseek_wallpaper_set">Picture set</string>
+  <string name="hx_deepseek_wallpaper_none">None</string>
+  <string name="hx_deepseek_wallpaper_failed">Couldn\'t use that picture</string>
+  <string name="hx_deepseek_wallpaper_visibility">Wallpaper visibility</string>
+  <string name="hx_deepseek_wallpaper_visibility_description">Sets how strong the picture is</string>
+  <string name="hx_deepseek_wallpaper_fit">Wallpaper fit</string>
+  <string name="hx_deepseek_wallpaper_fit_description">Chooses where the picture sits</string>
+  <string name="hx_deepseek_wallpaper_fit_fill">Fill screen</string>
+  <string name="hx_deepseek_wallpaper_fit_top">Top half</string>
+  <string name="hx_deepseek_wallpaper_fit_bottom">Bottom half</string>
+  <string name="hx_patch_description_chat_wallpaper">Shows a picture behind chats</string>
 </resources>
