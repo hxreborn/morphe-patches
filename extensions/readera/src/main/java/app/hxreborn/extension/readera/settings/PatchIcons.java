@@ -46,6 +46,7 @@ public final class PatchIcons {
         icons.put("Dictionary section", "dictionary");
         icons.put("Dictionary word colors", "format_color_text");
         icons.put("Full book descriptions", "description");
+        icons.put("Import log-named text files", "description");
         icons.put("Library full screen", "fullscreen");
         icons.put("Library view modes", "view_module");
         icons.put("Lock screen on Read chapter aloud", "lock");
