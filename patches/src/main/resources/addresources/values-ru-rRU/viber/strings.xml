@@ -13,6 +13,7 @@
   <string name="hx_viber_business_chats_empty">Бизнес-чатов пока нет</string>
   <string name="hx_viber_business_chats_failed">Не удалось загрузить бизнес-чаты. Откройте Чаты и попробуйте ещё раз</string>
   <string name="hx_viber_start_folder_empty">Откройте Чаты, чтобы загрузить папки, и попробуйте ещё раз</string>
+  <string name="hx_viber_show_chatgpt_reply">Показать ответ</string>
   <string name="hx_viber_edit_history_title">История изменений</string>
   <string name="hx_viber_edit_history_original">Оригинал</string>
   <string name="hx_viber_edit_history_edited">Изменено</string>
@@ -51,7 +52,7 @@
   <string name="hx_patch_name_spoof_signature">Подмена подписи</string>
   <string name="hx_patch_name_start_folder">Стартовая папка</string>
   <string name="hx_patch_name_unfiled_chats">Чаты без папки</string>
-  <string name="hx_patch_description_disable_ai_features">Убирает функции ИИ, «Актуальное» и встроенную кнопку «Перевести».</string>
+  <string name="hx_patch_description_disable_ai_features">Убирает функции ИИ, «Актуальное» и встроенную кнопку «Перевести», а ответы ChatGPT в чатах прячет за ссылкой «Показать ответ».</string>
   <string name="hx_patch_description_disable_analytics">Не даёт Mixpanel, Adjust, Braze, Firebase, Crashlytics и Snap Kit собирать и отправлять данные об использовании, а Meta Audience Network запускаться вместе с приложением.</string>
   <string name="hx_patch_description_disable_update_prompts">Отключает окно обновления Google Play, окна рекомендуемого и обязательного обновления и запрос на обновление для ссылок, которые эта версия не может открыть. Серверы Viber всё равно могут перестать обслуживать старую версию.</string>
   <string name="hx_patch_description_disappearing_media_privacy">Отключает уведомления о скриншотах и отчёты об открытии исчезающих сообщений. Отчёты об открытии возобновятся, когда вы прочитаете более новое сообщение в этом чате.</string>

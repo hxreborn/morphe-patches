@@ -43,6 +43,21 @@ internal object DailiesActivityCreateFingerprint : Fingerprint(
     filters = listOf(methodCall(opcode = Opcode.INVOKE_SUPER, name = "onCreate")),
 )
 
+internal object ChatGptReplyBindFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("L"), returnType = "Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Landroid/widget/TextView;",
+            location = MatchAfterImmediately(),
+        ),
+        string(":**\n\n"),
+        methodCall(opcode = Opcode.INVOKE_SUPER),
+    ),
+)
+
 internal object SearchChatGptEntryPointProviderFingerprint : Fingerprint(
     filters = listOf(
         string("getEntryPointProvider()Lcom/viber/voip/feature/search/data/experiments/SearchChatGptEntryPointExperimentsProvider;"),
