@@ -22,4 +22,14 @@
   <string name="hx_deepseek_cache_off">Off</string>
   <string name="hx_deepseek_cache_days">%1$d days</string>
   <string name="hx_patch_description_clear_old_cached_images">Deletes cached images by age</string>
+  <string name="hx_deepseek_accent_stock_blue">Stock blue</string>
+  <string name="hx_deepseek_accent_violet">Violet</string>
+  <string name="hx_deepseek_accent_teal">Teal</string>
+  <string name="hx_deepseek_accent_green">Green</string>
+  <string name="hx_deepseek_accent_orange">Orange</string>
+  <string name="hx_deepseek_accent_red">Red</string>
+  <string name="hx_deepseek_accent_pink">Pink</string>
+  <string name="hx_deepseek_accent_graphite">Graphite</string>
+  <string name="hx_deepseek_accent_material_you">Material You</string>
+  <string name="hx_patch_description_custom_accent_color">Recolors buttons and chips</string>
 </resources>

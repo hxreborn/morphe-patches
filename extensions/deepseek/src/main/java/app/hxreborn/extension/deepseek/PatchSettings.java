@@ -55,6 +55,8 @@ public final class PatchSettings {
 
     public static final String CACHE_LAST_CLEANUP = "cache_last_cleanup";
 
+    public static final String ACCENT_COLOR = "accent_color";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -141,6 +143,10 @@ public final class PatchSettings {
 
     public static boolean amoledTheme() {
         return AppliedPatches.amoledTheme() && isEnabled(AMOLED_THEME);
+    }
+
+    public static String accentColor() {
+        return AppliedPatches.customAccentColor() ? text(ACCENT_COLOR) : "";
     }
 
 }

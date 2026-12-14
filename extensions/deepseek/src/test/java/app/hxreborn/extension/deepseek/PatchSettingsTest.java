@@ -244,6 +244,42 @@ public final class PatchSettingsTest {
 
     }
 
+    @Test
+    public void keepAccentColorEmptyWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setText(PatchSettings.ACCENT_COLOR, "violet");
+
+        Assert.assertEquals("", PatchSettings.accentColor());
+    }
+
+    @Test
+    @Config(shadows = AppliedCustomAccentColor.class)
+    public void returnTheSavedAccentColorWhenThePatchIsApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setText(PatchSettings.ACCENT_COLOR, "violet");
+
+        Assert.assertEquals("violet", PatchSettings.accentColor());
+    }
+
+    @Test
+    @Config(shadows = AppliedCustomAccentColor.class)
+    public void returnNoAccentColorWhenNothingIsSaved() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertEquals("", PatchSettings.accentColor());
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedCustomAccentColor {
+
+        @Implementation
+        protected static boolean customAccentColor() {
+            return true;
+        }
+
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedDisableRootChecks {

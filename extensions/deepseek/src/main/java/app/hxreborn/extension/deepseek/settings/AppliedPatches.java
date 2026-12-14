@@ -150,6 +150,18 @@ public final class AppliedPatches {
         return metadata("clearOldCachedImages", true);
     }
 
+    public static boolean customAccentColor() {
+        return metadata("customAccentColor", false) != null;
+    }
+
+    public static String customAccentColorName() {
+        return metadata("customAccentColor", false);
+    }
+
+    public static String customAccentColorDescription() {
+        return metadata("customAccentColor", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

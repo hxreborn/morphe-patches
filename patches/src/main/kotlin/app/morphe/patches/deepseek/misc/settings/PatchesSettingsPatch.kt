@@ -120,6 +120,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_dark_mode.xml",
                         "hx_deepseek_ic_greeting.xml",
                         "hx_deepseek_ic_storage.xml",
+                        "hx_deepseek_ic_palette.xml",
                     ),
                 )
             }

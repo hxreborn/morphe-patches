@@ -153,6 +153,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addSwitchRow(appearance, APPEARANCE_ICON, PatchSettings.AMOLED_THEME, AppliedPatches.amoledThemeName(),
                     AppliedPatches.amoledThemeDescription(), RestartPolicy.REQUIRED);
         }
+        if (AppliedPatches.customAccentColor()) {
+            addCustomAccentRow(appearance, this, this::refreshContent);
+        }
         LinearLayout chat = this.rows.card();
         if (AppliedPatches.removeModelSwitchSuggestions()) {
             addSwitchRow(chat, MODEL_SUGGESTIONS_ICON, PatchSettings.REMOVE_MODEL_SWITCH_SUGGESTIONS,
@@ -230,6 +233,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void addCacheRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
+    }
+
+    private static void addCustomAccentRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
     }
 
     @Override
