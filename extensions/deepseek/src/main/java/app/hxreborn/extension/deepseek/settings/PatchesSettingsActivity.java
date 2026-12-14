@@ -255,6 +255,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.chatWallpaper()) {
             addChatWallpaperRows(appearance, this, this::refreshContent);
         }
+        if (AppliedPatches.customAssistantAvatar()) {
+            addCustomAssistantAvatarRow(appearance, this, this::refreshContent);
+        }
         LinearLayout chat = this.rows.card();
         if (AppliedPatches.removeModelSwitchSuggestions()) {
             addSwitchRow(chat, MODEL_SUGGESTIONS_ICON, PatchSettings.REMOVE_MODEL_SWITCH_SUGGESTIONS,
@@ -425,6 +428,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static void removeChatWallpaperPicture(Activity activity) {
     }
 
+    private static void addCustomAssistantAvatarRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
+    }
+
+    private static void deleteAssistantAvatarPicture(Context context) {
+    }
+
     @Override
     protected Collection<String> extraAppliedPatchNames() {
         return Collections.singletonList(AppliedPatches.gmsCoreSupportName());
@@ -455,6 +464,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected boolean resetToDefaults() {
         boolean saved = PatchSettings.resetToDefaults();
+        if (saved) {
+            deleteAssistantAvatarPicture(this);
+        }
         if (saved && AppliedPatches.chatWallpaper()) {
             removeChatWallpaperPicture(this);
         }

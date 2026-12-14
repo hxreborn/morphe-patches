@@ -145,4 +145,14 @@
   <string name="hx_deepseek_wallpaper_fit_top">Top half</string>
   <string name="hx_deepseek_wallpaper_fit_bottom">Bottom half</string>
   <string name="hx_patch_description_chat_wallpaper">Shows a picture behind chats</string>
+  <string name="hx_deepseek_avatar_mode_off">Off</string>
+  <string name="hx_deepseek_avatar_mode_whale">DeepSeek whale</string>
+  <string name="hx_deepseek_avatar_mode_custom">Custom picture</string>
+  <string name="hx_deepseek_avatar_choose_title">Choose avatar picture</string>
+  <string name="hx_deepseek_avatar_choose_summary">Pick an image to crop</string>
+  <string name="hx_deepseek_avatar_remove_title">Remove avatar picture</string>
+  <string name="hx_deepseek_avatar_remove_summary">Delete the saved picture</string>
+  <string name="hx_deepseek_avatar_import_failed">Couldn\'t use that picture. Try another image</string>
+  <string name="hx_deepseek_avatar_delete_failed">Couldn\'t delete the old picture</string>
+  <string name="hx_patch_description_custom_assistant_avatar">Shows the whale or your picture</string>
 </resources>

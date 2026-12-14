@@ -88,6 +88,10 @@ public final class PatchSettings {
 
     public static final String CHAT_WALLPAPER_FIT = "chat_wallpaper_fit";
 
+    public static final String ASSISTANT_AVATAR_MODE = "assistant_avatar_mode";
+
+    public static final String ASSISTANT_AVATAR_FILE = "assistant_avatar_file";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;

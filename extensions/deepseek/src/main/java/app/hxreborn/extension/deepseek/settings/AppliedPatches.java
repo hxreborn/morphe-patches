@@ -138,6 +138,18 @@ public final class AppliedPatches {
         return metadata("exportChatBackup", true);
     }
 
+    public static boolean customAssistantAvatar() {
+        return metadata("customAssistantAvatar", false) != null;
+    }
+
+    public static String customAssistantAvatarName() {
+        return metadata("customAssistantAvatar", false);
+    }
+
+    public static String customAssistantAvatarDescription() {
+        return metadata("customAssistantAvatar", true);
+    }
+
     public static boolean amoledTheme() {
         return metadata("amoledTheme", false) != null;
     }
