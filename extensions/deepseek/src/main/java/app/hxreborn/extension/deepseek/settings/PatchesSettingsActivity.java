@@ -180,6 +180,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.chooseLauncherIcon()) {
             addLauncherIconRow(appearance, this, this::refreshContent);
         }
+        if (AppliedPatches.spinHomeWhale()) {
+            addWhaleRows(appearance, this, this::refreshContent);
+        }
         LinearLayout chat = this.rows.card();
         if (AppliedPatches.removeModelSwitchSuggestions()) {
             addSwitchRow(chat, MODEL_SUGGESTIONS_ICON, PatchSettings.REMOVE_MODEL_SWITCH_SUGGESTIONS,
@@ -317,6 +320,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static boolean restoreLauncherIcon(Context context) {
         return true;
+    }
+
+    private static void addWhaleRows(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
     }
 
     @Override

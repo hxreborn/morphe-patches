@@ -69,6 +69,10 @@ public final class PatchSettings {
 
     public static final String SWIPE_TO_SETTINGS = "swipe_to_settings";
 
+    public static final String SPIN_HOME_WHALE = "spin_home_whale";
+
+    public static final String WHALE_SPIN_SPEED = "whale_spin_speed";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -209,6 +213,10 @@ public final class PatchSettings {
 
     public static boolean swipeToSettings() {
         return AppliedPatches.swipeToOpenSettings() && active(SWIPE_TO_SETTINGS);
+    }
+
+    public static boolean spinHomeWhale() {
+        return AppliedPatches.spinHomeWhale() && active(SPIN_HOME_WHALE);
     }
 
 }

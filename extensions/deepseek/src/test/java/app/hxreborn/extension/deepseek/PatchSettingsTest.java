@@ -425,6 +425,11 @@ public final class PatchSettingsTest {
     public static final class AppliedEveryPatch {
 
         @Implementation
+        protected static boolean spinHomeWhale() {
+            return true;
+        }
+
+        @Implementation
         protected static boolean disableRootChecks() {
             return true;
         }

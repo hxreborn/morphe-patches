@@ -294,6 +294,18 @@ public final class AppliedPatches {
         return metadata("chooseLauncherIcon", true);
     }
 
+    public static boolean spinHomeWhale() {
+        return metadata("spinHomeWhale", false) != null;
+    }
+
+    public static String spinHomeWhaleName() {
+        return metadata("spinHomeWhale", false);
+    }
+
+    public static String spinHomeWhaleDescription() {
+        return metadata("spinHomeWhale", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

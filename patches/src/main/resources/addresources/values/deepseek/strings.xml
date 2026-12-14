@@ -92,4 +92,10 @@
   <string name="hx_deepseek_launcher_icon_dark">Dark</string>
   <string name="hx_deepseek_launcher_icon_black">Black</string>
   <string name="hx_patch_description_choose_launcher_icon">Changes the launcher icon</string>
+  <string name="hx_deepseek_whale_speed_title">Whale spin speed</string>
+  <string name="hx_deepseek_whale_speed_description">Time for one full turn</string>
+  <string name="hx_deepseek_whale_speed_slow">Slow</string>
+  <string name="hx_deepseek_whale_speed_medium">Medium</string>
+  <string name="hx_deepseek_whale_speed_fast">Fast</string>
+  <string name="hx_patch_description_spinning_home_whale_logo">Spins the chat home whale</string>
 </resources>
