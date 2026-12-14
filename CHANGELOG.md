@@ -1,3 +1,9 @@
+## [1.105.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.5...v1.105.0-dev.6) (2026-12-14)
+
+### Bug Fixes
+
+* **Cx File Explorer - Dark theme:** keep chosen theme after restart ([98e8dff](https://github.com/hxreborn/morphe-patches/commit/98e8dff17eda6bd70bb0fc012e3932b1e34f1418)), closes [#1518](https://github.com/hxreborn/morphe-patches/issues/1518)
+
 ## [1.105.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.4...v1.105.0-dev.5) (2026-12-14)
 
 ### Updated App Support
