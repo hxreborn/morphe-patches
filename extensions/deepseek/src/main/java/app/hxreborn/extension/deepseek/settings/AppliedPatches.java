@@ -66,6 +66,18 @@ public final class AppliedPatches {
         return metadata("disableTracking", true);
     }
 
+    public static boolean keepChatsOutOfTraining() {
+        return metadata("keepChatsOutOfTraining", false) != null;
+    }
+
+    public static String keepChatsOutOfTrainingName() {
+        return metadata("keepChatsOutOfTraining", false);
+    }
+
+    public static String keepChatsOutOfTrainingDescription() {
+        return metadata("keepChatsOutOfTraining", true);
+    }
+
     public static boolean removeModelSwitchSuggestions() {
         return metadata("removeModelSwitchSuggestions", false) != null;
     }

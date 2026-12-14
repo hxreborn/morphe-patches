@@ -55,6 +55,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String TRACKING_ICON = "hx_deepseek_ic_visibility_off";
 
+    private static final String TRAINING_ICON = "hx_deepseek_ic_training_off";
+
     private static final String APPEARANCE_SECTION = "Appearance";
 
     private static final String APPEARANCE_ICON = "hx_deepseek_ic_dark_mode";
@@ -189,6 +191,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.disableTracking()) {
             addSwitchRow(privacy, TRACKING_ICON, PatchSettings.DISABLE_TRACKING, AppliedPatches.disableTrackingName(),
                     AppliedPatches.disableTrackingDescription(), RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.keepChatsOutOfTraining()) {
+            addSwitchRow(privacy, TRAINING_ICON, PatchSettings.KEEP_CHATS_OUT_OF_TRAINING,
+                    AppliedPatches.keepChatsOutOfTrainingName(), AppliedPatches.keepChatsOutOfTrainingDescription(),
+                    RestartPolicy.LIVE);
         }
         LinearLayout updates = this.rows.card();
         if (AppliedPatches.disableUpdatePrompts()) {

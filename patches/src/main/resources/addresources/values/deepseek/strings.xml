@@ -32,4 +32,5 @@
   <string name="hx_deepseek_accent_graphite">Graphite</string>
   <string name="hx_deepseek_accent_material_you">Material You</string>
   <string name="hx_patch_description_custom_accent_color">Recolors buttons and chips</string>
+  <string name="hx_patch_description_keep_chats_out_of_model_training">Turns off Improve the model</string>
 </resources>

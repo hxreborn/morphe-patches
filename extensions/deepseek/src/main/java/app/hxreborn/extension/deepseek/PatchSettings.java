@@ -39,6 +39,8 @@ public final class PatchSettings {
 
     public static final String DISABLE_TRACKING = "disable_tracking";
 
+    public static final String KEEP_CHATS_OUT_OF_TRAINING = "keep_chats_out_of_training";
+
     public static final String REMOVE_MODEL_SWITCH_SUGGESTIONS = "remove_model_switch_suggestions";
 
     public static final String THINKING_CODE_COPY = "thinking_code_copy";
@@ -123,6 +125,10 @@ public final class PatchSettings {
 
     public static boolean disableTracking() {
         return AppliedPatches.disableTracking() && isEnabled(DISABLE_TRACKING);
+    }
+
+    public static boolean keepChatsOutOfTraining() {
+        return AppliedPatches.keepChatsOutOfTraining() && isEnabled(KEEP_CHATS_OUT_OF_TRAINING);
     }
 
     public static boolean removeModelSwitchSuggestions() {
