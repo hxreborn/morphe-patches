@@ -99,3 +99,7 @@ internal val deepseekBehaviorExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWith("extensions/hxreborn/deepseek-behavior.mpe")
 }
+internal val deepseekTextWaveExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/deepseek-textwave.mpe")
+}

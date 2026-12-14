@@ -25,6 +25,7 @@ import android.widget.LinearLayout;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
+import app.hxreborn.extension.deepseek.settings.SpeedChoiceDialog;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -50,17 +51,28 @@ public final class WhaleRows {
                     PatchSettings.isEnabled(key),
                     menu.setting(key, RestartPolicy.REQUIRED, () -> PatchSettings.isEnabled(key)),
                     (enabled) -> PatchSettings.setEnabled(key, enabled));
-        WhaleSpeedDialog dialog = new WhaleSpeedDialog(activity, menu.style());
+        SpeedChoiceDialog dialog = new SpeedChoiceDialog(activity, menu.style());
+        WhaleSpeed[] speeds = WhaleSpeed.values();
+        String[] labels = new String[speeds.length];
+        for (int index = 0; index < speeds.length; index++) {
+            labels[index] = label(activity, speeds[index]);
+        }
         String title = MenuStrings.text(activity, "hx_deepseek_whale_speed_title", "Whale spin speed");
         RestartSetting speed = menu.setting(PatchSettings.WHALE_SPIN_SPEED, RestartPolicy.REQUIRED,
                 () -> WhaleSpeed.saved().key());
         menu.rows()
             .choiceRow(card, SPEED_ICON, title,
                     MenuStrings.text(activity, "hx_deepseek_whale_speed_description", "Time for one full turn"),
-                    dialog.label(WhaleSpeed.saved()), speed, (setting) -> dialog.show(title, () -> {
-                        refresh.run();
-                        setting.changed();
-                    }));
+                    label(activity, WhaleSpeed.saved()), speed,
+                    (setting) -> dialog.show(title, labels, WhaleSpeed.saved().ordinal(),
+                            (index) -> WhaleSpeed.save(speeds[index]), () -> {
+                                refresh.run();
+                                setting.changed();
+                            }));
+    }
+
+    private static String label(Activity activity, WhaleSpeed speed) {
+        return MenuStrings.text(activity, "hx_deepseek_whale_speed_" + speed.key(), speed.label());
     }
 
 }

@@ -70,6 +70,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static final String LOGIN_BUTTON_ICON = "hx_deepseek_ic_login_button";
     private static final String VOICE_SECTION = "Voice input";
 
+    private static final String TEXT_WAVE_ICON = "hx_deepseek_ic_waves";
+
     private static final String UPDATES_SECTION = "Updates";
 
     private static final String UPDATES_ICON = "hx_deepseek_ic_update";
@@ -258,6 +260,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.customAssistantAvatar()) {
             addCustomAssistantAvatarRow(appearance, this, this::refreshContent);
         }
+        if (AppliedPatches.animatedReplyTextWave()) {
+            addSwitchRow(appearance, TEXT_WAVE_ICON, PatchSettings.TEXT_WAVE,
+                    AppliedPatches.animatedReplyTextWaveName(), AppliedPatches.animatedReplyTextWaveDescription(),
+                    RestartPolicy.REQUIRED);
+            addWaveSpeedRow(appearance, this, this::refreshContent);
+        }
         LinearLayout chat = this.rows.card();
         if (AppliedPatches.removeModelSwitchSuggestions()) {
             addSwitchRow(chat, MODEL_SUGGESTIONS_ICON, PatchSettings.REMOVE_MODEL_SWITCH_SUGGESTIONS,
@@ -438,6 +446,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void deleteAssistantAvatarPicture(Context context) {
+    }
+
+    private static void addWaveSpeedRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
     }
 
     @Override

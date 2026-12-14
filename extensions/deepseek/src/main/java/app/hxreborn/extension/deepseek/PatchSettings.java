@@ -92,6 +92,10 @@ public final class PatchSettings {
 
     public static final String ASSISTANT_AVATAR_FILE = "assistant_avatar_file";
 
+    public static final String TEXT_WAVE = "text_wave";
+
+    public static final String TEXT_WAVE_SPEED = "text_wave_speed";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -255,6 +259,10 @@ public final class PatchSettings {
 
     public static boolean chatWallpaper() {
         return AppliedPatches.chatWallpaper() && active(CHAT_WALLPAPER);
+    }
+
+    public static boolean textWave() {
+        return AppliedPatches.animatedReplyTextWave() && active(TEXT_WAVE);
     }
 
 }

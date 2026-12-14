@@ -508,9 +508,38 @@ public final class PatchSettingsTest {
         Assert.assertTrue(PatchSettings.saveChatAsMarkdown());
     }
 
+    @Test
+    public void keepTextWaveOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.textWave());
+    }
+
+    @Test
+    @Config(shadows = AppliedTextWave.class)
+    public void waveTextWhenThePatchIsAppliedByDefault() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.textWave());
+    }
+
+    @Test
+    @Config(shadows = AppliedTextWave.class)
+    public void keepTextPlainWhenTheWaveSwitchIsOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.TEXT_WAVE, false);
+
+        Assert.assertFalse(PatchSettings.textWave());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedEveryPatch {
+
+        @Implementation
+        protected static boolean animatedReplyTextWave() {
+            return true;
+        }
 
         @Implementation
         protected static boolean chatWallpaper() {
@@ -675,6 +704,17 @@ public final class PatchSettingsTest {
 
         @Implementation
         protected static boolean autoContinue() {
+            return true;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedTextWave {
+
+        @Implementation
+        protected static boolean animatedReplyTextWave() {
             return true;
         }
 

@@ -153,6 +153,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_html_code.xml",
                         "hx_deepseek_ic_search.xml",
                         "hx_deepseek_ic_search_add.xml",
+                        "hx_deepseek_ic_waves.xml",
                     ),
                 )
             }

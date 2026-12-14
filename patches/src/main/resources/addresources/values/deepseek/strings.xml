@@ -180,4 +180,10 @@
   <string name="hx_deepseek_behavior_new_chats_title">Web search in new chats</string>
   <string name="hx_deepseek_behavior_new_chats_description">Search state in new chats</string>
   <string name="hx_patch_description_text_math_and_search_defaults">Sets text, math, HTML, search</string>
+  <string name="hx_deepseek_wave_speed">Wave speed</string>
+  <string name="hx_deepseek_wave_speed_description">Sets how fast the band moves</string>
+  <string name="hx_deepseek_wave_speed_slow">Slow</string>
+  <string name="hx_deepseek_wave_speed_normal">Normal</string>
+  <string name="hx_deepseek_wave_speed_fast">Fast</string>
+  <string name="hx_patch_description_animated_reply_text_wave">Sweeps light across chat text</string>
 </resources>

@@ -390,6 +390,18 @@ public final class AppliedPatches {
         return metadata("chatBehaviorOptions", true);
     }
 
+    public static boolean animatedReplyTextWave() {
+        return metadata("animatedReplyTextWave", false) != null;
+    }
+
+    public static String animatedReplyTextWaveName() {
+        return metadata("animatedReplyTextWave", false);
+    }
+
+    public static String animatedReplyTextWaveDescription() {
+        return metadata("animatedReplyTextWave", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

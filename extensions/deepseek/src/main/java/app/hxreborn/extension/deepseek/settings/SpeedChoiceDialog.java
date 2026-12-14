@@ -18,7 +18,7 @@
  * or modified versions, preserve this notice and credit hxreborn for this
  * material in any Appropriate Legal Notices displayed by works containing it.
  */
-package app.hxreborn.extension.deepseek.whale;
+package app.hxreborn.extension.deepseek.settings;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -28,39 +28,30 @@ import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
-final class WhaleSpeedDialog {
+public final class SpeedChoiceDialog {
 
     private final Activity activity;
 
     private final SettingsStyle style;
 
-    WhaleSpeedDialog(Activity activity, SettingsStyle style) {
+    public SpeedChoiceDialog(Activity activity, SettingsStyle style) {
         this.activity = activity;
         this.style = style;
     }
 
-    void show(String title, Runnable onSaved) {
-        WhaleSpeed[] speeds = WhaleSpeed.values();
-        String[] labels = new String[speeds.length];
-        for (int index = 0; index < speeds.length; index++) {
-            labels[index] = label(speeds[index]);
-        }
+    public void show(String title, String[] labels, int selected, SpeedSaver saver, Runnable onSaved) {
         AlertDialog dialog = new AlertDialog.Builder(this.activity, this.style.dialogTheme()).setTitle(title)
-            .setSingleChoiceItems(labels, WhaleSpeed.saved().ordinal(), (shown, which) -> {
-                shown.dismiss();
-                save(speeds[which], onSaved);
-            })
+            .setSingleChoiceItems(labels, selected,
+                    (shown, which) -> choose((AlertDialog) shown, saver, selected, which, onSaved))
             .setNegativeButton(MenuStrings.text(this.activity, "hx_menu_cancel", "Cancel"), null)
             .show();
         MaterialDialogStyle.apply(dialog, this.style);
     }
 
-    String label(WhaleSpeed speed) {
-        return MenuStrings.text(this.activity, "hx_deepseek_whale_speed_" + speed.key(), speed.label());
-    }
-
-    private void save(WhaleSpeed speed, Runnable onSaved) {
-        if (!WhaleSpeed.save(speed)) {
+    private void choose(AlertDialog dialog, SpeedSaver saver, int previous, int chosen, Runnable onSaved) {
+        if (!saver.save(chosen)) {
+            saver.save(previous);
+            dialog.getListView().setItemChecked(previous, true);
             Toast
                 .makeText(this.activity,
                         MenuStrings.text(this.activity, "hx_menu_save_failed", "Couldn't save settings. Try again"),
@@ -68,6 +59,7 @@ final class WhaleSpeedDialog {
                 .show();
             return;
         }
+        dialog.dismiss();
         onSaved.run();
     }
 
