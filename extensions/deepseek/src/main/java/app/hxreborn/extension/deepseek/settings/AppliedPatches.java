@@ -90,6 +90,18 @@ public final class AppliedPatches {
         return metadata("customGreeting", true);
     }
 
+    public static boolean standardHomeGreeting() {
+        return metadata("standardHomeGreeting", false) != null;
+    }
+
+    public static String standardHomeGreetingName() {
+        return metadata("standardHomeGreeting", false);
+    }
+
+    public static String standardHomeGreetingDescription() {
+        return metadata("standardHomeGreeting", true);
+    }
+
     public static boolean amoledTheme() {
         return metadata("amoledTheme", false) != null;
     }

@@ -1,3 +1,4 @@
 app/hxreborn/extension/deepseek/greeting/CustomGreeting
 app/hxreborn/extension/deepseek/greeting/GreetingDialog
 app/hxreborn/extension/deepseek/greeting/GreetingRow
+app/hxreborn/extension/deepseek/greeting/StandardGreeting

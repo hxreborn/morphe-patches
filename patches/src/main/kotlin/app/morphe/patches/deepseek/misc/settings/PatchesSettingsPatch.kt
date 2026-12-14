@@ -117,6 +117,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_update.xml",
                         "hx_deepseek_ic_visibility_off.xml",
                         "hx_deepseek_ic_dark_mode.xml",
+                        "hx_deepseek_ic_greeting.xml",
                     ),
                 )
             }

@@ -15,4 +15,5 @@
   <string name="hx_patch_description_amoled_dark_theme">Launch screen is always black</string>
   <string name="hx_patch_name_show_copy_button_on_code_in_reasoning">Copy button on reasoning code</string>
   <string name="hx_patch_description_show_copy_button_on_code_in_reasoning">Adds label, Copy, full screen</string>
+  <string name="hx_patch_description_show_standard_home_greeting">Shows the default chat heading</string>
 </resources>

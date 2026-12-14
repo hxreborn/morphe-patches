@@ -69,6 +69,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String THINKING_CODE_ICON = "hx_deepseek_ic_code";
 
+    private static final String STANDARD_GREETING_ICON = "hx_deepseek_ic_greeting";
+
     private final ConfirmationTouchGuard touchGuard = new ConfirmationTouchGuard();
 
     private SettingsStyle style;
@@ -156,6 +158,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.thinkingCodeCopy()) {
             addSwitchRow(chat, THINKING_CODE_ICON, PatchSettings.THINKING_CODE_COPY,
                     AppliedPatches.thinkingCodeCopyName(), AppliedPatches.thinkingCodeCopyDescription(),
+                    RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.standardHomeGreeting()) {
+            addSwitchRow(chat, STANDARD_GREETING_ICON, PatchSettings.STANDARD_HOME_GREETING,
+                    AppliedPatches.standardHomeGreetingName(), AppliedPatches.standardHomeGreetingDescription(),
                     RestartPolicy.REQUIRED);
         }
         if (AppliedPatches.customGreeting()) {

@@ -45,6 +45,8 @@ public final class PatchSettings {
 
     public static final String CUSTOM_GREETING = "custom_greeting";
 
+    public static final String STANDARD_HOME_GREETING = "standard_home_greeting";
+
     public static final String AMOLED_THEME = "amoled_theme";
 
     private static volatile SharedPreferences preferences;
@@ -110,6 +112,10 @@ public final class PatchSettings {
 
     public static boolean thinkingCodeCopy() {
         return AppliedPatches.thinkingCodeCopy() && isEnabled(THINKING_CODE_COPY);
+    }
+
+    public static boolean standardHomeGreeting() {
+        return AppliedPatches.standardHomeGreeting() && isEnabled(STANDARD_HOME_GREETING);
     }
 
     public static boolean amoledTheme() {
