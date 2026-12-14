@@ -9,6 +9,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterAnywhere
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.anyInstruction
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -146,7 +147,8 @@ internal fun recentsMaxHeightFingerprint(recentsList: MethodReference) = Fingerp
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
         methodCall(parameters = listOf("F"), returnType = "I", location = MatchAfterWithin(2)),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-        methodCall(parameters = listOf("I"), returnType = "V", location = MatchAfterWithin(2)),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(1)),
+        methodCall(parameters = listOf("I"), returnType = "V", location = MatchAfterImmediately()),
         methodCall(
             definingClass = recentsList.definingClass,
             name = recentsList.name,
@@ -154,4 +156,12 @@ internal fun recentsMaxHeightFingerprint(recentsList: MethodReference) = Fingerp
             location = MatchAfterAnywhere(),
         ),
     ),
+)
+
+internal fun recentsPeekHeightFingerprint(expandStateType: String) = Fingerprint(
+    definingClass = expandStateType,
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(methodCall(definingClass = expandStateType, returnType = "I", parameters = emptyList())),
 )
