@@ -177,6 +177,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.customUserMessageColor()) {
             addUserBubbleColorRow(appearance, this, this::refreshContent);
         }
+        if (AppliedPatches.chooseLauncherIcon()) {
+            addLauncherIconRow(appearance, this, this::refreshContent);
+        }
         LinearLayout chat = this.rows.card();
         if (AppliedPatches.removeModelSwitchSuggestions()) {
             addSwitchRow(chat, MODEL_SUGGESTIONS_ICON, PatchSettings.REMOVE_MODEL_SWITCH_SUGGESTIONS,
@@ -309,6 +312,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static void addUserBubbleColorRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
     }
 
+    private static void addLauncherIconRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
+    }
+
+    private static boolean restoreLauncherIcon(Context context) {
+        return true;
+    }
+
     @Override
     protected Collection<String> extraAppliedPatchNames() {
         return Collections.singletonList(AppliedPatches.gmsCoreSupportName());
@@ -338,7 +348,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected boolean resetToDefaults() {
-        return PatchSettings.resetToDefaults();
+        boolean saved = PatchSettings.resetToDefaults();
+        boolean restored = !AppliedPatches.chooseLauncherIcon() || restoreLauncherIcon(this);
+        return saved && restored;
     }
 
     @Override

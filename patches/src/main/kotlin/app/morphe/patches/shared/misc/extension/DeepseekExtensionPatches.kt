@@ -73,3 +73,7 @@ internal val deepseekSwipeExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWith("extensions/hxreborn/deepseek-swipe.mpe")
 }
+internal val deepseekLauncherIconExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/deepseek-launchericon.mpe")
+}

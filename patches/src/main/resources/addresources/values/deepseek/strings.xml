@@ -87,4 +87,9 @@
   <string name="hx_deepseek_safe_mode_button">OK</string>
   <string name="hx_patch_description_pause_patches_after_a_crash">Pauses patches after a crash</string>
   <string name="hx_patch_description_swipe_to_open_settings">Swipe left from the right edge</string>
+  <string name="hx_deepseek_launcher_icon_default">Default</string>
+  <string name="hx_deepseek_launcher_icon_blue">Blue</string>
+  <string name="hx_deepseek_launcher_icon_dark">Dark</string>
+  <string name="hx_deepseek_launcher_icon_black">Black</string>
+  <string name="hx_patch_description_choose_launcher_icon">Changes the launcher icon</string>
 </resources>

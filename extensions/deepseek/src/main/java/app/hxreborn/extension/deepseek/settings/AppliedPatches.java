@@ -282,6 +282,18 @@ public final class AppliedPatches {
         return metadata("swipeToOpenSettings", true);
     }
 
+    public static boolean chooseLauncherIcon() {
+        return metadata("chooseLauncherIcon", false) != null;
+    }
+
+    public static String chooseLauncherIconName() {
+        return metadata("chooseLauncherIcon", false);
+    }
+
+    public static String chooseLauncherIconDescription() {
+        return metadata("chooseLauncherIcon", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }
