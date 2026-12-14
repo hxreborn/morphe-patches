@@ -283,6 +283,8 @@ body:
         - "Habitify 55.0.0"
         - "Habitify 56.0.0"
         - "Habitify (another version, type it below)"
+        - "Hidden Settings 7.47"
+        - "Hidden Settings (another version, type it below)"
         - "Hindu Calendar 9.4.0"
         - "Hindu Calendar (another version, type it below)"
         - "HotUKDeals 8.22.05"
@@ -731,11 +733,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.105.0-dev.7"
         - "1.105.0-dev.6"
         - "1.105.0-dev.5"
         - "1.105.0-dev.4"
         - "1.105.0-dev.3"
-        - "1.105.0-dev.2"
         - "1.104.0"
         - "Older than these"
         # /generated
@@ -1080,6 +1082,9 @@ body:
         - "GSMArena \u00b7 Remove ads"
         - "Habitify \u00b7 GmsCore support"
         - "Habitify \u00b7 Unlock premium"
+        - "Hidden Settings \u00b7 GmsCore support"
+        - "Hidden Settings \u00b7 Remove ads"
+        - "Hidden Settings \u00b7 Unlock premium"
         - "Hindu Calendar \u00b7 Disable tracking"
         - "Hindu Calendar \u00b7 Hide ads"
         - "HotUKDeals \u00b7 AMOLED dark theme"
@@ -1739,6 +1744,7 @@ body:
         - "TradingView \u00b7 Hide watchlist bar"
         - "TradingView \u00b7 Skip chart tour"
         - "TradingView \u00b7 Skip sign-up screen"
+        - "TradingView \u00b7 Spoof signature"
         - "TradingView \u00b7 Unlock chart features"
         - "Trainline \u00b7 Hide ads"
         - "Transparent clock & weather \u00b7 Disable tracking"
