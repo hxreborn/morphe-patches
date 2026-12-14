@@ -55,6 +55,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String TRACKING_ICON = "hx_deepseek_ic_visibility_off";
 
+    private static final String APPEARANCE_SECTION = "Appearance";
+
+    private static final String APPEARANCE_ICON = "hx_deepseek_ic_dark_mode";
+
     private static final String UPDATES_SECTION = "Updates";
 
     private static final String UPDATES_ICON = "hx_deepseek_ic_update";
@@ -136,6 +140,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
                 this.style.dp(CONTENT_BOTTOM_PADDING_DP));
 
+        LinearLayout appearance = this.rows.card();
+        if (AppliedPatches.amoledTheme()) {
+            addSwitchRow(appearance, APPEARANCE_ICON, PatchSettings.AMOLED_THEME, AppliedPatches.amoledThemeName(),
+                    AppliedPatches.amoledThemeDescription(), RestartPolicy.REQUIRED);
+        }
         LinearLayout chat = this.rows.card();
         if (AppliedPatches.removeModelSwitchSuggestions()) {
             addSwitchRow(chat, MODEL_SUGGESTIONS_ICON, PatchSettings.REMOVE_MODEL_SWITCH_SUGGESTIONS,
@@ -162,9 +171,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     RestartPolicy.LIVE);
         }
         addSection(column, CHAT_SECTION, chat);
+        addSection(column, APPEARANCE_SECTION, appearance);
         addSection(column, PRIVACY_SECTION, privacy);
         addSection(column, UPDATES_SECTION, updates);
-        if (chat.getChildCount() + privacy.getChildCount() + updates.getChildCount() > 0) {
+        if (chat.getChildCount() + appearance.getChildCount() + privacy.getChildCount() + updates.getChildCount() > 0) {
             column.addView(this.rows.resetButton(this::confirmReset));
         }
 

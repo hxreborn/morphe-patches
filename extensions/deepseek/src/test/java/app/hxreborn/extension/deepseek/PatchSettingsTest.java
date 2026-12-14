@@ -209,6 +209,41 @@ public final class PatchSettingsTest {
         Assert.assertTrue(PatchSettings.disableTracking());
     }
 
+    @Test
+    public void keepAmoledThemeOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.amoledTheme());
+    }
+
+    @Test
+    @Config(shadows = AppliedAmoledTheme.class)
+    public void applyAmoledThemeWhenThePatchIsAppliedByDefault() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.amoledTheme());
+    }
+
+    @Test
+    @Config(shadows = AppliedAmoledTheme.class)
+    public void keepStockThemeWhenTheSwitchIsOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.AMOLED_THEME, false);
+
+        Assert.assertFalse(PatchSettings.amoledTheme());
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedAmoledTheme {
+
+        @Implementation
+        protected static boolean amoledTheme() {
+            return true;
+        }
+
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedDisableRootChecks {

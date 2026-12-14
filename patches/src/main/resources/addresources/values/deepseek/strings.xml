@@ -11,4 +11,6 @@
   <string name="hx_deepseek_greeting_hint">Enter a greeting</string>
   <string name="hx_deepseek_greeting_unset">Not set</string>
   <string name="hx_patch_description_custom_home_greeting">Replaces the home greeting</string>
+  <string name="hx_deepseek_section_appearance">Appearance</string>
+  <string name="hx_patch_description_amoled_dark_theme">Launch screen is always black</string>
 </resources>

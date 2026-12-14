@@ -90,6 +90,18 @@ public final class AppliedPatches {
         return metadata("customGreeting", true);
     }
 
+    public static boolean amoledTheme() {
+        return metadata("amoledTheme", false) != null;
+    }
+
+    public static String amoledThemeName() {
+        return metadata("amoledTheme", false);
+    }
+
+    public static String amoledThemeDescription() {
+        return metadata("amoledTheme", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

@@ -11,6 +11,11 @@ internal val deepseekSettingsExtensionPatch = patch {
     extendWith("extensions/hxreborn/deepseek-settings.mpe")
 }
 
+internal val deepseekThemeExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/deepseek-theme.mpe")
+}
+
 internal val deepseekShumeiExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWith("extensions/hxreborn/deepseek-shumei.mpe")

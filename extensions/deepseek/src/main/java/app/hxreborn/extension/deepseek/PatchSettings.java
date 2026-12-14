@@ -43,6 +43,8 @@ public final class PatchSettings {
 
     public static final String CUSTOM_GREETING = "custom_greeting";
 
+    public static final String AMOLED_THEME = "amoled_theme";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -102,6 +104,10 @@ public final class PatchSettings {
 
     public static boolean removeModelSwitchSuggestions() {
         return AppliedPatches.removeModelSwitchSuggestions() && isEnabled(REMOVE_MODEL_SWITCH_SUGGESTIONS);
+    }
+
+    public static boolean amoledTheme() {
+        return AppliedPatches.amoledTheme() && isEnabled(AMOLED_THEME);
     }
 
 }
