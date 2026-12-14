@@ -61,6 +61,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String APPEARANCE_ICON = "hx_deepseek_ic_dark_mode";
 
+    private static final String LOGIN_BUTTON_ICON = "hx_deepseek_ic_login_button";
+
     private static final String UPDATES_SECTION = "Updates";
 
     private static final String UPDATES_ICON = "hx_deepseek_ic_update";
@@ -158,6 +160,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         if (AppliedPatches.customAccentColor()) {
             addCustomAccentRow(appearance, this, this::refreshContent);
+        }
+        if (AppliedPatches.loginScreenPatchesButton()) {
+            addSwitchRow(appearance, LOGIN_BUTTON_ICON, PatchSettings.LOGIN_SCREEN_BUTTON,
+                    AppliedPatches.loginScreenPatchesButtonName(), AppliedPatches.loginScreenPatchesButtonDescription(),
+                    RestartPolicy.LIVE);
         }
         LinearLayout chat = this.rows.card();
         if (AppliedPatches.removeModelSwitchSuggestions()) {

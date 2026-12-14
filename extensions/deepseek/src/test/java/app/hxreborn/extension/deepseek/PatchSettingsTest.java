@@ -257,6 +257,41 @@ public final class PatchSettingsTest {
         Assert.assertFalse(PatchSettings.autoContinue());
     }
 
+    @Test
+    public void keepLoginScreenButtonOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.loginScreenButton());
+    }
+
+    @Test
+    @Config(shadows = AppliedLoginScreenButton.class)
+    public void showLoginScreenButtonWhenThePatchIsApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.loginScreenButton());
+    }
+
+    @Test
+    @Config(shadows = AppliedLoginScreenButton.class)
+    public void removeLoginScreenButtonWhenTheSwitchIsOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.LOGIN_SCREEN_BUTTON, false);
+
+        Assert.assertFalse(PatchSettings.loginScreenButton());
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedLoginScreenButton {
+
+        @Implementation
+        protected static boolean loginScreenPatchesButton() {
+            return true;
+        }
+
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedAutoContinue {

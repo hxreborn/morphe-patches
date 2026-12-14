@@ -59,6 +59,7 @@ public final class PatchSettings {
 
     public static final String ACCENT_COLOR = "accent_color";
     public static final String AUTO_CONTINUE = "auto_continue";
+    public static final String LOGIN_SCREEN_BUTTON = "login_screen_button";
 
     private static volatile SharedPreferences preferences;
 
@@ -158,6 +159,10 @@ public final class PatchSettings {
 
     public static boolean autoContinue() {
         return AppliedPatches.autoContinue() && isEnabled(AUTO_CONTINUE);
+    }
+
+    public static boolean loginScreenButton() {
+        return AppliedPatches.loginScreenPatchesButton() && isEnabled(LOGIN_SCREEN_BUTTON);
     }
 
 }

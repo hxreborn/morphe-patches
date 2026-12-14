@@ -7,7 +7,12 @@ package app.morphe.patches.shared.misc.extension
 import app.morphe.patcher.patch.patch
 
 internal val deepseekSettingsExtensionPatch = patch {
-    dependsOn(sharedPatchesMenuExtensionPatch, sharedHostedComponentsExtensionPatch, sharedNightModeExtensionPatch)
+    dependsOn(
+        sharedPatchesMenuExtensionPatch,
+        sharedHostedComponentsExtensionPatch,
+        sharedNightModeExtensionPatch,
+        sharedDimensionsExtensionPatch,
+    )
     extendWith("extensions/hxreborn/deepseek-settings.mpe")
 }
 

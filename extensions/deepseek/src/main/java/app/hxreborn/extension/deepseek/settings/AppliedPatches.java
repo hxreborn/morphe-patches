@@ -186,6 +186,18 @@ public final class AppliedPatches {
         return metadata("autoContinue", true);
     }
 
+    public static boolean loginScreenPatchesButton() {
+        return metadata("loginScreenPatchesButton", false) != null;
+    }
+
+    public static String loginScreenPatchesButtonName() {
+        return metadata("loginScreenPatchesButton", false);
+    }
+
+    public static String loginScreenPatchesButtonDescription() {
+        return metadata("loginScreenPatchesButton", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

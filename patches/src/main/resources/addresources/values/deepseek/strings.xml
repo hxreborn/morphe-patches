@@ -35,4 +35,6 @@
   <string name="hx_patch_description_keep_chats_out_of_model_training">Turns off Improve the model</string>
   <string name="hx_patch_name_continue_paused_replies_automatically">Auto-continue paused replies</string>
   <string name="hx_patch_description_continue_paused_replies_automatically">Taps Continue on paused replies</string>
+  <string name="hx_deepseek_login_entry_label">Patches</string>
+  <string name="hx_patch_description_open_patches_from_sign_in">Adds a Patches sign-in button</string>
 </resources>
