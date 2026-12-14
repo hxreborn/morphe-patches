@@ -255,6 +255,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addChatStatisticsRow(chat, this);
             actionOnlyRows++;
         }
+        if (AppliedPatches.exportChatBackup()) {
+            addChatBackupRow(chat, this);
+            actionOnlyRows++;
+        }
         LinearLayout privacy = this.rows.card();
         if (AppliedPatches.disableRootChecks()) {
             addSwitchRow(privacy, ROOT_CHECKS_ICON, PatchSettings.DISABLE_ROOT_CHECKS,
@@ -344,6 +348,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void addWhaleRows(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
+    }
+
+    private static void addChatBackupRow(LinearLayout card, PatchesMenuScreen menu) {
     }
 
     @Override

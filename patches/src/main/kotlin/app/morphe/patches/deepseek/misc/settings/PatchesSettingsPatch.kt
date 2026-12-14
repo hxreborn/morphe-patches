@@ -109,6 +109,7 @@ internal val patchesSettingsPatch = patch {
                         "drawable",
                         "hx_deepseek_ic_patches.xml",
                         "hx_deepseek_ic_arrow_back.xml",
+                        "hx_deepseek_ic_backup.xml",
                         "hx_deepseek_ic_chat.xml",
                         "hx_deepseek_ic_chat_off.xml",
                         "hx_deepseek_ic_code.xml",

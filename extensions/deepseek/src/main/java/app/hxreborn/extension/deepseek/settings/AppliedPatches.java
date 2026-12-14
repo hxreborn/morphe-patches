@@ -126,6 +126,18 @@ public final class AppliedPatches {
         return metadata("standardHomeGreeting", true);
     }
 
+    public static boolean exportChatBackup() {
+        return metadata("exportChatBackup", false) != null;
+    }
+
+    public static String exportChatBackupName() {
+        return metadata("exportChatBackup", false);
+    }
+
+    public static String exportChatBackupDescription() {
+        return metadata("exportChatBackup", true);
+    }
+
     public static boolean amoledTheme() {
         return metadata("amoledTheme", false) != null;
     }
