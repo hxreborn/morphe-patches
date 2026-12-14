@@ -1067,6 +1067,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val HIDDEN_SETTINGS = Compatibility(
+        name = "Hidden Settings",
+        packageName = "com.ceyhan.sets",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x2C303B,
+        signatures = setOf(
+            "31aeaa6f13229c52a014b2cc058d4ab8e2cd327d5542c88fddb59bae81e1b333",
+        ),
+        targets = listOf(AppTarget(version = "7.47", versionCode = 1021747, minSdk = 28)),
+    )
+
     val HINDU_CALENDAR = Compatibility(
         name = "Hindu Calendar",
         packageName = "com.alokmandavgane.hinducalendar",
