@@ -33,7 +33,7 @@ private const val TEMPLATE_NODE_INTERFACE = "Lapp/hxreborn/extension/aliexpress/
 val removeBundleDealsPatch: Patch = patch(
     name = "Remove bundle deals",
     description = "Removes Bundle deals listings from search results and product feeds, plus the Bundle deals box " +
-        "and tile on Home, with a switch to hide the SuperDeals tile too.",
+        "and tile on Home, and the SuperDeals tile, which has its own switch.",
 ) {
     dependsOn(aliexpressRemoveBundleDealsExtensionPatch)
     compatibleWith(AppCompatibilities.ALIEXPRESS)
