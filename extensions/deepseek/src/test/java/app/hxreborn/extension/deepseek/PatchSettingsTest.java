@@ -468,9 +468,47 @@ public final class PatchSettingsTest {
         Assert.assertFalse(PatchSettings.copyReplyReasoning());
     }
 
+    @Test
+    public void keepSaveChatOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.saveChatAsMarkdown());
+    }
+
+    @Test
+    @Config(shadows = AppliedSaveChatAsMarkdown.class)
+    public void addSaveChatWhenThePatchIsApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.saveChatAsMarkdown());
+    }
+
+    @Test
+    @Config(shadows = AppliedSaveChatAsMarkdown.class)
+    public void removeSaveChatWhenTheSwitchIsOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.SAVE_CHAT_AS_MARKDOWN, false);
+
+        Assert.assertFalse(PatchSettings.saveChatAsMarkdown());
+    }
+
+    @Test
+    @Config(shadows = AppliedSaveChatAsMarkdown.class)
+    public void keepSaveChatSwitchIndependentOfReplyCopy() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.COPY_REPLY_AS_MARKDOWN, false);
+
+        Assert.assertTrue(PatchSettings.saveChatAsMarkdown());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedEveryPatch {
+
+        @Implementation
+        protected static boolean saveChatAsMarkdown() {
+            return true;
+        }
 
         @Implementation
         protected static boolean copyReplyReasoning() {
@@ -581,6 +619,17 @@ public final class PatchSettingsTest {
 
         @Implementation
         protected static boolean copyReplyReasoning() {
+            return true;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedSaveChatAsMarkdown {
+
+        @Implementation
+        protected static boolean saveChatAsMarkdown() {
             return true;
         }
 

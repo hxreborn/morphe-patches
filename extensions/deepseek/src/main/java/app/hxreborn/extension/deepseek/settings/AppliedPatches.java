@@ -330,6 +330,18 @@ public final class AppliedPatches {
         return metadata("copyReplyReasoning", true);
     }
 
+    public static boolean saveChatAsMarkdown() {
+        return metadata("saveChatAsMarkdown", false) != null;
+    }
+
+    public static String saveChatAsMarkdownName() {
+        return metadata("saveChatAsMarkdown", false);
+    }
+
+    public static String saveChatAsMarkdownDescription() {
+        return metadata("saveChatAsMarkdown", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

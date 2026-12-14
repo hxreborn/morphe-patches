@@ -139,6 +139,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_speed.xml",
                         "hx_deepseek_ic_message_details.xml",
                         "hx_deepseek_ic_copy_reasoning.xml",
+                        "hx_deepseek_ic_save_markdown.xml",
                     ),
                 )
             }

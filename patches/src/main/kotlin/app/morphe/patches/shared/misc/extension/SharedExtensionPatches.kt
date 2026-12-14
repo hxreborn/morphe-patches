@@ -109,8 +109,12 @@ internal val sharedPatchesAboutExtensionPatch = patch {
     extendWith("extensions/hxreborn/shared-patches-about.mpe")
 }
 
+internal val sharedDocumentPickerExtensionPatch = patch {
+    extendWith("extensions/hxreborn/shared-document-picker.mpe")
+}
+
 internal val sharedPatchesSavedDataExtensionPatch = patch {
-    dependsOn(sharedPatchesMenuExtensionPatch)
+    dependsOn(sharedPatchesMenuExtensionPatch, sharedDocumentPickerExtensionPatch)
     extendWith("extensions/hxreborn/shared-patches-saved-data.mpe")
 }
 

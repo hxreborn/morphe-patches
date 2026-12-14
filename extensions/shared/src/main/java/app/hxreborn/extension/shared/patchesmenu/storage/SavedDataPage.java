@@ -131,11 +131,12 @@ public final class SavedDataPage {
     }
 
     private void chooseExportFile() {
-        DocumentRequest.create(this.activity, this.data.exportMimeType(), this.data.exportFileName(), this::exportTo);
+        DocumentRequest.create(this.activity, this.data.exportMimeType(), this.data.exportFileName(),
+                (current, document) -> exportTo(document));
     }
 
     private void chooseImportFile() {
-        DocumentRequest.open(this.activity, this::importFrom);
+        DocumentRequest.open(this.activity, (current, document) -> importFrom(document));
     }
 
     private void exportTo(Uri document) {

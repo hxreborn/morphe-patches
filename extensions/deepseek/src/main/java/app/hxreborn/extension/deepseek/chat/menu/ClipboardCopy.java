@@ -29,12 +29,12 @@ import android.widget.Toast;
 import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 
-final class ClipboardCopy {
+public final class ClipboardCopy {
 
     private ClipboardCopy() {
     }
 
-    static void copy(String label, String text, String copiedName, String copiedFallback) {
+    public static void copy(String label, String text, String copiedName, String copiedFallback) {
         Context context = PatchSettings.applicationContext();
         if (context == null || text.isEmpty()) {
             return;

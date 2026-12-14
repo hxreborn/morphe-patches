@@ -30,6 +30,7 @@ import java.util.Map;
 import android.content.Context;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
+import app.hxreborn.extension.deepseek.chat.exportmarkdown.ChatExportRow;
 
 @SuppressWarnings("unused")
 public final class MessageMenu {
@@ -38,11 +39,13 @@ public final class MessageMenu {
 
     private static final MenuRow DETAILS = new DetailsRow();
 
-    private static final List<MenuRow> ASSISTANT_ROWS = Collections
-        .unmodifiableList(Arrays.<MenuRow>asList(new MarkdownCopyRow(), new ReasoningCopyRow(), DETAILS));
+    private static final MenuRow CHAT_EXPORT = new ChatExportRow();
+
+    private static final List<MenuRow> ASSISTANT_ROWS = Collections.unmodifiableList(
+            Arrays.<MenuRow>asList(new MarkdownCopyRow(), new ReasoningCopyRow(), CHAT_EXPORT, DETAILS));
 
     private static final List<MenuRow> USER_ROWS = Collections
-        .unmodifiableList(Arrays.<MenuRow>asList(DETAILS));
+        .unmodifiableList(Arrays.<MenuRow>asList(CHAT_EXPORT, DETAILS));
 
     private static final Map<IdentityKey, Map<MenuRow, Object>> ITEMS = new HashMap<>();
 
@@ -74,11 +77,11 @@ public final class MessageMenu {
         }
     }
 
-    static Object item(Object icon, int labelResource, Object message, Object session, MenuAction action) {
+    public static Object item(Object icon, int labelResource, Object message, Object session, MenuAction action) {
         return hostItem(icon, labelResource, new MenuClick(message, session, action));
     }
 
-    static int labelResource(String name) {
+    public static int labelResource(String name) {
         Context context = PatchSettings.applicationContext();
         if (context == null) {
             return 0;
@@ -90,7 +93,11 @@ public final class MessageMenu {
         return null;
     }
 
-    static String messageText(Object message) {
+    public static Object shareIcon() {
+        return null;
+    }
+
+    public static String messageText(Object message) {
         return null;
     }
 

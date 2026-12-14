@@ -20,11 +20,17 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.storage;
 
+import android.app.Activity;
+import android.app.Fragment;
 import android.content.Intent;
+import android.net.Uri;
+
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 
 @RunWith(RobolectricTestRunner.class)
@@ -36,6 +42,12 @@ public final class DocumentRequestTest {
     private static final String JSON_TYPE = "application/json";
 
     private static final String FILE_NAME = "backup.json";
+
+    private static final String FRAGMENT_TAG = "hx_document_request";
+
+    private static final int REQUEST_CODE = 0x4858;
+
+    private static final Uri PICKED = Uri.parse("content://hx.test/picked");
 
     @Test
     public void openIntentCarriesTheRequestedMimeType() {
@@ -54,6 +66,28 @@ public final class DocumentRequestTest {
         Assert.assertEquals(JSON_TYPE, intent.getType());
         Assert.assertEquals(FILE_NAME, intent.getStringExtra(Intent.EXTRA_TITLE));
         Assert.assertTrue(intent.hasCategory(Intent.CATEGORY_OPENABLE));
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    public void deliverThePickedDocumentToTheRecreatedActivity() {
+        ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup();
+        Activity opened = controller.get();
+        Activity[] received = new Activity[1];
+        Uri[] document = new Uri[1];
+        DocumentRequest.open(opened, IMAGE_TYPE, (current, picked) -> {
+            received[0] = current;
+            document[0] = picked;
+        });
+        controller.recreate();
+        Activity recreated = controller.get();
+        Fragment request = recreated.getFragmentManager().findFragmentByTag(FRAGMENT_TAG);
+
+        request.onActivityResult(REQUEST_CODE, Activity.RESULT_OK, new Intent().setData(PICKED));
+
+        Assert.assertNotSame(opened, recreated);
+        Assert.assertSame(recreated, received[0]);
+        Assert.assertEquals(PICKED, document[0]);
     }
 
 }

@@ -78,6 +78,8 @@ public final class PatchSettings {
 
     public static final String COPY_REPLY_REASONING = "copy_reply_reasoning";
 
+    public static final String SAVE_CHAT_AS_MARKDOWN = "save_chat_as_markdown";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -91,7 +93,7 @@ public final class PatchSettings {
         preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
         Context application = context.getApplicationContext();
         applicationContext = (application != null) ? application : context;
-        if (AppliedPatches.messageDetails()) {
+        if (AppliedPatches.messageDetails() || AppliedPatches.saveChatAsMarkdown()) {
             ForegroundActivity.register(applicationContext);
         }
     }
@@ -233,6 +235,10 @@ public final class PatchSettings {
 
     public static boolean copyReplyReasoning() {
         return AppliedPatches.copyReplyReasoning() && active(COPY_REPLY_REASONING);
+    }
+
+    public static boolean saveChatAsMarkdown() {
+        return AppliedPatches.saveChatAsMarkdown() && active(SAVE_CHAT_AS_MARKDOWN);
     }
 
 }

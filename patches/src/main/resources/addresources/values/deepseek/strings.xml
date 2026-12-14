@@ -118,4 +118,14 @@
   <string name="hx_deepseek_copy_reasoning">Copy reasoning</string>
   <string name="hx_deepseek_copied_reasoning">Copied reasoning</string>
   <string name="hx_patch_description_copy_reply_reasoning">Copy reasoning in reply menu</string>
+  <string name="hx_deepseek_save_chat">Save chat</string>
+  <string name="hx_deepseek_save_chat_title">Save chat as Markdown</string>
+  <string name="hx_deepseek_save_chat_file">Save as Markdown file</string>
+  <string name="hx_deepseek_save_chat_copy">Copy as Markdown</string>
+  <string name="hx_deepseek_save_chat_saved">Chat saved</string>
+  <string name="hx_deepseek_save_chat_copied">Chat copied</string>
+  <string name="hx_deepseek_save_chat_failed">Couldn\'t save the chat</string>
+  <string name="hx_deepseek_save_chat_empty">Nothing to save</string>
+  <string name="hx_deepseek_save_chat_too_large">Too large to copy. Save it as a file</string>
+  <string name="hx_patch_description_save_chat_as_markdown_file">Save or copy a chat as Markdown</string>
 </resources>

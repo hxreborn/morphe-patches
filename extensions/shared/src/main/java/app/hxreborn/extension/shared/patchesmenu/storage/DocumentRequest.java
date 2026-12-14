@@ -65,6 +65,7 @@ public final class DocumentRequest extends Fragment {
         DocumentRequest request = new DocumentRequest();
         request.intent = intent;
         request.receiver = receiver;
+        request.setRetainInstance(true);
         activity.getFragmentManager().beginTransaction().add(request, FRAGMENT_TAG).commitAllowingStateLoss();
     }
 
@@ -78,16 +79,17 @@ public final class DocumentRequest extends Fragment {
         try {
             startActivityForResult(this.intent, REQUEST_CODE);
         } catch (ActivityNotFoundException ex) {
-            detachReceiver().documentPicked(null);
+            detachReceiver().documentPicked(getActivity(), null);
         }
     }
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        Activity current = getActivity();
         DocumentReceiver detached = detachReceiver();
         if (detached != null && requestCode == REQUEST_CODE && resultCode == Activity.RESULT_OK && data != null
                 && data.getData() != null) {
-            detached.documentPicked(data.getData());
+            detached.documentPicked(current, data.getData());
         }
     }
 

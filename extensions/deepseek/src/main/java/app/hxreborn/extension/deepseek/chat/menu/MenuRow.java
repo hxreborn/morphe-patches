@@ -20,7 +20,7 @@
  */
 package app.hxreborn.extension.deepseek.chat.menu;
 
-interface MenuRow {
+public interface MenuRow {
 
     boolean enabled();
 

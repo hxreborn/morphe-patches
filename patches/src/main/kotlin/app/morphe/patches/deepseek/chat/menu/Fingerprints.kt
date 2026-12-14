@@ -54,6 +54,11 @@ internal object CopyActionFingerprint : Fingerprint(
     filters = menuActionFilters("buildCopyAction"),
 )
 
+internal object ShareActionFingerprint : Fingerprint(
+    isStatic = true,
+    filters = menuActionFilters("buildShareAction"),
+)
+
 internal object MessageTextFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Ljava/lang/String;",

@@ -20,7 +20,7 @@
  */
 package app.hxreborn.extension.deepseek.chat.menu;
 
-interface MenuAction {
+public interface MenuAction {
 
     void run(Object message, Object session);
 

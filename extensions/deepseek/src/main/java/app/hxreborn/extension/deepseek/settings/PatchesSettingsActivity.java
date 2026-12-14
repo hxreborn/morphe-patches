@@ -92,6 +92,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String COPY_REASONING_ICON = "hx_deepseek_ic_copy_reasoning";
 
+    private static final String SAVE_MARKDOWN_ICON = "hx_deepseek_ic_save_markdown";
+
     private final ConfirmationTouchGuard touchGuard = new ConfirmationTouchGuard();
 
     private SettingsStyle style;
@@ -234,6 +236,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.copyReplyReasoning()) {
             addSwitchRow(chat, COPY_REASONING_ICON, PatchSettings.COPY_REPLY_REASONING,
                     AppliedPatches.copyReplyReasoningName(), AppliedPatches.copyReplyReasoningDescription(),
+                    RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.saveChatAsMarkdown()) {
+            addSwitchRow(chat, SAVE_MARKDOWN_ICON, PatchSettings.SAVE_CHAT_AS_MARKDOWN,
+                    AppliedPatches.saveChatAsMarkdownName(), AppliedPatches.saveChatAsMarkdownDescription(),
                     RestartPolicy.REQUIRED);
         }
         if (AppliedPatches.customGreeting()) {

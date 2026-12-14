@@ -108,6 +108,9 @@ private fun hostRow(): HostRow {
     )
 }
 
+internal fun userSessionType(): String =
+    UserMenuItemsFingerprint.method.parameterTypes[USER_SESSION_PARAMETER_INDEX].toString()
+
 private fun sessionType(messageType: String): String {
     val user = UserMenuItemsFingerprint.method
     val sessionType = user.parameterTypes[USER_SESSION_PARAMETER_INDEX].toString()
@@ -162,6 +165,7 @@ private fun fillRowStubs(row: HostRow, messageType: String) {
         """,
     )
     iconStub("copyIcon", CopyActionFingerprint, row.iconType)
+    iconStub("shareIcon", ShareActionFingerprint, row.iconType)
     menu.replaceStub(
         "messageText",
         MESSAGE_TEXT_STUB_REGISTERS,
