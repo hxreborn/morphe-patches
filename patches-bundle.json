@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T17:19:13",
-  "description": "## [1.105.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.1...v1.105.0-dev.2) (2026-12-13)\n\n### New Features\n\n* **Viber - Patches menu:** add Russian translation ([8287bce](https://github.com/hxreborn/morphe-patches/commit/8287bce80a050ed2d3921e080cc8a38564f130b3)), closes [#1452](https://github.com/hxreborn/morphe-patches/issues/1452)",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.105.0-dev.2/patches-1.105.0-dev.2.mpp",
+  "created_at": "2026-12-14T07:41:32",
+  "description": "## [1.105.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.105.0-dev.2...v1.105.0-dev.3) (2026-12-14)\n\n### Bug Fixes\n\n* **Proton VPN - Floating navigation bar:** match stock Home scrolling ([7e4fbe4](https://github.com/hxreborn/morphe-patches/commit/7e4fbe4e387755cc33a51654fa6bc50181db2678)), closes [#1510](https://github.com/hxreborn/morphe-patches/issues/1510)\n\n### New Features\n\n* **Outlook - Floating navigation bar:** show tabs in glass bar ([b2a5b2d](https://github.com/hxreborn/morphe-patches/commit/b2a5b2db3faa9a1f650fd7d7499b2a34c740018d)), closes [#1444](https://github.com/hxreborn/morphe-patches/issues/1444)\n* **Viber - Hide Viber Out and channel promotions:** hide keypad banner ([83254db](https://github.com/hxreborn/morphe-patches/commit/83254dba9609ab0f23decab728f22b842aa9f407)), closes [#1506](https://github.com/hxreborn/morphe-patches/issues/1506)",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.105.0-dev.3/patches-1.105.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.105.0-dev.2"
+  "version": "1.105.0-dev.3"
 }
