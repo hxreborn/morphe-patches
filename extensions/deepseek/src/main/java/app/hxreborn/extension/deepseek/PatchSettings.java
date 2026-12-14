@@ -37,6 +37,8 @@ public final class PatchSettings {
 
     public static final String DISABLE_UPDATE_PROMPTS = "disable_update_prompts";
 
+    public static final String DISABLE_TRACKING = "disable_tracking";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -77,6 +79,10 @@ public final class PatchSettings {
 
     public static boolean disableUpdatePrompts() {
         return AppliedPatches.disableUpdatePrompts() && isEnabled(DISABLE_UPDATE_PROMPTS);
+    }
+
+    public static boolean disableTracking() {
+        return AppliedPatches.disableTracking() && isEnabled(DISABLE_TRACKING);
     }
 
 }

@@ -5,4 +5,5 @@
   <string name="hx_patch_description_disable_root_checks">Native checks are always off</string>
   <string name="hx_deepseek_section_updates">Updates</string>
   <string name="hx_patch_description_disable_update_prompts">Skips automatic update checks</string>
+  <string name="hx_patch_description_disable_tracking">Stops analytics and telemetry</string>
 </resources>

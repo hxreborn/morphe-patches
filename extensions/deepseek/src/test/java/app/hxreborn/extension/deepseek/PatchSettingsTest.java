@@ -176,6 +176,39 @@ public final class PatchSettingsTest {
         Assert.assertTrue(PatchSettings.disableUpdatePrompts());
     }
 
+    @Test
+    public void keepTrackingOnWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.disableTracking());
+    }
+
+    @Test
+    @Config(shadows = AppliedDisableTracking.class)
+    public void disableTrackingWhenThePatchIsAppliedByDefault() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.disableTracking());
+    }
+
+    @Test
+    @Config(shadows = AppliedDisableTracking.class)
+    public void allowTrackingWhenTheSwitchIsOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.DISABLE_TRACKING, false);
+
+        Assert.assertFalse(PatchSettings.disableTracking());
+    }
+
+    @Test
+    @Config(shadows = AppliedDisableTracking.class)
+    public void keepTrackingSwitchIndependentOfRootChecks() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.DISABLE_ROOT_CHECKS, false);
+
+        Assert.assertTrue(PatchSettings.disableTracking());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedDisableRootChecks {
@@ -193,6 +226,17 @@ public final class PatchSettingsTest {
 
         @Implementation
         protected static boolean disableUpdatePrompts() {
+            return true;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedDisableTracking {
+
+        @Implementation
+        protected static boolean disableTracking() {
             return true;
         }
 

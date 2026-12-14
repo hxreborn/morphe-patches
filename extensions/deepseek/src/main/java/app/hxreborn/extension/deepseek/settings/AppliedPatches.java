@@ -54,6 +54,18 @@ public final class AppliedPatches {
         return metadata("disableUpdatePrompts", true);
     }
 
+    public static boolean disableTracking() {
+        return metadata("disableTracking", false) != null;
+    }
+
+    public static String disableTrackingName() {
+        return metadata("disableTracking", false);
+    }
+
+    public static String disableTrackingDescription() {
+        return metadata("disableTracking", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

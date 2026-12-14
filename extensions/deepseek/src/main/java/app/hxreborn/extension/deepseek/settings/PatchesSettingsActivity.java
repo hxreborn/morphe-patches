@@ -52,6 +52,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String ROOT_CHECKS_ICON = "hx_deepseek_ic_shield";
 
+    private static final String TRACKING_ICON = "hx_deepseek_ic_visibility_off";
+
     private static final String UPDATES_SECTION = "Updates";
 
     private static final String UPDATES_ICON = "hx_deepseek_ic_update";
@@ -131,11 +133,19 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
         LinearLayout privacy = this.rows.card();
         if (AppliedPatches.disableRootChecks()) {
-            addSkipSuAndMagiskChecksRow(privacy);
+            addSwitchRow(privacy, ROOT_CHECKS_ICON, PatchSettings.DISABLE_ROOT_CHECKS,
+                    AppliedPatches.disableRootChecksName(), AppliedPatches.disableRootChecksDescription(),
+                    RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.disableTracking()) {
+            addSwitchRow(privacy, TRACKING_ICON, PatchSettings.DISABLE_TRACKING, AppliedPatches.disableTrackingName(),
+                    AppliedPatches.disableTrackingDescription(), RestartPolicy.REQUIRED);
         }
         LinearLayout updates = this.rows.card();
         if (AppliedPatches.disableUpdatePrompts()) {
-            addDisableUpdatePromptsRow(updates);
+            addSwitchRow(updates, UPDATES_ICON, PatchSettings.DISABLE_UPDATE_PROMPTS,
+                    AppliedPatches.disableUpdatePromptsName(), AppliedPatches.disableUpdatePromptsDescription(),
+                    RestartPolicy.LIVE);
         }
         addSection(column, PRIVACY_SECTION, privacy);
         addSection(column, UPDATES_SECTION, updates);
@@ -155,24 +165,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
     }
 
-    private void addDisableUpdatePromptsRow(LinearLayout card) {
-        String name = AppliedPatches.disableUpdatePromptsName();
-        this.rows.patchSwitchRow(card, UPDATES_ICON, name,
-                MenuStrings.patchDescription(this, name, AppliedPatches.disableUpdatePromptsDescription()),
-                PatchSettings.isEnabled(PatchSettings.DISABLE_UPDATE_PROMPTS),
-                setting(PatchSettings.DISABLE_UPDATE_PROMPTS, RestartPolicy.LIVE,
-                        () -> PatchSettings.isEnabled(PatchSettings.DISABLE_UPDATE_PROMPTS)),
-                (enabled) -> PatchSettings.setEnabled(PatchSettings.DISABLE_UPDATE_PROMPTS, enabled));
-    }
-
-    private void addSkipSuAndMagiskChecksRow(LinearLayout card) {
-        String name = AppliedPatches.disableRootChecksName();
-        this.rows.savedPatchSwitchRow(card, ROOT_CHECKS_ICON, name,
-                MenuStrings.patchDescription(this, name, AppliedPatches.disableRootChecksDescription()),
-                PatchSettings.isEnabled(PatchSettings.DISABLE_ROOT_CHECKS),
-                setting(PatchSettings.DISABLE_ROOT_CHECKS, RestartPolicy.REQUIRED,
-                        () -> PatchSettings.isEnabled(PatchSettings.DISABLE_ROOT_CHECKS)),
-                (enabled) -> PatchSettings.setEnabled(PatchSettings.DISABLE_ROOT_CHECKS, enabled));
+    private void addSwitchRow(LinearLayout card, String icon, String key, String name, String description,
+            RestartPolicy policy) {
+        this.rows.savedPatchSwitchRow(card, icon, name, MenuStrings.patchDescription(this, name, description),
+                PatchSettings.isEnabled(key), setting(key, policy, () -> PatchSettings.isEnabled(key)),
+                (enabled) -> PatchSettings.setEnabled(key, enabled));
     }
 
     @Override
