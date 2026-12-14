@@ -132,6 +132,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_copy_markdown.xml",
                         "hx_deepseek_ic_stats.xml",
                         "hx_deepseek_ic_bubble_color.xml",
+                        "hx_deepseek_ic_pause_circle.xml",
                     ),
                 )
             }

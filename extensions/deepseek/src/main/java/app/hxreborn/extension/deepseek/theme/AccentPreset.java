@@ -90,6 +90,10 @@ enum AccentPreset {
     }
 
     static AccentPreset saved() {
+        return fromId(PatchSettings.text(PatchSettings.ACCENT_COLOR), Build.VERSION.SDK_INT);
+    }
+
+    static AccentPreset active() {
         return fromId(PatchSettings.accentColor(), Build.VERSION.SDK_INT);
     }
 

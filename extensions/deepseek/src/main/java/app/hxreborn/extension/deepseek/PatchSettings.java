@@ -65,10 +65,13 @@ public final class PatchSettings {
     public static final String USER_BUBBLE_COLOR_LIGHT = "user_bubble_color_light";
 
     public static final String USER_BUBBLE_COLOR_DARK = "user_bubble_color_dark";
+    public static final String PAUSE_PATCHES_AFTER_CRASH = "pause_patches_after_crash";
 
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
+
+    private static volatile boolean paused;
 
     private PatchSettings() {
     }
@@ -77,6 +80,14 @@ public final class PatchSettings {
         preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
         Context application = context.getApplicationContext();
         applicationContext = (application != null) ? application : context;
+    }
+
+    public static void pause() {
+        paused = true;
+    }
+
+    public static boolean paused() {
+        return paused;
     }
 
     public static Context applicationContext() {
@@ -92,6 +103,14 @@ public final class PatchSettings {
     public static boolean setEnabled(String key, boolean enabled) {
         SharedPreferences saved = preferences;
         return (saved != null) && saved.edit().putBoolean(key, enabled).commit();
+    }
+
+    public static String activeText(String key) {
+        return paused ? "" : text(key);
+    }
+
+    private static boolean active(String key) {
+        return !paused && isEnabled(key);
     }
 
     public static int integer(String key, int fallback) {
@@ -130,59 +149,60 @@ public final class PatchSettings {
     }
 
     public static boolean disableRootChecks() {
-        return AppliedPatches.disableRootChecks() && isEnabled(DISABLE_ROOT_CHECKS);
+        return AppliedPatches.disableRootChecks() && active(DISABLE_ROOT_CHECKS);
     }
 
     public static boolean disableUpdatePrompts() {
-        return AppliedPatches.disableUpdatePrompts() && isEnabled(DISABLE_UPDATE_PROMPTS);
+        return AppliedPatches.disableUpdatePrompts() && active(DISABLE_UPDATE_PROMPTS);
     }
 
     public static boolean disableTracking() {
-        return AppliedPatches.disableTracking() && isEnabled(DISABLE_TRACKING);
+        return AppliedPatches.disableTracking() && active(DISABLE_TRACKING);
     }
 
     public static boolean keepChatsOutOfTraining() {
-        return AppliedPatches.keepChatsOutOfTraining() && isEnabled(KEEP_CHATS_OUT_OF_TRAINING);
+        return AppliedPatches.keepChatsOutOfTraining() && active(KEEP_CHATS_OUT_OF_TRAINING);
     }
 
     public static boolean removeModelSwitchSuggestions() {
-        return AppliedPatches.removeModelSwitchSuggestions() && isEnabled(REMOVE_MODEL_SWITCH_SUGGESTIONS);
+        return AppliedPatches.removeModelSwitchSuggestions()
+                && active(REMOVE_MODEL_SWITCH_SUGGESTIONS);
     }
 
     public static boolean thinkingCodeCopy() {
-        return AppliedPatches.thinkingCodeCopy() && isEnabled(THINKING_CODE_COPY);
+        return AppliedPatches.thinkingCodeCopy() && active(THINKING_CODE_COPY);
     }
 
     public static boolean standardHomeGreeting() {
-        return AppliedPatches.standardHomeGreeting() && isEnabled(STANDARD_HOME_GREETING);
+        return AppliedPatches.standardHomeGreeting() && active(STANDARD_HOME_GREETING);
     }
 
     public static boolean removeAttachmentPromptSuggestions() {
-        return AppliedPatches.removeAttachmentPromptSuggestions() && isEnabled(REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS);
+        return AppliedPatches.removeAttachmentPromptSuggestions() && active(REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS);
     }
 
     public static boolean amoledTheme() {
-        return AppliedPatches.amoledTheme() && isEnabled(AMOLED_THEME);
+        return AppliedPatches.amoledTheme() && active(AMOLED_THEME);
     }
 
     public static String accentColor() {
-        return AppliedPatches.customAccentColor() ? text(ACCENT_COLOR) : "";
+        return AppliedPatches.customAccentColor() ? activeText(ACCENT_COLOR) : "";
     }
 
     public static boolean autoContinue() {
-        return AppliedPatches.autoContinue() && isEnabled(AUTO_CONTINUE);
+        return AppliedPatches.autoContinue() && active(AUTO_CONTINUE);
     }
 
     public static boolean loginScreenButton() {
-        return AppliedPatches.loginScreenPatchesButton() && isEnabled(LOGIN_SCREEN_BUTTON);
+        return AppliedPatches.loginScreenPatchesButton() && active(LOGIN_SCREEN_BUTTON);
     }
 
     public static boolean attachLongPastedText() {
-        return AppliedPatches.attachLongPastedText() && isEnabled(ATTACH_LONG_PASTED_TEXT);
+        return AppliedPatches.attachLongPastedText() && active(ATTACH_LONG_PASTED_TEXT);
     }
 
     public static boolean copyReplyAsMarkdown() {
-        return AppliedPatches.copyReplyAsMarkdown() && isEnabled(COPY_REPLY_AS_MARKDOWN);
+        return AppliedPatches.copyReplyAsMarkdown() && active(COPY_REPLY_AS_MARKDOWN);
     }
 
 }

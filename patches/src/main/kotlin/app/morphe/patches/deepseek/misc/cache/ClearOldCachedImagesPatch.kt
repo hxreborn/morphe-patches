@@ -13,6 +13,8 @@ import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.deepseekCacheExtensionPatch
 import app.morphe.patches.shared.misc.smali.forwardStub
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
+import com.android.tools.smali.dexlib2.Opcode
 
 private const val CACHE_CLEANUP_CLASS = "Lapp/hxreborn/extension/deepseek/cache/CacheCleanup;"
 
@@ -34,9 +36,9 @@ val clearOldCachedImagesPatch: Patch = patch(
     execute {
         markPatchApplied("clearOldCachedImages", clearOldCachedImagesPatch)
         forwardStub(PATCHES_SETTINGS_ACTIVITY_CLASS, "addCacheRow", CACHE_ROW_CLASS)
-        val (superCall) = ApplicationAttachFingerprint.instructionMatches
-        ApplicationAttachFingerprint.method.addInstruction(
-            superCall.index + 1,
+        val attach = ApplicationAttachFingerprint.method
+        attach.addInstruction(
+            attach.indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
             "invoke-static { p0 }, $CACHE_CLEANUP_CLASS->run(Landroid/content/Context;)V",
         )
     }

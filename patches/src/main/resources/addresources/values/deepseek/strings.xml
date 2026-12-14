@@ -81,4 +81,9 @@
   <string name="hx_deepseek_bubble_invalid">Use six hex digits like 1B5E20</string>
   <string name="hx_deepseek_bubble_clear">Clear</string>
   <string name="hx_patch_description_custom_user_message_color">Recolors your message bubbles</string>
+  <string name="hx_deepseek_section_stability">Stability</string>
+  <string name="hx_deepseek_safe_mode_title">Patches paused</string>
+  <string name="hx_deepseek_safe_mode_message">DeepSeek closed unexpectedly a moment ago, so the hxreborn patch switches are paused for this launch. Restart DeepSeek to turn them back on</string>
+  <string name="hx_deepseek_safe_mode_button">OK</string>
+  <string name="hx_patch_description_pause_patches_after_a_crash">Pauses patches after a crash</string>
 </resources>

@@ -37,6 +37,9 @@ public final class CacheCleanup {
     }
 
     public static void run(Context context) {
+        if (PatchSettings.paused()) {
+            return;
+        }
         File cacheDir = context.getCacheDir();
         if (cacheDir == null) {
             return;

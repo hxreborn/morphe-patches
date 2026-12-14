@@ -68,6 +68,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String UPDATES_ICON = "hx_deepseek_ic_update";
 
+    private static final String STABILITY_SECTION = "Stability";
+
+    private static final String STABILITY_ICON = "hx_deepseek_ic_pause_circle";
+
     private static final String CHAT_SECTION = "Chat";
 
     private static final String STORAGE_SECTION = "Storage";
@@ -244,14 +248,22 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.clearOldCachedImages()) {
             addCacheRow(storage, this, this::refreshContent);
         }
+        LinearLayout stability = this.rows.card();
+        if (AppliedPatches.pausePatchesAfterCrash()) {
+            addSwitchRow(stability, STABILITY_ICON, PatchSettings.PAUSE_PATCHES_AFTER_CRASH,
+                    AppliedPatches.pausePatchesAfterCrashName(), AppliedPatches.pausePatchesAfterCrashDescription(),
+                    RestartPolicy.REQUIRED);
+        }
         addSection(column, CHAT_SECTION, chat);
         addSection(column, VOICE_SECTION, voice);
         addSection(column, APPEARANCE_SECTION, appearance);
         addSection(column, PRIVACY_SECTION, privacy);
         addSection(column, STORAGE_SECTION, storage);
         addSection(column, UPDATES_SECTION, updates);
+        addSection(column, STABILITY_SECTION, stability);
         if (chat.getChildCount() + voice.getChildCount() + appearance.getChildCount() + privacy.getChildCount()
-                + storage.getChildCount() + updates.getChildCount() - actionOnlyRows > 0) {
+                + storage.getChildCount() + updates.getChildCount() + stability.getChildCount() - actionOnlyRows
+                > 0) {
             column.addView(this.rows.resetButton(this::confirmReset));
         }
 

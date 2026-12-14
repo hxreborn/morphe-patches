@@ -39,7 +39,7 @@ public final class AccentTheme {
             if (PatchSettings.applicationContext() == null) {
                 return argb;
             }
-            preset = AccentPreset.saved();
+            preset = AccentPreset.active();
             selected = preset;
         }
         return preset.recolor(argb);

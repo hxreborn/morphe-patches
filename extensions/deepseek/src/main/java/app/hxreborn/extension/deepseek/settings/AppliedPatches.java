@@ -258,6 +258,18 @@ public final class AppliedPatches {
         return metadata("customUserMessageColor", true);
     }
 
+    public static boolean pausePatchesAfterCrash() {
+        return metadata("pausePatchesAfterCrash", false) != null;
+    }
+
+    public static String pausePatchesAfterCrashName() {
+        return metadata("pausePatchesAfterCrash", false);
+    }
+
+    public static String pausePatchesAfterCrashDescription() {
+        return metadata("pausePatchesAfterCrash", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }
