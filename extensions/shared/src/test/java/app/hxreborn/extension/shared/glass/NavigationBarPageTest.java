@@ -438,8 +438,18 @@ public class NavigationBarPageTest {
         }
 
         @Override
+        public String title(Context context) {
+            return title();
+        }
+
+        @Override
         public String description() {
             return "";
+        }
+
+        @Override
+        public String description(Context context) {
+            return description();
         }
 
         @Override
@@ -465,6 +475,11 @@ public class NavigationBarPageTest {
         @Override
         public String label(int value) {
             return String.valueOf(value);
+        }
+
+        @Override
+        public String label(Context context, int value) {
+            return label(value);
         }
 
         @Override

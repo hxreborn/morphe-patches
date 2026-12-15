@@ -74,8 +74,18 @@ public enum NavigationBarSetting implements SliderSetting {
     }
 
     @Override
+    public String title(Context context) {
+        return title();
+    }
+
+    @Override
     public String description() {
         return isSupported() ? this.description : BLUR_UNSUPPORTED_DESCRIPTION;
+    }
+
+    @Override
+    public String description(Context context) {
+        return description();
     }
 
     @Override
@@ -108,6 +118,11 @@ public enum NavigationBarSetting implements SliderSetting {
             default:
                 throw new IllegalStateException("Unknown navigation bar setting " + this);
         }
+    }
+
+    @Override
+    public String label(Context context, int value) {
+        return label(value);
     }
 
     @Override
