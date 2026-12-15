@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.105.0",
+  "version": "1.106.0-dev.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -189,6 +189,40 @@
               },
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "AMOLED dark theme",
+      "description": "Adds a setting that makes the background, cards, app bar, navigation bar, drawer and bottom sheets pure black in dark mode. Find it in the hxreborn patches menu: long-press the app icon or open the app info screen.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.ceyhan.sets",
+          "name": "Hidden Settings",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#2C303B",
+          "signatures": [
+            "31aeaa6f13229c52a014b2cc058d4ab8e2cd327d5542c88fddb59bae81e1b333"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.47",
+              "versionCodes": {
+                "ARM64_V8A": 1021747,
+                "ARMEABI_V7A": 1021747,
+                "X86_64": 1021747,
+                "X86": 1021747
+              },
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -2555,6 +2589,50 @@
       "options": []
     },
     {
+      "name": "Clock and battery page indicators",
+      "description": "Adds Clock and Battery to the Indicator of pages choices, next to line, page number, percent and off.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.readera",
+          "name": "ReadEra",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#0061BD",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.05.20+2300",
+              "versionCodes": {
+                "ARM64_V8A": 2300,
+                "ARMEABI_V7A": 2300,
+                "X86_64": 2300,
+                "X86": 2300
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "26.11.06+2360",
+              "versionCodes": {
+                "ARM64_V8A": 2360,
+                "ARMEABI_V7A": 2360,
+                "X86_64": 2360,
+                "X86": 2360
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Clone app",
       "description": "Installs MuscleWiki as a separate app alongside the original, with its own account and settings. Each copy needs a different clone number.",
       "default": false,
@@ -2661,6 +2739,18 @@
                 "ARMEABI_V7A": 712,
                 "X86_64": 712,
                 "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -4113,6 +4203,14 @@
           ]
         }
       ],
+      "options": []
+    },
+    {
+      "name": "Disable Play Store updates",
+      "description": "Stops the Play Store from updating the app. Ported from Morphe Patches.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
       "options": []
     },
     {
@@ -7008,6 +7106,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "2.10.0",
+              "versionCodes": {
+                "ARM64_V8A": 414,
+                "ARMEABI_V7A": 414,
+                "X86_64": 414,
+                "X86": 414
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -7322,6 +7432,18 @@
                 "ARMEABI_V7A": 9070845,
                 "X86_64": 9070845,
                 "X86": 9070845
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "3.4.7",
+              "versionCodes": {
+                "ARM64_V8A": 9070847,
+                "ARMEABI_V7A": 9070847,
+                "X86_64": 9070847,
+                "X86": 9070847
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -8586,6 +8708,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "3.4.7",
+              "versionCodes": {
+                "ARM64_V8A": 9070847,
+                "ARMEABI_V7A": 9070847,
+                "X86_64": 9070847,
+                "X86": 9070847
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -9086,6 +9220,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "3.4.7",
+              "versionCodes": {
+                "ARM64_V8A": 9070847,
+                "ARMEABI_V7A": 9070847,
+                "X86_64": 9070847,
+                "X86": 9070847
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -9210,6 +9356,18 @@
               "isExperimental": false,
               "minSdk": 29,
               "description": null
+            },
+            {
+              "version": "2.38.0",
+              "versionCodes": {
+                "ARM64_V8A": 23800,
+                "ARMEABI_V7A": 23800,
+                "X86_64": 23800,
+                "X86": 23800
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
             }
           ]
         }
@@ -9252,6 +9410,18 @@
                 "ARMEABI_V7A": 712,
                 "X86_64": 712,
                 "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -10736,6 +10906,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "8.13.0",
+              "versionCodes": {
+                "ARM64_V8A": 34082,
+                "ARMEABI_V7A": 34082,
+                "X86_64": 34082,
+                "X86": 34082
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -11380,6 +11562,18 @@
               "isExperimental": false,
               "minSdk": 23,
               "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
             }
           ]
         }
@@ -12011,6 +12205,18 @@
                 "ARMEABI_V7A": 712,
                 "X86_64": 712,
                 "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -12892,6 +13098,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "3.4.7",
+              "versionCodes": {
+                "ARM64_V8A": 9070847,
+                "ARMEABI_V7A": 9070847,
+                "X86_64": 9070847,
+                "X86": 9070847
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -13436,6 +13654,18 @@
                 "ARMEABI_V7A": 33943,
                 "X86_64": 33943,
                 "X86": 33943
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "8.13.0",
+              "versionCodes": {
+                "ARM64_V8A": 34082,
+                "ARMEABI_V7A": 34082,
+                "X86_64": 34082,
+                "X86": 34082
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -14556,6 +14786,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "3.4.7",
+              "versionCodes": {
+                "ARM64_V8A": 9070847,
+                "ARMEABI_V7A": 9070847,
+                "X86_64": 9070847,
+                "X86": 9070847
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -14971,6 +15213,18 @@
                 "ARMEABI_V7A": 712,
                 "X86_64": 712,
                 "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -16838,6 +17092,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "3.4.7",
+              "versionCodes": {
+                "ARM64_V8A": 9070847,
+                "ARMEABI_V7A": 9070847,
+                "X86_64": 9070847,
+                "X86": 9070847
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -16984,6 +17250,18 @@
                 "ARMEABI_V7A": 712,
                 "X86_64": 712,
                 "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -17340,6 +17618,18 @@
               "isExperimental": false,
               "minSdk": 23,
               "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
             }
           ]
         }
@@ -17465,6 +17755,18 @@
                 "ARMEABI_V7A": 712,
                 "X86_64": 712,
                 "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -17917,54 +18219,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.30.05",
-              "versionCodes": {
-                "ARM64_V8A": 2090263005,
-                "ARMEABI_V7A": 2090263005,
-                "X86_64": 2090263005,
-                "X86": 2090263005
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "26.38.08",
-              "versionCodes": {
-                "ARM64_V8A": 2090263808,
-                "ARMEABI_V7A": 2090263808,
-                "X86_64": 2090263808,
-                "X86": 2090263808
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "26.41.06",
-              "versionCodes": {
-                "ARM64_V8A": 2090264106,
-                "ARMEABI_V7A": 2090264106,
-                "X86_64": 2090264106,
-                "X86": 2090264106
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "26.41.07",
-              "versionCodes": {
-                "ARM64_V8A": 2090264107,
-                "ARMEABI_V7A": 2090264107,
-                "X86_64": 2090264107,
-                "X86": 2090264107
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
               "version": "26.43.17",
               "versionCodes": {
                 "ARM64_V8A": 2090264317,
@@ -17983,6 +18237,18 @@
                 "ARMEABI_V7A": 2090264508,
                 "X86_64": 2090264508,
                 "X86": 2090264508
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "26.49.03",
+              "versionCodes": {
+                "ARM64_V8A": 2090264903,
+                "ARMEABI_V7A": 2090264903,
+                "X86_64": 2090264903,
+                "X86": 2090264903
               },
               "isExperimental": false,
               "minSdk": 28,
@@ -18358,6 +18624,18 @@
               "isExperimental": false,
               "minSdk": 23,
               "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
             }
           ]
         }
@@ -18428,6 +18706,64 @@
                 "ARMEABI_V7A": 1290600,
                 "X86_64": 1290600,
                 "X86": 1290600
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide pending backup card",
+      "description": "Removes the pending backup card and the camera upload prompt from the top of the Transfer List.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.dubox.drive",
+          "name": "TeraBox",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#226DF6",
+          "signatures": [
+            "b75fd2b70084d7e0813b8f74dd74b62ab79b2aa0ce1372331a1841bd88eed993"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.29.0",
+              "versionCodes": {
+                "ARM64_V8A": 710,
+                "ARMEABI_V7A": 710,
+                "X86_64": 710,
+                "X86": 710
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.0",
+              "versionCodes": {
+                "ARM64_V8A": 712,
+                "ARMEABI_V7A": 712,
+                "X86_64": 712,
+                "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -18603,6 +18939,18 @@
                 "ARMEABI_V7A": 712,
                 "X86_64": 712,
                 "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -19509,6 +19857,18 @@
               "isExperimental": false,
               "minSdk": 23,
               "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
             }
           ]
         }
@@ -19687,6 +20047,50 @@
                 "ARMEABI_V7A": 1290600,
                 "X86_64": 1290600,
                 "X86": 1290600
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Import log-named text files",
+      "description": "Adds .txt files to the library even when their name ends in log.txt or json.txt, or they sit in a logs folder.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.readera",
+          "name": "ReadEra",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#0061BD",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.05.20+2300",
+              "versionCodes": {
+                "ARM64_V8A": 2300,
+                "ARMEABI_V7A": 2300,
+                "X86_64": 2300,
+                "X86": 2300
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "26.11.06+2360",
+              "versionCodes": {
+                "ARM64_V8A": 2360,
+                "ARMEABI_V7A": 2360,
+                "X86_64": 2360,
+                "X86": 2360
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -20835,6 +21239,18 @@
                 "ARMEABI_V7A": 9070845,
                 "X86_64": 9070845,
                 "X86": 9070845
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "3.4.7",
+              "versionCodes": {
+                "ARM64_V8A": 9070847,
+                "ARMEABI_V7A": 9070847,
+                "X86_64": 9070847,
+                "X86": 9070847
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -23234,6 +23650,18 @@
               "isExperimental": false,
               "minSdk": 25,
               "description": null
+            },
+            {
+              "version": "0.72",
+              "versionCodes": {
+                "ARM64_V8A": 6,
+                "ARMEABI_V7A": 6,
+                "X86_64": 6,
+                "X86": 6
+              },
+              "isExperimental": false,
+              "minSdk": 25,
+              "description": null
             }
           ]
         }
@@ -23242,7 +23670,7 @@
     },
     {
       "name": "More sleep timer choices",
-      "description": "Adds 5 and 10 minute options to the Read aloud sleep timer.",
+      "description": "Adds 5 and 10 minute options to the Read aloud sleep timer, plus Own value for any time from 1 to 60 minutes.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -23480,54 +23908,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.30.05",
-              "versionCodes": {
-                "ARM64_V8A": 2090263005,
-                "ARMEABI_V7A": 2090263005,
-                "X86_64": 2090263005,
-                "X86": 2090263005
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "26.38.08",
-              "versionCodes": {
-                "ARM64_V8A": 2090263808,
-                "ARMEABI_V7A": 2090263808,
-                "X86_64": 2090263808,
-                "X86": 2090263808
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "26.41.06",
-              "versionCodes": {
-                "ARM64_V8A": 2090264106,
-                "ARMEABI_V7A": 2090264106,
-                "X86_64": 2090264106,
-                "X86": 2090264106
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "26.41.07",
-              "versionCodes": {
-                "ARM64_V8A": 2090264107,
-                "ARMEABI_V7A": 2090264107,
-                "X86_64": 2090264107,
-                "X86": 2090264107
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
               "version": "26.43.17",
               "versionCodes": {
                 "ARM64_V8A": 2090264317,
@@ -23546,6 +23926,18 @@
                 "ARMEABI_V7A": 2090264508,
                 "X86_64": 2090264508,
                 "X86": 2090264508
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "26.49.03",
+              "versionCodes": {
+                "ARM64_V8A": 2090264903,
+                "ARMEABI_V7A": 2090264903,
+                "X86_64": 2090264903,
+                "X86": 2090264903
               },
               "isExperimental": false,
               "minSdk": 28,
@@ -24311,6 +24703,50 @@
       "options": []
     },
     {
+      "name": "Pause Read aloud for short sounds",
+      "description": "Pauses Read aloud while another app plays a short sound, such as a notification, and resumes it afterwards.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.readera",
+          "name": "ReadEra",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#0061BD",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.05.20+2300",
+              "versionCodes": {
+                "ARM64_V8A": 2300,
+                "ARMEABI_V7A": 2300,
+                "X86_64": 2300,
+                "X86": 2300
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "26.11.06+2360",
+              "versionCodes": {
+                "ARM64_V8A": 2360,
+                "ARMEABI_V7A": 2360,
+                "X86_64": 2360,
+                "X86": 2360
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Pause VPN",
       "description": "Adds a Pause button to the connection card. A tap disconnects for the default time, and holding it shows other times. A notification counts down to the reconnect and has a Resume button. The VPN reconnects to the same location when the time is up.",
       "default": true,
@@ -24509,6 +24945,18 @@
                 "ARMEABI_V7A": 5,
                 "X86_64": 5,
                 "X86": 5
+              },
+              "isExperimental": false,
+              "minSdk": 25,
+              "description": null
+            },
+            {
+              "version": "0.72",
+              "versionCodes": {
+                "ARM64_V8A": 6,
+                "ARMEABI_V7A": 6,
+                "X86_64": 6,
+                "X86": 6
               },
               "isExperimental": false,
               "minSdk": 25,
@@ -24730,7 +25178,7 @@
     },
     {
       "name": "Quotes and notes section",
-      "description": "Adds a side menu page with the quotes, bookmarks and reviews from every book. Tapping one opens the book at that spot.",
+      "description": "Adds a side menu page with the quotes, bookmarks and reviews from every book. Tapping one opens the book at that spot. The top share button sends all listed quotes and reviews.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -25575,7 +26023,7 @@
     },
     {
       "name": "Read aloud notification controls",
-      "description": "Adds Stop, Previous and Next buttons to the Read aloud notification. On Android 7 to 10 it also counts down the sleep timer.",
+      "description": "Adds Stop, Previous and Next buttons to the Read aloud notification. On Android 7 to 10 it also counts down the sleep timer. On Android 13 and later a sleep timer button shows the current timer and switches it between Off, 15, 30, 45 and 60 minutes.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -27021,6 +27469,18 @@
                 "ARMEABI_V7A": 5,
                 "X86_64": 5,
                 "X86": 5
+              },
+              "isExperimental": false,
+              "minSdk": 25,
+              "description": null
+            },
+            {
+              "version": "0.72",
+              "versionCodes": {
+                "ARM64_V8A": 6,
+                "ARMEABI_V7A": 6,
+                "X86_64": 6,
+                "X86": 6
               },
               "isExperimental": false,
               "minSdk": 25,
@@ -29015,6 +29475,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "3.4.7",
+              "versionCodes": {
+                "ARM64_V8A": 9070847,
+                "ARMEABI_V7A": 9070847,
+                "X86_64": 9070847,
+                "X86": 9070847
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -29149,6 +29621,18 @@
                 "ARMEABI_V7A": 409,
                 "X86_64": 409,
                 "X86": 409
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "2.10.0",
+              "versionCodes": {
+                "ARM64_V8A": 414,
+                "ARMEABI_V7A": 414,
+                "X86_64": 414,
+                "X86": 414
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -30311,6 +30795,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "3.4.7",
+              "versionCodes": {
+                "ARM64_V8A": 9070847,
+                "ARMEABI_V7A": 9070847,
+                "X86_64": 9070847,
+                "X86": 9070847
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -30578,6 +31074,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "2.10.0",
+              "versionCodes": {
+                "ARM64_V8A": 414,
+                "ARMEABI_V7A": 414,
+                "X86_64": 414,
+                "X86": 414
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -30652,6 +31160,18 @@
                 "ARMEABI_V7A": 712,
                 "X86_64": 712,
                 "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -31003,6 +31523,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "3.4.7",
+              "versionCodes": {
+                "ARM64_V8A": 9070847,
+                "ARMEABI_V7A": 9070847,
+                "X86_64": 9070847,
+                "X86": 9070847
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -31267,6 +31799,18 @@
                 "ARMEABI_V7A": 9070845,
                 "X86_64": 9070845,
                 "X86": 9070845
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "3.4.7",
+              "versionCodes": {
+                "ARM64_V8A": 9070847,
+                "ARMEABI_V7A": 9070847,
+                "X86_64": 9070847,
+                "X86": 9070847
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -32134,6 +32678,50 @@
       "options": []
     },
     {
+      "name": "Search bookmarks and quotes",
+      "description": "Adds a search field to the Bookmarks and Quotes tabs inside a book. The tab then lists only rows whose text or note contains what you type.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.readera",
+          "name": "ReadEra",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#0061BD",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.05.20+2300",
+              "versionCodes": {
+                "ARM64_V8A": 2300,
+                "ARMEABI_V7A": 2300,
+                "X86_64": 2300,
+                "X86": 2300
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "26.11.06+2360",
+              "versionCodes": {
+                "ARM64_V8A": 2360,
+                "ARMEABI_V7A": 2360,
+                "X86_64": 2360,
+                "X86": 2360
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Search selection in book",
       "description": "Searches the book for the selected text and lists every match. Found under More in the text selection menu.",
       "default": true,
@@ -32630,6 +33218,18 @@
                 "ARMEABI_V7A": 712,
                 "X86_64": 712,
                 "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -34377,6 +34977,18 @@
               "isExperimental": false,
               "minSdk": 25,
               "description": null
+            },
+            {
+              "version": "0.72",
+              "versionCodes": {
+                "ARM64_V8A": 6,
+                "ARMEABI_V7A": 6,
+                "X86_64": 6,
+                "X86": 6
+              },
+              "isExperimental": false,
+              "minSdk": 25,
+              "description": null
             }
           ]
         }
@@ -34777,6 +35389,18 @@
               "isExperimental": false,
               "minSdk": 25,
               "description": null
+            },
+            {
+              "version": "0.72",
+              "versionCodes": {
+                "ARM64_V8A": 6,
+                "ARMEABI_V7A": 6,
+                "X86_64": 6,
+                "X86": 6
+              },
+              "isExperimental": false,
+              "minSdk": 25,
+              "description": null
             }
           ]
         }
@@ -34819,6 +35443,18 @@
                 "ARMEABI_V7A": 712,
                 "X86_64": 712,
                 "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -35097,6 +35733,50 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoken sentence highlight color",
+      "description": "Adds a Spoken sentence highlight color row to the hxreborn patches menu. Read aloud paints the sentence it speaks in Stock, Yellow, Green, Blue or Pink.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.readera",
+          "name": "ReadEra",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#0061BD",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.05.20+2300",
+              "versionCodes": {
+                "ARM64_V8A": 2300,
+                "ARMEABI_V7A": 2300,
+                "X86_64": 2300,
+                "X86": 2300
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "26.11.06+2360",
+              "versionCodes": {
+                "ARM64_V8A": 2360,
+                "ARMEABI_V7A": 2360,
+                "X86_64": 2360,
+                "X86": 2360
+              },
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
@@ -35585,6 +36265,385 @@
       "options": []
     },
     {
+      "name": "Start on Alerts tab",
+      "description": "Opens the Alerts tab instead of Home when you start the app from the launcher. Links and notifications open their own screen.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.chollometro",
+          "name": "Chollometro",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.dealabs.apps.android",
+          "name": "Dealabs",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "b71a36cae1728721f0bfe32a5a0865b071b305c9e39c46e656aa5d83dd1a4633"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.hukd",
+          "name": "HotUKDeals",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "60be6f7d74bc074fe3bc0dae883ab4a8c5e3f1e98e7d5270510be65e296d71a0"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.mydealz",
+          "name": "Mydealz",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "535f096cdd742686a530dcd0568fe5d97c8ca8cad1bb17059533f192637e7e01"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.pepperdeals",
+          "name": "Pepper",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "92f1703507d8f73a6057fe1539abc30e30eb8fbcba42f8fc75a963164399e139"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.peppernl",
+          "name": "Pepper NL",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.pepperpl",
+          "name": "Pepper PL",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "se.pepperdeals",
+          "name": "Pepper SE",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "5ec9c6dfdd3ecea8aa33fe48017ba26832b2e67390299a80e3f1025b972166d2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.preisjaeger",
+          "name": "Preisjäger",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "d13109e38f663b598e831a16c44fc5ff095ea7684730e94f09c2dbc50318fc31"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.promodescuentos",
+          "name": "PromoDescuentos",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Start page",
       "description": "Opens TeraBox on Home or Files.",
       "default": true,
@@ -35624,6 +36683,18 @@
               "isExperimental": false,
               "minSdk": 23,
               "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
             }
           ]
         }
@@ -35642,6 +36713,84 @@
           }
         }
       ]
+    },
+    {
+      "name": "Start without subtitles",
+      "description": "Starts videos with subtitles off, even when the file marks a track as default or forced. A track the app remembers for a file still shows.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.allformatplayer.streamvideoplayer",
+          "name": "All Video Player App",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": "#0072FF",
+          "signatures": [
+            "567e9fdfe00635da716359222fee014a6a8621cf4b7fc08c579eaafba59bf690"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.4",
+              "versionCodes": {
+                "ARM64_V8A": 14,
+                "ARMEABI_V7A": 14,
+                "X86_64": 14,
+                "X86": 14
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Stop Read aloud at book end",
+      "description": "Stops Read aloud and removes its notification when the book ends.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.readera",
+          "name": "ReadEra",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#0061BD",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.05.20+2300",
+              "versionCodes": {
+                "ARM64_V8A": 2300,
+                "ARMEABI_V7A": 2300,
+                "X86_64": 2300,
+                "X86": 2300
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "26.11.06+2360",
+              "versionCodes": {
+                "ARM64_V8A": 2360,
+                "ARMEABI_V7A": 2360,
+                "X86_64": 2360,
+                "X86": 2360
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Stop firmware reminders",
@@ -36097,6 +37246,18 @@
               "isExperimental": false,
               "minSdk": 25,
               "description": null
+            },
+            {
+              "version": "0.72",
+              "versionCodes": {
+                "ARM64_V8A": 6,
+                "ARMEABI_V7A": 6,
+                "X86_64": 6,
+                "X86": 6
+              },
+              "isExperimental": false,
+              "minSdk": 25,
+              "description": null
             }
           ]
         }
@@ -36131,6 +37292,18 @@
               "isExperimental": false,
               "minSdk": 25,
               "description": null
+            },
+            {
+              "version": "0.72",
+              "versionCodes": {
+                "ARM64_V8A": 6,
+                "ARMEABI_V7A": 6,
+                "X86_64": 6,
+                "X86": 6
+              },
+              "isExperimental": false,
+              "minSdk": 25,
+              "description": null
             }
           ]
         }
@@ -36161,6 +37334,18 @@
                 "ARMEABI_V7A": 5,
                 "X86_64": 5,
                 "X86": 5
+              },
+              "isExperimental": false,
+              "minSdk": 25,
+              "description": null
+            },
+            {
+              "version": "0.72",
+              "versionCodes": {
+                "ARM64_V8A": 6,
+                "ARMEABI_V7A": 6,
+                "X86_64": 6,
+                "X86": 6
               },
               "isExperimental": false,
               "minSdk": 25,
@@ -36698,6 +37883,18 @@
                 "ARMEABI_V7A": 712,
                 "X86_64": 712,
                 "X86": 712
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "4.30.5",
+              "versionCodes": {
+                "ARM64_V8A": 713,
+                "ARMEABI_V7A": 713,
+                "X86_64": 713,
+                "X86": 713
               },
               "isExperimental": false,
               "minSdk": 23,
@@ -38305,6 +39502,18 @@
                 "ARMEABI_V7A": 33943,
                 "X86_64": 33943,
                 "X86": 33943
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "8.13.0",
+              "versionCodes": {
+                "ARM64_V8A": 34082,
+                "ARMEABI_V7A": 34082,
+                "X86_64": 34082,
+                "X86": 34082
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -41731,6 +42940,18 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": null
+            },
+            {
+              "version": "2.10.0",
+              "versionCodes": {
+                "ARM64_V8A": 414,
+                "ARMEABI_V7A": 414,
+                "X86_64": 414,
+                "X86": 414
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -43603,6 +44824,18 @@
               "isExperimental": false,
               "minSdk": 29,
               "description": null
+            },
+            {
+              "version": "2.38.0",
+              "versionCodes": {
+                "ARM64_V8A": 23800,
+                "ARMEABI_V7A": 23800,
+                "X86_64": 23800,
+                "X86": 23800
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
             }
           ]
         }
@@ -44498,18 +45731,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "9.12.0",
-              "versionCodes": {
-                "ARM64_V8A": 260091200,
-                "ARMEABI_V7A": 260091200,
-                "X86_64": 260091200,
-                "X86": 260091200
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "9.16.0",
               "versionCodes": {
                 "ARM64_V8A": 260091600,
@@ -44528,6 +45749,18 @@
                 "ARMEABI_V7A": 260091800,
                 "X86_64": 260091800,
                 "X86": 260091800
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "9.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 260092000,
+                "ARMEABI_V7A": 260092000,
+                "X86_64": 260092000,
+                "X86": 260092000
               },
               "isExperimental": false,
               "minSdk": 26,
@@ -44645,6 +45878,18 @@
                 "ARMEABI_V7A": 5,
                 "X86_64": 5,
                 "X86": 5
+              },
+              "isExperimental": false,
+              "minSdk": 25,
+              "description": null
+            },
+            {
+              "version": "0.72",
+              "versionCodes": {
+                "ARM64_V8A": 6,
+                "ARMEABI_V7A": 6,
+                "X86_64": 6,
+                "X86": 6
               },
               "isExperimental": false,
               "minSdk": 25,

@@ -1,3 +1,40 @@
+## [1.106.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.105.0...v1.106.0-dev.1) (2026-12-15)
+
+### Bug Fixes
+
+* **Apk Extractor - AMOLED dark theme:** lift menus and dialogs off black ([76fb37e](https://github.com/hxreborn/morphe-patches/commit/76fb37e0a363e5168a61048f6b2c6998d9ce051c))
+* **Apk Extractor - AMOLED dark theme:** show pure black from app start ([325c075](https://github.com/hxreborn/morphe-patches/commit/325c075f9e2079eeee4279cd4b95eefacf8e2b3a))
+* **ReadEra - Read chapter aloud:** apply to 2300 ([205313e](https://github.com/hxreborn/morphe-patches/commit/205313e489a878052627ac2163355b580e999b25))
+* **Shared - Floating navigation bar:** open settings page in every app ([7addb52](https://github.com/hxreborn/morphe-patches/commit/7addb52a66d07b076d15c1168cf694ac944eb21a))
+
+### New Features
+
+* **All Video Player App - Start without subtitles:** hide default subs ([abb8d3e](https://github.com/hxreborn/morphe-patches/commit/abb8d3ec996e85d4dc192399c9442a67b82f7479)), closes [#1521](https://github.com/hxreborn/morphe-patches/issues/1521)
+* **Disable Play Store updates:** hide patched apps from Play updates ([9495468](https://github.com/hxreborn/morphe-patches/commit/94954686664b0ae17a5d7d29a9223bdf9440f805)), closes [#1534](https://github.com/hxreborn/morphe-patches/issues/1534)
+* **Hidden Settings - AMOLED dark theme:** add switch to patches menu ([d04fff3](https://github.com/hxreborn/morphe-patches/commit/d04fff31710521483bccec39c7bed1a9f60c6599)), closes [#1523](https://github.com/hxreborn/morphe-patches/issues/1523)
+* **Pepper - Start on Alerts tab:** show saved keyword alerts at launch ([5abe133](https://github.com/hxreborn/morphe-patches/commit/5abe133173d5a4016e24261b8a59842b09a7b746)), closes [#1525](https://github.com/hxreborn/morphe-patches/issues/1525)
+* **ReadEra - Clock and battery page indicators:** show time or battery ([5c82ebb](https://github.com/hxreborn/morphe-patches/commit/5c82ebbdfa721caa20aab2ea79c54d882c30ff1c))
+* **ReadEra - Import log-named text files:** list books in logs folders ([d4ee54c](https://github.com/hxreborn/morphe-patches/commit/d4ee54c8f6a59e73272f70857ec20a33b006c9d1))
+* **ReadEra - More sleep timer choices:** add 1 to 60 minute timer ([80c7210](https://github.com/hxreborn/morphe-patches/commit/80c7210df4243baa2acb85c2ab8f7a510bc07fc9))
+* **ReadEra - Pause Read aloud for short sounds:** resume after alerts ([6677e9e](https://github.com/hxreborn/morphe-patches/commit/6677e9e2c2368c88bd1609229d84c97c0f420892))
+* **ReadEra - Quotes and notes section:** share listed quotes at once ([8c3da04](https://github.com/hxreborn/morphe-patches/commit/8c3da043cfee04bc4e7c3e61539dd520a456e13d))
+* **ReadEra - Read aloud notification controls:** add sleep timer button ([116b224](https://github.com/hxreborn/morphe-patches/commit/116b224b9606ad5f61fa02c6f9ec2e9384f82805))
+* **ReadEra - Search bookmarks and quotes:** filter rows as you type ([8fa7920](https://github.com/hxreborn/morphe-patches/commit/8fa792046a360b988f68060408a374551656ed29))
+* **ReadEra - Spoken sentence highlight color:** add five color presets ([1b236c6](https://github.com/hxreborn/morphe-patches/commit/1b236c69e3ee8a2ab7bfac823d55af81d182337d))
+* **ReadEra - Stop Read aloud at book end:** clear playback notification ([0cdbfc1](https://github.com/hxreborn/morphe-patches/commit/0cdbfc1024b047ed6bdf64619e6c72ad79c72c53))
+* **TeraBox - Hide pending backup card:** show Upload records at top ([2a0a174](https://github.com/hxreborn/morphe-patches/commit/2a0a1740d71b262b53e2c1aa6b4fdcd5ebc3a5e1)), closes [#1526](https://github.com/hxreborn/morphe-patches/issues/1526)
+
+### Updated App Support
+
+* **Audible:** add support for `26.49.03` ([d44b6af](https://github.com/hxreborn/morphe-patches/commit/d44b6af2ef22ac8274388dd0d8b4ea260e36ae05)), closes [#1460](https://github.com/hxreborn/morphe-patches/issues/1460)
+* **Audiomack:** add support for `8.13.0` ([25dfcd7](https://github.com/hxreborn/morphe-patches/commit/25dfcd7fb2038731da53dd148892e0d4bc46aa1a)), closes [#1461](https://github.com/hxreborn/morphe-patches/issues/1461)
+* **ClassDojo:** add support for `9.20.0` ([65e4a98](https://github.com/hxreborn/morphe-patches/commit/65e4a988311adfe9aa2d57668bd346699b40f860)), closes [#1469](https://github.com/hxreborn/morphe-patches/issues/1469)
+* **Nara Baby:** add support for `2.10.0` ([9acf678](https://github.com/hxreborn/morphe-patches/commit/9acf6789e89c23942c3c0e5845b7b9e4519df010)), closes [#1486](https://github.com/hxreborn/morphe-patches/issues/1486)
+* **OverPeak:** add support for `0.72` ([8ac5fbb](https://github.com/hxreborn/morphe-patches/commit/8ac5fbb29965d9ab1aea63f5e97e7ba881078cc2))
+* **Public:** add support for `3.4.7` ([ffa1abb](https://github.com/hxreborn/morphe-patches/commit/ffa1abb781112b3f29ccbc135943c4a2b6a8a187)), closes [#1511](https://github.com/hxreborn/morphe-patches/issues/1511)
+* **TeraBox:** add support for `4.30.5` ([1df5871](https://github.com/hxreborn/morphe-patches/commit/1df5871ac47d7678cea8a6bc2ac77609c19d3510)), closes [#1519](https://github.com/hxreborn/morphe-patches/issues/1519)
+* **VPN Super:** add support for `2.38.0` ([23c2d94](https://github.com/hxreborn/morphe-patches/commit/23c2d94b512dab721d9566f4b04463bf3a1fcfc8)), closes [#1368](https://github.com/hxreborn/morphe-patches/issues/1368)
+
 ## [1.105.0](https://github.com/hxreborn/morphe-patches/compare/v1.104.0...v1.105.0) (2026-12-15)
 
 ### Bug Fixes
