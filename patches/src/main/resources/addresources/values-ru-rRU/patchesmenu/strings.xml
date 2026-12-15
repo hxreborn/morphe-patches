@@ -92,6 +92,11 @@
   <string name="hx_navbar_group_labels">Подписи</string>
   <string name="hx_navbar_group_selection">Выделение</string>
   <string name="hx_navbar_group_size">Размер</string>
+  <string name="hx_navbar_group_style">Стиль</string>
+  <string name="hx_navbar_style">Стиль панели навигации</string>
+  <string name="hx_navbar_style_liquid_glass">Liquid glass</string>
+  <string name="hx_navbar_style_material_3">Material 3</string>
+  <string name="hx_navbar_summary_styles">Стиль, подписи и размер</string>
   <string name="hx_navbar_labels_title">Показывать подписи</string>
   <string name="hx_navbar_labels_description">Показывает названия вкладок под значками</string>
   <string name="hx_navbar_reset_title">Сбросить панель навигации</string>

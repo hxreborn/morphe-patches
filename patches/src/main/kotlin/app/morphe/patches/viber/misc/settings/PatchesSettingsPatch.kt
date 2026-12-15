@@ -128,7 +128,7 @@ internal val patchesSettingsPatch = patch {
                 "disappearing_media_privacy" to "hourglass_disabled",
                 "reset" to "restart_alt", "patches" to "patches",
                 "back" to "arrow_back",
-            ) + (FLOATING_BAR_ICONS + listOf("tune", "blur", "opacity", "labels")).associateWith { it }
+            ) + (FLOATING_BAR_ICONS + listOf("tune", "blur", "opacity", "labels", "style")).associateWith { it }
             icons.forEach { (target, source) ->
                 val stream = SettingsResources::class.java.getResourceAsStream("/viber/drawable/hx_viber_ic_$source.xml")
                     ?: throw PatchException("No hx_viber_ic_$source drawable in the bundle")

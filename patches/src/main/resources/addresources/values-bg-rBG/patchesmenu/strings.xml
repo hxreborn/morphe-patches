@@ -92,6 +92,11 @@
   <string name="hx_navbar_group_labels">Етикети</string>
   <string name="hx_navbar_group_selection">Избор</string>
   <string name="hx_navbar_group_size">Размер</string>
+  <string name="hx_navbar_group_style">Стил</string>
+  <string name="hx_navbar_style">Стил на лентата за навигация</string>
+  <string name="hx_navbar_style_liquid_glass">Liquid glass</string>
+  <string name="hx_navbar_style_material_3">Material 3</string>
+  <string name="hx_navbar_summary_styles">Стил, етикети и размер</string>
   <string name="hx_navbar_labels_title">Показване на етикети</string>
   <string name="hx_navbar_labels_description">Показва имената на разделите под иконите</string>
   <string name="hx_navbar_reset_title">Нулиране на лентата за навигация</string>

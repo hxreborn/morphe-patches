@@ -189,7 +189,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (setting == PatchSetting.FLOATING_NAVIGATION_BAR && PatchSettings.isEnabled(setting.key)) {
             this.rows.pageRow(card, NAVIGATION_BAR_ICON,
                     MenuStrings.text(this, "hx_navbar_title", NavigationBarPage.TITLE),
-                    MenuStrings.text(this, "hx_navbar_summary", NavigationBarPage.SUMMARY),
+                    MenuStrings.text(this, "hx_navbar_summary_styles", NavigationBarPage.STYLES_SUMMARY),
                     () -> openNavigationBar(this, this.style, this.rows));
         }
         if (setting == PatchSetting.FILTER_BUSINESS_CHATS) {

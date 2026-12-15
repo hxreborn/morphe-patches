@@ -65,7 +65,7 @@
   <string name="hx_patch_description_hide_viber_out_and_channel_promotions">Скрива банерите и въведението на Viber Out в раздела Обаждания и в клавиатурата за набиране, както и предложенията за канали и ботове в списъка с чатове.</string>
   <string name="hx_patch_description_hide_ads">Скрива рекламите в списъка с чатове, екрана Още, Акценти, търсенето и след обаждания.</string>
   <string name="hx_patch_description_hide_image_remix">Скрива действията Remix и въвеждащия прозорец на Remix при изображенията.</string>
-  <string name="hx_patch_description_floating_navigation_bar">Показва долните раздели в плаваща стъклена лента над страницата. Замъгляването изисква Android 12 или по-нова версия, а стъклената леща изисква Android 13 или по-нова версия.</string>
+  <string name="hx_patch_description_floating_navigation_bar">Показва долните раздели в плаваща лента над страницата, като Liquid glass или Material 3. Замъгляването на стъклото изисква Android 12 или по-нова версия, а стъклената леща изисква Android 13 или по-нова версия.</string>
   <string name="hx_patch_description_hide_navigation_buttons">Скрива избраните раздели от долната лента.</string>
   <string name="hx_patch_description_ignore_accents_in_contact_search">Намира контакти с ударения или диакритика в името, когато търсенето е без тях.</string>
   <string name="hx_patch_description_keep_deleted_messages">Запазва входящите съобщения, които подателят е изтрил за всички, и ги маркира като изтрити. За тези съобщения има предимство пред \"Премахване на бележките за изтрити съобщения\".</string>
