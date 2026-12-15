@@ -1,3 +1,9 @@
+## [1.106.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.106.0-dev.1...v1.106.0-dev.2) (2026-12-15)
+
+### Bug Fixes
+
+* **Clip Studio Paint - Lower Android requirement:** run 5.2.0 and 5.2.1 ([c8d9c7f](https://github.com/hxreborn/morphe-patches/commit/c8d9c7f321bf7a3c83aec1b4f6a22ebc438f5657)), closes [#1535](https://github.com/hxreborn/morphe-patches/issues/1535)
+
 ## [1.106.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.105.0...v1.106.0-dev.1) (2026-12-15)
 
 ### Bug Fixes

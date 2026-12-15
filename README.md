@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.106.0-dev.1](https://github.com/hxreborn/morphe-patches/releases/tag/v1.106.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**782 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.106.0-dev.2](https://github.com/hxreborn/morphe-patches/releases/tag/v1.106.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**782 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -129,7 +129,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 51 | <img src="https://publicmetadata.co.uk/com.theemulator.citra" width="24" height="24" align="top" alt=""> [**Citra**](PATCHES.md#citra-comtheemulatorcitra) | 1 | `b3105a4-googlep…` | [`com.theemulator.citra`](https://play.google.com/store/apps/details?id=com.theemulator.citra) |
 | 52 | <img src="https://publicmetadata.co.uk/com.classdojo.android" width="24" height="24" align="top" alt=""> [**ClassDojo**](PATCHES.md#classdojo-comclassdojoandroid) | 1 | `9.16.0`, `9.18.0`&nbsp;+1 | [`com.classdojo.android`](https://play.google.com/store/apps/details?id=com.classdojo.android) |
 | 53 | <img src="https://publicmetadata.co.uk/ltd.anti.clink" width="24" height="24" align="top" alt=""> [**Clink**](PATCHES.md#clink-ltdanticlink) | 1 | `2.1.2`, `2.1.4` | [`ltd.anti.clink`](https://play.google.com/store/apps/details?id=ltd.anti.clink) |
-| 54 | <img src="https://publicmetadata.co.uk/jp.co.celsys.clipstudiopaint.googleplay" width="24" height="24" align="top" alt=""> [**Clip Studio Paint**](PATCHES.md#clip-studio-paint-jpcocelsysclipstudiopaintgoogleplay) | 4 | `5.1.4`, `5.2.1`&nbsp;+1 | [`jp.co.celsys.clipstudio…`](https://play.google.com/store/apps/details?id=jp.co.celsys.clipstudiopaint.googleplay "jp.co.celsys.clipstudiopaint.googleplay") |
+| 54 | <img src="https://publicmetadata.co.uk/jp.co.celsys.clipstudiopaint.googleplay" width="24" height="24" align="top" alt=""> [**Clip Studio Paint**](PATCHES.md#clip-studio-paint-jpcocelsysclipstudiopaintgoogleplay) | 4 | `5.2.1`, `5.2.0`&nbsp;+1 | [`jp.co.celsys.clipstudio…`](https://play.google.com/store/apps/details?id=jp.co.celsys.clipstudiopaint.googleplay "jp.co.celsys.clipstudiopaint.googleplay") |
 | 55 | <img src="https://publicmetadata.co.uk/com.pengyou.cloneapp" width="24" height="24" align="top" alt=""> [**Clone App**](PATCHES.md#clone-app-compengyoucloneapp) | 4 | `4.2.3`, `4.2.5`&nbsp;+1 | [`com.pengyou.cloneapp`](https://play.google.com/store/apps/details?id=com.pengyou.cloneapp) |
 | 56 | <img src="https://publicmetadata.co.uk/tech.coddy.coddyapp" width="24" height="24" align="top" alt=""> [**Coddy**](PATCHES.md#coddy-techcoddycoddyapp) | 1 | `2.3.11` | [`tech.coddy.coddyapp`](https://play.google.com/store/apps/details?id=tech.coddy.coddyapp) |
 | 57 | <img src="https://publicmetadata.co.uk/com.connected2.ozzy.c2m" width="24" height="24" align="top" alt=""> [**Connected2.me**](PATCHES.md#connected2me-comconnected2ozzyc2m) | 5 | `3.396`, `3.397` | [`com.connected2.ozzy.c2m`](https://play.google.com/store/apps/details?id=com.connected2.ozzy.c2m) |

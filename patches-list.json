@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.106.0-dev.1",
+  "version": "1.106.0-dev.2",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -21748,6 +21748,30 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "5.2.1",
+              "versionCodes": {
+                "ARM64_V8A": 261202150,
+                "ARMEABI_V7A": 261202150,
+                "X86_64": 261202150,
+                "X86": 261202150
+              },
+              "isExperimental": false,
+              "minSdk": 31,
+              "description": null
+            },
+            {
+              "version": "5.2.0",
+              "versionCodes": {
+                "ARM64_V8A": 261125160,
+                "ARMEABI_V7A": 261125160,
+                "X86_64": 261125160,
+                "X86": 261125160
+              },
+              "isExperimental": false,
+              "minSdk": 31,
+              "description": null
+            },
+            {
               "version": "5.1.4",
               "versionCodes": {
                 "ARM64_V8A": 260903140,
@@ -24353,7 +24377,7 @@
                 "X86": 261202150
               },
               "isExperimental": false,
-              "minSdk": 33,
+              "minSdk": 31,
               "description": null
             },
             {
@@ -24365,7 +24389,7 @@
                 "X86": 261125160
               },
               "isExperimental": false,
-              "minSdk": 33,
+              "minSdk": 31,
               "description": null
             },
             {
@@ -35111,7 +35135,7 @@
                 "X86": 261202150
               },
               "isExperimental": false,
-              "minSdk": 33,
+              "minSdk": 31,
               "description": null
             },
             {
@@ -35123,7 +35147,7 @@
                 "X86": 261125160
               },
               "isExperimental": false,
-              "minSdk": 33,
+              "minSdk": 31,
               "description": null
             },
             {
@@ -40141,7 +40165,7 @@
                 "X86": 261202150
               },
               "isExperimental": false,
-              "minSdk": 33,
+              "minSdk": 31,
               "description": null
             },
             {
@@ -40153,7 +40177,7 @@
                 "X86": 261125160
               },
               "isExperimental": false,
-              "minSdk": 33,
+              "minSdk": 31,
               "description": null
             },
             {
