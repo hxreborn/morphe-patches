@@ -59,9 +59,8 @@ def decide(body, patches_list, category="app-requests"):
     requests = f"https://github.com/{REPO}/discussions/new?category={category}"
     return {
         "verdict": "close",
-        "comment": f"{MARKER}\n{code_span(app)} isn't supported by this bundle, so feature requests for it can't be "
-                   f"taken here. Patches for a new app start as an [app request]({requests}) in Discussions, where "
-                   "others can upvote it. This issue is now closed.",
+        "comment": f"{MARKER}\nNeither the stable nor the pre-release catalog lists {code_span(app)}. "
+                   f"New apps start with an [app request]({requests}) in Discussions. This issue is now closed.",
     }
 
 

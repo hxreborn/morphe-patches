@@ -210,6 +210,8 @@ def run(issues, steps, issue_number="", registry=True, fail_on="", event_issue=N
             subprocess.run([*git, "add", "patches-list.json"], check=True)
             subprocess.run([*git, "commit", "-qm", tag], check=True)
             subprocess.run([*git, "tag", tag], check=True)
+        if "Triage feature requests" in steps and tagged_lists:
+            subprocess.run([*git, "update-ref", "refs/remotes/origin/dev", "HEAD"], check=True)
         (temp / "patches-list.json").write_text(json.dumps(PATCHES_LIST))
         (temp / "registry.json").write_text(json.dumps(REGISTRY))
         (temp / "state.json").write_text(json.dumps({"issues": issues, "calls": [], "mutations": [], "events": events or {}}))
@@ -225,7 +227,7 @@ def run(issues, steps, issue_number="", registry=True, fail_on="", event_issue=N
             "DRY_RUN": "false", "RUNNER_TEMP": str(temp / "runner"), "GITHUB_EVENT_PATH": str(temp / "event.json"),
             "ACTION": action, "ASSOCIATION": association, "CLOSED": str(event_issue.get("state") == "closed").lower(),
             "PREVIEW_ISSUE": str(issue_number) if preview else "", "GITHUB_STEP_SUMMARY": str(temp / "summary.md"),
-            "GITHUB_OUTPUT": str(temp / "output.txt"),
+            "GITHUB_OUTPUT": str(temp / "output.txt"), "GITHUB_WORKSPACE": str(temp),
         }
         status = 0
         for name in steps:
@@ -793,11 +795,13 @@ check(status == 0 and mutations == [] and output == "kind=bug\n"
       and "[#18]" in summary and all(f"[#{n}]" not in summary for n in (15, 17, 20, 21)),
       "a passing bug preview uses the tagged manifest and lists matching earlier bugs and enhancements")
 
+feature_dev = {"patches": [{"compatiblePackages": [{"name": "Hidden Settings", "packageName": "example.hidden"}]}]}
 feature_body = "### App\nSupported\n### Feature description\nRestore my backup from Google Drive when signing in"
 feature_title = "feat(Supported): Restore from Google drive not working"
 feature_payload = {"number": 20, "state": "open", "title": feature_title, "body": feature_body, "labels": ["feature"]}
 status, issues, mutations = run({"19": earlier_backup, "20": issue(feature_title, feature_body, labels=("feature",))},
-                                ["Triage feature requests"], issue_number=20, event_issue=feature_payload, action="opened")
+                                ["Triage feature requests"], issue_number=20, event_issue=feature_payload, action="opened",
+                                tagged_lists={"v1.1.0-dev.1": feature_dev})
 check(status == 0 and "possible duplicate" in issues["20"]["labels"] and "[#19]" in issues["20"]["comments"][0]["body"],
       "a new feature request links an earlier bug describing the same problem")
 
@@ -816,9 +820,21 @@ status, mutations, summary, output = run({"20": bot_closed}, PREVIEW + BUG, issu
 check(status == 0 and mutations == [] and "Reopen issue" in summary and "Remove label: incomplete" in summary,
       "a corrected closed report previews reopening and removal of the bot label")
 
+status, issues, mutations = run({"20": issue(feature_title, feature_body, labels=("feature",))},
+                                ["Triage feature requests"], issue_number=20, event_issue=feature_payload, action="opened")
+check(status != 0 and not mutations, "a missing pre-release catalog prevents a feature verdict")
+
+dev_feature = feature_body.replace("Supported", "Hidden Settings")
+status, mutations, summary, output = run({"20": issue("Hidden Settings", dev_feature, labels=("feature",))},
+                                         PREVIEW + ["Triage feature requests"], issue_number=20, preview=True,
+                                         tagged_lists={"v1.1.0-dev.1": feature_dev})
+check(status == 0 and not mutations and "Check result: pass" in summary,
+      "triage accepts a feature request for a pre-release app")
+
 unsupported = "### App\n\nUnknown Reader\n\n### Feature description\n\nAdd collection folders.\n"
 status, mutations, summary, output = run({"20": issue("Unknown Reader", unsupported, labels=("enhancement",))},
-                                         PREVIEW + ["Triage feature requests"], issue_number=20, preview=True)
+                                         PREVIEW + ["Triage feature requests"], issue_number=20, preview=True,
+                                         tagged_lists={"v1.1.0-dev.1": feature_dev})
 check(status == 0 and mutations == [] and output == "kind=feature\n"
       and "Post comment" in summary and "Close as not planned" in summary,
       "a feature preview reports a proposed close without a write")

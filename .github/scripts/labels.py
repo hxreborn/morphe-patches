@@ -22,11 +22,12 @@ def label_names(item):
     return {label["name"] for label in item.get("labels", [])}
 
 
+def assessable(item):
+    return not (item.get("pull_request") or item.get("user", {}).get("type") == "Bot" or label_names(item) & UNASSESSED)
+
+
 def reported_regression(item, patches_list):
-    labels = label_names(item)
-    if item.get("pull_request") or item.get("user", {}).get("type") == "Bot" or labels & UNASSESSED:
-        return None
-    if "bug" not in labels:
+    if not assessable(item) or "bug" not in label_names(item):
         return None
     fields = parse_fields(item.get("body") or "")
     reported = field(fields, "App and version")
@@ -44,6 +45,17 @@ def reported_regression(item, patches_list):
     return answer == REGRESSION_ANSWER if answer else None
 
 
+def owner_priority(item):
+    labels = label_names(item)
+    if item.get("author_association") != "OWNER" or not assessable(item) or labels & PRIORITIES:
+        return None
+    if "bug" in labels:
+        return "P1"
+    if labels & {"feature", "enhancement", "app-update"}:
+        return "P2"
+    return None
+
+
 def automatic_changes(item, regression, timeline):
     labels = label_names(item)
     if "bot-wrong" in labels:
@@ -52,6 +64,10 @@ def automatic_changes(item, regression, timeline):
         return set(), labels & TEMPORARY
     added, removed = set(), set()
     priorities = labels & PRIORITIES
+    priority = owner_priority(item)
+    if priority and not any(event.get("event") == "unlabeled" and event.get("label", {}).get("name") in PRIORITIES
+                            for event in timeline):
+        added.add(priority)
     if len(priorities) > 1:
         chosen = min(priorities)
         for event in reversed(timeline):
@@ -107,7 +123,8 @@ def reconcile_issue(repo, item, patches_list):
         return
     regression = reported_regression(item, patches_list)
     timeline = []
-    if item["state"] == "open" and (regression is not None or len(label_names(item) & PRIORITIES) > 1):
+    if item["state"] == "open" and (
+            regression is not None or owner_priority(item) or len(label_names(item) & PRIORITIES) > 1):
         timeline = api(repo, f'issues/{item["number"]}/timeline?per_page=100', paginated=True)
     added, removed = automatic_changes(item, regression, timeline)
     if not added and not removed:

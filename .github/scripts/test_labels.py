@@ -49,6 +49,16 @@ for names, body in [(("bug",), report("The app will not open at all")),
     item = issue(*names, body=body)
     added, removed = labels.automatic_changes(item, labels.reported_regression(item, PATCHES), [])
     assert not (added | removed) & labels.PRIORITIES
+owner = {"author_association": "OWNER"}
+for kind, expected in (("bug", "P1"), ("feature", "P2"), ("enhancement", "P2"), ("app-update", "P2")):
+    item = issue(kind, **owner)
+    assert labels.automatic_changes(item, None, []) == ({expected}, set())
+    assert labels.automatic_changes(item, None, [event("P3", "unlabeled")]) == (set(), set())
+for item in (issue("feature", "P3", **owner), issue("bug", "needs info", **owner), issue("bug", state="closed", **owner),
+             issue("bug", pull_request={"url": "example"}, **owner), issue("bug", user_type="Bot", **owner),
+             issue("bug", "bot-wrong", **owner), issue("feature", author_association="MEMBER")):
+    assert labels.automatic_changes(item, None, []) == (set(), set())
+assert labels.automatic_changes(issue("bug", "stale", **owner), True, []) == ({"P1", "regression"}, {"stale"})
 for priority in labels.PRIORITIES:
     assert labels.automatic_changes(issue(priority), None, []) == (set(), set())
 assert labels.automatic_changes(issue("P1", "P3"), None, [event("P3"), event("P1")]) == (set(), {"P3"})
@@ -109,6 +119,9 @@ def live_api(repo, path, *args, paginated=False):
 
 
 labels.api = live_api
+with patch.object(labels, "api", return_value=[event("P2", "unlabeled")]) as request:
+    labels.reconcile_issue("example/repo", issue("feature", **owner), PATCHES)
+    request.assert_called_once_with("example/repo", "issues/9/timeline?per_page=100", paginated=True)
 labels.reconcile_issue("example/repo", issue("bug", body=report("The patch has no visible effect", previous=labels.REGRESSION_ANSWER)), PATCHES)
 assert calls == [("issues/9/labels", ("--method", "POST", "-f", "labels[]=regression"))]
 calls.clear()

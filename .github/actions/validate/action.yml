@@ -35,7 +35,7 @@ runs:
         EXTENSION_SHARDS: ${{ inputs.count }}
         GITHUB_TOKEN: ${{ github.token }}
       shell: bash
-      run: .github/scripts/run_gradle_tests.sh --offline :testExtensions :checkExtensions -PextensionShard="$EXTENSION_SHARD/$EXTENSION_SHARDS" --profile
+      run: .github/scripts/run_gradle_tests.sh --offline :testExtensions :checkExtensions -PextensionShard="$EXTENSION_SHARD/$EXTENSION_SHARDS" ${{ github.event_name == 'workflow_dispatch' && '--profile' || '' }}
 
     - uses: actions/upload-artifact@v7
       if: github.event_name == 'workflow_dispatch'

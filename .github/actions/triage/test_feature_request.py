@@ -47,7 +47,7 @@ for name, (issue_body, expected) in CASES.items():
     print(f"{'ok  ' if ok else 'FAIL'} {name}: expected {expected}, got {actual}")
 
 comment = decide(body("Titans Fam"), PATCHES)["comment"]
-ok = (comment.startswith("<!-- feature-request-bot -->\n`Titans Fam` isn't supported by this bundle")
+ok = (comment.startswith("<!-- feature-request-bot -->\nNeither the stable nor the pre-release catalog lists `Titans Fam`")
       and "discussions/new?category=app-requests" in comment)
 failures += not ok
 print(f"{'ok  ' if ok else 'FAIL'} the close comment names the app and links app requests")

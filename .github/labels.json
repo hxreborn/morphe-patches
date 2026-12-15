@@ -1,8 +1,8 @@
 {
   "labels": {
     "P0": {"color": "B60205", "description": "Urgent patch work selected during developer review"},
-    "P1": {"color": "D93F0B", "description": "Fix an existing patch on a supported app version, assigned during developer review"},
-    "P2": {"color": "FBCA04", "description": "Requested feature or app version support, assigned during developer review"},
+    "P1": {"color": "D93F0B", "description": "Fix an existing patch on a supported app version. Default for owner-reported bugs"},
+    "P2": {"color": "FBCA04", "description": "Feature or app version support. Default for owner requests"},
     "P3": {"color": "8C959F", "description": "Optional change or deferred update notice, assigned during developer review"},
     "bug": {"color": "D73A4A", "description": "Patching, installation or app behavior fails"},
     "feature": {"color": "1D761C", "description": "New feature for a supported app"},
