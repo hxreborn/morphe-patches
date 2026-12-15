@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.106.0-dev.2",
+  "version": "1.106.0-dev.3",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -140,6 +140,41 @@
                 "ARMEABI_V7A": 2831,
                 "X86_64": 2831,
                 "X86": 2831
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "AMOLED dark theme",
+      "description": "Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves settings pages dark grey. The dark launch screen is black whatever the menu switch says, because the switch controls only the chat and drawer pages.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
               },
               "isExperimental": false,
               "minSdk": 32,
@@ -2193,6 +2228,41 @@
       "options": []
     },
     {
+      "name": "Animated reply text wave",
+      "description": "Sweeps a moving light band across neutral-coloured chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "App theme",
       "description": "Adds a black AMOLED theme for the library, menus and Settings, picked in the patches menu. Book pages keep their own colors.",
       "default": true,
@@ -2263,6 +2333,41 @@
               },
               "isExperimental": false,
               "minSdk": 14,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Attach long pasted text as a file",
+      "description": "Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -2543,6 +2648,76 @@
       "options": []
     },
     {
+      "name": "Chat wallpaper",
+      "description": "Shows a picture of your choice behind the chat and sign in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. Settings pages keep their solid color.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Choose launcher icon",
+      "description": "Adds a Choose launcher icon row to the patches menu with Default, Blue, Dark and Black choices.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Claim GoGo Match check-in",
       "description": "Claims the GoGo Match daily check-in reward when the app opens. Starts after you turn it on in the Patches menu.",
       "default": true,
@@ -2581,6 +2756,41 @@
               },
               "isExperimental": false,
               "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clear old cached images",
+      "description": "Deletes cached images and chart renders that are older than 3, 7 or 30 days when DeepSeek starts. Adds a Storage section with an age row to the patches menu. The cleanup runs at most once a day, so a changed age applies after the next daily cleanup.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -3336,6 +3546,111 @@
       "options": []
     },
     {
+      "name": "Continue paused replies automatically",
+      "description": "Taps Continue for you when the server stops a long reply early, up to five times per reply. Stopping a reply yourself still stops it.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Copy reply as Markdown",
+      "description": "Adds a Copy as Markdown row to the long-press menu of a reply. Copies the reply with its Markdown formatting and removes citation markers. Shows a Copied toast below Android 13.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Copy reply reasoning",
+      "description": "Adds a Copy reasoning row to the long-press menu of a reply that has a thinking block. Copies the reasoning text. Shows a Copied toast below Android 13.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Copy with source",
       "description": "Copies selected text with the book title and author. Found under More in the text selection menu.",
       "default": true,
@@ -3418,6 +3733,41 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Custom accent color",
+      "description": "Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -3708,6 +4058,41 @@
       "options": []
     },
     {
+      "name": "Custom assistant avatar",
+      "description": "Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Custom device names",
       "description": "Adds custom names for Wi-Fi networks and LAN devices, shown in the Wi-Fi and LAN lists.",
       "default": true,
@@ -3778,6 +4163,76 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Custom home greeting",
+      "description": "Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Custom instructions",
+      "description": "Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -3904,6 +4359,41 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Custom user message color",
+      "description": "Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -5746,6 +6236,41 @@
       "options": []
     },
     {
+      "name": "Disable root checks",
+      "description": "Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable telemetry",
       "description": "Stops crash reports, sessions and configuration requests from reaching Bugsnag.",
       "default": true,
@@ -6338,6 +6863,41 @@
               },
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own telemetry batches.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -8990,6 +9550,41 @@
     },
     {
       "name": "Disable update prompts",
+      "description": "Skips the automatic update check and its dialog at launch and during chats. Leaves Check for updates in Settings and the Update Required dialog working.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable update prompts",
       "description": "Stops the Google Play update dialog, the in-app Update available and Update ready prompts and the Widget Updates battery prompt at launch.",
       "default": true,
       "category": null,
@@ -9459,6 +10054,41 @@
               },
               "isExperimental": false,
               "minSdk": 14,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Emoji rain on keywords",
+      "description": "Rains your emoji over the chat when a message you send contains one of your keywords, matched anywhere in the text and ignoring case. Does nothing until you add a keyword in the patches menu.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -10859,6 +11489,41 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Export chat database backup",
+      "description": "Adds an Export chat database backup row to the Chat section of the patches menu. Saves the local chat databases to a zip file you choose. Chats you have not opened on this device are not included.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -13807,6 +14472,36 @@
               },
               "isExperimental": false,
               "minSdk": 31,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "GmsCore support",
+      "description": "Opens DeepSeek on phones without Google Play Services and signs in with Google through GmsCore. Requires GmsCore to be installed.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -20230,6 +20925,41 @@
       "options": []
     },
     {
+      "name": "Keep chats out of model training",
+      "description": "Turns off the Data controls option that lets DeepSeek use your chats to train its models and keeps it from being turned back on. The opt-out is sent when you open Data controls. Requires a signed-in account.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Keep deleted messages",
       "description": "Keeps messages the other person deletes and marks deleted text messages with 🗑.",
       "default": true,
@@ -21150,6 +21880,76 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Lift attachment limits",
+      "description": "Raises the app limits on attachment count and size and can accept any file type. Adds Chat menu rows for each. A value lower than the server limit keeps the server limit. The server may still refuse a file.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Lift edit and regenerate limits",
+      "description": "Removes the app cap on editing messages and regenerating replies. The server can still refuse.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -24456,6 +25256,41 @@
       "options": []
     },
     {
+      "name": "Open patches from sign-in",
+      "description": "Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you log in. The button appears on that screen only.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Override certificate pinning",
       "description": "Lets a proxy inspect the app's network traffic. Requires the proxy's certificate installed on the device.",
       "default": false,
@@ -24846,6 +25681,41 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pause patches after a crash",
+      "description": "Turns the patch switches off for one launch after DeepSeek crashes or stops responding in the last five minutes, then shows a Patches paused notice. Needs Android 11 or later.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -28479,6 +29349,41 @@
       "options": []
     },
     {
+      "name": "Remove attachment prompt suggestions",
+      "description": "Removes the suggested prompts above the message box after you attach an image or file.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove banner ads",
       "description": "Removes banner ads from the home screen and archive viewer.",
       "default": true,
@@ -30252,6 +31157,41 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove model switch suggestions",
+      "description": "Removes banners that suggest switching to another model.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -32438,6 +33378,41 @@
       "options": []
     },
     {
+      "name": "Save chat as Markdown file",
+      "description": "Adds a Save chat row to the long-press menu of a message. Saves the open chat as a Markdown file you choose, or copies it as Markdown. Leaves out reasoning and attachments.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Save disappearing media",
       "description": "Shows Save to gallery for disappearing photos and videos.",
       "default": true,
@@ -33161,6 +34136,41 @@
       "options": []
     },
     {
+      "name": "Show Expert and Vision models",
+      "description": "Lists the Expert and Vision models in the model picker.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Show all network addresses",
       "description": "Adds a row in hxreborn patches that lists each address of this device with its port and network name. Each address has a copy button.",
       "default": true,
@@ -33257,6 +34267,76 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show chat statistics",
+      "description": "Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show copy button on code in reasoning",
+      "description": "Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -33985,6 +35065,41 @@
       "options": []
     },
     {
+      "name": "Show message details",
+      "description": "Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Show offer counts",
       "description": "Shows the new and used offer counts in the product overview.",
       "default": true,
@@ -34402,6 +35517,41 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show standard home greeting",
+      "description": "Shows the standard heading on the empty chat home instead of the rotating greetings.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -35671,6 +36821,41 @@
                 "ARMEABI_V7A": 268301,
                 "X86_64": 268301,
                 "X86": 268301
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spinning home whale logo",
+      "description": "Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
               },
               "isExperimental": false,
               "minSdk": 32,
@@ -36957,6 +38142,41 @@
       "options": []
     },
     {
+      "name": "Swipe to open settings",
+      "description": "Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Swipe to switch accounts",
       "description": "Switches between signed-in accounts by swiping up or down on the account avatar.",
       "default": true,
@@ -37007,6 +38227,41 @@
               },
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Text, math and search defaults",
+      "description": "Adds Chat menu rows to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -46444,6 +47699,41 @@
               },
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Voice input timing and bitrate",
+      "description": "Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.1",
+              "versionCodes": {
+                "ARM64_V8A": 304,
+                "ARMEABI_V7A": 304,
+                "X86_64": 304,
+                "X86": 304
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
