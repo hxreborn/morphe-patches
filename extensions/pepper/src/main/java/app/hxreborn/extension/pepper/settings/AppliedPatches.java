@@ -34,7 +34,7 @@ final class AppliedPatches {
                 "exactTimes", "filterDeals", "floatingNavigationBar", "keepEventIcon", "localKeywordAlerts",
                 "material3LoadingIndicator", "material3Switches", MATERIAL_YOU_ACCENT, "openDealLinksDirectly",
                 "randomizeHardwareId", "removeAds", "removeDealLinkIdentifiers", "showEventIcons",
-                "showPriceWithShipping", "skipConsentScreen", "unlockTierIcons"));
+                "showPriceWithShipping", "skipConsentScreen", "startOnAlertsTab", "unlockTierIcons"));
 
     private AppliedPatches() {
     }
