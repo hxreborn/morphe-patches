@@ -79,6 +79,10 @@ internal val sharedRemoveScreenshotRestrictionExtensionPatch = patch {
     extendWith("extensions/hxreborn/shared-remove-screenshot-restriction.mpe")
 }
 
+internal val sharedVersionCodeExtensionPatch = patch {
+    extendWith("extensions/hxreborn/shared-version-code.mpe")
+}
+
 internal val sharedPatchesMenuLayoutExtensionPatch = patch {
     extendWith("extensions/hxreborn/shared-patches-menu-layout.mpe")
 }
