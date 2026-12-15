@@ -1,0 +1,156 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Additional term under GPLv3 Section 7(b): When conveying this material
+ * or modified versions, preserve this notice and credit hxreborn for this
+ * material in any Appropriate Legal Notices displayed by works containing it.
+ */
+package app.hxreborn.extension.deepseek.instructions;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.graphics.Color;
+import android.content.SharedPreferences;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+
+import org.junit.After;
+import org.junit.Assert;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowAlertDialog;
+
+import app.hxreborn.extension.deepseek.PatchSettings;
+import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(manifest = Config.NONE, sdk = 28)
+public final class InstructionsDialogTest {
+
+    private static final String DRAFT = "Answer in three bullet points.";
+
+    private int saves;
+
+    @Before
+    public void initializePreferences() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.resetToDefaults();
+    }
+
+    @After
+    public void resetPreferences() {
+        PatchSettings.resetToDefaults();
+    }
+
+    private AlertDialog show() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        new InstructionsDialog(activity, style(activity)).show("Instructions", () -> this.saves++);
+        return ShadowAlertDialog.getLatestAlertDialog();
+    }
+
+    private static SettingsStyle style(Activity activity) {
+        return new SettingsStyle(activity, false, Color.WHITE, Color.WHITE, Color.GRAY, Color.BLACK, Color.DKGRAY,
+                Color.BLUE) {
+            @Override
+            protected int backIconResource() {
+                return 0;
+            }
+        };
+    }
+
+    private static EditText findEditor(View root) {
+        if (root instanceof EditText) {
+            return (EditText) root;
+        }
+        if (root instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) root;
+            for (int index = 0; index < group.getChildCount(); index++) {
+                EditText found = findEditor(group.getChildAt(index));
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
+    }
+
+    @Test
+    public void closeAndRefreshAfterSaving() {
+        AlertDialog dialog = show();
+        findEditor(dialog.findViewById(android.R.id.custom)).setText(DRAFT);
+
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+
+        Assert.assertFalse(dialog.isShowing());
+        Assert.assertEquals(1, this.saves);
+        Assert.assertEquals(DRAFT, CustomInstructions.saved());
+    }
+
+    @Test
+    public void closeAndClearAfterReset() {
+        CustomInstructions.save(DRAFT);
+        AlertDialog dialog = show();
+
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+
+        Assert.assertFalse(dialog.isShowing());
+        Assert.assertEquals(1, this.saves);
+        Assert.assertEquals("", CustomInstructions.saved());
+    }
+
+    @Test
+    public void keepTheDraftOpenWhenSavingFails() throws ReflectiveOperationException {
+        AlertDialog dialog = show();
+        EditText editor = findEditor(dialog.findViewById(android.R.id.custom));
+        editor.setText(DRAFT);
+        failCommits();
+
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+
+        Assert.assertTrue(dialog.isShowing());
+        Assert.assertEquals(0, this.saves);
+        Assert.assertEquals(DRAFT, editor.getText().toString());
+    }
+
+    private static void failCommits() throws ReflectiveOperationException {
+        InvocationHandler editor = (proxy, method, args) -> {
+            if (method.getName().equals("commit")) {
+                return false;
+            }
+            return method.getReturnType().isInstance(proxy) ? proxy : null;
+        };
+        SharedPreferences.Editor failingEditor = (SharedPreferences.Editor) Proxy.newProxyInstance(
+                InstructionsDialogTest.class.getClassLoader(), new Class<?>[] { SharedPreferences.Editor.class },
+                editor);
+        SharedPreferences failing = (SharedPreferences) Proxy.newProxyInstance(
+                InstructionsDialogTest.class.getClassLoader(), new Class<?>[] { SharedPreferences.class },
+                (proxy, method, args) -> method.getName().equals("edit") ? failingEditor : null);
+        Field preferences = PatchSettings.class.getDeclaredField("preferences");
+        preferences.setAccessible(true);
+        preferences.set(null, failing);
+    }
+
+}

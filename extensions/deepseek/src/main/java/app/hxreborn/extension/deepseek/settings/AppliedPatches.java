@@ -414,6 +414,18 @@ public final class AppliedPatches {
         return metadata("keywordRain", true);
     }
 
+    public static boolean customInstructions() {
+        return metadata("customInstructions", false) != null;
+    }
+
+    public static String customInstructionsName() {
+        return metadata("customInstructions", false);
+    }
+
+    public static String customInstructionsDescription() {
+        return metadata("customInstructions", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }
