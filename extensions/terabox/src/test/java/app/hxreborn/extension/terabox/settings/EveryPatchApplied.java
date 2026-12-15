@@ -93,6 +93,11 @@ public final class EveryPatchApplied {
     }
 
     @Implementation
+    public static String hidePendingBackupCardName() {
+        return "Hide pending backup card";
+    }
+
+    @Implementation
     public static boolean hidePromotions() {
         return true;
     }

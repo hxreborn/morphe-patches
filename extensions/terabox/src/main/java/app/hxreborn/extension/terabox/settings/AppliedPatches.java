@@ -48,9 +48,9 @@ public final class AppliedPatches {
     static List<String> patchNames() {
         return Arrays.asList(cloneAppName(), downloadAiFilesName(), fixGoogleLoginName(), fixTransfersOverVpnName(),
                 gmsCoreSupportName(), hideAdsName(), hideConsentFormName(), hideHomeShortcutsName(),
-                hideNavigationButtonsName(), hidePromotionsName(), hideVideoRecommendationsName(),
-                removeRecentPanelName(), showBackupCountName(), sortByOriginalDateName(), startPageName(),
-                unlockPremiumName());
+                hideNavigationButtonsName(), hidePendingBackupCardName(), hidePromotionsName(),
+                hideVideoRecommendationsName(), removeRecentPanelName(), showBackupCountName(),
+                sortByOriginalDateName(), startPageName(), unlockPremiumName());
     }
 
     private static String metadata(String key, boolean description) {
@@ -123,6 +123,10 @@ public final class AppliedPatches {
 
     public static String hideNavigationButtonsName() {
         return name("hideNavigationButtons");
+    }
+
+    public static String hidePendingBackupCardName() {
+        return name("hidePendingBackupCard");
     }
 
     public static boolean hidePromotions() {
