@@ -20,6 +20,12 @@
  */
 package app.hxreborn.extension.readera.notes;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -29,6 +35,7 @@ import java.util.concurrent.Executors;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.TypedArray;
@@ -80,6 +87,10 @@ public final class NotesActivity extends Activity {
     private static final int SHARE_TARGET_DP = 48;
 
     private static final int SHARE_ICON_PADDING_DP = 12;
+
+    private static final String EXPORT_DIRECTORY = "hx_notes";
+
+    private static final String EXPORT_FILE = "readera-quotes-and-notes.txt";
 
     private static final int TYPE_REVIEW = 1;
 
@@ -135,11 +146,17 @@ public final class NotesActivity extends Activity {
 
     private TextView emptyView;
 
+    private View shareAllButton;
+
     public static void open(Activity activity) {
         HostedComponents.startActivity(activity, new Intent(activity, NotesActivity.class));
     }
 
     private static void postNotePosition(Cursor note, int type, long docId) {
+    }
+
+    private static Uri fileUri(Context context, File file) {
+        return null;
     }
 
     @Override
@@ -191,7 +208,11 @@ public final class NotesActivity extends Activity {
         header.addView(back, new LinearLayout.LayoutParams(dp(56), dp(56)));
         TextView title = text(string("hx_notes_title"), 20, this.textColor);
         title.setTypeface(Typeface.DEFAULT_BOLD);
-        header.addView(title);
+        header.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        this.shareAllButton = shareButton();
+        this.shareAllButton.setOnClickListener((view) -> shareAll());
+        this.shareAllButton.setVisibility(View.GONE);
+        header.addView(this.shareAllButton, new LinearLayout.LayoutParams(dp(SHARE_TARGET_DP), dp(SHARE_TARGET_DP)));
         return header;
     }
 
@@ -364,6 +385,78 @@ public final class NotesActivity extends Activity {
         this.adapter.notifyDataSetChanged();
         this.emptyView.setText(string(grouping.emptyMessageResource));
         this.emptyView.setVisibility(this.rows.isEmpty() ? View.VISIBLE : View.GONE);
+        this.shareAllButton.setVisibility(hasShareableNote() ? View.VISIBLE : View.GONE);
+    }
+
+    private boolean hasShareableNote() {
+        for (Row row : this.rows) {
+            if (!row.isHeader() && canShare(row.type) && !shareText(row.body, row.extra).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private NotesExport shownNotes() {
+        NotesExport export = new NotesExport();
+        for (Row row : this.rows) {
+            if (row.isHeader()) {
+                export.addSection(row.sectionTitle);
+            } else if (canShare(row.type)) {
+                export.addNote(row.body, row.extra, row.bookTitle);
+            }
+        }
+        return export;
+    }
+
+    private void shareAll() {
+        NotesExport export = shownNotes();
+        String subject = string("hx_notes_title");
+        if (export.fitsInText()) {
+            startChooser(shareIntent(export.text(), null, subject));
+            return;
+        }
+        String text = export.text();
+        this.queryExecutor.execute(() -> {
+            File file = writeExport(text);
+            if (file != null) {
+                runOnUiThread(() -> shareFile(file, subject));
+            }
+        });
+    }
+
+    private File writeExport(String text) {
+        File directory = new File(getCacheDir(), EXPORT_DIRECTORY);
+        if (!directory.isDirectory() && !directory.mkdirs()) {
+            Log.w(PatchSettings.LOG_TAG, "Could not create the quotes and notes export folder");
+            return null;
+        }
+        File file = new File(directory, EXPORT_FILE);
+        try (Writer writer = new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8)) {
+            writer.write(text);
+            return file;
+        } catch (IOException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Could not write the quotes and notes export", ex);
+            return null;
+        }
+    }
+
+    private void shareFile(File file, String subject) {
+        if (isFinishing()) {
+            return;
+        }
+        Uri uri = fileUri(this, file);
+        if (uri == null) {
+            Log.w(PatchSettings.LOG_TAG, "No content address for the quotes and notes export");
+            return;
+        }
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_STREAM, uri);
+        intent.putExtra(Intent.EXTRA_SUBJECT, subject);
+        intent.setClipData(ClipData.newRawUri(subject, uri));
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_DOCUMENT);
+        startChooser(intent);
     }
 
     private String filterClause() {
@@ -421,12 +514,30 @@ public final class NotesActivity extends Activity {
     }
 
     private void share(Row row) {
+        startChooser(shareIntent(row.body, row.extra, row.bookTitle));
+    }
+
+    private void startChooser(Intent intent) {
         try {
-            startActivity(
-                    Intent.createChooser(shareIntent(row.body, row.extra, row.bookTitle), string("hx_notes_share")));
+            startActivity(Intent.createChooser(intent, string("hx_notes_share")));
         } catch (ActivityNotFoundException ex) {
             Log.w(PatchSettings.LOG_TAG, "No activity can share quotes and notes", ex);
         }
+    }
+
+    @SuppressLint("DiscouragedApi")
+    private ImageView shareButton() {
+        ImageView share = new ImageView(this);
+        share.setImageResource(getResources().getIdentifier("hx_readera_share", "drawable", getPackageName()));
+        share.setColorFilter(this.secondaryTextColor, PorterDuff.Mode.SRC_IN);
+        share.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        share.setPadding(dp(SHARE_ICON_PADDING_DP), dp(SHARE_ICON_PADDING_DP), dp(SHARE_ICON_PADDING_DP),
+                dp(SHARE_ICON_PADDING_DP));
+        share.setContentDescription(string("hx_notes_share"));
+        TypedValue background = new TypedValue();
+        getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, background, true);
+        share.setBackgroundResource(background.resourceId);
+        return share;
     }
 
     static Intent shareIntent(String body, String extra, String bookTitle) {
@@ -575,16 +686,7 @@ public final class NotesActivity extends Activity {
             texts.addView(meta);
             item.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             if (canShare(row.type)) {
-                ImageView share = new ImageView(NotesActivity.this);
-                share.setImageResource(getResources().getIdentifier("hx_readera_share", "drawable", getPackageName()));
-                share.setColorFilter(NotesActivity.this.secondaryTextColor, PorterDuff.Mode.SRC_IN);
-                share.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                share.setPadding(dp(SHARE_ICON_PADDING_DP), dp(SHARE_ICON_PADDING_DP), dp(SHARE_ICON_PADDING_DP),
-                        dp(SHARE_ICON_PADDING_DP));
-                share.setContentDescription(string("hx_notes_share"));
-                TypedValue background = new TypedValue();
-                getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, background, true);
-                share.setBackgroundResource(background.resourceId);
+                ImageView share = shareButton();
                 share.setOnClickListener((view) -> share(row));
                 item.addView(share, new LinearLayout.LayoutParams(dp(SHARE_TARGET_DP), dp(SHARE_TARGET_DP)));
             }

@@ -4,3 +4,4 @@ app/hxreborn/extension/readera/notes/NotesActivity$BackArrow
 app/hxreborn/extension/readera/notes/NotesActivity$Grouping
 app/hxreborn/extension/readera/notes/NotesActivity$Row
 app/hxreborn/extension/readera/notes/NotesActivity$RowAdapter
+app/hxreborn/extension/readera/notes/NotesExport
