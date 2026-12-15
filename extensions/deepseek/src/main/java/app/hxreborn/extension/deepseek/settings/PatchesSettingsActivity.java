@@ -84,6 +84,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String STORAGE_SECTION = "Storage";
 
+    private static final String MODELS_ICON = "hx_deepseek_ic_models";
+
     private static final String MODEL_SUGGESTIONS_ICON = "hx_deepseek_ic_chat_off";
 
     private static final String THINKING_CODE_ICON = "hx_deepseek_ic_code";
@@ -273,6 +275,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addSwitchRow(chat, MODEL_SUGGESTIONS_ICON, PatchSettings.REMOVE_MODEL_SWITCH_SUGGESTIONS,
                     AppliedPatches.removeModelSwitchSuggestionsName(),
                     AppliedPatches.removeModelSwitchSuggestionsDescription(), RestartPolicy.LIVE);
+        }
+        if (AppliedPatches.showExpertAndVisionModels()) {
+            addSwitchRow(chat, MODELS_ICON, PatchSettings.SHOW_EXPERT_AND_VISION_MODELS,
+                    AppliedPatches.showExpertAndVisionModelsName(),
+                    AppliedPatches.showExpertAndVisionModelsDescription(), RestartPolicy.REQUIRED);
         }
         if (AppliedPatches.thinkingCodeCopy()) {
             addSwitchRow(chat, THINKING_CODE_ICON, PatchSettings.THINKING_CODE_COPY,

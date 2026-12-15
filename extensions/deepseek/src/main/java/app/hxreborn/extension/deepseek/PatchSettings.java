@@ -101,6 +101,7 @@ public final class PatchSettings {
     public static final String TEXT_WAVE_SPEED = "text_wave_speed";
 
     public static final String LIFT_EDIT_AND_REGENERATE_LIMITS = "lift_edit_and_regenerate_limits";
+    public static final String SHOW_EXPERT_AND_VISION_MODELS = "show_expert_and_vision_models";
 
     private static volatile SharedPreferences preferences;
 
@@ -245,6 +246,10 @@ public final class PatchSettings {
 
     public static boolean swipeToSettings() {
         return AppliedPatches.swipeToOpenSettings() && active(SWIPE_TO_SETTINGS);
+    }
+
+    public static boolean showExpertAndVisionModels() {
+        return AppliedPatches.showExpertAndVisionModels() && active(SHOW_EXPERT_AND_VISION_MODELS);
     }
 
     public static boolean spinHomeWhale() {

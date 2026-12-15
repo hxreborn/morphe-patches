@@ -194,4 +194,5 @@
   <string name="hx_deepseek_instructions_unset">Not set</string>
   <string name="hx_patch_description_custom_instructions">Adds your text to new chats</string>
   <string name="hx_patch_description_lift_edit_and_regenerate_limits">Lifts edit and regenerate caps</string>
+  <string name="hx_patch_description_show_expert_and_vision_models">Adds Expert and Vision models</string>
 </resources>

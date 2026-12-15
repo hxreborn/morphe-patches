@@ -438,6 +438,18 @@ public final class AppliedPatches {
         return metadata("customInstructions", true);
     }
 
+    public static boolean showExpertAndVisionModels() {
+        return metadata("showExpertAndVisionModels", false) != null;
+    }
+
+    public static String showExpertAndVisionModelsName() {
+        return metadata("showExpertAndVisionModels", false);
+    }
+
+    public static String showExpertAndVisionModelsDescription() {
+        return metadata("showExpertAndVisionModels", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }
