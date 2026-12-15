@@ -193,7 +193,7 @@ def opened(repo, number, title):
 
 
 def run(issues, steps, issue_number="", registry=True, fail_on="", event_issue=None, action="edited", events=None,
-        association="NONE", tagged_lists=None, preview=False):
+        association="NONE", tagged_lists=None, preview=False, dev_list=None):
     with tempfile.TemporaryDirectory() as temp:
         temp = Path(temp)
         (temp / "bin").mkdir()
@@ -203,14 +203,17 @@ def run(issues, steps, issue_number="", registry=True, fail_on="", event_issue=N
             (temp / "bin" / name).chmod(0o755)
         git = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.hooksPath=/dev/null",
                "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false", "-C", str(temp)]
-        for tag, patches_list in (tagged_lists or {}).items():
+        def commit(message, patches_list):
             if not (temp / ".git").exists():
                 subprocess.run([*git, "init", "-q"], check=True)
             (temp / "patches-list.json").write_text(json.dumps(patches_list))
             subprocess.run([*git, "add", "patches-list.json"], check=True)
-            subprocess.run([*git, "commit", "-qm", tag], check=True)
+            subprocess.run([*git, "commit", "-qm", message], check=True)
+        for tag, patches_list in (tagged_lists or {}).items():
+            commit(tag, patches_list)
             subprocess.run([*git, "tag", tag], check=True)
-        if "Triage feature requests" in steps and tagged_lists:
+        if dev_list:
+            commit("dev", dev_list)
             subprocess.run([*git, "update-ref", "refs/remotes/origin/dev", "HEAD"], check=True)
         (temp / "patches-list.json").write_text(json.dumps(PATCHES_LIST))
         (temp / "registry.json").write_text(json.dumps(REGISTRY))
@@ -801,7 +804,7 @@ feature_title = "feat(Supported): Restore from Google drive not working"
 feature_payload = {"number": 20, "state": "open", "title": feature_title, "body": feature_body, "labels": ["feature"]}
 status, issues, mutations = run({"19": earlier_backup, "20": issue(feature_title, feature_body, labels=("feature",))},
                                 ["Triage feature requests"], issue_number=20, event_issue=feature_payload, action="opened",
-                                tagged_lists={"v1.1.0-dev.1": feature_dev})
+                                dev_list=feature_dev)
 check(status == 0 and "possible duplicate" in issues["20"]["labels"] and "[#19]" in issues["20"]["comments"][0]["body"],
       "a new feature request links an earlier bug describing the same problem")
 
@@ -827,14 +830,36 @@ check(status != 0 and not mutations, "a missing pre-release catalog prevents a f
 dev_feature = feature_body.replace("Supported", "Hidden Settings")
 status, mutations, summary, output = run({"20": issue("Hidden Settings", dev_feature, labels=("feature",))},
                                          PREVIEW + ["Triage feature requests"], issue_number=20, preview=True,
-                                         tagged_lists={"v1.1.0-dev.1": feature_dev})
+                                         dev_list=feature_dev)
 check(status == 0 and not mutations and "Check result: pass" in summary,
       "triage accepts a feature request for a pre-release app")
+
+dev_app_body = f"### App and version\n\nHidden Settings 1.0\n\n### Bug description\n\n{LONG}\n"
+dev_app_report = {**dev_report, "body": dev_app_body}
+status, issues, mutations = run({"20": issue("Hidden Settings", dev_app_body, labels=("bug",))}, BUG,
+                                issue_number=20, event_issue=dev_app_report, dev_list=feature_dev)
+comment = issues["20"]["comments"][0]["body"]
+check(status == 0 and "needs info" in issues["20"]["labels"]
+      and "Hidden Settings is only in the pre-release patches" in comment and "isn't supported" not in comment,
+      "a bug for a pre-release app without a patches version asks for the version")
+
+status, issues, mutations = run({"20": issue("Hidden Settings", dev_app_body, labels=("bug",))}, BUG,
+                                issue_number=20, event_issue=dev_app_report)
+check(status == 0 and "isn't supported by this bundle" in issues["20"]["comments"][0]["body"],
+      "a bug for an app missing from both catalogs names the supported apps")
+
+dev_version_body = f"### App and version\n\nSupported 2.0.0\n\n### Bug description\n\n{LONG}\n"
+status, issues, mutations = run({"20": issue("Supported", dev_version_body, labels=("bug",))}, BUG,
+                                issue_number=20, event_issue={**dev_report, "body": dev_version_body}, dev_list=DEV_LIST)
+comment = issues["20"]["comments"][0]["body"]
+check(status == 0 and "needs info" in issues["20"]["labels"] and "untargeted version" not in issues["20"]["labels"]
+      and "Supported `2.0.0` is only supported in the pre-release patches" in comment,
+      "a bug on a version only the pre-release supports asks for the patches version")
 
 unsupported = "### App\n\nUnknown Reader\n\n### Feature description\n\nAdd collection folders.\n"
 status, mutations, summary, output = run({"20": issue("Unknown Reader", unsupported, labels=("enhancement",))},
                                          PREVIEW + ["Triage feature requests"], issue_number=20, preview=True,
-                                         tagged_lists={"v1.1.0-dev.1": feature_dev})
+                                         dev_list=feature_dev)
 check(status == 0 and mutations == [] and output == "kind=feature\n"
       and "Post comment" in summary and "Close as not planned" in summary,
       "a feature preview reports a proposed close without a write")
