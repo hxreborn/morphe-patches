@@ -1,3 +1,9 @@
+## [1.106.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.106.0-dev.3...v1.106.0-dev.4) (2026-12-15)
+
+### New Features
+
+* **Hidden Settings - AMOLED dark theme:** add patches row to Settings ([4d2222c](https://github.com/hxreborn/morphe-patches/commit/4d2222cf5ea7763c4cc815d27784d9363c1f8d05)), closes [#1523](https://github.com/hxreborn/morphe-patches/issues/1523)
+
 ## [1.106.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.106.0-dev.2...v1.106.0-dev.3) (2026-12-15)
 
 ### New Features

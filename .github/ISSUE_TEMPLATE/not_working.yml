@@ -738,11 +738,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.106.0-dev.4"
         - "1.106.0-dev.3"
         - "1.106.0-dev.2"
         - "1.106.0-dev.1"
         - "1.105.0-dev.7"
-        - "1.105.0-dev.6"
         - "1.105.0"
         - "Older than these"
         # /generated

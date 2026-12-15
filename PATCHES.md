@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.106.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**819 patches** across **248 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.106.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**819 patches** across **248 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1585,7 +1585,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="hidden-settings-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/hiddensettings/misc/theme/AmoledThemePatch.kt) | Adds a setting that makes the background, cards, app bar, navigation bar, drawer and bottom sheets pure black in dark mode. Find it in the hxreborn patches menu: long-press the app icon or open the app info screen. |
+| <a id="hidden-settings-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/hiddensettings/misc/theme/AmoledThemePatch.kt) | Adds a setting that makes the background, cards, app bar, navigation bar, drawer and bottom sheets pure black in dark mode. Find it in the app's Settings under hxreborn patches. |
 | <a id="hidden-settings-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="hidden-settings-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/hiddensettings/ads/RemoveAdsPatch.kt) | Removes banner and interstitial ads and the ad consent form. Rewarded ads the app offers for a feature are left untouched. |
 | <a id="hidden-settings-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/hiddensettings/misc/premium/UnlockPremiumPatch.kt) | Unlocks Hidden Settings Premium features, including the AI assistant. |

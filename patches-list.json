@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.106.0-dev.3",
+  "version": "1.106.0-dev.4",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -233,7 +233,7 @@
     },
     {
       "name": "AMOLED dark theme",
-      "description": "Adds a setting that makes the background, cards, app bar, navigation bar, drawer and bottom sheets pure black in dark mode. Find it in the hxreborn patches menu: long-press the app icon or open the app info screen.",
+      "description": "Adds a setting that makes the background, cards, app bar, navigation bar, drawer and bottom sheets pure black in dark mode. Find it in the app's Settings under hxreborn patches.",
       "default": true,
       "category": null,
       "compatiblePackages": [
