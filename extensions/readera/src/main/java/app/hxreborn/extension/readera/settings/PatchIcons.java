@@ -63,6 +63,7 @@ public final class PatchIcons {
         icons.put("Read chapter aloud", "hearing");
         icons.put("Read footnotes aloud", "notes");
         icons.put("Remove nags", "do_not_disturb_on");
+        icons.put("Search bookmarks and quotes", "search");
         icons.put("Search selection in book", "search");
         icons.put("Skip headers and footers", "view_agenda");
         icons.put("Speech pitch slider", "graphic_eq");

@@ -30,6 +30,8 @@ internal val readeraProgressChoicesExtensionPatch = extensionPayload("readera-pr
 internal val readeraQuotesAndNotesSectionExtensionPatch =
     extensionPayload("readera-quotes-and-notes-section", sharedDimensionsExtensionPatch, sharedHostedComponentsExtensionPatch)
 
+internal val readeraSearchBookmarksAndQuotesExtensionPatch = extensionPayload("readera-search-bookmarks-and-quotes")
+
 internal val readeraSelectionMenuExtensionPatch = extensionPayload("readera-selection-menu")
 
 internal val readeraReadAloudFromSelectionExtensionPatch = extensionPayload(
