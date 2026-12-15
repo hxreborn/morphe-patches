@@ -55,6 +55,7 @@ public final class PatchIcons {
         icons.put("Omit words and symbols", "format_strikethrough");
         icons.put("Page counter in long chapters", "pin");
         icons.put("Page thumbnails", "photo_library");
+        icons.put("Pause Read aloud for short sounds", "graphic_eq");
         icons.put("Quotes and notes section", "sticky_note_2");
         icons.put("Read aloud from selection", "record_voice_over");
         icons.put("Read aloud notification controls", "notifications");
