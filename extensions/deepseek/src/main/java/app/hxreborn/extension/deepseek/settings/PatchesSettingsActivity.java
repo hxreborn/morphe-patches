@@ -98,6 +98,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String MESSAGE_DETAILS_ICON = "hx_deepseek_ic_message_details";
 
+    private static final String MESSAGE_LIMITS_ICON = "hx_deepseek_ic_message_limits";
+
     private static final String COPY_REASONING_ICON = "hx_deepseek_ic_copy_reasoning";
 
     private static final String SAVE_MARKDOWN_ICON = "hx_deepseek_ic_save_markdown";
@@ -314,6 +316,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addSwitchRow(chat, COPY_REASONING_ICON, PatchSettings.COPY_REPLY_REASONING,
                     AppliedPatches.copyReplyReasoningName(), AppliedPatches.copyReplyReasoningDescription(),
                     RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.liftEditAndRegenerateLimits()) {
+            addSwitchRow(chat, MESSAGE_LIMITS_ICON, PatchSettings.LIFT_EDIT_AND_REGENERATE_LIMITS,
+                    AppliedPatches.liftEditAndRegenerateLimitsName(),
+                    AppliedPatches.liftEditAndRegenerateLimitsDescription(), RestartPolicy.REQUIRED);
         }
         if (AppliedPatches.saveChatAsMarkdown()) {
             addSwitchRow(chat, SAVE_MARKDOWN_ICON, PatchSettings.SAVE_CHAT_AS_MARKDOWN,

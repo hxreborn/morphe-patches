@@ -49,7 +49,7 @@ public final class PatchSettingsTest {
 
     private static final String UNKNOWN_KEY = "unknown_key";
 
-    private static final int FEATURE_GETTER_COUNT = 14;
+    private static final int FEATURE_GETTER_COUNT = 15;
 
     private static final List<String> NOT_FEATURES = Arrays.asList("paused", "resetToDefaults");
 
@@ -535,6 +535,11 @@ public final class PatchSettingsTest {
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedEveryPatch {
+
+        @Implementation
+        protected static boolean liftEditAndRegenerateLimits() {
+            return true;
+        }
 
         @Implementation
         protected static boolean animatedReplyTextWave() {

@@ -100,6 +100,8 @@ public final class PatchSettings {
 
     public static final String TEXT_WAVE_SPEED = "text_wave_speed";
 
+    public static final String LIFT_EDIT_AND_REGENERATE_LIMITS = "lift_edit_and_regenerate_limits";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -267,6 +269,10 @@ public final class PatchSettings {
 
     public static boolean textWave() {
         return AppliedPatches.animatedReplyTextWave() && active(TEXT_WAVE);
+    }
+
+    public static boolean liftEditAndRegenerateLimits() {
+        return AppliedPatches.liftEditAndRegenerateLimits() && active(LIFT_EDIT_AND_REGENERATE_LIMITS);
     }
 
 }

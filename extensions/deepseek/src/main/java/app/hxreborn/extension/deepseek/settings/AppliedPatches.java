@@ -402,6 +402,18 @@ public final class AppliedPatches {
         return metadata("animatedReplyTextWave", true);
     }
 
+    public static boolean liftEditAndRegenerateLimits() {
+        return metadata("liftEditAndRegenerateLimits", false) != null;
+    }
+
+    public static String liftEditAndRegenerateLimitsName() {
+        return metadata("liftEditAndRegenerateLimits", false);
+    }
+
+    public static String liftEditAndRegenerateLimitsDescription() {
+        return metadata("liftEditAndRegenerateLimits", true);
+    }
+
     public static boolean keywordRain() {
         return metadata("keywordRain", false) != null;
     }
