@@ -153,7 +153,7 @@ public final class PatchesMenuActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected String restartMessage() {
-        return "Network Analyzer must restart to apply the change.";
+        return "Network Analyzer must restart to apply the change";
     }
 
     @Override

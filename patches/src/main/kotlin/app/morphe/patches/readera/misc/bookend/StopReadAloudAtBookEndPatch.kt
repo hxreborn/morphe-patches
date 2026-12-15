@@ -27,7 +27,7 @@ val stopReadAloudAtBookEndPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Stop Read aloud at book end", "Removes the Read aloud notification when the book ends.")
+        registerReadEraPatch("Stop Read aloud at book end", "Removes the Read aloud notification when the book ends")
         val stopName = SessionStopFingerprint.matchAll(1..1).single().method.name
         val bookEnd = BookEndPauseFingerprint.matchAll(1..1).single()
         val (_, _, pause) = bookEnd.instructionMatches

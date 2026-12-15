@@ -48,35 +48,35 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
     private static final String KEEP_MESSAGES_UNREAD_SUMMARY = "Opening a message, or flagging or moving it from "
-            + "the reading pane, leaves it unread.";
+            + "the reading pane, leaves it unread";
 
-    private static final String REMOVE_INBOX_ADS_SUMMARY = "Removes sponsored messages from Focused and Other.";
+    private static final String REMOVE_INBOX_ADS_SUMMARY = "Removes sponsored messages from Focused and Other";
 
     private static final String OPEN_EMAIL_TEMPLATES_SUMMARY = "Opens .oft template attachments as new drafts, "
-            + "without Microsoft 365.";
+            + "without Microsoft 365";
 
     private static final String SELECT_MULTIPLE_SEARCH_RESULTS_SUMMARY = "Long-press a result in the Mail tab of "
-            + "search to select several, then mark, move or delete them together.";
+            + "search to select several, then mark, move or delete them together";
 
     private static final String HIDE_COPILOT_SUMMARY = "Hides the Copilot tab, inbox card, Get a Summary, Help me "
-            + "write and Schedule with Copilot.";
+            + "write and Schedule with Copilot";
 
-    private static final String ADD_UNREAD_SHORTCUT_SUMMARY = "Long-press the Outlook icon, then tap Unread.";
+    private static final String ADD_UNREAD_SHORTCUT_SUMMARY = "Long-press the Outlook icon, then tap Unread";
 
     private static final String MATERIAL3_LOADING_INDICATOR_SUMMARY = "Shows morphing shapes in place of loading "
-            + "spinners and the pull to refresh ring.";
+            + "spinners and the pull to refresh ring";
 
     private static final String HIDE_CALENDAR_TAB_TITLE = "Hide Calendar";
 
-    private static final String HIDE_CALENDAR_TAB_SUMMARY = "Moves Calendar into the Apps drawer.";
+    private static final String HIDE_CALENDAR_TAB_SUMMARY = "Moves Calendar into the Apps drawer";
 
     private static final String HIDE_APPS_TAB_TITLE = "Hide Apps";
 
-    private static final String HIDE_APPS_TAB_SUMMARY = "Removes the Apps button.";
+    private static final String HIDE_APPS_TAB_SUMMARY = "Removes the Apps button";
 
     private static final String HIDE_NAVIGATION_BAR_TITLE = "Hide bottom bar";
 
-    private static final String HIDE_NAVIGATION_BAR_SUMMARY = "Removes the whole bar, leaving only Mail.";
+    private static final String HIDE_NAVIGATION_BAR_SUMMARY = "Removes the whole bar, leaving only Mail";
 
     private final Activity activity;
 
@@ -95,7 +95,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     private PatchesSettingsDialog(Activity activity, SettingsStyle style) {
         super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
-        configureRestart("Outlook must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
+        configureRestart("Outlook must restart to apply the change", PatchSettings.LOG_TAG, this::restartApp);
         this.style = style;
         this.rows = new SettingsRows(activity, style);
         this.dialog = dialog();

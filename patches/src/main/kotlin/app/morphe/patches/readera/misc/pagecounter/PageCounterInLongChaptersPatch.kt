@@ -25,7 +25,7 @@ val pageCounterInLongChaptersPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Page counter in long chapters", "Shows the page counter in chapters of 1,000 pages or more.")
+        registerReadEraPatch("Page counter in long chapters", "Shows the page counter in chapters of 1,000 pages or more")
         val pageCounter = ChapterPageCounterFingerprint.matchAll(1..1).single()
         val (pageLimit) = pageCounter.instructionMatches
         val limitRegister = (pageLimit.instruction as OneRegisterInstruction).registerA

@@ -54,7 +54,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String GLASS_SEARCH_BAR_TITLE = "Glass search bar";
 
-    private static final String GLASS_SEARCH_BAR_DESCRIPTION = "Uses the navigation bar glass for the search bar.";
+    private static final String GLASS_SEARCH_BAR_DESCRIPTION = "Uses the navigation bar glass for the search bar";
 
     private static volatile int hostNightMode = Configuration.UI_MODE_NIGHT_UNDEFINED;
 
@@ -190,7 +190,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected String restartMessage() {
-        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
+        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change";
     }
 
 }

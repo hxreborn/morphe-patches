@@ -69,7 +69,7 @@ val clockAndBatteryProgressPatch = patch(
     execute {
         registerReadEraPatch(
             "Clock and battery page indicators",
-            "Adds Clock and Battery to the Indicator of pages choices.",
+            "Adds Clock and Battery to the Indicator of pages choices",
         )
 
         val enumMatch = ProgressModeFingerprint.matchAll(1..1).single()

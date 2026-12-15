@@ -107,10 +107,10 @@ public final class MailSettings implements AppSettings {
     public void layoutRows(SettingsScreen screen, List<View> rows) {
         if (SidebarEntries.isPatched()) {
             rows.add(screen.layoutSwitchRow(PatchesIcons.CREDIT_CARD_OFF, "Hide Subscription",
-                    "Hides the plan and billing entry in the sidebar.", SidebarEntries.SUBSCRIPTION,
+                    "Hides the plan and billing entry in the sidebar", SidebarEntries.SUBSCRIPTION,
                     RestartPolicy.REQUIRED));
             rows.add(screen.layoutSwitchRow(PatchesIcons.BUG_REPORT, "Hide Report a problem",
-                    "Hides the bug report entry in the sidebar.", SidebarEntries.REPORT_A_PROBLEM,
+                    "Hides the bug report entry in the sidebar", SidebarEntries.REPORT_A_PROBLEM,
                     RestartPolicy.REQUIRED));
         }
     }

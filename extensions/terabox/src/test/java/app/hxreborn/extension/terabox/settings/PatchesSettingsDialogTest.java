@@ -166,7 +166,7 @@ public final class PatchesSettingsDialogTest {
         clickText(AppliedPatches.HIDE_HOME_SHORTCUTS);
         Assert.assertFalse(PatchSettings.isHomeShortcutsHidden());
         Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
-        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("TeraBox must restart to apply the change."));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("TeraBox must restart to apply the change"));
         Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Later"));
         Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart"));
     }
@@ -223,7 +223,7 @@ public final class PatchesSettingsDialogTest {
         showDialog();
         clickText("Reset to defaults");
         Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Reset to defaults?"));
-        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restores every switch to its default."));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restores every switch to its default"));
         clickText("Reset");
         Assert.assertTrue(PatchSettings.isHomeShortcutsHidden());
         Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));

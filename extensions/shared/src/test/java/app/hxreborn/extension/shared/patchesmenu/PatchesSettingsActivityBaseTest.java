@@ -131,7 +131,7 @@ public class PatchesSettingsActivityBaseTest {
         Assertions.assertThat(activity.enabled).isTrue();
         Assertions.assertThat(installedScreen(activity)).isNotSameAs(screen);
         Assertions.assertThat(ShadowAlertDialog.getLatestAlertDialog()).isSameAs(reset);
-        Assertions.assertThat(ShadowToast.getTextOfLatestToast()).isEqualTo("Couldn't reset. Try again.");
+        Assertions.assertThat(ShadowToast.getTextOfLatestToast()).isEqualTo("Couldn't reset. Try again");
     }
 
     @Test

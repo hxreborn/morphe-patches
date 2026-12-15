@@ -35,7 +35,7 @@ val libraryViewModesPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Library view modes", "Lists books as Full, Brief, Thumbnails or Grid, picked from the library menu.")
+        registerReadEraPatch("Library view modes", "Lists books as Full, Brief, Thumbnails or Grid, picked from the library menu")
         val viewModeClass = ViewModeEnumFingerprint.classDef
         val savedViewMode = viewModeClass.fields.single {
             it.type == viewModeClass.type && AccessFlags.STATIC.isSet(it.accessFlags) &&

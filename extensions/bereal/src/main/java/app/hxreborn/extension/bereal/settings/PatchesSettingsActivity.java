@@ -179,7 +179,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     @Override
     protected String restartMessage() {
-        return "BeReal must restart to apply the change.";
+        return "BeReal must restart to apply the change";
     }
 
     @Override

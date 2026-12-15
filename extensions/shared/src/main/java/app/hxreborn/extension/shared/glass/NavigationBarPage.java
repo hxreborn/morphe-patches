@@ -50,7 +50,7 @@ public final class NavigationBarPage {
 
     public static final String SUMMARY = "Glass, labels and size";
 
-    private static final String NOTE = "Changes here apply after a restart. You will be asked once when you leave.";
+    private static final String NOTE = "Changes here apply after a restart. You will be asked once when you leave";
 
     private static final String GLASS_GROUP = "Glass";
 
@@ -58,7 +58,7 @@ public final class NavigationBarPage {
 
     private static final String LABELS_TITLE = "Show labels";
 
-    private static final String LABELS_DESCRIPTION = "Shows the tab names under the icons.";
+    private static final String LABELS_DESCRIPTION = "Shows the tab names under the icons";
 
     private static final String SELECTION_GROUP = "Selection";
 

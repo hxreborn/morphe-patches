@@ -91,7 +91,7 @@ final class BusinessChatSelection {
         }
         showDialog(new AlertDialog.Builder(this.activity, this.activity.dialogTheme()).setTitle(title())
             .setMessage(text("hx_viber_business_chats_failed",
-                    "Could not load business chats. Try again after opening Chats."))
+                    "Could not load business chats. Try again after opening Chats"))
             .setPositiveButton(text("hx_menu_ok", "OK"), null));
     }
 
@@ -102,7 +102,7 @@ final class BusinessChatSelection {
         }
         if (chats.isEmpty()) {
             showDialog(new AlertDialog.Builder(this.activity, this.activity.dialogTheme()).setTitle(title())
-                .setMessage(text("hx_viber_business_chats_empty", "No business chats yet."))
+                .setMessage(text("hx_viber_business_chats_empty", "No business chats yet"))
                 .setPositiveButton(text("hx_menu_ok", "OK"), null));
             return;
         }

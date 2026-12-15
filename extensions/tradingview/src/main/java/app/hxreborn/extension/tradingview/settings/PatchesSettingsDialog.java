@@ -93,7 +93,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
         configureRestart(activity.getApplicationInfo().loadLabel(activity.getPackageManager())
-                + " must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
+                + " must restart to apply the change", PatchSettings.LOG_TAG, this::restartApp);
         this.style = style;
         this.rows = rows;
         this.dialog = dialog();
@@ -137,9 +137,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSection(column, "Interface", interfaceCard);
         LinearLayout menuCard = this.rows.card();
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_MENU_ROWS)) {
-            addMenuRowSwitch(menuCard, REFER_ICON, "Hide Refer a friend", "Removes the Refer a friend row.",
+            addMenuRowSwitch(menuCard, REFER_ICON, "Hide Refer a friend", "Removes the Refer a friend row",
                     PatchSettings.HIDE_REFER_FRIEND);
-            addMenuRowSwitch(menuCard, RATE_ICON, "Hide Rate us", "Removes the Rate us row.",
+            addMenuRowSwitch(menuCard, RATE_ICON, "Hide Rate us", "Removes the Rate us row",
                     PatchSettings.HIDE_RATE_US);
             reportMenuRowsState();
         }

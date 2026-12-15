@@ -132,7 +132,7 @@ final class PatchCatalog {
                     DownloadWatermark.patchDescription(), PatchSettings.REMOVE_WATERMARK, RestartPolicy.LIVE);
         }
         if (DownloadFolder.isPatchIncluded()) {
-            group.addFolder("ic_folder", "Download folder", "Saves downloaded BeReals to this folder.",
+            group.addFolder("ic_folder", "Download folder", "Saves downloaded BeReals to this folder",
                     RestartPolicy.LIVE);
         }
         if (MemoriesBackup.isPatchIncluded()) {

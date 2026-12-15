@@ -276,7 +276,7 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
             }
             if (!saved) {
                 Toast
-                    .makeText(this, MenuStrings.text(this, "hx_menu_reset_failed", "Couldn't reset. Try again."),
+                    .makeText(this, MenuStrings.text(this, "hx_menu_reset_failed", "Couldn't reset. Try again"),
                             Toast.LENGTH_SHORT)
                     .show();
                 return;

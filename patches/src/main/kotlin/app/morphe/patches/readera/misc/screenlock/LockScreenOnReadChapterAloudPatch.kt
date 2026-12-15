@@ -60,6 +60,6 @@ val lockScreenOnReadChapterAloudPatch = patch(
 
     execute {
         mutableClassDefBy(EXTENSION_CLASS_DESCRIPTOR).methods.single { it.name == "applied" }.returnEarly(true)
-        registerReadEraPatch(PATCH_NAME, "Locks the phone when Read chapter aloud starts. The chapter keeps playing.")
+        registerReadEraPatch(PATCH_NAME, "Locks the phone when Read chapter aloud starts. The chapter keeps playing")
     }
 }

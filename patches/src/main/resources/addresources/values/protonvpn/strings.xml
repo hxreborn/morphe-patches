@@ -2,9 +2,9 @@
 <resources>
   <string name="hx_protonvpn_pause_button">Pause</string>
   <string name="hx_protonvpn_pause_title">Pause VPN</string>
-  <string name="hx_protonvpn_pause_hint">Tap a time to disconnect now. The VPN reconnects when it runs out.</string>
+  <string name="hx_protonvpn_pause_hint">Tap a time to disconnect now. The VPN reconnects when it runs out</string>
   <string name="hx_protonvpn_pause_default_title">Default pause</string>
-  <string name="hx_protonvpn_pause_default_hint">A tap on Pause disconnects for this time. Hold Pause to pick another.</string>
+  <string name="hx_protonvpn_pause_default_hint">A tap on Pause disconnects for this time. Hold Pause to pick another</string>
   <string name="hx_protonvpn_pause_default">Default</string>
   <string name="hx_protonvpn_pause_make_default">Make it the default</string>
   <string name="hx_protonvpn_pause_set">Set</string>

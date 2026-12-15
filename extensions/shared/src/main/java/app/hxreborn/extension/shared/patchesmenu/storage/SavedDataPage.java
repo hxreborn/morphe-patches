@@ -81,15 +81,15 @@ public final class SavedDataPage {
         column.setPadding(inset, 0, inset, style.dp(CONTENT_BOTTOM_PADDING_DP));
         LinearLayout backup = rows.card();
         rows.actionRow(backup, this.labels.exportIcon(), text("hx_menu_data_export", "Export database"),
-                text("hx_menu_data_export_summary", "Saves everything to a file you choose."), this::chooseExportFile);
+                text("hx_menu_data_export_summary", "Saves everything to a file you choose"), this::chooseExportFile);
         rows.actionRow(backup, this.labels.importIcon(), text("hx_menu_data_import", "Import database"),
-                text("hx_menu_data_import_summary", "Adds the entries of an exported file."), this::chooseImportFile);
+                text("hx_menu_data_import_summary", "Adds the entries of an exported file"), this::chooseImportFile);
         column.addView(rows.sectionHeader(text("hx_menu_data_backup", "Backup")));
         column.addView(backup);
         LinearLayout dangerZone = rows.card();
         this.size = rows.valueActionRow(dangerZone, this.labels.clearIcon(),
                 text("hx_menu_data_clear", "Clear database"),
-                text("hx_menu_data_clear_summary", "Deletes everything saved here."), this::confirmClear);
+                text("hx_menu_data_clear_summary", "Deletes everything saved here"), this::confirmClear);
         showSize();
         column.addView(rows.sectionHeader(text("hx_menu_data_danger_zone", "Danger zone")));
         column.addView(dangerZone);
@@ -119,15 +119,15 @@ public final class SavedDataPage {
 
     private void confirmClear() {
         this.menu.confirm(MenuConfirmation.action(this.activity, text("hx_menu_data_clear_question", "Clear database?"),
-                text("hx_menu_data_clear_message", "Deletes everything saved here. You can't undo this."),
+                text("hx_menu_data_clear_message", "Deletes everything saved here. You can't undo this"),
                 text("hx_menu_data_clear_confirm", "Clear"), this::clear));
     }
 
     private void clear() {
         boolean cleared = this.data.clear();
         showSize();
-        toast(cleared ? text("hx_menu_data_cleared", "Cleared.")
-                : text("hx_menu_data_clear_failed", "Couldn't clear. Try again."));
+        toast(cleared ? text("hx_menu_data_cleared", "Cleared")
+                : text("hx_menu_data_clear_failed", "Couldn't clear. Try again"));
     }
 
     private void chooseExportFile() {
@@ -141,10 +141,10 @@ public final class SavedDataPage {
     private void exportTo(Uri document) {
         try (OutputStream output = openOutput(document)) {
             this.data.exportTo(output);
-            toast(text("hx_menu_data_exported", "Exported."));
+            toast(text("hx_menu_data_exported", "Exported"));
         } catch (IOException | SecurityException ex) {
             Log.w(SettingsRows.LOG_TAG, "Saved data export failed", ex);
-            toast(text("hx_menu_data_export_failed", "Couldn't export. Try again."));
+            toast(text("hx_menu_data_export_failed", "Couldn't export. Try again"));
         }
     }
 
@@ -152,11 +152,11 @@ public final class SavedDataPage {
         try (InputStream input = openInput(document)) {
             int added = this.data.importFrom(input);
             showSize();
-            toast((added > 0) ? text("hx_menu_data_imported", "Added entries: %1$d.", added)
-                    : text("hx_menu_data_import_nothing", "Nothing new in this file."));
+            toast((added > 0) ? text("hx_menu_data_imported", "Added entries: %1$d", added)
+                    : text("hx_menu_data_import_nothing", "Nothing new in this file"));
         } catch (IOException | SecurityException ex) {
             Log.w(SettingsRows.LOG_TAG, "Saved data import failed");
-            toast(text("hx_menu_data_import_failed", "Couldn't import. Choose a file exported from this screen."));
+            toast(text("hx_menu_data_import_failed", "Couldn't import. Choose a file exported from this screen"));
         }
     }
 

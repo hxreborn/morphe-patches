@@ -102,15 +102,15 @@ public final class SummaryPanelTest {
 
     private static final String OPEN_SETTINGS = "Open hxreborn patches";
 
-    private static final String UNREACHABLE = "Could not reach the provider. Check your connection and the base URL.";
+    private static final String UNREACHABLE = "Could not reach the provider. Check your connection and the base URL";
 
-    private static final String TIMEOUT = "The provider took too long to answer.";
+    private static final String TIMEOUT = "The provider took too long to answer";
 
     private static final String NOT_CONFIGURED = "Set a base URL and a model first. Open Outlook settings, then "
-            + "hxreborn patches, then AI summary.";
+            + "hxreborn patches, then AI summary";
 
     private static final String KEY_UNREADABLE = "The saved API key can no longer be read on this device. Enter it "
-            + "again in hxreborn patches.";
+            + "again in hxreborn patches";
 
     private static final String PROTECTED = "This message is protected, so it is not sent to an AI provider.";
 
@@ -949,7 +949,7 @@ public final class SummaryPanelTest {
         givenPanel(message(BODY));
 
         // then
-        assertTrue(texts().contains("Could not find llm.example.invalid. Check the base URL."));
+        assertTrue(texts().contains("Could not find llm.example.invalid. Check the base URL"));
     }
 
     @Test
@@ -963,7 +963,7 @@ public final class SummaryPanelTest {
 
         // then
         assertTrue(texts()
-            .contains("The base URL must use https. Plain http works only for addresses on your own network."));
+            .contains("The base URL must use https. Plain http works only for addresses on your own network"));
     }
 
     @Test
@@ -1488,9 +1488,9 @@ public final class SummaryPanelTest {
         String minutes = strings.failure(ChatFixtures.rateLimited(429, "", 90), MODEL);
 
         // then
-        assertEquals("The provider is limiting requests. Retry in 1 second.", one);
-        assertEquals("The provider is limiting requests. Retry in 30 seconds.", many);
-        assertEquals("The provider is limiting requests. Retry in 2 minutes.", minutes);
+        assertEquals("The provider is limiting requests. Retry in 1 second", one);
+        assertEquals("The provider is limiting requests. Retry in 30 seconds", many);
+        assertEquals("The provider is limiting requests. Retry in 2 minutes", minutes);
     }
 
     private void givenProvider() {

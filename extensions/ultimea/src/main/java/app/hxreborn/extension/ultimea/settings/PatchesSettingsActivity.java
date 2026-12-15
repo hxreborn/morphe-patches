@@ -105,20 +105,20 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         if (AppliedPatches.removeDistractions()) {
             this.rows.patchSwitchRow(app, "hx_ultimea_ic_distractions", AppliedPatches.removeDistractionsName(),
-                    "Removes social and support entries.", PatchSettings.removeDistractions(),
+                    "Removes social and support entries", PatchSettings.removeDistractions(),
                     setting(PatchSettings.REMOVE_DISTRACTIONS, RestartPolicy.REQUIRED,
                             PatchSettings::removeDistractions),
                     (enabled) -> PatchSettings.setEnabled(PatchSettings.REMOVE_DISTRACTIONS, enabled));
         }
         if (AppliedPatches.removePopups()) {
             this.rows.patchSwitchRow(app, "hx_ultimea_ic_popups", AppliedPatches.removePopupsName(),
-                    "Removes promotions and ratings.", PatchSettings.removePopups(),
+                    "Removes promotions and ratings", PatchSettings.removePopups(),
                     setting(PatchSettings.REMOVE_POPUPS, RestartPolicy.REQUIRED, PatchSettings::removePopups),
                     (enabled) -> PatchSettings.setEnabled(PatchSettings.REMOVE_POPUPS, enabled));
         }
         if (AppliedPatches.stopFirmwareReminders()) {
             this.rows.patchSwitchRow(app, "hx_ultimea_ic_firmware", AppliedPatches.stopFirmwareRemindersName(),
-                    "Stops automatic update reminders.", PatchSettings.stopFirmwareReminders(),
+                    "Stops automatic update reminders", PatchSettings.stopFirmwareReminders(),
                     setting(PatchSettings.STOP_FIRMWARE_REMINDERS, RestartPolicy.REQUIRED,
                             PatchSettings::stopFirmwareReminders),
                     (enabled) -> PatchSettings.setEnabled(PatchSettings.STOP_FIRMWARE_REMINDERS, enabled));
@@ -189,7 +189,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected String restartMessage() {
-        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
+        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change";
     }
 
     public void showMenuDialog(AlertDialog.Builder builder) {

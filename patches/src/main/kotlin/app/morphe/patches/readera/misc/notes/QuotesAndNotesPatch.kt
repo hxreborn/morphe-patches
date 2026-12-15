@@ -122,7 +122,7 @@ val quotesAndNotesPatch = patch(
     )
 
     execute {
-        registerReadEraPatch("Quotes and notes section", "Adds a side menu page with quotes, bookmarks and reviews from every book.")
+        registerReadEraPatch("Quotes and notes section", "Adds a side menu page with quotes, bookmarks and reviews from every book")
         showDrawerItem(DRAWER_QUOTES_ITEM)
 
         DrawerNotesClickFingerprint.let {

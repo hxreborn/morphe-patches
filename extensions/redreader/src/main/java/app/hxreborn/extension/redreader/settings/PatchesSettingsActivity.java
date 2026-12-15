@@ -66,13 +66,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         input.setGravity(Gravity.TOP);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
                 | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        input.setHint("One rule per line. Use /expression/ for regex.");
+        input.setHint("One rule per line. Use /expression/ for regex");
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         content.setPadding(inset, 0, inset, 0);
         content.addView(
-                this.style.text("Matches ignore case. Subreddit names match exactly. Refresh the feed after saving.",
+                this.style.text("Matches ignore case. Subreddit names match exactly. Refresh the feed after saving",
                         SettingsStyle.BODY_SP, this.style.secondaryText, null));
         content.addView(input);
         AlertDialog dialog = new AlertDialog.Builder(this).setTitle(title)
@@ -138,7 +138,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected String restartMessage() {
-        return "RedReader must restart to apply the change.";
+        return "RedReader must restart to apply the change";
     }
 
     @Override
@@ -148,11 +148,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
         LinearLayout filters = this.rows.card();
-        addFilterRow(filters, TITLE_ICON, "Title keywords", "Filters posts with matching title words.",
+        addFilterRow(filters, TITLE_ICON, "Title keywords", "Filters posts with matching title words",
                 PatchSettings.TITLES_KEY);
-        addFilterRow(filters, SUBREDDIT_ICON, "Subreddit filters", "Filters posts from matching subreddits.",
+        addFilterRow(filters, SUBREDDIT_ICON, "Subreddit filters", "Filters posts from matching subreddits",
                 PatchSettings.SUBREDDITS_KEY);
-        addFilterRow(filters, FLAIR_ICON, "Post flair filters", "Filters posts with matching flair text.",
+        addFilterRow(filters, FLAIR_ICON, "Post flair filters", "Filters posts with matching flair text",
                 PatchSettings.FLAIRS_KEY);
         column.addView(this.rows.sectionHeader("Feed"));
         column.addView(filters);

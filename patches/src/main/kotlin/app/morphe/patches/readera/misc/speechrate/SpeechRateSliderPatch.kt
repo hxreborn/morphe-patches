@@ -41,7 +41,7 @@ val speechRateSliderPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Speech rate slider", "Sets Read aloud speed from 0.1x to 4x with a slider.")
+        registerReadEraPatch("Speech rate slider", "Sets Read aloud speed from 0.1x to 4x with a slider")
         val applyRate = ApplySpeechRateFingerprint.method
         val rateField = applyRate.implementation!!.instructions
             .first { it.opcode == Opcode.IGET && it.getReference<FieldReference>()?.type == "F" }

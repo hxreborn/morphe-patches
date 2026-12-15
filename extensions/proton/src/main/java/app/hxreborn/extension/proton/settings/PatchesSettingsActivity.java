@@ -72,7 +72,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     private static final int RAISED_DARK_SURFACE = 0xFF1C1C1E;
 
-    private static final String RESET_FAILED = "Couldn't reset. Try again.";
+    private static final String RESET_FAILED = "Couldn't reset. Try again";
 
     private int screenBackgroundColor;
 
@@ -155,7 +155,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     @Override
     protected String restartMessage() {
         CharSequence appName = getApplicationInfo().loadLabel(getPackageManager());
-        return appName + " must restart to apply the change.";
+        return appName + " must restart to apply the change";
     }
 
     @Override
@@ -212,7 +212,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
                     }));
             if (AmoledTheme.isEnabled()) {
                 appearanceRows.add(switchRow(PatchesIcons.BRIGHTNESS_MEDIUM, "Dim raised surfaces",
-                        "Dims bars, cards, banners and sheets.", AmoledTheme.isDimRaisedSurfacesEnabled(),
+                        "Dims bars, cards, banners and sheets", AmoledTheme.isDimRaisedSurfacesEnabled(),
                         setting(AmoledTheme.DIM_RAISED_SURFACES_KEY, RestartPolicy.REQUIRED,
                                 () -> PatchSettings.isEnabled(AmoledTheme.DIM_RAISED_SURFACES_KEY, false)),
                         (enabled) -> AmoledTheme.setDimRaisedSurfacesEnabled(enabled)));

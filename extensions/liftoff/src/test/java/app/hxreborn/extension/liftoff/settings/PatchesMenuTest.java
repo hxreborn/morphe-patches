@@ -216,7 +216,7 @@ public final class PatchesMenuTest {
         Assert.assertFalse(PatchSettings.areCustomizationsUnlocked());
         Assert.assertNotNull(text(confirmation.getWindow().getDecorView(), "Restart required"));
         Assert
-            .assertNotNull(text(confirmation.getWindow().getDecorView(), "Liftoff must restart to apply the change."));
+            .assertNotNull(text(confirmation.getWindow().getDecorView(), "Liftoff must restart to apply the change"));
         Assert.assertNotNull(text(confirmation.getWindow().getDecorView(), "Later"));
         Assert.assertNotNull(text(confirmation.getWindow().getDecorView(), "Restart"));
     }
@@ -299,7 +299,7 @@ public final class PatchesMenuTest {
         resetRow.performClick();
         Dialog reset = ShadowDialog.getLatestDialog();
         Assert.assertNotNull(text(reset.getWindow().getDecorView(), "Reset to defaults?"));
-        Assert.assertNotNull(text(reset.getWindow().getDecorView(), "Restores every switch to its default."));
+        Assert.assertNotNull(text(reset.getWindow().getDecorView(), "Restores every switch to its default"));
         Assert.assertNotNull(text(reset.getWindow().getDecorView(), "Cancel"));
 
         text(reset.getWindow().getDecorView(), "Reset").performClick();

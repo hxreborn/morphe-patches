@@ -123,7 +123,7 @@ public final class EditHistory {
         SavedDataLabels labels = new SavedDataLabels(
                 MenuStrings.text(activity, "hx_viber_edit_history_title", "Edit history"),
                 MenuStrings.text(activity, "hx_viber_edit_history_note",
-                        "Local SQLite database, outside Viber backups. Export writes unencrypted JSON."),
+                        "Local SQLite database, outside Viber backups. Export writes unencrypted JSON"),
                 ICON_PREFIX);
         new SavedDataPage(menu, new EditHistoryStore(activity), labels).open();
     }

@@ -229,7 +229,7 @@ public final class SplitTunnelingRuleEditorTest {
         });
 
         final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
-        assertNotNull(findText(decor, "No rule set."));
+        assertNotNull(findText(decor, "No rule set"));
         assertEquals(View.INVISIBLE, findText(decor, "View apps").getVisibility());
     }
 
@@ -337,7 +337,7 @@ public final class SplitTunnelingRuleEditorTest {
         });
         final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
 
-        assertNotNull(awaitText(decor, "No installed app matches."));
+        assertNotNull(awaitText(decor, "No installed app matches"));
         findText(decor, "Save").performClick();
 
         assertEquals(0, SplitTunnelingRuleSettings.matchCount());
@@ -367,8 +367,8 @@ public final class SplitTunnelingRuleEditorTest {
         });
         final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
 
-        assertNotNull(awaitText(decor, "Could not read installed apps."));
-        assertNull(findText(decor, "No installed app matches."));
+        assertNotNull(awaitText(decor, "Could not read installed apps"));
+        assertNull(findText(decor, "No installed app matches"));
         findText(decor, "Save").performClick();
 
         assertEquals(SplitTunnelingRuleSettings.UNKNOWN_MATCH_COUNT, SplitTunnelingRuleSettings.matchCount());
@@ -382,7 +382,7 @@ public final class SplitTunnelingRuleEditorTest {
         saveKeywordRule("bank");
 
         assertTrue(reconnectRequested());
-        assertEquals("Saved.", ShadowToast.getTextOfLatestToast());
+        assertEquals("Saved", ShadowToast.getTextOfLatestToast());
     }
 
     @Test
@@ -392,7 +392,7 @@ public final class SplitTunnelingRuleEditorTest {
         saveKeywordRule("bank");
 
         assertFalse(reconnectRequested());
-        assertEquals("Saved. Reconnect to apply.", ShadowToast.getTextOfLatestToast());
+        assertEquals("Saved. Reconnect to apply", ShadowToast.getTextOfLatestToast());
     }
 
     @Test
@@ -407,7 +407,7 @@ public final class SplitTunnelingRuleEditorTest {
         saveKeywordRule("bank");
 
         assertFalse(reconnectRequested());
-        assertEquals("Saved.", ShadowToast.getTextOfLatestToast());
+        assertEquals("Saved", ShadowToast.getTextOfLatestToast());
     }
 
     @Test
@@ -419,11 +419,11 @@ public final class SplitTunnelingRuleEditorTest {
         });
         final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
 
-        assertNotNull(awaitText(decor, "Could not read installed apps."));
+        assertNotNull(awaitText(decor, "Could not read installed apps"));
         findText(decor, "Save").performClick();
 
         assertFalse(reconnectRequested());
-        assertEquals("Saved. Reconnect to apply.", ShadowToast.getTextOfLatestToast());
+        assertEquals("Saved. Reconnect to apply", ShadowToast.getTextOfLatestToast());
     }
 
     @Test
@@ -438,7 +438,7 @@ public final class SplitTunnelingRuleEditorTest {
         findText(decor, "Save").performClick();
 
         assertFalse(reconnectRequested());
-        assertEquals("Saved. Reconnect to apply.", ShadowToast.getTextOfLatestToast());
+        assertEquals("Saved. Reconnect to apply", ShadowToast.getTextOfLatestToast());
     }
 
     private void saveKeywordRule(String keyword) throws InterruptedException {

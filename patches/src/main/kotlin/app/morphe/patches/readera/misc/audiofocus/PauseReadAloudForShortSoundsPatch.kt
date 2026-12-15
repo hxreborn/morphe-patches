@@ -28,7 +28,7 @@ val pauseReadAloudForShortSoundsPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Pause Read aloud for short sounds", "Pauses Read aloud during short sounds from other apps.")
+        registerReadEraPatch("Pause Read aloud for short sounds", "Pauses Read aloud during short sounds from other apps")
         val focusChange = AudioFocusChangeFingerprint.matchAll(1..1).single()
         val (_, pause, _, lowerVolume) = focusChange.instructionMatches
         val listener = lowerVolume.getInstruction<FiveRegisterInstruction>().registerC

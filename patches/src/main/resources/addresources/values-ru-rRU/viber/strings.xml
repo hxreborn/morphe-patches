@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="hx_viber_restart_message">Чтобы применить изменение, нужно перезапустить Viber.</string>
+  <string name="hx_viber_restart_message">Чтобы применить изменение, нужно перезапустить Viber</string>
   <string name="hx_viber_section_chats">Чаты</string>
   <string name="hx_viber_section_folders">Папки</string>
   <string name="hx_viber_section_ads">Реклама</string>
@@ -8,11 +8,11 @@
   <string name="hx_viber_section_privacy">Конфиденциальность</string>
   <string name="hx_viber_section_app">Приложение</string>
   <string name="hx_viber_business_chats">Бизнес-чаты</string>
-  <string name="hx_viber_business_chats_summary">Выберите чаты, которые будут скрываться после прочтения.</string>
+  <string name="hx_viber_business_chats_summary">Выберите чаты, которые будут скрываться после прочтения</string>
   <string name="hx_viber_business_chats_selection">Фильтр прочитанных бизнес-чатов</string>
-  <string name="hx_viber_business_chats_empty">Бизнес-чатов пока нет.</string>
-  <string name="hx_viber_business_chats_failed">Не удалось загрузить бизнес-чаты. Откройте Чаты и попробуйте ещё раз.</string>
-  <string name="hx_viber_start_folder_empty">Откройте Чаты, чтобы загрузить папки, и попробуйте ещё раз.</string>
+  <string name="hx_viber_business_chats_empty">Бизнес-чатов пока нет</string>
+  <string name="hx_viber_business_chats_failed">Не удалось загрузить бизнес-чаты. Откройте Чаты и попробуйте ещё раз</string>
+  <string name="hx_viber_start_folder_empty">Откройте Чаты, чтобы загрузить папки, и попробуйте ещё раз</string>
   <string name="hx_viber_edit_history_title">История изменений</string>
   <string name="hx_viber_edit_history_original">Оригинал</string>
   <string name="hx_viber_edit_history_edited">Изменено</string>
@@ -83,8 +83,8 @@
   <string name="hx_patch_description_spoof_signature">Позволяет приложению отправлять и получать сообщения и получать push-токен.</string>
   <string name="hx_patch_description_start_folder">Открывает чаты в выбранной папке.</string>
   <string name="hx_patch_description_unfiled_chats">Добавляет вкладку для чатов, которые не входят в ваши папки.</string>
-  <string name="hx_viber_edit_history_summary">Экспортирует, импортирует или удаляет сохранённые версии.</string>
-  <string name="hx_viber_edit_history_note">Локальная база данных SQLite, вне резервных копий Viber. Экспорт создаёт незашифрованный JSON.</string>
+  <string name="hx_viber_edit_history_summary">Экспортирует, импортирует или удаляет сохранённые версии</string>
+  <string name="hx_viber_edit_history_note">Локальная база данных SQLite, вне резервных копий Viber. Экспорт создаёт незашифрованный JSON</string>
   <string name="hx_viber_tab_calls">Вызовы</string>
   <string name="hx_viber_tab_chatgpt">ChatGPT</string>
   <string name="hx_viber_tab_explore">Интересное</string>

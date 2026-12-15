@@ -165,7 +165,7 @@ final class SplitTunnelingRuleEditor {
         content.setFocusableInTouchMode(true);
         content.requestFocus();
         content.addView(bodyText("Apps that match follow the mode set in Split tunneling, next to the apps you pick. "
-                + "Reconnect to apply a change.", this.textWeakColor), matchWidth());
+                + "Reconnect to apply a change", this.textWeakColor), matchWidth());
 
         final Set<SplitTunnelingCategory> savedCategories = SplitTunnelingRuleSettings.categories();
         for (SplitTunnelingCategory category : SplitTunnelingCategory.values()) {
@@ -306,17 +306,17 @@ final class SplitTunnelingRuleEditor {
         final List<String> keywords = SplitTunnelingRuleSettings.split(this.keywordInput.getText().toString());
         this.matchedApps = Collections.emptyList();
         if (selectedCategories.isEmpty() && keywords.isEmpty()) {
-            showPreview("No rule set.");
+            showPreview("No rule set");
             return;
         }
         if (this.installedApps == null) {
-            showPreview(this.installedAppsUnreadable ? "Could not read installed apps." : "");
+            showPreview(this.installedAppsUnreadable ? "Could not read installed apps" : "");
             return;
         }
 
         this.matchedApps = new SplitTunnelingRuleMatcher(selectedCategories, keywords).select(this.installedApps);
         if (this.matchedApps.isEmpty()) {
-            showPreview("No installed app matches.");
+            showPreview("No installed app matches");
         } else {
             showPreview(appCount(this.matchedApps.size()) + ((this.matchedApps.size() == 1) ? " matches" : " match"));
         }
@@ -349,7 +349,7 @@ final class SplitTunnelingRuleEditor {
                 && (!previousMatchesKnown || !previousMatches.equals(SplitTunnelingRuleSettings.matchedApps()));
         final boolean reconnectRequested = matchesChanged && SplitTunnelingReconnect.requestReconnect();
         final boolean reconnectNeeded = !matchesKnown || (matchesChanged && !reconnectRequested);
-        Toast.makeText(this.activity, reconnectNeeded ? "Saved. Reconnect to apply." : "Saved.", Toast.LENGTH_SHORT)
+        Toast.makeText(this.activity, reconnectNeeded ? "Saved. Reconnect to apply" : "Saved", Toast.LENGTH_SHORT)
             .show();
         dismissDialog();
         this.onSettingChanged.run();

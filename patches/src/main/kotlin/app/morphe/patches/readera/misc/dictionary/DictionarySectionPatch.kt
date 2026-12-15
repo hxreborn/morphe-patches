@@ -25,7 +25,7 @@ val dictionarySectionPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Dictionary section", "Adds a side menu page with the words saved from every book.")
+        registerReadEraPatch("Dictionary section", "Adds a side menu page with the words saved from every book")
         showDrawerItem(DRAWER_DICTIONARY_ITEM)
     }
 }

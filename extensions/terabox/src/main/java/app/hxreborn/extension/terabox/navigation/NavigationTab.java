@@ -55,7 +55,7 @@ public enum NavigationTab {
     }
 
     public String description() {
-        return "Removes " + this.label + " from the bottom bar.";
+        return "Removes " + this.label + " from the bottom bar";
     }
 
     public boolean isHidden() {

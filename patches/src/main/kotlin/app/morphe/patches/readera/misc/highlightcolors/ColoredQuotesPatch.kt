@@ -38,7 +38,7 @@ val coloredQuotesPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Colored quotes", "Saves selected text as a quote in one of five colors.")
+        registerReadEraPatch("Colored quotes", "Saves selected text as a quote in one of five colors")
         val prefs = highlightColorPrefs()
         val (_, _, defaultColorRead, _) = QuoteColorIconFingerprint.instructionMatches
         val defaultColorField = defaultColorRead.instruction.getReference<FieldReference>()!!

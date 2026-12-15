@@ -133,7 +133,7 @@ val searchBookmarksAndQuotesPatch = patch(
     execute {
         registerReadEraPatch(
             "Search bookmarks and quotes",
-            "Adds a search field to the Bookmarks and Quotes tabs inside a book.",
+            "Adds a search field to the Bookmarks and Quotes tabs inside a book",
         )
         val searchView = classDefByOrNull(SEARCH_VIEW)
             ?.takeIf { view -> view.methods.map { it.name }.containsAll(SEARCH_VIEW_METHODS) }

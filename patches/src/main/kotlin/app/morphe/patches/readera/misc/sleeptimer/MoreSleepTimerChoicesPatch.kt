@@ -61,7 +61,7 @@ val moreSleepTimerChoicesPatch = patch(
     execute {
         registerReadEraPatch(
             "More sleep timer choices",
-            "Adds 5 and 10 minute timers, plus Own value for 1 to 60 minutes.",
+            "Adds 5 and 10 minute timers, plus Own value for 1 to 60 minutes",
         )
         val timer = SleepTimerChoicesFingerprint.matchAll(1..1).single()
         val (_, _, _, _, choicesWrite) = timer.instructionMatches

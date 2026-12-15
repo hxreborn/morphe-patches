@@ -25,7 +25,7 @@ val backgroundListeningPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Background listening", "Keeps Read aloud playing after switching apps or turning the screen off.")
+        registerReadEraPatch("Background listening", "Keeps Read aloud playing after switching apps or turning the screen off")
         SpeechPingFingerprint.let {
             val pauseStart = it.instructionMatches[SPEECH_PAUSE_EVENT_MATCH].index
             val pauseReturn = it.instructionMatches[SPEECH_PAUSE_RETURN_MATCH].index

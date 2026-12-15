@@ -132,12 +132,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private String settingDescription() {
-        return "Makes dark surfaces pure black.";
+        return "Makes dark surfaces pure black";
     }
 
     @Override
     protected String restartMessage() {
-        return "µTorrent must restart to apply the change.";
+        return "µTorrent must restart to apply the change";
     }
 
     private static String premiumPatchName() {

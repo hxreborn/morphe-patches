@@ -76,7 +76,7 @@ public final class SpeechFilterSettings {
         editor.setText(this.preferences.getString(OMITTED_TEXT, SpeechTextFilter.DEFAULT_CONFIGURATION));
         new AlertDialog.Builder(this.context).setTitle(TITLE)
             .setMessage("One word, phrase or symbol per line. A word matches only as a whole word, in any case. "
-                    + "An empty list reads everything.")
+                    + "An empty list reads everything")
             .setView(inset(editor))
             .setPositiveButton("Save", (dialog, which) -> {
                 this.preferences.edit().putString(OMITTED_TEXT, editor.getText().toString()).apply();

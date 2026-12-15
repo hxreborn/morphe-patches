@@ -81,7 +81,7 @@ public final class SavedDataPageTest {
         // then
         Assert.assertEquals(0, this.data.sizeBytes());
         Assert.assertNotNull(shown(Formatter.formatShortFileSize(this.activity, 0)));
-        Assert.assertEquals("Cleared.", ShadowToast.getTextOfLatestToast());
+        Assert.assertEquals("Cleared", ShadowToast.getTextOfLatestToast());
     }
 
     @Test

@@ -230,7 +230,7 @@ public final class ChangelogPageTest {
         page.show(loaded(Collections.<ChangelogRelease>emptyList()));
 
         Assertions.assertThat(AboutFixtures.visibleTexts(page))
-            .containsExactly("No changes for Pepper in the last releases read.", ChangelogPage.FOOTER);
+            .containsExactly("No changes for Pepper in the last releases read", ChangelogPage.FOOTER);
     }
 
     @Test
@@ -240,7 +240,7 @@ public final class ChangelogPageTest {
         page.show(status(ChangelogStatus.FAILED));
 
         Assertions.assertThat(AboutFixtures.visibleTexts(page))
-            .containsExactly("Couldn't load the changelog. Tap to try again.", ChangelogPage.FOOTER);
+            .containsExactly("Couldn't load the changelog. Tap to try again", ChangelogPage.FOOTER);
         Assertions.assertThat(AboutFixtures.clickableWithText(page, ChangelogPage.FAILED)).isNotNull();
     }
 

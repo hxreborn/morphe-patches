@@ -63,7 +63,7 @@ public final class PatchesSettingsActivity
     private static final String HIGHLIGHT_MENU_ICON = "ic_palette";
 
     private static final String RESET_DESCRIPTION = "Turns footnotes and header skipping back on, the screen lock "
-            + "off, and the theme, accent and spoken sentence color back to their defaults.";
+            + "off, and the theme, accent and spoken sentence color back to their defaults";
 
     private SettingsStyle style;
 
@@ -326,7 +326,7 @@ public final class PatchesSettingsActivity
 
     @Override
     protected String restartMessage() {
-        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
+        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change";
     }
 
     @Override

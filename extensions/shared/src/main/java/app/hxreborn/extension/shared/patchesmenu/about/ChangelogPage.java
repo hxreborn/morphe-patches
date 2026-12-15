@@ -49,7 +49,7 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
 
     static final String LOADING_DESCRIPTION = "Loading the changelog";
 
-    static final String FAILED = "Couldn't load the changelog. Tap to try again.";
+    static final String FAILED = "Couldn't load the changelog. Tap to try again";
 
     static final String FOOTER = "See all releases on GitHub";
 
@@ -259,7 +259,7 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
 
     private View emptyMessage() {
         TextView message = this.style.text(this.content.text("hx_menu_no_changes",
-                "No changes for %1$s in the last releases read.", this.content.appName), MESSAGE_SP,
+                "No changes for %1$s in the last releases read", this.content.appName), MESSAGE_SP,
                 this.style.secondaryText, null);
         message.setGravity(Gravity.CENTER);
         int padding = this.style.dp(MESSAGE_PADDING_DP);

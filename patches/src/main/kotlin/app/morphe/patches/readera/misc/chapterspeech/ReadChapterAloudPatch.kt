@@ -75,7 +75,7 @@ val readChapterAloudPatch = patch(
     )
 
     execute {
-        registerReadEraPatch("Read chapter aloud", "Long-press a chapter in Contents to read only that chapter aloud.")
+        registerReadEraPatch("Read chapter aloud", "Long-press a chapter in Contents to read only that chapter aloud")
         val click = ContentsRowClickFingerprint.matchAll(1..1).single()
         val clickMatches = click.instructionMatches
         val (payloadCall, _, entryCast, activityRead, activityCall) = clickMatches

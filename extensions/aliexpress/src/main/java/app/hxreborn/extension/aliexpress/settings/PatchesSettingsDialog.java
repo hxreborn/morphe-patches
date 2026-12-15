@@ -71,7 +71,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     PatchesSettingsDialog(Activity activity, TextView nativeTitle) {
         super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
-        configureRestart("AliExpress must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
+        configureRestart("AliExpress must restart to apply the change", PatchSettings.LOG_TAG, this::restartApp);
         this.style = new SettingsStyle(activity, nativeTitle);
         this.rows = new SettingsRows(activity, this.style);
         this.dialog = dialog();
@@ -222,7 +222,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         this.rows.switchRow(card, "hx_aliexpress_ic_deals",
                 MenuStrings.text(this.activity, "hx_aliexpress_hide_super_deals", "Hide SuperDeals"),
                 MenuStrings.text(this.activity, "hx_aliexpress_hide_super_deals_summary",
-                        "Hides the SuperDeals tile on Home."),
+                        "Hides the SuperDeals tile on Home"),
                 PatchSettings.isEnabled(key), setting(key, RestartPolicy.LIVE, () -> PatchSettings.isEnabled(key)),
                 (checked) -> PatchSettings.setEnabled(key, checked));
     }

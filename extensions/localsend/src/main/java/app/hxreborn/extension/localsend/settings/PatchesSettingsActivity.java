@@ -118,7 +118,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         int minutes = PatchSettings.sessionMinutes(this);
         this.rows.choiceRow(card, "hx_localsend_ic_timer", text("hx_localsend_menu_receive_time", "Receive time"),
-                text("hx_localsend_menu_receive_time_summary", "How long one tap on the tile keeps receiving."),
+                text("hx_localsend_menu_receive_time_summary", "How long one tap on the tile keeps receiving"),
                 minutesLabel(minutes),
                 setting(PatchSettings.SESSION_MINUTES, RestartPolicy.LIVE, () -> PatchSettings.sessionMinutes(this)),
                 this::chooseSessionLength);
@@ -150,14 +150,14 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         this.rows.switchRow(card, "hx_localsend_ic_text",
                 text("hx_localsend_menu_selection_entry", "Selection menu entry"),
                 text("hx_localsend_menu_selection_entry_description",
-                        "Adds Send with LocalSend to the text selection menu."),
+                        "Adds Send with LocalSend to the text selection menu"),
                 PatchSettings.sendSelectionEntry(this), setting(PatchSettings.SEND_SELECTION_ENTRY, RestartPolicy.LIVE,
                         () -> PatchSettings.sendSelectionEntry(this)),
                 this::setSelectionEntry);
         this.rows.switchRow(card, "hx_localsend_ic_clipboard",
                 text("hx_localsend_menu_clipboard_shortcut", "Clipboard shortcut"),
                 text("hx_localsend_menu_clipboard_shortcut_description",
-                        "Lets the Send clipboard shortcut on the app icon send what you copied."),
+                        "Lets the Send clipboard shortcut on the app icon send what you copied"),
                 PatchSettings.sendClipboardShortcut(this),
                 setting(PatchSettings.SEND_CLIPBOARD_SHORTCUT, RestartPolicy.LIVE,
                         () -> PatchSettings.sendClipboardShortcut(this)),
@@ -168,7 +168,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         this.rows.pageRow(card, "hx_localsend_ic_network",
                 text("hx_localsend_menu_network", "Show all network addresses"),
                 text("hx_localsend_menu_network_description",
-                        "Shows this device's addresses with their port and network names."),
+                        "Shows this device's addresses with their port and network names"),
                 () -> startActivity(new Intent().setClassName(this, NETWORK_ACTIVITY)));
     }
 
@@ -176,7 +176,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         this.rows.pageRow(card, "hx_localsend_ic_hotspot",
                 text("hx_localsend_menu_hotspot", "Share over hotspot"),
                 text("hx_localsend_menu_hotspot_description",
-                        "Starts a hotspot and shows a code the other device scans to join."),
+                        "Starts a hotspot and shows a code the other device scans to join"),
                 () -> startActivity(new Intent().setClassName(this, HOTSPOT_ACTIVITY)));
     }
 
@@ -277,7 +277,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected String restartMessage() {
-        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
+        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change";
     }
 
 }

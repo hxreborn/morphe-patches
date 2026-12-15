@@ -55,7 +55,7 @@ val copyWithSourcePatch = patch(
     )
 
     execute {
-        registerReadEraPatch("Copy with source", "Copies selected text with the book title and author.")
+        registerReadEraPatch("Copy with source", "Copies selected text with the book title and author")
         val clipboard = ClipboardCopyFingerprint.matchAll(1..1).single().originalMethod
         val copyMatches = selectionCopyFingerprint(clipboard).matchAll(1..1).single().instructionMatches
         val toastMessage = copyMatches[SELECTION_COPY_TOAST_MESSAGE_MATCH]

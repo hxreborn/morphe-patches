@@ -140,7 +140,7 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
         String message = this.restartMessage;
         if (message == null) {
             message = this.activity.getApplicationInfo().loadLabel(this.activity.getPackageManager())
-                    + " must restart to apply the change.";
+                    + " must restart to apply the change";
         }
         showConfirmation(MenuConfirmation.restart(this.activity, message, prompt));
     }

@@ -51,7 +51,7 @@ val readAloudNotificationControlsPatch = patch(
     execute {
         registerReadEraPatch(
             "Read aloud notification controls",
-            "Adds Stop, Previous, Next and a sleep timer button to the Read aloud notification.",
+            "Adds Stop, Previous, Next and a sleep timer button to the Read aloud notification",
         )
         copyResources("readera", ResourceGroup("drawable", *sleepTimerIcons.toTypedArray()))
         val notification = SpeechNotificationFingerprint.matchAll(1..1).single()

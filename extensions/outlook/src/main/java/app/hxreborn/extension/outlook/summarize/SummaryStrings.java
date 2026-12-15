@@ -204,7 +204,7 @@ public final class SummaryStrings {
 
     String notConfigured() {
         return text("hx_outlook_summarize_not_configured",
-                "Set a base URL and a model first. Open Outlook settings, then hxreborn patches, then AI summary.");
+                "Set a base URL and a model first. Open Outlook settings, then hxreborn patches, then AI summary");
     }
 
     public String failure(ChatReply reply, String model) {
@@ -213,53 +213,53 @@ public final class SummaryStrings {
                 return notConfigured();
             case INVALID_URL:
                 return text("hx_outlook_summarize_invalid_url",
-                        "The base URL is not a valid web address. Check it in hxreborn patches.");
+                        "The base URL is not a valid web address. Check it in hxreborn patches");
             case CLEARTEXT_NOT_ALLOWED:
                 return baseUrlCleartext();
             case REDIRECT:
                 return text("hx_outlook_summarize_redirect",
-                        "The base URL redirects to another address. Enter the final address in hxreborn patches.");
+                        "The base URL redirects to another address. Enter the final address in hxreborn patches");
             case KEY_UNREADABLE:
                 return text("hx_outlook_summarize_key_unreadable",
-                        "The saved API key can no longer be read on this device. Enter it again in hxreborn patches.");
+                        "The saved API key can no longer be read on this device. Enter it again in hxreborn patches");
             case INVALID_KEY:
                 return text("hx_outlook_summarize_invalid_key",
                         "The saved API key has characters that a key cannot contain. Enter it again in hxreborn "
-                                + "patches.");
+                                + "patches");
             case KEY_REQUIRED:
                 return text("hx_outlook_summarize_key_required",
-                        "This provider needs an API key. Enter one for this address.");
+                        "This provider needs an API key. Enter one for this address");
             case UNAUTHORIZED:
                 return text("hx_outlook_summarize_unauthorized",
-                        "The provider rejected the API key. Check it in hxreborn patches.");
+                        "The provider rejected the API key. Check it in hxreborn patches");
             case FORBIDDEN:
-                return text("hx_outlook_summarize_forbidden", "The API key has no access to this model or endpoint.");
+                return text("hx_outlook_summarize_forbidden", "The API key has no access to this model or endpoint");
             case NO_CREDIT:
                 return text("hx_outlook_summarize_no_credit",
-                        "The provider reports no credit left. Check billing with the provider.");
+                        "The provider reports no credit left. Check billing with the provider");
             case RATE_LIMITED:
                 return rateLimited(reply.retryAfterSeconds());
             case NOT_FOUND:
                 return text("hx_outlook_summarize_not_found",
-                        "The provider has no model named %1$s, or the base URL is wrong.", model);
+                        "The provider has no model named %1$s, or the base URL is wrong", model);
             case TIMEOUT:
-                return text("hx_outlook_summarize_timeout", "The provider took too long to answer.");
+                return text("hx_outlook_summarize_timeout", "The provider took too long to answer");
             case UNREACHABLE:
                 return text("hx_outlook_summarize_unreachable",
-                        "Could not reach the provider. Check your connection and the base URL.");
+                        "Could not reach the provider. Check your connection and the base URL");
             case HOST_NOT_FOUND:
-                return text("hx_outlook_summarize_host_not_found", "Could not find %1$s. Check the base URL.",
+                return text("hx_outlook_summarize_host_not_found", "Could not find %1$s. Check the base URL",
                         reply.unresolvedHost());
             case TOO_LARGE:
-                return text("hx_outlook_summarize_too_large", "The answer was too large to show.");
+                return text("hx_outlook_summarize_too_large", "The answer was too large to show");
             case MALFORMED_REPLY:
                 return text("hx_outlook_summarize_malformed",
-                        "The base URL did not answer like an OpenAI-compatible API.");
+                        "The base URL did not answer like an OpenAI-compatible API");
             case OUT_OF_TOKENS:
                 return text("hx_outlook_summarize_out_of_tokens",
-                        "The model used its whole output budget before answering.");
+                        "The model used its whole output budget before answering");
             case EMPTY_REPLY:
-                return text("hx_outlook_summarize_empty_reply", "The provider sent an empty answer.");
+                return text("hx_outlook_summarize_empty_reply", "The provider sent an empty answer");
             case PROVIDER_ERROR:
                 return providerError(reply);
             default:
@@ -273,7 +273,7 @@ public final class SummaryStrings {
 
     String onThisDeviceHint() {
         return text("hx_outlook_ai_provider_local_hint",
-                "localhost means this phone. For a server on a computer, use its network address.");
+                "localhost means this phone. For a server on a computer, use its network address");
     }
 
     public String custom() {
@@ -286,11 +286,11 @@ public final class SummaryStrings {
 
     String baseUrlSummary() {
         return text("hx_outlook_ai_base_url_summary",
-                "Messages are sent to this address. Use the address of your provider's OpenAI-compatible API.");
+                "Messages are sent to this address. Use the address of your provider's OpenAI-compatible API");
     }
 
     public String baseUrlInvalid() {
-        return text("hx_outlook_ai_base_url_invalid", "This address is not valid. Check it for typos.");
+        return text("hx_outlook_ai_base_url_invalid", "This address is not valid. Check it for typos");
     }
 
     String baseUrlHint() {
@@ -298,7 +298,7 @@ public final class SummaryStrings {
     }
 
     String baseUrlFailed() {
-        return text("hx_outlook_ai_base_url_failed", "Could not save the base URL.");
+        return text("hx_outlook_ai_base_url_failed", "Could not save the base URL");
     }
 
     public String modelTitle() {
@@ -308,11 +308,11 @@ public final class SummaryStrings {
     String modelSummary() {
         return text("hx_outlook_ai_model_summary",
                 "The AI model that writes the summary. Enter its name exactly as your provider lists it, or pick it "
-                        + "from the provider's list.");
+                        + "from the provider's list");
     }
 
     String modelFailed() {
-        return text("hx_outlook_ai_model_failed", "Could not save the model.");
+        return text("hx_outlook_ai_model_failed", "Could not save the model");
     }
 
     public String apiKeyTitle() {
@@ -322,42 +322,42 @@ public final class SummaryStrings {
     String apiKeySummary() {
         return text("hx_outlook_ai_api_key_summary",
                 "Your secret key from the provider. It is stored encrypted on this device and sent only to the base "
-                        + "URL.");
+                        + "URL");
     }
 
     String apiKeyMessage() {
-        return text("hx_outlook_ai_api_key_message", "Leave it empty to keep the saved key.");
+        return text("hx_outlook_ai_api_key_message", "Leave it empty to keep the saved key");
     }
 
     String apiKeyFailed() {
-        return text("hx_outlook_ai_api_key_failed", "Could not store the API key on this device.");
+        return text("hx_outlook_ai_api_key_failed", "Could not store the API key on this device");
     }
 
     String apiKeyInvalid() {
         return text("hx_outlook_ai_api_key_invalid",
-                "The key has characters that an API key cannot contain. Nothing was saved.");
+                "The key has characters that an API key cannot contain. Nothing was saved");
     }
 
     String apiKeyUnreadableFor(String host) {
         return text("hx_outlook_ai_api_key_unreadable_for",
-                "The key saved for %1$s can no longer be read on this device. Enter it again.", host);
+                "The key saved for %1$s can no longer be read on this device. Enter it again", host);
     }
 
     public String baseUrlFirst() {
-        return text("hx_outlook_ai_base_url_first", "A key belongs to one base URL. Set the base URL first.");
+        return text("hx_outlook_ai_base_url_first", "A key belongs to one base URL. Set the base URL first");
     }
 
     String baseUrlHasKey(String host) {
-        return text("hx_outlook_ai_base_url_has_key", "A key is already saved for %1$s.", host);
+        return text("hx_outlook_ai_base_url_has_key", "A key is already saved for %1$s", host);
     }
 
     String baseUrlNoKey(String host) {
-        return text("hx_outlook_ai_base_url_no_key", "No key is saved for %1$s yet.", host);
+        return text("hx_outlook_ai_base_url_no_key", "No key is saved for %1$s yet", host);
     }
 
     String baseUrlKeyUnreadable(String host) {
         return text("hx_outlook_ai_base_url_key_unreadable",
-                "The key saved for %1$s can no longer be read. Enter it again.", host);
+                "The key saved for %1$s can no longer be read. Enter it again", host);
     }
 
     public String pickModelTitle() {
@@ -369,12 +369,12 @@ public final class SummaryStrings {
     }
 
     public String noModels() {
-        return text("hx_outlook_ai_model_none", "The provider listed no models.");
+        return text("hx_outlook_ai_model_none", "The provider listed no models");
     }
 
     public String modelsNotListed() {
         return text("hx_outlook_ai_model_not_listed",
-                "The provider does not list its models here. Type the model name instead.");
+                "The provider does not list its models here. Type the model name instead");
     }
 
     String systemPromptTitle() {
@@ -384,7 +384,7 @@ public final class SummaryStrings {
     String systemPromptMessage() {
         return text("hx_outlook_ai_system_prompt_message",
                 "Tells the AI how to write summaries. Your custom instructions and the email safety rules are "
-                        + "always added after it.");
+                        + "always added after it");
     }
 
     String systemPromptDefault() {
@@ -392,7 +392,7 @@ public final class SummaryStrings {
     }
 
     String systemPromptFailed() {
-        return text("hx_outlook_ai_system_prompt_failed", "Could not save the system prompt.");
+        return text("hx_outlook_ai_system_prompt_failed", "Could not save the system prompt");
     }
 
     public String resetToDefault() {
@@ -406,15 +406,15 @@ public final class SummaryStrings {
     String instructionsSummary() {
         return text("hx_outlook_ai_instructions_summary",
                 "Extra directions for the AI, such as the language or length of the answer. They apply to every "
-                        + "summary and follow-up.");
+                        + "summary and follow-up");
     }
 
     String instructionsMessage() {
-        return text("hx_outlook_ai_instructions_message", "Leave it empty to turn them off.");
+        return text("hx_outlook_ai_instructions_message", "Leave it empty to turn them off");
     }
 
     String instructionsFailed() {
-        return text("hx_outlook_ai_instructions_failed", "Could not save the custom instructions.");
+        return text("hx_outlook_ai_instructions_failed", "Could not save the custom instructions");
     }
 
     public String testTitle() {
@@ -423,7 +423,7 @@ public final class SummaryStrings {
 
     String testSummary() {
         return text("hx_outlook_ai_test_summary",
-                "Checks the base URL, API key and model without using tokens. A real test message is optional.");
+                "Checks the base URL, API key and model without using tokens. A real test message is optional");
     }
 
     public String testCheckTitle() {
@@ -483,7 +483,7 @@ public final class SummaryStrings {
     }
 
     public String testModelMissingHint() {
-        return text("hx_outlook_ai_test_model_missing_hint", "Check the model name.");
+        return text("hx_outlook_ai_test_model_missing_hint", "Check the model name");
     }
 
     public String testModelBeyondList(int limit) {
@@ -491,7 +491,7 @@ public final class SummaryStrings {
     }
 
     public String testModelNotSetHint() {
-        return text("hx_outlook_ai_test_model_not_set_hint", "Pick a model or type its name.");
+        return text("hx_outlook_ai_test_model_not_set_hint", "Pick a model or type its name");
     }
 
     public String testNoModelList() {
@@ -512,7 +512,7 @@ public final class SummaryStrings {
     }
 
     public String testMessageCost() {
-        return text("hx_outlook_ai_test_message_cost", "Uses a few tokens from your provider.");
+        return text("hx_outlook_ai_test_message_cost", "Uses a few tokens from your provider");
     }
 
     public String testSendAgain() {
@@ -528,7 +528,7 @@ public final class SummaryStrings {
     }
 
     public String testTruncated(int shownChars, int totalChars) {
-        return text("hx_outlook_ai_test_truncated", "Truncated. Showing the first %1$d of %2$d characters.", shownChars,
+        return text("hx_outlook_ai_test_truncated", "Truncated. Showing the first %1$d of %2$d characters", shownChars,
                 totalChars);
     }
 
@@ -537,7 +537,7 @@ public final class SummaryStrings {
                 "The sender, subject and text of the message, your follow-up questions, your quick prompts and "
                         + "your custom instructions are sent only to the base URL you set. The API key is stored "
                         + "encrypted on this device. Summaries and answers for your last 50 messages are saved on "
-                        + "this device.");
+                        + "this device");
     }
 
     public String notSet() {
@@ -553,15 +553,15 @@ public final class SummaryStrings {
     }
 
     String pageNotSetUp() {
-        return text("hx_outlook_ai_page_not_set_up", "On. Choose a provider and a model to start.");
+        return text("hx_outlook_ai_page_not_set_up", "On. Choose a provider and a model to start");
     }
 
     String pageOn(String model, String provider) {
-        return text("hx_outlook_ai_page_on", "On. Uses %1$s on %2$s.", model, provider);
+        return text("hx_outlook_ai_page_on", "On. Uses %1$s on %2$s", model, provider);
     }
 
     String switchSummary() {
-        return text("hx_outlook_ai_switch_summary", "Adds Summarize with AI to the three-dot menu of each email.");
+        return text("hx_outlook_ai_switch_summary", "Adds Summarize with AI to the three-dot menu of each email");
     }
 
     public String apiKeyRemove() {
@@ -574,17 +574,17 @@ public final class SummaryStrings {
 
     public String baseUrlAddsPath() {
         return text("hx_outlook_ai_base_url_adds_path",
-                "Enter the address without /chat/completions. The app adds it to each request.");
+                "Enter the address without /chat/completions. The app adds it to each request");
     }
 
     public String instructionsHint() {
         return text("hx_outlook_ai_instructions_hint",
-                "For example: Answer in Japanese. Keep it under five bullet points.");
+                "For example: Answer in Japanese. Keep it under five bullet points");
     }
 
     public String baseUrlCleartext() {
         return text("hx_outlook_summarize_cleartext",
-                "The base URL must use https. Plain http works only for addresses on your own network.");
+                "The base URL must use https. Plain http works only for addresses on your own network");
     }
 
     public String baseUrlUsePreset(String baseUrl) {
@@ -592,15 +592,15 @@ public final class SummaryStrings {
     }
 
     public String baseUrlNeedsScheme() {
-        return text("hx_outlook_ai_base_url_needs_scheme", "Must start with https://.");
+        return text("hx_outlook_ai_base_url_needs_scheme", "Must start with https://");
     }
 
     public String baseUrlRemovePath() {
-        return text("hx_outlook_ai_base_url_remove_path", "Remove /chat/completions.");
+        return text("hx_outlook_ai_base_url_remove_path", "Remove /chat/completions");
     }
 
     public String customProviderHint() {
-        return text("hx_outlook_ai_custom_provider_hint", "Enter any OpenAI-compatible address.");
+        return text("hx_outlook_ai_custom_provider_hint", "Enter any OpenAI-compatible address");
     }
 
     public String enterModelName() {
@@ -620,7 +620,7 @@ public final class SummaryStrings {
     }
 
     public String loadingModelsFree() {
-        return text("hx_outlook_ai_model_loading_free", "Loading models. Listing them uses no tokens.");
+        return text("hx_outlook_ai_model_loading_free", "Loading models. Listing them uses no tokens");
     }
 
     public String logTitle() {
@@ -642,11 +642,11 @@ public final class SummaryStrings {
     public String logNote() {
         return text("hx_outlook_ai_log_note",
                 "The newest 50 requests and answers, including message text, are kept on this device until you "
-                        + "clear the log. Your API key is never kept.");
+                        + "clear the log. Your API key is never kept");
     }
 
     public String logNoneYet() {
-        return text("hx_outlook_ai_log_none_yet", "No requests yet.");
+        return text("hx_outlook_ai_log_none_yet", "No requests yet");
     }
 
     public String logFilterAll(int count) {
@@ -687,11 +687,11 @@ public final class SummaryStrings {
 
     String savedDeleteConfirm() {
         return text("hx_outlook_ai_saved_delete_confirm",
-                "Delete saved summaries? Messages are summarized again when you open them.");
+                "Delete saved summaries? Messages are summarized again when you open them");
     }
 
     String savedDeleteFailed() {
-        return text("hx_outlook_ai_saved_delete_failed", "Could not delete saved summaries.");
+        return text("hx_outlook_ai_saved_delete_failed", "Could not delete saved summaries");
     }
 
     public String quickPromptsTitle() {
@@ -699,7 +699,7 @@ public final class SummaryStrings {
     }
 
     public String quickPromptsSummary() {
-        return text("hx_outlook_ai_quick_prompts_summary", "Shown as chips in the summary panel.");
+        return text("hx_outlook_ai_quick_prompts_summary", "Shown as chips in the summary panel");
     }
 
     public String quickPromptsNone() {
@@ -735,11 +735,11 @@ public final class SummaryStrings {
     }
 
     public String quickPromptsFailed() {
-        return text("hx_outlook_ai_quick_prompts_failed", "Could not save quick prompts.");
+        return text("hx_outlook_ai_quick_prompts_failed", "Could not save quick prompts");
     }
 
     public String logClearConfirm() {
-        return text("hx_outlook_ai_log_clear_confirm", "Clear the request log? This removes every entry.");
+        return text("hx_outlook_ai_log_clear_confirm", "Clear the request log? This removes every entry");
     }
 
     public String logSummary() {
@@ -775,7 +775,7 @@ public final class SummaryStrings {
     }
 
     public String logClearFailed() {
-        return text("hx_outlook_ai_log_clear_failed", "Could not clear the request log.");
+        return text("hx_outlook_ai_log_clear_failed", "Could not clear the request log");
     }
 
     public String logDuration(long durationMs) {
@@ -792,28 +792,28 @@ public final class SummaryStrings {
 
     private String rateLimited(int retryAfterSeconds) {
         if (retryAfterSeconds <= 0) {
-            return text("hx_outlook_summarize_rate_limited", "The provider is limiting requests. Retry later.");
+            return text("hx_outlook_summarize_rate_limited", "The provider is limiting requests. Retry later");
         }
         if (retryAfterSeconds == 1) {
             return text("hx_outlook_summarize_rate_limited_second",
-                    "The provider is limiting requests. Retry in 1 second.");
+                    "The provider is limiting requests. Retry in 1 second");
         }
         if (retryAfterSeconds < SECONDS_PER_MINUTE) {
             return text("hx_outlook_summarize_rate_limited_seconds",
-                    "The provider is limiting requests. Retry in %1$d seconds.", retryAfterSeconds);
+                    "The provider is limiting requests. Retry in %1$d seconds", retryAfterSeconds);
         }
         int minutes = (retryAfterSeconds + SECONDS_PER_MINUTE - 1) / SECONDS_PER_MINUTE;
         if (minutes == 1) {
             return text("hx_outlook_summarize_rate_limited_minute",
-                    "The provider is limiting requests. Retry in 1 minute.");
+                    "The provider is limiting requests. Retry in 1 minute");
         }
         return text("hx_outlook_summarize_rate_limited_minutes",
-                "The provider is limiting requests. Retry in %1$d minutes.", minutes);
+                "The provider is limiting requests. Retry in %1$d minutes", minutes);
     }
 
     private String providerError(ChatReply reply) {
         if (reply.providerMessage() == null || reply.providerMessage().isEmpty()) {
-            return text("hx_outlook_summarize_provider_error", "The provider returned error %1$d.", reply.httpStatus());
+            return text("hx_outlook_summarize_provider_error", "The provider returned error %1$d", reply.httpStatus());
         }
         return text("hx_outlook_summarize_provider_error_message", "The provider returned error %1$d: %2$s",
                 reply.httpStatus(), reply.providerMessage());

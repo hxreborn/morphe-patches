@@ -100,7 +100,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected String restartMessage() {
-        return MenuStrings.text(this, "hx_viber_restart_message", "Viber must restart to apply the change.");
+        return MenuStrings.text(this, "hx_viber_restart_message", "Viber must restart to apply the change");
     }
 
     @Override
@@ -160,7 +160,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (setting == PatchSetting.KEEP_EDIT_HISTORY) {
             this.rows.pageRow(card, setting.icon(),
                     MenuStrings.text(this, "hx_viber_edit_history_title", "Edit history"), MenuStrings.text(this,
-                            "hx_viber_edit_history_summary", "Exports, imports or clears saved versions."),
+                            "hx_viber_edit_history_summary", "Exports, imports or clears saved versions"),
                     () -> openEditHistory(this));
             return;
         }
@@ -195,7 +195,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (setting == PatchSetting.FILTER_BUSINESS_CHATS) {
             this.rows.choiceRow(card, "hx_viber_ic_select_business_chats",
                     MenuStrings.text(this, "hx_viber_business_chats", "Business chats"),
-                    MenuStrings.text(this, "hx_viber_business_chats_summary", "Choose chats to filter after reading."),
+                    MenuStrings.text(this, "hx_viber_business_chats_summary", "Choose chats to filter after reading"),
                     setting(PatchSettings.SELECTED_BUSINESS_CHATS, RestartPolicy.REQUIRED,
                             PatchSettings::selectedBusinessChats),
                     this.businessChatSelection::show);
@@ -221,7 +221,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (choices.isEmpty()) {
             showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(setting.title(this))
                 .setMessage(MenuStrings.text(this, "hx_viber_start_folder_empty",
-                        "Open Chats to load folders, then try again."))
+                        "Open Chats to load folders, then try again"))
                 .setPositiveButton(MenuStrings.text(this, "hx_menu_ok", "OK"), null));
             return;
         }

@@ -73,7 +73,7 @@ public final class PassSettings implements AppSettings {
     public void generalRows(SettingsScreen screen, List<View> rows) {
         if (AutofillConfirmation.isPatched()) {
             rows.add(screen.patchSwitchRow(PatchesIcons.FAST_FORWARD, skipAutofillConfirmationName(),
-                    "Autofills web logins without asking.", AutofillConfirmation.isSkipEnabled(),
+                    "Autofills web logins without asking", AutofillConfirmation.isSkipEnabled(),
                     screen.setting(AutofillConfirmation.KEY, RestartPolicy.LIVE, AutofillConfirmation::isSkipEnabled),
                     AutofillConfirmation::setSkipEnabled));
         }
@@ -83,14 +83,14 @@ public final class PassSettings implements AppSettings {
     public void layoutRows(SettingsScreen screen, List<View> rows) {
         if (LayoutComponents.isPatched()) {
             rows.add(screen.layoutSwitchRow(PatchesIcons.HELP, "Hide Help center",
-                    "Hides the feedback, import/export and tutorial links.", LayoutComponents.HELP_CENTER,
+                    "Hides the feedback, import/export and tutorial links", LayoutComponents.HELP_CENTER,
                     RestartPolicy.REQUIRED));
             if (LayoutComponents.hasSpreadTheWord()) {
                 rows.add(screen.layoutSwitchRow(PatchesIcons.SHARE, "Hide Spread the word",
-                        "Hides Tell a friend and Rate app.", LayoutComponents.SPREAD_THE_WORD, RestartPolicy.REQUIRED));
+                        "Hides Tell a friend and Rate app", LayoutComponents.SPREAD_THE_WORD, RestartPolicy.REQUIRED));
             }
             rows.add(screen.layoutSwitchRow(PatchesIcons.POLICY, "Hide About",
-                    "Hides Privacy policy and Terms of service.", LayoutComponents.ABOUT, RestartPolicy.REQUIRED));
+                    "Hides Privacy policy and Terms of service", LayoutComponents.ABOUT, RestartPolicy.REQUIRED));
         }
         if (NavigationBarAutoHide.isPatched()) {
             rows.add(screen.patchSwitchRow(PatchesIcons.SWIPE_VERTICAL, hideNavigationBarOnScrollName(),

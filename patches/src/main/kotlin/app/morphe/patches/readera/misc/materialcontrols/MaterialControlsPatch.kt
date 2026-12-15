@@ -98,7 +98,7 @@ val materialControlsPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch, materialControlsResourcesPatch)
 
     execute {
-        registerReadEraPatch("Material 3 controls", "Gives switches, checkboxes and radio buttons the Material 3 look.")
+        registerReadEraPatch("Material 3 controls", "Gives switches, checkboxes and radio buttons the Material 3 look")
         val extension = mutableClassDefBy(EXTENSION_CLASS_DESCRIPTOR)
         val styleSwitch = extension.addStaticMethod(
             "styleSwitch", listOf(SWITCH_CLASS), "V", 2,

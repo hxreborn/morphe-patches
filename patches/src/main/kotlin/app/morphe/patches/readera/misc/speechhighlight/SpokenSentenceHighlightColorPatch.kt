@@ -30,7 +30,7 @@ val spokenSentenceHighlightColorPatch = patch(
     execute {
         registerReadEraPatch(
             "Spoken sentence highlight color",
-            "Read aloud paints the sentence it speaks in Stock, Yellow, Green, Blue or Pink.",
+            "Read aloud paints the sentence it speaks in Stock, Yellow, Green, Blue or Pink",
         )
 
         val segment = SpeechSegmentFingerprint.matchAll(1..1).single().classDef.type

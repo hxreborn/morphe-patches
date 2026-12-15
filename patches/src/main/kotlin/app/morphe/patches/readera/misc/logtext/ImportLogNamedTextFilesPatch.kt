@@ -26,7 +26,7 @@ val importLogNamedTextFilesPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Import log-named text files", "Adds .txt files named like logs to the library.")
+        registerReadEraPatch("Import log-named text files", "Adds .txt files named like logs to the library")
         LogNamedTextFileFingerprint.matchAll(1..1).single().method.returnEarly(false)
     }
 }
