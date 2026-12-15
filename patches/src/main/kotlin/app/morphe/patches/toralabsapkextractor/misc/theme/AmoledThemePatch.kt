@@ -24,6 +24,7 @@ import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import org.w3c.dom.Element
+import org.w3c.dom.Node
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/toralabsapkextractor/theme/AmoledTheme;"
 private const val ACTIVITY_CLASS = "Landroid/app/Activity;"
@@ -33,11 +34,15 @@ private const val SHOW_AMOLED_ROW = "$EXTENSION_CLASS->showAmoledRow(${ACTIVITY_
 private val APP_CLASS_PREFIXES = listOf("Lcom/toralabs/apkextractor/", "Lcom/zipoapps/premiumhelper/")
 
 private const val BLACK = "#000000"
+private const val FLOATING_SURFACE = "#1a1a1a"
 private const val DAY_NIGHT_THEME = "Theme.AppCompat.DayNight.DarkActionBar"
 private const val FRAMEWORK_DIALOG = "hx_amoled_framework_dialog"
 private const val APPCOMPAT_DIALOG = "hx_amoled_appcompat_dialog"
 private const val BLACK_COLORS = "res/values-desk-night/colors.xml"
 private const val BLACK_STYLES = "res/values-desk-night/styles.xml"
+private const val DIALOG_SURFACE = "hx_amoled_dialog_surface"
+private const val STOCK_DIALOG_SURFACE = "@color/bg"
+private val DIALOG_LAYOUTS = listOf("dialog_appdetails", "dialog_mode", "dialog_naming")
 
 private const val AMOLED_ROW_ID = "hx_rel_amoled"
 private const val AMOLED_SWITCH_ID = "hx_switch_amoled"
@@ -63,13 +68,19 @@ private val SURFACE_COLORS = setOf(
 
 private val THEME_COLOR_NAME = Regex("^theme\\d+$")
 
-private val BLACK_DIALOG_ITEMS = listOf(
+private val FLOATING_SURFACE_ITEMS = listOf(
     "android:colorBackground",
     "android:colorBackgroundFloating",
     "colorBackgroundFloating",
-).associateWith { BLACK }
+).associateWith { FLOATING_SURFACE }
 
-private val BLACK_BACKGROUND_ITEMS = BLACK_DIALOG_ITEMS + ("android:windowBackground" to BLACK)
+private val DARK_THEME_ITEMS = FLOATING_SURFACE_ITEMS + ("android:windowBackground" to BLACK)
+
+private fun Node.addColor(name: String, value: String) =
+    adoptChild("color") {
+        setAttribute("name", name)
+        textContent = value
+    }
 
 private fun Element.addStyle(name: String, parent: String, items: Map<String, String>) =
     adoptChild("style") {
@@ -128,11 +139,21 @@ val amoledThemePatch = patch(
         document(BLACK_COLORS).use { document ->
             val resources = document.getNode("resources")
 
-            surfaceColors.forEach { name ->
-                resources.adoptChild("color") {
-                    setAttribute("name", name)
-                    textContent = BLACK
+            surfaceColors.forEach { name -> resources.addColor(name, BLACK) }
+            resources.addColor(DIALOG_SURFACE, FLOATING_SURFACE)
+        }
+
+        document("res/values/colors.xml").use { document ->
+            document.getNode("resources").addColor(DIALOG_SURFACE, STOCK_DIALOG_SURFACE)
+        }
+
+        DIALOG_LAYOUTS.forEach { layout ->
+            document("res/layout/$layout.xml").use { document ->
+                val root = document.documentElement
+                if (root.getAttribute("android:background") != STOCK_DIALOG_SURFACE) {
+                    throw PatchException("Could not find the $layout dialog background")
                 }
+                root.setAttribute("android:background", "@color/$DIALOG_SURFACE")
             }
         }
 
@@ -143,19 +164,19 @@ val amoledThemePatch = patch(
             resources.addStyle(
                 FRAMEWORK_DIALOG,
                 "@android:style/Theme.Material.Dialog.Alert",
-                BLACK_DIALOG_ITEMS,
+                FLOATING_SURFACE_ITEMS,
             )
 
             resources.addStyle(
                 APPCOMPAT_DIALOG,
                 "@style/ThemeOverlay.AppCompat.Dialog.Alert",
-                BLACK_DIALOG_ITEMS,
+                FLOATING_SURFACE_ITEMS,
             )
 
             resources.addStyle(
                 DAY_NIGHT_THEME,
                 stockParent,
-                BLACK_BACKGROUND_ITEMS + mapOf(
+                DARK_THEME_ITEMS + mapOf(
                     "android:alertDialogTheme" to "@style/$FRAMEWORK_DIALOG",
                     "alertDialogTheme" to "@style/$APPCOMPAT_DIALOG",
                 ),
