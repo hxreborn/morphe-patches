@@ -109,12 +109,13 @@ public final class SpeechNotificationTest {
 
     @Test
     @Config(sdk = 33)
-    public void addStopToPlayer() {
+    public void addStopAndSleepTimerToPlayer() {
+        MediaSession session = new MediaSession(RuntimeEnvironment.getApplication(), "session fixture");
         PlaybackState original = new PlaybackState.Builder().setState(PlaybackState.STATE_PLAYING, ELAPSED_MS, 1)
             .setActions(PlaybackState.ACTION_PAUSE)
             .addCustomAction("original", "Original", android.R.drawable.ic_media_play)
             .build();
-        PlaybackState configured = SpeechNotification.addStopAction(original);
+        PlaybackState configured = SpeechNotification.addCustomActions(session, original);
         Assert.assertEquals(original.getActions(), configured.getActions());
         Assert.assertEquals(original.getState(), configured.getState());
         Assert.assertEquals(original.getPosition(), configured.getPosition());
@@ -122,19 +123,47 @@ public final class SpeechNotificationTest {
         PlaybackState.CustomAction stop = configured.getCustomActions().get(1);
         Assert.assertEquals("Stop", stop.getName());
         Assert.assertTrue(SpeechNotification.isStopAction(stop.getAction()));
+        PlaybackState.CustomAction timer = configured.getCustomActions().get(2);
+        Assert.assertEquals("Sleep timer off", timer.getName());
+        Assert.assertEquals(android.R.drawable.ic_lock_idle_alarm, timer.getIcon());
+        Assert.assertTrue(SpeechNotification.isSleepTimerAction(timer.getAction()));
+        session.release();
     }
 
     @Test
     public void preservePlaybackStateBeforeAndroid13() {
         PlaybackState original = new PlaybackState.Builder().build();
-        Assert.assertSame(original, SpeechNotification.addStopAction(original));
+        Assert.assertSame(original, SpeechNotification.addCustomActions(null, original));
     }
 
     @Test
     public void preserveAbsentStateAndOtherCustomActions() {
-        Assert.assertNull(SpeechNotification.addStopAction(null));
+        Assert.assertNull(SpeechNotification.addCustomActions(null, null));
         Assert.assertFalse(SpeechNotification.isStopAction(null));
         Assert.assertFalse(SpeechNotification.isStopAction("original"));
+        Assert.assertFalse(SpeechNotification.isSleepTimerAction("original"));
+    }
+
+    @Test
+    public void cycleSleepTimerThroughPresets() {
+        Assert.assertEquals(15, SpeechNotification.nextSleepTimerMinutes(0));
+        Assert.assertEquals(30, SpeechNotification.nextSleepTimerMinutes(15));
+        Assert.assertEquals(45, SpeechNotification.nextSleepTimerMinutes(30));
+        Assert.assertEquals(60, SpeechNotification.nextSleepTimerMinutes(45));
+        Assert.assertEquals(0, SpeechNotification.nextSleepTimerMinutes(60));
+    }
+
+    @Test
+    public void moveOwnValueToNextPreset() {
+        Assert.assertEquals(15, SpeechNotification.nextSleepTimerMinutes(5));
+        Assert.assertEquals(30, SpeechNotification.nextSleepTimerMinutes(20));
+        Assert.assertEquals(60, SpeechNotification.nextSleepTimerMinutes(50));
+    }
+
+    @Test
+    public void labelSleepTimerWithMinutes() {
+        Assert.assertEquals("Sleep timer off", SpeechNotification.sleepTimerLabel(0));
+        Assert.assertEquals("Sleep timer 30 min", SpeechNotification.sleepTimerLabel(30));
     }
 
     @Test

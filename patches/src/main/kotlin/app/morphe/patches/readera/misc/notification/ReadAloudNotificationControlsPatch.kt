@@ -8,33 +8,40 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.readera.misc.sleeptimer.SleepTimerChoiceClickFingerprint
 import app.morphe.patches.readera.shared.disableSignatureChecksPatch
 import app.morphe.patches.readera.shared.patchesSettingsPatch
 import app.morphe.patches.readera.shared.registerReadEraPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.readeraReadAloudNotificationControlsExtensionPatch
 import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.replaceMethod
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import app.morphe.patches.shared.misc.extension.readeraReadAloudNotificationControlsExtensionPatch
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/readera/speech/notification/SpeechNotification;"
 private const val STOP_ACTION_REGISTERS = 4
 private const val TIMER_READER_REGISTERS = 4
 private const val STOP_ICON = 0x1080038
+private val sleepTimerIcons = listOf("off", "15", "30", "45", "60").map { "hx_readera_ic_sleep_timer_$it.xml" }
 
 @Suppress("unused")
 val readAloudNotificationControlsPatch = patch(
     name = "Read aloud notification controls",
     description = "Adds Stop, Previous and Next buttons to the Read aloud notification. " +
-        "On Android 7 to 10 it also counts down the sleep timer.",
+        "On Android 7 to 10 it also counts down the sleep timer. " +
+        "On Android 13 and later a sleep timer button shows the current timer and switches it between " +
+        "Off, 15, 30, 45 and 60 minutes.",
 ) {
     dependsOn(readeraReadAloudNotificationControlsExtensionPatch)
     compatibleWith(AppCompatibilities.READERA)
@@ -42,7 +49,11 @@ val readAloudNotificationControlsPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Read aloud notification controls", "Adds Stop, Previous and Next to the Read aloud notification.")
+        registerReadEraPatch(
+            "Read aloud notification controls",
+            "Adds Stop, Previous, Next and a sleep timer button to the Read aloud notification.",
+        )
+        copyResources("readera", ResourceGroup("drawable", *sleepTimerIcons.toTypedArray()))
         val notification = SpeechNotificationFingerprint.matchAll(1..1).single()
         val (_, _, _, compactArray, build) = notification.instructionMatches
         val (_, _, stopIntent) = SpeechStopIntentFingerprint.matchAll(1..1).single().instructionMatches
@@ -85,10 +96,11 @@ val readAloudNotificationControlsPatch = patch(
 
         val stateSetter = SetPlaybackStateFingerprint.matchAll(1..1).single()
         val (setState) = stateSetter.instructionMatches
+        val sessionRegister = setState.getInstruction<FiveRegisterInstruction>().registerC
         val stateRegister = setState.getInstruction<FiveRegisterInstruction>().registerD
         stateSetter.method.addInstructions(setState.index,
             """
-                invoke-static { v$stateRegister }, $EXTENSION_CLASS_DESCRIPTOR->addStopAction(Landroid/media/session/PlaybackState;)Landroid/media/session/PlaybackState;
+                invoke-static { v$sessionRegister, v$stateRegister }, $EXTENSION_CLASS_DESCRIPTOR->addCustomActions(Landroid/media/session/MediaSession;Landroid/media/session/PlaybackState;)Landroid/media/session/PlaybackState;
                 move-result-object v$stateRegister
             """,
         )
@@ -101,6 +113,12 @@ val readAloudNotificationControlsPatch = patch(
                 invoke-virtual { p0 }, Landroid/media/session/MediaSession${'$'}Callback;->onStop()V
                 return-void
                 :original
+                invoke-static { p1 }, $EXTENSION_CLASS_DESCRIPTOR->isSleepTimerAction(Ljava/lang/String;)Z
+                move-result v0
+                if-eqz v0, :host_action
+                invoke-static { }, $EXTENSION_CLASS_DESCRIPTOR->advanceSleepTimer()V
+                return-void
+                :host_action
                 nop
             """,
         )
@@ -114,6 +132,7 @@ val readAloudNotificationControlsPatch = patch(
             timerHandler.addInstructionsAtControlFlowLabel(
                 index,
                 """
+                    invoke-static { }, $EXTENSION_CLASS_DESCRIPTOR->refreshSleepTimerAction()V
                     invoke-static { }, $EXTENSION_CLASS_DESCRIPTOR->showsCountdown()Z
                     move-result v0
                     if-eqz v0, :countdown_hidden
@@ -127,12 +146,29 @@ val readAloudNotificationControlsPatch = patch(
         val timer = SleepTimerFingerprint.matchAll(1..1).single()
         val (settings, duration, _, singleton, elapsed) = timer.instructionMatches
         val minutes = duration.instruction.getReference<FieldReference>()!!
-        mutableClassDefBy(EXTENSION_CLASS_DESCRIPTOR).replaceMethod(
-            "sleepTimerRemainingMillis", TIMER_READER_REGISTERS,
+        val setter = SleepTimerChoiceClickFingerprint.matchAll(1..1).single().instructionMatches.first().getMethodCalled()
+        val extension = mutableClassDefBy(EXTENSION_CLASS_DESCRIPTOR)
+        extension.replaceStub(
+            "sleepTimerMinutes", 1,
             """
                 invoke-static { }, ${settings.getMethodCalled()}
                 move-result-object v0
                 iget v0, v0, $minutes
+                return v0
+            """,
+        )
+        extension.replaceStub(
+            "setSleepTimerMinutes", 1,
+            """
+                invoke-static { p0 }, $setter
+                return-void
+            """,
+        )
+        extension.replaceMethod(
+            "sleepTimerRemainingMillis", TIMER_READER_REGISTERS,
+            """
+                invoke-static { }, $EXTENSION_CLASS_DESCRIPTOR->sleepTimerMinutes()I
+                move-result v0
                 invoke-static { }, ${singleton.getMethodCalled()}
                 move-result-object v1
                 invoke-virtual { v1 }, ${elapsed.getMethodCalled()}

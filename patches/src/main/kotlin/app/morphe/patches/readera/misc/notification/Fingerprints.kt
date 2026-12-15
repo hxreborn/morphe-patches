@@ -73,6 +73,7 @@ internal object RefreshSpeechNotificationFingerprint : Fingerprint(
 )
 
 internal object SetPlaybackStateFingerprint : Fingerprint(
+    custom = { _, classDef -> !classDef.type.startsWith("Lapp/hxreborn/extension/") },
     filters = listOf(
         methodCall(
             definingClass = "Landroid/media/session/MediaSession;",
