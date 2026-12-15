@@ -118,8 +118,8 @@ internal fun requestGenerationFingerprint(request: String) = Fingerprint(
     ),
 )
 
-internal fun speakUtteranceFingerprint(utterance: String) = Fingerprint(
-    classFingerprint = PrepareToPlayFingerprint,
+internal fun speakUtteranceFingerprint(player: String, utterance: String) = Fingerprint(
+    definingClass = player,
     accessFlags = listOf(AccessFlags.PRIVATE),
     returnType = "V",
     parameters = listOf(utterance),
