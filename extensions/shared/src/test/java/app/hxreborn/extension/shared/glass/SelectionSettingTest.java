@@ -130,6 +130,7 @@ public class SelectionSettingTest {
             keys.add(setting.key());
         }
         keys.add(LabelsSetting.key());
+        keys.add(BarStyleSetting.key());
         final int others = keys.size();
         for (SelectionSetting selection : SelectionSetting.values()) {
             keys.add(selection.key());

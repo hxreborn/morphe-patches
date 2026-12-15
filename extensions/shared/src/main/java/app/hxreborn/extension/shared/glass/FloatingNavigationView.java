@@ -80,6 +80,8 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     private static final float LENS_MAGNIFICATION = 1.2f;
 
+    private static final int MATERIAL_INK_ALPHA = 0x3D;
+
     private static final long SELECTION_WAIT_MS = 300;
 
     private static final Object ACTION_ITEM = new Object();
@@ -103,6 +105,8 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     private final float rubberBand;
 
     private View selected;
+
+    private BarStyle style = BarStyle.LIQUID_GLASS;
 
     private int accent;
 
@@ -221,14 +225,40 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         this.dragsIndicator = SelectionSetting.SWIPE.isActive(context);
         this.ticksOnTabCrossing = SelectionSetting.HAPTICS.isActive(context);
         this.switchesWhileDragging = SelectionSetting.SWITCH_WHILE_DRAGGING.isActive(context);
-        this.indicator.setGrowsIntoLens(SelectionSetting.LENS.isActive(context));
         this.heightFraction = FloatingBarSetting.fraction(FloatingBarSetting.HEIGHT.value(context));
         this.widthFraction = FloatingBarSetting.WIDTH.fractionOfRange(FloatingBarSetting.WIDTH.value(context));
         this.bottomMargin = Math.round(Dimensions.dpExact(context, FloatingBarSetting.BOTTOM_MARGIN.value(context)));
         this.buttonSpacing = Dimensions.dpExact(context, FloatingBarSetting.BUTTON_SPACING.value(context));
-        this.surface.setBlurStrengthDp(blurStrengthDp(context));
         this.surface.setEdgeStrength(FloatingBarSetting.fraction(FloatingBarSetting.EDGE.value(context)));
-        this.surface.setTintAlpha(tintAlpha(context));
+        applyStyle(BarStyleSetting.style(context));
+    }
+
+    void applyStyle(BarStyle style) {
+        final Context context = getContext();
+        final boolean material = style == BarStyle.MATERIAL_3;
+        this.style = style;
+        this.indicator.setGrowsIntoLens(!material && SelectionSetting.LENS.isActive(context));
+        this.surface.setBlurStrengthDp(material ? 0 : blurStrengthDp(context));
+        this.surface.setTintAlpha(material ? GlassSurface.FULL_ALPHA : tintAlpha(context));
+        this.surface.setMaterial(material);
+        updateIndicatorInk();
+    }
+
+    private void updateIndicatorInk() {
+        if (this.style == BarStyle.MATERIAL_3 && this.accent != 0) {
+            this.indicator.setInk(Color.argb(MATERIAL_INK_ALPHA, Color.red(this.accent), Color.green(this.accent),
+                    Color.blue(this.accent)));
+        } else {
+            this.indicator.setInk(this.surface.indicatorInk());
+        }
+    }
+
+    GlassSurface glassSurface() {
+        return this.surface;
+    }
+
+    int indicatorInk() {
+        return this.indicator.ink();
     }
 
     private static boolean isEnabled(Context context) {
@@ -727,9 +757,14 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         final View other = this.tabs.firstUnselected(selected);
         final int accent = (selected != null) ? this.tabs.labelColor(selected) : 0;
         final int neutral = (other != null) ? this.tabs.labelColor(other) : 0;
+        setTabColors(accent, neutral);
+    }
+
+    void setTabColors(int accent, int neutral) {
         if (accent != this.accent) {
             this.accent = accent;
             this.accentPaint.setColorFilter(tabTint(accent));
+            updateIndicatorInk();
         }
         if (neutral != this.neutral) {
             this.neutral = neutral;

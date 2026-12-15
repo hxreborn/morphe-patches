@@ -58,6 +58,8 @@ public class TabIndicatorTest {
 
     private static final float PIXEL = 1f;
 
+    private static final int ACCENT_INK = Color.argb(0x3D, 0xD0, 0x40, 0x20);
+
     private static final RectF MIDDLE_TAB = new RectF(390f, 20f, 610f, 180f);
 
     private static final RectF NARROW_TAB = new RectF(440f, 20f, 540f, 180f);
@@ -130,6 +132,26 @@ public class TabIndicatorTest {
         idleFor(SETTLE_MS);
         assertDrawn(MIDDLE_TAB);
         Assert.assertEquals(0f, this.indicator.pressProgress(), 0f);
+    }
+
+    @Test
+    public void inkSetterRepaintsThePillAtTheNewInk() {
+        this.indicator.slideTo(FIRST_TAB);
+        this.indicator.setInk(ACCENT_INK);
+        RecordingCanvas canvas = new RecordingCanvas();
+        this.indicator.draw(canvas);
+        Assert.assertEquals(ACCENT_INK, canvas.paint.getColor());
+        Assert.assertEquals(ACCENT_INK, this.indicator.ink());
+    }
+
+    @Test
+    public void inkSetterKeepsTheNewAlphaWhileDrawing() {
+        this.indicator.slideTo(FIRST_TAB);
+        this.indicator.setInk(Color.argb(0x3D, 0x12, 0x34, 0x56));
+        RecordingCanvas canvas = new RecordingCanvas();
+        this.indicator.draw(canvas);
+        Assert.assertEquals(0x3D, Color.alpha(canvas.paint.getColor()));
+        Assert.assertEquals(Color.rgb(0x12, 0x34, 0x56), canvas.paint.getColor() | Color.BLACK);
     }
 
     @Test
@@ -246,9 +268,12 @@ public class TabIndicatorTest {
 
         RectF pill;
 
+        Paint paint;
+
         @Override
         public void drawRoundRect(RectF bounds, float rx, float ry, Paint paint) {
             this.pill = new RectF(bounds);
+            this.paint = new Paint(paint);
         }
 
     }

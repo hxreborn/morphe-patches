@@ -92,6 +92,11 @@
   <string name="hx_navbar_group_labels">Labels</string>
   <string name="hx_navbar_group_selection">Selection</string>
   <string name="hx_navbar_group_size">Size</string>
+  <string name="hx_navbar_group_style">Style</string>
+  <string name="hx_navbar_style">Navigation bar style</string>
+  <string name="hx_navbar_style_liquid_glass">Liquid glass</string>
+  <string name="hx_navbar_style_material_3">Material 3</string>
+  <string name="hx_navbar_summary_styles">Style, labels and size</string>
   <string name="hx_navbar_labels_title">Show labels</string>
   <string name="hx_navbar_labels_description">Shows the tab names under the icons</string>
   <string name="hx_navbar_reset_title">Reset navigation bar</string>

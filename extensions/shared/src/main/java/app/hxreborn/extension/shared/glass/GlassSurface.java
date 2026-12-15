@@ -46,6 +46,8 @@ import app.hxreborn.extension.shared.nightmode.NightMode;
 
 public final class GlassSurface extends ViewOutlineProvider {
 
+    static final int FULL_ALPHA = 255;
+
     private static final int FALLBACK_TINT_ALPHA = 224;
 
     private static final int CORNER_RADIUS_DP = 50;
@@ -65,6 +67,10 @@ public final class GlassSurface extends ViewOutlineProvider {
     private static final int LIGHT_EDGE_TOP = 0xB3FFFFFF;
 
     private static final int LIGHT_EDGE_BOTTOM = 0x14000000;
+
+    private static final int DARK_OUTLINE = 0x33FFFFFF;
+
+    private static final int LIGHT_OUTLINE = 0x1F000000;
 
     private static final int DARK_INDICATOR_INK = 0x17FFFFFF;
 
@@ -98,8 +104,6 @@ public final class GlassSurface extends ViewOutlineProvider {
 
     private static final int[] GLOW_COLORS = { 0xFFFFFFFF, 0xFFFFFFFF, 0xD7FFFFFF, 0x80FFFFFF, 0x28FFFFFF, 0x00FFFFFF };
 
-    private static final int FULL_ALPHA = 255;
-
     private final Context context;
 
     private final boolean dark;
@@ -116,6 +120,8 @@ public final class GlassSurface extends ViewOutlineProvider {
 
     private final Paint edgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
+    private final Paint outlinePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
     private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private final Matrix glowPosition = new Matrix();
@@ -125,6 +131,8 @@ public final class GlassSurface extends ViewOutlineProvider {
     private final RectF lensReach = new RectF();
 
     private final Rect tintReach = new Rect();
+
+    private final Rect tintBounds = new Rect();
 
     private final float edgeRefraction;
 
@@ -152,6 +160,8 @@ public final class GlassSurface extends ViewOutlineProvider {
 
     private float shapedEdgeStrength = Float.NaN;
 
+    private boolean material;
+
     public GlassSurface(Context context, int blurStrengthDp) {
         this.context = context;
         this.dark = NightMode.isActive(context);
@@ -161,6 +171,11 @@ public final class GlassSurface extends ViewOutlineProvider {
         this.shadowPaint.setShadowLayer(shadowRadius, 0, 0, shadowColor);
         this.edgePaint.setStyle(Paint.Style.STROKE);
         this.edgePaint.setStrokeWidth(Dimensions.dpExact(context, EDGE_WIDTH_DP));
+        this.outlinePaint.setStyle(Paint.Style.STROKE);
+        this.outlinePaint.setStrokeWidth(this.edgePaint.getStrokeWidth());
+        final int outlineColor = this.dark ? DARK_OUTLINE : LIGHT_OUTLINE;
+        this.outlinePaint.setColor(outlineColor);
+        this.outlinePaint.setColorFilter(FloatingNavigationView.tabTint(outlineColor));
         this.maxRadius = Dimensions.dpExact(context, CORNER_RADIUS_DP);
         this.edgeRefraction = Dimensions.dpExact(context, EDGE_REFRACTION_DP);
         this.glowPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
@@ -172,6 +187,14 @@ public final class GlassSurface extends ViewOutlineProvider {
 
     public void setEdgeStrength(float edgeStrength) {
         this.edgeStrength = edgeStrength;
+    }
+
+    void setMaterial(boolean material) {
+        this.material = material;
+    }
+
+    boolean blursBackdrop() {
+        return this.backdrop != null;
     }
 
     public void setBlurStrengthDp(int blurStrengthDp) {
@@ -219,6 +242,7 @@ public final class GlassSurface extends ViewOutlineProvider {
             this.tint.setBounds(0, 0, width, height);
         }
         this.bounds.set(0, 0, width, height);
+        this.tintBounds.set(0, 0, width, height);
         if (this.backdrop != null) {
             this.backdrop.setShape(width, height, radius(height));
         }
@@ -292,6 +316,9 @@ public final class GlassSurface extends ViewOutlineProvider {
 
     private void drawTint(Canvas canvas, Rect area, int alpha) {
         if (this.tint == null) {
+            if (this.material) {
+                canvas.drawColor(this.backdropColor);
+            }
             return;
         }
         this.tint.setBounds(area);
@@ -335,6 +362,10 @@ public final class GlassSurface extends ViewOutlineProvider {
     }
 
     public void drawEdge(Canvas canvas) {
+        if (this.material) {
+            canvas.drawPath(this.edge, this.outlinePaint);
+            return;
+        }
         if (this.rim != null && canvas.isHardwareAccelerated()) {
             this.rim.draw(canvas, this.bounds, radius(this.height), RIM_STRENGTH * this.edgeStrength);
         } else {
@@ -343,11 +374,7 @@ public final class GlassSurface extends ViewOutlineProvider {
     }
 
     private void drawTint(Canvas canvas) {
-        if (this.tint == null) {
-            return;
-        }
-        this.tint.setAlpha(restingTintAlpha());
-        this.tint.draw(canvas);
+        drawTint(canvas, this.tintBounds, restingTintAlpha());
     }
 
     private int restingTintAlpha() {

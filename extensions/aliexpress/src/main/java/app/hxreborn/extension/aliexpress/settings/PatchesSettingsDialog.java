@@ -237,7 +237,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     addNavigationSettings(card);
                 });
         if (PatchSettings.isEnabled(key)) {
-            this.rows.pageRow(card, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
+            this.rows.pageRow(card, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.STYLES_SUMMARY,
                     () -> openNavigationBar(this.activity, this, this.style, this.rows));
         }
     }

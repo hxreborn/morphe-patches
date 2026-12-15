@@ -68,7 +68,9 @@ final class TabIndicator implements TimeAnimator.TimeListener {
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-    private final int inkAlpha;
+    private int ink;
+
+    private int inkAlpha;
 
     private final RectF shown = new RectF();
 
@@ -96,8 +98,7 @@ final class TabIndicator implements TimeAnimator.TimeListener {
 
     TabIndicator(View host, int ink) {
         this.host = host;
-        this.paint.setColor(ink);
-        this.inkAlpha = Color.alpha(ink);
+        applyInk(ink);
         this.scale.jumpTo(1f);
         this.animator.setTimeListener(this);
     }
@@ -108,6 +109,21 @@ final class TabIndicator implements TimeAnimator.TimeListener {
 
     void setBarWidth(float barWidth) {
         this.barWidth = barWidth;
+    }
+
+    void setInk(int ink) {
+        applyInk(ink);
+        this.host.invalidate();
+    }
+
+    private void applyInk(int ink) {
+        this.ink = ink;
+        this.paint.setColor(ink);
+        this.inkAlpha = Color.alpha(ink);
+    }
+
+    int ink() {
+        return this.ink;
     }
 
     void setGrowsIntoLens(boolean growsIntoLens) {

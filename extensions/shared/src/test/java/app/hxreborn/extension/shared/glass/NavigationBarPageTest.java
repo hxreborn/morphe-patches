@@ -24,12 +24,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.Switch;
 import org.assertj.core.api.Assertions;
 import org.junit.Test;
@@ -37,6 +39,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowAlertDialog;
 
 import app.hxreborn.extension.shared.patchesmenu.MaterialSwitch;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
@@ -278,6 +281,196 @@ public class NavigationBarPageTest {
         Assertions.assertThat(preferences.getInt(BLUR_KEY, 0)).isEqualTo(BLUR_DEFAULT);
         Assertions.assertThat(reset.isEnabled()).isFalse();
         Assertions.assertThat(menu.confirmations).isEmpty();
+    }
+
+    @Test
+    public void unofferedStyleShowsNoStyleRowAndTheGlassGroup() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        RecordingSettingsMenu menu = openStyledPage(activity, preferences(activity), false);
+
+        Assertions.assertThat(viewsWithText(menu.page, "Navigation bar style")).isEmpty();
+        Assertions.assertThat(viewsWithText(menu.page, "Blur radius")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Border")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Glass lens")).hasSize(1);
+    }
+
+    @Test
+    public void unofferedStyleIgnoresAStoredMaterialStyle() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = preferences(activity);
+        BarStyleSetting.setStyle(preferences, BarStyle.MATERIAL_3);
+
+        RecordingSettingsMenu menu = openStyledPage(activity, preferences, false);
+
+        Assertions.assertThat(viewsWithText(menu.page, "Blur radius")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Glass lens")).hasSize(1);
+    }
+
+    @Test
+    public void offeredStyleShowsTheStyleRowWithLiquidGlassAndTheGlassGroup() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        RecordingSettingsMenu menu = openStyledPage(activity, preferences(activity), true);
+
+        Assertions.assertThat(viewsWithText(menu.page, "Navigation bar style")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Liquid glass")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Blur radius")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Border")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Glass lens")).hasSize(1);
+    }
+
+    @Test
+    public void materialStyleShowsTheStyleRowAndHidesEveryGlassRow() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = preferences(activity);
+        BarStyleSetting.setStyle(preferences, BarStyle.MATERIAL_3);
+
+        RecordingSettingsMenu menu = openStyledPage(activity, preferences, true);
+
+        Assertions.assertThat(viewsWithText(menu.page, "Navigation bar style")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Material 3")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Blur radius")).isEmpty();
+        Assertions.assertThat(viewsWithText(menu.page, "Bar opacity")).isEmpty();
+        Assertions.assertThat(viewsWithText(menu.page, "Border")).isEmpty();
+        Assertions.assertThat(viewsWithText(menu.page, "Glass lens")).isEmpty();
+        Assertions.assertThat(viewsWithText(menu.page, "Requires")).isEmpty();
+    }
+
+    @Test
+    public void materialStyleKeepsTheSwipeAndHapticRows() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = preferences(activity);
+        BarStyleSetting.setStyle(preferences, BarStyle.MATERIAL_3);
+
+        RecordingSettingsMenu menu = openStyledPage(activity, preferences, true);
+
+        Assertions.assertThat(viewsWithText(menu.page, "Swipe between tabs")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Switch tabs while dragging")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Haptic feedback")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Show labels")).hasSize(1);
+    }
+
+    @Test
+    public void styleRowOpensAChoiceWithTheCurrentStyleChecked() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        RecordingSettingsMenu menu = openStyledPage(activity, preferences(activity), true);
+
+        clickableParent(viewWithText(menu.page, "Navigation bar style")).performClick();
+
+        AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+        Assertions.assertThat(dialog.isShowing()).isTrue();
+        Assertions.assertThat(dialog.getListView().getCount()).isEqualTo(2);
+        Assertions.assertThat(dialog.getListView().getCheckedItemPosition()).isEqualTo(BarStyle.LIQUID_GLASS.ordinal());
+        Assertions.assertThat(dialog.getButton(AlertDialog.BUTTON_NEGATIVE).getText().toString()).isEqualTo("Cancel");
+    }
+
+    @Test
+    public void choosingMaterialSavesHidesTheGlassRowsAndWaitsForLeaving() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = preferences(activity);
+        RecordingSettingsMenu menu = openStyledPage(activity, preferences, true);
+        clickableParent(viewWithText(menu.page, "Navigation bar style")).performClick();
+        AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+
+        pick(dialog, BarStyle.MATERIAL_3);
+
+        Assertions.assertThat(dialog.isShowing()).isFalse();
+        Assertions.assertThat(preferences.getString(BarStyleSetting.key(), null)).isEqualTo("material_3");
+        Assertions.assertThat(viewsWithText(menu.page, "Material 3")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Blur radius")).isEmpty();
+        Assertions.assertThat(viewsWithText(menu.page, "Glass lens")).isEmpty();
+        Assertions.assertThat(menu.policies).isNotEmpty().containsOnly(RestartPolicy.ON_LEAVE);
+    }
+
+    @Test
+    public void choosingLiquidGlassBringsTheGlassRowsBack() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = preferences(activity);
+        BarStyleSetting.setStyle(preferences, BarStyle.MATERIAL_3);
+        RecordingSettingsMenu menu = openStyledPage(activity, preferences, true);
+        clickableParent(viewWithText(menu.page, "Navigation bar style")).performClick();
+
+        pick(ShadowAlertDialog.getLatestAlertDialog(), BarStyle.LIQUID_GLASS);
+
+        Assertions.assertThat(preferences.getString(BarStyleSetting.key(), null)).isEqualTo("liquid_glass");
+        Assertions.assertThat(viewsWithText(menu.page, "Blur radius")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Glass lens")).hasSize(1);
+    }
+
+    @Test
+    public void choosingTheCurrentStyleChangesNothing() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = preferences(activity);
+        RecordingSettingsMenu menu = openStyledPage(activity, preferences, true);
+        int policiesBefore = menu.policies.size();
+        clickableParent(viewWithText(menu.page, "Navigation bar style")).performClick();
+        AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+
+        pick(dialog, BarStyle.LIQUID_GLASS);
+
+        Assertions.assertThat(dialog.isShowing()).isFalse();
+        Assertions.assertThat(preferences.contains(BarStyleSetting.key())).isFalse();
+        Assertions.assertThat(menu.policies).hasSize(policiesBefore);
+    }
+
+    @Test
+    public void resetReturnsTheStyleToLiquidGlass() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = preferences(activity);
+        BarStyleSetting.setStyle(preferences, BarStyle.MATERIAL_3);
+        RecordingSettingsMenu menu = openStyledPage(activity, preferences, true);
+
+        clickableParent(viewWithText(menu.page, "Reset navigation bar")).performClick();
+        menu.confirmations.get(0).confirm();
+
+        Assertions.assertThat(BarStyleSetting.style(preferences, true)).isEqualTo(BarStyle.LIQUID_GLASS);
+        Assertions.assertThat(viewsWithText(menu.page, "Liquid glass")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Blur radius")).hasSize(1);
+    }
+
+    @Test
+    public void unofferedResetLeavesTheStyleKeyAlone() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = preferences(activity);
+        RecordingSettingsMenu menu = openStyledPage(activity, preferences, false);
+
+        clickableParent(viewWithText(menu.page, "Reset navigation bar")).performClick();
+        menu.confirmations.get(0).confirm();
+
+        Assertions.assertThat(preferences.contains(BarStyleSetting.key())).isFalse();
+    }
+
+    @Test
+    public void summaryIsTheGlassSummaryWhenNotOffered() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        Assertions.assertThat(NavigationBarPage.summary(activity)).isEqualTo(NavigationBarPage.SUMMARY);
+    }
+
+    private static void pick(AlertDialog dialog, BarStyle selected) {
+        ListView list = dialog.getListView();
+        View item = list.getAdapter().getView(selected.ordinal(), null, list);
+        list.performItemClick(item, selected.ordinal(), 0);
+    }
+
+    private static SharedPreferences preferences(Activity activity) {
+        SharedPreferences preferences = activity.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
+        preferences.edit().clear().commit();
+        return preferences;
+    }
+
+    private static RecordingSettingsMenu openStyledPage(Activity activity, SharedPreferences preferences,
+            boolean offered) {
+        SettingsStyle style = style(activity);
+        RecordingSettingsMenu menu = new RecordingSettingsMenu();
+        new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows(activity, style))
+            .preview(preview(activity))
+            .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)))
+            .styleSource(preferences, offered)
+            .open();
+        return menu;
     }
 
     private static RecordingSettingsMenu openPage(Activity activity) {

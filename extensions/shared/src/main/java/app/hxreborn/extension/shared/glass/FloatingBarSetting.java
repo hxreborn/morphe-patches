@@ -40,8 +40,9 @@ public enum FloatingBarSetting implements SliderSetting {
 
     EDGE("edge", "Border", "Sets how visible the thin edge around the bar is", 100, 0, 100, 0);
 
-    public static final String SWITCH_DESCRIPTION = "Shows the bottom tabs in a floating glass bar over the page. "
-            + "Blur requires Android 12 or later, and the glass lens requires Android 13 or later";
+    public static final String STYLED_SWITCH_DESCRIPTION = "Shows the bottom tabs in a floating bar over the page, "
+            + "as Liquid glass or Material 3. Glass blur requires Android 12 or later, "
+            + "and the glass lens requires Android 13 or later";
 
     private static final int FULL_PERCENT = 100;
 
@@ -86,6 +87,10 @@ public enum FloatingBarSetting implements SliderSetting {
 
     private static boolean isEnabled() {
         return true;
+    }
+
+    static boolean offersStyle() {
+        return false;
     }
 
     @Override

@@ -15,6 +15,7 @@ internal fun MutableClass.fillFloatingBarSettings(
     keyPrefix: String,
     iconPrefix: String,
     isEnabled: String? = null,
+    offersStyle: Boolean = false,
 ) {
     replaceStub(
         "preferences",
@@ -42,6 +43,16 @@ internal fun MutableClass.fillFloatingBarSettings(
             """
                 invoke-static { }, $it
                 move-result v0
+                return v0
+            """,
+        )
+    }
+    if (offersStyle) {
+        replaceStub(
+            "offersStyle",
+            1,
+            """
+                const/4 v0, 0x1
                 return v0
             """,
         )
