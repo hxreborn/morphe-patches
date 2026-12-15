@@ -41,19 +41,20 @@ public final class NavigationBarRows {
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
         final boolean enabled = FloatingNavigationBar.isEnabledInSettings(activity);
         rows.add(activity.patchSwitchRow(PatchesIcons.BOTTOM_NAVIGATION, AppliedPatches.floatingNavigationBarName(),
-                FloatingBarSetting.SWITCH_DESCRIPTION, enabled, activity.setting(FloatingNavigationBar.ENABLED_KEY,
+                FloatingBarSetting.switchDescription(), enabled, activity.setting(FloatingNavigationBar.ENABLED_KEY,
                         RestartPolicy.REQUIRED, () -> FloatingNavigationBar.isEnabledInSettings(activity)),
                 (checked) -> {
                     FloatingNavigationBar.setEnabledInSettings(activity, checked);
                     activity.recreateContent();
                 }));
         if (enabled) {
-            rows.add(activity.pageRow(PatchesIcons.BLUR_ON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
-                    () -> new NavigationBarPage.Builder(activity).style(activity.style())
-                        .rows(activity.rows())
-                        .preview(NavigationOverlay.preview(activity))
-                        .glassSettings(List.of(GlassSetting.values()))
-                        .open()));
+            rows.add(
+                    activity.pageRow(PatchesIcons.BLUR_ON, NavigationBarPage.TITLE, NavigationBarPage.summary(activity),
+                            () -> new NavigationBarPage.Builder(activity).style(activity.style())
+                                .rows(activity.rows())
+                                .preview(NavigationOverlay.preview(activity))
+                                .glassSettings(List.of(GlassSetting.values()))
+                                .open()));
         }
     }
 
