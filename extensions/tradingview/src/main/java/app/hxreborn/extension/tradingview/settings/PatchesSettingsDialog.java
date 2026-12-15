@@ -131,8 +131,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 PatchSettings.FLOATING_NAVIGATION_BAR);
         if (AppliedPatches.isApplied(AppliedPatches.FLOATING_NAVIGATION_BAR)
                 && PatchSettings.isEnabled(this.activity, PatchSettings.FLOATING_NAVIGATION_BAR)) {
-            this.rows.pageRow(interfaceCard, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
-                    this::openNavigationBar);
+            this.rows.pageRow(interfaceCard, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE,
+                    NavigationBarPage.summary(this.activity), this::openNavigationBar);
         }
         addSection(column, "Interface", interfaceCard);
         LinearLayout menuCard = this.rows.card();

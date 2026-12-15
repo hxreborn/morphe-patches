@@ -49,6 +49,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_tradingview_ic_opacity.xml",
     "hx_tradingview_ic_labels.xml",
     "hx_tradingview_ic_tune.xml",
+    "hx_tradingview_ic_style.xml",
 )
 
 private val logger = Logger.getLogger("app.morphe.patches.tradingview.misc.settings")
