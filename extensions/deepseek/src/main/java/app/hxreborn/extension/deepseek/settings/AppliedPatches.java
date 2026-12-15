@@ -450,6 +450,18 @@ public final class AppliedPatches {
         return metadata("showExpertAndVisionModels", true);
     }
 
+    public static boolean liftAttachmentLimits() {
+        return metadata("liftAttachmentLimits", false) != null;
+    }
+
+    public static String liftAttachmentLimitsName() {
+        return metadata("liftAttachmentLimits", false);
+    }
+
+    public static String liftAttachmentLimitsDescription() {
+        return metadata("liftAttachmentLimits", true);
+    }
+
     public static String gmsCoreSupportName() {
         return metadata("gmsCoreSupport", false);
     }

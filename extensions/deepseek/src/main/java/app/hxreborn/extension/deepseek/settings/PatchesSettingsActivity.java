@@ -340,6 +340,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.chatBehaviorOptions()) {
             addChatBehaviorRows(chat, this, this::refreshContent);
         }
+        if (AppliedPatches.liftAttachmentLimits()) {
+            addAttachmentRows(chat, this, this::refreshContent);
+        }
         if (AppliedPatches.keywordRain()) {
             addKeywordRainRow(chat, this, this::refreshContent);
         }
@@ -469,6 +472,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void addWaveSpeedRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
+    }
+
+    private static void addAttachmentRows(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
     }
 
     private static void addKeywordRainRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {

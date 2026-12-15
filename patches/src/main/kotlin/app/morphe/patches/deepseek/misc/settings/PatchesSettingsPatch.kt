@@ -157,6 +157,8 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_emoji_rain.xml",
                         "hx_deepseek_ic_message_limits.xml",
                         "hx_deepseek_ic_models.xml",
+                        "hx_deepseek_ic_file_types.xml",
+                        "hx_deepseek_ic_file_count.xml",
                     ),
                 )
             }

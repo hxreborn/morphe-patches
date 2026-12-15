@@ -122,3 +122,7 @@ internal val deepseekModelsExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWith("extensions/hxreborn/deepseek-models.mpe")
 }
+internal val deepseekAttachmentsExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWith("extensions/hxreborn/deepseek-attachments.mpe")
+}

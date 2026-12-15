@@ -602,6 +602,11 @@ public final class PatchSettingsTest {
         }
 
         @Implementation
+        protected static boolean liftAttachmentLimits() {
+            return true;
+        }
+
+        @Implementation
         protected static boolean thinkingCodeCopy() {
             return true;
         }

@@ -103,6 +103,12 @@ public final class PatchSettings {
     public static final String LIFT_EDIT_AND_REGENERATE_LIMITS = "lift_edit_and_regenerate_limits";
     public static final String SHOW_EXPERT_AND_VISION_MODELS = "show_expert_and_vision_models";
 
+    public static final String ACCEPT_EVERY_FILE_TYPE = "accept_every_file_type";
+
+    public static final String ATTACHMENT_COUNT = "attachment_count";
+
+    public static final String ATTACHMENT_SIZE = "attachment_size";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -250,6 +256,10 @@ public final class PatchSettings {
 
     public static boolean showExpertAndVisionModels() {
         return AppliedPatches.showExpertAndVisionModels() && active(SHOW_EXPERT_AND_VISION_MODELS);
+    }
+
+    public static boolean acceptEveryFileType() {
+        return AppliedPatches.liftAttachmentLimits() && active(ACCEPT_EVERY_FILE_TYPE);
     }
 
     public static boolean spinHomeWhale() {
