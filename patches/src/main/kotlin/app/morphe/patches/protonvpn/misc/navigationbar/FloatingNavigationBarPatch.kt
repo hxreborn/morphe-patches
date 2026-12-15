@@ -91,7 +91,7 @@ val floatingNavigationBarPatch: Patch = patch(
 
     execute {
         markPatchMetadata("floatingNavigationBar", floatingNavigationBarPatch)
-        installFloatingBar("$VPN_BAR_CLASS->defaultTabs()$FLOATING_BAR_TABS_CLASS", enabledByDefault = true, offersStyle = true)
+        installFloatingBar("$VPN_BAR_CLASS->defaultTabs()$FLOATING_BAR_TABS_CLASS", enabledByDefault = true)
         installTabResources()
         val mainBar = MainBottomBarFingerprint.match()
         val (barCall) = mainBar.instructionMatches

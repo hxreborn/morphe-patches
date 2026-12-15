@@ -65,7 +65,7 @@ internal fun hideFloatingBarUnderModalSheets() {
     )
 }
 
-internal fun installFloatingBar(defaultTabs: String, enabledByDefault: Boolean, offersStyle: Boolean = false) {
+internal fun installFloatingBar(defaultTabs: String, enabledByDefault: Boolean) {
     markFloatingNavigationBarRows(ROWS_CLASS)
     copyResources(
         "proton/floatingbar",
@@ -88,7 +88,7 @@ internal fun installFloatingBar(defaultTabs: String, enabledByDefault: Boolean, 
         "$FLOATING_BAR_CLASS->preferences($CONTEXT)Landroid/content/SharedPreferences;",
         "floating_navigation_bar_",
         ICON_PREFIX,
-        offersStyle = offersStyle,
+        offersStyle = true,
     )
     mutableClassDefBy(FLOATING_BAR_CLASS).apply {
         replaceStub(

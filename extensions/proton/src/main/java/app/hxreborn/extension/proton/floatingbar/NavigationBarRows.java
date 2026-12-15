@@ -41,8 +41,9 @@ public final class NavigationBarRows {
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
         final boolean enabled = FloatingNavigationBar.isEnabledInSettings(activity);
         rows.add(activity.patchSwitchRow(PatchesIcons.BOTTOM_NAVIGATION, AppliedPatches.floatingNavigationBarName(),
-                FloatingBarSetting.switchDescription(), enabled, activity.setting(FloatingNavigationBar.ENABLED_KEY,
-                        RestartPolicy.REQUIRED, () -> FloatingNavigationBar.isEnabledInSettings(activity)),
+                FloatingBarSetting.STYLED_SWITCH_DESCRIPTION, enabled,
+                activity.setting(FloatingNavigationBar.ENABLED_KEY, RestartPolicy.REQUIRED,
+                        () -> FloatingNavigationBar.isEnabledInSettings(activity)),
                 (checked) -> {
                     FloatingNavigationBar.setEnabledInSettings(activity, checked);
                     activity.recreateContent();
