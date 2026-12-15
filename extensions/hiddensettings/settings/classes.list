@@ -6,4 +6,5 @@ app/hxreborn/extension/hiddensettings/settings/PatchesSettingsActivity
 app/hxreborn/extension/hiddensettings/settings/SettingsRows
 app/hxreborn/extension/hiddensettings/settings/SettingsStyle
 app/hxreborn/extension/hiddensettings/theme/AmoledLibrary
+app/hxreborn/extension/hiddensettings/theme/AmoledSurfaces
 app/hxreborn/extension/hiddensettings/theme/LibraryEdits

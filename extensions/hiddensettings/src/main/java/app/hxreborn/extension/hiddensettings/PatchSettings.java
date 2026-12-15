@@ -24,11 +24,15 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 
+import app.hxreborn.extension.hiddensettings.theme.AmoledSurfaces;
+
 public final class PatchSettings {
 
     public static final String LOG_TAG = "hxHiddenSettings";
 
     public static final String AMOLED_THEME = "amoled_theme";
+
+    public static final String AMOLED_SURFACES = "amoled_surfaces";
 
     private static final String PREFERENCES_NAME = "hx_hiddensettings_patches";
 
@@ -43,6 +47,18 @@ public final class PatchSettings {
         boolean saved = preferences(context).edit().putBoolean(AMOLED_THEME, enabled).commit();
         if (!saved) {
             Log.w(LOG_TAG, "AMOLED theme setting could not be saved");
+        }
+        return saved;
+    }
+
+    public static AmoledSurfaces amoledSurfaces(Context context) {
+        return AmoledSurfaces.fromKey(preferences(context).getString(AMOLED_SURFACES, null));
+    }
+
+    public static boolean setAmoledSurfaces(Context context, AmoledSurfaces surfaces) {
+        boolean saved = preferences(context).edit().putString(AMOLED_SURFACES, surfaces.key()).commit();
+        if (!saved) {
+            Log.w(LOG_TAG, "AMOLED surfaces setting could not be saved");
         }
         return saved;
     }

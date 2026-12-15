@@ -40,7 +40,7 @@ public final class AmoledLibrary {
 
     private static final String LIBRARY_ARGUMENT = "--aot-shared-library-name=";
 
-    private static final String EDITS_ASSET = "hx_hiddensettings/amoled_theme";
+    private static final String BACKGROUND_EDITS_ASSET = "hx_hiddensettings/amoled_background";
 
     private static final String LIBRARY_PREFIX = "hx_hiddensettings_amoled_";
 
@@ -57,7 +57,8 @@ public final class AmoledLibrary {
             return arguments;
         }
         try {
-            return replaceLibraryArgument(arguments, prepareLibrary(context).getAbsolutePath());
+            return replaceLibraryArgument(arguments,
+                    prepareLibrary(context, PatchSettings.amoledSurfaces(context)).getAbsolutePath());
         } catch (IOException ex) {
             Log.e(PatchSettings.LOG_TAG, "AMOLED theme library could not be prepared", ex);
             return arguments;
@@ -79,10 +80,11 @@ public final class AmoledLibrary {
         return result;
     }
 
-    private static File prepareLibrary(Context context) throws IOException {
+    private static File prepareLibrary(Context context, AmoledSurfaces surfaces) throws IOException {
         File apk = new File(context.getApplicationInfo().sourceDir);
         File directory = context.getCodeCacheDir();
-        File published = new File(directory, LIBRARY_PREFIX + apk.lastModified() + LIBRARY_SUFFIX);
+        File published = new File(directory,
+                LIBRARY_PREFIX + surfaces.key() + "_" + apk.lastModified() + LIBRARY_SUFFIX);
         if (published.isFile()) {
             return published;
         }
@@ -90,9 +92,11 @@ public final class AmoledLibrary {
         File output = File.createTempFile(LIBRARY_PREFIX, null, directory);
         try {
             copyLibrary(apk, output);
-            try (InputStream edits = context.getAssets().open(EDITS_ASSET);
-                    RandomAccessFile library = new RandomAccessFile(output, "rw")) {
-                LibraryEdits.apply(edits, library);
+            try (RandomAccessFile library = new RandomAccessFile(output, "rw")) {
+                applyEdits(context, BACKGROUND_EDITS_ASSET, library);
+                if (surfaces.editsAsset() != null) {
+                    applyEdits(context, surfaces.editsAsset(), library);
+                }
             }
             if (!output.setReadOnly() || !output.renameTo(published)) {
                 throw new IOException("AMOLED theme library could not be published");
@@ -102,6 +106,12 @@ public final class AmoledLibrary {
             if (output.exists() && !output.delete()) {
                 Log.w(PatchSettings.LOG_TAG, "Temporary AMOLED theme library could not be removed");
             }
+        }
+    }
+
+    private static void applyEdits(Context context, String asset, RandomAccessFile library) throws IOException {
+        try (InputStream edits = context.getAssets().open(asset)) {
+            LibraryEdits.apply(edits, library);
         }
     }
 

@@ -23,15 +23,18 @@ package app.hxreborn.extension.hiddensettings.settings;
 import java.util.Arrays;
 import java.util.Collection;
 
+import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.view.View;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.hiddensettings.PatchSettings;
+import app.hxreborn.extension.hiddensettings.theme.AmoledSurfaces;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
@@ -58,11 +61,23 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 this.style.dp(CONTENT_BOTTOM_PADDING_DP));
         if (AppliedPatches.amoledTheme()) {
             LinearLayout appearance = this.rows.card();
+            boolean amoled = PatchSettings.amoledTheme(this);
             this.rows.patchSwitchRow(appearance, "hx_hiddensettings_ic_theme", AppliedPatches.amoledThemeName(),
                     MenuStrings.text(this, "hx_hiddensettings_menu_amoled_description", "Makes dark mode pure black"),
-                    PatchSettings.amoledTheme(this),
+                    amoled,
                     setting(PatchSettings.AMOLED_THEME, RestartPolicy.REQUIRED, () -> PatchSettings.amoledTheme(this)),
-                    (enabled) -> PatchSettings.setAmoledTheme(this, enabled));
+                    (enabled) -> {
+                        PatchSettings.setAmoledTheme(this, enabled);
+                        refreshContent();
+                    });
+            if (amoled) {
+                this.rows.choiceRow(appearance, "hx_hiddensettings_ic_surfaces", surfacesTitle(),
+                        MenuStrings.text(this, "hx_hiddensettings_menu_surfaces_description",
+                                "Cards, drawer and bottom sheets"),
+                        surfacesLabel(PatchSettings.amoledSurfaces(this)), setting(PatchSettings.AMOLED_SURFACES,
+                                RestartPolicy.REQUIRED, () -> PatchSettings.amoledSurfaces(this)),
+                        this::chooseSurfaces);
+            }
             column.addView(
                     this.rows.sectionHeader(MenuStrings.text(this, "hx_hiddensettings_menu_appearance", "Appearance")));
             column.addView(appearance);
@@ -70,6 +85,38 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         column.addView(this.rows.resetButton(this::confirmReset));
         this.rows.addAboutSection(column, aboutRows());
         return column;
+    }
+
+    private void chooseSurfaces(RestartSetting setting) {
+        AmoledSurfaces[] choices = AmoledSurfaces.values();
+        String[] labels = new String[choices.length];
+        for (int index = 0; index < choices.length; index++) {
+            labels[index] = surfacesLabel(choices[index]);
+        }
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this, dialogTheme()).setTitle(surfacesTitle())
+            .setSingleChoiceItems(labels, PatchSettings.amoledSurfaces(this).ordinal(), (picker, which) -> {
+                if (PatchSettings.setAmoledSurfaces(this, choices[which])) {
+                    setting.changed();
+                }
+                picker.dismiss();
+                refreshContent();
+            })
+            .setNegativeButton(MenuStrings.text(this, "hx_menu_cancel", "Cancel"), null);
+        showDialog(dialog);
+    }
+
+    private String surfacesTitle() {
+        return MenuStrings.text(this, "hx_hiddensettings_menu_surfaces", "Surfaces");
+    }
+
+    private String surfacesLabel(AmoledSurfaces surfaces) {
+        if (surfaces == AmoledSurfaces.DIMMED) {
+            return MenuStrings.text(this, "hx_hiddensettings_menu_surfaces_dimmed", "Dimmed");
+        }
+        if (surfaces == AmoledSurfaces.ORIGINAL) {
+            return MenuStrings.text(this, "hx_hiddensettings_menu_surfaces_original", "Original");
+        }
+        return MenuStrings.text(this, "hx_hiddensettings_menu_surfaces_black", "Black");
     }
 
     @Override

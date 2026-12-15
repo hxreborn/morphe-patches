@@ -89,6 +89,13 @@ public final class AmoledLibraryTest {
             .replaceLibraryArgument(new String[] { "--icu-data-file-path=icudtl.dat" }, LIBRARY_PATH));
     }
 
+    @Test
+    public void unknownSurfacesKeyFallsBackToBlack() {
+        Assert.assertEquals(AmoledSurfaces.DIMMED, AmoledSurfaces.fromKey("dimmed"));
+        Assert.assertEquals(AmoledSurfaces.BLACK, AmoledSurfaces.fromKey(null));
+        Assert.assertEquals(AmoledSurfaces.BLACK, AmoledSurfaces.fromKey("grey"));
+    }
+
     private File library() throws IOException {
         File file = this.temporary.newFile();
         Files.write(file.toPath(), ORIGINAL);

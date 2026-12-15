@@ -15,20 +15,26 @@ import app.morphe.patches.shared.misc.dart.dartAotLibrary
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
 
 private const val THEME_CLASS = "Lapp/hxreborn/extension/hiddensettings/theme/AmoledLibrary;"
-private const val EDITS_ASSET = "assets/hx_hiddensettings/amoled_theme"
+private const val EDITS_DIRECTORY = "assets/hx_hiddensettings"
+private const val BLACK = 0xff000000.toInt()
+private const val ALPHA_MASK = 0xff000000.toInt()
+private const val CHANNEL_MASK = 0xff
+private const val DIM_DIVISOR = 2
+private val RGB_SHIFTS = listOf(16, 8, 0)
 
-internal val DARK_SURFACE_COLORS = listOf(
-    0xff1e1f25.toInt(),
-    0xff121416.toInt(),
-    0xff1e2128.toInt(),
-    0xff15171c.toInt(),
-)
+internal val BACKGROUND_COLORS = listOf(0xff121416.toInt(), 0xff15171c.toInt())
+internal val SURFACE_COLORS = listOf(0xff1e1f25.toInt(), 0xff1e2128.toInt())
+
+internal fun dimmed(argb: Int) = RGB_SHIFTS.fold(argb and ALPHA_MASK) { color, shift ->
+    color or ((argb ushr shift and CHANNEL_MASK) / DIM_DIVISOR shl shift)
+}
 
 @Suppress("unused")
 val amoledThemePatch: Patch = patch(
     name = "AMOLED dark theme",
-    description = "Adds a setting that makes the background, cards, app bar, navigation bar, drawer and bottom " +
-        "sheets pure black in dark mode. Find it in the app's Settings under hxreborn patches.",
+    description = "Adds a setting that makes the background, app bar and navigation bar pure black in dark mode. " +
+        "Cards, the drawer and bottom sheets go black, dim or keep their color. " +
+        "Find it in the app's Settings under hxreborn patches.",
 ) {
     compatibleWith(AppCompatibilities.HIDDEN_SETTINGS)
     availability(requireArm64StandardInstall)
@@ -37,10 +43,16 @@ val amoledThemePatch: Patch = patch(
     execute {
         markPatchApplied("amoledTheme", amoledThemePatch)
         val library = dartAotLibrary().readBytes()
-        val edits = DARK_SURFACE_COLORS.flatMap { library.blackColorEdits(it) }
-        val asset = resourceFile(EDITS_ASSET)
-        asset.parentFile.mkdirs()
-        asset.outputStream().use { edits.writeEditTable(it, library) }
+        fun writeEdits(name: String, colors: List<Int>, replacement: (Int) -> Int) {
+            val asset = resourceFile("$EDITS_DIRECTORY/$name")
+            asset.parentFile.mkdirs()
+            asset.outputStream().use { stream ->
+                colors.flatMap { library.colorEdits(it, replacement(it)) }.writeEditTable(stream, library)
+            }
+        }
+        writeEdits("amoled_background", BACKGROUND_COLORS) { BLACK }
+        writeEdits("amoled_surfaces_black", SURFACE_COLORS) { BLACK }
+        writeEdits("amoled_surfaces_dimmed", SURFACE_COLORS, ::dimmed)
         FlutterInitFingerprint.method.addInstructions(
             0,
             """
