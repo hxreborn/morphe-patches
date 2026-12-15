@@ -4,25 +4,28 @@
  */
 package app.morphe.patches.hiddensettings.misc.settings
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourceFile
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
+import app.morphe.patches.shared.misc.dart.dartAotLibrary
 import app.morphe.patches.shared.misc.extension.hiddenSettingsSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.hostedcomponents.declarePublicStyle
 import app.morphe.patches.shared.misc.hostedcomponents.replaceThemeStub
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
+import app.morphe.patches.shared.misc.requireArm64StandardInstall
 import app.morphe.util.ResourceGroup
 import app.morphe.util.adoptChild
-import app.morphe.util.asSequence
 import app.morphe.util.copyResources
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
@@ -30,11 +33,9 @@ private const val EXTENSION = "Lapp/hxreborn/extension/hiddensettings/"
 private const val APPLIED_PATCHES_CLASS = "${EXTENSION}settings/AppliedPatches;"
 private const val ACTIVITY_CLASS = "${EXTENSION}settings/PatchesSettingsActivity;"
 private const val ACTIVITY = "app.hxreborn.extension.hiddensettings.settings.PatchesSettingsActivity"
-private const val LAUNCHER_ACTIVITY = "com.ceyhan.sets.MainActivity"
 private const val MENU_STYLE = "hx_hiddensettings_menu"
-private const val SHORTCUTS_RESOURCE = "hx_hiddensettings_shortcuts"
-private const val APPLICATION_PREFERENCES_ACTION = "android.intent.action.APPLICATION_PREFERENCES"
-private const val DEFAULT_CATEGORY = "android.intent.category.DEFAULT"
+private const val OPEN_PATCHES_MENU =
+    "${EXTENSION}settings/PatchesRowLink;->openPatchesMenu(Landroid/app/Activity;Ljava/lang/String;)Z"
 private val ICONS = arrayOf(
     "hx_hiddensettings_ic_back.xml",
     "hx_hiddensettings_ic_reset.xml",
@@ -65,41 +66,36 @@ private fun addMenuStyle(qualifier: String, dark: Boolean) {
     }
 }
 
-private fun shortcutsXml(packageName: String) = """
-    <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
-        <shortcut
-            android:shortcutId="patches"
-            android:enabled="true"
-            android:shortcutShortLabel="@string/hx_hiddensettings_menu_shortcut">
-            <intent
-                android:action="android.intent.action.VIEW"
-                android:targetPackage="$packageName"
-                android:targetClass="$ACTIVITY" />
-        </shortcut>
-    </shortcuts>
-""".trimIndent()
-
 private fun Document.declareMenuActivity() {
-    val activities = getElementsByTagName("activity").asSequence().filterIsInstance<Element>()
-    val launcher = activities.singleOrNull { it.getAttribute("android:name") == LAUNCHER_ACTIVITY }
-        ?: throw PatchException("Expected the $LAUNCHER_ACTIVITY launcher activity")
-    launcher.adoptChild("meta-data") {
-        setAttribute("android:name", "android.app.shortcuts")
-        setAttribute("android:resource", "@xml/$SHORTCUTS_RESOURCE")
-    }
     (getElementsByTagName("application").item(0) as Element).adoptChild("activity") {
         setAttribute("android:name", ACTIVITY)
-        setAttribute("android:exported", "true")
+        setAttribute("android:exported", "false")
         setAttribute("android:theme", "@style/$MENU_STYLE")
-        adoptChild("intent-filter") {
-            adoptChild("action") { setAttribute("android:name", APPLICATION_PREFERENCES_ACTION) }
-            adoptChild("category") { setAttribute("android:name", DEFAULT_CATEGORY) }
-        }
+    }
+}
+
+private fun interceptPatchesRowLink() {
+    val match = OpenUrlInAppFingerprint.match()
+    val cast = match.instructionMatches.last().index
+    match.method.apply {
+        val activity = getInstruction<OneRegisterInstruction>(cast).registerA
+        addInstructionsWithLabels(
+            cast + 1,
+            """
+                invoke-static { v$activity, p1 }, $OPEN_PATCHES_MENU
+                move-result t0
+                if-eqz t0, :host
+                sget-object t0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+                return-object t0
+            """,
+            ExternalLabel("host", getInstruction(cast + 1)),
+        )
     }
 }
 
 internal val patchesSettingsPatch = patch {
     dependsOn(hiddenSettingsSettingsExtensionPatch, sharedPatchesAboutExtensionPatch, addResourcesPatch)
+    availability(requireArm64StandardInstall)
 
     execute {
         addAppResources("hiddensettings")
@@ -108,8 +104,9 @@ internal val patchesSettingsPatch = patch {
         addMenuStyle("values", dark = false)
         addMenuStyle("values-night", dark = true)
         mutableClassDefBy(ACTIVITY_CLASS).replaceThemeStub("menuTheme", declarePublicStyle(MENU_STYLE))
-        resourceFile("res/xml/$SHORTCUTS_RESOURCE.xml")
-            .writeText(shortcutsXml(checkNotNull(AppCompatibilities.HIDDEN_SETTINGS.packageName)))
         document("AndroidManifest.xml").use { it.declareMenuActivity() }
+        interceptPatchesRowLink()
+        val library = dartAotLibrary()
+        library.writeBytes(library.readBytes().apply { addPatchesRow() })
     }
 }

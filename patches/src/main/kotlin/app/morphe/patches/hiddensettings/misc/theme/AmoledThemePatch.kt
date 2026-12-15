@@ -28,8 +28,7 @@ internal val DARK_SURFACE_COLORS = listOf(
 val amoledThemePatch: Patch = patch(
     name = "AMOLED dark theme",
     description = "Adds a setting that makes the background, cards, app bar, navigation bar, drawer and bottom " +
-        "sheets pure black in dark mode. Find it in the hxreborn patches menu: long-press the app icon or " +
-        "open the app info screen.",
+        "sheets pure black in dark mode. Find it in the app's Settings under hxreborn patches.",
 ) {
     compatibleWith(AppCompatibilities.HIDDEN_SETTINGS)
     availability(requireArm64StandardInstall)
