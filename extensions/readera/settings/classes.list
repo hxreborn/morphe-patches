@@ -20,3 +20,5 @@ app/hxreborn/extension/readera/speech/filter/SpeechFilterSettings
 app/hxreborn/extension/readera/speech/screenlock/SpeechScreenLock
 app/hxreborn/extension/readera/speech/filter/SpeechTextFilter
 app/hxreborn/extension/readera/settings/PatchIcons
+app/hxreborn/extension/readera/speech/highlight/SpeechHighlight
+app/hxreborn/extension/readera/speech/highlight/SpeechHighlightColor

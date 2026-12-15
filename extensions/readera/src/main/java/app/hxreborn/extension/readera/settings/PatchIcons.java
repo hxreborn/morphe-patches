@@ -68,6 +68,7 @@ public final class PatchIcons {
         icons.put("Skip headers and footers", "view_agenda");
         icons.put("Speech pitch slider", "graphic_eq");
         icons.put("Speech rate slider", "speed");
+        icons.put("Spoken sentence highlight color", "format_color_text");
         icons.put("Stop Read aloud at book end", "notifications");
         return Collections.unmodifiableMap(icons);
     }

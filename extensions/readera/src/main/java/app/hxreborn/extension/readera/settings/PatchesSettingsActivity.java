@@ -37,6 +37,8 @@ import android.widget.ScrollView;
 import app.hxreborn.extension.readera.PatchSettings;
 import app.hxreborn.extension.readera.speech.filter.SpeechFilterSettings;
 import app.hxreborn.extension.readera.speech.filter.SpeechTextFilter;
+import app.hxreborn.extension.readera.speech.highlight.SpeechHighlight;
+import app.hxreborn.extension.readera.speech.highlight.SpeechHighlightColor;
 import app.hxreborn.extension.readera.speech.screenlock.SpeechScreenLock;
 import app.hxreborn.extension.readera.theme.AccentColor;
 import app.hxreborn.extension.readera.theme.AccentPalette;
@@ -58,8 +60,10 @@ public final class PatchesSettingsActivity
 
     private static final String LIBRARY_FULL_SCREEN_TITLE = "Library full screen";
 
+    private static final String HIGHLIGHT_MENU_ICON = "ic_palette";
+
     private static final String RESET_DESCRIPTION = "Turns footnotes and header skipping back on, the screen lock "
-            + "off, and the theme and accent back to their defaults.";
+            + "off, and the theme, accent and spoken sentence color back to their defaults.";
 
     private SettingsStyle style;
 
@@ -145,6 +149,12 @@ public final class PatchesSettingsActivity
                         change.changed();
                     }));
         }
+        if (explanations.containsKey(SpeechHighlight.TITLE)) {
+            this.rows.choiceRow(speech, PatchIcons.of(SpeechHighlight.TITLE), SpeechHighlight.TITLE,
+                    explanations.get(SpeechHighlight.TITLE), SpeechHighlight.selected(this).label + " ▾",
+                    setting(SpeechHighlight.PREFERENCE_KEY, RestartPolicy.LIVE, () -> SpeechHighlight.selected(this)),
+                    this::showHighlightMenu);
+        }
         addSection(column, "Read aloud", speech);
 
         LinearLayout library = this.rows.card();
@@ -201,6 +211,29 @@ public final class PatchesSettingsActivity
     private void onAccentSaved(RestartSetting change) {
         refresh();
         change.changed();
+    }
+
+    private void showHighlightMenu(View anchor, RestartSetting change) {
+        SpeechHighlightColor current = SpeechHighlight.selected(this);
+        SpeechHighlightColor[] colors = SpeechHighlightColor.values();
+        MaterialMenu.Item[] items = new MaterialMenu.Item[colors.length];
+        for (int index = 0; index < colors.length; index++) {
+            SpeechHighlightColor color = colors[index];
+            items[index] = new MaterialMenu.Item(color.label, HIGHLIGHT_MENU_ICON, color == current,
+                    () -> selectHighlight(color, change));
+        }
+        new MaterialMenu(this, this.style).show(anchor, items);
+    }
+
+    private void selectHighlight(SpeechHighlightColor color, RestartSetting change) {
+        if (color == SpeechHighlight.selected(this)) {
+            return;
+        }
+        boolean saved = SpeechHighlight.save(this, color);
+        refresh();
+        if (saved) {
+            change.changed();
+        }
     }
 
     private void showFullScreenMenu(View anchor, RestartSetting change) {
