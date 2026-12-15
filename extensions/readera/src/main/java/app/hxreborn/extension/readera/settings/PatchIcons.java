@@ -40,6 +40,7 @@ public final class PatchIcons {
         icons.put("Accent color", "palette");
         icons.put("App theme", "contrast");
         icons.put("Background listening", "headphones");
+        icons.put("Clock and battery page indicators", "pin");
         icons.put("Colored quotes", "format_quote");
         icons.put("Copy with source", "content_copy");
         icons.put("Custom fonts", "font_download");

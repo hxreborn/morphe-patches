@@ -25,6 +25,8 @@ internal val readeraMaterial3ControlsExtensionPatch =
 internal val readeraMoreSleepTimerChoicesExtensionPatch =
     extensionPayload("readera-more-sleep-timer-choices", readeraSettingsExtensionPatch)
 
+internal val readeraProgressChoicesExtensionPatch = extensionPayload("readera-progress-choices")
+
 internal val readeraQuotesAndNotesSectionExtensionPatch =
     extensionPayload("readera-quotes-and-notes-section", sharedDimensionsExtensionPatch, sharedHostedComponentsExtensionPatch)
 
