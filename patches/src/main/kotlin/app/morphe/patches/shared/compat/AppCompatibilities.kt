@@ -1866,7 +1866,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "84b0be4769aaed02350f36b21d180dd9c38e266ad45d6616d3d38383c5f75f28",
         ),
-        targets = listOf(AppTarget(version = "0.71", versionCode = 5, minSdk = 25)),
+        targets = listOf(
+            AppTarget(version = "0.71", versionCode = 5, minSdk = 25),
+            AppTarget(version = "0.72", versionCode = 6, minSdk = 25),
+        ),
     )
 
     val PATREON = Compatibility(
