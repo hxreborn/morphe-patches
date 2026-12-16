@@ -298,7 +298,7 @@ public final class ProviderRowsTest {
         ShadowLooper.idleMainLooper();
 
         // then
-        assertEquals("Could not store the API key on this device.", ShadowToast.getTextOfLatestToast());
+        assertEquals("Could not store the API key on this device", ShadowToast.getTextOfLatestToast());
         assertFalse(this.settings.hasApiKey());
         this.settings.setBaseUrl(BASE_URL);
         assertFalse(this.settings.hasApiKey());
@@ -571,7 +571,7 @@ public final class ProviderRowsTest {
         givenRows();
 
         // then
-        assertEquals("This address is not valid. Check it for typos.", summary(BASE_URL_ROW));
+        assertEquals("This address is not valid. Check it for typos", summary(BASE_URL_ROW));
     }
 
     @Test
@@ -599,7 +599,7 @@ public final class ProviderRowsTest {
         assertFalse(wrongScheme);
         assertFalse(publicHttp);
         assertTrue(publicHttpTexts
-            .contains("The base URL must use https. Plain http works only for addresses on your own network."));
+            .contains("The base URL must use https. Plain http works only for addresses on your own network"));
         assertTrue(privateHttp);
         assertTrue(namedHttp);
         assertTrue(https);
@@ -614,7 +614,7 @@ public final class ProviderRowsTest {
         editor.setText("openrouter.ai");
         TextView suggestion = findText(dialog, "Use https://openrouter.ai/api/v1");
         TextView pathHelp = findText(dialog,
-                "Enter the address without /chat/completions. The app adds it to each request.");
+                "Enter the address without /chat/completions. The app adds it to each request");
         int pathHelpWithSuggestion = pathHelp.getVisibility();
 
         // when
@@ -720,7 +720,7 @@ public final class ProviderRowsTest {
 
         // then
         assertTrue(ViewTexts.latestDialogTexts()
-            .contains("localhost means this phone. For a server on a computer, use its network address."));
+            .contains("localhost means this phone. For a server on a computer, use its network address"));
     }
 
     @Test
@@ -734,7 +734,7 @@ public final class ProviderRowsTest {
         settle();
 
         // then
-        assertEquals("The key saved for llm.example.com can no longer be read on this device. Enter it again.",
+        assertEquals("The key saved for llm.example.com can no longer be read on this device. Enter it again",
                 summary(API_KEY_ROW));
     }
 
@@ -774,7 +774,7 @@ public final class ProviderRowsTest {
         String keylessOrigin = summary(API_KEY_ROW);
 
         // then
-        assertEquals("The key saved for other.example.com can no longer be read on this device. Enter it again.",
+        assertEquals("The key saved for other.example.com can no longer be read on this device. Enter it again",
                 keyedOrigin);
         assertEquals("Not set", keylessOrigin);
     }
@@ -813,8 +813,8 @@ public final class ProviderRowsTest {
         settle();
 
         // then
-        assertEquals("Could not store the API key on this device.", ShadowToast.getTextOfLatestToast());
-        assertEquals("The key saved for llm.example.com can no longer be read on this device. Enter it again.",
+        assertEquals("Could not store the API key on this device", ShadowToast.getTextOfLatestToast());
+        assertEquals("The key saved for llm.example.com can no longer be read on this device. Enter it again",
                 summary(API_KEY_ROW));
     }
 
@@ -859,7 +859,7 @@ public final class ProviderRowsTest {
         settle();
 
         // then
-        assertEquals("Could not store the API key on this device.", ShadowToast.getTextOfLatestToast());
+        assertEquals("Could not store the API key on this device", ShadowToast.getTextOfLatestToast());
         assertEquals(2, this.calls.modelListRequests());
     }
 
@@ -873,7 +873,7 @@ public final class ProviderRowsTest {
         saveInRow(API_KEY_ROW, "sk-caf\u00e9");
 
         // then
-        assertEquals("The key has characters that an API key cannot contain. Nothing was saved.",
+        assertEquals("The key has characters that an API key cannot contain. Nothing was saved",
                 ShadowToast.getTextOfLatestToast());
         assertEquals("Not set", summary(API_KEY_ROW));
     }
@@ -1001,7 +1001,7 @@ public final class ProviderRowsTest {
         givenRows();
 
         // then
-        assertEquals("A key belongs to one base URL. Set the base URL first.", summary(API_KEY_ROW));
+        assertEquals("A key belongs to one base URL. Set the base URL first", summary(API_KEY_ROW));
     }
 
     @Test
@@ -1013,7 +1013,7 @@ public final class ProviderRowsTest {
         saveInRow(API_KEY_ROW, PLAIN_KEY);
 
         // then
-        assertEquals("A key belongs to one base URL. Set the base URL first.", ShadowToast.getTextOfLatestToast());
+        assertEquals("A key belongs to one base URL. Set the base URL first", ShadowToast.getTextOfLatestToast());
     }
 
     @Test
@@ -1028,8 +1028,8 @@ public final class ProviderRowsTest {
         saveInRow(BASE_URL_ROW, BASE_URL);
 
         // then
-        assertEquals("No key is saved for other.example.com yet.", other);
-        assertEquals("A key is already saved for llm.example.com.", ShadowToast.getTextOfLatestToast());
+        assertEquals("No key is saved for other.example.com yet", other);
+        assertEquals("A key is already saved for llm.example.com", ShadowToast.getTextOfLatestToast());
     }
 
     @Test
@@ -1044,7 +1044,7 @@ public final class ProviderRowsTest {
         saveInRow(BASE_URL_ROW, BASE_URL);
 
         // then
-        assertEquals("The key saved for llm.example.com can no longer be read. Enter it again.",
+        assertEquals("The key saved for llm.example.com can no longer be read. Enter it again",
                 ShadowToast.getTextOfLatestToast());
     }
 
@@ -1064,12 +1064,12 @@ public final class ProviderRowsTest {
         List<String> fullPath = ViewTexts.texts(dialog);
 
         // then
-        assertTrue(valid.contains("Enter the address without /chat/completions. The app adds it to each request."));
+        assertTrue(valid.contains("Enter the address without /chat/completions. The app adds it to each request"));
         for (String text : valid) {
             assertFalse(text.startsWith("Requests go to"));
         }
-        assertTrue(wrongScheme.contains("Must start with https://."));
-        assertTrue(fullPath.contains("Remove /chat/completions."));
+        assertTrue(wrongScheme.contains("Must start with https://"));
+        assertTrue(fullPath.contains("Remove /chat/completions"));
         assertEquals(
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
                 editor.getInputType());
@@ -1218,7 +1218,7 @@ public final class ProviderRowsTest {
         TextView note = (TextView) this.card.getChildAt(this.card.getChildCount() - 1);
         assertTrue(note.getText()
             .toString()
-            .endsWith("Summaries and answers for your last 50 messages are saved on " + "this device."));
+            .endsWith("Summaries and answers for your last 50 messages are saved on " + "this device"));
     }
 
     @Test
@@ -1271,7 +1271,7 @@ public final class ProviderRowsTest {
         }
 
         // then
-        assertEquals("Could not save the model.", ShadowToast.getTextOfLatestToast());
+        assertEquals("Could not save the model", ShadowToast.getTextOfLatestToast());
         assertEquals(MODEL, this.settings.model());
         assertEquals(MODEL, summary(MODEL_ROW));
     }
@@ -1361,7 +1361,7 @@ public final class ProviderRowsTest {
         assertFalse(picker.isShowing());
         assertTrue(editor.isShowing());
         assertTrue(ViewTexts.texts(editor.getWindow().getDecorView())
-            .contains("The provider rejected the API key. Check it in hxreborn patches."));
+            .contains("The provider rejected the API key. Check it in hxreborn patches"));
         assertEquals(MODEL, findEditor(editor.getWindow().getDecorView()).getText().toString());
     }
 
@@ -1379,7 +1379,7 @@ public final class ProviderRowsTest {
         // then
         AlertDialog editor = ShadowAlertDialog.getLatestAlertDialog();
         assertTrue(ViewTexts.texts(editor.getWindow().getDecorView())
-            .contains("Could not find llm.example.invalid. Check the base URL."));
+            .contains("Could not find llm.example.invalid. Check the base URL"));
     }
 
     @Test
@@ -1393,7 +1393,7 @@ public final class ProviderRowsTest {
 
         // then
         assertEquals(0, this.calls.modelListRequests());
-        assertTrue(ViewTexts.latestDialogTexts().contains("A key belongs to one base URL. Set the base URL first."));
+        assertTrue(ViewTexts.latestDialogTexts().contains("A key belongs to one base URL. Set the base URL first"));
         assertTrue(findEditor(ShadowAlertDialog.getLatestAlertDialog().getWindow().getDecorView()) != null);
     }
 
@@ -1509,7 +1509,7 @@ public final class ProviderRowsTest {
         givenRows();
 
         // then
-        assertEquals(Arrays.asList("Summarize with AI", "Adds Summarize with AI to the three-dot menu of each email."),
+        assertEquals(Arrays.asList("Summarize with AI", "Adds Summarize with AI to the three-dot menu of each email"),
                 ViewTexts.texts(this.card.getChildAt(SWITCH_ROW)));
     }
 
@@ -1531,9 +1531,9 @@ public final class ProviderRowsTest {
         ShadowLooper.idleMainLooper();
 
         // then
-        assertEquals("On. Choose a provider and a model to start.", notSetUp);
-        assertEquals("On. Uses model-a on llm.example.com.", custom);
-        assertEquals("On. Uses vendor/model:free on OpenRouter.", preset);
+        assertEquals("On. Choose a provider and a model to start", notSetUp);
+        assertEquals("On. Uses model-a on llm.example.com", custom);
+        assertEquals("On. Uses vendor/model:free on OpenRouter", preset);
         assertEquals("Off", menuSummary(menu));
     }
 
@@ -1577,7 +1577,7 @@ public final class ProviderRowsTest {
         assertTrue(listed.contains(DateUtils.formatDateTime(this.activity, log.entries().get(0).timeMs(),
                 DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR | DateUtils.FORMAT_ABBREV_MONTH)));
         assertTrue(listed.contains(
-                "The newest 50 requests and answers, including message text, are kept on this device until you clear the log. Your API key is never kept."));
+                "The newest 50 requests and answers, including message text, are kept on this device until you clear the log. Your API key is never kept"));
         for (String text : listed) {
             assertFalse(text.contains("\u00b7"));
         }
@@ -1691,7 +1691,7 @@ public final class ProviderRowsTest {
         ShadowLooper.idleMainLooper();
 
         // then
-        assertTrue(before.contains("No requests yet."));
+        assertTrue(before.contains("No requests yet"));
         assertTrue(ViewTexts.texts(page).contains("Summary"));
     }
 
@@ -1767,7 +1767,7 @@ public final class ProviderRowsTest {
 
         // then
         assertEquals(0, log.size());
-        assertTrue(ViewTexts.texts(page).contains("No requests yet."));
+        assertTrue(ViewTexts.texts(page).contains("No requests yet"));
         assertTrue(ViewTexts.texts(page).contains("All 0"));
         assertFalse(findDescribed(page, "Clear log").isEnabled());
         assertEquals("No requests logged", summary(LOG_ROW));
@@ -1792,7 +1792,7 @@ public final class ProviderRowsTest {
         }
 
         // then
-        assertEquals("Could not clear the request log.", ShadowToast.getTextOfLatestToast());
+        assertEquals("Could not clear the request log", ShadowToast.getTextOfLatestToast());
         assertEquals(1, log.size());
         assertTrue(ViewTexts.texts(page).contains("All 1"));
         assertTrue(findDescribed(page, "Clear log").isEnabled());
@@ -1805,7 +1805,7 @@ public final class ProviderRowsTest {
         View page = openLogPage();
 
         // then
-        assertTrue(ViewTexts.texts(page).contains("No requests yet."));
+        assertTrue(ViewTexts.texts(page).contains("No requests yet"));
         assertFalse(findDescribed(page, "Clear log").isEnabled());
     }
 

@@ -20,10 +20,11 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.storage;
 
+import android.app.Activity;
 import android.net.Uri;
 
-interface DocumentReceiver {
+public interface DocumentReceiver {
 
-    void documentPicked(Uri document);
+    void documentPicked(Activity activity, Uri document);
 
 }

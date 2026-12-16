@@ -269,12 +269,9 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.APK,
         appIconColor = 0xF8991C,
         targets = listOf(
-            AppTarget(version = "26.30.05", versionCode = 2090263005, minSdk = 28),
-            AppTarget(version = "26.38.08", versionCode = 2090263808, minSdk = 28),
-            AppTarget(version = "26.41.06", versionCode = 2090264106, minSdk = 28),
-            AppTarget(version = "26.41.07", versionCode = 2090264107, minSdk = 28),
             AppTarget(version = "26.43.17", versionCode = 2090264317, minSdk = 28),
             AppTarget(version = "26.45.08", versionCode = 2090264508, minSdk = 28),
+            AppTarget(version = "26.49.03", versionCode = 2090264903, minSdk = 28),
         ),
     )
 
@@ -298,6 +295,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "8.11.4", versionCode = 33762, minSdk = 24),
             AppTarget(version = "8.12.1", versionCode = 33943, minSdk = 24),
+            AppTarget(version = "8.13.0", versionCode = 34082, minSdk = 24),
         ),
     )
 
@@ -621,9 +619,9 @@ internal object AppCompatibilities {
             "7c05f9ed40aff35f7e5601281fa344ef5a2e19c535197946d8221cf987b349d9",
         ),
         targets = listOf(
-            AppTarget(version = "9.12.0", versionCode = 260091200, minSdk = 26),
             AppTarget(version = "9.16.0", versionCode = 260091600, minSdk = 26),
             AppTarget(version = "9.18.0", versionCode = 260091800, minSdk = 26),
+            AppTarget(version = "9.20.0", versionCode = 260092000, minSdk = 26),
         ),
     )
 
@@ -649,9 +647,7 @@ internal object AppCompatibilities {
         ),
     )
 
-    private val CLIP_STUDIO_PAINT_5_1_4 = AppTarget(version = "5.1.4", versionCode = 260903140, minSdk = 31)
-
-    private fun clipStudioPaint(vararg targets: AppTarget) = Compatibility(
+    val CLIP_STUDIO_PAINT = Compatibility(
         name = "Clip Studio Paint",
         packageName = "jp.co.celsys.clipstudiopaint.googleplay",
         apkFileType = ApkFileType.APKS_REQUIRED,
@@ -659,16 +655,12 @@ internal object AppCompatibilities {
         signatures = setOf(
             "2c7507b2c986a1e3750c0d4876d6b1e8035b873a5d221149c167293b3e5449ca",
         ),
-        targets = targets.toList(),
+        targets = listOf(
+            AppTarget(version = "5.2.1", versionCode = 261202150, minSdk = 31),
+            AppTarget(version = "5.2.0", versionCode = 261125160, minSdk = 31),
+            AppTarget(version = "5.1.4", versionCode = 260903140, minSdk = 31),
+        ),
     )
-
-    val CLIP_STUDIO_PAINT = clipStudioPaint(
-        AppTarget(version = "5.2.1", versionCode = 261202150, minSdk = 33),
-        AppTarget(version = "5.2.0", versionCode = 261125160, minSdk = 33),
-        CLIP_STUDIO_PAINT_5_1_4,
-    )
-
-    val CLIP_STUDIO_PAINT_ANDROID_12 = clipStudioPaint(CLIP_STUDIO_PAINT_5_1_4)
 
     val CLONE_APP = Compatibility(
         name = "Clone App",
@@ -744,6 +736,27 @@ internal object AppCompatibilities {
             AppTarget(version = "6.0_arm64", versionCode = 1075, minSdk = 24),
             AppTarget(version = "6.1_arm64", versionCode = 1077, minSdk = 24),
         ),
+    )
+
+    val DEEPSEEK = Compatibility(
+        name = "DeepSeek",
+        packageName = "com.deepseek.chat",
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0x4D6BFE,
+        signatures = setOf(
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa",
+        ),
+        targets = listOf(AppTarget(version = "2.10.1", versionCode = 304, minSdk = 32)),
+    )
+
+    val DEEPSEEK_ANY_VERSION = Compatibility(
+        name = DEEPSEEK.name!!,
+        packageName = DEEPSEEK.packageName!!,
+        apkFileType = DEEPSEEK.apkFileType,
+        appIconColor = DEEPSEEK.appIconColor,
+        signatures = DEEPSEEK.signatures,
+        targets = listOf(AppTarget(version = null, minSdk = 24)),
     )
 
     val DEPTHPIX = Compatibility(
@@ -1682,6 +1695,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "2.8.3", versionCode = 407, minSdk = 24),
             AppTarget(version = "2.9.0", versionCode = 409, minSdk = 24),
+            AppTarget(version = "2.10.0", versionCode = 414, minSdk = 24),
         ),
     )
 
@@ -1867,7 +1881,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "84b0be4769aaed02350f36b21d180dd9c38e266ad45d6616d3d38383c5f75f28",
         ),
-        targets = listOf(AppTarget(version = "0.71", versionCode = 5, minSdk = 25)),
+        targets = listOf(
+            AppTarget(version = "0.71", versionCode = 5, minSdk = 25),
+            AppTarget(version = "0.72", versionCode = 6, minSdk = 25),
+        ),
     )
 
     val PATREON = Compatibility(
@@ -2305,6 +2322,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "3.4.2", versionCode = 9070842, minSdk = 24),
             AppTarget(version = "3.4.5", versionCode = 9070845, minSdk = 24),
+            AppTarget(version = "3.4.7", versionCode = 9070847, minSdk = 24),
         ),
     )
 
@@ -2654,6 +2672,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "4.29.0", versionCode = 710, minSdk = 23),
             AppTarget(version = "4.30.0", versionCode = 712, minSdk = 23),
+            AppTarget(version = "4.30.5", versionCode = 713, minSdk = 23),
         ),
     )
 
@@ -2862,7 +2881,10 @@ internal object AppCompatibilities {
         packageName = "com.free.vpn.super.hotspot.open",
         apkFileType = ApkFileType.APKS_REQUIRED,
         appIconColor = 0x007DFF,
-        targets = listOf(AppTarget(version = "2.36.0", versionCode = 23600, minSdk = 29)),
+        targets = listOf(
+            AppTarget(version = "2.36.0", versionCode = 23600, minSdk = 29),
+            AppTarget(version = "2.38.0", versionCode = 23800, minSdk = 29),
+        ),
     )
 
     val WALLMAA = Compatibility(

@@ -61,11 +61,11 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
 
     static final String UP_TO_DATE = "Up to date";
 
-    static final String CHECKED_NOW = "Checked just now. Tap to check again.";
+    static final String CHECKED_NOW = "Checked just now. Tap to check again";
 
-    static final String TAP_TO_CHECK = "Tap to check again.";
+    static final String TAP_TO_CHECK = "Tap to check again";
 
-    static final String FAILED = "Couldn't check. Tap to try again.";
+    static final String FAILED = "Couldn't check. Tap to try again";
 
     static final String UPDATES_OTHER_APPS = "%1$s updates other apps";
 
@@ -252,7 +252,7 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
             case EXPERIMENTAL:
                 tag = this.content.text("hx_menu_experimental", EXPERIMENTAL);
                 note = hasTarget()
-                        ? this.content.text("hx_menu_less_tested", "Less tested than %1$s.", this.content.targetVersion)
+                        ? this.content.text("hx_menu_less_tested", "Less tested than %1$s", this.content.targetVersion)
                         : null;
                 break;
             default:

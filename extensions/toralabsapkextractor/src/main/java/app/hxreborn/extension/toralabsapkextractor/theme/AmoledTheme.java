@@ -23,8 +23,10 @@ package app.hxreborn.extension.toralabsapkextractor.theme;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.util.Log;
 import android.widget.CompoundButton;
 
 @SuppressWarnings("unused")
@@ -33,6 +35,8 @@ public final class AmoledTheme {
     private static final String PREFERENCES_NAME = "PREF";
 
     private static final String AMOLED_KEY = "hx_amoled";
+
+    private static final String LOG_TAG = "hxApkExtractor";
 
     private AmoledTheme() {
 
@@ -51,6 +55,20 @@ public final class AmoledTheme {
 
         configuration.uiMode = (configuration.uiMode & ~Configuration.UI_MODE_TYPE_MASK) | selectedType;
         resources.updateConfiguration(configuration, resources.getDisplayMetrics());
+        reapplyTheme(activity);
+    }
+
+    private static void reapplyTheme(Activity activity) {
+        final int theme;
+        try {
+            theme = activity.getPackageManager().getActivityInfo(activity.getComponentName(), 0).getThemeResource();
+        } catch (PackageManager.NameNotFoundException ex) {
+            Log.w(LOG_TAG, "Activity theme lookup failed", ex);
+            return;
+        }
+        if (theme != 0) {
+            activity.getTheme().applyStyle(theme, true);
+        }
     }
 
     public static void showAmoledRow(Activity activity, int switchId) {

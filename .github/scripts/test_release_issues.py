@@ -86,7 +86,8 @@ class ReleaseIssues(unittest.TestCase):
         self.stable()
         self.assertEqual([("comment", 1), ("close", 1), ("edit", 1), ("comment", 2), ("close", 2),
                           ("comment", 3), ("edit", 3)], self.commands)
-        self.assertIn("/blob/v2.0.0/PATCHES.md#player-skip-ads", self.comments[2][0])
+        self.assertIn("[Skip ads](https://github.com/example/patches/blob/v2.0.0/PATCHES.md#player-skip-ads) for Player is",
+                      self.comments[2][0])
         self.assertIn("Thanks for testing!", self.comments[1][0])
         self.commands.clear()
         self.stable()

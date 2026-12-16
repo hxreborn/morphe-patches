@@ -25,7 +25,7 @@ val fullBookDescriptionsPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Full book descriptions", "Shows the whole book description in About document.")
+        registerReadEraPatch("Full book descriptions", "Shows the whole book description in About document")
         val match = BookDescriptionFingerprint.matchAll(1..1).single()
         val (_, minimumLength, _, maximumLength) = match.instructionMatches
         val minimumRegister = (minimumLength.instruction as OneRegisterInstruction).registerA

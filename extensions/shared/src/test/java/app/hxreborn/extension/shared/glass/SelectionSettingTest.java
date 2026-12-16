@@ -54,14 +54,14 @@ public class SelectionSettingTest {
 
     @Test
     public void switchingWhileDraggingDescriptionWarnsOfJumpyApps() {
-        Assert.assertEquals("Opens each tab as you drag over it, before you lift your finger. Some apps may feel jumpy.",
+        Assert.assertEquals("Opens each tab as you drag over it, before you lift your finger. Some apps may feel jumpy",
                 SelectionSetting.SWITCH_WHILE_DRAGGING.description());
     }
 
     @Test
     public void switchingWhileDraggingRequiresSwipe() {
         Assert.assertEquals(SelectionSetting.SWIPE, SelectionSetting.SWITCH_WHILE_DRAGGING.requiredSetting());
-        Assert.assertEquals("Requires Swipe between tabs.", SelectionSetting.SWITCH_WHILE_DRAGGING.requirement());
+        Assert.assertEquals("Requires Swipe between tabs", SelectionSetting.SWITCH_WHILE_DRAGGING.requirement());
     }
 
     @Test
@@ -105,13 +105,13 @@ public class SelectionSettingTest {
 
     @Test
     public void lensDescriptionNamesAndroid13BelowIt() {
-        Assert.assertEquals("Requires Android 13 or later.", SelectionSetting.LENS.description());
+        Assert.assertEquals("Requires Android 13 or later", SelectionSetting.LENS.description());
     }
 
     @Test
     @Config(sdk = { 33, 34 })
     public void lensDescriptionExplainsTheLensFromAndroid13() {
-        Assert.assertEquals("Grows the selection into a magnifying lens while you press or switch tabs.",
+        Assert.assertEquals("Grows the selection into a magnifying lens while you press or switch tabs",
                 SelectionSetting.LENS.description());
     }
 

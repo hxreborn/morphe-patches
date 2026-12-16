@@ -14,7 +14,7 @@ import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
-private const val PREMIUM_STATE_PUBLISH_WINDOW = 3
+private const val PREMIUM_STATE_PUBLISH_WINDOW = 8
 private const val LYRICS_CONFIGURATION_CONSTRUCTOR_WINDOW = 3
 private const val LYRICS_CONFIGURATION_READ_WINDOW = 2
 
@@ -69,11 +69,20 @@ internal object PremiumStateFingerprint : Fingerprint(
     ),
 )
 
+internal object PremiumInitialStateFingerprint : Fingerprint(
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = emptyList(),
+    strings = listOf("revenuecat_expiry"),
+    filters = listOf(
+        methodCall(definingClass = "Ljava/lang/Boolean;", name = "valueOf", parameters = listOf("Z")),
+    ),
+)
+
 internal fun premiumStatePublisherFingerprint(stateField: FieldReference) = Fingerprint(
     filters = listOf(
         fieldAccess(definingClass = stateField.definingClass, name = stateField.name, type = stateField.type),
         methodCall(
-            definingClass = stateField.type,
             parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
             returnType = "Z",
             location = MatchAfterWithin(PREMIUM_STATE_PUBLISH_WINDOW),

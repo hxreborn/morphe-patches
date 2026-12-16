@@ -8,9 +8,12 @@ import app.morphe.patches.shared.misc.AbiTarget
 import app.morphe.patches.shared.misc.NativeCheck
 
 internal object LiappTamperResponseTarget {
-    val ARM64 = AbiTarget(
-        "lib/arm64-v8a/libxxezvw.so",
+    private const val ARM64_LIBRARY = "lib/arm64-v8a/libxxezvw.so"
+
+    private fun arm64(libraryVersion: NativeCheck, assetDigestSeed: NativeCheck) = AbiTarget(
+        ARM64_LIBRARY,
         listOf(
+            libraryVersion,
             NativeCheck(
                 "killProcessRoutine",
                 "ff 83 01 d1 f3 53 00 a9 54 03 00 d0 fe 13 00 f9 f5 5b 01 a9 f5 03 00 2a",
@@ -26,16 +29,34 @@ internal object LiappTamperResponseTarget {
                 "ff c3 01 d1 c1 03 00 b0 f5 5b 01 a9 d5 03 00 90 fe 1b 00 f9 f7 63 02 a9 f7 03 00 2a",
                 "e0 03 1f 2a c0 03 5f d6 f5 5b 01 a9 d5 03 00 90 fe 1b 00 f9 f7 63 02 a9 f7 03 00 2a",
             ),
-            NativeCheck(
-                "assetDigestSeed",
-                "02 4c 4d b9 01 48 4d b9 41 00 01 4a 01 38 0d b9",
-                "61 46 96 52 e1 fa b0 72 1f 20 03 d5 01 38 0d b9",
-            ),
+            assetDigestSeed,
             NativeCheck(
                 "assetDigestFold",
                 "43 10 40 b9 01 38 4d b9 42 18 40 b9 61 00 01 4a 21 00 02 4a 01 38 0d b9",
                 "43 10 40 b9 01 38 4d b9 42 18 40 b9 61 00 01 4a 21 00 02 4a 1f 20 03 d5",
             ),
+        ),
+    )
+
+    private const val ASSET_DIGEST_SEED_PATTERN = "02 4c 4d b9 01 48 4d b9 41 00 01 4a 01 38 0d b9"
+
+    private fun libraryVersion(name: String, hex: String) = NativeCheck(name, hex, hex)
+
+    val ARM64_2_36_0 = arm64(
+        libraryVersion("libraryVersion2.36.0", "dd b1 dc b3 d6 ad d9 b4 db b0 00"),
+        NativeCheck(
+            "assetDigestSeed",
+            ASSET_DIGEST_SEED_PATTERN,
+            "61 46 96 52 e1 fa b0 72 1f 20 03 d5 01 38 0d b9",
+        ),
+    )
+
+    val ARM64_2_38_0 = arm64(
+        libraryVersion("libraryVersion2.38.0", "dd b1 d8 ac dc b3 da ac dc a8 00"),
+        NativeCheck(
+            "assetDigestSeed",
+            ASSET_DIGEST_SEED_PATTERN,
+            "81 ff 9e 52 41 c7 b8 72 1f 20 03 d5 01 38 0d b9",
         ),
     )
 
@@ -62,5 +83,5 @@ internal object LiappTamperResponseTarget {
         ),
     )
 
-    val targets = listOf(ARM64, ARM32)
+    val targets = listOf(ARM64_2_36_0, ARM64_2_38_0, ARM32)
 }

@@ -54,9 +54,9 @@ public final class CardDensityPage {
 
     private static final String DENSITY_GROUP = "Card density";
 
-    private static final String NOTE = "Changes here apply after a restart. You will be asked once when you leave.";
+    private static final String NOTE = "Changes here apply after a restart. You will be asked once when you leave";
 
-    private static final String SAVE_FAILED = "Couldn't save settings. Try again.";
+    private static final String SAVE_FAILED = "Couldn't save settings. Try again";
 
     private static final int ROW_MIN_HEIGHT_DP = 64;
 

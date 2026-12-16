@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.105.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**771 patches** across **247 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.106.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**819 patches** across **248 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -164,6 +164,7 @@
 | <a id="all-video-player-app-resume-after-screen-lock"></a>[**Resume after screen lock**](patches/src/main/kotlin/app/morphe/patches/allvideoplayer/resume/ResumeAfterScreenLockPatch.kt) | Resumes videos where playback stopped after the screen locks, including videos the library has not listed yet. |
 | <a id="all-video-player-app-resume-videos-opened-from-other-apps"></a>[**Resume videos opened from other apps**](patches/src/main/kotlin/app/morphe/patches/allvideoplayer/resume/ResumeExternalVideosPatch.kt) | Resumes videos opened from a file manager or gallery where playback stopped. |
 | <a id="all-video-player-app-skip-splash-delay"></a>[**Skip splash delay**](patches/src/main/kotlin/app/morphe/patches/allvideoplayer/splash/SkipSplashDelayPatch.kt) | Opens the app without waiting on the splash screen. |
+| <a id="all-video-player-app-start-without-subtitles"></a>[**Start without subtitles**](patches/src/main/kotlin/app/morphe/patches/allvideoplayer/subtitles/StartWithoutSubtitlesPatch.kt) | Starts videos with subtitles off, even when the file marks a track as default or forced. A track the app remembers for a file still shows. |
 
 ---
 
@@ -397,8 +398,8 @@
 
 **Supported versions:**
 
-| 26.30.05 | 26.38.08 | 26.41.06 | 26.41.07 | 26.43.17 | 26.45.08 |
-| :---: | :---: | :---: | :---: | :---: | :---: |
+| 26.43.17 | 26.45.08 | 26.49.03 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -444,8 +445,8 @@
 
 **Supported versions:**
 
-| 8.11.4 | 8.12.1 |
-| :---: | :---: |
+| 8.11.4 | 8.12.1 | 8.13.0 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -893,6 +894,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
 | <a id="chollometro-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="chollometro-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="chollometro-start-on-alerts-tab"></a>**Start on Alerts tab** | Opens the Alerts tab instead of Home when you start the app from the launcher. Links and notifications open their own screen. |
 | <a id="chollometro-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
@@ -918,7 +920,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 9.12.0 | 9.16.0 | 9.18.0 |
+| 9.16.0 | 9.18.0 | 9.20.0 |
 | :---: | :---: | :---: |
 
 | Patch | Details |
@@ -948,15 +950,15 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.1.4 | 5.2.1 | 5.2.0 |
+| 5.2.1 | 5.2.0 | 5.1.4 |
 | :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
-| <a id="clip-studio-paint-lower-android-requirement"></a>**Lower Android requirement** | Lowers the minimum Android version to Android 12. |
-| <a id="clip-studio-paint-open-drawing-on-launch"></a>**Open drawing on launch** | Opens the selected Studio or Simple Mode workspace on launch. |
-| <a id="clip-studio-paint-skip-plan-selection"></a>**Skip plan selection** | Opens the app in doodle mode without showing the plan selection screen. Log in from the home screen to use a plan. |
-| <a id="clip-studio-paint-unlock-premium"></a>**Unlock premium** | Removes the monthly drawing time limit. Unlocks saving and exporting in doodle mode and full-length timelapse export with an optional logo. |
+| <a id="clip-studio-paint-lower-android-requirement"></a>[**Lower Android requirement**](patches/src/main/kotlin/app/morphe/patches/clipstudiopaint/misc/compatibility/Android12SupportPatch.kt) | Lowers the minimum Android version to Android 12. |
+| <a id="clip-studio-paint-open-drawing-on-launch"></a>[**Open drawing on launch**](patches/src/main/kotlin/app/morphe/patches/clipstudiopaint/misc/launch/OpenDrawingOnLaunchPatch.kt) | Opens the selected Studio or Simple Mode workspace on launch. |
+| <a id="clip-studio-paint-skip-plan-selection"></a>[**Skip plan selection**](patches/src/main/kotlin/app/morphe/patches/clipstudiopaint/misc/launch/SkipPlanSelectionPatch.kt) | Opens the app in doodle mode without showing the plan selection screen. Log in from the home screen to use a plan. |
+| <a id="clip-studio-paint-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/clipstudiopaint/misc/premium/UnlockPremiumPatch.kt) | Removes the monthly drawing time limit. Unlocks saving and exporting in doodle mode and full-length timelapse export with an optional logo. |
 
 ---
 
@@ -1096,7 +1098,59 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
 | <a id="dealabs-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="dealabs-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="dealabs-start-on-alerts-tab"></a>**Start on Alerts tab** | Opens the Alerts tab instead of Home when you start the app from the launcher. Links and notifications open their own screen. |
 | <a id="dealabs-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
+
+---
+
+## DeepSeek (com.deepseek.chat)
+
+<img src="https://publicmetadata.co.uk/com.deepseek.chat" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.10.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="deepseek-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves settings pages dark grey. The dark launch screen is black whatever the menu switch says, because the switch controls only the chat and drawer pages. |
+| <a id="deepseek-animated-reply-text-wave"></a>[**Animated reply text wave**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/textwave/AnimatedReplyTextWavePatch.kt) | Sweeps a moving light band across neutral-coloured chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off. |
+| <a id="deepseek-attach-long-pasted-text-as-a-file"></a>[**Attach long pasted text as a file**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/longpaste/AttachLongPastedTextPatch.kt) | Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit. |
+| <a id="deepseek-chat-wallpaper"></a>[**Chat wallpaper**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/wallpaper/ChatWallpaperPatch.kt) | Shows a picture of your choice behind the chat and sign in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. Settings pages keep their solid color. |
+| <a id="deepseek-choose-launcher-icon"></a>[**Choose launcher icon**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/launchericon/ChooseLauncherIconPatch.kt) | Adds a Choose launcher icon row to the patches menu with Default, Blue, Dark and Black choices. |
+| <a id="deepseek-clear-old-cached-images"></a>[**Clear old cached images**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/cache/ClearOldCachedImagesPatch.kt) | Deletes cached images and chart renders that are older than 3, 7 or 30 days when DeepSeek starts. Adds a Storage section with an age row to the patches menu. The cleanup runs at most once a day, so a changed age applies after the next daily cleanup. |
+| <a id="deepseek-continue-paused-replies-automatically"></a>[**Continue paused replies automatically**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/autocontinue/ContinuePausedRepliesAutomaticallyPatch.kt) | Taps Continue for you when the server stops a long reply early, up to five times per reply. Stopping a reply yourself still stops it. |
+| <a id="deepseek-copy-reply-as-markdown"></a>[**Copy reply as Markdown**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/menu/markdown/CopyReplyAsMarkdownPatch.kt) | Adds a Copy as Markdown row to the long-press menu of a reply. Copies the reply with its Markdown formatting and removes citation markers. Shows a Copied toast below Android 13. |
+| <a id="deepseek-copy-reply-reasoning"></a>[**Copy reply reasoning**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/menu/reasoning/CopyReplyReasoningPatch.kt) | Adds a Copy reasoning row to the long-press menu of a reply that has a thinking block. Copies the reasoning text. Shows a Copied toast below Android 13. |
+| <a id="deepseek-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/theme/accent/CustomAccentColorPatch.kt) | Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode. |
+| <a id="deepseek-custom-assistant-avatar"></a>[**Custom assistant avatar**](patches/src/main/kotlin/app/morphe/patches/deepseek/layout/avatar/CustomAssistantAvatarPatch.kt) | Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look. |
+| <a id="deepseek-custom-home-greeting"></a>[**Custom home greeting**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/greeting/CustomHomeGreetingPatch.kt) | Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty. |
+| <a id="deepseek-custom-instructions"></a>[**Custom instructions**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/instructions/AddCustomInstructionsToNewChatsPatch.kt) | Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty. |
+| <a id="deepseek-custom-user-message-color"></a>[**Custom user message color**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/bubble/CustomUserMessageColorPatch.kt) | Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble. |
+| <a id="deepseek-disable-root-checks"></a>[**Disable root checks**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/shumei/DisableRootChecksPatch.kt) | Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says. |
+| <a id="deepseek-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/tracking/DisableTrackingPatch.kt) | Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own telemetry batches. |
+| <a id="deepseek-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/updates/DisableUpdatePromptsPatch.kt) | Skips the automatic update check and its dialog at launch and during chats. Leaves Check for updates in Settings and the Update Required dialog working. |
+| <a id="deepseek-emoji-rain-on-keywords"></a>[**Emoji rain on keywords**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/keywordrain/EmojiRainOnKeywordsPatch.kt) | Rains your emoji over the chat when a message you send contains one of your keywords, matched anywhere in the text and ignoring case. Does nothing until you add a keyword in the patches menu. |
+| <a id="deepseek-export-chat-database-backup"></a>[**Export chat database backup**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/backup/ExportChatBackupPatch.kt) | Adds an Export chat database backup row to the Chat section of the patches menu. Saves the local chat databases to a zip file you choose. Chats you have not opened on this device are not included. |
+| <a id="deepseek-gmscore-support"></a>**GmsCore support** | Opens DeepSeek on phones without Google Play Services and signs in with Google through GmsCore. Requires GmsCore to be installed. |
+| <a id="deepseek-keep-chats-out-of-model-training"></a>[**Keep chats out of model training**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/training/KeepChatsOutOfTrainingPatch.kt) | Turns off the Data controls option that lets DeepSeek use your chats to train its models and keeps it from being turned back on. The opt-out is sent when you open Data controls. Requires a signed-in account. |
+| <a id="deepseek-lift-attachment-limits"></a>[**Lift attachment limits**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/attachments/LiftAttachmentLimitsPatch.kt) | Raises the app limits on attachment count and size and can accept any file type. Adds Chat menu rows for each. A value lower than the server limit keeps the server limit. The server may still refuse a file. |
+| <a id="deepseek-lift-edit-and-regenerate-limits"></a>[**Lift edit and regenerate limits**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/quota/LiftEditAndRegenerateLimitsPatch.kt) | Removes the app cap on editing messages and regenerating replies. The server can still refuse. |
+| <a id="deepseek-open-patches-from-sign-in"></a>[**Open patches from sign-in**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/loginentry/LoginScreenPatchesButtonPatch.kt) | Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you log in. The button appears on that screen only. |
+| <a id="deepseek-pause-patches-after-a-crash"></a>[**Pause patches after a crash**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/safemode/PausePatchesAfterCrashPatch.kt) | Turns the patch switches off for one launch after DeepSeek crashes or stops responding in the last five minutes, then shows a Patches paused notice. Needs Android 11 or later. |
+| <a id="deepseek-remove-attachment-prompt-suggestions"></a>[**Remove attachment prompt suggestions**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/RemoveAttachmentPromptSuggestionsPatch.kt) | Removes the suggested prompts above the message box after you attach an image or file. |
+| <a id="deepseek-remove-model-switch-suggestions"></a>[**Remove model switch suggestions**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/RemoveModelSwitchSuggestionsPatch.kt) | Removes banners that suggest switching to another model. |
+| <a id="deepseek-save-chat-as-markdown-file"></a>[**Save chat as Markdown file**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/exportmarkdown/SaveChatAsMarkdownPatch.kt) | Adds a Save chat row to the long-press menu of a message. Saves the open chat as a Markdown file you choose, or copies it as Markdown. Leaves out reasoning and attachments. |
+| <a id="deepseek-show-expert-and-vision-models"></a>[**Show Expert and Vision models**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/models/ShowExpertAndVisionModelsPatch.kt) | Lists the Expert and Vision models in the model picker. |
+| <a id="deepseek-show-chat-statistics"></a>[**Show chat statistics**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/statistics/ShowChatStatisticsPatch.kt) | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
+| <a id="deepseek-show-copy-button-on-code-in-reasoning"></a>[**Show copy button on code in reasoning**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/ShowThinkingCodeCopyPatch.kt) | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
+| <a id="deepseek-show-message-details"></a>[**Show message details**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/details/MessageDetailsPatch.kt) | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
+| <a id="deepseek-show-standard-home-greeting"></a>[**Show standard home greeting**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/greeting/standard/ShowStandardHomeGreetingPatch.kt) | Shows the standard heading on the empty chat home instead of the rotating greetings. |
+| <a id="deepseek-spinning-home-whale-logo"></a>[**Spinning home whale logo**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/whale/SpinHomeWhalePatch.kt) | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. |
+| <a id="deepseek-swipe-to-open-settings"></a>[**Swipe to open settings**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/settingsswipe/SwipeToOpenSettingsPatch.kt) | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
+| <a id="deepseek-text-math-and-search-defaults"></a>[**Text, math and search defaults**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/behavior/ChatBehaviorOptionsPatch.kt) | Adds Chat menu rows to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one. |
+| <a id="deepseek-voice-input-timing-and-bitrate"></a>[**Voice input timing and bitrate**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/voice/VoiceRecordingTimingPatch.kt) | Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing. |
 
 ---
 
@@ -1531,6 +1585,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="hidden-settings-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/hiddensettings/misc/theme/AmoledThemePatch.kt) | Adds a setting that makes the background, cards, app bar, navigation bar, drawer and bottom sheets pure black in dark mode. Find it in the app's Settings under hxreborn patches. |
 | <a id="hidden-settings-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="hidden-settings-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/hiddensettings/ads/RemoveAdsPatch.kt) | Removes banner and interstitial ads and the ad consent form. Rewarded ads the app offers for a feature are left untouched. |
 | <a id="hidden-settings-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/hiddensettings/misc/premium/UnlockPremiumPatch.kt) | Unlocks Hidden Settings Premium features, including the AI assistant. |
@@ -1586,6 +1641,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
 | <a id="hotukdeals-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="hotukdeals-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="hotukdeals-start-on-alerts-tab"></a>**Start on Alerts tab** | Opens the Alerts tab instead of Home when you start the app from the launcher. Links and notifications open their own screen. |
 | <a id="hotukdeals-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
@@ -2373,6 +2429,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
 | <a id="mydealz-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="mydealz-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="mydealz-start-on-alerts-tab"></a>**Start on Alerts tab** | Opens the Alerts tab instead of Home when you start the app from the launcher. Links and notifications open their own screen. |
 | <a id="mydealz-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
@@ -2431,8 +2488,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.8.3 | 2.9.0 |
-| :---: | :---: |
+| 2.8.3 | 2.9.0 | 2.10.0 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2712,8 +2769,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 0.71 |
-| :---: |
+| 0.71 | 0.72 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2799,6 +2856,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
 | <a id="pepper-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="pepper-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="pepper-start-on-alerts-tab"></a>**Start on Alerts tab** | Opens the Alerts tab instead of Home when you start the app from the launcher. Links and notifications open their own screen. |
 | <a id="pepper-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
@@ -2836,6 +2894,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
 | <a id="pepper-nl-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="pepper-nl-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="pepper-nl-start-on-alerts-tab"></a>**Start on Alerts tab** | Opens the Alerts tab instead of Home when you start the app from the launcher. Links and notifications open their own screen. |
 | <a id="pepper-nl-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
@@ -2873,6 +2932,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
 | <a id="pepper-pl-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="pepper-pl-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="pepper-pl-start-on-alerts-tab"></a>**Start on Alerts tab** | Opens the Alerts tab instead of Home when you start the app from the launcher. Links and notifications open their own screen. |
 | <a id="pepper-pl-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
@@ -2910,6 +2970,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
 | <a id="pepper-se-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="pepper-se-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="pepper-se-start-on-alerts-tab"></a>**Start on Alerts tab** | Opens the Alerts tab instead of Home when you start the app from the launcher. Links and notifications open their own screen. |
 | <a id="pepper-se-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
@@ -3130,6 +3191,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
 | <a id="preisj-ger-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="preisj-ger-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="preisj-ger-start-on-alerts-tab"></a>**Start on Alerts tab** | Opens the Alerts tab instead of Home when you start the app from the launcher. Links and notifications open their own screen. |
 | <a id="preisj-ger-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
@@ -3182,6 +3244,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-show-event-icons"></a>**Show event icons** | Shows event icons in the app icon picker. |
 | <a id="promodescuentos-show-price-with-shipping"></a>**Show price with shipping** | Adds the total with shipping next to a deal's shipping cost. |
 | <a id="promodescuentos-skip-consent-screen"></a>**Skip consent screen** | Skips the startup consent flow and its loading wait. Also applies Disable tracking vendors, because the app turns on several optional vendors when the screen is skipped. |
+| <a id="promodescuentos-start-on-alerts-tab"></a>**Start on Alerts tab** | Opens the Alerts tab instead of Home when you start the app from the launcher. Links and notifications open their own screen. |
 | <a id="promodescuentos-unlock-tier-icons"></a>**Unlock tier icons** | Unlocks membership tier icons in the app icon picker. |
 
 ---
@@ -3382,8 +3445,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.4.2 | 3.4.5 |
-| :---: | :---: |
+| 3.4.2 | 3.4.5 | 3.4.7 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3545,30 +3608,36 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="readera-accent-color"></a>[**Accent color**](patches/src/main/kotlin/app/morphe/patches/readera/misc/accent/AccentColorPatch.kt) | Replaces ReadEra's yellow with the wallpaper color on Android 12 and later, or green below 12. Another color can be picked in the patches menu. |
 | <a id="readera-app-theme"></a>[**App theme**](patches/src/main/kotlin/app/morphe/patches/readera/misc/theme/AppThemePatch.kt) | Adds a black AMOLED theme for the library, menus and Settings, picked in the patches menu. Book pages keep their own colors. |
 | <a id="readera-background-listening"></a>[**Background listening**](patches/src/main/kotlin/app/morphe/patches/readera/misc/background/BackgroundListeningPatch.kt) | Keeps Read aloud playing after switching apps or turning the screen off. |
+| <a id="readera-clock-and-battery-page-indicators"></a>[**Clock and battery page indicators**](patches/src/main/kotlin/app/morphe/patches/readera/misc/progress/ClockAndBatteryProgressPatch.kt) | Adds Clock and Battery to the Indicator of pages choices, next to line, page number, percent and off. |
 | <a id="readera-colored-quotes"></a>[**Colored quotes**](patches/src/main/kotlin/app/morphe/patches/readera/misc/highlightcolors/ColoredQuotesPatch.kt) | Saves selected text as a quote in one of five colors, picked from the text selection menu. |
 | <a id="readera-copy-with-source"></a>[**Copy with source**](patches/src/main/kotlin/app/morphe/patches/readera/misc/selection/CopyWithSourcePatch.kt) | Copies selected text with the book title and author. Found under More in the text selection menu. |
 | <a id="readera-custom-fonts"></a>[**Custom fonts**](patches/src/main/kotlin/app/morphe/patches/readera/misc/fonts/CustomFontsPatch.kt) | Adds reading fonts from a folder on the device. The folder is picked on ReadEra's Fonts screen. |
 | <a id="readera-dictionary-section"></a>[**Dictionary section**](patches/src/main/kotlin/app/morphe/patches/readera/misc/dictionary/DictionarySectionPatch.kt) | Adds a side menu page with the words saved from every book. |
 | <a id="readera-dictionary-word-colors"></a>[**Dictionary word colors**](patches/src/main/kotlin/app/morphe/patches/readera/misc/highlightcolors/DictionaryWordColorsPatch.kt) | Saves a selected word to Dictionary in one of five colors. |
 | <a id="readera-full-book-descriptions"></a>[**Full book descriptions**](patches/src/main/kotlin/app/morphe/patches/readera/misc/descriptions/FullBookDescriptionsPatch.kt) | Shows the whole book description in About document, including very short and very long ones. |
+| <a id="readera-import-log-named-text-files"></a>[**Import log-named text files**](patches/src/main/kotlin/app/morphe/patches/readera/misc/logtext/ImportLogNamedTextFilesPatch.kt) | Adds .txt files to the library even when their name ends in log.txt or json.txt, or they sit in a logs folder. |
 | <a id="readera-library-full-screen"></a>[**Library full screen**](patches/src/main/kotlin/app/morphe/patches/readera/misc/fullscreen/LibraryFullScreenPatch.kt) | Hides the status bar and navigation bar in the library, as full-screen mode does in the reader. Turned on in the patches menu. |
 | <a id="readera-library-view-modes"></a>[**Library view modes**](patches/src/main/kotlin/app/morphe/patches/readera/misc/viewmode/LibraryViewModesPatch.kt) | Adds Full, Brief, Thumbnails and Grid layouts for book lists to the library menu. |
 | <a id="readera-lock-screen-on-read-chapter-aloud"></a>**Lock screen on Read chapter aloud** | Locks the phone when Read chapter aloud starts, and the chapter keeps playing. Turned on in the patches menu. Needs device admin access. |
 | <a id="readera-material-3-controls"></a>[**Material 3 controls**](patches/src/main/kotlin/app/morphe/patches/readera/misc/materialcontrols/MaterialControlsPatch.kt) | Gives switches, checkboxes and radio buttons in Settings and dialogs the Material 3 look. |
-| <a id="readera-more-sleep-timer-choices"></a>[**More sleep timer choices**](patches/src/main/kotlin/app/morphe/patches/readera/misc/sleeptimer/MoreSleepTimerChoicesPatch.kt) | Adds 5 and 10 minute options to the Read aloud sleep timer. |
+| <a id="readera-more-sleep-timer-choices"></a>[**More sleep timer choices**](patches/src/main/kotlin/app/morphe/patches/readera/misc/sleeptimer/MoreSleepTimerChoicesPatch.kt) | Adds 5 and 10 minute options to the Read aloud sleep timer, plus Own value for any time from 1 to 60 minutes. |
 | <a id="readera-omit-words-and-symbols"></a>[**Omit words and symbols**](patches/src/main/kotlin/app/morphe/patches/readera/misc/speechfilter/OmitWordsAndSymbolsPatch.kt) | Makes Read aloud skip the words and symbols on a list, without changing the book. The list is edited in the patches menu. |
 | <a id="readera-page-counter-in-long-chapters"></a>[**Page counter in long chapters**](patches/src/main/kotlin/app/morphe/patches/readera/misc/pagecounter/PageCounterInLongChaptersPatch.kt) | Keeps the page counter next to the chapter title in chapters of 1,000 pages or more. |
 | <a id="readera-page-thumbnails"></a>[**Page thumbnails**](patches/src/main/kotlin/app/morphe/patches/readera/misc/minipages/PageThumbnailsPatch.kt) | Adds a button next to the page slider that shows the book's pages as thumbnails. |
-| <a id="readera-quotes-and-notes-section"></a>[**Quotes and notes section**](patches/src/main/kotlin/app/morphe/patches/readera/misc/notes/QuotesAndNotesPatch.kt) | Adds a side menu page with the quotes, bookmarks and reviews from every book. Tapping one opens the book at that spot. |
+| <a id="readera-pause-read-aloud-for-short-sounds"></a>[**Pause Read aloud for short sounds**](patches/src/main/kotlin/app/morphe/patches/readera/misc/audiofocus/PauseReadAloudForShortSoundsPatch.kt) | Pauses Read aloud while another app plays a short sound, such as a notification, and resumes it afterwards. |
+| <a id="readera-quotes-and-notes-section"></a>[**Quotes and notes section**](patches/src/main/kotlin/app/morphe/patches/readera/misc/notes/QuotesAndNotesPatch.kt) | Adds a side menu page with the quotes, bookmarks and reviews from every book. Tapping one opens the book at that spot. The top share button sends all listed quotes and reviews. |
 | <a id="readera-read-aloud-from-selection"></a>[**Read aloud from selection**](patches/src/main/kotlin/app/morphe/patches/readera/misc/selection/ReadAloudFromSelectionPatch.kt) | Starts Read aloud from the selected text. Found under More in the text selection menu. |
-| <a id="readera-read-aloud-notification-controls"></a>[**Read aloud notification controls**](patches/src/main/kotlin/app/morphe/patches/readera/misc/notification/ReadAloudNotificationControlsPatch.kt) | Adds Stop, Previous and Next buttons to the Read aloud notification. On Android 7 to 10 it also counts down the sleep timer. |
+| <a id="readera-read-aloud-notification-controls"></a>[**Read aloud notification controls**](patches/src/main/kotlin/app/morphe/patches/readera/misc/notification/ReadAloudNotificationControlsPatch.kt) | Adds Stop, Previous and Next buttons to the Read aloud notification. On Android 7 to 10 it also counts down the sleep timer. On Android 13 and later a sleep timer button shows the current timer and switches it between Off, 15, 30, 45 and 60 minutes. |
 | <a id="readera-read-chapter-aloud"></a>[**Read chapter aloud**](patches/src/main/kotlin/app/morphe/patches/readera/misc/chapterspeech/ReadChapterAloudPatch.kt) | Reads one chapter aloud and stops at its end. Long-press the chapter in Contents to start. |
 | <a id="readera-read-footnotes-aloud"></a>[**Read footnotes aloud**](patches/src/main/kotlin/app/morphe/patches/readera/misc/footnotes/ReadFootnotesAloudPatch.kt) | Reads each footnote aloud where the book refers to it, in place of its number. Works in EPUB, FB2 and MOBI books. |
 | <a id="readera-remove-nags"></a>[**Remove nags**](patches/src/main/kotlin/app/morphe/patches/readera/misc/nags/RemoveNagsPatch.kt) | Removes the rate-the-app and promotion pop-ups and the Go to Premium button. |
+| <a id="readera-search-bookmarks-and-quotes"></a>[**Search bookmarks and quotes**](patches/src/main/kotlin/app/morphe/patches/readera/misc/listsearch/SearchBookmarksAndQuotesPatch.kt) | Adds a search field to the Bookmarks and Quotes tabs inside a book. The tab then lists only rows whose text or note contains what you type. |
 | <a id="readera-search-selection-in-book"></a>[**Search selection in book**](patches/src/main/kotlin/app/morphe/patches/readera/misc/selection/SearchSelectionInBookPatch.kt) | Searches the book for the selected text and lists every match. Found under More in the text selection menu. |
 | <a id="readera-skip-headers-and-footers"></a>[**Skip headers and footers**](patches/src/main/kotlin/app/morphe/patches/readera/misc/skipheaders/SkipHeadersPatch.kt) | Makes Read aloud skip page headers, footers and page numbers in PDF and DjVu files. |
 | <a id="readera-speech-pitch-slider"></a>[**Speech pitch slider**](patches/src/main/kotlin/app/morphe/patches/readera/misc/speechpitch/SpeechPitchSliderPatch.kt) | Adds a voice pitch slider from 0.5x to 2x to Settings &gt; Text to speech (TTS). |
 | <a id="readera-speech-rate-slider"></a>[**Speech rate slider**](patches/src/main/kotlin/app/morphe/patches/readera/misc/speechrate/SpeechRateSliderPatch.kt) | Sets Read aloud speed from 0.1x to 4x with a slider on the Speech rate screen. |
+| <a id="readera-spoken-sentence-highlight-color"></a>[**Spoken sentence highlight color**](patches/src/main/kotlin/app/morphe/patches/readera/misc/speechhighlight/SpokenSentenceHighlightColorPatch.kt) | Adds a Spoken sentence highlight color row to the hxreborn patches menu. Read aloud paints the sentence it speaks in Stock, Yellow, Green, Blue or Pink. |
+| <a id="readera-stop-read-aloud-at-book-end"></a>[**Stop Read aloud at book end**](patches/src/main/kotlin/app/morphe/patches/readera/misc/bookend/StopReadAloudAtBookEndPatch.kt) | Stops Read aloud and removes its notification when the book ends. |
 
 ---
 
@@ -3884,8 +3953,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.29.0 | 4.30.0 |
-| :---: | :---: |
+| 4.29.0 | 4.30.0 | 4.30.5 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3898,6 +3967,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="terabox-hide-consent-form"></a>[**Hide consent form**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/consent/HideConsentFormPatch.kt) | Hides the ad consent form shown at startup. |
 | <a id="terabox-hide-home-shortcuts"></a>[**Hide home shortcuts**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/shortcuts/HideHomeShortcutsPatch.kt) | Removes Trending and Short Drama from Home and More, and Translate where it appears. Options hide the Creative Generation tools, Signature, PDF Encryption and Add Watermark too.<br><sub>Options: Hide Creative Generation, Hide Translate, Hide Signature, +4 more</sub> |
 | <a id="terabox-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/navigation/HideNavigationButtonsPatch.kt) | Removes Home, Tera AI or Discover from the bottom bar. Without Home, TeraBox opens on Files.<br><sub>Options: Hide Home, Hide Tera AI, Hide Discover</sub> |
+| <a id="terabox-hide-pending-backup-card"></a>[**Hide pending backup card**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/backup/HidePendingBackupCardPatch.kt) | Removes the pending backup card and the camera upload prompt from the top of the Transfer List. |
 | <a id="terabox-hide-promotions"></a>[**Hide promotions**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/promotions/HidePromotionsPatch.kt) | Removes Premium and sale offers, plus prize and campaign cards, speed-up prompts, floating invites and coupon popups. |
 | <a id="terabox-hide-video-recommendations"></a>[**Hide video recommendations**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/recommendations/HideVideoRecommendationsPatch.kt) | Removes recommendations below the player. |
 | <a id="terabox-remove-recent-panel"></a>[**Remove recent panel**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/recent/RemoveRecentPanelPatch.kt) | Removes Recent, Starred and Offline from Home. |
@@ -4232,8 +4302,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 2.36.0 |
-| :---: |
+| 2.36.0 | 2.38.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4573,4 +4643,5 @@ To make your own on a rooted phone:
 
 | Patch | Details |
 |---|---|
+| <a id="universal-disable-play-store-updates"></a>[**Disable Play Store updates**](patches/src/main/kotlin/app/morphe/patches/all/misc/updates/DisablePlayStoreUpdatesPatch.kt) | Stops the Play Store from updating the app. Ported from Morphe Patches. |
 | <a id="universal-override-certificate-pinning"></a>[**Override certificate pinning**](patches/src/main/kotlin/app/morphe/patches/all/misc/network/OverrideCertificatePinningPatch.kt) | Lets a proxy inspect the app's network traffic. Requires the proxy's certificate installed on the device. |

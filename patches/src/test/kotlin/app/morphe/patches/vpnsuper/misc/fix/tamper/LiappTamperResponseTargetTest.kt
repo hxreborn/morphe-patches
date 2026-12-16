@@ -65,14 +65,31 @@ internal class LiappTamperResponseTargetTest {
     }
 
     @Test
-    fun `replaces every arm64 check pattern`() = assertReplacesEveryPattern(LiappTamperResponseTarget.ARM64)
+    fun `replaces every arm64 2_36_0 check pattern`() = assertReplacesEveryPattern(LiappTamperResponseTarget.ARM64_2_36_0)
+
+    @Test
+    fun `replaces every arm64 2_38_0 check pattern`() = assertReplacesEveryPattern(LiappTamperResponseTarget.ARM64_2_38_0)
+
+    @Test
+    fun `an arm64 library matches one build only`() {
+        // given
+        val library = LiappTamperResponseTarget.ARM64_2_36_0.givenLibraryWithEveryPattern()
+
+        // then
+        assertEquals(true, LiappTamperResponseTarget.ARM64_2_36_0.matches(library))
+        assertEquals(false, LiappTamperResponseTarget.ARM64_2_38_0.matches(library))
+    }
 
     @Test
     fun `replaces every armeabi-v7a check pattern`() = assertReplacesEveryPattern(LiappTamperResponseTarget.ARM32)
 
     @Test
-    fun `patches the stock arm64 library once per check`() =
-        assertPatchesStockLibrary(LiappTamperResponseTarget.ARM64, "VPNSUPER_LIBXXEZVW_ARM64")
+    fun `patches the stock arm64 library once per check`() {
+        val library = givenStockLibrary("VPNSUPER_LIBXXEZVW_ARM64")
+        val build = listOf(LiappTamperResponseTarget.ARM64_2_36_0, LiappTamperResponseTarget.ARM64_2_38_0)
+            .single { it.matches(library) }
+        assertPatchesStockLibrary(build, "VPNSUPER_LIBXXEZVW_ARM64")
+    }
 
     @Test
     fun `patches the stock armeabi-v7a library once per check`() =

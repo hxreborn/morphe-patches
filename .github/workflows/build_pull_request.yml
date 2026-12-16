@@ -16,6 +16,10 @@ on:
       - main
       - dev
 
+concurrency:
+  group: build-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
   packages: read
@@ -143,7 +147,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.version.outputs.version }}
         run: |
-          .github/scripts/run_gradle_tests.sh --offline :patches:test :patches:generatePatchesList :patches:prepareBundleSigner "-Pversion=$VERSION" --profile
+          .github/scripts/run_gradle_tests.sh --offline :patches:test :patches:generatePatchesList :patches:prepareBundleSigner "-Pversion=$VERSION" ${{ github.event_name == 'workflow_dispatch' && '--profile' || '' }}
           jq --arg version "$VERSION" '.version = $version' patches-list.json > patches-list.tmp
           mv patches-list.tmp patches-list.json
           bundle="patches/build/libs/patches-$VERSION.mpp"

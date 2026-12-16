@@ -112,7 +112,7 @@ internal fun MutableClass.replaceStub(name: String, registers: Int, smali: Strin
     addStaticMethod(name, stub.parameterTypes.map(CharSequence::toString), stub.returnType, registers, smali)
 }
 
-internal fun forwardStub(stubClass: String, stubName: String, targetClass: String) {
+internal fun forwardStub(stubClass: String, stubName: String, targetClass: String, targetName: String = "add") {
     val stubs = mutableClassDefBy(stubClass)
     val parameterTypes = stubs.methods.single { it.name == stubName }.parameterTypes
     val registers = parameterTypes.indices.joinToString { "p$it" }
@@ -120,7 +120,7 @@ internal fun forwardStub(stubClass: String, stubName: String, targetClass: Strin
         stubName,
         parameterTypes.size,
         """
-            invoke-static { $registers }, $targetClass->add(${parameterTypes.joinToString("")})V
+            invoke-static { $registers }, $targetClass->$targetName(${parameterTypes.joinToString("")})V
             return-void
         """,
     )

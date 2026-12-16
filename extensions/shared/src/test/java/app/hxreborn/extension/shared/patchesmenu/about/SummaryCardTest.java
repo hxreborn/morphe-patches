@@ -91,7 +91,7 @@ public final class SummaryCardTest {
     public void experimentalVersionShowsTagAndLessTestedLine() {
         List<String> texts = AboutFixtures.visibleTexts(card(AboutFixtures.BUNDLE, "EXPERIMENTAL", "8.22.05", true));
 
-        Assertions.assertThat(texts).contains("Experimental", "Less tested than 8.22.05.").doesNotContain("Supported");
+        Assertions.assertThat(texts).contains("Experimental", "Less tested than 8.22.05").doesNotContain("Supported");
     }
 
     @Test
@@ -162,7 +162,7 @@ public final class SummaryCardTest {
         card.show(state(UpdateStatus.UP_TO_DATE, "1.94.0-dev.9", true));
 
         Assertions.assertThat(AboutFixtures.visibleTexts(card))
-            .contains("Up to date", "Checked just now. Tap to check again.");
+            .contains("Up to date", "Checked just now. Tap to check again");
         Assertions.assertThat(hasIndicator(card)).isFalse();
     }
 
@@ -172,7 +172,7 @@ public final class SummaryCardTest {
 
         card.show(state(UpdateStatus.UP_TO_DATE, "1.94.0-dev.9", false));
 
-        Assertions.assertThat(AboutFixtures.visibleTexts(card)).contains("Up to date", "Tap to check again.");
+        Assertions.assertThat(AboutFixtures.visibleTexts(card)).contains("Up to date", "Tap to check again");
     }
 
     @Test
@@ -202,7 +202,7 @@ public final class SummaryCardTest {
 
         card.show(state(UpdateStatus.FAILED, null, false));
 
-        Assertions.assertThat(AboutFixtures.visibleTexts(card)).contains("Couldn't check. Tap to try again.");
+        Assertions.assertThat(AboutFixtures.visibleTexts(card)).contains("Couldn't check. Tap to try again");
     }
 
     @Test

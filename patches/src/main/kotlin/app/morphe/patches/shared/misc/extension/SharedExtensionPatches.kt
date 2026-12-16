@@ -79,6 +79,10 @@ internal val sharedRemoveScreenshotRestrictionExtensionPatch = patch {
     extendWith("extensions/hxreborn/shared-remove-screenshot-restriction.mpe")
 }
 
+internal val sharedVersionCodeExtensionPatch = patch {
+    extendWith("extensions/hxreborn/shared-version-code.mpe")
+}
+
 internal val sharedPatchesMenuLayoutExtensionPatch = patch {
     extendWith("extensions/hxreborn/shared-patches-menu-layout.mpe")
 }
@@ -105,8 +109,12 @@ internal val sharedPatchesAboutExtensionPatch = patch {
     extendWith("extensions/hxreborn/shared-patches-about.mpe")
 }
 
+internal val sharedDocumentPickerExtensionPatch = patch {
+    extendWith("extensions/hxreborn/shared-document-picker.mpe")
+}
+
 internal val sharedPatchesSavedDataExtensionPatch = patch {
-    dependsOn(sharedPatchesMenuExtensionPatch)
+    dependsOn(sharedPatchesMenuExtensionPatch, sharedDocumentPickerExtensionPatch)
     extendWith("extensions/hxreborn/shared-patches-saved-data.mpe")
 }
 

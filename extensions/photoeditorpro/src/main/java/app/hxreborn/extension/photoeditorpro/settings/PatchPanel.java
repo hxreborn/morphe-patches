@@ -188,9 +188,9 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
             new Entry(PatchSettings.LOG_ENDPOINTS, DIAGNOSTICS, ICON_INSPECT_AI_REQUESTS, traceAiRequestsName(),
                     traceAiRequestsDescription()),
             new Entry(PatchSettings.OVERLAY_POSITION, DIAGNOSTICS, ICON_OVERLAY_POSITION, "Live overlay position",
-                    "Sets where the live network request list sits on the screen.", PatchSettings.LOG_ENDPOINTS),
+                    "Sets where the live network request list sits on the screen", PatchSettings.LOG_ENDPOINTS),
             new Entry(PatchSettings.OVERLAY_LINGER, DIAGNOSTICS, ICON_OVERLAY_LINGER, "Live overlay hold time",
-                    "Sets the delay before the overlay disappears.", PatchSettings.LOG_ENDPOINTS));
+                    "Sets the delay before the overlay disappears", PatchSettings.LOG_ENDPOINTS));
 
     private final Activity activity;
 

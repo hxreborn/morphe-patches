@@ -142,9 +142,9 @@ public final class PatchSettings {
 
     public enum Subscription {
 
-        SUPER("Super", "Removes ads and keeps energy full."),
+        SUPER("Super", "Removes ads and keeps energy full"),
 
-        MAX("Max", "Adds Explain My Mistake and the Max badge. Video Call does not work.");
+        MAX("Max", "Adds Explain My Mistake and the Max badge. Video Call does not work");
 
         public final String label;
 

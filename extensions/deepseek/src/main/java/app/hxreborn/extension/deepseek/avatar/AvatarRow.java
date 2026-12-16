@@ -1,0 +1,111 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Additional term under GPLv3 Section 7(b): When conveying this material
+ * or modified versions, preserve this notice and credit hxreborn for this
+ * material in any Appropriate Legal Notices displayed by works containing it.
+ */
+package app.hxreborn.extension.deepseek.avatar;
+
+import android.app.Activity;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.Toast;
+
+import app.hxreborn.extension.deepseek.PatchSettings;
+import app.hxreborn.extension.deepseek.settings.AppliedPatches;
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+
+@SuppressWarnings("unused")
+public final class AvatarRow {
+
+    private static final String AVATAR_ICON = "hx_deepseek_ic_avatar";
+
+    private static final String CHOOSE_ICON = "hx_deepseek_ic_image";
+
+    private static final String REMOVE_ICON = "hx_deepseek_ic_image_off";
+
+    private AvatarRow() {
+    }
+
+    public static void add(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
+        Activity activity = menu.activity();
+        String name = AppliedPatches.customAssistantAvatarName();
+        AvatarMode mode = AssistantAvatar.mode();
+        menu.rows().patchStates().report(name, mode.showsAvatar());
+        RestartSetting setting = menu.setting(PatchSettings.ASSISTANT_AVATAR_MODE, RestartPolicy.REQUIRED,
+                AssistantAvatar::signature);
+        Runnable changed = () -> {
+            refresh.run();
+            setting.changed();
+        };
+        String title = MenuStrings.patchName(activity, name);
+        menu.rows()
+            .valueActionRow(card, AVATAR_ICON, title,
+                    MenuStrings.patchDescription(activity, name, AppliedPatches.customAssistantAvatarDescription()),
+                    () -> new AvatarDialog(activity, menu.style()).show(title, changed))
+            .setText(AvatarDialog.label(activity, mode));
+        menu.rows()
+            .actionRow(card, CHOOSE_ICON,
+                    MenuStrings.text(activity, "hx_deepseek_avatar_choose_title", "Choose avatar picture"),
+                    MenuStrings.text(activity, "hx_deepseek_avatar_choose_summary", "Pick an image to crop"),
+                    () -> AvatarPicker.pick(activity));
+        if (AvatarImage.hasSavedPicture()) {
+            menu.rows()
+                .actionRow(card, REMOVE_ICON,
+                        MenuStrings.text(activity, "hx_deepseek_avatar_remove_title", "Remove avatar picture"),
+                        MenuStrings.text(activity, "hx_deepseek_avatar_remove_summary", "Delete the saved picture"),
+                        () -> removePicture(activity, changed));
+        }
+    }
+
+    public static void deleteSavedPicture(Context context) {
+        AvatarImage.Removal removal = AvatarImage.reset(context);
+        AssistantAvatar.forgetModel();
+        if (context instanceof Activity) {
+            reportFailure((Activity) context, removal);
+        }
+    }
+
+    private static void showSaveFailed(Activity activity) {
+        showText(activity, "hx_menu_save_failed", "Couldn't save settings. Try again");
+    }
+
+    private static void reportFailure(Activity activity, AvatarImage.Removal removal) {
+        if (removal == AvatarImage.Removal.SETTINGS_FAILED) {
+            showSaveFailed(activity);
+        } else if (removal == AvatarImage.Removal.FILES_REMAIN) {
+            showText(activity, "hx_deepseek_avatar_delete_failed", "Couldn't delete the old picture");
+        }
+    }
+
+    private static void showText(Activity activity, String name, String english) {
+        Toast.makeText(activity, MenuStrings.text(activity, name, english), Toast.LENGTH_SHORT).show();
+    }
+
+    private static void removePicture(Activity activity, Runnable changed) {
+        AvatarImage.Removal removal = AvatarImage.removePicture(activity);
+        AssistantAvatar.forgetModel();
+        if (removal != AvatarImage.Removal.SETTINGS_FAILED) {
+            changed.run();
+        }
+        reportFailure(activity, removal);
+    }
+
+}

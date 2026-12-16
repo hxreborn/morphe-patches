@@ -99,7 +99,7 @@ val speechPitchSliderPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch, pitchResourcesPatch)
 
     execute {
-        registerReadEraPatch("Speech pitch slider", "Adds a voice pitch slider from 0.5x to 2x to Settings > Text to speech (TTS).")
+        registerReadEraPatch("Speech pitch slider", "Adds a voice pitch slider from 0.5x to 2x to Settings > Text to speech (TTS)")
         val view = PitchPreferencesViewFingerprint.matchAll(1..1).single()
         val (_, _, rowLoad) = view.instructionMatches
         val rowId = (rowLoad.instruction as WideLiteralInstruction).wideLiteral

@@ -37,7 +37,7 @@ val dictionaryWordColorsPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Dictionary word colors", "Saves a selected word to Dictionary in one of five colors.")
+        registerReadEraPatch("Dictionary word colors", "Saves a selected word to Dictionary in one of five colors")
         val prefs = highlightColorPrefs()
 
         val (_, _, defaultColorRead, addColoredWordCall) = DictionaryWordAddFingerprint.instructionMatches

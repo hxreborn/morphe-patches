@@ -43,7 +43,7 @@ import app.hxreborn.extension.vpnsuper.PatchSettings;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
-    private static final String DISCONNECT_DESCRIPTION = "Skips opening the app on Disconnect.";
+    private static final String DISCONNECT_DESCRIPTION = "Skips opening the app on Disconnect";
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
@@ -75,7 +75,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         super(activity, createMenuDialog(activity, 0));
         this.activity = activity;
         configureRestart(activity.getApplicationInfo().loadLabel(activity.getPackageManager())
-                + " must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
+                + " must restart to apply the change", PatchSettings.LOG_TAG, this::restartApp);
         this.style = style;
         this.rows = rows;
         this.dialog = dialog();

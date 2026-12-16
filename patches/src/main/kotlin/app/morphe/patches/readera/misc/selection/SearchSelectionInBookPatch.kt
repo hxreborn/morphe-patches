@@ -49,7 +49,7 @@ val searchSelectionInBookPatch = patch(
     )
 
     execute {
-        registerReadEraPatch("Search selection in book", "Searches the book for the selected text.")
+        registerReadEraPatch("Search selection in book", "Searches the book for the selected text")
         val dialog = textSearchHintFingerprint(textSearchHint).matchAll(1..1).single().originalMethod.definingClass
         val dialogBase = classDefBy(dialog).superclass!!
         val open = textSearchOpenFingerprint(dialog).matchAll(1..1).single().originalMethod

@@ -39,7 +39,7 @@ val readAloudFromSelectionPatch = patch(
     )
 
     execute {
-        registerReadEraPatch("Read aloud from selection", "Starts Read aloud from the selected text.")
+        registerReadEraPatch("Read aloud from selection", "Starts Read aloud from the selected text")
         val (_, _, _, copyCall) = ReadAloudFromCurrentPositionFingerprint.matchAll(1..1).single().instructionMatches
         val readingPosition = copyCall.instruction.getReference<MethodReference>()!!.definingClass
         val selectionPosition = SelectionPositionFingerprint.matchAll(1..1).single().originalMethod

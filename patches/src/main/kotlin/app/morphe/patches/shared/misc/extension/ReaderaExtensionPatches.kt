@@ -22,8 +22,15 @@ internal val readeraMaterialRadioButtonExtensionPatch = extensionPayload("reader
 internal val readeraMaterial3ControlsExtensionPatch =
     extensionPayload("readera-material-3-controls", readeraMaterialRadioButtonExtensionPatch)
 
+internal val readeraMoreSleepTimerChoicesExtensionPatch =
+    extensionPayload("readera-more-sleep-timer-choices", readeraSettingsExtensionPatch)
+
+internal val readeraProgressChoicesExtensionPatch = extensionPayload("readera-progress-choices")
+
 internal val readeraQuotesAndNotesSectionExtensionPatch =
     extensionPayload("readera-quotes-and-notes-section", sharedDimensionsExtensionPatch, sharedHostedComponentsExtensionPatch)
+
+internal val readeraSearchBookmarksAndQuotesExtensionPatch = extensionPayload("readera-search-bookmarks-and-quotes")
 
 internal val readeraSelectionMenuExtensionPatch = extensionPayload("readera-selection-menu")
 

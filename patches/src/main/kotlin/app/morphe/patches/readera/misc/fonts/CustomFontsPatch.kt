@@ -39,7 +39,7 @@ val customFontsPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Custom fonts", "Adds reading fonts from a folder picked on the Fonts screen.")
+        registerReadEraPatch("Custom fonts", "Adds reading fonts from a folder picked on the Fonts screen")
         val (settingsCall, _, fontFolderRead) = SaveCustomFontsCacheFingerprint.instructionMatches
         val settings = settingsCall.instruction.getReference<MethodReference>()!!
         val fontFolder = fontFolderRead.instruction.getReference<FieldReference>()!!

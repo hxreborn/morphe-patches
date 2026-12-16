@@ -186,7 +186,7 @@ val appThemePatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch, appThemeResourcesPatch)
 
     execute {
-        registerReadEraPatch("App theme", "AMOLED turns the library, menus and Settings black. Book pages are unchanged.")
+        registerReadEraPatch("App theme", "AMOLED turns the library, menus and Settings black. Book pages are unchanged")
         getOrAddApplicationAttachBaseContext().addInstructions(
             0,
             """

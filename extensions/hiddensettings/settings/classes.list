@@ -1,0 +1,9 @@
+app/hxreborn/extension/hiddensettings/PatchSettings
+app/hxreborn/extension/hiddensettings/settings/AppliedPatches
+app/hxreborn/extension/hiddensettings/settings/MenuPalette
+app/hxreborn/extension/hiddensettings/settings/PatchesRowLink
+app/hxreborn/extension/hiddensettings/settings/PatchesSettingsActivity
+app/hxreborn/extension/hiddensettings/settings/SettingsRows
+app/hxreborn/extension/hiddensettings/settings/SettingsStyle
+app/hxreborn/extension/hiddensettings/theme/AmoledLibrary
+app/hxreborn/extension/hiddensettings/theme/LibraryEdits

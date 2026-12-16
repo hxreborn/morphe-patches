@@ -1,0 +1,40 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+package app.morphe.patches.readera.misc.audiofocus
+
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.patch
+import app.morphe.patches.readera.shared.disableSignatureChecksPatch
+import app.morphe.patches.readera.shared.patchesSettingsPatch
+import app.morphe.patches.readera.shared.registerReadEraPatch
+import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.smali.descriptor
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+
+@Suppress("unused")
+val pauseReadAloudForShortSoundsPatch = patch(
+    name = "Pause Read aloud for short sounds",
+    description = "Pauses Read aloud while another app plays a short sound, such as a notification, " +
+        "and resumes it afterwards.",
+    default = false,
+) {
+    compatibleWith(AppCompatibilities.READERA)
+
+    availability(requireArm64)
+
+    dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
+
+    execute {
+        registerReadEraPatch("Pause Read aloud for short sounds", "Pauses Read aloud during short sounds from other apps")
+        val focusChange = AudioFocusChangeFingerprint.matchAll(1..1).single()
+        val (_, pause, _, lowerVolume) = focusChange.instructionMatches
+        val listener = lowerVolume.getInstruction<FiveRegisterInstruction>().registerC
+        focusChange.method.replaceInstruction(
+            lowerVolume.index,
+            "invoke-virtual {v$listener}, ${descriptor(pause.methodReference)}",
+        )
+    }
+}

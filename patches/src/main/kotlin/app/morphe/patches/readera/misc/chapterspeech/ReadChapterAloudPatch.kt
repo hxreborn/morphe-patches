@@ -75,7 +75,7 @@ val readChapterAloudPatch = patch(
     )
 
     execute {
-        registerReadEraPatch("Read chapter aloud", "Long-press a chapter in Contents to read only that chapter aloud.")
+        registerReadEraPatch("Read chapter aloud", "Long-press a chapter in Contents to read only that chapter aloud")
         val click = ContentsRowClickFingerprint.matchAll(1..1).single()
         val clickMatches = click.instructionMatches
         val (payloadCall, _, entryCast, activityRead, activityCall) = clickMatches
@@ -209,8 +209,9 @@ val readChapterAloudPatch = patch(
         val lookAheads = queuedSpeechLookAheadFingerprint(utteranceType).matchAll(0..1).map { lookAhead ->
             lookAhead to classDefBy(lookAhead.originalMethod.definingClass).fields.single { it.type == "I" }
         }
-        val requestType = PrepareToPlayFingerprint.matchAll(1..1).single().originalMethod.parameterTypes.single().toString()
-        val directSpeaks = speakUtteranceFingerprint(utteranceType).matchAll(0..1).map { directSpeak ->
+        val prepareToPlay = PrepareToPlayFingerprint.matchAll(1..1).single().originalMethod
+        val requestType = prepareToPlay.parameterTypes.single().toString()
+        val directSpeaks = speakUtteranceFingerprint(prepareToPlay.definingClass, utteranceType).matchAll(0..1).map { directSpeak ->
             val speak = directSpeak.method
             check(speak.implementation!!.registerCount > speak.parameterTypes.size + 1) {
                 "Direct speech registers disagree: ${descriptor(speak)}, $utteranceType"

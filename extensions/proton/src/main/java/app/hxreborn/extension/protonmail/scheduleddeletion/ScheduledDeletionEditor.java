@@ -139,7 +139,7 @@ public final class ScheduledDeletionEditor {
 
         final TextView warningText = new TextView(activity);
         warningText.setText("Deletes everything in each folder on its own schedule, regardless "
-                + "of when a message arrived there. Deleted messages cannot be recovered.");
+                + "of when a message arrived there. Deleted messages cannot be recovered");
         warningText.setTextSize(TypedValue.COMPLEX_UNIT_SP, BODY_TEXT_SP);
 
         final LinearLayout.LayoutParams toastParams = matchWidth();

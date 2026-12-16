@@ -28,7 +28,7 @@ val pageThumbnailsPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Page thumbnails", "Adds a button next to the page slider that shows pages as thumbnails.")
+        registerReadEraPatch("Page thumbnails", "Adds a button next to the page slider that shows pages as thumbnails")
         val buttonId = HidePageThumbnailsButtonFingerprint.let {
             val (buttonIdLiteral, _, _, _, hideCall) = it.instructionMatches
             val id = it.method.getInstruction<WideLiteralInstruction>(buttonIdLiteral.index).wideLiteral

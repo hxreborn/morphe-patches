@@ -1,0 +1,293 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Additional term under GPLv3 Section 7(b): When conveying this material
+ * or modified versions, preserve this notice and credit hxreborn for this
+ * material in any Appropriate Legal Notices displayed by works containing it.
+ */
+package app.hxreborn.extension.deepseek;
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import app.hxreborn.extension.deepseek.host.ForegroundActivity;
+import app.hxreborn.extension.deepseek.settings.AppliedPatches;
+
+@SuppressWarnings("unused")
+public final class PatchSettings {
+
+    public static final String LOG_TAG = "hxDeepSeek";
+
+    public static final String PREFERENCES_NAME = "hx_deepseek_patches";
+
+    public static final String DISABLE_ROOT_CHECKS = "skip_su_and_magisk_checks";
+
+    public static final String DISABLE_UPDATE_PROMPTS = "disable_update_prompts";
+
+    public static final String DISABLE_TRACKING = "disable_tracking";
+
+    public static final String KEEP_CHATS_OUT_OF_TRAINING = "keep_chats_out_of_training";
+
+    public static final String REMOVE_MODEL_SWITCH_SUGGESTIONS = "remove_model_switch_suggestions";
+
+    public static final String THINKING_CODE_COPY = "thinking_code_copy";
+
+    public static final String REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS = "remove_attachment_prompt_suggestions";
+
+    public static final String CUSTOM_GREETING = "custom_greeting";
+
+    public static final String STANDARD_HOME_GREETING = "standard_home_greeting";
+
+    public static final String KEYWORD_RAIN = "keyword_rain";
+
+    public static final String CUSTOM_INSTRUCTIONS = "custom_instructions";
+
+    public static final String AMOLED_THEME = "amoled_theme";
+
+    public static final String CACHE_CLEANUP_DAYS = "cache_cleanup_days";
+
+    public static final String CACHE_LAST_CLEANUP = "cache_last_cleanup";
+
+    public static final String ACCENT_COLOR = "accent_color";
+    public static final String AUTO_CONTINUE = "auto_continue";
+    public static final String LOGIN_SCREEN_BUTTON = "login_screen_button";
+    public static final String ATTACH_LONG_PASTED_TEXT = "attach_long_pasted_text";
+    public static final String COPY_REPLY_AS_MARKDOWN = "copy_reply_as_markdown";
+    public static final String USER_BUBBLE_COLOR_LIGHT = "user_bubble_color_light";
+
+    public static final String USER_BUBBLE_COLOR_DARK = "user_bubble_color_dark";
+    public static final String PAUSE_PATCHES_AFTER_CRASH = "pause_patches_after_crash";
+
+    public static final String SWIPE_TO_SETTINGS = "swipe_to_settings";
+
+    public static final String SPIN_HOME_WHALE = "spin_home_whale";
+
+    public static final String WHALE_SPIN_SPEED = "whale_spin_speed";
+
+    public static final String MESSAGE_DETAILS = "message_details";
+
+    public static final String COPY_REPLY_REASONING = "copy_reply_reasoning";
+
+    public static final String SAVE_CHAT_AS_MARKDOWN = "save_chat_as_markdown";
+
+    public static final String CHAT_WALLPAPER = "chat_wallpaper";
+
+    public static final String CHAT_WALLPAPER_PICTURE = "chat_wallpaper_picture";
+
+    public static final String CHAT_WALLPAPER_VISIBILITY = "chat_wallpaper_visibility";
+
+    public static final String CHAT_WALLPAPER_FIT = "chat_wallpaper_fit";
+
+    public static final String ASSISTANT_AVATAR_MODE = "assistant_avatar_mode";
+
+    public static final String ASSISTANT_AVATAR_FILE = "assistant_avatar_file";
+
+    public static final String TEXT_WAVE = "text_wave";
+
+    public static final String TEXT_WAVE_SPEED = "text_wave_speed";
+
+    public static final String LIFT_EDIT_AND_REGENERATE_LIMITS = "lift_edit_and_regenerate_limits";
+    public static final String SHOW_EXPERT_AND_VISION_MODELS = "show_expert_and_vision_models";
+
+    public static final String ACCEPT_EVERY_FILE_TYPE = "accept_every_file_type";
+
+    public static final String ATTACHMENT_COUNT = "attachment_count";
+
+    public static final String ATTACHMENT_SIZE = "attachment_size";
+
+    private static volatile SharedPreferences preferences;
+
+    private static volatile Context applicationContext;
+
+    private static volatile boolean paused;
+
+    private PatchSettings() {
+    }
+
+    public static void initialize(Context context) {
+        preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        Context application = context.getApplicationContext();
+        applicationContext = (application != null) ? application : context;
+        if (AppliedPatches.messageDetails() || AppliedPatches.saveChatAsMarkdown()) {
+            ForegroundActivity.register(applicationContext);
+        }
+    }
+
+    public static void pause() {
+        paused = true;
+    }
+
+    public static boolean paused() {
+        return paused;
+    }
+
+    public static Context applicationContext() {
+        return applicationContext;
+    }
+
+    public static boolean isEnabled(String key) {
+        SharedPreferences saved = preferences;
+        return (saved == null) || saved.getBoolean(key, true);
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static boolean setEnabled(String key, boolean enabled) {
+        SharedPreferences saved = preferences;
+        return (saved != null) && saved.edit().putBoolean(key, enabled).commit();
+    }
+
+    public static String activeText(String key) {
+        return paused ? "" : text(key);
+    }
+
+    private static boolean active(String key) {
+        return !paused && isEnabled(key);
+    }
+
+    public static int integer(String key, int fallback) {
+        SharedPreferences saved = preferences;
+        return (saved != null) ? saved.getInt(key, fallback) : fallback;
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static boolean setInteger(String key, int value) {
+        SharedPreferences saved = preferences;
+        return (saved != null) && saved.edit().putInt(key, value).commit();
+    }
+
+    public static String text(String key) {
+        SharedPreferences saved = preferences;
+        return (saved != null) ? saved.getString(key, "") : "";
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static boolean setText(String key, String value) {
+        SharedPreferences saved = preferences;
+        return (saved != null) && saved.edit().putString(key, value).commit();
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static boolean setTexts(String firstKey, String firstValue, String secondKey, String secondValue) {
+        SharedPreferences saved = preferences;
+        return (saved != null)
+                && saved.edit().putString(firstKey, firstValue).putString(secondKey, secondValue).commit();
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static boolean resetToDefaults() {
+        SharedPreferences saved = preferences;
+        return (saved != null) && saved.edit().clear().commit();
+    }
+
+    public static boolean disableRootChecks() {
+        return AppliedPatches.disableRootChecks() && active(DISABLE_ROOT_CHECKS);
+    }
+
+    public static boolean disableUpdatePrompts() {
+        return AppliedPatches.disableUpdatePrompts() && active(DISABLE_UPDATE_PROMPTS);
+    }
+
+    public static boolean disableTracking() {
+        return AppliedPatches.disableTracking() && active(DISABLE_TRACKING);
+    }
+
+    public static boolean keepChatsOutOfTraining() {
+        return AppliedPatches.keepChatsOutOfTraining() && active(KEEP_CHATS_OUT_OF_TRAINING);
+    }
+
+    public static boolean removeModelSwitchSuggestions() {
+        return AppliedPatches.removeModelSwitchSuggestions()
+                && active(REMOVE_MODEL_SWITCH_SUGGESTIONS);
+    }
+
+    public static boolean thinkingCodeCopy() {
+        return AppliedPatches.thinkingCodeCopy() && active(THINKING_CODE_COPY);
+    }
+
+    public static boolean standardHomeGreeting() {
+        return AppliedPatches.standardHomeGreeting() && active(STANDARD_HOME_GREETING);
+    }
+
+    public static boolean removeAttachmentPromptSuggestions() {
+        return AppliedPatches.removeAttachmentPromptSuggestions() && active(REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS);
+    }
+
+    public static boolean amoledTheme() {
+        return AppliedPatches.amoledTheme() && active(AMOLED_THEME);
+    }
+
+    public static String accentColor() {
+        return AppliedPatches.customAccentColor() ? activeText(ACCENT_COLOR) : "";
+    }
+
+    public static boolean autoContinue() {
+        return AppliedPatches.autoContinue() && active(AUTO_CONTINUE);
+    }
+
+    public static boolean loginScreenButton() {
+        return AppliedPatches.loginScreenPatchesButton() && active(LOGIN_SCREEN_BUTTON);
+    }
+
+    public static boolean attachLongPastedText() {
+        return AppliedPatches.attachLongPastedText() && active(ATTACH_LONG_PASTED_TEXT);
+    }
+
+    public static boolean copyReplyAsMarkdown() {
+        return AppliedPatches.copyReplyAsMarkdown() && active(COPY_REPLY_AS_MARKDOWN);
+    }
+
+    public static boolean swipeToSettings() {
+        return AppliedPatches.swipeToOpenSettings() && active(SWIPE_TO_SETTINGS);
+    }
+
+    public static boolean showExpertAndVisionModels() {
+        return AppliedPatches.showExpertAndVisionModels() && active(SHOW_EXPERT_AND_VISION_MODELS);
+    }
+
+    public static boolean acceptEveryFileType() {
+        return AppliedPatches.liftAttachmentLimits() && active(ACCEPT_EVERY_FILE_TYPE);
+    }
+
+    public static boolean spinHomeWhale() {
+        return AppliedPatches.spinHomeWhale() && active(SPIN_HOME_WHALE);
+    }
+
+    public static boolean messageDetails() {
+        return AppliedPatches.messageDetails() && active(MESSAGE_DETAILS);
+    }
+
+    public static boolean copyReplyReasoning() {
+        return AppliedPatches.copyReplyReasoning() && active(COPY_REPLY_REASONING);
+    }
+
+    public static boolean saveChatAsMarkdown() {
+        return AppliedPatches.saveChatAsMarkdown() && active(SAVE_CHAT_AS_MARKDOWN);
+    }
+
+    public static boolean chatWallpaper() {
+        return AppliedPatches.chatWallpaper() && active(CHAT_WALLPAPER);
+    }
+
+    public static boolean textWave() {
+        return AppliedPatches.animatedReplyTextWave() && active(TEXT_WAVE);
+    }
+
+    public static boolean liftEditAndRegenerateLimits() {
+        return AppliedPatches.liftEditAndRegenerateLimits() && active(LIFT_EDIT_AND_REGENERATE_LIMITS);
+    }
+
+}

@@ -81,7 +81,7 @@ val accentColorPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch, accentColorResourcesPatch)
 
     execute {
-        registerReadEraPatch("Accent color", "Replaces ReadEra's yellow on switches, sliders, buttons and headings.")
+        registerReadEraPatch("Accent color", "Replaces ReadEra's yellow on switches, sliders, buttons and headings")
         mutableClassDefBy(EXTENSION_CLASS_DESCRIPTOR).replaceResourceIdStubs(
             ResourceType.COLOR,
             mapOf("accentColorId" to accentColorName),

@@ -28,13 +28,13 @@ import app.hxreborn.extension.showly.PatchSettings;
 
 public enum NavigationBarSetting implements SliderSetting {
 
-    BLUR_RADIUS("hx_showly_ic_blur", "Blur radius", "Sets how strongly the page behind the bar blurs.",
+    BLUR_RADIUS("hx_showly_ic_blur", "Blur radius", "Sets how strongly the page behind the bar blurs",
             "glass_navigation_bar_blur_strength", 4, 25),
 
-    OPACITY("hx_showly_ic_opacity", "Bar opacity", "Sets how solid the bar is. Lower values show more of the page.",
+    OPACITY("hx_showly_ic_opacity", "Bar opacity", "Sets how solid the bar is. Lower values show more of the page",
             "glass_navigation_bar_opacity", 40, 100);
 
-    private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 12 or later.";
+    private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 12 or later";
 
     private final String iconName;
 
@@ -73,6 +73,11 @@ public enum NavigationBarSetting implements SliderSetting {
     }
 
     @Override
+    public String title(Context context) {
+        return title();
+    }
+
+    @Override
     public int max() {
         return this.max;
     }
@@ -104,6 +109,11 @@ public enum NavigationBarSetting implements SliderSetting {
     }
 
     @Override
+    public String description(Context context) {
+        return description();
+    }
+
+    @Override
     public String label(int value) {
         switch (this) {
             case BLUR_RADIUS:
@@ -113,6 +123,11 @@ public enum NavigationBarSetting implements SliderSetting {
             default:
                 throw new IllegalStateException("Unknown navigation bar setting " + this);
         }
+    }
+
+    @Override
+    public String label(Context context, int value) {
+        return label(value);
     }
 
 }

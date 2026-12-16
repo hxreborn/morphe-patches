@@ -31,7 +31,7 @@ val omitWordsAndSymbolsPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Omit words and symbols", "Read aloud skips these words and symbols. The book text is unchanged.")
+        registerReadEraPatch("Omit words and symbols", "Read aloud skips these words and symbols. The book text is unchanged")
         addSpeechTextFilter()
     }
 }

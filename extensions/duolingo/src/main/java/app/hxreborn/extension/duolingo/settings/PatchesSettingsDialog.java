@@ -49,7 +49,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String SUBSCRIPTION_TITLE = "Subscription";
 
-    private static final String SUBSCRIPTION_MESSAGE = "Picks the tier to unlock.";
+    private static final String SUBSCRIPTION_MESSAGE = "Picks the tier to unlock";
 
     private static final int DIALOG_WIDTH_DP = 320;
 
@@ -73,7 +73,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
         configureRestart(activity.getApplicationInfo().loadLabel(activity.getPackageManager())
-                + " must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
+                + " must restart to apply the change", PatchSettings.LOG_TAG, this::restartApp);
         this.style = new SettingsStyle(activity);
         this.rows = new SettingsRows(this.style);
         this.dialog = dialog();

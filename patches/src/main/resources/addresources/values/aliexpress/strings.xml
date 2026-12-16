@@ -2,7 +2,7 @@
 <resources>
   <string name="hx_aliexpress_section_navigation">Navigation</string>
   <string name="hx_aliexpress_hide_super_deals">Hide SuperDeals</string>
-  <string name="hx_aliexpress_hide_super_deals_summary">Hides the SuperDeals tile on Home.</string>
+  <string name="hx_aliexpress_hide_super_deals_summary">Hides the SuperDeals tile on Home</string>
   <string name="hx_aliexpress_tab_categories">Categories</string>
   <string name="hx_aliexpress_tab_choice">Choice</string>
   <string name="hx_aliexpress_tab_cart">Cart</string>

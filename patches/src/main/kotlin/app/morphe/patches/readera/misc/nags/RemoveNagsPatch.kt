@@ -26,7 +26,7 @@ val removeNagsPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Remove nags", "Removes the rate-the-app and promotion pop-ups and the Go to Premium button.")
+        registerReadEraPatch("Remove nags", "Removes the rate-the-app and promotion pop-ups and the Go to Premium button")
         StartupNagDispatchFingerprint.matchAll(1..1)
 
         StartupNagDispatchFingerprint.instructionMatches.forEach {

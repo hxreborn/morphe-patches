@@ -20,6 +20,9 @@
  */
 package app.hxreborn.extension.readera.speech.notification;
 
+import java.lang.ref.WeakReference;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
@@ -27,13 +30,24 @@ import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.app.Notification;
 import android.content.Context;
+import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.os.Build;
+
+import app.hxreborn.extension.readera.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class SpeechNotification {
 
     private static final String STOP_ACTION = "app.hxreborn.readera.STOP";
+
+    private static final String SLEEP_TIMER_ACTION = "app.hxreborn.readera.SLEEP_TIMER";
+
+    private static final List<Integer> SLEEP_TIMER_PRESETS = Arrays.asList(15, 30, 45, 60);
+
+    private static final String SLEEP_TIMER_ICON_PREFIX = "hx_readera_ic_sleep_timer_";
+
+    private static final int SLEEP_TIMER_FALLBACK_ICON = android.R.drawable.ic_lock_idle_alarm;
 
     private static final int PREVIOUS_ACTION = 0;
 
@@ -42,6 +56,10 @@ public final class SpeechNotification {
     private static final int NEXT_ACTION = 2;
 
     private static final int SECONDS_PER_MINUTE = 60;
+
+    private static WeakReference<MediaSession> session = new WeakReference<>(null);
+
+    private static PlaybackState hostPlaybackState;
 
     private SpeechNotification() {
     }
@@ -83,17 +101,74 @@ public final class SpeechNotification {
         return builder.build();
     }
 
-    public static PlaybackState addStopAction(PlaybackState state) {
+    public static PlaybackState addCustomActions(MediaSession mediaSession, PlaybackState state) {
         if (state == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             return state;
         }
+        session = new WeakReference<>(mediaSession);
+        hostPlaybackState = state;
+        return withCustomActions(state);
+    }
+
+    @TargetApi(Build.VERSION_CODES.TIRAMISU)
+    private static PlaybackState withCustomActions(PlaybackState state) {
+        int minutes = sleepTimerMinutes();
         return new PlaybackState.Builder(state)
             .addCustomAction(STOP_ACTION, "Stop", android.R.drawable.ic_menu_close_clear_cancel)
+            .addCustomAction(SLEEP_TIMER_ACTION, sleepTimerLabel(minutes), sleepTimerIcon(minutes))
             .build();
     }
 
     public static boolean isStopAction(String action) {
         return STOP_ACTION.equals(action);
+    }
+
+    public static boolean isSleepTimerAction(String action) {
+        return SLEEP_TIMER_ACTION.equals(action);
+    }
+
+    public static void advanceSleepTimer() {
+        setSleepTimerMinutes(nextSleepTimerMinutes(sleepTimerMinutes()));
+    }
+
+    public static void refreshSleepTimerAction() {
+        MediaSession mediaSession = session.get();
+        PlaybackState state = hostPlaybackState;
+        if (mediaSession == null || state == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            return;
+        }
+        mediaSession.setPlaybackState(withCustomActions(state));
+    }
+
+    static int nextSleepTimerMinutes(int minutes) {
+        for (int preset : SLEEP_TIMER_PRESETS) {
+            if (preset > minutes) {
+                return preset;
+            }
+        }
+        return 0;
+    }
+
+    static String sleepTimerLabel(int minutes) {
+        return (minutes == 0) ? "Sleep timer off" : "Sleep timer " + minutes + " min";
+    }
+
+    private static int sleepTimerIcon(int minutes) {
+        Context application = PatchSettings.application();
+        if (application == null) {
+            return SLEEP_TIMER_FALLBACK_ICON;
+        }
+        String suffix = (minutes == 0) ? "off" : String.valueOf(minutes);
+        int icon = application.getResources()
+            .getIdentifier(SLEEP_TIMER_ICON_PREFIX + suffix, "drawable", application.getPackageName());
+        return (icon != 0) ? icon : SLEEP_TIMER_FALLBACK_ICON;
+    }
+
+    static int sleepTimerMinutes() {
+        return 0;
+    }
+
+    static void setSleepTimerMinutes(int minutes) {
     }
 
     static long sleepTimerRemainingMillis() {

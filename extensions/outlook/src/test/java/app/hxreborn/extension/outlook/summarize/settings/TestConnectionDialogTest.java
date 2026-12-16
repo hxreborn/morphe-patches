@@ -85,7 +85,7 @@ public final class TestConnectionDialogTest {
 
     private static final String SHOW_DETAILS = "Request and response";
 
-    private static final String REJECTED_KEY = "The provider rejected the API key. Check it in hxreborn patches.";
+    private static final String REJECTED_KEY = "The provider rejected the API key. Check it in hxreborn patches";
 
     private LocalChatServer server;
 
@@ -161,7 +161,7 @@ public final class TestConnectionDialogTest {
         open(realClient());
 
         // then
-        assertEquals("Not offered by this provider\nCheck the model name.", value(MODEL));
+        assertEquals("Not offered by this provider\nCheck the model name", value(MODEL));
         assertEquals("1 available", value("Models"));
     }
 
@@ -207,7 +207,7 @@ public final class TestConnectionDialogTest {
 
         // then
         assertEquals("Not checked", keyBefore);
-        assertEquals("Rejected (403)\nThe API key has no access to this model or endpoint.", models);
+        assertEquals("Rejected (403)\nThe API key has no access to this model or endpoint", models);
         assertEquals("Accepted", value("API key"));
         assertEquals(models, value("Models"));
     }
@@ -244,7 +244,7 @@ public final class TestConnectionDialogTest {
         open(realClient());
 
         // then
-        assertEquals("No response\nCould not reach the provider. Check your connection and the base URL.",
+        assertEquals("No response\nCould not reach the provider. Check your connection and the base URL",
                 value("Server"));
         assertFalse(texts().contains("Models"));
     }
@@ -625,7 +625,7 @@ public final class TestConnectionDialogTest {
         open(realClient());
 
         // then
-        assertEquals("Rejected (401)\nThis provider needs an API key. Enter one for this address.", value("API key"));
+        assertEquals("Rejected (401)\nThis provider needs an API key. Enter one for this address", value("API key"));
     }
 
     @Test

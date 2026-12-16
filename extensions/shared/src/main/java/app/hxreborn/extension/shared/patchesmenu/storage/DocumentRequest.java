@@ -39,23 +39,33 @@ public final class DocumentRequest extends Fragment {
 
     private DocumentReceiver receiver;
 
-    static void create(Activity activity, String mimeType, String fileName, DocumentReceiver receiver) {
-        start(activity,
-                new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                    .setType(mimeType)
-                    .putExtra(Intent.EXTRA_TITLE, fileName),
-                receiver);
+    public static void create(Activity activity, String mimeType, String fileName, DocumentReceiver receiver) {
+        start(activity, createIntent(mimeType, fileName), receiver);
     }
 
     static void open(Activity activity, DocumentReceiver receiver) {
-        start(activity, new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(ANY_TYPE),
-                receiver);
+        open(activity, ANY_TYPE, receiver);
+    }
+
+    public static void open(Activity activity, String mimeType, DocumentReceiver receiver) {
+        start(activity, openIntent(mimeType), receiver);
+    }
+
+    static Intent createIntent(String mimeType, String fileName) {
+        return new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+            .setType(mimeType)
+            .putExtra(Intent.EXTRA_TITLE, fileName);
+    }
+
+    static Intent openIntent(String mimeType) {
+        return new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(mimeType);
     }
 
     private static void start(Activity activity, Intent intent, DocumentReceiver receiver) {
         DocumentRequest request = new DocumentRequest();
         request.intent = intent;
         request.receiver = receiver;
+        request.setRetainInstance(true);
         activity.getFragmentManager().beginTransaction().add(request, FRAGMENT_TAG).commitAllowingStateLoss();
     }
 
@@ -69,16 +79,17 @@ public final class DocumentRequest extends Fragment {
         try {
             startActivityForResult(this.intent, REQUEST_CODE);
         } catch (ActivityNotFoundException ex) {
-            detachReceiver().documentPicked(null);
+            detachReceiver().documentPicked(getActivity(), null);
         }
     }
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        Activity current = getActivity();
         DocumentReceiver detached = detachReceiver();
         if (detached != null && requestCode == REQUEST_CODE && resultCode == Activity.RESULT_OK && data != null
                 && data.getData() != null) {
-            detached.documentPicked(data.getData());
+            detached.documentPicked(current, data.getData());
         }
     }
 

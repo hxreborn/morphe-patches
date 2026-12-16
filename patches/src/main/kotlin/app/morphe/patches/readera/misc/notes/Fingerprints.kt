@@ -8,6 +8,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val DICTIONARY_CALL_WINDOW = 4
@@ -48,4 +49,11 @@ internal object BookmarkJumpFingerprint : Fingerprint(
         opcode(Opcode.CHECK_CAST),
         methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("L", "J"), returnType = "V", location = MatchAfterWithin(NOTE_POSITION_POST_WINDOW)),
     ),
+)
+
+internal object FileProviderUriFingerprint : Fingerprint(
+    definingClass = "Landroidx/core/content/FileProvider;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Landroid/net/Uri;",
+    parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;", "Ljava/io/File;"),
 )

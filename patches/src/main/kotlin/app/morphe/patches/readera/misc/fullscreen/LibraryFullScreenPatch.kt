@@ -32,7 +32,7 @@ val libraryFullScreenPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Library full screen", "Always hides the status bar and navigation bar in the library.")
+        registerReadEraPatch("Library full screen", "Always hides the status bar and navigation bar in the library")
         val (readingModePreference, libraryModePreference) = SaveFullScreenModeFingerprint.instructionMatches
             .slice(1..2)
             .map { it.instruction.getReference<FieldReference>()!! }

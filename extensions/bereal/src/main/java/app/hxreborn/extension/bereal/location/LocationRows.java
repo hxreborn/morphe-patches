@@ -234,7 +234,7 @@ public final class LocationRows {
             return;
         }
         if (!Geocoder.isPresent()) {
-            toast("This phone has no place search. Use the map.");
+            toast("This phone has no place search. Use the map");
             return;
         }
         new Thread(() -> {

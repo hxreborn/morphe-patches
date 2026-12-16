@@ -25,24 +25,22 @@ import android.content.SharedPreferences;
 
 enum SelectionSetting {
 
-    LENS("glass_lens", "Glass lens", "Grows the selection into a magnifying lens while you press or switch tabs.",
+    LENS("glass_lens", "Glass lens", "Grows the selection into a magnifying lens while you press or switch tabs",
             FloatingBarSetting.EDGE, true),
 
-    SWIPE("swipe_between_tabs", "Swipe between tabs", "Lets you drag the selection across the tabs to switch.",
+    SWIPE("swipe_between_tabs", "Swipe between tabs", "Lets you drag the selection across the tabs to switch",
             FloatingBarSetting.WIDTH, true),
 
     SWITCH_WHILE_DRAGGING("switch_while_dragging", "Switch tabs while dragging",
-            "Opens each tab as you drag over it, before you lift your finger. Some apps may feel jumpy.",
+            "Opens each tab as you drag over it, before you lift your finger. Some apps may feel jumpy",
             FloatingBarSetting.HEIGHT, false, SWIPE),
 
-    HAPTICS("haptic_feedback", "Haptic feedback", "Ticks when a swipe crosses a tab.",
+    HAPTICS("haptic_feedback", "Haptic feedback", "Ticks when a swipe crosses a tab",
             FloatingBarSetting.BUTTON_SPACING, true);
 
-    private static final String LENS_UNSUPPORTED_DESCRIPTION = "Requires Android 13 or later.";
+    private static final String LENS_UNSUPPORTED_DESCRIPTION = "Requires Android 13 or later";
 
     private static final String REQUIREMENT_PREFIX = "Requires ";
-
-    private static final String REQUIREMENT_SUFFIX = ".";
 
     private final String keySuffix;
 
@@ -85,7 +83,7 @@ enum SelectionSetting {
 
     String requirement() {
         return (this.requiredSetting != null)
-                ? REQUIREMENT_PREFIX + this.requiredSetting.title + REQUIREMENT_SUFFIX : null;
+                ? REQUIREMENT_PREFIX + this.requiredSetting.title : null;
     }
 
     String title(Context context) {
@@ -105,7 +103,7 @@ enum SelectionSetting {
 
     String requirement(Context context) {
         return (this.requiredSetting != null) ? NavigationBarText.text(context, "requires",
-                REQUIREMENT_PREFIX + "%1$s" + REQUIREMENT_SUFFIX, this.requiredSetting.title(context)) : null;
+                REQUIREMENT_PREFIX + "%1$s", this.requiredSetting.title(context)) : null;
     }
 
     String iconName() {

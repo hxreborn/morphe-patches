@@ -171,7 +171,7 @@ public class NavigationBarPageTest {
         toggle.performClick();
         row.performClick();
 
-        Assertions.assertThat(viewsWithText(row, "Requires Swipe between tabs.")).hasSize(1);
+        Assertions.assertThat(viewsWithText(row, "Requires Swipe between tabs")).hasSize(1);
         Assertions.assertThat(viewsWithText(row, SelectionSetting.SWITCH_WHILE_DRAGGING.description())).isEmpty();
         Assertions.assertThat(row.isEnabled()).isFalse();
         Assertions.assertThat(toggle.isEnabled()).isFalse();
@@ -189,7 +189,7 @@ public class NavigationBarPageTest {
         swipe.performClick();
 
         Assertions.assertThat(viewsWithText(row, SelectionSetting.SWITCH_WHILE_DRAGGING.description())).hasSize(1);
-        Assertions.assertThat(viewsWithText(row, "Requires Swipe between tabs.")).isEmpty();
+        Assertions.assertThat(viewsWithText(row, "Requires Swipe between tabs")).isEmpty();
         Assertions.assertThat(row.isEnabled()).isTrue();
         Assertions.assertThat(switchIn(row).isEnabled()).isTrue();
     }
@@ -239,7 +239,7 @@ public class NavigationBarPageTest {
         row.performClick();
 
         Assertions.assertThat(SelectionSetting.LENS.isEnabled(activity)).isTrue();
-        Assertions.assertThat(viewsWithText(row, "Requires Android 13 or later.")).hasSize(1);
+        Assertions.assertThat(viewsWithText(row, "Requires Android 13 or later")).hasSize(1);
         Assertions.assertThat(row.isEnabled()).isFalse();
         Assertions.assertThat(toggle.isEnabled()).isFalse();
         Assertions.assertThat(toggle.isChecked()).isFalse();
@@ -438,8 +438,18 @@ public class NavigationBarPageTest {
         }
 
         @Override
+        public String title(Context context) {
+            return title();
+        }
+
+        @Override
         public String description() {
             return "";
+        }
+
+        @Override
+        public String description(Context context) {
+            return description();
         }
 
         @Override
@@ -465,6 +475,11 @@ public class NavigationBarPageTest {
         @Override
         public String label(int value) {
             return String.valueOf(value);
+        }
+
+        @Override
+        public String label(Context context, int value) {
+            return label(value);
         }
 
         @Override

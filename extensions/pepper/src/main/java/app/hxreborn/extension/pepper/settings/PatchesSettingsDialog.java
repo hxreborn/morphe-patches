@@ -54,7 +54,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String ACCENT_TITLE = "Accent colour";
 
-    private static final String ACCENT_DESCRIPTION = "Uses your system palette for the app accent.";
+    private static final String ACCENT_DESCRIPTION = "Uses your system palette for the app accent";
 
     private static final String ACCENT_UNSUPPORTED = "Requires Android 12 or later";
 
@@ -191,7 +191,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private void resetToDefaults() {
         if (!PatchSettings.resetToDefaults(this.activity)) {
-            Toast.makeText(this.activity, "Couldn't save settings. Try again.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this.activity, "Couldn't save settings. Try again", Toast.LENGTH_SHORT).show();
             return;
         }
         refreshContent(this.scroll);
@@ -214,7 +214,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     boolean previous = PatchSettings.materialYou(this.activity);
                     if (!PatchSettings.setMaterialYou(this.activity, checked)) {
                         PatchSettings.setMaterialYou(this.activity, previous);
-                        Toast.makeText(this.activity, "Couldn't save settings. Try again.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this.activity, "Couldn't save settings. Try again", Toast.LENGTH_SHORT).show();
                         card.removeAllViews();
                         addAccentRow(card);
                     }
@@ -239,7 +239,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         this.rows.patchSwitchRow(card, patch.iconName, patchName, AppliedPatches.description(patch.appliedKey), enabled,
                 setting, (checked) -> {
                     if (!PatchSettings.setEnabled(this.activity, patch.preferenceKey, checked)) {
-                        Toast.makeText(this.activity, "Couldn't save settings. Try again.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this.activity, "Couldn't save settings. Try again", Toast.LENGTH_SHORT).show();
                         refreshContent(this.scroll);
                     }
                 });

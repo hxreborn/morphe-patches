@@ -206,7 +206,7 @@ public final class PatchesSettingsActivity
 
     @Override
     protected String restartMessage() {
-        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change.";
+        return getApplicationInfo().loadLabel(getPackageManager()) + " must restart to apply the change";
     }
 
     @Override

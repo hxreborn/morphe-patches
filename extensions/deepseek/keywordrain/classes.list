@@ -1,0 +1,8 @@
+app/hxreborn/extension/deepseek/keywordrain/KeywordRain
+app/hxreborn/extension/deepseek/keywordrain/KeywordRainDialog
+app/hxreborn/extension/deepseek/keywordrain/KeywordRainRow
+app/hxreborn/extension/deepseek/keywordrain/RainParticle
+app/hxreborn/extension/deepseek/keywordrain/RainRule
+app/hxreborn/extension/deepseek/keywordrain/RainRules
+app/hxreborn/extension/deepseek/keywordrain/RainView
+app/hxreborn/extension/deepseek/keywordrain/ResumedActivityTracker

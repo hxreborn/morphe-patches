@@ -1,0 +1,99 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+package app.morphe.patches.deepseek.layout.avatar
+
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.StringComparisonType
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.Opcode
+
+private const val BOOLEAN_READ_WINDOW = 20
+
+private const val SIZE_CALL_WINDOW = 6
+
+private const val ICON_CALL_WINDOW = 40
+
+private const val CONSTRUCTOR_ENTRY_WINDOW = 6
+
+internal object AssistantMessageCellFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "V",
+    filters = listOf(
+        string(
+            "com.deepseek.chat.ui.pages.chat.session.components.message_items.assistant.AssistantChatMessageCell (AssistantChatMessageCell.kt:",
+            StringComparisonType.STARTS_WITH,
+        ),
+        string("kv_remote_settings_id_hide_assistant_avatar"),
+        methodCall(
+            definingClass = "Ljava/lang/Boolean;",
+            name = "booleanValue",
+            parameters = emptyList(),
+            returnType = "Z",
+            location = MatchAfterWithin(BOOLEAN_READ_WINDOW),
+        ),
+        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+    ),
+)
+
+internal object AssistantIconFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "V",
+    parameters = listOf("L", "L", "I"),
+    filters = listOf(
+        string(
+            "com.deepseek.chat.ui.pages.chat.session.components.message_items.assistant.AssistantIcon (AssistantIcon.kt:",
+            StringComparisonType.STARTS_WITH,
+        ),
+        resourceLiteral(ResourceType.DRAWABLE, "assistant_message_avatar"),
+        methodCall(
+            parameters = listOf("L", "F"),
+            returnType = "L",
+            opcode = Opcode.INVOKE_STATIC,
+            location = MatchAfterWithin(SIZE_CALL_WINDOW),
+        ),
+        methodCall(
+            parameters = listOf("L", "Ljava/lang/String;", "L", "J", "L", "I", "I"),
+            returnType = "V",
+            opcode = Opcode.INVOKE_STATIC_RANGE,
+            location = MatchAfterWithin(ICON_CALL_WINDOW),
+        ),
+    ),
+)
+
+internal object CoilAsyncImageFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;", "L", "L", "L", "L", "L", "I", "I"),
+    filters = listOf(string("coil3.compose.AsyncImage (SingletonAsyncImage.kt:117)")),
+)
+
+internal object ContentScaleCropFingerprint : Fingerprint(
+    name = "<clinit>",
+    isStatic = true,
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        literal(0),
+        methodCall(
+            name = "<init>",
+            parameters = listOf("I"),
+            returnType = "V",
+            opcode = Opcode.INVOKE_DIRECT,
+            location = MatchAfterImmediately(),
+        ),
+        fieldAccess(opcode = Opcode.SPUT_OBJECT, location = MatchAfterImmediately()),
+        literal(3, location = MatchAfterWithin(CONSTRUCTOR_ENTRY_WINDOW)),
+        literal(2, location = MatchAfterWithin(CONSTRUCTOR_ENTRY_WINDOW)),
+        literal(4, location = MatchAfterWithin(CONSTRUCTOR_ENTRY_WINDOW)),
+    ),
+)

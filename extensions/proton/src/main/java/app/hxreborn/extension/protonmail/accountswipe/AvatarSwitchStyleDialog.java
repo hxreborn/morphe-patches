@@ -47,7 +47,7 @@ public final class AvatarSwitchStyleDialog {
 
     public static final String TITLE = "Swipe animation";
 
-    private static final String HINT = "Swipe down on your avatar for the next account, up for the previous one.";
+    private static final String HINT = "Swipe down on your avatar for the next account, up for the previous one";
 
     private static final String SEARCH_PLACEHOLDER = "Search messages";
 

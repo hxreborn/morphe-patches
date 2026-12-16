@@ -45,7 +45,7 @@ public final class AccountSwipeRows {
                     screen.recreateContent();
                     change.changed();
                 })));
-        rows.add(screen.switchRow(PatchesIcons.VIBRATE, "Vibrate on switch", "Vibrates when the account changes.",
+        rows.add(screen.switchRow(PatchesIcons.VIBRATE, "Vibrate on switch", "Vibrates when the account changes",
                 AccountAvatarSwipe.isHapticFeedbackEnabled(), screen.setting(AccountAvatarSwipe.HAPTIC_FEEDBACK_KEY,
                         RestartPolicy.LIVE, AccountAvatarSwipe::isHapticFeedbackEnabled),
                 AccountAvatarSwipe::setHapticFeedbackEnabled));

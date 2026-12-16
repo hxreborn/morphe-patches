@@ -39,6 +39,9 @@ private const val NOTES_ACTIVITY_TYPE = "Lapp/hxreborn/extension/readera/notes/N
 private const val CURSOR_TYPE = "Landroid/database/Cursor;"
 private const val QUOTE_TYPE = 3
 private const val POSITION_BRIDGE_REGISTERS = 6
+private const val FILE_URI_REGISTERS = 3
+private const val FILE_PROVIDER = "androidx.core.content.FileProvider"
+private const val STRING_REFERENCE = "@string/"
 
 private val ENGLISH_TEXT_BY_NOTES_STRING = mapOf(
     "hx_notes_share" to "Share",
@@ -105,7 +108,7 @@ private val notesActivityManifestPatch = patch {
 val quotesAndNotesPatch = patch(
     name = "Quotes and notes section",
     description = "Adds a side menu page with the quotes, bookmarks and reviews from every book. " +
-        "Tapping one opens the book at that spot.",
+        "Tapping one opens the book at that spot. The top share button sends all listed quotes and reviews.",
 ) {
     compatibleWith(AppCompatibilities.READERA)
 
@@ -119,7 +122,7 @@ val quotesAndNotesPatch = patch(
     )
 
     execute {
-        registerReadEraPatch("Quotes and notes section", "Adds a side menu page with quotes, bookmarks and reviews from every book.")
+        registerReadEraPatch("Quotes and notes section", "Adds a side menu page with quotes, bookmarks and reviews from every book")
         showDrawerItem(DRAWER_QUOTES_ITEM)
 
         DrawerNotesClickFingerprint.let {
@@ -158,6 +161,38 @@ val quotesAndNotesPatch = patch(
                 return-void
             """,
         )
+
+        mutableClassDefBy(NOTES_ACTIVITY_TYPE).replaceMethod(
+            "fileUri",
+            FILE_URI_REGISTERS,
+            """
+                const-string v0, "${fileProviderAuthority()}"
+                invoke-static { p0, v0, p1 }, ${FileProviderUriFingerprint.method}
+                move-result-object v0
+                return-object v0
+            """,
+        )
+    }
+}
+
+private fun fileProviderAuthority(): String {
+    val authority = document("AndroidManifest.xml").use { document ->
+        document.getElementsByTagName("provider").asSequence()
+            .map { it as Element }
+            .singleOrNull { it.getAttribute("android:name") == FILE_PROVIDER }
+            ?.getAttribute("android:authorities")
+            ?: throw PatchException("Could not find the $FILE_PROVIDER authority")
+    }
+    if (!authority.startsWith(STRING_REFERENCE)) {
+        return authority
+    }
+    val name = authority.removePrefix(STRING_REFERENCE)
+    return document("res/values/strings.xml").use { document ->
+        document.getElementsByTagName("string").asSequence()
+            .map { it as Element }
+            .singleOrNull { it.getAttribute("name") == name }
+            ?.textContent
+            ?: throw PatchException("Could not find the string $name for the $FILE_PROVIDER authority")
     }
 }
 

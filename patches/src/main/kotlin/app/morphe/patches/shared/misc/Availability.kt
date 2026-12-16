@@ -38,3 +38,9 @@ internal val requireStandardInstall = AvailabilityResolver { installer, _ ->
 internal val requireArm64StandardInstall = AvailabilityResolver { installer, architecture ->
     if (installer == InstallerType.MOUNT) PatchAvailability.UNAVAILABLE else requireArm64.resolve(installer, architecture)
 }
+
+private val arm64Unselected = arm64Availability(PatchAvailability.DISABLED)
+
+internal val unselectedArm64StandardInstall = AvailabilityResolver { installer, architecture ->
+    if (installer == InstallerType.MOUNT) PatchAvailability.UNAVAILABLE else arm64Unselected.resolve(installer, architecture)
+}

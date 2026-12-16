@@ -27,13 +27,13 @@ import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
 
 enum NavigationBarSetting implements SliderSetting {
 
-    BLUR_RADIUS("hx_pepper_ic_blur", "Blur radius", "Sets how strongly the page behind the bar blurs.",
+    BLUR_RADIUS("hx_pepper_ic_blur", "Blur radius", "Sets how strongly the page behind the bar blurs",
             "floating_navigation_bar_blur_radius", 4, 25),
 
-    OPACITY("hx_pepper_ic_opacity", "Bar opacity", "Sets how solid the bar is. Lower values show more of the page.",
+    OPACITY("hx_pepper_ic_opacity", "Bar opacity", "Sets how solid the bar is. Lower values show more of the page",
             "floating_navigation_bar_surface_tint", 40, 100);
 
-    private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 12 or later.";
+    private static final String BLUR_UNSUPPORTED_DESCRIPTION = "Requires Android 12 or later";
 
     private final String key;
 
@@ -72,8 +72,18 @@ enum NavigationBarSetting implements SliderSetting {
     }
 
     @Override
+    public String title(Context context) {
+        return title();
+    }
+
+    @Override
     public String description() {
         return isSupported() ? this.description : BLUR_UNSUPPORTED_DESCRIPTION;
+    }
+
+    @Override
+    public String description(Context context) {
+        return description();
     }
 
     @Override
@@ -107,6 +117,11 @@ enum NavigationBarSetting implements SliderSetting {
             default:
                 throw new IllegalStateException("Unknown navigation bar setting " + this);
         }
+    }
+
+    @Override
+    public String label(Context context, int value) {
+        return label(value);
     }
 
     @Override

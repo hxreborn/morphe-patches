@@ -1,0 +1,32 @@
+/*
+ * Copyright (C) 2026 hxreborn
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+package app.morphe.patches.readera.misc.logtext
+
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.readera.shared.disableSignatureChecksPatch
+import app.morphe.patches.readera.shared.patchesSettingsPatch
+import app.morphe.patches.readera.shared.registerReadEraPatch
+import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.requireArm64
+
+@Suppress("unused")
+val importLogNamedTextFilesPatch = patch(
+    name = "Import log-named text files",
+    description = "Adds .txt files to the library even when their name ends in log.txt or json.txt, " +
+        "or they sit in a logs folder.",
+    default = false,
+) {
+    compatibleWith(AppCompatibilities.READERA)
+
+    availability(requireArm64)
+
+    dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
+
+    execute {
+        registerReadEraPatch("Import log-named text files", "Adds .txt files named like logs to the library")
+        LogNamedTextFileFingerprint.matchAll(1..1).single().method.returnEarly(false)
+    }
+}

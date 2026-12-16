@@ -33,7 +33,7 @@ val readFootnotesAloudPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Read footnotes aloud", "Reads each footnote where the book refers to it, in EPUB, FB2 and MOBI.")
+        registerReadEraPatch("Read footnotes aloud", "Reads each footnote where the book refers to it, in EPUB, FB2 and MOBI")
         val speakFootnotes = bindTtsPreference(TTS_FOOTNOTE_ROW)
         showTtsPreferenceRow(TTS_FOOTNOTE_ROW)
         hideTtsPreferenceRow(TTS_UPSELL_ROW)

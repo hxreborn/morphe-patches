@@ -52,7 +52,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final int CONFIRMATION_SIDE_MARGIN_DP = 24;
 
-    private static final String START_PAGE_DESCRIPTION = "Chooses the tab shown at launch.";
+    private static final String START_PAGE_DESCRIPTION = "Chooses the tab shown at launch";
 
     private final Activity activity;
 
@@ -75,7 +75,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private PatchesSettingsDialog(Activity activity, SettingsStyle style, SettingsRows rows) {
         super(activity, createMenuDialog(activity, 0));
         this.activity = activity;
-        configureRestart("TeraBox must restart to apply the change.", PatchSettings.LOG_TAG, this::restartApp);
+        configureRestart("TeraBox must restart to apply the change", PatchSettings.LOG_TAG, this::restartApp);
         this.style = style;
         this.rows = rows;
         this.dialog = dialog();
@@ -129,7 +129,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSection(column, "Home", home);
         LinearLayout backup = this.rows.card();
         addSwitch(backup, AppliedPatches.showBackupCount(), AppliedPatches.showBackupCountName(),
-                AppliedPatches.SHOW_BACKUP_COUNT, "Shows remaining backup files.", "hx_terabox_ic_backup",
+                AppliedPatches.SHOW_BACKUP_COUNT, "Shows remaining backup files", "hx_terabox_ic_backup",
                 RestartPolicy.REQUIRED);
         addSection(column, "Backup", backup);
         LinearLayout files = this.rows.card();

@@ -38,11 +38,11 @@ final class NetworkStrings {
 
     String intro() {
         return text("hx_localsend_network_intro",
-                "Other devices reach LocalSend at these addresses. Use one to add this device by address.");
+                "Other devices reach LocalSend at these addresses. Use one to add this device by address");
     }
 
     String empty() {
-        return text("hx_localsend_network_empty", "No network connection found.");
+        return text("hx_localsend_network_empty", "No network connection found");
     }
 
     String copy() {

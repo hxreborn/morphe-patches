@@ -41,7 +41,7 @@ final class BugReportDialog {
     static final String TITLE = "Report a bug";
 
     static final String MESSAGE = "Opens the bug form with these fields filled in. For a crash, attach a log. "
-            + "The form explains how.";
+            + "The form explains how";
 
     static final String CANCEL = "Cancel";
 

@@ -57,7 +57,7 @@ val skipHeadersPatch = patch(
     dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
 
     execute {
-        registerReadEraPatch("Skip headers and footers", "Skips page headers, footers and page numbers in PDF and DjVu files.")
+        registerReadEraPatch("Skip headers and footers", "Skips page headers, footers and page numbers in PDF and DjVu files")
         val skipHeaders = bindTtsPreference(TTS_SKIP_HEADERS_ROW)
         showTtsPreferenceRow(TTS_SKIP_HEADERS_ROW)
 

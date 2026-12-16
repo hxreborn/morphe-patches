@@ -31,7 +31,7 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 @SuppressWarnings("unused")
 public final class AccountNotificationRows {
 
-    static final String SUMMARY = "Notifies about new mail in this account.";
+    static final String SUMMARY = "Notifies about new mail in this account";
 
     private AccountNotificationRows() {
     }

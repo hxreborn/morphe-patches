@@ -110,6 +110,30 @@ def app_prefix(value, name):
     return re.match(r"[\W_]*".join(letters) + r"(?=$|[\W_])", value, re.I) if letters else None
 
 
+def matching_app(apps, name):
+    matched, length = None, 0
+    for (app, package), versions in apps.items():
+        for alias in (app, package):
+            prefix = app_prefix(name, alias)
+            if prefix and prefix.end() > length:
+                matched, length = (app, package, versions), prefix.end()
+    return matched, length
+
+
+def git_manifest(path, ref):
+    result = subprocess.run(["git", "-C", path.parent, "show", f"{ref}:./{path.name}"], capture_output=True, text=True)
+    try:
+        manifest = json.loads(result.stdout) if result.returncode == 0 else None
+    except json.JSONDecodeError:
+        return None
+    return manifest if isinstance(manifest, dict) and isinstance(manifest.get("patches"), list) else None
+
+
+def prerelease_apps(path):
+    manifest = git_manifest(path, "refs/remotes/origin/dev")
+    return supported_apps(manifest) if manifest else {}
+
+
 def version_text(value):
     text = unicodedata.normalize("NFKC", value).casefold().strip().strip("`")
     text = "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in text)
@@ -161,19 +185,13 @@ def report_manifest(fields, path):
 
     if version == current["version"]:
         return current, "current", ""
-    result = subprocess.run(["git", "-C", path.parent, "show", f"refs/tags/v{version}:./{path.name}"],
-                            capture_output=True, text=True)
-    if result.returncode == 0:
-        try:
-            tagged = json.loads(result.stdout)
-        except json.JSONDecodeError:
-            tagged = None
-        if isinstance(tagged, dict) and tagged.get("version") == version and isinstance(tagged.get("patches"), list):
-            newest = re.search(r"^\s*- \[x\] I repatched with the newest release of this bundle and it still happens\.\s*$",
-                               field(fields, "Acknowledgements"), re.I | re.M)
-            if newest and compare(version, current["version"]) < 0:
-                return current, "current", ""
-            return tagged, "reported", ""
+    tagged = git_manifest(path, f"refs/tags/v{version}")
+    if tagged and tagged.get("version") == version:
+        newest = re.search(r"^\s*- \[x\] I repatched with the newest release of this bundle and it still happens\.\s*$",
+                           field(fields, "Acknowledgements"), re.I | re.M)
+        if newest and compare(version, current["version"]) < 0:
+            return current, "current", ""
+        return tagged, "reported", ""
     return current, "current", f"Please confirm the patches version. The manifest for `{version}` could not be verified."
 
 
@@ -271,14 +289,7 @@ if (fields and not shows_media and VISUAL_PROBLEM.search(visual_description)
         "Please add one."
     )
 
-matched = None
-prefix_length = 0
-for (name, package), versions in apps.items():
-    for alias in (name, package):
-        prefix = app_prefix(shown_name, alias)
-        if prefix and prefix.end() > prefix_length:
-            prefix_length = prefix.end()
-            matched = (name, package, versions)
+matched, prefix_length = matching_app(apps, shown_name)
 
 contradicted = contradicting_app(matched[0], f"{title}\n{apk_source}", apps) if matched and shown_name else ""
 
@@ -305,13 +316,20 @@ if manager_app and matched and manager_app[1] == matched[1] and (not reported_ve
     another_version = False
 version = version_text(reported_version)
 if (fields or manager_app) and not matched:
-    supported = ", ".join(sorted(name for name, _ in apps))
-    lead = (
-        f"{code_span(reported)} isn't supported by this bundle."
-        if shown_name
-        else "Please add the app name and version."
-    )
-    flags.append(f"{lead} {bundle(data['version'])} supports {supported}.")
+    prerelease_match = None
+    if shown_name and manifest_source == "current":
+        prerelease_match, _ = matching_app(prerelease_apps(list_path), shown_name)
+    if prerelease_match:
+        flags.append(f"{prerelease_match[0]} is only in the pre-release patches. "
+                     "Please confirm the patches version you used.")
+    else:
+        supported = ", ".join(sorted(name for name, _ in apps))
+        lead = (
+            f"{code_span(reported)} isn't supported by this bundle."
+            if shown_name
+            else "Please add the app name and version."
+        )
+        flags.append(f"{lead} {bundle(data['version'])} supports {supported}.")
     labels.append("needs info")
 elif contradicted:
     blockers.append(
@@ -328,20 +346,27 @@ elif matched and matched[2] and re.search(r"\d(?:\.\d+)+\s*(?:[&/,]|or|and)\s*v?
     labels.append("needs info")
 elif (matched and matched[2] and re.search(r"\d", BUILD_TAG.sub("", version))
       and not any(matches_target(version, v) for v in matched[2])):
-    name, _, versions = matched
+    name, package, versions = matched
     typed = code_span(reported_version)
-    newer = newer_than_all(version, versions)
-    lead = f"{bundle(data['version'])} supports {name} {code_list(versions)}, but not {typed}{' yet' if newer else ''}."
-    if newer:
-        compatibility.append(
-            f"{lead} Please either:\n\n"
-            f"- patch one of the supported versions\n- open an [app update request]({NEW_ISSUE}?template=app_update.yml) for {typed}"
-        )
+    prerelease_versions = prerelease_apps(list_path).get((name, package), set()) if manifest_source == "current" else set()
+    if any(matches_target(version, v) for v in prerelease_versions):
+        flags.append(f"{name} {typed} is only supported in the pre-release patches. "
+                     "Please confirm the patches version you used.")
+        labels.append("needs info")
+        manifest_note = ""
     else:
-        compatibility.append(f"{lead} Please patch one of the supported versions.")
-    if downloads := supported_downloads(data, name):
-        compatibility.append(downloads)
-    labels.append("untargeted version")
+        newer = newer_than_all(version, versions)
+        lead = f"{bundle(data['version'])} supports {name} {code_list(versions)}, but not {typed}{' yet' if newer else ''}."
+        if newer:
+            compatibility.append(
+                f"{lead} Please either:\n\n"
+                f"- patch one of the supported versions\n- open an [app update request]({NEW_ISSUE}?template=app_update.yml) for {typed}"
+            )
+        else:
+            compatibility.append(f"{lead} Please patch one of the supported versions.")
+        if downloads := supported_downloads(data, name):
+            compatibility.append(downloads)
+        labels.append("untargeted version")
 
 if manifest_note and not compatibility and (matched or not shown_name):
     flags.append(manifest_note)

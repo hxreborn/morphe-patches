@@ -4,13 +4,16 @@
  */
 package app.morphe.patches.hiddensettings.misc.premium
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.hiddensettings.misc.settings.markPatchApplied
 import app.morphe.patches.hiddensettings.shared.DartCheck
 import app.morphe.patches.hiddensettings.shared.applyDartChecks
 import app.morphe.patches.hiddensettings.shared.instruction
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.arm64.Arm64.NOP
 import app.morphe.patches.shared.misc.dart.dartAotLibrary
+import app.morphe.patches.shared.misc.extension.hiddenSettingsSettingsExtensionPatch
 import app.morphe.patches.shared.misc.requireArm64
 
 private val LOAD_TRUE_INTO_X0 = instruction(0x910082c0.toInt())
@@ -44,14 +47,16 @@ internal val PURCHASE_MANAGER_DEFAULT = DartCheck(
 internal val DART_CHECKS = listOf(STORED_PREMIUM_READ, PURCHASE_MANAGER_DEFAULT)
 
 @Suppress("unused")
-val unlockPremiumPatch = patch(
+val unlockPremiumPatch: Patch = patch(
     name = "Unlock premium",
     description = "Unlocks Hidden Settings Premium features, including the AI assistant.",
 ) {
     compatibleWith(AppCompatibilities.HIDDEN_SETTINGS)
     availability(requireArm64)
+    dependsOn(hiddenSettingsSettingsExtensionPatch)
 
     execute {
+        markPatchApplied("unlockPremium", unlockPremiumPatch)
         dartAotLibrary().applyDartChecks(DART_CHECKS)
     }
 }

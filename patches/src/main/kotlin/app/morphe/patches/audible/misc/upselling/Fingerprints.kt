@@ -19,5 +19,5 @@ internal object BookwallSectionMapperFingerprint : Fingerprint(
 internal object AppHomeBottomSheetCoordinatorFingerprint : Fingerprint(
     definingClass = "Lcom/audible/application/apphome/domain/AppHomeBottomSheetCoordinatorUseCase;",
     returnType = "Ljava/lang/Object;",
-    parameters = listOf("Z", "Lkotlin/coroutines/jvm/internal/ContinuationImpl;"),
+    parameters = listOf("Z", "L"),
 )

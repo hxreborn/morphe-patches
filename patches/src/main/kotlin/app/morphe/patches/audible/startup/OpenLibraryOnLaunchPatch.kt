@@ -9,7 +9,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val LIBRARY_SWITCH_INDEX = 1
 
@@ -27,7 +26,7 @@ val openLibraryOnLaunchPatch = patch(
         // Lowercased copy is Conflict at the merge
         val actionRegister = lowercaseAction.getInstruction<FiveRegisterInstruction>().registerC
         val unmatchedActionIndex = copyUnmatchedAction.index
-        val switchRegister = copyUnmatchedAction.getInstruction<TwoRegisterInstruction>().registerA
+        val switchRegister = copyUnmatchedAction.getInstruction<OneRegisterInstruction>().registerA
         val scratchRegister = libraryAction.getInstruction<OneRegisterInstruction>().registerA
 
         match.method.addInstructions(

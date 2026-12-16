@@ -44,7 +44,7 @@ final class PauseStrings {
     }
 
     String hint() {
-        return text("hx_protonvpn_pause_hint", "Tap a time to disconnect now. The VPN reconnects when it runs out.");
+        return text("hx_protonvpn_pause_hint", "Tap a time to disconnect now. The VPN reconnects when it runs out");
     }
 
     String defaultTitle() {
@@ -53,7 +53,7 @@ final class PauseStrings {
 
     String defaultHint() {
         return text("hx_protonvpn_pause_default_hint",
-                "A tap on Pause disconnects for this time. Hold Pause to pick another.");
+                "A tap on Pause disconnects for this time. Hold Pause to pick another");
     }
 
     String defaultBadge() {

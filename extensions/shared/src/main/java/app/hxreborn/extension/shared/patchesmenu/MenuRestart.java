@@ -46,7 +46,7 @@ public final class MenuRestart {
         if (preferences != null && !preferences.edit().commit()) {
             Toast
                 .makeText(activity,
-                        MenuStrings.text(activity, "hx_menu_save_failed", "Couldn't save settings. Try again."),
+                        MenuStrings.text(activity, "hx_menu_save_failed", "Couldn't save settings. Try again"),
                         Toast.LENGTH_SHORT)
                 .show();
             return;

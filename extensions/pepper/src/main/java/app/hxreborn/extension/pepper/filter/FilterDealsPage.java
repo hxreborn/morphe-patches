@@ -114,7 +114,7 @@ public final class FilterDealsPage {
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         noteParams.topMargin = this.style.dp(NOTE_TOP_MARGIN_DP);
         column.addView(this.rows.note(text("hx_pepper_filter_note",
-                "Rules ignore letter case. Lists already on screen change after a refresh.")), noteParams);
+                "Rules ignore letter case. Lists already on screen change after a refresh")), noteParams);
         showRules();
         LargeTopAppBar appBar = this.style.largeTopAppBar(title(this.activity), this.menu::closePage, null);
         ScrollView scroll = new ScrollView(this.activity);
@@ -133,28 +133,28 @@ public final class FilterDealsPage {
     private void showRules() {
         this.rules.removeAllViews();
         addListRow(FilterRules.KEYWORDS, "hx_pepper_ic_search", text("hx_pepper_filter_keywords", "Keywords"), text(
-                "hx_pepper_filter_keywords_summary", "Hides deals and discussions with these words in the title."));
+                "hx_pepper_filter_keywords_summary", "Hides deals and discussions with these words in the title"));
         addListRow(FilterRules.STORES, "hx_pepper_ic_storefront", text("hx_pepper_filter_stores", "Stores"),
-                text("hx_pepper_filter_stores_summary", "Hides deals from these stores."));
+                text("hx_pepper_filter_stores_summary", "Hides deals from these stores"));
         addListRow(FilterRules.MEMBERS, "hx_pepper_ic_person", text("hx_pepper_filter_members", "Members"),
-                text("hx_pepper_filter_members_summary", "Hides deals and discussions these members posted."));
+                text("hx_pepper_filter_members_summary", "Hides deals and discussions these members posted"));
         addListRow(FilterRules.CATEGORIES, "hx_pepper_ic_category", text("hx_pepper_filter_categories", "Categories"),
-                text("hx_pepper_filter_categories_summary", "Hides deals whose main category is in this list."));
+                text("hx_pepper_filter_categories_summary", "Hides deals whose main category is in this list"));
         addMaxPriceRow();
         addMinTemperatureRow();
         addSwitchRow(FilterRules.HIDE_EXPIRED, "hx_pepper_ic_event_busy",
                 text("hx_pepper_filter_hide_expired", "Hide expired deals"),
-                text("hx_pepper_filter_hide_expired_summary", "Hides deals marked as expired."));
+                text("hx_pepper_filter_hide_expired_summary", "Hides deals marked as expired"));
         addSwitchRow(FilterRules.ONLINE_ONLY, "hx_pepper_ic_public",
                 text("hx_pepper_filter_online_only", "Online deals only"),
-                text("hx_pepper_filter_online_only_summary", "Hides in-store and local deals."));
+                text("hx_pepper_filter_online_only_summary", "Hides in-store and local deals"));
     }
 
     private void addListRow(String key, String icon, String title, String summary) {
         List<String> entries = FilterRules.entries(this.preferences, key);
         TextView value = this.rows.valueActionRow(this.rules, icon, title, summary,
                 () -> new TextEntryDialog(this.activity, this.style, title,
-                        text("hx_pepper_filter_list_hint", "One entry per line."))
+                        text("hx_pepper_filter_list_hint", "One entry per line"))
                     .showList(TextUtils.join("\n", FilterRules.entries(this.preferences, key)),
                             (text) -> saveEntries(key, text)));
         value.setText(entries.isEmpty() ? off() : String.valueOf(entries.size()));
@@ -175,7 +175,7 @@ public final class FilterDealsPage {
         Double maxPrice = FilterRules.maxPrice(this.preferences);
         String title = text("hx_pepper_filter_max_price", "Maximum price");
         TextView value = this.rows.valueActionRow(this.rules, "hx_pepper_ic_sell", title,
-                text("hx_pepper_filter_max_price_summary", "Hides deals that cost more."),
+                text("hx_pepper_filter_max_price_summary", "Hides deals that cost more"),
                 () -> new TextEntryDialog(this.activity, this.style, title, emptyTurnsOff())
                     .showPrice((maxPrice != null) ? formatPrice(maxPrice) : "", this::saveMaxPrice));
         value.setText((maxPrice != null) ? formatPrice(maxPrice) : off());
@@ -203,7 +203,7 @@ public final class FilterDealsPage {
         Integer minTemperature = FilterRules.minTemperature(this.preferences);
         String title = text("hx_pepper_filter_min_temperature", "Minimum temperature");
         TextView value = this.rows.valueActionRow(this.rules, "hx_pepper_ic_thermostat", title,
-                text("hx_pepper_filter_min_temperature_summary", "Hides deals colder than this."),
+                text("hx_pepper_filter_min_temperature_summary", "Hides deals colder than this"),
                 () -> new TextEntryDialog(this.activity, this.style, title, emptyTurnsOff()).showWholeNumber(
                         (minTemperature != null) ? String.valueOf(minTemperature) : "", this::saveMinTemperature));
         value.setText((minTemperature != null) ? minTemperature + "°" : off());
@@ -231,7 +231,7 @@ public final class FilterDealsPage {
     private void saved(boolean committed) {
         if (!committed) {
             Toast
-                .makeText(this.activity, text("hx_menu_save_failed", "Couldn't save settings. Try again."),
+                .makeText(this.activity, text("hx_menu_save_failed", "Couldn't save settings. Try again"),
                         Toast.LENGTH_SHORT)
                 .show();
         }
@@ -240,12 +240,12 @@ public final class FilterDealsPage {
     }
 
     private void invalidNumber() {
-        Toast.makeText(this.activity, text("hx_pepper_filter_invalid_number", "Enter a number."), Toast.LENGTH_SHORT)
+        Toast.makeText(this.activity, text("hx_pepper_filter_invalid_number", "Enter a number"), Toast.LENGTH_SHORT)
             .show();
     }
 
     private String emptyTurnsOff() {
-        return text("hx_pepper_filter_number_hint", "Leave empty to turn this rule off.");
+        return text("hx_pepper_filter_number_hint", "Leave empty to turn this rule off");
     }
 
     private String off() {

@@ -4,13 +4,16 @@
  */
 package app.morphe.patches.hiddensettings.ads
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.hiddensettings.misc.settings.markPatchApplied
 import app.morphe.patches.hiddensettings.shared.DartCheck
 import app.morphe.patches.hiddensettings.shared.applyDartChecks
 import app.morphe.patches.hiddensettings.shared.instruction
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.dart.dartAotLibrary
+import app.morphe.patches.shared.misc.extension.hiddenSettingsSettingsExtensionPatch
 import app.morphe.patches.shared.misc.requireArm64
 
 private val LOAD_NULL_INTO_X0 = instruction(0xaa1603e0.toInt())
@@ -52,15 +55,17 @@ internal val INTERSTITIAL_AD_LOAD = DartCheck(
 internal val AD_LOAD_CHECKS = listOf(BANNER_AD_LOAD, INTERSTITIAL_AD_LOAD)
 
 @Suppress("unused")
-val removeAdsPatch = patch(
+val removeAdsPatch: Patch = patch(
     name = "Remove ads",
     description = "Removes banner and interstitial ads and the ad consent form. Rewarded ads the app " +
         "offers for a feature are left untouched.",
 ) {
     compatibleWith(AppCompatibilities.HIDDEN_SETTINGS)
     availability(requireArm64)
+    dependsOn(hiddenSettingsSettingsExtensionPatch)
 
     execute {
+        markPatchApplied("removeAds", removeAdsPatch)
         dartAotLibrary().applyDartChecks(AD_LOAD_CHECKS)
         ConsentRequestFingerprint.method.returnEarly()
     }

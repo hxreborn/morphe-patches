@@ -1,4 +1,5 @@
 import argparse
+import functools
 import json
 import re
 import subprocess
@@ -31,6 +32,11 @@ def issues(repo):
     return [json.loads(row) for row in result.splitlines()]
 
 
+@functools.cache
+def tag_targets(tag):
+    return targets(json.loads(subprocess.check_output(["git", "show", f"{tag}:patches-list.json"], text=True)))
+
+
 def release_comment(issue, subjects, repo, tag):
     url = f"https://github.com/{repo}"
     link = f"[{tag}]({url}/releases/tag/{tag})"
@@ -43,8 +49,7 @@ def release_comment(issue, subjects, repo, tag):
     if "bug" in labels:
         return f"The fix is {stable} Thanks for reporting" + (" and testing it!" if thanks else " it!")
     if "app-update" in labels:
-        manifest = subprocess.check_output(["git", "show", f"{tag}:patches-list.json"], text=True)
-        apps = targets(json.loads(manifest))
+        apps = tag_targets(tag)
         for app, versions in apps.items():
             version = tracked_version(issue["title"], app, apps)
             if version in versions:
@@ -56,6 +61,8 @@ def release_comment(issue, subjects, repo, tag):
             if scope:
                 anchor = re.sub(r"[^a-z0-9]+", "-", f"{scope[1]} {scope[2]}".lower()).strip("-")
                 feature = f"[{scope[2]}]({url}/blob/{tag}/PATCHES.md#{anchor})"
+                if scope[1] in tag_targets(tag):
+                    feature += f" for {scope[1]}"
                 if feature not in features:
                     features.append(feature)
         feature = " and ".join(features) or "The requested feature"

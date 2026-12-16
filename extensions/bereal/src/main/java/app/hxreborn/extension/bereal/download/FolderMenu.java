@@ -92,7 +92,7 @@ public final class FolderMenu {
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         if (!customAvailable && DownloadFolder.isCustom()) {
             final TextView unavailable = this.style.text(
-                    DownloadFolder.label() + " is unavailable. Choose it again or pick another folder.",
+                    DownloadFolder.label() + " is unavailable. Choose it again or pick another folder",
                     SettingsStyle.BODY_SP, SettingsStyle.CAUTION, this.style.fonts.regular);
             unavailable.setPadding(this.style.dp(4), this.style.dp(8), this.style.dp(4), 0);
             body.addView(unavailable);
