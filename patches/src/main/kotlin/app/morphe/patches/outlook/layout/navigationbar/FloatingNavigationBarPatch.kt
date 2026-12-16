@@ -70,7 +70,7 @@ private val GLASS_LAYOUTS = mapOf(
     "res/layout/activity_central_duo.xml" to "hx_outlook_central_duo_glass",
     "res/layout-sw585dp/activity_central_master_detail.xml" to "hx_outlook_central_master_detail_glass",
 )
-private val ICON_RESOURCES = (FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "tune"))
+private val ICON_RESOURCES = (FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "tune", "style"))
     .map { "hx_outlook_ic_$it.xml" }
     .toTypedArray()
 private val SETTING_STUBS = mapOf(
@@ -82,7 +82,7 @@ private val SETTING_STUBS = mapOf(
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
-    description = "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
+    description = "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
     default = false,
 ) {
     compatibleWith(AppCompatibilities.OUTLOOK)
@@ -100,6 +100,7 @@ val floatingNavigationBarPatch: Patch = patch(
             "floating_navigation_bar_",
             "hx_outlook_ic_",
             "$EXTENSION_CLASS->isEnabled()Z",
+            offersStyle = true,
         )
         copyResources("outlook", ResourceGroup("drawable", *ICON_RESOURCES))
 

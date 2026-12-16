@@ -45,7 +45,7 @@ public final class FloatingBarRows {
     public static void add(PatchesMenuScreen screen, LinearLayout card, Runnable refresh) {
         screen.rows()
             .patchSwitchRow(card, SWITCH_ICON, AppliedPatches.name(AppliedPatches.FLOATING_NAVIGATION_BAR),
-                    FloatingBarSetting.SWITCH_DESCRIPTION, PatchSettings.floatingNavigationBar(),
+                    FloatingBarSetting.STYLED_SWITCH_DESCRIPTION, PatchSettings.floatingNavigationBar(),
                     screen.setting(PatchSettings.FLOATING_NAVIGATION_BAR, RestartPolicy.ON_LEAVE,
                             PatchSettings::floatingNavigationBar),
                     (enabled) -> {
@@ -54,7 +54,8 @@ public final class FloatingBarRows {
                     });
         if (PatchSettings.floatingNavigationBar()) {
             screen.rows()
-                .pageRow(card, PAGE_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY, () -> open(screen));
+                .pageRow(card, PAGE_ICON, NavigationBarPage.TITLE, NavigationBarPage.summary(screen.activity()),
+                        () -> open(screen));
         }
     }
 

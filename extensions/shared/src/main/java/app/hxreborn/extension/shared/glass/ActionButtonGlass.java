@@ -42,11 +42,18 @@ public final class ActionButtonGlass extends View implements ViewTreeObserver.On
     private int glyphTint;
 
     public ActionButtonGlass(Context context, View source, Drawable tint, int blurStrengthDp, int tintAlpha) {
+        this(context, source, tint, blurStrengthDp, tintAlpha, BarStyleSetting.style(context));
+    }
+
+    ActionButtonGlass(Context context, View source, Drawable tint, int blurStrengthDp, int tintAlpha,
+            BarStyle style) {
         super(context);
+        final boolean material = style == BarStyle.MATERIAL_3;
         this.source = source;
-        this.surface = new GlassSurface(context, blurStrengthDp);
+        this.surface = new GlassSurface(context, material ? 0 : blurStrengthDp);
         this.surface.setEdgeStrength(FloatingBarSetting.fraction(FloatingBarSetting.EDGE.value(context)));
-        this.surface.setTintAlpha(tintAlpha);
+        this.surface.setTintAlpha(material ? GlassSurface.FULL_ALPHA : tintAlpha);
+        this.surface.setMaterial(material);
         if (tint != null) {
             this.surface.setTint(tint);
         }
@@ -65,6 +72,10 @@ public final class ActionButtonGlass extends View implements ViewTreeObserver.On
             glyph.setTint(tint);
         }
         invalidate();
+    }
+
+    GlassSurface glassSurface() {
+        return this.surface;
     }
 
     @Override
