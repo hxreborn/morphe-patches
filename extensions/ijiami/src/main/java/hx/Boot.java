@@ -60,6 +60,7 @@ final class Boot {
     private static final String ARM64_ABI = "arm64-v8a";
     private static final String ARM32_ABI = "armeabi-v7a";
     private static final String APP_HOOK_ASSET = "assets/hx.hook";
+    private static final String ATTRIBUTION = "spoofed by Bryan🤩";
     private static final String STRIP_WARNING =
             "Disable \"Optimize for device architecture\" & re-patch";
     private static final String ARCH_WARNING = "This device's architecture is not supported by the patch";
@@ -83,6 +84,7 @@ final class Boot {
         installed = true;
 
         readAssets(info);
+        toast(ATTRIBUTION);
 
         try {
             warnIfArchitectureStripped(info);
