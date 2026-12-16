@@ -34,6 +34,9 @@ public final class AppliedPatches {
         if (disconnectFromNotification()) {
             names.add(disconnectFromNotificationName());
         }
+        if (hideSetupBanner()) {
+            names.add(hideSetupBannerName());
+        }
         if (unlockPremium()) {
             names.add(unlockPremiumName());
         }
@@ -58,6 +61,14 @@ public final class AppliedPatches {
 
     public static String disconnectFromNotificationName() {
         return name("disconnectFromNotification");
+    }
+
+    public static boolean hideSetupBanner() {
+        return isApplied("hideSetupBanner");
+    }
+
+    public static String hideSetupBannerName() {
+        return name("hideSetupBanner");
     }
 
     public static boolean unlockPremium() {

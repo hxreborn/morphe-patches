@@ -53,6 +53,8 @@ public final class PatchesMenuAboutTest {
 
     private static final String DISCONNECT_PATCH = "Disconnect from notification";
 
+    private static final String HIDE_SETUP_BANNER_PATCH = "Hide setup banner";
+
     private static final String UNLOCK_PREMIUM_PATCH = "Unlock premium";
 
     @After
@@ -93,7 +95,8 @@ public final class PatchesMenuAboutTest {
 
     @Test
     public void appliedPatchNamesIncludeAPatchWithoutASwitch() {
-        assertEquals(Set.of(DISCONNECT_PATCH, UNLOCK_PREMIUM_PATCH), showDialog().appliedPatchNames());
+        assertEquals(Set.of(DISCONNECT_PATCH, HIDE_SETUP_BANNER_PATCH, UNLOCK_PREMIUM_PATCH),
+                showDialog().appliedPatchNames());
     }
 
     private static Activity activity() {
@@ -163,6 +166,16 @@ public final class PatchesMenuAboutTest {
         @Implementation
         protected static String disconnectFromNotificationName() {
             return DISCONNECT_PATCH;
+        }
+
+        @Implementation
+        protected static boolean hideSetupBanner() {
+            return true;
+        }
+
+        @Implementation
+        protected static String hideSetupBannerName() {
+            return HIDE_SETUP_BANNER_PATCH;
         }
 
         @Implementation
