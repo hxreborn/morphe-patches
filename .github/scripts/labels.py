@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
-from versions import targets, update_title
+from versions import HELD_UPDATE_PACKAGES, app_names, targets, update_title
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "actions" / "triage"))
 from fields import field, parse_fields
@@ -20,14 +20,16 @@ OUT_OF_SCOPE = {"untargeted version", "upstream", "other bundle", "server-side"}
 UNASSESSED = WAITING | OUT_OF_SCOPE
 REGRESSION_ANSWER = "Yes, with an older patches release on the same app version"
 STALE_EXEMPT = {"no-stale", "P0", "P1", "confirmed", "in progress", "in pre-release"}
-HELD_UPDATE_APPS = {"BeReal", "Coddy", "KWGT", "MovieBox", "MovieBox TV", "Poe"}
+AUTO_PRIORITY = "auto priority"
+POSITIVE_REACTIONS = ("+1", "heart", "hooray", "rocket")
 KINDS = (("bug", {"bug"}, "bug("), ("app-update", {"app-update"}, "update("),
          ("feature", {"feature", "enhancement"}, "feat("))
 KIND_POINTS = {"bug": 40, "app-update": 30, "feature": 30, "untyped": 20}
 THRESHOLDS = (("P0", 90), ("P1", 55), ("P2", 30))
 TOTAL_FAILURE_ANSWERS = {"The app will not open at all", "The app opens, then crashes",
                          "Patching started and stopped with an error", "Patching finished, the APK would not install"}
-TOTAL_FAILURE_TITLE = re.compile(r"crash|force[ -]?clos|work(?:s|ing)? at all|fails? to (?:patch|install|apply)"
+TOTAL_FAILURE_TITLE = re.compile(r"\bcrash(?:es|ed|ing|[ -]?loops?)?\b(?! report)|force[ -]?clos|work(?:s|ing)? at all"
+                                 r"|fails? to (?:patch|install|apply)"
                                  r"|(?:won'?t|will not|does(?:n'?t| not)|can'?t|cannot) (?:open|start|launch|install)",
                                  re.I)
 
@@ -72,10 +74,10 @@ def reports_total_failure(item):
     return bool(answers & TOTAL_FAILURE_ANSWERS or TOTAL_FAILURE_TITLE.search(item.get("title") or ""))
 
 
-def held_update(item):
+def held_update(item, held_apps):
     title = item.get("title") or ""
     return issue_kind(item) == "app-update" and (
-        "non-dex" in label_names(item) or any(title.startswith(update_title(app, "")) for app in HELD_UPDATE_APPS))
+        "non-dex" in label_names(item) or any(title.startswith(update_title(app, "")) for app in held_apps))
 
 
 def priority_points(item, now):
@@ -89,22 +91,22 @@ def priority_points(item, now):
         "crash or not working at all": 15 if kind == "bug" and reports_total_failure(item) else 0,
         "owner": 20 if item.get("author_association") == "OWNER" else 0,
         "confirmed": 10 if "confirmed" in labels else 0,
-        "reactions": min(5 * (reactions.get("total_count", 0) - reactions.get("-1", 0)), 20),
+        "reactions": min(5 * sum(reactions.get(name, 0) for name in POSITIVE_REACTIONS), 20),
         "comments": min(item.get("comments", 0), 5),
         "age": min(2 * ((now - opened).days // 7), 6),
     }
     return {name: value for name, value in points.items() if value}
 
 
-def automatic_priority(item, now):
+def automatic_priority(item, now, held_apps):
     labels = label_names(item)
     if item.get("pull_request"):
         return None
-    if labels & WAITING or held_update(item):
+    if labels & WAITING or held_update(item, held_apps):
         return "P3"
     score = sum(priority_points(item, now).values())
     priority = next((name for name, floor in THRESHOLDS if score >= floor), "P3")
-    return max(priority, "P2") if labels & OUT_OF_SCOPE else priority
+    return "P2" if priority in {"P0", "P1"} and labels & OUT_OF_SCOPE else priority
 
 
 def priority_set_by_person(timeline):
@@ -112,7 +114,7 @@ def priority_set_by_person(timeline):
                and (event.get("actor") or {}).get("type") != "Bot" for event in timeline)
 
 
-def automatic_changes(item, regression, timeline, now):
+def automatic_changes(item, regression, timeline, now, held_apps):
     labels = label_names(item)
     if "bot-wrong" in labels:
         return set(), set()
@@ -130,7 +132,8 @@ def automatic_changes(item, regression, timeline, now):
                 removed |= {"regression"} & labels
     priorities = labels & PRIORITIES
     relabeled = {**item, "labels": [{"name": name} for name in (labels | added) - removed]}
-    priority = None if priority_set_by_person(timeline) else automatic_priority(relabeled, now)
+    bot_managed = AUTO_PRIORITY in labels or not priority_set_by_person(timeline)
+    priority = automatic_priority(relabeled, now, held_apps) if bot_managed else None
     if priority:
         added |= {priority} - labels
         removed |= priorities - {priority}
@@ -175,14 +178,17 @@ def sync_labels(repo, catalog):
             print(f"Removed label: {name}")
 
 
-def reconcile_issue(repo, item, patches_list, now):
+def reconcile_issue(repo, item, patches_list, held_apps, now):
     if "bot-wrong" in label_names(item):
         return
     regression = reported_regression(item, patches_list)
     timeline = []
-    if item["state"] == "open" and (not item.get("pull_request") or len(label_names(item) & PRIORITIES) > 1):
-        timeline = api(repo, f'issues/{item["number"]}/timeline?per_page=100', paginated=True)
-    added, removed = automatic_changes(item, regression, timeline, now)
+    if item["state"] == "open":
+        priorities = label_names(item) & PRIORITIES
+        scored = automatic_priority(item, now, held_apps)
+        if regression is not None or len(priorities) > 1 or (scored and {scored} != priorities):
+            timeline = api(repo, f'issues/{item["number"]}/timeline?per_page=100', paginated=True)
+    added, removed = automatic_changes(item, regression, timeline, now, held_apps)
     if not added and not removed:
         return
     number = item["number"]
@@ -216,7 +222,7 @@ def reconcile_discussions(repo):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("sync", "event", "sweep"))
+    parser.add_argument("command", choices=("sync", "event", "open", "sweep"))
     parser.add_argument("--catalog", type=Path, default=Path(".github/labels.json"))
     parser.add_argument("--patches-list", type=Path, default=Path("patches-list.json"))
     args = parser.parse_args()
@@ -225,14 +231,17 @@ def main():
         sync_labels(repo, json.loads(args.catalog.read_text()))
         return
     patches_list = json.loads(args.patches_list.read_text())
+    held_apps = app_names(patches_list, HELD_UPDATE_PACKAGES)
     now = datetime.now(timezone.utc)
     if args.command == "event":
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
         number = (event.get("issue") or event.get("pull_request"))["number"]
-        reconcile_issue(repo, api(repo, f"issues/{number}"), patches_list, now)
-    else:
-        for item in api(repo, "issues?state=all&per_page=100", paginated=True):
-            reconcile_issue(repo, item, patches_list, now)
+        reconcile_issue(repo, api(repo, f"issues/{number}"), patches_list, held_apps, now)
+        return
+    state = "open" if args.command == "open" else "all"
+    for item in api(repo, f"issues?state={state}&per_page=100", paginated=True):
+        reconcile_issue(repo, item, patches_list, held_apps, now)
+    if args.command == "sweep":
         reconcile_discussions(repo)
 
 

@@ -4,6 +4,7 @@
     "P1": {"color": "D93F0B", "description": "High: priority score 55 to 89, or set by the developer"},
     "P2": {"color": "FBCA04", "description": "Normal: priority score 30 to 54, or set by the developer"},
     "P3": {"color": "8C959F", "description": "Low: score under 30, waiting on the reporter, held app update, or set by the developer"},
+    "auto priority": {"color": "C5DEF5", "description": "Priority score sets P0 to P3 again, even after a manual priority change"},
     "bug": {"color": "D73A4A", "description": "Patching, installation or app behavior fails"},
     "feature": {"color": "1D761C", "description": "New feature for a supported app"},
     "app request": {"color": "8957E5", "description": "Request to support a new app"},

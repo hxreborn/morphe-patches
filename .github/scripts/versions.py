@@ -2,6 +2,8 @@ import re
 
 ABIS = {"arm64", "armeabi", "armv7", "x86", "x86_64"}
 PRERELEASE = {"alpha", "beta", "rc", "pre", "preview", "dev", "canary", "snapshot"}
+HELD_UPDATE_PACKAGES = {"com.bereal.ft", "com.community.mbox.tv", "com.community.oneroom", "com.poe.android",
+                        "org.kustom.widget", "tech.coddy.coddyapp"}
 APK_DOWNLOAD_WARNING = "Always verify the downloaded APK's SHA-256 against a trusted checksum before patching."
 APK_VERSION_URLS = {
     ("com.community.mbox.tv", "1.2.3.1113.03"): (
@@ -94,6 +96,11 @@ def targets(patches_list):
             versions = apps.setdefault(package["name"], set())
             versions.update(t["version"] for t in package.get("targets") or [] if t.get("version"))
     return apps
+
+
+def app_names(patches_list, packages):
+    return {package["name"] for patch in patches_list["patches"] for package in patch.get("compatiblePackages") or []
+            if package["packageName"] in packages}
 
 
 def form_factor(package):

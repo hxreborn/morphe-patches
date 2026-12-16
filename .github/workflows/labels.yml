@@ -3,16 +3,23 @@ name: Maintain labels
 on:
   issues:
     types: [opened, edited, labeled, unlabeled, closed, reopened]
+  issue_comment:
+    types: [created, deleted]
   pull_request:
     types: [closed]
+  workflow_run:
+    workflows: [Triage issues, Issue review, Reply to issue comments]
+    types: [completed]
   schedule:
     - cron: "45 5 * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - .github/labels.json
       - .github/scripts/labels.py
+      - .github/scripts/versions.py
       - .github/workflows/labels.yml
 
 permissions:
@@ -22,14 +29,18 @@ permissions:
   discussions: write
 
 concurrency:
-  group: labels-${{ github.event.issue.number || github.event.pull_request.number || 'sweep' }}
+  group: >-
+    labels-${{ github.event.issue.number || github.event.pull_request.number ||
+    ((github.event_name == 'workflow_run' || github.event.schedule == '*/15 * * * *') && 'open') || 'sweep' }}
   cancel-in-progress: false
 
 jobs:
   labels:
     if: >-
-      github.event_name != 'pull_request' ||
-      (github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event_name != 'pull_request' && github.event_name != 'issue_comment') ||
+      (github.event_name == 'issue_comment' && !github.event.issue.pull_request) ||
+      (github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.user.login != 'dependabot[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -47,17 +58,28 @@ jobs:
             patches-list.json
           sparse-checkout-cone-mode: false
       - name: Sync label definitions
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        if: >-
+          github.event.schedule == '45 5 * * *' ||
+          github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/labels.py sync
       - name: Label issue or pull request
-        if: github.event_name == 'issues' || github.event_name == 'pull_request'
+        if: >-
+          github.event_name == 'issues' || github.event_name == 'issue_comment' ||
+          github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/labels.py event
+      - name: Score open issues
+        if: github.event_name == 'workflow_run' || github.event.schedule == '*/15 * * * *'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/labels.py open
       - name: Reconcile existing issues, pull requests and discussions
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        if: >-
+          github.event.schedule == '45 5 * * *' ||
+          github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/labels.py sweep
