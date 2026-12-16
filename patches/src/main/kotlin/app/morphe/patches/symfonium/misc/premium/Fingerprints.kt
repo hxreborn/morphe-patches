@@ -36,7 +36,6 @@ internal object LicenseStateWriterFingerprint : Fingerprint(
 
 internal object TrialExpiryTextFingerprint : Fingerprint(
     classFingerprint = LicenseKeyCheckFingerprint,
-    returnType = "Ljava/io/Serializable;",
     strings = listOf("Probably soon"),
 )
 
