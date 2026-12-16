@@ -53,6 +53,8 @@ public final class PatchesMenuAboutTest {
 
     private static final String DISCONNECT_PATCH = "Disconnect from notification";
 
+    private static final String GMS_CORE_PATCH = "GmsCore support";
+
     private static final String HIDE_SETUP_BANNER_PATCH = "Hide setup banner";
 
     private static final String UNLOCK_PREMIUM_PATCH = "Unlock premium";
@@ -95,7 +97,7 @@ public final class PatchesMenuAboutTest {
 
     @Test
     public void appliedPatchNamesIncludeAPatchWithoutASwitch() {
-        assertEquals(Set.of(DISCONNECT_PATCH, HIDE_SETUP_BANNER_PATCH, UNLOCK_PREMIUM_PATCH),
+        assertEquals(Set.of(DISCONNECT_PATCH, GMS_CORE_PATCH, HIDE_SETUP_BANNER_PATCH, UNLOCK_PREMIUM_PATCH),
                 showDialog().appliedPatchNames());
     }
 
@@ -166,6 +168,16 @@ public final class PatchesMenuAboutTest {
         @Implementation
         protected static String disconnectFromNotificationName() {
             return DISCONNECT_PATCH;
+        }
+
+        @Implementation
+        protected static boolean gmsCoreSupport() {
+            return true;
+        }
+
+        @Implementation
+        protected static String gmsCoreSupportName() {
+            return GMS_CORE_PATCH;
         }
 
         @Implementation

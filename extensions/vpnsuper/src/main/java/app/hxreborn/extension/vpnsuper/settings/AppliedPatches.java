@@ -34,6 +34,9 @@ public final class AppliedPatches {
         if (disconnectFromNotification()) {
             names.add(disconnectFromNotificationName());
         }
+        if (gmsCoreSupport()) {
+            names.add(gmsCoreSupportName());
+        }
         if (hideSetupBanner()) {
             names.add(hideSetupBannerName());
         }
@@ -61,6 +64,14 @@ public final class AppliedPatches {
 
     public static String disconnectFromNotificationName() {
         return name("disconnectFromNotification");
+    }
+
+    public static boolean gmsCoreSupport() {
+        return isApplied("gmsCoreSupport");
+    }
+
+    public static String gmsCoreSupportName() {
+        return name("gmsCoreSupport");
     }
 
     public static boolean hideSetupBanner() {
