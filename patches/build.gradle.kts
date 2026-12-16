@@ -39,7 +39,7 @@ sourceSets {
     }
 }
 
-val patcher = "app.morphe:morphe-patcher:${libs.versions.morphe.patcher.get()}"
+val patcher = "io.github.morpheapp:morphe-patcher:${libs.versions.morphe.patcher.get()}"
 
 val bundleSignerClasspath = configurations.detachedConfiguration(dependencies.create(patcher))
 
