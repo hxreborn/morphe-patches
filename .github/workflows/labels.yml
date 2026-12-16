@@ -14,6 +14,12 @@ on:
     - cron: "45 5 * * *"
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Open issues only, or every issue, label and discussion
+        type: choice
+        options: [all, open]
+        default: all
   push:
     branches: [main]
     paths:
@@ -31,7 +37,8 @@ permissions:
 concurrency:
   group: >-
     labels-${{ github.event.issue.number || github.event.pull_request.number ||
-    ((github.event_name == 'workflow_run' || github.event.schedule == '*/15 * * * *') && 'open') || 'sweep' }}
+    ((github.event_name == 'workflow_run' || github.event.schedule == '*/15 * * * *' || inputs.scope == 'open') && 'open') ||
+    'sweep' }}
   cancel-in-progress: false
 
 jobs:
@@ -59,8 +66,8 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Sync label definitions
         if: >-
-          github.event.schedule == '45 5 * * *' ||
-          github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+          github.event.schedule == '45 5 * * *' || github.event_name == 'push' ||
+          (github.event_name == 'workflow_dispatch' && inputs.scope != 'open')
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/labels.py sync
@@ -72,14 +79,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/labels.py event
       - name: Score open issues
-        if: github.event_name == 'workflow_run' || github.event.schedule == '*/15 * * * *'
+        if: >-
+          github.event_name == 'workflow_run' || github.event.schedule == '*/15 * * * *' ||
+          (github.event_name == 'workflow_dispatch' && inputs.scope == 'open')
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/labels.py open
       - name: Reconcile existing issues, pull requests and discussions
         if: >-
-          github.event.schedule == '45 5 * * *' ||
-          github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+          github.event.schedule == '45 5 * * *' || github.event_name == 'push' ||
+          (github.event_name == 'workflow_dispatch' && inputs.scope != 'open')
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/labels.py sweep
