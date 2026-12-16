@@ -78,7 +78,7 @@ public final class NavigationBarSection {
 
     private void addRows(LinearLayout card) {
         boolean enabled = FloatingNavigationBar.isEnabledInSettings(this.activity);
-        this.rows.patchSwitchRow(card, SWITCH_ICON, SWITCH_TITLE, FloatingBarSetting.SWITCH_DESCRIPTION, enabled,
+        this.rows.patchSwitchRow(card, SWITCH_ICON, SWITCH_TITLE, FloatingBarSetting.STYLED_SWITCH_DESCRIPTION, enabled,
                 this.menu.setting(FloatingNavigationBar.ENABLED_KEY, RestartPolicy.ON_LEAVE,
                         () -> FloatingNavigationBar.isEnabledInSettings(this.activity)),
                 (checked) -> {
@@ -87,7 +87,7 @@ public final class NavigationBarSection {
                     addRows(card);
                 });
         if (enabled) {
-            this.rows.pageRow(card, PAGE_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
+            this.rows.pageRow(card, PAGE_ICON, NavigationBarPage.TITLE, NavigationBarPage.summary(this.activity),
                     this::openNavigationBar);
         }
     }
