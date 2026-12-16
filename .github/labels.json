@@ -1,9 +1,9 @@
 {
   "labels": {
-    "P0": {"color": "B60205", "description": "Urgent patch work selected during developer review"},
-    "P1": {"color": "D93F0B", "description": "Fix an existing patch on a supported app version. Default for owner-reported bugs"},
-    "P2": {"color": "FBCA04", "description": "Feature or app version support. Default for owner requests"},
-    "P3": {"color": "8C959F", "description": "Optional change or deferred update notice, assigned during developer review"},
+    "P0": {"color": "B60205", "description": "Urgent: priority score 90 or more, or set by the developer"},
+    "P1": {"color": "D93F0B", "description": "High: priority score 55 to 89, or set by the developer"},
+    "P2": {"color": "FBCA04", "description": "Normal: priority score 30 to 54, or set by the developer"},
+    "P3": {"color": "8C959F", "description": "Low: score under 30, waiting on the reporter, held app update, or set by the developer"},
     "bug": {"color": "D73A4A", "description": "Patching, installation or app behavior fails"},
     "feature": {"color": "1D761C", "description": "New feature for a supported app"},
     "app request": {"color": "8957E5", "description": "Request to support a new app"},

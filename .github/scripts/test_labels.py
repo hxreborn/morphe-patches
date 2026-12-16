@@ -1,6 +1,7 @@
 import json
 import subprocess
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -14,9 +15,12 @@ PATCHES = {"patches": [{"compatiblePackages": [
 ]}]}
 
 
+NOW = datetime(2026, 12, 16, tzinfo=timezone.utc)
+
+
 def issue(*names, body="", state="open", user_type="User", **extra):
     return {"number": 9, "state": state, "body": body, "labels": [{"name": name} for name in names],
-            "user": {"type": user_type}, **extra}
+            "user": {"type": user_type}, "created_at": "2026-12-16T00:00:00Z", **extra}
 
 
 def report(symptom, previous="I have not checked", app="One 1.0"):
@@ -41,39 +45,112 @@ assert labels.reported_regression(issue("bug", pull_request={"url": "example"}),
 assert labels.reported_regression(issue("bug", body=report("The patch has no visible effect") + "\n\n### Does the unpatched app do the same thing\n\nThe unpatched app fails the same way"), PATCHES) is None
 print("Per-app regression evidence passes")
 
-for names, body in [(("bug",), report("The app will not open at all")),
-                    (("bug",), report("The app opens, then crashes")),
-                    (("bug",), report("The patch has no visible effect", previous=labels.REGRESSION_ANSWER)),
-                    (("enhancement",), "### Priority\n\nP0\n\nurgent"),
-                    (("app-update",), "Please update this app")]:
+for names, body, expected in [(("bug",), report("The app will not open at all"), {"P1"}),
+                              (("bug",), report("The app opens, then crashes"), {"P1"}),
+                              (("bug",), report("The patch has no visible effect", previous=labels.REGRESSION_ANSWER), {"P1", "regression"}),
+                              (("bug",), report("The patch has no visible effect"), {"P2"}),
+                              (("enhancement",), "### Priority\n\nP0\n\nurgent", {"P2"}),
+                              (("app-update",), "Please update this app", {"P2"})]:
     item = issue(*names, body=body)
-    added, removed = labels.automatic_changes(item, labels.reported_regression(item, PATCHES), [])
-    assert not (added | removed) & labels.PRIORITIES
+    assert labels.automatic_changes(item, labels.reported_regression(item, PATCHES), [], NOW) == (expected, set())
 owner = {"author_association": "OWNER"}
 for kind, expected in (("bug", "P1"), ("feature", "P2"), ("enhancement", "P2"), ("app-update", "P2")):
     item = issue(kind, **owner)
-    assert labels.automatic_changes(item, None, []) == ({expected}, set())
-    assert labels.automatic_changes(item, None, [event("P3", "unlabeled")]) == (set(), set())
-for item in (issue("feature", "P3", **owner), issue("bug", "needs info", **owner), issue("bug", state="closed", **owner),
-             issue("bug", pull_request={"url": "example"}, **owner), issue("bug", user_type="Bot", **owner),
-             issue("bug", "bot-wrong", **owner), issue("feature", author_association="MEMBER")):
-    assert labels.automatic_changes(item, None, []) == (set(), set())
-assert labels.automatic_changes(issue("bug", "stale", **owner), True, []) == ({"P1", "regression"}, {"stale"})
+    assert labels.automatic_changes(item, None, [], NOW) == ({expected}, set())
+    assert labels.automatic_changes(item, None, [event("P3", "unlabeled")], NOW) == (set(), set())
+for item in (issue("bug", state="closed", **owner), issue("bug", pull_request={"url": "example"}, **owner),
+             issue("bug", "bot-wrong", **owner)):
+    assert labels.automatic_changes(item, None, [], NOW) == (set(), set())
+assert labels.automatic_changes(issue("feature", "P3", **owner), None, [event("P3")], NOW) == (set(), set())
+assert labels.automatic_changes(issue("bug", user_type="Bot", **owner), None, [], NOW) == ({"P1"}, set())
+assert labels.automatic_changes(issue("feature", author_association="MEMBER"), None, [], NOW) == ({"P2"}, set())
+assert labels.automatic_changes(issue("bug", "stale", **owner), True, [], NOW) == ({"P1", "regression"}, {"stale"})
 for priority in labels.PRIORITIES:
-    assert labels.automatic_changes(issue(priority), None, []) == (set(), set())
-assert labels.automatic_changes(issue("P1", "P3"), None, [event("P3"), event("P1")]) == (set(), {"P3"})
-assert labels.automatic_changes(issue("P1", "P3"), None, [event("P1"), event("P3")]) == (set(), {"P1"})
-assert labels.automatic_changes(issue("P0", "P1"), None, [event("P1"), event("P0")]) == (set(), {"P1"})
-assert labels.automatic_changes(issue("P3"), None, [event("P1", actor_type="Bot"), event("P3"), event("P1", "unlabeled", "Bot")]) == (set(), set())
-assert labels.automatic_changes(issue("P1"), True, [event("regression", "unlabeled")]) == (set(), set())
-assert labels.automatic_changes(issue("P1", "regression"), False, [event("regression", actor_type="Bot")]) == (set(), {"regression"})
-assert labels.automatic_changes(issue("confirmed", "P1"), None, []) == (set(), set())
-assert labels.automatic_changes(issue("stale", "no-stale"), None, []) == (set(), {"stale"})
-assert labels.automatic_changes(issue("stale", "confirmed"), None, []) == (set(), {"stale"})
-assert labels.automatic_changes(issue("stale", "P1"), None, []) == (set(), {"stale"})
-assert labels.automatic_changes(issue("bot-wrong", "needs info", state="closed"), None, []) == (set(), set())
-assert labels.automatic_changes(issue("bug", "P1", "incomplete", "confirmed", "no-stale", *labels.TEMPORARY, state="closed"), None, []) == (set(), labels.TEMPORARY)
+    assert labels.automatic_changes(issue(priority), None, [event(priority)], NOW) == (set(), set())
+assert labels.automatic_changes(issue("P1", "P3"), None, [event("P3"), event("P1")], NOW) == (set(), {"P3"})
+assert labels.automatic_changes(issue("P1", "P3"), None, [event("P1"), event("P3")], NOW) == (set(), {"P1"})
+assert labels.automatic_changes(issue("P0", "P1"), None, [event("P1"), event("P0")], NOW) == (set(), {"P1"})
+assert labels.automatic_changes(issue("P3"), None, [event("P1", actor_type="Bot"), event("P3"), event("P1", "unlabeled", "Bot")], NOW) == (set(), set())
+assert labels.automatic_changes(issue("P1"), True, [event("P1"), event("regression", "unlabeled")], NOW) == (set(), set())
+assert labels.automatic_changes(issue("P1", "regression"), False, [event("P1"), event("regression", actor_type="Bot")], NOW) == (set(), {"regression"})
+assert labels.automatic_changes(issue("confirmed", "P1"), None, [event("P1")], NOW) == (set(), set())
+assert labels.automatic_changes(issue("stale", "no-stale"), None, [], NOW) == ({"P3"}, {"stale"})
+assert labels.automatic_changes(issue("stale", "confirmed"), None, [], NOW) == ({"P2"}, {"stale"})
+assert labels.automatic_changes(issue("stale", "P1"), None, [event("P1")], NOW) == (set(), {"stale"})
+assert labels.automatic_changes(issue("bot-wrong", "needs info", state="closed"), None, [], NOW) == (set(), set())
+assert labels.automatic_changes(issue("bug", "P1", "incomplete", "confirmed", "no-stale", *labels.TEMPORARY, state="closed"), None, [], NOW) == (set(), labels.TEMPORARY)
 print("Manual overrides and closure cleanup pass")
+
+
+def points(*names, **extra):
+    return labels.priority_points(issue(*names, **extra), NOW)
+
+
+assert points("bug") == {"bug": 40}
+assert points("app-update") == {"app-update": 30}
+assert points("feature") == points("enhancement") == {"feature": 30}
+assert points() == {"untyped": 20}
+assert points(title="feat(One): Add a toggle") == {"feature": 30}
+assert points(title="update(One): Support 2.0") == {"app-update": 30}
+assert points("feature", title="bug(One): Fails") == {"feature": 30}
+assert points("bug", "regression") == {"bug": 40, "regression": 25}
+assert points("bug", body=report("The app will not open at all")) == {"bug": 40, "crash or not working at all": 15}
+assert points("bug", body="### What happened\n\nPatching finished, the APK would not install") == {"bug": 40, "crash or not working at all": 15}
+for title in ("bug(One): Crashes on launch", "bug(One): Doesn't work at all", "bug(One): Won't open", "bug(One): Fails to patch"):
+    assert points("bug", title=title) == {"bug": 40, "crash or not working at all": 15}, title
+assert points("bug", title="bug(One): Dark mode has no visible effect") == {"bug": 40}
+assert points("feature", title="feat(One): Show crash reports") == {"feature": 30}
+assert points("bug", author_association="OWNER") == {"bug": 40, "owner": 20}
+assert points("bug", "confirmed") == {"bug": 40, "confirmed": 10}
+assert points("feature", reactions={"total_count": 3, "-1": 1})["reactions"] == 10
+assert points("feature", reactions={"total_count": 9, "-1": 0})["reactions"] == 20
+assert "reactions" not in points("feature", reactions={"total_count": 2, "-1": 2})
+assert points("feature", comments=2)["comments"] == 2
+assert points("feature", comments=40)["comments"] == 5
+assert "age" not in points("feature", created_at="2026-12-10T00:00:00Z")
+assert points("feature", created_at="2026-12-02T00:00:00Z")["age"] == 4
+assert points("feature", created_at="2026-01-01T00:00:00Z")["age"] == 6
+print("Priority score inputs pass")
+
+
+def priority(*names, **extra):
+    return labels.automatic_priority(issue(*names, **extra), NOW)
+
+
+assert priority(comments=5) == "P3"
+assert priority(comments=4, reactions={"total_count": 1, "-1": 0}) == "P3"
+assert priority(reactions={"total_count": 2, "-1": 0}) == "P2"
+assert priority("feature") == "P2"
+assert priority("feature", comments=4, reactions={"total_count": 4, "-1": 0}) == "P2"
+assert priority("feature", comments=5, reactions={"total_count": 4, "-1": 0}) == "P1"
+assert priority("bug", comments=40, created_at="2026-01-01T00:00:00Z") == "P2"
+assert priority("bug", reactions={"total_count": 2, "-1": 0}) == "P2"
+assert priority("bug", reactions={"total_count": 3, "-1": 0}) == "P1"
+assert priority("bug", "regression", body=report("The app opens, then crashes"), comments=4, reactions={"total_count": 1, "-1": 0}) == "P1"
+assert priority("bug", "regression", body=report("The app opens, then crashes"), reactions={"total_count": 2, "-1": 0}) == "P0"
+for name in ("needs info", "incomplete"):
+    assert priority("bug", "regression", name, author_association="OWNER") == "P3"
+for name in ("untargeted version", "upstream", "other bundle", "server-side"):
+    assert priority("bug", name, author_association="OWNER") == "P2"
+    assert priority(name) == "P3"
+for app in ("BeReal", "Coddy", "KWGT", "MovieBox", "MovieBox TV", "Poe"):
+    assert priority("app-update", title=f"update({app}): Support 9.9", user_type="Bot", author_association="OWNER") == "P3"
+assert priority("app-update", title="update(MovieBox Lite): Support 9.9") == "P2"
+assert priority("app-update", "non-dex", title="update(Musicolet): Support 9.9") == "P3"
+assert priority("bug", title="bug(MovieBox): Crashes on launch") == "P1"
+assert priority("bug", pull_request={"url": "example"}) is None
+print("Priority thresholds and overrides pass")
+
+bot_p2 = [event("P2", actor_type="Bot")]
+assert labels.automatic_changes(issue("bug", "P2", reactions={"total_count": 3, "-1": 0}), None, bot_p2, NOW) == ({"P1"}, {"P2"})
+assert labels.automatic_changes(issue("bug", "P2", "needs info"), None, bot_p2, NOW) == ({"P3"}, {"P2"})
+assert labels.automatic_changes(issue("bug", "P2"), None, bot_p2, NOW) == (set(), set())
+assert labels.automatic_changes(issue("bug", "P3", comments=5), None, [*bot_p2, event("P3")], NOW) == (set(), set())
+assert labels.automatic_changes(issue("bug", comments=5), None, [*bot_p2, event("P2", "unlabeled")], NOW) == (set(), set())
+assert labels.automatic_changes(issue("bug", comments=5), None, [{"event": "labeled", "label": {"name": "P2"}, "actor": None}], NOW) == (set(), set())
+assert labels.automatic_changes(issue("bug", "P2", "P3"), None, [*bot_p2, event("P3", actor_type="Bot")], NOW) == (set(), {"P3"})
+assert labels.automatic_changes(issue("bug", "P1", state="closed"), None, bot_p2, NOW) == (set(), set())
+print("Automatic priorities defer to people")
 
 calls = []
 existing = [{"name": "bug", "color": "d73a4a", "description": "Old description"},
@@ -120,12 +197,14 @@ def live_api(repo, path, *args, paginated=False):
 
 labels.api = live_api
 with patch.object(labels, "api", return_value=[event("P2", "unlabeled")]) as request:
-    labels.reconcile_issue("example/repo", issue("feature", **owner), PATCHES)
+    labels.reconcile_issue("example/repo", issue("feature", **owner), PATCHES, NOW)
     request.assert_called_once_with("example/repo", "issues/9/timeline?per_page=100", paginated=True)
-labels.reconcile_issue("example/repo", issue("bug", body=report("The patch has no visible effect", previous=labels.REGRESSION_ANSWER)), PATCHES)
-assert calls == [("issues/9/labels", ("--method", "POST", "-f", "labels[]=regression"))]
+labels.reconcile_issue("example/repo", issue("bug", body=report("The patch has no visible effect", previous=labels.REGRESSION_ANSWER)), PATCHES, NOW)
+assert calls == [("issues/9/labels", ("--method", "POST", "-f", "labels[]=P1", "-f", "labels[]=regression"))]
 calls.clear()
-labels.reconcile_issue("example/repo", issue("in pre-release", "bug", state="closed"), PATCHES)
+labels.reconcile_issue("example/repo", issue("feature", pull_request={"url": "example"}), PATCHES, NOW)
+assert calls == []
+labels.reconcile_issue("example/repo", issue("in pre-release", "bug", state="closed"), PATCHES, NOW)
 assert calls == [("issues/9/labels/in%20pre-release", ("--method", "DELETE"))]
 print("Issue label mutations pass")
 
@@ -162,19 +241,19 @@ def failed_removal_api(repo, path, *args, paginated=False):
 labels.api = failed_removal_api
 calls.clear()
 remaining_labels[:] = [{"name": "bug"}, {"name": "P1"}]
-labels.reconcile_issue("example/repo", issue("in pre-release", "bug", "P1", state="closed"), PATCHES)
+labels.reconcile_issue("example/repo", issue("in pre-release", "bug", "P1", state="closed"), PATCHES, NOW)
 assert calls == [("issues/9/labels/in%20pre-release", ("--method", "DELETE")),
                  ("issues/9/labels?per_page=100", ())]
 remaining_labels.append({"name": "in pre-release"})
 try:
-    labels.reconcile_issue("example/repo", issue("in pre-release", state="closed"), PATCHES)
+    labels.reconcile_issue("example/repo", issue("in pre-release", state="closed"), PATCHES, NOW)
 except subprocess.CalledProcessError as error:
     assert error is removal_error
 else:
     raise AssertionError("Label removal failure was suppressed while the label was present")
 read_error = subprocess.CalledProcessError(1, ["gh", "api"], stderr="Label lookup failed")
 try:
-    labels.reconcile_issue("example/repo", issue("in pre-release", state="closed"), PATCHES)
+    labels.reconcile_issue("example/repo", issue("in pre-release", state="closed"), PATCHES, NOW)
 except subprocess.CalledProcessError as error:
     assert error is read_error
 else:
