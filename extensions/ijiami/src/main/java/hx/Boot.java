@@ -383,23 +383,17 @@ final class Boot {
         });
     }
 
-    @SuppressWarnings("JavaReflectionMemberAccess")
     private static void spoofSigningInfo(Object signingInfo, Signature stock) {
-        // getApkContentsSigners() may return a copy, so replace SigningInfo's
-        // backing arrays as well. This covers callers that inspect either the
-        // current signer or the signing-certificate history on Android P+.
-        Signature[] signers = ((android.content.pm.SigningInfo) signingInfo).getApkContentsSigners();
+        android.content.pm.SigningInfo info = (android.content.pm.SigningInfo) signingInfo;
+        Signature[] signers = info.getApkContentsSigners();
         if (signers != null && signers.length > 0) signers[0] = stock;
-        try {
-            Field current = signingInfo.getClass().getDeclaredField("mApkContentsSigners");
-            current.setAccessible(true);
-            current.set(signingInfo, new Signature[] { stock });
 
-            Field history = signingInfo.getClass().getDeclaredField("mSigningCertificateHistory");
-            history.setAccessible(true);
-            history.set(signingInfo, new Signature[] { stock });
-        } catch (ReflectiveOperationException ex) {
-            Log.w(TAG, "cannot replace signing certificate history", ex);
+        // Android exposes the current signer and rotation history as arrays
+        // backed by SigningDetails. Replace entries through the public API;
+        // SigningInfo itself has no mApkContentsSigners/history fields.
+        Signature[] history = info.getSigningCertificateHistory();
+        if (history != null && history.length > 0) {
+            for (int i = 0; i < history.length; i++) history[i] = stock;
         }
     }
 
