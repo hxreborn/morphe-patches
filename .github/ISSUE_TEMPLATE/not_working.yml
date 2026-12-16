@@ -738,12 +738,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
-        - "1.106.0"
+        - "1.107.0-dev.1"
         - "1.106.0-dev.4"
         - "1.106.0-dev.3"
         - "1.106.0-dev.2"
         - "1.106.0-dev.1"
-        - "1.105.0-dev.7"
+        - "1.106.0"
         - "Older than these"
         # /generated
     validations:
@@ -1860,6 +1860,7 @@ body:
         - "Viber \u00b7 Remove online status limit"
         - "Viber \u00b7 Remove typing privacy banner"
         - "Viber \u00b7 Save disappearing media"
+        - "Viber \u00b7 Show who called in groups"
         - "Viber \u00b7 Spoof signature"
         - "Viber \u00b7 Start folder"
         - "Viber \u00b7 Unfiled chats"
@@ -1870,6 +1871,7 @@ body:
         - "VoCat - My Own Vocabulary \u00b7 Unlock premium"
         - "VPN India \u00b7 Unlock premium"
         - "VPN Super Unlimited Proxy \u00b7 Disconnect from notification"
+        - "VPN Super Unlimited Proxy \u00b7 Hide setup banner"
         - "VPN Super Unlimited Proxy \u00b7 Unlock premium"
         - "vpnify \u00b7 Disable rating prompt"
         - "vpnify \u00b7 Unlock premium"

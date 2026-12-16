@@ -1,3 +1,23 @@
+## [1.107.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.106.0...v1.107.0-dev.1) (2026-12-16)
+
+### Bug Fixes
+
+* **TeraBox - GmsCore support:** offer MicroG-RE sign-in in Clone app ([2c4e07d](https://github.com/hxreborn/morphe-patches/commit/2c4e07dd459c0034053a408528d704d4477ae43a)), closes [#1544](https://github.com/hxreborn/morphe-patches/issues/1544)
+
+### New Features
+
+* **AliExpress - Floating navigation bar:** add Material 3 style ([e241441](https://github.com/hxreborn/morphe-patches/commit/e24144128762b10d086d2609f39f2b5630f7e07a))
+* **Hidden Settings - AMOLED dark theme:** keep or dim card surfaces ([2859620](https://github.com/hxreborn/morphe-patches/commit/2859620d4744a939f645a578e80af8d4e5d900f0))
+* **Outlook - Floating navigation bar:** add Material 3 style ([736dd50](https://github.com/hxreborn/morphe-patches/commit/736dd50949fb800aeecc29de434233c4b958e3b0))
+* **Pepper - Floating navigation bar:** add Material 3 style ([3d7925b](https://github.com/hxreborn/morphe-patches/commit/3d7925b8bc3fb46e9c30cc9d63bcc4363c5b6943))
+* **Proton Pass - Floating navigation bar:** add Material 3 style ([a861644](https://github.com/hxreborn/morphe-patches/commit/a861644095817a17d12067b038dd62780b514a30))
+* **Proton VPN - Floating navigation bar:** add Material 3 style ([262ffc9](https://github.com/hxreborn/morphe-patches/commit/262ffc90e97a41e8bffde447c8b8763b5ed0c838))
+* **TradingView - Floating navigation bar:** add Material 3 style ([03588e4](https://github.com/hxreborn/morphe-patches/commit/03588e44132892c2ad85811a692ce6e49f4250dd))
+* **Viber - Disable AI features:** hide ChatGPT replies until tapped ([ead3c7f](https://github.com/hxreborn/morphe-patches/commit/ead3c7f836e63ab2917487ef86cde3c24201a356)), closes [#1457](https://github.com/hxreborn/morphe-patches/issues/1457)
+* **Viber - Floating navigation bar:** add Material 3 style ([3953283](https://github.com/hxreborn/morphe-patches/commit/39532835d7f076a6a24dffcbeeab90752a2d244a))
+* **Viber - Show who called in groups:** label missed and answered calls ([a4c6a90](https://github.com/hxreborn/morphe-patches/commit/a4c6a9010937c856c4b562158f38ff3fa5897005)), closes [#1516](https://github.com/hxreborn/morphe-patches/issues/1516)
+* **VPN Super - Hide setup banner:** clear Finish your setup from home ([bb1d6a4](https://github.com/hxreborn/morphe-patches/commit/bb1d6a4692fe7ccaf1075b99d7abe10e7c4fd01c)), closes [#1541](https://github.com/hxreborn/morphe-patches/issues/1541)
+
 ## [1.106.0](https://github.com/hxreborn/morphe-patches/compare/v1.105.0...v1.106.0) (2026-12-16)
 
 ### Bug Fixes

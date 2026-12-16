@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.106.0",
+  "version": "1.107.0-dev.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -233,7 +233,7 @@
     },
     {
       "name": "AMOLED dark theme",
-      "description": "Adds a setting that makes the background, cards, app bar, navigation bar, drawer and bottom sheets pure black in dark mode. Find it in the app's Settings under hxreborn patches.",
+      "description": "Adds a setting that makes the background, app bar and navigation bar pure black in dark mode. Cards, the drawer and bottom sheets go black, dim or keep their color. Find it in the app's Settings under hxreborn patches.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -4651,7 +4651,7 @@
     },
     {
       "name": "Disable AI features",
-      "description": "Removes AI, Dailies and inline Translate.",
+      "description": "Removes AI, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -12940,7 +12940,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
+      "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -12986,7 +12986,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
+      "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -13032,7 +13032,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
+      "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -13127,7 +13127,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
+      "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -13210,7 +13210,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
+      "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -13633,7 +13633,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
+      "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -13679,7 +13679,7 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
+      "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -19913,6 +19913,50 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide setup banner",
+      "description": "Hides the Finish your setup banner on the home screen.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.free.vpn.super.hotspot.open",
+          "name": "VPN Super Unlimited Proxy",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#007DFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.36.0",
+              "versionCodes": {
+                "ARM64_V8A": 23600,
+                "ARMEABI_V7A": 23600,
+                "X86_64": 23600,
+                "X86": 23600
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2.38.0",
+              "versionCodes": {
+                "ARM64_V8A": 23800,
+                "ARMEABI_V7A": 23800,
+                "X86_64": 23800,
+                "X86": 23800
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -35552,6 +35596,52 @@
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show who called in groups",
+      "description": "Shows the caller's name under missed and answered calls in group chats.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.viber.voip",
+          "name": "Viber",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#7360F2",
+          "signatures": [
+            "6e9857865c0d4568e02ef76dc838ed282a3d24b12c7027b3926190d99b42fe09"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "29.8.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290801,
+                "ARMEABI_V7A": 1290801,
+                "X86_64": 1290801,
+                "X86": 1290801
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.6.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290600,
+                "ARMEABI_V7A": 1290600,
+                "X86_64": 1290600,
+                "X86": 1290600
+              },
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
