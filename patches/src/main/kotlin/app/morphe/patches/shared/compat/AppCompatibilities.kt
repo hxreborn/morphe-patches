@@ -3048,9 +3048,12 @@ internal object AppCompatibilities {
     val ZFONT = Compatibility(
         name = "zFont 3 - Emoji & Font Changer",
         packageName = "com.htetznaing.zfont2",
-        apkFileType = ApkFileType.APKS_REQUIRED,
+        apkFileType = ApkFileType.APKS,
         signatures = setOf("01bc57167a131b7fe889075d993d1b77797d3c99382b167a1170ab05678fa043"),
-        targets = listOf(AppTarget(version = "3.9.2.2", versionCode = 93, minSdk = 23)),
+        targets = listOf(
+            AppTarget(version = "3.9.2.2", versionCode = 93, minSdk = 23),
+            AppTarget(version = "3.9.2.5-sideload", versionCode = 96, minSdk = 24),
+        ),
     )
 
     val ZERO_CLEANER = Compatibility(
