@@ -19,7 +19,7 @@ spotless {
     java {
         target("extensions/**/*.java", "patches/src/tools/**/*.java")
         targetExclude(*excludedFromHeaders)
-        licenseHeaderFile("spotless/copyright-block.txt", "package ")
+        licenseHeaderFile("spotless/copyright-block.txt", "(package|import) ")
     }
 
     cpp {
@@ -28,13 +28,24 @@ spotless {
         licenseHeaderFile("spotless/copyright-block.txt")
     }
 
-    format("javaDefaultPackage") {
-        target("extensions/gstarmc/src/main/java/Boot.java")
-        licenseHeaderFile("spotless/copyright-block.txt", "import ")
+    javascript {
+        target(
+            "extensions/**/*.js",
+            "patches/src/**/*.js",
+            "patches/src/**/*.cjs",
+            ".github/scripts/**/*.js",
+            ".github/scripts/**/*.mjs",
+        )
+        targetExclude(*excludedFromHeaders)
+        licenseHeaderFile("spotless/copyright-block.txt", "(?!/\\*| \\*)")
     }
 }
 
 abstract class GenerateWebAssets : DefaultTask() {
+
+    private companion object {
+        val LEADING_LICENSE_BLOCK = Regex("""\A/\*.*?SPDX-License-Identifier.*?\*/\n""", RegexOption.DOT_MATCHES_ALL)
+    }
 
     @get:InputDirectory
     abstract val scripts: DirectoryProperty
@@ -56,6 +67,7 @@ abstract class GenerateWebAssets : DefaultTask() {
             .joinToString("\n\n") { file ->
                 val name = file.nameWithoutExtension.uppercase().replace('-', '_')
                 val literal = file.readText()
+                    .replace(LEADING_LICENSE_BLOCK, "")
                     .replace("\\", "\\\\")
                     .replace("\"", "\\\"")
                     .lines()
