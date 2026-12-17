@@ -42,7 +42,7 @@ public final class PatchSwitch {
         }
         Context context = PatchSettings.application();
         if (context == null) {
-            return true;
+            return PatchSettings.isEnabledByDefault(key);
         }
         boolean enabled = PatchSettings.isEnabled(context, key);
         SAVED_STATES.put(key, enabled);

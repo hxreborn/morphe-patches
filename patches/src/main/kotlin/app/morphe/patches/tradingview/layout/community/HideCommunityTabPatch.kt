@@ -25,8 +25,7 @@ private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/communi
 @Suppress("unused")
 val hideCommunityTabPatch: Patch = patch(
     name = "Hide Community tab",
-    description = "Hides the Community tab from the bottom bar.",
-    default = false,
+    description = "Hides the Community tab from the bottom bar. Starts after you turn it on in the Patches menu.",
 ) {
     compatibleWith(AppCompatibilities.TRADINGVIEW)
     dependsOn(patchesSettingsPatch)

@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.tradingview;
 
+import java.util.Set;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -43,11 +45,17 @@ public final class PatchSettings {
 
     static final String PREFERENCES_NAME = "hx_tradingview_patches";
 
+    private static final Set<String> OFF_BY_DEFAULT = Set.of(HIDE_COMMUNITY_TAB);
+
     private PatchSettings() {
     }
 
     public static boolean isEnabled(Context context, String key) {
-        return preferences(context).getBoolean(key, true);
+        return preferences(context).getBoolean(key, isEnabledByDefault(key));
+    }
+
+    public static boolean isEnabledByDefault(String key) {
+        return !OFF_BY_DEFAULT.contains(key);
     }
 
     @SuppressLint("ApplySharedPref")
