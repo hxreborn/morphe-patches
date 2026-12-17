@@ -1,13 +1,16 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.misc.extension
 
 import app.morphe.patcher.patch.patch
 
 internal val showlyAppliedPatchesExtensionPatch = patch {
-    extendWith("extensions/hxreborn/showly-applied-patches.mpe")
+    extendWithLicensed("extensions/hxreborn/showly-applied-patches.mpe")
 }
 
 internal val showlySettingsExtensionPatch = patch {
@@ -18,5 +21,5 @@ internal val showlySettingsExtensionPatch = patch {
         sharedNightModeExtensionPatch,
         sharedGlassNavigationExtensionPatch,
     )
-    extendWith("extensions/hxreborn/showly-settings.mpe")
+    extendWithLicensed("extensions/hxreborn/showly-settings.mpe")
 }

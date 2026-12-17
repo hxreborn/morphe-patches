@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.aliexpress.misc.settings
 
@@ -37,7 +40,7 @@ private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/aliexpress/se
 private const val PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/PatchesMenu;"
 
 private val ICON_NAMES = listOf("coins", "spin", "check_in", "promotions", "splash", "sponsored", "bundles", "deals", "images", "analytics", "updates", "reset", "back") +
-    FLOATING_BAR_ICONS + listOf("floating_navigation", "tune", "blur", "opacity", "labels", "choice", "bottom_navigation")
+    FLOATING_BAR_ICONS + listOf("floating_navigation", "tune", "blur", "opacity", "labels", "choice", "bottom_navigation", "style")
 
 internal fun markPatchApplied(key: String, patch: Patch) =
     addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)

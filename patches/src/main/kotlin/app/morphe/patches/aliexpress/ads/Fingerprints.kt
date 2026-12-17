@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 Quantro100
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * Ported from Quantro100/Morphe-patches:

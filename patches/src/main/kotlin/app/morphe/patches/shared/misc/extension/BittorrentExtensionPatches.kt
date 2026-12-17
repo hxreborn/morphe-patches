@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.misc.extension
 
@@ -9,14 +12,14 @@ import app.morphe.patcher.patch.patch
 
 internal val bittorrentSettingsExtensionPatch = patch {
     dependsOn(sharedPatchesMenuExtensionPatch)
-    extendWith("extensions/hxreborn/bittorrent-settings.mpe")
+    extendWithLicensed("extensions/hxreborn/bittorrent-settings.mpe")
 }
 
 internal val bittorrentSettingsMenuAndAmoledThemeExtensionPatch = patch {
     dependsOn(bittorrentSettingsExtensionPatch, sharedHostedComponentsExtensionPatch)
-    extendWith("extensions/hxreborn/bittorrent-settings-menu-and-amoled-theme.mpe")
+    extendWithLicensed("extensions/hxreborn/bittorrent-settings-menu-and-amoled-theme.mpe")
 }
 
 internal val bittorrentFixScreenInsetsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/bittorrent-fix-screen-insets.mpe")
+    extendWithLicensed("extensions/hxreborn/bittorrent-fix-screen-insets.mpe")
 }

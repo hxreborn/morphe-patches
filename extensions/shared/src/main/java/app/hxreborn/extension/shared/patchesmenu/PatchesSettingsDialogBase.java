@@ -1,5 +1,6 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,9 +15,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
- * Additional term under GPLv3 Section 7(b): When conveying this material
- * or modified versions, preserve this notice and credit hxreborn for this
- * material in any Appropriate Legal Notices displayed by works containing it.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
@@ -29,6 +29,7 @@ import java.util.Set;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -58,6 +59,9 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
         this.restartReminder.trackRunningValues(RunningValues.of(activity));
         if (dialog instanceof PatchesMenuDialog) {
             ((PatchesMenuDialog) dialog).attach(this.restartReminder, this.pages);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            PredictiveBack.attach(this.pages, dialog.getOnBackInvokedDispatcher());
         }
     }
 

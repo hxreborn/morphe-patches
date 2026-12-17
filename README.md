@@ -19,7 +19,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <a href="#-disclaimer"><picture><source media="(min-width: 768px)" srcset=".github/readme/disclaimer.svg" width="298" height="79"><img src=".github/readme/disclaimer.svg" width="42%" alt="Disclaimer"></picture></a>&nbsp;<a href="#-license"><picture><source media="(min-width: 768px)" srcset=".github/readme/license.svg" width="298" height="79"><img src=".github/readme/license.svg" width="42%" alt="License"></picture></a>
 </p>
 
-<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
+<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
 <!-- INDEX_END -->
 
 </div>
@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.106.0](https://github.com/hxreborn/morphe-patches/releases/tag/v1.106.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**819 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.107.0-dev.3](https://github.com/hxreborn/morphe-patches/releases/tag/v1.107.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**822 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -49,7 +49,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>13&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#bereal-comberealft"><img src="https://publicmetadata.co.uk/com.bereal.ft" width="40" height="40" align="top" alt=""><br>BeReal</a><br><sub>22&nbsp;patches</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>33&nbsp;patches</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>34&nbsp;patches</sub></td>
 </tr>
 </table>
 -->
@@ -59,13 +59,13 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <table align="center">
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>37&nbsp;new&nbsp;patches<br>1&nbsp;improved</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>3&nbsp;new&nbsp;patches<br>4&nbsp;improved<br>11&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>7&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>1&nbsp;new&nbsp;patch<br>5&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>1&nbsp;new&nbsp;patch<br>9&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>2&nbsp;new&nbsp;patches<br>8&nbsp;improved<br>2&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#localsend-orglocalsendlocalsend_app"><img src="https://publicmetadata.co.uk/org.localsend.localsend_app" width="40" height="40" align="top" alt=""><br>LocalSend</a><br><sub>11&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>2&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>1&nbsp;new&nbsp;patch<br>4&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#terabox-comduboxdrive"><img src="https://publicmetadata.co.uk/com.dubox.drive" width="40" height="40" align="top" alt=""><br>TeraBox</a><br><sub>1&nbsp;new&nbsp;patch<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>5&nbsp;improved<br>3&nbsp;fixed</sub></td>
 </tr>
 </table>
 
@@ -120,7 +120,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 42 | <img src="https://publicmetadata.co.uk/com.king.candycrushsaga" width="24" height="24" align="top" alt=""> [**Candy Crush Saga**](PATCHES.md#candy-crush-saga-comkingcandycrushsaga) | 12 | `1.340.0.1`&nbsp;+1 | [`com.king.candycrushsaga`](https://play.google.com/store/apps/details?id=com.king.candycrushsaga) |
 | 43 | <img src="https://publicmetadata.co.uk/com.king.candycrushsodasaga" width="24" height="24" align="top" alt=""> [**Candy Crush Soda…**](PATCHES.md#candy-crush-soda-saga-comkingcandycrushsodasaga "Candy Crush Soda Saga") | 12 | `1.331.3`, `1.332.6` | [`com.king.candycrushsoda…`](https://play.google.com/store/apps/details?id=com.king.candycrushsodasaga "com.king.candycrushsodasaga") |
 | 44 | <img src="https://publicmetadata.co.uk/in.krosbits.castplugin" width="24" height="24" align="top" alt=""> [**Cast Plug-in for…**](PATCHES.md#cast-plug-in-for-musicolet-inkrosbitscastplugin "Cast Plug-in for Musicolet") | 1 | `1.9` | [`in.krosbits.castplugin`](https://play.google.com/store/apps/details?id=in.krosbits.castplugin) |
-| 45 | <img src="https://publicmetadata.co.uk/com.external.castle" width="24" height="24" align="top" alt=""> [**Castle**](PATCHES.md#castle-comexternalcastle) | 4 | `2.1.1`, `2.1.3` | [`com.external.castle`](https://play.google.com/store/apps/details?id=com.external.castle) |
+| 45 | <img src="https://publicmetadata.co.uk/com.external.castle" width="24" height="24" align="top" alt=""> [**Castle**](PATCHES.md#castle-comexternalcastle) | 4 | `2.1.1`, `2.1.3`&nbsp;+1 | [`com.external.castle`](https://play.google.com/store/apps/details?id=com.external.castle) |
 | 46 | <img src="https://publicmetadata.co.uk/com.gxnet.castle.indiatv" width="24" height="24" align="top" alt=""> [**Castle for TV**](PATCHES.md#castle-for-tv-comgxnetcastleindiatv) | 4 | `1.1.5`, `1.1.6` | [`com.gxnet.castle.indiatv`](https://play.google.com/store/apps/details?id=com.gxnet.castle.indiatv) |
 | 47 | <img src="https://publicmetadata.co.uk/com.nieruo.healthapp" width="24" height="24" align="top" alt=""> [**Catzy**](PATCHES.md#catzy-comnieruohealthapp) | 4 | `1.61.0` | [`com.nieruo.healthapp`](https://play.google.com/store/apps/details?id=com.nieruo.healthapp) |
 | 48 | <img src="https://publicmetadata.co.uk/com.stervs.chessscanner" width="24" height="24" align="top" alt=""> [**Chess Scanner**](PATCHES.md#chess-scanner-comstervschessscanner) | 1 | `1.8.33`, `1.8.36` | [`com.stervs.chessscanner`](https://play.google.com/store/apps/details?id=com.stervs.chessscanner) |
@@ -286,7 +286,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 208 | <img src="https://publicmetadata.co.uk/co.steezy.app" width="24" height="24" align="top" alt=""> [**STEEZY**](PATCHES.md#steezy-costeezyapp) | 4 | `5.23.0` | [`co.steezy.app`](https://play.google.com/store/apps/details?id=co.steezy.app) |
 | 209 | <img src="https://publicmetadata.co.uk/com.storywise.storywise" width="24" height="24" align="top" alt=""> [**Storywise**](PATCHES.md#storywise-comstorywisestorywise) | 3 | `1.0.3`, `1.0.5` | [`com.storywise.storywise`](https://play.google.com/store/apps/details?id=com.storywise.storywise) |
 | 210 | <img src="https://publicmetadata.co.uk/com.sygic.aura" width="24" height="24" align="top" alt=""> [**Sygic**](PATCHES.md#sygic-comsygicaura) | 2 | `26.7.1-123008`&nbsp;+1 | [`com.sygic.aura`](https://play.google.com/store/apps/details?id=com.sygic.aura) |
-| 211 | <img src="https://publicmetadata.co.uk/app.symfonik.music.player" width="24" height="24" align="top" alt=""> [**Symfonium**](PATCHES.md#symfonium-appsymfonikmusicplayer) | 1 | `14.0.0`, `14.1.0`&nbsp;+4 | [`app.symfonik.music.play…`](https://play.google.com/store/apps/details?id=app.symfonik.music.player "app.symfonik.music.player") |
+| 211 | <img src="https://publicmetadata.co.uk/app.symfonik.music.player" width="24" height="24" align="top" alt=""> [**Symfonium**](PATCHES.md#symfonium-appsymfonikmusicplayer) | 1 | `15.0.1`, `15.1.0`&nbsp;+3 | [`app.symfonik.music.play…`](https://play.google.com/store/apps/details?id=app.symfonik.music.player "app.symfonik.music.player") |
 | 212 | <img src="https://publicmetadata.co.uk/com.dubox.drive" width="24" height="24" align="top" alt=""> [**TeraBox**](PATCHES.md#terabox-comduboxdrive) | 17 | `4.29.0`, `4.30.0`&nbsp;+1 | [`com.dubox.drive`](https://play.google.com/store/apps/details?id=com.dubox.drive) |
 | 213 | <img src="https://publicmetadata.co.uk/org.twisevictory.apps.ex" width="24" height="24" align="top" alt=""> [**The Wonder Weeks…**](PATCHES.md#the-wonder-weeks---baby-leaps-orgtwisevictoryappsex "The Wonder Weeks - Baby Leaps") | 1 | `14.0.2`, `14.0.3` | [`org.twisevictory.apps.ex`](https://play.google.com/store/apps/details?id=org.twisevictory.apps.ex) |
 | 214 | <img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="24" height="24" align="top" alt=""> [**TradingView**](PATCHES.md#tradingview-comtradingviewtradingviewapp) | 15 | `1.20.86.0.10025…`&nbsp;+1 | [`com.tradingview.trading…`](https://play.google.com/store/apps/details?id=com.tradingview.tradingviewapp "com.tradingview.tradingviewapp") |
@@ -298,13 +298,13 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 220 | <img src="https://publicmetadata.co.uk/com.dynanic.ultimea" width="24" height="24" align="top" alt=""> [**ULTIMEA**](PATCHES.md#ultimea-comdynanicultimea) | 9 | `1.4.4`, `1.4.5` | [`com.dynanic.ultimea`](https://play.google.com/store/apps/details?id=com.dynanic.ultimea) |
 | 221 | <img src="https://publicmetadata.co.uk/com.ufoneselfcare" width="24" height="24" align="top" alt=""> [**UPTCL**](PATCHES.md#uptcl-comufoneselfcare) | 5 | `11.0.41` | [`com.ufoneselfcare`](https://play.google.com/store/apps/details?id=com.ufoneselfcare) |
 | 222 | <img src="https://publicmetadata.co.uk/vpn.usa_tap2free" width="24" height="24" align="top" alt=""> [**USA VPN**](PATCHES.md#usa-vpn-vpnusa_tap2free) | 1 | `1.176` | [`vpn.usa_tap2free`](https://play.google.com/store/apps/details?id=vpn.usa_tap2free) |
-| 223 | <img src="https://publicmetadata.co.uk/com.viber.voip" width="24" height="24" align="top" alt=""> [**Viber**](PATCHES.md#viber-comvibervoip) | 33 | `29.8.1.0`&nbsp;+1 | [`com.viber.voip`](https://play.google.com/store/apps/details?id=com.viber.voip) |
+| 223 | <img src="https://publicmetadata.co.uk/com.viber.voip" width="24" height="24" align="top" alt=""> [**Viber**](PATCHES.md#viber-comvibervoip) | 34 | `29.8.1.0`&nbsp;+1 | [`com.viber.voip`](https://play.google.com/store/apps/details?id=com.viber.voip) |
 | 224 | <img src="https://publicmetadata.co.uk/videoeditor.videomaker.videoeditorforyoutube" width="24" height="24" align="top" alt=""> [**Video Editor**](PATCHES.md#video-editor-videoeditorvideomakervideoeditorforyoutube) | 1 | `1.631.200.I` | [`videoeditor.videomaker.…`](https://play.google.com/store/apps/details?id=videoeditor.videomaker.videoeditorforyoutube "videoeditor.videomaker.videoeditorforyoutube") |
 | 225 | <img src="https://publicmetadata.co.uk/com.fundevs.app.mediaconverter" width="24" height="24" align="top" alt=""> [**Video MP3 Converter**](PATCHES.md#video-mp3-converter-comfundevsappmediaconverter) | 1 | `2.8.1`, `2.8.2` | [`com.fundevs.app.mediaco…`](https://play.google.com/store/apps/details?id=com.fundevs.app.mediaconverter "com.fundevs.app.mediaconverter") |
 | 226 | <img src="https://publicmetadata.co.uk/com.darinsoft.vimo" width="24" height="24" align="top" alt=""> [**VLLO**](PATCHES.md#vllo-comdarinsoftvimo) | 2 | `14.0.2` | [`com.darinsoft.vimo`](https://play.google.com/store/apps/details?id=com.darinsoft.vimo) |
 | 227 | <img src="https://publicmetadata.co.uk/kr.co.devstory.vocat" width="24" height="24" align="top" alt=""> [**VoCat - My Own…**](PATCHES.md#vocat---my-own-vocabulary-krcodevstoryvocat "VoCat - My Own Vocabulary") | 1 | `5.2.2`, `5.2.4` | [`kr.co.devstory.vocat`](https://play.google.com/store/apps/details?id=kr.co.devstory.vocat) |
 | 228 | <img src="https://publicmetadata.co.uk/india.vpn_tap2free" width="24" height="24" align="top" alt=""> [**VPN India**](PATCHES.md#vpn-india-indiavpn_tap2free) | 1 | `1.175` | [`india.vpn_tap2free`](https://play.google.com/store/apps/details?id=india.vpn_tap2free) |
-| 229 | <img src="https://publicmetadata.co.uk/com.free.vpn.super.hotspot.open" width="24" height="24" align="top" alt=""> [**VPN Super Unlimited…**](PATCHES.md#vpn-super-unlimited-proxy-comfreevpnsuperhotspotopen "VPN Super Unlimited Proxy") | 2 | `2.36.0`, `2.38.0` | [`com.free.vpn.super.hots…`](https://play.google.com/store/apps/details?id=com.free.vpn.super.hotspot.open "com.free.vpn.super.hotspot.open") |
+| 229 | <img src="https://publicmetadata.co.uk/com.free.vpn.super.hotspot.open" width="24" height="24" align="top" alt=""> [**VPN Super Unlimited…**](PATCHES.md#vpn-super-unlimited-proxy-comfreevpnsuperhotspotopen "VPN Super Unlimited Proxy") | 4 | `2.36.0`, `2.38.0` | [`com.free.vpn.super.hots…`](https://play.google.com/store/apps/details?id=com.free.vpn.super.hotspot.open "com.free.vpn.super.hotspot.open") |
 | 230 | <img src="https://publicmetadata.co.uk/com.vpn.free.hotspot.secure.vpnify" width="24" height="24" align="top" alt=""> [**vpnify**](PATCHES.md#vpnify-comvpnfreehotspotsecurevpnify) | 2 | `2.3.0`, `2.3.1`&nbsp;+1 | [`com.vpn.free.hotspot.se…`](https://play.google.com/store/apps/details?id=com.vpn.free.hotspot.secure.vpnify "com.vpn.free.hotspot.secure.vpnify") |
 | 231 | <img src="https://publicmetadata.co.uk/com.wallmaa.minimal.wallpapers" width="24" height="24" align="top" alt=""> [**Wallmaa**](PATCHES.md#wallmaa-comwallmaaminimalwallpapers) | 2 | `1.0.4` | [`com.wallmaa.minimal.wal…`](https://play.google.com/store/apps/details?id=com.wallmaa.minimal.wallpapers "com.wallmaa.minimal.wallpapers") |
 | 232 | <img src="https://publicmetadata.co.uk/com.stresscodes.wallp" width="24" height="24" align="top" alt=""> [**WalP**](PATCHES.md#walp-comstresscodeswallp) | 1 | `10.2.6` | [`com.stresscodes.wallp`](https://play.google.com/store/apps/details?id=com.stresscodes.wallp) |
@@ -322,7 +322,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 244 | <img src="https://publicmetadata.co.uk/io.yuka.android" width="24" height="24" align="top" alt=""> [**Yuka**](PATCHES.md#yuka-ioyukaandroid) | 3 | `5.9.1` | [`io.yuka.android`](https://play.google.com/store/apps/details?id=io.yuka.android) |
 | 245 | <img src="https://publicmetadata.co.uk/ru.zdevs.zarchiver" width="24" height="24" align="top" alt=""> [**ZArchiver**](PATCHES.md#zarchiver-ruzdevszarchiver) | 4 | `1.0.10` | [`ru.zdevs.zarchiver`](https://play.google.com/store/apps/details?id=ru.zdevs.zarchiver) |
 | 246 | <img src="https://publicmetadata.co.uk/com.redsoft.zerocleaner" width="24" height="24" align="top" alt=""> [**Zero Cleaner: clear…**](PATCHES.md#zero-cleaner-clear-cache-comredsoftzerocleaner "Zero Cleaner: clear cache") | 1 | `26.11.1` | [`com.redsoft.zerocleaner`](https://play.google.com/store/apps/details?id=com.redsoft.zerocleaner) |
-| 247 | <img src="https://publicmetadata.co.uk/com.htetznaing.zfont2" width="24" height="24" align="top" alt=""> [**zFont 3 - Emoji…**](PATCHES.md#zfont-3---emoji--font-changer-comhtetznaingzfont2 "zFont 3 - Emoji &amp; Font Changer") | 1 | `3.9.2.2` | [`com.htetznaing.zfont2`](https://play.google.com/store/apps/details?id=com.htetznaing.zfont2) |
+| 247 | <img src="https://publicmetadata.co.uk/com.htetznaing.zfont2" width="24" height="24" align="top" alt=""> [**zFont 3 - Emoji…**](PATCHES.md#zfont-3---emoji--font-changer-comhtetznaingzfont2 "zFont 3 - Emoji &amp; Font Changer") | 1 | `3.9.2.2`&nbsp;+1 | [`com.htetznaing.zfont2`](https://play.google.com/store/apps/details?id=com.htetznaing.zfont2) |
 | 248 | <img src="https://publicmetadata.co.uk/com.utorrent.client" width="24" height="24" align="top" alt=""> [**µTorrent**](PATCHES.md#µtorrent-comutorrentclient) | 3 | `8.3.20` | [`com.utorrent.client`](https://play.google.com/store/apps/details?id=com.utorrent.client) |
 | 249 | [**Universal**](PATCHES.md#universal) | 2 | - | - |
 
@@ -389,13 +389,16 @@ use only**.
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/license.png" height="48" align="absmiddle" alt="License"> License
 
 hxreborn’s patches are licensed under the [GNU General Public License v3.0](LICENSE), with
-additional conditions under GPLv3 Section 7 inherited from Morphe:
+additional terms under GPLv3 Section 7:
 
-- **Attribution (7b):** all original notices and disclaimers are preserved.
-- **Name & branding (7c & 7e):** the **"Morphe"** name, logos, and trademarks are not used to
-  brand this project, which is a third-party bundle *for use with* Morphe.
+- **Attribution (7b):** keep the file headers and [NOTICE](NOTICE). Apps built with these patches
+  show "© hxreborn" or "Contains material by hxreborn" with their legal notices, as the patches
+  menu does under About › License.
+- **Morphe terms (7b, 7c & 7e):** code ported from Morphe keeps Morphe's notices, and the
+  **"Morphe"** name, logos and trademarks are not used to brand this project, which is a
+  third-party bundle *for use with* Morphe.
 
-See [NOTICE](NOTICE) for the full conditions.
+Ported code, libraries and the GPLv3 logo are credited in [NOTICE](NOTICE).
 
 Based on prior work by [ReVanced](https://github.com/ReVanced). Changes and their dates are
 recorded in the Git history.

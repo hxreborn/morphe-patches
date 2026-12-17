@@ -1,5 +1,6 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,19 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
- * Additional term under GPLv3 Section 7(b): When conveying this material
- * or modified versions, preserve this notice and credit hxreborn for this
- * material in any Appropriate Legal Notices displayed by works containing it.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.PathInterpolator;
 
 final class MenuPages {
 
@@ -40,6 +41,8 @@ final class MenuPages {
 
     private static final float NO_TRANSLATION_PX = 0f;
 
+    private static final float COMPLETE_PROGRESS = 1f;
+
     private static final int FORWARD = 1;
 
     private static final int BACKWARD = -1;
@@ -50,13 +53,16 @@ final class MenuPages {
 
     private final Deque<View> covered = new ArrayDeque<>();
 
-    private final PathInterpolator interpolator = MenuMotion.standardEasing();
-
     private ViewGroup container;
 
     private View leaving;
 
     private View arriving;
+
+    private AnimatorSet fades;
+
+    private Runnable depthListener = () -> {
+    };
 
     void open(ViewGroup container, View page) {
         long durationMs = transitionDurationMs(container);
@@ -66,13 +72,13 @@ final class MenuPages {
         }
         this.container = container;
         this.covered.push(shown);
+        this.depthListener.run();
         boolean attached = durationMs > 0 && page.getParent() == container;
         if (durationMs == 0) {
             container.removeAllViews();
         }
         if (!attached) {
-            container.addView(page, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT));
+            container.addView(page, fullSize());
         }
         if (durationMs > 0) {
             slide(shown, page, FORWARD, durationMs, !attached);
@@ -85,6 +91,7 @@ final class MenuPages {
             return false;
         }
         View restored = this.covered.pop();
+        this.depthListener.run();
         long durationMs = transitionDurationMs(this.container);
         View shown = settleTransition(this.container, restored, durationMs);
         boolean attached = durationMs > 0 && restored.getParent() == this.container;
@@ -101,6 +108,45 @@ final class MenuPages {
         return true;
     }
 
+    void setDepthListener(Runnable listener) {
+        this.depthListener = listener;
+    }
+
+    boolean hasOpenPages() {
+        return !this.covered.isEmpty();
+    }
+
+    boolean startDrag() {
+        if (this.covered.isEmpty() || transitionDurationMs(this.container) == 0) {
+            return false;
+        }
+        View top = settleTransition(this.container, null, 0);
+        View under = this.covered.peek();
+        this.container.addView(under, 0, fullSize());
+        blockInteraction(under);
+        this.leaving = under;
+        this.arriving = top;
+        drag(0f);
+        return true;
+    }
+
+    void drag(float progress) {
+        float endPx = endSide() * slideDistancePx();
+        float remaining = COMPLETE_PROGRESS - progress;
+        this.arriving.setTranslationX(endPx * progress);
+        this.arriving.setAlpha(remaining);
+        this.leaving.setTranslationX(-endPx * remaining);
+        this.leaving.setAlpha(progress);
+    }
+
+    void cancelDrag() {
+        slide(this.leaving, this.arriving, FORWARD, transitionDurationMs(this.container), false);
+    }
+
+    private static ViewGroup.LayoutParams fullSize() {
+        return new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+    }
+
     private static long transitionDurationMs(ViewGroup container) {
         if (!container.isAttachedToWindow()) {
             return 0;
@@ -110,7 +156,7 @@ final class MenuPages {
         if (scale <= 0) {
             return 0;
         }
-        return MenuMotion.STANDARD_DURATION_MS;
+        return MenuMotion.DEFAULT_SPATIAL_SPRING.durationMs();
     }
 
     private View settleTransition(ViewGroup container, View incoming, long durationMs) {
@@ -121,6 +167,7 @@ final class MenuPages {
         View leavingPage = this.leaving;
         leavingPage.animate().cancel();
         arrivingPage.animate().cancel();
+        cancelFades();
         this.leaving = null;
         this.arriving = null;
         if (durationMs == 0) {
@@ -137,10 +184,7 @@ final class MenuPages {
     }
 
     private void slide(View leavingPage, View arrivingPage, int direction, long durationMs, boolean fresh) {
-        float distancePx = SLIDE_DISTANCE_DP * this.container.getResources().getDisplayMetrics().density;
-        int endSide = (this.container.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) ? END_SIDE_RIGHT_TO_LEFT
-                : END_SIDE_LEFT_TO_RIGHT;
-        float arrivingStartPx = direction * endSide * distancePx;
+        float arrivingStartPx = direction * endSide() * slideDistancePx();
         this.leaving = leavingPage;
         this.arriving = arrivingPage;
         restoreInteraction(arrivingPage);
@@ -151,19 +195,39 @@ final class MenuPages {
         }
         arrivingPage.animate()
             .translationX(NO_TRANSLATION_PX)
-            .alpha(OPAQUE_ALPHA)
             .setDuration(durationMs)
-            .setInterpolator(this.interpolator)
+            .setInterpolator(MenuMotion.DEFAULT_SPATIAL_SPRING)
             .withLayer()
             .start();
         leavingPage.animate()
             .translationX(-arrivingStartPx)
-            .alpha(TRANSPARENT_ALPHA)
             .setDuration(durationMs)
-            .setInterpolator(this.interpolator)
+            .setInterpolator(MenuMotion.DEFAULT_SPATIAL_SPRING)
             .withLayer()
             .withEndAction(() -> completeTransition(leavingPage))
             .start();
+        this.fades = new AnimatorSet();
+        this.fades.playTogether(ObjectAnimator.ofFloat(arrivingPage, View.ALPHA, OPAQUE_ALPHA),
+                ObjectAnimator.ofFloat(leavingPage, View.ALPHA, TRANSPARENT_ALPHA));
+        this.fades.setDuration(MenuMotion.DEFAULT_EFFECTS_SPRING.durationMs());
+        this.fades.setInterpolator(MenuMotion.DEFAULT_EFFECTS_SPRING);
+        this.fades.start();
+    }
+
+    private float slideDistancePx() {
+        return SLIDE_DISTANCE_DP * this.container.getResources().getDisplayMetrics().density;
+    }
+
+    private int endSide() {
+        return (this.container.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) ? END_SIDE_RIGHT_TO_LEFT
+                : END_SIDE_LEFT_TO_RIGHT;
+    }
+
+    private void cancelFades() {
+        if (this.fades != null) {
+            this.fades.cancel();
+            this.fades = null;
+        }
     }
 
     private void completeTransition(View leavingPage) {
@@ -171,6 +235,7 @@ final class MenuPages {
             return;
         }
         View arrivingPage = this.arriving;
+        cancelFades();
         this.leaving = null;
         this.arriving = null;
         resetPosition(leavingPage);

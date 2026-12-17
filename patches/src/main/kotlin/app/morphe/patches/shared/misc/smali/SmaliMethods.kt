@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.misc.smali
 
@@ -160,12 +163,14 @@ internal fun MutableClass.replaceResourceIdStubs(type: ResourceType, stubs: Map<
         )
     }
 
-internal fun MutableClass.replaceMethod(name: String, registers: Int, smali: String) {
-    val original = methods.single { it.name == name }
+internal fun MutableClass.replaceMethod(name: String, registers: Int, smali: String) =
+    replaceMethod(methods.single { it.name == name }, registers, smali)
+
+internal fun MutableClass.replaceMethod(original: Method, registers: Int, smali: String) {
     methods.remove(original)
     methods.add(
         compileMethod(
-            name,
+            original.name,
             original.parameters.map { ImmutableMethodParameter.of(it) },
             original.returnType,
             original.accessFlags,

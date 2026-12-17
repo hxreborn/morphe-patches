@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.misc.extension
 
@@ -8,13 +11,13 @@ import app.morphe.patcher.patch.patch
 
 
 internal val botimRemoveHomeSectionsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/botim-remove-home-sections.mpe")
+    extendWithLicensed("extensions/hxreborn/botim-remove-home-sections.mpe")
 }
 
 internal val botimMainTabsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/botim-main-tabs.mpe")
+    extendWithLicensed("extensions/hxreborn/botim-main-tabs.mpe")
 }
 
 internal val botimUnlockVipExtensionPatch = patch {
-    extendWith("extensions/hxreborn/botim-unlock-vip.mpe")
+    extendWithLicensed("extensions/hxreborn/botim-unlock-vip.mpe")
 }

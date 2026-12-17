@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.compat
 
@@ -542,6 +545,7 @@ internal object AppCompatibilities {
         targets = listOf(
             AppTarget(version = "2.1.1", versionCode = 148, minSdk = 23),
             AppTarget(version = "2.1.3", minSdk = 23),
+            AppTarget(version = "2.1.4", versionCode = 161, minSdk = 23),
         ),
     )
 
@@ -2652,10 +2656,9 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.APKS,
         appIconColor = 0xE22728,
         targets = listOf(
-            AppTarget(version = "14.0.0", versionCode = 127708, minSdk = 28),
-            AppTarget(version = "14.1.0", versionCode = 127734, minSdk = 28),
             AppTarget(version = "15.0.1", versionCode = 127798, minSdk = 26),
             AppTarget(version = "15.1.0", versionCode = 127812, minSdk = 26),
+            AppTarget(version = "16.0.0", versionCode = 127962, minSdk = 26),
             AppTarget(version = "14.0.0 TV", versionCode = 227708, minSdk = 28),
             AppTarget(version = "15.1.0 TV", versionCode = 227812, minSdk = 26),
         ),
@@ -3048,9 +3051,12 @@ internal object AppCompatibilities {
     val ZFONT = Compatibility(
         name = "zFont 3 - Emoji & Font Changer",
         packageName = "com.htetznaing.zfont2",
-        apkFileType = ApkFileType.APKS_REQUIRED,
+        apkFileType = ApkFileType.APKS,
         signatures = setOf("01bc57167a131b7fe889075d993d1b77797d3c99382b167a1170ab05678fa043"),
-        targets = listOf(AppTarget(version = "3.9.2.2", versionCode = 93, minSdk = 23)),
+        targets = listOf(
+            AppTarget(version = "3.9.2.2", versionCode = 93, minSdk = 23),
+            AppTarget(version = "3.9.2.5-sideload", versionCode = 96, minSdk = 24),
+        ),
     )
 
     val ZERO_CLEANER = Compatibility(

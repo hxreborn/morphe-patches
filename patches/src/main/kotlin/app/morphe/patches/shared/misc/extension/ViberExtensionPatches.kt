@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.misc.extension
 
@@ -9,63 +12,67 @@ import app.morphe.patcher.patch.patch
 
 internal val viberSettingsExtensionPatch = patch {
     dependsOn(sharedPatchesMenuExtensionPatch, sharedHostedComponentsExtensionPatch)
-    extendWith("extensions/hxreborn/viber-settings.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-settings.mpe")
 }
 
 internal val viberDisableAiFeaturesExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
-    extendWith("extensions/hxreborn/viber-disable-ai-features.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-disable-ai-features.mpe")
 }
 
 internal val viberFilterBusinessChatsExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
-    extendWith("extensions/hxreborn/viber-filter-business-chats.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-filter-business-chats.mpe")
 }
 
 internal val viberRemoveChatPaymentActionsExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
-    extendWith("extensions/hxreborn/viber-remove-chat-payment-actions.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-remove-chat-payment-actions.mpe")
 }
 
 internal val viberGmsCoreSupportExtensionPatch = patch {
-    extendWith("extensions/hxreborn/viber-gms-core-support.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-gms-core-support.mpe")
 }
 
 internal val viberDisappearingMediaPrivacyExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
-    extendWith("extensions/hxreborn/viber-disappearing-media-privacy.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-disappearing-media-privacy.mpe")
 }
 
 internal val viberKeepDeletedMessagesExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
-    extendWith("extensions/hxreborn/viber-keep-deleted-messages.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-keep-deleted-messages.mpe")
 }
 
 internal val viberFixDraftChatTimeExtensionPatch = patch {
-    extendWith("extensions/hxreborn/viber-fix-draft-chat-time.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-fix-draft-chat-time.mpe")
+}
+
+internal val viberShowWhoCalledInGroupsExtensionPatch = patch {
+    extendWithLicensed("extensions/hxreborn/viber-show-who-called-in-groups.mpe")
 }
 
 internal val viberKeepEditHistoryExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch, sharedDimensionsExtensionPatch, sharedPatchesSavedDataExtensionPatch)
-    extendWith("extensions/hxreborn/viber-keep-edit-history.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-keep-edit-history.mpe")
 }
 
 internal val viberRemoveListGapsExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
-    extendWith("extensions/hxreborn/viber-remove-list-gaps.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-remove-list-gaps.mpe")
 }
 
 internal val viberUnfiledChatsExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
-    extendWith("extensions/hxreborn/viber-unfiled-chats.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-unfiled-chats.mpe")
 }
 
 internal val viberIgnoreAccentsInContactSearchExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
-    extendWith("extensions/hxreborn/viber-ignore-accents-in-contact-search.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-ignore-accents-in-contact-search.mpe")
 }
 
 internal val viberFloatingNavigationBarExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch, sharedGlassNavigationExtensionPatch)
-    extendWith("extensions/hxreborn/viber-floating-navigation-bar.mpe")
+    extendWithLicensed("extensions/hxreborn/viber-floating-navigation-bar.mpe")
 }

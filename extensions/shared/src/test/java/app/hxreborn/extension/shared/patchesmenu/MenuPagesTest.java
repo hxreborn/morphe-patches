@@ -1,5 +1,6 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,9 +15,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
- * Additional term under GPLv3 Section 7(b): When conveying this material
- * or modified versions, preserve this notice and credit hxreborn for this
- * material in any Appropriate Legal Notices displayed by works containing it.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
@@ -40,9 +40,13 @@ import org.robolectric.annotation.Config;
 @Config(sdk = { 23, 28, 30 })
 public class MenuPagesTest {
 
-    private static final long TRANSITION_SETTLE_MS = 400L;
+    private static final long FRAME_MARGIN_MS = 100L;
+
+    private static final long TRANSITION_SETTLE_MS = MenuMotion.DEFAULT_SPATIAL_SPRING.durationMs() + FRAME_MARGIN_MS;
 
     private static final long TRANSITION_MIDWAY_MS = 100L;
+
+    private static final float DRAG_PROGRESS = 0.4f;
 
     private final Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
 
@@ -250,6 +254,86 @@ public class MenuPagesTest {
     }
 
     @Test
+    public void dragShowsTheCoveredScreenUnderThePage() {
+        View page = new View(this.activity);
+        this.pages.open(this.container, page);
+        idleFor(TRANSITION_SETTLE_MS);
+
+        boolean dragging = this.pages.startDrag();
+        this.pages.drag(DRAG_PROGRESS);
+
+        Assertions.assertThat(dragging).isTrue();
+        Assertions.assertThat(this.container.getChildCount()).isEqualTo(2);
+        Assertions.assertThat(this.container.getChildAt(0)).isSameAs(this.screen);
+        Assertions.assertThat(page.getTranslationX()).isPositive();
+        Assertions.assertThat(this.screen.getAlpha()).isEqualTo(DRAG_PROGRESS);
+    }
+
+    @Test
+    public void cancelledDragKeepsThePageOpen() {
+        View page = new View(this.activity);
+        this.pages.open(this.container, page);
+        idleFor(TRANSITION_SETTLE_MS);
+        this.pages.startDrag();
+        this.pages.drag(DRAG_PROGRESS);
+
+        this.pages.cancelDrag();
+        idleFor(TRANSITION_SETTLE_MS);
+
+        assertOnlyShown(page);
+        Assertions.assertThat(this.screen.getParent()).isNull();
+        Assertions.assertThat(this.pages.close()).isTrue();
+        idleFor(TRANSITION_SETTLE_MS);
+        assertOnlyShown(this.screen);
+    }
+
+    @Test
+    public void closeAfterDragReturnsToTheScreen() {
+        View page = new View(this.activity);
+        this.pages.open(this.container, page);
+        idleFor(TRANSITION_SETTLE_MS);
+        this.pages.startDrag();
+        this.pages.drag(DRAG_PROGRESS);
+
+        Assertions.assertThat(this.pages.close()).isTrue();
+        idleFor(TRANSITION_SETTLE_MS);
+
+        assertOnlyShown(this.screen);
+        Assertions.assertThat(page.getParent()).isNull();
+        Assertions.assertThat(this.pages.hasOpenPages()).isFalse();
+    }
+
+    @Test
+    public void dragDuringTheOpenAnimationSettlesItFirst() {
+        View page = new View(this.activity);
+        this.pages.open(this.container, page);
+        idleFor(TRANSITION_MIDWAY_MS);
+
+        this.pages.startDrag();
+        this.pages.drag(0f);
+
+        Assertions.assertThat(this.container.getChildCount()).isEqualTo(2);
+        Assertions.assertThat(page.getTranslationX()).isEqualTo(0f);
+        Assertions.assertThat(page.getAlpha()).isEqualTo(1f);
+    }
+
+    @Test
+    public void dragNeedsAnOpenPage() {
+        Assertions.assertThat(this.pages.startDrag()).isFalse();
+    }
+
+    @Test
+    public void depthListenerRunsOnEveryOpenAndClose() {
+        int[] changes = { 0 };
+        this.pages.setDepthListener(() -> changes[0]++);
+
+        this.pages.open(this.container, new View(this.activity));
+        this.pages.close();
+
+        Assertions.assertThat(changes[0]).isEqualTo(2);
+    }
+
+    @Test
     public void zeroAnimatorDurationScaleSwapsInstantly() {
         Settings.Global.putFloat(this.activity.getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 0f);
         View page = new View(this.activity);
@@ -257,6 +341,7 @@ public class MenuPagesTest {
         this.pages.open(this.container, page);
 
         assertOnlyShown(page);
+        Assertions.assertThat(this.pages.startDrag()).isFalse();
         this.pages.close();
         assertOnlyShown(this.screen);
     }

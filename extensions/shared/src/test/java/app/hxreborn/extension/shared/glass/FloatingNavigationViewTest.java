@@ -1,5 +1,6 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,9 +15,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
- * Additional term under GPLv3 Section 7(b): When conveying this material
- * or modified versions, preserve this notice and credit hxreborn for this
- * material in any Appropriate Legal Notices displayed by works containing it.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
  */
 package app.hxreborn.extension.shared.glass;
 
@@ -30,6 +30,8 @@ import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.RippleDrawable;
@@ -96,6 +98,18 @@ public class FloatingNavigationViewTest {
 
     private static final long LONG_PRESS_MARGIN_MS = 100;
 
+    private static final int MATERIAL_TINT_ALPHA = 255;
+
+    private static final int DARK_OUTLINE = 0x33FFFFFF;
+
+    private static final int LIGHT_OUTLINE = 0x1F000000;
+
+    private static final int MATERIAL_INK_ALPHA = 0x3D;
+
+    private static final int LIGHT_SURFACE_INK = 0x17000000;
+
+    private static final int ACCENT = Color.rgb(0xD0, 0x40, 0x20);
+
     @Test
     public void raiseTintWhenRequestedBlurCannotDraw() {
         Assert.assertEquals(FALLBACK_ALPHA, drawnTintAlpha(BLUR_DP));
@@ -117,6 +131,111 @@ public class FloatingNavigationViewTest {
         GlassSurface surface = new GlassSurface(RuntimeEnvironment.getApplication(), blurDp);
         surface.setTint(tint);
         surface.setTintAlpha(TINT_ALPHA);
+        surface.setSize(SIZE_PX, SIZE_PX);
+        Bitmap bitmap = Bitmap.createBitmap(SIZE_PX, SIZE_PX, Bitmap.Config.ARGB_8888);
+        surface.drawBehind(new Canvas(bitmap), null, new View(RuntimeEnvironment.getApplication()));
+        return tint.getAlpha();
+    }
+
+    @Test
+    @Config(sdk = { 31, 34 })
+    public void materialStyleDrawsAnOpaqueTintWithoutBackdrop() {
+        FloatingNavigationView view = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null, true);
+        Assert.assertTrue(view.glassSurface().blursBackdrop());
+        view.applyStyle(BarStyle.MATERIAL_3);
+        Assert.assertFalse(view.glassSurface().blursBackdrop());
+        Assert.assertEquals(MATERIAL_TINT_ALPHA, restingTintAlpha(view.glassSurface()));
+    }
+
+    @Test
+    @Config(sdk = { 31, 34 })
+    public void materialStyleOutlinesTheLightBar() {
+        FloatingNavigationView view = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null, true);
+        view.applyStyle(BarStyle.MATERIAL_3);
+        Assert.assertEquals(LIGHT_OUTLINE, edgePaint(view).getColor());
+    }
+
+    @Test
+    @Config(sdk = { 31, 34 }, qualifiers = "night")
+    public void materialStyleOutlinesTheDarkBar() {
+        FloatingNavigationView view = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null, true);
+        view.applyStyle(BarStyle.MATERIAL_3);
+        Assert.assertEquals(DARK_OUTLINE, edgePaint(view).getColor());
+    }
+
+    @Test
+    @Config(sdk = { 31, 34 })
+    public void glassStyleRestoresTheGlassValuesAfterMaterial() {
+        FloatingNavigationView view = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null, true);
+        view.applyStyle(BarStyle.MATERIAL_3);
+        view.applyStyle(BarStyle.LIQUID_GLASS);
+        Assert.assertTrue(view.glassSurface().blursBackdrop());
+        Assert.assertNotNull(edgePaint(view).getShader());
+        Assert.assertEquals(FALLBACK_ALPHA, restingTintAlpha(view.glassSurface()));
+        Assert.assertEquals(LIGHT_SURFACE_INK, view.indicatorInk());
+    }
+
+    @Test
+    public void reloadReturnsToTheGlassStyleWhenNoStyleIsOffered() {
+        FloatingNavigationView view = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null, true);
+        view.applyStyle(BarStyle.MATERIAL_3);
+        view.reload();
+        Assert.assertNotNull(edgePaint(view).getShader());
+        Assert.assertEquals(LIGHT_SURFACE_INK, view.indicatorInk());
+    }
+
+    @Test
+    public void materialIndicatorInkFollowsTheAccentAtTwentyFourPercent() {
+        FloatingNavigationView view = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null, true);
+        view.applyStyle(BarStyle.MATERIAL_3);
+        view.setTabColors(ACCENT, Color.GRAY);
+        Assert.assertEquals(Color.argb(MATERIAL_INK_ALPHA, Color.red(ACCENT), Color.green(ACCENT), Color.blue(ACCENT)),
+                view.indicatorInk());
+    }
+
+    @Test
+    public void materialIndicatorInkFallsBackToTheSurfaceInkWithoutAccent() {
+        FloatingNavigationView view = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null, true);
+        view.applyStyle(BarStyle.MATERIAL_3);
+        view.setTabColors(0, Color.GRAY);
+        Assert.assertEquals(LIGHT_SURFACE_INK, view.indicatorInk());
+    }
+
+    @Test
+    public void materialIndicatorInkReturnsToTheSurfaceInkUnderGlass() {
+        FloatingNavigationView view = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null, true);
+        view.applyStyle(BarStyle.MATERIAL_3);
+        view.setTabColors(ACCENT, Color.GRAY);
+        view.applyStyle(BarStyle.LIQUID_GLASS);
+        Assert.assertEquals(LIGHT_SURFACE_INK, view.indicatorInk());
+    }
+
+    @Test
+    public void glassIndicatorInkIgnoresTheAccent() {
+        FloatingNavigationView view = new FloatingNavigationView(RuntimeEnvironment.getApplication(), null, true);
+        view.setTabColors(ACCENT, Color.GRAY);
+        Assert.assertEquals(LIGHT_SURFACE_INK, view.indicatorInk());
+    }
+
+    @Test
+    public void materialStyleKeepsTheTouchSettings() {
+        Bar bar = bar();
+        bar.view.applyStyle(BarStyle.MATERIAL_3);
+        bar.drag(0, bar.centerX(0), bar.centerY(), bar.centerX(2), bar.centerY());
+        bar.assertOpened(2);
+    }
+
+    private static Paint edgePaint(FloatingNavigationView view) {
+        GlassSurface surface = view.glassSurface();
+        surface.setSize(SIZE_PX, SIZE_PX);
+        EdgeRecorder canvas = new EdgeRecorder();
+        surface.drawEdge(canvas);
+        return canvas.paint;
+    }
+
+    private static int restingTintAlpha(GlassSurface surface) {
+        ColorDrawable tint = new ColorDrawable(Color.WHITE);
+        surface.setTint(tint);
         surface.setSize(SIZE_PX, SIZE_PX);
         Bitmap bitmap = Bitmap.createBitmap(SIZE_PX, SIZE_PX, Bitmap.Config.ARGB_8888);
         surface.drawBehind(new Canvas(bitmap), null, new View(RuntimeEnvironment.getApplication()));
@@ -657,6 +776,17 @@ public class FloatingNavigationViewTest {
             final MotionEvent event = MotionEvent.obtain(0, time, action, x, y, 0);
             this.view.dispatchTouchEvent(event);
             event.recycle();
+        }
+
+    }
+
+    private static final class EdgeRecorder extends Canvas {
+
+        Paint paint;
+
+        @Override
+        public void drawPath(Path path, Paint paint) {
+            this.paint = new Paint(paint);
         }
 
     }

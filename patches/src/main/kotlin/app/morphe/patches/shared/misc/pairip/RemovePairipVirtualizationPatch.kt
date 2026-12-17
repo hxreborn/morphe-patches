@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 hoo-dles
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * Additional terms under GPLv3 section 7:
@@ -28,6 +28,7 @@ import app.morphe.patches.shared.DEX_FILE_SIZE_OFFSET
 import app.morphe.patches.shared.DEX_HEADER_SIZE
 import app.morphe.patches.shared.DEX_MAGIC
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.licenseFilesPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.readInt
 import app.morphe.util.inputStreamFromBundledResource
@@ -145,7 +146,7 @@ private val extractRecoveredDexPatch = patch {
 private object PairipPayload
 
 internal val conditionalSharedPairipExtensionPatch = patch {
-    dependsOn(extractRecoveredDexPatch)
+    dependsOn(extractRecoveredDexPatch, licenseFilesPatch)
 
     extendWithAll {
         if (pairipMethodsAreUsed) {

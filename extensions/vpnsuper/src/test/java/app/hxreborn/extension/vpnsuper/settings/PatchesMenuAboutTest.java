@@ -1,5 +1,6 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,9 +15,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
- * Additional term under GPLv3 Section 7(b): When conveying this material
- * or modified versions, preserve this notice and credit hxreborn for this
- * material in any Appropriate Legal Notices displayed by works containing it.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
  */
 package app.hxreborn.extension.vpnsuper.settings;
 
@@ -52,6 +52,10 @@ import static org.junit.Assert.assertTrue;
 public final class PatchesMenuAboutTest {
 
     private static final String DISCONNECT_PATCH = "Disconnect from notification";
+
+    private static final String GMS_CORE_PATCH = "GmsCore support";
+
+    private static final String HIDE_SETUP_BANNER_PATCH = "Hide setup banner";
 
     private static final String UNLOCK_PREMIUM_PATCH = "Unlock premium";
 
@@ -93,7 +97,8 @@ public final class PatchesMenuAboutTest {
 
     @Test
     public void appliedPatchNamesIncludeAPatchWithoutASwitch() {
-        assertEquals(Set.of(DISCONNECT_PATCH, UNLOCK_PREMIUM_PATCH), showDialog().appliedPatchNames());
+        assertEquals(Set.of(DISCONNECT_PATCH, GMS_CORE_PATCH, HIDE_SETUP_BANNER_PATCH, UNLOCK_PREMIUM_PATCH),
+                showDialog().appliedPatchNames());
     }
 
     private static Activity activity() {
@@ -163,6 +168,26 @@ public final class PatchesMenuAboutTest {
         @Implementation
         protected static String disconnectFromNotificationName() {
             return DISCONNECT_PATCH;
+        }
+
+        @Implementation
+        protected static boolean gmsCoreSupport() {
+            return true;
+        }
+
+        @Implementation
+        protected static String gmsCoreSupportName() {
+            return GMS_CORE_PATCH;
+        }
+
+        @Implementation
+        protected static boolean hideSetupBanner() {
+            return true;
+        }
+
+        @Implementation
+        protected static String hideSetupBannerName() {
+            return HIDE_SETUP_BANNER_PATCH;
         }
 
         @Implementation

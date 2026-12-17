@@ -1,5 +1,6 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,9 +15,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
- * Additional term under GPLv3 Section 7(b): When conveying this material
- * or modified versions, preserve this notice and credit hxreborn for this
- * material in any Appropriate Legal Notices displayed by works containing it.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
  */
 package app.hxreborn.extension.shared.glass;
 
@@ -26,15 +26,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
+import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingValue;
@@ -50,7 +54,15 @@ public final class NavigationBarPage {
 
     public static final String SUMMARY = "Glass, labels and size";
 
+    public static final String STYLES_SUMMARY = "Style, labels and size";
+
     private static final String NOTE = "Changes here apply after a restart. You will be asked once when you leave";
+
+    private static final String STYLE_GROUP = "Style";
+
+    private static final String STYLE_TITLE = "Navigation bar style";
+
+    private static final String CANCEL = "Cancel";
 
     private static final String GLASS_GROUP = "Glass";
 
@@ -84,6 +96,10 @@ public final class NavigationBarPage {
 
     private final GlassPreview preview;
 
+    private final SharedPreferences stylePreferences;
+
+    private final boolean styleOffered;
+
     private final List<SliderSetting> glassSettings = new ArrayList<>();
 
     private final List<FloatingBarSetting> sizeSettings = FloatingBarSetting.sizeSettings();
@@ -98,14 +114,32 @@ public final class NavigationBarPage {
         this.style = builder.style;
         this.rows = new NavigationBarRows(this.context, builder.style, builder.rows);
         this.preview = builder.preview;
+        if (builder.styleSourced) {
+            this.stylePreferences = builder.stylePreferences;
+            this.styleOffered = builder.styleOffered;
+        } else {
+            this.stylePreferences = FloatingBarSetting.preferences(this.context);
+            this.styleOffered = FloatingBarSetting.offersStyle();
+        }
         this.preview.setSurfaceColor(builder.style.surfaceContainer);
         this.glassSettings.addAll(builder.glassSettings);
         this.glassSettings.add(FloatingBarSetting.EDGE);
         this.settingsColumn = MenuLayout.createColumn(this.context);
     }
 
+    public static String summary(Context context) {
+        if (FloatingBarSetting.offersStyle()) {
+            return NavigationBarText.text(context, "summary_styles", STYLES_SUMMARY);
+        }
+        return NavigationBarText.text(context, "summary", SUMMARY);
+    }
+
     private String text(String name, String english) {
         return NavigationBarText.text(this.context, name, english);
+    }
+
+    private BarStyle currentStyle() {
+        return BarStyleSetting.style(this.stylePreferences, this.styleOffered);
     }
 
     View create() {
@@ -131,7 +165,13 @@ public final class NavigationBarPage {
     private void showSettings() {
         this.settingsColumn.removeAllViews();
         this.settingsColumn.addView(this.rows.note(text("note", NOTE)), spaced(NOTE_TOP_MARGIN_DP));
-        addSliders(text("group_glass", GLASS_GROUP), this.glassSettings);
+        BarStyle barStyle = currentStyle();
+        if (this.styleOffered) {
+            addStyleRow(barStyle);
+        }
+        if (barStyle == BarStyle.LIQUID_GLASS) {
+            addSliders(text("group_glass", GLASS_GROUP), this.glassSettings);
+        }
         RestartSetting labels = setting(LabelsSetting.key(), () -> LabelsSetting.isShown(this.context));
         LinearLayout labelsGroup = this.rows.card();
         this.rows.switchRow(labelsGroup, LabelsSetting.iconName(), text("labels_title", LABELS_TITLE),
@@ -140,15 +180,54 @@ public final class NavigationBarPage {
                 savingThenNotifying((shown) -> LabelsSetting.setShown(this.context, shown), labels));
         this.settingsColumn.addView(this.rows.sectionHeader(text("group_labels", LABELS_GROUP)));
         this.settingsColumn.addView(labelsGroup);
-        addSelectionRows();
+        addSelectionRows(barStyle);
         addSliders(text("group_size", SIZE_GROUP), this.sizeSettings);
         this.settingsColumn.addView(this.rows.resetButton(text("reset_title", RESET_TITLE), this::confirmReset));
     }
 
-    private void addSelectionRows() {
+    private void addStyleRow(BarStyle barStyle) {
+        LinearLayout group = this.rows.card();
+        RestartSetting restart = setting(BarStyleSetting.key(), () -> currentStyle().key());
+        this.rows.choiceRow(group, BarStyleSetting.iconName(), text("style", STYLE_TITLE), null,
+                barStyle.label(this.context), restart, this::chooseStyle);
+        this.settingsColumn.addView(this.rows.sectionHeader(text("group_style", STYLE_GROUP)));
+        this.settingsColumn.addView(group);
+    }
+
+    private void chooseStyle(RestartSetting restart) {
+        BarStyle[] styles = BarStyle.values();
+        String[] labels = new String[styles.length];
+        for (int index = 0; index < styles.length; index++) {
+            labels[index] = styles[index].label(this.context);
+        }
+        AlertDialog dialog = new AlertDialog.Builder(this.context, this.style.dialogTheme())
+            .setTitle(text("style", STYLE_TITLE))
+            .setSingleChoiceItems(labels, currentStyle().ordinal(), (shown, which) -> {
+                shown.dismiss();
+                selectStyle(styles[which], restart);
+            })
+            .setNegativeButton(MenuStrings.text(this.context, "hx_menu_cancel", CANCEL), null)
+            .show();
+        MaterialDialogStyle.apply(dialog, this.style);
+    }
+
+    private void selectStyle(BarStyle selected, RestartSetting restart) {
+        if (selected == currentStyle()) {
+            return;
+        }
+        BarStyleSetting.setStyle(this.stylePreferences, selected);
+        this.preview.update();
+        restart.changed();
+        showSettings();
+    }
+
+    private void addSelectionRows(BarStyle barStyle) {
         LinearLayout group = this.rows.card();
         this.dependentRows.clear();
         for (SelectionSetting selection : SelectionSetting.values()) {
+            if (selection == SelectionSetting.LENS && barStyle != BarStyle.LIQUID_GLASS) {
+                continue;
+            }
             if (!selection.isSupported()) {
                 this.rows.unsupportedSwitchRow(group, selection.iconName(), selection.title(this.context),
                         selection.description(this.context));
@@ -223,6 +302,9 @@ public final class NavigationBarPage {
             slider.write(this.context, slider.defaultValue());
         }
         LabelsSetting.reset(this.context);
+        if (this.styleOffered) {
+            BarStyleSetting.reset(this.stylePreferences);
+        }
         for (SelectionSetting selection : SelectionSetting.values()) {
             selection.setEnabled(this.context, selection.isEnabledByDefault());
         }
@@ -249,6 +331,12 @@ public final class NavigationBarPage {
 
         GlassPreview preview;
 
+        SharedPreferences stylePreferences;
+
+        boolean styleOffered;
+
+        boolean styleSourced;
+
         public Builder(SettingsMenu menu) {
             this.menu = Objects.requireNonNull(menu, "menu");
         }
@@ -270,6 +358,13 @@ public final class NavigationBarPage {
 
         public Builder glassSettings(List<? extends SliderSetting> glassSettings) {
             this.glassSettings.addAll(glassSettings);
+            return this;
+        }
+
+        Builder styleSource(SharedPreferences preferences, boolean offered) {
+            this.stylePreferences = preferences;
+            this.styleOffered = offered;
+            this.styleSourced = true;
             return this;
         }
 

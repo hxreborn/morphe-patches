@@ -2,4 +2,9 @@
 <resources>
   <string name="hx_hiddensettings_menu_appearance">Appearance</string>
   <string name="hx_hiddensettings_menu_amoled_description">Makes dark mode pure black</string>
+  <string name="hx_hiddensettings_menu_surfaces">Surfaces</string>
+  <string name="hx_hiddensettings_menu_surfaces_description">Cards, drawer and bottom sheets</string>
+  <string name="hx_hiddensettings_menu_surfaces_black">Black</string>
+  <string name="hx_hiddensettings_menu_surfaces_dimmed">Dimmed</string>
+  <string name="hx_hiddensettings_menu_surfaces_original">Original</string>
 </resources>

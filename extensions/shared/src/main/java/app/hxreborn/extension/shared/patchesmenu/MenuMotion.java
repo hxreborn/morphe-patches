@@ -1,5 +1,6 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,9 +15,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
- * Additional term under GPLv3 Section 7(b): When conveying this material
- * or modified versions, preserve this notice and credit hxreborn for this
- * material in any Appropriate Legal Notices displayed by works containing it.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
@@ -33,6 +33,27 @@ public final class MenuMotion {
     private static final float STANDARD_EASING_X2 = 0f;
 
     private static final float STANDARD_EASING_Y2 = 1f;
+
+    private static final double DEFAULT_SPATIAL_DAMPING = 0.8;
+
+    private static final double DEFAULT_SPATIAL_STIFFNESS = 380.0;
+
+    private static final double FAST_SPATIAL_DAMPING = 0.6;
+
+    private static final double FAST_SPATIAL_STIFFNESS = 800.0;
+
+    private static final double DEFAULT_EFFECTS_DAMPING = 1.0;
+
+    private static final double DEFAULT_EFFECTS_STIFFNESS = 1600.0;
+
+    static final SpringInterpolator DEFAULT_SPATIAL_SPRING = new SpringInterpolator(DEFAULT_SPATIAL_DAMPING,
+            DEFAULT_SPATIAL_STIFFNESS);
+
+    public static final SpringInterpolator FAST_SPATIAL_SPRING = new SpringInterpolator(FAST_SPATIAL_DAMPING,
+            FAST_SPATIAL_STIFFNESS);
+
+    static final SpringInterpolator DEFAULT_EFFECTS_SPRING = new SpringInterpolator(DEFAULT_EFFECTS_DAMPING,
+            DEFAULT_EFFECTS_STIFFNESS);
 
     private MenuMotion() {
     }

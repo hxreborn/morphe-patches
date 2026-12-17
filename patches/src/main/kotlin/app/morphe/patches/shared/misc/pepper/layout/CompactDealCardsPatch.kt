@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.misc.pepper.layout
 
@@ -11,6 +14,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.extendWithLicensed
 import app.morphe.patches.shared.misc.pepper.copyResourceVariant
 import app.morphe.patches.shared.misc.pepper.fillVariantStub
 import app.morphe.patches.shared.misc.pepper.initializeAtLaunch
@@ -45,7 +49,7 @@ private val CARD_LAYOUTS = listOf("item_deal_thread_card", "product_item_deal_th
 private val PLACEHOLDER_LAYOUTS = listOf("item_deal_voucher_placeholder_card", "item_sponsored_thread_placeholder_card")
 
 private val compactDealCardsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/pepper-compact-deal-cards.mpe")
+    extendWithLicensed("extensions/hxreborn/pepper-compact-deal-cards.mpe")
 }
 
 private fun compact(name: String) = "hx_pepper_${name}_compact"

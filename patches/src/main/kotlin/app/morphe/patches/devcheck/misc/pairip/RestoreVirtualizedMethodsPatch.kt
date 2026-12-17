@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.devcheck.misc.pairip
 
@@ -8,6 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patches.shared.misc.extension.licenseFilesPatch
 import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
 import app.morphe.patches.shared.misc.pairip.replaceVirtualizedBody
 import app.morphe.patches.shared.misc.smali.assembleDex
@@ -51,7 +55,7 @@ private val resolveRestoredMethodsPatch = patch {
 }
 
 internal val restoreVirtualizedMethodsPatch = patch {
-    dependsOn(removePairipVirtualizationPatch, resolveRestoredMethodsPatch)
+    dependsOn(removePairipVirtualizationPatch, resolveRestoredMethodsPatch, licenseFilesPatch)
 
     extendWith(Supplier { ByteArrayInputStream(assembleDex(restoredSmali)) })
 

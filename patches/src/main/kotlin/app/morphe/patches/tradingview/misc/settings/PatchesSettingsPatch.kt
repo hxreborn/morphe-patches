@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.tradingview.misc.settings
 
@@ -49,6 +52,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_tradingview_ic_opacity.xml",
     "hx_tradingview_ic_labels.xml",
     "hx_tradingview_ic_tune.xml",
+    "hx_tradingview_ic_style.xml",
 )
 
 private val logger = Logger.getLogger("app.morphe.patches.tradingview.misc.settings")

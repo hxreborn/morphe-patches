@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.viber.layout.ai
 
@@ -41,6 +44,21 @@ internal object DailiesActivityCreateFingerprint : Fingerprint(
     name = "onCreate",
     parameters = listOf("Landroid/os/Bundle;"),
     filters = listOf(methodCall(opcode = Opcode.INVOKE_SUPER, name = "onCreate")),
+)
+
+internal object ChatGptReplyBindFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("L"), returnType = "Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Landroid/widget/TextView;",
+            location = MatchAfterImmediately(),
+        ),
+        string(":**\n\n"),
+        methodCall(opcode = Opcode.INVOKE_SUPER),
+    ),
 )
 
 internal object SearchChatGptEntryPointProviderFingerprint : Fingerprint(

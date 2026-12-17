@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.brainout.ads
 
@@ -9,6 +12,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.licenseFilesPatch
 import app.morphe.patches.shared.misc.smali.assembleDex
 import app.morphe.patches.shared.misc.smali.descriptor
 import java.io.ByteArrayInputStream
@@ -74,6 +78,7 @@ val removeAdsPatch = patch(
     description = "Removes banner, native, interstitial, splash and rewarded ads. " +
         "Actions that waited on an ad run immediately.",
 ) {
+    dependsOn(licenseFilesPatch)
     extendWith(Supplier { ByteArrayInputStream(COMPLETION_DEX) })
 
     compatibleWith(AppCompatibilities.BRAIN_OUT)

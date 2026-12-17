@@ -1,12 +1,16 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.hiddensettings
 
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.hiddensettings.misc.theme.SnapshotEdit
-import app.morphe.patches.hiddensettings.misc.theme.blackColorEdits
+import app.morphe.patches.hiddensettings.misc.theme.colorEdits
+import app.morphe.patches.hiddensettings.misc.theme.dimmed
 import app.morphe.patches.hiddensettings.misc.theme.writeEditTable
 import java.io.ByteArrayOutputStream
 import kotlin.test.Test
@@ -17,11 +21,16 @@ import kotlin.test.assertFailsWith
 internal class SnapshotColorsTest {
     private val scaffold = 0xff1e1f25.toInt()
 
+    private val black = 0xff000000.toInt()
+
     private val scaffoldRecord =
         "c0c00000407fc3c01e3c7870c1c01e3c787dc3c01f3e7c78c1c01f3e7c7dc3c013254a14b9c012250a7ec3c0".hexToByteArray()
 
     private val blackRecord =
         "c0c00000407fc3c000000000c0c000000000c0c000000000c0c000000000c0c000000000c0c000000000c0c0".hexToByteArray()
+
+    private val dimmedRecord =
+        "c0c00000407fc3c01e3c7870c1c01e3c387dc3c01e3c7870c1c01e3c387dc3c012244810c1c01224487dc3c0".hexToByteArray()
 
     private val noise = 0x2A.toByte()
 
@@ -34,16 +43,31 @@ internal class SnapshotColorsTest {
         val start = 300
         val library = libraryOf(start)
 
-        library.blackColorEdits(scaffold).forEach { it.replacement.copyInto(library, it.offset) }
+        library.colorEdits(scaffold, black).forEach { it.replacement.copyInto(library, it.offset) }
 
         assertContentEquals(blackRecord, library.copyOfRange(start, start + scaffoldRecord.size))
         assertContentEquals(ByteArray(start) { noise }, library.copyOfRange(0, start))
     }
 
     @Test
+    fun `dim halves each channel and keeps alpha`() {
+        assertEquals(0xff0f0f12.toInt(), dimmed(scaffold))
+    }
+
+    @Test
+    fun `dimmed edits write the half brightness record in the stock record length`() {
+        val start = 300
+        val library = libraryOf(start)
+
+        library.colorEdits(scaffold, dimmed(scaffold)).forEach { it.replacement.copyInto(library, it.offset) }
+
+        assertContentEquals(dimmedRecord, library.copyOfRange(start, start + scaffoldRecord.size))
+    }
+
+    @Test
     fun `a missing or repeated record is rejected`() {
-        assertFailsWith<PatchException> { libraryOf().blackColorEdits(scaffold) }
-        assertFailsWith<PatchException> { libraryOf(100, 600).blackColorEdits(scaffold) }
+        assertFailsWith<PatchException> { libraryOf().colorEdits(scaffold, black) }
+        assertFailsWith<PatchException> { libraryOf(100, 600).colorEdits(scaffold, black) }
     }
 
     @Test

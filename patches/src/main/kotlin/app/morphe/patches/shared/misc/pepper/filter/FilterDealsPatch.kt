@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.misc.pepper.filter
 
@@ -14,6 +17,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.extendWithLicensed
 import app.morphe.patches.shared.misc.pepper.initializeAtLaunch
 import app.morphe.patches.shared.misc.pepper.settings.PATCHES_SETTINGS
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
@@ -51,7 +55,7 @@ private val ROW_ICONS = listOf(
 )
 
 private val filterDealsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/pepper-filter-deals.mpe")
+    extendWithLicensed("extensions/hxreborn/pepper-filter-deals.mpe")
 }
 
 @Suppress("unused")

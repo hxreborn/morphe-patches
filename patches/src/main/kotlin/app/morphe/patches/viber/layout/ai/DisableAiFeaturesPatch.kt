@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.viber.layout.ai
 
@@ -8,8 +11,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.viberDisableAiFeaturesExtensionPatch
+import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.viber.layout.business.ChatSelectionFingerprint
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
@@ -19,17 +25,20 @@ import app.morphe.patches.viber.shared.addFilterCallAfter
 import app.morphe.patches.viber.shared.markPatchApplied
 import app.morphe.patches.viber.shared.redirectPreferences
 import app.morphe.patches.viber.shared.returnWhenEnabled
-import app.morphe.patches.shared.misc.extension.viberDisableAiFeaturesExtensionPatch
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/chats/AiPreferences;"
+private const val CHATGPT_REPLIES_CLASS = "Lapp/hxreborn/extension/viber/chats/ChatGptReplies;"
 private const val PREFERENCE_KEY_OVERRIDE = "$EXTENSION_CLASS_DESCRIPTOR->preferenceKey(Ljava/lang/String;)Ljava/lang/String;"
 private val AI_FEATURES_BANNER_PREFERENCE_SITES = 2..2
 
 @Suppress("unused")
 val disableAiFeaturesPatch: Patch = patch(
     name = "Disable AI features",
-    description = "Removes AI, Dailies and inline Translate.",
+    description = "Removes AI, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link.",
 ) {
     dependsOn(viberDisableAiFeaturesExtensionPatch)
     compatibleWith(AppCompatibilities.VIBER)
@@ -99,6 +108,19 @@ val disableAiFeaturesPatch: Patch = patch(
         LinkSummaryHostAllowedFingerprint.method.returnWhenEnabled(
             "$VIBER_SETTINGS_CLASS->disableAiFeatures()Z",
         )
+        ChatGptReplyBindFingerprint.match().apply {
+            val (mediaCheck, _, replyView, _, replyBind) = instructionMatches
+            val messageRegister = (mediaCheck.instruction as FiveRegisterInstruction).registerC
+            val replyViewRegister = (replyView.instruction as TwoRegisterInstruction).registerA
+            method.addInstructions(
+                replyBind.index + 1,
+                """
+                    invoke-static { v$messageRegister }, ${descriptor(mediaCheck.instruction.getReference<MethodReference>()!!)}
+                    move-result t0
+                    invoke-static { v$replyViewRegister, t0 }, $CHATGPT_REPLIES_CLASS->collapse(Landroid/widget/TextView;Z)V
+                """,
+            )
+        }
         AiFeaturesBannerPreferenceFingerprint.matchAll(AI_FEATURES_BANNER_PREFERENCE_SITES)
             .redirectPreferences(PREFERENCE_KEY_OVERRIDE, "$EXTENSION_CLASS_DESCRIPTOR->markDismissed(Z)Z")
     }

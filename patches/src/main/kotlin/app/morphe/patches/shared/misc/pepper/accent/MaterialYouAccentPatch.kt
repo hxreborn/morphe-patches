@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.misc.pepper.accent
 
@@ -11,6 +14,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.extendWithLicensed
 import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedColorResourceTableExtensionPatch
 import app.morphe.patches.shared.misc.pepper.privacy.PepperApplicationOnCreateFingerprint
@@ -41,7 +45,7 @@ private val colorRoles = brandSurfaces +
 
 private val pepperAccentExtensionPatch = patch {
     dependsOn(sharedColorResourceTableExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch)
-    extendWith("extensions/hxreborn/pepper-accent.mpe")
+    extendWithLicensed("extensions/hxreborn/pepper-accent.mpe")
 }
 
 @Suppress("unused")

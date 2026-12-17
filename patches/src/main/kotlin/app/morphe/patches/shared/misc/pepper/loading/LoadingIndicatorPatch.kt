@@ -1,13 +1,16 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.misc.pepper.loading
 
+import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.Match
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
@@ -16,6 +19,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.extendWithLicensed
 import app.morphe.patches.shared.misc.extension.sharedLoadingIndicatorShapesExtensionPatch
 import app.morphe.patches.shared.misc.pepper.copyResourceVariant
 import app.morphe.patches.shared.misc.pepper.fillVariantStub
@@ -45,7 +49,7 @@ private const val GALLERY_PLACEHOLDER_LAYOUT = "row_thread_image_list_placeholde
 
 private val loadingIndicatorExtensionPatch = patch {
     dependsOn(sharedLoadingIndicatorShapesExtensionPatch)
-    extendWith("extensions/hxreborn/pepper-loading-indicator.mpe")
+    extendWithLicensed("extensions/hxreborn/pepper-loading-indicator.mpe")
 }
 
 @Suppress("unused")

@@ -1,3 +1,20 @@
+hxreborn NOTICE
+===============
+
+https://github.com/hxreborn/morphe-patches
+
+Additional term under GPLv3 Section 7(b), for code whose header points
+to this file:
+
+When conveying this material or modified versions of it:
+
+  1. Preserve the file headers and this NOTICE.
+
+  2. If the work has interactive user interfaces, the Appropriate
+     Legal Notices they display must include either the copyright
+     notice "© hxreborn", with or without a year, or the attribution
+     "Contains material by hxreborn".
+
 Morphe NOTICE
 =============
 
@@ -20,27 +37,88 @@ provided that such references:
 - Do not suggest authorship by the Morphe project; and
 - Appear only in a secondary or descriptive context, not as part of the product or project name.
 
-Third-party components
-======================
+Code ported from https://github.com/MorpheApp/morphe-patches comes with its NOTICE text,
+reproduced here as published:
 
-Apache License 2.0 (full text in third-party/licenses/Apache-2.0.txt, shipped in the bundle under
-META-INF/third-party/licenses/):
+----
 
-- aircompressor 0.27, https://github.com/airlift/aircompressor. Zstandard decompressor ported without
-  sun.misc.Unsafe, in patches/src/main/java/app/morphe/patches/shared/misc/jiagu/zstd/. Each file keeps its
-  Apache-2.0 header.
-- Material Symbols, https://github.com/google/material-design-icons, Copyright Google LLC. Icon path data in
-  patches/src/main/kotlin/app/morphe/patches/netanalyzer/shared/MaterialIcons.kt,
-  extensions/netanalyzer/src/main/java/app/hxreborn/extension/netanalyzer/ui/MaterialIcons.java, and
-  the Viber and TradingView settings drawables in patches/src/main/resources/viber/drawable/ and
-  patches/src/main/resources/tradingview/drawable/.
-- Material Components for Android, https://github.com/material-components/material-components-android,
-  Copyright 2024 The Android Open Source Project. The loading indicator animation and the MaterialShapes
-  outlines, morphed with androidx.graphics:graphics-shapes 1.0.1, in
-  extensions/proton/src/main/java/app/hxreborn/extension/proton/loading/LoadingIndicatorView.java and
-  LoadingIndicatorShapes.java. Each file keeps its Apache-2.0 header.
-- Gson, https://github.com/google/gson, Copyright 2008 Google Inc. Bundled in the .mpp.
-- PNGJ, http://hjg.com.ar/pngj/. Bundled in the .mpp. Its NOTICE:
+Morphe NOTICE
+
+https://github.com/MorpheApp/morphe-patches
+
+=============
+
+GPLv3 Section 7b: Preservation of User Notices
+
+All derivative works (source code and binaries) must include this
+NOTICE text and provide it to the software user.
+
+Portions of this software are provided "AS IS" by the Morphe software project.
+Any express or implied warranties, including the implied warranties of
+merchantability and fitness for a particular purpose, are disclaimed.
+
+
+GPLv3 Section 7c: Prohibiting Misrepresentation of Origin
+
+You are prohibited from misrepresenting the origin of the Program,
+and modified versions of the Program must be identified and marked in
+reasonable ways as different from the original version so as not to cause
+confusion regarding their origin.
+
+
+GPLv3 Section 7e: Declining Grant of Trademark Rights
+
+This License does not grant any rights or permission under trademark law
+to use the name "Morphe" or any of the Program's trade names, trademarks,
+service marks, or logos.
+
+----
+
+Credits
+=======
+
+Each entry reads "- Name (license), link", then one line the patches menu shows, then details.
+The patches menu builds its Third-party notices page from this list, so keep that shape.
+
+Ported code
+-----------
+
+Ported files keep the copyright and source lines in their headers.
+
+- MorpheApp/morphe-patches (GPLv3), https://github.com/MorpheApp/morphe-patches
+  GmsCore support, signature spoofing and the Proton Mail signature patch.
+  Their NOTICE text is reproduced above.
+- hoo-dles/morphe-patches (GPLv3), https://codeberg.org/hoodles/morphe-patches
+  Duolingo, iiec, Proton VPN and shared patches.
+- Quantro100/Morphe-patches (GPLv3), https://github.com/Quantro100/Morphe-patches
+  AliExpress patches.
+- rushiranpise/morphe-patches (GPLv3), https://github.com/rushiranpise/morphe-patches
+  MovieBox and Proton VPN patches.
+- mirbyte/morphe-patches (GPLv3), https://github.com/mirbyte/morphe-patches
+  TradingView brokers block, trading button and chart panel hooks.
+  In patches/src/main/kotlin/app/morphe/patches/tradingview/misc/brokers/.
+- kiraio-moe/Lain-Patches (GPLv3), https://github.com/kiraio-moe/Lain-Patches
+  iLovePDF patches.
+- Paresh-Maheshwari/paresh-patches (GPLv3), https://gitlab.com/Paresh-Maheshwari/paresh-patches
+  Proton VPN patches.
+- ByteEVM (GPLv3)
+  Proton Mail free accounts limit patch.
+- Aoife McCullough (GPLv3)
+  Proton Mail signature patch.
+- L-JINBIN/ApkSignatureKillerEx (no license stated), https://github.com/L-JINBIN/ApkSignatureKillerEx
+  Signature check in the shared signature spoofing extension.
+  extensions/shared/src/main/java/app/hxreborn/extension/shared/signature/SpoofSignature.java is
+  adapted from it.
+
+Libraries
+---------
+
+Apache-2.0 full text: third-party/licenses/Apache-2.0.txt, shipped in the bundle under
+META-INF/third-party/licenses/.
+
+- PNGJ (Apache-2.0), http://hjg.com.ar/pngj/
+  PNG reading and writing, bundled in the patches.
+  Its NOTICE:
 
     PNGJ : PNG image IO Java library
     Copyright 2009-2012 Hernán J. González
@@ -51,18 +129,46 @@ META-INF/third-party/licenses/):
     hgonzalez@gmail.com
     http://hjg.com.ar/
     http://stackexchange.com/users/103559/leonbloy
+- aircompressor 0.27 (Apache-2.0), https://github.com/airlift/aircompressor
+  Zstandard decompressor.
+  Ported without sun.misc.Unsafe in patches/src/main/java/app/morphe/patches/shared/misc/jiagu/zstd/.
+  Each file keeps its Apache-2.0 header.
+- Material Components for Android (Apache-2.0), https://github.com/material-components/material-components-android
+  Loading indicator animation and shapes.
+  Copyright 2024 The Android Open Source Project. Morphed with androidx.graphics:graphics-shapes
+  1.0.1 in extensions/shared/src/main/java/app/hxreborn/extension/shared/loading/. Each file keeps
+  its Apache-2.0 header.
+- Material Symbols (Apache-2.0), https://github.com/google/material-design-icons
+  Icons in Network Analyzer, Viber and TradingView.
+  Copyright Google LLC. Icon path data in
+  patches/src/main/kotlin/app/morphe/patches/netanalyzer/shared/MaterialIcons.kt,
+  extensions/netanalyzer/src/main/java/app/hxreborn/extension/netanalyzer/ui/MaterialIcons.java and
+  patches/src/main/resources/viber/drawable/ and patches/src/main/resources/tradingview/drawable/.
 
-SIL Open Font License 1.1 (full text in .github/assets/fonts/OFL.txt):
+Artwork
+-------
 
-- Fredoka, Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One). Subsets in
-  .github/assets/fonts/, used by the README banner generator.
+- GPLv3 logo by Christian Cadena (CC BY 3.0), https://www.gnu.org/graphics/license-logos.html
+  GPLv3 logo on the License page, recolored to match each app.
+  License: https://creativecommons.org/licenses/by/3.0/
 
-Code ported from other projects keeps the copyright and source lines in its file header:
+Ideas
+-----
 
-- MorpheApp/morphe-patches (GPLv3 with the NOTICE terms above): the GmsCore files, the shared
-  SpoofSignature extension and the Proton Mail signature patch.
-- mirbyte/morphe-patches, https://github.com/mirbyte/morphe-patches (GPLv3): the TradingView Explore
-  brokers block, More menu trading button and chart panel hooks in
-  patches/src/main/kotlin/app/morphe/patches/tradingview/misc/brokers/.
-- L-JINBIN/ApkSignatureKillerEx, https://github.com/L-JINBIN/ApkSignatureKillerEx: the signature check in
-  extensions/shared/src/main/java/app/hxreborn/extension/shared/signature/SpoofSignature.java is adapted from it.
+No code copied from these projects.
+
+- Deekseep by lllucccian (GPLv3), https://github.com/lllucccian/Deekseep
+  Ideas for the DeepSeek patches.
+
+Repository files
+================
+
+These files belong to the repository and are not part of the patches, so the patches menu does
+not list them.
+
+- Fredoka (OFL-1.1), https://github.com/hafontia/Fredoka-One
+  Font of the README banner.
+  Copyright 2016 The Fredoka Project Authors. Subsets in .github/assets/fonts/, full license text in
+  .github/assets/fonts/OFL.txt.
+- README pictures and icons: sources and credits in aqua/CREDITS.md on the assets branch,
+  https://github.com/hxreborn/morphe-patches/blob/assets/aqua/CREDITS.md

@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.misc.pepper.navigation
 
@@ -51,7 +54,7 @@ private const val VIEW_GROUP = "Landroid/view/ViewGroup;"
 private const val PREVIEW_LAYOUT = "hx_pepper_navigation_preview"
 private const val MAIN_LAYOUT = "activity_main_v2"
 private const val GLASS_MAIN_LAYOUT = "hx_pepper_activity_main_glass"
-private val SETTING_ICONS = FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "bottom_navigation", "tune")
+private val SETTING_ICONS = FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "bottom_navigation", "tune", "style")
 
 private val SETTING_STUBS = mapOf(
     "blurStrengthDp" to "$EXTENSION_CLASS->blurStrengthDp(Landroid/content/Context;)I",
@@ -62,7 +65,7 @@ private val SETTING_STUBS = mapOf(
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
-    description = "Shows the bottom tabs in a floating glass bar over the page. Blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
+    description = "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
     default = false,
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
@@ -81,6 +84,7 @@ val floatingNavigationBarPatch: Patch = patch(
             "$EXTENSION_CLASS->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;",
             "floating_navigation_bar_",
             "hx_pepper_ic_",
+            offersStyle = true,
         )
         copyResources(
             "pepper",

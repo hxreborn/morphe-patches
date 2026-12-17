@@ -1,15 +1,16 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.terabox.misc.gms
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefBy
-import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -71,11 +72,6 @@ val gmsCoreSupportPatch: Patch = patch(
                 return-void
             """,
         )
-    }
-
-    finalize {
-        val installedPackageName = document("AndroidManifest.xml").use { it.documentElement.getAttribute("package") }
-        if (installedPackageName != packageMetadata.packageName) return@finalize
         val settings = mutableClassDefBy(PATCH_SETTINGS_CLASS)
         settings.replaceStub(
             "hasGmsCoreSignIn", 1,

@@ -1,18 +1,27 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.castle.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.secshell.SecShellPayload
+import app.morphe.patches.shared.misc.baiduprotect.isBaiduProtectBuild
+import app.morphe.patches.shared.misc.baiduprotect.unpackBaiduProtectPatch
 import app.morphe.patches.shared.misc.secshell.editSecShellPayload
 import app.morphe.patches.shared.misc.secshell.secShellPayloadPatch
 import app.morphe.patches.shared.misc.smali.descriptor
+import com.android.tools.smali.dexlib2.iface.Field
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val AD_LOCATION_CLASS = "Lcom/gxgx/daqiandy/bean/AdsStateBean;"
@@ -23,18 +32,16 @@ private val AUTO_AD_CLASSES = listOf(
     "Lcom/secmtp/sdk/rewardvideo/api/ATRewardVideoAutoAd;",
 )
 
-private const val REWARD_FLOW_LOG = "maxAd====show======adType=="
-private const val REWARD_CLOSE_LOG = "self ads close"
+internal const val REWARD_FLOW_LOG = "maxAd====show======adType=="
+internal const val REWARD_CLOSE_LOG = "self ads close"
 
 private const val PLACEMENT_DISABLED = """
     sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
     return-object v0
 """
 
-private fun SecShellPayload.completeRewardedActions() {
-    val rewardFlow = methodUsingString(REWARD_FLOW_LOG)
-    val completions = referencesInMethodUsing(REWARD_CLOSE_LOG).filterIsInstance<MethodReference>()
-    val (listener, complete) = instanceFields(rewardFlow.definingClass)
+private fun completeRewardedActions(rewardFlow: MutableMethod, fields: List<Field>, completions: List<MethodReference>) {
+    val (listener, complete) = fields
         .firstNotNullOfOrNull { field ->
             completions.firstOrNull { it.definingClass == field.type }?.let { field to it }
         } ?: throw PatchException("No reward listener call in ${rewardFlow.definingClass}")
@@ -58,11 +65,32 @@ val removeAdsPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.CASTLE)
 
-    dependsOn(secShellPayloadPatch)
+    dependsOn(secShellPayloadPatch, unpackBaiduProtectPatch)
 
     execute {
+        if (isBaiduProtectBuild) {
+            completeRewardedActions(
+                RewardFlowFingerprint.method,
+                RewardFlowFingerprint.classDef.instanceFields.toList(),
+                RewardCloseFingerprint.originalMethod.instructions.mapNotNull { it.getReference<MethodReference>() },
+            )
+            AdLocationEnabledFingerprint.method.returnEarly(false)
+            AdPlacementStatusFingerprint.method.addInstructions(0, PLACEMENT_DISABLED)
+            mutableClassDefBy(AD_SDK_CLASS).methods.filter { it.name == "init" }.forEach { it.returnEarly() }
+            AUTO_AD_CLASSES.map(::mutableClassDefBy).forEach { autoAd ->
+                autoAd.methods.filter { it.name == "init" || it.name == "show" }.forEach { it.returnEarly() }
+                autoAd.methods.single { it.name == "isAdReady" }.returnEarly(false)
+            }
+            return@execute
+        }
+
         editSecShellPayload {
-            completeRewardedActions()
+            val rewardFlow = methodUsingString(REWARD_FLOW_LOG)
+            completeRewardedActions(
+                rewardFlow,
+                instanceFields(rewardFlow.definingClass),
+                referencesInMethodUsing(REWARD_CLOSE_LOG).filterIsInstance<MethodReference>(),
+            )
             method(AD_LOCATION_CLASS, "getEnable").returnEarly(false)
             replaceBody(AD_PLACEMENT_CLASS, "getStatus", registers = 2, smali = PLACEMENT_DISABLED)
             methods(AD_SDK_CLASS, "init").forEach { it.returnEarly() }

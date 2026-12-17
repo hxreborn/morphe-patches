@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.misc.proton
 
@@ -36,7 +39,7 @@ private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/
 private const val CONTEXT = "Landroid/content/Context;"
 private const val BAR_LAYOUT = "hx_proton_navigation_bar"
 private const val ICON_PREFIX = "hx_proton_ic_"
-private val SETTING_ICONS = FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "reset")
+private val SETTING_ICONS = FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "reset", "style")
 private const val PLACEHOLDER_REGISTERS = 18
 private const val SCRIM_VISIBLE_REGISTER = 3
 private const val STOCK_BAR_OFFSET_DP = 100_000f
@@ -88,6 +91,7 @@ internal fun installFloatingBar(defaultTabs: String, enabledByDefault: Boolean) 
         "$FLOATING_BAR_CLASS->preferences($CONTEXT)Landroid/content/SharedPreferences;",
         "floating_navigation_bar_",
         ICON_PREFIX,
+        offersStyle = true,
     )
     mutableClassDefBy(FLOATING_BAR_CLASS).apply {
         replaceStub(

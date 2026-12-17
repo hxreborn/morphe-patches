@@ -1,6 +1,9 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.patches.shared.misc.pepper.switches
 
@@ -16,6 +19,7 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.extendWithLicensed
 import app.morphe.patches.shared.misc.pepper.copyResourceVariant
 import app.morphe.patches.shared.misc.pepper.fillVariantStub
 import app.morphe.patches.shared.misc.pepper.initializeAtLaunch
@@ -47,7 +51,7 @@ private const val STOCK_STYLE = "Pepper.Switch"
 private const val MATERIAL_STYLE = "hx_pepper_switch_material3"
 
 private val materialSwitchesExtensionPatch = patch {
-    extendWith("extensions/hxreborn/pepper-material-switches.mpe")
+    extendWithLicensed("extensions/hxreborn/pepper-material-switches.mpe")
 }
 
 @Suppress("unused")

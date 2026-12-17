@@ -1,5 +1,6 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,9 +15,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
- * Additional term under GPLv3 Section 7(b): When conveying this material
- * or modified versions, preserve this notice and credit hxreborn for this
- * material in any Appropriate Legal Notices displayed by works containing it.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
  */
 package app.hxreborn.extension.shared.glass;
 
@@ -57,6 +57,8 @@ public class TabIndicatorTest {
     private static final long SETTLE_MS = 2000;
 
     private static final float PIXEL = 1f;
+
+    private static final int ACCENT_INK = Color.argb(0x3D, 0xD0, 0x40, 0x20);
 
     private static final RectF MIDDLE_TAB = new RectF(390f, 20f, 610f, 180f);
 
@@ -130,6 +132,26 @@ public class TabIndicatorTest {
         idleFor(SETTLE_MS);
         assertDrawn(MIDDLE_TAB);
         Assert.assertEquals(0f, this.indicator.pressProgress(), 0f);
+    }
+
+    @Test
+    public void inkSetterRepaintsThePillAtTheNewInk() {
+        this.indicator.slideTo(FIRST_TAB);
+        this.indicator.setInk(ACCENT_INK);
+        RecordingCanvas canvas = new RecordingCanvas();
+        this.indicator.draw(canvas);
+        Assert.assertEquals(ACCENT_INK, canvas.paint.getColor());
+        Assert.assertEquals(ACCENT_INK, this.indicator.ink());
+    }
+
+    @Test
+    public void inkSetterKeepsTheNewAlphaWhileDrawing() {
+        this.indicator.slideTo(FIRST_TAB);
+        this.indicator.setInk(Color.argb(0x3D, 0x12, 0x34, 0x56));
+        RecordingCanvas canvas = new RecordingCanvas();
+        this.indicator.draw(canvas);
+        Assert.assertEquals(0x3D, Color.alpha(canvas.paint.getColor()));
+        Assert.assertEquals(Color.rgb(0x12, 0x34, 0x56), canvas.paint.getColor() | Color.BLACK);
     }
 
     @Test
@@ -246,9 +268,12 @@ public class TabIndicatorTest {
 
         RectF pill;
 
+        Paint paint;
+
         @Override
         public void drawRoundRect(RectF bounds, float rx, float ry, Paint paint) {
             this.pill = new RectF(bounds);
+            this.paint = new Paint(paint);
         }
 
     }

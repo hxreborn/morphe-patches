@@ -1,5 +1,6 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,9 +15,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
- * Additional term under GPLv3 Section 7(b): When conveying this material
- * or modified versions, preserve this notice and credit hxreborn for this
- * material in any Appropriate Legal Notices displayed by works containing it.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
  */
 package app.hxreborn.extension.shared.glass;
 
@@ -68,7 +68,9 @@ final class TabIndicator implements TimeAnimator.TimeListener {
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-    private final int inkAlpha;
+    private int ink;
+
+    private int inkAlpha;
 
     private final RectF shown = new RectF();
 
@@ -96,8 +98,7 @@ final class TabIndicator implements TimeAnimator.TimeListener {
 
     TabIndicator(View host, int ink) {
         this.host = host;
-        this.paint.setColor(ink);
-        this.inkAlpha = Color.alpha(ink);
+        applyInk(ink);
         this.scale.jumpTo(1f);
         this.animator.setTimeListener(this);
     }
@@ -108,6 +109,21 @@ final class TabIndicator implements TimeAnimator.TimeListener {
 
     void setBarWidth(float barWidth) {
         this.barWidth = barWidth;
+    }
+
+    void setInk(int ink) {
+        applyInk(ink);
+        this.host.invalidate();
+    }
+
+    private void applyInk(int ink) {
+        this.ink = ink;
+        this.paint.setColor(ink);
+        this.inkAlpha = Color.alpha(ink);
+    }
+
+    int ink() {
+        return this.ink;
     }
 
     void setGrowsIntoLens(boolean growsIntoLens) {
