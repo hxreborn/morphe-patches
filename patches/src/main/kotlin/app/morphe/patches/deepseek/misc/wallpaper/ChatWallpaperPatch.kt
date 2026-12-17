@@ -101,7 +101,7 @@ val chatWallpaperPatch: Patch = patch(
         "Settings pages keep their solid color.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekWallpaperExtensionPatch, patchesSettingsPatch)
 
     execute {

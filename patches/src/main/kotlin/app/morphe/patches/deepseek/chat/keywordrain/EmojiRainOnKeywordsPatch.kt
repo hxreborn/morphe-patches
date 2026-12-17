@@ -36,7 +36,7 @@ val emojiRainOnKeywordsPatch: Patch = patch(
         "matched anywhere in the text and ignoring case. Does nothing until you add a keyword in the patches menu.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekKeywordRainExtensionPatch, patchesSettingsPatch)
 
     execute {

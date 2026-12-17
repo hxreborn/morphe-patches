@@ -754,6 +754,26 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "2.10.4", versionCode = 310, minSdk = 32)),
     )
 
+    val DSEEK = Compatibility(
+        name = "DSeek",
+        packageName = "com.deepseek.chat.nov",
+        apkFileType = DEEPSEEK.apkFileType,
+        appIconColor = DEEPSEEK.appIconColor,
+        signatures = setOf("4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"),
+        targets = listOf(AppTarget(version = "2.10.4", versionCode = 310, minSdk = 24)),
+    )
+
+    val DEEPSEEK_APPS = arrayOf(DEEPSEEK, DSEEK)
+
+    val DSEEK_ANY_VERSION = Compatibility(
+        name = DSEEK.name!!,
+        packageName = DSEEK.packageName!!,
+        apkFileType = DSEEK.apkFileType,
+        appIconColor = DSEEK.appIconColor,
+        signatures = DSEEK.signatures,
+        targets = listOf(AppTarget(version = null, minSdk = 24)),
+    )
+
     val DEEPSEEK_ANY_VERSION = Compatibility(
         name = DEEPSEEK.name!!,
         packageName = DEEPSEEK.packageName!!,

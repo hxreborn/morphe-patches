@@ -93,7 +93,7 @@ val spinHomeWhaleLogoPatch: Patch = patch(
         "Leaves the lying whale and model icons still.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekWhaleExtensionPatch, patchesSettingsPatch)
 
     execute {

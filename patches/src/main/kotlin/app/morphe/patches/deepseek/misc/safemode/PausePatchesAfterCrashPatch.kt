@@ -29,7 +29,7 @@ val pausePatchesAfterCrashPatch: Patch = patch(
         "last five minutes, then shows a Patches paused notice. Needs Android 11 or later.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekSafeModeExtensionPatch, patchesSettingsPatch)
 
     execute {

@@ -23,7 +23,7 @@ val copyReplyReasoningPatch: Patch = patch(
         "Copies the reasoning text. Shows a Copied toast below Android 13.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(messageMenuHookPatch, patchesSettingsPatch)
 
     execute {

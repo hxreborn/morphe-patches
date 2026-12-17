@@ -40,7 +40,7 @@ val loginScreenPatchesButtonPatch: Patch = patch(
         "before you log in. The button appears on that screen only.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(patchesSettingsPatch)
 
     execute {

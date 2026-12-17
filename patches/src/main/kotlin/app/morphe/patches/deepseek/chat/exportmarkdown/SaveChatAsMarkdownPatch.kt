@@ -37,7 +37,7 @@ val saveChatAsMarkdownFilePatch: Patch = patch(
         "Leaves out reasoning and attachments.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(messageMenuHookPatch, patchesSettingsPatch)
 
     execute {

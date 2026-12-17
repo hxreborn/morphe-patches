@@ -49,7 +49,7 @@ val messageDetailsPatch: Patch = patch(
         "with Copy and Close buttons.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(messageMenuHookPatch, patchesSettingsPatch)
 
     execute {

@@ -47,7 +47,7 @@ val chatBehaviorOptionsPatch: Patch = patch(
         "Every row follows the app's own value until you pick one.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekBehaviorExtensionPatch, patchesSettingsPatch)
 
     execute {

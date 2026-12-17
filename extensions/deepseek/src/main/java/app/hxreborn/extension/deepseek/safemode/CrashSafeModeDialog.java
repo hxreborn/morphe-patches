@@ -50,8 +50,9 @@ final class CrashSafeModeDialog extends ActivityCallbacksAdapter {
         this.dialog = new AlertDialog.Builder(activity, dialogTheme(activity))
             .setTitle(MenuStrings.text(activity, "hx_deepseek_safe_mode_title", "Patches paused"))
             .setMessage(MenuStrings.text(activity, "hx_deepseek_safe_mode_message",
-                    "DeepSeek closed unexpectedly a moment ago, so the hxreborn patch switches are paused "
-                            + "for this launch. Restart DeepSeek to turn them back on"))
+                    "%1$s closed unexpectedly a moment ago, so the hxreborn patch switches are paused "
+                            + "for this launch. Restart %1$s to turn them back on",
+                    activity.getApplicationInfo().loadLabel(activity.getPackageManager())))
             .setCancelable(false)
             .setPositiveButton(MenuStrings.text(activity, "hx_deepseek_safe_mode_button", "OK"),
                     (shown, which) -> this.application.unregisterActivityLifecycleCallbacks(this))

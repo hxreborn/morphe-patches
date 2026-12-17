@@ -48,7 +48,7 @@ val customAssistantAvatarPatch: Patch = patch(
         "and remove the picture. Off keeps the stock look.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekAvatarExtensionPatch, patchesSettingsPatch)
 
     execute {

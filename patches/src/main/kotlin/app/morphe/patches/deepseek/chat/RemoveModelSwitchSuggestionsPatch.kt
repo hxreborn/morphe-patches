@@ -22,7 +22,7 @@ val removeModelSwitchSuggestionsPatch: Patch = patch(
     name = "Remove model switch suggestions",
     description = "Removes banners that suggest switching to another model.",
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekChatExtensionPatch, patchesSettingsPatch)
 
     execute {

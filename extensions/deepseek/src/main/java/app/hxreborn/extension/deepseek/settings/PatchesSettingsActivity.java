@@ -530,7 +530,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected String restartMessage() {
-        return MenuStrings.text(this, "hx_deepseek_restart_message", "DeepSeek must restart to apply the change");
+        return MenuStrings.text(this, "hx_deepseek_restart_message", "%1$s must restart to apply the change",
+                getApplicationInfo().loadLabel(getPackageManager()));
     }
 
 }

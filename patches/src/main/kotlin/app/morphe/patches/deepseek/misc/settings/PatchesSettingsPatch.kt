@@ -169,7 +169,7 @@ internal val patchesSettingsPatch = patch {
     )
 
     execute {
-        addAboutRow(AppCompatibilities.DEEPSEEK)
+        addAboutRow(*AppCompatibilities.DEEPSEEK_APPS)
         mutableClassDefBy("${SETTINGS}MenuPalette;").replaceResourceIdStubs(
             ResourceType.COLOR,
             mapOf("accentColorId" to "primary"),

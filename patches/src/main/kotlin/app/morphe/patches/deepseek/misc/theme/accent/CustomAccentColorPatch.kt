@@ -29,7 +29,7 @@ val customAccentColorPatch: Patch = patch(
         "in light and dark mode.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekThemeExtensionPatch, patchesSettingsPatch)
 
     execute {

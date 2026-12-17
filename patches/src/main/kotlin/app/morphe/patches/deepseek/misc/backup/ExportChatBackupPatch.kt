@@ -27,7 +27,7 @@ val exportChatBackupPatch: Patch = patch(
         "Chats you have not opened on this device are not included.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekBackupExtensionPatch, patchesSettingsPatch)
 
     execute {

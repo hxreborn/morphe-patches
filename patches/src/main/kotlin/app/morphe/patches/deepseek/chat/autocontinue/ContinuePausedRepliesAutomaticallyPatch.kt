@@ -165,7 +165,7 @@ val continuePausedRepliesAutomaticallyPatch: Patch = patch(
         "Stopping a reply yourself still stops it.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekChatExtensionPatch, patchesSettingsPatch)
 
     execute {

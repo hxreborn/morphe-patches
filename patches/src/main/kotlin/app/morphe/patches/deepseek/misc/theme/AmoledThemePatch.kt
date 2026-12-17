@@ -134,7 +134,7 @@ val amoledThemePatch: Patch = patch(
         "switch controls only the chat and drawer pages.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekThemeExtensionPatch, patchesSettingsPatch, splashBackgroundPatch)
 
     execute {

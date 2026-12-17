@@ -80,7 +80,7 @@ private data class HostRow(
 )
 
 internal val messageMenuHookPatch: Patch = patch {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekMessageMenuExtensionPatch, patchesSettingsPatch)
 
     execute {

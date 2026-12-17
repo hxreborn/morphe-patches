@@ -44,7 +44,7 @@ val addCustomInstructionsToNewChatsPatch: Patch = patch(
         "Sends the stock message while the text is empty.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekInstructionsExtensionPatch, patchesSettingsPatch)
 
     execute {

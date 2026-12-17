@@ -31,6 +31,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowAlertDialog;
@@ -49,6 +50,19 @@ public final class CrashSafeModeDialogTest {
         AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
         Assert.assertNotNull(dialog);
         Assert.assertTrue(dialog.isShowing());
+    }
+
+    @Test
+    public void nameTheInstalledAppInTheNotice() {
+        Application application = RuntimeEnvironment.getApplication();
+        String label = application.getApplicationInfo().loadLabel(application.getPackageManager()).toString();
+        CrashSafeModeDialog.register(application);
+
+        Robolectric.buildActivity(Activity.class).setup();
+
+        String message = Shadows.shadowOf(ShadowAlertDialog.getLatestAlertDialog()).getMessage().toString();
+        Assert.assertTrue(message.startsWith(label + " closed unexpectedly"));
+        Assert.assertTrue(message.contains("Restart " + label + " to turn"));
     }
 
     @Test
