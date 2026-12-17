@@ -225,10 +225,11 @@ def gets_ping_reply(issue, comment):
 
 
 def answers_needs_info(issue, comment):
+    opened_by_maintainer = issue.get("author_association") in COLLABORATORS
     return (
         issue["state"] == "open"
         and any(label["name"] == "needs info" for label in issue.get("labels") or [])
-        and comment["user"]["login"] == issue["user"]["login"]
+        and (opened_by_maintainer or comment["user"]["login"] == issue["user"]["login"])
         and comment["user"]["type"] != "Bot"
         and comment["author_association"] not in COLLABORATORS
     )

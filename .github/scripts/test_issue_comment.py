@@ -592,6 +592,18 @@ ok = answers_needs_info(ISSUE_EVENT, COMMENT_EVENT)
 record(ok)
 print(f"{'ok  ' if ok else 'FAIL'} needs info: a contributor-association author counts as the reporter")
 
+MAINTAINER_ISSUE = {**ISSUE_EVENT, "user": {"login": "maintainer"}, "author_association": "OWNER"}
+OTHER_COMMENT = {"user": {"login": "asker", "type": "User"}, "author_association": "NONE"}
+OWNER_COMMENT = {"user": {"login": "maintainer", "type": "User"}, "author_association": "OWNER"}
+for name, issue, comment, expected in (
+    ("a reporter on an issue a maintainer opened answers", MAINTAINER_ISSUE, OTHER_COMMENT, True),
+    ("the maintainer on their own issue does not answer", MAINTAINER_ISSUE, OWNER_COMMENT, False),
+    ("another user on a reporter's issue does not answer", ISSUE_EVENT, OTHER_COMMENT, False),
+):
+    ok = answers_needs_info(issue, comment) == expected
+    record(ok)
+    print(f"{'ok  ' if ok else 'FAIL'} needs info: {name}")
+
 FAKE_DISCUSSION_GH = r'''#!/usr/bin/env python3
 import json, os, subprocess, sys
 
