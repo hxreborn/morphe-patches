@@ -1,3 +1,11 @@
+## [1.107.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.107.0-dev.2...v1.107.0-dev.3) (2026-12-17)
+
+### New Features
+
+* **Shared - Patches menu:** peek at previous page with back gesture ([720f312](https://github.com/hxreborn/morphe-patches/commit/720f31268b315319b5fcb05e9141cc0c61160ad7))
+* **Shared - Patches menu:** show scrollbar on About pages ([a260bb8](https://github.com/hxreborn/morphe-patches/commit/a260bb8ad2cb072ec387e6a1c3375e344720312c))
+* **Shared - Patches menu:** slide between pages with spring motion ([b57e38e](https://github.com/hxreborn/morphe-patches/commit/b57e38e42aa73c4a8a0ea7e7bde082bb782cbffd))
+
 ## [1.107.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.107.0-dev.1...v1.107.0-dev.2) (2026-12-17)
 
 ### New Features
