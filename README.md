@@ -389,13 +389,16 @@ use only**.
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/license.png" height="48" align="absmiddle" alt="License"> License
 
 hxreborn’s patches are licensed under the [GNU General Public License v3.0](LICENSE), with
-additional conditions under GPLv3 Section 7 inherited from Morphe:
+additional terms under GPLv3 Section 7:
 
-- **Attribution (7b):** all original notices and disclaimers are preserved.
-- **Name & branding (7c & 7e):** the **"Morphe"** name, logos, and trademarks are not used to
-  brand this project, which is a third-party bundle *for use with* Morphe.
+- **Attribution (7b):** keep the file headers and [NOTICE](NOTICE). Apps built with these patches
+  show "© hxreborn" or "Contains material by hxreborn" with their legal notices, as the patches
+  menu does under About › License.
+- **Morphe terms (7b, 7c & 7e):** code ported from Morphe keeps Morphe's notices, and the
+  **"Morphe"** name, logos and trademarks are not used to brand this project, which is a
+  third-party bundle *for use with* Morphe.
 
-See [NOTICE](NOTICE) for the full conditions.
+Ported code, libraries and the GPLv3 logo are credited in [NOTICE](NOTICE).
 
 Based on prior work by [ReVanced](https://github.com/ReVanced). Changes and their dates are
 recorded in the Git history.
