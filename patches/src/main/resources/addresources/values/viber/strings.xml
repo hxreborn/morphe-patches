@@ -38,6 +38,7 @@
   <string name="hx_patch_name_ignore_accents_in_contact_search">Ignore accents in contact search</string>
   <string name="hx_patch_name_keep_deleted_messages">Keep deleted messages</string>
   <string name="hx_patch_name_keep_edit_history">Keep edit history</string>
+  <string name="hx_patch_name_chat_backup_to_file">Chat backup to file</string>
   <string name="hx_patch_name_link_as_secondary_device">Link as secondary device</string>
   <string name="hx_patch_name_raise_folder_limit">Raise folder limit</string>
   <string name="hx_patch_name_remove_caller_id_prompts">Remove Caller ID prompts</string>
@@ -72,6 +73,7 @@
   <string name="hx_patch_description_ignore_accents_in_contact_search">Matches accented contact names when the search has no accents.</string>
   <string name="hx_patch_description_keep_deleted_messages">Keeps incoming messages the sender deleted for everyone and marks them as deleted. Wins over Remove deleted message notices for those messages.</string>
   <string name="hx_patch_description_keep_edit_history">Keeps earlier versions of messages that you or other people edit and adds Edit history to the message menu. Saves the versions on this device, outside Viber backups.</string>
+  <string name="hx_patch_description_chat_backup_to_file">Adds Back up chats and Restore chats to the patches menu. Saves messages to a file you choose and reads them back, without Google Drive.</string>
   <string name="hx_patch_description_link_as_secondary_device">Links to your main Viber phone.</string>
   <string name="hx_patch_description_raise_folder_limit">Allows up to 10 chat folders.</string>
   <string name="hx_patch_description_remove_caller_id_prompts">Removes Caller ID introduction sheets and the Calls tab banner.</string>
@@ -88,6 +90,17 @@
   <string name="hx_patch_description_unfiled_chats">Adds a folder tab for chats outside your custom folders.</string>
   <string name="hx_viber_edit_history_summary">Exports, imports or clears saved versions</string>
   <string name="hx_viber_edit_history_note">Local SQLite database, outside Viber backups. Export writes unencrypted JSON</string>
+  <string name="hx_viber_chat_backup_title">Back up chats</string>
+  <string name="hx_viber_chat_backup_summary">Saves messages to a file you choose</string>
+  <string name="hx_viber_chat_restore_title">Restore chats</string>
+  <string name="hx_viber_chat_restore_summary">Adds messages from a backup file</string>
+  <string name="hx_viber_chat_backup_started">Backing up chats</string>
+  <string name="hx_viber_chat_backup_saved">Chats saved to the file</string>
+  <string name="hx_viber_chat_backup_failed">Could not write the backup file</string>
+  <string name="hx_viber_chat_backup_busy">A backup or restore is already running</string>
+  <string name="hx_viber_chat_backup_unavailable">Open Chats, then try again</string>
+  <string name="hx_viber_chat_restore_started">Restoring chats</string>
+  <string name="hx_viber_chat_restore_failed">Could not read the backup file</string>
   <string name="hx_viber_tab_calls">Calls</string>
   <string name="hx_viber_tab_chatgpt">ChatGPT</string>
   <string name="hx_viber_tab_explore">Explore</string>

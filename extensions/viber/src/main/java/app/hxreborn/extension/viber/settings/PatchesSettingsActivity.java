@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Set;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.os.Bundle;
 import android.view.View;
@@ -164,6 +165,17 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     () -> openEditHistory(this));
             return;
         }
+        if (setting == PatchSetting.CHAT_BACKUP_TO_FILE) {
+            this.rows.actionRow(card, "hx_viber_ic_export",
+                    MenuStrings.text(this, "hx_viber_chat_backup_title", "Back up chats"),
+                    MenuStrings.text(this, "hx_viber_chat_backup_summary", "Saves messages to a file you choose"),
+                    () -> backUpChats(this));
+            this.rows.actionRow(card, "hx_viber_ic_import",
+                    MenuStrings.text(this, "hx_viber_chat_restore_title", "Restore chats"),
+                    MenuStrings.text(this, "hx_viber_chat_restore_summary", "Adds messages from a backup file"),
+                    () -> restoreChats(this));
+            return;
+        }
         if (setting == PatchSetting.HIDE_NAVIGATION_BUTTONS) {
             this.rows.choiceRow(card, setting.icon(), setting.title(this), setting.description(this),
                     setting(setting.key, setting.restartPolicy, PatchSettings::hiddenTabs),
@@ -208,6 +220,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void openEditHistory(PatchesSettingsActivityBase menu) {
+    }
+
+    private static void backUpChats(Activity activity) {
+    }
+
+    private static void restoreChats(Activity activity) {
     }
 
     @Override

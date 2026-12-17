@@ -38,6 +38,7 @@
   <string name="hx_patch_name_ignore_accents_in_contact_search">Търсене на контакти без ударения</string>
   <string name="hx_patch_name_keep_deleted_messages">Запазване на изтритите съобщения</string>
   <string name="hx_patch_name_keep_edit_history">Запазване на историята на редакциите</string>
+  <string name="hx_patch_name_chat_backup_to_file">Резервно копие на чатовете във файл</string>
   <string name="hx_patch_name_link_as_secondary_device">Свързване като второ устройство</string>
   <string name="hx_patch_name_raise_folder_limit">Увеличаване на лимита за папки</string>
   <string name="hx_patch_name_remove_caller_id_prompts">Премахване на подканите за Разпознаване на обаждането</string>
@@ -72,6 +73,7 @@
   <string name="hx_patch_description_ignore_accents_in_contact_search">Намира контакти с ударения или диакритика в името, когато търсенето е без тях.</string>
   <string name="hx_patch_description_keep_deleted_messages">Запазва входящите съобщения, които подателят е изтрил за всички, и ги маркира като изтрити. За тези съобщения има предимство пред \"Премахване на бележките за изтрити съобщения\".</string>
   <string name="hx_patch_description_keep_edit_history">Запазва по-ранните версии на съобщенията, които ти или други хора редактирате, и добавя \"История на редакциите\" в менюто на съобщението. Пази версиите на това устройство, извън резервните копия на Viber.</string>
+  <string name="hx_patch_description_chat_backup_to_file">Добавя \"Архивиране на чатовете\" и \"Възстановяване на чатовете\" в менюто с пачове. Записва съобщенията във файл по твой избор и ги чете обратно без Google Drive.</string>
   <string name="hx_patch_description_link_as_secondary_device">Свързва се с основния ти телефон с Viber.</string>
   <string name="hx_patch_description_raise_folder_limit">Позволява до 10 папки с чатове.</string>
   <string name="hx_patch_description_remove_caller_id_prompts">Премахва въвеждащите прозорци на Разпознаване на обаждането и банера в раздела Обаждания.</string>
@@ -88,6 +90,17 @@
   <string name="hx_patch_description_unfiled_chats">Добавя раздел с папка за чатовете извън твоите папки.</string>
   <string name="hx_viber_edit_history_summary">Експортира, импортира или изчиства запазените версии</string>
   <string name="hx_viber_edit_history_note">Локална SQLite база данни, извън резервните копия на Viber. Експортът записва некриптиран JSON</string>
+  <string name="hx_viber_chat_backup_title">Архивиране на чатовете</string>
+  <string name="hx_viber_chat_backup_summary">Записва съобщенията във файл по твой избор</string>
+  <string name="hx_viber_chat_restore_title">Възстановяване на чатовете</string>
+  <string name="hx_viber_chat_restore_summary">Добавя съобщенията от файл с резервно копие</string>
+  <string name="hx_viber_chat_backup_started">Архивиране на чатовете</string>
+  <string name="hx_viber_chat_backup_saved">Чатовете са записани във файла</string>
+  <string name="hx_viber_chat_backup_failed">Файлът с резервно копие не може да бъде записан</string>
+  <string name="hx_viber_chat_backup_busy">Вече тече архивиране или възстановяване</string>
+  <string name="hx_viber_chat_backup_unavailable">Отвори Чатове и опитай отново</string>
+  <string name="hx_viber_chat_restore_started">Възстановяване на чатовете</string>
+  <string name="hx_viber_chat_restore_failed">Файлът с резервно копие не може да бъде прочетен</string>
   <string name="hx_viber_tab_calls">Обаждания</string>
   <string name="hx_viber_tab_chatgpt">ChatGPT</string>
   <string name="hx_viber_tab_explore">Акценти</string>
