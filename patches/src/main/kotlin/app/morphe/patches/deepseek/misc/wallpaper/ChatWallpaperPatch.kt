@@ -95,10 +95,10 @@ private fun MutableMethod.hookColorParameter(site: String) {
 @Suppress("unused")
 val chatWallpaperPatch: Patch = patch(
     name = "Chat wallpaper",
-    description = "Shows a picture of your choice behind the chat and sign in pages. " +
+    description = "Shows a picture of your choice behind the chat and sign-in pages. " +
         "A visibility slider blends it with the page color and a fit row places it on the full screen, " +
         "the top half or the bottom half. On tablets the sidebar sits on the picture too. " +
-        "Settings pages keep their solid color.",
+        "In-app Settings pages keep their solid color.",
     default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)

@@ -130,8 +130,8 @@ private val splashBackgroundPatch = patch {
 val amoledThemePatch: Patch = patch(
     name = "AMOLED dark theme",
     description = "Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and " +
-        "leaves settings pages dark grey. The dark launch screen is black whatever the menu switch says, because the " +
-        "switch controls only the chat and drawer pages.",
+        "leaves in-app Settings pages dark grey. The dark launch screen is black whatever the menu switch says, " +
+        "because the switch controls only the chat and drawer pages.",
     default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
