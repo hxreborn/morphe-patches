@@ -25,9 +25,20 @@ import app.hxreborn.extension.deepseek.PatchSettings;
 @SuppressWarnings("unused")
 public final class AccentTheme {
 
+    private static final int ARGB_SHIFT = 32;
+
+    private static final long COLOR_SPACE_MASK = 0xFFFFFFFFL;
+
     private static volatile AccentPreset selected;
 
     private AccentTheme() {
+    }
+
+    public static long accentPacked(long packed) {
+        if ((packed & COLOR_SPACE_MASK) != 0) {
+            return packed;
+        }
+        return accent(packed >>> ARGB_SHIFT) << ARGB_SHIFT;
     }
 
     public static long accent(long argb) {

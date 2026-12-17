@@ -10,6 +10,7 @@ package app.morphe.patches.deepseek.chat.whale
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
@@ -52,9 +53,14 @@ internal object LoadingSpinnerFingerprint : Fingerprint(
             parameters = listOf("L", "F", "F", "L", "Ljava/lang/String;", "L", "I", "I"),
             returnType = "L",
         ),
-        fieldAccess(opcode = Opcode.IGET_OBJECT),
-        methodCall(name = "getValue"),
-        methodCall(definingClass = "Ljava/lang/Number;", name = "floatValue"),
-        methodCall(opcodes = listOf(Opcode.INVOKE_STATIC), parameters = listOf("L", "F"), returnType = "L"),
     ),
+)
+
+private const val ROTATE_LAYER_DEFAULTS = 0xFFEFF
+
+internal object RotateFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "L",
+    parameters = listOf("L", "F"),
+    filters = listOf(literal(ROTATE_LAYER_DEFAULTS)),
 )

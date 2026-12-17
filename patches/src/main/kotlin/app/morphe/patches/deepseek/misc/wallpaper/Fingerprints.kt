@@ -19,6 +19,8 @@ private const val PAGE_COLOR_TYPE = "J"
 
 private const val DRAWER_DIM_ALPHA = 0.2f
 
+internal const val SHADOW_COLOR = -0x100000000000000L
+
 private val backgroundModifierCall = methodCall(
     opcode = Opcode.INVOKE_STATIC,
     parameters = listOf("L", "J", "L"),
@@ -127,7 +129,7 @@ internal object ContentShadowFingerprint : Fingerprint(
             "com.deepseek.chat.ui.components.drawer.ContentScrim (ModalNavigationDrawer.kt:",
             StringComparisonType.STARTS_WITH,
         ),
-        fieldAccess(opcode = Opcode.SGET_WIDE, type = "J"),
+        literal(SHADOW_COLOR, listOf(Opcode.CONST_WIDE_HIGH16)),
     ),
 )
 

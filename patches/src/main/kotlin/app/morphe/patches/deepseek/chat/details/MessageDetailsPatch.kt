@@ -7,7 +7,6 @@
  */
 package app.morphe.patches.deepseek.chat.details
 
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -15,15 +14,13 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.deepseek.chat.menu.ICON_STUB_REGISTERS
 import app.morphe.patches.deepseek.chat.menu.MessageTextFingerprint
-import app.morphe.patches.deepseek.chat.menu.ROW_ICON_INDEX
 import app.morphe.patches.deepseek.chat.menu.messageMenuHookPatch
+import app.morphe.patches.deepseek.chat.menu.resourceIconSmali
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
 import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
-import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val MENU = "Lapp/hxreborn/extension/deepseek/chat/menu/"
@@ -99,23 +96,9 @@ private fun fillGetterStubs(messageType: String) {
 }
 
 private fun fillUsageIconStub() {
-    val match = UsageRowFingerprint
-    val (_, usageLabel, constructorCall) = match.instructionMatches
-    val iconLoad = match.method.getInstruction(usageLabel.index - 1)
-    if (iconLoad.opcode != Opcode.SGET_OBJECT) {
-        throw PatchException("Usage row label is not preceded by a static icon read: ${iconLoad.opcode}")
-    }
-    val icon = iconLoad.getReference<FieldReference>()!!
-    val constructor = constructorCall.instruction.getReference<MethodReference>()!!
-    if (constructor.parameterTypes.getOrNull(ROW_ICON_INDEX) != icon.type) {
-        throw PatchException("Usage row icon ${descriptor(icon)} is not the first constructor argument")
-    }
     mutableClassDefBy(DETAILS_ROW_CLASS).replaceStub(
         "usageIcon",
         ICON_STUB_REGISTERS,
-        """
-            sget-object v0, ${descriptor(icon)}
-            return-object v0
-        """,
+        resourceIconSmali(UsageRowFingerprint.method, UsageRowFingerprint.instructionMatches.last().index),
     )
 }

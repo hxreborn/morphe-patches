@@ -9,6 +9,8 @@ package app.morphe.patches.deepseek.misc.wallpaper
 
 import app.morphe.patcher.Match.InstructionMatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -30,6 +32,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val CHAT_WALLPAPER_CLASS = "Lapp/hxreborn/extension/deepseek/wallpaper/ChatWallpaper;"
@@ -159,15 +162,24 @@ val chatWallpaperPatch: Patch = patch(
                 move-result-wide v$inputRegister
             """,
         )
-        val shadow = ContentShadowFingerprint.match()
-        val shadowRegister = (shadow.instructionMatches[1].instruction as OneRegisterInstruction).registerA
-        shadow.method.addInstructions(
-            shadow.instructionMatches[1].index + 1,
-            """
-                invoke-static { v$shadowRegister, v${shadowRegister + 1} }, $TRANSPARENT_BACKGROUND_HOOK
-                move-result-wide v$shadowRegister
-            """,
-        )
+        val shadow = ContentShadowFingerprint.match().method
+        shadow.instructions.withIndex()
+            .filter { (_, instruction) ->
+                instruction.opcode == Opcode.CONST_WIDE_HIGH16 &&
+                    (instruction as WideLiteralInstruction).wideLiteral == SHADOW_COLOR
+            }
+            .map { it.index }
+            .asReversed()
+            .forEach { index ->
+                val register = shadow.getInstruction<OneRegisterInstruction>(index).registerA
+                shadow.addInstructions(
+                    index + 1,
+                    """
+                        invoke-static { v$register, v${register + 1} }, $TRANSPARENT_BACKGROUND_HOOK
+                        move-result-wide v$register
+                    """,
+                )
+            }
         val dim = DrawerContentDimFingerprint.match()
         val dimDraw = dim.instructionMatches.last()
         val dimCall = dimDraw.instruction as? RegisterRangeInstruction

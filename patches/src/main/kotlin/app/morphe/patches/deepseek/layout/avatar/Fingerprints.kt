@@ -89,7 +89,6 @@ internal object ContentScaleCropFingerprint : Fingerprint(
         literal(0),
         methodCall(
             name = "<init>",
-            parameters = listOf("I"),
             returnType = "V",
             opcode = Opcode.INVOKE_DIRECT,
             location = MatchAfterImmediately(),
