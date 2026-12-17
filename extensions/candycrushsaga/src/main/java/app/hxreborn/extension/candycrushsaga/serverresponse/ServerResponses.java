@@ -366,6 +366,9 @@ public final class ServerResponses {
 
     @SuppressWarnings("SizeReplaceableByIsEmpty")
     static String blockOffers(String config) throws JSONException {
+        if (config.isEmpty()) {
+            return config;
+        }
         JsonText states = JsonText.parse(config).fields.get("configuration_states");
         if (states == null) {
             return config;
