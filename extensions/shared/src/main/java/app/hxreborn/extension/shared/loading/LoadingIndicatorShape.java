@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2024 The Android Open Source Project
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
  * SPDX-License-Identifier: Apache-2.0
  *
  * Adapted from material-components/material-components-android:

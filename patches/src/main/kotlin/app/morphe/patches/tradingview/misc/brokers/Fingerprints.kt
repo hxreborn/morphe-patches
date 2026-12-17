@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 hxreborn
+ * Copyright © 2026 hxreborn
  * Copyright (C) 2026 mirbyte, https://github.com/mirbyte/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *

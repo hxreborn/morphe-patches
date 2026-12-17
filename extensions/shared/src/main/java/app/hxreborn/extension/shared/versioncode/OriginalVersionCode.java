@@ -1,24 +1,22 @@
 /*
- * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/2470
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
+ * SPDX-License-Identifier: GPL-3.0-only
  *
- * File-Specific License Notice (GPLv3 Section 7 Terms)
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
  *
- * This file is part of the Morphe project and is licensed under
- * the GNU General Public License version 3 (GPLv3), with the Additional
- * Terms under Section 7 described in the LICENSE file.
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
  *
- * https://www.gnu.org/licenses/gpl-3.0.html
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
- * Section 7b: Notice Preservation
- * -------------------------------
- * This entire comment block must be preserved in all copies,
- * distributions, and derivative works of this file, in both
- * original and modified source forms.
- *
- * Portions of this software are provided "AS IS" by the Morphe software project.
- * Any express or implied warranties, including the implied warranties of
- * merchantability and fitness for a particular purpose, are disclaimed.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
  */
 package app.hxreborn.extension.shared.versioncode;
 

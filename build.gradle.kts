@@ -17,9 +17,14 @@ spotless {
     }
 
     java {
-        target("extensions/**/*.java")
+        target("extensions/**/*.java", "patches/src/tools/**/*.java")
         targetExclude(*excludedFromHeaders)
         licenseHeaderFile("spotless/copyright-java.txt", "package ")
+    }
+
+    format("javaDefaultPackage") {
+        target("extensions/gstarmc/src/main/java/Boot.java")
+        licenseHeaderFile("spotless/copyright-java.txt", "import ")
     }
 }
 
