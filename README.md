@@ -382,8 +382,8 @@ use only**.
 - **No affiliation.** This project is not affiliated with, endorsed by or connected to Google,
   Morphe, ReVanced or any app developer. All trademarks belong to their respective owners
 - **Takedown requests.** If you are a rights holder and believe something here infringes your
-  rights, open an issue naming the exact file or patch and describing the concern. It will be
-  reviewed promptly and in good faith
+  rights, open an issue or email [hxreborn@duck.com](mailto:hxreborn@duck.com) naming the exact
+  file or patch and describing the concern. It will be reviewed promptly and in good faith
 
 &nbsp;
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/license.png" height="48" align="absmiddle" alt="License"> License
