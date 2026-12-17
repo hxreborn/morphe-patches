@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""python3 changelog_app_lines.py <CHANGELOG.md> <patches-list.json> <patches.mpp>"""
+
+import json
+import re
+import sys
+import zipfile
+from itertools import groupby
+from pathlib import Path
+
+from update_report import join_names
+from versions import app_names
+
+GROUPED_ENTRY = re.compile(r"^\* \*\*(.+?)(?: - (.+?))?:\*\* ")
+RELEASE_HEADING = re.compile(r"^#{1,2} \[")
+CHANGELOG_SCOPES_FILE = "changelog-scopes.tsv"
+SHARED_GROUP = "Shared"
+FAMILY_KIND = "family"
+APPS_PREFIX = "  * "
+
+
+class ChangelogGroups:
+
+    def __init__(self, patches_list, changelog_scopes):
+        self.patches_list = patches_list
+        self.scope_packages = {}
+        self.family_packages = {}
+        for patch in patches_list["patches"]:
+            for package in patch.get("compatiblePackages") or []:
+                self.scope_packages.setdefault(patch["name"], set()).add(package["packageName"])
+        for row in changelog_scopes.splitlines():
+            kind, name, package = row.split("\t")
+            rows = self.family_packages if kind == FAMILY_KIND else self.scope_packages
+            rows.setdefault(name, set()).add(package)
+
+    def entry(self, line):
+        match = GROUPED_ENTRY.match(line)
+        if match and (match.group(1) == SHARED_GROUP or match.group(1) in self.family_packages):
+            return match.groups()
+        return None, None
+
+    def group_packages(self, group, scope):
+        if scope is None:
+            return self.family_packages.get(group, set())
+        packages = self.scope_packages.get(scope, set())
+        return packages if group == SHARED_GROUP else packages & self.family_packages[group]
+
+    def apps_line(self, group, packages):
+        names = sorted(app_names(self.patches_list, packages) - {group}, key=str.casefold)
+        return APPS_PREFIX + join_names(names) if names else None
+
+
+def add_app_lines(changelog, groups):
+    lines = changelog.split("\n")
+    end = next((index for index, line in enumerate(lines) if index > 0 and RELEASE_HEADING.match(line)), len(lines))
+    section = lines[:end]
+    annotated = []
+    unmatched_scopes = []
+    position = 0
+    for group, run in groupby(section, key=lambda line: groups.entry(line)[0]):
+        run = list(run)
+        annotated += run
+        position += len(run)
+        if group is None:
+            continue
+        run_packages = set()
+        for line in run:
+            scope = groups.entry(line)[1]
+            scope_packages = groups.group_packages(group, scope)
+            if not scope_packages:
+                unmatched_scopes.append(" - ".join(filter(None, (group, scope))))
+            run_packages |= scope_packages
+        apps_line = groups.apps_line(group, run_packages)
+        following = section[position] if position < len(section) else ""
+        if apps_line and following != apps_line:
+            annotated.append(apps_line)
+    return "\n".join(annotated + lines[end:]), unmatched_scopes
+
+
+if __name__ == "__main__":
+    changelog_path, list_path, bundle_path = (Path(path) for path in sys.argv[1:4])
+    with zipfile.ZipFile(bundle_path) as bundle:
+        changelog_scopes = bundle.read(CHANGELOG_SCOPES_FILE).decode("utf-8")
+    groups = ChangelogGroups(json.loads(list_path.read_text(encoding="utf-8")), changelog_scopes)
+    changelog, unmatched_scopes = add_app_lines(changelog_path.read_text(encoding="utf-8"), groups)
+    changelog_path.write_text(changelog, encoding="utf-8")
+    for scope in unmatched_scopes:
+        print(f"Changelog scope {scope} matches no app, so its apps line leaves it out", file=sys.stderr)

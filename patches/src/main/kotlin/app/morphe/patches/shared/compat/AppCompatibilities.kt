@@ -2301,6 +2301,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val PROTON_APPS = arrayOf(
+        PROTON_AUTHENTICATOR,
+        PROTON_MAIL,
+        PROTON_PASS,
+        PROTON_PASS_FDROID,
+        PROTON_VPN,
+        PROTON_VPN_FDROID,
+    )
+
     val PSIPHON = Compatibility(
         name = "Psiphon",
         packageName = "com.psiphon3.subscription",
@@ -2434,6 +2443,8 @@ internal object AppCompatibilities {
         signatures = setOf("3d2114ecae1f36d6d88f42780131848f9b50a7645b9e7daa72c6d65e32988123"),
         targets = listOf(AppTarget(version = "Alpha 375", versionCode = 10375, minSdk = 21)),
     )
+
+    val REDREADER_APPS = arrayOf(REDREADER, REDREADER_ALPHA)
 
     val READERA = Compatibility(
         name = "ReadEra",

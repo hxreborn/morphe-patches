@@ -154,6 +154,21 @@ public class NewChangesCollectorTest {
     }
 
     @Test
+    public void appsLineUnderASharedEntryAddsNoChange() throws IOException {
+        String text = changelog("## [1.2.0](x) (d)", "", "### New Features", "",
+                entry("Shared - Patches menu", "slide between pages", "abc1234"),
+                "  * Mail and Pepper");
+        CheckScope checkScope = new CheckScope("1.1.0", Collections.singletonList("Mail"),
+                Collections.singletonList("Shared"), Collections.singleton("Patches menu"), true);
+
+        List<ChangeEntry> changes = read(text, "1.1.0", "1.2.0", checkScope);
+
+        Assert.assertEquals(1, changes.size());
+        Assert.assertEquals("Patches menu", changes.get(0).scope);
+        Assert.assertEquals("Slide between pages", changes.get(0).text);
+    }
+
+    @Test
     public void multiScopeLineMatchesThroughAnyScope() throws IOException {
         String text = changelog("## [1.2.0](x) (d)", "", "### Bug Fixes", "",
                 entry("Pepper - Menu, Mail - Menu", "align rows", "abc1234"));

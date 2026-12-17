@@ -10,9 +10,9 @@ package app.morphe.patches.shared.misc.patchesmenu
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patches.BundlePatches
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.proton.PROTON_SCOPE
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 private const val MAIL_PACKAGE = "ch.protonmail.android"
@@ -63,7 +63,7 @@ internal class PatchCatalogTest {
         assertEquals(12, catalog.size)
         assertTrue(catalog.all { (_, description) -> description.isNotBlank() })
         assertEquals(listOf("Proton Mail"), changelogScopes(AppCompatibilities.PROTON_MAIL))
-        assertEquals(listOf("Shared", "Proton"), familyScopes(PROTON_SCOPE))
+        assertEquals(listOf("Shared", "Proton"), familyScopes(changelogFamily(MAIL_PACKAGE)))
     }
 
     @Test
@@ -96,6 +96,52 @@ internal class PatchCatalogTest {
     fun `utorrent also reads the torrent menus changelog scope`() {
         assertEquals(listOf("µTorrent", "Torrent menus"), changelogScopes(AppCompatibilities.UTORRENT))
     }
+
+    @Test
+    fun `patches menu scope lists the apps that carry the menu`() {
+        // when
+        val packages = changelogScopeRows("scope", PATCHES_MENU_SCOPE)
+
+        // then
+        assertTrue(MAIL_PACKAGE in packages)
+        assertTrue(AppCompatibilities.HIDDEN_SETTINGS.packageName in packages)
+        assertTrue(AppCompatibilities.PERPLEXITY.packageName !in packages)
+    }
+
+    @Test
+    fun `hosted components scope lists the apps that load the hosted components payload`() {
+        // when
+        val packages = changelogScopeRows("scope", "Hosted components")
+
+        // then
+        assertTrue(AppCompatibilities.ATHAN.packageName in packages)
+        assertTrue(AppCompatibilities.PERPLEXITY.packageName !in packages)
+    }
+
+    @Test
+    fun `family rows list every app of the pepper and proton families`() {
+        // when
+        val pepper = changelogScopeRows("family", "Pepper")
+        val proton = changelogScopeRows("family", PROTON_SCOPE)
+
+        // then
+        assertEquals(AppCompatibilities.PEPPER_APPS.mapNotNull { it.packageName }.toSet(), pepper)
+        assertEquals(AppCompatibilities.PROTON_APPS.mapNotNull { it.packageName }.toSet(), proton)
+    }
+
+    @Test
+    fun `family of an app outside every family is null`() {
+        // when
+        val family = changelogFamily(AppCompatibilities.PERPLEXITY.packageName!!)
+
+        // then
+        assertNull(family)
+        assertEquals(listOf("Shared"), familyScopes(family))
+    }
+
+    private fun changelogScopeRows(kind: String, name: String) =
+        PatchCatalogTest::class.java.getResourceAsStream("/changelog-scopes.tsv")!!.bufferedReader().readLines()
+            .map { it.split("\t") }.filter { it[0] == kind && it[1] == name }.map { it[2] }.toSet()
 
     @Test
     fun `catalog lines of other packages and blank names are skipped`() {

@@ -17,7 +17,6 @@ import app.morphe.patches.protonvpn.misc.anchors.resourceFieldsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.proton.SettingsRowIcon
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
-import app.morphe.patches.shared.misc.proton.PROTON_SCOPE
 import app.morphe.patches.shared.misc.proton.addSettingsRowMethod
 import app.morphe.patches.shared.misc.proton.attachPatchContext
 import app.morphe.patches.shared.misc.proton.injectAppCompatDefaultNightMode
@@ -68,7 +67,7 @@ internal val patchesSettingsPatch = patch {
     dependsOn(resourceFieldsPatch, patchesSettingsActivityPatch("@style/ProtonTheme.Vpn.Mobile", HOST_ACTIVITY, VPN_SETTINGS_CLASS))
     execute {
         attachPatchContext(APPLICATION_CLASS)
-        addAboutRow(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID, family = PROTON_SCOPE)
+        addAboutRow(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)
         try {
             injectAppCompatDefaultNightMode()
             addPatchesSettingsRow()

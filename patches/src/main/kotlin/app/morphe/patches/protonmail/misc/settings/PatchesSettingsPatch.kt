@@ -23,7 +23,6 @@ import app.morphe.patches.shared.misc.proton.SETTINGS_ROW_TITLE
 import app.morphe.patches.shared.misc.proton.injectAppCompatDefaultNightMode
 import app.morphe.patches.shared.misc.proton.literalWrittenTo
 import app.morphe.patches.shared.misc.proton.MAIL_SETTINGS_CLASS
-import app.morphe.patches.shared.misc.proton.PROTON_SCOPE
 import app.morphe.patches.shared.misc.proton.patchesSettingsActivityPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.util.indexOfFirstInstructionOrThrow
@@ -83,7 +82,7 @@ internal val patchesSettingsPatch = patch {
 
     execute {
         injectAppCompatDefaultNightMode()
-        addAboutRow(AppCompatibilities.PROTON_MAIL, family = PROTON_SCOPE)
+        addAboutRow(AppCompatibilities.PROTON_MAIL)
 
         val iconId = resourceId(ResourceType.DRAWABLE, "ic_proton_wrench")
 
