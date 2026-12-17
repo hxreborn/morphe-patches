@@ -27,6 +27,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.util.TypedValue;
@@ -61,6 +62,14 @@ public abstract class SettingsStyle {
     public static final int SCROLL_FADE_EDGE_DP = 24;
 
     public static final int BACK_TOUCH_TARGET_DP = 48;
+
+    private static final int SCROLLBAR_WIDTH_DP = 4;
+
+    private static final int SCROLLBAR_END_INSET_DP = 2;
+
+    private static final int SCROLLBAR_THUMB_ALPHA = 0x99;
+
+    private static final int SCROLLBAR_FADE_DELAY_MS = 1000;
 
     private static final int APP_BAR_START_PADDING_DP = 4;
 
@@ -187,6 +196,19 @@ public abstract class SettingsStyle {
     public void fadeScrollEdges(ScrollView scroll) {
         scroll.setVerticalFadingEdgeEnabled(true);
         scroll.setFadingEdgeLength(dp(SCROLL_FADE_EDGE_DP));
+    }
+
+    public void showScrollbar(ScrollView scroll) {
+        scroll.setVerticalScrollBarEnabled(true);
+        scroll.setScrollBarDefaultDelayBeforeFade(SCROLLBAR_FADE_DELAY_MS);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return;
+        }
+        GradientDrawable thumb = new GradientDrawable();
+        thumb.setColor(colorWithAlpha(this.secondaryText, SCROLLBAR_THUMB_ALPHA));
+        thumb.setCornerRadius(dp(SCROLLBAR_WIDTH_DP));
+        scroll.setScrollBarSize(dp(SCROLLBAR_WIDTH_DP + SCROLLBAR_END_INSET_DP));
+        scroll.setVerticalScrollbarThumbDrawable(new InsetDrawable(thumb, 0, 0, dp(SCROLLBAR_END_INSET_DP), 0));
     }
 
     public TextView text(String value, float sizeSp, int color, Typeface typeface) {

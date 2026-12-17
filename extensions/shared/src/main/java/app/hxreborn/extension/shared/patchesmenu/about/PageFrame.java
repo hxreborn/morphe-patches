@@ -47,6 +47,7 @@ final class PageFrame {
     private static ScrollView scrollOf(AboutHost host, View content) {
         ScrollView scroll = new ScrollView(host.activity());
         host.style().fadeScrollEdges(scroll);
+        host.style().showScrollbar(scroll);
         scroll.addView(content,
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return scroll;
