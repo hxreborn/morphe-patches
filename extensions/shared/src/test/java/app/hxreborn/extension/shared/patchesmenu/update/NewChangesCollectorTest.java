@@ -218,6 +218,17 @@ public class NewChangesCollectorTest {
     }
 
     @Test
+    public void refsPartIsDroppedFromTheText() throws IOException {
+        String text = changelog("## [1.2.0](x) (d)", "", "### Bug Fixes", "",
+                entry("Mail - Menu", "align rows", "abc1234") + ", refs [#12](" + REPOSITORY + "/issues/12)");
+
+        List<ChangeEntry> changes = read(text, "1.1.0", "1.2.0", checkScope("Mail"));
+
+        Assert.assertEquals("Menu", changes.get(0).scope);
+        Assert.assertEquals("Align rows", changes.get(0).text);
+    }
+
+    @Test
     public void entryWithoutScopeNeverMatches() throws IOException {
         String text = changelog("## [1.2.0](x) (d)", "", "### Bug Fixes", "",
                 "* leave unselected Mail patches alone ([abc1234](" + REPOSITORY + "/commit/abc1234" + SHA_PADDING

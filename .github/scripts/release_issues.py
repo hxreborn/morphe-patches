@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from closed_issues import closing_subjects
+from closed_issues import REFERENCING, issue_subjects
 from versions import targets, tracked_version
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "actions" / "triage"))
@@ -37,9 +37,13 @@ def tag_targets(tag):
     return targets(json.loads(subprocess.check_output(["git", "show", f"{tag}:patches-list.json"], text=True)))
 
 
+def release_link(repo, tag):
+    return f"[{tag}](https://github.com/{repo}/releases/tag/{tag})"
+
+
 def release_comment(issue, subjects, repo, tag):
     url = f"https://github.com/{repo}"
-    link = f"[{tag}]({url}/releases/tag/{tag})"
+    link = release_link(repo, tag)
     labels = issue["labels"]
     if "-dev." in tag:
         return (f"The change has been added in the pre-release {link}. Please try it and reply whether it works. "
@@ -71,23 +75,33 @@ def release_comment(issue, subjects, repo, tag):
     return f"The change is {stable}{thanks}"
 
 
+def reference_comment(repo, tag):
+    link = release_link(repo, tag)
+    if "-dev." in tag:
+        return (f"A change for this issue has been added in the pre-release {link}. "
+                "Please try it and reply whether it works.")
+    return f"A change for this issue is available in the stable release {link}."
+
+
 def already_notified(repo, number, tag):
     comments = subprocess.check_output([
         "gh", "api", "--paginate", f"repos/{repo}/issues/{number}/comments",
         "--jq", '.[] | select(.user.login == "github-actions[bot]") | .body | @json',
     ], text=True)
-    link = f"release [{tag}](https://github.com/{repo}/releases/tag/{tag})"
+    link = f"release {release_link(repo, tag)}"
     return any(link in json.loads(line) for line in comments.splitlines())
+
+
+def change_issue(repo, tag, number, apply, command, *args, body=None):
+    print(f"{command} #{number} {' '.join(args)} ({tag})", flush=True)
+    if apply:
+        subprocess.run(["gh", "issue", command, str(number), "--repo", repo, *args], input=body, text=True, check=True)
 
 
 def update_issue(repo, tag, issue, subjects, apply):
     number = issue["number"]
     labelled = PRERELEASE_LABEL in issue["labels"]
-
-    def change(command, *args, body=None):
-        print(f"{command} #{number} {' '.join(args)} ({tag})", flush=True)
-        if apply:
-            subprocess.run(["gh", "issue", command, str(number), "--repo", repo, *args], input=body, text=True, check=True)
+    change = functools.partial(change_issue, repo, tag, number, apply)
 
     if not already_notified(repo, number, tag):
         change("comment", "--body-file", "-", body=release_comment(issue, subjects, repo, tag))
@@ -103,11 +117,13 @@ def update_issue(repo, tag, issue, subjects, apply):
 
 def reconcile(repo, previous, tag, apply=False):
     prerelease = "-dev." in tag
-    recent = closing_subjects(repo, f"{previous}..{tag}" if previous else tag)
+    revisions = f"{previous}..{tag}" if previous else tag
+    recent = issue_subjects(repo, revisions)
+    referenced = issue_subjects(repo, revisions, REFERENCING)
     backlog = {}
     if previous and not prerelease:
-        backlog = closing_subjects(repo, tag)
-        for number in closing_subjects(repo, f"{tag}..refs/remotes/origin/dev"):
+        backlog = issue_subjects(repo, tag)
+        for number in issue_subjects(repo, f"{tag}..refs/remotes/origin/dev"):
             backlog.pop(number, None)
     failed = []
     closing = []
@@ -116,12 +132,14 @@ def reconcile(repo, previous, tag, apply=False):
         subjects = recent.get(number)
         if not subjects and not prerelease and PRERELEASE_LABEL in issue["labels"]:
             subjects = backlog.get(number)
-        if not subjects or (prerelease and issue["state"] != "OPEN"):
-            continue
-        if not prerelease and issue["state"] == "OPEN":
-            closing.append(number)
         try:
-            update_issue(repo, tag, issue, subjects, apply)
+            if subjects and not (prerelease and issue["state"] != "OPEN"):
+                if not prerelease and issue["state"] == "OPEN":
+                    closing.append(number)
+                update_issue(repo, tag, issue, subjects, apply)
+            elif not subjects and number in referenced and issue["state"] == "OPEN" \
+                    and not already_notified(repo, number, tag):
+                change_issue(repo, tag, number, apply, "comment", "--body-file", "-", body=reference_comment(repo, tag))
         except subprocess.CalledProcessError:
             failed.append(str(number))
     if failed:
