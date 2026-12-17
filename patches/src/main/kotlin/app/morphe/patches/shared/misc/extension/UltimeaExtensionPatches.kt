@@ -12,10 +12,10 @@ import app.morphe.patcher.patch.patch
 
 internal val ultimeaSettingsExtensionPatch = patch {
     dependsOn(sharedActivityCallbacksAdapterExtensionPatch, sharedPatchesMenuExtensionPatch, sharedHostedComponentsExtensionPatch)
-    extendWith("extensions/hxreborn/ultimea-settings.mpe")
+    extendWithLicensed("extensions/hxreborn/ultimea-settings.mpe")
 }
 
 internal val ultimeaDarkThemeExtensionPatch = patch {
     dependsOn(ultimeaSettingsExtensionPatch)
-    extendWith("extensions/hxreborn/ultimea-dark-theme.mpe")
+    extendWithLicensed("extensions/hxreborn/ultimea-dark-theme.mpe")
 }

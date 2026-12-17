@@ -11,13 +11,14 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.extendWithLicensed
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 
 private const val EXACT_TIME = "Lapp/hxreborn/extension/pepper/time/ExactTime;"
 
 private val exactTimesExtensionPatch = patch {
-    extendWith("extensions/hxreborn/pepper-exact-times.mpe")
+    extendWithLicensed("extensions/hxreborn/pepper-exact-times.mpe")
 }
 
 @Suppress("unused")

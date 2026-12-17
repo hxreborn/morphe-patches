@@ -11,13 +11,13 @@ import app.morphe.patcher.patch.patch
 
 
 internal val imoGmsCoreSupportExtensionPatch = patch {
-    extendWith("extensions/hxreborn/imo-gms-core-support.mpe")
+    extendWithLicensed("extensions/hxreborn/imo-gms-core-support.mpe")
 }
 
 internal val imoHideVoiceClubTabExtensionPatch = patch {
-    extendWith("extensions/hxreborn/imo-hide-voice-club-tab.mpe")
+    extendWithLicensed("extensions/hxreborn/imo-hide-voice-club-tab.mpe")
 }
 
 internal val imoSendLongMessagesExtensionPatch = patch {
-    extendWith("extensions/hxreborn/imo-send-long-messages.mpe")
+    extendWithLicensed("extensions/hxreborn/imo-send-long-messages.mpe")
 }

@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val quranifyUnlockPremiumExtensionPatch = patch {
-    extendWith("extensions/hxreborn/quranify-unlock-premium.mpe")
+    extendWithLicensed("extensions/hxreborn/quranify-unlock-premium.mpe")
 }

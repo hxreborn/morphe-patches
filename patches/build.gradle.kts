@@ -78,6 +78,10 @@ sourceSets.main {
 }
 
 tasks {
+    processResources {
+        from(rootProject.files("LICENSE", "NOTICE", "third-party/licenses/Apache-2.0.txt")) { into("hxreborn/license") }
+    }
+
     jar {
         exclude("ar/com/hjg/pngj/pixels/ImageLine*.class")
         exclude(

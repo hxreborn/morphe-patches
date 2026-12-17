@@ -12,7 +12,7 @@ import app.morphe.patcher.patch.patch
 
 internal val lumoUnlockPremiumExtensionPatch = patch {
     dependsOn(morpheLibraryCoreExtensionPatch)
-    extendWith("extensions/hxreborn/lumo-unlock-premium.mpe")
+    extendWithLicensed("extensions/hxreborn/lumo-unlock-premium.mpe")
 }
 
 internal val lumoFixInputSpacingExtensionPatch =

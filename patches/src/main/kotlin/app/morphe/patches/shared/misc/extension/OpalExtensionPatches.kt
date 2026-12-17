@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val opalSkipSignInExtensionPatch = patch {
-    extendWith("extensions/hxreborn/opal-skip-sign-in.mpe")
+    extendWithLicensed("extensions/hxreborn/opal-skip-sign-in.mpe")
 }

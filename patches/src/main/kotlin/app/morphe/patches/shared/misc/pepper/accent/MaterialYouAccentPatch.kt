@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.extendWithLicensed
 import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedColorResourceTableExtensionPatch
 import app.morphe.patches.shared.misc.pepper.privacy.PepperApplicationOnCreateFingerprint
@@ -44,7 +45,7 @@ private val colorRoles = brandSurfaces +
 
 private val pepperAccentExtensionPatch = patch {
     dependsOn(sharedColorResourceTableExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch)
-    extendWith("extensions/hxreborn/pepper-accent.mpe")
+    extendWithLicensed("extensions/hxreborn/pepper-accent.mpe")
 }
 
 @Suppress("unused")

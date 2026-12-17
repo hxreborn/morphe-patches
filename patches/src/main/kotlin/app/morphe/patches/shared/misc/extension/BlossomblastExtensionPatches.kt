@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val blossomblastGameModifiersExtensionPatch = patch {
-    extendWith("extensions/hxreborn/blossomblast-game-modifiers.mpe")
+    extendWithLicensed("extensions/hxreborn/blossomblast-game-modifiers.mpe")
 }

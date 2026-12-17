@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val connected2KeepDeletedMessagesExtensionPatch = patch {
-    extendWith("extensions/hxreborn/connected2-keep-deleted-messages.mpe")
+    extendWithLicensed("extensions/hxreborn/connected2-keep-deleted-messages.mpe")
 }

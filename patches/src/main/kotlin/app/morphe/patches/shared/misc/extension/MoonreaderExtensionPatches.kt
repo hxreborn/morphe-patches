@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val moonreaderUnlockProExtensionPatch = patch {
-    extendWith("extensions/hxreborn/moonreader-unlock-pro.mpe")
+    extendWithLicensed("extensions/hxreborn/moonreader-unlock-pro.mpe")
 }

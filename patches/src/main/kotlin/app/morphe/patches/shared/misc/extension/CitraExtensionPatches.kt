@@ -10,5 +10,5 @@ package app.morphe.patches.shared.misc.extension
 import app.morphe.patcher.patch.patch
 
 internal val citraNoteExtensionPatch = patch {
-    extendWith("extensions/hxreborn/citra-note.mpe")
+    extendWithLicensed("extensions/hxreborn/citra-note.mpe")
 }

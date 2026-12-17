@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val narababyDatabaseSnapshotsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/narababy-database-snapshots.mpe")
+    extendWithLicensed("extensions/hxreborn/narababy-database-snapshots.mpe")
 }

@@ -12,10 +12,10 @@ import app.morphe.patcher.patch.patch
 
 internal val patreonSettingsExtensionPatch = patch {
     dependsOn(sharedProxyHandlerExtensionPatch, sharedPatchesMenuExtensionPatch, sharedHostedComponentsExtensionPatch)
-    extendWith("extensions/hxreborn/patreon-settings.mpe")
+    extendWithLicensed("extensions/hxreborn/patreon-settings.mpe")
 }
 
 internal val patreonFeatureFlagsExtensionPatch = patch {
     dependsOn(patreonSettingsExtensionPatch)
-    extendWith("extensions/hxreborn/patreon-feature-flags.mpe")
+    extendWithLicensed("extensions/hxreborn/patreon-feature-flags.mpe")
 }

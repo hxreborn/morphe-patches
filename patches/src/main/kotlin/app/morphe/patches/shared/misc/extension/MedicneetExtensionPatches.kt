@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val medicneetUnlockPremiumExtensionPatch = patch {
-    extendWith("extensions/hxreborn/medicneet-unlock-premium.mpe")
+    extendWithLicensed("extensions/hxreborn/medicneet-unlock-premium.mpe")
 }

@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patches.shared.misc.extension.licenseFilesPatch
 import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
 import app.morphe.patches.shared.misc.pairip.replaceVirtualizedBody
 import app.morphe.patches.shared.misc.smali.assembleDex
@@ -54,7 +55,7 @@ private val resolveRestoredMethodsPatch = patch {
 }
 
 internal val restoreVirtualizedMethodsPatch = patch {
-    dependsOn(removePairipVirtualizationPatch, resolveRestoredMethodsPatch)
+    dependsOn(removePairipVirtualizationPatch, resolveRestoredMethodsPatch, licenseFilesPatch)
 
     extendWith(Supplier { ByteArrayInputStream(assembleDex(restoredSmali)) })
 

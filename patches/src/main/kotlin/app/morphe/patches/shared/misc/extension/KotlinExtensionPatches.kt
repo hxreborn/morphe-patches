@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val kotlinUuidExtensionPatch = patch {
-    extendWith("extensions/hxreborn/kotlin-uuid.mpe")
+    extendWithLicensed("extensions/hxreborn/kotlin-uuid.mpe")
 }

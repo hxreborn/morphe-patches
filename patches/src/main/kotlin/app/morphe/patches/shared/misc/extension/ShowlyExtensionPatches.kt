@@ -10,7 +10,7 @@ package app.morphe.patches.shared.misc.extension
 import app.morphe.patcher.patch.patch
 
 internal val showlyAppliedPatchesExtensionPatch = patch {
-    extendWith("extensions/hxreborn/showly-applied-patches.mpe")
+    extendWithLicensed("extensions/hxreborn/showly-applied-patches.mpe")
 }
 
 internal val showlySettingsExtensionPatch = patch {
@@ -21,5 +21,5 @@ internal val showlySettingsExtensionPatch = patch {
         sharedNightModeExtensionPatch,
         sharedGlassNavigationExtensionPatch,
     )
-    extendWith("extensions/hxreborn/showly-settings.mpe")
+    extendWithLicensed("extensions/hxreborn/showly-settings.mpe")
 }

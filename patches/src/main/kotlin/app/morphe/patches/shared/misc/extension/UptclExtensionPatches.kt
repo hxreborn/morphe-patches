@@ -11,9 +11,9 @@ import app.morphe.patcher.patch.patch
 
 
 internal val uptclRemoveForcedUpdateExtensionPatch = patch {
-    extendWith("extensions/hxreborn/uptcl-remove-forced-update.mpe")
+    extendWithLicensed("extensions/hxreborn/uptcl-remove-forced-update.mpe")
 }
 
 internal val uptclMatchSystemBarColorExtensionPatch = patch {
-    extendWith("extensions/hxreborn/uptcl-match-system-bar-color.mpe")
+    extendWithLicensed("extensions/hxreborn/uptcl-match-system-bar-color.mpe")
 }

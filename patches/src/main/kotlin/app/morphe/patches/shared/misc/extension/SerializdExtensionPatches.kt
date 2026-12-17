@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val serializdRemoveAdsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/serializd-remove-ads.mpe")
+    extendWithLicensed("extensions/hxreborn/serializd-remove-ads.mpe")
 }

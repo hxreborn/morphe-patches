@@ -11,10 +11,10 @@ import app.morphe.patcher.patch.patch
 
 
 internal val raindropAccentColorExtensionPatch = patch {
-    extendWith("extensions/hxreborn/raindrop-accent-color.mpe")
+    extendWithLicensed("extensions/hxreborn/raindrop-accent-color.mpe")
 }
 
 internal val raindropUnlockProExtensionPatch = patch {
     dependsOn(sharedStreamsExtensionPatch)
-    extendWith("extensions/hxreborn/raindrop-unlock-pro.mpe")
+    extendWithLicensed("extensions/hxreborn/raindrop-unlock-pro.mpe")
 }

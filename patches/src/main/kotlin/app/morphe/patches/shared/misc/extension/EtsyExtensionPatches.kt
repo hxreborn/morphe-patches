@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val etsyHideAdsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/etsy-hide-ads.mpe")
+    extendWithLicensed("extensions/hxreborn/etsy-hide-ads.mpe")
 }

@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val habitifyUnlockPremiumExtensionPatch = patch {
-    extendWith("extensions/hxreborn/habitify-unlock-premium.mpe")
+    extendWithLicensed("extensions/hxreborn/habitify-unlock-premium.mpe")
 }

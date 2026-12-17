@@ -52,6 +52,8 @@ internal object BundlePatches {
         restoreStartupPatch,
     )
 
+    fun addsDex(patch: Patch): Boolean = (extensionStreamProviders.get(patch) as List<*>).isNotEmpty()
+
     fun payloadsLoadedDirectlyBy(patch: Patch): Set<String> {
         if (patch in patchesAssemblingTheirDexAtPatchTime) return emptySet()
         @Suppress("UNCHECKED_CAST")

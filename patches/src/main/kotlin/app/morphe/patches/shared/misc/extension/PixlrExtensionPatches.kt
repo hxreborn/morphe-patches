@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val pixlrHideHomeSectionsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/pixlr-hide-home-sections.mpe")
+    extendWithLicensed("extensions/hxreborn/pixlr-hide-home-sections.mpe")
 }

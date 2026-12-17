@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val psiphonUnlockPremiumExtensionPatch = patch {
-    extendWith("extensions/hxreborn/psiphon-unlock-premium.mpe")
+    extendWithLicensed("extensions/hxreborn/psiphon-unlock-premium.mpe")
 }

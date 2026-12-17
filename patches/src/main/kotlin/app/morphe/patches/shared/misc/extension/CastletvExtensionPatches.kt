@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val castletvUnlockPremiumExtensionPatch = patch {
-    extendWith("extensions/hxreborn/castletv-unlock-premium.mpe")
+    extendWithLicensed("extensions/hxreborn/castletv-unlock-premium.mpe")
 }

@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val steezyUnlockPremiumExtensionPatch = patch {
-    extendWith("extensions/hxreborn/steezy-unlock-premium.mpe")
+    extendWithLicensed("extensions/hxreborn/steezy-unlock-premium.mpe")
 }

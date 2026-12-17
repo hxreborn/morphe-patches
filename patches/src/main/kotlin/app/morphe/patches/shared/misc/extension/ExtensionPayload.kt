@@ -14,7 +14,7 @@ import java.io.InputStream
 
 internal fun extensionPayload(group: String, vararg dependencies: Patch): Patch = patch {
     dependsOn(*dependencies)
-    extendWith("extensions/hxreborn/$group.mpe")
+    extendWithLicensed("extensions/hxreborn/$group.mpe")
 }
 
 private object BundledResources

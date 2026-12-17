@@ -11,10 +11,10 @@ import app.morphe.patcher.patch.patch
 
 
 internal val vpnsuperAppliedPatchesExtensionPatch = patch {
-    extendWith("extensions/hxreborn/vpnsuper-applied-patches.mpe")
+    extendWithLicensed("extensions/hxreborn/vpnsuper-applied-patches.mpe")
 }
 
 internal val vpnsuperSettingsExtensionPatch = patch {
     dependsOn(vpnsuperAppliedPatchesExtensionPatch, sharedPatchesMenuExtensionPatch, sharedHostedComponentsExtensionPatch)
-    extendWith("extensions/hxreborn/vpnsuper-settings.mpe")
+    extendWithLicensed("extensions/hxreborn/vpnsuper-settings.mpe")
 }

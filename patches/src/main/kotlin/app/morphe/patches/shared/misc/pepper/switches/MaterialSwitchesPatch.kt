@@ -19,6 +19,7 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.extendWithLicensed
 import app.morphe.patches.shared.misc.pepper.copyResourceVariant
 import app.morphe.patches.shared.misc.pepper.fillVariantStub
 import app.morphe.patches.shared.misc.pepper.initializeAtLaunch
@@ -50,7 +51,7 @@ private const val STOCK_STYLE = "Pepper.Switch"
 private const val MATERIAL_STYLE = "hx_pepper_switch_material3"
 
 private val materialSwitchesExtensionPatch = patch {
-    extendWith("extensions/hxreborn/pepper-material-switches.mpe")
+    extendWithLicensed("extensions/hxreborn/pepper-material-switches.mpe")
 }
 
 @Suppress("unused")

@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.licenseFilesPatch
 import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
 import app.morphe.patches.shared.misc.pairip.replaceVirtualizedMethod
 import app.morphe.patches.shared.misc.smali.assembleDex
@@ -26,7 +27,7 @@ private const val RESTORED = "LVlloRestored;"
 
 internal val restoreStartupPatch = patch {
     compatibleWith(AppCompatibilities.VLLO)
-    dependsOn(removePairipVirtualizationPatch)
+    dependsOn(removePairipVirtualizationPatch, licenseFilesPatch)
 
     extendWithAll {
         val source = inputStreamFromBundledResource("vllo/restored", "VlloRestored.smali")!!.use {

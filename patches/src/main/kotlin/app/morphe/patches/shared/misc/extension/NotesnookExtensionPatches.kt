@@ -11,9 +11,9 @@ import app.morphe.patcher.patch.patch
 
 
 internal val notesnookMaterialYouThemeExtensionPatch = patch {
-    extendWith("extensions/hxreborn/notesnook-material-you-theme.mpe")
+    extendWithLicensed("extensions/hxreborn/notesnook-material-you-theme.mpe")
 }
 
 internal val notesnookUnlockProExtensionPatch = patch {
-    extendWith("extensions/hxreborn/notesnook-unlock-pro.mpe")
+    extendWithLicensed("extensions/hxreborn/notesnook-unlock-pro.mpe")
 }

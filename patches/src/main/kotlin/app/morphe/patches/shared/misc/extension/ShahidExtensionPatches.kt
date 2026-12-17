@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val shahidUnlockFullHdExtensionPatch = patch {
-    extendWith("extensions/hxreborn/shahid-unlock-full-hd.mpe")
+    extendWithLicensed("extensions/hxreborn/shahid-unlock-full-hd.mpe")
 }

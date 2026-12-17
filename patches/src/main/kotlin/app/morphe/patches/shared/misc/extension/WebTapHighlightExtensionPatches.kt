@@ -12,5 +12,5 @@ import app.morphe.patcher.patch.patch
 
 internal val webTapHighlightHighlightExtensionPatch = patch {
     dependsOn(morpheLibraryCoreExtensionPatch)
-    extendWith("extensions/hxreborn/web-tap-highlight-highlight.mpe")
+    extendWithLicensed("extensions/hxreborn/web-tap-highlight-highlight.mpe")
 }

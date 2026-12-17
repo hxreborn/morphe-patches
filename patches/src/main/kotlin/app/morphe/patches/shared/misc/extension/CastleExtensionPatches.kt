@@ -11,10 +11,10 @@ import app.morphe.patcher.patch.patch
 
 
 internal val castleDeviceGuidExtensionPatch = patch {
-    extendWith("extensions/hxreborn/castle-device-guid.mpe")
+    extendWithLicensed("extensions/hxreborn/castle-device-guid.mpe")
 }
 
 internal val castleFullHdPlaylistExtensionPatch = patch {
     dependsOn(sharedStreamsExtensionPatch)
-    extendWith("extensions/hxreborn/castle-full-hd-playlist.mpe")
+    extendWithLicensed("extensions/hxreborn/castle-full-hd-playlist.mpe")
 }

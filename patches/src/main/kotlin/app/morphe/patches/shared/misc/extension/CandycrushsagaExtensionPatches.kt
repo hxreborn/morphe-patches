@@ -11,13 +11,13 @@ import app.morphe.patcher.patch.patch
 
 
 internal val candycrushsagaBoostersExtensionPatch = patch {
-    extendWith("extensions/hxreborn/candycrushsaga-boosters.mpe")
+    extendWithLicensed("extensions/hxreborn/candycrushsaga-boosters.mpe")
 }
 
 internal val candycrushsagaGameModifiersExtensionPatch = patch {
-    extendWith("extensions/hxreborn/candycrushsaga-game-modifiers.mpe")
+    extendWithLicensed("extensions/hxreborn/candycrushsaga-game-modifiers.mpe")
 }
 
 internal val candycrushsagaServerResponsesExtensionPatch = patch {
-    extendWith("extensions/hxreborn/candycrushsaga-server-responses.mpe")
+    extendWithLicensed("extensions/hxreborn/candycrushsaga-server-responses.mpe")
 }

@@ -12,5 +12,5 @@ import app.morphe.patcher.patch.patch
 
 internal val privacynotesUnlockPremiumExtensionPatch = patch {
     dependsOn(morpheLibraryCoreExtensionPatch)
-    extendWith("extensions/hxreborn/privacynotes-unlock-premium.mpe")
+    extendWithLicensed("extensions/hxreborn/privacynotes-unlock-premium.mpe")
 }

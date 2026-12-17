@@ -8,6 +8,7 @@
 package app.morphe.patches
 
 import app.morphe.patcher.patch.Patch
+import app.morphe.patches.shared.misc.extension.licenseFilesPatch
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -62,6 +63,26 @@ internal class ExtensionLoadersTest {
 
         assertEquals(emptyList(), problems.distinct())
         assertTrue(checked >= 50, "the scan found too few selectable patches calling extension classes to trust: $checked")
+    }
+
+    private val patchesAddingTheAppsOwnDex: Set<Patch> by lazy {
+        BundlePatches.declared
+            .filter { it.field == "mergeRecoveredDexPatch" || it.field == "mergeBaiduProtectDexPatch" }
+            .map { it.patch }
+            .toSet()
+    }
+
+    private fun Patch.addsBundleCode() = BundlePatches.addsDex(this) && this !in patchesAddingTheAppsOwnDex
+
+    @Test
+    fun `every selectable patch that adds bundle code to the app also adds the license files`() {
+        val missing = BundlePatches.declared
+            .filter { it.patch.name != null }
+            .filter { declared -> closureOf(declared.patch).any { it.addsBundleCode() } }
+            .filterNot { declared -> licenseFilesPatch in closureOf(declared.patch) }
+            .map { "${it.className}#${it.field}" }
+
+        assertEquals(emptyList(), missing)
     }
 
     @Test

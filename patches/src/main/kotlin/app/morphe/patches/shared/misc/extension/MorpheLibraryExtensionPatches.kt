@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val morpheLibraryCoreExtensionPatch = patch {
-    extendWith("extensions/hxreborn/morphe-library-core.mpe")
+    extendWithLicensed("extensions/hxreborn/morphe-library-core.mpe")
 }

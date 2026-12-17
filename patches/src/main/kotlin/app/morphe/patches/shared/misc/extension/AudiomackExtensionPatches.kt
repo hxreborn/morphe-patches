@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val audiomackExportDownloadsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/audiomack-export-downloads.mpe")
+    extendWithLicensed("extensions/hxreborn/audiomack-export-downloads.mpe")
 }

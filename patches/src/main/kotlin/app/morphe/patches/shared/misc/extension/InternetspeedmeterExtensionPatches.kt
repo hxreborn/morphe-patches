@@ -11,14 +11,14 @@ import app.morphe.patcher.patch.patch
 
 
 internal val internetspeedmeterAdPreferenceExtensionPatch = patch {
-    extendWith("extensions/hxreborn/internetspeedmeter-ad-preference.mpe")
+    extendWithLicensed("extensions/hxreborn/internetspeedmeter-ad-preference.mpe")
 }
 
 internal val internetspeedmeterUnlockPremiumExtensionPatch = patch {
     dependsOn(internetspeedmeterAdPreferenceExtensionPatch, sharedDimensionsExtensionPatch, sharedHostedComponentsExtensionPatch)
-    extendWith("extensions/hxreborn/internetspeedmeter-unlock-premium.mpe")
+    extendWithLicensed("extensions/hxreborn/internetspeedmeter-unlock-premium.mpe")
 }
 
 internal val internetspeedmeterInterfaceCountersExtensionPatch = patch {
-    extendWith("extensions/hxreborn/internetspeedmeter-interface-counters.mpe")
+    extendWithLicensed("extensions/hxreborn/internetspeedmeter-interface-counters.mpe")
 }

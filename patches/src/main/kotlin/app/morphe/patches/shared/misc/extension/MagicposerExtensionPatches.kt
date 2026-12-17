@@ -10,5 +10,5 @@ package app.morphe.patches.shared.misc.extension
 import app.morphe.patcher.patch.patch
 
 internal val magicposerProtectionExtensionPatch = patch {
-    extendWith("extensions/hxreborn/magicposer-protection.mpe")
+    extendWithLicensed("extensions/hxreborn/magicposer-protection.mpe")
 }

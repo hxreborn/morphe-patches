@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 internal val exiftoolMapExtensionPatch = patch {
     dependsOn(sharedDimensionsExtensionPatch)
-    extendWith("extensions/hxreborn/exiftool-map.mpe")
+    extendWithLicensed("extensions/hxreborn/exiftool-map.mpe")
 }

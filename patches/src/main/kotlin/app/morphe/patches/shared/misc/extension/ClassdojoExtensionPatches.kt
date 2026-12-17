@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val classdojoUnlockProgressReportsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/classdojo-unlock-progress-reports.mpe")
+    extendWithLicensed("extensions/hxreborn/classdojo-unlock-progress-reports.mpe")
 }

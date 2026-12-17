@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val idlefishAllowSharingWithoutLoginExtensionPatch = patch {
-    extendWith("extensions/hxreborn/idlefish-allow-sharing-without-login.mpe")
+    extendWithLicensed("extensions/hxreborn/idlefish-allow-sharing-without-login.mpe")
 }

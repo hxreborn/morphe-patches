@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 internal val hiddenSettingsSettingsExtensionPatch = patch {
     dependsOn(sharedPatchesMenuExtensionPatch)
-    extendWith("extensions/hxreborn/hiddensettings-settings.mpe")
+    extendWithLicensed("extensions/hxreborn/hiddensettings-settings.mpe")
 }

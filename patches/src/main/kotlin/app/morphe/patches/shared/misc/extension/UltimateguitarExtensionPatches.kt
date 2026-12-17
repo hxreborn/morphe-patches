@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val ultimateguitarUnlockPremiumExtensionPatch = patch {
-    extendWith("extensions/hxreborn/ultimateguitar-unlock-premium.mpe")
+    extendWithLicensed("extensions/hxreborn/ultimateguitar-unlock-premium.mpe")
 }

@@ -11,5 +11,5 @@ import app.morphe.patcher.patch.patch
 
 
 internal val allvideoplayerResumeVideosOpenedFromOtherAppsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/allvideoplayer-resume-videos-opened-from-other-apps.mpe")
+    extendWithLicensed("extensions/hxreborn/allvideoplayer-resume-videos-opened-from-other-apps.mpe")
 }

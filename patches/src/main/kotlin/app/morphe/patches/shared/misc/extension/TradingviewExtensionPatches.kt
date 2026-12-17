@@ -10,7 +10,7 @@ package app.morphe.patches.shared.misc.extension
 import app.morphe.patcher.patch.patch
 
 internal val tradingviewAppliedPatchesExtensionPatch = patch {
-    extendWith("extensions/hxreborn/tradingview-applied-patches.mpe")
+    extendWithLicensed("extensions/hxreborn/tradingview-applied-patches.mpe")
 }
 
 internal val tradingviewSettingsExtensionPatch = patch {
@@ -20,17 +20,17 @@ internal val tradingviewSettingsExtensionPatch = patch {
         sharedHostedComponentsExtensionPatch,
         sharedGlassNavigationExtensionPatch,
     )
-    extendWith("extensions/hxreborn/tradingview-settings.mpe")
+    extendWithLicensed("extensions/hxreborn/tradingview-settings.mpe")
 }
 
 internal val tradingviewDisableAnalyticsExtensionPatch = patch {
-    extendWith("extensions/hxreborn/tradingview-disable-analytics.mpe")
+    extendWithLicensed("extensions/hxreborn/tradingview-disable-analytics.mpe")
 }
 
 internal val tradingviewUnlockChartFeaturesExtensionPatch = patch {
-    extendWith("extensions/hxreborn/tradingview-unlock-chart-features.mpe")
+    extendWithLicensed("extensions/hxreborn/tradingview-unlock-chart-features.mpe")
 }
 
 internal val tradingviewHideWatchlistBarExtensionPatch = patch {
-    extendWith("extensions/hxreborn/tradingview-hide-watchlist-bar.mpe")
+    extendWithLicensed("extensions/hxreborn/tradingview-hide-watchlist-bar.mpe")
 }

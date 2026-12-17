@@ -10,5 +10,5 @@ package app.morphe.patches.shared.misc.extension
 import app.morphe.patcher.patch.patch
 
 internal val overpeakCutsceneSkipExtensionPatch = patch {
-    extendWith("extensions/hxreborn/overpeak-cutscene-skip.mpe")
+    extendWithLicensed("extensions/hxreborn/overpeak-cutscene-skip.mpe")
 }
