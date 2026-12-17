@@ -41,6 +41,8 @@ final class MenuPages {
 
     private static final float NO_TRANSLATION_PX = 0f;
 
+    private static final float COMPLETE_PROGRESS = 1f;
+
     private static final int FORWARD = 1;
 
     private static final int BACKWARD = -1;
@@ -59,6 +61,9 @@ final class MenuPages {
 
     private AnimatorSet fades;
 
+    private Runnable depthListener = () -> {
+    };
+
     void open(ViewGroup container, View page) {
         long durationMs = transitionDurationMs(container);
         View shown = settleTransition(container, page, durationMs);
@@ -67,13 +72,13 @@ final class MenuPages {
         }
         this.container = container;
         this.covered.push(shown);
+        this.depthListener.run();
         boolean attached = durationMs > 0 && page.getParent() == container;
         if (durationMs == 0) {
             container.removeAllViews();
         }
         if (!attached) {
-            container.addView(page, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT));
+            container.addView(page, fullSize());
         }
         if (durationMs > 0) {
             slide(shown, page, FORWARD, durationMs, !attached);
@@ -86,6 +91,7 @@ final class MenuPages {
             return false;
         }
         View restored = this.covered.pop();
+        this.depthListener.run();
         long durationMs = transitionDurationMs(this.container);
         View shown = settleTransition(this.container, restored, durationMs);
         boolean attached = durationMs > 0 && restored.getParent() == this.container;
@@ -100,6 +106,45 @@ final class MenuPages {
         }
         this.container.requestApplyInsets();
         return true;
+    }
+
+    void setDepthListener(Runnable listener) {
+        this.depthListener = listener;
+    }
+
+    boolean hasOpenPages() {
+        return !this.covered.isEmpty();
+    }
+
+    boolean startDrag() {
+        if (this.covered.isEmpty() || transitionDurationMs(this.container) == 0) {
+            return false;
+        }
+        View top = settleTransition(this.container, null, 0);
+        View under = this.covered.peek();
+        this.container.addView(under, 0, fullSize());
+        blockInteraction(under);
+        this.leaving = under;
+        this.arriving = top;
+        drag(0f);
+        return true;
+    }
+
+    void drag(float progress) {
+        float endPx = endSide() * slideDistancePx();
+        float remaining = COMPLETE_PROGRESS - progress;
+        this.arriving.setTranslationX(endPx * progress);
+        this.arriving.setAlpha(remaining);
+        this.leaving.setTranslationX(-endPx * remaining);
+        this.leaving.setAlpha(progress);
+    }
+
+    void cancelDrag() {
+        slide(this.leaving, this.arriving, FORWARD, transitionDurationMs(this.container), false);
+    }
+
+    private static ViewGroup.LayoutParams fullSize() {
+        return new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
     }
 
     private static long transitionDurationMs(ViewGroup container) {
@@ -139,10 +184,7 @@ final class MenuPages {
     }
 
     private void slide(View leavingPage, View arrivingPage, int direction, long durationMs, boolean fresh) {
-        float distancePx = SLIDE_DISTANCE_DP * this.container.getResources().getDisplayMetrics().density;
-        int endSide = (this.container.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) ? END_SIDE_RIGHT_TO_LEFT
-                : END_SIDE_LEFT_TO_RIGHT;
-        float arrivingStartPx = direction * endSide * distancePx;
+        float arrivingStartPx = direction * endSide() * slideDistancePx();
         this.leaving = leavingPage;
         this.arriving = arrivingPage;
         restoreInteraction(arrivingPage);
@@ -170,6 +212,15 @@ final class MenuPages {
         this.fades.setDuration(MenuMotion.DEFAULT_EFFECTS_SPRING.durationMs());
         this.fades.setInterpolator(MenuMotion.DEFAULT_EFFECTS_SPRING);
         this.fades.start();
+    }
+
+    private float slideDistancePx() {
+        return SLIDE_DISTANCE_DP * this.container.getResources().getDisplayMetrics().density;
+    }
+
+    private int endSide() {
+        return (this.container.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) ? END_SIDE_RIGHT_TO_LEFT
+                : END_SIDE_LEFT_TO_RIGHT;
     }
 
     private void cancelFades() {

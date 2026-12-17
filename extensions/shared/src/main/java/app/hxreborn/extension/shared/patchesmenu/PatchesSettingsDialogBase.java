@@ -29,6 +29,7 @@ import java.util.Set;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -58,6 +59,9 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
         this.restartReminder.trackRunningValues(RunningValues.of(activity));
         if (dialog instanceof PatchesMenuDialog) {
             ((PatchesMenuDialog) dialog).attach(this.restartReminder, this.pages);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            PredictiveBack.attach(this.pages, dialog.getOnBackInvokedDispatcher());
         }
     }
 

@@ -46,6 +46,8 @@ public class MenuPagesTest {
 
     private static final long TRANSITION_MIDWAY_MS = 100L;
 
+    private static final float DRAG_PROGRESS = 0.4f;
+
     private final Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
 
     private final FrameLayout container = new FrameLayout(this.activity);
@@ -252,6 +254,86 @@ public class MenuPagesTest {
     }
 
     @Test
+    public void dragShowsTheCoveredScreenUnderThePage() {
+        View page = new View(this.activity);
+        this.pages.open(this.container, page);
+        idleFor(TRANSITION_SETTLE_MS);
+
+        boolean dragging = this.pages.startDrag();
+        this.pages.drag(DRAG_PROGRESS);
+
+        Assertions.assertThat(dragging).isTrue();
+        Assertions.assertThat(this.container.getChildCount()).isEqualTo(2);
+        Assertions.assertThat(this.container.getChildAt(0)).isSameAs(this.screen);
+        Assertions.assertThat(page.getTranslationX()).isPositive();
+        Assertions.assertThat(this.screen.getAlpha()).isEqualTo(DRAG_PROGRESS);
+    }
+
+    @Test
+    public void cancelledDragKeepsThePageOpen() {
+        View page = new View(this.activity);
+        this.pages.open(this.container, page);
+        idleFor(TRANSITION_SETTLE_MS);
+        this.pages.startDrag();
+        this.pages.drag(DRAG_PROGRESS);
+
+        this.pages.cancelDrag();
+        idleFor(TRANSITION_SETTLE_MS);
+
+        assertOnlyShown(page);
+        Assertions.assertThat(this.screen.getParent()).isNull();
+        Assertions.assertThat(this.pages.close()).isTrue();
+        idleFor(TRANSITION_SETTLE_MS);
+        assertOnlyShown(this.screen);
+    }
+
+    @Test
+    public void closeAfterDragReturnsToTheScreen() {
+        View page = new View(this.activity);
+        this.pages.open(this.container, page);
+        idleFor(TRANSITION_SETTLE_MS);
+        this.pages.startDrag();
+        this.pages.drag(DRAG_PROGRESS);
+
+        Assertions.assertThat(this.pages.close()).isTrue();
+        idleFor(TRANSITION_SETTLE_MS);
+
+        assertOnlyShown(this.screen);
+        Assertions.assertThat(page.getParent()).isNull();
+        Assertions.assertThat(this.pages.hasOpenPages()).isFalse();
+    }
+
+    @Test
+    public void dragDuringTheOpenAnimationSettlesItFirst() {
+        View page = new View(this.activity);
+        this.pages.open(this.container, page);
+        idleFor(TRANSITION_MIDWAY_MS);
+
+        this.pages.startDrag();
+        this.pages.drag(0f);
+
+        Assertions.assertThat(this.container.getChildCount()).isEqualTo(2);
+        Assertions.assertThat(page.getTranslationX()).isEqualTo(0f);
+        Assertions.assertThat(page.getAlpha()).isEqualTo(1f);
+    }
+
+    @Test
+    public void dragNeedsAnOpenPage() {
+        Assertions.assertThat(this.pages.startDrag()).isFalse();
+    }
+
+    @Test
+    public void depthListenerRunsOnEveryOpenAndClose() {
+        int[] changes = { 0 };
+        this.pages.setDepthListener(() -> changes[0]++);
+
+        this.pages.open(this.container, new View(this.activity));
+        this.pages.close();
+
+        Assertions.assertThat(changes[0]).isEqualTo(2);
+    }
+
+    @Test
     public void zeroAnimatorDurationScaleSwapsInstantly() {
         Settings.Global.putFloat(this.activity.getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 0f);
         View page = new View(this.activity);
@@ -259,6 +341,7 @@ public class MenuPagesTest {
         this.pages.open(this.container, page);
 
         assertOnlyShown(page);
+        Assertions.assertThat(this.pages.startDrag()).isFalse();
         this.pages.close();
         assertOnlyShown(this.screen);
     }

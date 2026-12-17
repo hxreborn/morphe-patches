@@ -79,6 +79,9 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::navigateBack);
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            PredictiveBack.attach(this.pages, getOnBackInvokedDispatcher());
+        }
     }
 
     @Override
