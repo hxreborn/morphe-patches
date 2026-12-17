@@ -19,12 +19,18 @@ spotless {
     java {
         target("extensions/**/*.java", "patches/src/tools/**/*.java")
         targetExclude(*excludedFromHeaders)
-        licenseHeaderFile("spotless/copyright-java.txt", "package ")
+        licenseHeaderFile("spotless/copyright-block.txt", "package ")
+    }
+
+    cpp {
+        target("extensions/**/*.c", "extensions/**/*.h", "extensions/**/*.cpp")
+        targetExclude(*excludedFromHeaders)
+        licenseHeaderFile("spotless/copyright-block.txt")
     }
 
     format("javaDefaultPackage") {
         target("extensions/gstarmc/src/main/java/Boot.java")
-        licenseHeaderFile("spotless/copyright-java.txt", "import ")
+        licenseHeaderFile("spotless/copyright-block.txt", "import ")
     }
 }
 
