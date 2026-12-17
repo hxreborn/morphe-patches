@@ -106,4 +106,8 @@ public final class AppliedPatches {
         return name("preventScreenshotDetection");
     }
 
+    public static String skipCollectedPuzzlePiecesName() {
+        return name("skipCollectedPuzzlePieces");
+    }
+
 }
