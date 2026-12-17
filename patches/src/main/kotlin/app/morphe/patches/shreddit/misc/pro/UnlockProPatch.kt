@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 
-@Suppress("unused")
 val unlockProPatch = patch(
     name = "Unlock Pro",
     description = "Unlocks Shreddit Pro Lifetime: all 16 erase standards with up to 7 passes, erase verification, " +
