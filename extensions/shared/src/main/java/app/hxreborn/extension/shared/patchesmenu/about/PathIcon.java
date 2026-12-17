@@ -96,7 +96,7 @@ final class PathIcon extends Drawable {
         return PixelFormat.TRANSLUCENT;
     }
 
-    private static Path parse(String data) {
+    static Path parse(String data) {
         Path path = new Path();
         if (data == null) {
             return path;

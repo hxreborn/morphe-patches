@@ -100,6 +100,11 @@ final class AboutPage {
         row.setOnClickListener((view) -> PatchStatusPage.open(this.content));
         this.rows.addRow(group, row);
         this.rows.addRow(group, LanguageRow.create(this.content));
+        LinearLayout license = IconRow.create(this.content.host, AboutIcons.scale(this.style.secondaryText),
+                this.content.text("hx_menu_license", LicensePage.TITLE), LicensePage.LICENSE_NAME);
+        IconRow.addTrailingIcon(this.content.host, license, AboutIcons.chevron(this.style.secondaryText));
+        license.setOnClickListener((view) -> LicensePage.open(this.content));
+        this.rows.addRow(group, license);
         return group;
     }
 

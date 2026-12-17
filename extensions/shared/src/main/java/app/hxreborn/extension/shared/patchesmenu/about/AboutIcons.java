@@ -114,6 +114,21 @@ final class AboutIcons {
             + "23.411 15.149 23.786 15.764 23.666 C 20.565 22.092 24 17.592 24 12.297 C 24 5.67 18.627 "
             + "0.297 12 0.297 Z";
 
+    private static final String SCALE_STROKE = "M 12 4 L 12 20 M 7 20 L 17 20 M 5 7 L 19 7 M 5 7 L 2.5 13 "
+            + "Q 5 15.5 7.5 13 Z M 19 7 L 16.5 13 Q 19 15.5 21.5 13 Z";
+
+    private static final String SCALE_FILL = null;
+
+    private static final String DOCUMENT_STROKE = "M 7 3 L 14 3 L 19 8 L 19 20 Q 19 21 18 21 L 7 21 Q 6 21 6 20 L 6 4 "
+            + "Q 6 3 7 3 Z M 14 3 L 14 8 L 19 8 M 9 13 L 15 13 M 9 17 L 15 17";
+
+    private static final String DOCUMENT_FILL = null;
+
+    private static final String EXTERNAL_STROKE = "M 14 4 L 20 4 L 20 10 M 20 4 L 11 13 M 18 13 L 18 19 "
+            + "Q 18 20 17 20 L 5 20 Q 4 20 4 19 L 4 7 Q 4 6 5 6 L 11 6";
+
+    private static final String EXTERNAL_FILL = null;
+
     private AboutIcons() {
     }
 
@@ -179,6 +194,18 @@ final class AboutIcons {
 
     static Drawable code(int color) {
         return new PathIcon(color, CODE_STROKE, CODE_FILL, true);
+    }
+
+    static Drawable scale(int color) {
+        return new PathIcon(color, SCALE_STROKE, SCALE_FILL, false);
+    }
+
+    static Drawable document(int color) {
+        return new PathIcon(color, DOCUMENT_STROKE, DOCUMENT_FILL, false);
+    }
+
+    static Drawable external(int color) {
+        return new PathIcon(color, EXTERNAL_STROKE, EXTERNAL_FILL, true);
     }
 
 }
