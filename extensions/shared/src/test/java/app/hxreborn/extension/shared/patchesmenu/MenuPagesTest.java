@@ -40,7 +40,9 @@ import org.robolectric.annotation.Config;
 @Config(sdk = { 23, 28, 30 })
 public class MenuPagesTest {
 
-    private static final long TRANSITION_SETTLE_MS = 400L;
+    private static final long FRAME_MARGIN_MS = 100L;
+
+    private static final long TRANSITION_SETTLE_MS = MenuMotion.DEFAULT_SPATIAL_SPRING.durationMs() + FRAME_MARGIN_MS;
 
     private static final long TRANSITION_MIDWAY_MS = 100L;
 

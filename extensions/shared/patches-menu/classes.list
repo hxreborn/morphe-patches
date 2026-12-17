@@ -33,3 +33,4 @@ app/hxreborn/extension/shared/patchesmenu/SettingsRows$2
 app/hxreborn/extension/shared/patchesmenu/SettingsStyle
 app/hxreborn/extension/shared/patchesmenu/SliderSetting
 app/hxreborn/extension/shared/patchesmenu/SliderTrack
+app/hxreborn/extension/shared/patchesmenu/SpringInterpolator

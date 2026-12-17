@@ -23,10 +23,11 @@ package app.hxreborn.extension.shared.patchesmenu;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.PathInterpolator;
 
 final class MenuPages {
 
@@ -50,13 +51,13 @@ final class MenuPages {
 
     private final Deque<View> covered = new ArrayDeque<>();
 
-    private final PathInterpolator interpolator = MenuMotion.standardEasing();
-
     private ViewGroup container;
 
     private View leaving;
 
     private View arriving;
+
+    private AnimatorSet fades;
 
     void open(ViewGroup container, View page) {
         long durationMs = transitionDurationMs(container);
@@ -110,7 +111,7 @@ final class MenuPages {
         if (scale <= 0) {
             return 0;
         }
-        return MenuMotion.STANDARD_DURATION_MS;
+        return MenuMotion.DEFAULT_SPATIAL_SPRING.durationMs();
     }
 
     private View settleTransition(ViewGroup container, View incoming, long durationMs) {
@@ -121,6 +122,7 @@ final class MenuPages {
         View leavingPage = this.leaving;
         leavingPage.animate().cancel();
         arrivingPage.animate().cancel();
+        cancelFades();
         this.leaving = null;
         this.arriving = null;
         if (durationMs == 0) {
@@ -151,19 +153,30 @@ final class MenuPages {
         }
         arrivingPage.animate()
             .translationX(NO_TRANSLATION_PX)
-            .alpha(OPAQUE_ALPHA)
             .setDuration(durationMs)
-            .setInterpolator(this.interpolator)
+            .setInterpolator(MenuMotion.DEFAULT_SPATIAL_SPRING)
             .withLayer()
             .start();
         leavingPage.animate()
             .translationX(-arrivingStartPx)
-            .alpha(TRANSPARENT_ALPHA)
             .setDuration(durationMs)
-            .setInterpolator(this.interpolator)
+            .setInterpolator(MenuMotion.DEFAULT_SPATIAL_SPRING)
             .withLayer()
             .withEndAction(() -> completeTransition(leavingPage))
             .start();
+        this.fades = new AnimatorSet();
+        this.fades.playTogether(ObjectAnimator.ofFloat(arrivingPage, View.ALPHA, OPAQUE_ALPHA),
+                ObjectAnimator.ofFloat(leavingPage, View.ALPHA, TRANSPARENT_ALPHA));
+        this.fades.setDuration(MenuMotion.DEFAULT_EFFECTS_SPRING.durationMs());
+        this.fades.setInterpolator(MenuMotion.DEFAULT_EFFECTS_SPRING);
+        this.fades.start();
+    }
+
+    private void cancelFades() {
+        if (this.fades != null) {
+            this.fades.cancel();
+            this.fades = null;
+        }
     }
 
     private void completeTransition(View leavingPage) {
@@ -171,6 +184,7 @@ final class MenuPages {
             return;
         }
         View arrivingPage = this.arriving;
+        cancelFades();
         this.leaving = null;
         this.arriving = null;
         resetPosition(leavingPage);
