@@ -3,8 +3,10 @@ hxreborn NOTICE
 
 https://github.com/hxreborn/morphe-patches
 
-Additional term under GPLv3 Section 7(b), for code whose header points
-to this file:
+Additional term under GPLv3 Section 7(b) for material hxreborn adds to
+this work: files whose header points to this NOTICE, and hxreborn's
+changes to ported files. Code by the authors listed under Credits gets
+no new term from it.
 
 When conveying this material or modified versions of it:
 
@@ -15,30 +17,16 @@ When conveying this material or modified versions of it:
      notice "© hxreborn", with or without a year, or the attribution
      "Contains material by hxreborn".
 
-Morphe NOTICE
-=============
+Morphe NOTICE texts
+===================
 
-7c. Project Name Restriction
-----------------------------
+Two Morphe NOTICE texts apply here, each reproduced as published between
+the rulers below.
 
-This license does not grant permission to use the name "Morphe", or any
-name, logo, or branding that is confusingly similar, as the name or
-primary identifying mark of any modified version, fork, or derivative work.
-
-Any redistribution or derivative work must adopt a distinct name and
-branding that clearly differentiates it from the Morphe project and does
-not cause confusion as to source or origin.
-
-References to Morphe are permitted solely for descriptive compatibility
-purposes (e.g., "compatible with Morphe" or "XYZ patches for use with Morphe"),
-provided that such references:
-
-- Are accurate, factual, and non-misleading;
-- Do not suggest authorship by the Morphe project; and
-- Appear only in a secondary or descriptive context, not as part of the product or project name.
-
-Code ported from https://github.com/MorpheApp/morphe-patches comes with its NOTICE text,
-reproduced here as published:
+Part 1: MorpheApp/morphe-patches,
+https://github.com/MorpheApp/morphe-patches/blob/main/NOTICE
+Covers the patches ported from that repository, listed under Credits.
+The patches menu shows this part on its Third-party notices page.
 
 ----
 
@@ -74,6 +62,38 @@ service marks, or logos.
 
 ----
 
+Part 2: MorpheApp/morphe-patches-template,
+https://github.com/MorpheApp/morphe-patches-template/blob/main/NOTICE
+Covers the build and release scaffolding this repository started from:
+the Gradle build, the release and issue workflows, the issue templates
+and the README generator.
+
+----
+
+Morphe NOTICE
+=============
+
+7c. Project Name Restriction
+----------------------------
+
+This license does not grant permission to use the name "Morphe", or any
+name, logo, or branding that is confusingly similar, as the name or
+primary identifying mark of any modified version, fork, or derivative work.
+
+Any redistribution or derivative work must adopt a distinct name and
+branding that clearly differentiates it from the Morphe project and does
+not cause confusion as to source or origin.
+
+References to Morphe are permitted solely for descriptive compatibility
+purposes (e.g., "compatible with Morphe" or "XYZ patches for use with Morphe"),
+provided that such references:
+
+- Are accurate, factual, and non-misleading;
+- Do not suggest authorship by the Morphe project; and
+- Appear only in a secondary or descriptive context, not as part of the product or project name.
+
+----
+
 Credits
 =======
 
@@ -87,7 +107,7 @@ Ported files keep the copyright and source lines in their headers.
 
 - MorpheApp/morphe-patches (GPLv3), https://github.com/MorpheApp/morphe-patches
   GmsCore support, signature spoofing and the Proton Mail signature patch.
-  Their NOTICE text is reproduced above.
+  Their NOTICE text is part 1 of the Morphe NOTICE texts above.
 - hoo-dles/morphe-patches (GPLv3), https://codeberg.org/hoodles/morphe-patches
   Duolingo, iiec, Proton VPN and shared patches.
 - Quantro100/Morphe-patches (GPLv3), https://github.com/Quantro100/Morphe-patches
@@ -135,7 +155,7 @@ META-INF/third-party/licenses/.
   Each file keeps its Apache-2.0 header.
 - Material Components for Android (Apache-2.0), https://github.com/material-components/material-components-android
   Loading indicator animation and shapes.
-  Copyright 2024 The Android Open Source Project. Morphed with androidx.graphics:graphics-shapes
+  Copyright 2024 The Android Open Source Project. Shapes generated with androidx.graphics:graphics-shapes
   1.0.1 in extensions/shared/src/main/java/app/hxreborn/extension/shared/loading/. Each file keeps
   its Apache-2.0 header.
 - Material Symbols (Apache-2.0), https://github.com/google/material-design-icons
