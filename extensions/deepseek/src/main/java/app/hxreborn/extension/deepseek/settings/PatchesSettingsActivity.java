@@ -300,6 +300,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addSwitchRow(chat, AUTO_CONTINUE_ICON, PatchSettings.AUTO_CONTINUE, AppliedPatches.autoContinueName(),
                     AppliedPatches.autoContinueDescription(), RestartPolicy.LIVE);
         }
+        if (AppliedPatches.backgroundReplies()) {
+            addBackgroundRepliesRow(chat, this);
+        }
         if (AppliedPatches.attachLongPastedText()) {
             addSwitchRow(chat, LONG_PASTE_ICON, PatchSettings.ATTACH_LONG_PASTED_TEXT,
                     AppliedPatches.attachLongPastedTextName(), AppliedPatches.attachLongPastedTextDescription(),
@@ -441,6 +444,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void addChatStatisticsRow(LinearLayout card, PatchesMenuScreen menu) {
+    }
+
+    private static void addBackgroundRepliesRow(LinearLayout card, PatchesMenuScreen menu) {
     }
 
     private static void addUserBubbleColorRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {

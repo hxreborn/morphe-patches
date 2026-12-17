@@ -197,4 +197,9 @@
   <string name="hx_deepseek_attachments_count_description">Most files in one message</string>
   <string name="hx_deepseek_attachments_size_title">Attachment size</string>
   <string name="hx_deepseek_attachments_size_description">Largest file the app accepts</string>
+  <string name="hx_patch_description_finish_replies_in_the_background">Keeps replies running after you leave</string>
+  <string name="hx_deepseek_reply_writing">Writing a reply</string>
+  <string name="hx_deepseek_reply_writing_channel">Replies in progress</string>
+  <string name="hx_deepseek_reply_ready">Reply ready</string>
+  <string name="hx_deepseek_reply_ready_channel">Finished replies</string>
 </resources>

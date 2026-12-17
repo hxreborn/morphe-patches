@@ -210,6 +210,18 @@ public final class AppliedPatches {
         return metadata("autoContinue", true);
     }
 
+    public static boolean backgroundReplies() {
+        return metadata("backgroundReplies", false) != null;
+    }
+
+    public static String backgroundRepliesName() {
+        return metadata("backgroundReplies", false);
+    }
+
+    public static String backgroundRepliesDescription() {
+        return metadata("backgroundReplies", true);
+    }
+
     public static boolean loginScreenPatchesButton() {
         return metadata("loginScreenPatchesButton", false) != null;
     }
