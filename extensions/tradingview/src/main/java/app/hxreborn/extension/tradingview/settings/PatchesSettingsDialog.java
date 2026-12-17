@@ -59,6 +59,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String IDEAS_ICON = "hx_tradingview_ic_ideas";
 
+    private static final String WATCHLIST_ICON = "hx_tradingview_ic_watchlist";
+
     private static final String FLOATING_NAVIGATION_BAR_ICON = "hx_tradingview_ic_navigation";
 
     private static final String NAVIGATION_BAR_ICON = "hx_tradingview_ic_tune";
@@ -127,6 +129,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addSwitch(interfaceCard, COMMUNITY_ICON, AppliedPatches.HIDE_COMMUNITY_TAB, PatchSettings.HIDE_COMMUNITY_TAB);
         addSwitch(interfaceCard, BROKERS_ICON, AppliedPatches.HIDE_BROKER_UI, PatchSettings.HIDE_BROKER_UI);
         addSwitch(interfaceCard, IDEAS_ICON, AppliedPatches.HIDE_MINDS_IDEAS_TABS, PatchSettings.HIDE_MINDS_IDEAS_TABS);
+        addSwitch(interfaceCard, WATCHLIST_ICON, AppliedPatches.HIDE_WATCHLIST_BAR, PatchSettings.HIDE_WATCHLIST_BAR);
         addSwitch(interfaceCard, FLOATING_NAVIGATION_BAR_ICON, AppliedPatches.FLOATING_NAVIGATION_BAR,
                 PatchSettings.FLOATING_NAVIGATION_BAR);
         if (AppliedPatches.isApplied(AppliedPatches.FLOATING_NAVIGATION_BAR)

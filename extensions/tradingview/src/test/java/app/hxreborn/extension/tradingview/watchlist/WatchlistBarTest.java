@@ -28,13 +28,25 @@ import java.util.Collections;
 import java.util.List;
 
 import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 
+import app.hxreborn.extension.tradingview.PatchSettings;
+
+@RunWith(RobolectricTestRunner.class)
 public class WatchlistBarTest {
 
     private static final List<String> ONE_LIST = Collections.singletonList("Global CASH");
 
     private static final List<String> TWO_LISTS = Arrays.asList("Global CASH", "Red list");
+
+    @Before
+    public void turnSwitchOn() {
+        PatchSettings.setEnabled(RuntimeEnvironment.getApplication(), PatchSettings.HIDE_WATCHLIST_BAR, true);
+    }
 
     @After
     public void restoreStockState() {

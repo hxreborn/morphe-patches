@@ -47,6 +47,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_tradingview_ic_refer.xml",
     "hx_tradingview_ic_rate.xml",
     "hx_tradingview_ic_ideas.xml",
+    "hx_tradingview_ic_watchlist.xml",
     "hx_tradingview_ic_navigation.xml",
     "hx_tradingview_ic_blur.xml",
     "hx_tradingview_ic_opacity.xml",

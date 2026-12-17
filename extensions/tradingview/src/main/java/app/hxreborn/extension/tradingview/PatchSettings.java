@@ -43,10 +43,12 @@ public final class PatchSettings {
 
     public static final String FLOATING_NAVIGATION_BAR = "floating_navigation_bar";
 
+    public static final String HIDE_WATCHLIST_BAR = "hide_watchlist_bar";
+
     static final String PREFERENCES_NAME = "hx_tradingview_patches";
 
     private static final Set<String> OFF_BY_DEFAULT = Set.of(HIDE_COMMUNITY_TAB, HIDE_MINDS_IDEAS_TABS,
-            FLOATING_NAVIGATION_BAR);
+            FLOATING_NAVIGATION_BAR, HIDE_WATCHLIST_BAR);
 
     private PatchSettings() {
     }
