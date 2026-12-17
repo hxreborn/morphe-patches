@@ -171,6 +171,13 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN, RestartPolicy.LIVE);
         }
         addSection(column, "Rewards", rewards);
+        LinearLayout checkout = this.rows.card();
+        if (AppliedPatches.payInUsdAtCheckout()) {
+            addSwitch(checkout, "hx_aliexpress_ic_currency", AppliedPatches.payInUsdAtCheckoutName(),
+                    AppliedPatches.payInUsdAtCheckoutDescription(), AppliedPatches.PAY_IN_USD_AT_CHECKOUT,
+                    RestartPolicy.LIVE);
+        }
+        addSection(column, "Checkout", checkout);
         LinearLayout launch = this.rows.card();
         if (AppliedPatches.skipSplashPromotions()) {
             addSwitch(launch, "hx_aliexpress_ic_splash", AppliedPatches.skipSplashPromotionsName(),

@@ -53,7 +53,8 @@ public final class PatchSettings {
     private static final String TAB_TITLE_PREFIX = "navigation_tab_title_";
 
     private static final Set<String> OFF_BY_DEFAULT = Set.of(AppliedPatches.COLLECT_DAILY_COINS,
-            AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN);
+            AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN,
+            AppliedPatches.PAY_IN_USD_AT_CHECKOUT);
 
     private static volatile SharedPreferences preferences;
 
