@@ -45,7 +45,7 @@ public final class PatchSettings {
 
     static final String PREFERENCES_NAME = "hx_tradingview_patches";
 
-    private static final Set<String> OFF_BY_DEFAULT = Set.of(HIDE_COMMUNITY_TAB);
+    private static final Set<String> OFF_BY_DEFAULT = Set.of(HIDE_COMMUNITY_TAB, HIDE_MINDS_IDEAS_TABS);
 
     private PatchSettings() {
     }
