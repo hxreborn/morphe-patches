@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.107.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**822 patches** across **248 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.108.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**826 patches** across **249 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -137,6 +137,7 @@
 | <a id="aliexpress-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="aliexpress-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="aliexpress-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the chosen tabs from the bottom bar. |
+| <a id="aliexpress-pay-in-usd-at-checkout"></a>[**Pay in USD at checkout**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/checkout/PayInUsdAtCheckoutPatch.kt) | Experimental. Sends checkout and payment requests in US dollars and keeps the rest of the app in your currency. Starts after you turn it on in the Patches menu. Not tested through a completed payment yet. |
 | <a id="aliexpress-remove-bundle-deals"></a>[**Remove bundle deals**](patches/src/main/kotlin/app/morphe/patches/aliexpress/search/RemoveBundleDealsPatch.kt) | Removes Bundle deals listings from search results and product feeds, plus the Bundle deals box and tile on Home, and the SuperDeals tile, which has its own switch. |
 | <a id="aliexpress-remove-promotional-popups"></a>[**Remove promotional popups**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/promotions/RemovePromotionalPopupsPatch.kt) | Stops coupon offers opening over Home and search results. |
 | <a id="aliexpress-remove-sponsored-items"></a>[**Remove sponsored items**](patches/src/main/kotlin/app/morphe/patches/aliexpress/ads/RemoveSponsoredItemsPatch.kt) | Removes paid placements from search results and product feeds. |
@@ -729,6 +730,7 @@
 | <a id="candy-crush-saga-remove-ad-offers"></a>[**Remove ad offers**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/ads/offers/RemoveAdOffersPatch.kt) | Removes offers to watch an ad for extra moves, lives or boosters. |
 | <a id="candy-crush-saga-remove-offer-pop-ups"></a>[**Remove offer pop-ups**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/layout/popups/RemoveOfferPopupsPatch.kt) | Removes pop-ups selling bundles, passes and limited-time offers. |
 | <a id="candy-crush-saga-remove-rating-prompts"></a>[**Remove rating prompts**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/rating/RemoveRatingPromptsPatch.kt) | Removes prompts asking to rate the game after a level. |
+| <a id="candy-crush-saga-toggle-events"></a>[**Toggle events**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/events/ToggleEventsPatch.kt) | Adds an Events switch to Settings &gt; Features. Turning it on brings races, quests and leagues back on the next game start. |
 | <a id="candy-crush-saga-unlimited-lives"></a>[**Unlimited lives**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/lives/UnlimitedLivesPatch.kt) | Adds 24 hours of unlimited lives every time the game starts. |
 | <a id="candy-crush-saga-unlock-booster-slots"></a>[**Unlock booster slots**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/slots/UnlockBoosterSlotsPatch.kt) | Unlocks all booster slots from the first level. |
 
@@ -3830,6 +3832,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="showly-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/showly/misc/analytics/DisableAnalyticsPatch.kt) | Stops Firebase Analytics, Crashlytics and Sessions, Play Billing diagnostics, Qonversion crash reports and Facebook attribution, advertising ID and install referrer collection, and Play Store update checks. Drops the permission to change network state. |
 | <a id="showly-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/showly/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page, with an option for a glass search bar. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="showly-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/showly/misc/premium/UnlockPremiumPatch.kt) | Unlocks ad removal, light theme, custom images, list view types, quick ratings, transparent widgets, and the News feed. |
+
+---
+
+## Shreddit (com.palmtronix.shreddit.v1)
+
+<img src="https://publicmetadata.co.uk/com.palmtronix.shreddit.v1" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 5.56.261125 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="shreddit-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/shreddit/misc/pro/UnlockProPatch.kt) | Unlocks Shreddit Pro Lifetime: all 16 erase standards with up to 7 passes, erase verification, external and OTG storage, file-system metadata erasure, simultaneous and background jobs, passcode and biometric lock, and the dark theme. Removes ads and the Google Play billing connection. |
+| <a id="shreddit-work-offline"></a>[**Work offline**](patches/src/main/kotlin/app/morphe/patches/shreddit/misc/offline/WorkOfflinePatch.kt) | Skips the remote settings download and the recovery email upload to the developer's server at launch. Passcode recovery by email still needs a connection. Includes Unlock Pro, which removes ads. |
 
 ---
 

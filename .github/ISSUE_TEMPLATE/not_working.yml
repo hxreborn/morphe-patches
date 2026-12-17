@@ -610,6 +610,8 @@ body:
         - "Showly 3.72.0"
         - "Showly 3.73.0"
         - "Showly (another version, type it below)"
+        - "Shreddit 5.56.261125"
+        - "Shreddit (another version, type it below)"
         - "SHTTPS Marketless 3.4.7"
         - "SHTTPS Marketless 3.5.0"
         - "SHTTPS Marketless (another version, type it below)"
@@ -739,12 +741,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
-        - "1.107.0"
+        - "1.108.0-dev.1"
         - "1.107.0-dev.3"
         - "1.107.0-dev.2"
         - "1.107.0-dev.1"
+        - "1.107.0"
         - "1.106.0-dev.4"
-        - "1.106.0-dev.3"
         - "Older than these"
         # /generated
     validations:
@@ -816,6 +818,7 @@ body:
         - "AliExpress \u00b7 Floating navigation bar"
         - "AliExpress \u00b7 GmsCore support"
         - "AliExpress \u00b7 Hide navigation buttons"
+        - "AliExpress \u00b7 Pay in USD at checkout"
         - "AliExpress \u00b7 Remove bundle deals"
         - "AliExpress \u00b7 Remove promotional popups"
         - "AliExpress \u00b7 Remove sponsored items"
@@ -932,6 +935,7 @@ body:
         - "Candy Crush Saga \u00b7 Remove ad offers"
         - "Candy Crush Saga \u00b7 Remove offer pop-ups"
         - "Candy Crush Saga \u00b7 Remove rating prompts"
+        - "Candy Crush Saga \u00b7 Toggle events"
         - "Candy Crush Saga \u00b7 Unlimited lives"
         - "Candy Crush Saga \u00b7 Unlock booster slots"
         - "Candy Crush Soda Saga \u00b7 Add boosters"
@@ -1761,6 +1765,8 @@ body:
         - "Showly \u00b7 Disable analytics"
         - "Showly \u00b7 Floating navigation bar"
         - "Showly \u00b7 Unlock premium"
+        - "Shreddit \u00b7 Unlock Pro"
+        - "Shreddit \u00b7 Work offline"
         - "SHTTPS Marketless \u00b7 Unlock PLUS"
         - "Spike Stats - Valorant Tracker \u00b7 Remove banner ads"
         - "SQCOM \u00b7 GmsCore support"

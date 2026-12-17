@@ -1,3 +1,17 @@
+## [1.108.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.107.0...v1.108.0-dev.1) (2026-12-17)
+
+### Bug Fixes
+
+* **Candy Crush Saga - Remove offer pop-ups:** work with no pop-up offers ([9a9bd69](https://github.com/hxreborn/morphe-patches/commit/9a9bd69d78319c1fae8949d730fa4202f7afb882))
+
+### New Features
+
+* **AliExpress - Floating navigation bar:** fill system button area ([9cb21b7](https://github.com/hxreborn/morphe-patches/commit/9cb21b71c746151e33e30cce2e628d692f0513f7)), closes [#1533](https://github.com/hxreborn/morphe-patches/issues/1533)
+* **AliExpress - Pay in USD at checkout:** add experimental switch ([9a06b0a](https://github.com/hxreborn/morphe-patches/commit/9a06b0a30ea6cebda6794edaa617ddaff69bb59d)), closes [#1392](https://github.com/hxreborn/morphe-patches/issues/1392)
+* **Candy Crush Saga - Toggle events:** add Events switch to Settings ([4b5018a](https://github.com/hxreborn/morphe-patches/commit/4b5018a1c7f0504595c7fcf29a54a3497d683680)), closes [#1556](https://github.com/hxreborn/morphe-patches/issues/1556)
+* **Shreddit - Unlock Pro:** enable 16 erase standards and dark theme ([c92c5c8](https://github.com/hxreborn/morphe-patches/commit/c92c5c8d60ea1d12e1cfceadd55f8b429572a3cb))
+* **Shreddit - Work offline:** open without contacting developer server ([7bf7b86](https://github.com/hxreborn/morphe-patches/commit/7bf7b86c82572483db9467ee05c09965e898da8d))
+
 ## [1.107.0](https://github.com/hxreborn/morphe-patches/compare/v1.106.0...v1.107.0) (2026-12-17)
 
 ### Bug Fixes

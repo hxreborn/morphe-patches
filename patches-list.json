@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.107.0",
+  "version": "1.108.0-dev.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -25824,6 +25824,52 @@
       "options": []
     },
     {
+      "name": "Pay in USD at checkout",
+      "description": "Experimental. Sends checkout and payment requests in US dollars and keeps the rest of the app in your currency. Starts after you turn it on in the Patches menu. Not tested through a completed payment yet.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.alibaba.aliexpresshd",
+          "name": "AliExpress",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FF4747",
+          "signatures": [
+            "4fc3b267393ea2351c4716b37e6910517f197eb479bc43d9c9a5a46d49dd700e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.180.1",
+              "versionCodes": {
+                "ARM64_V8A": 80005998,
+                "ARMEABI_V7A": 80005998,
+                "X86_64": 80005998,
+                "X86": 80005998
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "8.180.6",
+              "versionCodes": {
+                "ARM64_V8A": 80006006,
+                "ARMEABI_V7A": 80006006,
+                "X86_64": 80006006,
+                "X86": 80006006
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Per-account notifications",
       "description": "Turns off new mail notifications for chosen signed-in accounts, with a switch for each account in the patches menu.",
       "default": true,
@@ -38440,6 +38486,52 @@
       "options": []
     },
     {
+      "name": "Toggle events",
+      "description": "Adds an Events switch to Settings > Features. Turning it on brings races, quests and leagues back on the next game start.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.king.candycrushsaga",
+          "name": "Candy Crush Saga",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#098AD3",
+          "signatures": [
+            "ac7f3b3537e8e6797be7270fa4f9f6a2414e660f51a86efd47c75f00603bc328"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.340.0.1",
+              "versionCodes": {
+                "ARM64_V8A": 13400010,
+                "ARMEABI_V7A": 13400010,
+                "X86_64": 13400010,
+                "X86": 13400010
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "1.341.2.1",
+              "versionCodes": {
+                "ARM64_V8A": 13412010,
+                "ARMEABI_V7A": 13412010,
+                "X86_64": 13412010,
+                "X86": 13412010
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Tool options",
       "description": "Adds ping protocol, TCP ping, probe delay, payload size, don't fragment and audible ping, traceroute and port scan delays, whois and RDAP servers, and DNS flags.",
       "default": true,
@@ -39609,6 +39701,40 @@
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Pro",
+      "description": "Unlocks Shreddit Pro Lifetime: all 16 erase standards with up to 7 passes, erase verification, external and OTG storage, file-system metadata erasure, simultaneous and background jobs, passcode and biometric lock, and the dark theme. Removes ads and the Google Play billing connection.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.palmtronix.shreddit.v1",
+          "name": "Shreddit",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#DE3829",
+          "signatures": [
+            "f67c414aed24542c8deb5ca8d70861abcf215c5f2d7cfad1edd38c22524c9fdc"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.56.261125",
+              "versionCodes": {
+                "ARM64_V8A": 102,
+                "ARMEABI_V7A": 102,
+                "X86_64": 102,
+                "X86": 102
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -47984,6 +48110,40 @@
               },
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Work offline",
+      "description": "Skips the remote settings download and the recovery email upload to the developer's server at launch. Passcode recovery by email still needs a connection. Includes Unlock Pro, which removes ads.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.palmtronix.shreddit.v1",
+          "name": "Shreddit",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#DE3829",
+          "signatures": [
+            "f67c414aed24542c8deb5ca8d70861abcf215c5f2d7cfad1edd38c22524c9fdc"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.56.261125",
+              "versionCodes": {
+                "ARM64_V8A": 102,
+                "ARMEABI_V7A": 102,
+                "X86_64": 102,
+                "X86": 102
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
