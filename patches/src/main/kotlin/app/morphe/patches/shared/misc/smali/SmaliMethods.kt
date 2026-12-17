@@ -160,12 +160,14 @@ internal fun MutableClass.replaceResourceIdStubs(type: ResourceType, stubs: Map<
         )
     }
 
-internal fun MutableClass.replaceMethod(name: String, registers: Int, smali: String) {
-    val original = methods.single { it.name == name }
+internal fun MutableClass.replaceMethod(name: String, registers: Int, smali: String) =
+    replaceMethod(methods.single { it.name == name }, registers, smali)
+
+internal fun MutableClass.replaceMethod(original: Method, registers: Int, smali: String) {
     methods.remove(original)
     methods.add(
         compileMethod(
-            name,
+            original.name,
             original.parameters.map { ImmutableMethodParameter.of(it) },
             original.returnType,
             original.accessFlags,

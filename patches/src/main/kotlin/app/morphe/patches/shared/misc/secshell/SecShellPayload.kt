@@ -7,6 +7,7 @@ package app.morphe.patches.shared.misc.secshell
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.misc.extension.openBundledResource
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.Opcodes
@@ -66,9 +67,8 @@ internal class SecShellPayload(private val container: SecShellContainer) {
 
     fun addExtensionPackage(packageType: String, besideClass: String, extensionDexes: List<String>) {
         val extensionClasses = extensionDexes.flatMap { resource ->
-            SecShellPayload::class.java.classLoader.getResourceAsStream(resource)
-                ?.use { DexBackedDexFile.fromInputStream(Opcodes.getDefault(), it.buffered()).classes.toList() }
-                ?: throw PatchException("$resource is missing from the patch bundle")
+            openBundledResource(resource)
+                .use { DexBackedDexFile.fromInputStream(Opcodes.getDefault(), it.buffered()).classes.toList() }
         }
         val packageClasses = extensionClasses.filter { it.type.startsWith(packageType) }
         if (packageClasses.isEmpty()) throw PatchException("$extensionDexes have no class in $packageType")
@@ -140,9 +140,9 @@ internal val secShellPayloadPatch = patch {
         val container = when {
             jar.exists() -> SecShellJar.of(bytes)
             SecShellEmbeddedDex.isEmbedded(bytes) -> SecShellEmbeddedDex(bytes)
-            else -> throw PatchException("Neither $PAYLOAD_JAR nor a payload in $SHELL_DEX, this is not a SecShell build")
+            else -> null
         }
-        openPayload = OpenPayload(entryName, SecShellPayload(container))
+        openPayload = container?.let { OpenPayload(entryName, SecShellPayload(it)) }
     }
 
     finalize {
@@ -155,7 +155,8 @@ internal val secShellPayloadPatch = patch {
 }
 
 internal fun editSecShellPayload(block: SecShellPayload.() -> Unit) {
-    val open = openPayload ?: throw PatchException("The SecShell payload is not open, depend on secShellPayloadPatch")
+    val open = openPayload
+        ?: throw PatchException("Neither $PAYLOAD_JAR nor a payload in $SHELL_DEX, this is not a SecShell build")
     open.payload.block()
 }
 
