@@ -40,8 +40,14 @@ namespace {
 constexpr char LOG_TAG[] = "hxCandyCrush";
 constexpr size_t MAPS_LINE_SIZE = 512;
 constexpr size_t PERMISSION_TEXT_SIZE = 5;
+#if defined(__aarch64__)
 constexpr uintptr_t BUILD_ID_OFFSET = 0x2e0;
 constexpr uintptr_t POINTER_ADDRESS_MASK = 0x00ffffffffffffff;
+#else
+constexpr uintptr_t BUILD_ID_OFFSET = 0x1fc;
+constexpr uintptr_t POINTER_ADDRESS_MASK = UINTPTR_MAX;
+#endif
+constexpr uintptr_t THUMB_BIT = 1;
 constexpr size_t MAX_ITEMS = 16;
 constexpr jint NOT_SUBMITTED = 0;
 constexpr jint SUBMITTED = 1;
@@ -50,7 +56,8 @@ constexpr jint SUBMISSION_UNKNOWN = 2;
 constexpr char GAME_LIBRARY[] = "libstritz.so";
 #else
 constexpr char GAME_LIBRARY[] = "libcandycrushsaga.so";
-constexpr uintptr_t DELIVERY_SLOT_OFFSET = 0x68;
+constexpr uintptr_t DELIVERY_SLOT_OFFSET = 13 * sizeof(uintptr_t);
+constexpr uint64_t REWARD_CONTEXT_VALUE = 0x3b;
 #endif
 
 struct GameProfile {
@@ -77,11 +84,10 @@ struct GameProfile {
 #else
     uintptr_t handleVtable;
     uintptr_t systemVtable;
-    uintptr_t context;
 #endif
 };
 
-#if CANDY_CRUSH_SODA
+#if CANDY_CRUSH_SODA && defined(__aarch64__)
 constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
     {
         84765280,
@@ -106,7 +112,32 @@ constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
         0x1530, 0x14f8, 0x50a0ab0, 0x50a2978, 0x2e73c38,
     },
 }};
-#else
+#elif CANDY_CRUSH_SODA
+constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
+    {
+        57009020,
+        {0xa6, 0xd2, 0xc9, 0xd1, 0xe1, 0x03, 0x7f, 0x95, 0x7e, 0xd9, 0x06, 0xb5, 0x2d, 0xc8, 0x7f, 0x55, 0xfe, 0xda, 0x24, 0x71},
+        20,
+        {0, 0x34d47a0, 0x3658560},
+        {0x34d37a0, 0x183860, 0x1a6249},
+        {0xaf03b5f0, 0x0f00e92d, 0xe9cdb0e5, 0x24002302, 0xf8df9005, 0xf8d70590, 0x4478b010, 0x68006800},
+        0x3672594, 0x3502c50, 0x34e2d3c, 0x351a4a4, 0x13fac45,
+        0x14c, 0x78, 0xacc,
+        0xabc, 0xaa0, 0x356dc90, 0x356ec0c, 0x1bb5659,
+    },
+    {
+        58023404,
+        {0xb2, 0xcd, 0x6a, 0xb0, 0x97, 0xdb, 0x69, 0x7a, 0x45, 0x06, 0x48, 0x93, 0x9d, 0xe3, 0x23, 0xcf, 0x11, 0xa9, 0xc5, 0xb7},
+        20,
+        {0, 0x35c44b0, 0x374ffa0},
+        {0x35c34b0, 0x18ab50, 0x1a3049},
+        {0xaf03b5f0, 0x0f00e92d, 0xe9cdb0e5, 0x24002302, 0xf8df9005, 0xf8d70590, 0x4478b010, 0x68006800},
+        0x37695d4, 0x35f34d0, 0x35d36c4, 0x360c5c4, 0x146f051,
+        0x140, 0x78, 0xae0,
+        0xacc, 0xab0, 0x3661e68, 0x3662ddc, 0x1c392d1,
+    },
+}};
+#elif defined(__aarch64__)
 constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
     {
         83963536,
@@ -117,7 +148,7 @@ constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
         {0xa9ba7bfd, 0xa9016ffc, 0xa90267fa, 0xa9035ff8, 0xa90457f6, 0xa9054ff4, 0xd10783ff, 0xd53bd048},
         0x5016d98, 0x4c84330, 0x4c84e18, 0x4e9dc98, 0x38652d0,
         0x70, 0x1d20, 0x48,
-        0x4c837b0, 0x4e9da48, 0xbd81e0,
+        0x4c837b0, 0x4e9da48,
     },
     {
         85487344,
@@ -128,7 +159,32 @@ constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
         {0xa9ba7bfd, 0xa9016ffc, 0xa90267fa, 0xa9035ff8, 0xa90457f6, 0xa9054ff4, 0xd10783ff, 0xd53bd048},
         0x518ae18, 0x4de0330, 0x4de0e18, 0x4ff8408, 0x38df900,
         0x70, 0x1cd8, 0x48,
-        0x4ddf7b0, 0x4ff81b8, 0xc1e818,
+        0x4ddf7b0, 0x4ff81b8,
+    },
+}};
+#else
+constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
+    {
+        55080712,
+        {0xf6, 0x6e, 0xb4, 0x90, 0xe0, 0xc0, 0x1f, 0xb8, 0xda, 0xfd, 0x0e, 0xe3, 0x5d, 0x44, 0xda, 0x35},
+        16,
+        {0, 0x32b4000, 0x34842f0},
+        {0x32b22e0, 0x1d0000, 0x187ee0},
+        {0x4ff0e92d, 0x9305b0d5, 0xf8df4606, 0x460d05fc, 0x44784614, 0x68006800, 0x6a319054, 0x68826808},
+        0x348b548, 0x32b61a8, 0x32b6720, 0x33c82b0, 0x23e1a55,
+        0x50, 0xe78, 0x28,
+        0x32b5be4, 0x33c8184,
+    },
+    {
+        56064448,
+        {0x88, 0x2b, 0x7b, 0xb6, 0x6a, 0x33, 0x9c, 0xb4, 0x8a, 0x05, 0x75, 0x65, 0x81, 0x6c, 0xa1, 0x74},
+        16,
+        {0, 0x3398000, 0x35744e0},
+        {0x3394950, 0x1dc000, 0x18a0f0},
+        {0x4ff0e92d, 0x9305b0d5, 0xf8df4606, 0x460d05fc, 0x44784614, 0x68006800, 0x6a319054, 0x68826808},
+        0x357b808, 0x339a1a8, 0x339a720, 0x34ab780, 0x2416dd5,
+        0x50, 0xe5c, 0x28,
+        0x3399be4, 0x34ab654,
     },
 }};
 #endif
@@ -168,7 +224,7 @@ static_assert(offsetof(Item, scope) == 16);
 #else
 static_assert(sizeof(Item) == 8);
 #endif
-static_assert(sizeof(Reward) == 0x30);
+static_assert(sizeof(Reward) == 6 * sizeof(uintptr_t));
 static_assert(sizeof(Context) == 0x20);
 static_assert(offsetof(Context, gameRoundId) == 0x10);
 static_assert(offsetof(Context, hasGameRoundId) == 0x18);
@@ -193,7 +249,7 @@ public:
             char permissions[PERMISSION_TEXT_SIZE] = {};
             if (std::sscanf(line, "%llx-%llx %4s", &start, &end, permissions) == 3
                     && permissions[0] == 'r') {
-                mappings.push_back({start, end, permissions[2] == 'x'});
+                mappings.push_back({static_cast<uintptr_t>(start), static_cast<uintptr_t>(end), permissions[2] == 'x'});
             }
         }
         if (std::ferror(maps.get())) mappings.clear();
@@ -266,8 +322,8 @@ uintptr_t gameBase(const ProcessMemory &memory, const GameProfile *&profile) {
     if (!mappedSegmentsMatch(base, *match)
             || !memory.readMemory(base + BUILD_ID_OFFSET, id.data(), match->buildIdSize)
             || std::memcmp(id.data(), match->buildId.data(), match->buildIdSize) != 0
-            || !memory.mapped(base + match->deliveryMethod, sizeof(signature), true)
-            || !memory.readMemory(base + match->deliveryMethod, signature.data(), sizeof(signature))
+            || !memory.mapped((base + match->deliveryMethod) & ~THUMB_BIT, sizeof(signature), true)
+            || !memory.readMemory((base + match->deliveryMethod) & ~THUMB_BIT, signature.data(), sizeof(signature))
             || signature != match->deliverySignature
 #if !CANDY_CRUSH_SODA
             || !memory.mapped(base + match->handleVtable, sizeof(uintptr_t), false)
@@ -276,7 +332,6 @@ uintptr_t gameBase(const ProcessMemory &memory, const GameProfile *&profile) {
             || !memory.mapped(base + match->updaterVtable, sizeof(uintptr_t), false)
             || !memory.mapped(base + match->systemVtable, sizeof(uintptr_t), false)
             || !memory.mapped(base + match->deliveryVtable + DELIVERY_SLOT_OFFSET, sizeof(uintptr_t), false)
-            || !memory.mapped(base + match->context, sizeof(uint64_t), false)
 #endif
             ) return 0;
     profile = match;
@@ -289,12 +344,12 @@ bool validObject(const ProcessMemory &memory, uintptr_t address, uintptr_t expec
 }
 
 #if CANDY_CRUSH_SODA
-constexpr uintptr_t BOOSTER_QUANTITY_OFFSET = 0x20;
-constexpr uintptr_t LIVES_REPOSITORY_OFFSET = 8;
-constexpr uintptr_t IDENTITY_PROVIDER_OFFSET = 0x38;
-constexpr uintptr_t IDENTITY_GETTER_SLOT = 0x18;
-constexpr uintptr_t LIVES_REMAINING_SLOT = 0x68;
-constexpr uintptr_t LIVES_ACTIVE_SLOT = 0x70;
+constexpr uintptr_t BOOSTER_QUANTITY_OFFSET = 4 * sizeof(uintptr_t);
+constexpr uintptr_t LIVES_REPOSITORY_OFFSET = sizeof(uintptr_t);
+constexpr uintptr_t IDENTITY_PROVIDER_OFFSET = 7 * sizeof(uintptr_t);
+constexpr uintptr_t IDENTITY_GETTER_SLOT = 3 * sizeof(uintptr_t);
+constexpr uintptr_t LIVES_REMAINING_SLOT = 13 * sizeof(uintptr_t);
+constexpr uintptr_t LIVES_ACTIVE_SLOT = 14 * sizeof(uintptr_t);
 constexpr uint32_t LIVES_ITEM_ID = 12299;
 constexpr int SECONDS_PER_MINUTE = 60;
 constexpr int REWARD_SOURCE = 24;
@@ -470,11 +525,9 @@ jint submit(uintptr_t handle, const Item *items, size_t count) {
         __android_log_print(ANDROID_LOG_WARN, LOG_TAG, "game reward system is not ready");
         return NOT_SUBMITTED;
     }
-    uint64_t contextValue = 0;
-    if (!memory.readMemory(base + profile.context, &contextValue, sizeof(contextValue))) return NOT_SUBMITTED;
     auto *begin = const_cast<Item *>(items);
     Reward reward = {begin, begin + count, begin + count, {0, 0, 0}};
-    Context context = {contextValue, 1, {}, 0, 1, {}};
+    Context context = {REWARD_CONTEXT_VALUE, 1, {}, 0, 1, {}};
     auto deliver = reinterpret_cast<void (*)(void *, void *, int, void *)>(method);
     try {
         deliver(reinterpret_cast<void *>(system + profile.deliveryMember), &reward, 1, &context);

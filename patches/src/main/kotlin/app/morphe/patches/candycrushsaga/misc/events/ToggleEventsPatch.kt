@@ -12,7 +12,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.candycrushsaga.shared.candyCrushModifiersPatch
 import app.morphe.patches.candycrushsaga.shared.serverresponse.SERVER_RESPONSES
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.requireArm64StandardInstall
+import app.morphe.patches.shared.misc.requireArmStandardInstall
 import app.morphe.patches.shared.misc.smali.replaceStub
 
 private const val MODIFIERS = "Lapp/hxreborn/extension/candycrushsaga/modifiers/GameModifiers;"
@@ -24,7 +24,7 @@ val toggleEventsPatch = patch(
         "Turning it on brings races, quests and leagues back on the next game start.",
 ) {
     compatibleWith(AppCompatibilities.CANDY_CRUSH_SAGA)
-    availability(requireArm64StandardInstall)
+    availability(requireArmStandardInstall)
     dependsOn(disableEventsPatch, candyCrushModifiersPatch)
 
     execute {

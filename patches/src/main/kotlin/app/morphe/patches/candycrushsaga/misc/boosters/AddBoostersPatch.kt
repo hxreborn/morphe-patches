@@ -8,23 +8,21 @@
 package app.morphe.patches.candycrushsaga.misc.boosters
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patches.candycrushsaga.shared.candyCrushNativePatch
-import app.morphe.patches.candycrushsaga.shared.candyCrushNativeBuild
+import app.morphe.patches.candycrushsaga.shared.candyCrushNativeLibrary
 import app.morphe.patches.candycrushsaga.shared.isCandyCrushSodaSaga
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.requireArm64StandardInstall
+import app.morphe.patches.shared.misc.requireArmStandardInstall
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.sha256Hex
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
-import app.morphe.util.inputStreamFromBundledResource
 import com.android.tools.smali.dexlib2.Opcode
 import app.morphe.patches.shared.misc.extension.candycrushsagaBoostersExtensionPatch
 
@@ -40,15 +38,13 @@ private const val MINUTES_PER_HOUR = 60
 private const val SECONDS_PER_MINUTE = 60
 private const val SECONDS_PER_HOUR = 3600
 
+private const val BOOSTERS_LIBRARY = "libccsboosters.so"
 private const val BOOSTERS = "Lapp/hxreborn/extension/candycrushsaga/boosters/Boosters;"
 
 private val addBoosterLibraryPatch = patch {
     dependsOn(candyCrushNativePatch)
     execute {
-        val build = candyCrushNativeBuild(packageMetadata.packageName)
-        val resource = inputStreamFromBundledResource(build.resourceDirectory, "libccsboosters.so")
-            ?: throw PatchException("Missing Candy Crush booster library")
-        resourceFile("lib/arm64-v8a/libccsboosters.so", copy = false).writeBytes(resource.use { it.readBytes() })
+        candyCrushNativeLibrary().addPayload(BOOSTERS_LIBRARY)
     }
 }
 
@@ -62,8 +58,8 @@ internal val candyCrushRewardsPatch = patch {
         val nativeApplicationGetter = NativeApplicationGetterFingerprint.originalMethod
         val nativeHandleGetter = NativeHandleGetterFingerprint.originalMethod
         val activityType = runOnGameThread.definingClass
-        val build = candyCrushNativeBuild(packageMetadata.packageName)
-        val version = build.requireVersion(resourceFile(build.libraryEntry).sha256Hex())
+        val library = candyCrushNativeLibrary()
+        val version = library.requireVersion(resourceFile(library.gameLibraryEntry).sha256Hex())
         val soda = isCandyCrushSodaSaga(packageMetadata.packageName)
         val boosterIds = if (soda) SODA_BOOSTER_IDS else SAGA_BOOSTER_IDS
         mutableClassDefBy(BOOSTERS).apply {
@@ -156,7 +152,7 @@ val addBoostersPatch = patch(
         "A booster is usable from its usual level, or from the first level with Unlock booster slots.",
 ) {
     compatibleWith(AppCompatibilities.CANDY_CRUSH_SAGA, AppCompatibilities.CANDY_CRUSH_SODA_SAGA)
-    availability(requireArm64StandardInstall)
+    availability(requireArmStandardInstall)
     dependsOn(candyCrushRewardsPatch)
 
     execute {
