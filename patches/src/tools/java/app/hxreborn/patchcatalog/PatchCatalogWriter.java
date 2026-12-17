@@ -55,9 +55,14 @@ public final class PatchCatalogWriter {
 
     private static final String ABOUT_INFO_CLASS = "app.morphe.patches.shared.misc.patchesmenu.AboutInfoKt";
 
-    private static final String CHANGELOG_PAYLOAD_SCOPES_FIELD = "CHANGELOG_PAYLOAD_SCOPES";
+    private static final String PATCHES_MENU_SCOPE_FIELD = "PATCHES_MENU_SCOPE";
 
     private static final String CHANGELOG_FAMILIES_FIELD = "CHANGELOG_FAMILIES";
+
+    private static final String SHARED_EXTENSION_PATCHES_CLASS = "app.morphe.patches.shared.misc.extension."
+            + "SharedExtensionPatchesKt";
+
+    private static final String PATCHES_MENU_PAYLOAD_FIELD = "sharedPatchesMenuExtensionPatch";
 
     private PatchCatalogWriter() {
     }
@@ -65,23 +70,28 @@ public final class PatchCatalogWriter {
     public static void main(String[] args) throws IOException, ReflectiveOperationException {
         Path output = Paths.get(args[0]);
         SortedSet<String> lines = new TreeSet<>();
-        SortedSet<String> scopeRows = new TreeSet<>();
-        Map<String, Patch> payloadScopes = staticField(ABOUT_INFO_CLASS, CHANGELOG_PAYLOAD_SCOPES_FIELD);
+        SortedSet<String> patchesMenuPackages = new TreeSet<>();
+        Patch patchesMenuPayload = staticField(SHARED_EXTENSION_PATCHES_CLASS, PATCHES_MENU_PAYLOAD_FIELD);
         for (int index = 1; index < args.length; index++) {
             Path classes = Paths.get(args[index]);
             if (Files.isDirectory(classes)) {
                 for (String className : patchClassNames(classes)) {
-                    addPatches(Class.forName(className), payloadScopes, lines, scopeRows);
+                    addPatches(Class.forName(className), patchesMenuPayload, lines, patchesMenuPackages);
                 }
             }
         }
         Files.createDirectories(output.getParent());
         Files.write(output, lines, StandardCharsets.UTF_8);
+        String patchesMenuScope = staticField(ABOUT_INFO_CLASS, PATCHES_MENU_SCOPE_FIELD);
+        List<String> scopeRows = new ArrayList<>();
+        for (String packageName : patchesMenuPackages) {
+            scopeRows.add(String.join(FIELD_SEPARATOR, SCOPE_KIND, patchesMenuScope, packageName));
+        }
         addFamilyRows(scopeRows);
         Files.write(output.resolveSibling(CHANGELOG_SCOPES_FILE), scopeRows, StandardCharsets.UTF_8);
     }
 
-    private static void addFamilyRows(SortedSet<String> scopeRows) throws ReflectiveOperationException {
+    private static void addFamilyRows(List<String> scopeRows) throws ReflectiveOperationException {
         Map<String, List<Compatibility>> families = staticField(ABOUT_INFO_CLASS, CHANGELOG_FAMILIES_FIELD);
         for (Map.Entry<String, List<Compatibility>> family : families.entrySet()) {
             for (Compatibility member : family.getValue()) {
@@ -108,8 +118,8 @@ public final class PatchCatalogWriter {
         return names;
     }
 
-    private static void addPatches(Class<?> type, Map<String, Patch> payloadScopes, SortedSet<String> lines,
-            SortedSet<String> scopeRows) throws IllegalAccessException {
+    private static void addPatches(Class<?> type, Patch patchesMenuPayload, SortedSet<String> lines,
+            SortedSet<String> patchesMenuPackages) throws IllegalAccessException {
         for (Field field : type.getDeclaredFields()) {
             if (!Modifier.isStatic(field.getModifiers()) || !Patch.class.isAssignableFrom(field.getType())) {
                 continue;
@@ -120,18 +130,13 @@ public final class PatchCatalogWriter {
                 continue;
             }
             String description = (patch.getDescription() != null) ? patch.getDescription() : "";
-            List<String> payloadScopeNames = new ArrayList<>();
-            for (Map.Entry<String, Patch> payloadScope : payloadScopes.entrySet()) {
-                if (dependsOn(patch, payloadScope.getValue(), new HashSet<>())) {
-                    payloadScopeNames.add(payloadScope.getKey());
-                }
-            }
+            boolean hasPatchesMenu = dependsOn(patch, patchesMenuPayload, new HashSet<>());
             for (Compatibility compatibility : patch.getCompatibility()) {
                 if (compatibility.getPackageName() != null) {
                     lines.add(String.join(FIELD_SEPARATOR, compatibility.getPackageName(), clean(patch.getName()),
                             clean(description)));
-                    for (String scope : payloadScopeNames) {
-                        scopeRows.add(String.join(FIELD_SEPARATOR, SCOPE_KIND, scope, compatibility.getPackageName()));
+                    if (hasPatchesMenu) {
+                        patchesMenuPackages.add(compatibility.getPackageName());
                     }
                 }
             }

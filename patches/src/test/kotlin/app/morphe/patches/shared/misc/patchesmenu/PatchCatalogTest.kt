@@ -109,16 +109,6 @@ internal class PatchCatalogTest {
     }
 
     @Test
-    fun `hosted components scope lists the apps that load the hosted components payload`() {
-        // when
-        val packages = changelogScopeRows("scope", "Hosted components")
-
-        // then
-        assertTrue(AppCompatibilities.ATHAN.packageName in packages)
-        assertTrue(AppCompatibilities.PERPLEXITY.packageName !in packages)
-    }
-
-    @Test
     fun `family rows list every app of the pepper and proton families`() {
         // when
         val pepper = changelogScopeRows("family", "Pepper")

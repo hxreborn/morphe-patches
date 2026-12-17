@@ -15,6 +15,7 @@ GROUPED_ENTRY = re.compile(r"^\* \*\*(.+?)(?: - (.+?))?:\*\* ")
 RELEASE_HEADING = re.compile(r"^#{1,2} \[")
 CHANGELOG_SCOPES_FILE = "changelog-scopes.tsv"
 SHARED_GROUP = "Shared"
+SCOPE_KIND = "scope"
 FAMILY_KIND = "family"
 APPS_PREFIX = "  * "
 
@@ -28,8 +29,11 @@ class ChangelogGroups:
         for patch in patches_list["patches"]:
             for package in patch.get("compatiblePackages") or []:
                 self.scope_packages.setdefault(patch["name"], set()).add(package["packageName"])
-        for row in changelog_scopes.splitlines():
-            kind, name, package = row.split("\t")
+        for number, row in enumerate(changelog_scopes.splitlines(), start=1):
+            fields = row.split("\t")
+            if len(fields) != 3 or fields[0] not in (SCOPE_KIND, FAMILY_KIND):
+                raise ValueError(f"{CHANGELOG_SCOPES_FILE} row {number} is not scope|family, name, package: {row!r}")
+            kind, name, package = fields
             rows = self.family_packages if kind == FAMILY_KIND else self.scope_packages
             rows.setdefault(name, set()).add(package)
 
@@ -51,6 +55,7 @@ class ChangelogGroups:
 
 
 def add_app_lines(changelog, groups):
+    # Morphe Manager offers a repatch only when a changelog line names the app, and Shared or family scopes name none
     lines = changelog.split("\n")
     end = next((index for index, line in enumerate(lines) if index > 0 and RELEASE_HEADING.match(line)), len(lines))
     section = lines[:end]

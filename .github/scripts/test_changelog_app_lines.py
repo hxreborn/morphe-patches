@@ -140,6 +140,10 @@ class ChangelogAppLinesTest(unittest.TestCase):
         annotated, _ = add_app_lines(changelog, GROUPS)
         self.assertTrue(annotated.endswith("\n  * Outlook"))
 
+    def test_malformed_scope_row_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "row 1"):
+            ChangelogGroups(PATCHES_LIST, "alias\tVPN Super\tcom.vpn")
+
     def test_scope_of_an_app_outside_any_family_is_left_alone(self):
         changelog = f"## [1.0.0](https://x) (2026-12-18)\n\n{APP_FIX}"
         annotated, _ = add_app_lines(changelog, GROUPS)
