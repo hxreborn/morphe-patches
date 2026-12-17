@@ -2588,6 +2588,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val SHREDDIT = Compatibility(
+        name = "Shreddit",
+        packageName = "com.palmtronix.shreddit.v1",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0xDE3829,
+        signatures = setOf("f67c414aed24542c8deb5ca8d70861abcf215c5f2d7cfad1edd38c22524c9fdc"),
+        targets = listOf(AppTarget(version = "5.56.261125", versionCode = 102, minSdk = 24)),
+    )
+
     val SHTTPS_MARKETLESS = Compatibility(
         name = "SHTTPS Marketless",
         packageName = "com.phlox.simpleserver.marketless",
