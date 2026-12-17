@@ -16,6 +16,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
@@ -31,7 +32,8 @@ val unlockProPatch = patch(
     description = "Unlocks Clink Pro.",
 ) {
     compatibleWith(AppCompatibilities.CLINK)
-    dependsOn(removePairipProtectionPatch)
+    availability(requireArm64)
+    dependsOn(removePairipProtectionPatch, forceInstallIntegrityPatch)
 
     execute {
         val publish = PublishEntitlementFingerprint.match()
