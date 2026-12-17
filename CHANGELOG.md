@@ -1,3 +1,9 @@
+## [1.108.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.1...v1.108.0-dev.2) (2026-12-17)
+
+### Bug Fixes
+
+* **Candy Crush Saga:** add support for 32-bit ARM APKs ([c4ce8cd](https://github.com/hxreborn/morphe-patches/commit/c4ce8cd35d8d5d0a373c04710e8daf873cf36ff5)), closes [#1573](https://github.com/hxreborn/morphe-patches/issues/1573)
+
 ## [1.108.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.107.0...v1.108.0-dev.1) (2026-12-17)
 
 ### Bug Fixes

@@ -741,12 +741,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.108.0-dev.2"
         - "1.108.0-dev.1"
         - "1.107.0-dev.3"
         - "1.107.0-dev.2"
         - "1.107.0-dev.1"
         - "1.107.0"
-        - "1.106.0-dev.4"
         - "Older than these"
         # /generated
     validations:
