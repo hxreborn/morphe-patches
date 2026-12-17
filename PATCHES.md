@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.107.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**821 patches** across **248 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.107.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**822 patches** across **248 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -781,8 +781,8 @@
 
 **Supported versions:**
 
-| 2.1.1 | 2.1.3 |
-| :---: | :---: |
+| 2.1.1 | 2.1.3 | 2.1.4 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3936,8 +3936,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 14.0.0 | 14.1.0 | 15.0.1 | 15.1.0 | [14.0.0 TV](https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast-android-tv/symfonium-music-player-cast-android-tv-14-0-0-tv-release/ "Download stock APK") | [15.1.0 TV](https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast-android-tv/symfonium-music-player-cast-android-tv-15-1-0-tv-release/ "Download stock APK") |
-| :---: | :---: | :---: | :---: | :---: | :---: |
+| 15.0.1 | 15.1.0 | 16.0.0 | [14.0.0 TV](https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast-android-tv/symfonium-music-player-cast-android-tv-14-0-0-tv-release/ "Download stock APK") | [15.1.0 TV](https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast-android-tv/symfonium-music-player-cast-android-tv-15-1-0-tv-release/ "Download stock APK") |
+| :---: | :---: | :---: | :---: | :---: |
 
 Always verify the downloaded APK's SHA-256 against a trusted checksum before patching.
 
@@ -4309,6 +4309,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 | Patch | Details |
 |---|---|
 | <a id="vpn-super-unlimited-proxy-disconnect-from-notification"></a>[**Disconnect from notification**](patches/src/main/kotlin/app/morphe/patches/vpnsuper/misc/notification/DisconnectFromNotificationPatch.kt) | Skips opening the app when Disconnect is tapped in the notification. Doesn't work on Android TV. |
+| <a id="vpn-super-unlimited-proxy-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="vpn-super-unlimited-proxy-hide-setup-banner"></a>[**Hide setup banner**](patches/src/main/kotlin/app/morphe/patches/vpnsuper/layout/checklist/HideSetupBannerPatch.kt) | Hides the Finish your setup banner on the home screen. |
 | <a id="vpn-super-unlimited-proxy-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/vpnsuper/premium/UnlockPremiumPatch.kt) | Unlocks premium servers and removes ads, upgrade banners, the launch paywall and the Android TV sign-in screen. |
 
@@ -4615,8 +4616,8 @@ To make your own on a rooted phone:
 
 **Supported versions:**
 
-| 3.9.2.2 |
-| :---: |
+| 3.9.2.2 | 3.9.2.5-sideload |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|

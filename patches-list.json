@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.107.0-dev.1",
+  "version": "1.107.0-dev.2",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -9450,6 +9450,18 @@
               "isExperimental": false,
               "minSdk": 23,
               "description": null
+            },
+            {
+              "version": "2.1.4",
+              "versionCodes": {
+                "ARM64_V8A": 161,
+                "ARMEABI_V7A": 161,
+                "X86_64": 161,
+                "X86": 161
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
             }
           ]
         }
@@ -16049,6 +16061,50 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "GmsCore support",
+      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.free.vpn.super.hotspot.open",
+          "name": "VPN Super Unlimited Proxy",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#007DFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.36.0",
+              "versionCodes": {
+                "ARM64_V8A": 23600,
+                "ARMEABI_V7A": 23600,
+                "X86_64": 23600,
+                "X86": 23600
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2.38.0",
+              "versionCodes": {
+                "ARM64_V8A": 23800,
+                "ARMEABI_V7A": 23800,
+                "X86_64": 23800,
+                "X86": 23800
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -27841,6 +27897,18 @@
               "isExperimental": false,
               "minSdk": 23,
               "description": null
+            },
+            {
+              "version": "2.1.4",
+              "versionCodes": {
+                "ARM64_V8A": 161,
+                "ARMEABI_V7A": 161,
+                "X86_64": 161,
+                "X86": 161
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
             }
           ]
         }
@@ -37210,6 +37278,18 @@
               "isExperimental": false,
               "minSdk": 23,
               "description": null
+            },
+            {
+              "version": "2.1.4",
+              "versionCodes": {
+                "ARM64_V8A": 161,
+                "ARMEABI_V7A": 161,
+                "X86_64": 161,
+                "X86": 161
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
             }
           ]
         }
@@ -39546,7 +39626,7 @@
           "packageName": "com.htetznaing.zfont2",
           "name": "zFont 3 - Emoji & Font Changer",
           "description": null,
-          "apkFileType": "APKS_REQUIRED",
+          "apkFileType": "APKS",
           "appIconColor": null,
           "signatures": [
             "01bc57167a131b7fe889075d993d1b77797d3c99382b167a1170ab05678fa043"
@@ -39563,6 +39643,18 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "3.9.2.5-sideload",
+              "versionCodes": {
+                "ARM64_V8A": 96,
+                "ARMEABI_V7A": 96,
+                "X86_64": 96,
+                "X86": 96
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -41349,6 +41441,18 @@
             {
               "version": "2.1.3",
               "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "2.1.4",
+              "versionCodes": {
+                "ARM64_V8A": 161,
+                "ARMEABI_V7A": 161,
+                "X86_64": 161,
+                "X86": 161
+              },
               "isExperimental": false,
               "minSdk": 23,
               "description": null
@@ -45707,30 +45811,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "14.0.0",
-              "versionCodes": {
-                "ARM64_V8A": 127708,
-                "ARMEABI_V7A": 127708,
-                "X86_64": 127708,
-                "X86": 127708
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "14.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 127734,
-                "ARMEABI_V7A": 127734,
-                "X86_64": 127734,
-                "X86": 127734
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
               "version": "15.0.1",
               "versionCodes": {
                 "ARM64_V8A": 127798,
@@ -45749,6 +45829,18 @@
                 "ARMEABI_V7A": 127812,
                 "X86_64": 127812,
                 "X86": 127812
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "16.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 127962,
+                "ARMEABI_V7A": 127962,
+                "X86_64": 127962,
+                "X86": 127962
               },
               "isExperimental": false,
               "minSdk": 26,

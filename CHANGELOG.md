@@ -1,3 +1,16 @@
+## [1.107.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.107.0-dev.1...v1.107.0-dev.2) (2026-12-17)
+
+### New Features
+
+* **Castle:** patch builds that ship with Baidu Protect ([5165e9c](https://github.com/hxreborn/morphe-patches/commit/5165e9c84dd8e547d5cdd43ef77ddb9574109996))
+* **VPN Super - GmsCore support:** sign in with Google ([1042eb6](https://github.com/hxreborn/morphe-patches/commit/1042eb641ead6f5144ad005d86d57622b9fd8ba8)), closes [#1541](https://github.com/hxreborn/morphe-patches/issues/1541)
+
+### Updated App Support
+
+* **Castle:** add support for `2.1.4` ([dc1d845](https://github.com/hxreborn/morphe-patches/commit/dc1d845694b2bf9b8d29308cc2e6db6c97e828ac)), closes [#1522](https://github.com/hxreborn/morphe-patches/issues/1522)
+* **Symfonium:** add support for `16.0.0` ([6d66bc6](https://github.com/hxreborn/morphe-patches/commit/6d66bc6ad6fc66ec1412e0ff80431c504d0c7d8f)), closes [#1542](https://github.com/hxreborn/morphe-patches/issues/1542)
+* **zFont 3 - Emoji & Font Changer:** add support for `3.9.2.5-sideload` ([af540a9](https://github.com/hxreborn/morphe-patches/commit/af540a93ca1c6b58f922fc1d05986af617e8328d)), closes [#1543](https://github.com/hxreborn/morphe-patches/issues/1543)
+
 ## [1.107.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.106.0...v1.107.0-dev.1) (2026-12-16)
 
 ### Bug Fixes
