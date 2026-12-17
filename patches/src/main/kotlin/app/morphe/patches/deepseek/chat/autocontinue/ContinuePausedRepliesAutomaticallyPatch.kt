@@ -47,7 +47,6 @@ private class ReducerReferences(
     val messageMap: FieldReference,
     val sessionId: FieldReference,
     val statusGetter: MethodReference,
-    val incompleteTextGetter: MethodReference,
 )
 
 private fun MutableMethod.call(index: Int) = getInstruction(index).getReference<MethodReference>()!!
@@ -154,7 +153,6 @@ private fun reducerReferences(reducer: MutableMethod, marker: Int): ReducerRefer
         reducer.field(mapRead),
         reducer.field(sessionIdRead),
         statusGetter,
-        incompleteTextGetter,
     )
 }
 
@@ -232,9 +230,7 @@ val continuePausedRepliesAutomaticallyPatch: Patch = patch(
                 move-result t5
                 invoke-virtual { t3 }, ${descriptor(host.statusGetter)}
                 move-result-object t6
-                invoke-virtual { t3 }, ${descriptor(host.incompleteTextGetter)}
-                move-result-object t7
-                invoke-static { t4, t5, t6, t7 }, $AUTO_CONTINUE_CLASS->claimContinue(${STRING}I$STRING$STRING)Z
+                invoke-static { t4, t5, t6 }, $AUTO_CONTINUE_CLASS->claimContinue(${STRING}I$STRING)Z
                 move-result t4
                 if-eqz t4, :skip
                 new-instance t4, ${host.eventType}

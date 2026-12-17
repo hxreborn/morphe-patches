@@ -66,13 +66,13 @@ public final class AutoContinue {
         return latest;
     }
 
-    public static boolean claimContinue(String sessionId, int messageId, String status, String incompleteMessage) {
+    public static boolean claimContinue(String sessionId, int messageId, String status) {
         if (!PatchSettings.autoContinue() || sessionId == null || sessionId.isEmpty()
                 || !sessionId.equals(lastStreamSessionId)) {
             return false;
         }
         String key = sessionId + ":" + messageId;
-        if (!INCOMPLETE_STATUS.equals(status) || incompleteMessage == null || incompleteMessage.trim().isEmpty()) {
+        if (!INCOMPLETE_STATUS.equals(status)) {
             LEDGER.reset(key);
             return false;
         }

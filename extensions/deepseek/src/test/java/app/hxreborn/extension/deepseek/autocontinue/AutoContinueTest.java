@@ -45,8 +45,6 @@ public final class AutoContinueTest {
 
     private static final String SESSION = "session";
 
-    private static final String PAUSE_TEXT = "The reply reached its length limit";
-
     private static int lastMessageId;
 
     @Before
@@ -60,31 +58,27 @@ public final class AutoContinueTest {
     @Test
     public void otherSessionThanTheLastStreamIsNotContinued() {
         AutoContinue.streamStarted("other");
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
+        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
     public void noStreamStartedMeansNoContinue() {
         AutoContinue.streamStarted(null);
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
+        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
     public void continueAfterAPlainSendStartsAStream() {
         AutoContinue.streamStarted("fresh");
 
-        Assert.assertTrue(AutoContinue.claimContinue("fresh", nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
+        Assert.assertTrue(AutoContinue.claimContinue("fresh", nextMessage(), AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
-    public void refuseAReplyTheUserStoppedWithServerTextPresent() {
+    public void refuseAReplyTheUserStopped() {
         AutoContinue.userStopped(SESSION);
 
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
+        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
@@ -92,33 +86,29 @@ public final class AutoContinueTest {
         AutoContinue.userStopped(SESSION);
         AutoContinue.streamStarted(SESSION);
 
-        Assert.assertTrue(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
+        Assert.assertTrue(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
     public void stoppingAnotherSessionKeepsThisOneContinuing() {
         AutoContinue.userStopped("other");
 
-        Assert.assertTrue(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
+        Assert.assertTrue(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
     public void stopWithoutASessionChangesNothing() {
         AutoContinue.userStopped(null);
 
-        Assert.assertTrue(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
+        Assert.assertTrue(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
     public void pausedChatDoesNotContinueAfterAnotherChatStreams() {
         AutoContinue.streamStarted("chatB");
-        Assert.assertFalse(AutoContinue.claimContinue("chatB", nextMessage(), "FINISHED", null));
+        Assert.assertFalse(AutoContinue.claimContinue("chatB", nextMessage(), "FINISHED"));
 
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
+        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS));
     }
 
     @After
@@ -127,54 +117,42 @@ public final class AutoContinueTest {
     }
 
     @Test
-    public void continueAPausedReplyThatCarriesTheServerText() {
-        Assert.assertTrue(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
+    public void continueAPausedReply() {
+        Assert.assertTrue(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
     public void skipAReplyWhenTheSwitchIsOff() {
         PatchSettings.setEnabled(PatchSettings.AUTO_CONTINUE, false);
 
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
+        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
     public void followTheSwitchWithoutRestarting() {
         int message = nextMessage();
         PatchSettings.setEnabled(PatchSettings.AUTO_CONTINUE, false);
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS, PAUSE_TEXT));
+        Assert.assertFalse(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS));
 
         PatchSettings.setEnabled(PatchSettings.AUTO_CONTINUE, true);
 
-        Assert.assertTrue(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS, PAUSE_TEXT));
+        Assert.assertTrue(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
     public void skipAReplyWithoutASessionId() {
-        Assert.assertFalse(AutoContinue.claimContinue(null, nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
-        Assert.assertFalse(AutoContinue.claimContinue("", nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
+        Assert.assertFalse(AutoContinue.claimContinue(null, nextMessage(), AutoContinue.INCOMPLETE_STATUS));
+        Assert.assertFalse(AutoContinue.claimContinue("", nextMessage(), AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
     public void skipAFinishedReply() {
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), "FINISHED", PAUSE_TEXT));
+        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), "FINISHED"));
     }
 
     @Test
     public void skipAReplyWithoutAStatus() {
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), null, PAUSE_TEXT));
-    }
-
-    @Test
-    public void skipAReplyTheUserStopped() {
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS, null));
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS, ""));
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), AutoContinue.INCOMPLETE_STATUS,
-                "  \n"));
+        Assert.assertFalse(AutoContinue.claimContinue(SESSION, nextMessage(), null));
     }
 
     @Test
@@ -182,21 +160,19 @@ public final class AutoContinueTest {
         int message = nextMessage();
         for (int attempt = 0; attempt < AutoContinue.MAX_CONTINUES_PER_REPLY; attempt++) {
             SystemClock.setCurrentTimeMillis(SystemClock.uptimeMillis() + AutoContinue.MIN_GAP_MS);
-            Assert.assertTrue(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS,
-                    PAUSE_TEXT));
+            Assert.assertTrue(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS));
         }
         SystemClock.setCurrentTimeMillis(SystemClock.uptimeMillis() + AutoContinue.MIN_GAP_MS);
 
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS,
-                PAUSE_TEXT));
+        Assert.assertFalse(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
     public void refuseASecondContinueInsideTheGap() {
         int message = nextMessage();
-        Assert.assertTrue(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS, PAUSE_TEXT));
+        Assert.assertTrue(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS));
 
-        Assert.assertFalse(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS, PAUSE_TEXT));
+        Assert.assertFalse(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
@@ -204,11 +180,11 @@ public final class AutoContinueTest {
         int message = nextMessage();
         for (int attempt = 0; attempt < AutoContinue.MAX_CONTINUES_PER_REPLY; attempt++) {
             SystemClock.setCurrentTimeMillis(SystemClock.uptimeMillis() + AutoContinue.MIN_GAP_MS);
-            AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS, PAUSE_TEXT);
+            AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS);
         }
-        AutoContinue.claimContinue(SESSION, message, "FINISHED", null);
+        AutoContinue.claimContinue(SESSION, message, "FINISHED");
 
-        Assert.assertTrue(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS, PAUSE_TEXT));
+        Assert.assertTrue(AutoContinue.claimContinue(SESSION, message, AutoContinue.INCOMPLETE_STATUS));
     }
 
     @Test
