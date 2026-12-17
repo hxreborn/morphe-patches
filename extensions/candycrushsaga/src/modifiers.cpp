@@ -34,6 +34,7 @@
 #include <cstring>
 #include <memory>
 #include <limits>
+#include <string>
 
 namespace {
 
@@ -48,7 +49,17 @@ constexpr uintptr_t UNLOCK_SLOT = 0x18;
 constexpr uintptr_t BUILD_ID_OFFSET = 0x2e0;
 constexpr jint UNLOCK_SLOTS = 1;
 constexpr jint ADD_MOVES = 2;
+constexpr jint SHOW_EVENTS_SWITCH = 4;
 constexpr int EXTRA_MOVES = 5;
+constexpr uint32_t EVENTS_FEATURE_ID = 0x6e766e74;
+constexpr char EVENTS_FEATURE_KEY[] = "hxreborn_show_events";
+constexpr char EVENTS_LABEL_KEY[] = "nav_bar_events_2";
+constexpr char FEATURE_NAME_KEY[] = "FeatureName";
+constexpr char FEATURE_ENABLED_EVENT[] = "FeatureSettings.FeatureEnabled";
+constexpr char FEATURE_DISABLED_EVENT[] = "FeatureSettings.FeatureDisabled";
+constexpr uintptr_t REGISTER_FEATURE_SLOT = 0x10;
+constexpr uintptr_t FEATURE_EVENT_SLOT = 0x10;
+constexpr uintptr_t READ_STRING_SLOT = 0x18;
 std::atomic<uintptr_t> activeBase{0};
 
 struct UnlockGetter {
@@ -114,6 +125,10 @@ struct GameProfile {
     uintptr_t displayMoves;
     uintptr_t adjustDisplay;
     uintptr_t finishDisplay;
+    uintptr_t featureRegistryVtable;
+    uintptr_t registerFeature;
+    uintptr_t featureNotificationsVtable;
+    uintptr_t featureNotificationsEvent;
 };
 
 #if CANDY_CRUSH_SODA
@@ -129,6 +144,7 @@ constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
         OLD_UNLOCK_GETTERS.size(),
         0, 0, 0, 0,
         0x32a8d28, 0x7889b0, 0x1a95334, 0x27c04a0, 0x4dcde74, 0x4dcdeb4,
+        0, 0, 0, 0,
     },
     {
         86468992,
@@ -141,6 +157,7 @@ constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
         NEW_UNLOCK_GETTERS.size(),
         0, 0, 0, 0,
         0x3407e9c, 0x7af8b0, 0x1b40664, 0x289f104, 0x4f5eb04, 0x4f5eb44,
+        0, 0, 0, 0,
     },
 }};
 #else
@@ -156,6 +173,7 @@ constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
         OLD_UNLOCK_GETTERS.size(),
         0x4e26a00, 0x31bb6e0, 0x31bb758, 0x324a5ec,
         0, 0, 0, 0, 0, 0,
+        0x4e7d7c0, 0x36bb238, 0x4e7e758, 0x36ca814,
     },
     {
         85487344,
@@ -168,11 +186,81 @@ constexpr std::array<GameProfile, 2> GAME_PROFILES = {{
         NEW_UNLOCK_GETTERS.size(),
         0x4f82898, 0x3243b5c, 0x3243bd4, 0x32d1c04,
         0, 0, 0, 0, 0, 0,
+        0x4fd9a28, 0x374a228, 0x4fda9c0, 0x37598b8,
     },
 }};
 #endif
 
 std::atomic<const GameProfile *> activeProfile{nullptr};
+
+struct FeatureRow {
+    uint32_t id;
+    std::string key;
+    std::string label;
+    bool enabled;
+};
+
+static_assert(sizeof(FeatureRow) == 0x40, "FeatureRow must match the game's feature settings record");
+
+using RegisterFeature = void (*)(void *, const FeatureRow *);
+using FeatureEvent = void (*)(void *, const char *, const void *);
+using ReadString = bool (*)(const void *, const char *, std::string *);
+
+std::atomic<bool> eventsRowAdded{false};
+std::atomic<bool> startEventsShown{false};
+JavaVM *javaVm = nullptr;
+jclass modifiersClass = nullptr;
+jmethodID onEventsSwitchMethod = nullptr;
+
+void registerFeatureWithEventsRow(void *registry, const FeatureRow *row) {
+    const auto original = reinterpret_cast<RegisterFeature>(activeBase.load() + activeProfile.load()->registerFeature);
+    original(registry, row);
+    if (eventsRowAdded.exchange(true)) return;
+    const FeatureRow events{EVENTS_FEATURE_ID, EVENTS_FEATURE_KEY, EVENTS_LABEL_KEY, startEventsShown.load()};
+    original(registry, &events);
+    __android_log_print(ANDROID_LOG_INFO, LOG_TAG, "Events switch added, shown=%d", events.enabled);
+}
+
+void notifyEventsSwitch(bool shown) {
+    JNIEnv *env = nullptr;
+    if (javaVm == nullptr || javaVm->GetEnv(reinterpret_cast<void **>(&env), JNI_VERSION_1_6) != JNI_OK) {
+        __android_log_print(ANDROID_LOG_WARN, LOG_TAG, "Events switch change not saved, thread has no Java environment");
+        return;
+    }
+    env->CallStaticVoidMethod(modifiersClass, onEventsSwitchMethod, static_cast<jboolean>(shown));
+    if (env->ExceptionCheck()) {
+        env->ExceptionClear();
+        __android_log_print(ANDROID_LOG_WARN, LOG_TAG, "Events switch change not saved");
+    }
+}
+
+void onFeatureEvent(void *listener, const char *event, const void *values) {
+    const auto original = reinterpret_cast<FeatureEvent>(
+            activeBase.load() + activeProfile.load()->featureNotificationsEvent);
+    original(listener, event, values);
+    if (!eventsRowAdded.load() || event == nullptr || values == nullptr) return;
+    const bool shown = std::strcmp(event, FEATURE_ENABLED_EVENT) == 0;
+    if (!shown && std::strcmp(event, FEATURE_DISABLED_EVENT) != 0) return;
+    const auto readString = *reinterpret_cast<const ReadString *>(
+            *reinterpret_cast<const uintptr_t *>(values) + READ_STRING_SLOT);
+    std::string feature;
+    if (!readString(values, FEATURE_NAME_KEY, &feature) || feature != EVENTS_FEATURE_KEY) return;
+    notifyEventsSwitch(shown);
+    __android_log_print(ANDROID_LOG_INFO, LOG_TAG, "Events switch changed, shown=%d", shown);
+}
+
+bool bindEventsSwitch(JNIEnv *env, jclass type) {
+    if (modifiersClass != nullptr) return true;
+    if (env->GetJavaVM(&javaVm) != JNI_OK) return false;
+    const jmethodID method = env->GetStaticMethodID(type, "onEventsSwitch", "(Z)V");
+    if (method == nullptr) {
+        env->ExceptionClear();
+        return false;
+    }
+    modifiersClass = static_cast<jclass>(env->NewGlobalRef(type));
+    onEventsSwitchMethod = method;
+    return modifiersClass != nullptr;
+}
 
 bool unlocked(const void *, const void *) {
     return true;
@@ -220,9 +308,9 @@ int moveLimit(void *state) {
 
 Redirects redirects;
 
-jint activate(jint features) {
+jint activate(JNIEnv *env, jclass type, jint features, jboolean shown) {
     if (redirects.pending) return redirects.recover();
-    if (features == 0 || (features & ~(UNLOCK_SLOTS | ADD_MOVES)) != 0) return -1;
+    if (features == 0 || (features & ~(UNLOCK_SLOTS | ADD_MOVES | SHOW_EVENTS_SWITCH)) != 0) return -1;
     void *handle = dlopen(GAME_LIBRARY, RTLD_NOW | RTLD_NOLOAD);
     if (handle == nullptr) return 0;
     std::unique_ptr<void, decltype(&dlclose)> library(handle, &dlclose);
@@ -290,6 +378,14 @@ jint activate(jint features) {
                 reinterpret_cast<uintptr_t>(&moveLimit)};
 #endif
     }
+    if ((features & SHOW_EVENTS_SWITCH) != 0) {
+        if (profile->featureRegistryVtable == 0 || !bindEventsSwitch(env, type)) return -1;
+        startEventsShown.store(shown == JNI_TRUE);
+        changes[changeCount++] = {base + profile->featureRegistryVtable + REGISTER_FEATURE_SLOT,
+                base + profile->registerFeature, reinterpret_cast<uintptr_t>(&registerFeatureWithEventsRow)};
+        changes[changeCount++] = {base + profile->featureNotificationsVtable + FEATURE_EVENT_SLOT,
+                base + profile->featureNotificationsEvent, reinterpret_cast<uintptr_t>(&onFeatureEvent)};
+    }
     const long pageSize = sysconf(_SC_PAGESIZE);
     if (pageSize <= 0) return -1;
     const auto pageMask = static_cast<uintptr_t>(pageSize) - 1;
@@ -324,12 +420,16 @@ jint activate(jint features) {
     if ((features & ADD_MOVES) != 0) {
         __android_log_print(ANDROID_LOG_INFO, LOG_TAG, "Extra moves enabled, amount=%d", EXTRA_MOVES);
     }
+    if ((features & SHOW_EVENTS_SWITCH) != 0) {
+        __android_log_print(ANDROID_LOG_INFO, LOG_TAG, "Events switch enabled, shown=%d", shown == JNI_TRUE);
+    }
     return 1;
 }
 
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_app_hxreborn_extension_candycrushsaga_modifiers_GameModifiers_activate(JNIEnv *, jclass, jint features) {
-    return activate(features);
+Java_app_hxreborn_extension_candycrushsaga_modifiers_GameModifiers_activate(JNIEnv *env, jclass type, jint features,
+        jboolean shown) {
+    return activate(env, type, features, shown);
 }

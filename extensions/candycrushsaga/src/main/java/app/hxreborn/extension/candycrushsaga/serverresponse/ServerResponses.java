@@ -126,6 +126,14 @@ public final class ServerResponses {
         return false;
     }
 
+    private static boolean eventsShown() {
+        return false;
+    }
+
+    private static boolean eventsHidden() {
+        return disableEvents() && !eventsShown();
+    }
+
     public static InputStream open(HttpURLConnection connection, Object task) throws IOException {
         byte[] request = requestBody(task);
         InputStream source = connection.getInputStream();
@@ -214,7 +222,7 @@ public final class ServerResponses {
         if (removeOffers()) {
             targets.add(isSodaSaga() ? PLUGINS : POPUPS);
         }
-        if (removeAdOffers() || removeRatingPrompts() || disableEvents()) {
+        if (removeAdOffers() || removeRatingPrompts() || eventsHidden()) {
             targets.add(PLUGINS);
         }
         if (removeRatingPrompts()) {
@@ -243,7 +251,7 @@ public final class ServerResponses {
         if (removeRatingPrompts()) {
             plugins.add("rate_app");
         }
-        if (disableEvents()) {
+        if (eventsHidden()) {
             plugins.addAll(isSodaSaga() ? SODA_EVENT_PLUGINS : EVENT_PLUGINS);
         }
         return plugins;
