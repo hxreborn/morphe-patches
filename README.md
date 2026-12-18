@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.108.0-dev.3](https://github.com/hxreborn/morphe-patches/releases/tag/v1.108.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**827 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.108.0-dev.4](https://github.com/hxreborn/morphe-patches/releases/tag/v1.108.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**829 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -49,7 +49,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>13&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#bereal-comberealft"><img src="https://publicmetadata.co.uk/com.bereal.ft" width="40" height="40" align="top" alt=""><br>BeReal</a><br><sub>22&nbsp;patches</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>34&nbsp;patches</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>35&nbsp;patches</sub></td>
 </tr>
 </table>
 -->
@@ -59,8 +59,8 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <table align="center">
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>38&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>2&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>4&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>1&nbsp;new&nbsp;patch<br>8&nbsp;improved</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>2&nbsp;new&nbsp;patches<br>7&nbsp;improved<br>5&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>2&nbsp;new&nbsp;patches<br>8&nbsp;improved</sub></td>
 </tr>
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#terabox-comduboxdrive"><img src="https://publicmetadata.co.uk/com.dubox.drive" width="40" height="40" align="top" alt=""><br>TeraBox</a><br><sub>1&nbsp;new&nbsp;patch<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
@@ -142,7 +142,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 64 | <img src="https://publicmetadata.co.uk/com.telug.keyboard.for.android" width="24" height="24" align="top" alt=""> [**Desh Telugu Keyboard**](PATCHES.md#desh-telugu-keyboard-comtelugkeyboardforandroid) | 2 | `17.7.3`, `17.7.5`&nbsp;+1 | [`com.telug.keyboard.for.…`](https://play.google.com/store/apps/details?id=com.telug.keyboard.for.android "com.telug.keyboard.for.android") |
 | 65 | <img src="https://publicmetadata.co.uk/flar2.devcheck" width="24" height="24" align="top" alt=""> [**DevCheck**](PATCHES.md#devcheck-flar2devcheck) | 2 | `6.63`, `6.68` | [`flar2.devcheck`](https://play.google.com/store/apps/details?id=flar2.devcheck) |
 | 66 | <img src="https://publicmetadata.co.uk/com.deepseek.chat.nov" width="24" height="24" align="top" alt=""> [**DSeek**](PATCHES.md#dseek-comdeepseekchatnov) | 38 | `2.10.4` | [`com.deepseek.chat.nov`](https://play.google.com/store/apps/details?id=com.deepseek.chat.nov) |
-| 67 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="top" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 6 | `6.106.7`, `6.108.3` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
+| 67 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="top" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 7 | `6.106.7`, `6.108.3` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
 | 68 | <img src="https://publicmetadata.co.uk/com.gstarmc.android" width="24" height="24" align="top" alt=""> [**DWG FastView**](PATCHES.md#dwg-fastview-comgstarmcandroid) | 3 | `5.19.4`, `5.19.6`&nbsp;+2 | [`com.gstarmc.android`](https://play.google.com/store/apps/details?id=com.gstarmc.android) |
 | 69 | <img src="https://publicmetadata.co.uk/com.aaltostudio.sa.buds.android" width="24" height="24" align="top" alt=""> [**Earbuds for Galaxy…**](PATCHES.md#earbuds-for-galaxy-buds-comaaltostudiosabudsandroid "Earbuds for Galaxy Buds") | 1 | `experimental 1.…` | [`com.aaltostudio.sa.buds…`](https://play.google.com/store/apps/details?id=com.aaltostudio.sa.buds.android "com.aaltostudio.sa.buds.android") |
 | 70 | <img src="https://publicmetadata.co.uk/com.hapibits.soundlift" width="24" height="24" align="top" alt=""> [**Echo Equalizer**](PATCHES.md#echo-equalizer-comhapibitssoundlift) | 1 | `10.2`, `10.3`, `10.4` | [`com.hapibits.soundlift`](https://play.google.com/store/apps/details?id=com.hapibits.soundlift) |
@@ -300,7 +300,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 222 | <img src="https://publicmetadata.co.uk/com.dynanic.ultimea" width="24" height="24" align="top" alt=""> [**ULTIMEA**](PATCHES.md#ultimea-comdynanicultimea) | 9 | `1.4.4`, `1.4.5` | [`com.dynanic.ultimea`](https://play.google.com/store/apps/details?id=com.dynanic.ultimea) |
 | 223 | <img src="https://publicmetadata.co.uk/com.ufoneselfcare" width="24" height="24" align="top" alt=""> [**UPTCL**](PATCHES.md#uptcl-comufoneselfcare) | 5 | `11.0.41` | [`com.ufoneselfcare`](https://play.google.com/store/apps/details?id=com.ufoneselfcare) |
 | 224 | <img src="https://publicmetadata.co.uk/vpn.usa_tap2free" width="24" height="24" align="top" alt=""> [**USA VPN**](PATCHES.md#usa-vpn-vpnusa_tap2free) | 1 | `1.176` | [`vpn.usa_tap2free`](https://play.google.com/store/apps/details?id=vpn.usa_tap2free) |
-| 225 | <img src="https://publicmetadata.co.uk/com.viber.voip" width="24" height="24" align="top" alt=""> [**Viber**](PATCHES.md#viber-comvibervoip) | 34 | `29.8.1.0`&nbsp;+1 | [`com.viber.voip`](https://play.google.com/store/apps/details?id=com.viber.voip) |
+| 225 | <img src="https://publicmetadata.co.uk/com.viber.voip" width="24" height="24" align="top" alt=""> [**Viber**](PATCHES.md#viber-comvibervoip) | 35 | `29.8.1.0`&nbsp;+1 | [`com.viber.voip`](https://play.google.com/store/apps/details?id=com.viber.voip) |
 | 226 | <img src="https://publicmetadata.co.uk/videoeditor.videomaker.videoeditorforyoutube" width="24" height="24" align="top" alt=""> [**Video Editor**](PATCHES.md#video-editor-videoeditorvideomakervideoeditorforyoutube) | 1 | `1.631.200.I` | [`videoeditor.videomaker.…`](https://play.google.com/store/apps/details?id=videoeditor.videomaker.videoeditorforyoutube "videoeditor.videomaker.videoeditorforyoutube") |
 | 227 | <img src="https://publicmetadata.co.uk/com.fundevs.app.mediaconverter" width="24" height="24" align="top" alt=""> [**Video MP3 Converter**](PATCHES.md#video-mp3-converter-comfundevsappmediaconverter) | 1 | `2.8.1`, `2.8.2` | [`com.fundevs.app.mediaco…`](https://play.google.com/store/apps/details?id=com.fundevs.app.mediaconverter "com.fundevs.app.mediaconverter") |
 | 228 | <img src="https://publicmetadata.co.uk/com.darinsoft.vimo" width="24" height="24" align="top" alt=""> [**VLLO**](PATCHES.md#vllo-comdarinsoftvimo) | 2 | `14.0.2` | [`com.darinsoft.vimo`](https://play.google.com/store/apps/details?id=com.darinsoft.vimo) |

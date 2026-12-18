@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.108.0-dev.3",
+  "version": "1.108.0-dev.4",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -2715,6 +2715,52 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Chat backup to file",
+      "description": "Adds Back up chats and Restore chats to the patches menu. Saves messages to a file you choose and reads them back, without Google Drive.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.viber.voip",
+          "name": "Viber",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#7360F2",
+          "signatures": [
+            "6e9857865c0d4568e02ef76dc838ed282a3d24b12c7027b3926190d99b42fe09"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "29.8.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290801,
+                "ARMEABI_V7A": 1290801,
+                "X86_64": 1290801,
+                "X86": 1290801
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.6.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290600,
+                "ARMEABI_V7A": 1290600,
+                "X86_64": 1290600,
+                "X86": 1290600
+              },
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
@@ -13487,8 +13533,8 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
-      "default": false,
+      "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. Starts after you turn it on in the Patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -14180,8 +14226,8 @@
     },
     {
       "name": "Floating navigation bar",
-      "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
-      "default": false,
+      "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. Starts after you turn it on in the Patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -16875,8 +16921,8 @@
     },
     {
       "name": "Hide Community tab",
-      "description": "Hides the Community tab from the bottom bar.",
-      "default": false,
+      "description": "Hides the Community tab from the bottom bar. Starts after you turn it on in the Patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -17093,8 +17139,8 @@
     },
     {
       "name": "Hide Minds and Ideas tabs",
-      "description": "Hides the Minds and Ideas tabs on symbol pages.",
-      "default": false,
+      "description": "Hides the Minds and Ideas tabs on symbol pages. Starts after you turn it on in the Patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -21283,8 +21329,8 @@
     },
     {
       "name": "Hide watchlist bar",
-      "description": "Hides Add list on free and signed-out accounts, and the watchlist bar when only one watchlist exists. Paid plans keep the bar.",
-      "default": false,
+      "description": "Hides Add list on free and signed-out accounts, and the watchlist bar when only one watchlist exists. Paid plans keep the bar. Starts after you turn it on in the Patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -26505,7 +26551,7 @@
     },
     {
       "name": "Pay in USD at checkout",
-      "description": "Experimental. Sends checkout and payment requests in US dollars and keeps the rest of the app in your currency. Starts after you turn it on in the Patches menu. Not tested through a completed payment yet.",
+      "description": "Sends checkout and payment requests in US dollars and keeps the rest of the app in your currency. Starts after you turn it on in the Patches menu.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -36821,6 +36867,52 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip collected puzzle pieces",
+      "description": "Lesson rewards in avatar collection events give a puzzle piece you don't own yet. After you finish every puzzle, lessons award duplicates again. Pieces bought in the shop are unchanged.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.106.7",
+              "versionCodes": {
+                "ARM64_V8A": 2508,
+                "ARMEABI_V7A": 2508,
+                "X86_64": 2508,
+                "X86": 2508
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "6.108.3",
+              "versionCodes": {
+                "ARM64_V8A": 2514,
+                "ARMEABI_V7A": 2514,
+                "X86_64": 2514,
+                "X86": 2514
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]

@@ -1,3 +1,20 @@
+## [1.108.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.3...v1.108.0-dev.4) (2026-12-18)
+
+### Bug Fixes
+
+* **AliExpress - Pay in USD at checkout:** remove experimental tag ([f940d7f](https://github.com/hxreborn/morphe-patches/commit/f940d7f86e3bf2f2dab573f705e1d06eb9d50dc4)), refs [#1392](https://github.com/hxreborn/morphe-patches/issues/1392)
+* **Clink - Unlock Pro:** open Pro tools on 2.1.4 ([7cb8adb](https://github.com/hxreborn/morphe-patches/commit/7cb8adb33e4a5e1e276e93f752f1386b0eac3e9e)), closes [#1571](https://github.com/hxreborn/morphe-patches/issues/1571)
+
+### New Features
+
+* **AliExpress - Floating navigation bar:** include by default ([063d84a](https://github.com/hxreborn/morphe-patches/commit/063d84a8e83abde743bfa15bc27b4ba012c2bfcb)), refs [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **Duolingo - Skip collected puzzle pieces:** lessons award new pieces ([b091668](https://github.com/hxreborn/morphe-patches/commit/b091668597691b8974f61848ae3d9318553961e0)), closes [#1570](https://github.com/hxreborn/morphe-patches/issues/1570)
+* **TradingView - Floating navigation bar:** include by default ([5193149](https://github.com/hxreborn/morphe-patches/commit/5193149b7646745f2961001490a3cc3899143cbe)), refs [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **TradingView - Hide Community tab:** include by default ([1fefe62](https://github.com/hxreborn/morphe-patches/commit/1fefe621cdffcb37c780549ac6a8f48fe8bff2da)), refs [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **TradingView - Hide Minds and Ideas tabs:** include by default ([6057474](https://github.com/hxreborn/morphe-patches/commit/60574742d8a732cb7b5819e074e1585ceacbc787)), refs [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **TradingView - Hide watchlist bar:** include by default with switch ([a106928](https://github.com/hxreborn/morphe-patches/commit/a1069281ec06be6c710c54515951fdb7beda2210)), closes [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **Viber - Chat backup to file:** restore chats without Google Drive ([2a37e98](https://github.com/hxreborn/morphe-patches/commit/2a37e9840fe0c4ae8e83ce577a527f84415855d6)), closes [#1559](https://github.com/hxreborn/morphe-patches/issues/1559)
+
 ## [1.108.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.2...v1.108.0-dev.3) (2026-12-18)
 
 ### Bug Fixes

@@ -743,11 +743,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.108.0-dev.4"
         - "1.108.0-dev.3"
         - "1.108.0-dev.2"
         - "1.108.0-dev.1"
         - "1.107.0-dev.3"
-        - "1.107.0-dev.2"
         - "1.107.0"
         - "Older than these"
         # /generated
@@ -1128,6 +1128,7 @@ body:
         - "Duolingo \u00b7 Disable dynamic app icon"
         - "Duolingo \u00b7 Enable debug mode"
         - "Duolingo \u00b7 Prevent screenshot detection"
+        - "Duolingo \u00b7 Skip collected puzzle pieces"
         - "Duolingo \u00b7 Unlimited RampUp time"
         - "Duolingo \u00b7 Unlock premium"
         - "DWG FastView \u00b7 Block telemetry"
@@ -1878,6 +1879,7 @@ body:
         - "UPTCL \u00b7 Match system bar color"
         - "UPTCL \u00b7 Remove forced update"
         - "USA VPN \u00b7 Unlock premium"
+        - "Viber \u00b7 Chat backup to file"
         - "Viber \u00b7 Disable AI features"
         - "Viber \u00b7 Disable analytics"
         - "Viber \u00b7 Disable update prompts"
