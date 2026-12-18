@@ -140,6 +140,16 @@ public final class BuildTagInterceptorTest {
     }
 
     @Test
+    public void sendsTheLegacyVersionCodeOnTheLegacyResourceList() throws JSONException, IOException {
+        Assertions.assertThat(versionCodeSentTo("resource")).isEqualTo(50020121);
+    }
+
+    @Test
+    public void keepsTheAppVersionCodeOnTheCurrentResourceList() throws JSONException, IOException {
+        Assertions.assertThat(versionCodeSentTo("resource/v2")).isEqualTo(50020133);
+    }
+
+    @Test
     public void sendsAGaidWhenTheClientInfoHasNone() throws JSONException, IOException {
         // given
         Chain chain = new Chain(request("stock-tag", "{\"device_id\":\"d1\"}"));
@@ -216,8 +226,8 @@ public final class BuildTagInterceptorTest {
     @Test
     public void retriesAResourceListThatCarriesTheUpgradeNotice() throws IOException {
         // given
-        Chain chain = new Chain(
-                request("https://example.com/wefeed-mobile-bff/subject-api/resource?subjectId=1", "stock-tag", "{}"));
+        Chain chain = new Chain(request("https://example.com/wefeed-mobile-bff/subject-api/resource/v2?subjectId=1",
+                "stock-tag", "{}"));
         chain.bodies.add(UPGRADE_NOTICE);
         chain.bodies.add(STREAM);
 
@@ -226,6 +236,22 @@ public final class BuildTagInterceptorTest {
 
         // then
         Assertions.assertThat(chain.sent).hasSize(2);
+    }
+
+    @Test
+    public void keepsTheDeviceIdWhenTheLegacyResourceListCarriesTheUpgradeNotice() throws JSONException, IOException {
+        // given
+        Chain chain = new Chain(request("https://example.com/wefeed-mobile-bff/subject-api/resource?subjectId=1",
+                "stock-tag", "{\"device_id\":\"kept\"}"));
+        chain.bodies.add(UPGRADE_NOTICE);
+
+        // when
+        Response response = intercept(chain);
+
+        // then
+        Assertions.assertThat(chain.sent).hasSize(1);
+        Assertions.assertThat(deviceIdSent(chain.sent.get(0))).isEqualTo("kept");
+        Assertions.assertThat(response.body().string()).isEqualTo(UPGRADE_NOTICE);
     }
 
     @Test
@@ -433,6 +459,13 @@ public final class BuildTagInterceptorTest {
         String[] parts = tag.split("\\.");
         String seed = Digests.sha256Hex(CERTIFICATE) + "oneroom" + parts[0];
         return parts.length == 2 && parts[1].equals(Digests.md5Hex(seed.getBytes(StandardCharsets.UTF_8)));
+    }
+
+    private int versionCodeSentTo(String resourcePath) throws JSONException, IOException {
+        Chain chain = new Chain(request("https://example.com/wefeed-mobile-bff/subject-api/" + resourcePath + "?r=1",
+                "stock-tag", "{\"device_id\":\"d1\",\"version_code\":50020133}"));
+        intercept(chain);
+        return new JSONObject(chain.proceeded.header("X-Client-Info")).getInt("version_code");
     }
 
     private Response intercept(Chain chain) throws IOException {
