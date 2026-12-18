@@ -1,3 +1,15 @@
+## [1.108.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.4...v1.108.0-dev.5) (2026-12-18)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** adapt to 18/12/2026 backend change ([93d23b3](https://github.com/hxreborn/morphe-patches/commit/93d23b397c356c72309bfe23c93173da70bf1abb)), closes [#1582](https://github.com/hxreborn/morphe-patches/issues/1582)
+* **MovieBox - Unlock premium:** keep client details out of logs ([e0b8cc3](https://github.com/hxreborn/morphe-patches/commit/e0b8cc3b706c51f48c826cca960b9d049a205a91))
+* **Viber - Disable analytics:** stop Viber's own usage events ([598b453](https://github.com/hxreborn/morphe-patches/commit/598b453c717eb43b0b1a15eb0c49d13b8471dbb7))
+
+### Updated App Support
+
+* **Viber:** add support for `29.9.0.0` and `29.10.1-b.0` ([e8bed0d](https://github.com/hxreborn/morphe-patches/commit/e8bed0d306e42eddaf048afc258aa69895e2df74))
+
 ## [1.108.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.3...v1.108.0-dev.4) (2026-12-18)
 
 ### Bug Fixes
