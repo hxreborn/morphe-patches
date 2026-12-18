@@ -100,7 +100,7 @@ final class DirectFiles {
             url = fetchUrl(subjectId, resourceId, origin);
             length = url.isEmpty() ? -1 : RemoteFile.probeLength(url);
         } catch (IOException | JSONException | NumberFormatException ex) {
-            Log.w(Logs.TAG, "direct file " + resourceId + " not checked", ex);
+            Logs.warn("direct file " + resourceId + " not checked", ex);
             return null;
         }
         Log.i(Logs.TAG, "direct file " + resourceId + ": "
@@ -169,7 +169,7 @@ final class DirectFiles {
                     + Uri.parse(streams.get(0).getString("url")).getHost());
             return root.toString();
         } catch (IOException | JSONException ex) {
-            Log.w(Logs.TAG, "play-info " + key + ": direct files not resolved", ex);
+            Logs.warn("play-info " + key + ": direct files not resolved", ex);
             return null;
         }
     }
@@ -190,7 +190,7 @@ final class DirectFiles {
             Log.i(Logs.TAG, "resource list " + subjectId + ": sized " + sized + " of " + lookups.size() + " items");
             return (sized > 0 || filled > 0) ? root.toString() : resourceList;
         } catch (JSONException | InterruptedException ex) {
-            Log.w(Logs.TAG, "resource list sizes not read: " + ex.getMessage());
+            Logs.warn("resource list sizes not read", ex);
             return resourceList;
         }
     }
@@ -264,7 +264,7 @@ final class DirectFiles {
                     streams.add(streamOf(row, resourceId, url));
                 }
             } catch (IOException | JSONException ex) {
-                Log.w(Logs.TAG, "play-info " + key + ": direct file row " + i + " not resolved", ex);
+                Logs.warn("play-info " + key + ": direct file row " + i + " not resolved", ex);
             }
         }
         return streams;
@@ -332,7 +332,7 @@ final class DirectFiles {
             JSONArray list = fetchResourceListing(subjectId, season, episode, resolution).getJSONArray("list");
             addEpisodeRows(rows, list, season, episode, resolution);
         } catch (IOException | JSONException ex) {
-            Log.w(Logs.TAG, "resource list " + SignedResource.key(subjectId, season, episode) + " at " + resolution
+            Logs.warn("resource list " + SignedResource.key(subjectId, season, episode) + " at " + resolution
                     + "p not read", ex);
         }
     }
@@ -422,7 +422,7 @@ final class DirectFiles {
                     sized++;
                 }
             } catch (ExecutionException ex) {
-                Log.w(Logs.TAG, "resource list " + subjectId + ": direct file size not read", ex.getCause());
+                Logs.warn("resource list " + subjectId + ": direct file size not read", ex.getCause());
             }
         }
         return sized;
@@ -462,17 +462,13 @@ final class DirectFiles {
         List<JSONObject> rowsWithoutLink = UserUploads.rowsWithoutLink(rows);
         try {
             this.legacyResourceList.fillMissingLinks(subjectId, rowsWithoutLink);
-        } catch (IOException ex) {
-            Log.w(Logs.TAG, "legacy resource list of " + subjectId + " not read", ex);
-        } catch (JSONException ex) {
-            Log.w(Logs.TAG, "legacy resource list of " + subjectId + " is not valid JSON");
+        } catch (IOException | JSONException ex) {
+            Logs.warn("legacy resource list of " + subjectId + " not read", ex);
         }
         try {
             this.userUploads.fillMissingLinks(subjectId, rowsWithoutLink);
-        } catch (IOException ex) {
-            Log.w(Logs.TAG, "user uploads of " + subjectId + " not read", ex);
-        } catch (JSONException ex) {
-            Log.w(Logs.TAG, "user uploads of " + subjectId + " are not valid JSON");
+        } catch (IOException | JSONException ex) {
+            Logs.warn("user uploads of " + subjectId + " not read", ex);
         }
         return rememberFilled(rowsWithoutLink);
     }

@@ -29,6 +29,7 @@ import hx.okhttp.ApiClient;
 import hx.source.MovieBoxSource;
 import hx.testing.LocalCdn;
 import hx.testing.PlayInfoFixtures;
+import hx.testing.PrivateLogs;
 import okhttp3.OkHttpClient;
 import org.assertj.core.api.Assertions;
 import org.json.JSONArray;
@@ -220,8 +221,11 @@ public final class TvPlayInfoTest {
 
     @Test
     public void keepsTheTvResponseForMalformedPlayback() {
-        Assertions.assertThat(TvPlayInfo.rewrite(REQUEST, ORIGINAL, (path, acceptance) -> "invalid", this.source))
+        Assertions
+            .assertThat(TvPlayInfo.rewrite(REQUEST, ORIGINAL, (path, acceptance) -> PrivateLogs.UNTERMINATED_JSON,
+                    this.source))
             .isSameAs(ORIGINAL);
+        PrivateLogs.assertWarnedWithoutContents("TV playback response is invalid");
     }
 
     @Test

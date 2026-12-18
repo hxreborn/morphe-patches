@@ -48,7 +48,7 @@ public final class PlayInfoRewriter {
             changed |= routeProgressiveStreams(root, subjectId, season, episode);
             return changed ? root.toString() : body;
         } catch (JSONException ex) {
-            Log.w(Logs.TAG, "play-info not rewritten: " + ex.getMessage());
+            Log.w(Logs.TAG, "play-info not rewritten");
             return body;
         }
     }

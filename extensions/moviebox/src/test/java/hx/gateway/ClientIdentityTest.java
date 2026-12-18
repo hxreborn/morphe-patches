@@ -22,6 +22,7 @@ package hx.gateway;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import hx.testing.PrivateLogs;
 import org.assertj.core.api.Assertions;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -34,6 +35,8 @@ import org.robolectric.annotation.Config;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
 public final class ClientIdentityTest {
+
+    private static final int LOGGED_PREFIX_LENGTH = 8;
 
     private static final String FALLBACK = "{\"package_name\":\"com.community.oneroom\",\"version_code\":50020133,"
             + "\"device_id\":\"random\",\"gaid\":\"hook-gaid\",\"os_version\":\"16\"}";
@@ -99,6 +102,8 @@ public final class ClientIdentityTest {
 
         // then
         Assertions.assertThat(this.identity.deviceId()).isNotEqualTo(rejected).matches("[0-9a-f]{32}");
+        PrivateLogs.assertLogOmits(rejected.substring(0, LOGGED_PREFIX_LENGTH));
+        PrivateLogs.assertLogOmits(this.identity.deviceId().substring(0, LOGGED_PREFIX_LENGTH));
     }
 
     @Test
@@ -193,12 +198,13 @@ public final class ClientIdentityTest {
     }
 
     @Test
-    public void returnsUnreadableClientInfoUnchanged() {
+    public void returnsUnreadableClientInfoUnchangedAndOutOfTheLog() {
         // when
-        String info = this.identity.rewrite("not json");
+        String info = this.identity.rewrite(PrivateLogs.UNTERMINATED_JSON);
 
         // then
-        Assertions.assertThat(info).isEqualTo("not json");
+        Assertions.assertThat(info).isEqualTo(PrivateLogs.UNTERMINATED_JSON);
+        PrivateLogs.assertWarnedWithoutContents("client info not rewritten");
     }
 
 }

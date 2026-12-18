@@ -23,6 +23,7 @@ package hx.ads;
 import java.util.ArrayList;
 import java.util.List;
 
+import hx.testing.PrivateLogs;
 import org.assertj.core.api.Assertions;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -253,10 +254,11 @@ public final class PromotionRewriterTest {
     @Test
     public void leavesAFeedThatIsNotJsonUntouched() {
         // when
-        String rewritten = PromotionRewriter.withoutFeedPromotions("nope");
+        String rewritten = PromotionRewriter.withoutFeedPromotions(PrivateLogs.UNTERMINATED_JSON);
 
         // then
-        Assertions.assertThat(rewritten).isEqualTo("nope");
+        Assertions.assertThat(rewritten).isEqualTo(PrivateLogs.UNTERMINATED_JSON);
+        PrivateLogs.assertWarnedWithoutContents("home feed not rewritten");
     }
 
     @Test
@@ -361,10 +363,11 @@ public final class PromotionRewriterTest {
     @Test
     public void keepsAPromotionResponseThatIsNotJson() {
         // when
-        String rewritten = PromotionRewriter.withoutSkuPromotion("nope");
+        String rewritten = PromotionRewriter.withoutSkuPromotion(PrivateLogs.UNTERMINATED_JSON);
 
         // then
-        Assertions.assertThat(rewritten).isEqualTo("nope");
+        Assertions.assertThat(rewritten).isEqualTo(PrivateLogs.UNTERMINATED_JSON);
+        PrivateLogs.assertWarnedWithoutContents("sku promotion not rewritten");
     }
 
     private static List<String> bannerLinks(String body) throws JSONException {

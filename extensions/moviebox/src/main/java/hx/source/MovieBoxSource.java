@@ -215,7 +215,7 @@ public final class MovieBoxSource implements DashFileSource {
         try {
             length = RemoteFile.probeLength(origin);
         } catch (IOException | NumberFormatException ex) {
-            Log.w(Logs.TAG, "origin " + origin + " not probed", ex);
+            Logs.warn("origin " + origin + " not probed", ex);
             return -1;
         }
         Log.i(Logs.TAG, "origin " + origin + ": " + length + " bytes");

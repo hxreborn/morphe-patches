@@ -20,11 +20,22 @@
  */
 package hx.util;
 
+import android.util.Log;
+import org.json.JSONException;
+
 public final class Logs {
 
     public static final String TAG = "hxreborn/moviebox";
 
     private Logs() {
+    }
+
+    public static void warn(String message, Throwable failure) {
+        if (failure instanceof JSONException || failure instanceof NumberFormatException) {
+            Log.w(TAG, message + ", response not parsed");
+        } else {
+            Log.w(TAG, message, failure);
+        }
     }
 
 }
