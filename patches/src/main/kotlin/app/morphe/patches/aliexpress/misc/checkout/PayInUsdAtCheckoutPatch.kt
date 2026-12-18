@@ -22,9 +22,8 @@ private const val CHECKOUT_REQUEST_INTERFACE = "Lapp/hxreborn/extension/aliexpre
 @Suppress("unused")
 val payInUsdAtCheckoutPatch: Patch = patch(
     name = "Pay in USD at checkout",
-    description = "Experimental. Sends checkout and payment requests in US dollars and keeps the rest of the app " +
-        "in your currency. Starts after you turn it on in the Patches menu. " +
-        "Not tested through a completed payment yet.",
+    description = "Sends checkout and payment requests in US dollars and keeps the rest of the app " +
+        "in your currency. Starts after you turn it on in the Patches menu.",
     default = false,
 ) {
     dependsOn(aliexpressPayInUsdAtCheckoutExtensionPatch, spoofSignaturePatch)
