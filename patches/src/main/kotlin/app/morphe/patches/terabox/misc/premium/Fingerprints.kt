@@ -101,3 +101,49 @@ internal object PlaybackSpeedFreeLimitFingerprint : Fingerprint(
     returnType = "D",
     parameters = emptyList(),
 )
+
+internal object PlayerDownloadResolutionChoiceFingerprint : Fingerprint(
+    definingClass = "Lcom/dubox/drive/ui/preview/video/pageC/manger/VideoDownloadResolutionCView;",
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I"),
+    strings = listOf("videoDownloadQuality"),
+)
+
+internal object FileDownloadResolutionChoiceFingerprint : Fingerprint(
+    definingClass = "Lcom/dubox/drive/files/ui/cloudfile/dialog/DownloadVideoResolutionViewAdapter;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "I",
+    parameters = emptyList(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET, type = "I"),
+        opcode(Opcode.RETURN, location = MatchAfterImmediately()),
+    ),
+)
+
+internal object TransferRetryResolutionFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "V",
+    parameters = listOf("[J"),
+    strings = listOf("state=106", "resolution_type"),
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/content/ContentProviderOperation\$Builder;",
+            name = "withValues",
+        ),
+    ),
+)
+
+internal object PaidContentResolutionFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/dubox/drive/cloudfile/io/model/CloudFile;",
+    filters = listOf(
+        methodCall(returnType = "Lcom/dubox/drive/file/model/ResolutionType;"),
+        fieldAccess(
+            opcode = Opcode.IPUT,
+            definingClass = "Lcom/dubox/drive/cloudfile/io/model/CloudFile;",
+            name = "resolutionType",
+            type = "I",
+        ),
+    ),
+)

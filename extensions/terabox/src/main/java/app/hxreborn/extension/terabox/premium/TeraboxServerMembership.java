@@ -20,10 +20,24 @@
  */
 package app.hxreborn.extension.terabox.premium;
 
+import android.content.ContentValues;
+
+import app.hxreborn.extension.terabox.PatchSettings;
+
 @SuppressWarnings("unused")
 public final class TeraboxServerMembership {
 
     private static final String NOT_A_MEMBER = "0";
+
+    private static final int ORIGINAL_RESOLUTION = 0;
+
+    private static final String RESOLUTION_TYPE = "resolution_type";
+
+    private static final String REMOTE_URL = "remote_url";
+
+    private static final String LOCAL_URL = "local_url";
+
+    private static final String FILE_NAME = "file_name";
 
     private TeraboxServerMembership() {
     }
@@ -42,6 +56,27 @@ public final class TeraboxServerMembership {
 
     public static String vipType(Object vipInfo) {
         return (isVip(vipInfo)) ? String.valueOf(serverVipLevel(vipInfo)) : NOT_A_MEMBER;
+    }
+
+    public static int downloadResolution(Object vipInfo, int resolution) {
+        if (!PatchSettings.isPremiumUnlocked() || isVip(vipInfo)) {
+            return resolution;
+        }
+        return ORIGINAL_RESOLUTION;
+    }
+
+    public static void retryInDownloadableResolution(Object vipInfo, ContentValues task) {
+        Integer resolution = task.getAsInteger(RESOLUTION_TYPE);
+        String remoteUrl = task.getAsString(REMOTE_URL);
+        String localUrl = task.getAsString(LOCAL_URL);
+        if (resolution == null || remoteUrl == null || localUrl == null
+                || downloadResolution(vipInfo, resolution) == resolution) {
+            return;
+        }
+        String fileName = remoteUrl.substring(remoteUrl.lastIndexOf('/') + 1);
+        task.put(RESOLUTION_TYPE, ORIGINAL_RESOLUTION);
+        task.put(FILE_NAME, fileName);
+        task.put(LOCAL_URL, localUrl.substring(0, localUrl.lastIndexOf('/') + 1) + fileName);
     }
 
 }
