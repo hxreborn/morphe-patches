@@ -23,6 +23,7 @@ import app.morphe.patches.viber.shared.addFilterCallAfter
 import app.morphe.patches.viber.shared.markPatchApplied
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val SECONDARY_MODE_RESET_SITES = 4
@@ -72,9 +73,9 @@ val linkAsSecondaryDevicePatch: Patch = patch(
         }
         backupAccountPermissionsFingerprint(backupAvailability.originalMethod.definingClass)
             .match().filterBackupPermissions()
-        val (_, permissionCheck) = BackupAccountPermissionRequestFingerprint.match().instructionMatches
-        val permissionHelper = permissionCheck.instruction.getReference<MethodReference>()!!
-        backupAccountPermissionHelperFingerprint(permissionHelper.definingClass).match().filterBackupPermissions()
+        val (permissionHelperRead) = BackupAccountPermissionRequestFingerprint.match().instructionMatches
+        val permissionHelperClass = permissionHelperRead.instruction.getReference<FieldReference>()!!.type
+        backupAccountPermissionHelperFingerprint(permissionHelperClass).match().filterBackupPermissions()
         RegistrationDeviceTypeFingerprint.match().run {
             val (_, _, tabletResult) = instructionMatches
             val register = (tabletResult.instruction as OneRegisterInstruction).registerA

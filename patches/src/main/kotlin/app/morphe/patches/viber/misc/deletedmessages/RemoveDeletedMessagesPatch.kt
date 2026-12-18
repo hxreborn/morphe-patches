@@ -17,6 +17,7 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
+import app.morphe.patches.shared.misc.smali.parameterPosition
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
 import app.morphe.patches.viber.shared.MESSAGE_ENTITY
@@ -38,6 +39,20 @@ private const val STATUS_UNLESS_REMOVING = "$VIBER_SETTINGS_CLASS->hasStatusUnle
 private const val MIME_UNLESS_REMOVING = "$VIBER_SETTINGS_CLASS->deletedMessageMime(I)I"
 private const val BODY_UNLESS_REMOVING = "$VIBER_SETTINGS_CLASS->deletedMessageBody(Ljava/lang/String;)Ljava/lang/String;"
 private const val SHOW_DELETE_WITHOUT_TRACE_OPTION = "$VIBER_SETTINGS_CLASS->showDeleteWithoutTraceOption(Z)Z"
+
+private val DELETED_MESSAGE_LONG_FIELDS = listOf("messageToken", "groupID")
+
+private fun deletedMessageArgumentLoads(arguments: List<Pair<String, Int>>): String {
+    val eventLongs = DELETED_MESSAGE_LONG_FIELDS.iterator()
+    return arguments.joinToString("\n") { (type, register) ->
+        when (type) {
+            "J" -> "iget-wide v$register, p1, $DELETED_MESSAGE_EVENT->${eventLongs.next()}:J"
+            "Ljava/lang/String;" -> "iget-object v$register, p1, $DELETED_MESSAGE_EVENT->peerPhone:Ljava/lang/String;"
+            "Z" -> "const/4 v$register, 0x0"
+            else -> error("Unexpected deleted message handler parameter $type")
+        }
+    }
+}
 
 @Suppress("unused")
 val removeDeletedMessagesPatch: Patch = patch(
@@ -82,12 +97,22 @@ val removeDeletedMessagesPatch: Patch = patch(
             "Deleted message update uses a different entity register"
         }
         val event = DeletedMessageEventFingerprint.match()
-        val (silentCall, normalCall) = event.instructionMatches
+        val (silentCall, tokenRead, groupRead, normalCall) = event.instructionMatches
         check(silentCall.instruction.getReference<MethodReference>() == silent.originalMethod) {
             "Silent event handler calls a different method"
         }
         check(normalCall.instruction.getReference<MethodReference>() == deleted.originalMethod) {
             "Normal event handler calls a different method"
+        }
+        val handlerArguments = deleted.originalMethod.parameterTypes.mapIndexed { index, type ->
+            type.toString() to deleted.originalMethod.parameterPosition(index)
+        }
+        val normalCallStart = (normalCall.instruction as RegisterRangeInstruction).startRegister
+        check(
+            handlerArguments.filter { (type) -> type == "J" }.map { (_, register) -> normalCallStart + register } ==
+                listOf(tokenRead, groupRead).map { (it.instruction as OneRegisterInstruction).registerA },
+        ) {
+            "Normal event handler does not pass messageToken and groupID as the first and second long arguments"
         }
         val bodyRegister = (bodyResult.instruction as OneRegisterInstruction).registerA
         val mimeRegister = (mimeConstant.instruction as OneRegisterInstruction).registerA
@@ -132,14 +157,12 @@ val removeDeletedMessagesPatch: Patch = patch(
                 invoke-virtual {p0, v0, v1, v2}, $silentDelete
                 return-void
                 :missing
-                move-object v0, p0
                 iget-object v1, p1, $DELETED_MESSAGE_EVENT->peerPhone:Ljava/lang/String;
                 invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-                move-result v2
-                if-nez v2, :done
-                const/4 v2, 0x0
-                iget-wide v3, p1, $DELETED_MESSAGE_EVENT->messageToken:J
-                iget-wide v5, p1, $DELETED_MESSAGE_EVENT->groupID:J
+                move-result v1
+                if-nez v1, :done
+                move-object v0, p0
+                ${deletedMessageArgumentLoads(handlerArguments)}
                 invoke-virtual/range {v0 .. v6}, ${descriptor(deleted.originalMethod)}
                 :done
                 return-void
