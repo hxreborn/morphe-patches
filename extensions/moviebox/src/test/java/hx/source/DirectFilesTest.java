@@ -229,6 +229,26 @@ public final class DirectFilesTest {
     }
 
     @Test
+    public void remembersTheLegacyListLinkAndSkipsUserUploads() throws JSONException {
+        // given
+        this.server.put(V1_LISTING,
+                ("{\"data\":{\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,\"size\":\"2048\",\"resourceId\":\"l1\","
+                        + "\"resourceLink\":\"" + this.server.url("/f.mp4") + "\"}]}}")
+                    .getBytes(StandardCharsets.UTF_8));
+        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,"
+                + "\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"2048\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONObject item = new JSONObject(filled).getJSONObject("data").getJSONArray("list").getJSONObject(0);
+        Assertions.assertThat(item.getString("resourceId")).isEqualTo("l1");
+        Assertions.assertThat(this.directFiles.knownUrl("l1")).isEqualTo(this.server.url("/f.mp4"));
+        Assertions.assertThat(this.server.hitsOn(UPLOAD_OF_SUBJECT)).isEqualTo(0);
+    }
+
+    @Test
     public void keepsTheDirectFileOfAResourceAfterManyOthersWereSized() {
         // given
         putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");

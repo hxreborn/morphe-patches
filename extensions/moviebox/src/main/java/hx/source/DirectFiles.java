@@ -61,6 +61,8 @@ final class DirectFiles {
 
     private final MobileApi api;
 
+    private final LegacyResourceList legacyResourceList;
+
     private final UserUploads userUploads;
 
     private final Map<String, String> urls = new LruMap<>(RETENTION);
@@ -71,6 +73,7 @@ final class DirectFiles {
 
     DirectFiles(MobileApi api) {
         this.api = api;
+        this.legacyResourceList = new LegacyResourceList(api);
         this.userUploads = new UserUploads(api);
     }
 
@@ -456,16 +459,34 @@ final class DirectFiles {
     }
 
     private int fillMissingLinks(String subjectId, List<JSONObject> rows) {
+        List<JSONObject> rowsWithoutLink = UserUploads.rowsWithoutLink(rows);
         try {
-            List<JSONObject> filled = this.userUploads.fillMissingLinks(subjectId, rows);
-            for (JSONObject row : filled) {
-                remember(row.getString("resourceId"), row.getString("resourceLink"), row.getLong("size"));
-            }
-            return filled.size();
-        } catch (IOException | JSONException ex) {
-            Log.w(Logs.TAG, "user uploads of " + subjectId + " not read", ex);
-            return 0;
+            this.legacyResourceList.fillMissingLinks(subjectId, rowsWithoutLink);
+        } catch (IOException ex) {
+            Log.w(Logs.TAG, "legacy resource list of " + subjectId + " not read", ex);
+        } catch (JSONException ex) {
+            Log.w(Logs.TAG, "legacy resource list of " + subjectId + " is not valid JSON");
         }
+        try {
+            this.userUploads.fillMissingLinks(subjectId, rowsWithoutLink);
+        } catch (IOException ex) {
+            Log.w(Logs.TAG, "user uploads of " + subjectId + " not read", ex);
+        } catch (JSONException ex) {
+            Log.w(Logs.TAG, "user uploads of " + subjectId + " are not valid JSON");
+        }
+        return rememberFilled(rowsWithoutLink);
+    }
+
+    private int rememberFilled(List<JSONObject> rows) {
+        int filled = 0;
+        for (JSONObject row : rows) {
+            String link = row.optString("resourceLink", "");
+            if (!link.isEmpty()) {
+                remember(row.optString("resourceId"), link, row.optLong("size"));
+                filled++;
+            }
+        }
+        return filled;
     }
 
     private static List<JSONObject> rowsOf(JSONArray list) {
