@@ -41,8 +41,8 @@ private val behaviorSites = listOf(
 @Suppress("unused")
 val chatBehaviorOptionsPatch: Patch = patch(
     name = "Text, math and search defaults",
-    description = "Adds Chat menu rows to choose the selected text format, inline or separate panel text selection, " +
-        "how single dollar math renders, whether HTML previews show, " +
+    description = "Adds rows in the Replies section to choose the selected text format, " +
+        "inline or separate panel text selection, how single dollar math renders, whether HTML previews show, " +
         "and the web search state at launch and in new chats. " +
         "Every row follows the app's own value until you pick one.",
     default = false,

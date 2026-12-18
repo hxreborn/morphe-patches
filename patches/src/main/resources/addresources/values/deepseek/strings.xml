@@ -6,7 +6,9 @@
   <string name="hx_deepseek_section_updates">Updates</string>
   <string name="hx_patch_description_disable_update_prompts">Skips the update dialog at launch and in chats</string>
   <string name="hx_patch_description_disable_tracking">Stops analytics and telemetry</string>
-  <string name="hx_deepseek_section_chat">Chat</string>
+  <string name="hx_deepseek_section_replies">Replies</string>
+  <string name="hx_deepseek_section_message_box">Message box</string>
+  <string name="hx_deepseek_section_home">Home</string>
   <string name="hx_patch_description_remove_model_switch_suggestions">Hides banners that suggest another model</string>
   <string name="hx_deepseek_greeting_hint">Enter a greeting</string>
   <string name="hx_deepseek_greeting_unset">Not set</string>
