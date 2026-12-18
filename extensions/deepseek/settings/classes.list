@@ -1,5 +1,8 @@
 app/hxreborn/extension/deepseek/PatchSettings
 app/hxreborn/extension/deepseek/settings/AppliedPatches
+app/hxreborn/extension/deepseek/settings/ChoiceListAdapter
+app/hxreborn/extension/deepseek/settings/ChoiceOption
+app/hxreborn/extension/deepseek/settings/ChoicePreview
 app/hxreborn/extension/deepseek/settings/ConfirmationTouchGuard
 app/hxreborn/extension/deepseek/settings/ConfirmationTouchGuard$1
 app/hxreborn/extension/deepseek/settings/ExifOrientation

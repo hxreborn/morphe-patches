@@ -22,7 +22,7 @@ package app.hxreborn.extension.deepseek.theme;
 
 final class AccentColors {
 
-    private static final long LIGHT_SOLID = 0xFF426EFEL;
+    static final long LIGHT_SOLID = 0xFF426EFEL;
 
     private static final long DARK_SOLID = 0xFF507BF2L;
 

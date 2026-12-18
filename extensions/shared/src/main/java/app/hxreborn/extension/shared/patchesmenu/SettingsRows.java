@@ -66,6 +66,8 @@ public abstract class SettingsRows {
 
     private static final int TRAILING_START_MARGIN_DP = 16;
 
+    private static final int LEADING_VALUE_START_MARGIN_DP = 12;
+
     private static final int CHEVRON_STROKE_DP = 2;
 
     private static final int SLIDER_TOP_MARGIN_DP = 12;
@@ -295,9 +297,24 @@ public abstract class SettingsRows {
     }
 
     public TextView valueActionRow(LinearLayout card, int iconId, String title, String description, Runnable action) {
+        return valueActionRow(card, iconId, title, description, null, action);
+    }
+
+    public TextView valueActionRow(LinearLayout card, String iconName, String title, String description,
+            View leadingValueView, Runnable action) {
+        return valueActionRow(card, this.style.iconResource(iconName), title, description, leadingValueView, action);
+    }
+
+    public TextView valueActionRow(LinearLayout card, int iconId, String title, String description,
+            View leadingValueView, Runnable action) {
         LinearLayout row = baseRow(card, iconId);
         addTitleAndDescription(row, title, description);
         TextView value = addTrailingValue(row);
+        if (leadingValueView != null) {
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(leadingValueView.getLayoutParams());
+            params.setMarginStart(this.style.dp(LEADING_VALUE_START_MARGIN_DP));
+            row.addView(leadingValueView, row.indexOfChild(value), params);
+        }
         row.setOnClickListener((view) -> action.run());
         return value;
     }

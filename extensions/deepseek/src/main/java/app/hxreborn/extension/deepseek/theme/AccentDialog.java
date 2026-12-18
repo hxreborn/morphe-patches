@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.deepseek.theme;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import android.app.Activity;
@@ -28,6 +29,8 @@ import android.os.Build;
 import android.widget.Toast;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
+import app.hxreborn.extension.deepseek.settings.ChoiceListAdapter;
+import app.hxreborn.extension.deepseek.settings.ChoiceOption;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
@@ -45,18 +48,25 @@ final class AccentDialog {
 
     void show(String title, Runnable onSaved) {
         List<AccentPreset> presets = AccentPreset.available(Build.VERSION.SDK_INT);
-        String[] labels = new String[presets.size()];
-        for (int index = 0; index < labels.length; index++) {
-            labels[index] = AccentRow.label(this.activity, presets.get(index));
-        }
         AlertDialog dialog = new AlertDialog.Builder(this.activity, this.style.dialogTheme()).setTitle(title)
-            .setSingleChoiceItems(labels, presets.indexOf(AccentPreset.saved()), (picker, which) -> {
-                picker.dismiss();
-                save(presets.get(which), onSaved);
-            })
+            .setAdapter(new ChoiceListAdapter(this.activity, this.style, options(presets), AccentSwatch.CHOICE_DP),
+                    (picker, which) -> {
+                        picker.dismiss();
+                        save(presets.get(which), onSaved);
+                    })
             .setNegativeButton(MenuStrings.text(this.activity, "hx_menu_cancel", "Cancel"), null)
             .show();
         MaterialDialogStyle.apply(dialog, this.style);
+    }
+
+    private List<ChoiceOption> options(List<AccentPreset> presets) {
+        AccentPreset saved = AccentPreset.saved();
+        List<ChoiceOption> options = new ArrayList<>();
+        for (AccentPreset preset : presets) {
+            options.add(new ChoiceOption(AccentRow.label(this.activity, preset),
+                    AccentSwatch.create(this.style, preset), preset == saved));
+        }
+        return options;
     }
 
     private void save(AccentPreset preset, Runnable onSaved) {

@@ -64,6 +64,21 @@ public final class AccentPresetTest {
     }
 
     @Test
+    public void showTheStockSolidAsTheStockBlueSwatch() {
+        Assert.assertEquals(0xFF426EFE, AccentPreset.STOCK_BLUE.swatchColor());
+    }
+
+    @Test
+    public void showThePresetColorAsItsSwatch() {
+        Assert.assertEquals(0xFF2E7D32, AccentPreset.GREEN.swatchColor());
+    }
+
+    @Test
+    public void keepTheStockSwatchForMaterialYouWithoutASystemPalette() {
+        Assert.assertEquals(0xFF426EFE, AccentPreset.MATERIAL_YOU.swatchColor());
+    }
+
+    @Test
     public void nameEachLabelResourceAfterThePresetId() {
         Assert.assertEquals("hx_deepseek_accent_graphite", AccentPreset.GRAPHITE.labelResource());
     }
