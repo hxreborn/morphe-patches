@@ -17,6 +17,7 @@ app/hxreborn/extension/deepseek/settings/SettingsRows
 app/hxreborn/extension/deepseek/settings/SettingsStyle
 app/hxreborn/extension/deepseek/settings/SpeedChoiceDialog
 app/hxreborn/extension/deepseek/settings/SpeedSaver
+app/hxreborn/extension/deepseek/settings/StandardGreetingOverride
 app/hxreborn/extension/deepseek/settings/StatusStrip
 app/hxreborn/extension/deepseek/host/ForegroundActivity
 app/hxreborn/extension/deepseek/host/ForegroundCallbacks

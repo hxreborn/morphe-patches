@@ -287,9 +287,16 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     RestartPolicy.REQUIRED);
         }
         if (AppliedPatches.standardHomeGreeting()) {
-            addSwitchRow(chat, STANDARD_GREETING_ICON, PatchSettings.STANDARD_HOME_GREETING,
-                    AppliedPatches.standardHomeGreetingName(), AppliedPatches.standardHomeGreetingDescription(),
-                    RestartPolicy.REQUIRED);
+            if (StandardGreetingOverride.isActive(AppliedPatches.customGreeting(),
+                    PatchSettings.text(PatchSettings.CUSTOM_GREETING))) {
+                this.rows.patchStates()
+                    .report(AppliedPatches.standardHomeGreetingName(),
+                            PatchSettings.isEnabled(PatchSettings.STANDARD_HOME_GREETING));
+            } else {
+                addSwitchRow(chat, STANDARD_GREETING_ICON, PatchSettings.STANDARD_HOME_GREETING,
+                        AppliedPatches.standardHomeGreetingName(), AppliedPatches.standardHomeGreetingDescription(),
+                        RestartPolicy.REQUIRED);
+            }
         }
         if (AppliedPatches.removeAttachmentPromptSuggestions()) {
             addSwitchRow(chat, ATTACHMENT_SUGGESTIONS_ICON, PatchSettings.REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS,
