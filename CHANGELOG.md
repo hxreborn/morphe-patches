@@ -1,3 +1,22 @@
+## [1.108.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.2...v1.108.0-dev.3) (2026-12-18)
+
+### Bug Fixes
+
+* **DeepSeek - Continue paused replies automatically:** resume replies ([515eefc](https://github.com/hxreborn/morphe-patches/commit/515eefc60db7e6664c75331458258dc6b5be423a))
+
+### New Features
+
+* **DeepSeek - Chat wallpaper:** preview picture under visibility slider ([09d5673](https://github.com/hxreborn/morphe-patches/commit/09d567350469c926a697b14d7950522ed2301529))
+* **DeepSeek - Choose launcher icon:** preview icons in row and picker ([b233a7c](https://github.com/hxreborn/morphe-patches/commit/b233a7c41e8939736c76816dc82ccae61e5461b7))
+* **DeepSeek - Custom accent color:** preview colors in row and picker ([67a79e8](https://github.com/hxreborn/morphe-patches/commit/67a79e8b853222bca8329378ef62b07085a592db))
+* **DeepSeek - Finish replies in the background:** notify when finished ([35407c3](https://github.com/hxreborn/morphe-patches/commit/35407c356573dd7356fec79fd6007f79f70ac566))
+* **DeepSeek - Show standard home greeting:** hide if custom text is set ([70bd66f](https://github.com/hxreborn/morphe-patches/commit/70bd66f26f64d411ae6d185c0b4b4b9a0c6abaf8))
+* **DeepSeek:** add support for DSeek ([691eb98](https://github.com/hxreborn/morphe-patches/commit/691eb98fc8d60d2358f86d0b61e6f9a60a253ea2))
+
+### Updated App Support
+
+* **DeepSeek:** add support for `2.10.4` ([0251808](https://github.com/hxreborn/morphe-patches/commit/0251808c7cfa7990c53d2e1c00def60e3efae031))
+
 ## [1.108.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.1...v1.108.0-dev.2) (2026-12-17)
 
 ### Bug Fixes

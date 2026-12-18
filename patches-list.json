@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.108.0-dev.2",
+  "version": "1.108.0-dev.3",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -152,7 +152,7 @@
     },
     {
       "name": "AMOLED dark theme",
-      "description": "Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves settings pages dark grey. The dark launch screen is black whatever the menu switch says, because the switch controls only the chat and drawer pages.",
+      "description": "Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves in-app Settings pages dark grey. The dark launch screen is black whatever the menu switch says, because the switch controls only the chat and drawer pages.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -169,15 +169,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -2229,7 +2254,7 @@
     },
     {
       "name": "Animated reply text wave",
-      "description": "Sweeps a moving light band across neutral-coloured chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off.",
+      "description": "Sweeps a moving light band across neutral-colored chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -2246,15 +2271,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -2359,15 +2409,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -2649,7 +2724,7 @@
     },
     {
       "name": "Chat wallpaper",
-      "description": "Shows a picture of your choice behind the chat and sign in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. Settings pages keep their solid color.",
+      "description": "Shows a picture of your choice behind the chat and sign-in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. In-app Settings pages keep their solid color.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -2666,15 +2741,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -2701,15 +2801,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -2782,15 +2907,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -3564,15 +3714,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -3599,15 +3774,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -3634,15 +3834,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -3759,15 +3984,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -4076,15 +4326,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -4189,15 +4464,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -4224,15 +4524,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -4385,15 +4710,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -6254,15 +6604,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -6889,15 +7264,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -9579,15 +9979,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -10092,15 +10517,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -11510,7 +11960,7 @@
     },
     {
       "name": "Export chat database backup",
-      "description": "Adds an Export chat database backup row to the Chat section of the patches menu. Saves the local chat databases to a zip file you choose. Chats you have not opened on this device are not included.",
+      "description": "Adds an Export chat database backup row to the Storage section of the patches menu. Saves the local chat databases to a zip file you choose. Chats you have not opened on this device are not included.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -11527,15 +11977,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -12192,6 +12667,66 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Finish replies in the background",
+      "description": "Keeps a reply streaming for up to 20 minutes after you leave DeepSeek, with a Writing a reply notification while it runs and a Reply ready notification when it finishes. Asks once for notification access with your first reply. With the screen off, Android can still pause the reply.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -14506,6 +15041,26 @@
           "signatures": [
             "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
             "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
           ],
           "formFactor": "MOBILE",
           "targets": [
@@ -21043,15 +21598,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -21989,7 +22569,7 @@
     },
     {
       "name": "Lift attachment limits",
-      "description": "Raises the app limits on attachment count and size and can accept any file type. Adds Chat menu rows for each. A value lower than the server limit keeps the server limit. The server may still refuse a file.",
+      "description": "Raises the app limits on attachment count and size and can accept any file type. Adds rows in the Message box section for each. A value lower than the server limit keeps the server limit. The server may still refuse a file.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -22006,15 +22586,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -22041,15 +22646,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -25357,7 +25987,7 @@
     },
     {
       "name": "Open patches from sign-in",
-      "description": "Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you log in. The button appears on that screen only.",
+      "description": "Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you sign in. The button appears on that screen only.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -25374,15 +26004,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -25807,15 +26462,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -29525,15 +30205,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -31341,15 +32046,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -33554,15 +34284,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -34312,15 +35067,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -34451,15 +35231,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -34486,15 +35291,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -35241,15 +36071,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -35701,15 +36556,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -37054,15 +37934,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -38376,15 +39281,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -38452,7 +39382,7 @@
     },
     {
       "name": "Text, math and search defaults",
-      "description": "Adds Chat menu rows to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one.",
+      "description": "Adds rows in the Replies section to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -38469,15 +39399,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -48033,15 +48988,40 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.1",
+              "version": "2.10.4",
               "versionCodes": {
-                "ARM64_V8A": 304,
-                "ARMEABI_V7A": 304,
-                "X86_64": 304,
-                "X86": 304
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.10.4",
+              "versionCodes": {
+                "ARM64_V8A": 310,
+                "ARMEABI_V7A": 310,
+                "X86_64": 310,
+                "X86": 310
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
