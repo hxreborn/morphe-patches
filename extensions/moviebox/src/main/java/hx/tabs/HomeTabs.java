@@ -72,7 +72,7 @@ public final class HomeTabs {
             }
             return (removed > 0) ? root.toString() : body;
         } catch (JSONException ex) {
-            Log.w(Logs.TAG, "app tabs not rewritten: " + ex.getMessage());
+            Log.w(Logs.TAG, "app tabs not rewritten");
             return body;
         }
     }

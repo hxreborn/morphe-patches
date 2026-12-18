@@ -25,6 +25,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Random;
 
+import hx.testing.PrivateLogs;
 import org.assertj.core.api.Assertions;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -158,12 +159,13 @@ public final class BuildTagTest {
     }
 
     @Test
-    public void keepsClientInfoThatIsNotJson() {
+    public void keepsClientInfoThatIsNotJsonOutOfTheLog() {
         // when
-        String tagged = BuildTag.addTo("not json", "stamp.hash");
+        String tagged = BuildTag.addTo(PrivateLogs.UNTERMINATED_JSON, "stamp.hash");
 
         // then
-        Assertions.assertThat(tagged).isEqualTo("not json");
+        Assertions.assertThat(tagged).isEqualTo(PrivateLogs.UNTERMINATED_JSON);
+        PrivateLogs.assertWarnedWithoutContents("client info not tagged");
     }
 
     private static Random fixedRandom(int value) {
