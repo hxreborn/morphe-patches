@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-17T21:28:01",
-  "description": "## [1.108.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.1...v1.108.0-dev.2) (2026-12-17)\n\n### Bug Fixes\n\n* **Candy Crush Saga:** add support for 32-bit ARM APKs ([c4ce8cd](https://github.com/hxreborn/morphe-patches/commit/c4ce8cd35d8d5d0a373c04710e8daf873cf36ff5)), closes [#1573](https://github.com/hxreborn/morphe-patches/issues/1573)",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.108.0-dev.2/patches-1.108.0-dev.2.mpp",
+  "created_at": "2026-12-18T07:51:35",
+  "description": "## [1.108.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.2...v1.108.0-dev.3) (2026-12-18)\n\n### Bug Fixes\n\n* **DeepSeek - Continue paused replies automatically:** resume replies ([515eefc](https://github.com/hxreborn/morphe-patches/commit/515eefc60db7e6664c75331458258dc6b5be423a))\n\n### New Features\n\n* **DeepSeek - Chat wallpaper:** preview picture under visibility slider ([09d5673](https://github.com/hxreborn/morphe-patches/commit/09d567350469c926a697b14d7950522ed2301529))\n* **DeepSeek - Choose launcher icon:** preview icons in row and picker ([b233a7c](https://github.com/hxreborn/morphe-patches/commit/b233a7c41e8939736c76816dc82ccae61e5461b7))\n* **DeepSeek - Custom accent color:** preview colors in row and picker ([67a79e8](https://github.com/hxreborn/morphe-patches/commit/67a79e8b853222bca8329378ef62b07085a592db))\n* **DeepSeek - Finish replies in the background:** notify when finished ([35407c3](https://github.com/hxreborn/morphe-patches/commit/35407c356573dd7356fec79fd6007f79f70ac566))\n* **DeepSeek - Show standard home greeting:** hide if custom text is set ([70bd66f](https://github.com/hxreborn/morphe-patches/commit/70bd66f26f64d411ae6d185c0b4b4b9a0c6abaf8))\n* **DeepSeek:** add support for DSeek ([691eb98](https://github.com/hxreborn/morphe-patches/commit/691eb98fc8d60d2358f86d0b61e6f9a60a253ea2))\n\n### Updated App Support\n\n* **DeepSeek:** add support for `2.10.4` ([0251808](https://github.com/hxreborn/morphe-patches/commit/0251808c7cfa7990c53d2e1c00def60e3efae031))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.108.0-dev.3/patches-1.108.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.108.0-dev.2"
+  "version": "1.108.0-dev.3"
 }
