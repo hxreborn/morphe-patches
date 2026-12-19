@@ -65,6 +65,8 @@ final class DirectFiles {
 
     private final UserUploads userUploads;
 
+    private final WebsiteFiles websiteFiles;
+
     private final Map<String, String> urls = new LruMap<>(RETENTION);
 
     private final Map<String, Long> sizes = new LruMap<>(RETENTION);
@@ -75,6 +77,11 @@ final class DirectFiles {
         this.api = api;
         this.legacyResourceList = new LegacyResourceList(api);
         this.userUploads = new UserUploads(api);
+        this.websiteFiles = new WebsiteFiles(api);
+    }
+
+    WebsiteFile knownWebsiteFile(String subjectId, int season, int episode, String fileName) {
+        return this.websiteFiles.knownFile(subjectId, season, episode, fileName);
     }
 
     String knownUrl(String resourceId) {
@@ -147,21 +154,18 @@ final class DirectFiles {
             JSONObject root = new JSONObject(playInfo);
             JSONObject data = root.getJSONObject("data");
             List<JSONObject> rows = rowsLongerThan(fetchEpisodeRows(subjectId, season, episode), longerThanSeconds);
-            if (tallerThanHeight != ANY_HEIGHT && !hasResolutionAbove(rows, tallerThanHeight)) {
-                Log.w(Logs.TAG, "play-info " + key + ": no direct file above " + tallerThanHeight + "p");
-                return null;
+            List<JSONObject> streams = (tallerThanHeight == ANY_HEIGHT
+                    || hasHeightAbove(rows, "resolution", tallerThanHeight)) ? directStreams(subjectId, rows, key)
+                            : new ArrayList<>();
+            if (!hasHeightAbove(streams, "resolutions", tallerThanHeight)) {
+                streams = rowsLongerThan(fetchWebsiteStreams(subjectId, season, episode, key), longerThanSeconds);
             }
-            List<JSONObject> streams = directStreams(subjectId, rows, key);
-            if (streams.isEmpty()) {
-                Log.w(Logs.TAG, "play-info " + key + ": no direct file");
+            if (!hasHeightAbove(streams, "resolutions", tallerThanHeight)) {
+                Log.w(Logs.TAG, "play-info " + key + ": no direct file"
+                        + ((tallerThanHeight != ANY_HEIGHT) ? " above " + tallerThanHeight + "p" : ""));
                 return null;
             }
             Collections.sort(streams, (a, b) -> Integer.compare(a.optInt("resolutions"), b.optInt("resolutions")));
-            if (tallerThanHeight != ANY_HEIGHT
-                    && streams.get(streams.size() - 1).optInt("resolutions") <= tallerThanHeight) {
-                Log.w(Logs.TAG, "play-info " + key + ": no direct file above " + tallerThanHeight + "p");
-                return null;
-            }
             String resolutions = joinResolutions(streams);
             data.put("streams", new JSONArray(streams));
             data.put("displayResolutions", resolutions);
@@ -251,6 +255,15 @@ final class DirectFiles {
             }
         }
         return longer;
+    }
+
+    private List<JSONObject> fetchWebsiteStreams(String subjectId, int season, int episode, String key) {
+        try {
+            return this.websiteFiles.fetchStreams(subjectId, season, episode);
+        } catch (IOException | JSONException ex) {
+            Logs.warn("play-info " + key + ": website files not resolved", ex);
+            return Collections.emptyList();
+        }
     }
 
     private List<JSONObject> directStreams(String subjectId, List<JSONObject> rows, String key) {
@@ -355,9 +368,9 @@ final class DirectFiles {
         }
     }
 
-    private static boolean hasResolutionAbove(List<JSONObject> rows, int height) {
-        for (JSONObject row : rows) {
-            if (row.optInt("resolution") > height) {
+    private static boolean hasHeightAbove(List<JSONObject> items, String heightField, int height) {
+        for (JSONObject item : items) {
+            if (item.optInt(heightField) > height) {
                 return true;
             }
         }

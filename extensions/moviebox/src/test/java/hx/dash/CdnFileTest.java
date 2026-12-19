@@ -76,7 +76,7 @@ public final class CdnFileTest {
     @Test
     public void writesTheWholeFileInOrder() throws IOException {
         // when
-        CdnFile file = CdnFile.open(this.cdn.url(SEGMENT), 0, FIXED_COOKIES);
+        CdnFile file = CdnFile.open(this.cdn.url(SEGMENT), 0, FIXED_COOKIES, null);
         byte[] written = write(file, file.length - 1);
 
         // then
@@ -87,7 +87,7 @@ public final class CdnFileTest {
     @Test
     public void writesFromTheRequestedStart() throws IOException {
         // when
-        CdnFile file = CdnFile.open(this.cdn.url(SEGMENT), 100_000, FIXED_COOKIES);
+        CdnFile file = CdnFile.open(this.cdn.url(SEGMENT), 100_000, FIXED_COOKIES, null);
         byte[] written = write(file, 199_999);
 
         // then
@@ -100,7 +100,7 @@ public final class CdnFileTest {
         this.cdn.delayRanges(50);
 
         // when
-        CdnFile file = CdnFile.open(this.cdn.url(SEGMENT), 0, FIXED_COOKIES);
+        CdnFile file = CdnFile.open(this.cdn.url(SEGMENT), 0, FIXED_COOKIES, null);
         write(file, file.length - 1);
 
         // then
@@ -114,7 +114,7 @@ public final class CdnFileTest {
         long startedMs = System.currentTimeMillis();
 
         // when
-        CdnFile file = CdnFile.open(this.cdn.url(SEGMENT), 0, FIXED_COOKIES);
+        CdnFile file = CdnFile.open(this.cdn.url(SEGMENT), 0, FIXED_COOKIES, null);
         byte[] written = write(file, file.length - 1);
 
         // then

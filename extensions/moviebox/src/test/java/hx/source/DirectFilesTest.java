@@ -23,6 +23,7 @@ package hx.source;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
+import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
 import hx.testing.LocalCdn;
 import okhttp3.OkHttpClient;
@@ -369,6 +370,27 @@ public final class DirectFilesTest {
         JSONObject data = new JSONObject(playInfo).getJSONObject("data");
         Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("url"))
             .isEqualTo(this.server.url("/f.mp4"));
+    }
+
+    @Test
+    public void replacesALowStreamWithTheTallerWebsiteFileWhenTheAppListsNone() throws JSONException {
+        // given
+        this.server.put(LISTING, episodeListing(2981, 480).getBytes(StandardCharsets.UTF_8));
+        this.server.put("/" + Endpoints.SUBJECT, ("{\"data\":{\"detailUrl\":\"" + this.server.url("/detail/a") + "\"}}")
+            .getBytes(StandardCharsets.UTF_8));
+        this.server.put("/" + Endpoints.WEBSITE_PLAY,
+                ("{\"data\":{\"streams\":[{\"url\":"
+                        + "\"https://bcdnxw.example.com/1080.mp4\",\"resolutions\":\"1080\",\"duration\":2981}]}}")
+                    .getBytes(StandardCharsets.UTF_8));
+
+        // when
+        String playInfo = this.directFiles.playInfoTallerThanLowStream(LOW_PLAY_INFO, "77", 1, 2);
+
+        // then
+        JSONObject data = new JSONObject(playInfo).getJSONObject("data");
+        Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("url"))
+            .isEqualTo(DashServer.buildCdnUrl("77", 1, 2, "web1080.mp4"));
+        Assertions.assertThat(data.getString("displayResolutions")).isEqualTo("1080");
     }
 
     @Test

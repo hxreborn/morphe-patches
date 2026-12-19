@@ -106,9 +106,13 @@ public final class MovieBoxSource implements DashFileSource {
     @Override
     public CdnFile openCdnFile(String subjectId, int season, int episode, String fileName, long start)
             throws IOException {
+        WebsiteFile websiteFile = this.directFiles.knownWebsiteFile(subjectId, season, episode, fileName);
+        if (websiteFile != null) {
+            return CdnFile.open(websiteFile.url, start, WithoutCookies.INSTANCE, websiteFile.referer);
+        }
         SignedResource signed = resource(subjectId, season, episode, null);
         String directory = signed.manifestUrl.substring(0, signed.manifestUrl.lastIndexOf('/') + 1);
-        return CdnFile.open(directory + fileName, start, new PinnedCookies(signed, subjectId, season, episode));
+        return CdnFile.open(directory + fileName, start, new PinnedCookies(signed, subjectId, season, episode), null);
     }
 
     public SignedResource observePlayInfo(String requestUrl, String body, String apiHost) {

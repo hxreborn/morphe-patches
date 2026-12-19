@@ -41,6 +41,10 @@ public final class Endpoints {
 
     static final String PLAY_INFO = "wefeed-mobile-bff/subject-api/play-info/v2";
 
+    static final String SUBJECT = "wefeed-mobile-bff/subject-api/get";
+
+    static final String WEBSITE_PLAY = "wefeed-h5api-bff/subject/play";
+
     static final String RESOURCE_POSITION_V2 = "wefeed-mobile-bff/subject-api/resource-position/v2";
 
     static final String RESOURCE_LIST_V2 = "wefeed-mobile-bff/subject-api/resource/v2";
