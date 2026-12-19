@@ -32,7 +32,7 @@ val chooseLauncherIconPatch: Patch = patch(
     description = "Adds a Choose launcher icon row to the patches menu with Default, Blue, Dark and Black choices.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekLauncherIconExtensionPatch, patchesSettingsPatch)
 
     execute {

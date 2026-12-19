@@ -13,7 +13,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
-import app.morphe.patches.shared.misc.proton.PROTON_SCOPE
 import app.morphe.patches.shared.misc.proton.addSettingsRowMethod
 import app.morphe.patches.shared.misc.proton.attachPatchContext
 import app.morphe.patches.shared.misc.proton.injectAppCompatDefaultNightMode
@@ -78,7 +77,7 @@ internal val patchesSettingsPatch = patch {
     execute {
         injectAppCompatDefaultNightMode()
         attachPatchContext(APPLICATION_CLASS)
-        addAboutRow(AppCompatibilities.PROTON_PASS, AppCompatibilities.PROTON_PASS_FDROID, family = PROTON_SCOPE)
+        addAboutRow(AppCompatibilities.PROTON_PASS, AppCompatibilities.PROTON_PASS_FDROID)
         addPatchesSettingsRow()
     }
 }

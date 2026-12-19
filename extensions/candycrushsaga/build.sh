@@ -3,16 +3,20 @@ set -euo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ndk=${ANDROID_NDK_HOME:-$HOME/Android/Sdk/ndk/27.3.13750724}
-compiler=$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang++
-include=$ndk/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include
-output=$here/../../patches/src/main/resources/candycrushsaga/libccsboosters.so
+toolchain=$ndk/toolchains/llvm/prebuilt/linux-x86_64
+include=$toolchain/sysroot/usr/include
+resources=$here/../../patches/src/main/resources
 
-test -x "$compiler"
-mkdir -p "$(dirname "$output")"
-"$compiler" -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -static-libstdc++ -I"$include" \
-    "$here/src/boosters.cpp" -llog -ldl -o "$output"
-
-output=$here/../../patches/src/main/resources/candycrushsodasaga/libccsboosters.so
-mkdir -p "$(dirname "$output")"
-"$compiler" -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -static-libstdc++ -DCANDY_CRUSH_SODA=1 -I"$include" \
-    "$here/src/boosters.cpp" -llog -ldl -o "$output"
+for target in aarch64-linux-android24:arm64-v8a armv7a-linux-androideabi24:armeabi-v7a; do
+    compiler=$toolchain/bin/${target%%:*}-clang++
+    abi=${target##*:}
+    test -x "$compiler"
+    for game in candycrushsaga:0 candycrushsodasaga:1; do
+        for library in boosters modifiers; do
+            output=$resources/${game%%:*}/$abi/libccs$library.so
+            mkdir -p "$(dirname "$output")"
+            "$compiler" -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -static-libstdc++ \
+                -DCANDY_CRUSH_SODA=${game##*:} -I"$include" "$here/src/$library.cpp" -llog -ldl -o "$output"
+        done
+    done
+done

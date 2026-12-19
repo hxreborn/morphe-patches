@@ -55,6 +55,8 @@ public final class DashServer implements Runnable {
 
     private static final int OUTPUT_BUFFER_BYTES = 1 << 16;
 
+    private static volatile int boundPort = PORT;
+
     private final DashFileSource source;
 
     private final ServerSocket serverSocket;
@@ -70,19 +72,33 @@ public final class DashServer implements Runnable {
     }
 
     public static DashServer bind(DashFileSource source) throws IOException {
-        return new DashServer(source, new ServerSocket(PORT, BACKLOG, InetAddress.getByAddress(LOOPBACK)));
+        return bind(source, PORT);
+    }
+
+    public static DashServer bind(DashFileSource source, int port) throws IOException {
+        ServerSocket serverSocket = new ServerSocket(port, BACKLOG, InetAddress.getByAddress(LOOPBACK));
+        boundPort = serverSocket.getLocalPort();
+        return new DashServer(source, serverSocket);
     }
 
     public static String buildUrl(String subjectId, int season, int episode, int height, String origin, long originSize,
             String resourceId) {
-        return "http://127.0.0.1:" + PORT + "/dash/" + subjectId + "/" + season + "/" + episode + "/" + height + ".mp4"
-                + "?" + LoopbackRequest.ORIGIN_PARAMETER + "=" + Uri.encode(origin) + "&"
+        return urlPrefix() + "dash/" + subjectId + "/" + season + "/" + episode + "/" + height + ".mp4?"
+                + LoopbackRequest.ORIGIN_PARAMETER + "=" + Uri.encode(origin) + "&"
                 + LoopbackRequest.ORIGIN_SIZE_PARAMETER + "=" + originSize + ((resourceId != null)
                         ? "&" + LoopbackRequest.RESOURCE_ID_PARAMETER + "=" + Uri.encode(resourceId) : "");
     }
 
     public static String buildCdnUrl(String subjectId, int season, int episode, String fileName) {
-        return "http://127.0.0.1:" + PORT + "/cdn/" + subjectId + "/" + season + "/" + episode + "/" + fileName;
+        return urlPrefix() + "cdn/" + subjectId + "/" + season + "/" + episode + "/" + fileName;
+    }
+
+    public static boolean isLoopbackUrl(String url) {
+        return url.startsWith(urlPrefix());
+    }
+
+    private static String urlPrefix() {
+        return "http://127.0.0.1:" + boundPort + "/";
     }
 
     public synchronized void start() {

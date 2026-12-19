@@ -20,12 +20,20 @@
  */
 package app.hxreborn.extension.deepseek.launchericon;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
+import app.hxreborn.extension.deepseek.settings.ChoiceListAdapter;
+import app.hxreborn.extension.deepseek.settings.ChoiceOption;
+import app.hxreborn.extension.deepseek.settings.ChoicePreview;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
@@ -36,6 +44,10 @@ import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 public final class LauncherIconRow {
 
     private static final String ICON = "hx_deepseek_ic_apps";
+
+    private static final int ROW_PREVIEW_DP = 28;
+
+    private static final int CHOICE_PREVIEW_DP = 40;
 
     private LauncherIconRow() {
     }
@@ -48,31 +60,41 @@ public final class LauncherIconRow {
         RestartSetting setting = menu.setting(LauncherIcons.SETTING_KEY, RestartPolicy.LIVE,
                 () -> LauncherIcons.current(activity).name());
         String title = MenuStrings.patchName(activity, name);
-        menu.rows()
-            .choiceRow(card, ICON, title,
+        ImageView preview = ChoicePreview.create(activity, menu.style(), LauncherIcons.preview(activity, current),
+                ROW_PREVIEW_DP);
+        TextView value = menu.rows()
+            .valueActionRow(card, ICON, title,
                     MenuStrings.patchDescription(activity, name, AppliedPatches.chooseLauncherIconDescription()),
-                    label(activity, current), setting, (change) -> choose(menu, title, () -> {
+                    preview, () -> choose(menu, title, () -> {
                         refresh.run();
-                        change.changed();
+                        setting.changed();
                     }));
+        value.setText(label(activity, current));
     }
 
     private static void choose(PatchesMenuScreen menu, String title, Runnable onSelected) {
         Activity activity = menu.activity();
         LauncherIcon[] icons = LauncherIcon.values();
         LauncherIcon current = LauncherIcons.current(activity);
-        String[] labels = new String[icons.length];
-        for (int index = 0; index < icons.length; index++) {
-            labels[index] = label(activity, icons[index]);
-        }
         AlertDialog dialog = new AlertDialog.Builder(activity, menu.style().dialogTheme()).setTitle(title)
-            .setSingleChoiceItems(labels, current.ordinal(), (shown, which) -> {
-                shown.dismiss();
-                apply(activity, icons[which], current, onSelected);
-            })
+            .setAdapter(
+                    new ChoiceListAdapter(activity, menu.style(), options(activity, icons, current), CHOICE_PREVIEW_DP),
+                    (shown, which) -> {
+                        shown.dismiss();
+                        apply(activity, icons[which], current, onSelected);
+                    })
             .setNegativeButton(MenuStrings.text(activity, "hx_menu_cancel", "Cancel"), null)
             .show();
         MaterialDialogStyle.apply(dialog, menu.style());
+    }
+
+    private static List<ChoiceOption> options(Activity activity, LauncherIcon[] icons, LauncherIcon current) {
+        List<ChoiceOption> options = new ArrayList<>();
+        for (LauncherIcon icon : icons) {
+            options
+                .add(new ChoiceOption(label(activity, icon), LauncherIcons.preview(activity, icon), icon == current));
+        }
+        return options;
     }
 
     private static void apply(Activity activity, LauncherIcon chosen, LauncherIcon current, Runnable onSelected) {
@@ -89,7 +111,7 @@ public final class LauncherIconRow {
         onSelected.run();
     }
 
-    private static String label(Activity activity, LauncherIcon icon) {
+    static String label(Activity activity, LauncherIcon icon) {
         return MenuStrings.text(activity, icon.labelKey, icon.fallbackLabel);
     }
 

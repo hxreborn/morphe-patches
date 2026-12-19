@@ -90,6 +90,25 @@ public final class AccentThemeTest {
         Assert.assertEquals(STOCK_ACCENT, AccentTheme.accent(STOCK_ACCENT));
     }
 
+    @Test
+    public void recolorThePackedStockAccentToTheSavedPreset() {
+        AppliedCustomAccentColor.applied = true;
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        Assert.assertTrue(PatchSettings.setText(PatchSettings.ACCENT_COLOR, AccentPreset.VIOLET.id()));
+
+        Assert.assertEquals(VIOLET_SOLID << 32, AccentTheme.accentPacked(STOCK_ACCENT << 32));
+    }
+
+    @Test
+    public void keepPackedColorsOutsideSrgb() {
+        AppliedCustomAccentColor.applied = true;
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        Assert.assertTrue(PatchSettings.setText(PatchSettings.ACCENT_COLOR, AccentPreset.VIOLET.id()));
+        long otherColorSpace = (STOCK_ACCENT << 32) | 1L;
+
+        Assert.assertEquals(otherColorSpace, AccentTheme.accentPacked(otherColorSpace));
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedCustomAccentColor {

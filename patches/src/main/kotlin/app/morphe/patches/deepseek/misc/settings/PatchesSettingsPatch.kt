@@ -162,6 +162,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_models.xml",
                         "hx_deepseek_ic_file_types.xml",
                         "hx_deepseek_ic_file_count.xml",
+                        "hx_deepseek_ic_notifications.xml",
                     ),
                 )
             }
@@ -169,7 +170,7 @@ internal val patchesSettingsPatch = patch {
     )
 
     execute {
-        addAboutRow(AppCompatibilities.DEEPSEEK)
+        addAboutRow(*AppCompatibilities.DEEPSEEK_APPS)
         mutableClassDefBy("${SETTINGS}MenuPalette;").replaceResourceIdStubs(
             ResourceType.COLOR,
             mapOf("accentColorId" to "primary"),

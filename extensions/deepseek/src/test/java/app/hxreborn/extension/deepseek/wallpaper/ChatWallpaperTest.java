@@ -71,6 +71,12 @@ public final class ChatWallpaperTest {
     }
 
     @Test
+    public void pageTintKeepsBaseRgbAndUsesPageAlpha() {
+        Assert.assertEquals(0xB3112233, ChatWallpaper.pageTint(0xFF112233, 30));
+        Assert.assertEquals(0x00112233, ChatWallpaper.pageTint(0xFF112233, 100));
+    }
+
+    @Test
     public void mapVisibilityToPageAlpha() {
         Assert.assertEquals(179, ChatWallpaper.alphaForVisibility(30));
         Assert.assertEquals(0, ChatWallpaper.alphaForVisibility(100));

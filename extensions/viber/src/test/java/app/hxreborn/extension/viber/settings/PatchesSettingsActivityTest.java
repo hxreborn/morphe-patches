@@ -96,7 +96,7 @@ public final class PatchesSettingsActivityTest {
         }
 
         Assert.assertEquals(Arrays.asList("Remove chat payment actions", "Remove deleted message notices",
-                "Keep deleted messages", "Keep edit history", "Hide image remix", "Remove typing privacy banner", "Remove list gaps",
+                "Keep deleted messages", "Keep edit history", "Chat backup to file", "Hide image remix", "Remove typing privacy banner", "Remove list gaps",
                 "Disable AI features", "Injected disappearing media title", "Injected business name",
                 "Ignore accents in contact search", "Injected folder title", "Injected start folder title",
                 "Injected folder limit title", "Hide ads", "Injected promotions title", "Hide navigation buttons",
@@ -111,6 +111,23 @@ public final class PatchesSettingsActivityTest {
         List<String> texts = shownTexts();
 
         Assert.assertTrue(texts.contains(NavigationBarPage.TITLE));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showBackUpAndRestoreRowsWhenChatBackupIsApplied() {
+        List<String> texts = shownTexts();
+
+        Assert.assertTrue(texts.contains("Back up chats"));
+        Assert.assertTrue(texts.contains("Restore chats"));
+    }
+
+    @Test
+    public void hideBackUpAndRestoreRowsWhenChatBackupIsNotApplied() {
+        List<String> texts = shownTexts();
+
+        Assert.assertFalse(texts.contains("Back up chats"));
+        Assert.assertFalse(texts.contains("Restore chats"));
     }
 
     @Test
@@ -618,6 +635,21 @@ public final class PatchesSettingsActivityTest {
         @Implementation
         protected static String keepEditHistoryDescription() {
             return "Keeps earlier versions of edited messages.";
+        }
+
+        @Implementation
+        protected static boolean chatBackupToFile() {
+            return true;
+        }
+
+        @Implementation
+        protected static String chatBackupToFileName() {
+            return "Chat backup to file";
+        }
+
+        @Implementation
+        protected static String chatBackupToFileDescription() {
+            return "Saves messages to a file you choose.";
         }
 
         @Implementation

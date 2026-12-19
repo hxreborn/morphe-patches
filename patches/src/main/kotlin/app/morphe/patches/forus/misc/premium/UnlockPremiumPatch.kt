@@ -1,10 +1,9 @@
 /*
  * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *
- * Additional terms under GPLv3 section 7:
- * - You must preserve reasonable legal notices and author attributions in this file.
- * - Modified versions must not misrepresent the origin of this file.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  *
  * Ported from hxreborn/revanced-patches:
  * https://gitlab.com/hxreborn/revanced-patches/-/commit/2e1e79aff3c4d09d8264ca418ca684e32063552e

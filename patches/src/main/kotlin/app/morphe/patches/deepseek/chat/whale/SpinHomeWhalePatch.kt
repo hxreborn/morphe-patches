@@ -93,7 +93,7 @@ val spinHomeWhaleLogoPatch: Patch = patch(
         "Leaves the lying whale and model icons still.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekWhaleExtensionPatch, patchesSettingsPatch)
 
     execute {
@@ -103,8 +103,7 @@ val spinHomeWhaleLogoPatch: Patch = patch(
         val spinner = LoadingSpinnerFingerprint.match()
         val spinnerMatches = spinner.instructionMatches
         val (_, remember, easing, tween, repeat) = spinnerMatches
-        val (_, animate, stateField, getValue, _) = spinnerMatches.drop(5)
-        val rotate = spinnerMatches.last()
+        val (_, animate) = spinnerMatches.drop(5)
         val spinnerMethod = spinner.method
 
         val logo = ChatWelcomeLogoFingerprint.match()
@@ -116,9 +115,7 @@ val spinHomeWhaleLogoPatch: Patch = patch(
         val composerType = logoMethod.parameterTypes[LOGO_COMPOSER_PARAMETER].toString()
         val modifierType = logoMethod.parameterTypes[LOGO_MODIFIER_PARAMETER].toString()
         val animateReference = animate.methodReference
-        val stateAccess = stateField.fieldReference
-        val getValueReference = getValue.methodReference
-        val rotateReference = rotate.methodReference
+        val rotateMethod = RotateFingerprint.method
         val rememberReference = remember.methodReference
         val startReference = startGroup.methodReference
         val endReference = endGroup.methodReference
@@ -127,9 +124,8 @@ val spinHomeWhaleLogoPatch: Patch = patch(
             rememberReference.parameterTypes[1] == composerType &&
             startReference.definingClass == composerType &&
             endReference.definingClass == composerType &&
-            rotateReference.parameterTypes[0] == modifierType &&
-            rotateReference.returnType == modifierType &&
-            stateAccess.definingClass == stateHolderType
+            rotateMethod.parameterTypes[0].toString() == modifierType &&
+            rotateMethod.returnType == modifierType
         if (!spinnerTypesMatch) {
             throw PatchException(
                 "The loading spinner helpers do not share the composer $composerType and modifier $modifierType types of the home logo",
@@ -204,13 +200,12 @@ val spinHomeWhaleLogoPatch: Patch = patch(
                 const v8, 0x${animateDefault.toString(16)}
                 invoke-static/range { v1 .. v8 }, ${descriptor(animateReference)}
                 move-result-object v1
-                iget-object v1, v1, ${descriptor(stateAccess)}
-                ${invokeKind(getValue.instruction.opcode)} { v1 }, ${descriptor(getValueReference)}
+                invoke-virtual { v1 }, $stateHolderType->getValue()Ljava/lang/Object;
                 move-result-object v1
                 check-cast v1, Ljava/lang/Number;
                 invoke-virtual { v1 }, Ljava/lang/Number;->floatValue()F
                 move-result v1
-                invoke-static { p0, v1 }, ${descriptor(rotateReference)}
+                invoke-static { p0, v1 }, ${descriptor(rotateMethod)}
                 move-result-object p0
                 goto :done
                 :still

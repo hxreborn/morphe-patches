@@ -45,7 +45,7 @@ final class LoopbackRequest {
     private static final Pattern PATH = Pattern.compile("^/dash/(\\d{1,19})/(\\d{1,9})/(\\d{1,9})/(\\d{1,9})\\.mp4$");
 
     private static final Pattern CDN_PATH = Pattern
-        .compile("^/cdn/(\\d{1,19})/(\\d{1,9})/(\\d{1,9})/([A-Za-z0-9_-]{1,64}\\.(?:mpd|m4s))$");
+        .compile("^/cdn/(\\d{1,19})/(\\d{1,9})/(\\d{1,9})/([A-Za-z0-9_-]{1,64}\\.(?:mpd|m4s|mp4))$");
 
     private static final char DEL = 0x7F;
 

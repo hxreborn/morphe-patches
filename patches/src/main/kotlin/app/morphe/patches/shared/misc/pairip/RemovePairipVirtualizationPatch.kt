@@ -3,10 +3,6 @@
  * Copyright © 2026 hxreborn
  * SPDX-License-Identifier: GPL-3.0-only
  *
- * Additional terms under GPLv3 section 7:
- * - You must preserve reasonable legal notices and author attributions in this file.
- * - Modified versions must not misrepresent the origin of this file.
- *
  * Ported from hoo-dles/morphe-patches:
  * https://github.com/hoo-dles/morphe-patches/commit/8020932bf92fbbb978c489a888380e6625346be5
  * Commit 8020932bf92fbbb978c489a888380e6625346be5 (2026-07-30),

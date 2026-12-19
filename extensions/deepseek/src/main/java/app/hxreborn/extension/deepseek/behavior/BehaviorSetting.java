@@ -34,11 +34,11 @@ enum BehaviorSetting {
 
     SELECTION_STYLE("behavior_selection_style", RestartPolicy.REQUIRED, "hx_deepseek_ic_selection_style",
             "hx_deepseek_behavior_style_title", "Text selection style", "hx_deepseek_behavior_style_description",
-            "Inline or separate panel", BehaviorChoice.INLINE, BehaviorChoice.SEPARATE_PANEL),
+            "Select text inline or in a panel", BehaviorChoice.INLINE, BehaviorChoice.SEPARATE_PANEL),
 
     SINGLE_DOLLAR_MATH("behavior_single_dollar_math", RestartPolicy.REQUIRED, "hx_deepseek_ic_dollar",
             "hx_deepseek_behavior_dollar_title", "Single dollar math", "hx_deepseek_behavior_dollar_description",
-            "Treat $ pairs as math or text", BehaviorChoice.RENDER_MATH, BehaviorChoice.KEEP_TEXT),
+            "Reads $...$ as math or text", BehaviorChoice.RENDER_MATH, BehaviorChoice.KEEP_TEXT),
 
     HTML_PREVIEW("behavior_html_preview", RestartPolicy.REQUIRED, "hx_deepseek_ic_html_code",
             "hx_deepseek_behavior_html_title", "HTML previews", "hx_deepseek_behavior_html_description",
@@ -46,12 +46,12 @@ enum BehaviorSetting {
 
     SEARCH_AT_LAUNCH("behavior_search_at_launch", RestartPolicy.REQUIRED, "hx_deepseek_ic_search",
             "hx_deepseek_behavior_launch_title", "Web search at launch", "hx_deepseek_behavior_launch_description",
-            "Search state at start, sign-in", BehaviorChoice.SEARCH_ON, BehaviorChoice.SEARCH_KEEP,
+            "Applies at app start and sign-in", BehaviorChoice.SEARCH_ON, BehaviorChoice.SEARCH_KEEP,
             BehaviorChoice.SEARCH_OFF),
 
     SEARCH_IN_NEW_CHATS("behavior_search_in_new_chats", RestartPolicy.LIVE, "hx_deepseek_ic_search_add",
             "hx_deepseek_behavior_new_chats_title", "Web search in new chats",
-            "hx_deepseek_behavior_new_chats_description", "Search state in new chats", BehaviorChoice.SEARCH_ON,
+            "hx_deepseek_behavior_new_chats_description", "Applies to each new chat", BehaviorChoice.SEARCH_ON,
             BehaviorChoice.SEARCH_KEEP, BehaviorChoice.SEARCH_OFF);
 
     static final int APP_DEFAULT = -1;

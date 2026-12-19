@@ -23,6 +23,7 @@ package hx.source;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
+import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
 import hx.testing.LocalCdn;
 import okhttp3.OkHttpClient;
@@ -229,6 +230,269 @@ public final class DirectFilesTest {
     }
 
     @Test
+    public void fillsTheMissingLinksOfAResourceListFromTheWebsite() throws JSONException {
+        // given
+        putWebsite("{\"data\":{\"streams\":[{\"id\":\"w4\",\"url\":\"https://bcdnxw.example.com/480.mp4\","
+                + "\"resolutions\":\"480\",\"size\":\"200\"},{\"id\":\"w1\",\"url\":"
+                + "\"https://bcdnxw.example.com/1080.mp4\",\"resolutions\":\"1080\",\"size\":\"978\","
+                + "\"codecName\":\"h264\",\"duration\":2116}]}}");
+        String list = "{\"data\":{\"subjectId\":\"77\",\"resolution\":1080,\"list\":[{\"se\":1,\"ep\":2,"
+                + "\"resolution\":1080,"
+                + "\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"472\",\"codecName\":\"hevc\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONObject item = new JSONObject(filled).getJSONObject("data").getJSONArray("list").getJSONObject(0);
+        String loopbackUrl = DashServer.buildCdnUrl("77", 1, 2, "web1080-idw1.mp4");
+        Assertions.assertThat(item.getString("resourceId")).isEqualTo("w1");
+        Assertions.assertThat(item.getString("resourceLink")).isEqualTo(loopbackUrl);
+        Assertions.assertThat(item.getString("size")).isEqualTo("978");
+        Assertions.assertThat(item.getString("codecName")).isEqualTo("h264");
+        Assertions.assertThat(item.getInt("duration")).isEqualTo(2116);
+        Assertions.assertThat(this.directFiles.knownUrl("w1")).isEqualTo(loopbackUrl);
+    }
+
+    @Test
+    public void asksTheWebsiteOncePerEpisode() {
+        // given
+        putWebsite("{\"data\":{\"streams\":[]}}");
+        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":720,"
+                + "\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"1\"},{\"se\":1,\"ep\":2,"
+                + "\"resolution\":1080,\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"2\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        Assertions.assertThat(filled).isEqualTo(list);
+        Assertions.assertThat(this.server.hitsOn("/" + Endpoints.WEBSITE_PLAY)).isEqualTo(1);
+    }
+
+    @Test
+    public void givesTwoItemsOfOneHeightTheirOwnWebsiteFiles() throws JSONException {
+        // given
+        putWebsite("{\"data\":{\"streams\":[{\"id\":\"wa\",\"url\":\"https://bcdnxw.example.com/a.mp4\","
+                + "\"resolutions\":\"720\",\"size\":\"700\"},{\"id\":\"wb\",\"url\":"
+                + "\"https://bcdnxw.example.com/b.mp4\",\"resolutions\":\"720\",\"size\":\"400\"}]}}");
+        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":0,\"ep\":0,\"resolution\":720,"
+                + "\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"400\"},{\"se\":0,\"ep\":0,"
+                + "\"resolution\":720,\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"999\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONArray items = new JSONObject(filled).getJSONObject("data").getJSONArray("list");
+        Assertions.assertThat(items.getJSONObject(0).getString("resourceId")).isEqualTo("wb");
+        Assertions.assertThat(items.getJSONObject(1).getString("resourceId")).isEqualTo("wa");
+    }
+
+    @Test
+    public void asksTheWebsiteNothingForATitleWithoutAWebsitePage() {
+        // given
+        this.server.put("/" + Endpoints.SUBJECT, "{\"data\":{\"detailUrl\":\"\"}}".getBytes(StandardCharsets.UTF_8));
+        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,"
+                + "\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"472\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        Assertions.assertThat(filled).isEqualTo(list);
+        Assertions.assertThat(this.server.hitsOn("/" + Endpoints.WEBSITE_PLAY)).isZero();
+    }
+
+    @Test
+    public void keepsAMissingLinkWhenTheWebsiteListsNoStreamOfThatHeight() {
+        // given
+        putWebsite("{\"data\":{\"streams\":[{\"id\":\"w4\",\"url\":\"https://bcdnxw.example.com/480.mp4\","
+                + "\"resolutions\":\"480\",\"size\":\"200\"}]}}");
+        String list = "{\"data\":{\"subjectId\":\"77\",\"resolution\":1080,\"list\":[{\"se\":1,\"ep\":2,"
+                + "\"resolution\":1080," + "\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"472\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        Assertions.assertThat(filled).isEqualTo(list);
+    }
+
+    @Test
+    public void takesEachHeightFromTheFirstSourceThatHasIt() throws JSONException {
+        // given
+        this.server.put(V1_LISTING,
+                ("{\"data\":{\"list\":[{\"se\":0,\"ep\":0,\"resolution\":720,\"size\":\"700\","
+                        + "\"resourceId\":\"l7\",\"resourceLink\":\"" + ORIGIN + "\"}]}}")
+                    .getBytes(StandardCharsets.UTF_8));
+        putWebsite("{\"data\":{\"streams\":[{\"id\":\"w7\",\"url\":\"https://bcdnxw.example.com/720.mp4\","
+                + "\"resolutions\":\"720\",\"size\":\"700\"},{\"id\":\"w1\",\"url\":"
+                + "\"https://bcdnxw.example.com/1080.mp4\",\"resolutions\":\"1080\",\"size\":\"978\"}]}}");
+        String list = "{\"data\":{\"subjectId\":\"77\",\"resolution\":0,\"list\":["
+                + "{\"se\":0,\"ep\":0,\"resolution\":720,\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"700\"},"
+                + "{\"se\":0,\"ep\":0,\"resolution\":1080,\"resourceId\":\"0\",\"resourceLink\":\"\","
+                + "\"size\":\"978\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONArray items = new JSONObject(filled).getJSONObject("data").getJSONArray("list");
+        Assertions.assertThat(items.length()).isEqualTo(2);
+        Assertions.assertThat(items.getJSONObject(0).getString("resourceId")).isEqualTo("l7");
+        Assertions.assertThat(items.getJSONObject(0).getString("resourceLink")).isEqualTo(ORIGIN);
+        Assertions.assertThat(items.getJSONObject(1).getString("resourceId")).isEqualTo("w1");
+    }
+
+    @Test
+    public void fillsFromTheWebsiteWhenTheEarlierSourcesFail() throws JSONException {
+        // given
+        this.server.put(V1_LISTING, "not json".getBytes(StandardCharsets.UTF_8));
+        putWebsite("{\"data\":{\"streams\":[{\"id\":\"w1\",\"url\":\"https://bcdnxw.example.com/1080.mp4\","
+                + "\"resolutions\":\"1080\",\"size\":\"978\"}]}}");
+        String list = "{\"data\":{\"subjectId\":\"77\",\"resolution\":0,\"list\":[{\"se\":0,\"ep\":0,"
+                + "\"resolution\":1080,\"resourceId\":\"r9\",\"resourceLink\":\"\",\"size\":\"472\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONObject item = new JSONObject(filled).getJSONObject("data").getJSONArray("list").getJSONObject(0);
+        Assertions.assertThat(item.getString("resourceId")).isEqualTo("w1");
+        Assertions.assertThat(item.getString("resourceLink"))
+            .isEqualTo(DashServer.buildCdnUrl("77", 0, 0, "web1080-idw1.mp4"));
+        Assertions.assertThat(this.server.hitsOn(POSITION_V2)).isEqualTo(1);
+    }
+
+    @Test
+    public void keepsAListWhoseRowsAlreadyHaveEveryHeightTheWebsiteHas() {
+        // given
+        putWebsite("{\"data\":{\"streams\":[{\"id\":\"w3\",\"url\":\"https://bcdnxw.example.com/360.mp4\","
+                + "\"resolutions\":\"360\"},{\"id\":\"w1\",\"url\":\"https://bcdnxw.example.com/1080.mp4\","
+                + "\"resolutions\":\"1080\"}]}}");
+        String list = "{\"data\":{\"subjectId\":\"77\",\"resolution\":0,\"list\":["
+                + "{\"se\":0,\"ep\":0,\"resolution\":360,\"resourceId\":\"a3\",\"resourceLink\":\"" + ORIGIN + "\"},"
+                + "{\"se\":0,\"ep\":0,\"resolution\":1080,\"resourceId\":\"a1\",\"resourceLink\":\"" + ORIGIN
+                + "\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        Assertions.assertThat(filled).isEqualTo(list);
+    }
+
+    @Test
+    public void addsAHeightOnlyTheWebsiteHasAndKeepsTheAppLinks() throws JSONException {
+        // given
+        putWebsite("{\"data\":{\"streams\":[{\"id\":\"w1\",\"url\":\"https://bcdnxw.example.com/1080.mp4\","
+                + "\"resolutions\":\"1080\"},{\"id\":\"w2\",\"url\":\"https://bcdnxw.example.com/2160.mp4\","
+                + "\"resolutions\":\"2160\",\"size\":\"5233\",\"codecName\":\"hevc\",\"duration\":6261}]}}");
+        String list = "{\"data\":{\"subjectId\":\"77\",\"resolution\":0,\"list\":[{\"se\":0,\"ep\":0,"
+                + "\"resolution\":1080,\"resourceId\":\"a1\",\"resourceLink\":\"" + ORIGIN
+                + "\",\"title\":\"Moana\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONArray items = new JSONObject(filled).getJSONObject("data").getJSONArray("list");
+        Assertions.assertThat(items.length()).isEqualTo(2);
+        Assertions.assertThat(items.getJSONObject(0).getString("resourceId")).isEqualTo("a1");
+        Assertions.assertThat(items.getJSONObject(0).getString("resourceLink")).isEqualTo(ORIGIN);
+        JSONObject added = items.getJSONObject(1);
+        Assertions.assertThat(added.getInt("resolution")).isEqualTo(2160);
+        Assertions.assertThat(added.getString("resourceId")).isEqualTo("w2");
+        Assertions.assertThat(added.getString("resourceLink"))
+            .isEqualTo(DashServer.buildCdnUrl("77", 0, 0, "web2160-idw2.mp4"));
+        Assertions.assertThat(added.getString("size")).isEqualTo("5233");
+        Assertions.assertThat(added.getString("title")).isEqualTo("Moana");
+    }
+
+    @Test
+    public void putsAnAddedHeightBetweenTheAppRowsInTheirOrder() throws JSONException {
+        // given
+        putWebsite("{\"data\":{\"streams\":[{\"id\":\"w7\",\"url\":\"https://bcdnxw.example.com/720.mp4\","
+                + "\"resolutions\":\"720\"}]}}");
+        String list = "{\"data\":{\"subjectId\":\"77\",\"resolution\":0,\"list\":["
+                + "{\"se\":0,\"ep\":0,\"resolution\":360,\"resourceId\":\"a3\",\"resourceLink\":\"" + ORIGIN + "\"},"
+                + "{\"se\":0,\"ep\":0,\"resolution\":1080,\"resourceId\":\"a1\",\"resourceLink\":\"" + ORIGIN
+                + "\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONArray items = new JSONObject(filled).getJSONObject("data").getJSONArray("list");
+        Assertions.assertThat(items.length()).isEqualTo(3);
+        Assertions.assertThat(items.getJSONObject(0).getString("resourceId")).isEqualTo("a3");
+        Assertions.assertThat(items.getJSONObject(1).getString("resourceId")).isEqualTo("w7");
+        Assertions.assertThat(items.getJSONObject(2).getString("resourceId")).isEqualTo("a1");
+    }
+
+    @Test
+    public void addsATabForAHeightOnlyTheWebsiteHasToASeriesList() throws JSONException {
+        // given
+        putWebsite("{\"data\":{\"streams\":[{\"id\":\"w1\",\"url\":\"https://bcdnxw.example.com/1080.mp4\","
+                + "\"resolutions\":\"1080\"},{\"id\":\"w2\",\"url\":\"https://bcdnxw.example.com/2160.mp4\","
+                + "\"resolutions\":\"2160\",\"size\":\"5233\"}]}}");
+        String list = "{\"data\":{\"subjectId\":\"77\",\"resolution\":1080,\"collectionResolutions\":["
+                + "{\"resolution\":1080,\"epNum\":40}],\"list\":[{\"se\":1,\"ep\":1,\"resolution\":1080,"
+                + "\"resourceId\":\"a1\",\"resourceLink\":\"" + ORIGIN + "\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONObject data = new JSONObject(filled).getJSONObject("data");
+        Assertions.assertThat(data.getJSONArray("list").length()).isEqualTo(1);
+        JSONArray tabs = data.getJSONArray("collectionResolutions");
+        Assertions.assertThat(tabs.length()).isEqualTo(2);
+        Assertions.assertThat(tabs.getJSONObject(0).getInt("epNum")).isEqualTo(40);
+        Assertions.assertThat(tabs.getJSONObject(1).getInt("resolution")).isEqualTo(2160);
+        Assertions.assertThat(tabs.getJSONObject(1).getString("averageSize")).isEqualTo("5233");
+    }
+
+    @Test
+    public void addsTheRowsOfAWebsiteOnlyTabWhenTheAppOpensIt() throws JSONException {
+        // given
+        putWebsite("{\"data\":{\"streams\":[{\"id\":\"w2\",\"url\":\"https://bcdnxw.example.com/2160.mp4\","
+                + "\"resolutions\":\"2160\",\"size\":\"5233\"}]}}");
+        String list = "{\"data\":{\"subjectId\":\"77\",\"resolution\":2160,\"list\":[{\"se\":1,\"ep\":1,"
+                + "\"resolution\":480,\"resourceId\":\"a4\",\"resourceLink\":\"" + ORIGIN + "\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONArray items = new JSONObject(filled).getJSONObject("data").getJSONArray("list");
+        Assertions.assertThat(items.length()).isEqualTo(2);
+        Assertions.assertThat(items.getJSONObject(1).getInt("resolution")).isEqualTo(2160);
+        Assertions.assertThat(items.getJSONObject(1).getString("resourceId")).isEqualTo("w2");
+    }
+
+    @Test
+    public void remembersTheLegacyListLinkAndSkipsUserUploads() throws JSONException {
+        // given
+        this.server.put(V1_LISTING,
+                ("{\"data\":{\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,\"size\":\"2048\",\"resourceId\":\"l1\","
+                        + "\"resourceLink\":\"" + this.server.url("/f.mp4") + "\"}]}}")
+                    .getBytes(StandardCharsets.UTF_8));
+        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,"
+                + "\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"2048\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONObject item = new JSONObject(filled).getJSONObject("data").getJSONArray("list").getJSONObject(0);
+        Assertions.assertThat(item.getString("resourceId")).isEqualTo("l1");
+        Assertions.assertThat(this.directFiles.knownUrl("l1")).isEqualTo(this.server.url("/f.mp4"));
+        Assertions.assertThat(this.server.hitsOn(UPLOAD_OF_SUBJECT)).isEqualTo(0);
+    }
+
+    @Test
     public void keepsTheDirectFileOfAResourceAfterManyOthersWereSized() {
         // given
         putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
@@ -276,6 +540,46 @@ public final class DirectFilesTest {
         Assertions.assertThat(streams.getJSONObject(0).getString("resolutions")).isEqualTo("720");
         Assertions.assertThat(streams.getJSONObject(0).getString("signCookie")).isEqualTo("");
         Assertions.assertThat(data.getString("displayResolutions")).isEqualTo("720");
+    }
+
+    @Test
+    public void addsTheWebsiteHeightsThatTheDirectFilesLackToPlayInfo() throws JSONException {
+        // given
+        putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
+        this.server.put(LISTING, episodeListing(60).getBytes(StandardCharsets.UTF_8));
+        putWebsite("{\"data\":{\"streams\":[{\"id\":\"w7\",\"url\":\"https://bcdnxw.example.com/720.mp4\","
+                + "\"resolutions\":\"720\"},{\"id\":\"w1\",\"url\":\"https://bcdnxw.example.com/1080.mp4\","
+                + "\"resolutions\":\"1080\"}]}}");
+
+        // when
+        String playInfo = this.directFiles.playInfoFor("{\"data\":{\"streams\":[]}}", "77", 1, 2);
+
+        // then
+        JSONObject data = new JSONObject(playInfo).getJSONObject("data");
+        JSONArray streams = data.getJSONArray("streams");
+        Assertions.assertThat(streams.length()).isEqualTo(2);
+        Assertions.assertThat(streams.getJSONObject(0).getString("url")).isEqualTo(this.server.url("/f.mp4"));
+        Assertions.assertThat(streams.getJSONObject(1).getString("url"))
+            .isEqualTo(DashServer.buildCdnUrl("77", 1, 2, "web1080-idw1.mp4"));
+        Assertions.assertThat(data.getString("displayResolutions")).isEqualTo("720,1080");
+    }
+
+    @Test
+    public void keepsPlayInfoToTheDirectFilesWhenWebsiteFilesAreNotServed() throws JSONException {
+        // given
+        putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
+        this.server.put(LISTING, episodeListing(60).getBytes(StandardCharsets.UTF_8));
+        putWebsite("{\"data\":{\"streams\":[{\"id\":\"w1\",\"url\":\"https://bcdnxw.example.com/1080.mp4\","
+                + "\"resolutions\":\"1080\"}]}}");
+        this.directFiles.stopServingWebsiteFiles();
+
+        // when
+        String playInfo = this.directFiles.playInfoFor("{\"data\":{\"streams\":[]}}", "77", 1, 2);
+
+        // then
+        Assertions.assertThat(new JSONObject(playInfo).getJSONObject("data").getString("displayResolutions"))
+            .isEqualTo("720");
+        Assertions.assertThat(this.server.hitsOn("/" + Endpoints.WEBSITE_PLAY)).isZero();
     }
 
     @Test
@@ -349,6 +653,23 @@ public final class DirectFilesTest {
         JSONObject data = new JSONObject(playInfo).getJSONObject("data");
         Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("url"))
             .isEqualTo(this.server.url("/f.mp4"));
+    }
+
+    @Test
+    public void replacesALowStreamWithTheTallerWebsiteFileWhenTheAppListsNone() throws JSONException {
+        // given
+        this.server.put(LISTING, episodeListing(2981, 480).getBytes(StandardCharsets.UTF_8));
+        putWebsite("{\"data\":{\"streams\":[{\"url\":\"https://bcdnxw.example.com/1080.mp4\",\"resolutions\":\"1080\","
+                + "\"duration\":2981}]}}");
+
+        // when
+        String playInfo = this.directFiles.playInfoTallerThanLowStream(LOW_PLAY_INFO, "77", 1, 2);
+
+        // then
+        JSONObject data = new JSONObject(playInfo).getJSONObject("data");
+        Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("url"))
+            .isEqualTo(DashServer.buildCdnUrl("77", 1, 2, "web1080.mp4"));
+        Assertions.assertThat(data.getString("displayResolutions")).isEqualTo("1080");
     }
 
     @Test
@@ -476,6 +797,12 @@ public final class DirectFilesTest {
                 .append("\",\"size\":\"1\"}");
         }
         return "{\"data\":{\"subjectId\":\"77\",\"list\":[" + items + "]}}";
+    }
+
+    private void putWebsite(String playJson) {
+        this.server.put("/" + Endpoints.SUBJECT, ("{\"data\":{\"detailUrl\":\"" + this.server.url("/detail/a") + "\"}}")
+            .getBytes(StandardCharsets.UTF_8));
+        this.server.put("/" + Endpoints.WEBSITE_PLAY, playJson.getBytes(StandardCharsets.UTF_8));
     }
 
     private void putPosition(String json) {

@@ -24,7 +24,6 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.view.View;
 import android.view.ViewTreeObserver;
 
@@ -72,9 +71,7 @@ final class WallpaperLayer extends View {
         if (this.drawnBaseColor != 0) {
             canvas.drawColor(this.drawnBaseColor);
         }
-        Rect destination = this.fit.destination(getWidth(), getHeight());
-        Rect source = WallpaperFit.centerCrop(this.picture.getWidth(), this.picture.getHeight(), destination);
-        canvas.drawBitmap(this.picture, source, destination, this.paint);
+        this.fit.draw(canvas, this.picture, getWidth(), getHeight(), this.paint);
     }
 
 }

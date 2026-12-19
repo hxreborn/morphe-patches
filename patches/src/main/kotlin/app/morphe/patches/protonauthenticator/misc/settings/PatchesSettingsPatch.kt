@@ -15,7 +15,6 @@ import app.morphe.patches.protonauthenticator.shared.ThemeColor
 import app.morphe.patches.protonauthenticator.shared.themeColorReadInstructions
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
-import app.morphe.patches.shared.misc.proton.PROTON_SCOPE
 import app.morphe.patches.shared.misc.proton.PATCHES_MENU_CLASS
 import app.morphe.patches.shared.misc.proton.SETTINGS_ROW_TITLE
 import app.morphe.patches.shared.misc.proton.attachPatchContext
@@ -107,7 +106,7 @@ internal val patchesSettingsPatch = patch {
     execute {
         injectAppCompatDefaultNightMode()
         attachPatchContext(APPLICATION_CLASS)
-        addAboutRow(AppCompatibilities.PROTON_AUTHENTICATOR, family = PROTON_SCOPE)
+        addAboutRow(AppCompatibilities.PROTON_AUTHENTICATOR)
         addPatchesSettingsRow()
     }
 }

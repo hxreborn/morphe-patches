@@ -113,7 +113,7 @@ val swipeToOpenSettingsPatch: Patch = patch(
         "Ignored while the sidebar or the keyboard is open.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekSwipeExtensionPatch, patchesSettingsPatch)
 
     execute {

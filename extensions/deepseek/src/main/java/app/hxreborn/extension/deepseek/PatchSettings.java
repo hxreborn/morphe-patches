@@ -64,6 +64,10 @@ public final class PatchSettings {
 
     public static final String ACCENT_COLOR = "accent_color";
     public static final String AUTO_CONTINUE = "auto_continue";
+
+    public static final String BACKGROUND_REPLIES = "background_replies";
+
+    public static final String BACKGROUND_REPLIES_ASKED = "background_replies_notifications_asked";
     public static final String LOGIN_SCREEN_BUTTON = "login_screen_button";
     public static final String ATTACH_LONG_PASTED_TEXT = "attach_long_pasted_text";
     public static final String COPY_REPLY_AS_MARKDOWN = "copy_reply_as_markdown";
@@ -140,8 +144,12 @@ public final class PatchSettings {
     }
 
     public static boolean isEnabled(String key) {
+        return isEnabled(key, true);
+    }
+
+    public static boolean isEnabled(String key, boolean fallback) {
         SharedPreferences saved = preferences;
-        return (saved == null) || saved.getBoolean(key, true);
+        return (saved != null) ? saved.getBoolean(key, fallback) : fallback;
     }
 
     @SuppressLint("ApplySharedPref")
@@ -236,6 +244,10 @@ public final class PatchSettings {
 
     public static boolean autoContinue() {
         return AppliedPatches.autoContinue() && active(AUTO_CONTINUE);
+    }
+
+    public static boolean backgroundReplies() {
+        return AppliedPatches.backgroundReplies() && active(BACKGROUND_REPLIES);
     }
 
     public static boolean loginScreenButton() {

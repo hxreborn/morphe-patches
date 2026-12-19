@@ -21,11 +21,13 @@
 package app.hxreborn.extension.deepseek.theme;
 
 import android.app.Activity;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
+import app.hxreborn.extension.deepseek.settings.ChoicePreview;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -47,14 +49,17 @@ public final class AccentRow {
         RestartSetting setting = menu.setting(PatchSettings.ACCENT_COLOR, RestartPolicy.REQUIRED,
                 () -> AccentPreset.saved().id());
         String title = MenuStrings.patchName(activity, name);
+        ImageView swatch = ChoicePreview.create(activity, menu.style(), AccentSwatch.create(menu.style(), saved),
+                AccentSwatch.ROW_DP);
         TextView value = menu.rows()
             .valueActionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.customAccentColorDescription()),
+                    MenuStrings.patchDescription(activity, name, AppliedPatches.customAccentColorDescription()), swatch,
                     () -> new AccentDialog(activity, menu.style()).show(title, () -> {
                         refresh.run();
                         setting.changed();
                     }));
         value.setText(label(activity, saved));
+        value.setMinWidth(0);
     }
 
     static String label(Activity activity, AccentPreset preset) {

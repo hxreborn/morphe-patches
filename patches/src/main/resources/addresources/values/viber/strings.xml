@@ -38,6 +38,7 @@
   <string name="hx_patch_name_ignore_accents_in_contact_search">Ignore accents in contact search</string>
   <string name="hx_patch_name_keep_deleted_messages">Keep deleted messages</string>
   <string name="hx_patch_name_keep_edit_history">Keep edit history</string>
+  <string name="hx_patch_name_chat_backup_to_file">Chat backup to file</string>
   <string name="hx_patch_name_link_as_secondary_device">Link as secondary device</string>
   <string name="hx_patch_name_raise_folder_limit">Raise folder limit</string>
   <string name="hx_patch_name_remove_caller_id_prompts">Remove Caller ID prompts</string>
@@ -53,7 +54,7 @@
   <string name="hx_patch_name_start_folder">Start folder</string>
   <string name="hx_patch_name_unfiled_chats">Unfiled chats</string>
   <string name="hx_patch_description_disable_ai_features">Removes AI, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link.</string>
-  <string name="hx_patch_description_disable_analytics">Stops Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data, and stops Meta Audience Network from starting with the app.</string>
+  <string name="hx_patch_description_disable_analytics">Stops Viber\'s own analytics, Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data, and stops Meta Audience Network from starting with the app.</string>
   <string name="hx_patch_description_disable_update_prompts">Stops the Google Play update dialog, the suggested and required upgrade dialogs and the update request on links this version can\'t open. Viber\'s servers can still stop serving an old version.</string>
   <string name="hx_patch_description_disappearing_media_privacy">Stops screenshot alerts and opening reports for disappearing messages. Opening reports resume once you read a newer message in that chat.</string>
   <string name="hx_patch_description_enable_viber_plus_features">Enables Viber Plus app icons and the typing privacy switch. The Plus badge and Invisible Mode need a paid subscription.</string>
@@ -72,6 +73,7 @@
   <string name="hx_patch_description_ignore_accents_in_contact_search">Matches accented contact names when the search has no accents.</string>
   <string name="hx_patch_description_keep_deleted_messages">Keeps incoming messages the sender deleted for everyone and marks them as deleted. Wins over Remove deleted message notices for those messages.</string>
   <string name="hx_patch_description_keep_edit_history">Keeps earlier versions of messages that you or other people edit and adds Edit history to the message menu. Saves the versions on this device, outside Viber backups.</string>
+  <string name="hx_patch_description_chat_backup_to_file">Adds Back up chats and Restore chats to the patches menu. Saves messages to a file you choose and reads them back, without Google Drive.</string>
   <string name="hx_patch_description_link_as_secondary_device">Links to your main Viber phone.</string>
   <string name="hx_patch_description_raise_folder_limit">Allows up to 10 chat folders.</string>
   <string name="hx_patch_description_remove_caller_id_prompts">Removes Caller ID introduction sheets and the Calls tab banner.</string>
@@ -88,6 +90,17 @@
   <string name="hx_patch_description_unfiled_chats">Adds a folder tab for chats outside your custom folders.</string>
   <string name="hx_viber_edit_history_summary">Exports, imports or clears saved versions</string>
   <string name="hx_viber_edit_history_note">Local SQLite database, outside Viber backups. Export writes unencrypted JSON</string>
+  <string name="hx_viber_chat_backup_title">Back up chats</string>
+  <string name="hx_viber_chat_backup_summary">Saves messages to a file you choose</string>
+  <string name="hx_viber_chat_restore_title">Restore chats</string>
+  <string name="hx_viber_chat_restore_summary">Adds messages from a backup file</string>
+  <string name="hx_viber_chat_backup_started">Backing up chats</string>
+  <string name="hx_viber_chat_backup_saved">Chats saved to the file</string>
+  <string name="hx_viber_chat_backup_failed">Could not write the backup file</string>
+  <string name="hx_viber_chat_backup_busy">A backup or restore is already running</string>
+  <string name="hx_viber_chat_backup_unavailable">Open Chats, then try again</string>
+  <string name="hx_viber_chat_restore_started">Restoring chats</string>
+  <string name="hx_viber_chat_restore_failed">Could not read the backup file</string>
   <string name="hx_viber_tab_calls">Calls</string>
   <string name="hx_viber_tab_chatgpt">ChatGPT</string>
   <string name="hx_viber_tab_explore">Explore</string>

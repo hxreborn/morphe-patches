@@ -110,7 +110,7 @@ public final class StatisticsReportTest {
 
     @Test
     public void showAProgressLineWhileReading() {
-        Assert.assertEquals("Counting chats...", this.report.progress());
+        Assert.assertEquals("Counting chats", this.report.progress());
     }
 
     @Test

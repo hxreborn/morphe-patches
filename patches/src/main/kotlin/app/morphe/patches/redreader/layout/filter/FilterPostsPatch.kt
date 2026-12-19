@@ -55,11 +55,7 @@ private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
 private val filterResourcesPatch = patch {
     dependsOn(redreaderSettingsExtensionPatch, hostedComponents.patch, sharedPatchesAboutExtensionPatch)
     execute {
-        addAboutRow(
-            AppCompatibilities.REDREADER,
-            AppCompatibilities.REDREADER_ALPHA,
-            family = AppCompatibilities.REDREADER.name,
-        )
+        addAboutRow(AppCompatibilities.REDREADER, AppCompatibilities.REDREADER_ALPHA)
         hostedComponents.host(SETTINGS_ACTIVITY, settingsHostActivity)
         copyResources("redreader", ResourceGroup("drawable", *ICON_RESOURCES))
         hostedComponents.routeLaunchesFrom(PREFERENCES_ACTIVITY)

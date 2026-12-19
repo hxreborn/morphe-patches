@@ -126,4 +126,13 @@ public final class LauncherIconsTest {
         Assert.assertEquals(LauncherIcon.DEFAULT, LauncherIcons.current(context));
     }
 
+    @Test
+    public void returnNoPreviewWhenTheAliasIsNotInstalled() {
+        Context context = RuntimeEnvironment.getApplication();
+
+        for (LauncherIcon icon : LauncherIcon.values()) {
+            Assert.assertNull(LauncherIcons.preview(context, icon));
+        }
+    }
+
 }

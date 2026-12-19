@@ -83,7 +83,7 @@ val customUserMessageColorPatch: Patch = patch(
         "preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekBubbleExtensionPatch, patchesSettingsPatch)
 
     execute {

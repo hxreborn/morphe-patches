@@ -35,16 +35,31 @@ private const val SYMBOL_NAME = 0x00
 private const val SYMBOL_VALUE = 0x08
 
 private const val PROGRAM_TYPE = 0x00
+private const val PROGRAM_FLAGS = 0x04
 private const val PROGRAM_OFFSET = 0x08
 private const val PROGRAM_VIRTUAL_ADDRESS = 0x10
 private const val PROGRAM_FILE_SIZE = 0x20
 private const val PROGRAM_TYPE_LOAD = 1
+private const val PROGRAM_FLAG_EXECUTE = 0x1
 
 private const val FUNCTION_SCAN_LIMIT = 128
 
 internal class Arm64ElfReader(private val bytes: ByteArray) {
 
     private val buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+
+    fun executableSegment(): IntRange {
+        val programs = buffer.getLong(PROGRAM_HEADER_OFFSET).toInt()
+        val segments = (0 until buffer.getShort(PROGRAM_HEADER_COUNT)).mapNotNull { index ->
+            val header = programs + index * buffer.getShort(PROGRAM_HEADER_SIZE)
+            if (buffer.getInt(header + PROGRAM_TYPE) != PROGRAM_TYPE_LOAD) return@mapNotNull null
+            if (buffer.getInt(header + PROGRAM_FLAGS) and PROGRAM_FLAG_EXECUTE == 0) return@mapNotNull null
+            val fileOffset = buffer.getLong(header + PROGRAM_OFFSET).toInt()
+            fileOffset until fileOffset + buffer.getLong(header + PROGRAM_FILE_SIZE).toInt()
+        }
+        return segments.singleOrNull()
+            ?: throw PatchException("Expected one executable segment, found ${segments.size}")
+    }
 
     fun symbol(name: String): Long {
         val sections = (0 until buffer.getShort(SECTION_HEADER_COUNT).toInt()).map { index ->

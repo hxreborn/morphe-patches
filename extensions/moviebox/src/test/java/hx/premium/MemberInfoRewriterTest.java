@@ -20,6 +20,7 @@
  */
 package hx.premium;
 
+import hx.testing.PrivateLogs;
 import org.assertj.core.api.Assertions;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -75,10 +76,11 @@ public final class MemberInfoRewriterTest {
     @Test
     public void leavesAResponseThatIsNotJsonAlone() {
         // when
-        String rewritten = MemberInfoRewriter.rewrite("nope");
+        String rewritten = MemberInfoRewriter.rewrite(PrivateLogs.UNTERMINATED_JSON);
 
         // then
-        Assertions.assertThat(rewritten).isEqualTo("nope");
+        Assertions.assertThat(rewritten).isEqualTo(PrivateLogs.UNTERMINATED_JSON);
+        PrivateLogs.assertWarnedWithoutContents("member info not rewritten");
     }
 
 }

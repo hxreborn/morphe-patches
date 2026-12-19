@@ -23,7 +23,7 @@ val disableTrackingPatch: Patch = patch(
     description = "Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own " +
         "telemetry batches.",
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(patchesSettingsPatch)
 
     execute {

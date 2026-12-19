@@ -124,7 +124,7 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
         try {
             return getWithVisitorToken(target.getHost(), target.getFile());
         } catch (JSONException ex) {
-            throw new IOException("visitor login on " + target.getHost() + " is unreadable", ex);
+            throw new IOException("visitor login on " + target.getHost() + " is unreadable");
         }
     }
 
@@ -191,8 +191,7 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
             coolDown(host);
             return null;
         } catch (Throwable ex) {
-            Log.w(Logs.TAG,
-                    "play-info from " + host + " failed after " + (SystemClock.elapsedRealtime() - startedMs) + " ms",
+            Logs.warn("play-info from " + host + " failed after " + (SystemClock.elapsedRealtime() - startedMs) + " ms",
                     ex);
         }
         coolDown(host);

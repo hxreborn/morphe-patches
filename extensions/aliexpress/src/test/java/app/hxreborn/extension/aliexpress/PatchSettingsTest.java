@@ -61,7 +61,8 @@ public class PatchSettingsTest {
             AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN);
 
     private static final List<String> OFF_BY_DEFAULT_KEYS = List.of(AppliedPatches.COLLECT_DAILY_COINS,
-            AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN);
+            AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN,
+            AppliedPatches.PAY_IN_USD_AT_CHECKOUT, AppliedPatches.FLOATING_NAVIGATION_BAR);
 
     @Test
     public void enableAppliedFeaturesExceptOptInOnesByDefault() {

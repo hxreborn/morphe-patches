@@ -537,6 +537,11 @@ public final class PatchSettingsTest {
     public static final class AppliedEveryPatch {
 
         @Implementation
+        protected static boolean backgroundReplies() {
+            return true;
+        }
+
+        @Implementation
         protected static boolean liftEditAndRegenerateLimits() {
             return true;
         }

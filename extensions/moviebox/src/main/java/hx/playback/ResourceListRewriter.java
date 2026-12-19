@@ -58,7 +58,7 @@ public final class ResourceListRewriter {
             Log.i(Logs.TAG, "resource list " + subjectId + ": routed " + routed + " of " + list.length() + " items");
             return (routed > 0 || dropped > 0) ? root.toString() : body;
         } catch (JSONException ex) {
-            Log.w(Logs.TAG, "resource list not rewritten: " + ex.getMessage());
+            Log.w(Logs.TAG, "resource list not rewritten");
             return body;
         }
     }
@@ -82,7 +82,7 @@ public final class ResourceListRewriter {
     }
 
     private static boolean route(String subjectId, JSONObject item) throws JSONException {
-        if (!item.has("resourceLink")) {
+        if (!item.has("resourceLink") || DashServer.isLoopbackUrl(item.optString("resourceLink"))) {
             return false;
         }
         int season;
@@ -95,7 +95,7 @@ public final class ResourceListRewriter {
             height = item.getInt("resolution");
             origin = item.getString("resourceLink");
         } catch (JSONException ex) {
-            Log.w(Logs.TAG, "resource item " + item.optString("resourceId") + " not routed: " + ex.getMessage());
+            Log.w(Logs.TAG, "resource item " + item.optString("resourceId") + " not routed");
             return false;
         }
         if (season < 0 || episode < 0 || height <= 0) {

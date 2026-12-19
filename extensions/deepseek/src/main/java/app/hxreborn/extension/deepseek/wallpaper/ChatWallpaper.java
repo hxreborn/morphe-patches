@@ -127,6 +127,11 @@ public final class ChatWallpaper {
         return Math.round(OPAQUE_ALPHA * (VISIBILITY_MAX - clamped) / (float) VISIBILITY_MAX);
     }
 
+    static int pageTint(int baseColor, int visibility) {
+        long tinted = withAlpha((long) baseColor << ARGB_SHIFT, alphaForVisibility(visibility));
+        return (int) (tinted >>> ARGB_SHIFT);
+    }
+
     static long withAlpha(long color, int alpha) {
         return (color & CLEAR_ALPHA_MASK) | ((long) alpha << ALPHA_SHIFT);
     }

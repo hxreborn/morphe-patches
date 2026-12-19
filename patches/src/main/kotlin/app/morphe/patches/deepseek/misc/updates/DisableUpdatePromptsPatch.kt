@@ -23,7 +23,7 @@ val disableUpdatePromptsPatch: Patch = patch(
     description = "Skips the automatic update check and its dialog at launch and during chats. " +
         "Leaves Check for updates in Settings and the Update Required dialog working.",
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(patchesSettingsPatch)
 
     execute {

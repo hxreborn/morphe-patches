@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.107.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**822 patches** across **248 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.108.0-dev.8** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**829 patches** across **250 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -134,9 +134,10 @@
 | <a id="aliexpress-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/updates/DisableUpdatePromptsPatch.kt) | Removes automatic update dialogs. The Version row in Settings still checks manually. |
 | <a id="aliexpress-enable-image-saving"></a>[**Enable image saving**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/images/EnableImageSavingPatch.kt) | Shows a save button on full-screen product and review photos. |
 | <a id="aliexpress-fix-dark-mode"></a>[**Fix dark mode**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/theme/DarkThemePatch.kt) | Fixes the screens and web pages the built-in Dark mode leaves white. Requires Android 10 or later. |
-| <a id="aliexpress-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="aliexpress-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. Starts after you turn it on in the Patches menu. |
 | <a id="aliexpress-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="aliexpress-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the chosen tabs from the bottom bar. |
+| <a id="aliexpress-pay-in-usd-at-checkout"></a>[**Pay in USD at checkout**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/checkout/PayInUsdAtCheckoutPatch.kt) | Sends checkout and payment requests in US dollars and keeps the rest of the app in your currency. Starts after you turn it on in the Patches menu. |
 | <a id="aliexpress-remove-bundle-deals"></a>[**Remove bundle deals**](patches/src/main/kotlin/app/morphe/patches/aliexpress/search/RemoveBundleDealsPatch.kt) | Removes Bundle deals listings from search results and product feeds, plus the Bundle deals box and tile on Home, and the SuperDeals tile, which has its own switch. |
 | <a id="aliexpress-remove-promotional-popups"></a>[**Remove promotional popups**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/promotions/RemovePromotionalPopupsPatch.kt) | Stops coupon offers opening over Home and search results. |
 | <a id="aliexpress-remove-sponsored-items"></a>[**Remove sponsored items**](patches/src/main/kotlin/app/morphe/patches/aliexpress/ads/RemoveSponsoredItemsPatch.kt) | Removes paid placements from search results and product feeds. |
@@ -729,6 +730,7 @@
 | <a id="candy-crush-saga-remove-ad-offers"></a>[**Remove ad offers**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/ads/offers/RemoveAdOffersPatch.kt) | Removes offers to watch an ad for extra moves, lives or boosters. |
 | <a id="candy-crush-saga-remove-offer-pop-ups"></a>[**Remove offer pop-ups**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/layout/popups/RemoveOfferPopupsPatch.kt) | Removes pop-ups selling bundles, passes and limited-time offers. |
 | <a id="candy-crush-saga-remove-rating-prompts"></a>[**Remove rating prompts**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/rating/RemoveRatingPromptsPatch.kt) | Removes prompts asking to rate the game after a level. |
+| <a id="candy-crush-saga-toggle-events"></a>[**Toggle events**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/events/ToggleEventsPatch.kt) | Adds an Events switch to Settings &gt; Features. Turning it on brings races, quests and leagues back on the next game start. |
 | <a id="candy-crush-saga-unlimited-lives"></a>[**Unlimited lives**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/lives/UnlimitedLivesPatch.kt) | Adds 24 hours of unlimited lives every time the game starts. |
 | <a id="candy-crush-saga-unlock-booster-slots"></a>[**Unlock booster slots**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/slots/UnlockBoosterSlotsPatch.kt) | Unlocks all booster slots from the first level. |
 
@@ -1109,48 +1111,49 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.10.1 |
+| 2.10.4 |
 | :---: |
 
 | Patch | Details |
 |---|---|
-| <a id="deepseek-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves settings pages dark grey. The dark launch screen is black whatever the menu switch says, because the switch controls only the chat and drawer pages. |
-| <a id="deepseek-animated-reply-text-wave"></a>[**Animated reply text wave**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/textwave/AnimatedReplyTextWavePatch.kt) | Sweeps a moving light band across neutral-coloured chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off. |
-| <a id="deepseek-attach-long-pasted-text-as-a-file"></a>[**Attach long pasted text as a file**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/longpaste/AttachLongPastedTextPatch.kt) | Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit. |
-| <a id="deepseek-chat-wallpaper"></a>[**Chat wallpaper**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/wallpaper/ChatWallpaperPatch.kt) | Shows a picture of your choice behind the chat and sign in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. Settings pages keep their solid color. |
-| <a id="deepseek-choose-launcher-icon"></a>[**Choose launcher icon**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/launchericon/ChooseLauncherIconPatch.kt) | Adds a Choose launcher icon row to the patches menu with Default, Blue, Dark and Black choices. |
-| <a id="deepseek-clear-old-cached-images"></a>[**Clear old cached images**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/cache/ClearOldCachedImagesPatch.kt) | Deletes cached images and chart renders that are older than 3, 7 or 30 days when DeepSeek starts. Adds a Storage section with an age row to the patches menu. The cleanup runs at most once a day, so a changed age applies after the next daily cleanup. |
-| <a id="deepseek-continue-paused-replies-automatically"></a>[**Continue paused replies automatically**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/autocontinue/ContinuePausedRepliesAutomaticallyPatch.kt) | Taps Continue for you when the server stops a long reply early, up to five times per reply. Stopping a reply yourself still stops it. |
-| <a id="deepseek-copy-reply-as-markdown"></a>[**Copy reply as Markdown**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/menu/markdown/CopyReplyAsMarkdownPatch.kt) | Adds a Copy as Markdown row to the long-press menu of a reply. Copies the reply with its Markdown formatting and removes citation markers. Shows a Copied toast below Android 13. |
-| <a id="deepseek-copy-reply-reasoning"></a>[**Copy reply reasoning**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/menu/reasoning/CopyReplyReasoningPatch.kt) | Adds a Copy reasoning row to the long-press menu of a reply that has a thinking block. Copies the reasoning text. Shows a Copied toast below Android 13. |
-| <a id="deepseek-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/theme/accent/CustomAccentColorPatch.kt) | Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode. |
-| <a id="deepseek-custom-assistant-avatar"></a>[**Custom assistant avatar**](patches/src/main/kotlin/app/morphe/patches/deepseek/layout/avatar/CustomAssistantAvatarPatch.kt) | Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look. |
-| <a id="deepseek-custom-home-greeting"></a>[**Custom home greeting**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/greeting/CustomHomeGreetingPatch.kt) | Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty. |
-| <a id="deepseek-custom-instructions"></a>[**Custom instructions**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/instructions/AddCustomInstructionsToNewChatsPatch.kt) | Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty. |
-| <a id="deepseek-custom-user-message-color"></a>[**Custom user message color**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/bubble/CustomUserMessageColorPatch.kt) | Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble. |
-| <a id="deepseek-disable-root-checks"></a>[**Disable root checks**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/shumei/DisableRootChecksPatch.kt) | Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says. |
-| <a id="deepseek-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/tracking/DisableTrackingPatch.kt) | Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own telemetry batches. |
-| <a id="deepseek-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/updates/DisableUpdatePromptsPatch.kt) | Skips the automatic update check and its dialog at launch and during chats. Leaves Check for updates in Settings and the Update Required dialog working. |
-| <a id="deepseek-emoji-rain-on-keywords"></a>[**Emoji rain on keywords**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/keywordrain/EmojiRainOnKeywordsPatch.kt) | Rains your emoji over the chat when a message you send contains one of your keywords, matched anywhere in the text and ignoring case. Does nothing until you add a keyword in the patches menu. |
-| <a id="deepseek-export-chat-database-backup"></a>[**Export chat database backup**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/backup/ExportChatBackupPatch.kt) | Adds an Export chat database backup row to the Chat section of the patches menu. Saves the local chat databases to a zip file you choose. Chats you have not opened on this device are not included. |
+| <a id="deepseek-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves in-app Settings pages dark grey. The dark launch screen is black whatever the menu switch says, because the switch controls only the chat and drawer pages. |
+| <a id="deepseek-animated-reply-text-wave"></a>**Animated reply text wave** | Sweeps a moving light band across neutral-colored chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off. |
+| <a id="deepseek-attach-long-pasted-text-as-a-file"></a>**Attach long pasted text as a file** | Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit. |
+| <a id="deepseek-chat-wallpaper"></a>**Chat wallpaper** | Shows a picture of your choice behind the chat and sign-in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. In-app Settings pages keep their solid color. |
+| <a id="deepseek-choose-launcher-icon"></a>**Choose launcher icon** | Adds a Choose launcher icon row to the patches menu with Default, Blue, Dark and Black choices. |
+| <a id="deepseek-clear-old-cached-images"></a>**Clear old cached images** | Deletes cached images and chart renders that are older than 3, 7 or 30 days when DeepSeek starts. Adds a Storage section with an age row to the patches menu. The cleanup runs at most once a day, so a changed age applies after the next daily cleanup. |
+| <a id="deepseek-continue-paused-replies-automatically"></a>**Continue paused replies automatically** | Taps Continue for you when the server stops a long reply early, up to five times per reply. Stopping a reply yourself still stops it. |
+| <a id="deepseek-copy-reply-as-markdown"></a>**Copy reply as Markdown** | Adds a Copy as Markdown row to the long-press menu of a reply. Copies the reply with its Markdown formatting and removes citation markers. Shows a Copied toast below Android 13. |
+| <a id="deepseek-copy-reply-reasoning"></a>**Copy reply reasoning** | Adds a Copy reasoning row to the long-press menu of a reply that has a thinking block. Copies the reasoning text. Shows a Copied toast below Android 13. |
+| <a id="deepseek-custom-accent-color"></a>**Custom accent color** | Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode. |
+| <a id="deepseek-custom-assistant-avatar"></a>**Custom assistant avatar** | Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look. |
+| <a id="deepseek-custom-home-greeting"></a>**Custom home greeting** | Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty. |
+| <a id="deepseek-custom-instructions"></a>**Custom instructions** | Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty. |
+| <a id="deepseek-custom-user-message-color"></a>**Custom user message color** | Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble. |
+| <a id="deepseek-disable-root-checks"></a>**Disable root checks** | Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says. |
+| <a id="deepseek-disable-tracking"></a>**Disable tracking** | Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own telemetry batches. |
+| <a id="deepseek-disable-update-prompts"></a>**Disable update prompts** | Skips the automatic update check and its dialog at launch and during chats. Leaves Check for updates in Settings and the Update Required dialog working. |
+| <a id="deepseek-emoji-rain-on-keywords"></a>**Emoji rain on keywords** | Rains your emoji over the chat when a message you send contains one of your keywords, matched anywhere in the text and ignoring case. Does nothing until you add a keyword in the patches menu. |
+| <a id="deepseek-export-chat-database-backup"></a>**Export chat database backup** | Adds an Export chat database backup row to the Storage section of the patches menu. Saves the local chat databases to a zip file you choose. Chats you have not opened on this device are not included. |
+| <a id="deepseek-finish-replies-in-the-background"></a>**Finish replies in the background** | Keeps a reply streaming for up to 20 minutes after you leave DeepSeek, with a Writing a reply notification while it runs and a Reply ready notification when it finishes. Asks once for notification access with your first reply. With the screen off, Android can still pause the reply. |
 | <a id="deepseek-gmscore-support"></a>**GmsCore support** | Opens DeepSeek on phones without Google Play Services and signs in with Google through GmsCore. Requires GmsCore to be installed. |
-| <a id="deepseek-keep-chats-out-of-model-training"></a>[**Keep chats out of model training**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/training/KeepChatsOutOfTrainingPatch.kt) | Turns off the Data controls option that lets DeepSeek use your chats to train its models and keeps it from being turned back on. The opt-out is sent when you open Data controls. Requires a signed-in account. |
-| <a id="deepseek-lift-attachment-limits"></a>[**Lift attachment limits**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/attachments/LiftAttachmentLimitsPatch.kt) | Raises the app limits on attachment count and size and can accept any file type. Adds Chat menu rows for each. A value lower than the server limit keeps the server limit. The server may still refuse a file. |
-| <a id="deepseek-lift-edit-and-regenerate-limits"></a>[**Lift edit and regenerate limits**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/quota/LiftEditAndRegenerateLimitsPatch.kt) | Removes the app cap on editing messages and regenerating replies. The server can still refuse. |
-| <a id="deepseek-open-patches-from-sign-in"></a>[**Open patches from sign-in**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/loginentry/LoginScreenPatchesButtonPatch.kt) | Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you log in. The button appears on that screen only. |
-| <a id="deepseek-pause-patches-after-a-crash"></a>[**Pause patches after a crash**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/safemode/PausePatchesAfterCrashPatch.kt) | Turns the patch switches off for one launch after DeepSeek crashes or stops responding in the last five minutes, then shows a Patches paused notice. Needs Android 11 or later. |
-| <a id="deepseek-remove-attachment-prompt-suggestions"></a>[**Remove attachment prompt suggestions**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/RemoveAttachmentPromptSuggestionsPatch.kt) | Removes the suggested prompts above the message box after you attach an image or file. |
-| <a id="deepseek-remove-model-switch-suggestions"></a>[**Remove model switch suggestions**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/RemoveModelSwitchSuggestionsPatch.kt) | Removes banners that suggest switching to another model. |
-| <a id="deepseek-save-chat-as-markdown-file"></a>[**Save chat as Markdown file**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/exportmarkdown/SaveChatAsMarkdownPatch.kt) | Adds a Save chat row to the long-press menu of a message. Saves the open chat as a Markdown file you choose, or copies it as Markdown. Leaves out reasoning and attachments. |
-| <a id="deepseek-show-expert-and-vision-models"></a>[**Show Expert and Vision models**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/models/ShowExpertAndVisionModelsPatch.kt) | Lists the Expert and Vision models in the model picker. |
-| <a id="deepseek-show-chat-statistics"></a>[**Show chat statistics**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/statistics/ShowChatStatisticsPatch.kt) | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
-| <a id="deepseek-show-copy-button-on-code-in-reasoning"></a>[**Show copy button on code in reasoning**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/ShowThinkingCodeCopyPatch.kt) | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
-| <a id="deepseek-show-message-details"></a>[**Show message details**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/details/MessageDetailsPatch.kt) | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
-| <a id="deepseek-show-standard-home-greeting"></a>[**Show standard home greeting**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/greeting/standard/ShowStandardHomeGreetingPatch.kt) | Shows the standard heading on the empty chat home instead of the rotating greetings. |
-| <a id="deepseek-spinning-home-whale-logo"></a>[**Spinning home whale logo**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/whale/SpinHomeWhalePatch.kt) | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. |
-| <a id="deepseek-swipe-to-open-settings"></a>[**Swipe to open settings**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/settingsswipe/SwipeToOpenSettingsPatch.kt) | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
-| <a id="deepseek-text-math-and-search-defaults"></a>[**Text, math and search defaults**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/behavior/ChatBehaviorOptionsPatch.kt) | Adds Chat menu rows to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one. |
-| <a id="deepseek-voice-input-timing-and-bitrate"></a>[**Voice input timing and bitrate**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/voice/VoiceRecordingTimingPatch.kt) | Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing. |
+| <a id="deepseek-keep-chats-out-of-model-training"></a>**Keep chats out of model training** | Turns off the Data controls option that lets DeepSeek use your chats to train its models and keeps it from being turned back on. The opt-out is sent when you open Data controls. Requires a signed-in account. |
+| <a id="deepseek-lift-attachment-limits"></a>**Lift attachment limits** | Raises the app limits on attachment count and size and can accept any file type. Adds rows in the Message box section for each. A value lower than the server limit keeps the server limit. The server may still refuse a file. |
+| <a id="deepseek-lift-edit-and-regenerate-limits"></a>**Lift edit and regenerate limits** | Removes the app cap on editing messages and regenerating replies. The server can still refuse. |
+| <a id="deepseek-open-patches-from-sign-in"></a>**Open patches from sign-in** | Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you sign in. The button appears on that screen only. |
+| <a id="deepseek-pause-patches-after-a-crash"></a>**Pause patches after a crash** | Turns the patch switches off for one launch after DeepSeek crashes or stops responding in the last five minutes, then shows a Patches paused notice. Needs Android 11 or later. |
+| <a id="deepseek-remove-attachment-prompt-suggestions"></a>**Remove attachment prompt suggestions** | Removes the suggested prompts above the message box after you attach an image or file. |
+| <a id="deepseek-remove-model-switch-suggestions"></a>**Remove model switch suggestions** | Removes banners that suggest switching to another model. |
+| <a id="deepseek-save-chat-as-markdown-file"></a>**Save chat as Markdown file** | Adds a Save chat row to the long-press menu of a message. Saves the open chat as a Markdown file you choose, or copies it as Markdown. Leaves out reasoning and attachments. |
+| <a id="deepseek-show-expert-and-vision-models"></a>**Show Expert and Vision models** | Lists the Expert and Vision models in the model picker. |
+| <a id="deepseek-show-chat-statistics"></a>**Show chat statistics** | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
+| <a id="deepseek-show-copy-button-on-code-in-reasoning"></a>**Show copy button on code in reasoning** | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
+| <a id="deepseek-show-message-details"></a>**Show message details** | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
+| <a id="deepseek-show-standard-home-greeting"></a>**Show standard home greeting** | Shows the standard heading on the empty chat home instead of the rotating greetings. |
+| <a id="deepseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. |
+| <a id="deepseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
+| <a id="deepseek-text-math-and-search-defaults"></a>**Text, math and search defaults** | Adds rows in the Replies section to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one. |
+| <a id="deepseek-voice-input-timing-and-bitrate"></a>**Voice input timing and bitrate** | Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing. |
 
 ---
 
@@ -1203,6 +1206,58 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## DSeek (com.deepseek.chat.nov)
+
+<img src="https://publicmetadata.co.uk/com.deepseek.chat.nov" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.10.4 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="dseek-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves in-app Settings pages dark grey. The dark launch screen is black whatever the menu switch says, because the switch controls only the chat and drawer pages. |
+| <a id="dseek-animated-reply-text-wave"></a>**Animated reply text wave** | Sweeps a moving light band across neutral-colored chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off. |
+| <a id="dseek-attach-long-pasted-text-as-a-file"></a>**Attach long pasted text as a file** | Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit. |
+| <a id="dseek-chat-wallpaper"></a>**Chat wallpaper** | Shows a picture of your choice behind the chat and sign-in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. In-app Settings pages keep their solid color. |
+| <a id="dseek-choose-launcher-icon"></a>**Choose launcher icon** | Adds a Choose launcher icon row to the patches menu with Default, Blue, Dark and Black choices. |
+| <a id="dseek-clear-old-cached-images"></a>**Clear old cached images** | Deletes cached images and chart renders that are older than 3, 7 or 30 days when DeepSeek starts. Adds a Storage section with an age row to the patches menu. The cleanup runs at most once a day, so a changed age applies after the next daily cleanup. |
+| <a id="dseek-continue-paused-replies-automatically"></a>**Continue paused replies automatically** | Taps Continue for you when the server stops a long reply early, up to five times per reply. Stopping a reply yourself still stops it. |
+| <a id="dseek-copy-reply-as-markdown"></a>**Copy reply as Markdown** | Adds a Copy as Markdown row to the long-press menu of a reply. Copies the reply with its Markdown formatting and removes citation markers. Shows a Copied toast below Android 13. |
+| <a id="dseek-copy-reply-reasoning"></a>**Copy reply reasoning** | Adds a Copy reasoning row to the long-press menu of a reply that has a thinking block. Copies the reasoning text. Shows a Copied toast below Android 13. |
+| <a id="dseek-custom-accent-color"></a>**Custom accent color** | Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode. |
+| <a id="dseek-custom-assistant-avatar"></a>**Custom assistant avatar** | Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look. |
+| <a id="dseek-custom-home-greeting"></a>**Custom home greeting** | Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty. |
+| <a id="dseek-custom-instructions"></a>**Custom instructions** | Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty. |
+| <a id="dseek-custom-user-message-color"></a>**Custom user message color** | Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble. |
+| <a id="dseek-disable-root-checks"></a>**Disable root checks** | Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says. |
+| <a id="dseek-disable-tracking"></a>**Disable tracking** | Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own telemetry batches. |
+| <a id="dseek-disable-update-prompts"></a>**Disable update prompts** | Skips the automatic update check and its dialog at launch and during chats. Leaves Check for updates in Settings and the Update Required dialog working. |
+| <a id="dseek-emoji-rain-on-keywords"></a>**Emoji rain on keywords** | Rains your emoji over the chat when a message you send contains one of your keywords, matched anywhere in the text and ignoring case. Does nothing until you add a keyword in the patches menu. |
+| <a id="dseek-export-chat-database-backup"></a>**Export chat database backup** | Adds an Export chat database backup row to the Storage section of the patches menu. Saves the local chat databases to a zip file you choose. Chats you have not opened on this device are not included. |
+| <a id="dseek-finish-replies-in-the-background"></a>**Finish replies in the background** | Keeps a reply streaming for up to 20 minutes after you leave DeepSeek, with a Writing a reply notification while it runs and a Reply ready notification when it finishes. Asks once for notification access with your first reply. With the screen off, Android can still pause the reply. |
+| <a id="dseek-gmscore-support"></a>**GmsCore support** | Opens DeepSeek on phones without Google Play Services and signs in with Google through GmsCore. Requires GmsCore to be installed. |
+| <a id="dseek-keep-chats-out-of-model-training"></a>**Keep chats out of model training** | Turns off the Data controls option that lets DeepSeek use your chats to train its models and keeps it from being turned back on. The opt-out is sent when you open Data controls. Requires a signed-in account. |
+| <a id="dseek-lift-attachment-limits"></a>**Lift attachment limits** | Raises the app limits on attachment count and size and can accept any file type. Adds rows in the Message box section for each. A value lower than the server limit keeps the server limit. The server may still refuse a file. |
+| <a id="dseek-lift-edit-and-regenerate-limits"></a>**Lift edit and regenerate limits** | Removes the app cap on editing messages and regenerating replies. The server can still refuse. |
+| <a id="dseek-open-patches-from-sign-in"></a>**Open patches from sign-in** | Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you sign in. The button appears on that screen only. |
+| <a id="dseek-pause-patches-after-a-crash"></a>**Pause patches after a crash** | Turns the patch switches off for one launch after DeepSeek crashes or stops responding in the last five minutes, then shows a Patches paused notice. Needs Android 11 or later. |
+| <a id="dseek-remove-attachment-prompt-suggestions"></a>**Remove attachment prompt suggestions** | Removes the suggested prompts above the message box after you attach an image or file. |
+| <a id="dseek-remove-model-switch-suggestions"></a>**Remove model switch suggestions** | Removes banners that suggest switching to another model. |
+| <a id="dseek-save-chat-as-markdown-file"></a>**Save chat as Markdown file** | Adds a Save chat row to the long-press menu of a message. Saves the open chat as a Markdown file you choose, or copies it as Markdown. Leaves out reasoning and attachments. |
+| <a id="dseek-show-expert-and-vision-models"></a>**Show Expert and Vision models** | Lists the Expert and Vision models in the model picker. |
+| <a id="dseek-show-chat-statistics"></a>**Show chat statistics** | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
+| <a id="dseek-show-copy-button-on-code-in-reasoning"></a>**Show copy button on code in reasoning** | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
+| <a id="dseek-show-message-details"></a>**Show message details** | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
+| <a id="dseek-show-standard-home-greeting"></a>**Show standard home greeting** | Shows the standard heading on the empty chat home instead of the rotating greetings. |
+| <a id="dseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. |
+| <a id="dseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
+| <a id="dseek-text-math-and-search-defaults"></a>**Text, math and search defaults** | Adds rows in the Replies section to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one. |
+| <a id="dseek-voice-input-timing-and-bitrate"></a>**Voice input timing and bitrate** | Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing. |
+
+---
+
 ## Duolingo (com.duolingo)
 
 <img src="https://publicmetadata.co.uk/com.duolingo" width="48" height="48" align="top" alt="">
@@ -1218,6 +1273,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="duolingo-disable-dynamic-app-icon"></a>[**Disable dynamic app icon**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/icon/DisableDynamicAppIconPatch.kt) | Keeps the default launcher icon. |
 | <a id="duolingo-enable-debug-mode"></a>[**Enable debug mode**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/debug/EnableDebugModePatch.kt) | Shows the debug menu and debug button. Turn it on in the patches menu. |
 | <a id="duolingo-prevent-screenshot-detection"></a>[**Prevent screenshot detection**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/screenshot/PreventScreenshotDetectionPatch.kt) | Screenshots save to the gallery while the lesson keeps going, with no Share this sentence sheet or detected screenshot notice. |
+| <a id="duolingo-skip-collected-puzzle-pieces"></a>[**Skip collected puzzle pieces**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/puzzle/SkipCollectedPuzzlePiecesPatch.kt) | Lesson rewards in avatar collection events give a puzzle piece you don't own yet. After you finish every puzzle, lessons award duplicates again. Pieces bought in the shop are unchanged. |
 | <a id="duolingo-unlimited-rampup-time"></a>[**Unlimited RampUp time**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/rampup/UnlimitedRampUpTimePatch.kt) | Holds the RampUp timer at one hour. |
 | <a id="duolingo-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/premium/UnlockPremiumPatch.kt) | Unlocks Super or Max and keeps energy full. Max Video Call does not work. |
 
@@ -3833,6 +3889,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Shreddit (com.palmtronix.shreddit.v1)
+
+<img src="https://publicmetadata.co.uk/com.palmtronix.shreddit.v1" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 5.56.261125 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="shreddit-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/shreddit/misc/pro/UnlockProPatch.kt) | Unlocks Shreddit Pro Lifetime: all 16 erase standards with up to 7 passes, erase verification, external and OTG storage, file-system metadata erasure, simultaneous and background jobs, passcode and biometric lock, and the dark theme. Removes ads and the Google Play billing connection. |
+| <a id="shreddit-work-offline"></a>[**Work offline**](patches/src/main/kotlin/app/morphe/patches/shreddit/misc/offline/WorkOfflinePatch.kt) | Skips the remote settings download and the recovery email upload to the developer's server at launch. Passcode recovery by email still needs a connection. Includes Unlock Pro, which removes ads. |
+
+---
+
 ## SHTTPS Marketless (com.phlox.simpleserver.marketless)
 
 <img src="https://publicmetadata.co.uk/com.phlox.simpleserver.marketless" width="48" height="48" align="top" alt="">
@@ -4006,15 +4078,15 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="tradingview-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/analytics/DisableAnalyticsPatch.kt) | Disables Firebase Analytics and Sessions, Snowplow, network telemetry and the advertising ID. |
 | <a id="tradingview-fix-google-sign-in"></a>[**Fix Google sign-in**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/signin/FixGoogleSignInPatch.kt) | Signs in with Google through a web page. |
-| <a id="tradingview-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="tradingview-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. Starts after you turn it on in the Patches menu. |
 | <a id="tradingview-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
-| <a id="tradingview-hide-community-tab"></a>[**Hide Community tab**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/community/HideCommunityTabPatch.kt) | Hides the Community tab from the bottom bar. |
-| <a id="tradingview-hide-minds-and-ideas-tabs"></a>[**Hide Minds and Ideas tabs**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/symbol/HideMindsIdeasTabsPatch.kt) | Hides the Minds and Ideas tabs on symbol pages. |
+| <a id="tradingview-hide-community-tab"></a>[**Hide Community tab**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/community/HideCommunityTabPatch.kt) | Hides the Community tab from the bottom bar. Starts after you turn it on in the Patches menu. |
+| <a id="tradingview-hide-minds-and-ideas-tabs"></a>[**Hide Minds and Ideas tabs**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/symbol/HideMindsIdeasTabsPatch.kt) | Hides the Minds and Ideas tabs on symbol pages. Starts after you turn it on in the Patches menu. |
 | <a id="tradingview-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/tradingview/ads/HideAdsPatch.kt) | Hides the ads and upgrade cards in the Ideas and Community feeds. |
 | <a id="tradingview-hide-broker-ui"></a>[**Hide broker UI**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/brokers/HideBrokerUiPatch.kt) | Hides Trade actions, broker entry points and connect prompts across Explore, symbol pages and the chart. |
 | <a id="tradingview-hide-referral-and-rating-rows"></a>[**Hide referral and rating rows**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/menu/HideMenuRowsPatch.kt) | Hides Refer a friend and Rate us in the Menu tab. |
 | <a id="tradingview-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the Upgrade button, plan banners, subscription card, full-screen sale offers and paywalls. Extra indicators, watchlists, flag colors, alerts, second and tick intervals, and intraday replay are not unlocked. |
-| <a id="tradingview-hide-watchlist-bar"></a>[**Hide watchlist bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/watchlist/HideWatchlistBarPatch.kt) | Hides Add list on free and signed-out accounts, and the watchlist bar when only one watchlist exists. Paid plans keep the bar. |
+| <a id="tradingview-hide-watchlist-bar"></a>[**Hide watchlist bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/watchlist/HideWatchlistBarPatch.kt) | Hides Add list on free and signed-out accounts, and the watchlist bar when only one watchlist exists. Paid plans keep the bar. Starts after you turn it on in the Patches menu. |
 | <a id="tradingview-skip-chart-tour"></a>[**Skip chart tour**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/tutorial/SkipChartTourPatch.kt) | Skips the toolbar tour that covers the chart on first use and after app updates. |
 | <a id="tradingview-skip-sign-up-screen"></a>[**Skip sign-up screen**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/onboarding/SkipSignUpPatch.kt) | Opens the app without signing in. Sign in later from the menu. |
 | <a id="tradingview-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/fix/signature/SpoofSignaturePatch.kt) | Enables push notifications for alerts. |
@@ -4163,13 +4235,14 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 29.8.1.0 | 29.6.0.0 |
-| :---: | :---: |
+| 🧪&nbsp;29.10.1-b.0 | 29.9.0.0 | 29.8.1.0 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
+| <a id="viber-chat-backup-to-file"></a>[**Chat backup to file**](patches/src/main/kotlin/app/morphe/patches/viber/misc/chatbackup/ChatBackupToFilePatch.kt) | Adds Back up chats and Restore chats to the patches menu. Saves messages to a file you choose and reads them back, without Google Drive. |
 | <a id="viber-disable-ai-features"></a>[**Disable AI features**](patches/src/main/kotlin/app/morphe/patches/viber/layout/ai/DisableAiFeaturesPatch.kt) | Removes AI, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link. |
-| <a id="viber-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/viber/misc/analytics/DisableAnalyticsPatch.kt) | Stops Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data, and stops Meta Audience Network from starting with the app. |
+| <a id="viber-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/viber/misc/analytics/DisableAnalyticsPatch.kt) | Stops Viber's own analytics, Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data, and stops Meta Audience Network from starting with the app. |
 | <a id="viber-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/viber/misc/updates/DisableUpdatePromptsPatch.kt) | Stops the Google Play update dialog, the suggested and required upgrade dialogs and the update request on links this version can't open. Viber's servers can still stop serving an old version. |
 | <a id="viber-disappearing-media-privacy"></a>[**Disappearing media privacy**](patches/src/main/kotlin/app/morphe/patches/viber/layout/mediaprivacy/DisappearingMediaPrivacyPatch.kt) | Stops screenshot alerts and opening reports for disappearing messages. Opening reports resume once you read a newer message in that chat. |
 | <a id="viber-enable-viber-plus-features"></a>[**Enable Viber Plus features**](patches/src/main/kotlin/app/morphe/patches/viber/misc/premium/UnlockViberPlusPatch.kt) | Enables Viber Plus app icons and the typing privacy switch. The Plus badge and Invisible Mode need a paid subscription. |

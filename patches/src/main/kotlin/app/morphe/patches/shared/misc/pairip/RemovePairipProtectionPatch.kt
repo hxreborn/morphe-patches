@@ -38,6 +38,8 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.CONNECTED2,
         AppCompatibilities.DEEPSEEK,
         AppCompatibilities.DEEPSEEK_ANY_VERSION,
+        AppCompatibilities.DSEEK,
+        AppCompatibilities.DSEEK_ANY_VERSION,
         AppCompatibilities.DEPTHPIX,
         AppCompatibilities.ECHO_EQUALIZER,
         AppCompatibilities.ECHOGRAM,

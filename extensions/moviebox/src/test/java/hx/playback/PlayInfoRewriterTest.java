@@ -22,6 +22,7 @@ package hx.playback;
 
 import hx.loopback.DashServer;
 import hx.testing.PlayInfoFixtures;
+import hx.testing.PrivateLogs;
 import org.assertj.core.api.Assertions;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -137,10 +138,11 @@ public final class PlayInfoRewriterTest {
     @Test
     public void leavesPlayInfoThatIsNotJsonAlone() {
         // when
-        String rewritten = PlayInfoRewriter.rewrite("not json", "77", 0, 0);
+        String rewritten = PlayInfoRewriter.rewrite(PrivateLogs.UNTERMINATED_JSON, "77", 0, 0);
 
         // then
-        Assertions.assertThat(rewritten).isEqualTo("not json");
+        Assertions.assertThat(rewritten).isEqualTo(PrivateLogs.UNTERMINATED_JSON);
+        PrivateLogs.assertWarnedWithoutContents("play-info not rewritten");
     }
 
 }

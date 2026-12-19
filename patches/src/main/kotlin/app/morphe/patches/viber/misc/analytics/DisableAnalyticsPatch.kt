@@ -21,29 +21,32 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val FIREBASE_ANALYTICS_KEY = "firebase_analytics_collection_enabled"
 private const val ADID_COLLECTION_KEY = "google_analytics_adid_collection_enabled"
+private const val DISABLE_ANALYTICS = "$VIBER_SETTINGS_CLASS->disableAnalytics()Z"
 private const val COLLECTION_FILTER = "$VIBER_SETTINGS_CLASS->analyticsCollectionEnabled(Ljava/lang/Boolean;)Ljava/lang/Boolean;"
 private val ADID_COLLECTION_SITES = 2..2
 
 @Suppress("unused")
 val disableAnalyticsPatch: Patch = patch(
     name = "Disable analytics",
-    description = "Stops Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending " +
-        "usage data, and stops Meta Audience Network from starting with the app.",
+    description = "Stops Viber's own analytics, Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from " +
+        "collecting and sending usage data, and stops Meta Audience Network from starting with the app.",
 ) {
     compatibleWith(AppCompatibilities.VIBER)
     dependsOn(spoofSignaturePatch, patchesSettingsPatch)
     execute {
         markPatchApplied("disableAnalytics", disableAnalyticsPatch)
-        TrackerAllowedFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disableAnalytics()Z")
-        SnapKitInitFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disableAnalytics()Z")
-        AudienceNetworkInitFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disableAnalytics()Z")
-        FirebaseSessionsEnabledFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disableAnalytics()Z")
-        CrashlyticsEnabledFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->disableAnalytics()Z")
+        TrackerAllowedFingerprint.method.returnWhenEnabled(DISABLE_ANALYTICS)
+        EventManifestFetchFingerprint.method.returnWhenEnabled(DISABLE_ANALYTICS)
+        DataSdkOutputFingerprint.method.returnWhenEnabled(DISABLE_ANALYTICS)
+        SnapKitInitFingerprint.method.returnWhenEnabled(DISABLE_ANALYTICS)
+        AudienceNetworkInitFingerprint.method.returnWhenEnabled(DISABLE_ANALYTICS)
+        FirebaseSessionsEnabledFingerprint.method.returnWhenEnabled(DISABLE_ANALYTICS)
+        CrashlyticsEnabledFingerprint.method.returnWhenEnabled(DISABLE_ANALYTICS)
         TrackerConsentFingerprint.match().apply {
             val (setEnabled, _, _) = instructionMatches
             val reference = setEnabled.instruction.getReference<MethodReference>()!!
             method.returnWhenEnabled(
-                "$VIBER_SETTINGS_CLASS->disableAnalytics()Z",
+                DISABLE_ANALYTICS,
                 """
                     const/4 t0, 0x0
                     invoke-interface { p1, t0 }, $reference
