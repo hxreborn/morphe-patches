@@ -8,8 +8,10 @@
   <string name="hx_localsend_receive_title">Receiving files</string>
   <string name="hx_localsend_receive_text">Stops at %1$s</string>
   <string name="hx_localsend_receive_details">Stops at %1$s. Accepts files from favorites or from anyone when Quick Save is on.</string>
+  <string name="hx_localsend_receive_address">Address: %1$s</string>
   <string name="hx_localsend_receive_stop">Stop now</string>
   <string name="hx_localsend_receive_extend">Add %1$d min</string>
+  <string name="hx_localsend_receive_shortcut">Receive with screen off</string>
   <string name="hx_localsend_receive_started">Receiving files for %1$d min. Stop it from the notification.</string>
   <string name="hx_localsend_received_channel">Received files</string>
   <string name="hx_localsend_received_one">Received %1$s</string>
@@ -28,7 +30,7 @@
   <string name="hx_localsend_menu_selection_entry_description">Adds Send with LocalSend to the text selection menu</string>
   <string name="hx_localsend_menu_clipboard_shortcut">Clipboard shortcut</string>
   <string name="hx_localsend_menu_clipboard_shortcut_description">Lets the Send clipboard shortcut on the app icon send what you copied</string>
-  <string name="hx_patch_description_receive_with_screen_off">Adds a quick settings tile that receives files with the screen off. A notification shows the stop time plus Stop now and Add 10 min.</string>
+  <string name="hx_patch_description_receive_with_screen_off">Adds a quick settings tile and an app icon shortcut that receive files with the screen off. A notification shows the stop time and IP address plus Stop now and Add 10 min.</string>
   <string name="hx_patch_description_notify_on_received_files">Shows a notification when a file arrives while LocalSend is closed.</string>
   <string name="hx_patch_description_keep_received_file_prompt_open">Keeps the Open file prompt on screen after a Quick Save until you close it.</string>
   <string name="hx_localsend_menu_connecting">Connecting</string>

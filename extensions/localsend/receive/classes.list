@@ -8,3 +8,4 @@ app/hxreborn/extension/localsend/receive/ReceiveTileService
 app/hxreborn/extension/localsend/receive/SessionLength
 app/hxreborn/extension/localsend/receive/HostPresence
 app/hxreborn/extension/localsend/receive/HostPresenceWatcher
+app/hxreborn/extension/localsend/receive/NotificationPermission
