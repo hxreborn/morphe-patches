@@ -835,6 +835,20 @@ internal object AppCompatibilities {
         ),
     )
 
+    val DOKUEN_JAPANESE_READER = Compatibility(
+        name = "Dokuen Japanese Reader",
+        packageName = "io.github.dokuendev.dokuenreader",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xC0392B,
+        signatures = setOf(
+            "09be27774a951ef3381c4019ea74c1589da312a2c979cbae03fb085b3fe42057",
+        ),
+        targets = listOf(
+            AppTarget(version = "1.11.0", versionCode = 102, minSdk = 29),
+            AppTarget(version = "1.10.1", versionCode = 101, minSdk = 29),
+        ),
+    )
+
     val DUOLINGO = Compatibility(
         name = "Duolingo",
         packageName = "com.duolingo",
