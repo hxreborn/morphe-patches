@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-18T15:57:56",
-  "description": "## [1.108.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.4...v1.108.0-dev.5) (2026-12-18)\n\n### Bug Fixes\n\n* **MovieBox - Unlock premium:** adapt to 18/12/2026 backend change ([93d23b3](https://github.com/hxreborn/morphe-patches/commit/93d23b397c356c72309bfe23c93173da70bf1abb)), closes [#1582](https://github.com/hxreborn/morphe-patches/issues/1582)\n* **MovieBox - Unlock premium:** keep client details out of logs ([e0b8cc3](https://github.com/hxreborn/morphe-patches/commit/e0b8cc3b706c51f48c826cca960b9d049a205a91))\n* **Viber - Disable analytics:** stop Viber's own usage events ([598b453](https://github.com/hxreborn/morphe-patches/commit/598b453c717eb43b0b1a15eb0c49d13b8471dbb7))\n\n### Updated App Support\n\n* **Viber:** add support for `29.9.0.0` and `29.10.1-b.0` ([e8bed0d](https://github.com/hxreborn/morphe-patches/commit/e8bed0d306e42eddaf048afc258aa69895e2df74))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.108.0-dev.5/patches-1.108.0-dev.5.mpp",
+  "created_at": "2026-12-19T09:50:39",
+  "description": "## [1.108.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.5...v1.108.0-dev.6) (2026-12-19)\n\n### Bug Fixes\n\n* **MovieBox - Unlock premium:** adapt to 18/12/2026 changes for 1080p ([6593dd5](https://github.com/hxreborn/morphe-patches/commit/6593dd586fd38ea8ef641c3ae4fd3f9594033f73)), closes [#1582](https://github.com/hxreborn/morphe-patches/issues/1582)",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.108.0-dev.6/patches-1.108.0-dev.6.mpp",
   "signature_download_url": "",
-  "version": "1.108.0-dev.5"
+  "version": "1.108.0-dev.6"
 }
