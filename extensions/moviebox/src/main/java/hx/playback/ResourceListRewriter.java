@@ -82,7 +82,7 @@ public final class ResourceListRewriter {
     }
 
     private static boolean route(String subjectId, JSONObject item) throws JSONException {
-        if (!item.has("resourceLink")) {
+        if (!item.has("resourceLink") || DashServer.isLoopbackUrl(item.optString("resourceLink"))) {
             return false;
         }
         int season;

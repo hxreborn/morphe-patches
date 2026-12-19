@@ -106,9 +106,13 @@ public final class MovieBoxSource implements DashFileSource {
     @Override
     public CdnFile openCdnFile(String subjectId, int season, int episode, String fileName, long start)
             throws IOException {
-        WebsiteFile websiteFile = this.directFiles.knownWebsiteFile(subjectId, season, episode, fileName);
+        WebsiteFile websiteFile = this.directFiles.lookUpWebsiteFile(subjectId, season, episode, fileName);
         if (websiteFile != null) {
             return CdnFile.open(websiteFile.url, start, WithoutCookies.INSTANCE, websiteFile.referer);
+        }
+        if (fileName.endsWith(".mp4")) {
+            throw new IOException(
+                    "no website file " + fileName + " for " + SignedResource.key(subjectId, season, episode));
         }
         SignedResource signed = resource(subjectId, season, episode, null);
         String directory = signed.manifestUrl.substring(0, signed.manifestUrl.lastIndexOf('/') + 1);
@@ -135,6 +139,10 @@ public final class MovieBoxSource implements DashFileSource {
 
     public String fetchReplacementPlayInfo(String pathAndQuery) {
         return this.replacementLookup.fetchPlayInfo(pathAndQuery, MovieBoxSource::isUnpacedPlayInfo);
+    }
+
+    public void stopServingWebsiteFiles() {
+        this.directFiles.stopServingWebsiteFiles();
     }
 
     public String directFilePlayInfo(String playInfo, String subjectId, int season, int episode) {

@@ -27,8 +27,10 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import android.net.Uri;
 import android.util.Log;
@@ -41,18 +43,45 @@ import org.json.JSONObject;
 
 final class WebsiteFiles {
 
-    private static final int RETENTION = 64;
+    private static final int RETENTION = 512;
 
     private static final int TIMEOUT_MS = 10000;
 
+    private static final String FILE_NAME_PREFIX = "web";
+
+    private static final String FILE_NAME_SUFFIX = ".mp4";
+
+    private static final Pattern STREAM_ID = Pattern.compile("[0-9A-Za-z]{1,40}");
+
     private final MobileApi api;
+
+    private volatile boolean served = true;
 
     private final Map<String, String> detailUrls = new LruMap<>(RETENTION);
 
     private final Map<String, WebsiteFile> files = new LruMap<>(RETENTION);
 
+    private final Map<String, List<JSONObject>> streamsByEpisode = new LruMap<>(RETENTION);
+
     WebsiteFiles(MobileApi api) {
         this.api = api;
+    }
+
+    void stopServing() {
+        this.served = false;
+    }
+
+    List<JSONObject> streamsOf(String subjectId, int season, int episode) throws IOException, JSONException {
+        if (!this.served) {
+            return Collections.emptyList();
+        }
+        synchronized (this.streamsByEpisode) {
+            List<JSONObject> known = this.streamsByEpisode.get(SignedResource.key(subjectId, season, episode));
+            if (known != null) {
+                return new ArrayList<>(known);
+            }
+        }
+        return fetchStreams(subjectId, season, episode);
     }
 
     List<JSONObject> fetchStreams(String subjectId, int season, int episode) throws IOException, JSONException {
@@ -66,6 +95,7 @@ final class WebsiteFiles {
         JSONObject data = new JSONObject(fetch(playUrl, detailUrl)).optJSONObject("data");
         JSONArray listed = (data != null) ? data.optJSONArray("streams") : null;
         List<JSONObject> streams = new ArrayList<>();
+        Map<Integer, Integer> filesPerHeight = new HashMap<>();
         for (int i = 0; listed != null && i < listed.length(); i++) {
             JSONObject stream = listed.getJSONObject(i);
             String url = stream.optString("url", "");
@@ -73,12 +103,14 @@ final class WebsiteFiles {
             if (url.isEmpty() || height <= 0) {
                 continue;
             }
-            String fileName = "web" + height + ".mp4";
+            String id = stream.optString("id", "");
+            String fileId = fileIdOf(height, id, filesPerHeight);
+            String fileName = FILE_NAME_PREFIX + fileId + FILE_NAME_SUFFIX;
             synchronized (this.files) {
                 this.files.put(fileKey(subjectId, season, episode, fileName), new WebsiteFile(url, detailUrl));
             }
             streams.add(new JSONObject().put("format", "MP4")
-                .put("id", stream.optString("id"))
+                .put("id", id.isEmpty() ? FILE_NAME_PREFIX + fileId : id)
                 .put("url", DashServer.buildCdnUrl(subjectId, season, episode, fileName))
                 .put("resolutions", String.valueOf(height))
                 .put("size", stream.optString("size"))
@@ -87,9 +119,30 @@ final class WebsiteFiles {
                 .put("signCookie", "")
                 .put("idType", ""));
         }
-        Log.i(Logs.TAG, "website files " + SignedResource.key(subjectId, season, episode) + ": " + streams.size()
-                + " on " + detail.getHost());
-        return streams;
+        String key = SignedResource.key(subjectId, season, episode);
+        synchronized (this.streamsByEpisode) {
+            this.streamsByEpisode.put(key, streams);
+        }
+        Log.i(Logs.TAG, "website files " + key + ": " + streams.size() + " on " + detail.getHost());
+        return new ArrayList<>(streams);
+    }
+
+    WebsiteFile lookUpFile(String subjectId, int season, int episode, String fileName) throws IOException {
+        WebsiteFile known = knownFile(subjectId, season, episode, fileName);
+        if (known != null || !isFileName(fileName)) {
+            return known;
+        }
+        try {
+            fetchStreams(subjectId, season, episode);
+        } catch (JSONException ex) {
+            throw new IOException(
+                    "website streams of " + SignedResource.key(subjectId, season, episode) + " unreadable");
+        }
+        WebsiteFile fetched = knownFile(subjectId, season, episode, fileName);
+        if (fetched == null) {
+            throw new IOException("no website file " + fileKey(subjectId, season, episode, fileName));
+        }
+        return fetched;
     }
 
     WebsiteFile knownFile(String subjectId, int season, int episode, String fileName) {
@@ -98,7 +151,10 @@ final class WebsiteFiles {
         }
     }
 
-    private String lookUpDetailUrl(String subjectId) throws IOException, JSONException {
+    String lookUpDetailUrl(String subjectId) throws IOException, JSONException {
+        if (!this.served) {
+            return "";
+        }
         synchronized (this.detailUrls) {
             String known = this.detailUrls.get(subjectId);
             if (known != null) {
@@ -112,6 +168,20 @@ final class WebsiteFiles {
             this.detailUrls.put(subjectId, detailUrl);
         }
         return detailUrl;
+    }
+
+    private static String fileIdOf(int height, String streamId, Map<Integer, Integer> filesPerHeight) {
+        if (STREAM_ID.matcher(streamId).matches()) {
+            return height + "-id" + streamId;
+        }
+        Integer earlierFiles = filesPerHeight.get(height);
+        int ordinal = (earlierFiles != null) ? earlierFiles : 0;
+        filesPerHeight.put(height, ordinal + 1);
+        return height + ((ordinal > 0) ? "-" + (ordinal + 1) : "");
+    }
+
+    private static boolean isFileName(String name) {
+        return name.startsWith(FILE_NAME_PREFIX) && name.endsWith(FILE_NAME_SUFFIX);
     }
 
     private static String fileKey(String subjectId, int season, int episode, String fileName) {

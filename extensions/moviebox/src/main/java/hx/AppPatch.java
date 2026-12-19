@@ -104,6 +104,9 @@ public final class AppPatch {
                 new CloudFrontPlayInfoClient(buildTag));
         DashServer server = bindServer(source);
         boolean routeDownloads = !isMainProcess() || server != null;
+        if (!routeDownloads) {
+            source.stopServingWebsiteFiles();
+        }
         try {
             if (server != null) {
                 server.start();

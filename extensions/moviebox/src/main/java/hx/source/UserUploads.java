@@ -30,7 +30,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import android.util.Log;
-import hx.playback.ResourceListRewriter;
 import hx.util.Logs;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -104,8 +103,7 @@ final class UserUploads {
     }
 
     private static boolean isMissingLink(JSONObject row) {
-        return row.optString("resourceLink", "").isEmpty() && !ResourceListRewriter.hasResourceId(row)
-                && row.optLong("size") > 0;
+        return row.optString("resourceLink", "").isEmpty() && row.optLong("size") > 0;
     }
 
     private List<JSONObject> fillFromSingleUpload(String uploadId, List<JSONObject> rowsWithoutLink)

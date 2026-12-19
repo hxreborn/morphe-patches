@@ -95,8 +95,8 @@ final class LegacyResourceList {
             String link = candidate.optString("resourceLink", "");
             if (candidate.optInt("se") == row.optInt("se") && candidate.optInt("ep") == row.optInt("ep")
                     && candidate.optInt("resolution") == row.optInt("resolution")
-                    && candidate.optLong("size") == row.optLong("size")
-                    && ResourceListRewriter.hasResourceId(candidate) && !link.isEmpty()) {
+                    && candidate.optLong("size") == row.optLong("size") && ResourceListRewriter.hasResourceId(candidate)
+                    && !link.isEmpty() && !Endpoints.carriesUpgradeNotice(link)) {
                 row.put("resourceId", candidate.getString("resourceId")).put("resourceLink", link);
                 return true;
             }
