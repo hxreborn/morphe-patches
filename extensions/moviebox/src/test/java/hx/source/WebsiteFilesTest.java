@@ -77,13 +77,91 @@ public final class WebsiteFilesTest {
         // then
         Assertions.assertThat(streams).hasSize(1);
         JSONObject stream = streams.get(0);
-        Assertions.assertThat(stream.getString("url")).isEqualTo(DashServer.buildCdnUrl("77", 0, 0, "web1080.mp4"));
+        Assertions.assertThat(stream.getString("url"))
+            .isEqualTo(DashServer.buildCdnUrl("77", 0, 0, "web1080-ids1.mp4"));
         Assertions.assertThat(stream.getString("resolutions")).isEqualTo("1080");
         Assertions.assertThat(stream.getInt("duration")).isEqualTo(6261);
-        WebsiteFile file = this.websiteFiles.knownFile("77", 0, 0, "web1080.mp4");
+        WebsiteFile file = this.websiteFiles.knownFile("77", 0, 0, "web1080-ids1.mp4");
         Assertions.assertThat(file.url).isEqualTo(WEBSITE_FILE);
         Assertions.assertThat(file.referer).isEqualTo(this.server.url("/detail/moana-abc"));
-        Assertions.assertThat(this.websiteFiles.knownFile("77", 0, 1, "web1080.mp4")).isNull();
+        Assertions.assertThat(this.websiteFiles.knownFile("77", 0, 1, "web1080-ids1.mp4")).isNull();
+    }
+
+    @Test
+    public void givesTwoStreamsOfOneHeightWithoutIdsTheirOwnLoopbackFiles() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/memoir-abc"));
+        putPlay("{\"data\":{\"streams\":[{\"url\":\"https://bcdnxw.example.com/a.mp4\","
+                + "\"resolutions\":\"720\"},{\"url\":\"https://bcdnxw.example.com/b.mp4\","
+                + "\"resolutions\":\"720\"}]}}");
+
+        // when
+        List<JSONObject> streams = this.websiteFiles.fetchStreams("77", 0, 0);
+
+        // then
+        Assertions.assertThat(streams.get(0).getString("url"))
+            .isEqualTo(DashServer.buildCdnUrl("77", 0, 0, "web720.mp4"));
+        Assertions.assertThat(streams.get(1).getString("url"))
+            .isEqualTo(DashServer.buildCdnUrl("77", 0, 0, "web720-2.mp4"));
+        Assertions.assertThat(this.websiteFiles.knownFile("77", 0, 0, "web720-2.mp4").url)
+            .isEqualTo("https://bcdnxw.example.com/b.mp4");
+        Assertions.assertThat(streams.get(1).getString("id")).isEqualTo("web720-2");
+    }
+
+    @Test
+    public void namesStreamsWithAndWithoutIdsApart() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/memoir-abc"));
+        putPlay("{\"data\":{\"streams\":[{\"url\":\"https://bcdnxw.example.com/a.mp4\",\"resolutions\":\"720\"},"
+                + "{\"url\":\"https://bcdnxw.example.com/b.mp4\",\"resolutions\":\"720\"},"
+                + "{\"id\":\"2\",\"url\":\"https://bcdnxw.example.com/c.mp4\",\"resolutions\":\"720\"}]}}");
+
+        // when
+        List<JSONObject> streams = this.websiteFiles.fetchStreams("77", 0, 0);
+
+        // then
+        Assertions.assertThat(this.websiteFiles.knownFile("77", 0, 0, "web720-2.mp4").url)
+            .isEqualTo("https://bcdnxw.example.com/b.mp4");
+        Assertions.assertThat(this.websiteFiles.knownFile("77", 0, 0, "web720-id2.mp4").url)
+            .isEqualTo("https://bcdnxw.example.com/c.mp4");
+        Assertions.assertThat(streams).extracting((stream) -> stream.optString("url")).doesNotHaveDuplicates();
+    }
+
+    @Test
+    public void keepsEachLoopbackFileOnItsStreamWhenTheWebsiteReordersThem() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/memoir-abc"));
+        putPlay("{\"data\":{\"streams\":[{\"id\":\"a\",\"url\":\"https://bcdnxw.example.com/a.mp4\","
+                + "\"resolutions\":\"720\"},{\"id\":\"b\",\"url\":\"https://bcdnxw.example.com/b.mp4\","
+                + "\"resolutions\":\"720\"}]}}");
+        this.websiteFiles.fetchStreams("77", 0, 0);
+        putPlay("{\"data\":{\"streams\":[{\"id\":\"b\",\"url\":\"https://bcdnxw.example.com/b.mp4\","
+                + "\"resolutions\":\"720\"},{\"id\":\"a\",\"url\":\"https://bcdnxw.example.com/a.mp4\","
+                + "\"resolutions\":\"720\"}]}}");
+
+        // when
+        this.websiteFiles.fetchStreams("77", 0, 0);
+
+        // then
+        Assertions.assertThat(this.websiteFiles.knownFile("77", 0, 0, "web720-ida.mp4").url)
+            .isEqualTo("https://bcdnxw.example.com/a.mp4");
+        Assertions.assertThat(this.websiteFiles.knownFile("77", 0, 0, "web720-idb.mp4").url)
+            .isEqualTo("https://bcdnxw.example.com/b.mp4");
+    }
+
+    @Test
+    public void reusesTheStreamsOfAnEpisodeWithoutAskingTheWebsiteAgain() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        putPlay("{\"data\":{\"streams\":[{\"id\":\"s1\",\"url\":\"" + WEBSITE_FILE + "\",\"resolutions\":\"1080\"}]}}");
+
+        // when
+        this.websiteFiles.streamsOf("77", 0, 0);
+        List<JSONObject> streams = this.websiteFiles.streamsOf("77", 0, 0);
+
+        // then
+        Assertions.assertThat(streams).hasSize(1);
+        Assertions.assertThat(this.server.hitsOn(PLAY)).isEqualTo(1);
     }
 
     @Test
@@ -127,6 +205,55 @@ public final class WebsiteFilesTest {
         // then
         Assertions.assertThat(this.server.hitsOn(SUBJECT)).isEqualTo(1);
         Assertions.assertThat(this.server.hitsOn(PLAY)).isEqualTo(2);
+    }
+
+    @Test
+    public void asksTheWebsiteAgainForAFileItHasNotListedInThisProcess() throws IOException {
+        // given
+        putSubject(this.server.url("/detail/panchayat-abc"));
+        putPlay("{\"data\":{\"streams\":[{\"id\":\"s1\",\"url\":\"" + WEBSITE_FILE + "\",\"resolutions\":\"1080\"}]}}");
+
+        // when
+        WebsiteFile file = this.websiteFiles.lookUpFile("77", 1, 2, "web1080-ids1.mp4");
+
+        // then
+        Assertions.assertThat(file.url).isEqualTo(WEBSITE_FILE);
+        Assertions.assertThat(file.referer).isEqualTo(this.server.url("/detail/panchayat-abc"));
+        Assertions.assertThat(this.server.hitsOn(PLAY)).isEqualTo(1);
+    }
+
+    @Test
+    public void reusesAListedFileWithoutAskingTheWebsiteAgain() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/panchayat-abc"));
+        putPlay("{\"data\":{\"streams\":[{\"id\":\"s1\",\"url\":\"" + WEBSITE_FILE + "\",\"resolutions\":\"1080\"}]}}");
+        this.websiteFiles.fetchStreams("77", 1, 2);
+
+        // when
+        this.websiteFiles.lookUpFile("77", 1, 2, "web1080-ids1.mp4");
+
+        // then
+        Assertions.assertThat(this.server.hitsOn(PLAY)).isEqualTo(1);
+    }
+
+    @Test(expected = IOException.class)
+    public void failsForAFileTheWebsiteNoLongerLists() throws IOException {
+        // given
+        putSubject(this.server.url("/detail/panchayat-abc"));
+        putPlay("{\"data\":{\"streams\":[]}}");
+
+        // when
+        this.websiteFiles.lookUpFile("77", 1, 2, "web1080.mp4");
+    }
+
+    @Test
+    public void asksTheWebsiteNothingForAnotherFileName() throws IOException {
+        // when
+        WebsiteFile file = this.websiteFiles.lookUpFile("77", 1, 2, "index_web.mpd");
+
+        // then
+        Assertions.assertThat(file).isNull();
+        Assertions.assertThat(this.server.hitsOn(SUBJECT)).isZero();
     }
 
     @Test(expected = IOException.class)

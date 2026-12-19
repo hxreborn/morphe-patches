@@ -96,10 +96,10 @@ public final class LegacyResourceListTest {
 
         // then
         Assertions.assertThat(filled).hasSize(25);
-        Assertions.assertThat(this.requests).extracting((request) -> request.url().queryParameter("epFrom"))
+        Assertions.assertThat(this.requests)
+            .extracting((request) -> request.url().queryParameter("epFrom"))
             .containsExactly("1", "21");
-        Assertions.assertThat(this.requests.get(0).url().encodedPath())
-            .isEqualTo("/" + Endpoints.LEGACY_RESOURCE_LIST);
+        Assertions.assertThat(this.requests.get(0).url().encodedPath()).isEqualTo("/" + Endpoints.LEGACY_RESOURCE_LIST);
     }
 
     @Test
@@ -159,6 +159,19 @@ public final class LegacyResourceListTest {
 
         // then
         Assertions.assertThat(filled).isEmpty();
+    }
+
+    @Test
+    public void leavesTheLinkMissingWhenOnlyTheUpgradeNoticeMatchesTheRow() throws IOException, JSONException {
+        // given
+        JSONObject row = rowWithoutLink(0, 0, 1080, 824720);
+
+        // when
+        List<JSONObject> filled = this.legacyResourceList.fillMissingLinks("upgrade", List.of(row));
+
+        // then
+        Assertions.assertThat(filled).isEmpty();
+        Assertions.assertThat(row.getString("resourceLink")).isEmpty();
     }
 
     @Test

@@ -39,7 +39,17 @@ public final class PrivateLogs {
     }
 
     public static void assertLogOmits(String value) {
-        Assertions.assertThat(ShadowLog.getLogs()).noneMatch((entry) -> entry.msg.contains(value));
+        Assertions.assertThat(ShadowLog.getLogs())
+            .noneMatch((entry) -> entry.msg.contains(value) || throwableMentions(entry.throwable, value));
+    }
+
+    private static boolean throwableMentions(Throwable throwable, String value) {
+        for (Throwable cause = throwable; cause != null; cause = cause.getCause()) {
+            if (String.valueOf(cause.getMessage()).contains(value)) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }

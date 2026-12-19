@@ -43,6 +43,8 @@ public final class DashServer implements Runnable {
 
     static final int PORT = 47291;
 
+    private static final String URL_PREFIX = "http://127.0.0.1:" + PORT + "/";
+
     private static final byte[] LOOPBACK = { 127, 0, 0, 1 };
 
     private static final int BACKLOG = 16;
@@ -75,14 +77,18 @@ public final class DashServer implements Runnable {
 
     public static String buildUrl(String subjectId, int season, int episode, int height, String origin, long originSize,
             String resourceId) {
-        return "http://127.0.0.1:" + PORT + "/dash/" + subjectId + "/" + season + "/" + episode + "/" + height + ".mp4"
-                + "?" + LoopbackRequest.ORIGIN_PARAMETER + "=" + Uri.encode(origin) + "&"
+        return URL_PREFIX + "dash/" + subjectId + "/" + season + "/" + episode + "/" + height + ".mp4?"
+                + LoopbackRequest.ORIGIN_PARAMETER + "=" + Uri.encode(origin) + "&"
                 + LoopbackRequest.ORIGIN_SIZE_PARAMETER + "=" + originSize + ((resourceId != null)
                         ? "&" + LoopbackRequest.RESOURCE_ID_PARAMETER + "=" + Uri.encode(resourceId) : "");
     }
 
     public static String buildCdnUrl(String subjectId, int season, int episode, String fileName) {
-        return "http://127.0.0.1:" + PORT + "/cdn/" + subjectId + "/" + season + "/" + episode + "/" + fileName;
+        return URL_PREFIX + "cdn/" + subjectId + "/" + season + "/" + episode + "/" + fileName;
+    }
+
+    public static boolean isLoopbackUrl(String url) {
+        return url.startsWith(URL_PREFIX);
     }
 
     public synchronized void start() {

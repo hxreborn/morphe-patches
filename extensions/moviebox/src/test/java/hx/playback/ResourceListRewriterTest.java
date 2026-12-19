@@ -51,6 +51,20 @@ public final class ResourceListRewriterTest {
     }
 
     @Test
+    public void keepsAnItemThatTheLoopbackAlreadyServes() {
+        // given
+        String body = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":1080,"
+                + "\"resourceId\":\"w1\",\"size\":\"500\",\"resourceLink\":\""
+                + DashServer.buildCdnUrl("77", 1, 2, "web1080.mp4") + "\"}]}}";
+
+        // when
+        String rewritten = ResourceListRewriter.rewrite(body);
+
+        // then
+        Assertions.assertThat(rewritten).isEqualTo(body);
+    }
+
+    @Test
     public void omitsTheResourceIdWhenTheItemHasNone() throws JSONException {
         // given
         String body = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,"
