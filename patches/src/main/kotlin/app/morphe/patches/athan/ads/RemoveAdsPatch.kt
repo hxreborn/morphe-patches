@@ -28,6 +28,8 @@ val removeAdsPatch = patch(
 
     execute {
         BannerLoadAdFingerprint.method.returnEarly()
+        MobileAdsSetRequestConfigurationFingerprint.method.returnEarly()
+        MobileAdsSetAppVolumeFingerprint.method.returnEarly()
 
         InterstitialBeforeActionFingerprint.method.addInstructions(
             0,
