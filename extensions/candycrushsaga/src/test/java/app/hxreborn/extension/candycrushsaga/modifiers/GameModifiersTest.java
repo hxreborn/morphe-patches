@@ -24,10 +24,14 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
+import android.app.Activity;
+import android.content.Context;
+import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.shadows.ShadowLog;
 
@@ -36,14 +40,56 @@ import app.hxreborn.extension.candycrushsaga.boosters.Boosters;
 @RunWith(RobolectricTestRunner.class)
 public class GameModifiersTest {
 
+    private static final long NATIVE_HANDLE = 1;
+
     private GameModifiers modifiers;
+
+    private Activity activity;
 
     @Before
     public void setUp() throws Exception {
         Constructor<GameModifiers> constructor = GameModifiers.class.getDeclaredConstructor();
         constructor.setAccessible(true);
         this.modifiers = constructor.newInstance();
+        this.activity = Robolectric.buildActivity(Activity.class).setup().get();
+        Field activationFailed = GameModifiers.class.getDeclaredField("activationFailed");
+        activationFailed.setAccessible(true);
+        activationFailed.setBoolean(null, false);
         ShadowLog.clear();
+    }
+
+    @After
+    public void tearDown() {
+        GameModifiers.onNativeHandle(this.activity, 0);
+        GameModifiers.onEventsSwitch(false);
+        this.activity.getSharedPreferences(GameModifiers.EVENTS_PREFERENCES, Context.MODE_PRIVATE).edit().clear().commit();
+    }
+
+    @Test
+    public void savesEventsSwitchForNextLaunch() {
+        GameModifiers.onNativeHandle(this.activity, NATIVE_HANDLE);
+        GameModifiers.onEventsSwitch(true);
+        Assert.assertTrue(GameModifiers.eventsShown());
+        Assert.assertTrue(this.activity.getSharedPreferences(GameModifiers.EVENTS_PREFERENCES, Context.MODE_PRIVATE)
+            .getBoolean(GameModifiers.EVENTS_SHOWN_KEY, false));
+    }
+
+    @Test
+    public void hidesEventsAfterFailedActivation() throws Exception {
+        GameModifiers.onEventsSwitch(true);
+        record(-1);
+        Assert.assertFalse(GameModifiers.eventsShown());
+        record(1);
+        Assert.assertTrue(GameModifiers.eventsShown());
+    }
+
+    @Test
+    public void keepsEventsSwitchForSessionWithoutActivity() {
+        GameModifiers.onEventsSwitch(true);
+        Assert.assertTrue(GameModifiers.eventsShown());
+        Assert.assertFalse(this.activity.getSharedPreferences(GameModifiers.EVENTS_PREFERENCES, Context.MODE_PRIVATE)
+            .contains(GameModifiers.EVENTS_SHOWN_KEY));
+        Assert.assertTrue(ShadowLog.getLogsForTag(Boosters.LOG_TAG).get(0).msg.contains("not saved"));
     }
 
     @Test

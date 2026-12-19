@@ -30,7 +30,7 @@ val customHomeGreetingPatch: Patch = patch(
         "Keeps the stock greeting while the text is empty.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekGreetingExtensionPatch, patchesSettingsPatch)
 
     execute {

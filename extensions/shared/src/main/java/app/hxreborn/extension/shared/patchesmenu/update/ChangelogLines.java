@@ -30,7 +30,7 @@ final class ChangelogLines {
     private static final Pattern HEADING_DATE = Pattern.compile("\\((\\d{4}-\\d{2}-\\d{2})\\)\\s*$");
 
     private static final Pattern COMMIT_LINK = Pattern
-        .compile(" \\(\\[([0-9a-f]{7,40})\\]\\([^)]*/commit/([0-9a-f]{7,40})\\)\\)(?:, closes .*)?$");
+        .compile(" \\(\\[([0-9a-f]{7,40})\\]\\([^)]*/commit/([0-9a-f]{7,40})\\)\\)(?:, .*)?$");
 
     private static final String SECTION_PREFIX = "### ";
 

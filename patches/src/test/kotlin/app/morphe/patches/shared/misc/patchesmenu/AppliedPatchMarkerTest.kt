@@ -31,6 +31,7 @@ internal class AppliedPatchMarkerTest {
         AppCompatibilities.BEREAL,
         AppCompatibilities.BITTORRENT,
         AppCompatibilities.DEEPSEEK,
+        AppCompatibilities.DSEEK,
         AppCompatibilities.DUOLINGO,
         AppCompatibilities.HIDDEN_SETTINGS,
         AppCompatibilities.LIFTOFF,

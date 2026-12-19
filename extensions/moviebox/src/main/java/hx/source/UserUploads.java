@@ -57,12 +57,7 @@ final class UserUploads {
     }
 
     List<JSONObject> fillMissingLinks(String subjectId, List<JSONObject> rows) throws IOException, JSONException {
-        List<JSONObject> rowsWithoutLink = new ArrayList<>();
-        for (JSONObject row : rows) {
-            if (isMissingLink(row)) {
-                rowsWithoutLink.add(row);
-            }
-        }
+        List<JSONObject> rowsWithoutLink = rowsWithoutLink(rows);
         if (rowsWithoutLink.isEmpty()) {
             return Collections.emptyList();
         }
@@ -96,6 +91,16 @@ final class UserUploads {
             this.uploadsBySubject.put(subjectId, upload);
         }
         return upload;
+    }
+
+    static List<JSONObject> rowsWithoutLink(List<JSONObject> rows) {
+        List<JSONObject> rowsWithoutLink = new ArrayList<>();
+        for (JSONObject row : rows) {
+            if (isMissingLink(row)) {
+                rowsWithoutLink.add(row);
+            }
+        }
+        return rowsWithoutLink;
     }
 
     private static boolean isMissingLink(JSONObject row) {

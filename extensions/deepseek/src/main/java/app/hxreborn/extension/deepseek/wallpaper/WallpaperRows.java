@@ -98,8 +98,14 @@ public final class WallpaperRows {
                 hasPicture ? PICTURE_SET : PICTURE_NONE));
         RestartSetting visibility = menu.setting(PatchSettings.CHAT_WALLPAPER_VISIBILITY, RestartPolicy.REQUIRED,
                 ChatWallpaper::visibility);
-        menu.rows().sliderRow(card, new VisibilitySetting(), visibility, () -> {
-        });
+        WallpaperPreview preview = hasPicture
+                ? new WallpaperPreview(activity, menu.style(), WallpaperFit.fromIndex(savedFit())) : null;
+        menu.rows()
+            .sliderRow(card, new VisibilitySetting(), visibility, (preview != null) ? preview::invalidate : () -> {
+            });
+        if (preview != null) {
+            preview.addTo(card, menu.rows());
+        }
         RestartSetting fit = menu.setting(PatchSettings.CHAT_WALLPAPER_FIT, RestartPolicy.REQUIRED,
                 WallpaperRows::savedFit);
         menu.rows()

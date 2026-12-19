@@ -751,7 +751,27 @@ internal object AppCompatibilities {
             "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
             "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa",
         ),
-        targets = listOf(AppTarget(version = "2.10.1", versionCode = 304, minSdk = 32)),
+        targets = listOf(AppTarget(version = "2.10.4", versionCode = 310, minSdk = 32)),
+    )
+
+    val DSEEK = Compatibility(
+        name = "DSeek",
+        packageName = "com.deepseek.chat.nov",
+        apkFileType = DEEPSEEK.apkFileType,
+        appIconColor = DEEPSEEK.appIconColor,
+        signatures = setOf("4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"),
+        targets = listOf(AppTarget(version = "2.10.4", versionCode = 310, minSdk = 24)),
+    )
+
+    val DEEPSEEK_APPS = arrayOf(DEEPSEEK, DSEEK)
+
+    val DSEEK_ANY_VERSION = Compatibility(
+        name = DSEEK.name!!,
+        packageName = DSEEK.packageName!!,
+        apkFileType = DSEEK.apkFileType,
+        appIconColor = DSEEK.appIconColor,
+        signatures = DSEEK.signatures,
+        targets = listOf(AppTarget(version = null, minSdk = 24)),
     )
 
     val DEEPSEEK_ANY_VERSION = Compatibility(
@@ -2301,6 +2321,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val PROTON_APPS = arrayOf(
+        PROTON_AUTHENTICATOR,
+        PROTON_MAIL,
+        PROTON_PASS,
+        PROTON_PASS_FDROID,
+        PROTON_VPN,
+        PROTON_VPN_FDROID,
+    )
+
     val PSIPHON = Compatibility(
         name = "Psiphon",
         packageName = "com.psiphon3.subscription",
@@ -2434,6 +2463,8 @@ internal object AppCompatibilities {
         signatures = setOf("3d2114ecae1f36d6d88f42780131848f9b50a7645b9e7daa72c6d65e32988123"),
         targets = listOf(AppTarget(version = "Alpha 375", versionCode = 10375, minSdk = 21)),
     )
+
+    val REDREADER_APPS = arrayOf(REDREADER, REDREADER_ALPHA)
 
     val READERA = Compatibility(
         name = "ReadEra",
@@ -2575,6 +2606,15 @@ internal object AppCompatibilities {
             AppTarget(version = "3.72.0", versionCode = 843, minSdk = 28),
             AppTarget(version = "3.73.0", versionCode = 844, minSdk = 28),
         ),
+    )
+
+    val SHREDDIT = Compatibility(
+        name = "Shreddit",
+        packageName = "com.palmtronix.shreddit.v1",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0xDE3829,
+        signatures = setOf("f67c414aed24542c8deb5ca8d70861abcf215c5f2d7cfad1edd38c22524c9fdc"),
+        targets = listOf(AppTarget(version = "5.56.261125", versionCode = 102, minSdk = 24)),
     )
 
     val SHTTPS_MARKETLESS = Compatibility(
@@ -2839,8 +2879,9 @@ internal object AppCompatibilities {
             "6e9857865c0d4568e02ef76dc838ed282a3d24b12c7027b3926190d99b42fe09",
         ),
         targets = listOf(
+            AppTarget(version = "29.10.1-b.0", versionCode = 1291011, minSdk = 23, isExperimental = true),
+            AppTarget(version = "29.9.0.0", versionCode = 1290900, minSdk = 23),
             AppTarget(version = "29.8.1.0", versionCode = 1290801, minSdk = 23),
-            AppTarget(version = "29.6.0.0", versionCode = 1290600, minSdk = 23),
         ),
     )
 

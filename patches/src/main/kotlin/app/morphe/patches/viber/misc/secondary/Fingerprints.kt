@@ -9,6 +9,8 @@ package app.morphe.patches.viber.misc.secondary
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -67,13 +69,15 @@ internal object RegistrationDeviceTypeFingerprint : Fingerprint(
     ),
 )
 
-internal object BackupMetadataFingerprint : Fingerprint(
-    returnType = "Lcom/viber/voip/backup/BackupInfo;",
-    filters = listOf(string("backupMetadataVersion")),
+internal object BackupProcessFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("I"),
+    isStatic = true,
+    filters = listOf(string("Unsupported process ")),
 )
 
 internal fun secondaryBackupAvailabilityFingerprint(secondaryMode: MethodReference) = Fingerprint(
-    classFingerprint = BackupMetadataFingerprint,
+    classFingerprint = BackupProcessFingerprint,
     returnType = "Z",
     parameters = listOf("Landroid/content/Context;"),
     filters = listOf(
@@ -82,11 +86,11 @@ internal fun secondaryBackupAvailabilityFingerprint(secondaryMode: MethodReferen
     ),
 )
 
-internal fun backupAccountPermissionsFingerprint(backupMetadataClass: String) = Fingerprint(
+internal fun backupAccountPermissionsFingerprint(backupHelperClass: String) = Fingerprint(
     name = "<init>",
     parameters = listOf("Landroid/app/Activity;", "Landroidx/fragment/app/Fragment;", "L", "L"),
     filters = listOf(
-        fieldAccess(definingClass = backupMetadataClass, type = "I", opcode = Opcode.SGET),
+        fieldAccess(definingClass = backupHelperClass, type = "I", opcode = Opcode.SGET),
         fieldAccess(type = "[Ljava/lang/String;", opcode = Opcode.IPUT_OBJECT),
     ),
 )
@@ -96,14 +100,15 @@ internal object BackupFragmentFingerprint : Fingerprint(
     filters = listOf(string("getViewBinding()Lcom/viber/voip/databinding/FragmentBackupBinding;")),
 )
 
+private const val PERMISSION_HELPER_KEY_WINDOW = 1
+
 internal object BackupAccountPermissionRequestFingerprint : Fingerprint(
     classFingerprint = BackupFragmentFingerprint,
     parameters = listOf("I"),
     returnType = "V",
     filters = listOf(
-        string("accountPermissionsHelper"),
-        methodCall(parameters = emptyList(), returnType = "Z"),
-        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchFirst()),
+        string("accountPermissionsHelper", location = MatchAfterWithin(PERMISSION_HELPER_KEY_WINDOW)),
     ),
 )
 

@@ -20,6 +20,9 @@
  */
 package app.hxreborn.extension.deepseek.wallpaper;
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Rect;
 
 enum WallpaperFit {
@@ -63,6 +66,12 @@ enum WallpaperFit {
             default:
                 return new Rect(0, 0, width, height);
         }
+    }
+
+    void draw(Canvas canvas, Bitmap picture, int width, int height, Paint paint) {
+        Rect destination = destination(width, height);
+        Rect source = centerCrop(picture.getWidth(), picture.getHeight(), destination);
+        canvas.drawBitmap(picture, source, destination, paint);
     }
 
     static Rect centerCrop(int sourceWidth, int sourceHeight, Rect destination) {

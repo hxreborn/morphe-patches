@@ -42,11 +42,11 @@ private val TEXT_DRAW_NAMES = setOf("drawText", "drawTextRun", "drawGlyphs")
 @Suppress("unused")
 val animatedReplyTextWavePatch: Patch = patch(
     name = "Animated reply text wave",
-    description = "Sweeps a moving light band across neutral-coloured chat text such as replies. " +
+    description = "Sweeps a moving light band across neutral-colored chat text such as replies. " +
         "Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekTextWaveExtensionPatch, patchesSettingsPatch)
 
     execute {

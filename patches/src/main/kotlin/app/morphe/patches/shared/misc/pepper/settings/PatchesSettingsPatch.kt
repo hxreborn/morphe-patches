@@ -34,7 +34,6 @@ internal const val PATCHES_SETTINGS = "Lapp/hxreborn/extension/pepper/settings/P
 private const val PATCHES_SETTINGS_STYLE = "Lapp/hxreborn/extension/pepper/settings/PatchesSettingsStyle;"
 private const val PREFERENCE_KEY = "hx_pepper_patches"
 private const val ANDROID = "http://schemas.android.com/apk/res/android"
-private const val PEPPER_SCOPE = "Pepper"
 
 internal fun markPatchApplied(key: String, patch: Patch, withDescription: Boolean = false) =
     addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch, withDescription)
@@ -44,7 +43,7 @@ internal val patchesSettingsPatch = patch {
     extendWithLicensed("extensions/hxreborn/pepper-menu.mpe")
 
     execute {
-        addAboutRow(*AppCompatibilities.PEPPER_APPS, family = PEPPER_SCOPE)
+        addAboutRow(*AppCompatibilities.PEPPER_APPS)
         addSettingsEntry()
         hookPreferenceClick()
         resolveMenuResources()

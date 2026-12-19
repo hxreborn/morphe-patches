@@ -32,7 +32,8 @@ public final class AppliedPatches {
             "ignoreAccentsInContactSearch", "removeOnlineStatusLimit", "disableAnalytics", "disableUpdatePrompts",
             "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport", "explainDriveErrors", "unlockViberPlus",
             "hidePolishMessage", "hideViberDating", "removeCallerIdPrompts", "removeLockedPlusItems",
-            "floatingNavigationBar", "keepEditHistory", "fixDraftChatTime", "showWhoCalledInGroups");
+            "floatingNavigationBar", "keepEditHistory", "fixDraftChatTime", "showWhoCalledInGroups",
+            "chatBackupToFile");
 
     private AppliedPatches() {
     }
@@ -327,6 +328,18 @@ public final class AppliedPatches {
 
     public static String keepEditHistoryDescription() {
         return description("keepEditHistory");
+    }
+
+    public static boolean chatBackupToFile() {
+        return isApplied("chatBackupToFile");
+    }
+
+    public static String chatBackupToFileName() {
+        return name("chatBackupToFile");
+    }
+
+    public static String chatBackupToFileDescription() {
+        return description("chatBackupToFile");
     }
 
     public static boolean keepDeletedMessages() {

@@ -66,19 +66,19 @@ final class CdnClient {
     }
 
     static HttpURLConnection connect(String url, String range, CdnCookies cookies, ReadGroup reads) throws IOException {
-        return connect(url, range, cookies, reads, READ_TIMEOUT_MS);
+        return connect(url, range, cookies, null, reads, READ_TIMEOUT_MS);
     }
 
-    static HttpURLConnection connect(String url, String range, CdnCookies cookies, ReadGroup reads, int readTimeoutMs)
-            throws IOException {
+    static HttpURLConnection connect(String url, String range, CdnCookies cookies, String referer, ReadGroup reads,
+            int readTimeoutMs) throws IOException {
         String cookie = cookies.current();
-        HttpURLConnection connection = request(url, range, cookie, reads, readTimeoutMs);
+        HttpURLConnection connection = request(url, range, cookie, referer, reads, readTimeoutMs);
         if (connection.getResponseCode() == HttpURLConnection.HTTP_FORBIDDEN) {
             connection.disconnect();
             if (reads != null) {
                 reads.remove(connection);
             }
-            connection = request(url, range, cookies.refresh(cookie), reads, readTimeoutMs);
+            connection = request(url, range, cookies.refresh(cookie), referer, reads, readTimeoutMs);
         }
         int code = connection.getResponseCode();
         if (code != HttpURLConnection.HTTP_OK && code != HttpURLConnection.HTTP_PARTIAL) {
@@ -101,12 +101,17 @@ final class CdnClient {
         }
     }
 
-    private static HttpURLConnection request(String url, String range, String cookie, ReadGroup reads,
+    private static HttpURLConnection request(String url, String range, String cookie, String referer, ReadGroup reads,
             int readTimeoutMs) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
         connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
         connection.setReadTimeout(readTimeoutMs);
-        connection.setRequestProperty("Cookie", cookie);
+        if (cookie != null) {
+            connection.setRequestProperty("Cookie", cookie);
+        }
+        if (referer != null) {
+            connection.setRequestProperty("Referer", referer);
+        }
         if (range != null) {
             connection.setRequestProperty("Range", range);
         }

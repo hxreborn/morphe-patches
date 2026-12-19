@@ -25,8 +25,7 @@ private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/watchli
 val hideWatchlistBarPatch: Patch = patch(
     name = "Hide watchlist bar",
     description = "Hides Add list on free and signed-out accounts, and the watchlist bar when only one " +
-        "watchlist exists. Paid plans keep the bar.",
-    default = false,
+        "watchlist exists. Paid plans keep the bar. Starts after you turn it on in the Patches menu.",
 ) {
     compatibleWith(AppCompatibilities.TRADINGVIEW)
     dependsOn(patchesSettingsPatch, tradingviewHideWatchlistBarExtensionPatch)

@@ -99,7 +99,7 @@ val keepChatsOutOfTrainingPatch: Patch = patch(
         "keeps it from being turned back on. The opt-out is sent when you open Data controls. " +
         "Requires a signed-in account.",
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekTrainingExtensionPatch, patchesSettingsPatch)
 
     execute {

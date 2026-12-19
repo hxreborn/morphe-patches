@@ -33,7 +33,7 @@ val clearOldCachedImagesPatch: Patch = patch(
         "so a changed age applies after the next daily cleanup.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekCacheExtensionPatch, patchesSettingsPatch)
 
     execute {

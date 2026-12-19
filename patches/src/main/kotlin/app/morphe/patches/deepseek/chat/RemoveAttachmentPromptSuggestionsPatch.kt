@@ -32,7 +32,7 @@ val removeAttachmentPromptSuggestionsPatch: Patch = patch(
     description = "Removes the suggested prompts above the message box after you attach an image or file.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekChatExtensionPatch, patchesSettingsPatch)
 
     execute {

@@ -31,7 +31,7 @@ val showExpertAndVisionModelsPatch: Patch = patch(
     description = "Lists the Expert and Vision models in the model picker.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekModelsExtensionPatch, patchesSettingsPatch)
 
     execute {

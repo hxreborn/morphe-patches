@@ -23,6 +23,7 @@ package hx.source;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
+import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
 import hx.testing.LocalCdn;
 import okhttp3.OkHttpClient;
@@ -229,6 +230,26 @@ public final class DirectFilesTest {
     }
 
     @Test
+    public void remembersTheLegacyListLinkAndSkipsUserUploads() throws JSONException {
+        // given
+        this.server.put(V1_LISTING,
+                ("{\"data\":{\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,\"size\":\"2048\",\"resourceId\":\"l1\","
+                        + "\"resourceLink\":\"" + this.server.url("/f.mp4") + "\"}]}}")
+                    .getBytes(StandardCharsets.UTF_8));
+        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,"
+                + "\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"2048\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONObject item = new JSONObject(filled).getJSONObject("data").getJSONArray("list").getJSONObject(0);
+        Assertions.assertThat(item.getString("resourceId")).isEqualTo("l1");
+        Assertions.assertThat(this.directFiles.knownUrl("l1")).isEqualTo(this.server.url("/f.mp4"));
+        Assertions.assertThat(this.server.hitsOn(UPLOAD_OF_SUBJECT)).isEqualTo(0);
+    }
+
+    @Test
     public void keepsTheDirectFileOfAResourceAfterManyOthersWereSized() {
         // given
         putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
@@ -349,6 +370,27 @@ public final class DirectFilesTest {
         JSONObject data = new JSONObject(playInfo).getJSONObject("data");
         Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("url"))
             .isEqualTo(this.server.url("/f.mp4"));
+    }
+
+    @Test
+    public void replacesALowStreamWithTheTallerWebsiteFileWhenTheAppListsNone() throws JSONException {
+        // given
+        this.server.put(LISTING, episodeListing(2981, 480).getBytes(StandardCharsets.UTF_8));
+        this.server.put("/" + Endpoints.SUBJECT, ("{\"data\":{\"detailUrl\":\"" + this.server.url("/detail/a") + "\"}}")
+            .getBytes(StandardCharsets.UTF_8));
+        this.server.put("/" + Endpoints.WEBSITE_PLAY,
+                ("{\"data\":{\"streams\":[{\"url\":"
+                        + "\"https://bcdnxw.example.com/1080.mp4\",\"resolutions\":\"1080\",\"duration\":2981}]}}")
+                    .getBytes(StandardCharsets.UTF_8));
+
+        // when
+        String playInfo = this.directFiles.playInfoTallerThanLowStream(LOW_PLAY_INFO, "77", 1, 2);
+
+        // then
+        JSONObject data = new JSONObject(playInfo).getJSONObject("data");
+        Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("url"))
+            .isEqualTo(DashServer.buildCdnUrl("77", 1, 2, "web1080.mp4"));
+        Assertions.assertThat(data.getString("displayResolutions")).isEqualTo("1080");
     }
 
     @Test

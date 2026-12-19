@@ -29,23 +29,23 @@ enum VoiceSetting {
 
     HOLD_DELAY("voice_hold_delay_ms", RestartPolicy.REQUIRED, false, null, "hx_deepseek_ic_touch",
             new MenuText("hx_deepseek_voice_hold_title", "Press-and-hold time"),
-            new MenuText("hx_deepseek_voice_hold_description", "Hold before recording starts"), 100, 150, 250, 400,
+            new MenuText("hx_deepseek_voice_hold_description", "Hold time on the input field"), 100, 150, 250, 400,
             600, 800),
 
     RECORD_AFTER_RELEASE("voice_record_after_release_ms", RestartPolicy.LIVE, false, null, "hx_deepseek_ic_timer",
             new MenuText("hx_deepseek_voice_release_title", "Record after release"),
-            new MenuText("hx_deepseek_voice_release_description", "Keep recording after release"), 0, 200, 400, 700,
-            1000),
+            new MenuText("hx_deepseek_voice_release_description", "Extra recording time after you let go"), 0, 200, 400,
+            700, 1000),
 
     SILENT_MICROPHONE_TIMEOUT("voice_silent_microphone_timeout_ms", RestartPolicy.LIVE, true, null,
             "hx_deepseek_ic_mic_off", new MenuText("hx_deepseek_voice_silent_title", "Silent microphone timeout"),
-            new MenuText("hx_deepseek_voice_silent_description", "Wait before no sound error"), 0, 3000, 5000, 8000,
-            12000),
+            new MenuText("hx_deepseek_voice_silent_description", "How long to wait for sound before an error"), 0, 3000,
+            5000, 8000, 12000),
 
     UPLOAD_BITRATE("voice_upload_bitrate", RestartPolicy.LIVE, false, VoiceUnit.KILOBIT, "hx_deepseek_ic_graphic_eq",
             new MenuText("hx_deepseek_voice_bitrate_title", "Voice upload bitrate"),
-            new MenuText("hx_deepseek_voice_bitrate_description", "Bitrate of the voice upload"), 16000, 24000, 32000,
-            64000);
+            new MenuText("hx_deepseek_voice_bitrate_description", "Audio quality of voice uploads"), 16000, 24000,
+            32000, 64000);
 
     static final int APP_DEFAULT = -1;
 

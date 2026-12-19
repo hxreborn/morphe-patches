@@ -23,6 +23,8 @@ package app.hxreborn.extension.candycrushsaga.modifiers;
 import java.lang.ref.WeakReference;
 
 import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.util.Log;
 
 import app.hxreborn.extension.candycrushsaga.boosters.Boosters;
@@ -30,11 +32,19 @@ import app.hxreborn.extension.candycrushsaga.boosters.Boosters;
 @SuppressWarnings("unused")
 public final class GameModifiers {
 
+    static final String EVENTS_PREFERENCES = "hx_candycrush_events";
+
+    static final String EVENTS_SHOWN_KEY = "events_shown";
+
     private static final int MAX_ATTEMPTS = 12;
 
     private static final int UNLOCK_SLOTS = 1;
 
     private static final int ADD_MOVES = 2;
+
+    private static final int SHOW_EVENTS_SWITCH = 4;
+
+    private static final int ACTIVATED = 1;
 
     private static final int VALIDATION_REJECTED = -1;
 
@@ -43,6 +53,10 @@ public final class GameModifiers {
     private static final int ACTIVATION_ROLLED_BACK = -3;
 
     private static final GameModifiers INSTANCE = new GameModifiers();
+
+    private static volatile boolean eventsShown;
+
+    private static volatile boolean activationFailed;
 
     private final int features;
 
@@ -57,7 +71,8 @@ public final class GameModifiers {
     private int attempts;
 
     private GameModifiers() {
-        this.features = (slotsEnabled() ? UNLOCK_SLOTS : 0) | (extraMovesEnabled() ? ADD_MOVES : 0);
+        this.features = (slotsEnabled() ? UNLOCK_SLOTS : 0) | (extraMovesEnabled() ? ADD_MOVES : 0)
+                | (eventsSwitchEnabled() ? SHOW_EVENTS_SWITCH : 0);
     }
 
     private static boolean slotsEnabled() {
@@ -66,6 +81,31 @@ public final class GameModifiers {
 
     private static boolean extraMovesEnabled() {
         return false;
+    }
+
+    private static boolean eventsSwitchEnabled() {
+        return false;
+    }
+
+    public static boolean eventsShown() {
+        return eventsShown && !activationFailed;
+    }
+
+    public static void onEventsSwitch(boolean shown) {
+        eventsShown = shown;
+        Activity current;
+        synchronized (INSTANCE) {
+            current = INSTANCE.activity.get();
+        }
+        if (current == null) {
+            Log.w(Boosters.LOG_TAG, "Events switch change not saved, no activity");
+            return;
+        }
+        eventsPreferences(current).edit().putBoolean(EVENTS_SHOWN_KEY, shown).apply();
+    }
+
+    private static SharedPreferences eventsPreferences(Context context) {
+        return context.getSharedPreferences(EVENTS_PREFERENCES, Context.MODE_PRIVATE);
     }
 
     public static void onNativeHandle(Activity current, long handle) {
@@ -77,6 +117,9 @@ public final class GameModifiers {
                 return;
             }
             INSTANCE.activity = new WeakReference<>(current);
+        }
+        if ((INSTANCE.features & SHOW_EVENTS_SWITCH) != 0) {
+            eventsShown = eventsPreferences(current).getBoolean(EVENTS_SHOWN_KEY, false);
         }
         INSTANCE.schedule();
     }
@@ -101,7 +144,7 @@ public final class GameModifiers {
         } catch (LinkageError | RuntimeException ex) {
             synchronized (this) {
                 this.queued = false;
-                this.finished = !this.recovering;
+                recordFailure(!this.recovering);
             }
             Log.w(Boosters.LOG_TAG, "Game modifier scheduling failed");
         }
@@ -113,22 +156,28 @@ public final class GameModifiers {
             return;
         }
         if (!this.recovering && ++this.attempts > MAX_ATTEMPTS) {
-            this.finished = true;
+            recordFailure(true);
             Log.w(Boosters.LOG_TAG, "Game modifier activation limit reached, limit=" + MAX_ATTEMPTS);
             return;
         }
         try {
             System.loadLibrary("ccsmodifiers");
-            int result = activate(this.features);
+            int result = activate(this.features, eventsShown);
             recordActivation(result);
         } catch (LinkageError | SecurityException ex) {
-            this.finished = !this.recovering;
+            recordFailure(!this.recovering);
             Log.w(Boosters.LOG_TAG, "Game modifier activation failed");
         }
     }
 
+    private void recordFailure(boolean stopRetrying) {
+        this.finished = stopRetrying;
+        activationFailed = stopRetrying;
+    }
+
     private void recordActivation(int result) {
         this.finished = result != 0 && result != RECOVERY_PENDING;
+        activationFailed = this.finished && result != ACTIVATED;
         if (result == RECOVERY_PENDING && !this.recovering) {
             Log.w(Boosters.LOG_TAG, "Game modifier recovery pending, redirects or permissions remain changed");
         } else if (result == ACTIVATION_ROLLED_BACK) {
@@ -142,6 +191,6 @@ public final class GameModifiers {
     private static void runOnGameThread(Activity current, Runnable runnable) {
     }
 
-    private static native int activate(int features);
+    private static native int activate(int features, boolean shown);
 
 }

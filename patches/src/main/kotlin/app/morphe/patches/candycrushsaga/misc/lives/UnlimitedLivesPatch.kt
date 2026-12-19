@@ -11,7 +11,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.candycrushsaga.misc.boosters.candyCrushRewardsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.requireArm64StandardInstall
+import app.morphe.patches.shared.misc.requireArmStandardInstall
 import app.morphe.patches.shared.misc.smali.replaceStub
 
 private const val BOOSTERS = "Lapp/hxreborn/extension/candycrushsaga/boosters/Boosters;"
@@ -22,7 +22,7 @@ val unlimitedLivesPatch = patch(
     description = "Adds 24 hours of unlimited lives every time the game starts.",
 ) {
     compatibleWith(AppCompatibilities.CANDY_CRUSH_SAGA, AppCompatibilities.CANDY_CRUSH_SODA_SAGA)
-    availability(requireArm64StandardInstall)
+    availability(requireArmStandardInstall)
     dependsOn(candyCrushRewardsPatch)
 
     execute {

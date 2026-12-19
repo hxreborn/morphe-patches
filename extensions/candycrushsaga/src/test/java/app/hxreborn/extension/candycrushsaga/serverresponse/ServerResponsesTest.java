@@ -93,6 +93,17 @@ public class ServerResponsesTest {
     }
 
     @Test
+    public void disableEventsBesideEmptyPopupConfig() throws JSONException {
+        String popup = "{\"id\":1,\"result\":{\"configJsonString\":\"\"}}";
+        String response = "[" + popup + ",{\"id\":2,\"result\":[{\"name\":\"episode_race\",\"enabled\":true}]}]";
+        Map<String, String> methods = new HashMap<>();
+        methods.put("1", METHOD);
+        methods.put("2", "UopFeatureStatusApi.getAllPlugins");
+        String edited = ServerResponses.edit(response, methods, Collections.singleton("episode_race"));
+        Assert.assertEquals(response.replace("\"enabled\":true", "\"enabled\":false"), edited);
+    }
+
+    @Test
     public void selectConfigBesideLargeUnrelatedRequest() throws JSONException {
         String request = "[{\"id\":0,\"method\":\"inventory\",\"params\":" + flatArray(JSON_NODE_LIMIT)
                 + "},{\"id\":1,\"method\":\"" + METHOD + "\"}]";

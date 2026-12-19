@@ -80,7 +80,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String STABILITY_ICON = "hx_deepseek_ic_pause_circle";
 
-    private static final String CHAT_SECTION = "Chat";
+    private static final String REPLIES_SECTION = "Replies";
+
+    private static final String MESSAGE_BOX_SECTION = "Message box";
+
+    private static final String HOME_SECTION = "Home";
 
     private static final String STORAGE_SECTION = "Storage";
 
@@ -236,6 +240,100 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
                 this.style.dp(CONTENT_BOTTOM_PADDING_DP));
 
+        LinearLayout replies = this.rows.card();
+        if (AppliedPatches.copyReplyAsMarkdown()) {
+            addSwitchRow(replies, COPY_MARKDOWN_ICON, PatchSettings.COPY_REPLY_AS_MARKDOWN,
+                    AppliedPatches.copyReplyAsMarkdownName(), AppliedPatches.copyReplyAsMarkdownDescription(),
+                    RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.copyReplyReasoning()) {
+            addSwitchRow(replies, COPY_REASONING_ICON, PatchSettings.COPY_REPLY_REASONING,
+                    AppliedPatches.copyReplyReasoningName(), AppliedPatches.copyReplyReasoningDescription(),
+                    RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.messageDetails()) {
+            addSwitchRow(replies, MESSAGE_DETAILS_ICON, PatchSettings.MESSAGE_DETAILS,
+                    AppliedPatches.messageDetailsName(), AppliedPatches.messageDetailsDescription(),
+                    RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.saveChatAsMarkdown()) {
+            addSwitchRow(replies, SAVE_MARKDOWN_ICON, PatchSettings.SAVE_CHAT_AS_MARKDOWN,
+                    AppliedPatches.saveChatAsMarkdownName(), AppliedPatches.saveChatAsMarkdownDescription(),
+                    RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.thinkingCodeCopy()) {
+            addSwitchRow(replies, THINKING_CODE_ICON, PatchSettings.THINKING_CODE_COPY,
+                    AppliedPatches.thinkingCodeCopyName(), AppliedPatches.thinkingCodeCopyDescription(),
+                    RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.autoContinue()) {
+            addSwitchRow(replies, AUTO_CONTINUE_ICON, PatchSettings.AUTO_CONTINUE, AppliedPatches.autoContinueName(),
+                    AppliedPatches.autoContinueDescription(), RestartPolicy.LIVE);
+        }
+        if (AppliedPatches.backgroundReplies()) {
+            addBackgroundRepliesRow(replies, this);
+        }
+        if (AppliedPatches.liftEditAndRegenerateLimits()) {
+            addSwitchRow(replies, MESSAGE_LIMITS_ICON, PatchSettings.LIFT_EDIT_AND_REGENERATE_LIMITS,
+                    AppliedPatches.liftEditAndRegenerateLimitsName(),
+                    AppliedPatches.liftEditAndRegenerateLimitsDescription(), RestartPolicy.REQUIRED);
+        }
+        if (AppliedPatches.chatBehaviorOptions()) {
+            addChatBehaviorRows(replies, this, this::refreshContent);
+        }
+        if (AppliedPatches.keywordRain()) {
+            addKeywordRainRow(replies, this, this::refreshContent);
+        }
+        LinearLayout messageBox = this.rows.card();
+        if (AppliedPatches.liftAttachmentLimits()) {
+            addAttachmentRows(messageBox, this, this::refreshContent);
+        }
+        if (AppliedPatches.attachLongPastedText()) {
+            addSwitchRow(messageBox, LONG_PASTE_ICON, PatchSettings.ATTACH_LONG_PASTED_TEXT,
+                    AppliedPatches.attachLongPastedTextName(), AppliedPatches.attachLongPastedTextDescription(),
+                    RestartPolicy.LIVE);
+        }
+        if (AppliedPatches.customInstructions()) {
+            addCustomInstructionsRow(messageBox, this, this::refreshContent);
+        }
+        if (AppliedPatches.removeAttachmentPromptSuggestions()) {
+            addSwitchRow(messageBox, ATTACHMENT_SUGGESTIONS_ICON, PatchSettings.REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS,
+                    AppliedPatches.removeAttachmentPromptSuggestionsName(),
+                    AppliedPatches.removeAttachmentPromptSuggestionsDescription(), RestartPolicy.LIVE);
+        }
+        if (AppliedPatches.removeModelSwitchSuggestions()) {
+            addSwitchRow(messageBox, MODEL_SUGGESTIONS_ICON, PatchSettings.REMOVE_MODEL_SWITCH_SUGGESTIONS,
+                    AppliedPatches.removeModelSwitchSuggestionsName(),
+                    AppliedPatches.removeModelSwitchSuggestionsDescription(), RestartPolicy.LIVE);
+        }
+        if (AppliedPatches.showExpertAndVisionModels()) {
+            addSwitchRow(messageBox, MODELS_ICON, PatchSettings.SHOW_EXPERT_AND_VISION_MODELS,
+                    AppliedPatches.showExpertAndVisionModelsName(),
+                    AppliedPatches.showExpertAndVisionModelsDescription(), RestartPolicy.REQUIRED);
+        }
+        LinearLayout home = this.rows.card();
+        if (AppliedPatches.standardHomeGreeting()) {
+            if (StandardGreetingOverride.isActive(AppliedPatches.customGreeting(),
+                    PatchSettings.text(PatchSettings.CUSTOM_GREETING))) {
+                this.rows.patchStates()
+                    .report(AppliedPatches.standardHomeGreetingName(),
+                            PatchSettings.isEnabled(PatchSettings.STANDARD_HOME_GREETING));
+            } else {
+                addSwitchRow(home, STANDARD_GREETING_ICON, PatchSettings.STANDARD_HOME_GREETING,
+                        AppliedPatches.standardHomeGreetingName(), AppliedPatches.standardHomeGreetingDescription(),
+                        RestartPolicy.REQUIRED);
+            }
+        }
+        if (AppliedPatches.customGreeting()) {
+            addCustomGreetingRow(home, this, this::refreshContent);
+        }
+        if (AppliedPatches.spinHomeWhale()) {
+            addWhaleRows(home, this, this::refreshContent);
+        }
+        if (AppliedPatches.swipeToOpenSettings()) {
+            addSwitchRow(home, SWIPE_ICON, PatchSettings.SWIPE_TO_SETTINGS, AppliedPatches.swipeToOpenSettingsName(),
+                    AppliedPatches.swipeToOpenSettingsDescription(), RestartPolicy.LIVE);
+        }
         LinearLayout appearance = this.rows.card();
         if (AppliedPatches.amoledTheme()) {
             addSwitchRow(appearance, APPEARANCE_ICON, PatchSettings.AMOLED_THEME, AppliedPatches.amoledThemeName(),
@@ -255,9 +353,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.chooseLauncherIcon()) {
             addLauncherIconRow(appearance, this, this::refreshContent);
         }
-        if (AppliedPatches.spinHomeWhale()) {
-            addWhaleRows(appearance, this, this::refreshContent);
-        }
         if (AppliedPatches.chatWallpaper()) {
             addChatWallpaperRows(appearance, this, this::refreshContent);
         }
@@ -270,97 +365,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     RestartPolicy.REQUIRED);
             addWaveSpeedRow(appearance, this, this::refreshContent);
         }
-        LinearLayout chat = this.rows.card();
-        if (AppliedPatches.removeModelSwitchSuggestions()) {
-            addSwitchRow(chat, MODEL_SUGGESTIONS_ICON, PatchSettings.REMOVE_MODEL_SWITCH_SUGGESTIONS,
-                    AppliedPatches.removeModelSwitchSuggestionsName(),
-                    AppliedPatches.removeModelSwitchSuggestionsDescription(), RestartPolicy.LIVE);
-        }
-        if (AppliedPatches.showExpertAndVisionModels()) {
-            addSwitchRow(chat, MODELS_ICON, PatchSettings.SHOW_EXPERT_AND_VISION_MODELS,
-                    AppliedPatches.showExpertAndVisionModelsName(),
-                    AppliedPatches.showExpertAndVisionModelsDescription(), RestartPolicy.REQUIRED);
-        }
-        if (AppliedPatches.thinkingCodeCopy()) {
-            addSwitchRow(chat, THINKING_CODE_ICON, PatchSettings.THINKING_CODE_COPY,
-                    AppliedPatches.thinkingCodeCopyName(), AppliedPatches.thinkingCodeCopyDescription(),
-                    RestartPolicy.REQUIRED);
-        }
-        if (AppliedPatches.standardHomeGreeting()) {
-            addSwitchRow(chat, STANDARD_GREETING_ICON, PatchSettings.STANDARD_HOME_GREETING,
-                    AppliedPatches.standardHomeGreetingName(), AppliedPatches.standardHomeGreetingDescription(),
-                    RestartPolicy.REQUIRED);
-        }
-        if (AppliedPatches.removeAttachmentPromptSuggestions()) {
-            addSwitchRow(chat, ATTACHMENT_SUGGESTIONS_ICON, PatchSettings.REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS,
-                    AppliedPatches.removeAttachmentPromptSuggestionsName(),
-                    AppliedPatches.removeAttachmentPromptSuggestionsDescription(), RestartPolicy.LIVE);
-        }
-        if (AppliedPatches.autoContinue()) {
-            addSwitchRow(chat, AUTO_CONTINUE_ICON, PatchSettings.AUTO_CONTINUE, AppliedPatches.autoContinueName(),
-                    AppliedPatches.autoContinueDescription(), RestartPolicy.LIVE);
-        }
-        if (AppliedPatches.attachLongPastedText()) {
-            addSwitchRow(chat, LONG_PASTE_ICON, PatchSettings.ATTACH_LONG_PASTED_TEXT,
-                    AppliedPatches.attachLongPastedTextName(), AppliedPatches.attachLongPastedTextDescription(),
-                    RestartPolicy.LIVE);
-        }
-        if (AppliedPatches.copyReplyAsMarkdown()) {
-            addSwitchRow(chat, COPY_MARKDOWN_ICON, PatchSettings.COPY_REPLY_AS_MARKDOWN,
-                    AppliedPatches.copyReplyAsMarkdownName(), AppliedPatches.copyReplyAsMarkdownDescription(),
-                    RestartPolicy.REQUIRED);
-        }
-        if (AppliedPatches.swipeToOpenSettings()) {
-            addSwitchRow(chat, SWIPE_ICON, PatchSettings.SWIPE_TO_SETTINGS, AppliedPatches.swipeToOpenSettingsName(),
-                    AppliedPatches.swipeToOpenSettingsDescription(), RestartPolicy.LIVE);
-        }
-        if (AppliedPatches.messageDetails()) {
-            addSwitchRow(chat, MESSAGE_DETAILS_ICON, PatchSettings.MESSAGE_DETAILS,
-                    AppliedPatches.messageDetailsName(), AppliedPatches.messageDetailsDescription(),
-                    RestartPolicy.REQUIRED);
-        }
-        if (AppliedPatches.copyReplyReasoning()) {
-            addSwitchRow(chat, COPY_REASONING_ICON, PatchSettings.COPY_REPLY_REASONING,
-                    AppliedPatches.copyReplyReasoningName(), AppliedPatches.copyReplyReasoningDescription(),
-                    RestartPolicy.REQUIRED);
-        }
-        if (AppliedPatches.liftEditAndRegenerateLimits()) {
-            addSwitchRow(chat, MESSAGE_LIMITS_ICON, PatchSettings.LIFT_EDIT_AND_REGENERATE_LIMITS,
-                    AppliedPatches.liftEditAndRegenerateLimitsName(),
-                    AppliedPatches.liftEditAndRegenerateLimitsDescription(), RestartPolicy.REQUIRED);
-        }
-        if (AppliedPatches.saveChatAsMarkdown()) {
-            addSwitchRow(chat, SAVE_MARKDOWN_ICON, PatchSettings.SAVE_CHAT_AS_MARKDOWN,
-                    AppliedPatches.saveChatAsMarkdownName(), AppliedPatches.saveChatAsMarkdownDescription(),
-                    RestartPolicy.REQUIRED);
-        }
-        if (AppliedPatches.customGreeting()) {
-            addCustomGreetingRow(chat, this, this::refreshContent);
-        }
-        if (AppliedPatches.chatBehaviorOptions()) {
-            addChatBehaviorRows(chat, this, this::refreshContent);
-        }
-        if (AppliedPatches.liftAttachmentLimits()) {
-            addAttachmentRows(chat, this, this::refreshContent);
-        }
-        if (AppliedPatches.keywordRain()) {
-            addKeywordRainRow(chat, this, this::refreshContent);
-        }
-        if (AppliedPatches.customInstructions()) {
-            addCustomInstructionsRow(chat, this, this::refreshContent);
-        }
         LinearLayout voice = this.rows.card();
         if (AppliedPatches.voiceRecordingTiming()) {
             addVoiceRows(voice, this, this::refreshContent);
-        }
-        int actionOnlyRows = 0;
-        if (AppliedPatches.chatStatistics()) {
-            addChatStatisticsRow(chat, this);
-            actionOnlyRows++;
-        }
-        if (AppliedPatches.exportChatBackup()) {
-            addChatBackupRow(chat, this);
-            actionOnlyRows++;
         }
         LinearLayout privacy = this.rows.card();
         if (AppliedPatches.disableRootChecks()) {
@@ -384,6 +391,15 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     RestartPolicy.LIVE);
         }
         LinearLayout storage = this.rows.card();
+        int actionOnlyRows = 0;
+        if (AppliedPatches.chatStatistics()) {
+            addChatStatisticsRow(storage, this);
+            actionOnlyRows++;
+        }
+        if (AppliedPatches.exportChatBackup()) {
+            addChatBackupRow(storage, this);
+            actionOnlyRows++;
+        }
         if (AppliedPatches.clearOldCachedImages()) {
             addCacheRow(storage, this, this::refreshContent);
         }
@@ -393,16 +409,21 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     AppliedPatches.pausePatchesAfterCrashName(), AppliedPatches.pausePatchesAfterCrashDescription(),
                     RestartPolicy.REQUIRED);
         }
-        addSection(column, CHAT_SECTION, chat);
-        addSection(column, VOICE_SECTION, voice);
+        LinearLayout[] cards = { replies, messageBox, home, appearance, voice, privacy, storage, updates, stability };
+        addSection(column, REPLIES_SECTION, replies);
+        addSection(column, MESSAGE_BOX_SECTION, messageBox);
+        addSection(column, HOME_SECTION, home);
         addSection(column, APPEARANCE_SECTION, appearance);
+        addSection(column, VOICE_SECTION, voice);
         addSection(column, PRIVACY_SECTION, privacy);
         addSection(column, STORAGE_SECTION, storage);
         addSection(column, UPDATES_SECTION, updates);
         addSection(column, STABILITY_SECTION, stability);
-        if (chat.getChildCount() + voice.getChildCount() + appearance.getChildCount() + privacy.getChildCount()
-                + storage.getChildCount() + updates.getChildCount() + stability.getChildCount() - actionOnlyRows
-                > 0) {
+        int shownRows = -actionOnlyRows;
+        for (LinearLayout card : cards) {
+            shownRows += card.getChildCount();
+        }
+        if (shownRows > 0) {
             column.addView(this.rows.resetButton(this::confirmReset));
         }
 
@@ -441,6 +462,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void addChatStatisticsRow(LinearLayout card, PatchesMenuScreen menu) {
+    }
+
+    private static void addBackgroundRepliesRow(LinearLayout card, PatchesMenuScreen menu) {
     }
 
     private static void addUserBubbleColorRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
@@ -530,7 +554,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected String restartMessage() {
-        return MenuStrings.text(this, "hx_deepseek_restart_message", "DeepSeek must restart to apply the change");
+        return MenuStrings.text(this, "hx_deepseek_restart_message", "%1$s must restart to apply the change",
+                getApplicationInfo().loadLabel(getPackageManager()));
     }
 
 }

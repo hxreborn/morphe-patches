@@ -22,6 +22,9 @@ package app.hxreborn.extension.tradingview.watchlist;
 
 import java.util.List;
 
+import app.hxreborn.extension.tradingview.PatchSettings;
+import app.hxreborn.extension.tradingview.settings.PatchSwitch;
+
 @SuppressWarnings("unused")
 public final class WatchlistBar {
 
@@ -41,7 +44,7 @@ public final class WatchlistBar {
     }
 
     public static boolean showsAddListChip() {
-        return paidPlan;
+        return paidPlan || !PatchSwitch.isOn(PatchSettings.HIDE_WATCHLIST_BAR);
     }
 
     public static void setChips(List<?> chips) {
@@ -57,7 +60,7 @@ public final class WatchlistBar {
     }
 
     public static boolean isBarHidden() {
-        return editing || !paidPlan && singleList;
+        return editing || !paidPlan && singleList && PatchSwitch.isOn(PatchSettings.HIDE_WATCHLIST_BAR);
     }
 
 }

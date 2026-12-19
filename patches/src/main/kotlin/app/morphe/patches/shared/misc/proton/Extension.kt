@@ -27,7 +27,6 @@ import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 
 internal const val PROTON_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/proton/"
-internal const val PROTON_SCOPE = "Proton"
 internal const val ACCENT_COLOR_CLASS = "${PROTON_EXTENSION_PACKAGE}accent/AccentColor;"
 internal const val AMOLED_THEME_CLASS = "${PROTON_EXTENSION_PACKAGE}theme/AmoledTheme;"
 internal const val MATERIAL_SWITCHES_CLASS = "${PROTON_EXTENSION_PACKAGE}materialswitch/MaterialSwitches;"

@@ -42,8 +42,6 @@ final class ClientIdentity {
 
     private static final String[] REQUIRED_FIELDS = { "package_name", "version_code", DEVICE_ID, "gaid" };
 
-    private static final int LOGGED_ID_LENGTH = 8;
-
     private final JSONObject fallback;
 
     private final SharedPreferences preferences;
@@ -87,9 +85,8 @@ final class ClientIdentity {
         if (this.preferences != null) {
             this.preferences.edit().putString(DEVICE_ID, this.deviceId).apply();
         }
-        Log.w(Logs.TAG,
-                "upgrade notice for " + ((rejected != null) ? "device id " + shown(rejected) : "the app's device id")
-                        + ", now sending " + shown(this.deviceId));
+        Log.w(Logs.TAG, "upgrade notice for " + ((rejected != null) ? "the sent device id" : "the app's device id")
+                + ", now sending a new one");
     }
 
     String rewrite(String clientInfo) {
@@ -97,7 +94,7 @@ final class ClientIdentity {
         try {
             info = new JSONObject(clientInfo);
         } catch (JSONException ex) {
-            Log.w(Logs.TAG, "client info not rewritten: " + ex.getMessage());
+            Log.w(Logs.TAG, "client info not rewritten");
             return clientInfo;
         }
         boolean changed = false;
@@ -114,10 +111,6 @@ final class ClientIdentity {
             }
         }
         return changed ? info.toString() : clientInfo;
-    }
-
-    private static String shown(String deviceId) {
-        return deviceId.substring(0, Math.min(deviceId.length(), LOGGED_ID_LENGTH));
     }
 
     private static void put(JSONObject info, String field, Object value) {

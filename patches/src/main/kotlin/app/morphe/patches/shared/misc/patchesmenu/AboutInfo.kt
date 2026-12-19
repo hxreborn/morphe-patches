@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.forwardStub
 import com.android.tools.smali.util.StringUtils.escapeString
 
@@ -30,6 +31,9 @@ private const val NOT_SUPPORTED = "NOT_SUPPORTED"
 private const val LINE_SEPARATOR = "\n"
 private const val FIELD_SEPARATOR = "\t"
 internal const val PATCHES_MENU_SCOPE = "Patches menu"
+private const val PEPPER_SCOPE = "Pepper"
+internal const val PROTON_SCOPE = "Proton"
+private const val REDREADER_SCOPE = "RedReader"
 
 internal fun supportStateOf(versionName: String, targets: List<AppTarget>): String {
     val target = targets.firstOrNull { it.version == versionName } ?: return NOT_SUPPORTED
@@ -93,11 +97,19 @@ internal fun changelogScopes(compatibility: Compatibility): List<String> {
     return listOf(appScope) + CHANGELOG_SCOPE_ALIASES[appScope].orEmpty()
 }
 
+internal val CHANGELOG_FAMILIES: Map<String, List<Compatibility>> = mapOf(
+    PEPPER_SCOPE to AppCompatibilities.PEPPER_APPS.toList(),
+    PROTON_SCOPE to AppCompatibilities.PROTON_APPS.toList(),
+    REDREADER_SCOPE to AppCompatibilities.REDREADER_APPS.toList(),
+)
+
+internal fun changelogFamily(packageName: String): String? =
+    CHANGELOG_FAMILIES.entries.firstOrNull { (_, members) -> members.any { it.packageName == packageName } }?.key
+
 internal fun familyScopes(family: String?) = listOfNotNull(SHARED_SCOPE, family)
 
 internal fun fillAboutInfo(
     compatibility: Compatibility,
-    family: String? = null,
     updateCheckEnabled: Boolean = true,
 ) {
     val name = compatibility.name.orEmpty()
@@ -114,19 +126,18 @@ internal fun fillAboutInfo(
     fill("targetVersion", newestSupportedVersion(compatibility.targets))
     fill("catalog", encodeCatalog(entries))
     fill("changelogScopes", encodeScopes(changelogScopes(compatibility)))
-    fill("familyScopes", encodeScopes(familyScopes(family)))
+    fill("familyScopes", encodeScopes(familyScopes(changelogFamily(packageName))))
     fill("familyPatchNames", encodeScopes(familyPatchNames(entries.map { it.first })))
     methods.single { it.name == "updateCheckEnabled" }.returnEarly(updateCheckEnabled)
 }
 
 internal fun addAboutRow(
     vararg compatibilities: Compatibility,
-    family: String? = null,
     updateCheckEnabled: Boolean = true,
 ) {
     val packageName = packageMetadata.packageName
     val compatibility = compatibilities.firstOrNull { it.packageName == packageName }
         ?: throw PatchException("No compatibility of ${compatibilities.map { it.name }} has package $packageName")
     forwardStub(MENU_ABOUT_ROWS_CLASS, ABOUT_ROWS_STUB, MENU_ABOUT_HOST_CLASS)
-    fillAboutInfo(compatibility, family, updateCheckEnabled)
+    fillAboutInfo(compatibility, updateCheckEnabled)
 }

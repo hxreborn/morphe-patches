@@ -7,6 +7,7 @@
  */
 package app.morphe.patches.viber.shared
 
+import app.morphe.patcher.InstructionLocation.MatchAfterAnywhere
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -30,20 +31,25 @@ internal fun preferenceFilters(key: String) = listOf(
     ),
 )
 
+internal fun sharedKeyPreferenceFilters(key: String) = listOf(
+    string(key),
+    methodCall(parameters = listOf("Ljava/lang/String;", "Z"), location = MatchAfterAnywhere()),
+    methodCall(parameters = listOf("Ljava/lang/String;", "Z"), location = MatchAfterAnywhere()),
+)
+
 internal fun List<Match>.redirectPreferences(keyOverride: String, defaultOverride: String) {
     groupBy { it.method }.forEach { (method, matches) ->
         val savedKey = method.implementation!!.registerCount
         val savedDefault = savedKey + 1
         val (expanded, parameterMoves) = method.addFreeRegisters(SAVED_REGISTERS)
-        matches.sortedByDescending { match ->
-            val (_, preferenceCall) = match.instructionMatches
-            preferenceCall.index
-        }.forEach { match ->
-            val (keyRead, preferenceCall) = match.instructionMatches
+        matches.flatMap { match ->
+            val keyRead = match.instructionMatches.first()
+            match.instructionMatches.drop(1).map { preferenceCall -> keyRead to preferenceCall }
+        }.sortedByDescending { (_, preferenceCall) -> preferenceCall.index }.forEach { (keyRead, preferenceCall) ->
             val keyRegister = (keyRead.instruction as OneRegisterInstruction).registerA
             val call = preferenceCall.instruction as FiveRegisterInstruction
             if (call.registerD != keyRegister) {
-                throw PatchException("The preference call in ${match.originalMethod} does not take the matched key")
+                throw PatchException("The preference call in ${matches.first().originalMethod} does not take the matched key")
             }
             val defaultRegister = call.registerE
             val callIndex = preferenceCall.index + parameterMoves

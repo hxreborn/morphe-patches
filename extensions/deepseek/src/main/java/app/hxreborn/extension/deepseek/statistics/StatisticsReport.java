@@ -44,7 +44,7 @@ final class StatisticsReport {
     }
 
     String progress() {
-        return text("hx_deepseek_statistics_reading", "Counting chats...");
+        return text("hx_deepseek_statistics_reading", "Counting chats");
     }
 
     String build(ChatStatistics statistics) {

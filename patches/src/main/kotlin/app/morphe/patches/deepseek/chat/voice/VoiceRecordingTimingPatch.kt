@@ -45,7 +45,7 @@ val voiceRecordingTimingPatch: Patch = patch(
         "A row for a setting the app version no longer has does nothing.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekVoiceExtensionPatch, patchesSettingsPatch)
 
     execute {

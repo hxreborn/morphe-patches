@@ -23,7 +23,7 @@ val showStandardHomeGreetingPatch: Patch = patch(
     description = "Shows the standard heading on the empty chat home instead of the rotating greetings.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekGreetingExtensionPatch, patchesSettingsPatch)
 
     execute {

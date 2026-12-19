@@ -27,6 +27,7 @@ import java.util.WeakHashMap;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -34,6 +35,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
@@ -135,7 +137,9 @@ public final class FloatingNavigationBar {
             container.addView(bar);
             return;
         }
+        final View systemButtonsBackground = addSystemButtonsBackground(container, bar.getBackground());
         final FloatingNavigationView glass = FloatingNavigationView.wrap(bar);
+        glass.setTag(systemButtonsBackground);
         final Context context = container.getContext();
         final int side = Dimensions.dp(context, SIDE_MARGIN_DP);
         final FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -167,12 +171,43 @@ public final class FloatingNavigationBar {
                 glass.setLayoutParams(margins);
             }
             reserveSpace(glass, activity.findViewById(contentId()));
+            if (glass.getTag() instanceof View systemButtonsBackground) {
+                resizeSystemButtonsBackground(systemButtonsBackground, systemButtonsHeight(glass, inset));
+            }
         }
         return 0;
     }
 
     public static int contentBottomMargin(int margin) {
         return isEnabled() ? 0 : margin;
+    }
+
+    private static View addSystemButtonsBackground(ViewGroup container, Drawable barBackground) {
+        final Drawable.ConstantState state = (barBackground != null) ? barBackground.getConstantState() : null;
+        if (state == null) {
+            return null;
+        }
+        final View background = new View(container.getContext());
+        background.setBackground(state.newDrawable(container.getResources()));
+        container.addView(background,
+                new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, Gravity.BOTTOM));
+        return background;
+    }
+
+    private static void resizeSystemButtonsBackground(View background, int height) {
+        final ViewGroup.LayoutParams params = background.getLayoutParams();
+        if (params.height != height) {
+            params.height = height;
+            background.setLayoutParams(params);
+        }
+    }
+
+    private static int systemButtonsHeight(View view, int inset) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return inset;
+        }
+        final WindowInsets insets = view.getRootWindowInsets();
+        return (insets != null && insets.getTappableElementInsets().bottom > 0) ? inset : 0;
     }
 
     private static void reserveSpace(View glass, View content) {

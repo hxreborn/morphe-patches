@@ -2,5 +2,7 @@ app/hxreborn/extension/deepseek/wallpaper/ChatWallpaper
 app/hxreborn/extension/deepseek/wallpaper/VisibilitySetting
 app/hxreborn/extension/deepseek/wallpaper/WallpaperFit
 app/hxreborn/extension/deepseek/wallpaper/WallpaperLayer
+app/hxreborn/extension/deepseek/wallpaper/WallpaperPreview
+app/hxreborn/extension/deepseek/wallpaper/WallpaperPreview$1
 app/hxreborn/extension/deepseek/wallpaper/WallpaperRows
 app/hxreborn/extension/deepseek/wallpaper/WallpaperStore

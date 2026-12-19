@@ -23,7 +23,7 @@ val liftEditAndRegenerateLimitsPatch: Patch = patch(
     description = "Removes the app cap on editing messages and regenerating replies. The server can still refuse.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekQuotaExtensionPatch, patchesSettingsPatch)
 
     execute {

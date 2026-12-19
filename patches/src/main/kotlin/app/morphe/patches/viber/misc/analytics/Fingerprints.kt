@@ -9,6 +9,8 @@ package app.morphe.patches.viber.misc.analytics
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.checkCast
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -16,6 +18,9 @@ import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+
+private const val DATA_SDK_CONFIG_CLASS =
+    "Lcom/viber/voip/core/cdranalytics/datasdk/config/DataSdkGbExperimentProvider\$SerializableModel;"
 
 internal object TrackerStateRefreshFingerprint : Fingerprint(
     filters = listOf(
@@ -55,6 +60,39 @@ internal object TrackerConsentFingerprint : Fingerprint(
         methodCall(opcode = Opcode.INVOKE_INTERFACE, parameters = listOf("Z"), returnType = "V"),
         methodCall(opcode = Opcode.INVOKE_INTERFACE, parameters = listOf(), returnType = "Z"),
         methodCall(opcode = Opcode.INVOKE_INTERFACE, parameters = listOf("Z"), returnType = "V"),
+    ),
+)
+
+internal object EventManifestFetchFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(
+            definingClass = "Lcom/viber/voip/core/dataproducer/manifest/ManifestsHolderImpl;",
+            name = "getMixpanelManifest",
+        ),
+    ),
+)
+
+internal object DataSdkOutputFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf("L"),
+    filters = listOf(
+        checkCast(DATA_SDK_CONFIG_CLASS),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = DATA_SDK_CONFIG_CLASS,
+            type = "Ljava/lang/Boolean;",
+            location = MatchAfterImmediately(),
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = DATA_SDK_CONFIG_CLASS,
+            type = "Ljava/lang/Boolean;",
+            location = MatchAfterImmediately(),
+        ),
     ),
 )
 

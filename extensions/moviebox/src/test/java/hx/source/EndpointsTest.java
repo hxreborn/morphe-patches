@@ -55,6 +55,13 @@ public final class EndpointsTest {
     }
 
     @Test
+    public void matchesOnlyTheUnversionedResourceListAsLegacy() {
+        Assertions.assertThat(Endpoints.isLegacyResourceList(API + "resource")).isTrue();
+        Assertions.assertThat(Endpoints.isLegacyResourceList(API + "resource/v2")).isFalse();
+        Assertions.assertThat(Endpoints.isLegacyResourceList(API + "resource-position")).isFalse();
+    }
+
+    @Test
     public void matchesResourcePositionsWithAnyOrNoVersion() {
         Assertions.assertThat(Endpoints.isResourcePosition(API + "resource-position")).isTrue();
         Assertions.assertThat(Endpoints.isResourcePosition(API + "resource-position/v2")).isTrue();

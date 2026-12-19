@@ -30,6 +30,7 @@ val gmsCoreSupportPatch: Patch = gmsCoreSupportPatchFor(
     playServicesCredentialProviderPatch,
     gmsCoreSupportMarkerPatch,
     default = true,
+    additionalCompatibilities = listOf(AppCompatibilities.DSEEK_ANY_VERSION),
     description = "Opens DeepSeek on phones without Google Play Services and signs in with Google through GmsCore. " +
         "Requires GmsCore to be installed.",
 )

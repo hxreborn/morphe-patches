@@ -121,6 +121,10 @@ enum AccentPreset {
         return this == MATERIAL_YOU;
     }
 
+    int swatchColor() {
+        return (int) recolor(AccentColors.LIGHT_SOLID);
+    }
+
     long recolor(long argb) {
         if (isStock()) {
             return argb;

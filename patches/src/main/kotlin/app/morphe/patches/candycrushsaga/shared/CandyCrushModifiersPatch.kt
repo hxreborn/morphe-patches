@@ -7,11 +7,8 @@
  */
 package app.morphe.patches.candycrushsaga.shared
 
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patches.candycrushsaga.misc.boosters.HttpResponseFingerprint
 import app.morphe.patches.candycrushsaga.misc.boosters.NativeHandleSetterFingerprint
@@ -20,19 +17,16 @@ import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
-import app.morphe.util.inputStreamFromBundledResource
 import com.android.tools.smali.dexlib2.Opcode
 import app.morphe.patches.shared.misc.extension.candycrushsagaGameModifiersExtensionPatch
 
+private const val MODIFIERS_LIBRARY = "libccsmodifiers.so"
 private const val MODIFIERS = "Lapp/hxreborn/extension/candycrushsaga/modifiers/GameModifiers;"
 
 private val addModifiersLibraryPatch = patch {
     dependsOn(candyCrushNativePatch)
     execute {
-        val build = candyCrushNativeBuild(packageMetadata.packageName)
-        val resource = inputStreamFromBundledResource(build.resourceDirectory, "libccsmodifiers.so")
-            ?: throw PatchException("Missing Candy Crush game modifier library")
-        resourceFile("lib/arm64-v8a/libccsmodifiers.so", copy = false).writeBytes(resource.use { it.readBytes() })
+        candyCrushNativeLibrary().addPayload(MODIFIERS_LIBRARY)
     }
 }
 

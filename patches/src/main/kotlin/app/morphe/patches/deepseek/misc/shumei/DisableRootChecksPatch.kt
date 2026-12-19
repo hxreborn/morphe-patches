@@ -28,7 +28,7 @@ val disableRootChecksPatch: Patch = patch(
     description = "Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekShumeiExtensionPatch, patchesSettingsPatch)
     availability(unselectedArm64StandardInstall)
 

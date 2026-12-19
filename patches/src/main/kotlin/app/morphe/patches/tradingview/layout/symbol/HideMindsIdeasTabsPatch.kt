@@ -37,8 +37,7 @@ private fun keepTabs(register: Int) =
 @Suppress("unused")
 val hideMindsIdeasTabsPatch: Patch = patch(
     name = "Hide Minds and Ideas tabs",
-    description = "Hides the Minds and Ideas tabs on symbol pages.",
-    default = false,
+    description = "Hides the Minds and Ideas tabs on symbol pages. Starts after you turn it on in the Patches menu.",
 ) {
     compatibleWith(AppCompatibilities.TRADINGVIEW)
     dependsOn(patchesSettingsPatch)

@@ -34,7 +34,7 @@ val showChatStatisticsPatch: Patch = patch(
         "Names each account by its email or masked phone number when known.",
     default = false,
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekStatisticsExtensionPatch, patchesSettingsPatch)
 
     execute {

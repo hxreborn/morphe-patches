@@ -52,7 +52,7 @@ public final class PromotionRewriter {
             }
             return changed ? root.toString() : body;
         } catch (JSONException ex) {
-            Log.w(Logs.TAG, "home feed not rewritten: " + ex.getMessage());
+            Log.w(Logs.TAG, "home feed not rewritten");
             return body;
         }
     }
@@ -66,7 +66,7 @@ public final class PromotionRewriter {
             root.put("data", JSONObject.NULL);
             return root.toString();
         } catch (JSONException ex) {
-            Log.w(Logs.TAG, "sku promotion not rewritten: " + ex.getMessage());
+            Log.w(Logs.TAG, "sku promotion not rewritten");
             return body;
         }
     }

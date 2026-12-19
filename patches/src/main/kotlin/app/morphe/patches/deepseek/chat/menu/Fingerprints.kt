@@ -13,9 +13,13 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+
+private const val SELECT_TEXT_CONSTRUCTOR_WINDOW = 6
 
 private const val MENU_PACKAGE = "com.deepseek.chat.ui.pages.chat.session.components.message_items.menu."
 
@@ -23,11 +27,6 @@ private fun menuItemsFilters(builder: String) = listOf(
     string("$MENU_PACKAGE$builder (ContextMenu.kt:", StringComparisonType.STARTS_WITH),
     methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("Ljava/util/List;")),
     opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
-    methodCall(
-        opcode = Opcode.INVOKE_STATIC,
-        parameters = listOf("Ljava/lang/Iterable;"),
-        location = MatchAfterImmediately(),
-    ),
 )
 
 private fun menuActionFilters(action: String) = listOf(
@@ -46,9 +45,13 @@ internal object UserMenuItemsFingerprint : Fingerprint(
 
 internal object SelectTextActionFingerprint : Fingerprint(
     isStatic = true,
-    filters = menuActionFilters("buildSelectTextAction") + listOf(
-        opcode(Opcode.NEW_INSTANCE),
-        methodCall(name = "<init>", opcode = Opcode.INVOKE_DIRECT_RANGE, location = MatchAfterWithin(8)),
+    filters = listOf(
+        resourceLiteral(ResourceType.STRING, "message_select_text"),
+        methodCall(
+            name = "<init>",
+            opcode = Opcode.INVOKE_DIRECT_RANGE,
+            location = MatchAfterWithin(SELECT_TEXT_CONSTRUCTOR_WINDOW),
+        ),
     ),
 )
 

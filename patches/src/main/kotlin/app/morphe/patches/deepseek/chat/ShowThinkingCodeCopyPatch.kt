@@ -41,7 +41,7 @@ val showThinkingCodeCopyPatch: Patch = patch(
     name = "Show copy button on code in reasoning",
     description = "Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section.",
 ) {
-    compatibleWith(AppCompatibilities.DEEPSEEK)
+    compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekChatExtensionPatch, patchesSettingsPatch)
 
     execute {

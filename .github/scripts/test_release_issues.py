@@ -28,8 +28,8 @@ class ReleaseIssues(unittest.TestCase):
         subprocess.run([*git, "add", "patches-list.json"], check=True)
         for tag, subject, body in (
             ("v1.0.0", "fix(Reader - Sync): restore sync", "Fixes #1\nCloses #6\nCloses #7"),
-            ("v2.0.0", "feat(Player - Skip ads): skip ads", "Closes #2\nFixes #3\nResolves #1300\nFixes example/other#5"),
-            ("v2.1.0-dev.1", "fix(Player): resume playback", "Fixes example/patches#4\nResolves #7"),
+            ("v2.0.0", "feat(Player - Skip ads): skip ads", "Closes #2\nFixes #3\nResolves #1300\nFixes example/other#5\nRefs #6\nRefs #2"),
+            ("v2.1.0-dev.1", "fix(Player): resume playback", "Fixes example/patches#4\nResolves #7\nReferences #5\nRef #3\nRefs #1300"),
         ):
             subprocess.run([*git, "commit", "-q", "--allow-empty", "-m", subject, "-m", body], check=True)
             subprocess.run([*git, "tag", tag], check=True)
@@ -85,7 +85,10 @@ class ReleaseIssues(unittest.TestCase):
         self.assertEqual([], self.commands)
         self.stable()
         self.assertEqual([("comment", 1), ("close", 1), ("edit", 1), ("comment", 2), ("close", 2),
-                          ("comment", 3), ("edit", 3)], self.commands)
+                          ("comment", 3), ("edit", 3), ("comment", 6)], self.commands)
+        self.assertEqual(["A change for this issue is available in the stable release "
+                          "[v2.0.0](https://github.com/example/patches/releases/tag/v2.0.0)."], self.comments[6])
+        self.assertEqual("OPEN", self.records[6]["state"])
         self.assertIn("[Skip ads](https://github.com/example/patches/blob/v2.0.0/PATCHES.md#player-skip-ads) for Player is",
                       self.comments[2][0])
         self.assertIn("Thanks for testing!", self.comments[1][0])
@@ -107,8 +110,14 @@ class ReleaseIssues(unittest.TestCase):
     def test_prerelease_comments_and_labels_without_closing(self):
         self.records[4]["labels"].remove(LABEL)
         release_issues.reconcile(REPO, "v2.0.0", "v2.1.0-dev.1", apply=True)
-        self.assertEqual([("comment", 4), ("edit", 4), ("comment", 7)], self.commands)
+        self.assertEqual([("comment", 4), ("edit", 4), ("comment", 5), ("comment", 7)], self.commands)
         self.assertIn("Please try it", self.comments[4][0])
+        self.assertEqual(["A change for this issue has been added in the pre-release "
+                          "[v2.1.0-dev.1](https://github.com/example/patches/releases/tag/v2.1.0-dev.1). "
+                          "Please try it and reply whether it works."], self.comments[5])
+        self.commands.clear()
+        release_issues.reconcile(REPO, "v2.0.0", "v2.1.0-dev.1", apply=True)
+        self.assertEqual([], self.commands)
 
     def test_keep_existing_release_notice_on_an_open_issue(self):
         self.comments[1].append("The fix has been added in the stable release [v2.0.0]"
@@ -124,6 +133,29 @@ class ReleaseIssues(unittest.TestCase):
                 body = release_issues.release_comment(issue, [], REPO, "v2.0.0")
                 self.assertEqual("Player `2.0` support" in body, "2.0" in title)
                 self.assertNotIn("3.0", body)
+
+    def test_release_notes_name_closing_and_referenced_issues(self):
+        script = """import { readFileSync } from 'node:fs'
+import { generateNotes } from '@semantic-release/release-notes-generator'
+const plugins = JSON.parse(readFileSync('.releaserc', 'utf8')).plugins
+const [, config] = plugins.find(entry => entry[0] === '@semantic-release/release-notes-generator')
+const messages = ['feat(Player - Skip ads): skip ads\\n\\nCloses #1', 'fix(Player): resume playback\\n\\nRefs #2',
+  'feat(Reader - Sync): restore sync\\n\\nFixes #3\\nReferences #4', 'fix(Reader): load feeds\\n\\nRefs other/repo#5']
+process.stdout.write(await generateNotes(config, {
+  commits: messages.map((message, index) => ({ hash: String(index).repeat(40), message })),
+  cwd: process.cwd(), env: {}, logger: { log() {} }, options: { repositoryUrl: 'https://github.com/example/patches' },
+  lastRelease: { gitTag: 'v1.0.0' }, nextRelease: { gitTag: 'v1.1.0', version: '1.1.0' },
+}))"""
+        notes = subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT, capture_output=True,
+                               text=True, check=True).stdout
+        issue = "[#{0}](https://github.com/example/patches/issues/{0})"
+        commit = "([{0}](https://github.com/example/patches/commit/{1}))"
+        self.assertIn(f"* **Player - Skip ads:** skip ads {commit.format('0' * 7, '0' * 40)}, closes {issue.format(1)}\n",
+                      notes)
+        self.assertIn(f"* **Player:** resume playback {commit.format('1' * 7, '1' * 40)}, refs {issue.format(2)}\n", notes)
+        self.assertIn(f"{commit.format('2' * 7, '2' * 40)}, closes {issue.format(3)}, refs {issue.format(4)}\n", notes)
+        self.assertIn(f"{commit.format('3' * 7, '3' * 40)}, refs [other/repo#5](https://github.com/other/repo/issues/5)\n",
+                      notes)
 
     def test_record_tag_before_later_plugins_fail(self):
         plugins = json.loads((ROOT / ".releaserc").read_text())["plugins"]

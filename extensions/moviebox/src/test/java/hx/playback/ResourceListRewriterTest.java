@@ -21,6 +21,7 @@
 package hx.playback;
 
 import hx.loopback.DashServer;
+import hx.testing.PrivateLogs;
 import org.assertj.core.api.Assertions;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -142,6 +143,16 @@ public final class ResourceListRewriterTest {
 
         // then
         Assertions.assertThat(rewritten).isSameAs(body);
+    }
+
+    @Test
+    public void keepsAListThatIsNotJsonOutOfTheLog() {
+        // when
+        String rewritten = ResourceListRewriter.rewrite(PrivateLogs.UNTERMINATED_JSON);
+
+        // then
+        Assertions.assertThat(rewritten).isEqualTo(PrivateLogs.UNTERMINATED_JSON);
+        PrivateLogs.assertWarnedWithoutContents("resource list not rewritten");
     }
 
 }

@@ -61,7 +61,11 @@ final class DirectFiles {
 
     private final MobileApi api;
 
+    private final LegacyResourceList legacyResourceList;
+
     private final UserUploads userUploads;
+
+    private final WebsiteFiles websiteFiles;
 
     private final Map<String, String> urls = new LruMap<>(RETENTION);
 
@@ -71,7 +75,13 @@ final class DirectFiles {
 
     DirectFiles(MobileApi api) {
         this.api = api;
+        this.legacyResourceList = new LegacyResourceList(api);
         this.userUploads = new UserUploads(api);
+        this.websiteFiles = new WebsiteFiles(api);
+    }
+
+    WebsiteFile knownWebsiteFile(String subjectId, int season, int episode, String fileName) {
+        return this.websiteFiles.knownFile(subjectId, season, episode, fileName);
     }
 
     String knownUrl(String resourceId) {
@@ -97,7 +107,7 @@ final class DirectFiles {
             url = fetchUrl(subjectId, resourceId, origin);
             length = url.isEmpty() ? -1 : RemoteFile.probeLength(url);
         } catch (IOException | JSONException | NumberFormatException ex) {
-            Log.w(Logs.TAG, "direct file " + resourceId + " not checked", ex);
+            Logs.warn("direct file " + resourceId + " not checked", ex);
             return null;
         }
         Log.i(Logs.TAG, "direct file " + resourceId + ": "
@@ -144,21 +154,18 @@ final class DirectFiles {
             JSONObject root = new JSONObject(playInfo);
             JSONObject data = root.getJSONObject("data");
             List<JSONObject> rows = rowsLongerThan(fetchEpisodeRows(subjectId, season, episode), longerThanSeconds);
-            if (tallerThanHeight != ANY_HEIGHT && !hasResolutionAbove(rows, tallerThanHeight)) {
-                Log.w(Logs.TAG, "play-info " + key + ": no direct file above " + tallerThanHeight + "p");
-                return null;
+            List<JSONObject> streams = (tallerThanHeight == ANY_HEIGHT
+                    || hasHeightAbove(rows, "resolution", tallerThanHeight)) ? directStreams(subjectId, rows, key)
+                            : new ArrayList<>();
+            if (!hasHeightAbove(streams, "resolutions", tallerThanHeight)) {
+                streams = rowsLongerThan(fetchWebsiteStreams(subjectId, season, episode, key), longerThanSeconds);
             }
-            List<JSONObject> streams = directStreams(subjectId, rows, key);
-            if (streams.isEmpty()) {
-                Log.w(Logs.TAG, "play-info " + key + ": no direct file");
+            if (!hasHeightAbove(streams, "resolutions", tallerThanHeight)) {
+                Log.w(Logs.TAG, "play-info " + key + ": no direct file"
+                        + ((tallerThanHeight != ANY_HEIGHT) ? " above " + tallerThanHeight + "p" : ""));
                 return null;
             }
             Collections.sort(streams, (a, b) -> Integer.compare(a.optInt("resolutions"), b.optInt("resolutions")));
-            if (tallerThanHeight != ANY_HEIGHT
-                    && streams.get(streams.size() - 1).optInt("resolutions") <= tallerThanHeight) {
-                Log.w(Logs.TAG, "play-info " + key + ": no direct file above " + tallerThanHeight + "p");
-                return null;
-            }
             String resolutions = joinResolutions(streams);
             data.put("streams", new JSONArray(streams));
             data.put("displayResolutions", resolutions);
@@ -166,7 +173,7 @@ final class DirectFiles {
                     + Uri.parse(streams.get(0).getString("url")).getHost());
             return root.toString();
         } catch (IOException | JSONException ex) {
-            Log.w(Logs.TAG, "play-info " + key + ": direct files not resolved", ex);
+            Logs.warn("play-info " + key + ": direct files not resolved", ex);
             return null;
         }
     }
@@ -187,7 +194,7 @@ final class DirectFiles {
             Log.i(Logs.TAG, "resource list " + subjectId + ": sized " + sized + " of " + lookups.size() + " items");
             return (sized > 0 || filled > 0) ? root.toString() : resourceList;
         } catch (JSONException | InterruptedException ex) {
-            Log.w(Logs.TAG, "resource list sizes not read: " + ex.getMessage());
+            Logs.warn("resource list sizes not read", ex);
             return resourceList;
         }
     }
@@ -250,6 +257,15 @@ final class DirectFiles {
         return longer;
     }
 
+    private List<JSONObject> fetchWebsiteStreams(String subjectId, int season, int episode, String key) {
+        try {
+            return this.websiteFiles.fetchStreams(subjectId, season, episode);
+        } catch (IOException | JSONException ex) {
+            Logs.warn("play-info " + key + ": website files not resolved", ex);
+            return Collections.emptyList();
+        }
+    }
+
     private List<JSONObject> directStreams(String subjectId, List<JSONObject> rows, String key) {
         List<JSONObject> streams = new ArrayList<>();
         for (int i = 0; i < rows.size(); i++) {
@@ -261,7 +277,7 @@ final class DirectFiles {
                     streams.add(streamOf(row, resourceId, url));
                 }
             } catch (IOException | JSONException ex) {
-                Log.w(Logs.TAG, "play-info " + key + ": direct file row " + i + " not resolved", ex);
+                Logs.warn("play-info " + key + ": direct file row " + i + " not resolved", ex);
             }
         }
         return streams;
@@ -329,7 +345,7 @@ final class DirectFiles {
             JSONArray list = fetchResourceListing(subjectId, season, episode, resolution).getJSONArray("list");
             addEpisodeRows(rows, list, season, episode, resolution);
         } catch (IOException | JSONException ex) {
-            Log.w(Logs.TAG, "resource list " + SignedResource.key(subjectId, season, episode) + " at " + resolution
+            Logs.warn("resource list " + SignedResource.key(subjectId, season, episode) + " at " + resolution
                     + "p not read", ex);
         }
     }
@@ -352,9 +368,9 @@ final class DirectFiles {
         }
     }
 
-    private static boolean hasResolutionAbove(List<JSONObject> rows, int height) {
-        for (JSONObject row : rows) {
-            if (row.optInt("resolution") > height) {
+    private static boolean hasHeightAbove(List<JSONObject> items, String heightField, int height) {
+        for (JSONObject item : items) {
+            if (item.optInt(heightField) > height) {
                 return true;
             }
         }
@@ -419,7 +435,7 @@ final class DirectFiles {
                     sized++;
                 }
             } catch (ExecutionException ex) {
-                Log.w(Logs.TAG, "resource list " + subjectId + ": direct file size not read", ex.getCause());
+                Logs.warn("resource list " + subjectId + ": direct file size not read", ex.getCause());
             }
         }
         return sized;
@@ -456,16 +472,30 @@ final class DirectFiles {
     }
 
     private int fillMissingLinks(String subjectId, List<JSONObject> rows) {
+        List<JSONObject> rowsWithoutLink = UserUploads.rowsWithoutLink(rows);
         try {
-            List<JSONObject> filled = this.userUploads.fillMissingLinks(subjectId, rows);
-            for (JSONObject row : filled) {
-                remember(row.getString("resourceId"), row.getString("resourceLink"), row.getLong("size"));
-            }
-            return filled.size();
+            this.legacyResourceList.fillMissingLinks(subjectId, rowsWithoutLink);
         } catch (IOException | JSONException ex) {
-            Log.w(Logs.TAG, "user uploads of " + subjectId + " not read", ex);
-            return 0;
+            Logs.warn("legacy resource list of " + subjectId + " not read", ex);
         }
+        try {
+            this.userUploads.fillMissingLinks(subjectId, rowsWithoutLink);
+        } catch (IOException | JSONException ex) {
+            Logs.warn("user uploads of " + subjectId + " not read", ex);
+        }
+        return rememberFilled(rowsWithoutLink);
+    }
+
+    private int rememberFilled(List<JSONObject> rows) {
+        int filled = 0;
+        for (JSONObject row : rows) {
+            String link = row.optString("resourceLink", "");
+            if (!link.isEmpty()) {
+                remember(row.optString("resourceId"), link, row.optLong("size"));
+                filled++;
+            }
+        }
+        return filled;
     }
 
     private static List<JSONObject> rowsOf(JSONArray list) {

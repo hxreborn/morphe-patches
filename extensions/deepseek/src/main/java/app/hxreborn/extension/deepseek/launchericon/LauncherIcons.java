@@ -23,6 +23,7 @@ package app.hxreborn.extension.deepseek.launchericon;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.graphics.drawable.Drawable;
 import android.util.Log;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
@@ -47,6 +48,17 @@ public final class LauncherIcons {
             states[index] = packageManager.getComponentEnabledSetting(component(context, icons[index]));
         }
         return selectedFrom(states);
+    }
+
+    static Drawable preview(Context context, LauncherIcon icon) {
+        PackageManager packageManager = context.getPackageManager();
+        try {
+            return packageManager.getActivityInfo(component(context, icon), PackageManager.MATCH_DISABLED_COMPONENTS)
+                .loadIcon(packageManager);
+        } catch (PackageManager.NameNotFoundException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Launcher icon preview lookup failed for " + icon.component, ex);
+            return null;
+        }
     }
 
     static boolean select(Context context, LauncherIcon target) {
