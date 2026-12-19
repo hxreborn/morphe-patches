@@ -28,13 +28,15 @@ final class AppliedPatches {
 
     static final String MATERIAL_YOU_ACCENT = "materialYouAccent";
 
+    static final String MARK_ALERTS_READ_ON_OPEN = "markAlertsReadOnOpen";
+
     private static final List<String> KEYS = Collections
         .unmodifiableList(Arrays.asList("amoledDarkTheme", "compactDealCards", "disableAnalytics",
                 "disableBrowsingHistory", "disableTrackingVendorStartup", "disableTrackingVendors", "enableDebugMenu",
                 "exactTimes", "filterDeals", "floatingNavigationBar", "keepEventIcon", "localKeywordAlerts",
-                "material3LoadingIndicator", "material3Switches", MATERIAL_YOU_ACCENT, "openDealLinksDirectly",
-                "randomizeHardwareId", "removeAds", "removeDealLinkIdentifiers", "showEventIcons",
-                "showPriceWithShipping", "skipConsentScreen", "startOnAlertsTab", "unlockTierIcons"));
+                MARK_ALERTS_READ_ON_OPEN, "material3LoadingIndicator", "material3Switches", MATERIAL_YOU_ACCENT,
+                "openDealLinksDirectly", "randomizeHardwareId", "removeAds", "removeDealLinkIdentifiers",
+                "showEventIcons", "showPriceWithShipping", "skipConsentScreen", "startOnAlertsTab", "unlockTierIcons"));
 
     private AppliedPatches() {
     }
