@@ -1,3 +1,10 @@
+## [1.108.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.6...v1.108.0-dev.7) (2026-12-19)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** offer every available download quality ([db4e4b0](https://github.com/hxreborn/morphe-patches/commit/db4e4b063ba6a2870b2feee005f1837755f4de15)), closes [#1582](https://github.com/hxreborn/morphe-patches/issues/1582)
+* **MovieBox TV - Fix quality selection:** play every available quality ([6d5cf70](https://github.com/hxreborn/morphe-patches/commit/6d5cf708190b014ef4230f1fb75982b302c4b1b6)), closes [#1597](https://github.com/hxreborn/morphe-patches/issues/1597)
+
 ## [1.108.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.5...v1.108.0-dev.6) (2026-12-19)
 
 ### Bug Fixes
