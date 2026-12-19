@@ -29,6 +29,7 @@ import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
+import android.net.Uri;
 import hx.dash.CdnCookies;
 import hx.dash.CdnFile;
 import hx.dash.DashFile;
@@ -73,6 +74,28 @@ public final class DashServerTest {
     public void stopServer() {
         this.server.close();
         this.fixture.close();
+    }
+
+    @Test
+    public void buildsLinksOnThePortTheServerBound() throws IOException {
+        // given
+        this.server.close();
+        DashServer other = DashServer.bind(new FixtureSource(), 0);
+        int linkPort;
+
+        // when
+        try {
+            linkPort = Uri.parse(DashServer.buildCdnUrl("77", 0, 0, CDN_FILE_NAME)).getPort();
+        } finally {
+            other.close();
+            this.server = DashServer.bind(new FixtureSource());
+            this.server.start();
+        }
+
+        // then
+        Assertions.assertThat(linkPort).isPositive().isNotEqualTo(DashServer.PORT);
+        Assertions.assertThat(Uri.parse(DashServer.buildCdnUrl("77", 0, 0, CDN_FILE_NAME)).getPort())
+            .isEqualTo(DashServer.PORT);
     }
 
     @Test
