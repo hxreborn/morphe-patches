@@ -130,6 +130,10 @@ public final class PatchSettings {
         return AppliedPatches.disableAiFeatures() && isEnabled(PatchSetting.DISABLE_AI_FEATURES.key);
     }
 
+    public static boolean compactChatGptReplies() {
+        return AppliedPatches.compactChatGptReplies() && isEnabled(PatchSetting.COMPACT_CHATGPT_REPLIES.key);
+    }
+
     public static boolean removeListGaps() {
         return AppliedPatches.removeListGaps() && isEnabled(PatchSetting.REMOVE_LIST_GAPS.key);
     }

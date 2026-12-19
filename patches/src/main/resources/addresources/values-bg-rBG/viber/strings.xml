@@ -14,10 +14,13 @@
   <string name="hx_viber_business_chats_failed">Бизнес чатовете не се заредиха. Опитай отново, след като отвориш Чатове</string>
   <string name="hx_viber_start_folder_empty">Отвори Чатове, за да се заредят папките, и опитай отново</string>
   <string name="hx_viber_show_chatgpt_reply">Покажи отговора</string>
+  <string name="hx_viber_expand_chatgpt_reply">Разгъни</string>
+  <string name="hx_viber_collapse_chatgpt_reply">Свий</string>
   <string name="hx_viber_edit_history_title">История на редакциите</string>
   <string name="hx_viber_edit_history_original">Оригинал</string>
   <string name="hx_viber_edit_history_edited">Редактирано</string>
   <string name="hx_viber_edit_history_earlier">По-ранна версия</string>
+  <string name="hx_patch_name_compact_chatgpt_replies">Компактни отговори на ChatGPT</string>
   <string name="hx_patch_name_disable_ai_features">Изключване на AI функциите</string>
   <string name="hx_patch_name_disable_analytics">Изключване на анализите</string>
   <string name="hx_patch_name_disable_update_prompts">Изключване на подканите за актуализация</string>
@@ -54,6 +57,7 @@
   <string name="hx_patch_name_spoof_signature">Подправяне на подписа</string>
   <string name="hx_patch_name_start_folder">Начална папка</string>
   <string name="hx_patch_name_unfiled_chats">Чатове извън папки</string>
+  <string name="hx_patch_description_compact_chatgpt_replies">Показва текстовите отговори на ChatGPT в чатовете като един ред с връзка Разгъни, която отваря отговора, цитираното съобщение и бутоните за оценка, всичко в обикновения балон за съобщения.</string>
   <string name="hx_patch_description_disable_ai_features">Премахва AI функциите, Днес 360° и вградения Превод, а отговорите на ChatGPT в чатовете скрива зад връзка Покажи отговора.</string>
   <string name="hx_patch_description_disable_analytics">Спира събирането и изпращането на данни за използване от собствената аналитика на Viber, Mixpanel, Adjust, Braze, Firebase, Crashlytics и Snap Kit и не позволява на Meta Audience Network да се стартира заедно с приложението.</string>
   <string name="hx_patch_description_disable_update_prompts">Спира диалога за актуализация от Google Play, предложените и задължителните диалози за надграждане и молбата за актуализация при връзки, които тази версия не може да отвори. Сървърите на Viber пак могат да спрат да обслужват стара версия.</string>

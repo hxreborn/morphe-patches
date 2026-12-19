@@ -41,7 +41,7 @@ public final class ChatGptReplies {
     }
 
     public static void collapse(TextView body, boolean mediaReply) {
-        if (mediaReply || !PatchSettings.disableAiFeatures()) {
+        if (mediaReply || !PatchSettings.disableAiFeatures() || PatchSettings.compactChatGptReplies()) {
             return;
         }
         CharSequence reply = body.getText();

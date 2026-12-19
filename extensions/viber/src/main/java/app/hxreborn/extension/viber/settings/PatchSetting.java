@@ -38,6 +38,7 @@ public enum PatchSetting {
     REMOVE_TYPING_PRIVACY_BANNER("Chats", "removeTypingPrivacyBanner", RestartPolicy.REQUIRED),
     REMOVE_LIST_GAPS("Chats", "removeListGaps", RestartPolicy.REQUIRED),
     DISABLE_AI_FEATURES("Chats", "Disable AI features", RestartPolicy.REQUIRED),
+    COMPACT_CHATGPT_REPLIES("Chats", "compactChatGptReplies", RestartPolicy.REQUIRED),
     SAVE_DISAPPEARING_MEDIA("Chats", "saveDisappearingMedia", RestartPolicy.LIVE),
     FILTER_BUSINESS_CHATS("Chats", "filterBusinessChats", RestartPolicy.REQUIRED),
     IGNORE_ACCENTS_IN_CONTACT_SEARCH("Chats", "ignoreAccentsInContactSearch", RestartPolicy.LIVE),
@@ -85,6 +86,7 @@ public enum PatchSetting {
             case CHAT_BACKUP_TO_FILE -> AppliedPatches.chatBackupToFileName();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemixName();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeaturesName();
+            case COMPACT_CHATGPT_REPLIES -> AppliedPatches.compactChatGptRepliesName();
             case START_FOLDER -> AppliedPatches.startFolderName();
             case UNFILED_CHATS -> AppliedPatches.unfiledChatsName();
             case RAISE_FOLDER_LIMIT -> AppliedPatches.raiseFolderLimitName();
@@ -130,6 +132,7 @@ public enum PatchSetting {
             case CHAT_BACKUP_TO_FILE -> AppliedPatches.chatBackupToFileDescription();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemixDescription();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeaturesDescription();
+            case COMPACT_CHATGPT_REPLIES -> AppliedPatches.compactChatGptRepliesDescription();
             case DISAPPEARING_MEDIA_PRIVACY -> AppliedPatches.disappearingMediaPrivacyDescription();
             case SAVE_DISAPPEARING_MEDIA -> AppliedPatches.saveDisappearingMediaDescription();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChatsDescription();
@@ -161,6 +164,7 @@ public enum PatchSetting {
             case CHAT_BACKUP_TO_FILE -> AppliedPatches.chatBackupToFile();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemix();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeatures();
+            case COMPACT_CHATGPT_REPLIES -> AppliedPatches.compactChatGptReplies();
             case START_FOLDER -> AppliedPatches.startFolder();
             case UNFILED_CHATS -> AppliedPatches.unfiledChats();
             case RAISE_FOLDER_LIMIT -> AppliedPatches.raiseFolderLimit();

@@ -97,7 +97,7 @@ public final class PatchesSettingsActivityTest {
 
         Assert.assertEquals(Arrays.asList("Remove chat payment actions", "Remove deleted message notices",
                 "Keep deleted messages", "Keep edit history", "Chat backup to file", "Hide image remix",
-                "Remove typing privacy banner", "Remove list gaps", "Disable AI features",
+                "Remove typing privacy banner", "Remove list gaps", "Disable AI features", "Compact ChatGPT replies",
                 "Injected disappearing media title", "Injected business name", "Ignore accents in contact search",
                 "Snooze chats forever", "Injected folder title", "Injected start folder title",
                 "Injected folder limit title", "Hide ads", "Injected promotions title", "Hide navigation buttons",
@@ -576,6 +576,21 @@ public final class PatchesSettingsActivityTest {
         @Implementation
         protected static String disableAiFeaturesDescription() {
             return "Injected disableAiFeatures description.";
+        }
+
+        @Implementation
+        protected static boolean compactChatGptReplies() {
+            return true;
+        }
+
+        @Implementation
+        protected static String compactChatGptRepliesName() {
+            return "Compact ChatGPT replies";
+        }
+
+        @Implementation
+        protected static String compactChatGptRepliesDescription() {
+            return "Injected compactChatGptReplies description.";
         }
 
         @Implementation

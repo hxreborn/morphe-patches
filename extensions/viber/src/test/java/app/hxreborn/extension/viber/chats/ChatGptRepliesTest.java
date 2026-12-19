@@ -47,6 +47,7 @@ public class ChatGptRepliesTest {
     @After
     public void resetSetting() {
         AiPreferencesTest.EnabledSettings.enabled = true;
+        AiPreferencesTest.EnabledSettings.compactReplies = false;
     }
 
     @Test
@@ -83,6 +84,14 @@ public class ChatGptRepliesTest {
         TextView body = body("Disabled setting reply");
         ChatGptReplies.collapse(body, false);
         Assert.assertEquals("Disabled setting reply", body.getText().toString());
+    }
+
+    @Test
+    public void leavesReplyWhenCompactRepliesOn() {
+        AiPreferencesTest.EnabledSettings.compactReplies = true;
+        TextView body = body("Compact reply");
+        ChatGptReplies.collapse(body, false);
+        Assert.assertEquals("Compact reply", body.getText().toString());
     }
 
     private static TextView body(String text) {

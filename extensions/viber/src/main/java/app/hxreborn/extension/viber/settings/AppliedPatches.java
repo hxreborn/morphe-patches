@@ -33,7 +33,7 @@ public final class AppliedPatches {
             "disableUpdatePrompts", "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport", "explainDriveErrors",
             "unlockViberPlus", "hidePolishMessage", "hideViberDating", "removeCallerIdPrompts", "removeLockedPlusItems",
             "floatingNavigationBar", "keepEditHistory", "fixDraftChatTime", "showWhoCalledInGroups",
-            "chatBackupToFile");
+            "chatBackupToFile", "compactChatGptReplies");
 
     private AppliedPatches() {
     }
@@ -64,6 +64,18 @@ public final class AppliedPatches {
 
     public static String disableAiFeaturesDescription() {
         return description("disableAiFeatures");
+    }
+
+    public static boolean compactChatGptReplies() {
+        return isApplied("compactChatGptReplies");
+    }
+
+    public static String compactChatGptRepliesName() {
+        return name("compactChatGptReplies");
+    }
+
+    public static String compactChatGptRepliesDescription() {
+        return description("compactChatGptReplies");
     }
 
     public static boolean removeChatPayments() {

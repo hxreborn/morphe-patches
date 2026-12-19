@@ -115,6 +115,7 @@ internal val patchesSettingsPatch = patch {
                 "remove_list_gaps" to "vertical_align_center",
                 "remove_typing_privacy_banner" to "keyboard",
                 "disable_ai_features" to "auto_awesome",
+                "compact_chatgpt_replies" to "unfold_less",
                 "hide_ads" to "ad_off", "hide_more_items" to "more_horiz",
                 "hide_navigation_buttons" to "bottom_navigation", "disable_analytics" to "shield",
                 "floating_navigation_bar" to "floating_navigation",
