@@ -21,10 +21,16 @@
 package hx.quality;
 
 import java.io.IOException;
+import java.net.InetAddress;
+import java.net.ServerSocket;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 import android.net.Uri;
 import hx.gateway.PlayInfoLookup;
+import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
 import hx.source.MovieBoxSource;
 import hx.testing.LocalCdn;
@@ -51,8 +57,8 @@ public final class TvPlayInfoTest {
     private static final String MANIFEST = "https://cdn.example.com/movie/index.mpd";
 
     private static final byte[] ORIGINAL = ("{\"code\":0,\"data\":{\"title\":\"Episode\","
-            + "\"resources\":[{\"resolution\":\"360p\",\"resourceId\":\"0\",\"url\":\"preview.mp4\"},"
-            + "{\"resolution\":\"1080p\",\"resourceId\":\"tv1080\",\"url\":\"preview.mp4\"}]}}")
+            + "\"resources\":[{\"resolution\":\"360p\",\"resourceId\":\"0\",\"url\":\"preview.mp4\",\"duration\":600},"
+            + "{\"resolution\":\"1080p\",\"resourceId\":\"tv1080\",\"url\":\"preview.mp4\",\"duration\":600}]}}")
         .getBytes(StandardCharsets.UTF_8);
 
     private static final byte[] ORIGINAL_WITHOUT_RESOURCES = "{\"code\":0,\"data\":{\"title\":\"Episode\"}}"
@@ -75,6 +81,10 @@ public final class TvPlayInfoTest {
     private static final String UPLOAD_DOWNLOADS = "/wefeed-mobile-bff/ugc/video/download";
 
     private static final long UPLOAD_SIZE = 2048L;
+
+    private static final String SUBJECT = "/wefeed-mobile-bff/subject-api/get";
+
+    private static final String WEBSITE_PLAY = "/wefeed-h5api-bff/subject/play";
 
     private LocalCdn server;
 
@@ -176,6 +186,130 @@ public final class TvPlayInfoTest {
     }
 
     @Test
+    public void keepsTheTvFilesAndFillsTheHeightsThatRepeatALowerFile() throws Exception {
+        // given
+        putEpisodeFiles(UPLOAD_SIZE);
+        byte[] original = tvPlayInfo(tvResource("360p", "tv/a.mp4", EPISODE_SECONDS),
+                tvResource("480p", "tv/b.mp4", EPISODE_SECONDS), tvResource("1080p", "tv/b.mp4", EPISODE_SECONDS));
+
+        // when
+        byte[] rewritten = rewriteLowStream(original, this.source);
+
+        // then
+        JSONArray resources = dataOf(rewritten).getJSONArray("resources");
+        Assertions.assertThat(urlsOf(resources)).containsExactly("tv/a.mp4", "tv/b.mp4", this.server.url("/1080.mp4"));
+        Assertions.assertThat(resources.getJSONObject(2).getString("resolution")).isEqualTo("1080p");
+    }
+
+    @Test
+    public void keepsARepeatedTvFileForAHeightNoOtherSourceHas() throws Exception {
+        // given
+        putEpisodeFiles(UPLOAD_SIZE);
+        byte[] original = tvPlayInfo(tvResource("480p", "tv/b.mp4", EPISODE_SECONDS),
+                tvResource("2160p", "tv/b.mp4", EPISODE_SECONDS));
+
+        // when
+        byte[] rewritten = rewriteLowStream(original, this.source);
+
+        // then
+        Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("resources")))
+            .containsExactly("tv/b.mp4", this.server.url("/1080.mp4"), "tv/b.mp4");
+    }
+
+    @Test
+    public void replacesAShortTvFileWithTheFullLengthDirectFile() throws Exception {
+        // given
+        putEpisodeFiles(UPLOAD_SIZE);
+        byte[] original = tvPlayInfo(tvResource("480p", "tv/preview.mp4", PREVIEW_SECONDS));
+
+        // when
+        byte[] rewritten = rewriteLowStream(original, this.source);
+
+        // then
+        Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("resources")))
+            .containsExactly(this.server.url("/480.mp4"), this.server.url("/1080.mp4"));
+    }
+
+    @Test
+    public void keepsATvFileWithoutADuration() throws Exception {
+        // given
+        putEpisodeFiles(UPLOAD_SIZE);
+        byte[] original = tvPlayInfo(new JSONObject().put("resolution", "480p").put("url", "tv/b.mp4"));
+
+        // when
+        byte[] rewritten = rewriteLowStream(original, this.source);
+
+        // then
+        Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("resources")))
+            .containsExactly("tv/b.mp4", this.server.url("/1080.mp4"));
+    }
+
+    @Test
+    public void skipsATvResourceWithANullUrl() throws Exception {
+        // given
+        putEpisodeFiles(UPLOAD_SIZE);
+        byte[] original = tvPlayInfo(new JSONObject().put("resolution", "480p")
+            .put("url", JSONObject.NULL)
+            .put("duration", EPISODE_SECONDS));
+
+        // when
+        byte[] rewritten = rewriteLowStream(original, this.source);
+
+        // then
+        Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("resources")))
+            .containsExactly(this.server.url("/480.mp4"), this.server.url("/1080.mp4"));
+    }
+
+    @Test
+    public void keepsTheDirectFilesBesideAnOversizedTvResolution() throws Exception {
+        // given
+        putEpisodeFiles(UPLOAD_SIZE);
+        byte[] original = tvPlayInfo(tvResource("2147483648p", "tv/b.mp4", EPISODE_SECONDS));
+
+        // when
+        byte[] rewritten = rewriteLowStream(original, this.source);
+
+        // then
+        Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("resources")))
+            .containsExactly(this.server.url("/480.mp4"), this.server.url("/1080.mp4"), "tv/b.mp4");
+    }
+
+    @Test
+    public void addsTheWebsiteHeightsAsLoopbackFiles() throws Exception {
+        // given
+        putEpisodeFiles(UPLOAD_SIZE);
+        putWebsite2160();
+
+        // when
+        byte[] rewritten = rewriteLowStream(ORIGINAL, this.source);
+
+        // then
+        JSONArray resources = dataOf(rewritten).getJSONArray("resources");
+        Assertions.assertThat(resources.getJSONObject(resources.length() - 1).getString("resolution"))
+            .isEqualTo("2160p");
+        Assertions
+            .assertThat(DashServer.isLoopbackUrl(resources.getJSONObject(resources.length() - 1).getString("url")))
+            .isTrue();
+    }
+
+    @Test
+    public void leavesTheWebsiteFilesOutWhenTheLoopbackPortIsTaken() throws Exception {
+        // given
+        putEpisodeFiles(UPLOAD_SIZE);
+        putWebsite2160();
+        byte[] rewritten;
+
+        // when
+        try (ServerSocket taken = new ServerSocket(TvPlayInfo.LOOPBACK_PORT, 1, InetAddress.getByName("127.0.0.1"))) {
+            rewritten = rewriteLowStream(ORIGINAL, TvPlayInfo.startLoopbackServer(this.source));
+        }
+
+        // then
+        Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("resources")))
+            .containsExactly(this.server.url("/480.mp4"), this.server.url("/1080.mp4"));
+    }
+
+    @Test
     public void keepsTheSignedLowStreamWhenNoUploadHasTheSameSize() throws Exception {
         // given
         putEpisodeFiles(UPLOAD_SIZE + 1);
@@ -247,6 +381,38 @@ public final class TvPlayInfoTest {
 
     private static JSONObject dataOf(byte[] rewritten) throws JSONException {
         return new JSONObject(new String(rewritten, StandardCharsets.UTF_8)).getJSONObject("data");
+    }
+
+    private static byte[] rewriteLowStream(byte[] original, MovieBoxSource source) {
+        return TvPlayInfo.rewrite(REQUEST, original,
+                (path, acceptance) -> signedPlayInfo(LOW_STREAM_PREFIX, EPISODE_SECONDS), source);
+    }
+
+    private static byte[] tvPlayInfo(JSONObject... resources) {
+        return ("{\"code\":0,\"data\":{\"title\":\"Episode\",\"resources\":" + new JSONArray(Arrays.asList(resources))
+                + "}}")
+            .getBytes(StandardCharsets.UTF_8);
+    }
+
+    private static JSONObject tvResource(String resolution, String url, int durationSeconds) throws JSONException {
+        return new JSONObject().put("resolution", resolution)
+            .put("resourceId", "tv" + resolution)
+            .put("url", url)
+            .put("duration", durationSeconds);
+    }
+
+    private static List<String> urlsOf(JSONArray resources) throws JSONException {
+        List<String> urls = new ArrayList<>();
+        for (int i = 0; i < resources.length(); i++) {
+            urls.add(resources.getJSONObject(i).getString("url"));
+        }
+        return urls;
+    }
+
+    private void putWebsite2160() {
+        put(SUBJECT, "{\"data\":{\"detailUrl\":\"" + this.server.url("/detail/a") + "\"}}");
+        put(WEBSITE_PLAY, "{\"data\":{\"streams\":[{\"id\":\"w4k\",\"url\":\"https://bcdnxw.example.com/2160.mp4\","
+                + "\"resolutions\":\"2160\",\"duration\":" + EPISODE_SECONDS + "}]}}");
     }
 
     private static String signedPlayInfo(String prefix, int durationSeconds) {
