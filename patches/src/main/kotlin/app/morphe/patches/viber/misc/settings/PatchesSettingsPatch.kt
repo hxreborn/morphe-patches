@@ -122,6 +122,7 @@ internal val patchesSettingsPatch = patch {
                 "unfiled_chats" to "folder_off",
                 "filter_business_chats" to "filter_alt",
                 "ignore_accents_in_contact_search" to "match_case",
+                "snooze_chats_forever" to "notifications_paused",
                 "select_business_chats" to "business_messages",
                 "remove_online_status_limit" to "visibility",
                 "hide_promotions" to "campaign",

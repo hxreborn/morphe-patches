@@ -29,9 +29,9 @@ public final class AppliedPatches {
             "removeChatPayments", "removeDeletedMessageNotices", "keepDeletedMessages", "hideImageRemix", "hideAds",
             "hidePromotions", "hideMoreItems", "hideNavigationButtons", "startFolder", "unfiledChats",
             "raiseFolderLimit", "disappearingMediaPrivacy", "saveDisappearingMedia", "filterBusinessChats",
-            "ignoreAccentsInContactSearch", "removeOnlineStatusLimit", "disableAnalytics", "disableUpdatePrompts",
-            "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport", "explainDriveErrors", "unlockViberPlus",
-            "hidePolishMessage", "hideViberDating", "removeCallerIdPrompts", "removeLockedPlusItems",
+            "ignoreAccentsInContactSearch", "snoozeChatsForever", "removeOnlineStatusLimit", "disableAnalytics",
+            "disableUpdatePrompts", "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport", "explainDriveErrors",
+            "unlockViberPlus", "hidePolishMessage", "hideViberDating", "removeCallerIdPrompts", "removeLockedPlusItems",
             "floatingNavigationBar", "keepEditHistory", "fixDraftChatTime", "showWhoCalledInGroups",
             "chatBackupToFile");
 
@@ -196,6 +196,18 @@ public final class AppliedPatches {
 
     public static String ignoreAccentsInContactSearchDescription() {
         return description("ignoreAccentsInContactSearch");
+    }
+
+    public static boolean snoozeChatsForever() {
+        return isApplied("snoozeChatsForever");
+    }
+
+    public static String snoozeChatsForeverName() {
+        return name("snoozeChatsForever");
+    }
+
+    public static String snoozeChatsForeverDescription() {
+        return description("snoozeChatsForever");
     }
 
     public static boolean removeOnlineStatusLimit() {

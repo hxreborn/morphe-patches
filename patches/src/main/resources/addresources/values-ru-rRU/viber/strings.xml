@@ -50,6 +50,7 @@
   <string name="hx_patch_name_remove_typing_privacy_banner">Убрать баннер скрытия набора</string>
   <string name="hx_patch_name_save_disappearing_media">Сохранять исчезающие медиа</string>
   <string name="hx_patch_name_show_who_called_in_groups">Показывать, кто звонил в группах</string>
+  <string name="hx_patch_name_snooze_chats_forever">Бессрочно отключать чаты</string>
   <string name="hx_patch_name_spoof_signature">Подмена подписи</string>
   <string name="hx_patch_name_start_folder">Стартовая папка</string>
   <string name="hx_patch_name_unfiled_chats">Чаты без папки</string>
@@ -85,6 +86,7 @@
   <string name="hx_patch_description_remove_typing_privacy_banner">Убирает рекламу скрытия набора сообщения.</string>
   <string name="hx_patch_description_save_disappearing_media">Показывает «Сохранить в галерею» для исчезающих фото и видео.</string>
   <string name="hx_patch_description_show_who_called_in_groups">Показывает имя звонившего под пропущенными и принятыми звонками в групповых чатах.</string>
+  <string name="hx_patch_description_snooze_chats_forever">Оставляет отключённые чаты внизу списка без оповещений, пока вы их не включите.</string>
   <string name="hx_patch_description_spoof_signature">Позволяет приложению отправлять и получать сообщения и получать push-токен.</string>
   <string name="hx_patch_description_start_folder">Открывает чаты в выбранной папке.</string>
   <string name="hx_patch_description_unfiled_chats">Добавляет вкладку для чатов, которые не входят в ваши папки.</string>
