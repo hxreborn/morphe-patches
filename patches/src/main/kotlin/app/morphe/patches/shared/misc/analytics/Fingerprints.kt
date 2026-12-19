@@ -9,6 +9,13 @@ package app.morphe.patches.shared.misc.analytics
 
 import app.morphe.patcher.Fingerprint
 
+internal object AdjustInitFingerprint : Fingerprint(
+    definingClass = "Lcom/adjust/sdk/Adjust;",
+    name = "initSdk",
+    returnType = "V",
+    parameters = listOf("Lcom/adjust/sdk/AdjustConfig;"),
+)
+
 internal object SetCrashlyticsCollectionEnabledFingerprint : Fingerprint(
     definingClass = "Lcom/google/firebase/crashlytics/FirebaseCrashlytics;",
     name = "setCrashlyticsCollectionEnabled",

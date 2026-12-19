@@ -18,13 +18,6 @@ internal const val USERCENTRICS_SESSION_PIXEL_EU = "https://app.eu.usercentrics.
 internal const val USERCENTRICS_EVENTS_ENDPOINT = "https://uct.service.usercentrics.eu"
 internal const val USERCENTRICS_EVENTS_ENDPOINT_EU = "https://uct.eu.usercentrics.eu"
 
-internal object AdjustInitFingerprint : Fingerprint(
-    definingClass = "Lcom/adjust/sdk/Adjust;",
-    name = "initSdk",
-    returnType = "V",
-    parameters = listOf("Lcom/adjust/sdk/AdjustConfig;"),
-)
-
 internal object AnalyticsReportFingerprint : Fingerprint(
     custom = { method, _ ->
         method.annotations.any { annotation ->
