@@ -7,14 +7,11 @@
  */
 package app.morphe.patches.shared.misc.pepper.layout
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 @Suppress("unused")
 val hideDealSuggestionsPatch: Patch = patch(
@@ -25,11 +22,7 @@ val hideDealSuggestionsPatch: Patch = patch(
     dependsOn(patchesSettingsPatch)
 
     execute {
-        DealSuggestionsSectionFingerprint.match().apply {
-            val gateIndex = instructionMatches.first().index
-            val gateRegister = method.getInstruction<OneRegisterInstruction>(gateIndex).registerA
-            method.addInstruction(gateIndex + 1, "const/4 v$gateRegister, 0x0")
-        }
+        DealSuggestionsSectionFingerprint.match().skipSection()
         markPatchApplied("hideDealSuggestions", hideDealSuggestionsPatch)
     }
 }
