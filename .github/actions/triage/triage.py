@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).parents[2] / "scripts"))
 from fields import (asks_for_additional_feature, asks_for_feature, code_span, contradicting_app, field, has_any, has_image, has_media,
                     is_placeholder, normalize, parse_fields, placeholder_answers, thin_answers, word_count)
 from versions import BUILD_TAG, compare, prerelease_words, same_variant
-from replies import APK_SOURCES, BROKEN_FORMS, CLOSED_FOOTER, bundle, closed, code_list, missing, supported_downloads
+from replies import APK_SOURCES, BROKEN_FORMS, CLOSED_FOOTER, LOG_GUIDE, bundle, closed, code_list, missing, supported_downloads
 
 MIN_WORDS = 3
 CLEAR_WORDS = 8
@@ -63,6 +63,11 @@ STRONG_REPORT = re.compile(
     r"|^[ \t]*Source:[ \t]*hxreborn|^[ \t]+at [\w$.<>]+\(|Fatal signal|SIG(?:SEGV|ABRT|BUS|ILL)|backtrace:"
     r"|user-attachments/files/"
     r"|https?://(?:www\.)?(?:pastebin\.com|gist\.github\.com|paste\.ee|hastebin\.com|dpaste\.org|rentry\.co)/\S+", re.M
+)
+LOG_ANSWER_WORDS = 25
+LOG_UNKNOWN = re.compile(
+    r"\bidk\b|\bdunno\b|\b(?:do|did)(?:\s*n['\u2019]?t|\s+not)\s+know\b|\bnot\s+sure\b|\bno\s+(?:idea|clue)\b"
+    r"|\bno\s+s[e\u00e9]\b|\bn[a\u00e3]o\s+sei\b|\bcan['\u2019]?t\b|\bcannot\b|\bunable\b|\bhow\s+(?:to|do|can|would)\b", re.I,
 )
 GLUED_LOG_HEADING = re.compile(rf"^(###[ \t]+(?:{'|'.join(map(re.escape, LOG_FIELDS))}))(?=[A-Z])", re.M)
 NOT_EVIDENCE_FIELDS = {normalize(name) for name in ("APK source", "APK source and type", "APK source and architecture",
@@ -271,6 +276,10 @@ if log_is_prose:
         "or the text Manager's Copy button gives."
     )
 
+log_unknown = (bool(log_text) and not report_attached and not has_image(log_text) and word_count(log_text) <= LOG_ANSWER_WORDS
+               and bool(LOG_UNKNOWN.search(log_text)))
+log_guide = f"To record a log, follow the [log guide]({LOG_GUIDE})." if log_unknown else ""
+
 feature_text = "\n".join(filter(None, (description, debug_log)))
 actual_behaviour = field(fields, "Actual behaviour")
 described_runtime_failure = not logs_required and bool(actual_behaviour) and not is_placeholder(actual_behaviour)
@@ -416,10 +425,14 @@ elif stock.startswith(OPTION_NOT_TRIED):
     )
     labels.append("needs info")
 
+if log_guide:
+    (flags if "Error logs" in answer_fields else notes).append(log_guide)
+
 if blockers:
     verdict = "close"
     labels = []
-    sections = [closed(compatibility + blockers + flags, CLOSED_FOOTER)]
+    guide = [log_guide] if log_guide and log_guide not in flags else []
+    sections = [closed(compatibility + blockers + flags + guide, CLOSED_FOOTER)]
 elif compatibility or flags or notes:
     verdict = "flag"
     sections = compatibility + notes + ([missing(flags)] if flags else [])

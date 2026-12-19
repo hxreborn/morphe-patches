@@ -23,6 +23,7 @@ def form_list(*templates):
     return "\n".join(f"- [{FORMS[t][0]}]({NEW_ISSUE}{t}.yml): {FORMS[t][1]}" for t in templates)
 
 
+LOG_GUIDE = f"https://github.com/{REPO}/blob/main/.github/SUPPORT.md#recording-a-log"
 BROKEN_FORMS = form_list("bug_report", "not_working")
 ALL_FORMS = form_list(*FORMS)
 APK_SOURCES = ("[APKMirror](https://www.apkmirror.com/), [APKPure](https://apkpure.com/), "
