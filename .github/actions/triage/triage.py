@@ -39,10 +39,18 @@ REPACKAGERS = ("softonic", "happymod", "apkmod", "apkmody", "modyolo", "moddroid
 
 MARKER = "<!-- triage-bot -->"
 
-MOVIEBOX_REPRODUCTION = (
-    "does this still happen after an hour, with another title, on another network or VPN location, and after "
-    "reopening the app? include the exact MovieBox and patches versions"
-)
+MOVIEBOX_REPRODUCTION = "\n  - ".join((
+    "MovieBox changes how its servers work every couple of weeks, and some changes only hit certain countries. "
+    "The more of this you include, the faster it gets fixed:",
+    "your country, and whether a VPN, proxy or Private DNS is on",
+    "the exact movie or episode (title, season and episode) and the quality you picked",
+    "streaming or downloading, and what you see (only 480p offered, stuck at 0%, the exact error)",
+    "whether it still happens a while later",
+    "whether it works with a VPN connected. Any VPN location works, it only tells us whether your region is affected",
+    "a screenshot of the quality picker or the download sheet",
+    "a LogFox log filtered on `hxreborn/moviebox`, recorded from opening the app until it fails",
+    "the exact MovieBox and patches versions",
+))
 
 REPORT = re.compile(
     r"Exception|Error|INSTALL_FAILED|Failed to match|Manager:|manager=|\(API \d+\)|^[ \t]+at \S"

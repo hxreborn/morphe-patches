@@ -686,8 +686,7 @@ class RealReports(unittest.TestCase):
         self.assertNotIn("untargeted version", result["labels"])
 
     def test_ask_only_new_moviebox_reports_to_recheck_transient_failures(self):
-        prompt = ("does this still happen after an hour, with another title, on another network or VPN location, "
-                  "and after reopening the app? include the exact MovieBox and patches versions")
+        prompt = "  - whether it works with a VPN connected. Any VPN location works"
         result = self.triage(MOVIEBOX_15_MINUTES_1074, action="opened")
         self.assertIn(prompt, result["comment"])
         self.assertNotIn(prompt, self.triage(MOVIEBOX_15_MINUTES_1074)["comment"])
