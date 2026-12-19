@@ -30,7 +30,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import android.util.Log;
-import hx.playback.ResourceListRewriter;
 import hx.util.Logs;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -57,12 +56,7 @@ final class UserUploads {
     }
 
     List<JSONObject> fillMissingLinks(String subjectId, List<JSONObject> rows) throws IOException, JSONException {
-        List<JSONObject> rowsWithoutLink = new ArrayList<>();
-        for (JSONObject row : rows) {
-            if (isMissingLink(row)) {
-                rowsWithoutLink.add(row);
-            }
-        }
+        List<JSONObject> rowsWithoutLink = rowsWithoutLink(rows);
         if (rowsWithoutLink.isEmpty()) {
             return Collections.emptyList();
         }
@@ -98,9 +92,18 @@ final class UserUploads {
         return upload;
     }
 
+    static List<JSONObject> rowsWithoutLink(List<JSONObject> rows) {
+        List<JSONObject> rowsWithoutLink = new ArrayList<>();
+        for (JSONObject row : rows) {
+            if (isMissingLink(row)) {
+                rowsWithoutLink.add(row);
+            }
+        }
+        return rowsWithoutLink;
+    }
+
     private static boolean isMissingLink(JSONObject row) {
-        return row.optString("resourceLink", "").isEmpty() && !ResourceListRewriter.hasResourceId(row)
-                && row.optLong("size") > 0;
+        return row.optString("resourceLink", "").isEmpty() && row.optLong("size") > 0;
     }
 
     private List<JSONObject> fillFromSingleUpload(String uploadId, List<JSONObject> rowsWithoutLink)

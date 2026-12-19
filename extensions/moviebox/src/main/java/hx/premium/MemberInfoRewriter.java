@@ -40,7 +40,7 @@ public final class MemberInfoRewriter {
             JSONObject root = new JSONObject(body);
             return JsonTree.rewriteObjects(root, MemberInfoRewriter::extendMembership) ? root.toString() : body;
         } catch (JSONException ex) {
-            Log.w(Logs.TAG, "member info not rewritten: " + ex.getMessage());
+            Log.w(Logs.TAG, "member info not rewritten");
             return body;
         }
     }

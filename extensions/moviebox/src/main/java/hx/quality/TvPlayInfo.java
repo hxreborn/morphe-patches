@@ -94,7 +94,7 @@ public final class TvPlayInfo {
             }
             return original.toString().getBytes(StandardCharsets.UTF_8);
         } catch (JSONException ex) {
-            Log.w(Logs.TAG, "TV playback response is invalid", ex);
+            Log.w(Logs.TAG, "TV playback response is invalid");
             return body;
         }
     }

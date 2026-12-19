@@ -38,6 +38,10 @@ public final class BuildTagInterceptor extends ChainInterceptor {
 
     private static final String DIRECT_FILE_CARRIER = "21403";
 
+    private static final String VERSION_CODE_FIELD = "version_code";
+
+    private static final int LEGACY_LIST_VERSION_CODE = 50020121;
+
     private static final long PEEKED_BYTES = 256 * 1024;
 
     private final BuildTag buildTag;
@@ -83,7 +87,8 @@ public final class BuildTagInterceptor extends ChainInterceptor {
     }
 
     private Object withStockCertificateTag(Object request) throws ReflectiveOperationException {
-        if (header(request, BuildTag.HEADER) == null && !Endpoints.isApi(path(request))) {
+        String path = path(request);
+        if (header(request, BuildTag.HEADER) == null && !Endpoints.isApi(path)) {
             return request;
         }
         String tag = this.buildTag.next();
@@ -92,8 +97,10 @@ public final class BuildTagInterceptor extends ChainInterceptor {
         String clientInfo = header(request, INFO_HEADER);
         if (clientInfo != null) {
             String rewritten = this.clientIdentity.rewrite(clientInfo);
-            if (isDirectFileLookup(request)) {
-                rewritten = withDirectFileCarrier(rewritten);
+            if (Endpoints.isResourcePosition(path)) {
+                rewritten = withField(rewritten, CARRIER_FIELD, DIRECT_FILE_CARRIER);
+            } else if (Endpoints.isLegacyResourceList(path)) {
+                rewritten = withField(rewritten, VERSION_CODE_FIELD, LEGACY_LIST_VERSION_CODE);
             }
             setHeader(builder, INFO_HEADER, BuildTag.addTo(rewritten, tag));
         }
@@ -101,23 +108,20 @@ public final class BuildTagInterceptor extends ChainInterceptor {
     }
 
     private static boolean carriesUpgradeNotice(Object request, Object response) throws ReflectiveOperationException {
-        if (header(request, INFO_HEADER) == null || !Endpoints.limitsStreamsByLocation(path(request))
-                || Reflect.call(response, "body") == null) {
+        String path = path(request);
+        if (header(request, INFO_HEADER) == null || !Endpoints.limitsStreamsByLocation(path)
+                || Endpoints.isLegacyResourceList(path) || Reflect.call(response, "body") == null) {
             return false;
         }
         Object peeked = Reflect.call(response, "peekBody", new Class<?>[] { long.class }, PEEKED_BYTES);
         return Endpoints.carriesUpgradeNotice((String) Reflect.call(peeked, "string"));
     }
 
-    private static boolean isDirectFileLookup(Object request) throws ReflectiveOperationException {
-        return Endpoints.isResourcePosition(path(request));
-    }
-
-    private static String withDirectFileCarrier(String clientInfo) {
+    private static String withField(String clientInfo, String field, Object value) {
         try {
-            return new JSONObject(clientInfo).put(CARRIER_FIELD, DIRECT_FILE_CARRIER).toString();
+            return new JSONObject(clientInfo).put(field, value).toString();
         } catch (JSONException ex) {
-            Log.w(Logs.TAG, "direct file lookup carrier not set: " + ex.getMessage());
+            Log.w(Logs.TAG, "client info " + field + " not set");
             return clientInfo;
         }
     }

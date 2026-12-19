@@ -97,4 +97,15 @@ public final class MovieBoxSourceTest {
         Assertions.assertThat(failure).isInstanceOf(DashServer.UnavailableException.class);
     }
 
+    @Test
+    public void refusesAnMp4OutsideTheWebsiteFilesBesideTheSignedManifest() {
+        // when
+        Throwable failure = Assertions.catchThrowable(() -> this.source.openCdnFile("77", 1, 2, "movie.mp4", 0));
+
+        // then
+        Assertions.assertThat(failure)
+            .isInstanceOf(IOException.class)
+            .hasMessageContaining("no website file movie.mp4");
+    }
+
 }

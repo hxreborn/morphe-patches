@@ -21,6 +21,7 @@
 package hx.playback;
 
 import hx.loopback.DashServer;
+import hx.testing.PrivateLogs;
 import org.assertj.core.api.Assertions;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -47,6 +48,20 @@ public final class ResourceListRewriterTest {
         JSONObject item = new JSONObject(rewritten).getJSONObject("data").getJSONArray("list").getJSONObject(0);
         Assertions.assertThat(item.getString("resourceLink"))
             .isEqualTo(DashServer.buildUrl("77", 1, 2, 720, "https://origin.example.com/a.mp4", 500, "r1"));
+    }
+
+    @Test
+    public void keepsAnItemThatTheLoopbackAlreadyServes() {
+        // given
+        String body = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":1,\"ep\":2,\"resolution\":1080,"
+                + "\"resourceId\":\"w1\",\"size\":\"500\",\"resourceLink\":\""
+                + DashServer.buildCdnUrl("77", 1, 2, "web1080.mp4") + "\"}]}}";
+
+        // when
+        String rewritten = ResourceListRewriter.rewrite(body);
+
+        // then
+        Assertions.assertThat(rewritten).isEqualTo(body);
     }
 
     @Test
@@ -142,6 +157,16 @@ public final class ResourceListRewriterTest {
 
         // then
         Assertions.assertThat(rewritten).isSameAs(body);
+    }
+
+    @Test
+    public void keepsAListThatIsNotJsonOutOfTheLog() {
+        // when
+        String rewritten = ResourceListRewriter.rewrite(PrivateLogs.UNTERMINATED_JSON);
+
+        // then
+        Assertions.assertThat(rewritten).isEqualTo(PrivateLogs.UNTERMINATED_JSON);
+        PrivateLogs.assertWarnedWithoutContents("resource list not rewritten");
     }
 
 }

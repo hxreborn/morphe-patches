@@ -100,7 +100,7 @@ public final class BuildTag {
         try {
             return new JSONObject(clientInfo).put(HEADER, tag).toString();
         } catch (JSONException ex) {
-            Log.w(Logs.TAG, "client info not tagged: " + ex.getMessage());
+            Log.w(Logs.TAG, "client info not tagged");
             return clientInfo;
         }
     }

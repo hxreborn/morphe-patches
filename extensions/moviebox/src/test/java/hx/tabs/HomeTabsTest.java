@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 
+import hx.testing.PrivateLogs;
 import org.assertj.core.api.Assertions;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -78,10 +79,12 @@ public final class HomeTabsTest {
     @Test
     public void keepsAResponseThatIsNotJson() {
         // when
-        String rewritten = HomeTabs.withoutTabs("nope", new HashSet<>(Collections.singletonList("live")));
+        String rewritten = HomeTabs.withoutTabs(PrivateLogs.UNTERMINATED_JSON,
+                new HashSet<>(Collections.singletonList("live")));
 
         // then
-        Assertions.assertThat(rewritten).isEqualTo("nope");
+        Assertions.assertThat(rewritten).isEqualTo(PrivateLogs.UNTERMINATED_JSON);
+        PrivateLogs.assertWarnedWithoutContents("app tabs not rewritten");
     }
 
 }
