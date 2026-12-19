@@ -8,6 +8,22 @@
 package app.morphe.patches.shared.misc.analytics
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.string
+
+private const val COMSCORE_ANALYTICS = "Lcom/comscore/Analytics;"
+
+internal object ComScoreStartFingerprint : Fingerprint(
+    definingClass = COMSCORE_ANALYTICS,
+    returnType = "V",
+    filters = listOf(methodCall(definingClass = COMSCORE_ANALYTICS, name = "startNative")),
+)
+
+internal object BranchKeyFingerprint : Fingerprint(
+    returnType = "Ljava/lang/String;",
+    parameters = listOf("Landroid/content/Context;"),
+    filters = listOf(string("Reading branch key from available sources...")),
+)
 
 internal object AdjustInitFingerprint : Fingerprint(
     definingClass = "Lcom/adjust/sdk/Adjust;",

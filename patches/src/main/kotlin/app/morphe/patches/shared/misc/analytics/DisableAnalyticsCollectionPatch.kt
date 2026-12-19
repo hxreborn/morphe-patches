@@ -72,3 +72,15 @@ val disableAdjustPatch = patch {
         AdjustInitFingerprint.method.returnEarly()
     }
 }
+
+val disableComScorePatch = patch {
+    execute {
+        ComScoreStartFingerprint.method.returnEarly()
+    }
+}
+
+val disableBranchPatch = patch {
+    execute {
+        BranchKeyFingerprint.method.returnEarly(null)
+    }
+}
