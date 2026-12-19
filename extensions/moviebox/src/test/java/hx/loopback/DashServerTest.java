@@ -66,7 +66,7 @@ public final class DashServerTest {
         this.fixture = new DashFixture();
         this.file = this.fixture.open();
         this.fixture.cdn.put("/" + CDN_FILE_NAME, CDN_FILE);
-        this.server = DashServer.bind(new FixtureSource());
+        this.server = DashServer.bind(new FixtureSource(), 0);
         this.server.start();
     }
 
@@ -78,24 +78,12 @@ public final class DashServerTest {
 
     @Test
     public void buildsLinksOnThePortTheServerBound() throws IOException {
-        // given
-        this.server.close();
-        DashServer other = DashServer.bind(new FixtureSource(), 0);
-        int linkPort;
-
         // when
-        try {
-            linkPort = Uri.parse(DashServer.buildCdnUrl("77", 0, 0, CDN_FILE_NAME)).getPort();
-        } finally {
-            other.close();
-            this.server = DashServer.bind(new FixtureSource());
-            this.server.start();
-        }
+        byte[] response = send("HEAD");
 
         // then
-        Assertions.assertThat(linkPort).isPositive().isNotEqualTo(DashServer.PORT);
-        Assertions.assertThat(Uri.parse(DashServer.buildCdnUrl("77", 0, 0, CDN_FILE_NAME)).getPort())
-            .isEqualTo(DashServer.PORT);
+        Assertions.assertThat(linkPort()).isPositive().isNotEqualTo(DashServer.PORT);
+        Assertions.assertThat(head(response).startsWith("HTTP/1.1 200 OK")).isTrue();
     }
 
     @Test
@@ -162,7 +150,12 @@ public final class DashServerTest {
     }
 
     private static String cdnTarget() {
-        return DashServer.buildCdnUrl("77", 0, 0, CDN_FILE_NAME).substring("http://127.0.0.1:47291".length());
+        String url = DashServer.buildCdnUrl("77", 0, 0, CDN_FILE_NAME);
+        return url.substring(url.indexOf('/', "http://".length()));
+    }
+
+    private static int linkPort() {
+        return Uri.parse(DashServer.buildCdnUrl("77", 0, 0, CDN_FILE_NAME)).getPort();
     }
 
     private byte[] send(String method) throws IOException {
@@ -174,7 +167,7 @@ public final class DashServerTest {
     }
 
     private byte[] send(String method, String target, String headers) throws IOException {
-        try (Socket socket = new Socket(InetAddress.getLoopbackAddress(), DashServer.PORT)) {
+        try (Socket socket = new Socket(InetAddress.getLoopbackAddress(), linkPort())) {
             OutputStream out = socket.getOutputStream();
             out.write((method + " " + target + " HTTP/1.1\r\nHost: x\r\n" + headers + "Connection: close\r\n\r\n")
                 .getBytes(StandardCharsets.ISO_8859_1));

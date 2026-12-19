@@ -43,7 +43,7 @@ public final class LoopbackRequestTest {
         String url = DashServer.buildUrl("7700000000000000001", 2, 5, 1080, ORIGIN, 4096, "res-1");
 
         // when
-        LoopbackRequest request = LoopbackRequest.parse(get(url.substring("http://127.0.0.1:47291".length())));
+        LoopbackRequest request = LoopbackRequest.parse(get(targetOf(url)));
 
         // then
         Assertions.assertThat(request.subjectId).isEqualTo("7700000000000000001");
@@ -61,7 +61,7 @@ public final class LoopbackRequestTest {
         String url = DashServer.buildUrl("77", 0, 0, 720, ORIGIN, 0, null);
 
         // when
-        LoopbackRequest request = LoopbackRequest.parse(get(url.substring("http://127.0.0.1:47291".length())));
+        LoopbackRequest request = LoopbackRequest.parse(get(targetOf(url)));
 
         // then
         Assertions.assertThat(request.resourceId).isNull();
@@ -134,7 +134,7 @@ public final class LoopbackRequestTest {
         String url = DashServer.buildCdnUrl("77", 1, 3, "chunk-stream0-00042.m4s");
 
         // when
-        LoopbackRequest request = LoopbackRequest.parse(get(url.substring("http://127.0.0.1:47291".length())));
+        LoopbackRequest request = LoopbackRequest.parse(get(targetOf(url)));
 
         // then
         Assertions.assertThat(request.subjectId).isEqualTo("77");
@@ -228,6 +228,10 @@ public final class LoopbackRequestTest {
 
     private static String get(String target) {
         return "GET " + target + " HTTP/1.1\r\nHost: 127.0.0.1";
+    }
+
+    private static String targetOf(String url) {
+        return url.substring(url.indexOf('/', "http://".length()));
     }
 
 }
