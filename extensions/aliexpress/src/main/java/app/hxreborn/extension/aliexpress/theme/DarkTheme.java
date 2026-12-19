@@ -126,6 +126,12 @@ public final class DarkTheme {
         dimBar(image, TemplateNodes.hasLightSurface(node));
     }
 
+    public static void dimAccountBackdrop(ImageView backdrop) {
+        if (darkScreensActive()) {
+            backdrop.setColorFilter(DarkColors.pageSurface(), PorterDuff.Mode.MULTIPLY);
+        }
+    }
+
     private static void dimBar(View image, boolean onLightSurface) {
         if (templatesNeedNightColors() && onLightSurface && image instanceof ImageView
                 && isBar(image.getLayoutParams())) {
