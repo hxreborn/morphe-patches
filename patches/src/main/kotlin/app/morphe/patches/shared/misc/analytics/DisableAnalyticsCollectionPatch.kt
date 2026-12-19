@@ -9,6 +9,7 @@ package app.morphe.patches.shared.misc.analytics
 
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.util.asSequence
 import org.w3c.dom.Document
 import org.w3c.dom.Element
@@ -63,5 +64,11 @@ val disableFirebaseSessionsPatch = patch {
         document("AndroidManifest.xml").use { document ->
             document.putApplicationMetaData("firebase_sessions_enabled", "false")
         }
+    }
+}
+
+val disableAdjustPatch = patch {
+    execute {
+        AdjustInitFingerprint.method.returnEarly()
     }
 }
