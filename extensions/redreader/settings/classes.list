@@ -1,5 +1,5 @@
 app/hxreborn/extension/redreader/filter/FilterRules
-app/hxreborn/extension/redreader/filter/FilterRules$Field
+app/hxreborn/extension/redreader/filter/FilterField
 app/hxreborn/extension/redreader/PatchSettings
 app/hxreborn/extension/redreader/settings/PatchesSettingsActivity
 app/hxreborn/extension/redreader/filter/PostFilter

@@ -20,73 +20,138 @@
  */
 package app.hxreborn.extension.redreader.filter;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 import org.junit.Test;
 
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 
 public class FilterRulesTest {
 
+    private static FilterRules rules(FilterField field, String text) {
+        Map<FilterField, String> map = new EnumMap<>(FilterField.class);
+        map.put(field, text);
+        return new FilterRules(map);
+    }
+
+    private static Map<FilterField, String> post(String title, String subreddit, String flair) {
+        Map<FilterField, String> post = new EnumMap<>(FilterField.class);
+        post.put(FilterField.TITLE, title);
+        post.put(FilterField.SUBREDDIT, subreddit);
+        post.put(FilterField.FLAIR, flair);
+        return post;
+    }
+
+    private static Map<FilterField, String> post(String author, String domain) {
+        Map<FilterField, String> post = new EnumMap<>(FilterField.class);
+        post.put(FilterField.AUTHOR, author);
+        post.put(FilterField.DOMAIN, domain);
+        return post;
+    }
+
     @Test
     public void matchTitleKeywordsIgnoringCase() {
-        FilterRules rules = new FilterRules("spoiler\npolitics", "", "");
-        assertTrue(rules.matches("Contains a SPOILER", "pics", null));
-        assertTrue(rules.matches("Politics today", "pics", null));
-        assertFalse(rules.matches("A landscape", "pics", null));
+        FilterRules rules = rules(FilterField.TITLE, "spoiler\npolitics");
+        assertTrue(rules.matches(post("Contains a SPOILER", "pics", null)));
+        assertTrue(rules.matches(post("Politics today", "pics", null)));
+        assertFalse(rules.matches(post("A landscape", "pics", null)));
     }
 
     @Test
     public void matchSubredditNamesExactly() {
-        FilterRules rules = new FilterRules("", "news", "");
-        assertTrue(rules.matches("Title", "NEWS", null));
-        assertFalse(rules.matches("Title", "worldnews", null));
+        FilterRules rules = rules(FilterField.SUBREDDIT, "news");
+        assertTrue(rules.matches(post("Title", "NEWS", null)));
+        assertFalse(rules.matches(post("Title", "worldnews", null)));
     }
 
     @Test
     public void matchSubredditRegularExpressions() {
-        FilterRules rules = new FilterRules("", "/^(world)?news$/", "");
-        assertTrue(rules.matches("Title", "WorldNews", null));
-        assertFalse(rules.matches("Title", "newsroom", null));
+        FilterRules rules = rules(FilterField.SUBREDDIT, "/^(world)?news$/");
+        assertTrue(rules.matches(post("Title", "WorldNews", null)));
+        assertFalse(rules.matches(post("Title", "newsroom", null)));
     }
 
     @Test
     public void matchPostFlairWithoutMatchingTitle() {
-        FilterRules rules = new FilterRules("", "", "spoiler");
-        assertTrue(rules.matches("Title", "pics", "Possible SPOILERS"));
-        assertFalse(rules.matches("spoiler", "pics", null));
+        FilterRules rules = rules(FilterField.FLAIR, "spoiler");
+        assertTrue(rules.matches(post("Title", "pics", "Possible SPOILERS")));
+        assertFalse(rules.matches(post("spoiler", "pics", null)));
+    }
+
+    @Test
+    public void matchAuthorNamesExactlyWithOrWithoutUserPrefix() {
+        FilterRules rules = rules(FilterField.AUTHOR, "u/Spammer\n/u/other\nthird");
+        assertTrue(rules.matches(post("spammer", "example.com")));
+        assertTrue(rules.matches(post("OTHER", "example.com")));
+        assertTrue(rules.matches(post("Third", "example.com")));
+        assertFalse(rules.matches(post("spammer2", "example.com")));
+        assertFalse(rules.matches(post("notspammer", "example.com")));
+    }
+
+    @Test
+    public void matchAuthorRegularExpressions() {
+        FilterRules rules = rules(FilterField.AUTHOR, "/bot$/");
+        assertTrue(rules.matches(post("NewsBot", "example.com")));
+        assertFalse(rules.matches(post("robotics", "example.com")));
+    }
+
+    @Test
+    public void matchDomainAndItsSubdomains() {
+        FilterRules rules = rules(FilterField.DOMAIN, "example.com");
+        assertTrue(rules.matches(post("someone", "example.com")));
+        assertTrue(rules.matches(post("someone", "News.Example.com")));
+        assertFalse(rules.matches(post("someone", "notexample.com")));
+        assertFalse(rules.matches(post("someone", "example.com.evil.org")));
+        assertFalse(rules.matches(post("someone", "exampleXcom")));
+    }
+
+    @Test
+    public void matchDomainRegularExpressions() {
+        FilterRules rules = rules(FilterField.DOMAIN, "/^self\\./");
+        assertTrue(rules.matches(post("someone", "self.pics")));
+        assertFalse(rules.matches(post("someone", "i.redd.it")));
     }
 
     @Test
     public void treatPlainKeywordsAsLiterals() {
-        FilterRules rules = new FilterRules("a.b", "", "");
-        assertTrue(rules.matches("a.b", null, null));
-        assertFalse(rules.matches("axb", null, null));
+        FilterRules rules = rules(FilterField.TITLE, "a.b");
+        assertTrue(rules.matches(post("a.b", null, null)));
+        assertFalse(rules.matches(post("axb", null, null)));
     }
 
     @Test
     public void acceptBlankLinesAndWindowsLineEndings() {
-        FilterRules rules = new FilterRules("  first  \r\n\r\nsecond\r\n", "", "");
-        assertTrue(rules.matches("second", null, null));
-        assertFalse(rules.matches("other", null, null));
+        FilterRules rules = rules(FilterField.TITLE, "  first  \r\n\r\nsecond\r\n");
+        assertTrue(rules.matches(post("second", null, null)));
+        assertFalse(rules.matches(post("other", null, null)));
     }
 
     @Test
     public void ignoreNullAndEmptyFields() {
-        FilterRules rules = new FilterRules("keyword", "news", "flair");
-        assertFalse(rules.matches(null, null, null));
-        assertFalse(rules.matches("", "", ""));
+        Map<FilterField, String> text = new EnumMap<>(FilterField.class);
+        for (FilterField field : FilterField.values()) {
+            text.put(field, "keyword");
+        }
+        FilterRules rules = new FilterRules(text);
+        assertFalse(rules.matches(post(null, null, null)));
+        assertFalse(rules.matches(post("", "", "")));
+        assertFalse(rules.matches(post("", "")));
     }
 
     @Test
     public void rejectInvalidAndEmptyExpressions() {
-        assertThrows(IllegalArgumentException.class, () -> new FilterRules("", "/[/", ""));
-        assertThrows(IllegalArgumentException.class, () -> new FilterRules("//", "", ""));
+        assertThrows(IllegalArgumentException.class, () -> rules(FilterField.SUBREDDIT, "/[/"));
+        assertThrows(IllegalArgumentException.class, () -> rules(FilterField.TITLE, "//"));
+        assertThrows(IllegalArgumentException.class, () -> rules(FilterField.AUTHOR, "/(/"));
+        assertThrows(IllegalArgumentException.class, () -> rules(FilterField.DOMAIN, "//"));
     }
 
     @Test
     public void matchUnicodeCaseVariants() {
-        assertTrue(new FilterRules("café", "", "").matches("CAFÉ", null, null));
+        assertTrue(rules(FilterField.TITLE, "café").matches(post("CAFÉ", null, null)));
     }
 
 }

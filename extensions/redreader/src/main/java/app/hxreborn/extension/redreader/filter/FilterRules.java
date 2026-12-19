@@ -21,33 +21,31 @@
 package app.hxreborn.extension.redreader.filter;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
 public final class FilterRules {
 
-    enum Field {
+    private final Map<FilterField, List<Pattern>> patterns = new EnumMap<>(FilterField.class);
 
-        TITLE, SUBREDDIT, FLAIR
-
+    public FilterRules(Map<FilterField, String> text) {
+        for (FilterField field : FilterField.values()) {
+            String lines = text.get(field);
+            this.patterns.put(field, compile((lines != null) ? lines : "", field));
+        }
     }
 
-    private final List<Pattern> titles;
-
-    private final List<Pattern> subreddits;
-
-    private final List<Pattern> flairs;
-
-    public FilterRules(String titles, String subreddits, String flairs) {
-        this.titles = compile(titles, Field.TITLE);
-        this.subreddits = compile(subreddits, Field.SUBREDDIT);
-        this.flairs = compile(flairs, Field.FLAIR);
-    }
-
-    public boolean matches(String title, String subreddit, String flair) {
-        return matches(this.titles, title) || matches(this.subreddits, subreddit) || matches(this.flairs, flair);
+    public boolean matches(Map<FilterField, String> post) {
+        for (Map.Entry<FilterField, String> entry : post.entrySet()) {
+            if (matches(this.patterns.get(entry.getKey()), entry.getValue())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean matches(List<Pattern> patterns, String value) {
@@ -62,7 +60,7 @@ public final class FilterRules {
         return false;
     }
 
-    private static List<Pattern> compile(String text, Field field) {
+    private static List<Pattern> compile(String text, FilterField field) {
         List<Pattern> patterns = new ArrayList<>();
         String[] lines = text.split("\\r?\\n");
         for (int index = 0; index < lines.length; index++) {
@@ -71,12 +69,9 @@ public final class FilterRules {
                 continue;
             }
             boolean isRegex = rule.startsWith("/") && rule.endsWith("/") && rule.length() > 1;
-            String expression = isRegex ? rule.substring(1, rule.length() - 1) : Pattern.quote(rule);
+            String expression = isRegex ? rule.substring(1, rule.length() - 1) : field.literalExpression(rule);
             if (expression.isEmpty()) {
                 throw invalidRule(field, index, "enter a non-empty expression");
-            }
-            if (!isRegex && field == Field.SUBREDDIT) {
-                expression = "^" + expression + "$";
             }
             try {
                 patterns.add(Pattern.compile(expression, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE));
@@ -87,7 +82,7 @@ public final class FilterRules {
         return patterns;
     }
 
-    private static IllegalArgumentException invalidRule(Field field, int index, String reason) {
+    private static IllegalArgumentException invalidRule(FilterField field, int index, String reason) {
         return new IllegalArgumentException(
                 field.name().toLowerCase(Locale.ROOT) + " line " + (index + 1) + ": " + reason);
     }

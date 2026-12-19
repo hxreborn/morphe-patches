@@ -33,6 +33,7 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.redreader.PatchSettings;
+import app.hxreborn.extension.redreader.filter.FilterField;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -53,13 +54,17 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String FLAIR_ICON = "hx_redreader_ic_label";
 
+    private static final String AUTHOR_ICON = "hx_redreader_ic_person";
+
+    private static final String DOMAIN_ICON = "hx_redreader_ic_link";
+
     private SettingsStyle style;
 
     private SettingsRows rows;
 
-    private void editRules(String title, String key, RestartSetting change) {
+    private void editRules(String title, FilterField field, String note, RestartSetting change) {
         EditText input = new EditText(this);
-        input.setText(PatchSettings.value(key));
+        input.setText(PatchSettings.value(field));
         input.setTextColor(this.style.primaryText);
         input.setMinLines(EDITOR_MIN_LINES);
         input.setMaxLines(EDITOR_MAX_LINES);
@@ -72,7 +77,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         content.setPadding(inset, 0, inset, 0);
         content.addView(
-                this.style.text("Matches ignore case. Subreddit names match exactly. Refresh the feed after saving",
+                this.style.text(note + " Refresh the feed after saving",
                         SettingsStyle.BODY_SP, this.style.secondaryText, null));
         content.addView(input);
         AlertDialog dialog = new AlertDialog.Builder(this).setTitle(title)
@@ -85,9 +90,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener((view) -> {
                 String value = input.getText().toString();
                 try {
-                    PatchSettings.save(ruleText(key, PatchSettings.TITLES_KEY, value),
-                            ruleText(key, PatchSettings.SUBREDDITS_KEY, value),
-                            ruleText(key, PatchSettings.FLAIRS_KEY, value));
+                    PatchSettings.save(field, value);
                     dialog.dismiss();
                     change.changed();
                 } catch (IllegalArgumentException ex) {
@@ -96,10 +99,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             });
         });
         dialog.show();
-    }
-
-    private static String ruleText(String editedKey, String key, String editedText) {
-        return key.equals(editedKey) ? editedText : PatchSettings.value(key);
     }
 
     @Override
@@ -149,11 +148,15 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
         LinearLayout filters = this.rows.card();
         addFilterRow(filters, TITLE_ICON, "Title keywords", "Filters posts with matching title words",
-                PatchSettings.TITLES_KEY);
+                FilterField.TITLE, "Matches ignore case.");
         addFilterRow(filters, SUBREDDIT_ICON, "Subreddit filters", "Filters posts from matching subreddits",
-                PatchSettings.SUBREDDITS_KEY);
+                FilterField.SUBREDDIT, "Matches ignore case. Subreddit names match exactly.");
         addFilterRow(filters, FLAIR_ICON, "Post flair filters", "Filters posts with matching flair text",
-                PatchSettings.FLAIRS_KEY);
+                FilterField.FLAIR, "Matches ignore case.");
+        addFilterRow(filters, AUTHOR_ICON, "Author filters", "Filters posts from matching usernames",
+                FilterField.AUTHOR, "Matches ignore case. Usernames match exactly, with or without u/.");
+        addFilterRow(filters, DOMAIN_ICON, "Link domain filters", "Filters posts linking to matching domains",
+                FilterField.DOMAIN, "Matches ignore case. A domain also matches its subdomains.");
         column.addView(this.rows.sectionHeader("Feed"));
         column.addView(filters);
         column.addView(this.rows.resetButton(this::confirmReset));
@@ -174,9 +177,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return null;
     }
 
-    private void addFilterRow(LinearLayout card, String iconName, String title, String description, String key) {
-        RestartSetting setting = setting(key, RestartPolicy.LIVE, () -> PatchSettings.value(key));
-        this.rows.pageRow(card, iconName, title, description, () -> editRules(title, key, setting));
+    private void addFilterRow(LinearLayout card, String iconName, String title, String description,
+            FilterField field, String note) {
+        RestartSetting setting = setting(field.key(), RestartPolicy.LIVE, () -> PatchSettings.value(field));
+        this.rows.pageRow(card, iconName, title, description, () -> editRules(title, field, note, setting));
     }
 
     @Override
