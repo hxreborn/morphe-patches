@@ -35,6 +35,8 @@ final class DealResponse {
 
     private static final String TITLE_KEY = "title";
 
+    private static final String DEAL_URI_KEY = "deal_uri";
+
     private static final String SHAREABLE_LINK_KEY = "shareable_link";
 
     private static final String PRICE_DISPLAY_KEY = "price_display";
@@ -47,7 +49,10 @@ final class DealResponse {
         List<Deal> deals = new ArrayList<>(threads.length());
         for (int index = 0; index < threads.length(); index++) {
             JSONObject thread = threads.getJSONObject(index);
-            String link = thread.optString(SHAREABLE_LINK_KEY, "");
+            String link = thread.optString(DEAL_URI_KEY, "");
+            if (link.isEmpty()) {
+                link = thread.optString(SHAREABLE_LINK_KEY, "");
+            }
             if (!thread.has(THREAD_ID_KEY) || link.isEmpty()) {
                 continue;
             }
