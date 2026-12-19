@@ -46,6 +46,22 @@ class ManagedAssemblyTest {
     }
 
     @Test
+    fun selectMethodByParameterCount() {
+        val assembly = ManagedAssembly(fixture())
+
+        assembly.replaceMethodBody(NAMESPACE, TYPE, "get_IsValid", RETURN_TRUE, parameterCount = 0)
+
+        assertContentEquals(byteArrayOf(0x0a, 0x17, 0x2a), assembly.image.copyOfRange(IS_VALID_BODY, IS_VALID_BODY + 3))
+    }
+
+    @Test
+    fun rejectMethodWithOtherParameterCount() {
+        assertFailsWith<PatchException> {
+            ManagedAssembly(fixture()).replaceMethodBody(NAMESPACE, TYPE, "get_IsValid", RETURN_TRUE, parameterCount = 1)
+        }
+    }
+
+    @Test
     fun rejectMissingMethod() {
         assertFailsWith<PatchException> { ManagedAssembly(fixture()).replaceMethodBody(NAMESPACE, TYPE, "get_Owner", RETURN_TRUE) }
     }

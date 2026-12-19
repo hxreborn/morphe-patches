@@ -46,6 +46,7 @@ private const val LARGE_GUID_HEAP = 2
 private const val LARGE_BLOB_HEAP = 4
 private const val TABLE_COUNT = 64
 private const val SMALL_INDEX_ROWS = 1 shl 16
+private const val SIGNATURE_PARAMETER_COUNT_OFFSET = 1
 
 private const val MODULE = 0x00
 private const val TYPE_REF = 0x01
@@ -113,6 +114,7 @@ internal class ManagedAssembly(val image: ByteArray) {
     private val typeDefMethodListColumn = typeDefNamespaceColumn + stringIndex + typeDefOrRefIndex + fieldIndex
     private val methodDefRvaColumn = 0
     private val methodDefNameColumn = Int.SIZE_BYTES + 2 * Short.SIZE_BYTES
+    private val methodDefSignatureColumn = methodDefNameColumn + stringIndex
     private val memberRefParentColumn = 0
     private val memberRefNameColumn = memberRefParentColumn + memberRefParentIndex
     private val memberRefSignatureColumn = memberRefNameColumn + stringIndex
@@ -129,8 +131,15 @@ internal class ManagedAssembly(val image: ByteArray) {
     )
     private val tableOffsets = readTableOffsets()
 
-    fun replaceMethodBody(namespace: String, type: String, method: String, code: ByteArray) {
-        val body = fileOffset(readColumn(METHOD_DEF, methodRow(namespace, type, method), methodDefRvaColumn, Int.SIZE_BYTES))
+    fun replaceMethodBody(
+        namespace: String,
+        type: String,
+        method: String,
+        code: ByteArray,
+        parameterCount: Int? = null,
+    ) {
+        val row = methodRow(namespace, type, method, parameterCount)
+        val body = fileOffset(readColumn(METHOD_DEF, row, methodDefRvaColumn, Int.SIZE_BYTES))
         val header = image[body].toInt() and 0xff
         val bodySize = when (header and METHOD_HEADER_FORMAT_MASK) {
             TINY_METHOD_HEADER -> 1 + (header ushr TINY_CODE_SIZE_SHIFT)
@@ -164,7 +173,7 @@ internal class ManagedAssembly(val image: ByteArray) {
         return MEMBER_REF_TOKEN or row
     }
 
-    private fun methodRow(namespace: String, type: String, method: String): Int {
+    private fun methodRow(namespace: String, type: String, method: String, parameterCount: Int? = null): Int {
         val typeRows = (1..rowCounts[TYPE_DEF]).filter { row ->
             string(readColumn(TYPE_DEF, row, typeDefNameColumn, stringIndex)) == type &&
                 string(readColumn(TYPE_DEF, row, typeDefNamespaceColumn, stringIndex)) == namespace
@@ -179,7 +188,8 @@ internal class ManagedAssembly(val image: ByteArray) {
             rowCounts[METHOD_DEF] + 1
         }
         val methodRows = (firstMethod until endMethod).filter { row ->
-            string(readColumn(METHOD_DEF, row, methodDefNameColumn, stringIndex)) == method
+            string(readColumn(METHOD_DEF, row, methodDefNameColumn, stringIndex)) == method &&
+                (parameterCount == null || methodParameterCount(row) == parameterCount)
         }
         return methodRows.singleOrNull()
             ?: throw PatchException("Expected one method $type.$method, found ${methodRows.size}")
@@ -202,7 +212,12 @@ internal class ManagedAssembly(val image: ByteArray) {
         return String(image, start, end - start, charset)
     }
 
-    private fun blobFirstByte(index: Int): Int {
+    private fun methodParameterCount(row: Int) =
+        blobByte(readColumn(METHOD_DEF, row, methodDefSignatureColumn, blobIndex), SIGNATURE_PARAMETER_COUNT_OFFSET)
+
+    private fun blobFirstByte(index: Int) = blobByte(index, 0)
+
+    private fun blobByte(index: Int, offset: Int): Int {
         val start = blobs + index
         val lead = image[start].toInt() and 0xff
         val lengthSize = when {
@@ -210,7 +225,7 @@ internal class ManagedAssembly(val image: ByteArray) {
             lead and BLOB_TWO_BYTE_LENGTH_MASK == BLOB_TWO_BYTE_LENGTH -> Short.SIZE_BYTES
             else -> Int.SIZE_BYTES
         }
-        return image[start + lengthSize].toInt() and 0xff
+        return image[start + lengthSize + offset].toInt() and 0xff
     }
 
     private fun heapIndexSize(largeHeapFlag: Int) =
