@@ -16,6 +16,7 @@
   <string name="hx_localsend_received_channel">Received files</string>
   <string name="hx_localsend_received_one">Received %1$s</string>
   <string name="hx_localsend_received_many">Received %1$d files</string>
+  <string name="hx_localsend_received_share">Share</string>
   <string name="hx_localsend_send_text">Send with LocalSend</string>
   <string name="hx_localsend_send_clipboard">Send clipboard</string>
   <string name="hx_localsend_send_clipboard_empty">Clipboard is empty</string>
@@ -31,7 +32,7 @@
   <string name="hx_localsend_menu_clipboard_shortcut">Clipboard shortcut</string>
   <string name="hx_localsend_menu_clipboard_shortcut_description">Lets the Send clipboard shortcut on the app icon send what you copied</string>
   <string name="hx_patch_description_receive_with_screen_off">Adds a quick settings tile and an app icon shortcut that receive files with the screen off. A notification shows the stop time and IP address plus Stop now and Add 10 min.</string>
-  <string name="hx_patch_description_notify_on_received_files">Shows a notification when a file arrives while LocalSend is closed.</string>
+  <string name="hx_patch_description_notify_on_received_files">Shows a notification when a file arrives while LocalSend is closed. Tap it to open the file or press Share.</string>
   <string name="hx_patch_description_keep_received_file_prompt_open">Keeps the Open file prompt on screen after a Quick Save until you close it.</string>
   <string name="hx_localsend_menu_connecting">Connecting</string>
   <string name="hx_localsend_menu_hotspot">Share over hotspot</string>
