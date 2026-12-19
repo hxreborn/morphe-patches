@@ -1,3 +1,5 @@
+## [1.108.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.7...v1.108.0-dev.8) (2026-12-19)
+
 ## [1.108.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.6...v1.108.0-dev.7) (2026-12-19)
 
 ### Bug Fixes
