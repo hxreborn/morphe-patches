@@ -7,6 +7,7 @@
  */
 package app.morphe.patches.shared.misc.analytics
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
@@ -73,6 +74,14 @@ val disableAdjustPatch = patch {
     }
 }
 
+val disableAppsFlyerPatch = patch {
+    execute {
+        AppsFlyerInitFingerprint.method.addInstruction(0, "return-object p0")
+        AppsFlyerStartFingerprint.matchAll(3..3).forEach { it.method.returnEarly() }
+        AppsFlyerLogEventFingerprint.matchAll(2..2).forEach { it.method.returnEarly() }
+    }
+}
+
 val disableComScorePatch = patch {
     execute {
         ComScoreStartFingerprint.method.returnEarly()
@@ -82,5 +91,11 @@ val disableComScorePatch = patch {
 val disableBranchPatch = patch {
     execute {
         BranchKeyFingerprint.method.returnEarly(null)
+    }
+}
+
+val disableMoEngagePatch = patch {
+    execute {
+        MoEngageInitialiseFingerprint.method.returnEarly(null)
     }
 }

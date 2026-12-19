@@ -11,7 +11,26 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
 
+private const val APPS_FLYER_LIB = "Lcom/appsflyer/AppsFlyerLib;"
 private const val COMSCORE_ANALYTICS = "Lcom/comscore/Analytics;"
+
+internal object AppsFlyerStartFingerprint : Fingerprint(
+    name = "start",
+    returnType = "V",
+    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
+)
+
+internal object AppsFlyerInitFingerprint : Fingerprint(
+    name = "init",
+    returnType = APPS_FLYER_LIB,
+    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
+)
+
+internal object AppsFlyerLogEventFingerprint : Fingerprint(
+    name = "logEvent",
+    returnType = "V",
+    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
+)
 
 internal object ComScoreStartFingerprint : Fingerprint(
     definingClass = COMSCORE_ANALYTICS,
@@ -23,6 +42,14 @@ internal object BranchKeyFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
     parameters = listOf("Landroid/content/Context;"),
     filters = listOf(string("Reading branch key from available sources...")),
+)
+
+internal object MoEngageInitialiseFingerprint : Fingerprint(
+    parameters = listOf(
+        "Lcom/moengage/core/internal/initialisation/InitConfig;",
+        "Landroid/app/Application;",
+        "Ljava/lang/String;",
+    ),
 )
 
 internal object AdjustInitFingerprint : Fingerprint(
