@@ -212,7 +212,7 @@ public final class DashServerTest {
                 public String refresh(String rejected) {
                     return "fresh=1";
                 }
-            });
+            }, null);
         }
 
     }

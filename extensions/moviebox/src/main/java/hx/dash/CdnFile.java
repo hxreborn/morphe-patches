@@ -41,28 +41,31 @@ public final class CdnFile {
 
     private final CdnCookies cookies;
 
+    private final String referer;
+
     private final long start;
 
     private final byte[] firstChunk;
 
-    private CdnFile(String url, CdnCookies cookies, long start, byte[] firstChunk, long length) {
+    private CdnFile(String url, CdnCookies cookies, String referer, long start, byte[] firstChunk, long length) {
         this.url = url;
         this.cookies = cookies;
+        this.referer = referer;
         this.start = start;
         this.firstChunk = firstChunk;
         this.length = length;
     }
 
-    public static CdnFile open(String url, long start, CdnCookies cookies) throws IOException {
+    public static CdnFile open(String url, long start, CdnCookies cookies, String referer) throws IOException {
         long end = start + DashFile.PACED_READ_CHUNK_BYTES - 1;
         return CdnClient.withRetries(() -> {
-            HttpURLConnection connection = CdnClient.connect(url, "bytes=" + start + "-" + end, cookies, null,
+            HttpURLConnection connection = CdnClient.connect(url, "bytes=" + start + "-" + end, cookies, referer, null,
                     CHUNK_READ_TIMEOUT_MS);
             try (InputStream in = connection.getInputStream()) {
                 long length = totalLength(connection, url);
                 byte[] firstChunk = new byte[(int) (Math.min(end, length - 1) - start + 1)];
                 DashFile.readFully(in, firstChunk, url);
-                return new CdnFile(url, cookies, start, firstChunk, length);
+                return new CdnFile(url, cookies, referer, start, firstChunk, length);
             }
         });
     }
@@ -94,8 +97,8 @@ public final class CdnFile {
     }
 
     private byte[] read(long from, long to, ReadGroup reads) throws IOException {
-        HttpURLConnection connection = CdnClient.connect(this.url, "bytes=" + from + "-" + to, this.cookies, reads,
-                CHUNK_READ_TIMEOUT_MS);
+        HttpURLConnection connection = CdnClient.connect(this.url, "bytes=" + from + "-" + to, this.cookies,
+                this.referer, reads, CHUNK_READ_TIMEOUT_MS);
         try (InputStream in = connection.getInputStream()) {
             DashFile.requireContentRange(connection, this.url, from, to);
             byte[] bytes = new byte[(int) (to - from + 1)];
