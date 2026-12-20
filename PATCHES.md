@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.109.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**860 patches** across **250 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.109.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**870 patches** across **250 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -18,6 +18,7 @@
 | <a id="1weather-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/telemetry/DisableTrackingPatch.kt) | Stops installs, sessions and in-app events from reaching AppsFlyer. |
 | <a id="1weather-hide-shorts"></a>[**Hide Shorts**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/shorts/HideShortsPatch.kt) | Hides the 1Weather Shorts card from the Today screen. |
 | <a id="1weather-hide-skyla"></a>[**Hide Skyla**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/skyla/HideSkylaPatch.kt) | Hides the Skyla AI assistant, its prompts and the Summarize buttons. |
+| <a id="1weather-hide-sponsored-stories-and-promos"></a>[**Hide sponsored stories and promos**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/sponsored/HideSponsoredStoriesPatch.kt) | Hides the sponsored stories feed and the promo card carousel from the Today screen. |
 | <a id="1weather-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium and removes ads. |
 
 ---
@@ -79,7 +80,7 @@
 
 | Patch | Details |
 |---|---|
-| <a id="air-explorer-remove-pro-promotion"></a>[**Remove Pro promotion**](patches/src/main/kotlin/app/morphe/patches/airexplorer/misc/ads/RemoveProPromotionPatch.kt) | Removes the Pro promotion from the file browser. |
+| <a id="air-explorer-remove-pro-promotion"></a>[**Remove Pro promotion**](patches/src/main/kotlin/app/morphe/patches/airexplorer/misc/ads/RemoveProPromotionPatch.kt) | Removes the Pro promotion from the file browser, accounts, transfers and sync pages. |
 
 ---
 
@@ -541,6 +542,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="bettersleep-skip-rating-screens"></a>[**Skip rating screens**](patches/src/main/kotlin/app/morphe/patches/bettersleep/misc/rate/SkipRatingScreensPatch.kt) | Skips the screens asking you to rate a SleepTale, meditation or SleepMoves session after it ends. |
 | <a id="bettersleep-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/bettersleep/misc/premium/UnlockPremiumPatch.kt) | Unlocks all premium content and skips the free trial screen. |
 
 ---
@@ -1477,6 +1479,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="flipboard-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/flipboard/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="flipboard-disable-automatic-home-feeds"></a>[**Disable automatic Home feeds**](patches/src/main/kotlin/app/morphe/patches/flipboard/home/DisableAutomaticHomeFeedsPatch.kt) | Skips automatically added Home tabs. |
 | <a id="flipboard-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/flipboard/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Firebase Sessions, Adjust, comScore and Branch from collecting usage data. |
 | <a id="flipboard-remove-sponsored-cards"></a>[**Remove sponsored cards**](patches/src/main/kotlin/app/morphe/patches/flipboard/ads/RemoveSponsoredCardsPatch.kt) | Removes sponsored cards from feeds and banners from the article reader. |
@@ -1609,6 +1612,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="ground-news-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/groundnews/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="ground-news-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/groundnews/misc/tracking/DisableTrackingPatch.kt) | Stops usage analytics and crash reporting. |
 | <a id="ground-news-remove-article-ads"></a>[**Remove article ads**](patches/src/main/kotlin/app/morphe/patches/groundnews/misc/ads/RemoveArticleAdsPatch.kt) | Blocks advertising hosts in the in-app article browser. |
 | <a id="ground-news-remove-promotions"></a>[**Remove promotions**](patches/src/main/kotlin/app/morphe/patches/groundnews/misc/promotions/RemovePromotionsPatch.kt) | Removes subscription promotions from the main screen. |
@@ -2000,6 +2004,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="keepa-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="keepa-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics and Crashlytics from collecting usage data. |
 | <a id="keepa-multiple-accounts"></a>[**Multiple accounts**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/accounts/MultipleAccountsPatch.kt) | Signs in to several Keepa accounts at once and lists their price watches together. Accounts are added and removed in Settings &gt; Accounts. |
 | <a id="keepa-show-offer-counts"></a>[**Show offer counts**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/offercount/ShowOfferCountsPatch.kt) | Shows the new and used offer counts in the product overview. |
@@ -2268,6 +2273,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="medal-remove-feed-promotion"></a>[**Remove feed promotion**](patches/src/main/kotlin/app/morphe/patches/medal/ads/RemoveFeedPromotionPatch.kt) | Removes the Premium promotion from the clips feed. |
+| <a id="medal-remove-watermark"></a>[**Remove watermark**](patches/src/main/kotlin/app/morphe/patches/medal/download/RemoveWatermarkPatch.kt) | Saves downloaded clips without the Medal logo, creator tag or closing card. |
 
 ---
 
@@ -2693,6 +2699,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="nextdoor-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/nextdoor/misc/tracking/DisableTrackingPatch.kt) | Stops Sentry error reporting and session replay, Datadog logs and traces, Firebase Analytics and Mapbox telemetry from collecting usage data. |
 | <a id="nextdoor-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="nextdoor-remove-sponsored-posts"></a>[**Remove sponsored posts**](patches/src/main/kotlin/app/morphe/patches/nextdoor/ads/RemoveSponsoredPostsPatch.kt) | Removes sponsored posts from the feed and For Sale ads from listings and search results. |
+| <a id="nextdoor-remove-utm-tracking-from-shared-links"></a>[**Remove utm tracking from shared links**](patches/src/main/kotlin/app/morphe/patches/nextdoor/misc/sharing/RemoveUtmFromSharedLinksPatch.kt) | Removes utm parameters from the links you share. |
 
 ---
 
@@ -4156,6 +4163,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="trainline-disable-ad-sdks"></a>[**Disable ad SDKs**](patches/src/main/kotlin/app/morphe/patches/trainline/ads/DisableAdSdksPatch.kt) | Stops Google Mobile Ads and OpenWrap from starting with the app. |
 | <a id="trainline-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/trainline/ads/HideAdsPatch.kt) | Removes the adverts shown between search results. |
 
 ---
@@ -4294,6 +4302,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="viber-chat-backup-to-file"></a>[**Chat backup to file**](patches/src/main/kotlin/app/morphe/patches/viber/misc/chatbackup/ChatBackupToFilePatch.kt) | Adds Back up chats and Restore chats to the patches menu. Saves messages to a file you choose and reads them back, without Google Drive. |
+| <a id="viber-compact-chatgpt-replies"></a>[**Compact ChatGPT replies**](patches/src/main/kotlin/app/morphe/patches/viber/layout/ai/CompactChatGptRepliesPatch.kt) | Shows ChatGPT text replies in chats as one line with an Expand link that opens the reply, the quoted message and the rating buttons, all in the normal message bubble. |
 | <a id="viber-disable-ai-features"></a>[**Disable AI features**](patches/src/main/kotlin/app/morphe/patches/viber/layout/ai/DisableAiFeaturesPatch.kt) | Removes AI, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link. |
 | <a id="viber-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/viber/misc/analytics/DisableAnalyticsPatch.kt) | Stops Viber's own analytics, Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data, and stops Meta Audience Network from starting with the app. |
 | <a id="viber-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/viber/misc/updates/DisableUpdatePromptsPatch.kt) | Stops the Google Play update dialog, the suggested and required upgrade dialogs and the update request on links this version can't open. Viber's servers can still stop serving an old version. |
@@ -4532,6 +4541,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 | Patch | Details |
 |---|---|
+| <a id="wattpad-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/wattpad/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="wattpad-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/wattpad/misc/tracking/DisableTrackingPatch.kt) | Stops Crashlytics, Firebase Sessions, AppsFlyer, comScore and Play Billing logging from collecting usage data. |
 | <a id="wattpad-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="wattpad-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/wattpad/ads/HideAdsPatch.kt) | Hides ads in the library, story pages, reader and comments. Rewarded videos for coins still play. |
