@@ -10,6 +10,7 @@ package app.morphe.patches.shared.misc.pairip
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 
@@ -101,6 +102,6 @@ val removePairipProtectionPatch: Patch = patch {
     execute {
         if (classDefByOrNull(LICENSE_CLIENT_CLASS) == null) return@execute
 
-        InitializeLicenseCheckFingerprint.method.returnEarly()
+        InitializeLicenseCheckFingerprint.matchSingle().method.returnEarly()
     }
 }
