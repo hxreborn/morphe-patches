@@ -742,6 +742,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val DATALAKE = Compatibility(
+        name = "DataLake 3.0",
+        packageName = "com.digitalindiacorporation.datalake",
+        apkFileType = ApkFileType.XAPK_REQUIRED,
+        appIconColor = 0x1F4E8C,
+        signatures = setOf("0960987fa0b21f9a7dea71685c40ae8de00ae091ee1769a0b207e2df57306c70"),
+        targets = listOf(AppTarget(version = "1.0.36", versionCode = 67, minSdk = 26, isExperimental = true)),
+    )
+
     val DEEPSEEK = Compatibility(
         name = "DeepSeek",
         packageName = "com.deepseek.chat",
