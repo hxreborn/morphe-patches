@@ -1,3 +1,10 @@
+## [1.109.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.7...v1.109.0-dev.8) (2026-12-20)
+
+### Bug Fixes
+
+* **AliExpress - Fix dark mode:** brighten Profile name and back arrow ([84a6839](https://github.com/hxreborn/morphe-patches/commit/84a68398a62c9899f7dc7800d723d53f951c801f)), refs [#1520](https://github.com/hxreborn/morphe-patches/issues/1520)
+* **AliExpress - Fix dark mode:** dim Account header on Play 8.180.1 ([93039b9](https://github.com/hxreborn/morphe-patches/commit/93039b9168099dd2c447dce2f9cdea7089e75b9e)), refs [#1520](https://github.com/hxreborn/morphe-patches/issues/1520)
+
 ## [1.109.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.6...v1.109.0-dev.7) (2026-12-20)
 
 ### New Features
