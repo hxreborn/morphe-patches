@@ -297,6 +297,16 @@ public final class PatchedBuild {
             return "Per-account notifications";
         }
 
+        @Implementation
+        public static boolean gmsCoreSupport() {
+            return true;
+        }
+
+        @Implementation
+        public static String gmsCoreSupportName() {
+            return "GmsCore support";
+        }
+
     }
 
     @Implements(PassSettings.class)
