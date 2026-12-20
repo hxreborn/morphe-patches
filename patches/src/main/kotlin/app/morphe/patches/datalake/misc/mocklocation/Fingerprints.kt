@@ -9,51 +9,30 @@ package app.morphe.patches.datalake.misc.mocklocation
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
-private const val SETTINGS_READ_WINDOW = 3
-
-private const val MOCK_FLAG_WINDOW = 4
-
 internal object DevelopmentSettingsReadFingerprint : Fingerprint(
-    returnType = "V",
     parameters = listOf("Lcom/facebook/react/bridge/Promise;"),
     filters = listOf(
         string("development_settings_enabled"),
-        methodCall(
-            definingClass = "Landroid/provider/Settings\$Global;",
-            name = "getInt",
-            location = MatchAfterWithin(SETTINGS_READ_WINDOW),
-        ),
+        methodCall(definingClass = "Landroid/provider/Settings\$Global;", name = "getInt"),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
     ),
 )
 
 internal object MockLocationCheckFingerprint : Fingerprint(
-    returnType = "Ljava/util/Map;",
-    filters = listOf(
-        methodCall(
-            definingClass = "Lcom/gantix/JailMonkey/MockLocation/MockLocationCheck;",
-            name = "isMockLocationOn",
-        ),
-        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-    ),
+    returnType = "Z",
+    parameters = listOf("Landroid/content/Context;"),
+    filters = listOf(string("android.permission.ACCESS_MOCK_LOCATION")),
 )
 
 internal object MockedLocationFlagFingerprint : Fingerprint(
-    returnType = "Lcom/facebook/react/bridge/WritableMap;",
-    parameters = listOf("Landroid/location/Location;"),
     filters = listOf(
         string("mocked"),
-        methodCall(
-            definingClass = "Landroid/location/Location;",
-            name = "isFromMockProvider",
-            location = MatchAfterWithin(MOCK_FLAG_WINDOW),
-        ),
+        methodCall(definingClass = "Landroid/location/Location;", name = "isFromMockProvider"),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
     ),
 )

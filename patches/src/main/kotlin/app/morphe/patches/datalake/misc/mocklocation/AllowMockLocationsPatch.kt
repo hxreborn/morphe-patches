@@ -7,9 +7,9 @@
  */
 package app.morphe.patches.datalake.misc.mocklocation
 
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -23,12 +23,11 @@ val allowMockLocationsPatch = patch(
     dependsOn(removePairipProtectionPatch)
 
     execute {
-        val matches = DevelopmentSettingsReadFingerprint.matchAll(1..2) +
-            MockLocationCheckFingerprint.match() +
-            MockedLocationFlagFingerprint.match()
-        matches.forEach { match ->
+        MockLocationCheckFingerprint.method.returnEarly(false)
+
+        (DevelopmentSettingsReadFingerprint.matchAll(1..2) + MockedLocationFlagFingerprint.match()).forEach { match ->
             val moveResult = match.instructionMatches.last()
-            val register = match.method.getInstruction<OneRegisterInstruction>(moveResult.index).registerA
+            val register = moveResult.getInstruction<OneRegisterInstruction>().registerA
             match.method.replaceInstruction(moveResult.index, "const/4 v$register, 0x0")
         }
     }
