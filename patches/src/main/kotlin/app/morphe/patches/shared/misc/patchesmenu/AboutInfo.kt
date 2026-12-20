@@ -92,10 +92,14 @@ private val CHANGELOG_SCOPE_ALIASES = mapOf(
     "µTorrent" to listOf("Torrent menus"),
 )
 
-internal fun changelogScopes(compatibility: Compatibility): List<String> {
-    val appScope = compatibility.name?.replace(VARIANT_SUFFIX, "")?.takeIf { it.isNotBlank() } ?: return emptyList()
-    return listOf(appScope) + CHANGELOG_SCOPE_ALIASES[appScope].orEmpty()
-}
+private fun appScope(compatibility: Compatibility) =
+    compatibility.name?.replace(VARIANT_SUFFIX, "")?.takeIf { it.isNotBlank() }
+
+internal fun changelogAliases(compatibility: Compatibility): List<String> =
+    appScope(compatibility)?.let { CHANGELOG_SCOPE_ALIASES[it] }.orEmpty()
+
+internal fun changelogScopes(compatibility: Compatibility): List<String> =
+    appScope(compatibility)?.let { listOf(it) + changelogAliases(compatibility) }.orEmpty()
 
 internal val CHANGELOG_FAMILIES: Map<String, List<Compatibility>> = mapOf(
     PEPPER_SCOPE to AppCompatibilities.PEPPER_APPS.toList(),

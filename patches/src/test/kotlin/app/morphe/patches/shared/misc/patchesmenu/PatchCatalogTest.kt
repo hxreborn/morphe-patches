@@ -120,6 +120,17 @@ internal class PatchCatalogTest {
     }
 
     @Test
+    fun `alias scopes list the apps they name`() {
+        // when
+        val torrent = changelogScopeRows("family", "Torrent menus")
+        val vpnSuper = changelogScopeRows("family", "VPN Super")
+
+        // then
+        assertEquals(setOf(AppCompatibilities.BITTORRENT.packageName, AppCompatibilities.UTORRENT.packageName), torrent)
+        assertEquals(setOf(AppCompatibilities.VPN_SUPER.packageName), vpnSuper)
+    }
+
+    @Test
     fun `family of an app outside every family is null`() {
         // when
         val family = changelogFamily(AppCompatibilities.PERPLEXITY.packageName!!)
