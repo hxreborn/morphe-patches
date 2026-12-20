@@ -304,6 +304,67 @@ public class DarkThemeTest {
 
     @Test
     @Config(qualifiers = "night")
+    public void lightenProfileNameWhenHostDarkModeIsOn() {
+        DarkTheme.recordHostDarkMode(true);
+        AHEWidgetNode name = new AHEWidgetNode(Color.TRANSPARENT).onProfileScreen();
+
+        Assert.assertEquals(DarkColors.primaryText(),
+                DarkTheme.templateColor(name, DarkColors.TEXT_TYPE, 0xFF191919));
+    }
+
+    @Test
+    @Config(qualifiers = "night")
+    public void keepProfileCardTextWhenHostDarkModeIsOn() {
+        DarkTheme.recordHostDarkMode(true);
+        AHEWidgetNode card = new AHEWidgetNode(Color.WHITE).onProfileScreen();
+
+        Assert.assertEquals(0xFF191919, DarkTheme.templateColor(card, DarkColors.TEXT_TYPE, 0xFF191919));
+    }
+
+    @Test
+    public void keepProfileNameByDay() {
+        DarkTheme.recordHostDarkMode(true);
+        AHEWidgetNode name = new AHEWidgetNode(Color.TRANSPARENT).onProfileScreen();
+
+        Assert.assertEquals(0xFF191919, DarkTheme.templateColor(name, DarkColors.TEXT_TYPE, 0xFF191919));
+    }
+
+    @Test
+    @Config(qualifiers = "night")
+    public void keepTextOffProfileWhenHostDarkModeIsOn() {
+        DarkTheme.recordHostDarkMode(true);
+        AHEWidgetNode text = new AHEWidgetNode(Color.TRANSPARENT);
+
+        Assert.assertEquals(0xFF191919, DarkTheme.templateColor(text, DarkColors.TEXT_TYPE, 0xFF191919));
+    }
+
+    @Test
+    @Config(qualifiers = "night")
+    public void lightenProfileBackArrowAtNight() {
+        Context application = RuntimeEnvironment.getApplication();
+        LinearLayout button = new LinearLayout(application);
+        ImageView arrow = new ImageView(application);
+        button.addView(arrow);
+
+        DarkTheme.lightenProfileBackArrow(button);
+
+        Assert.assertNotNull(arrow.getColorFilter());
+    }
+
+    @Test
+    public void keepProfileBackArrowByDay() {
+        Context application = RuntimeEnvironment.getApplication();
+        LinearLayout button = new LinearLayout(application);
+        ImageView arrow = new ImageView(application);
+        button.addView(arrow);
+
+        DarkTheme.lightenProfileBackArrow(button);
+
+        Assert.assertNull(arrow.getColorFilter());
+    }
+
+    @Test
+    @Config(qualifiers = "night")
     public void keepQuantityControlWhenHostDarkModeIsOn() {
         DarkTheme.recordHostDarkMode(true);
         Context application = RuntimeEnvironment.getApplication();

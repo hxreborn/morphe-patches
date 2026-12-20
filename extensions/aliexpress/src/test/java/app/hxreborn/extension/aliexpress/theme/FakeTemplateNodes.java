@@ -51,4 +51,9 @@ public final class FakeTemplateNodes {
         return ((AHEWidgetNode) node).getBackGroundColor();
     }
 
+    @Implementation
+    public static boolean onProfileScreen(Object node) {
+        return ((AHEWidgetNode) node).isOnProfileScreen();
+    }
+
 }

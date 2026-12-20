@@ -115,6 +115,28 @@ internal object TemplateBackgroundColorFingerprint : Fingerprint(
     parameters = emptyList(),
 )
 
+internal object TemplateRuntimeContextFingerprint : Fingerprint(
+    definingClass = TEMPLATE_NODE,
+    name = "getAHERuntimeContext",
+    returnType = "Lcom/ahe/android/hybridengine/AHERuntimeContext;",
+    parameters = emptyList(),
+)
+
+internal object TemplateAndroidContextFingerprint : Fingerprint(
+    definingClass = "Lcom/ahe/android/hybridengine/AHERuntimeContext;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Landroid/content/Context;",
+    parameters = emptyList(),
+)
+
+internal object ProfileActivityFingerprint : Fingerprint(
+    definingClass = "Lcom/aliexpress/module/myae/MyAEProfileActivity;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+    filters = listOf(methodCall(smali = "Landroid/view/View;->setOnClickListener(Landroid/view/View\$OnClickListener;)V")),
+)
+
 internal object WebPageAttachFingerprint : Fingerprint(
     definingClass = "Lcom/aliexpress/adc/adapter/webview/AdcUCWebview;",
     name = "onAttachedToWindow",

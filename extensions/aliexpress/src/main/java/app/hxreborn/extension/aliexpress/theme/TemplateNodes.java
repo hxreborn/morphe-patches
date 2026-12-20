@@ -47,6 +47,10 @@ final class TemplateNodes {
         return 0;
     }
 
+    static boolean onProfileScreen(Object node) {
+        return false;
+    }
+
     static boolean keepsLightColors(Object node) {
         return !hasImageChild(node) && hasImageGrandchild(node);
     }
@@ -73,6 +77,20 @@ final class TemplateNodes {
             current = parentOf(current);
         }
         return false;
+    }
+
+    static boolean drawnOnProfilePage(Object node) {
+        if (!onProfileScreen(node)) {
+            return false;
+        }
+        Object current = node;
+        for (int depth = 0; current != null && depth <= MAX_ANCESTORS; depth++) {
+            if (DarkColors.hasSurface(backgroundColorOf(current))) {
+                return false;
+            }
+            current = parentOf(current);
+        }
+        return current == null;
     }
 
     private static boolean hasNightColor(int surface) {
