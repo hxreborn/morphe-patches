@@ -31,8 +31,9 @@ val skipRatingScreensPatch = patch(
     dependsOn(removePairipVirtualizationPatch, restoreIterablePushActionPatch, restoreIterableRequestsPatch, restoreScreenEventsPatch, spoofSignaturePatch)
 
     execute {
-        val (holderField, holderGetter, _, persistedDataCast) = ContentRatingOnCreateFingerprint.instructionMatches
-        val removeKey = ContentRatingOnCreateFingerprint.instructionMatches.last()
+        val onCreateMatches = ContentRatingOnCreateFingerprint.instructionMatches
+        val (holderField, holderGetter, _, persistedDataCast) = onCreateMatches
+        val removeKey = onCreateMatches.last()
         val launchMatch = OpenPendingReviewFingerprint.instructionMatches.last()
         val launch = launchMatch.getInstruction<FiveRegisterInstruction>()
         val persistedData = "v${launch.registerD}"
