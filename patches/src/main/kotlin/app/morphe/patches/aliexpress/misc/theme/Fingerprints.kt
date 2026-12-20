@@ -8,6 +8,7 @@
 package app.morphe.patches.aliexpress.misc.theme
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
@@ -146,7 +147,7 @@ internal object AccountBackdropFingerprint : Fingerprint(
     definingClass = "Lcom/aliexpress/module/myae/anc/ANCMyAEMixFragment;",
     filters = listOf(
         string("mRootView.findViewById(R.id.top_bg)"),
-        fieldAccess(type = REMOTE_IMAGE_VIEW, opcode = Opcode.IPUT_OBJECT),
+        checkCast(REMOTE_IMAGE_VIEW),
     ),
 )
 

@@ -32,7 +32,6 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/aliexpress/PatchSettings;"
 private const val DARK_THEME_CLASS = "Lapp/hxreborn/extension/aliexpress/theme/DarkTheme;"
@@ -154,10 +153,10 @@ val darkThemePatch: Patch = patch(
             "invoke-static { p0, p2 }, $DARK_THEME_CLASS->dimSearchBackdropImage(Ljava/lang/Object;Landroid/view/View;)V",
         )
         AccountBackdropFingerprint.match().let { match ->
-            val (_, storeBackdrop) = match.instructionMatches
-            val backdrop = storeBackdrop.getInstruction<TwoRegisterInstruction>().registerA
+            val (_, castBackdrop) = match.instructionMatches
+            val backdrop = castBackdrop.getInstruction<OneRegisterInstruction>().registerA
             match.method.addInstruction(
-                storeBackdrop.index + 1,
+                castBackdrop.index + 1,
                 "invoke-static { v$backdrop }, $DARK_THEME_CLASS->dimAccountBackdrop(Landroid/widget/ImageView;)V",
             )
         }
