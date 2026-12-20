@@ -108,6 +108,10 @@ public final class MovieBoxSource implements DashFileSource {
             throws IOException {
         WebsiteFile websiteFile = this.directFiles.lookUpWebsiteFile(subjectId, season, episode, fileName);
         if (websiteFile != null) {
+            if (start == 0) {
+                Log.i(Logs.TAG, "website CDN " + SignedResource.key(subjectId, season, episode) + " " + fileName
+                        + " on " + Uri.parse(websiteFile.url).getHost());
+            }
             return CdnFile.openWebsiteFile(websiteFile.url, start, WithoutCookies.INSTANCE, websiteFile.referer);
         }
         if (fileName.endsWith(".mp4")) {

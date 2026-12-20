@@ -42,6 +42,8 @@ import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import hx.debuginfo.DebugInfo;
+import hx.debuginfo.DebugReport;
 
 final class DownloadsSheet implements ExportProgress {
 
@@ -130,6 +132,16 @@ final class DownloadsSheet implements ExportProgress {
         sheet.addView(divider());
         sheet.addView(list(finished), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (DebugInfo.isInstalled()) {
+            sheet.addView(divider());
+            TextView debug = centeredText(DebugReport.LABEL);
+            debug.setOnClickListener((view) -> {
+                this.dialog.dismiss();
+                DebugReport.copyAndShare(this.activity);
+            });
+            sheet.addView(debug,
+                    new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(HEADER_HEIGHT_DP)));
+        }
         TextView cancel = centeredText(CANCEL);
         cancel.setOnClickListener((view) -> this.dialog.dismiss());
         sheet.addView(cancel, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(HEADER_HEIGHT_DP)));

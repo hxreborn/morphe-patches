@@ -29,6 +29,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import hx.background.StoppedWorkers;
+import hx.debuginfo.DebugInfo;
 import hx.downloads.SaveDownloads;
 import hx.gateway.BuildTag;
 import hx.gateway.BuildTagInterceptor;
@@ -283,6 +284,7 @@ public final class AppPatch {
                     return false;
                 }
                 SaveDownloads.installIfEnabled(context);
+                DebugInfo.installIfEnabled(context);
                 StoppedWorkers.cancelIfEnabled(context);
                 return true;
             } catch (ReflectiveOperationException ex) {

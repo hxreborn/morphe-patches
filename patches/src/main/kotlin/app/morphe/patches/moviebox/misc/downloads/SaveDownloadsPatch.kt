@@ -10,8 +10,9 @@ package app.morphe.patches.moviebox.misc.downloads
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.resource.resourceId
 import app.morphe.patches.moviebox.misc.playback.playbackPatch
+import app.morphe.patches.moviebox.shared.resourceIdHex
+import app.morphe.patches.moviebox.shared.viewId
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
 
@@ -36,7 +37,3 @@ val saveDownloadsPatch = patch(
         )
     }
 }
-
-private fun resourceIdHex(type: ResourceType, name: String) = "0x" + resourceId(type, name).toString(16)
-
-private fun viewId(name: String) = resourceIdHex(ResourceType.ID, name)
