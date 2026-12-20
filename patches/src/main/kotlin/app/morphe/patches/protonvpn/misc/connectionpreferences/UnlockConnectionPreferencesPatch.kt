@@ -31,19 +31,17 @@ import app.morphe.patches.protonvpn.misc.restrictions.clearFreeUserCheckOrSkip
 import app.morphe.patches.protonvpn.misc.restrictions.keepUserSetting
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.protonUnlockConnectionPreferencesExtensionPatch
 import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.markPatchApplied
+import app.morphe.patches.shared.misc.smali.argumentRegisters
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction20t
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import app.morphe.patches.shared.misc.extension.protonUnlockConnectionPreferencesExtensionPatch
 import java.util.logging.Logger
 
 private val logger = Logger.getLogger("app.morphe.patches.protonvpn.misc.connectionpreferences")
@@ -182,19 +180,6 @@ private data class BestServerCall(
     val excludedLocations: Int,
 )
 
-private fun Instruction.argumentRegister(index: Int) = when (this) {
-    is RegisterRangeInstruction -> startRegister + index
-    is FiveRegisterInstruction -> when (index) {
-        0 -> registerC
-        1 -> registerD
-        2 -> registerE
-        3 -> registerF
-        4 -> registerG
-        else -> null
-    }
-    else -> null
-}
-
 private fun bestServerCall(): BestServerCall? {
     val wrapped = bestServerForConnectIntentCallFingerprint().matchOrNull()
     if (wrapped != null) {
@@ -203,8 +188,8 @@ private fun bestServerCall(): BestServerCall? {
             wrapped,
             result.index,
             result.getInstruction<OneRegisterInstruction>().registerA,
-            call.instruction.argumentRegister(WRAPPED_VPN_USER_ARGUMENT) ?: return null,
-            call.instruction.argumentRegister(WRAPPED_EXCLUDED_LOCATIONS_ARGUMENT) ?: return null,
+            call.instruction.argumentRegisters().getOrNull(WRAPPED_VPN_USER_ARGUMENT) ?: return null,
+            call.instruction.argumentRegisters().getOrNull(WRAPPED_EXCLUDED_LOCATIONS_ARGUMENT) ?: return null,
         )
     }
     val selection = bestServerSelectionFingerprint().matchOrNull() ?: return null
@@ -213,8 +198,8 @@ private fun bestServerCall(): BestServerCall? {
         selection,
         result.index,
         result.getInstruction<OneRegisterInstruction>().registerA,
-        selector.instruction.argumentRegister(SELECTOR_VPN_USER_ARGUMENT) ?: return null,
-        call.instruction.argumentRegister(SELECTION_EXCLUDED_LOCATIONS_ARGUMENT) ?: return null,
+        selector.instruction.argumentRegisters().getOrNull(SELECTOR_VPN_USER_ARGUMENT) ?: return null,
+        call.instruction.argumentRegisters().getOrNull(SELECTION_EXCLUDED_LOCATIONS_ARGUMENT) ?: return null,
     )
 }
 

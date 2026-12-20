@@ -22,6 +22,9 @@ import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.dexbacked.DexBackedDexFile
 import com.android.tools.smali.dexlib2.formatter.DexFormatter
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
@@ -201,3 +204,11 @@ internal fun MutableClass.addDefaultConstructor() {
         ),
     )
 }
+
+internal fun Instruction.argumentRegisters(): List<Int> = when (this) {
+    is RegisterRangeInstruction -> List(registerCount) { startRegister + it }
+    is FiveRegisterInstruction -> listOf(registerC, registerD, registerE, registerF, registerG).take(registerCount)
+    else -> throw PatchException("Expected an invoke, found $opcode")
+}
+
+internal fun Instruction.argumentRegister(position: Int): Int = argumentRegisters()[position]
