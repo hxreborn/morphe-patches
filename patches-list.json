@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.108.0",
+  "version": "1.109.0-dev.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -6890,6 +6890,40 @@
     },
     {
       "name": "Disable tracking",
+      "description": "Stops Adjust from collecting attribution data.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.magicv.airbrush",
+          "name": "Airbrush",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FF5834",
+          "signatures": [
+            "fbf80b9d1e44cc257b3ff3e51abece20d911fe76c0210b21ff58602c734c0153"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.0",
+              "versionCodes": {
+                "ARM64_V8A": 108220000,
+                "ARMEABI_V7A": 108220000,
+                "X86_64": 108220000,
+                "X86": 108220000
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
       "description": "Stops Firebase Analytics, Crashlytics, Facebook and OneSignal from collecting usage data.",
       "default": true,
       "category": null,
@@ -6915,6 +6949,52 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops Firebase Analytics and Crashlytics from collecting usage data and crash reports.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.shervinkoushan.anyTracker",
+          "name": "AnyTracker",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#0D4AD8",
+          "signatures": [
+            "5e95a289ea73c30af95199eed6d64a2abf0ffc59c578f7686f24c5ce902ea26c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.5.4",
+              "versionCodes": {
+                "ARM64_V8A": 386,
+                "ARMEABI_V7A": 386,
+                "X86_64": 386,
+                "X86": 386
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "7.5.6",
+              "versionCodes": {
+                "ARM64_V8A": 388,
+                "ARMEABI_V7A": 388,
+                "X86_64": 388,
+                "X86": 388
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -7096,6 +7176,40 @@
     },
     {
       "name": "Disable tracking",
+      "description": "Stops Firebase Analytics from collecting usage data and keeps Crashlytics and Firebase Sessions off.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.bittorrent.client",
+          "name": "BitTorrent",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#1C103E",
+          "signatures": [
+            "9f45df3b66b8cbba1edb84c8a87d6fbc9a8edd822fcc1b0fd4a8ab27fdd16a97"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.3",
+              "versionCodes": {
+                "ARM64_V8A": 7735,
+                "ARMEABI_V7A": 7735,
+                "X86_64": 7735,
+                "X86": 7735
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
       "description": "Stops the Google Mobile Ads SDK from starting and reading the advertising ID.",
       "default": true,
       "category": null,
@@ -7179,6 +7293,74 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops Firebase Analytics, Crashlytics, Firebase Sessions and Adjust from collecting usage data.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mind.quiz.brain.out",
+          "name": "Brain Out",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "c0abc2f073e88566d4a6e2fb40640b5b62b4104b70b4fb1042d7370c43e1063b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.5.3",
+              "versionCodes": {
+                "ARM64_V8A": 3050301,
+                "ARMEABI_V7A": 3050301,
+                "X86_64": 3050301,
+                "X86": 3050301
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops Mixpanel from sending onboarding and connection events with your earbuds model and device name.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.aaltostudio.sa.buds.android",
+          "name": "Earbuds for Galaxy Buds",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#367CF5",
+          "signatures": [
+            "ba1727ee0f30c576ad592973b0566c6847f59f11dcb6df29c2e0ddf68cbc3079"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.3.1",
+              "versionCodes": {
+                "ARM64_V8A": 14,
+                "ARMEABI_V7A": 14,
+                "X86_64": 14,
+                "X86": 14
+              },
+              "isExperimental": true,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -7481,6 +7663,74 @@
                 "ARMEABI_V7A": 255,
                 "X86_64": 255,
                 "X86": 255
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops Firebase Analytics from collecting usage data.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.gamma.scan",
+          "name": "QR & Barcode Scanner",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#2196F3",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.221",
+              "versionCodes": {
+                "ARM64_V8A": 221,
+                "ARMEABI_V7A": 221,
+                "X86_64": 221,
+                "X86": 221
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "2.2.224",
+              "versionCodes": {
+                "ARM64_V8A": 224,
+                "ARMEABI_V7A": 224,
+                "X86_64": 224,
+                "X86": 224
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "2.2.227",
+              "versionCodes": {
+                "ARM64_V8A": 227,
+                "ARMEABI_V7A": 227,
+                "X86_64": 227,
+                "X86": 227
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "2.2.229",
+              "versionCodes": {
+                "ARM64_V8A": 229,
+                "ARMEABI_V7A": 229,
+                "X86_64": 229,
+                "X86": 229
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -8728,6 +8978,40 @@
     },
     {
       "name": "Disable tracking",
+      "description": "Stops AppsFlyer, Firebase Analytics and Crashlytics from collecting usage and crash data.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.youdao.hindict",
+          "name": "U Dictionary",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8442F",
+          "signatures": [
+            "544b87c75e50d264962b1379931af73c85a75f7416ec3672d4afb261e553eb6c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.7.7",
+              "versionCodes": {
+                "ARM64_V8A": 405,
+                "ARMEABI_V7A": 405,
+                "X86_64": 405,
+                "X86": 405
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
       "description": "Disables Firebase Analytics, Crashlytics, Logan and usage event uploads.",
       "default": true,
       "category": null,
@@ -8799,6 +9083,86 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops Firebase Analytics from collecting usage data and keeps Crashlytics and Firebase Sessions off.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.utorrent.client",
+          "name": "µTorrent",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#0A191F",
+          "signatures": [
+            "9f45df3b66b8cbba1edb84c8a87d6fbc9a8edd822fcc1b0fd4a8ab27fdd16a97"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.3.20",
+              "versionCodes": {
+                "ARM64_V8A": 7733,
+                "ARMEABI_V7A": 7733,
+                "X86_64": 7733,
+                "X86": 7733
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops Firebase Analytics and Firebase Sessions from collecting usage data.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.fundevs.app.mediaconverter",
+          "name": "Video MP3 Converter",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "f487cb84eefaf8dbd507bf5d31827969901608319c8790d670144f8bab6b9802"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.8.1",
+              "versionCodes": {
+                "ARM64_V8A": 321,
+                "ARMEABI_V7A": 321,
+                "X86_64": 321,
+                "X86": 321
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "2.8.2",
+              "versionCodes": {
+                "ARM64_V8A": 327,
+                "ARMEABI_V7A": 327,
+                "X86_64": 327,
+                "X86": 327
+              },
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -12713,7 +13077,7 @@
     },
     {
       "name": "Filter posts",
-      "description": "Filters posts by title keyword, subreddit name or post flair, with regular expression support.",
+      "description": "Filters posts by title keyword, subreddit name, post flair, author or link domain, with regular expression support.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -18168,7 +18532,7 @@
     },
     {
       "name": "Hide ads",
-      "description": "Disables banner, interstitial, and native ads.",
+      "description": "Disables banner, interstitial, and native ads, and removes the Remove ads row from the side menu.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -19173,6 +19537,52 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide home promo cards",
+      "description": "Hides the sponsored card, the Remove ads banner, and the Google Calendar and notification settings prompts on the home screen.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.athan",
+          "name": "Athan",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#514EFF",
+          "signatures": [
+            "9028baa741e6a6b2833e33ccca4db8bf9b82340f6093642ef3f1d569c942ede4"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "11.0.8",
+              "versionCodes": {
+                "ARM64_V8A": 2017033176,
+                "ARMEABI_V7A": 2017033176,
+                "X86_64": 2017033176,
+                "X86": 2017033176
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "11.0.9",
+              "versionCodes": {
+                "ARM64_V8A": 2017033181,
+                "ARMEABI_V7A": 2017033181,
+                "X86_64": 2017033181,
+                "X86": 2017033181
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -23828,6 +24238,385 @@
       "options": []
     },
     {
+      "name": "Mark alerts read on open",
+      "description": "Marks the Alerts list as read each time you open it, as its Mark all as read button does.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.chollometro",
+          "name": "Chollometro",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.dealabs.apps.android",
+          "name": "Dealabs",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "b71a36cae1728721f0bfe32a5a0865b071b305c9e39c46e656aa5d83dd1a4633"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.hukd",
+          "name": "HotUKDeals",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "60be6f7d74bc074fe3bc0dae883ab4a8c5e3f1e98e7d5270510be65e296d71a0"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.mydealz",
+          "name": "Mydealz",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "535f096cdd742686a530dcd0568fe5d97c8ca8cad1bb17059533f192637e7e01"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.pepperdeals",
+          "name": "Pepper",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "92f1703507d8f73a6057fe1539abc30e30eb8fbcba42f8fc75a963164399e139"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.peppernl",
+          "name": "Pepper NL",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.pepperpl",
+          "name": "Pepper PL",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "se.pepperdeals",
+          "name": "Pepper SE",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "5ec9c6dfdd3ecea8aa33fe48017ba26832b2e67390299a80e3f1025b972166d2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.preisjaeger",
+          "name": "Preisjäger",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "d13109e38f663b598e831a16c44fc5ff095ea7684730e94f09c2dbc50318fc31"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.tippingcanoe.promodescuentos",
+          "name": "PromoDescuentos",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "75b2ee12df7f528ca9aa9f327ee5f86c862387c6c4ba421130029cda4c532769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.22.05",
+              "versionCodes": {
+                "ARM64_V8A": 82205,
+                "ARMEABI_V7A": 82205,
+                "X86_64": 82205,
+                "X86": 82205
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "8.23.02",
+              "versionCodes": {
+                "ARM64_V8A": 82302,
+                "ARMEABI_V7A": 82302,
+                "X86_64": 82302,
+                "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Match system bar color",
       "description": "Colors the status bar and navigation bar white to match the app's screens.",
       "default": true,
@@ -25668,7 +26457,7 @@
     },
     {
       "name": "Notify on received files",
-      "description": "Shows a notification when a file arrives while LocalSend is closed. Tapping it opens the file. Gallery photos and several files open LocalSend.",
+      "description": "Shows a notification when a file arrives while LocalSend is closed. Tapping it opens the file and Share sends it on. Gallery photos and several files open LocalSend.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -28197,7 +28986,7 @@
     },
     {
       "name": "Receive with screen off",
-      "description": "Adds a quick settings tile that keeps LocalSend receiving files with the screen off for a set time. A running session shows a notification with its stop time plus Stop now and Add 10 min.",
+      "description": "Adds a quick settings tile and an app icon shortcut that keep LocalSend receiving files with the screen off for a set time. A running session shows a notification with its stop time and IP address plus Stop now and Add 10 min.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -33052,6 +33841,96 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove rate prompt",
+      "description": "Removes the rate prompt that opens on its own after a few app starts.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.andatsoft.myapk.fwa",
+          "name": "My APK",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#5D3FC6",
+          "signatures": [
+            "3fa505df0e471b20b0bf0511cd05c0ecfa2fa53a9bbed6bf51886e1b7c0db90b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.1.1",
+              "versionCodes": {
+                "ARM64_V8A": 3231,
+                "ARMEABI_V7A": 3231,
+                "X86_64": 3231,
+                "X86": 3231
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove rating prompt",
+      "description": "Removes the \"Rate AtloMaps\" dialog the app opens after a few starts.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.atlogis.atlomaps",
+          "name": "AtloMaps",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#0683DF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.2",
+              "versionCodes": {
+                "ARM64_V8A": 178,
+                "ARMEABI_V7A": 178,
+                "X86_64": 178,
+                "X86": 178
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "2.0.3",
+              "versionCodes": {
+                "ARM64_V8A": 180,
+                "ARMEABI_V7A": 180,
+                "X86_64": 180,
+                "X86": 180
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "2.0.4",
+              "versionCodes": {
+                "ARM64_V8A": 181,
+                "ARMEABI_V7A": 181,
+                "X86_64": 181,
+                "X86": 181
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -38134,6 +39013,64 @@
               },
               "isExperimental": false,
               "minSdk": 25,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Snooze chats forever",
+      "description": "Keeps snoozed chats muted at the bottom of the chat list until you unsnooze them.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.viber.voip",
+          "name": "Viber",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#7360F2",
+          "signatures": [
+            "6e9857865c0d4568e02ef76dc838ed282a3d24b12c7027b3926190d99b42fe09"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "29.10.1-b.0",
+              "versionCodes": {
+                "ARM64_V8A": 1291011,
+                "ARMEABI_V7A": 1291011,
+                "X86_64": 1291011,
+                "X86": 1291011
+              },
+              "isExperimental": true,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.9.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290900,
+                "ARMEABI_V7A": 1290900,
+                "X86_64": 1290900,
+                "X86": 1290900
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.8.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290801,
+                "ARMEABI_V7A": 1290801,
+                "X86_64": 1290801,
+                "X86": 1290801
+              },
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]

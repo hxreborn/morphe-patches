@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.108.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**829 patches** across **250 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.109.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**843 patches** across **250 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -94,6 +94,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="airbrush-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/airbrush/misc/tracking/DisableTrackingPatch.kt) | Stops Adjust from collecting attribution data. |
 | <a id="airbrush-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="airbrush-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/airbrush/misc/premium/UnlockPremiumPatch.kt) | Unlocks Premium video filters and removes ads, upgrade prompts and the ad consent form. |
 
@@ -227,6 +228,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="anytracker-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/anytracker/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics and Crashlytics from collecting usage data and crash reports. |
 | <a id="anytracker-unlock-platinum"></a>[**Unlock Platinum**](patches/src/main/kotlin/app/morphe/patches/anytracker/misc/premium/UnlockPlatinumPatch.kt) | Unlocks the Platinum plan with unlimited tracked items, every-minute updates, widgets, watchlists and backups. |
 
 ---
@@ -341,6 +343,7 @@
 | <a id="athan-dark-theme"></a>[**Dark theme**](patches/src/main/kotlin/app/morphe/patches/athan/misc/theme/DarkThemePatch.kt) | Shows the app in dark colors when the system dark theme is on. |
 | <a id="athan-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/athan/misc/tracking/DisableTrackingPatch.kt) | Stops usage events from reaching Firebase and Facebook, and disables Crashlytics and Firebase performance monitoring. |
 | <a id="athan-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
+| <a id="athan-hide-home-promo-cards"></a>[**Hide home promo cards**](patches/src/main/kotlin/app/morphe/patches/athan/misc/home/HideHomePromoCardsPatch.kt) | Hides the sponsored card, the Remove ads banner, and the Google Calendar and notification settings prompts on the home screen. |
 | <a id="athan-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/athan/ads/RemoveAdsPatch.kt) | Removes banner, native, app open and interstitial ads, including the ad shown before sharing. |
 | <a id="athan-remove-promotions"></a>[**Remove promotions**](patches/src/main/kotlin/app/morphe/patches/athan/misc/promotion/RemovePromotionsPatch.kt) | Removes the Athan Academy banner in the Quran tab, and the Academy popup and teacher feedback bar in the chapter reader. |
 | <a id="athan-save-images-to-gallery"></a>[**Save images to gallery**](patches/src/main/kotlin/app/morphe/patches/athan/misc/share/SaveImagesToGalleryPatch.kt) | Adds a Save to gallery option to the share sheet of verse, dua and greeting card images. Requires Android 10 or newer. |
@@ -359,6 +362,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="atlomaps-remove-rating-prompt"></a>[**Remove rating prompt**](patches/src/main/kotlin/app/morphe/patches/atlomaps/misc/rating/RemoveRatingPromptPatch.kt) | Removes the "Rate AtloMaps" dialog the app opens after a few starts. |
 | <a id="atlomaps-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/atlomaps/misc/premium/UnlockPremiumPatch.kt) | Unlocks the custom map sources, navigation settings and backup restore. Premium map packages are not included. |
 
 ---
@@ -567,6 +571,7 @@
 | Patch | Details |
 |---|---|
 | <a id="bittorrent-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/bittorrent/misc/theme/AmoledThemePatch.kt) | Adds a setting that makes dialogs, snackbars, buttons and cards pure black in dark mode. |
+| <a id="bittorrent-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/bittorrent/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data and keeps Crashlytics and Firebase Sessions off. |
 | <a id="bittorrent-fix-screen-insets"></a>[**Fix screen insets**](patches/src/main/kotlin/app/morphe/patches/bittorrent/layout/insets/FixScreenInsetsPatch.kt) | Keeps main screens and settings clear of system bars and display cutouts on Android 17. |
 | <a id="bittorrent-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/bittorrent/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro settings and removes ads. |
 
@@ -690,6 +695,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="brain-out-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/brainout/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Firebase Sessions and Adjust from collecting usage data. |
 | <a id="brain-out-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/brainout/ads/RemoveAdsPatch.kt) | Removes banner, native, interstitial, splash and rewarded ads. Actions that waited on an ad run immediately. |
 
 ---
@@ -886,6 +892,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="chollometro-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="chollometro-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="chollometro-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="chollometro-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="chollometro-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="chollometro-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -1090,6 +1097,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="dealabs-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="dealabs-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="dealabs-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="dealabs-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="dealabs-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="dealabs-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -1307,6 +1315,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="earbuds-for-galaxy-buds-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/buds/misc/tracking/DisableTrackingPatch.kt) | Stops Mixpanel from sending onboarding and connection events with your earbuds model and device name. |
 | <a id="earbuds-for-galaxy-buds-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/buds/misc/premium/UnlockPremiumPatch.kt) | Unlocks Premium and removes the Premium wall. |
 
 ---
@@ -1687,6 +1696,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="hotukdeals-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="hotukdeals-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="hotukdeals-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="hotukdeals-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="hotukdeals-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="hotukdeals-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2125,10 +2135,10 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="localsend-fix-file-and-folder-picker"></a>[**Fix file and folder picker**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/picker/FilePickingPatch.kt) | Fixes picking files and folders on phones whose file manager returns incomplete file details or refuses permanent access. Shows a message instead of crashing when no file manager is installed. |
 | <a id="localsend-keep-received-file-prompt-open"></a>[**Keep received file prompt open**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/openfile/KeepOpenFilePromptPatch.kt) | Keeps the Open file prompt on screen after a Quick Save until you close it. LocalSend closes it after 5 seconds without this patch. |
 | <a id="localsend-keep-screen-on-during-transfers"></a>[**Keep screen on during transfers**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/awake/KeepScreenOnPatch.kt) | Keeps the screen on while LocalSend sends or receives files. |
-| <a id="localsend-notify-on-received-files"></a>[**Notify on received files**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/received/ReceivedFilesNotificationPatch.kt) | Shows a notification when a file arrives while LocalSend is closed. Tapping it opens the file. Gallery photos and several files open LocalSend. |
+| <a id="localsend-notify-on-received-files"></a>[**Notify on received files**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/received/ReceivedFilesNotificationPatch.kt) | Shows a notification when a file arrives while LocalSend is closed. Tapping it opens the file and Share sends it on. Gallery photos and several files open LocalSend. |
 | <a id="localsend-overwrite-files-with-same-name"></a>[**Overwrite files with same name**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/overwrite/ReplaceExistingFilesPatch.kt) | Saves a received file over a file with the same name instead of adding a number to its name. Applies to the Downloads folder and other folders on the phone's storage but not to a folder picked with the system file manager. |
 | <a id="localsend-patches-menu-in-settings"></a>[**Patches menu in Settings**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/settings/PatchesRowPatch.kt) | Adds a "hxreborn patches" row to LocalSend's Settings tab that opens the patches menu. |
-| <a id="localsend-receive-with-screen-off"></a>[**Receive with screen off**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/receive/ReceiveInBackgroundPatch.kt) | Adds a quick settings tile that keeps LocalSend receiving files with the screen off for a set time. A running session shows a notification with its stop time plus Stop now and Add 10 min. |
+| <a id="localsend-receive-with-screen-off"></a>[**Receive with screen off**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/receive/ReceiveInBackgroundPatch.kt) | Adds a quick settings tile and an app icon shortcut that keep LocalSend receiving files with the screen off for a set time. A running session shows a notification with its stop time and IP address plus Stop now and Add 10 min. |
 | <a id="localsend-share-over-hotspot"></a>[**Share over hotspot**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/hotspot/HotspotQrPatch.kt) | Starts a hotspot on this phone and shows a QR code that the other device scans to join. Two phones then share files where there is no Wi-Fi network. |
 | <a id="localsend-share-text-and-clipboard"></a>[**Share text and clipboard**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/send/SendTextPatch.kt) | Adds Send with LocalSend to the text selection menu and Send clipboard to the app icon menu. Both open LocalSend with the text ready to send. |
 | <a id="localsend-show-all-network-addresses"></a>[**Show all network addresses**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/network/NetworkAddressesPatch.kt) | Adds a row in hxreborn patches that lists each address of this device with its port and network name. Each address has a copy button. |
@@ -2448,6 +2458,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="my-apk-remove-rate-prompt"></a>[**Remove rate prompt**](patches/src/main/kotlin/app/morphe/patches/myapk/misc/rating/RemoveRatePromptPatch.kt) | Removes the rate prompt that opens on its own after a few app starts. |
 | <a id="my-apk-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/myapk/premium/UnlockPremiumPatch.kt) | Unlocks premium and removes ads. |
 
 ---
@@ -2475,6 +2486,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="mydealz-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="mydealz-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="mydealz-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="mydealz-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="mydealz-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="mydealz-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2902,6 +2914,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="pepper-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="pepper-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="pepper-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="pepper-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="pepper-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2940,6 +2953,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="pepper-nl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-nl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="pepper-nl-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="pepper-nl-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="pepper-nl-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="pepper-nl-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2978,6 +2992,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="pepper-pl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-pl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="pepper-pl-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="pepper-pl-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="pepper-pl-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="pepper-pl-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -3016,6 +3031,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="pepper-se-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-se-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="pepper-se-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="pepper-se-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="pepper-se-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="pepper-se-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -3237,6 +3253,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="preisj-ger-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="preisj-ger-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="preisj-ger-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="preisj-ger-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="preisj-ger-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="preisj-ger-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -3290,6 +3307,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="promodescuentos-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="promodescuentos-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="promodescuentos-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="promodescuentos-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="promodescuentos-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="promodescuentos-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -3549,7 +3567,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="qr-barcode-scanner-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/gammascan/ads/HideAdsPatch.kt) | Disables banner, interstitial, and native ads. |
+| <a id="qr-barcode-scanner-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/gammascan/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data. |
+| <a id="qr-barcode-scanner-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/gammascan/ads/HideAdsPatch.kt) | Disables banner, interstitial, and native ads, and removes the Remove ads row from the side menu. |
 
 ---
 
@@ -3724,7 +3743,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="redreader-filter-posts"></a>[**Filter posts**](patches/src/main/kotlin/app/morphe/patches/redreader/layout/filter/FilterPostsPatch.kt) | Filters posts by title keyword, subreddit name or post flair, with regular expression support. |
+| <a id="redreader-filter-posts"></a>[**Filter posts**](patches/src/main/kotlin/app/morphe/patches/redreader/layout/filter/FilterPostsPatch.kt) | Filters posts by title keyword, subreddit name, post flair, author or link domain, with regular expression support. |
 | <a id="redreader-fix-login"></a>[**Fix login**](patches/src/main/kotlin/app/morphe/patches/redreader/misc/login/FixLoginPatch.kt) | Enables Reddit login without entering a client ID. |
 
 ---
@@ -3740,7 +3759,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="redreader-alpha-filter-posts"></a>**Filter posts** | Filters posts by title keyword, subreddit name or post flair, with regular expression support. |
+| <a id="redreader-alpha-filter-posts"></a>**Filter posts** | Filters posts by title keyword, subreddit name, post flair, author or link domain, with regular expression support. |
 | <a id="redreader-alpha-fix-login"></a>**Fix login** | Enables Reddit login without entering a client ID. |
 
 ---
@@ -4152,6 +4171,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="u-dictionary-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/udictionary/misc/tracking/DisableTrackingPatch.kt) | Stops AppsFlyer, Firebase Analytics and Crashlytics from collecting usage and crash data. |
 | <a id="u-dictionary-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/udictionary/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro features and removes ads. |
 
 ---
@@ -4272,6 +4292,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="viber-remove-typing-privacy-banner"></a>[**Remove typing privacy banner**](patches/src/main/kotlin/app/morphe/patches/viber/layout/typingbanner/RemoveTypingPrivacyBannerPatch.kt) | Removes typing privacy promotions. |
 | <a id="viber-save-disappearing-media"></a>[**Save disappearing media**](patches/src/main/kotlin/app/morphe/patches/viber/layout/media/SaveDisappearingMediaPatch.kt) | Shows Save to gallery for disappearing photos and videos. |
 | <a id="viber-show-who-called-in-groups"></a>[**Show who called in groups**](patches/src/main/kotlin/app/morphe/patches/viber/layout/calls/ShowWhoCalledInGroupsPatch.kt) | Shows the caller's name under missed and answered calls in group chats. |
+| <a id="viber-snooze-chats-forever"></a>[**Snooze chats forever**](patches/src/main/kotlin/app/morphe/patches/viber/misc/snooze/SnoozeChatsForeverPatch.kt) | Keeps snoozed chats muted at the bottom of the chat list until you unsnooze them. |
 | <a id="viber-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/viber/misc/fix/signature/SpoofSignaturePatch.kt) | Lets the app send and receive messages and get its push token. |
 | <a id="viber-start-folder"></a>[**Start folder**](patches/src/main/kotlin/app/morphe/patches/viber/layout/startfolder/StartFolderPatch.kt) | Opens Chats in the selected folder. |
 | <a id="viber-unfiled-chats"></a>[**Unfiled chats**](patches/src/main/kotlin/app/morphe/patches/viber/layout/unfiled/UnfiledChatsPatch.kt) | Adds a folder tab for chats outside your custom folders. |
@@ -4320,6 +4341,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 | Patch | Details |
 |---|---|
+| <a id="video-mp3-converter-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/videomp3converter/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics and Firebase Sessions from collecting usage data. |
 | <a id="video-mp3-converter-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/videomp3converter/ads/RemoveAdsPatch.kt) | Removes ads. |
 
 ---
@@ -4710,6 +4732,7 @@ To make your own on a rooted phone:
 | Patch | Details |
 |---|---|
 | <a id="torrent-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/utorrent/misc/theme/AmoledThemePatch.kt) | Adds an option to make dark surfaces pure black. |
+| <a id="torrent-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/utorrent/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data and keeps Crashlytics and Firebase Sessions off. |
 | <a id="torrent-fix-screen-insets"></a>[**Fix screen insets**](patches/src/main/kotlin/app/morphe/patches/utorrent/layout/insets/FixScreenInsetsPatch.kt) | Keeps main screens and settings clear of system bars and display cutouts on Android 17. |
 | <a id="torrent-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/utorrent/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro features and removes ads. |
 

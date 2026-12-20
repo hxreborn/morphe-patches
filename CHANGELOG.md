@@ -1,3 +1,32 @@
+## [1.109.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.108.0...v1.109.0-dev.1) (2026-12-20)
+
+### Bug Fixes
+
+* **AliExpress - Fix dark mode:** make Account name and icons readable ([5609453](https://github.com/hxreborn/morphe-patches/commit/56094538084465c6c0587d470177658cfc06a4e4)), closes [#1520](https://github.com/hxreborn/morphe-patches/issues/1520)
+* **QR & Barcode Scanner - Hide ads:** hide Remove ads drawer row ([8dfad71](https://github.com/hxreborn/morphe-patches/commit/8dfad7183d4438e4fec59f87be225e2b85482290))
+
+### New Features
+
+* **Airbrush - Disable tracking:** stop attribution collection ([1fc3ff3](https://github.com/hxreborn/morphe-patches/commit/1fc3ff3f6dbc2373bd619cb511b0082e9249788e))
+* **AnyTracker - Disable tracking:** stop Firebase usage and crash data ([33d835d](https://github.com/hxreborn/morphe-patches/commit/33d835d8c20c8bdb5681a47430124e02b5c549e0))
+* **Athan - Hide home promo cards:** drop sponsored and setup cards ([cdc1238](https://github.com/hxreborn/morphe-patches/commit/cdc1238c3235e528204a1304bdcec090f4cf44ee))
+* **AtloMaps - Remove rating prompt:** hide in-app rating dialog ([279e2b0](https://github.com/hxreborn/morphe-patches/commit/279e2b061c901a4a9365dd1b5175c10d7bfb6261))
+* **BitTorrent - Disable tracking:** stop usage analytics ([52d02cf](https://github.com/hxreborn/morphe-patches/commit/52d02cf5046f999dd95d3a30acaad24f9512c180))
+* **Brain Out - Disable tracking:** stop analytics and attribution ([aca27f7](https://github.com/hxreborn/morphe-patches/commit/aca27f76ce61b5b24e3ac27ec59bad50284e0bc9))
+* **Earbuds for Galaxy Buds - Disable tracking:** stop Mixpanel events ([681e7d5](https://github.com/hxreborn/morphe-patches/commit/681e7d58afd15563e60587ea523c6009a72dc0fc))
+* **LocalSend - Notify on received files:** add Share button ([7131792](https://github.com/hxreborn/morphe-patches/commit/7131792e7b09b38f6f0a69b9332482eae0043df0))
+* **LocalSend - Receive with screen off:** add shortcut and IP address ([80c5602](https://github.com/hxreborn/morphe-patches/commit/80c5602bf3e36a6940338b32e75d958e89a0470a))
+* **My APK - Remove rate prompt:** start without rating request ([b8b3e34](https://github.com/hxreborn/morphe-patches/commit/b8b3e345c5ae5bfe252432400d4be1cf2ad395e0))
+* **Pepper - Mark alerts read on open:** clear unread Alerts badge ([6adf418](https://github.com/hxreborn/morphe-patches/commit/6adf418f35e23a6b50fbcd3c70f6332acf8ded81)), closes [#1591](https://github.com/hxreborn/morphe-patches/issues/1591)
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* **QR & Barcode Scanner - Disable tracking:** stop usage analytics ([ae8dbbe](https://github.com/hxreborn/morphe-patches/commit/ae8dbbe4a1f7dafce456828a951b8c9f71b11a60))
+* **RedReader - Filter posts:** add author and link domain rules ([78a789c](https://github.com/hxreborn/morphe-patches/commit/78a789ce22163bdffc5e9167b91d065317f11b1c))
+  * RedReader Alpha
+* **U Dictionary - Disable tracking:** stop AppsFlyer and Firebase data ([695ba9c](https://github.com/hxreborn/morphe-patches/commit/695ba9c5ff952c14aab46f22d0128a4466949f63))
+* **Viber - Snooze chats forever:** keep chats snoozed past 30 days ([23fff2c](https://github.com/hxreborn/morphe-patches/commit/23fff2cce5422d4f28b576ada096621d467d0703)), closes [#1593](https://github.com/hxreborn/morphe-patches/issues/1593)
+* **Video MP3 Converter - Disable tracking:** stop usage analytics ([89e92d0](https://github.com/hxreborn/morphe-patches/commit/89e92d0bd53c7328021507df3467b1761737d021))
+* **µTorrent - Disable tracking:** stop usage analytics ([fcc3d43](https://github.com/hxreborn/morphe-patches/commit/fcc3d43eb6cc042c4b62b67bb831559a3f2bc06c))
+
 ## [1.108.0](https://github.com/hxreborn/morphe-patches/compare/v1.107.0...v1.108.0) (2026-12-19)
 
 ### Bug Fixes
