@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.109.0-dev.4",
+  "version": "1.109.0-dev.5",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -2137,6 +2137,40 @@
               },
               "isExperimental": false,
               "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Allow mock locations",
+      "description": "Removes the Developer Mode Enabled prompt and the mock location warning.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.digitalindiacorporation.datalake",
+          "name": "DataLake 3.0",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": "#1F4E8C",
+          "signatures": [
+            "0960987fa0b21f9a7dea71685c40ae8de00ae091ee1769a0b207e2df57306c70"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.0.36",
+              "versionCodes": {
+                "ARM64_V8A": 67,
+                "ARMEABI_V7A": 67,
+                "X86_64": 67,
+                "X86": 67
+              },
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -17285,6 +17319,64 @@
     },
     {
       "name": "GmsCore support",
+      "description": "Receives push notifications through GmsCore. Requires GmsCore to be installed.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ch.protonmail.android",
+          "name": "Proton Mail",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.12.11",
+              "versionCodes": {
+                "ARM64_V8A": 19388,
+                "ARMEABI_V7A": 19388,
+                "X86_64": 19388,
+                "X86": 19388
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "7.12.13",
+              "versionCodes": {
+                "ARM64_V8A": 19432,
+                "ARMEABI_V7A": 19432,
+                "X86_64": 19432,
+                "X86": 19432
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "7.12.14",
+              "versionCodes": {
+                "ARM64_V8A": 19532,
+                "ARMEABI_V7A": 19532,
+                "X86_64": 19532,
+                "X86": 19532
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
       "default": false,
       "category": null,
@@ -28085,6 +28177,40 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Open IMDb and TMDB links",
+      "description": "Offers Simkl for IMDb and TMDB movie and show links and opens the title's search result.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.simkl.lists",
+          "name": "Simkl Lists",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#181818",
+          "signatures": [
+            "ba2337cc82c5096bd64b74b728aa0aefee3e20808454744fcabb851fd02cb601"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.6.1",
+              "versionCodes": {
+                "ARM64_V8A": 106001,
+                "ARMEABI_V7A": 106001,
+                "X86_64": 106001,
+                "X86": 106001
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]

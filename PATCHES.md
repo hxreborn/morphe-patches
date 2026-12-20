@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.109.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**870 patches** across **250 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.109.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**873 patches** across **252 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1077,6 +1077,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="cxxdroid-amoled-dark-theme"></a>**AMOLED dark theme** | Adds an AMOLED option to Settings &gt; Appearance &gt; Editor theme (dark). Applies only while the Dark theme is active. |
 | <a id="cxxdroid-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics from collecting usage data. |
 | <a id="cxxdroid-unlock-premium"></a>**Unlock premium** | Unlocks premium and removes ads. |
+
+---
+
+## DataLake 3.0 (com.digitalindiacorporation.datalake)
+
+<img src="https://publicmetadata.co.uk/com.digitalindiacorporation.datalake" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 🧪&nbsp;1.0.36 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="datalake-3-0-allow-mock-locations"></a>[**Allow mock locations**](patches/src/main/kotlin/app/morphe/patches/datalake/misc/mocklocation/AllowMockLocationsPatch.kt) | Removes the Developer Mode Enabled prompt and the mock location warning. |
 
 ---
 
@@ -3410,6 +3425,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="proton-mail-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
 | <a id="proton-mail-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/theme/AccentColorPatch.kt) | Changes the accent color. Choose a color in the patches menu. |
+| <a id="proton-mail-gmscore-support"></a>**GmsCore support** | Receives push notifications through GmsCore. Requires GmsCore to be installed. |
 | <a id="proton-mail-hide-layout-components"></a>[**Hide layout components**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/layout/HideLayoutComponentsPatch.kt) | Adds settings to hide the Subscription and Report a problem sidebar entries. |
 | <a id="proton-mail-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides upgrade buttons, sidebar promotions, upgrade banners and sale screens. |
 | <a id="proton-mail-m3e-loading-indicator"></a>[**M3E loading indicator**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/loadingindicator/LoadingIndicatorPatch.kt) | Shows the pull to refresh indicator as the Material 3 Expressive shape-morphing loading indicator. |
@@ -3975,6 +3991,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="shttps-marketless-unlock-plus"></a>[**Unlock PLUS**](patches/src/main/kotlin/app/morphe/patches/shttps/misc/premium/UnlockPlusPatch.kt) | Unlocks remote screen control, control from external apps and auto-shutdown timeouts over 6 hours or off. |
+
+---
+
+## Simkl Lists (com.simkl.lists)
+
+<img src="https://publicmetadata.co.uk/com.simkl.lists" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.6.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simkl-lists-open-imdb-and-tmdb-links"></a>[**Open IMDb and TMDB links**](patches/src/main/kotlin/app/morphe/patches/simkl/links/OpenImdbAndTmdbLinksPatch.kt) | Offers Simkl for IMDb and TMDB movie and show links and opens the title's search result. |
 
 ---
 

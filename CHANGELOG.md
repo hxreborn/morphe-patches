@@ -1,3 +1,11 @@
+## [1.109.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.4...v1.109.0-dev.5) (2026-12-20)
+
+### New Features
+
+* **DataLake 3.0 - Allow mock locations:** run with developer mode on ([1858c97](https://github.com/hxreborn/morphe-patches/commit/1858c974e7273b7119b119e70f3e9a1709015cad))
+* **Proton Mail - GmsCore support:** receive notifications via MicroG RE ([8c04fef](https://github.com/hxreborn/morphe-patches/commit/8c04fef6bc722a2442b92817a2bb028977acef69)), closes [#1600](https://github.com/hxreborn/morphe-patches/issues/1600)
+* **Simkl Lists - Open IMDb and TMDB links:** search titles from links ([67af0a4](https://github.com/hxreborn/morphe-patches/commit/67af0a41e7baf3380ba555b4c05daa34d3e749d0)), refs [#1610](https://github.com/hxreborn/morphe-patches/issues/1610)
+
 ## [1.109.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.3...v1.109.0-dev.4) (2026-12-20)
 
 ### Bug Fixes
