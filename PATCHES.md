@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.109.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**873 patches** across **252 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.109.0-dev.6** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**874 patches** across **253 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -3878,6 +3878,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="rise-sleep-tracker-disable-telemetry"></a>[**Disable telemetry**](patches/src/main/kotlin/app/morphe/patches/rise/misc/telemetry/DisableTelemetryPatch.kt) | Stops crash and error reports from reaching Sentry. |
 | <a id="rise-sleep-tracker-disable-usage-tracking"></a>[**Disable usage tracking**](patches/src/main/kotlin/app/morphe/patches/rise/misc/telemetry/DisableUsageTrackingPatch.kt) | Stops app usage events from being uploaded. Local usage tracking remains enabled. |
 | <a id="rise-sleep-tracker-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/rise/misc/premium/UnlockPremiumPatch.kt) | Unlocks the energy schedule, habit tools, smart alarm and progress insights. Requires a RISE account. |
+
+---
+
+## RPG Companion App (com.blastervla.rpgcompanion.rpg_companion_app)
+
+<img src="https://publicmetadata.co.uk/com.blastervla.rpgcompanion.rpg_companion_app" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.6.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="rpg-companion-app-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/rpgcompanion/misc/ads/RemoveAdsPatch.kt) | Removes banner, interstitial and rewarded video ads and the ad consent form. Cosmetics that cost ad credits can only be bought. |
 
 ---
 

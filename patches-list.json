@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.109.0-dev.5",
+  "version": "1.109.0-dev.6",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -32208,6 +32208,40 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Removes banner, interstitial and rewarded video ads and the ad consent form. Cosmetics that cost ad credits can only be bought.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.blastervla.rpgcompanion.rpg_companion_app",
+          "name": "RPG Companion App",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#070707",
+          "signatures": [
+            "9248b7abc56459b483ba330545ddee47cf28df6b93ddddb624c48575d28173de"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.6.0",
+              "versionCodes": {
+                "ARM64_V8A": 44,
+                "ARMEABI_V7A": 44,
+                "X86_64": 44,
+                "X86": 44
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]

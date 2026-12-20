@@ -601,6 +601,8 @@ body:
         - "RISE Sleep Tracker Android V1.79.4"
         - "RISE Sleep Tracker Android V1.79.5"
         - "RISE Sleep Tracker (another version, type it below)"
+        - "RPG Companion App 1.6.0"
+        - "RPG Companion App (another version, type it below)"
         - "Rubber Bands 3.22"
         - "Rubber Bands 4.0"
         - "Rubber Bands (another version, type it below)"
@@ -748,11 +750,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.109.0-dev.6"
         - "1.109.0-dev.5"
         - "1.109.0-dev.4"
         - "1.109.0-dev.3"
         - "1.109.0-dev.2"
-        - "1.109.0-dev.1"
         - "1.108.0"
         - "Older than these"
         # /generated
@@ -1860,6 +1862,7 @@ body:
         - "RISE Sleep Tracker \u00b7 Disable telemetry"
         - "RISE Sleep Tracker \u00b7 Disable usage tracking"
         - "RISE Sleep Tracker \u00b7 Unlock premium"
+        - "RPG Companion App \u00b7 Remove ads"
         - "Rubber Bands \u00b7 Unlock premium"
         - "Serializd \u00b7 Disable tracking"
         - "Serializd \u00b7 Remove ads"

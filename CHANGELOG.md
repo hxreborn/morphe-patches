@@ -1,3 +1,9 @@
+## [1.109.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.5...v1.109.0-dev.6) (2026-12-20)
+
+### New Features
+
+* **RPG Companion App - Remove ads:** hide ads and consent form ([9b2fea2](https://github.com/hxreborn/morphe-patches/commit/9b2fea2aab5ebfad745c939e388b3f7f145ca146))
+
 ## [1.109.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.4...v1.109.0-dev.5) (2026-12-20)
 
 ### New Features
