@@ -29,6 +29,19 @@ ALL_FORMS = form_list(*FORMS)
 APK_SOURCES = ("[APKMirror](https://www.apkmirror.com/), [APKPure](https://apkpure.com/), "
                "[Uptodown](https://www.uptodown.com/), [APKCombo](https://apkcombo.com/) "
                "or [APKCube](https://apkcube.com/)")
+MOVIEBOX_REPRODUCTION = "\n  - ".join((
+    "After the problem happens, tap **Debug info** at the top of the player, or open **Downloads → Save to phone → "
+    "Copy debug info**, and paste the report here. Both need the Copy debug info patch. If the button is missing or "
+    "the report's `\"titles\"` is empty, record a LogFox log filtered on `hxreborn/moviebox` from launch until "
+    "the problem occurs. Please include any missing details below.",
+    "MovieBox version and the APK filename or Manager's `Source` line showing the patches version",
+    "exact title including tags like [Hindi] or [CAM], plus season and episode if applicable",
+    "streaming or downloading, which qualities appear, which one plays and what goes wrong",
+    "your country, Wi-Fi or mobile data, VPN on or off and its exit country if on",
+    "for slow downloads, speeds at 480P and 1080P on the same title and network",
+    "one screenshot of the quality picker or Downloads row",
+    "whether it works with a VPN connected. Any VPN location works for comparison",
+))
 MISSING_HEADER = "This report is missing information:"
 MISSING_FOOTER = "Please edit the issue to add it. It closes automatically after 3 days without activity."
 CLOSED_FOOTER = "Please edit the issue to correct it, and it reopens automatically."

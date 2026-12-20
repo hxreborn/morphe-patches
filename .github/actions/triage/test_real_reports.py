@@ -770,6 +770,35 @@ class RealReports(unittest.TestCase):
         self.assertNotIn("needs info", crash["labels"])
         self.assertNotIn(prompt, self.triage(GROUND_NEWS_NOTIFICATIONS_910, action="opened")["comment"])
 
+    def test_moviebox_asks_for_debug_info_first_and_accepts_a_pasted_report(self):
+        result = self.triage(MOVIEBOX_RESOLUTIONS_1602, action="opened")
+        self.assertIn("needs info", result["labels"])
+        comment = result["comment"]
+        self.assertLess(comment.index("Copy debug info"), comment.index("LogFox"))
+        for detail in ("Save to phone", "Source", "[Hindi]", "episode", "which one plays", "exit country",
+                       "Wi-Fi or mobile", "480P and 1080P", "Downloads row"):
+            self.assertIn(detail, comment)
+        self.assertIn("Debug info** at the top of the player", comment)
+        header = ('{\n  "report": "hxreborn/moviebox debug info",\n  "app": {"version": "4.0.03.1020.03", '
+                  '"patches": "1.109.0-dev.6"},\n  "network": {"transport": "Wi-Fi", "vpn": false},\n')
+        reports = {
+            "empty": header + '  "log": "empty",\n  "titles": {}\n}',
+            "unavailable": header + '  "log": "unavailable"\n}',
+            "read": header + '  "log": "read",\n  "titles": {\n    "784222266707137040/0/0": {"links": []}\n  }\n}',
+        }
+        for state, report in reports.items():
+            with self.subTest(log=state):
+                body = MOVIEBOX_RESOLUTIONS_1602.replace("I don't know how to do it", "```json\n" + report + "\n```")
+                reply = self.triage(body, action="opened")["comment"]
+                self.assertEqual(state != "read", "Copy debug info" in reply)
+
+    def test_moviebox_patching_failure_asks_for_the_log_without_the_playback_questions(self):
+        body = ("### What happened\n\nPatching failed\n\n### App and version\n\nMovieBox 4.0.03.1020.03\n\n"
+                "### Patched with\n\nMorphe Manager\n\n### Error logs\n\nit stops at unlock premium, no idea how to log")
+        comment = self.triage(body, action="opened")["comment"]
+        self.assertIn("text instead of a log", comment)
+        self.assertNotIn("Copy debug info", comment)
+
     def test_link_the_log_guide_when_the_reporter_cannot_record_one(self):
         guide = "https://github.com/hxreborn/morphe-patches/blob/main/.github/SUPPORT.md#recording-a-log"
         result = self.triage(MOVIEBOX_RESOLUTIONS_1602, action="opened")
