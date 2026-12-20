@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.candycrushsaga.shared.candyCrushModifiersPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArmStandardInstall
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.replaceStub
 
 private const val MODIFIERS = "Lapp/hxreborn/extension/candycrushsaga/modifiers/GameModifiers;"
@@ -23,7 +24,7 @@ val unlockBoosterSlotsPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.CANDY_CRUSH_SAGA, AppCompatibilities.CANDY_CRUSH_SODA_SAGA)
     availability(requireArmStandardInstall)
-    dependsOn(candyCrushModifiersPatch)
+    dependsOn(candyCrushModifiersPatch, spoofCertificateHeaderPatch)
 
     execute {
         mutableClassDefBy(MODIFIERS).replaceStub("slotsEnabled", 1, """

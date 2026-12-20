@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val unlockProPlusPatch = patch(
@@ -20,7 +21,7 @@ val unlockProPlusPatch = patch(
         "plus Depth Lock Screen, Dynamic Wallpaper, Now Bar and Fluid notifications.",
 ) {
     compatibleWith(AppCompatibilities.AT_THEME_STUDIO)
-    dependsOn(removePairipProtectionPatch)
+    dependsOn(removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         ReadTierFingerprint.method.apply {

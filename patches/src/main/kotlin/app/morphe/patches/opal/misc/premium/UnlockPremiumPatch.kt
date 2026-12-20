@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatLifetimeEntitlement
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.parameterRegister
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
 
@@ -24,7 +25,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks Opal Pro.",
 ) {
-    dependsOn(sharedRevenuecatExtensionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.OPAL)
     dependsOn(removePairipProtectionPatch)
 

@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.watchit.misc.piracy.disablePiracyCheckPatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.Field
@@ -35,7 +36,7 @@ val removeAdsPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.WATCH_IT)
 
-    dependsOn(disablePiracyCheckPatch)
+    dependsOn(disablePiracyCheckPatch, spoofCertificateHeaderPatch)
 
     execute {
         val transientKeys = mutableSetOf<String>()

@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val ENTITLEMENT = "pro_subscription"
 private const val PRODUCT = "app.yanosik.pro.sub.management"
@@ -21,7 +22,7 @@ val unlockPremiumPatch = patch(
     description = "Removes ads and enables the floating widget, dynamic island, route editing " +
         "and tab customization. Points, quests and rankings are not included.",
 ) {
-    dependsOn(sharedRevenuecatExtensionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.YANOSIK)
     execute {
         grantRevenueCatEntitlements(ENTITLEMENT to PRODUCT)

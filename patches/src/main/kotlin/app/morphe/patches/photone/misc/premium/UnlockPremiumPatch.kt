@@ -10,6 +10,7 @@ package app.morphe.patches.photone.misc.premium
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -17,6 +18,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks all light sources, extended PAR, Pro guides, Pro settings and the full toolbox. " +
         "Pro support is not included.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.PHOTONE)
 
     execute {

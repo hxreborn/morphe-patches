@@ -10,6 +10,7 @@ package app.morphe.patches.deshtelugu.misc.premium
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 
 @Suppress("unused")
@@ -18,6 +19,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks Premium, which removes promoted app suggestions and the Desh Keyboard " +
         "signature added to messages and shared stickers.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.DESH_TELUGU_KEYBOARD)
 
     execute {

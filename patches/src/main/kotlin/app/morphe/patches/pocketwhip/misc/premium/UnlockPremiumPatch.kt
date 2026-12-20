@@ -10,6 +10,7 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
@@ -23,6 +24,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks all whips.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.POCKET_WHIP)
 
     execute {

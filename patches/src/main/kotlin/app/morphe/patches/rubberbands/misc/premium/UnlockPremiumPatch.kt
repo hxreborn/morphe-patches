@@ -12,6 +12,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val ENTITLEMENT = "unlock"
 private const val PRODUCT = "rb_unlocked"
@@ -22,7 +23,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks running and logging workouts, progress tracking and personal records. " +
         "AI workout generation is not included.",
 ) {
-    dependsOn(sharedRevenuecatExtensionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.RUBBER_BANDS)
 
     dependsOn(removePairipProtectionPatch)

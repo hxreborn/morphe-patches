@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.hermes.hermesVariantsPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import app.morphe.patches.shared.misc.extension.classdojoUnlockProgressReportsExtensionPatch
 
@@ -43,7 +44,7 @@ val unlockProgressReportsPatch = patch(
     description = "Unlocks detailed progress statistics. Date and points filters keep their existing limits. " +
         "Report limits can return after in-app updates.",
 ) {
-    dependsOn(classdojoUnlockProgressReportsExtensionPatch)
+    dependsOn(classdojoUnlockProgressReportsExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.CLASSDOJO)
     dependsOn(
         hermesVariantsPatch(

@@ -15,6 +15,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.writeit.misc.bundle.IDENTIFIER
 import app.morphe.patches.writeit.misc.bundle.JAVASCRIPT_DIRECTORY
 import app.morphe.patches.writeit.misc.bundle.disableLiveUpdatesPatch
@@ -41,7 +42,12 @@ val unlockPremiumPatch = patch(
     description = "Unlocks every deck and language, custom reviews, entry notes and word status controls, and removes ads.",
 ) {
     compatibleWith(AppCompatibilities.WRITE_IT)
-    dependsOn(sharedRevenuecatExtensionPatch, removePairipProtectionPatch, disableLiveUpdatesPatch)
+    dependsOn(
+        sharedRevenuecatExtensionPatch,
+        removePairipProtectionPatch,
+        disableLiveUpdatesPatch,
+        spoofCertificateHeaderPatch,
+    )
 
     execute {
         decode("$JAVASCRIPT_DIRECTORY/*.js")

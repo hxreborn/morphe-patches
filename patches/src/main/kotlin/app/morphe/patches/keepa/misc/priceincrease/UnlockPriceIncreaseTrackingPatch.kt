@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val DROP_OPTIONS_PROPERTY = "showDropOptions"
 private const val GATED_TRACKING_TYPE = "!this.hasData&&this.isDropSelected||(this.showDropOptions=!0);"
@@ -24,7 +25,7 @@ val unlockPriceIncreaseTrackingPatch = patch(
     description = "Adds the rise option when creating or editing a price watch.",
 ) {
     compatibleWith(AppCompatibilities.KEEPA)
-    dependsOn(removePairipProtectionPatch)
+    dependsOn(removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         decode("assets/app/*.mjs")

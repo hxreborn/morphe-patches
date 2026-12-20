@@ -25,6 +25,7 @@ import app.morphe.patches.shared.misc.extension.licenseFilesPatch
 import app.morphe.patches.shared.misc.extension.openBundledResource
 import app.morphe.patches.shared.misc.secshell.editSecShellPayload
 import app.morphe.patches.shared.misc.secshell.secShellPayloadPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.replaceMethod
 import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.indexOfFirstInstructionOrThrow
@@ -109,7 +110,7 @@ val unlockPremiumPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.CASTLE)
 
-    dependsOn(secShellPayloadPatch, unpackBaiduProtectPatch, licenseFilesPatch)
+    dependsOn(secShellPayloadPatch, unpackBaiduProtectPatch, licenseFilesPatch, spoofCertificateHeaderPatch)
 
     extendWithAll {
         if (isBaiduProtectBuild) EXTENSION_DEXES.map { Supplier { openBundledResource(it) } } else emptyList()

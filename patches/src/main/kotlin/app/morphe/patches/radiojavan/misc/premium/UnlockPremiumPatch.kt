@@ -12,6 +12,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.radiojavan.misc.ads.disableSubscriptionAdFlagsPatch
 import app.morphe.patches.radiojavan.shared.subscriptionGetterFingerprint
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -21,7 +22,7 @@ val unlockPremiumPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.RADIO_JAVAN)
 
-    dependsOn(disableSubscriptionAdFlagsPatch)
+    dependsOn(disableSubscriptionAdFlagsPatch, spoofCertificateHeaderPatch)
 
     execute {
         fun getter(name: String) = subscriptionGetterFingerprint(name).method

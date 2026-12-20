@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private val DISABLED_AD_FLAG_KEYS = listOf(
@@ -36,6 +37,7 @@ val removeAdsPatch = patch(
     description = "Removes sponsored posts, video and clip ads, and ads in messages, notifications, " +
         "discussions, games, music and Dzen.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.OK)
 
     execute {

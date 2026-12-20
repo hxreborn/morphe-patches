@@ -18,6 +18,7 @@ import app.morphe.patches.netanalyzer.shared.patchesMenuPatch
 import app.morphe.patches.netanalyzer.shared.removeComposableCall
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val PRO_VERSION_HEADER = "Pro Version"
 private val ABOUT_ROWS_TO_REMOVE = listOf("Full Feature List", "Configure Ad Consent")
@@ -29,7 +30,7 @@ val removeAdsPatch: Patch = patch(
 ) {
     compatibleWith(AppCompatibilities.NETWORK_ANALYZER)
     availability(requireArm64)
-    dependsOn(disableTamperDetectionPatch, patchesMenuPatch)
+    dependsOn(disableTamperDetectionPatch, patchesMenuPatch, spoofCertificateHeaderPatch)
 
     execute {
         addAppliedPatch(removeAdsPatch)

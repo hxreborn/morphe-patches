@@ -18,6 +18,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
 
@@ -30,7 +31,7 @@ val unlockPlatinumPatch = patch(
     description = "Unlocks the Platinum plan with unlimited tracked items, every-minute updates, widgets, " +
         "watchlists and backups.",
 ) {
-    dependsOn(sharedRevenuecatExtensionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.ANYTRACKER)
     dependsOn(removePairipProtectionPatch)
 

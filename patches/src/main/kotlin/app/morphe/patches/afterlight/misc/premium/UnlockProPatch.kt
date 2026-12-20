@@ -12,6 +12,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatLifetimeEntitlement
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val ENTITLEMENT = "entitlement_lifetime"
 private const val PRODUCT = "lifetime"
@@ -22,7 +23,7 @@ val unlockProPatch = patch(
     description = "Unlocks Pro presets, filters, effects, frames, light leaks and texture overlays.",
 ) {
     compatibleWith(AppCompatibilities.AFTERLIGHT)
-    dependsOn(sharedRevenuecatExtensionPatch, removePairipProtectionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         grantRevenueCatLifetimeEntitlement(ENTITLEMENT, PRODUCT)

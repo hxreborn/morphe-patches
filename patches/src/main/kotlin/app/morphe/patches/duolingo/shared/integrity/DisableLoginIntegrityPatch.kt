@@ -15,13 +15,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.duolingo.shared.constructorWritingFingerprint
-import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.signature.spoofInstallationsCertificatePatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 internal val disableLoginIntegrityPatch = patch {
-    dependsOn(spoofInstallationsCertificatePatch(AppCompatibilities.DUOLINGO))
+    dependsOn(spoofCertificateHeaderPatch)
 
     execute {
         val (signalRead, emptySignalRead, _) = EmailLoginRequestSerializeFingerprint.instructionMatches

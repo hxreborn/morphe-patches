@@ -12,6 +12,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.glassify.misc.sync.markWidgetSyncAttestedPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val unlockProPatch = patch(
@@ -21,7 +22,7 @@ val unlockProPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.GLASSIFY)
 
-    dependsOn(removePairipProtectionPatch, markWidgetSyncAttestedPatch)
+    dependsOn(removePairipProtectionPatch, markWidgetSyncAttestedPatch, spoofCertificateHeaderPatch)
 
     execute {
         ProUserGetterFingerprint.matchAll().forEach { it.method.returnEarly(true) }

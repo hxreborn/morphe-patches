@@ -4,6 +4,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -11,7 +12,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks premium features, removes ads and removes flashing limits.",
 ) {
     compatibleWith(AppCompatibilities.ARDUINODROID)
-    dependsOn(removePairipProtectionPatch)
+    dependsOn(removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         val premiumStatus = PremiumStatusFingerprint.method

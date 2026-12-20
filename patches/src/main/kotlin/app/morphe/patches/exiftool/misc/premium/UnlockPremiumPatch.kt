@@ -17,6 +17,7 @@ import app.morphe.patches.shared.misc.extension.exiftoolMapExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.replaceStub
 
 private const val MAP_PICKER_CLASS = "Lapp/hxreborn/extension/exiftool/map/MapPickerScreen;"
@@ -29,7 +30,12 @@ val unlockPremiumPatch = patch(
     description = "Unlocks premium editing and watermark features.",
 ) {
     compatibleWith(AppCompatibilities.EXIFTOOL)
-    dependsOn(sharedRevenuecatExtensionPatch, exiftoolMapExtensionPatch, removePairipProtectionPatch)
+    dependsOn(
+        sharedRevenuecatExtensionPatch,
+        exiftoolMapExtensionPatch,
+        removePairipProtectionPatch,
+        spoofCertificateHeaderPatch,
+    )
 
     execute {
         grantRevenueCatEntitlements("premium" to "premium")
