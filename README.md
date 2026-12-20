@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.109.0-dev.9](https://github.com/hxreborn/morphe-patches/releases/tag/v1.109.0-dev.9)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**878 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.109.0-dev.10](https://github.com/hxreborn/morphe-patches/releases/tag/v1.109.0-dev.10)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**879 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -60,12 +60,12 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>38&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>4&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>1&nbsp;new&nbsp;patch<br>4&nbsp;improved<br>5&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>1&nbsp;new&nbsp;patch<br>5&nbsp;fixed</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>5&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#aliexpress-comalibabaaliexpresshd"><img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="40" height="40" align="top" alt=""><br>AliExpress</a><br><sub>1&nbsp;new&nbsp;patch<br>4&nbsp;improved<br>5&nbsp;fixed</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#terabox-comduboxdrive"><img src="https://publicmetadata.co.uk/com.dubox.drive" width="40" height="40" align="top" alt=""><br>TeraBox</a><br><sub>1&nbsp;new&nbsp;patch<br>2&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>1&nbsp;new&nbsp;patch<br>5&nbsp;improved<br>1&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>1&nbsp;improved<br>1&nbsp;fixed</sub></td>
 </tr>
 </table>
 
@@ -204,7 +204,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 126 | <img src="https://publicmetadata.co.uk/com.omniashare.minishare" width="24" height="24" align="top" alt=""> [**MiniShare**](PATCHES.md#minishare-comomniashareminishare) | 1 | `1.6.6` | [`com.omniashare.minishare`](https://play.google.com/store/apps/details?id=com.omniashare.minishare) |
 | 127 | <img src="https://publicmetadata.co.uk/com.klevico.monet" width="24" height="24" align="top" alt=""> [**Monet Launcher**](PATCHES.md#monet-launcher-comklevicomonet) | 2 | `1.1.2`, `1.1.6`&nbsp;+1 | [`com.klevico.monet`](https://play.google.com/store/apps/details?id=com.klevico.monet) |
 | 128 | <img src="https://publicmetadata.co.uk/com.flyersoft.moonreader" width="24" height="24" align="top" alt=""> [**Moon+ Reader**](PATCHES.md#moon-reader-comflyersoftmoonreader) | 3 | `10.7`, `10.8` | [`com.flyersoft.moonreader`](https://play.google.com/store/apps/details?id=com.flyersoft.moonreader) |
-| 129 | <img src="https://publicmetadata.co.uk/com.community.oneroom" width="24" height="24" align="top" alt=""> [**MovieBox**](PATCHES.md#moviebox-comcommunityoneroom) | 8 | `4.0.03.1020.03` | [`com.community.oneroom`](https://play.google.com/store/apps/details?id=com.community.oneroom) |
+| 129 | <img src="https://publicmetadata.co.uk/com.community.oneroom" width="24" height="24" align="top" alt=""> [**MovieBox**](PATCHES.md#moviebox-comcommunityoneroom) | 9 | `4.0.03.1020.03` | [`com.community.oneroom`](https://play.google.com/store/apps/details?id=com.community.oneroom) |
 | 130 | <img src="https://publicmetadata.co.uk/com.community.mbox.tv" width="24" height="24" align="top" alt=""> [**MovieBox TV**](PATCHES.md#moviebox-tv-comcommunitymboxtv) | 6 | `1.2.3.1113.03` | [`com.community.mbox.tv`](https://play.google.com/store/apps/details?id=com.community.mbox.tv) |
 | 131 | <img src="https://publicmetadata.co.uk/com.musclewiki.macro" width="24" height="24" align="top" alt=""> [**MuscleWiki**](PATCHES.md#musclewiki-commusclewikimacro) | 4 | `3.2.7`, `3.2.8` | [`com.musclewiki.macro`](https://play.google.com/store/apps/details?id=com.musclewiki.macro) |
 | 132 | <img src="https://publicmetadata.co.uk/in.krosbits.musicolet" width="24" height="24" align="top" alt=""> [**Musicolet**](PATCHES.md#musicolet-inkrosbitsmusicolet) | 1 | `6.14.1 build540` | [`in.krosbits.musicolet`](https://play.google.com/store/apps/details?id=in.krosbits.musicolet) |

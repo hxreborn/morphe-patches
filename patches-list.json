@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.109.0-dev.9",
+  "version": "1.109.0-dev.10",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -4082,6 +4082,40 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Copy debug info",
+      "description": "Adds a Debug info button to the player's top bar and, with Save downloads to phone, a Copy debug info row to Save to phone in Downloads. The report copies app, device and network details plus the source and server of each stream, leaves out IP addresses and opens the share sheet.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.community.oneroom",
+          "name": "MovieBox",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#30E66D",
+          "signatures": [
+            "03d4b741632d136bc23e2de4c6adcdb7712f1980b619c183221801730bbd0410"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.03.1020.03",
+              "versionCodes": {
+                "ARM64_V8A": 50020133,
+                "ARMEABI_V7A": 50020133,
+                "X86_64": 50020133,
+                "X86": 50020133
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]

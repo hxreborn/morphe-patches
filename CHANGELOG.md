@@ -1,3 +1,13 @@
+## [1.109.0-dev.10](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.9...v1.109.0-dev.10) (2026-12-20)
+
+### Bug Fixes
+
+* **Keepa - AMOLED dark theme:** make 6.9.0 pages pure black ([49544ab](https://github.com/hxreborn/morphe-patches/commit/49544abda35b4710bb0692d3442a3fb819d76dc0))
+
+### New Features
+
+* **MovieBox - Copy debug info:** share stream and network details ([552a900](https://github.com/hxreborn/morphe-patches/commit/552a9002814034a100a4962bb69add823d321d97))
+
 ## [1.109.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.8...v1.109.0-dev.9) (2026-12-20)
 
 ### Bug Fixes
