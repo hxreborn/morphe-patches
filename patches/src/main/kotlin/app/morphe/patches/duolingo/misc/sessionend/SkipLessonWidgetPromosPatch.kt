@@ -7,7 +7,7 @@
  */
 package app.morphe.patches.duolingo.misc.sessionend
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
@@ -62,7 +62,7 @@ val skipLessonWidgetPromosPatch: Patch = patch(
                 if-eq t1, t2, :hidden
             """.trimIndent()
         }
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             constructorIndex + 1,
             """
                 new-instance t0, Ljava/util/ArrayList;

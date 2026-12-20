@@ -39,9 +39,7 @@ sourceSets {
     }
 }
 
-val patcher = "app.morphe:morphe-patcher:${libs.versions.morphe.patcher.get()}"
-
-val bundleSignerClasspath = configurations.detachedConfiguration(dependencies.create(patcher))
+val bundleSignerClasspath = configurations.detachedConfiguration(dependencies.create(libs.morphe.patcher.get()))
 
 dependencies {
     implementation(libs.morphe.patches.library)
@@ -50,8 +48,8 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.core)
     testImplementation(libs.asm)
     testImplementation(libs.arsclib)
-    testImplementation(patcher)
-    add("toolsImplementation", patcher)
+    testImplementation(libs.morphe.patcher)
+    add("toolsImplementation", libs.morphe.patcher)
 
     signature(libs.android.api.signature) { artifact { type = "signature" } }
 }

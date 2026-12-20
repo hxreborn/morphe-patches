@@ -1,7 +1,6 @@
 [versions]
-morphe-patcher = "2.9.0"
-morphe-patches-library = "2.3.3"
-morphe-extensions-library = "2.3.3"
+morphe-patcher = "2.9.1"
+morphe-patches-library = "2.4.1"
 #noinspection GradleDependency
 smali = "a68ae1212f"
 okhttp = "5.5.1"
@@ -31,8 +30,8 @@ asm = { module = "org.ow2.asm:asm", version.ref = "asm" }
 arsclib = { module = "com.github.MorpheApp:ARSCLib", version.ref = "arsclib" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 spring-javaformat-checkstyle = { module = "io.spring.javaformat:spring-javaformat-checkstyle", version.ref = "spring-javaformat" }
-morphe-patches-library = { module = "app.morphe:morphe-patches-library", version.ref = "morphe-patches-library" }
-morphe-extensions-library = { module = "app.morphe:morphe-extensions-library", version.ref = "morphe-extensions-library" }
+morphe-patches-library = { module = "io.github.morpheapp:morphe-patches-library", version.ref = "morphe-patches-library" }
+morphe-extensions-library = { module = "io.github.morpheapp:morphe-extensions-library", version.ref = "morphe-patches-library" }
 junit = { module = "junit:junit", version.ref = "junit" }
 assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
@@ -42,6 +41,7 @@ androidx-compose-ui = { module = "androidx.compose.ui:ui-android", version.ref =
 androidx-compose-runtime = { module = "androidx.compose.runtime:runtime-android", version.ref = "androidx-compose" }
 androidx-compose-foundation = { module = "androidx.compose.foundation:foundation-android", version.ref = "androidx-compose" }
 androidx-webkit = { module = "androidx.webkit:webkit", version.ref = "androidx-webkit" }
+morphe-patcher = { module = "io.github.morpheapp:morphe-patcher", version.ref = "morphe-patcher" }
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin-stdlib" }
 android-api-signature = { module = "com.toasttab.android:gummy-bears-api-26", version.ref = "gummy-bears" }
 
