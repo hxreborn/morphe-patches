@@ -9,7 +9,6 @@ package app.morphe.patches.oneweather.misc.sponsored
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.oneweather.misc.todaycards.hideTodayCards
-import app.morphe.patches.oneweather.misc.todaycards.hideTodayCardsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
@@ -18,8 +17,6 @@ val hideSponsoredStoriesPatch = patch(
     description = "Hides the sponsored stories feed and the promo card carousel from the Today screen.",
 ) {
     compatibleWith(AppCompatibilities.ONE_WEATHER)
-
-    dependsOn(hideTodayCardsPatch)
 
     execute {
         hideTodayCards("TABOOLA_FEED", "NUDGE_CAROUSEL_V2")
