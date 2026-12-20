@@ -31,7 +31,7 @@ private val graphDarkTheme = Regex("""(theme\(e\)\{return e\?\{background:)"#1e2
 private val graphImageBackground = Regex("""cBackground:"1e293b"""")
 private val bundleAppBackground = Regex(""""--bg-app","value":"#0f172a"""")
 private val bundleInputBackground = Regex(""""--bg-input","value":"rgba\(15, 23, 42, 0\.5\)"""")
-private val bundleDarkRule = Regex("""\{"type":"rule","selectors":\[".ns-dark",".ns-dark .ns-modal"],"declarations":\[[^\]]*\]\}""")
+private val bundleDarkRule = Regex("""\{"type":"rule","selectors":\[".ns-dark"(?:,".ns-dark .ns-modal")?],"declarations":\[[^\]]*\]\}""")
 private const val DARK_CONTAINER_RULE =
     """,{"type":"rule","selectors":[".ns-dark .card",".ns-dark .bg-card"],""" +
         """"declarations":[{"type":"declaration","property":"background-color","value":"var(--bg-app)"}]}"""
