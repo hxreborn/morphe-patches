@@ -1,3 +1,15 @@
+## [1.109.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.8...v1.109.0-dev.9) (2026-12-20)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** download website files faster ([9527519](https://github.com/hxreborn/morphe-patches/commit/9527519d4df0210a28adfb562a9f3cf045f746f9))
+
+### New Features
+
+* **Citra - Remove startup prompts:** open past lockout and popups ([95056eb](https://github.com/hxreborn/morphe-patches/commit/95056ebba013e45134e1ec56e497e84a196e1693))
+* **VoCat - My Own Vocabulary - Disable tracking:** stop Firebase data ([486c190](https://github.com/hxreborn/morphe-patches/commit/486c1901b00632b94b2bc0c8e9d4d99f49384cee))
+* **X-plore File Manager - Disable tracking:** stop Firebase data ([24840b7](https://github.com/hxreborn/morphe-patches/commit/24840b7baca629d22f1b88133c10791a62e72445))
+
 ## [1.109.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.7...v1.109.0-dev.8) (2026-12-20)
 
 ### Bug Fixes

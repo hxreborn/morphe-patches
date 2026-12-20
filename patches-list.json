@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.109.0-dev.8",
+  "version": "1.109.0-dev.9",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -9935,6 +9935,52 @@
     },
     {
       "name": "Disable tracking",
+      "description": "Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "kr.co.devstory.vocat",
+          "name": "VoCat - My Own Vocabulary",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": "#2D363F",
+          "signatures": [
+            "a0e89e1d2a45c1897186beccee98a7e6a9a1aaae335e20d97b80ad3f208b2820"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.2.2",
+              "versionCodes": {
+                "ARM64_V8A": 337,
+                "ARMEABI_V7A": 337,
+                "X86_64": 337,
+                "X86": 337
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "5.2.4",
+              "versionCodes": {
+                "ARM64_V8A": 339,
+                "ARMEABI_V7A": 339,
+                "X86_64": 339,
+                "X86": 339
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
       "description": "Stops the LevelPlay ad mediation SDK and its ad networks from starting. Ads no longer load.",
       "default": true,
       "category": null,
@@ -10086,6 +10132,40 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.lonelycatgames.Xplore",
+          "name": "X-plore File Manager",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FFDD00",
+          "signatures": [
+            "d46cd5fa44ae52141346da0e2c21d0cea7c6e0587b1ee5ad121d909031efec57"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.54.00",
+              "versionCodes": {
+                "ARM64_V8A": 45400,
+                "ARMEABI_V7A": 45400,
+                "X86_64": 45400,
+                "X86": 45400
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -36862,6 +36942,40 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove startup prompts",
+      "description": "Skips the maintenance and forced update screens that a server flag can raise, and removes the rate and Telegram prompts at launch.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.theemulator.citra",
+          "name": "Citra",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": [
+            "3bb551953a857144c326adb0f4be011a671e84ff7b12c2f1968a927cd00d8c35"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "b3105a4-googleplay",
+              "versionCodes": {
+                "ARM64_V8A": 33510292,
+                "ARMEABI_V7A": 33510292,
+                "X86_64": 33510292,
+                "X86": 33510292
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
