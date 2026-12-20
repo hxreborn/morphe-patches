@@ -18,11 +18,11 @@ import app.morphe.patches.shared.misc.pairip.removePairipKeyImportPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.signature.digest
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import java.security.MessageDigest
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -39,9 +39,8 @@ val unlockPremiumPatch = patch(
     execute {
         ProUserCheckFingerprint.method.returnEarly(true)
 
-        val stockCertificateSha256 = MessageDigest.getInstance("SHA-256")
-            .digest(packageMetadata.stockSigningCertificate().encoded)
-            .joinToString("") { "%02X".format(it) }
+        val stockCertificateSha256 = packageMetadata.stockSigningCertificate().digest("SHA-256")
+            .toHexString(HexFormat.UpperCase)
 
         AppSignatureHashFingerprint.method.returnEarly(stockCertificateSha256)
 

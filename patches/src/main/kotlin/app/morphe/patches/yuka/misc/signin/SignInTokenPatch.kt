@@ -17,11 +17,11 @@ import app.morphe.patcher.patch.stringOption
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
+import app.morphe.patches.shared.misc.signature.digest
 import app.morphe.patches.shared.misc.signature.replaceString
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.patches.yuka.misc.pairip.guardVirtualizedTasksPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import java.security.MessageDigest
 import java.time.Instant
 import java.util.Base64
 import app.morphe.patches.shared.misc.extension.sharedSignInTokenExtensionPatch
@@ -96,7 +96,7 @@ val signInTokenPatch = patch(
         }
 
         val certificateSha1 = Base64.getEncoder().encodeToString(
-            MessageDigest.getInstance("SHA-1").digest(packageMetadata.stockSigningCertificate().encoded),
+            packageMetadata.stockSigningCertificate().digest("SHA-1"),
         )
         CertificateSha1Fingerprint.method.addInstructions(
             0,

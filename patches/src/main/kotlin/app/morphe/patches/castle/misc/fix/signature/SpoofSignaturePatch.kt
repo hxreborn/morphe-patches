@@ -33,7 +33,7 @@ val spoofSignaturePatch = patch(
     dependsOn(secShellPayloadPatch, unpackBaiduProtectPatch)
 
     execute {
-        val certificate = packageMetadata.stockSigningCertificate().encoded.joinToString("") { "%02x".format(it) }
+        val certificate = packageMetadata.stockSigningCertificate().encoded.toHexString()
 
         if (isBaiduProtectBuild) {
             SignatureDigestFingerprint.method.useStockCertificate(certificate)

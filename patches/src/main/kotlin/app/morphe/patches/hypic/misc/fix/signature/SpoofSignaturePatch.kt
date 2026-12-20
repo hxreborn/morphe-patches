@@ -29,7 +29,7 @@ val spoofSignaturePatch = patch {
 
         val stockPublicKeyMd5Hex = MessageDigest.getInstance("MD5")
             .digest(packageMetadata.stockSigningCertificate().publicKey.encoded)
-            .joinToString("") { "%02X".format(it) }
+            .toHexString(HexFormat.UpperCase)
 
         ApkFileSignatureReportFingerprint.match().let { match ->
             val (_, nativeSignatureResult) = match.instructionMatches

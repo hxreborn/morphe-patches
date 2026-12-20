@@ -112,7 +112,7 @@ val spoofSignaturePatch = patch(
     dependsOn(castleDeviceGuidExtensionPatch)
     compatibleWith(AppCompatibilities.CASTLE_FOR_TV)
     execute {
-        val certificate = packageMetadata.stockSigningCertificate().encoded.joinToString("") { "%02x".format(it) }
+        val certificate = packageMetadata.stockSigningCertificate().encoded.toHexString()
 
         SignatureDigestFingerprint.method.addInstructions(
             0,

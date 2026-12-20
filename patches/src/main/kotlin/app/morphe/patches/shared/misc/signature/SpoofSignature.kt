@@ -51,6 +51,8 @@ internal fun spoofSignature(
     applicationRoot(applicationClass).setSuperClass(hostClass)
 }
 
+internal fun X509Certificate.digest(algorithm: String): ByteArray = MessageDigest.getInstance(algorithm).digest(encoded)
+
 internal fun PackageMetadata.stockSigningCertificate(): X509Certificate {
     val v3Signer = if (signingCertificates.values.all(List<X509Certificate>::isEmpty)) readV3Signer() else null
     val certificate = v3Signer?.let { it.lineage.firstOrNull() ?: it.certificate } ?: try {
@@ -70,7 +72,7 @@ internal fun PackageMetadata.stockSigningCertificate(): X509Certificate {
     if (declaredSha256.isNotEmpty()) {
         val signerCertificates = listOf(certificate) + v3Signer?.let { listOf(it.certificate) + it.lineage }.orEmpty()
         val signerSha256 = signerCertificates.map { signer ->
-            MessageDigest.getInstance("SHA-256").digest(signer.encoded).joinToString("") { "%02x".format(it) }
+            signer.digest("SHA-256").toHexString()
         }
         val certificateSha256 = signerSha256.first()
         if (signerSha256.none { it in declaredSha256 }) {

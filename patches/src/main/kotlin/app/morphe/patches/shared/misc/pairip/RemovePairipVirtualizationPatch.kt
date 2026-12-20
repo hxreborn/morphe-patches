@@ -185,7 +185,7 @@ private val removePairipResourcesPatch = patch {
             }.orEmpty().mapNotNull { file ->
                 val wrapped = file.readBytes()
                 if (!wrapped.isPairipWrappedLibrary()) return@mapNotNull null
-                val digestPrefix = wrapped.sha256().take(KEY_DIGEST_BYTES).joinToString("") { "%02x".format(it) }
+                val digestPrefix = wrapped.sha256().copyOf(KEY_DIGEST_BYTES).toHexString()
                 val keyName = "key-${architecture.name}-${file.name.removeSuffix(".so")}-$digestPrefix.bin"
                 WrappedLibrary(file, wrapped, keyName, inputStreamFromBundledResource("pairip", keyName)?.use { it.readBytes() })
             }

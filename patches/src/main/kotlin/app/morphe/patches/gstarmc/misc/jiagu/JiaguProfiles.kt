@@ -46,7 +46,7 @@ internal object JiaguProfiles {
 
     fun forConfig(config: ByteArray): JiaguProfile {
         val digest = MessageDigest.getInstance("SHA-256").digest(config)
-            .joinToString("") { "%02x".format(it) }
+            .toHexString()
 
         return all.firstOrNull { it.configSha256 == digest }
             ?: throw PatchException(

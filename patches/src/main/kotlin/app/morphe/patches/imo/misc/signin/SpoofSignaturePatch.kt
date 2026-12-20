@@ -13,11 +13,11 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.signature.digest
 import app.morphe.patches.shared.misc.signature.spoofSignature
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import java.security.MessageDigest
 import app.morphe.patches.shared.misc.extension.sharedSignatureExtensionPatch
 
 private const val SECURITY_LIBRARY = "lib/arm64-v8a/libanti.so"
@@ -63,7 +63,7 @@ private val spoofSecurityLibrarySignaturePatch = patch {
         val site = sites.singleOrNull()
             ?: throw PatchException("Expected one certificate digest function in $SECURITY_LIBRARY, found ${sites.size}")
 
-        val stockDigest = MessageDigest.getInstance("MD5").digest(packageMetadata.stockSigningCertificate().encoded)
+        val stockDigest = packageMetadata.stockSigningCertificate().digest("MD5")
         RETURN_STOCK_DIGEST.forEachIndexed { index, word -> words.putInt(site + index * Int.SIZE_BYTES, word) }
         words.position(site + RETURN_STOCK_DIGEST.size * Int.SIZE_BYTES)
         words.put(stockDigest)

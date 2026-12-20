@@ -15,10 +15,10 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.devcheck.misc.pairip.restoreVirtualizedMethodsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.signature.digest
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
-import java.security.MessageDigest
 import java.util.Base64
 
 @Suppress("unused")
@@ -34,7 +34,7 @@ val unlockPremiumPatch = patch(
 
     execute {
         val stockCertificateSha1Base64 = Base64.getEncoder().encodeToString(
-            MessageDigest.getInstance("SHA-1").digest(packageMetadata.stockSigningCertificate().encoded),
+            packageMetadata.stockSigningCertificate().digest("SHA-1"),
         )
         SigningCertificateDigestFingerprint.method.returnEarly(stockCertificateSha1Base64)
 

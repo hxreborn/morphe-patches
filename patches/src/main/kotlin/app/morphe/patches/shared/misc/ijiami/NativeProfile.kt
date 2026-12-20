@@ -41,5 +41,5 @@ internal object NativeProfiles {
     }
 
     fun sha256(bytes: ByteArray) =
-        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        MessageDigest.getInstance("SHA-256").digest(bytes).toHexString()
 }

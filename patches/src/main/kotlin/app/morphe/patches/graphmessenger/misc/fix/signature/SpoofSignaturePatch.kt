@@ -12,9 +12,9 @@ import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.digest
 import app.morphe.patches.shared.misc.signature.spoofSignature
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
-import java.security.MessageDigest
 import app.morphe.patches.shared.misc.extension.sharedSignatureExtensionPatch
 
 private const val APPLICATION_CLASS = "Lorg/telegram/messenger/ApplicationLoaderImpl;"
@@ -24,8 +24,7 @@ private val spoofNativeCertificateDigestPatch = patch {
         val library = resourceFile(NativeCertificateChecks.LIBRARY, true)
         if (!library.exists()) throw PatchException("${NativeCertificateChecks.LIBRARY} is missing")
 
-        val stockCertificateDigest = MessageDigest.getInstance("SHA-256")
-            .digest(packageMetadata.stockSigningCertificate().encoded)
+        val stockCertificateDigest = packageMetadata.stockSigningCertificate().digest("SHA-256")
         val bytes = library.readBytes()
         NativeCertificateChecks.spoofCertificateDigest(bytes, stockCertificateDigest)
         library.writeBytes(bytes)

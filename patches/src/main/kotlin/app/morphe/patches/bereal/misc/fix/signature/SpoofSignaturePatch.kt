@@ -13,8 +13,8 @@ import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.digest
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
-import java.security.MessageDigest
 import java.util.Base64
 
 internal val spoofSignaturePatch = patch {
@@ -22,7 +22,7 @@ internal val spoofSignaturePatch = patch {
 
     execute {
         val stockCertificateSha1Base64 = Base64.getEncoder().encodeToString(
-            MessageDigest.getInstance("SHA-1").digest(packageMetadata.stockSigningCertificate().encoded),
+            packageMetadata.stockSigningCertificate().digest("SHA-1"),
         )
 
         PackageCertificateHashFingerprint.method.apply {
