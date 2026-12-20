@@ -74,24 +74,20 @@ CHANGELOG = "\n".join([
 ])
 
 MENU_APPS = "  * Outlook and Pepper"
-BAR_APPS = "  * AliExpress and Pepper"
 PEPPER_APPS = "  * Dealabs and Mydealz"
-PROTON_APPS = "  * Proton Mail and Proton Pass"
 
 
 class ChangelogAppLinesTest(unittest.TestCase):
 
     def test_each_group_lists_its_apps_once_per_section(self):
         annotated, unmatched_scopes = add_app_lines(CHANGELOG, GROUPS)
-        self.assertEqual(annotated.split("\n")[4:19], [
+        self.assertEqual(annotated.split("\n")[4:17], [
             APP_FIX,
             PEPPER_FIX,
             PEPPER_FEATURE,
             PEPPER_APPS,
             PROTON_FIX,
-            PROTON_APPS,
             BAR_FIX,
-            BAR_APPS,
             "",
             "### New Features",
             "",
@@ -135,10 +131,11 @@ class ChangelogAppLinesTest(unittest.TestCase):
         self.assertEqual(annotated, changelog)
         self.assertEqual(unmatched_scopes, ["Shared - Card layout"])
 
-    def test_single_app_has_no_conjunction(self):
-        changelog = "## [1.0.0](https://x) (2026-12-18)\n\n* **Shared - Hide ads:** fix ([1234567](https://x))"
-        annotated, _ = add_app_lines(changelog, GROUPS)
-        self.assertTrue(annotated.endswith("\n  * Outlook"))
+    def test_patch_under_a_group_named_after_no_app_is_left_to_manager(self):
+        changelog = f"## [1.0.0](https://x) (2026-12-18)\n\n{PROTON_FIX}\n{BAR_FIX}"
+        annotated, unmatched_scopes = add_app_lines(changelog, GROUPS)
+        self.assertEqual(annotated, changelog)
+        self.assertEqual(unmatched_scopes, [])
 
     def test_malformed_scope_row_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "row 1"):
@@ -151,9 +148,9 @@ class ChangelogAppLinesTest(unittest.TestCase):
 
     def test_other_sub_bullet_keeps_the_apps_line(self):
         changelog = ("## [1.0.0](https://x) (2026-12-18)\n\n"
-                     "* **Shared - Hide ads:** fix ([1234567](https://x))\n  * note")
+                     f"{FEATURE}\n  * note")
         annotated, _ = add_app_lines(changelog, GROUPS)
-        self.assertIn("\n  * Outlook\n  * note", annotated)
+        self.assertIn(f"\n{MENU_APPS}\n  * note", annotated)
 
 
 if __name__ == "__main__":

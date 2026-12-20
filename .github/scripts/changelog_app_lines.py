@@ -26,9 +26,13 @@ class ChangelogGroups:
         self.patches_list = patches_list
         self.scope_packages = {}
         self.family_packages = {}
+        self.patch_names = set()
+        self.bundle_app_names = set()
         for patch in patches_list["patches"]:
+            self.patch_names.add(patch["name"])
             for package in patch.get("compatiblePackages") or []:
                 self.scope_packages.setdefault(patch["name"], set()).add(package["packageName"])
+                self.bundle_app_names.add(package.get("name"))
         for number, row in enumerate(changelog_scopes.splitlines(), start=1):
             fields = row.split("\t")
             if len(fields) != 3 or fields[0] not in (SCOPE_KIND, FAMILY_KIND):
@@ -43,6 +47,9 @@ class ChangelogGroups:
             return match.groups()
         return None, None
 
+    def manager_badges(self, group, scope):
+        return scope in self.patch_names and group not in self.bundle_app_names
+
     def group_packages(self, group, scope):
         if scope is None:
             return self.family_packages.get(group, set())
@@ -55,7 +62,8 @@ class ChangelogGroups:
 
 
 def add_app_lines(changelog, groups):
-    # Morphe Manager offers a repatch only when a changelog line names the app, and Shared or family scopes name none
+    # Morphe Manager offers a repatch only when a changelog line names the app, or names a patch it carries under a
+    # group that is no app's name, so Patches menu, bare family and app-named family lines still need their apps
     lines = changelog.split("\n")
     end = next((index for index, line in enumerate(lines) if index > 0 and RELEASE_HEADING.match(line)), len(lines))
     section = lines[:end]
@@ -71,6 +79,8 @@ def add_app_lines(changelog, groups):
         run_packages = set()
         for line in run:
             scope = groups.entry(line)[1]
+            if groups.manager_badges(group, scope):
+                continue
             scope_packages = groups.group_packages(group, scope)
             if not scope_packages:
                 unmatched_scopes.append(" - ".join(filter(None, (group, scope))))

@@ -134,7 +134,7 @@ class ReleaseIssues(unittest.TestCase):
                 self.assertEqual("Player `2.0` support" in body, "2.0" in title)
                 self.assertNotIn("3.0", body)
 
-    def test_release_notes_name_closing_and_referenced_issues(self):
+    def test_release_notes_name_only_closing_issues(self):
         script = """import { readFileSync } from 'node:fs'
 import { generateNotes } from '@semantic-release/release-notes-generator'
 const plugins = JSON.parse(readFileSync('.releaserc', 'utf8')).plugins
@@ -152,10 +152,9 @@ process.stdout.write(await generateNotes(config, {
         commit = "([{0}](https://github.com/example/patches/commit/{1}))"
         self.assertIn(f"* **Player - Skip ads:** skip ads {commit.format('0' * 7, '0' * 40)}, closes {issue.format(1)}\n",
                       notes)
-        self.assertIn(f"* **Player:** resume playback {commit.format('1' * 7, '1' * 40)}, refs {issue.format(2)}\n", notes)
-        self.assertIn(f"{commit.format('2' * 7, '2' * 40)}, closes {issue.format(3)}, refs {issue.format(4)}\n", notes)
-        self.assertIn(f"{commit.format('3' * 7, '3' * 40)}, refs [other/repo#5](https://github.com/other/repo/issues/5)\n",
-                      notes)
+        self.assertIn(f"* **Player:** resume playback {commit.format('1' * 7, '1' * 40)}\n", notes)
+        self.assertIn(f"{commit.format('2' * 7, '2' * 40)}, closes {issue.format(3)}\n", notes)
+        self.assertIn(f"* **Reader:** load feeds {commit.format('3' * 7, '3' * 40)}\n", notes)
 
     def test_record_tag_before_later_plugins_fail(self):
         plugins = json.loads((ROOT / ".releaserc").read_text())["plugins"]

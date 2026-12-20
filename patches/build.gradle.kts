@@ -154,7 +154,7 @@ tasks {
 
     val patchCatalogDirectory = layout.buildDirectory.dir("patchCatalog")
     val generatePatchCatalog = register<JavaExec>("generatePatchCatalog") {
-        description = "Writes every named patch with its compatible package names to patch-catalog.tsv, and the packages behind the Patches menu scope and each app family to changelog-scopes.tsv"
+        description = "Writes every named patch with its compatible package names to patch-catalog.tsv, and the packages behind the Patches menu scope, each app family and each alias scope to changelog-scopes.tsv"
         classpath = sourceSets["tools"].runtimeClasspath
         mainClass.set("app.hxreborn.patchcatalog.PatchCatalogWriter")
         val patchClasses = sourceSets["main"].output.classesDirs
