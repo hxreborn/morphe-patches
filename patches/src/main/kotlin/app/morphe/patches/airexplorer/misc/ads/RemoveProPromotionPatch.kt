@@ -14,6 +14,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.arm64.Arm64
 import app.morphe.patches.shared.misc.arm64.Arm64ElfReader
 import app.morphe.patches.shared.misc.dotnet.editManagedAssembly
+import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.requireArm64
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -89,6 +90,7 @@ val removeProPromotionPatch = patch(
     description = "Removes the Pro promotion from the file browser, accounts, transfers and sync pages.",
 ) {
     compatibleWith(AppCompatibilities.AIR_EXPLORER)
+    dependsOn(removePairipProtectionPatch)
     availability(requireArm64)
 
     execute {

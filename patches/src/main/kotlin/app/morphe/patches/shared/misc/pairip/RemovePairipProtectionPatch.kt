@@ -15,6 +15,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 
 val removePairipProtectionPatch: Patch = patch {
     compatibleWith(
+        AppCompatibilities.AIR_EXPLORER,
         AppCompatibilities.ALBO,
         AppCompatibilities.ALOA,
         AppCompatibilities.ANYTRACKER,
