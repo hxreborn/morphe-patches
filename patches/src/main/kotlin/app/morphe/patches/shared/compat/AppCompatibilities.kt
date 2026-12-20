@@ -2640,6 +2640,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val SIMKL_LISTS = Compatibility(
+        name = "Simkl Lists",
+        packageName = "com.simkl.lists",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x181818,
+        signatures = setOf("ba2337cc82c5096bd64b74b728aa0aefee3e20808454744fcabb851fd02cb601"),
+        targets = listOf(AppTarget(version = "1.6.1", versionCode = 106001, minSdk = 26)),
+    )
+
     val SPIKE_STATS = Compatibility(
         name = "Spike Stats - Valorant Tracker",
         packageName = "crocusgames.com.spikestats",
