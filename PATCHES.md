@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.109.0-dev.6** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**874 patches** across **253 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.109.0-dev.7** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**875 patches** across **253 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -4210,6 +4210,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="trainline-disable-ad-sdks"></a>[**Disable ad SDKs**](patches/src/main/kotlin/app/morphe/patches/trainline/ads/DisableAdSdksPatch.kt) | Stops Google Mobile Ads and OpenWrap from starting with the app. |
+| <a id="trainline-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/trainline/tracking/DisableTrackingPatch.kt) | Stops Branch and Firebase Crashlytics from sending data. |
 | <a id="trainline-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/trainline/ads/HideAdsPatch.kt) | Removes the adverts shown between search results. |
 
 ---

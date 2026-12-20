@@ -750,11 +750,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.109.0-dev.7"
         - "1.109.0-dev.6"
         - "1.109.0-dev.5"
         - "1.109.0-dev.4"
         - "1.109.0-dev.3"
-        - "1.109.0-dev.2"
         - "1.108.0"
         - "Older than these"
         # /generated
@@ -1926,6 +1926,7 @@ body:
         - "TradingView \u00b7 Spoof signature"
         - "TradingView \u00b7 Unlock chart features"
         - "Trainline \u00b7 Disable ad SDKs"
+        - "Trainline \u00b7 Disable tracking"
         - "Trainline \u00b7 Hide ads"
         - "Transparent clock & weather \u00b7 Disable tracking"
         - "Transparent clock & weather \u00b7 Unlock premium"

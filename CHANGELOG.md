@@ -1,3 +1,9 @@
+## [1.109.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.6...v1.109.0-dev.7) (2026-12-20)
+
+### New Features
+
+* **Trainline - Disable tracking:** run without Branch and Crashlytics ([924f922](https://github.com/hxreborn/morphe-patches/commit/924f92249eacd4be0c82ad1e9250024a477df00c))
+
 ## [1.109.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.5...v1.109.0-dev.6) (2026-12-20)
 
 ### New Features

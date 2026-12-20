@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.109.0-dev.6",
+  "version": "1.109.0-dev.7",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -9622,6 +9622,50 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops Branch and Firebase Crashlytics from sending data.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.thetrainline",
+          "name": "Trainline",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#00A88F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "443.0.0.186294",
+              "versionCodes": {
+                "ARM64_V8A": 1286294,
+                "ARMEABI_V7A": 1286294,
+                "X86_64": 1286294,
+                "X86": 1286294
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "445.0.0.187228",
+              "versionCodes": {
+                "ARM64_V8A": 1287228,
+                "ARMEABI_V7A": 1287228,
+                "X86_64": 1287228,
+                "X86": 1287228
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]

@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.109.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.109.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**874 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.109.0-dev.7](https://github.com/hxreborn/morphe-patches/releases/tag/v1.109.0-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**875 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -295,7 +295,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 217 | <img src="https://publicmetadata.co.uk/com.dubox.drive" width="24" height="24" align="top" alt=""> [**TeraBox**](PATCHES.md#terabox-comduboxdrive) | 17 | `4.29.0`, `4.30.0`&nbsp;+1 | [`com.dubox.drive`](https://play.google.com/store/apps/details?id=com.dubox.drive) |
 | 218 | <img src="https://publicmetadata.co.uk/org.twisevictory.apps.ex" width="24" height="24" align="top" alt=""> [**The Wonder Weeks…**](PATCHES.md#the-wonder-weeks---baby-leaps-orgtwisevictoryappsex "The Wonder Weeks - Baby Leaps") | 1 | `14.0.2`, `14.0.3` | [`org.twisevictory.apps.ex`](https://play.google.com/store/apps/details?id=org.twisevictory.apps.ex) |
 | 219 | <img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="24" height="24" align="top" alt=""> [**TradingView**](PATCHES.md#tradingview-comtradingviewtradingviewapp) | 15 | `1.20.86.0.10025…`&nbsp;+1 | [`com.tradingview.trading…`](https://play.google.com/store/apps/details?id=com.tradingview.tradingviewapp "com.tradingview.tradingviewapp") |
-| 220 | <img src="https://publicmetadata.co.uk/com.thetrainline" width="24" height="24" align="top" alt=""> [**Trainline**](PATCHES.md#trainline-comthetrainline) | 2 | `443.0.0.186294`&nbsp;+1 | [`com.thetrainline`](https://play.google.com/store/apps/details?id=com.thetrainline) |
+| 220 | <img src="https://publicmetadata.co.uk/com.thetrainline" width="24" height="24" align="top" alt=""> [**Trainline**](PATCHES.md#trainline-comthetrainline) | 3 | `443.0.0.186294`&nbsp;+1 | [`com.thetrainline`](https://play.google.com/store/apps/details?id=com.thetrainline) |
 | 221 | <img src="https://publicmetadata.co.uk/com.droid27.transparentclockweather" width="24" height="24" align="top" alt=""> [**Transparent clock…**](PATCHES.md#transparent-clock--weather-comdroid27transparentclockweather "Transparent clock &amp; weather") | 2 | `9.19.0` | [`com.droid27.transparent…`](https://play.google.com/store/apps/details?id=com.droid27.transparentclockweather "com.droid27.transparentclockweather") |
 | 222 | <img src="https://publicmetadata.co.uk/com.tunneldoom.http" width="24" height="24" align="top" alt=""> [**TunnelDOOM VPN**](PATCHES.md#tunneldoom-vpn-comtunneldoomhttp) | 2 | `4.3.5` | [`com.tunneldoom.http`](https://play.google.com/store/apps/details?id=com.tunneldoom.http) |
 | 223 | <img src="https://publicmetadata.co.uk/com.youdao.hindict" width="24" height="24" align="top" alt=""> [**U Dictionary**](PATCHES.md#u-dictionary-comyoudaohindict) | 2 | `6.7.7` | [`com.youdao.hindict`](https://play.google.com/store/apps/details?id=com.youdao.hindict) |
