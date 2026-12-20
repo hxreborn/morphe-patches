@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.109.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**843 patches** across **250 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.109.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**860 patches** across **250 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -197,6 +197,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="aloa-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/aloa/misc/tracking/DisableTrackingPatch.kt) | Stops Adjust, PostHog and Firebase from collecting usage data. |
 | <a id="aloa-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="aloa-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/aloa/misc/premium/UnlockPremiumPatch.kt) | Unlocks conversations, tutor lessons and roadmaps. |
 
@@ -455,6 +456,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="audiomack-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/audiomack/misc/tracking/DisableTrackingPatch.kt) | Stops Crashlytics, Firebase Sessions, AppsFlyer and MoEngage from collecting usage data. |
 | <a id="audiomack-export-downloaded-songs"></a>[**Export downloaded songs**](patches/src/main/kotlin/app/morphe/patches/audiomack/misc/downloads/ExportDownloadedSongsPatch.kt) | Adds Save to device and Share file to the menu of downloaded songs. Saves songs to Music/Audiomack as Artist - Title, with their tags and cover art. Requires Android 10 or later. |
 | <a id="audiomack-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="audiomack-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/audiomack/misc/premium/UnlockPremiumPatch.kt) | Unlocks Plus features. Region-limited songs are still restricted. |
@@ -890,6 +892,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="chollometro-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="chollometro-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="chollometro-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="chollometro-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="chollometro-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="chollometro-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="chollometro-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
@@ -1095,6 +1099,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="dealabs-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="dealabs-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="dealabs-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="dealabs-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="dealabs-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="dealabs-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="dealabs-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
@@ -1282,6 +1288,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="duolingo-enable-debug-mode"></a>[**Enable debug mode**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/debug/EnableDebugModePatch.kt) | Shows the debug menu and debug button. Turn it on in the patches menu. |
 | <a id="duolingo-prevent-screenshot-detection"></a>[**Prevent screenshot detection**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/screenshot/PreventScreenshotDetectionPatch.kt) | Screenshots save to the gallery while the lesson keeps going, with no Share this sentence sheet or detected screenshot notice. |
 | <a id="duolingo-skip-collected-puzzle-pieces"></a>[**Skip collected puzzle pieces**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/puzzle/SkipCollectedPuzzlePiecesPatch.kt) | Lesson rewards in avatar collection events give a puzzle piece you don't own yet. After you finish every puzzle, lessons award duplicates again. Pieces bought in the shop are unchanged. |
+| <a id="duolingo-skip-lesson-widget-promos"></a>[**Skip lesson widget promos**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/sessionend/SkipLessonWidgetPromosPatch.kt) | After a lesson, skips the screens that ask you to add a Duolingo widget to your home screen. XP, streak, streak goal and lesson complete screens are unchanged. |
 | <a id="duolingo-unlimited-rampup-time"></a>[**Unlimited RampUp time**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/rampup/UnlimitedRampUpTimePatch.kt) | Holds the RampUp timer at one hour. |
 | <a id="duolingo-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/premium/UnlockPremiumPatch.kt) | Unlocks Super or Max and keeps energy full. Max Video Call does not work. |
 
@@ -1471,6 +1478,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="flipboard-disable-automatic-home-feeds"></a>[**Disable automatic Home feeds**](patches/src/main/kotlin/app/morphe/patches/flipboard/home/DisableAutomaticHomeFeedsPatch.kt) | Skips automatically added Home tabs. |
+| <a id="flipboard-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/flipboard/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Firebase Sessions, Adjust, comScore and Branch from collecting usage data. |
 | <a id="flipboard-remove-sponsored-cards"></a>[**Remove sponsored cards**](patches/src/main/kotlin/app/morphe/patches/flipboard/ads/RemoveSponsoredCardsPatch.kt) | Removes sponsored cards from feeds and banners from the article reader. |
 
 ---
@@ -1694,6 +1702,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="hotukdeals-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="hotukdeals-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="hotukdeals-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="hotukdeals-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="hotukdeals-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="hotukdeals-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="hotukdeals-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
@@ -1757,6 +1767,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="ilovepdf-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
+| <a id="ilovepdf-remove-rating-prompts"></a>[**Remove rating prompts**](patches/src/main/kotlin/app/morphe/patches/ilovepdf/misc/rate/RemoveRatingPromptsPatch.kt) | Removes the dialog that asks you to rate iLovePDF. |
 | <a id="ilovepdf-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/ilovepdf/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium PDF tools and cloud storage features. |
 
 ---
@@ -2069,6 +2080,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="launchbox-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/launchbox/misc/tracking/DisableTrackingPatch.kt) | Stops Sentry and App Center from sending crash reports, usage events and performance traces. |
 | <a id="launchbox-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/launchbox/misc/premium/UnlockPremiumPatch.kt) | Removes the 100-game limit and the license prompts. |
 
 ---
@@ -2484,6 +2496,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="mydealz-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="mydealz-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="mydealz-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="mydealz-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="mydealz-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="mydealz-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="mydealz-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
@@ -2579,6 +2593,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="neetprep-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/neetprep/misc/tracking/DisableTrackingPatch.kt) | Stops Sentry, Microsoft Clarity, CleverTap, Firebase Analytics and Crashlytics from collecting usage data, screenshots and crash reports. |
 | <a id="neetprep-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="neetprep-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/neetprep/misc/premium/UnlockPremiumPatch.kt) | Unlocks question and test explanations, Ask AI and attempt deletion. |
 
@@ -2675,6 +2690,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="nextdoor-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/nextdoor/misc/tracking/DisableTrackingPatch.kt) | Stops Sentry error reporting and session replay, Datadog logs and traces, Firebase Analytics and Mapbox telemetry from collecting usage data. |
 | <a id="nextdoor-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="nextdoor-remove-sponsored-posts"></a>[**Remove sponsored posts**](patches/src/main/kotlin/app/morphe/patches/nextdoor/ads/RemoveSponsoredPostsPatch.kt) | Removes sponsored posts from the feed and For Sale ads from listings and search results. |
 
@@ -2692,6 +2708,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="notein-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Google Drive sync works only with this patch. Requires GmsCore to be installed. |
+| <a id="notein-raise-pen-and-color-limits"></a>[**Raise pen and color limits**](patches/src/main/kotlin/app/morphe/patches/notein/misc/limits/RaiseFavoriteLimitsPatch.kt) | Raises the favorite pen limit from 20 to 100 and the custom paper color limit from 10 to 50. |
 | <a id="notein-remove-google-play-services-prompt"></a>[**Remove Google Play services prompt**](patches/src/main/kotlin/app/morphe/patches/notein/misc/gms/RemoveGooglePlayServicesPromptPatch.kt) | Removes the prompt to enable or update Google Play services. |
 | <a id="notein-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/notein/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro features and removes the notebook limit. AI is not included. |
 
@@ -2912,6 +2929,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="pepper-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="pepper-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="pepper-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="pepper-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="pepper-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
@@ -2951,6 +2970,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="pepper-nl-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-nl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="pepper-nl-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="pepper-nl-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="pepper-nl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-nl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="pepper-nl-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
@@ -2990,6 +3011,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="pepper-pl-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-pl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="pepper-pl-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="pepper-pl-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="pepper-pl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-pl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="pepper-pl-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
@@ -3029,6 +3052,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="pepper-se-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-se-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="pepper-se-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="pepper-se-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="pepper-se-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-se-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="pepper-se-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
@@ -3251,6 +3276,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="preisj-ger-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="preisj-ger-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="preisj-ger-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="preisj-ger-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="preisj-ger-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="preisj-ger-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="preisj-ger-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
@@ -3305,6 +3332,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="promodescuentos-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="promodescuentos-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="promodescuentos-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="promodescuentos-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="promodescuentos-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="promodescuentos-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
 | <a id="promodescuentos-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
@@ -3569,6 +3598,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="qr-barcode-scanner-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/gammascan/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data. |
 | <a id="qr-barcode-scanner-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/gammascan/ads/HideAdsPatch.kt) | Disables banner, interstitial, and native ads, and removes the Remove ads row from the side menu. |
+| <a id="qr-barcode-scanner-remove-rating-prompt"></a>[**Remove rating prompt**](patches/src/main/kotlin/app/morphe/patches/gammascan/rating/RemoveRatingPromptPatch.kt) | Removes the "How do you like this app?" dialog. |
 
 ---
 
@@ -3598,6 +3628,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="quitzilla-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/quitzilla/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
 | <a id="quitzilla-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/quitzilla/premium/UnlockPremiumPatch.kt) | Unlocks premium features and removes ads. |
 
 ---
@@ -3885,6 +3916,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="shotsy-glp-1-tracker-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/shotsy/misc/tracking/DisableTrackingPatch.kt) | Stops AppsFlyer, Crashlytics and Firebase Sessions from collecting usage data. |
 | <a id="shotsy-glp-1-tracker-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="shotsy-glp-1-tracker-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/shotsy/misc/premium/UnlockPremiumPatch.kt) | Enables Shotsy+ and medication level charts. |
 
@@ -4187,6 +4219,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="ultimate-guitar-disable-ad-sdks"></a>[**Disable ad SDKs**](patches/src/main/kotlin/app/morphe/patches/ultimateguitar/misc/ads/DisableAdSdksPatch.kt) | Stops AdMob, AppLovin, Unity Ads, Vungle and Facebook Audience Network from starting with the app. |
 | <a id="ultimate-guitar-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="ultimate-guitar-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/ultimateguitar/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro, Sing and Practice features and removes ads. Paid course lessons and Songbooks are not unlocked. |
 
@@ -4499,6 +4532,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 | Patch | Details |
 |---|---|
+| <a id="wattpad-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/wattpad/misc/tracking/DisableTrackingPatch.kt) | Stops Crashlytics, Firebase Sessions, AppsFlyer, comScore and Play Billing logging from collecting usage data. |
 | <a id="wattpad-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="wattpad-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/wattpad/ads/HideAdsPatch.kt) | Hides ads in the library, story pages, reader and comments. Rewarded videos for coins still play. |
 | <a id="wattpad-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/wattpad/misc/premium/UnlockPremiumPatch.kt) | Unlocks Premium+ with unlimited offline stories, reading themes and no interstitials in the reader. Paid stories still cost coins. |
@@ -4547,6 +4581,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 | Patch | Details |
 |---|---|
+| <a id="write-it-learn-languages-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/writeit/misc/tracking/DisableTrackingPatch.kt) | Turns off Firebase Analytics, Crashlytics, Performance Monitoring and Sentry, and stops sending your user ID, premium state, study language and screens. |
 | <a id="write-it-learn-languages-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/writeit/misc/premium/UnlockPremiumPatch.kt) | Unlocks every deck and language, custom reviews, entry notes and word status controls, and removes ads. |
 
 ---
