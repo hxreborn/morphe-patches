@@ -93,9 +93,3 @@ val disableBranchPatch = patch {
         BranchKeyFingerprint.method.returnEarly(null)
     }
 }
-
-val disableMoEngagePatch = patch {
-    execute {
-        MoEngageInitialiseFingerprint.method.returnEarly(null)
-    }
-}

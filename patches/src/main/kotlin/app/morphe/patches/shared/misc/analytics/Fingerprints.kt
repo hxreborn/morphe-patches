@@ -44,14 +44,6 @@ internal object BranchKeyFingerprint : Fingerprint(
     filters = listOf(string("Reading branch key from available sources...")),
 )
 
-internal object MoEngageInitialiseFingerprint : Fingerprint(
-    parameters = listOf(
-        "Lcom/moengage/core/internal/initialisation/InitConfig;",
-        "Landroid/app/Application;",
-        "Ljava/lang/String;",
-    ),
-)
-
 internal object AdjustInitFingerprint : Fingerprint(
     definingClass = "Lcom/adjust/sdk/Adjust;",
     name = "initSdk",

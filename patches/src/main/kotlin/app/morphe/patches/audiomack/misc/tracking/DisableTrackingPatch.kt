@@ -12,12 +12,11 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.analytics.disableAppsFlyerPatch
 import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
-import app.morphe.patches.shared.misc.analytics.disableMoEngagePatch
 
 @Suppress("unused")
 val disableTrackingPatch = patch(
     name = "Disable tracking",
-    description = "Stops Crashlytics, Firebase Sessions, AppsFlyer and MoEngage from collecting usage data.",
+    description = "Stops Crashlytics, Firebase Sessions and AppsFlyer from collecting usage data.",
 ) {
     compatibleWith(AppCompatibilities.AUDIOMACK)
 
@@ -25,6 +24,5 @@ val disableTrackingPatch = patch(
         disableCrashlyticsCollectionPatch,
         disableFirebaseSessionsPatch,
         disableAppsFlyerPatch,
-        disableMoEngagePatch,
     )
 }
