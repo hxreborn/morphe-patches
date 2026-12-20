@@ -2545,6 +2545,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val RPG_COMPANION = Compatibility(
+        name = "RPG Companion App",
+        packageName = "com.blastervla.rpgcompanion.rpg_companion_app",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x070707,
+        signatures = setOf(
+            "9248b7abc56459b483ba330545ddee47cf28df6b93ddddb624c48575d28173de",
+        ),
+        targets = listOf(AppTarget(version = "1.6.0", versionCode = 44, minSdk = 24)),
+    )
+
     val RUBBER_BANDS = Compatibility(
         name = "Rubber Bands",
         packageName = "app.rubberbands.fit",
