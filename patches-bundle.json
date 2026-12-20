@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T13:24:12",
-  "description": "## [1.109.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.5...v1.109.0-dev.6) (2026-12-20)\n\n### New Features\n\n* **RPG Companion App - Remove ads:** hide ads and consent form ([9b2fea2](https://github.com/hxreborn/morphe-patches/commit/9b2fea2aab5ebfad745c939e388b3f7f145ca146))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.109.0-dev.6/patches-1.109.0-dev.6.mpp",
+  "created_at": "2026-12-20T13:35:13",
+  "description": "## [1.109.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.6...v1.109.0-dev.7) (2026-12-20)\n\n### New Features\n\n* **Trainline - Disable tracking:** run without Branch and Crashlytics ([924f922](https://github.com/hxreborn/morphe-patches/commit/924f92249eacd4be0c82ad1e9250024a477df00c))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.109.0-dev.7/patches-1.109.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.109.0-dev.6"
+  "version": "1.109.0-dev.7"
 }
