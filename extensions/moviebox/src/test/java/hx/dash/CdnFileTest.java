@@ -46,6 +46,16 @@ public final class CdnFileTest {
 
     private static final long STALLED_CHUNK_START = 2 * 48 * 1024;
 
+    private static final String WEBSITE_FILE = "/web1080.mp4";
+
+    private static final byte[] WEBSITE_BODY = Mp4Fixtures.bytes(3_500_000, 11);
+
+    private static final long FIRST_READ_BYTES = 48 * 1024;
+
+    private static final long WEBSITE_READ_BYTES = 1024 * 1024;
+
+    private static final long STALLED_WEBSITE_CHUNK_START = FIRST_READ_BYTES + WEBSITE_READ_BYTES;
+
     private static final long STALLED_WRITE_LIMIT_MS = 15_000L;
 
     private static final CdnCookies FIXED_COOKIES = new CdnCookies() {
@@ -66,6 +76,7 @@ public final class CdnFileTest {
     public void startCdn() throws IOException {
         this.cdn = new LocalCdn(COOKIE);
         this.cdn.put(SEGMENT, BODY);
+        this.cdn.put(WEBSITE_FILE, WEBSITE_BODY);
     }
 
     @After
@@ -82,6 +93,7 @@ public final class CdnFileTest {
         // then
         Assertions.assertThat(file.length).isEqualTo(BODY.length);
         Assertions.assertThat(written).isEqualTo(BODY);
+        Assertions.assertThat(this.cdn.rangesOn(SEGMENT)).contains("49152-98303").hasSize(7);
     }
 
     @Test
@@ -122,6 +134,38 @@ public final class CdnFileTest {
         Assertions.assertThat(System.currentTimeMillis() - startedMs).isLessThan(STALLED_WRITE_LIMIT_MS);
         Assertions.assertThat(this.cdn.rangesOn(SEGMENT))
             .filteredOn((range) -> range.startsWith(STALLED_CHUNK_START + "-"))
+            .hasSize(2);
+    }
+
+    @Test
+    public void readsAWebsiteFileInMebibyteChunksAfterASmallFirstRead() throws IOException {
+        // when
+        CdnFile file = CdnFile.openWebsiteFile(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null);
+        byte[] written = write(file, file.length - 1);
+
+        // then
+        Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
+        Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE)).contains("0-" + (FIRST_READ_BYTES - 1),
+                FIRST_READ_BYTES + "-" + (FIRST_READ_BYTES + WEBSITE_READ_BYTES - 1),
+                STALLED_WEBSITE_CHUNK_START + "-" + (STALLED_WEBSITE_CHUNK_START + WEBSITE_READ_BYTES - 1));
+        Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE)).hasSize(5);
+    }
+
+    @Test
+    public void retriesAWebsiteFileChunkThatStalls() throws IOException {
+        // given
+        this.cdn.stallRangeOnce(STALLED_WEBSITE_CHUNK_START);
+        long startedMs = System.currentTimeMillis();
+
+        // when
+        CdnFile file = CdnFile.openWebsiteFile(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null);
+        byte[] written = write(file, file.length - 1);
+
+        // then
+        Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
+        Assertions.assertThat(System.currentTimeMillis() - startedMs).isLessThan(STALLED_WRITE_LIMIT_MS);
+        Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE))
+            .filteredOn((range) -> range.startsWith(STALLED_WEBSITE_CHUNK_START + "-"))
             .hasSize(2);
     }
 

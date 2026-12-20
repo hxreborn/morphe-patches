@@ -20,9 +20,11 @@
  */
 package hx.source;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
+import hx.dash.CdnFile;
 import hx.dash.DashFile;
 import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
@@ -48,6 +50,14 @@ public final class MovieBoxSourceTest {
 
     private static final int ORIGIN_SIZE = 2048;
 
+    private static final String WEBSITE_FILE = "/web1080.mp4";
+
+    private static final int WEBSITE_FILE_SIZE = 2_500_000;
+
+    private static final long FIRST_READ_BYTES = 48 * 1024;
+
+    private static final long WEBSITE_READ_BYTES = 1024 * 1024;
+
     private LocalCdn server;
 
     private MovieBoxSource source;
@@ -59,6 +69,7 @@ public final class MovieBoxSourceTest {
         this.server.put(POSITION, "{\"data\":{\"list\":[]}}".getBytes(StandardCharsets.UTF_8));
         this.server.put("/origin.mp4", new byte[ORIGIN_SIZE]);
         this.server.put(UPGRADE_NOTICE, new byte[ORIGIN_SIZE]);
+        this.server.put(WEBSITE_FILE, new byte[WEBSITE_FILE_SIZE]);
         ApiClient api = new ApiClient(getClass().getClassLoader(), new OkHttpClient(), this.server.url("/"));
         this.source = new MovieBoxSource(api, (path, accepted) -> null);
     }
@@ -95,6 +106,26 @@ public final class MovieBoxSourceTest {
 
         // then
         Assertions.assertThat(failure).isInstanceOf(DashServer.UnavailableException.class);
+    }
+
+    @Test
+    public void readsAWebsiteFileInMebibyteChunks() throws IOException {
+        // given
+        this.server.put("/" + Endpoints.SUBJECT, ("{\"data\":{\"detailUrl\":\"" + this.server.url("/detail/moana")
+                + "\"}}").getBytes(StandardCharsets.UTF_8));
+        this.server.put("/" + Endpoints.WEBSITE_PLAY, ("{\"data\":{\"streams\":[{\"url\":\""
+                + this.server.url(WEBSITE_FILE) + "\",\"resolutions\":\"1080\"}]}}").getBytes(StandardCharsets.UTF_8));
+
+        // when
+        CdnFile file = this.source.openCdnFile("77", 0, 0, "web1080.mp4", 0);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        file.write(out, file.length - 1);
+
+        // then
+        Assertions.assertThat(out.size()).isEqualTo(WEBSITE_FILE_SIZE);
+        Assertions.assertThat(this.server.rangesOn(WEBSITE_FILE)).startsWith("0-" + (FIRST_READ_BYTES - 1))
+            .contains(FIRST_READ_BYTES + "-" + (FIRST_READ_BYTES + WEBSITE_READ_BYTES - 1))
+            .hasSize(4);
     }
 
     @Test
