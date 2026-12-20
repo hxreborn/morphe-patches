@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.109.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**860 patches** across **250 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.109.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**860 patches** across **250 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -456,7 +456,7 @@
 
 | Patch | Details |
 |---|---|
-| <a id="audiomack-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/audiomack/misc/tracking/DisableTrackingPatch.kt) | Stops Crashlytics, Firebase Sessions, AppsFlyer and MoEngage from collecting usage data. |
+| <a id="audiomack-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/audiomack/misc/tracking/DisableTrackingPatch.kt) | Stops Crashlytics, Firebase Sessions and AppsFlyer from collecting usage data. |
 | <a id="audiomack-export-downloaded-songs"></a>[**Export downloaded songs**](patches/src/main/kotlin/app/morphe/patches/audiomack/misc/downloads/ExportDownloadedSongsPatch.kt) | Adds Save to device and Share file to the menu of downloaded songs. Saves songs to Music/Audiomack as Artist - Title, with their tags and cover art. Requires Android 10 or later. |
 | <a id="audiomack-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="audiomack-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/audiomack/misc/premium/UnlockPremiumPatch.kt) | Unlocks Plus features. Region-limited songs are still restricted. |

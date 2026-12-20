@@ -1,3 +1,9 @@
+## [1.109.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.2...v1.109.0-dev.3) (2026-12-20)
+
+### Bug Fixes
+
+* **Audiomack - Disable tracking:** open Home when signed in ([dfb97c7](https://github.com/hxreborn/morphe-patches/commit/dfb97c7a18ce9ff05fc4c37a79f26515a9fa1c8c))
+
 ## [1.109.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.1...v1.109.0-dev.2) (2026-12-20)
 
 ### Bug Fixes
