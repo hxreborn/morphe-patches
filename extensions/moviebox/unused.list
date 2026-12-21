@@ -87,12 +87,12 @@ hx/okhttp/ApiClient
 hx/okhttp/AppNetwork
 hx/okhttp/ChainInterceptor
 hx/okhttp/ClientInterceptors
+hx/platform/AssetMarker
 hx/platform/HostConfig
 hx/platform/HotPatches
 hx/platform/InstalledApp
 hx/platform/Notices
 hx/platform/PatchSwitches
-hx/platform/PremiumMarker
 hx/platform/ProcessName
 hx/playback/PlayInfoRewriter
 hx/playback/ResourceListRewriter

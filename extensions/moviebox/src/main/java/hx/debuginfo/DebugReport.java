@@ -48,8 +48,8 @@ import android.os.Build;
 import android.provider.Settings;
 import android.telephony.TelephonyManager;
 import android.util.Log;
+import hx.platform.AssetMarker;
 import hx.platform.Notices;
-import hx.platform.PremiumMarker;
 import hx.util.Logs;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -124,7 +124,7 @@ public final class DebugReport {
             app.put("version", UNKNOWN);
         }
         return app.put("patches", DebugInfo.patchesVersion())
-            .put("premiumUnlocked", PremiumMarker.read())
+            .put("premiumUnlocked", AssetMarker.exists(AssetMarker.PREMIUM))
             .put("installer", installer(context));
     }
 

@@ -27,26 +27,28 @@ import android.content.Context;
 import android.util.Log;
 import hx.util.Logs;
 
-public final class PremiumMarker {
+public final class AssetMarker {
 
-    private static final String MARKER_ASSET = "hx_unlock_premium";
+    public static final String PREMIUM = "hx_unlock_premium";
 
-    private PremiumMarker() {
+    public static final String SPOOFED_IDLE_DATA = "hx_spoof_idle_data";
+
+    private AssetMarker() {
     }
 
-    public static boolean read() {
+    public static boolean exists(String asset) {
         try {
             Context context = InstalledApp.context();
             if (context == null) {
-                Log.e(Logs.TAG, "no application context, " + MARKER_ASSET + " not read");
+                Log.e(Logs.TAG, "no application context, " + asset + " not read");
                 return false;
             }
-            context.getAssets().open(MARKER_ASSET).close();
+            context.getAssets().open(asset).close();
             return true;
         } catch (FileNotFoundException ex) {
             return false;
         } catch (IOException | ReflectiveOperationException ex) {
-            Log.e(Logs.TAG, "cannot read " + MARKER_ASSET, ex);
+            Log.e(Logs.TAG, "cannot read " + asset, ex);
             return false;
         }
     }

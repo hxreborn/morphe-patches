@@ -34,6 +34,10 @@ public final class BuildTagInterceptor extends ChainInterceptor {
 
     private static final String INFO_HEADER = "X-Client-Info";
 
+    private static final String IDLE_DATA_HEADER = "X-Idle-Data";
+
+    private static final String IDLE_DATA_SHARED = "1";
+
     private static final String CARRIER_FIELD = "sp_code";
 
     private static final String DIRECT_FILE_CARRIER = "21403";
@@ -50,17 +54,21 @@ public final class BuildTagInterceptor extends ChainInterceptor {
 
     private final ClientIdentity clientIdentity;
 
+    private final boolean idleDataSpoofed;
+
     private volatile String sharedTag;
 
-    public BuildTagInterceptor(BuildTag buildTag, Map<String, String> sharedHeaders) {
-        this(buildTag, sharedHeaders, ClientIdentity.forInstalledApp());
+    public BuildTagInterceptor(BuildTag buildTag, Map<String, String> sharedHeaders, boolean idleDataSpoofed) {
+        this(buildTag, sharedHeaders, ClientIdentity.forInstalledApp(), idleDataSpoofed);
     }
 
-    BuildTagInterceptor(BuildTag buildTag, Map<String, String> sharedHeaders, ClientIdentity clientIdentity) {
+    BuildTagInterceptor(BuildTag buildTag, Map<String, String> sharedHeaders, ClientIdentity clientIdentity,
+            boolean idleDataSpoofed) {
         super("MovieBoxBuildTagInterceptor", "MovieBox build tag failed");
         this.buildTag = buildTag;
         this.sharedHeaders = sharedHeaders;
         this.clientIdentity = clientIdentity;
+        this.idleDataSpoofed = idleDataSpoofed;
     }
 
     public void tagSharedHeaders() {
@@ -69,6 +77,9 @@ public final class BuildTagInterceptor extends ChainInterceptor {
             String tag = this.buildTag.next();
             this.sharedTag = tag;
             this.sharedHeaders.put(BuildTag.HEADER, tag);
+        }
+        if (this.idleDataSpoofed && this.sharedHeaders.containsKey(IDLE_DATA_HEADER)) {
+            this.sharedHeaders.put(IDLE_DATA_HEADER, IDLE_DATA_SHARED);
         }
     }
 
@@ -94,9 +105,15 @@ public final class BuildTagInterceptor extends ChainInterceptor {
         String tag = this.buildTag.next();
         Object builder = Reflect.call(request, "newBuilder");
         setHeader(builder, BuildTag.HEADER, tag);
+        if (this.idleDataSpoofed && header(request, IDLE_DATA_HEADER) != null) {
+            setHeader(builder, IDLE_DATA_HEADER, IDLE_DATA_SHARED);
+        }
         String clientInfo = header(request, INFO_HEADER);
         if (clientInfo != null) {
             String rewritten = this.clientIdentity.rewrite(clientInfo);
+            if (this.idleDataSpoofed) {
+                rewritten = withSharedIdleData(rewritten);
+            }
             if (Endpoints.isResourcePosition(path)) {
                 rewritten = withField(rewritten, CARRIER_FIELD, DIRECT_FILE_CARRIER);
             } else if (Endpoints.isLegacyResourceList(path)) {
@@ -115,6 +132,19 @@ public final class BuildTagInterceptor extends ChainInterceptor {
         }
         Object peeked = Reflect.call(response, "peekBody", new Class<?>[] { long.class }, PEEKED_BYTES);
         return Endpoints.carriesUpgradeNotice((String) Reflect.call(peeked, "string"));
+    }
+
+    private static String withSharedIdleData(String clientInfo) {
+        try {
+            JSONObject info = new JSONObject(clientInfo);
+            if (!info.has(IDLE_DATA_HEADER)) {
+                return clientInfo;
+            }
+            return info.put(IDLE_DATA_HEADER, IDLE_DATA_SHARED).toString();
+        } catch (JSONException ex) {
+            Log.w(Logs.TAG, "client info " + IDLE_DATA_HEADER + " not set");
+            return clientInfo;
+        }
     }
 
     private static String withField(String clientInfo, String field, Object value) {

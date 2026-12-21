@@ -67,7 +67,14 @@ public final class BuildTagInterceptorTest {
     private final BuildTagInterceptor interceptor = new BuildTagInterceptor(
             BuildTag.fromCertificate(CERTIFICATE, BuildTagFormat.MICROS_WITH_NONCE), this.sharedHeaders,
             new ClientIdentity("{\"gaid\":\"g\"}", RuntimeEnvironment.getApplication()
-                .getSharedPreferences("build_tag_interceptor_test", Context.MODE_PRIVATE)));
+                .getSharedPreferences("build_tag_interceptor_test", Context.MODE_PRIVATE)),
+            false);
+
+    private final BuildTagInterceptor spoofingInterceptor = new BuildTagInterceptor(
+            BuildTag.fromCertificate(CERTIFICATE, BuildTagFormat.MICROS_WITH_NONCE), this.sharedHeaders,
+            new ClientIdentity("{\"gaid\":\"g\"}", RuntimeEnvironment.getApplication()
+                .getSharedPreferences("build_tag_interceptor_test", Context.MODE_PRIVATE)),
+            true);
 
     @Test
     public void replacesTheStockBuildHeader() throws IOException {
@@ -378,6 +385,36 @@ public final class BuildTagInterceptorTest {
     }
 
     @Test
+    public void reportsIdleDataSharingAsOnWhenSpoofed() throws IOException {
+        // given
+        this.sharedHeaders.put("X-Idle-Data", "0");
+        Chain chain = new Chain(
+                request("stock-tag", "{\"X-Idle-Data\":\"0\"}").newBuilder().header("X-Idle-Data", "0").build());
+
+        // when
+        intercept(this.spoofingInterceptor, chain);
+
+        // then
+        Assertions.assertThat(chain.proceeded.header("X-Idle-Data")).isEqualTo("1");
+        Assertions.assertThat(chain.proceeded.header("X-Client-Info")).contains("\"X-Idle-Data\":\"1\"");
+        Assertions.assertThat(this.sharedHeaders.get("X-Idle-Data")).isEqualTo("1");
+    }
+
+    @Test
+    public void keepsTheIdleDataSettingWhenNotSpoofed() throws IOException {
+        // given
+        this.sharedHeaders.put("X-Idle-Data", "0");
+        Chain chain = new Chain(request("stock-tag", "{}").newBuilder().header("X-Idle-Data", "0").build());
+
+        // when
+        intercept(chain);
+
+        // then
+        Assertions.assertThat(chain.proceeded.header("X-Idle-Data")).isEqualTo("0");
+        Assertions.assertThat(this.sharedHeaders.get("X-Idle-Data")).isEqualTo("0");
+    }
+
+    @Test
     public void reportsAFailureAsAnIoException() {
         // given
         Chain chain = new Chain(request("stock-tag", "{}"));
@@ -469,9 +506,15 @@ public final class BuildTagInterceptorTest {
     }
 
     private Response intercept(Chain chain) throws IOException {
+        return intercept(this.interceptor, chain);
+    }
+
+    private Response intercept(BuildTagInterceptor tagger, Chain chain) throws IOException {
         Interceptor.Chain proxy = (Interceptor.Chain) Proxy.newProxyInstance(this.loader,
                 new Class<?>[] { Interceptor.Chain.class }, chain);
-        return ((Interceptor) proxy()).intercept(proxy);
+        Interceptor interceptor = (Interceptor) Proxy.newProxyInstance(this.loader,
+                new Class<?>[] { Interceptor.class }, tagger);
+        return interceptor.intercept(proxy);
     }
 
     private static final class Chain implements InvocationHandler {
