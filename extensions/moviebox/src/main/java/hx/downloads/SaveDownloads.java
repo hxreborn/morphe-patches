@@ -32,6 +32,7 @@ import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.ViewTreeObserver;
+import hx.platform.PatchSwitches;
 import hx.util.Logs;
 
 public final class SaveDownloads implements Application.ActivityLifecycleCallbacks {
@@ -57,6 +58,10 @@ public final class SaveDownloads implements Application.ActivityLifecycleCallbac
             return;
         } catch (IOException ex) {
             Log.e(Logs.TAG, "cannot read " + SaveDownloadsConfig.ASSET, ex);
+            return;
+        }
+        if (!PatchSwitches.isEnabled(context, PatchSwitches.SAVE_DOWNLOADS)) {
+            Log.i(Logs.TAG, "save downloads switched off");
             return;
         }
         ((Application) context.getApplicationContext()).registerActivityLifecycleCallbacks(new SaveDownloads(config));

@@ -28,6 +28,8 @@ public final class PatchSwitches {
 
     public static final String HIDE_MIDNIGHT_TAB = "hide_midnight_tab";
 
+    public static final String SAVE_DOWNLOADS = "save_downloads";
+
     private PatchSwitches() {
     }
 

@@ -47,6 +47,12 @@ public final class PatchSwitchesTest {
     }
 
     @Test
+    public void saveDownloadsSwitchIsOnBeforeTheMenuSavesAnything() {
+        // then
+        Assertions.assertThat(PatchSwitches.isEnabled(this.context, PatchSwitches.SAVE_DOWNLOADS)).isTrue();
+    }
+
+    @Test
     public void aSwitchSavedOffReadsOff() {
         // given
         this.context.getSharedPreferences(PatchSwitches.PREFERENCES_NAME, Context.MODE_PRIVATE)

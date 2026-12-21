@@ -43,7 +43,7 @@ internal val MOVIEBOX_MENU_PAYLOADS = listOf(
     "extensions/hxreborn/moviebox-settings.mpe",
 )
 
-private val ICON_RESOURCES = listOf("back", "debug", "reset", "visibility_off").map { "hx_moviebox_ic_$it" }
+private val ICON_RESOURCES = listOf("back", "debug", "reset", "visibility_off", "download").map { "hx_moviebox_ic_$it" }
 
 private object MovieBoxBundleResources
 

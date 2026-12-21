@@ -56,6 +56,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String MIDNIGHT_ICON = "hx_moviebox_ic_visibility_off";
 
+    private static final String SAVE_DOWNLOADS_PATCH = "Save downloads to phone";
+
+    private static final String SAVE_DOWNLOADS_DESCRIPTION = "Adds Save to phone to Downloads";
+
+    private static final String SAVE_DOWNLOADS_ICON = "hx_moviebox_ic_download";
+
     private final Activity activity;
 
     private final SettingsStyle style;
@@ -103,6 +109,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         LinearLayout patches = this.rows.card();
         if (applied.contains(MIDNIGHT_PATCH)) {
             addSwitch(patches, MIDNIGHT_ICON, MIDNIGHT_PATCH, MIDNIGHT_DESCRIPTION, PatchSwitches.HIDE_MIDNIGHT_TAB);
+        }
+        if (applied.contains(SAVE_DOWNLOADS_PATCH)) {
+            addSwitch(patches, SAVE_DOWNLOADS_ICON, SAVE_DOWNLOADS_PATCH, SAVE_DOWNLOADS_DESCRIPTION,
+                    PatchSwitches.SAVE_DOWNLOADS);
         }
         addSection(column, PATCHES_SECTION, patches);
 
