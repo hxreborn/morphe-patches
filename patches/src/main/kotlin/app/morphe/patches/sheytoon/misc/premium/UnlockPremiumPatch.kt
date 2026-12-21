@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val ENTITLEMENT = "select"
 private const val PRODUCT = "sheytoon_select_monthly"
@@ -21,7 +22,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks Sheytoon Select: unlimited likes, superlikes and quick notes, incognito mode, " +
         "Second Look, and unblurred photos of the people who liked or viewed you.",
 ) {
-    dependsOn(sharedRevenuecatExtensionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.SHEYTOON)
     execute {
         grantRevenueCatEntitlements(ENTITLEMENT to PRODUCT)

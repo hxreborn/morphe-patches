@@ -13,6 +13,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private val AD_SOURCE_TYPES = listOf("InlineAdSource", "InterstitialAdSource", "RewardedAdSource", "AppOpenAdSource")
@@ -23,6 +24,7 @@ val hideAdsPatch = patch(
     description = "Removes ads from the feed and under posts, plus app open, interstitial and rewarded " +
         "placements and the sponsor banner on the launch screen.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.PUBLIC)
 
     execute {

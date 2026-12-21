@@ -12,6 +12,7 @@ import app.morphe.patcher.Match.InstructionMatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val DEX_TRUE = "0x1"
@@ -21,6 +22,7 @@ val removeAdsPatch = patch(
     name = "Remove ads",
     description = "Removes in-app ads and frees up banner space.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.PODCAST_REPUBLIC)
 
     execute {

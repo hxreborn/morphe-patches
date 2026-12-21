@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -25,7 +26,7 @@ val unlockPremiumPatch = patch(
     description = "Removes ads and upgrade prompts, and enables Turbo Mode and color customization.",
 ) {
     compatibleWith(AppCompatibilities.ZERO_CLEANER)
-    dependsOn(removePairipProtectionPatch)
+    dependsOn(removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         val (_, _, premiumKeyWrite) = PremiumKeyFingerprint.match().instructionMatches

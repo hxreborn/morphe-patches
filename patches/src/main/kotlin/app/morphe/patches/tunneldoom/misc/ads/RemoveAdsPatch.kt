@@ -16,6 +16,7 @@ import app.morphe.patches.shared.misc.ads.ConsentInfoUpdateFingerprint
 import app.morphe.patches.shared.misc.ads.failAdMobLoadsPatch
 import app.morphe.patches.shared.misc.ads.removeMobileAdsInitProviderPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val REPORT_LOAD_FAILURE =
     "Lapp/hxreborn/extension/shared/ads/AdMobLoadFailure;->report(Ljava/lang/Object;)V"
@@ -27,7 +28,12 @@ val removeAdsPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.TUNNELDOOM_VPN)
 
-    dependsOn(removePairipProtectionPatch, failAdMobLoadsPatch, removeMobileAdsInitProviderPatch)
+    dependsOn(
+        removePairipProtectionPatch,
+        failAdMobLoadsPatch,
+        removeMobileAdsInitProviderPatch,
+        spoofCertificateHeaderPatch,
+    )
 
     execute {
         val rewardedAds = RewardedAdLoadFingerprint.matchAll(2..2)

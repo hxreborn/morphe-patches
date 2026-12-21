@@ -15,6 +15,7 @@ import app.morphe.patches.shared.indexOfMasked
 import app.morphe.patches.shared.misc.dart.DART_AOT_LIBRARY
 import app.morphe.patches.shared.misc.dart.dartAotLibrary
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.readInt
 import app.morphe.patches.shared.replaceMasked
 import app.morphe.patches.shared.writeInt
@@ -105,6 +106,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks FSRS review, review sorting, FSRS statistics and widgets, and removes banner ads.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.VOCAT)
     availability(requireArm64)
 

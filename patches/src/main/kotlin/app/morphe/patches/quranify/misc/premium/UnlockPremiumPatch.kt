@@ -14,6 +14,7 @@ import app.morphe.patches.quranify.misc.integrity.bypassIntegrityCheckPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
@@ -28,7 +29,7 @@ val unlockPremiumPatch = patch(
         "background playback controls, and insights. Removes the Free Premium challenge " +
         "section from Settings.",
 ) {
-    dependsOn(sharedRevenuecatExtensionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, spoofCertificateHeaderPatch)
     dependsOn(bypassIntegrityCheckPatch, removePairipProtectionPatch)
     compatibleWith(AppCompatibilities.QURANIFY)
 

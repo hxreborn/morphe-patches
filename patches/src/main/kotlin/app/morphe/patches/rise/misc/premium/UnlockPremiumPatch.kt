@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val ENTITLEMENT = "Pro"
 private const val PRODUCT = "com.risesci.nyx.subscriptions.annual"
@@ -21,7 +22,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks the energy schedule, habit tools, smart alarm and progress insights. " +
         "Requires a RISE account.",
 ) {
-    dependsOn(sharedRevenuecatExtensionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.RISE)
     execute {
         grantRevenueCatEntitlements(ENTITLEMENT to PRODUCT)

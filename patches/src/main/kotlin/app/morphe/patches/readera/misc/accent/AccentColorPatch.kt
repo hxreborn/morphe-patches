@@ -27,6 +27,7 @@ import app.morphe.patches.readera.shared.readEraAccent
 import app.morphe.patches.readera.shared.registerReadEraPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.asSequence
 import app.morphe.util.indexOfFirstInstructionOrThrow
@@ -81,7 +82,7 @@ val accentColorPatch = patch(
 
     availability(requireArm64)
 
-    dependsOn(patchesSettingsPatch, disableSignatureChecksPatch, accentColorResourcesPatch)
+    dependsOn(patchesSettingsPatch, disableSignatureChecksPatch, accentColorResourcesPatch, spoofCertificateHeaderPatch)
 
     execute {
         registerReadEraPatch("Accent color", "Replaces ReadEra's yellow on switches, sliders, buttons and headings")

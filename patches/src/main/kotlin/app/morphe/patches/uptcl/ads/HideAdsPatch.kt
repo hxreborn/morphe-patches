@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.ads.failAdMobLoadsPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.uptcl.misc.fix.signature.trustInstalledCertificatePatch
 
 @Suppress("unused")
@@ -19,7 +20,7 @@ val hideAdsPatch = patch(
     description = "Hides banner, native and full-screen ads.",
 ) {
     compatibleWith(AppCompatibilities.UPTCL)
-    dependsOn(trustInstalledCertificatePatch, failAdMobLoadsPatch)
+    dependsOn(trustInstalledCertificatePatch, failAdMobLoadsPatch, spoofCertificateHeaderPatch)
 
     execute {
         AdPlacementsFingerprint.method.addInstructions(

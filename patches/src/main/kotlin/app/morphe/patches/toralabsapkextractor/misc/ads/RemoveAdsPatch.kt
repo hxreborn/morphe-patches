@@ -10,12 +10,14 @@ package app.morphe.patches.toralabsapkextractor.misc.ads
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val removeAdsPatch = patch(
     name = "Remove ads",
     description = "Removes ads and the ad consent form.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.TORALABS_APK_EXTRACTOR)
 
     execute {
