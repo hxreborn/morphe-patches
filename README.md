@@ -19,7 +19,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <a href="#-disclaimer"><picture><source media="(min-width: 768px)" srcset=".github/readme/disclaimer.svg" width="298" height="79"><img src=".github/readme/disclaimer.svg" width="42%" alt="Disclaimer"></picture></a>&nbsp;<a href="#-license"><picture><source media="(min-width: 768px)" srcset=".github/readme/license.svg" width="298" height="79"><img src=".github/readme/license.svg" width="42%" alt="License"></picture></a>
 </p>
 
-<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
+<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
 <!-- INDEX_END -->
 
 </div>
@@ -27,7 +27,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.109.0](https://github.com/hxreborn/morphe-patches/releases/tag/v1.109.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**879 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.110.0-dev.1](https://github.com/hxreborn/morphe-patches/releases/tag/v1.110.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**880 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 ### Hot patch: Liquid glass navbar
 
@@ -143,7 +143,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 65 | <img src="https://publicmetadata.co.uk/com.telug.keyboard.for.android" width="24" height="24" align="top" alt=""> [**Desh Telugu Keyboard**](PATCHES.md#desh-telugu-keyboard-comtelugkeyboardforandroid) | 2 | `17.7.3`, `17.7.5`&nbsp;+1 | [`com.telug.keyboard.for.…`](https://play.google.com/store/apps/details?id=com.telug.keyboard.for.android "com.telug.keyboard.for.android") |
 | 66 | <img src="https://publicmetadata.co.uk/flar2.devcheck" width="24" height="24" align="top" alt=""> [**DevCheck**](PATCHES.md#devcheck-flar2devcheck) | 2 | `6.63`, `6.68` | [`flar2.devcheck`](https://play.google.com/store/apps/details?id=flar2.devcheck) |
 | 67 | <img src="https://publicmetadata.co.uk/com.deepseek.chat.nov" width="24" height="24" align="top" alt=""> [**DSeek**](PATCHES.md#dseek-comdeepseekchatnov) | 38 | `2.10.4` | [`com.deepseek.chat.nov`](https://play.google.com/store/apps/details?id=com.deepseek.chat.nov) |
-| 68 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="top" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 8 | `6.106.7`, `6.108.3` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
+| 68 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="top" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 9 | `6.106.7`, `6.108.3` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
 | 69 | <img src="https://publicmetadata.co.uk/com.gstarmc.android" width="24" height="24" align="top" alt=""> [**DWG FastView**](PATCHES.md#dwg-fastview-comgstarmcandroid) | 3 | `5.19.4`, `5.19.6`&nbsp;+2 | [`com.gstarmc.android`](https://play.google.com/store/apps/details?id=com.gstarmc.android) |
 | 70 | <img src="https://publicmetadata.co.uk/com.aaltostudio.sa.buds.android" width="24" height="24" align="top" alt=""> [**Earbuds for Galaxy…**](PATCHES.md#earbuds-for-galaxy-buds-comaaltostudiosabudsandroid "Earbuds for Galaxy Buds") | 2 | `experimental 1.…` | [`com.aaltostudio.sa.buds…`](https://play.google.com/store/apps/details?id=com.aaltostudio.sa.buds.android "com.aaltostudio.sa.buds.android") |
 | 71 | <img src="https://publicmetadata.co.uk/com.hapibits.soundlift" width="24" height="24" align="top" alt=""> [**Echo Equalizer**](PATCHES.md#echo-equalizer-comhapibitssoundlift) | 1 | `10.2`, `10.3`, `10.4` | [`com.hapibits.soundlift`](https://play.google.com/store/apps/details?id=com.hapibits.soundlift) |

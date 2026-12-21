@@ -1,3 +1,16 @@
+## [1.110.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.109.0...v1.110.0-dev.1) (2026-12-21)
+
+### Bug Fixes
+
+* **Pepper:** receive push notifications ([c4a30e8](https://github.com/hxreborn/morphe-patches/commit/c4a30e8dbf6a021825d1c2f6aa9aeda1ded9b116))
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* receive push notifications in apps with Firebase ([975cac0](https://github.com/hxreborn/morphe-patches/commit/975cac05c3a7fe7037542210eb6c2c1e5daa7537))
+
+### New Features
+
+* **Duolingo - Disable tracking:** stop Adjust and Sentry reports ([93a7731](https://github.com/hxreborn/morphe-patches/commit/93a7731adb1820b1990f0e275871df5e5de55e34)), closes [#1616](https://github.com/hxreborn/morphe-patches/issues/1616)
+* update to Patcher 2.9.1 ([15d4e39](https://github.com/hxreborn/morphe-patches/commit/15d4e395499b4d1d298204ea69be6cbe4fb75e23))
+
 ## [1.109.0](https://github.com/hxreborn/morphe-patches/compare/v1.108.0...v1.109.0) (2026-12-21)
 
 ### Bug Fixes

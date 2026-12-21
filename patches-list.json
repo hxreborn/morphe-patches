@@ -1,6 +1,6 @@
 {
-  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.109.0",
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
+  "version": "1.110.0-dev.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -1655,7 +1655,7 @@
           "title": "Material You",
           "description": "Takes the accent from the wallpaper on Android 12 and later.",
           "required": true,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -1664,7 +1664,7 @@
           "title": "Accent color",
           "description": "Hex color such as #1988E0. Applies when Material You is off or unavailable. Leave empty for the stock accent.",
           "required": false,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": null,
           "values": null
         }
@@ -3318,7 +3318,7 @@
           "title": "Package name",
           "description": "Package name of this copy.",
           "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": "com.musclewiki.macro.clone1",
           "values": {
             "Clone 1": "com.musclewiki.macro.clone1",
@@ -3333,7 +3333,7 @@
           "title": "App name",
           "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty for MuscleWiki followed by the last part of the package name.",
           "required": false,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": null,
           "values": null
         }
@@ -3401,7 +3401,7 @@
           "title": "Package name",
           "description": "Package name of this copy.",
           "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": "com.dubox.drive.clone1",
           "values": {
             "Clone 1": "com.dubox.drive.clone1",
@@ -3416,7 +3416,7 @@
           "title": "App name",
           "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty for TeraBox followed by the last part of the package name.",
           "required": false,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": null,
           "values": null
         }
@@ -8112,6 +8112,52 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops Adjust, Sentry, Firebase Analytics and Facebook from collecting usage data and removes the advertising ID and install attribution permissions.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.106.7",
+              "versionCodes": {
+                "ARM64_V8A": 2508,
+                "ARMEABI_V7A": 2508,
+                "X86_64": 2508,
+                "X86": 2508
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "6.108.3",
+              "versionCodes": {
+                "ARM64_V8A": 2514,
+                "ARMEABI_V7A": 2514,
+                "X86_64": 2514,
+                "X86": 2514
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -18736,7 +18782,7 @@
           "title": "Hide About and FAQ",
           "description": "Hides About and FAQ from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18745,7 +18791,7 @@
           "title": "Hide Business Account",
           "description": "Hides Business Account from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18754,7 +18800,7 @@
           "title": "Hide Caller ID",
           "description": "Hides Caller ID from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18763,7 +18809,7 @@
           "title": "Hide Dailies",
           "description": "Hides Dailies from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18772,7 +18818,7 @@
           "title": "Hide Viber Dating",
           "description": "Hides Viber Dating from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18781,7 +18827,7 @@
           "title": "Hide eSIM",
           "description": "Hides eSIM from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18790,7 +18836,7 @@
           "title": "Hide Get free stickers",
           "description": "Hides Get free stickers from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18799,7 +18845,7 @@
           "title": "Hide Invite friends",
           "description": "Hides Invite friends from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18808,7 +18854,7 @@
           "title": "Hide Open Business Account",
           "description": "Hides Open Business Account from the main screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18817,7 +18863,7 @@
           "title": "Hide promotional banners",
           "description": "Hides promotional banners from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18826,7 +18872,7 @@
           "title": "Hide Rakuten account",
           "description": "Hides Rakuten account from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18835,7 +18881,7 @@
           "title": "Hide Viber Lenses",
           "description": "Hides Viber Lenses from the main screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18844,7 +18890,7 @@
           "title": "Hide Viber Out",
           "description": "Hides Viber Out from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18853,7 +18899,7 @@
           "title": "Hide Viber Plus",
           "description": "Hides Viber Plus from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -18862,7 +18908,7 @@
           "title": "Hide Your News",
           "description": "Hides Your News from the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         }
@@ -21393,7 +21439,7 @@
           "title": "Hide featured carousel",
           "description": "Hides the featured carousel at the top.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -21402,7 +21448,7 @@
           "title": "Hide AI Create",
           "description": "Hides the AI Create row.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -21411,7 +21457,7 @@
           "title": "Hide AI Tools",
           "description": "Hides the AI Tools row.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -21420,7 +21466,7 @@
           "title": "Hide AI Video",
           "description": "Hides the AI Video banner and tiles.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         }
@@ -21488,7 +21534,7 @@
           "title": "Hide Creative Generation",
           "description": "Hides Creative Generation from the home screen and the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": false,
           "values": null
         },
@@ -21497,7 +21543,7 @@
           "title": "Hide Translate",
           "description": "Hides Translate from the home screen and the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -21506,7 +21552,7 @@
           "title": "Hide Signature",
           "description": "Hides Signature from the home screen and the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": false,
           "values": null
         },
@@ -21515,7 +21561,7 @@
           "title": "Hide PDF Encryption",
           "description": "Hides PDF Encryption from the home screen and the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": false,
           "values": null
         },
@@ -21524,7 +21570,7 @@
           "title": "Hide Add Watermark",
           "description": "Hides Add Watermark from the home screen and the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": false,
           "values": null
         },
@@ -21533,7 +21579,7 @@
           "title": "Hide Short Drama",
           "description": "Hides Short Drama from the home screen and the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -21542,7 +21588,7 @@
           "title": "Hide Trending",
           "description": "Hides Trending from the home screen and the More screen.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         }
@@ -22261,7 +22307,7 @@
           "title": "Hide Feed",
           "description": "Removes Feed from the bottom bar.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": false,
           "values": null
         },
@@ -22270,7 +22316,7 @@
           "title": "Hide Library",
           "description": "Removes Library from the bottom bar.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": false,
           "values": null
         },
@@ -22279,7 +22325,7 @@
           "title": "Hide Quip",
           "description": "Removes Quip from the bottom bar.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": false,
           "values": null
         },
@@ -22288,7 +22334,7 @@
           "title": "Hide Community",
           "description": "Removes Community from the bottom bar.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": false,
           "values": null
         },
@@ -22297,7 +22343,7 @@
           "title": "Hide Notifications",
           "description": "Removes Notifications from the bottom bar.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": false,
           "values": null
         }
@@ -22365,7 +22411,7 @@
           "title": "Hide Home",
           "description": "Removes Home from the bottom bar.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": false,
           "values": null
         },
@@ -22374,7 +22420,7 @@
           "title": "Hide Tera AI",
           "description": "Removes Tera AI from the bottom bar.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         },
@@ -22383,7 +22429,7 @@
           "title": "Hide Discover",
           "description": "Removes Discover from the bottom bar.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         }
@@ -40166,7 +40212,7 @@
           "title": "App Check token",
           "description": "Get it from the token bot, or copy it from Yuka installed from Google Play on a rooted phone. Steps: github.com/hxreborn/morphe-patches/blob/dev/PATCHES.md#yuka-ioyukaandroid",
           "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": null,
           "values": null
         }
@@ -42728,7 +42774,7 @@
           "title": "Start page",
           "description": "The tab shown at launch until another is chosen in the patches menu.",
           "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": "HOME",
           "values": {
             "Home": "HOME",
@@ -50217,7 +50263,7 @@
           "title": "Hide Get Premium",
           "description": "Hides the Get Premium entry from Help > Support.",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": true,
           "values": null
         }

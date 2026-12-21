@@ -750,12 +750,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
-        - "1.109.0"
+        - "1.110.0-dev.1"
         - "1.109.0-dev.10"
         - "1.109.0-dev.9"
         - "1.109.0-dev.8"
         - "1.109.0-dev.7"
-        - "1.109.0-dev.6"
+        - "1.109.0"
         - "Older than these"
         # /generated
     validations:
@@ -1151,6 +1151,7 @@ body:
         - "DSeek \u00b7 Voice input timing and bitrate"
         - "Duolingo \u00b7 AMOLED dark theme"
         - "Duolingo \u00b7 Disable dynamic app icon"
+        - "Duolingo \u00b7 Disable tracking"
         - "Duolingo \u00b7 Enable debug mode"
         - "Duolingo \u00b7 Prevent screenshot detection"
         - "Duolingo \u00b7 Skip collected puzzle pieces"
