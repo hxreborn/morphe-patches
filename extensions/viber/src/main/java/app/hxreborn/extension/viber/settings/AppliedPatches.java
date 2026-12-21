@@ -33,7 +33,7 @@ public final class AppliedPatches {
             "disableUpdatePrompts", "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport", "explainDriveErrors",
             "unlockViberPlus", "hidePolishMessage", "hideViberDating", "removeCallerIdPrompts", "removeLockedPlusItems",
             "floatingNavigationBar", "keepEditHistory", "fixDraftChatTime", "showWhoCalledInGroups",
-            "chatBackupToFile", "compactChatGptReplies");
+            "chatBackupToFile", "compactChatGptReplies", "sendAnyFileType");
 
     private AppliedPatches() {
     }
