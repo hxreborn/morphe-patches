@@ -27,7 +27,6 @@ import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
 import app.morphe.patches.viber.shared.markPatchApplied
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -114,16 +113,7 @@ val unfiledChatsPatch: Patch = patch(
             move-result-object v$originalFolderRegister
         """)
 
-        val folderQuery = FolderQueryFingerprint.method
-        val dispatcher = if (folderQuery.parameterTypes.isEmpty()) {
-            folderQueryDispatcherFingerprint(folderQuery).method
-        } else {
-            folderQuery
-        }
-        check(AccessFlags.STATIC.isSet(dispatcher.accessFlags)) { "Folder query dispatcher ${dispatcher.name} is not static" }
-        check(dispatcher.parameterTypes.size == 2) {
-            "Folder query dispatcher ${dispatcher.name} takes ${dispatcher.parameterTypes}, expected two parameters"
-        }
+        val dispatcher = folderQueryDispatcher()
         dispatcher.findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
             val returned = dispatcher.getInstruction<OneRegisterInstruction>(index).registerA
             dispatcher.addInstructionsAtControlFlowLabel(index, """

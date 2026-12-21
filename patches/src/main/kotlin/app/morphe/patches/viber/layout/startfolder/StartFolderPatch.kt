@@ -14,7 +14,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.p0Register
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.addFieldReader
 import app.morphe.patches.shared.misc.smali.descriptor
@@ -23,13 +22,13 @@ import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.viber.layout.unfiled.FolderEntityFingerprint
 import app.morphe.patches.viber.layout.unfiled.FolderSelectionFingerprint
 import app.morphe.patches.viber.layout.unfiled.FolderTabEntityFingerprint
+import app.morphe.patches.viber.layout.unfiled.fieldWrittenFromParameter
 import app.morphe.patches.viber.layout.unfiled.folderConstructorFingerprint
 import app.morphe.patches.viber.layout.unfiled.folderTabConstructorFingerprint
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
 import app.morphe.patches.viber.shared.addFilterCallAfter
 import app.morphe.patches.viber.shared.markPatchApplied
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -55,18 +54,9 @@ val startFolderPatch: Patch = patch(
         val (idRead) = tabConstructor.instructionMatches
         val readId = descriptor(idRead.instruction.getReference<MethodReference>()!!)
         val constructor = folderConstructorFingerprint(folder.type).method
-        fun fieldWrittenFromParameter(parameterIndex: Int, type: String): FieldReference {
-            val register = constructor.p0Register + 1 + parameterIndex
-            return constructor.implementation!!.instructions.single {
-                (it.opcode == Opcode.IPUT_OBJECT || it.opcode == Opcode.IPUT) &&
-                    (it as TwoRegisterInstruction).registerA == register &&
-                    it.registerB == constructor.p0Register &&
-                    it.getReference<FieldReference>()!!.type == type
-            }.getReference<FieldReference>()!!
-        }
         val folderClass = mutableClassDefBy(folder)
-        val readName = folderClass.addFieldReader(fieldWrittenFromParameter(FOLDER_NAME_PARAMETER_INDEX, "Ljava/lang/String;"))
-        val readType = folderClass.addFieldReader(fieldWrittenFromParameter(FOLDER_TYPE_PARAMETER_INDEX, "I"))
+        val readName = folderClass.addFieldReader(constructor.fieldWrittenFromParameter(FOLDER_NAME_PARAMETER_INDEX, "Ljava/lang/String;"))
+        val readType = folderClass.addFieldReader(constructor.fieldWrittenFromParameter(FOLDER_TYPE_PARAMETER_INDEX, "I"))
         val tabs = startFolderTabsFingerprint(folder.type, tab.type).match()
         val (entityCall, _, pendingRead, indexLookup) = tabs.instructionMatches
         val readEntity = when (val entity = entityCall.instruction.getReference<Reference>()!!) {
