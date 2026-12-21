@@ -20,6 +20,10 @@
  */
 package app.hxreborn.extension.redreader;
 
+import java.util.EnumMap;
+import java.util.Map;
+
+import app.hxreborn.extension.redreader.filter.FilterField;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -42,26 +46,49 @@ public class PatchSettingsTest {
         PatchSettings.resetToDefaults();
     }
 
+    private static Map<FilterField, String> post(String title, String subreddit, String flair, String author,
+            String domain) {
+        Map<FilterField, String> post = new EnumMap<>(FilterField.class);
+        post.put(FilterField.TITLE, title);
+        post.put(FilterField.SUBREDDIT, subreddit);
+        post.put(FilterField.FLAIR, flair);
+        post.put(FilterField.AUTHOR, author);
+        post.put(FilterField.DOMAIN, domain);
+        return post;
+    }
+
+    private static void saveAll() {
+        PatchSettings.save(FilterField.TITLE, "spoiler");
+        PatchSettings.save(FilterField.SUBREDDIT, "news");
+        PatchSettings.save(FilterField.FLAIR, "discussion");
+        PatchSettings.save(FilterField.AUTHOR, "spammer");
+        PatchSettings.save(FilterField.DOMAIN, "example.com");
+    }
+
     @Test
     public void keepSavedRulesWhenReplacementIsInvalid() {
-        PatchSettings.save("spoiler", "news", "discussion");
-        assertThrows(IllegalArgumentException.class, () -> PatchSettings.save("replacement", "/[/", ""));
-        assertEquals("spoiler", PatchSettings.value(PatchSettings.TITLES_KEY));
-        assertEquals("news", PatchSettings.value(PatchSettings.SUBREDDITS_KEY));
-        assertEquals("discussion", PatchSettings.value(PatchSettings.FLAIRS_KEY));
-        assertTrue(PatchSettings.isFiltered("SPOILER", "pics", null));
-        assertFalse(PatchSettings.isFiltered("replacement", "pics", null));
+        saveAll();
+        assertThrows(IllegalArgumentException.class, () -> PatchSettings.save(FilterField.SUBREDDIT, "/[/"));
+        assertThrows(IllegalArgumentException.class, () -> PatchSettings.save(FilterField.AUTHOR, "/(/"));
+        assertEquals("spoiler", PatchSettings.value(FilterField.TITLE));
+        assertEquals("news", PatchSettings.value(FilterField.SUBREDDIT));
+        assertEquals("discussion", PatchSettings.value(FilterField.FLAIR));
+        assertEquals("spammer", PatchSettings.value(FilterField.AUTHOR));
+        assertEquals("example.com", PatchSettings.value(FilterField.DOMAIN));
+        assertTrue(PatchSettings.isFiltered(post("SPOILER", "pics", null, null, null)));
+        assertTrue(PatchSettings.isFiltered(post("Title", "pics", null, "Spammer", null)));
     }
 
     @Test
     public void applyRulesImmediatelyAndResetToEmptyRules() {
-        PatchSettings.save("spoiler", "news", "discussion");
-        assertTrue(PatchSettings.isFiltered("Title", "pics", "Discussion"));
+        saveAll();
+        assertTrue(PatchSettings.isFiltered(post("Title", "pics", "Discussion", null, null)));
+        assertTrue(PatchSettings.isFiltered(post("Title", "pics", null, null, "www.example.com")));
         PatchSettings.resetToDefaults();
-        assertFalse(PatchSettings.isFiltered("spoiler", "news", "discussion"));
-        assertEquals("", PatchSettings.value(PatchSettings.TITLES_KEY));
-        assertEquals("", PatchSettings.value(PatchSettings.SUBREDDITS_KEY));
-        assertEquals("", PatchSettings.value(PatchSettings.FLAIRS_KEY));
+        assertFalse(PatchSettings.isFiltered(post("spoiler", "news", "discussion", "spammer", "example.com")));
+        for (FilterField field : FilterField.values()) {
+            assertEquals("", PatchSettings.value(field));
+        }
     }
 
 }

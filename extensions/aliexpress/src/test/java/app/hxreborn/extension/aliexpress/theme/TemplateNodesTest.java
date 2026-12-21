@@ -186,4 +186,30 @@ public class TemplateNodesTest {
         Assert.assertFalse(TemplateNodes.drawnOnNightSurface(text));
     }
 
+    @Test
+    public void drawProfileTextWithoutSurfaceOnPage() {
+        AHEWidgetNode root = new AHEWidgetNode(TRANSPARENT).onProfileScreen();
+        AHEWidgetNode row = root.add(new AHEWidgetNode(TRANSPARENT));
+        AHEWidgetNode text = row.add(new AHEWidgetNode(TRANSPARENT));
+
+        Assert.assertTrue(TemplateNodes.drawnOnProfilePage(text));
+    }
+
+    @Test
+    public void keepProfileTextOnCard() {
+        AHEWidgetNode root = new AHEWidgetNode(TRANSPARENT).onProfileScreen();
+        AHEWidgetNode card = root.add(new AHEWidgetNode(WHITE));
+        AHEWidgetNode text = card.add(new AHEWidgetNode(TRANSPARENT));
+
+        Assert.assertFalse(TemplateNodes.drawnOnProfilePage(text));
+    }
+
+    @Test
+    public void keepTextOutsideProfileScreen() {
+        AHEWidgetNode root = new AHEWidgetNode(TRANSPARENT);
+        AHEWidgetNode text = root.add(new AHEWidgetNode(TRANSPARENT));
+
+        Assert.assertFalse(TemplateNodes.drawnOnProfilePage(text));
+    }
+
 }

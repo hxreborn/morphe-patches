@@ -43,12 +43,17 @@ import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String SECTION_TITLE = "Appearance";
 
     private static final String FEED_SECTION_TITLE = "Feed";
+
+    private static final String ALERTS_SECTION_TITLE = "Alerts";
+
+    private static final String MARK_ALERTS_READ_ICON = "hx_pepper_ic_done_all";
 
     private static final String ACCENT_ICON = "hx_pepper_ic_accent";
 
@@ -140,6 +145,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         LinearLayout feed = this.rows.card();
         addFilterDealsRow(feed, this, () -> refreshContent(this.scroll));
         addSection(column, FEED_SECTION_TITLE, feed);
+        LinearLayout alerts = this.rows.card();
+        addMarkAlertsReadRow(alerts);
+        addSection(column, ALERTS_SECTION_TITLE, alerts);
         addNavigationSection(column, this);
         if (column.getChildCount() > 0) {
             addResetButton(column);
@@ -228,17 +236,26 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
     }
 
+    private void addMarkAlertsReadRow(LinearLayout card) {
+        addPatchSwitchRow(card, AppliedPatches.MARK_ALERTS_READ_ON_OPEN, PatchSettings.MARK_ALERTS_READ_ON_OPEN,
+                MARK_ALERTS_READ_ICON, RestartPolicy.LIVE, () -> PatchSettings.markAlertsReadOnOpen(this.activity));
+    }
+
     private void addRuntimePatchRow(LinearLayout card, RuntimePatch patch) {
-        String patchName = AppliedPatches.name(patch.appliedKey);
+        addPatchSwitchRow(card, patch.appliedKey, patch.preferenceKey, patch.iconName, RestartPolicy.REQUIRED,
+                () -> PatchSettings.isEnabled(this.activity, patch.preferenceKey));
+    }
+
+    private void addPatchSwitchRow(LinearLayout card, String appliedKey, String preferenceKey, String iconName,
+            RestartPolicy policy, SettingValue value) {
+        String patchName = AppliedPatches.name(appliedKey);
         if (patchName == null) {
             return;
         }
-        boolean enabled = PatchSettings.isEnabled(this.activity, patch.preferenceKey);
-        RestartSetting setting = setting(patch.preferenceKey, RestartPolicy.REQUIRED,
-                () -> PatchSettings.isEnabled(this.activity, patch.preferenceKey));
-        this.rows.patchSwitchRow(card, patch.iconName, patchName, AppliedPatches.description(patch.appliedKey), enabled,
-                setting, (checked) -> {
-                    if (!PatchSettings.setEnabled(this.activity, patch.preferenceKey, checked)) {
+        RestartSetting setting = setting(preferenceKey, policy, value);
+        this.rows.patchSwitchRow(card, iconName, patchName, AppliedPatches.description(appliedKey),
+                Boolean.TRUE.equals(value.read()), setting, (checked) -> {
+                    if (!PatchSettings.setEnabled(this.activity, preferenceKey, checked)) {
                         Toast.makeText(this.activity, "Couldn't save settings. Try again", Toast.LENGTH_SHORT).show();
                         refreshContent(this.scroll);
                     }

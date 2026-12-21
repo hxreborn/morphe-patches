@@ -23,8 +23,6 @@ package app.hxreborn.extension.localsend.receive;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.os.Build;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -41,7 +39,7 @@ public final class ReceiveLauncherActivity extends Activity {
             ReceiveService.start(this);
             Toast.makeText(getApplicationContext(),
                     new ReceiveStrings(this).started(PatchSettings.sessionMinutes(this)), Toast.LENGTH_LONG).show();
-            if (needsNotificationPermission()) {
+            if (NotificationPermission.isMissing(this)) {
                 requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS },
                         NOTIFICATION_PERMISSION_REQUEST);
                 return;
@@ -52,15 +50,10 @@ public final class ReceiveLauncherActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        if (!needsNotificationPermission() && ReceiveService.isRunning()) {
+        if (!NotificationPermission.isMissing(this) && ReceiveService.isRunning()) {
             ReceiveService.start(this);
         }
         openHost();
-    }
-
-    private boolean needsNotificationPermission() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED;
     }
 
     private void openHost() {

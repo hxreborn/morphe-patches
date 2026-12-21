@@ -9,13 +9,6 @@ package app.morphe.patches.botim.misc.tracking
 
 import app.morphe.patcher.Fingerprint
 
-internal object AdjustInitFingerprint : Fingerprint(
-    definingClass = "Lcom/adjust/sdk/Adjust;",
-    name = "initSdk",
-    returnType = "V",
-    parameters = listOf("Lcom/adjust/sdk/AdjustConfig;"),
-)
-
 internal object MoEngageInitFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Landroid/app/Application;"),

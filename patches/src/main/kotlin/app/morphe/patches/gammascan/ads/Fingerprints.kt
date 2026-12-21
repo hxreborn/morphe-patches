@@ -8,8 +8,13 @@
 package app.morphe.patches.gammascan.ads
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+
+private const val ADD_ROW_WINDOW = 12
 
 internal object BannerAdLoadFingerprint : Fingerprint(
     returnType = "V",
@@ -33,4 +38,16 @@ internal object InterstitialAdLoadFingerprint : Fingerprint(
 internal object NativeAdLoadFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(string("load_native_ads")),
+)
+
+internal object RemoveAdsRowFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        resourceLiteral(ResourceType.STRING, "remove_ads"),
+        methodCall(
+            definingClass = "Ljava/util/ArrayList;",
+            name = "add",
+            location = MatchAfterWithin(ADD_ROW_WINDOW),
+        ),
+    ),
 )

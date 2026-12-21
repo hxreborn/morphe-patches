@@ -8,12 +8,14 @@
 package app.morphe.patches.terabox.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.addFieldReader
@@ -29,7 +31,10 @@ import app.morphe.patches.terabox.misc.settings.patchesSettingsPatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.morpheLibraryCoreExtensionPatch
@@ -120,16 +125,16 @@ val unlockPremiumPatch: Patch = patch(
         val vipManagerInstance = vipManager.fields.single {
             AccessFlags.STATIC.isSet(it.accessFlags) && it.type == vipManager.type
         }
-        val loadServerVipInfo = """
-            sget-object v0, ${descriptor(vipManagerInstance)}
-            invoke-virtual { v0 }, ${descriptor(currentVipInfo.method)}
-            move-result-object v0
+        fun loadServerVipInfo(register: String = "v0") = """
+            sget-object $register, ${descriptor(vipManagerInstance)}
+            invoke-virtual { $register }, ${descriptor(currentVipInfo.method)}
+            move-result-object $register
         """
 
         ReportedVipStatusFingerprint.method.addInstructions(
             0,
             """
-                $loadServerVipInfo
+                ${loadServerVipInfo()}
                 invoke-static { v0 }, $SERVER_MEMBERSHIP_CLASS->isVip(Ljava/lang/Object;)Z
                 move-result v0
                 return v0
@@ -141,12 +146,48 @@ val unlockPremiumPatch: Patch = patch(
         reportedVipTypeFingerprint(vipTypeGetter).method.addInstructions(
             0,
             """
-                $loadServerVipInfo
+                ${loadServerVipInfo()}
                 invoke-static { v0 }, $SERVER_MEMBERSHIP_CLASS->vipType(Ljava/lang/Object;)Ljava/lang/String;
                 move-result-object v0
                 return-object v0
             """,
         )
+
+        fun downloadResolutionCall(register: String) = """
+            ${loadServerVipInfo("t0")}
+            invoke-static { t0, $register }, $SERVER_MEMBERSHIP_CLASS->downloadResolution(Ljava/lang/Object;I)I
+            move-result $register
+        """
+
+        fun MutableMethod.replaceWithDownloadResolution(index: Int, register: String) =
+            addInstructions(index, downloadResolutionCall(register))
+
+        PlayerDownloadResolutionChoiceFingerprint.method.replaceWithDownloadResolution(0, "p1")
+        FileDownloadResolutionChoiceFingerprint.let {
+            val returnIndex = it.instructionMatches.last().index
+            val selected = it.method.getInstruction<OneRegisterInstruction>(returnIndex).registerA
+            it.method.replaceWithDownloadResolution(returnIndex, "v$selected")
+        }
+        TransferRetryResolutionFingerprint.let {
+            val insertIndex = it.instructionMatches.last().index
+            val task = it.method.getInstruction<FiveRegisterInstruction>(insertIndex).registerD
+            it.method.addInstructions(
+                insertIndex,
+                """
+                    ${loadServerVipInfo("t0")}
+                    invoke-static { t0, v$task }, $SERVER_MEMBERSHIP_CLASS->retryInDownloadableResolution(Ljava/lang/Object;Landroid/content/ContentValues;)V
+                """,
+            )
+        }
+        PaidContentResolutionFingerprint.let {
+            val putIndex = it.instructionMatches.last().index
+            val put = it.method.getInstruction<TwoRegisterInstruction>(putIndex)
+            val resolution = "v${put.registerA}"
+            it.method.addInstructions(
+                putIndex + 1,
+                downloadResolutionCall(resolution) + "iput $resolution, v${put.registerB}, ${put.getReference<FieldReference>()}",
+            )
+        }
     }
 }
 

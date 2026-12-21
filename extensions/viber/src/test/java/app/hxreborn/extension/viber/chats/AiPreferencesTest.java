@@ -124,9 +124,16 @@ public class AiPreferencesTest {
 
         static boolean enabled = true;
 
+        static boolean compactReplies = false;
+
         @Implementation
         public static boolean disableAiFeatures() {
             return enabled;
+        }
+
+        @Implementation
+        public static boolean compactChatGptReplies() {
+            return compactReplies;
         }
 
     }

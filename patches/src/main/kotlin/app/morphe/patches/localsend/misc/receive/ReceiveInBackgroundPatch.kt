@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.localsend.misc.NO_TASK_AFFINITY
+import app.morphe.patches.localsend.misc.SHORTCUTS_RESOURCE
 import app.morphe.patches.localsend.misc.application
 import app.morphe.patches.localsend.misc.children
 import app.morphe.patches.localsend.misc.launcherActivity
@@ -42,6 +43,19 @@ private const val SCHEDULE_EXACT_ALARM_PERMISSION = "android.permission.SCHEDULE
 private const val LAST_SCHEDULE_EXACT_ALARM_SDK = "32"
 private const val TILE_ICON = "@drawable/hx_localsend_ic_tile"
 private const val TILE_LABEL = "@string/hx_localsend_receive_tile"
+
+private fun Document.declareReceiveShortcut(packageName: String) {
+    documentElement.adoptChild("shortcut") {
+        setAttribute("android:shortcutId", "receive_with_screen_off")
+        setAttribute("android:enabled", "true")
+        setAttribute("android:shortcutShortLabel", "@string/hx_localsend_receive_shortcut")
+        adoptChild("intent") {
+            setAttribute("android:action", "android.intent.action.VIEW")
+            setAttribute("android:targetPackage", packageName)
+            setAttribute("android:targetClass", "$RECEIVE_PACKAGE.ReceiveLauncherActivity")
+        }
+    }
+}
 
 private fun Document.declareReceiveComponents() {
     val application = application()
@@ -109,8 +123,9 @@ private fun holdTaskInBackgroundOnFinish(hostActivityName: String) {
 @Suppress("unused")
 val receiveInBackgroundPatch: Patch = patch(
     name = "Receive with screen off",
-    description = "Adds a quick settings tile that keeps LocalSend receiving files with the screen off for a " +
-        "set time. A running session shows a notification with its stop time plus Stop now and Add 10 min.",
+    description = "Adds a quick settings tile and an app icon shortcut that keep LocalSend receiving files with " +
+        "the screen off for a set time. A running session shows a notification with its stop time and IP " +
+        "address plus Stop now and Add 10 min.",
 ) {
     compatibleWith(AppCompatibilities.LOCALSEND)
     availability(requireStandardInstall)
@@ -119,6 +134,9 @@ val receiveInBackgroundPatch: Patch = patch(
     execute {
         markPatchApplied("receiveInBackground", receiveInBackgroundPatch)
         addAppResources("localsend")
+        document("res/xml/$SHORTCUTS_RESOURCE.xml").use {
+            it.declareReceiveShortcut(checkNotNull(AppCompatibilities.LOCALSEND.packageName))
+        }
         val hostActivityName = document("AndroidManifest.xml").use { manifest ->
             manifest.declareReceiveComponents()
             manifest.launcherActivity().getAttribute("android:name")

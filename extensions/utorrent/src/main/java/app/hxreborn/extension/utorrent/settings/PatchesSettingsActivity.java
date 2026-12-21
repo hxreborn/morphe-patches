@@ -60,7 +60,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected Collection<String> extraAppliedPatchNames() {
-        return Arrays.asList(premiumPatchName(), fixScreenInsetsName());
+        return Arrays.asList(premiumPatchName(), fixScreenInsetsName(), disableTrackingName());
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {
@@ -145,6 +145,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static String fixScreenInsetsName() {
+        return null;
+    }
+
+    private static String disableTrackingName() {
         return null;
     }
 

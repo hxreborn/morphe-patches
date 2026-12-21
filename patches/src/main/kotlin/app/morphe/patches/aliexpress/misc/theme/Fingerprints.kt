@@ -8,11 +8,13 @@
 package app.morphe.patches.aliexpress.misc.theme
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -23,6 +25,7 @@ private const val SET_SYSTEM_UI_VISIBILITY = "Landroid/view/View;->setSystemUiVi
 private const val DARK_STATUS_BAR_ICONS_FLAGS = 0x2400
 private const val LIGHT_STATUS_BAR_ICONS_FLAGS = 0x400
 private const val LIGHT_STATUS_BAR_FLAG = 0x2000
+private const val REMOTE_IMAGE_VIEW = "Lcom/alibaba/aliexpress/painter/widget/RemoteImageView;"
 private const val WINDOW_INSETS_CONTROLLER = "Landroid/view/WindowInsetsController;"
 
 internal object ActivityConfigurationFingerprint : Fingerprint(
@@ -112,6 +115,28 @@ internal object TemplateBackgroundColorFingerprint : Fingerprint(
     parameters = emptyList(),
 )
 
+internal object TemplateRuntimeContextFingerprint : Fingerprint(
+    definingClass = TEMPLATE_NODE,
+    name = "getAHERuntimeContext",
+    returnType = "Lcom/ahe/android/hybridengine/AHERuntimeContext;",
+    parameters = emptyList(),
+)
+
+internal object TemplateAndroidContextFingerprint : Fingerprint(
+    definingClass = "Lcom/ahe/android/hybridengine/AHERuntimeContext;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Landroid/content/Context;",
+    parameters = emptyList(),
+)
+
+internal object ProfileActivityFingerprint : Fingerprint(
+    definingClass = "Lcom/aliexpress/module/myae/MyAEProfileActivity;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+    filters = listOf(methodCall(smali = "Landroid/view/View;->setOnClickListener(Landroid/view/View\$OnClickListener;)V")),
+)
+
 internal object WebPageAttachFingerprint : Fingerprint(
     definingClass = "Lcom/aliexpress/adc/adapter/webview/AdcUCWebview;",
     name = "onAttachedToWindow",
@@ -138,6 +163,14 @@ internal object SearchBackdropImageFingerprint : Fingerprint(
     name = "onRenderView",
     returnType = "V",
     parameters = listOf("Landroid/content/Context;", "Landroid/view/View;"),
+)
+
+internal object AccountBackdropFingerprint : Fingerprint(
+    definingClass = "Lcom/aliexpress/module/myae/anc/ANCMyAEMixFragment;",
+    filters = listOf(
+        string("mRootView.findViewById(R.id.top_bg)"),
+        checkCast(REMOTE_IMAGE_VIEW),
+    ),
 )
 
 internal object QuantityControlFingerprint : Fingerprint(

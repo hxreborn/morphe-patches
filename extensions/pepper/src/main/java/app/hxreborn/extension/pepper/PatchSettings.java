@@ -36,6 +36,8 @@ public final class PatchSettings {
 
     public static final String MATERIAL3_LOADING_INDICATOR = "material3_loading_indicator";
 
+    public static final String MARK_ALERTS_READ_ON_OPEN = "mark_alerts_read_on_open";
+
     private static final String PREFERENCES = "hx_pepper_settings";
 
     private PatchSettings() {
@@ -57,6 +59,10 @@ public final class PatchSettings {
             editor.remove(MATERIAL_YOU);
         }
         return editor.commit();
+    }
+
+    public static boolean markAlertsReadOnOpen(Context context) {
+        return preferences(context).getBoolean(MARK_ALERTS_READ_ON_OPEN, false);
     }
 
     public static boolean isEnabled(Context context, String key) {

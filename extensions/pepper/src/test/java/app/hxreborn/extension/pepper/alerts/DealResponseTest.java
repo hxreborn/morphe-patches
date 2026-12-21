@@ -51,6 +51,15 @@ public final class DealResponseTest {
     }
 
     @Test
+    public void prefersTheDealPageOverTheShareRedirect() throws JSONException {
+        List<Deal> deals = DealResponse.parse("{\"data\":[{\"thread_id\":103,\"title\":\"Headphones\","
+                + "\"deal_uri\":\"https://www.example.com/deals/headphones-103\","
+                + "\"shareable_link\":\"https://www.example.com/share-deal-from-app/103\"}]}");
+
+        assertEquals("https://www.example.com/deals/headphones-103", deals.get(0).getLink());
+    }
+
+    @Test
     public void emptyDataYieldsNoDeals() throws JSONException {
         assertTrue(DealResponse.parse("{\"data\":[]}").isEmpty());
     }

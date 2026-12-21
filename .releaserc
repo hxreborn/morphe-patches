@@ -34,7 +34,7 @@
             ]
         },
         "writerOpts": {
-            "commitPartial": "*{{#if scope}} **{{scope}}:**{{/if}} {{#if subject}}{{subject}}{{else}}{{header}}{{/if}} ([{{shortHash}}]({{@root.host}}/{{@root.owner}}/{{@root.repository}}/commit/{{hash}})){{#each references}}, {{#if this.action}}closes{{else}}refs{{/if}} [{{#if this.owner}}{{this.owner}}/{{/if}}{{this.repository}}{{this.prefix}}{{this.issue}}]({{@root.host}}/{{#if this.owner}}{{this.owner}}{{else}}{{@root.owner}}{{/if}}/{{#if this.repository}}{{this.repository}}{{else}}{{@root.repository}}{{/if}}/issues/{{this.issue}}){{/each}}\n"
+            "commitPartial": "*{{#if scope}} **{{scope}}:**{{/if}} {{#if subject}}{{subject}}{{else}}{{header}}{{/if}} ([{{shortHash}}]({{@root.host}}/{{@root.owner}}/{{@root.repository}}/commit/{{hash}})){{#each references}}{{#if this.action}}, closes [{{#if this.owner}}{{this.owner}}/{{/if}}{{this.repository}}{{this.prefix}}{{this.issue}}]({{@root.host}}/{{#if this.owner}}{{this.owner}}{{else}}{{@root.owner}}{{/if}}/{{#if this.repository}}{{this.repository}}{{else}}{{@root.repository}}{{/if}}/issues/{{this.issue}}){{/if}}{{/each}}\n"
         }
         }
     ],

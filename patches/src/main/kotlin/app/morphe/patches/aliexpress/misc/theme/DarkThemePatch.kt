@@ -152,6 +152,22 @@ val darkThemePatch: Patch = patch(
             0,
             "invoke-static { p0, p2 }, $DARK_THEME_CLASS->dimSearchBackdropImage(Ljava/lang/Object;Landroid/view/View;)V",
         )
+        AccountBackdropFingerprint.match().let { match ->
+            val (_, castBackdrop) = match.instructionMatches
+            val backdrop = castBackdrop.getInstruction<OneRegisterInstruction>().registerA
+            match.method.addInstruction(
+                castBackdrop.index + 1,
+                "invoke-static { v$backdrop }, $DARK_THEME_CLASS->dimAccountBackdrop(Landroid/widget/ImageView;)V",
+            )
+        }
+        ProfileActivityFingerprint.match().let { match ->
+            val (setClickListener) = match.instructionMatches
+            val backButton = setClickListener.getInstruction<FiveRegisterInstruction>().registerC
+            match.method.addInstruction(
+                setClickListener.index + 1,
+                "invoke-static { v$backButton }, $DARK_THEME_CLASS->lightenProfileBackArrow(Landroid/view/View;)V",
+            )
+        }
         LightStatusBarAppearanceFingerprint.method.addInstructions(
             0,
             """
@@ -198,6 +214,9 @@ private fun replaceTemplateNodeStubs() {
     val parent = TemplateParentFingerprint.originalMethod
     val children = TemplateChildrenFingerprint.originalMethod
     val backgroundColor = TemplateBackgroundColorFingerprint.originalMethod
+    val runtimeContext = TemplateRuntimeContextFingerprint.originalMethod
+    val androidContext = TemplateAndroidContextFingerprint.originalMethod
+    val profileActivity = ProfileActivityFingerprint.match().classDef.type
     val homeImageNode = BackdropImageFingerprint.match().classDef.type
     with(mutableClassDefBy(TEMPLATE_NODES_CLASS)) {
         replaceStub(
@@ -235,6 +254,23 @@ private fun replaceTemplateNodeStubs() {
                 check-cast p0, ${backgroundColor.definingClass}
                 invoke-virtual { p0 }, ${descriptor(backgroundColor)}
                 move-result p0
+                return p0
+            """.trimIndent(),
+        )
+        replaceStub(
+            "onProfileScreen",
+            1,
+            """
+                check-cast p0, ${runtimeContext.definingClass}
+                invoke-virtual { p0 }, ${descriptor(runtimeContext)}
+                move-result-object p0
+                if-eqz p0, :none
+                invoke-virtual { p0 }, ${descriptor(androidContext)}
+                move-result-object p0
+                instance-of p0, p0, $profileActivity
+                return p0
+                :none
+                const/4 p0, 0x0
                 return p0
             """.trimIndent(),
         )

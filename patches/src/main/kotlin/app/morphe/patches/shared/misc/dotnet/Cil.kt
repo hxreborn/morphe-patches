@@ -15,6 +15,7 @@ private const val LDSFLD: Byte = 0x7e
 private const val RET: Byte = 0x2a
 
 internal val RETURN_TRUE = byteArrayOf(LDC_I4_1, RET)
+internal val RETURN_VOID = byteArrayOf(RET)
 
 internal fun returnStaticField(fieldToken: Int): ByteArray =
     ByteBuffer.allocate(Byte.SIZE_BYTES + Int.SIZE_BYTES + Byte.SIZE_BYTES)

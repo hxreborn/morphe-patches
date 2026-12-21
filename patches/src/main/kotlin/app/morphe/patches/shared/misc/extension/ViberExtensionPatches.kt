@@ -20,6 +20,11 @@ internal val viberDisableAiFeaturesExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/viber-disable-ai-features.mpe")
 }
 
+internal val viberCompactChatGptRepliesExtensionPatch = patch {
+    dependsOn(viberSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/viber-compact-chatgpt-replies.mpe")
+}
+
 internal val viberFilterBusinessChatsExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/viber-filter-business-chats.mpe")

@@ -27,3 +27,9 @@ internal object AdvertContentFingerprint : Fingerprint(
         "I",
     ),
 )
+
+internal object InitialiseAdsFingerprint : Fingerprint(
+    definingClass = "Lcom/thetrainline/ads/google_ad/initialisation/InitialiseAdsUseCase;",
+    returnType = "V",
+    parameters = listOf(),
+)

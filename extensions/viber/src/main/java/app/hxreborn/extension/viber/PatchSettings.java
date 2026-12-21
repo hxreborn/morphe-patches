@@ -50,6 +50,8 @@ public final class PatchSettings {
 
     public static final String SELECTED_BUSINESS_CHATS = "selected_business_chats";
 
+    private static final long NO_SNOOZE_END_TIME = -1L;
+
     private static final int SILENT_DELETED_MESSAGE_MIME = 1007;
 
     private static final int RAISED_FOLDER_LIMIT = 10;
@@ -128,6 +130,10 @@ public final class PatchSettings {
         return AppliedPatches.disableAiFeatures() && isEnabled(PatchSetting.DISABLE_AI_FEATURES.key);
     }
 
+    public static boolean compactChatGptReplies() {
+        return AppliedPatches.compactChatGptReplies() && isEnabled(PatchSetting.COMPACT_CHATGPT_REPLIES.key);
+    }
+
     public static boolean removeListGaps() {
         return AppliedPatches.removeListGaps() && isEnabled(PatchSetting.REMOVE_LIST_GAPS.key);
     }
@@ -167,6 +173,14 @@ public final class PatchSettings {
 
     public static long lastOnlineChangeTime(long lastChanged) {
         return removeOnlineStatusLimit() ? 0L : lastChanged;
+    }
+
+    public static boolean snoozeChatsForever() {
+        return AppliedPatches.snoozeChatsForever() && isEnabled(PatchSetting.SNOOZE_CHATS_FOREVER.key);
+    }
+
+    public static long snoozeEndTime(long endTime) {
+        return snoozeChatsForever() ? NO_SNOOZE_END_TIME : endTime;
     }
 
     public static boolean disappearingMediaPrivacy() {

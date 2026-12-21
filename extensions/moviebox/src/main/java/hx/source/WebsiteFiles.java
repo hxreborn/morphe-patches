@@ -28,11 +28,14 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 import android.net.Uri;
+import android.text.TextUtils;
 import android.util.Log;
 import hx.loopback.DashServer;
 import hx.util.Logs;
@@ -96,6 +99,7 @@ final class WebsiteFiles {
         JSONArray listed = (data != null) ? data.optJSONArray("streams") : null;
         List<JSONObject> streams = new ArrayList<>();
         Map<Integer, Integer> filesPerHeight = new HashMap<>();
+        Set<String> cdnHosts = new LinkedHashSet<>();
         for (int i = 0; listed != null && i < listed.length(); i++) {
             JSONObject stream = listed.getJSONObject(i);
             String url = stream.optString("url", "");
@@ -103,6 +107,7 @@ final class WebsiteFiles {
             if (url.isEmpty() || height <= 0) {
                 continue;
             }
+            cdnHosts.add(Uri.parse(url).getHost());
             String id = stream.optString("id", "");
             String fileId = fileIdOf(height, id, filesPerHeight);
             String fileName = FILE_NAME_PREFIX + fileId + FILE_NAME_SUFFIX;
@@ -123,7 +128,8 @@ final class WebsiteFiles {
         synchronized (this.streamsByEpisode) {
             this.streamsByEpisode.put(key, streams);
         }
-        Log.i(Logs.TAG, "website files " + key + ": " + streams.size() + " on " + detail.getHost());
+        Log.i(Logs.TAG, "website files " + key + ": " + streams.size() + " on " + detail.getHost()
+                + (cdnHosts.isEmpty() ? "" : ", files on " + TextUtils.join(", ", cdnHosts)));
         return new ArrayList<>(streams);
     }
 

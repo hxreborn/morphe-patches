@@ -86,7 +86,7 @@ public final class ReceiveTileService extends TileService {
             ReceiveService.stop(this);
         } else if (!PatchSettings.receiveInBackground(this)) {
             render();
-        } else if (HostPresence.isAlive()) {
+        } else if (HostPresence.isAlive() && !NotificationPermission.isMissing(this)) {
             ReceiveService.start(this);
         } else {
             openLauncher();

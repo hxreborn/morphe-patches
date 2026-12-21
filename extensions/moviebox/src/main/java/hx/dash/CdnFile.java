@@ -35,6 +35,10 @@ public final class CdnFile {
 
     private static final int CHUNK_READ_TIMEOUT_MS = 5000;
 
+    private static final int WEBSITE_READ_CHUNK_BYTES = 1024 * 1024;
+
+    private static final int WEBSITE_PARALLEL_READS = 8;
+
     public final long length;
 
     private final String url;
@@ -47,16 +51,33 @@ public final class CdnFile {
 
     private final byte[] firstChunk;
 
-    private CdnFile(String url, CdnCookies cookies, String referer, long start, byte[] firstChunk, long length) {
+    private final int readChunkBytes;
+
+    private final int parallelReads;
+
+    private CdnFile(String url, CdnCookies cookies, String referer, long start, byte[] firstChunk, long length,
+            int readChunkBytes, int parallelReads) {
         this.url = url;
         this.cookies = cookies;
         this.referer = referer;
         this.start = start;
         this.firstChunk = firstChunk;
         this.length = length;
+        this.readChunkBytes = readChunkBytes;
+        this.parallelReads = parallelReads;
     }
 
     public static CdnFile open(String url, long start, CdnCookies cookies, String referer) throws IOException {
+        return open(url, start, cookies, referer, DashFile.PACED_READ_CHUNK_BYTES, DashFile.PACED_PARALLEL_READS);
+    }
+
+    public static CdnFile openWebsiteFile(String url, long start, CdnCookies cookies, String referer)
+            throws IOException {
+        return open(url, start, cookies, referer, WEBSITE_READ_CHUNK_BYTES, WEBSITE_PARALLEL_READS);
+    }
+
+    private static CdnFile open(String url, long start, CdnCookies cookies, String referer, int readChunkBytes,
+            int parallelReads) throws IOException {
         long end = start + DashFile.PACED_READ_CHUNK_BYTES - 1;
         return CdnClient.withRetries(() -> {
             HttpURLConnection connection = CdnClient.connect(url, "bytes=" + start + "-" + end, cookies, referer, null,
@@ -65,7 +86,7 @@ public final class CdnFile {
                 long length = totalLength(connection, url);
                 byte[] firstChunk = new byte[(int) (Math.min(end, length - 1) - start + 1)];
                 DashFile.readFully(in, firstChunk, url);
-                return new CdnFile(url, cookies, referer, start, firstChunk, length);
+                return new CdnFile(url, cookies, referer, start, firstChunk, length, readChunkBytes, parallelReads);
             }
         });
     }
@@ -77,14 +98,14 @@ public final class CdnFile {
         if (next > end) {
             return;
         }
-        ExecutorService pool = Executors.newFixedThreadPool(DashFile.PACED_PARALLEL_READS);
+        ExecutorService pool = Executors.newFixedThreadPool(this.parallelReads);
         ReadGroup reads = new ReadGroup();
         ArrayDeque<Future<byte[]>> pending = new ArrayDeque<>();
         try {
             while (next <= end || !pending.isEmpty()) {
-                while (pending.size() < DashFile.PACED_PARALLEL_READS && next <= end) {
+                while (pending.size() < this.parallelReads && next <= end) {
                     long from = next;
-                    long to = Math.min(end, from + DashFile.PACED_READ_CHUNK_BYTES - 1);
+                    long to = Math.min(end, from + this.readChunkBytes - 1);
                     pending.add(pool.submit(() -> CdnClient.withRetries(() -> read(from, to, reads))));
                     next = to + 1;
                 }

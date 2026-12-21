@@ -96,9 +96,10 @@ public final class PatchesSettingsActivityTest {
         }
 
         Assert.assertEquals(Arrays.asList("Remove chat payment actions", "Remove deleted message notices",
-                "Keep deleted messages", "Keep edit history", "Chat backup to file", "Hide image remix", "Remove typing privacy banner", "Remove list gaps",
-                "Disable AI features", "Injected disappearing media title", "Injected business name",
-                "Ignore accents in contact search", "Injected folder title", "Injected start folder title",
+                "Keep deleted messages", "Keep edit history", "Chat backup to file", "Hide image remix",
+                "Remove typing privacy banner", "Remove list gaps", "Disable AI features", "Compact ChatGPT replies",
+                "Injected disappearing media title", "Injected business name", "Ignore accents in contact search",
+                "Snooze chats forever", "Injected folder title", "Injected start folder title",
                 "Injected folder limit title", "Hide ads", "Injected promotions title", "Hide navigation buttons",
                 "Floating navigation bar", "Hide More screen items", "Injected online status title",
                 "Injected media privacy title", "Disable analytics", "Injected secondary device title", PLUS_TITLE),
@@ -578,6 +579,21 @@ public final class PatchesSettingsActivityTest {
         }
 
         @Implementation
+        protected static boolean compactChatGptReplies() {
+            return true;
+        }
+
+        @Implementation
+        protected static String compactChatGptRepliesName() {
+            return "Compact ChatGPT replies";
+        }
+
+        @Implementation
+        protected static String compactChatGptRepliesDescription() {
+            return "Injected compactChatGptReplies description.";
+        }
+
+        @Implementation
         protected static boolean removeChatPayments() {
             return true;
         }
@@ -755,6 +771,21 @@ public final class PatchesSettingsActivityTest {
         @Implementation
         protected static String ignoreAccentsInContactSearchDescription() {
             return "Injected ignoreAccentsInContactSearch description.";
+        }
+
+        @Implementation
+        protected static boolean snoozeChatsForever() {
+            return true;
+        }
+
+        @Implementation
+        protected static String snoozeChatsForeverName() {
+            return "Snooze chats forever";
+        }
+
+        @Implementation
+        protected static String snoozeChatsForeverDescription() {
+            return "Injected snoozeChatsForever description.";
         }
 
         @Implementation

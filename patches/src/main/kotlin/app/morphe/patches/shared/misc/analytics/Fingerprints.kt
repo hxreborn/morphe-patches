@@ -8,6 +8,48 @@
 package app.morphe.patches.shared.misc.analytics
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.string
+
+private const val APPS_FLYER_LIB = "Lcom/appsflyer/AppsFlyerLib;"
+private const val COMSCORE_ANALYTICS = "Lcom/comscore/Analytics;"
+
+internal object AppsFlyerStartFingerprint : Fingerprint(
+    name = "start",
+    returnType = "V",
+    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
+)
+
+internal object AppsFlyerInitFingerprint : Fingerprint(
+    name = "init",
+    returnType = APPS_FLYER_LIB,
+    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
+)
+
+internal object AppsFlyerLogEventFingerprint : Fingerprint(
+    name = "logEvent",
+    returnType = "V",
+    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
+)
+
+internal object ComScoreStartFingerprint : Fingerprint(
+    definingClass = COMSCORE_ANALYTICS,
+    returnType = "V",
+    filters = listOf(methodCall(definingClass = COMSCORE_ANALYTICS, name = "startNative")),
+)
+
+internal object BranchKeyFingerprint : Fingerprint(
+    returnType = "Ljava/lang/String;",
+    parameters = listOf("Landroid/content/Context;"),
+    filters = listOf(string("Reading branch key from available sources...")),
+)
+
+internal object AdjustInitFingerprint : Fingerprint(
+    definingClass = "Lcom/adjust/sdk/Adjust;",
+    name = "initSdk",
+    returnType = "V",
+    parameters = listOf("Lcom/adjust/sdk/AdjustConfig;"),
+)
 
 internal object SetCrashlyticsCollectionEnabledFingerprint : Fingerprint(
     definingClass = "Lcom/google/firebase/crashlytics/FirebaseCrashlytics;",

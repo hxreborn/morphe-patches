@@ -31,6 +31,8 @@ public class AHEWidgetNode {
 
     private AHEWidgetNode parent;
 
+    private boolean onProfileScreen;
+
     public AHEWidgetNode(int backgroundColor) {
         this.backgroundColor = backgroundColor;
     }
@@ -39,6 +41,19 @@ public class AHEWidgetNode {
         child.parent = this;
         this.children.add(child);
         return child;
+    }
+
+    public AHEWidgetNode onProfileScreen() {
+        this.onProfileScreen = true;
+        return this;
+    }
+
+    public boolean isOnProfileScreen() {
+        AHEWidgetNode root = this;
+        while (root.parent != null) {
+            root = root.parent;
+        }
+        return root.onProfileScreen;
     }
 
     public AHEWidgetNode getParentWidget() {

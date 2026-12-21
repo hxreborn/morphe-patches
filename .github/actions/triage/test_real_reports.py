@@ -636,6 +636,81 @@ It will not more scroll(fix) when lyrics are end
 - [x] All requested information has been provided properly.'''
 
 
+MOVIEBOX_RESOLUTIONS_1602 = '''### App and version
+
+Movie box 4.0.03.1020.03
+
+### Patches version
+
+hxreborn's patches (1.108.0-dev.7)
+
+### Device and Android version
+
+Oppo a55, android 13 
+
+### Architecture
+
+arm64-v8a, armeabi-v7a
+
+### What does not work
+
+The patched feature is still locked or still shows ads
+
+### Did this work before
+
+Yes, with an older patches release on the same app version
+
+### Does the unpatched app do the same thing
+
+I have not tried the unpatched app
+
+### APK source
+
+Uptodown
+
+### Patched with
+
+Morphe Manager
+
+### Manager, desktop or CLI version
+
+2.11.0
+
+### "Optimize for device architecture" in Manager's Advanced settings
+
+I do not know
+
+### Other bundles enabled
+
+_No response_
+
+### Steps to reproduce
+
+When I use the patch it doesn't show other resolution,but when I connect a vpn I am able to access the other resolution 
+
+### Expected behaviour
+
+Other resolution can be accessible 
+
+### Actual behaviour
+
+When I use the patch it doesn't show other resolution,but when I connect a vpn I am able to access the other resolution 
+
+### Screenshots
+
+<img width="1600" height="720" alt="Screenshot" src="https://github.com/user-attachments/assets/98a9ffce-60b2-45fc-982d-9472ac22383f" />
+
+### Error logs
+
+I don't know how to do it
+
+### Acknowledgements
+
+- [x] I repatched with the newest release of this bundle and it still happens.
+- [x] I uninstalled the app before installing the patched build.
+- [x] Nothing personal in my screenshots or logs.'''
+
+
 class RealReports(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -686,8 +761,7 @@ class RealReports(unittest.TestCase):
         self.assertNotIn("untargeted version", result["labels"])
 
     def test_ask_only_new_moviebox_reports_to_recheck_transient_failures(self):
-        prompt = ("does this still happen after an hour, with another title, on another network or VPN location, "
-                  "and after reopening the app? include the exact MovieBox and patches versions")
+        prompt = "  - whether it works with a VPN connected. Any VPN location works"
         result = self.triage(MOVIEBOX_15_MINUTES_1074, action="opened")
         self.assertIn(prompt, result["comment"])
         self.assertNotIn(prompt, self.triage(MOVIEBOX_15_MINUTES_1074)["comment"])
@@ -695,6 +769,48 @@ class RealReports(unittest.TestCase):
         self.assertNotIn(prompt, crash.get("comment", ""))
         self.assertNotIn("needs info", crash["labels"])
         self.assertNotIn(prompt, self.triage(GROUND_NEWS_NOTIFICATIONS_910, action="opened")["comment"])
+
+    def test_moviebox_asks_for_debug_info_first_and_accepts_a_pasted_report(self):
+        result = self.triage(MOVIEBOX_RESOLUTIONS_1602, action="opened")
+        self.assertIn("needs info", result["labels"])
+        comment = result["comment"]
+        self.assertLess(comment.index("Copy debug info"), comment.index("LogFox"))
+        for detail in ("Save to phone", "Source", "[Hindi]", "episode", "which one plays", "exit country",
+                       "Wi-Fi or mobile", "480P and 1080P", "Downloads row"):
+            self.assertIn(detail, comment)
+        self.assertIn("Debug info** at the top of the player", comment)
+        header = ('{\n  "report": "hxreborn/moviebox debug info",\n  "app": {"version": "4.0.03.1020.03", '
+                  '"patches": "1.109.0-dev.6"},\n  "network": {"transport": "Wi-Fi", "vpn": false},\n')
+        reports = {
+            "empty": header + '  "log": "empty",\n  "titles": {}\n}',
+            "unavailable": header + '  "log": "unavailable"\n}',
+            "read": header + '  "log": "read",\n  "titles": {\n    "784222266707137040/0/0": {"links": []}\n  }\n}',
+        }
+        for state, report in reports.items():
+            with self.subTest(log=state):
+                body = MOVIEBOX_RESOLUTIONS_1602.replace("I don't know how to do it", "```json\n" + report + "\n```")
+                reply = self.triage(body, action="opened")["comment"]
+                self.assertEqual(state != "read", "Copy debug info" in reply)
+
+    def test_moviebox_patching_failure_asks_for_the_log_without_the_playback_questions(self):
+        body = ("### What happened\n\nPatching failed\n\n### App and version\n\nMovieBox 4.0.03.1020.03\n\n"
+                "### Patched with\n\nMorphe Manager\n\n### Error logs\n\nit stops at unlock premium, no idea how to log")
+        comment = self.triage(body, action="opened")["comment"]
+        self.assertIn("text instead of a log", comment)
+        self.assertNotIn("Copy debug info", comment)
+
+    def test_link_the_log_guide_when_the_reporter_cannot_record_one(self):
+        guide = "https://github.com/hxreborn/morphe-patches/blob/main/.github/SUPPORT.md#recording-a-log"
+        result = self.triage(MOVIEBOX_RESOLUTIONS_1602, action="opened")
+        self.assertEqual("flag", result["verdict"])
+        self.assertIn(f"To record a log, follow the [log guide]({guide}).", result["comment"])
+        self.assertNotIn("Error logs field", result["comment"])
+        crash = MOVIEBOX_RESOLUTIONS_1602.replace("The patched feature is still locked or still shows ads",
+                                                  "The app opens, then crashes")
+        closed = self.triage(crash)
+        self.assertEqual("close", closed["verdict"])
+        self.assertIn(guide, closed["comment"])
+        self.assertIn("The Error logs field has text instead of a log.", closed["comment"])
 
     def test_flag_only_the_untried_stock_app_on_a_report_without_screenshot(self):
         result = self.triage(MOVIEBOX_15_MINUTES_1074)

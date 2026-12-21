@@ -46,6 +46,10 @@ final class ReceivedStrings {
         return String.format(Locale.ROOT, text("hx_localsend_received_many", "Received %1$d files"), count);
     }
 
+    String share() {
+        return text("hx_localsend_received_share", "Share");
+    }
+
     private String text(String name, String english) {
         return LocalsendStrings.text(this.context, name, english);
     }

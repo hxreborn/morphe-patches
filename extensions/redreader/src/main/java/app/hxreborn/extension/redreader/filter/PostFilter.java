@@ -20,6 +20,9 @@
  */
 package app.hxreborn.extension.redreader.filter;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 import app.hxreborn.extension.redreader.PatchSettings;
 
 @SuppressWarnings("unused")
@@ -29,7 +32,17 @@ public final class PostFilter {
     }
 
     public static boolean keepPost(Object post, boolean isNewPost) {
-        return isNewPost && !PatchSettings.isFiltered(title(post), subreddit(post), flair(post));
+        return isNewPost && !PatchSettings.isFiltered(fields(post));
+    }
+
+    private static Map<FilterField, String> fields(Object post) {
+        Map<FilterField, String> fields = new EnumMap<>(FilterField.class);
+        fields.put(FilterField.TITLE, title(post));
+        fields.put(FilterField.SUBREDDIT, subreddit(post));
+        fields.put(FilterField.FLAIR, flair(post));
+        fields.put(FilterField.AUTHOR, author(post));
+        fields.put(FilterField.DOMAIN, domain(post));
+        return fields;
     }
 
     private static String title(Object post) {
@@ -41,6 +54,14 @@ public final class PostFilter {
     }
 
     private static String flair(Object post) {
+        return null;
+    }
+
+    private static String author(Object post) {
+        return null;
+    }
+
+    private static String domain(Object post) {
         return null;
     }
 

@@ -62,21 +62,4 @@ class UnlockPremiumPatchTest {
             enableLocalEntryUpdates(entryStoreJavascript.replace("entries.byEntryId", "entry.byEntryId"), "entries.js")
         }
     }
-
-    @Test
-    fun setsLiveUpdateStrategyToNone() {
-        val patched = disableLiveUpdates("""{"autoUpdateStrategy":"background"}""", "capacitor.config.json")
-
-        assertContains(patched, """"autoUpdateStrategy":"none"""")
-    }
-
-    @Test
-    fun rejectsDuplicateLiveUpdateStrategies() {
-        assertFailsWith<PatchException> {
-            disableLiveUpdates(
-                """{"autoUpdateStrategy":"background","autoUpdateStrategy":"background"}""",
-                "capacitor.config.json",
-            )
-        }
-    }
 }

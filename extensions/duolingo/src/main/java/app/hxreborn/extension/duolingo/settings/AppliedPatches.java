@@ -110,4 +110,8 @@ public final class AppliedPatches {
         return name("skipCollectedPuzzlePieces");
     }
 
+    public static String skipLessonWidgetPromosName() {
+        return name("skipLessonWidgetPromos");
+    }
+
 }

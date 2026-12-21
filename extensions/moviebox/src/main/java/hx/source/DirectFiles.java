@@ -26,8 +26,10 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -39,7 +41,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import android.net.Uri;
+import android.text.TextUtils;
 import android.util.Log;
+import hx.loopback.DashServer;
 import hx.playback.ResourceListRewriter;
 import hx.util.Logs;
 import hx.util.RemoteFile;
@@ -183,8 +187,9 @@ final class DirectFiles {
             String resolutions = joinResolutions(streams);
             data.put("streams", new JSONArray(streams));
             data.put("displayResolutions", resolutions);
-            Log.i(Logs.TAG, "play-info " + key + ": direct files at " + resolutions + "p on "
-                    + Uri.parse(streams.get(0).getString("url")).getHost());
+            String hosts = joinHosts(streams);
+            Log.i(Logs.TAG, "play-info " + key + ": direct files at " + resolutions + "p"
+                    + (hosts.isEmpty() ? "" : " on " + hosts));
             return root.toString();
         } catch (IOException | JSONException ex) {
             Logs.warn("play-info " + key + ": direct files not resolved", ex);
@@ -342,6 +347,17 @@ final class DirectFiles {
             .put("codecName", row.optString("codecName"))
             .put("signCookie", "")
             .put("idType", "");
+    }
+
+    private static String joinHosts(List<JSONObject> streams) throws JSONException {
+        Set<String> hosts = new LinkedHashSet<>();
+        for (JSONObject stream : streams) {
+            String url = stream.getString("url");
+            if (!DashServer.isLoopbackUrl(url)) {
+                hosts.add(Uri.parse(url).getHost());
+            }
+        }
+        return TextUtils.join(", ", hosts);
     }
 
     @SuppressWarnings("SizeReplaceableByIsEmpty")

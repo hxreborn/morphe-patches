@@ -38,9 +38,11 @@ public enum PatchSetting {
     REMOVE_TYPING_PRIVACY_BANNER("Chats", "removeTypingPrivacyBanner", RestartPolicy.REQUIRED),
     REMOVE_LIST_GAPS("Chats", "removeListGaps", RestartPolicy.REQUIRED),
     DISABLE_AI_FEATURES("Chats", "Disable AI features", RestartPolicy.REQUIRED),
+    COMPACT_CHATGPT_REPLIES("Chats", "compactChatGptReplies", RestartPolicy.REQUIRED),
     SAVE_DISAPPEARING_MEDIA("Chats", "saveDisappearingMedia", RestartPolicy.LIVE),
     FILTER_BUSINESS_CHATS("Chats", "filterBusinessChats", RestartPolicy.REQUIRED),
     IGNORE_ACCENTS_IN_CONTACT_SEARCH("Chats", "ignoreAccentsInContactSearch", RestartPolicy.LIVE),
+    SNOOZE_CHATS_FOREVER("Chats", "snoozeChatsForever", RestartPolicy.LIVE),
     UNFILED_CHATS("Folders", "unfiledChats", RestartPolicy.REQUIRED),
     START_FOLDER("Folders", "startFolder", RestartPolicy.REQUIRED, true),
     RAISE_FOLDER_LIMIT("Folders", "raiseFolderLimit", RestartPolicy.LIVE),
@@ -84,6 +86,7 @@ public enum PatchSetting {
             case CHAT_BACKUP_TO_FILE -> AppliedPatches.chatBackupToFileName();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemixName();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeaturesName();
+            case COMPACT_CHATGPT_REPLIES -> AppliedPatches.compactChatGptRepliesName();
             case START_FOLDER -> AppliedPatches.startFolderName();
             case UNFILED_CHATS -> AppliedPatches.unfiledChatsName();
             case RAISE_FOLDER_LIMIT -> AppliedPatches.raiseFolderLimitName();
@@ -96,6 +99,7 @@ public enum PatchSetting {
             case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBarName();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChatsName();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearchName();
+            case SNOOZE_CHATS_FOREVER -> AppliedPatches.snoozeChatsForeverName();
             case REMOVE_ONLINE_STATUS_LIMIT -> AppliedPatches.removeOnlineStatusLimitName();
             case DISABLE_ANALYTICS -> AppliedPatches.disableAnalyticsName();
             case LINK_AS_SECONDARY_DEVICE -> AppliedPatches.linkAsSecondaryDeviceName();
@@ -128,10 +132,12 @@ public enum PatchSetting {
             case CHAT_BACKUP_TO_FILE -> AppliedPatches.chatBackupToFileDescription();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemixDescription();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeaturesDescription();
+            case COMPACT_CHATGPT_REPLIES -> AppliedPatches.compactChatGptRepliesDescription();
             case DISAPPEARING_MEDIA_PRIVACY -> AppliedPatches.disappearingMediaPrivacyDescription();
             case SAVE_DISAPPEARING_MEDIA -> AppliedPatches.saveDisappearingMediaDescription();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChatsDescription();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearchDescription();
+            case SNOOZE_CHATS_FOREVER -> AppliedPatches.snoozeChatsForeverDescription();
             case START_FOLDER -> AppliedPatches.startFolderDescription();
             case UNFILED_CHATS -> AppliedPatches.unfiledChatsDescription();
             case RAISE_FOLDER_LIMIT -> AppliedPatches.raiseFolderLimitDescription();
@@ -158,6 +164,7 @@ public enum PatchSetting {
             case CHAT_BACKUP_TO_FILE -> AppliedPatches.chatBackupToFile();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemix();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeatures();
+            case COMPACT_CHATGPT_REPLIES -> AppliedPatches.compactChatGptReplies();
             case START_FOLDER -> AppliedPatches.startFolder();
             case UNFILED_CHATS -> AppliedPatches.unfiledChats();
             case RAISE_FOLDER_LIMIT -> AppliedPatches.raiseFolderLimit();
@@ -170,6 +177,7 @@ public enum PatchSetting {
             case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBar();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChats();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearch();
+            case SNOOZE_CHATS_FOREVER -> AppliedPatches.snoozeChatsForever();
             case REMOVE_ONLINE_STATUS_LIMIT -> AppliedPatches.removeOnlineStatusLimit();
             case DISABLE_ANALYTICS -> AppliedPatches.disableAnalytics();
             case LINK_AS_SECONDARY_DEVICE -> AppliedPatches.linkAsSecondaryDevice();

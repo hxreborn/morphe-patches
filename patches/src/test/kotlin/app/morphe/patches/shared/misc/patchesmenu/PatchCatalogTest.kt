@@ -60,7 +60,7 @@ internal class PatchCatalogTest {
         val catalog = patchCatalog(MAIL_PACKAGE)
 
         // then
-        assertEquals(12, catalog.size)
+        assertEquals(13, catalog.size)
         assertTrue(catalog.all { (_, description) -> description.isNotBlank() })
         assertEquals(listOf("Proton Mail"), changelogScopes(AppCompatibilities.PROTON_MAIL))
         assertEquals(listOf("Shared", "Proton"), familyScopes(changelogFamily(MAIL_PACKAGE)))
@@ -117,6 +117,17 @@ internal class PatchCatalogTest {
         // then
         assertEquals(AppCompatibilities.PEPPER_APPS.mapNotNull { it.packageName }.toSet(), pepper)
         assertEquals(AppCompatibilities.PROTON_APPS.mapNotNull { it.packageName }.toSet(), proton)
+    }
+
+    @Test
+    fun `alias scopes list the apps they name`() {
+        // when
+        val torrent = changelogScopeRows("family", "Torrent menus")
+        val vpnSuper = changelogScopeRows("family", "VPN Super")
+
+        // then
+        assertEquals(setOf(AppCompatibilities.BITTORRENT.packageName, AppCompatibilities.UTORRENT.packageName), torrent)
+        assertEquals(setOf(AppCompatibilities.VPN_SUPER.packageName), vpnSuper)
     }
 
     @Test

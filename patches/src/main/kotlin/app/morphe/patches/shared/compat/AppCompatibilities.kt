@@ -742,6 +742,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val DATALAKE = Compatibility(
+        name = "DataLake 3.0",
+        packageName = "com.digitalindiacorporation.datalake",
+        apkFileType = ApkFileType.XAPK_REQUIRED,
+        appIconColor = 0x1F4E8C,
+        signatures = setOf("0960987fa0b21f9a7dea71685c40ae8de00ae091ee1769a0b207e2df57306c70"),
+        targets = listOf(AppTarget(version = "1.0.36", versionCode = 67, minSdk = 26, isExperimental = true)),
+    )
+
     val DEEPSEEK = Compatibility(
         name = "DeepSeek",
         packageName = "com.deepseek.chat",
@@ -2536,6 +2545,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val RPG_COMPANION = Compatibility(
+        name = "RPG Companion App",
+        packageName = "com.blastervla.rpgcompanion.rpg_companion_app",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x070707,
+        signatures = setOf(
+            "9248b7abc56459b483ba330545ddee47cf28df6b93ddddb624c48575d28173de",
+        ),
+        targets = listOf(AppTarget(version = "1.6.0", versionCode = 44, minSdk = 24)),
+    )
+
     val RUBBER_BANDS = Compatibility(
         name = "Rubber Bands",
         packageName = "app.rubberbands.fit",
@@ -2629,6 +2649,15 @@ internal object AppCompatibilities {
             AppTarget(version = "3.4.7", versionCode = 84, minSdk = 26),
             AppTarget(version = "3.5.0", versionCode = 86, minSdk = 26),
         ),
+    )
+
+    val SIMKL_LISTS = Compatibility(
+        name = "Simkl Lists",
+        packageName = "com.simkl.lists",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x181818,
+        signatures = setOf("ba2337cc82c5096bd64b74b728aa0aefee3e20808454744fcabb851fd02cb601"),
+        targets = listOf(AppTarget(version = "1.6.1", versionCode = 106001, minSdk = 26)),
     )
 
     val SPIKE_STATS = Compatibility(

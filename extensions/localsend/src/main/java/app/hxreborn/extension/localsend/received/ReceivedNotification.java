@@ -27,9 +27,11 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.content.ClipData;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.Icon;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -48,6 +50,10 @@ final class ReceivedNotification {
     private static final int NOTIFICATION_ID = 0x4C54;
 
     private static final int CONTENT_REQUEST_CODE = 0;
+
+    private static final int SHARE_REQUEST_CODE = 1;
+
+    private static final String ANDROID_PACKAGE = "android";
 
     private static final long UPDATE_INTERVAL_MS = 1000L;
 
@@ -121,6 +127,9 @@ final class ReceivedNotification {
         if (content != null) {
             builder.setContentIntent(content);
         }
+        if (opensSingleFile()) {
+            builder.addAction(shareAction());
+        }
         this.manager.notify(NOTIFICATION_ID, builder.build());
     }
 
@@ -133,9 +142,26 @@ final class ReceivedNotification {
         return false;
     }
 
+    private boolean opensSingleFile() {
+        return this.count == 1 && this.lastOpensFile && !this.fileProviderAuthority.isEmpty();
+    }
+
+    private Notification.Action shareAction() {
+        Uri uri = fileUri(this.lastPath);
+        Intent send = new Intent(Intent.ACTION_SEND).setType(mimeType(this.lastPath))
+            .putExtra(Intent.EXTRA_STREAM, uri)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        send.setClipData(ClipData.newRawUri(null, uri));
+        Intent chooser = Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        PendingIntent share = PendingIntent.getActivity(this.context, SHARE_REQUEST_CODE, chooser,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_CANCEL_CURRENT);
+        Icon icon = Icon.createWithResource(ANDROID_PACKAGE, android.R.drawable.ic_menu_share);
+        return new Notification.Action.Builder(icon, this.strings.share(), share).build();
+    }
+
     private PendingIntent contentIntent() {
         Intent intent;
-        if (this.count == 1 && this.lastOpensFile && !this.fileProviderAuthority.isEmpty()) {
+        if (opensSingleFile()) {
             intent = new Intent(Intent.ACTION_VIEW).setDataAndType(fileUri(this.lastPath), mimeType(this.lastPath))
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
         } else {

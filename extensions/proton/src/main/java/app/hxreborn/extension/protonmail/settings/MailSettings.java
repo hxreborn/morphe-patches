@@ -59,6 +59,10 @@ public final class MailSettings implements AppSettings {
         return false;
     }
 
+    public static boolean gmsCoreSupport() {
+        return false;
+    }
+
     public static String removeSentFromSignatureName() {
         return null;
     }
@@ -80,6 +84,10 @@ public final class MailSettings implements AppSettings {
     }
 
     public static String accountNotificationsName() {
+        return null;
+    }
+
+    public static String gmsCoreSupportName() {
         return null;
     }
 
@@ -140,6 +148,9 @@ public final class MailSettings implements AppSettings {
         }
         if (accountNotifications()) {
             icons.put(accountNotificationsName(), PatchesIcons.NOTIFICATIONS);
+        }
+        if (gmsCoreSupport()) {
+            icons.put(gmsCoreSupportName(), PatchesIcons.NOTIFICATIONS);
         }
         return icons;
     }

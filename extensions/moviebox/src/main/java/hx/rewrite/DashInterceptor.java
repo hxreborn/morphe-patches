@@ -148,20 +148,17 @@ public final class DashInterceptor extends ChainInterceptor {
         String subjectId = requested.getQueryParameter("subjectId");
         int season = MovieBoxSource.queryInt(requested, "se");
         int episode = MovieBoxSource.queryInt(requested, "ep");
-        if (SignedResource.fromPlayInfo(playInfo) == null) {
-            String direct = this.source.directFilePlayInfo(playInfo, subjectId, season, episode);
-            if (direct != null) {
-                return direct;
-            }
-        }
-        if (this.premiumUnlocked) {
-            String direct = this.source.directFilePlayInfoBeyondLimitedStream(playInfo, subjectId, season, episode);
-            if (direct != null) {
-                return direct;
-            }
-        }
         Object sent = Reflect.call(response, "request");
         String apiHost = Uri.parse(String.valueOf(Reflect.call(sent, "url"))).getHost();
+        String direct = (SignedResource.fromPlayInfo(playInfo) == null)
+                ? this.source.directFilePlayInfo(playInfo, subjectId, season, episode) : null;
+        if (direct == null && this.premiumUnlocked) {
+            direct = this.source.directFilePlayInfoBeyondLimitedStream(playInfo, subjectId, season, episode);
+        }
+        if (direct != null) {
+            Log.i(Logs.TAG, "play-info " + subjectId + "/" + season + "/" + episode + ": app API host " + apiHost);
+            return direct;
+        }
         this.source.observePlayInfo(url, playInfo, apiHost);
         return this.routeDownloads ? PlayInfoRewriter.rewrite(playInfo, subjectId, season, episode)
                 : PlayInfoRewriter.pointAtManifests(playInfo);

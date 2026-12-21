@@ -33,7 +33,7 @@ import android.util.Log;
 
 import app.hxreborn.extension.localsend.PatchSettings;
 
-final class InterfaceAddress {
+public final class InterfaceAddress {
 
     final String interfaceName;
 
@@ -49,6 +49,20 @@ final class InterfaceAddress {
             return "[" + address + "]:" + port;
         }
         return address + ":" + port;
+    }
+
+    public static String joinedIpv4() {
+        StringBuilder joined = new StringBuilder();
+        for (InterfaceAddress entry : current()) {
+            if (entry.address.indexOf(':') >= 0) {
+                continue;
+            }
+            if (joined.length() > 0) {
+                joined.append(", ");
+            }
+            joined.append(entry.address);
+        }
+        return joined.toString();
     }
 
     static List<InterfaceAddress> current() {

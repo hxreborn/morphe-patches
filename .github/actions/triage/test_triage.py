@@ -1545,6 +1545,32 @@ ok = prose_log["verdict"] == image_log["verdict"] == "pass"
 record(ok)
 print(f"{'ok  ' if ok else 'FAIL'} an ineffective patch report needs no error log")
 
+log_guide_link = "https://github.com/hxreborn/morphe-patches/blob/main/.github/SUPPORT.md#recording-a-log"
+for answer in ("I don't know how to do it", "I dont know how", "idk how", "don\u2019t know how to get logs", "no se como",
+               "no sé cómo hacerlo", "how to get logs?", "I can't", "N/A because I don't know", "no idea how", "Not sure how"):
+    unknown = triage(report("Showly 3.70.0").replace(
+        "[log.txt](https://github.com/user-attachments/files/1/log.txt)", answer), title="")
+    unknown_crash = triage(report("Showly 3.70.0", failure="The app opens, then crashes").replace(
+        "[log.txt](https://github.com/user-attachments/files/1/log.txt)", answer))
+    ok = unknown["verdict"] == "flag" and unknown["labels"] == [] and log_guide_link in unknown["comment"] \
+        and "missing information" not in unknown["comment"] \
+        and unknown_crash["verdict"] == "close" and log_guide_link in unknown_crash["comment"]
+    record(ok)
+    print(f"{'ok  ' if ok else 'FAIL'} {answer!r} in Error logs gets the log guide link, got "
+          f"{unknown['verdict']} and {unknown_crash['verdict']}")
+
+for answer in ("Logs will be attached if needed.", "None", "LogFox recording requires access I have not configured.",
+               "java.lang.IllegalStateException: can't find the class\n    at a.b.c(Unknown Source)"):
+    other = triage(report("Showly 3.70.0").replace("[log.txt](https://github.com/user-attachments/files/1/log.txt)", answer))
+    ok = log_guide_link not in other["comment"]
+    record(ok)
+    print(f"{'ok  ' if ok else 'FAIL'} {answer[:40]!r} in Error logs gets no log guide link")
+
+attached_log = triage(report("Showly 3.70.0", failure="The app opens, then crashes"))
+ok = log_guide_link not in attached_log["comment"]
+record(ok)
+print(f"{'ok  ' if ok else 'FAIL'} an attached log gets no log guide link")
+
 feature_log = triage(report("Showly 3.70.0").replace(
     "[log.txt](https://github.com/user-attachments/files/1/log.txt)", "Please add an option to hide the trending tab"))
 feature_steps = triage(report("Showly 3.70.0", steps=f"{LONG} It would be nice to also remove the banner."))

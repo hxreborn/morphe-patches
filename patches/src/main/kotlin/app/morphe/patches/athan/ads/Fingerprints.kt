@@ -16,3 +16,19 @@ internal object InterstitialBeforeActionFingerprint : Fingerprint(
     parameters = listOf("Landroid/app/Activity;", "Z", "Lkotlin/jvm/functions/Function0;"),
     strings = listOf("ad_pushup_enable", "shouldShowInterstitialAd()"),
 )
+
+internal object MobileAdsSetRequestConfigurationFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/gms/ads/MobileAds;",
+    name = "setRequestConfiguration",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf("Lcom/google/android/gms/ads/RequestConfiguration;"),
+)
+
+internal object MobileAdsSetAppVolumeFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/gms/ads/MobileAds;",
+    name = "setAppVolume",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf("F"),
+)

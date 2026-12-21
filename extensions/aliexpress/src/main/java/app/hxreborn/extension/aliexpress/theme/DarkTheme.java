@@ -106,6 +106,9 @@ public final class DarkTheme {
     }
 
     public static int templateColor(Object node, int type, int color) {
+        if (type == DarkColors.TEXT_TYPE && TemplateNodes.drawnOnProfilePage(node) && darkScreensActive()) {
+            return DarkColors.night(type, color);
+        }
         if (!templatesNeedNightColors()) {
             return color;
         }
@@ -124,6 +127,21 @@ public final class DarkTheme {
 
     public static void dimSearchBackdropImage(Object node, View image) {
         dimBar(image, TemplateNodes.hasLightSurface(node));
+    }
+
+    public static void dimAccountBackdrop(ImageView backdrop) {
+        if (darkScreensActive()) {
+            backdrop.setColorFilter(DarkColors.pageSurface(), PorterDuff.Mode.MULTIPLY);
+        }
+    }
+
+    public static void lightenProfileBackArrow(View button) {
+        if (darkScreensActive() && button instanceof ViewGroup) {
+            View arrow = ((ViewGroup) button).getChildAt(0);
+            if (arrow instanceof ImageView) {
+                ((ImageView) arrow).setColorFilter(DarkColors.primaryText(), PorterDuff.Mode.SRC_IN);
+            }
+        }
     }
 
     private static void dimBar(View image, boolean onLightSurface) {

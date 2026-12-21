@@ -14,14 +14,20 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.arm64.Arm64
 import app.morphe.patches.shared.misc.arm64.Arm64ElfReader
 import app.morphe.patches.shared.misc.dotnet.editManagedAssembly
+import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.requireArm64
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 private const val APP_ASSEMBLY = "AirExplorer.dll"
 private const val AOT_LIBRARY = "lib/arm64-v8a/libaot-AirExplorer.dll.so"
-private const val EXPLORER_NAMESPACE = "AirExplorer.ViewModels"
-private const val EXPLORER_TYPE = "ExplorerPageViewModel"
+private const val VIEW_MODEL_NAMESPACE = "AirExplorer.ViewModels"
+private val PROMOTION_VIEW_MODELS = listOf(
+    "ExplorerPageViewModel",
+    "AccountsViewModel",
+    "TasksPageViewModel",
+    "SynchronizationsPageViewModel",
+)
 private const val IS_FREE_GETTER = "get_IsFree"
 private const val LOAD_FALSE: Byte = 0x16
 private const val RETURN: Byte = 0x2a
@@ -37,11 +43,11 @@ private const val EXPECTED_FRAME_POINTER_SETUP = 0x910003fd.toInt()
 private const val MOVE_ZERO_TO_W0 = 0x52800000
 private const val RETURN_FROM_FUNCTION = 0xd65f03c0.toInt()
 
-private class MonoAotImage(private val bytes: ByteArray) {
+private class MonoAotImage(bytes: ByteArray) {
     private val buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
     private val elf = Arm64ElfReader(bytes)
 
-    fun replaceMethodWithFalse(methodIndex: Int): ByteArray {
+    fun replaceMethodWithFalse(methodIndex: Int) {
         val infoAddress = elf.symbol(AOT_INFO_SYMBOL)
         val infoOffset = elf.fileOffset(infoAddress)
         val version = buffer.getInt(infoOffset)
@@ -75,29 +81,36 @@ private class MonoAotImage(private val bytes: ByteArray) {
         }
         buffer.putInt(methodOffset, MOVE_ZERO_TO_W0)
         buffer.putInt(methodOffset + Arm64.INSTRUCTION_BYTES, RETURN_FROM_FUNCTION)
-        return bytes
     }
 }
 
 @Suppress("unused")
 val removeProPromotionPatch = patch(
     name = "Remove Pro promotion",
-    description = "Removes the Pro promotion from the file browser.",
+    description = "Removes the Pro promotion from the file browser, accounts, transfers and sync pages.",
 ) {
     compatibleWith(AppCompatibilities.AIR_EXPLORER)
+    dependsOn(removePairipProtectionPatch)
     availability(requireArm64)
 
     execute {
-        val methodIndexes = mutableSetOf<Int>()
+        val methodIndexes = PROMOTION_VIEW_MODELS.associateWith { mutableSetOf<Int>() }
         editManagedAssembly(APP_ASSEMBLY) {
-            methodIndexes += methodTokenIndex(EXPLORER_NAMESPACE, EXPLORER_TYPE, IS_FREE_GETTER)
-            replaceMethodBody(EXPLORER_NAMESPACE, EXPLORER_TYPE, IS_FREE_GETTER, RETURN_FALSE)
+            methodIndexes.forEach { (type, indexes) ->
+                indexes += methodTokenIndex(VIEW_MODEL_NAMESPACE, type, IS_FREE_GETTER)
+                replaceMethodBody(VIEW_MODEL_NAMESPACE, type, IS_FREE_GETTER, RETURN_FALSE)
+            }
         }
-        val methodIndex = methodIndexes.singleOrNull()
-            ?: throw PatchException("$APP_ASSEMBLY method indexes differ between architectures: $methodIndexes")
+        val aotMethodIndexes = methodIndexes.mapValues { (type, indexes) ->
+            indexes.singleOrNull()
+                ?: throw PatchException("$APP_ASSEMBLY $type method indexes differ between architectures: $indexes")
+        }
 
         val library = resourceFile(AOT_LIBRARY, true)
         if (!library.exists()) throw PatchException("$AOT_LIBRARY is missing")
-        library.writeBytes(MonoAotImage(library.readBytes()).replaceMethodWithFalse(methodIndex))
+        val libraryBytes = library.readBytes()
+        val image = MonoAotImage(libraryBytes)
+        aotMethodIndexes.values.forEach(image::replaceMethodWithFalse)
+        library.writeBytes(libraryBytes)
     }
 }

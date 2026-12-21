@@ -69,6 +69,10 @@ final class ReceiveStrings {
                 "Stops at %1$s. Accepts files from favorites or from anyone when Quick Save is on."), until);
     }
 
+    String address(String addresses) {
+        return String.format(Locale.ROOT, text("hx_localsend_receive_address", "Address: %1$s"), addresses);
+    }
+
     String stop() {
         return text("hx_localsend_receive_stop", "Stop now");
     }

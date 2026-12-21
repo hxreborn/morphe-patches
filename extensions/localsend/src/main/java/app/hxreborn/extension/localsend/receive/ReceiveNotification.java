@@ -33,6 +33,7 @@ import android.os.Build;
 import android.util.Log;
 
 import app.hxreborn.extension.localsend.PatchSettings;
+import app.hxreborn.extension.localsend.network.InterfaceAddress;
 
 final class ReceiveNotification {
 
@@ -65,10 +66,13 @@ final class ReceiveNotification {
                 : new Notification.Builder(this.context).setPriority(Notification.PRIORITY_LOW);
         int icon = smallIcon();
         String until = this.strings.clock(System.currentTimeMillis() + remainingMs);
+        String addresses = InterfaceAddress.joinedIpv4();
+        String addressLine = addresses.isEmpty() ? "" : this.strings.address(addresses);
         builder.setSmallIcon(icon)
             .setContentTitle(this.strings.notificationTitle())
-            .setContentText(this.strings.notificationText(until))
-            .setStyle(new Notification.BigTextStyle().bigText(this.strings.notificationDetails(until)))
+            .setContentText(joinLines(this.strings.notificationText(until), ". ", addressLine))
+            .setStyle(new Notification.BigTextStyle()
+                .bigText(joinLines(this.strings.notificationDetails(until), " ", addressLine)))
             .setOngoing(true)
             .setWhen(System.currentTimeMillis() + remainingMs)
             .setShowWhen(true)
@@ -82,6 +86,10 @@ final class ReceiveNotification {
             builder.setContentIntent(content);
         }
         return builder.build();
+    }
+
+    private static String joinLines(String text, String separator, String addressLine) {
+        return addressLine.isEmpty() ? text : text + separator + addressLine;
     }
 
     private Notification.Action action(int icon, String title, PendingIntent intent) {

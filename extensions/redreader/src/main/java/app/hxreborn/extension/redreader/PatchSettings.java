@@ -20,10 +20,14 @@
  */
 package app.hxreborn.extension.redreader;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 
+import app.hxreborn.extension.redreader.filter.FilterField;
 import app.hxreborn.extension.redreader.filter.FilterRules;
 
 @SuppressWarnings("unused")
@@ -31,17 +35,11 @@ public final class PatchSettings {
 
     public static final String LOG_TAG = "hxRedReader";
 
-    public static final String TITLES_KEY = "titles";
-
-    public static final String SUBREDDITS_KEY = "subreddits";
-
-    public static final String FLAIRS_KEY = "flairs";
-
     static final String PREFERENCES_NAME = "hx_redreader_patches";
 
     private static SharedPreferences preferences;
 
-    private static volatile FilterRules rules = new FilterRules("", "", "");
+    private static volatile FilterRules rules = new FilterRules(new EnumMap<>(FilterField.class));
 
     private PatchSettings() {
     }
@@ -52,35 +50,50 @@ public final class PatchSettings {
         }
         preferences = context.getApplicationContext().getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
         try {
-            rules = new FilterRules(value(TITLES_KEY), value(SUBREDDITS_KEY), value(FLAIRS_KEY));
+            rules = new FilterRules(savedText());
         } catch (IllegalArgumentException ex) {
             Log.w(LOG_TAG, "Saved post filter rules are invalid", ex);
         }
     }
 
-    public static synchronized String value(String key) {
-        return (preferences != null) ? preferences.getString(key, "") : "";
+    public static synchronized String value(FilterField field) {
+        return (preferences != null) ? preferences.getString(field.key(), "") : "";
     }
 
-    public static synchronized void save(String titles, String subreddits, String flairs) {
-        FilterRules updated = new FilterRules(titles, subreddits, flairs);
+    public static synchronized void save(FilterField edited, String text) {
+        Map<FilterField, String> updatedText = savedText();
+        updatedText.put(edited, text);
+        store(updatedText);
+    }
+
+    public static boolean isFiltered(Map<FilterField, String> post) {
+        return rules.matches(post);
+    }
+
+    public static synchronized void resetToDefaults() {
+        store(new EnumMap<>(FilterField.class));
+    }
+
+    private static void store(Map<FilterField, String> text) {
+        FilterRules updated = new FilterRules(text);
         if (preferences == null) {
             throw new IllegalStateException("Post filter preferences are not initialized");
         }
-        preferences.edit()
-            .putString(TITLES_KEY, titles)
-            .putString(SUBREDDITS_KEY, subreddits)
-            .putString(FLAIRS_KEY, flairs)
-            .apply();
+        SharedPreferences.Editor editor = preferences.edit();
+        for (FilterField field : FilterField.values()) {
+            String lines = text.get(field);
+            editor.putString(field.key(), (lines != null) ? lines : "");
+        }
+        editor.apply();
         rules = updated;
     }
 
-    public static boolean isFiltered(String title, String subreddit, String flair) {
-        return rules.matches(title, subreddit, flair);
-    }
-
-    public static void resetToDefaults() {
-        save("", "", "");
+    private static Map<FilterField, String> savedText() {
+        Map<FilterField, String> text = new EnumMap<>(FilterField.class);
+        for (FilterField field : FilterField.values()) {
+            text.put(field, value(field));
+        }
+        return text;
     }
 
 }
