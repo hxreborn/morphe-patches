@@ -1,3 +1,9 @@
+## [1.110.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.2...v1.110.0-dev.3) (2026-12-21)
+
+### Bug Fixes
+
+* **Proton Pass - Remove free accounts limit:** ask for extra password ([1580b5f](https://github.com/hxreborn/morphe-patches/commit/1580b5f34cf1dfe9a55a1491d1698a587b82a6ad))
+
 ## [1.110.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.1...v1.110.0-dev.2) (2026-12-21)
 
 ### Bug Fixes
