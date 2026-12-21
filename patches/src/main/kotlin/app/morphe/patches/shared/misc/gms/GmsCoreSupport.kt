@@ -21,6 +21,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.analytics.putApplicationMetaData
 import app.morphe.patches.shared.misc.signature.digest
 import app.morphe.patches.shared.misc.signature.replaceString
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.patches.shared.misc.smali.toJavaClassName
 import com.android.tools.smali.dexlib2.Opcode
@@ -34,6 +35,8 @@ private const val GMS_PACKAGE_NAME = "com.google.android.gms"
 private const val GMS_CORE_PACKAGE_NAME = "app.revanced.android.gms"
 
 internal val gmsCoreSpoofedSignaturePatch = patch {
+    dependsOn(spoofCertificateHeaderPatch)
+
     execute {
         val certificateSha1 = packageMetadata.stockSigningCertificate().digest("SHA-1")
             .toHexString()

@@ -14,6 +14,7 @@ import app.morphe.patches.clipstudiopaint.misc.rewriteNativeLibrary
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.arm64.Arm64
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import java.nio.ByteBuffer
 
 private const val ZERO_REGISTER = 0x1f
@@ -137,6 +138,7 @@ val unlockPremiumPatch = patch(
     description = "Removes the monthly drawing time limit. " +
         "Unlocks saving and exporting in doodle mode and full-length timelapse export with an optional logo.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.CLIP_STUDIO_PAINT)
     availability(requireArm64)
 

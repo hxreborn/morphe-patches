@@ -19,6 +19,7 @@ import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
 import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.signature.digest
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.Opcode
@@ -32,7 +33,12 @@ val unlockPremiumPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.AUDIOLAB)
 
-    dependsOn(removePairipKeyImportPatch, removePairipVirtualizationPatch, removePairipProtectionPatch)
+    dependsOn(
+        removePairipKeyImportPatch,
+        removePairipVirtualizationPatch,
+        removePairipProtectionPatch,
+        spoofCertificateHeaderPatch,
+    )
 
     availability(requireArm64)
 

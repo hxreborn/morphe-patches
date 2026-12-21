@@ -21,7 +21,7 @@ import app.morphe.patches.shared.misc.extension.extendWithLicensed
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesMenuExtensionPatch
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
-import app.morphe.patches.shared.misc.signature.spoofInstallationsCertificatePatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
@@ -43,7 +43,7 @@ internal val patchesSettingsPatch = patch {
     dependsOn(
         sharedPatchesMenuExtensionPatch,
         sharedPatchesAboutExtensionPatch,
-        spoofInstallationsCertificatePatch(*AppCompatibilities.PEPPER_APPS),
+        spoofCertificateHeaderPatch,
     )
     extendWithLicensed("extensions/hxreborn/pepper-menu.mpe")
 

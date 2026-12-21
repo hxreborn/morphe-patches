@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.pixlr.ads.adRemovalEntitlementPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.util.findElementByAttributeValueOrThrow
 
 private const val PREMIUM_BUTTON_ID = "@id/premium_button"
@@ -47,7 +48,7 @@ val unlockPremiumPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.PIXLR)
 
-    dependsOn(adRemovalEntitlementPatch, hidePremiumButtonPatch)
+    dependsOn(adRemovalEntitlementPatch, hidePremiumButtonPatch, spoofCertificateHeaderPatch)
 
     execute {
         HasSubscriptionFingerprint.method.returnEarly(true)

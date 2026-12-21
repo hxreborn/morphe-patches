@@ -17,6 +17,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.reactnative.BlobResponseDataFingerprint
 import app.morphe.patches.shared.misc.reactnative.NetworkResponseReceivedFingerprint
 import app.morphe.patches.shared.misc.reactnative.TextResponseReceivedFingerprint
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.liftoffUnlockCustomizationsExtensionPatch
 
@@ -26,7 +27,7 @@ val unlockCustomizationsPatch: Patch = patch(
     name = "Unlock customizations",
     description = "Unlocks themes, profile borders and profile banners.",
 ) {
-    dependsOn(liftoffUnlockCustomizationsExtensionPatch)
+    dependsOn(liftoffUnlockCustomizationsExtensionPatch, spoofCertificateHeaderPatch)
     dependsOn(patchesSettingsPatch)
     compatibleWith(AppCompatibilities.LIFTOFF)
 

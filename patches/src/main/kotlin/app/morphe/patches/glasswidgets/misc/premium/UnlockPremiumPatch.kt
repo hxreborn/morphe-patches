@@ -13,6 +13,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipKeyImportPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -21,7 +22,12 @@ val unlockPremiumPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.GLASS_WIDGETS)
 
-    dependsOn(removePairipKeyImportPatch, removePairipVirtualizationPatch, removePairipProtectionPatch)
+    dependsOn(
+        removePairipKeyImportPatch,
+        removePairipVirtualizationPatch,
+        removePairipProtectionPatch,
+        spoofCertificateHeaderPatch,
+    )
 
     execute {
         PremiumCheckFingerprint.method.returnEarly(true)

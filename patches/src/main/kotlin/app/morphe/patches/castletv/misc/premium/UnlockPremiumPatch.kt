@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.castletv.shared.IsAdFreeMemberFingerprint
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.util.indexOfFirstInstruction
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
@@ -46,7 +47,12 @@ val unlockPremiumPatch = patch(
     description = "Unlocks member-only titles and shows the account as Premium. " +
         "Requires a signed-in account.",
 ) {
-    dependsOn(castleFullHdPlaylistExtensionPatch, castletvUnlockPremiumExtensionPatch, sharedStreamsExtensionPatch)
+    dependsOn(
+        castleFullHdPlaylistExtensionPatch,
+        castletvUnlockPremiumExtensionPatch,
+        sharedStreamsExtensionPatch,
+        spoofCertificateHeaderPatch,
+    )
     compatibleWith(AppCompatibilities.CASTLE_FOR_TV)
     execute {
         VideoBodyConstructorFingerprint.method.addInstructions(

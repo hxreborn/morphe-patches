@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -22,7 +23,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks BeHisabi Pro features. AI features require your own API key.",
 ) {
     compatibleWith(AppCompatibilities.BEHISABI)
-    dependsOn(removePairipProtectionPatch)
+    dependsOn(removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         val integrityState = IntegrityStateFingerprint.match().method

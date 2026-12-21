@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.notein.misc.integrity.disablePlayIntegrityDialogPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -19,7 +20,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks Pro features and removes the notebook limit. AI is not included.",
 ) {
     compatibleWith(AppCompatibilities.NOTEIN)
-    dependsOn(removePairipProtectionPatch, disablePlayIntegrityDialogPatch)
+    dependsOn(removePairipProtectionPatch, disablePlayIntegrityDialogPatch, spoofCertificateHeaderPatch)
 
     execute {
         MembershipGetTierFingerprint.method.apply {
