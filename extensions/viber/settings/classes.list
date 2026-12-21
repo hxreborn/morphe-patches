@@ -1,6 +1,7 @@
 app/hxreborn/extension/viber/settings/AppliedPatches
 app/hxreborn/extension/viber/settings/BusinessChatSelection
 app/hxreborn/extension/viber/settings/BusinessChatSelection$Chat
+app/hxreborn/extension/viber/settings/ChatBackupsPage
 app/hxreborn/extension/viber/settings/HomeTab
 app/hxreborn/extension/viber/settings/PatchSetting
 app/hxreborn/extension/viber/PatchSettings
@@ -11,3 +12,8 @@ app/hxreborn/extension/viber/settings/PlusAdRow$PatchChip
 app/hxreborn/extension/viber/settings/SettingsRows
 app/hxreborn/extension/viber/settings/SettingsStyle
 app/hxreborn/extension/viber/folders/StartFolder
+app/hxreborn/extension/viber/chatbackup/AutoBackupResult
+app/hxreborn/extension/viber/chatbackup/BackupFolderLabel
+app/hxreborn/extension/viber/chatbackup/BackupFolderUsage
+app/hxreborn/extension/viber/chatbackup/BackupInterval
+app/hxreborn/extension/viber/chatbackup/BackupKeep

@@ -48,10 +48,6 @@ public final class SavedDataPage {
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
-    private static final int NOTE_TOP_MARGIN_DP = 16;
-
-    private static final int NOTE_HORIZONTAL_PADDING_DP = 16;
-
     private final PatchesMenuScreen menu;
 
     private final SavedData data;
@@ -93,12 +89,7 @@ public final class SavedDataPage {
         showSize();
         column.addView(rows.sectionHeader(text("hx_menu_data_danger_zone", "Danger zone")));
         column.addView(dangerZone);
-        View note = style.text(this.labels.note, SettingsStyle.BODY_SP, style.secondaryText, null);
-        note.setPadding(style.dp(NOTE_HORIZONTAL_PADDING_DP), 0, style.dp(NOTE_HORIZONTAL_PADDING_DP), 0);
-        LinearLayout.LayoutParams noteParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        noteParams.topMargin = style.dp(NOTE_TOP_MARGIN_DP);
-        column.addView(note, noteParams);
+        rows.footerNote(column, this.labels.note);
         LargeTopAppBar appBar = style.largeTopAppBar(this.labels.title, this.menu::closePage, null);
         ScrollView scroll = new ScrollView(this.activity);
         style.fadeScrollEdges(scroll);

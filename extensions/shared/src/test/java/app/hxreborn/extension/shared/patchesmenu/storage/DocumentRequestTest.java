@@ -69,6 +69,16 @@ public final class DocumentRequestTest {
     }
 
     @Test
+    public void openTreeIntentRequestsPersistableReadAndWriteAccess() {
+        Intent intent = DocumentRequest.openTreeIntent();
+
+        Assert.assertEquals(Intent.ACTION_OPEN_DOCUMENT_TREE, intent.getAction());
+        int required = Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION
+                | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+        Assert.assertEquals(required, intent.getFlags() & required);
+    }
+
+    @Test
     @SuppressWarnings("deprecation")
     public void deliverThePickedDocumentToTheRecreatedActivity() {
         ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup();

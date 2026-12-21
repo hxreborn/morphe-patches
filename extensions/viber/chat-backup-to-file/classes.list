@@ -1,1 +1,7 @@
 app/hxreborn/extension/viber/chatbackup/ChatBackup
+app/hxreborn/extension/viber/chatbackup/AutoBackup
+app/hxreborn/extension/viber/chatbackup/AutoBackupPolicy
+app/hxreborn/extension/viber/chatbackup/BackupFolder
+app/hxreborn/extension/viber/chatbackup/BackupLifecycle
+app/hxreborn/extension/viber/chatbackup/BackupTarget
+app/hxreborn/extension/viber/chatbackup/TargetClaim

@@ -7,6 +7,7 @@
  */
 package app.morphe.patches.viber.misc.chatbackup
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
@@ -16,6 +17,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.viberChatBackupToFileExtensionPatch
+import app.morphe.patches.viber.misc.settings.ApplicationContextFingerprint
 import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
 import app.morphe.patches.viber.shared.markPatchApplied
 import app.morphe.util.indexOfFirstInstructionOrThrow
@@ -25,12 +27,17 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val ACTIVITY = "Landroid/app/Activity;"
 private const val URI = "Landroid/net/Uri;"
+private const val RUNNABLE = "Ljava/lang/Runnable;"
+private const val CONTEXT = "Landroid/content/Context;"
+private const val STRING = "Ljava/lang/String;"
+private const val FOLDER_USAGE = "Lapp/hxreborn/extension/viber/chatbackup/BackupFolderUsage;"
 
 @Suppress("unused")
 val chatBackupToFilePatch: Patch = patch(
     name = "Chat backup to file",
-    description = "Adds Back up chats and Restore chats to the patches menu. Saves messages to a file you choose " +
-        "and reads them back, without Google Drive.",
+    description = "Adds a Chat backups screen to the patches menu. Back up chats saves messages to a file you " +
+        "choose and Restore chats reads them back, without Google Drive. Scheduled backups save to a folder on a " +
+        "timer while Viber is open.",
     default = false,
 ) {
     compatibleWith(AppCompatibilities.VIBER)
@@ -99,6 +106,25 @@ val chatBackupToFilePatch: Patch = patch(
                 invoke-static { p0 }, $CHAT_BACKUP_CLASS->backUp($ACTIVITY)V
                 return-void
             """,
+        )
+        ChooseBackupFolderStubFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p0, p1 }, $CHAT_BACKUP_CLASS->chooseFolder($ACTIVITY$RUNNABLE)V
+                return-void
+            """,
+        )
+        BackupFolderUsageStubFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p0, p1 }, $CHAT_BACKUP_CLASS->folderUsage($CONTEXT$STRING)$FOLDER_USAGE
+                move-result-object t0
+                return-object t0
+            """,
+        )
+        ApplicationContextFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p0 }, $AUTO_BACKUP_CLASS->register(Landroid/app/Application;)V",
         )
         RestoreChatsStubFingerprint.method.addInstructions(
             0,

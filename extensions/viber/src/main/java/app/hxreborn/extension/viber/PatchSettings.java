@@ -33,6 +33,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.view.MenuItem;
 
+import app.hxreborn.extension.viber.chatbackup.BackupKeep;
 import app.hxreborn.extension.viber.settings.AppliedPatches;
 import app.hxreborn.extension.viber.settings.HomeTab;
 import app.hxreborn.extension.viber.settings.PatchSetting;
@@ -49,6 +50,16 @@ public final class PatchSettings {
     public static final String START_FOLDER = "start_folder";
 
     public static final String SELECTED_BUSINESS_CHATS = "selected_business_chats";
+
+    public static final String AUTO_BACKUP_HOURS = "auto_backup_hours";
+
+    public static final String AUTO_BACKUP_KEEP = "auto_backup_keep";
+
+    private static final String AUTO_BACKUP_TREE = "auto_backup_tree";
+
+    private static final String AUTO_BACKUP_LAST_TIME = "auto_backup_last_time";
+
+    private static final String AUTO_BACKUP_LAST_RESULT = "auto_backup_last_result";
 
     private static final long NO_SNOOZE_END_TIME = -1L;
 
@@ -314,6 +325,58 @@ public final class PatchSettings {
     public static void setSelectedBusinessChats(Set<String> selected) {
         if (preferences != null) {
             preferences.edit().putStringSet(SELECTED_BUSINESS_CHATS, selected).commit();
+        }
+    }
+
+    public static String autoBackupTree() {
+        return (preferences != null) ? preferences.getString(AUTO_BACKUP_TREE, "") : "";
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static void chooseAutoBackupTree(String tree) {
+        if (preferences != null) {
+            preferences.edit()
+                .putString(AUTO_BACKUP_TREE, tree)
+                .remove(AUTO_BACKUP_LAST_TIME)
+                .remove(AUTO_BACKUP_LAST_RESULT)
+                .commit();
+        }
+    }
+
+    public static int autoBackupHours() {
+        return (preferences != null) ? preferences.getInt(AUTO_BACKUP_HOURS, 0) : 0;
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static void setAutoBackupHours(int hours) {
+        if (preferences != null) {
+            preferences.edit().putInt(AUTO_BACKUP_HOURS, hours).commit();
+        }
+    }
+
+    public static int autoBackupKeep() {
+        return (preferences != null) ? preferences.getInt(AUTO_BACKUP_KEEP, BackupKeep.DEFAULT) : BackupKeep.DEFAULT;
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static void setAutoBackupKeep(int keep) {
+        if (preferences != null) {
+            preferences.edit().putInt(AUTO_BACKUP_KEEP, keep).commit();
+        }
+    }
+
+    public static long autoBackupLastTime() {
+        return (preferences != null) ? preferences.getLong(AUTO_BACKUP_LAST_TIME, 0L) : 0L;
+    }
+
+    public static String autoBackupLastResult() {
+        return (preferences != null) ? preferences.getString(AUTO_BACKUP_LAST_RESULT, "") : "";
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static void recordAutoBackup(long time, String result) {
+        if (preferences != null) {
+            preferences.edit().putLong(AUTO_BACKUP_LAST_TIME, time).putString(AUTO_BACKUP_LAST_RESULT, result).commit();
         }
     }
 

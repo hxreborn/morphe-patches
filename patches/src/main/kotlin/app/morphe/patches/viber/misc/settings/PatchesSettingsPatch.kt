@@ -109,7 +109,7 @@ internal val patchesSettingsPatch = patch {
                 "remove_deleted_message_notices" to "speaker_notes_off",
                 "keep_deleted_messages" to "restore_from_trash",
                 "keep_edit_history" to "history",
-                "chat_backup_to_file" to "upload",
+                "chat_backup_to_file" to "archive", "auto_backup_last" to "event_available",
                 "export" to "upload", "import" to "download", "clear" to "delete",
                 "hide_image_remix" to "wand_stars",
                 "remove_list_gaps" to "vertical_align_center",

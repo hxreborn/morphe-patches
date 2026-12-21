@@ -27,6 +27,7 @@ import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 import android.app.Activity;
 import android.content.ContentResolver;
@@ -50,6 +51,8 @@ public final class ChatBackup {
 
     private static final String FILE_NAME_FORMAT = "'viber-chats-'yyyy-MM-dd'.zip'";
 
+    private static final long STALE_CLAIM_MS = TimeUnit.MINUTES.toMillis(30);
+
     private static final String RESTORE_FILE = "hx_viber_chat_restore.zip";
 
     private static final int BUFFER_BYTES = 64 * 1024;
@@ -58,7 +61,7 @@ public final class ChatBackup {
 
     private static volatile Object backupManager;
 
-    private static volatile Uri backupTarget;
+    private static final TargetClaim<BackupTarget> TARGET = new TargetClaim<>(STALE_CLAIM_MS);
 
     private ChatBackup() {
     }
@@ -75,14 +78,60 @@ public final class ChatBackup {
         }
         String fileName = new SimpleDateFormat(FILE_NAME_FORMAT, Locale.ROOT).format(new Date());
         DocumentRequest.create(activity, BACKUP_TYPE, fileName, (current, target) -> {
-            backupTarget = target;
+            if (target == null) {
+                return;
+            }
+            BackupTarget claim = BackupTarget.toFile(target);
+            if (!TARGET.claim(claim, System.currentTimeMillis())) {
+                showToast(current, "hx_viber_chat_backup_busy", "A backup or restore is already running");
+                return;
+            }
             if (startBackup(manager)) {
                 showToast(current, "hx_viber_chat_backup_started", "Backing up chats");
                 return;
             }
-            backupTarget = null;
+            TARGET.release(claim);
             showToast(current, "hx_viber_chat_backup_busy", "A backup or restore is already running");
         });
+    }
+
+    public static void chooseFolder(Activity activity, Runnable chosen) {
+        DocumentRequest.openTree(activity, (current, tree) -> {
+            if (tree != null && BackupFolder.choose(current.getContentResolver(), tree)) {
+                chosen.run();
+                return;
+            }
+            showToast(current, "hx_viber_auto_backup_folder_failed", "Could not use that folder");
+        });
+    }
+
+    public static BackupFolderUsage folderUsage(Context context, String tree) {
+        ContentResolver resolver = context.getContentResolver();
+        Uri folder = Uri.parse(tree);
+        if (!BackupFolder.hasAccess(resolver, folder)) {
+            return null;
+        }
+        return AutoBackupPolicy.usage(BackupFolder.sizes(resolver, folder));
+    }
+
+    static boolean hasBackupManager() {
+        return backupManager != null;
+    }
+
+    static boolean startFolderBackup(Uri folder) {
+        Object manager = backupManager;
+        if (manager == null) {
+            return false;
+        }
+        BackupTarget claim = BackupTarget.toFolder(folder);
+        if (!TARGET.claim(claim, System.currentTimeMillis())) {
+            return false;
+        }
+        if (startBackup(manager)) {
+            return true;
+        }
+        TARGET.release(claim);
+        return false;
     }
 
     public static void restore(Activity activity) {
@@ -110,16 +159,19 @@ public final class ChatBackup {
     }
 
     public static boolean copyToChosenFile(Uri source) {
-        Uri target = backupTarget;
-        if (target == null) {
-            return false;
-        }
         Context context = PatchSettings.applicationContext();
         if (context == null) {
             return false;
         }
-        backupTarget = null;
-        if (!copy(context.getContentResolver(), source, target)) {
+        BackupTarget target = TARGET.take();
+        if (target == null) {
+            return false;
+        }
+        if (target.isFolder()) {
+            AutoBackup.saveToFolder(context, source, target.uri());
+            return true;
+        }
+        if (!copy(context.getContentResolver(), source, target.uri())) {
             showToastOnMainThread(context, "hx_viber_chat_backup_failed", "Could not write the backup file");
             return true;
         }
@@ -135,7 +187,7 @@ public final class ChatBackup {
         return false;
     }
 
-    private static boolean copy(ContentResolver resolver, Uri source, Uri target) {
+    static boolean copy(ContentResolver resolver, Uri source, Uri target) {
         try (InputStream input = resolver.openInputStream(source);
                 OutputStream output = resolver.openOutputStream(target, "wt")) {
             if (input == null || output == null) {

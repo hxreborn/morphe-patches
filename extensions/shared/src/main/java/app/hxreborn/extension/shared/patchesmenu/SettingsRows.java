@@ -92,6 +92,10 @@ public abstract class SettingsRows {
 
     private static final int NOTE_ICON_GAP_DP = 12;
 
+    private static final int FOOTER_NOTE_TOP_MARGIN_DP = 16;
+
+    private static final int FOOTER_NOTE_HORIZONTAL_PADDING_DP = 16;
+
     private static final int BUTTON_MIN_HEIGHT_DP = 48;
 
     private static final int BUTTON_RADIUS_DP = 24;
@@ -431,6 +435,17 @@ public abstract class SettingsRows {
         control.setEnabled(false);
         row.setEnabled(false);
         row.setAlpha(UNSUPPORTED_ROW_ALPHA);
+    }
+
+    public View footerNote(LinearLayout column, String text) {
+        View note = this.style.text(text, SettingsStyle.BODY_SP, this.style.secondaryText, null);
+        note.setPadding(this.style.dp(FOOTER_NOTE_HORIZONTAL_PADDING_DP), 0,
+                this.style.dp(FOOTER_NOTE_HORIZONTAL_PADDING_DP), 0);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = this.style.dp(FOOTER_NOTE_TOP_MARGIN_DP);
+        column.addView(note, params);
+        return note;
     }
 
     public View note(String text) {
