@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T00:42:57",
-  "description": "## [1.110.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.109.0...v1.110.0-dev.1) (2026-12-21)\n\n### Bug Fixes\n\n* **Pepper:** receive push notifications ([c4a30e8](https://github.com/hxreborn/morphe-patches/commit/c4a30e8dbf6a021825d1c2f6aa9aeda1ded9b116))\n* receive push notifications in apps with Firebase ([975cac0](https://github.com/hxreborn/morphe-patches/commit/975cac05c3a7fe7037542210eb6c2c1e5daa7537))\n\n### New Features\n\n* **Duolingo - Disable tracking:** stop Adjust and Sentry reports ([93a7731](https://github.com/hxreborn/morphe-patches/commit/93a7731adb1820b1990f0e275871df5e5de55e34)), closes [#1616](https://github.com/hxreborn/morphe-patches/issues/1616)\n* update to Patcher 2.9.1 ([15d4e39](https://github.com/hxreborn/morphe-patches/commit/15d4e395499b4d1d298204ea69be6cbe4fb75e23))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.110.0-dev.1/patches-1.110.0-dev.1.mpp",
+  "created_at": "2026-12-21T08:30:52",
+  "description": "## [1.110.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.1...v1.110.0-dev.2) (2026-12-21)\n\n### Bug Fixes\n\n* **MovieBox - Unlock premium:** adapt to 21/12/2026 changes for 1080p ([f62c8bb](https://github.com/hxreborn/morphe-patches/commit/f62c8bbf5b0d22e42f0365388176cc68882eb9f8))\n\n### New Features\n\n* **MovieBox - Copy debug info:** explain missing download qualities ([7eaca5e](https://github.com/hxreborn/morphe-patches/commit/7eaca5e55950a99dccf5a79d92866a58d0ea2231))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.110.0-dev.2/patches-1.110.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.110.0-dev.1"
+  "version": "1.110.0-dev.2"
 }
