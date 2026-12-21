@@ -33,7 +33,8 @@ public final class AppliedPatches {
             "disableAnalytics", "disableUpdatePrompts", "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport",
             "explainDriveErrors", "unlockViberPlus", "hidePolishMessage", "hideViberDating", "removeCallerIdPrompts",
             "removeLockedPlusItems", "floatingNavigationBar", "keepEditHistory", "fixDraftChatTime",
-            "showWhoCalledInGroups", "chatBackupToFile", "compactChatGptReplies", "sendAnyFileType");
+            "showWhoCalledInGroups", "chatBackupToFile", "compactChatGptReplies",
+            "sendAnyFileType", "cloneApp");
 
     private AppliedPatches() {
     }
@@ -300,6 +301,10 @@ public final class AppliedPatches {
 
     public static boolean spoofSignature() {
         return isApplied("spoofSignature");
+    }
+
+    public static boolean cloneApp() {
+        return isApplied("cloneApp");
     }
 
     public static boolean gmsCoreSupport() {

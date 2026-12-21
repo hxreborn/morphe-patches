@@ -12,6 +12,7 @@ import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
+import app.morphe.patches.shared.misc.clone.renameCloneStaticStrings
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
