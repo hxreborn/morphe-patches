@@ -104,6 +104,18 @@ internal fun MutableClass.addMethod(
     smali,
 ).also(methods::add)
 
+internal fun MutableClass.addOverride(
+    name: String,
+    parameters: List<String>,
+    returnType: String,
+    access: AccessFlags,
+    registers: Int,
+    smali: String,
+) {
+    if (methods.any { it.name == name }) throw PatchException("$type already declares $name")
+    addMethod(name, parameters, returnType, access.value, registers, smali)
+}
+
 internal fun MutableClass.addPublicField(name: String, fieldType: String): String = descriptor(
     ImmutableField(type, name, fieldType, AccessFlags.PUBLIC.value, null, null, null).toMutable().also(fields::add),
 )
