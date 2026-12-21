@@ -32,6 +32,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
 import java.util.regex.Pattern;
 
 import android.net.Uri;
@@ -60,11 +62,15 @@ final class WebsiteFiles {
 
     private static final int MAX_REFUSAL_BYTES = 4096;
 
+    private static final int MAX_PAGE_MOVES = 3;
+
     private final MobileApi api;
 
     private volatile boolean served = true;
 
     private final Map<String, String> detailUrls = new LruMap<>(RETENTION);
+
+    private final Map<String, FutureTask<String>> currentPages = new LruMap<>(RETENTION);
 
     private final Map<String, WebsiteFile> files = new LruMap<>(RETENTION);
 
@@ -92,10 +98,11 @@ final class WebsiteFiles {
     }
 
     List<JSONObject> fetchStreams(String subjectId, int season, int episode) throws IOException, JSONException {
-        String detailUrl = lookUpDetailUrl(subjectId);
-        if (detailUrl.isEmpty()) {
+        String listedUrl = lookUpDetailUrl(subjectId);
+        if (listedUrl.isEmpty()) {
             return Collections.emptyList();
         }
+        String detailUrl = currentPageOf(subjectId, listedUrl);
         Uri detail = Uri.parse(detailUrl);
         String playUrl = detail.getScheme() + "://" + detail.getAuthority() + "/" + Endpoints.WEBSITE_PLAY
                 + "?subjectId=" + subjectId + "&se=" + season + "&ep=" + episode;
@@ -181,6 +188,79 @@ final class WebsiteFiles {
             this.detailUrls.put(subjectId, detailUrl);
         }
         return detailUrl;
+    }
+
+    private String currentPageOf(String subjectId, String listedUrl) {
+        FutureTask<String> lookup;
+        synchronized (this.currentPages) {
+            lookup = this.currentPages.get(subjectId);
+            if (lookup == null) {
+                lookup = new FutureTask<>(() -> followMoves(subjectId, listedUrl));
+                this.currentPages.put(subjectId, lookup);
+            }
+        }
+        lookup.run();
+        String current;
+        try {
+            current = lookup.get();
+        } catch (ExecutionException ex) {
+            Logs.warn("website page of " + subjectId + " not checked for a move", ex.getCause());
+            current = null;
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            current = null;
+        }
+        if (current != null) {
+            return current;
+        }
+        synchronized (this.currentPages) {
+            if (this.currentPages.get(subjectId) == lookup) {
+                this.currentPages.remove(subjectId);
+            }
+        }
+        return listedUrl;
+    }
+
+    private static String followMoves(String subjectId, String listedUrl) {
+        String current = listedUrl;
+        try {
+            for (int moves = 0; moves < MAX_PAGE_MOVES; moves++) {
+                String moved = movedAddressOf(current);
+                if (moved == null) {
+                    break;
+                }
+                current = moved;
+            }
+        } catch (IOException ex) {
+            Logs.warn("website page of " + subjectId + " not checked for a move", ex);
+            return null;
+        }
+        if (!current.equals(listedUrl)) {
+            Log.i(Logs.TAG, "website page of " + subjectId + " moved from " + Uri.parse(listedUrl).getHost() + " to "
+                    + Uri.parse(current).getHost());
+        }
+        return current;
+    }
+
+    private static String movedAddressOf(String pageUrl) throws IOException {
+        HttpURLConnection connection = (HttpURLConnection) new URL(pageUrl).openConnection();
+        connection.setInstanceFollowRedirects(false);
+        connection.setRequestMethod("HEAD");
+        connection.setConnectTimeout(TIMEOUT_MS);
+        connection.setReadTimeout(TIMEOUT_MS);
+        try {
+            int code = connection.getResponseCode();
+            String location = connection.getHeaderField("Location");
+            if (code < HttpURLConnection.HTTP_MULT_CHOICE || code >= HttpURLConnection.HTTP_BAD_REQUEST
+                    || location == null) {
+                return null;
+            }
+            URL moved = new URL(new URL(pageUrl), location);
+            return ("https".equals(moved.getProtocol()) || "http".equals(moved.getProtocol())) ? moved.toString()
+                    : null;
+        } finally {
+            connection.disconnect();
+        }
     }
 
     private static String fileIdOf(int height, String streamId, Map<Integer, Integer> filesPerHeight) {

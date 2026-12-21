@@ -61,6 +61,8 @@ public final class LocalCdn implements AutoCloseable {
 
     private final Map<String, byte[]> refusals = new ConcurrentHashMap<>();
 
+    private final Map<String, String> redirects = new ConcurrentHashMap<>();
+
     private final Map<String, AtomicInteger> hits = new ConcurrentHashMap<>();
 
     private final Map<String, List<String>> ranges = new ConcurrentHashMap<>();
@@ -90,6 +92,10 @@ public final class LocalCdn implements AutoCloseable {
     public void requireReferer(String path, String referer, byte[] refusal) {
         this.requiredReferers.put(path, referer);
         this.refusals.put(path, refusal);
+    }
+
+    public void redirect(String path, String location) {
+        this.redirects.put(path, location);
     }
 
     public String url(String path) {
@@ -179,7 +185,10 @@ public final class LocalCdn implements AutoCloseable {
         this.hits.computeIfAbsent(path, (key) -> new AtomicInteger()).incrementAndGet();
         byte[] body = this.files.get(path);
         String requiredReferer = this.requiredReferers.get(path);
-        if (requiredReferer != null && !requiredReferer.equals(referer)) {
+        String location = this.redirects.get(path);
+        if (location != null) {
+            respond(out, "301 Moved Permanently", new byte[0], "Location: " + location);
+        } else if (requiredReferer != null && !requiredReferer.equals(referer)) {
             respond(out, "403 Forbidden", this.refusals.get(path), null);
         } else if (body == null) {
             respond(out, "404 Not Found", new byte[0], null);
@@ -209,7 +218,7 @@ public final class LocalCdn implements AutoCloseable {
             }
             pauseBeforeAnswering();
             respond(out, "206 Partial Content", Arrays.copyOfRange(body, start, end + 1),
-                    "bytes " + start + "-" + end + "/" + body.length);
+                    "Content-Range: bytes " + start + "-" + end + "/" + body.length);
         } finally {
             this.active.decrementAndGet();
         }
@@ -237,11 +246,11 @@ public final class LocalCdn implements AutoCloseable {
         return (query >= 0) ? target.substring(0, query) : target;
     }
 
-    private static void respond(OutputStream out, String status, byte[] body, String contentRange) throws IOException {
+    private static void respond(OutputStream out, String status, byte[] body, String header) throws IOException {
         StringBuilder head = new StringBuilder("HTTP/1.1 ").append(status).append("\r\n");
         head.append("Content-Length: ").append(body.length).append("\r\n");
-        if (contentRange != null) {
-            head.append("Content-Range: ").append(contentRange).append("\r\n");
+        if (header != null) {
+            head.append(header).append("\r\n");
         }
         head.append("Connection: close\r\n\r\n");
         out.write(head.toString().getBytes(StandardCharsets.ISO_8859_1));

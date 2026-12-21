@@ -22,7 +22,12 @@ package hx.source;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
@@ -49,6 +54,11 @@ public final class WebsiteFilesTest {
     private static final String PLAY = "/" + Endpoints.WEBSITE_PLAY;
 
     private static final String WEBSITE_FILE = "https://bcdnxw.example.com/resource/1080.mp4";
+
+    private static final String PLAY_V2_REQUIRED = "{\"code\":403,\"reason\":\"PLAY_V2_REQUIRED\","
+            + "\"message\":\"PLAY_V2_REQUIRED\"}";
+
+    private static final int EPISODES = 8;
 
     private LocalCdn server;
 
@@ -268,12 +278,71 @@ public final class WebsiteFilesTest {
     }
 
     @Test
+    public void asksForStreamsFromTheAddressTheDetailPageMovedTo() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        this.server.redirect("/detail/moana-abc", this.server.url("/moved/detail/moana-abc"));
+        putPlay("{\"data\":{\"streams\":[{\"id\":\"s1\",\"url\":\"" + WEBSITE_FILE + "\",\"resolutions\":\"1080\"}]}}");
+        this.server.requireReferer(PLAY, this.server.url("/moved/detail/moana-abc"),
+                PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+
+        // when
+        List<JSONObject> streams = this.websiteFiles.fetchStreams("77", 0, 0);
+
+        // then
+        Assertions.assertThat(streams).hasSize(1);
+        Assertions.assertThat(this.websiteFiles.knownFile("77", 0, 0, "web1080-ids1.mp4").referer)
+            .isEqualTo(this.server.url("/moved/detail/moana-abc"));
+    }
+
+    @Test
+    public void followsARelativeMoveOfTheDetailPageOncePerTitle() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/panchayat-abc"));
+        this.server.redirect("/detail/panchayat-abc", "/moved/detail/panchayat-abc");
+        putPlay("{\"data\":{\"streams\":[]}}");
+        this.server.requireReferer(PLAY, this.server.url("/moved/detail/panchayat-abc"),
+                PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+
+        // when
+        this.websiteFiles.fetchStreams("77", 1, 1);
+        this.websiteFiles.fetchStreams("77", 1, 2);
+
+        // then
+        Assertions.assertThat(this.server.hitsOn("/detail/panchayat-abc")).isEqualTo(1);
+        Assertions.assertThat(this.server.hitsOn(PLAY)).isEqualTo(2);
+    }
+
+    @Test
+    public void checksTheDetailPageOnceForEpisodesLookedUpTogether() throws Exception {
+        // given
+        putSubject(this.server.url("/detail/panchayat-abc"));
+        this.server.redirect("/detail/panchayat-abc", "/moved/detail/panchayat-abc");
+        putPlay("{\"data\":{\"streams\":[]}}");
+        ExecutorService lookups = Executors.newFixedThreadPool(EPISODES);
+        List<Future<List<JSONObject>>> episodes = new ArrayList<>();
+
+        // when
+        for (int episode = 1; episode <= EPISODES; episode++) {
+            int number = episode;
+            episodes.add(lookups.submit(() -> this.websiteFiles.fetchStreams("77", 1, number)));
+        }
+        for (Future<List<JSONObject>> episode : episodes) {
+            episode.get(10, TimeUnit.SECONDS);
+        }
+        lookups.shutdown();
+
+        // then
+        Assertions.assertThat(this.server.hitsOn("/detail/panchayat-abc")).isEqualTo(1);
+        Assertions.assertThat(this.server.hitsOn(PLAY)).isEqualTo(EPISODES);
+    }
+
+    @Test
     public void logsTheReasonAndRefererHostOfARefusedPlayRequest() throws JSONException {
         // given
         putSubject(this.server.url("/detail/moana-abc"));
         this.server.requireReferer(PLAY, "https://moviebox.example/detail/moana-abc",
-                "{\"code\":403,\"reason\":\"PLAY_V2_REQUIRED\",\"message\":\"PLAY_V2_REQUIRED\"}"
-                    .getBytes(StandardCharsets.UTF_8));
+                PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
 
         // when
         Throwable refusal = Assertions.catchThrowable(() -> this.websiteFiles.fetchStreams("77", 0, 0));
