@@ -21,6 +21,7 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import android.annotation.SuppressLint;
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -186,6 +187,14 @@ public abstract class SettingsStyle {
     public int dialogTheme() {
         return this.dark ? android.R.style.Theme_DeviceDefault_Dialog_Alert
                 : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
+    }
+
+    public void styleDialog(AlertDialog dialog) {
+        MaterialDialogStyle.apply(dialog, this);
+    }
+
+    public boolean usesHostDialogs() {
+        return false;
     }
 
     public int dp(float value) {

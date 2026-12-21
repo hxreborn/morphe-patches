@@ -33,7 +33,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
-import android.widget.Button;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
@@ -312,11 +311,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected AlertDialog showDialog(AlertDialog.Builder builder) {
         AlertDialog dialog = builder.show();
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
-        Button negative = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
-        if (negative != null) {
-            negative.setAllCaps(false);
-        }
+        this.style.styleDialog(dialog);
         return dialog;
     }
 

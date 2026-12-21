@@ -170,7 +170,14 @@ internal val patchesSettingsPatch = patch {
             )
             replaceResourceIdStubs(
                 ResourceType.STYLE,
-                mapOf("lightTheme" to "Theme.Viber.NoActionBar", "darknightTheme" to "Darknight.Theme.Viber.NoActionBar"),
+                mapOf(
+                    "lightTheme" to "Theme.Viber.NoActionBar",
+                    "darknightTheme" to "Darknight.Theme.Viber.NoActionBar",
+                    "lightDialogTheme" to "Theme.Viber.AlertDialog",
+                    "darknightDialogTheme" to "Darknight.Theme.Viber.AlertDialog",
+                    "dialogTitleAppearance" to "Viber.Text.DialogTitle",
+                    "dialogBodyAppearance" to "Viber.Text.DialogBody",
+                ),
             )
             replaceResourceIdStubs(
                 ResourceType.ATTR,
@@ -179,6 +186,7 @@ internal val patchesSettingsPatch = patch {
                     "secondaryBackgroundAttribute" to "secondaryBackgroundColor",
                     "textPrimaryAttribute" to "textPrimaryColor",
                     "textSecondaryAttribute" to "textSecondaryColor",
+                    "dialogItemColorAttribute" to "dialogTextColor",
                 ),
             )
         }

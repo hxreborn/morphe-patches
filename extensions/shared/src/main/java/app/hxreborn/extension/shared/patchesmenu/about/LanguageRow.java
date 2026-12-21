@@ -32,7 +32,6 @@ import android.widget.TextView;
 import app.morphe.extension.shared.settings.AppLanguage;
 import app.morphe.extension.shared.settings.BaseSettings;
 
-import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
@@ -97,7 +96,7 @@ final class LanguageRow {
             })
             .setNegativeButton(this.content.text("hx_menu_cancel", "Cancel"), null)
             .show();
-        MaterialDialogStyle.apply(dialog, this.style);
+        this.style.styleDialog(dialog);
     }
 
     private void select(AppLanguage language) {

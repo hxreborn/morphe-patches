@@ -11,6 +11,7 @@ app/hxreborn/extension/viber/settings/PlusAdRow
 app/hxreborn/extension/viber/settings/PlusAdRow$PatchChip
 app/hxreborn/extension/viber/settings/SettingsRows
 app/hxreborn/extension/viber/settings/SettingsStyle
+app/hxreborn/extension/viber/settings/SettingsStyle$1
 app/hxreborn/extension/viber/folders/StartFolder
 app/hxreborn/extension/viber/chatbackup/AutoBackupResult
 app/hxreborn/extension/viber/chatbackup/BackupFolderLabel
