@@ -1,0 +1,171 @@
+/*
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
+ */
+package hx.settings;
+
+import java.util.Collection;
+import java.util.Set;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
+import android.graphics.drawable.ColorDrawable;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import hx.debuginfo.DebugInfo;
+import hx.debuginfo.DebugReport;
+import hx.menu.SettingsEntry;
+import hx.platform.PatchSwitches;
+
+import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
+import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+
+final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
+
+    private static final String PATCHES_SECTION = "Patches";
+
+    private static final String SUPPORT_SECTION = "Support";
+
+    private static final String DEBUG_INFO_DESCRIPTION = "Streams, downloads and network";
+
+    private static final String MIDNIGHT_PATCH = "Hide Midnight tab";
+
+    private static final String MIDNIGHT_DESCRIPTION = "Removes the Midnight 18+ tab";
+
+    private static final String MIDNIGHT_ICON = "hx_moviebox_ic_visibility_off";
+
+    private final Activity activity;
+
+    private final SettingsStyle style;
+
+    private final SettingsRows rows;
+
+    private final Dialog dialog;
+
+    private final ScrollView scroll;
+
+    PatchesSettingsDialog(Activity activity) {
+        super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
+        this.activity = activity;
+        configureRestart(activity.getApplicationInfo().loadLabel(activity.getPackageManager())
+                + " must restart to apply the change", PatchSettings.LOG_TAG, this::restartApp);
+        this.style = new SettingsStyle(activity);
+        this.rows = new SettingsRows(activity, this.style);
+        this.dialog = dialog();
+        this.scroll = new ScrollView(activity);
+    }
+
+    void show() {
+        View root = createLargeTitleScreen(SettingsEntry.ROW_TITLE, this.scroll);
+        refreshContent(this.scroll);
+        root.setBackgroundColor(SettingsStyle.SCREEN_BACKGROUND);
+        root.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applySystemBarInsets);
+        this.dialog.setContentView(root);
+        styleWindow(this.dialog.getWindow());
+        this.dialog.show();
+    }
+
+    @Override
+    protected Collection<String> extraAppliedPatchNames() {
+        return AppliedPatches.names();
+    }
+
+    @Override
+    protected View createContent() {
+        LinearLayout column = new LinearLayout(this.activity);
+        column.setOrientation(LinearLayout.VERTICAL);
+        int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
+        column.setPadding(inset, 0, inset, inset);
+
+        Set<String> applied = AppliedPatches.names();
+        LinearLayout patches = this.rows.card();
+        if (applied.contains(MIDNIGHT_PATCH)) {
+            addSwitch(patches, MIDNIGHT_ICON, MIDNIGHT_PATCH, MIDNIGHT_DESCRIPTION, PatchSwitches.HIDE_MIDNIGHT_TAB);
+        }
+        addSection(column, PATCHES_SECTION, patches);
+
+        LinearLayout support = this.rows.card();
+        if (DebugInfo.isInstalled()) {
+            this.rows.actionRow(support, SettingsRows.DEBUG_ICON, DebugReport.LABEL, DEBUG_INFO_DESCRIPTION,
+                    () -> DebugReport.copyAndShare(this.activity));
+        }
+        addSection(column, SUPPORT_SECTION, support);
+
+        column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
+                () -> refreshContent(this.scroll), this::requestRestartIfPending)));
+
+        this.rows.addAboutSection(column, aboutRows());
+        return column;
+    }
+
+    @Override
+    public SettingsStyle style() {
+        return this.style;
+    }
+
+    @Override
+    public SettingsRows rows() {
+        return this.rows;
+    }
+
+    private void addSwitch(LinearLayout card, String icon, String patchName, String description, String key) {
+        RestartSetting setting = setting(key, RestartPolicy.REQUIRED,
+                () -> PatchSwitches.isEnabled(this.activity, key));
+        this.rows.savedPatchSwitchRow(card, icon, patchName, description, PatchSwitches.isEnabled(this.activity, key),
+                setting, (enabled) -> PatchSettings.setEnabled(this.activity, key, enabled));
+    }
+
+    private void addSection(LinearLayout column, String title, LinearLayout card) {
+        if (card.getChildCount() == 0) {
+            return;
+        }
+        column.addView(this.rows.sectionHeader(title));
+        column.addView(card);
+    }
+
+    private void restartApp() {
+        MenuRestart.restart(this.activity,
+                this.activity.getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE),
+                PatchSettings.LOG_TAG);
+    }
+
+    @SuppressWarnings("deprecation")
+    private void styleWindow(Window window) {
+        if (window == null) {
+            return;
+        }
+        window.setBackgroundDrawable(new ColorDrawable(SettingsStyle.SCREEN_BACKGROUND));
+        window.setStatusBarColor(SettingsStyle.SCREEN_BACKGROUND);
+        window.setNavigationBarColor(SettingsStyle.SCREEN_BACKGROUND);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static WindowInsets applySystemBarInsets(View view, WindowInsets insets) {
+        view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+        return insets.consumeSystemWindowInsets();
+    }
+
+}

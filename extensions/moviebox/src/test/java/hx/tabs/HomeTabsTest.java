@@ -23,6 +23,7 @@ package hx.tabs;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.Set;
 
 import hx.testing.PrivateLogs;
 import org.assertj.core.api.Assertions;
@@ -53,6 +54,24 @@ public final class HomeTabsTest {
             .getJSONArray("subTabs");
         Assertions.assertThat(subTabs.length()).isEqualTo(1);
         Assertions.assertThat(subTabs.getJSONObject(0).getString("tabCode")).isEqualTo("home");
+    }
+
+    @Test
+    public void keepsMidnightHiddenWhileItsSwitchIsOn() {
+        // when
+        Set<String> hidden = HomeTabs.withoutSwitchedOff(new HashSet<>(Arrays.asList("Midnight", "live")), true);
+
+        // then
+        Assertions.assertThat(hidden).containsExactlyInAnyOrder("Midnight", "live");
+    }
+
+    @Test
+    public void showsOnlyMidnightWhenItsSwitchIsOff() {
+        // when
+        Set<String> hidden = HomeTabs.withoutSwitchedOff(new HashSet<>(Arrays.asList("Midnight", "live")), false);
+
+        // then
+        Assertions.assertThat(hidden).containsExactly("live");
     }
 
     @Test

@@ -28,6 +28,7 @@ import java.util.Set;
 
 import android.util.Log;
 import hx.platform.InstalledApp;
+import hx.platform.PatchSwitches;
 import hx.util.Logs;
 import hx.util.Streams;
 import org.json.JSONArray;
@@ -36,12 +37,37 @@ import org.json.JSONObject;
 
 public final class HomeTabs {
 
+    static final String MIDNIGHT_TAB_CODE = "Midnight";
+
     private static final String HIDDEN_TABS_ASSET = "hx_hidden_home_tabs";
 
     private HomeTabs() {
     }
 
     public static Set<String> readHidden() {
+        Set<String> hidden = withoutSwitchedOff(readAssetCodes(), midnightSwitchOn());
+        Log.i(Logs.TAG, "hidden home tabs: " + hidden);
+        return hidden;
+    }
+
+    static Set<String> withoutSwitchedOff(Set<String> tabCodes, boolean hideMidnight) {
+        Set<String> hidden = new HashSet<>(tabCodes);
+        if (!hideMidnight) {
+            hidden.remove(MIDNIGHT_TAB_CODE);
+        }
+        return hidden;
+    }
+
+    private static boolean midnightSwitchOn() {
+        try {
+            return PatchSwitches.isEnabled(InstalledApp.context(), PatchSwitches.HIDE_MIDNIGHT_TAB);
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            Log.w(Logs.TAG, "cannot read the Midnight tab switch, keeping it hidden", ex);
+            return true;
+        }
+    }
+
+    private static Set<String> readAssetCodes() {
         Set<String> tabCodes = new HashSet<>();
         try (InputStream asset = InstalledApp.context().getAssets().open(HIDDEN_TABS_ASSET)) {
             for (String line : new String(Streams.readAll(asset), StandardCharsets.UTF_8).split("\n")) {
@@ -54,7 +80,6 @@ public final class HomeTabs {
         } catch (Exception ex) {
             Log.e(Logs.TAG, "cannot read " + HIDDEN_TABS_ASSET, ex);
         }
-        Log.i(Logs.TAG, "hidden home tabs: " + tabCodes);
         return tabCodes;
     }
 

@@ -39,6 +39,7 @@ import hx.gateway.SharedHeaders;
 import hx.laboratory.Laboratory;
 import hx.laboratory.LaboratoryCountry;
 import hx.loopback.DashServer;
+import hx.menu.SettingsEntry;
 import hx.okhttp.ApiClient;
 import hx.okhttp.AppNetwork;
 import hx.okhttp.ClientInterceptors;
@@ -285,6 +286,7 @@ public final class AppPatch {
                 }
                 SaveDownloads.installIfEnabled(context);
                 DebugInfo.installIfEnabled(context);
+                SettingsEntry.installIfEnabled(context);
                 StoppedWorkers.cancelIfEnabled(context);
                 return true;
             } catch (ReflectiveOperationException ex) {

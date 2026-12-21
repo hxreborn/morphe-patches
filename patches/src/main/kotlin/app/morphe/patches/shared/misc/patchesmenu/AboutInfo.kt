@@ -12,8 +12,10 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.ijiami.ExtensionDex
 import app.morphe.patches.shared.misc.smali.forwardStub
 import com.android.tools.smali.util.StringUtils.escapeString
 
@@ -115,12 +117,12 @@ internal fun familyScopes(family: String?) = listOfNotNull(SHARED_SCOPE, family)
 internal fun fillAboutInfo(
     compatibility: Compatibility,
     updateCheckEnabled: Boolean = true,
+    methods: List<MutableMethod> = mutableClassDefBy(ABOUT_INFO_CLASS).methods.toList(),
 ) {
     val name = compatibility.name.orEmpty()
     val packageName = compatibility.packageName
         ?: throw PatchException("Compatibility $name has no package name for its patch catalog")
     val entries = patchCatalog(packageName)
-    val methods = mutableClassDefBy(ABOUT_INFO_CLASS).methods
 
     fun fill(method: String, value: String) = methods.single { it.name == method }.returnEarly(escapeString(value))
 
@@ -135,13 +137,23 @@ internal fun fillAboutInfo(
     methods.single { it.name == "updateCheckEnabled" }.returnEarly(updateCheckEnabled)
 }
 
+private fun patchedCompatibility(compatibilities: Array<out Compatibility>): Compatibility {
+    val packageName = packageMetadata.packageName
+    return compatibilities.firstOrNull { it.packageName == packageName }
+        ?: throw PatchException("No compatibility of ${compatibilities.map { it.name }} has package $packageName")
+}
+
 internal fun addAboutRow(
     vararg compatibilities: Compatibility,
     updateCheckEnabled: Boolean = true,
 ) {
-    val packageName = packageMetadata.packageName
-    val compatibility = compatibilities.firstOrNull { it.packageName == packageName }
-        ?: throw PatchException("No compatibility of ${compatibilities.map { it.name }} has package $packageName")
+    val compatibility = patchedCompatibility(compatibilities)
     forwardStub(MENU_ABOUT_ROWS_CLASS, ABOUT_ROWS_STUB, MENU_ABOUT_HOST_CLASS)
     fillAboutInfo(compatibility, updateCheckEnabled)
+}
+
+internal fun addAboutRow(dex: ExtensionDex, vararg compatibilities: Compatibility) {
+    val compatibility = patchedCompatibility(compatibilities)
+    dex.classDef(MENU_ABOUT_ROWS_CLASS).forwardStub(ABOUT_ROWS_STUB, MENU_ABOUT_HOST_CLASS)
+    fillAboutInfo(compatibility, methods = dex.classDef(ABOUT_INFO_CLASS).methods.toList())
 }

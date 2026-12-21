@@ -10,8 +10,11 @@
  */
 package app.morphe.patches.moviebox.misc.update
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.moviebox.misc.playback.playbackPatch
+import app.morphe.patches.moviebox.misc.settings.markPatchApplied
+import app.morphe.patches.moviebox.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.ijiami.editIjiamiPayload
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
@@ -21,15 +24,17 @@ private const val REMOTE_VERSION_INFO = "Lcom/transsion/version/update/RemoteVer
 private const val NO_UPDATE_TYPE = ""
 
 @Suppress("unused")
-val disableUpdatePromptsPatch = patch(
+val disableUpdatePromptsPatch: Patch = patch(
     name = "Disable update prompts",
     description = "Removes update prompts and forced updates.",
 ) {
     compatibleWith(AppCompatibilities.MOVIEBOX)
-    dependsOn(playbackPatch)
+    dependsOn(playbackPatch, patchesSettingsPatch)
     availability(requireArm64StandardInstall)
 
     execute {
+        markPatchApplied(disableUpdatePromptsPatch)
+
         editIjiamiPayload {
             listOf("getForceUpdate", "getHasUpdate").forEach {
                 method(REMOTE_VERSION_INFO, it).returnEarly(false)
