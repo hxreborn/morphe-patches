@@ -56,6 +56,10 @@ final class WebsiteFiles {
 
     private static final Pattern STREAM_ID = Pattern.compile("[0-9A-Za-z]{1,40}");
 
+    private static final Pattern REASON = Pattern.compile("[A-Z0-9_]{1,64}");
+
+    private static final int MAX_REFUSAL_BYTES = 4096;
+
     private final MobileApi api;
 
     private volatile boolean served = true;
@@ -95,8 +99,12 @@ final class WebsiteFiles {
         Uri detail = Uri.parse(detailUrl);
         String playUrl = detail.getScheme() + "://" + detail.getAuthority() + "/" + Endpoints.WEBSITE_PLAY
                 + "?subjectId=" + subjectId + "&se=" + season + "&ep=" + episode;
-        JSONObject data = new JSONObject(fetch(playUrl, detailUrl)).optJSONObject("data");
+        String key = SignedResource.key(subjectId, season, episode);
+        JSONObject play = new JSONObject(fetchPlay(key, playUrl, detailUrl, detail.getHost()));
+        JSONObject data = play.optJSONObject("data");
         JSONArray listed = (data != null) ? data.optJSONArray("streams") : null;
+        Log.i(Logs.TAG, "website play " + key + ": HTTP 200" + reasonOf(play) + ", code " + play.optInt("code", -1)
+                + ", " + ((listed != null) ? listed.length() : 0) + " streams, referer host " + detail.getHost());
         List<JSONObject> streams = new ArrayList<>();
         Map<Integer, Integer> filesPerHeight = new HashMap<>();
         Set<String> cdnHosts = new LinkedHashSet<>();
@@ -124,7 +132,6 @@ final class WebsiteFiles {
                 .put("signCookie", "")
                 .put("idType", ""));
         }
-        String key = SignedResource.key(subjectId, season, episode);
         synchronized (this.streamsByEpisode) {
             this.streamsByEpisode.put(key, streams);
         }
@@ -194,16 +201,25 @@ final class WebsiteFiles {
         return SignedResource.key(subjectId, season, episode) + "/" + fileName;
     }
 
-    private static String fetch(String url, String referer) throws IOException {
+    private static String fetchPlay(String key, String url, String referer, String refererHost) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
         connection.setConnectTimeout(TIMEOUT_MS);
         connection.setReadTimeout(TIMEOUT_MS);
         connection.setRequestProperty("Accept", "application/json");
         connection.setRequestProperty("Referer", referer);
         try {
-            int code = connection.getResponseCode();
+            int code;
+            try {
+                code = connection.getResponseCode();
+            } catch (IOException ex) {
+                Log.w(Logs.TAG, "website play " + key + ": no answer (" + ex.getClass().getSimpleName()
+                        + "), referer host " + refererHost);
+                throw ex;
+            }
             if (code != HttpURLConnection.HTTP_OK) {
-                throw new IOException("HTTP " + code + " for " + Uri.parse(url).getPath());
+                String reason = refusalReasonOf(connection);
+                Log.w(Logs.TAG, "website play " + key + ": HTTP " + code + reason + ", referer host " + refererHost);
+                throw new IOException("HTTP " + code + reason + " for " + Uri.parse(url).getPath());
             }
             try (InputStream in = connection.getInputStream()) {
                 return new String(Streams.readAll(in), StandardCharsets.UTF_8);
@@ -211,6 +227,24 @@ final class WebsiteFiles {
         } finally {
             connection.disconnect();
         }
+    }
+
+    private static String refusalReasonOf(HttpURLConnection connection) {
+        try (InputStream in = connection.getErrorStream()) {
+            if (in == null) {
+                return "";
+            }
+            byte[] body = new byte[MAX_REFUSAL_BYTES];
+            int length = Streams.readUpTo(in, body);
+            return reasonOf(new JSONObject(new String(body, 0, length, StandardCharsets.UTF_8)));
+        } catch (IOException | JSONException ex) {
+            return "";
+        }
+    }
+
+    private static String reasonOf(JSONObject answer) {
+        String reason = answer.optString("reason", "");
+        return REASON.matcher(reason).matches() ? " " + reason : "";
     }
 
 }

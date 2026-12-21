@@ -24,7 +24,7 @@ val copyDebugInfoPatch = patch(
     name = "Copy debug info",
     description = "Adds a Debug info button to the player's top bar and, with Save downloads to phone, a Copy debug " +
         "info row to Save to phone in Downloads. The report copies app, device and network details plus the " +
-        "source and server of each stream, leaves out IP addresses and opens the share sheet.",
+        "source and server of each stream and download quality, leaves out IP addresses and opens the share sheet.",
 ) {
     compatibleWith(AppCompatibilities.MOVIEBOX)
     dependsOn(playbackPatch)

@@ -27,6 +27,7 @@ import java.util.List;
 import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
 import hx.testing.LocalCdn;
+import hx.util.Logs;
 import okhttp3.OkHttpClient;
 import org.assertj.core.api.Assertions;
 import org.json.JSONException;
@@ -37,6 +38,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowLog;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
@@ -263,6 +265,39 @@ public final class WebsiteFilesTest {
 
         // when
         this.websiteFiles.fetchStreams("77", 0, 0);
+    }
+
+    @Test
+    public void logsTheReasonAndRefererHostOfARefusedPlayRequest() throws JSONException {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        this.server.requireReferer(PLAY, "https://moviebox.example/detail/moana-abc",
+                "{\"code\":403,\"reason\":\"PLAY_V2_REQUIRED\",\"message\":\"PLAY_V2_REQUIRED\"}"
+                    .getBytes(StandardCharsets.UTF_8));
+
+        // when
+        Throwable refusal = Assertions.catchThrowable(() -> this.websiteFiles.fetchStreams("77", 0, 0));
+
+        // then
+        Assertions.assertThat(refusal).hasMessageContaining("HTTP 403 PLAY_V2_REQUIRED");
+        Assertions.assertThat(ShadowLog.getLogsForTag(Logs.TAG))
+            .extracting((log) -> log.msg)
+            .contains("website play 77/0/0: HTTP 403 PLAY_V2_REQUIRED, referer host 127.0.0.1");
+    }
+
+    @Test
+    public void logsTheCodeAndStreamCountOfAnsweredPlayRequest() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        putPlay("{\"code\":0,\"data\":{\"streams\":[]}}");
+
+        // when
+        this.websiteFiles.fetchStreams("77", 0, 0);
+
+        // then
+        Assertions.assertThat(ShadowLog.getLogsForTag(Logs.TAG))
+            .extracting((log) -> log.msg)
+            .contains("website play 77/0/0: HTTP 200, code 0, 0 streams, referer host 127.0.0.1");
     }
 
     private void putSubject(String detailUrl) {

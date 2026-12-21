@@ -57,6 +57,10 @@ public final class LocalCdn implements AutoCloseable {
 
     private final Map<String, byte[]> files = new ConcurrentHashMap<>();
 
+    private final Map<String, String> requiredReferers = new ConcurrentHashMap<>();
+
+    private final Map<String, byte[]> refusals = new ConcurrentHashMap<>();
+
     private final Map<String, AtomicInteger> hits = new ConcurrentHashMap<>();
 
     private final Map<String, List<String>> ranges = new ConcurrentHashMap<>();
@@ -81,6 +85,11 @@ public final class LocalCdn implements AutoCloseable {
 
     public void put(String path, byte[] body) {
         this.files.put(path, body);
+    }
+
+    public void requireReferer(String path, String referer, byte[] refusal) {
+        this.requiredReferers.put(path, referer);
+        this.refusals.put(path, refusal);
     }
 
     public String url(String path) {
@@ -147,26 +156,32 @@ public final class LocalCdn implements AutoCloseable {
             String requestLine = in.readLine();
             String range = null;
             String cookie = null;
+            String referer = null;
             for (String line = in.readLine(); line != null && !line.isEmpty(); line = in.readLine()) {
                 String lower = line.toLowerCase(java.util.Locale.ROOT);
                 if (lower.startsWith("range:")) {
                     range = line.substring("range:".length()).trim();
                 } else if (lower.startsWith("cookie:")) {
                     cookie = line.substring("cookie:".length()).trim();
+                } else if (lower.startsWith("referer:")) {
+                    referer = line.substring("referer:".length()).trim();
                 }
             }
             if (requestLine != null) {
-                answer(connection.getOutputStream(), pathOf(requestLine), range, cookie);
+                answer(connection.getOutputStream(), pathOf(requestLine), range, cookie, referer);
             }
         } catch (IOException ex) {
             return;
         }
     }
 
-    private void answer(OutputStream out, String path, String range, String cookie) throws IOException {
+    private void answer(OutputStream out, String path, String range, String cookie, String referer) throws IOException {
         this.hits.computeIfAbsent(path, (key) -> new AtomicInteger()).incrementAndGet();
         byte[] body = this.files.get(path);
-        if (body == null) {
+        String requiredReferer = this.requiredReferers.get(path);
+        if (requiredReferer != null && !requiredReferer.equals(referer)) {
+            respond(out, "403 Forbidden", this.refusals.get(path), null);
+        } else if (body == null) {
             respond(out, "404 Not Found", new byte[0], null);
         } else if (this.requiredCookie != null && !this.requiredCookie.equals(cookie)) {
             respond(out, "403 Forbidden", new byte[0], null);

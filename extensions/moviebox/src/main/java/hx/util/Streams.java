@@ -42,4 +42,16 @@ public final class Streams {
         return bytes.toByteArray();
     }
 
+    public static int readUpTo(InputStream in, byte[] buffer) throws IOException {
+        int got = 0;
+        while (got < buffer.length) {
+            int count = in.read(buffer, got, buffer.length - got);
+            if (count < 0) {
+                break;
+            }
+            got += count;
+        }
+        return got;
+    }
+
 }

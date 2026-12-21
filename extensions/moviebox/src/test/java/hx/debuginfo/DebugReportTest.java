@@ -68,13 +68,25 @@ public final class DebugReportTest {
             "/wefeed-mobile-bff/subject-api/resource: 2 of 4 rows have no link with every profile "
                     + "[address withheld, viewer address in IN]");
 
+    private static final String REFUSED_WEBSITE_LOG = String.join("\n",
+            "website play " + TITLE + ": HTTP 403 PLAY_V2_REQUIRED, referer host movie-box.co",
+            "website files " + TITLE + " not read",
+            "java.io.IOException: HTTP 403 PLAY_V2_REQUIRED for /wefeed-h5api-bff/subject/play",
+            "resource list 784222266707137040 links: 0/0 360p app, 0/0 480p app, 0/0 1080p none, 0/0 2160p none",
+            "play-info " + TITLE + ": no direct file above 480p", "website page of 784222266707137040 not read",
+            "legacy resource list of 784222266707137040 not read, response not parsed",
+            "user uploads of 784222266707137040 not read",
+            "resource list 784222266707137040: direct file size not read",
+            "resource list 784222266707137040/0/0 at 1080p not read");
+
     private static final String PRIVATE_LOG = String.join("\n", "java.io.IOException: " + PrivateLogs.UNTERMINATED_JSON,
             "origin https://cdn.example.com/file?sign=secret",
             "website CDN " + TITLE + " web1080.mp4 on cdn.example.com?token=secret", "Authorization: Bearer secret",
             "Cookie: secret", "client_id=secret", "play-info " + TITLE + ": direct files at 480p on 203.0.113.9",
             "play-info " + TITLE + ": DASH on 2001:db8::1",
             "/wefeed-mobile-bff/subject-api/resource: 2 of 4 rows have no link with every profile [203.0.113.9]",
-            "play-info from 198.51.100.7 not used, 10 ms");
+            "play-info from 198.51.100.7 not used, 10 ms",
+            "website play " + TITLE + ": HTTP 403 PLAY_V2_REQUIRED, referer host 203.0.113.9");
 
     private static final Pattern IP_LITERAL = Pattern
         .compile("\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b|[0-9a-f]{1,4}::[0-9a-f]");
@@ -127,6 +139,44 @@ public final class DebugReportTest {
                 .toString())
             .isEqualTo("{\"rowsWithoutLink\":2,\"rows\":4,"
                     + "\"profiles\":[\"address withheld\",\"viewer address in IN\"]}");
+    }
+
+    @Test
+    public void explainsEachMissingQualityWithTheWebsiteAnswer() throws IOException, JSONException {
+        // when
+        JSONObject report = summarize(REFUSED_WEBSITE_LOG);
+
+        // then
+        JSONObject title = report.getJSONObject("titles").getJSONObject(TITLE);
+        JSONObject missing = title.getJSONArray("links").getJSONObject(2);
+        Assertions.assertThat(missing.toString())
+            .isEqualTo("{\"height\":1080,\"source\":\"none\",\"addedByPatch\":false,\"websitePlay\":"
+                    + "{\"status\":403,\"reason\":\"PLAY_V2_REQUIRED\",\"refererHost\":\"movie-box.co\"}}");
+        Assertions.assertThat(title.getJSONArray("links").getJSONObject(0).has("websitePlay")).isFalse();
+        Assertions.assertThat(title.has("websitePlay")).isFalse();
+        Assertions
+            .assertThat(
+                    report.getJSONObject("resourceLists").getJSONObject("784222266707137040").getString("websitePage"))
+            .isEqualTo("not read");
+    }
+
+    @Test
+    public void keepsTheWebsiteAnswerOfATitleWithoutDownloadRows() throws IOException, JSONException {
+        // when
+        JSONObject report = summarize("website play " + TITLE + ": HTTP 200, code 0, 0 streams, referer host "
+                + "moviebox01.com\nwebsite play 784222266707137040/1/1: no answer (SocketTimeoutException), "
+                + "referer host moviebox01.com");
+
+        // then
+        Assertions
+            .assertThat(report.getJSONObject("titles").getJSONObject(TITLE).getJSONObject("websitePlay").toString())
+            .isEqualTo("{\"status\":200,\"code\":0,\"streams\":0,\"refererHost\":\"moviebox01.com\"}");
+        Assertions
+            .assertThat(report.getJSONObject("titles")
+                .getJSONObject("784222266707137040/1/1")
+                .getJSONObject("websitePlay")
+                .getString("failure"))
+            .isEqualTo("SocketTimeoutException");
     }
 
     @Test
