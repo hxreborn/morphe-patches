@@ -31,6 +31,7 @@
   <string name="hx_patch_name_filter_business_chats">Филтриране на бизнес чатовете</string>
   <string name="hx_patch_name_gmscore_support">Поддръжка на GmsCore</string>
   <string name="hx_patch_name_hide_ads">Скриване на рекламите</string>
+  <string name="hx_patch_name_hide_foldered_groups">Скриване на групите от папки</string>
   <string name="hx_patch_name_hide_image_remix">Скриване на Remix за изображения</string>
   <string name="hx_patch_name_hide_more_screen_items">Скриване на елементи от екрана Още</string>
   <string name="hx_patch_name_floating_navigation_bar">Плаваща лента за навигация</string>
@@ -72,6 +73,7 @@
   <string name="hx_patch_description_hide_viber_dating">Скрива Viber Dating от Настройки и банера за запознанства в Чатове и задава иконата за запознанства в горната лента на Скриване по подразбиране.</string>
   <string name="hx_patch_description_hide_viber_out_and_channel_promotions">Скрива банерите и въведението на Viber Out в раздела Обаждания и в клавиатурата за набиране, както и предложенията за канали и ботове в списъка с чатове.</string>
   <string name="hx_patch_description_hide_ads">Скрива рекламите в списъка с чатове, екрана Още, Акценти, търсенето и след обаждания.</string>
+  <string name="hx_patch_description_hide_foldered_groups">Скрива групите и общностите от твоите папки в раздела Всички</string>
   <string name="hx_patch_description_hide_image_remix">Скрива действията Remix и въвеждащия прозорец на Remix при изображенията.</string>
   <string name="hx_patch_description_floating_navigation_bar">Показва долните раздели в плаваща лента над страницата, като Liquid glass или Material 3. Замъгляването на стъклото изисква Android 12 или по-нова версия, а стъклената леща изисква Android 13 или по-нова версия.</string>
   <string name="hx_patch_description_hide_navigation_buttons">Скрива избраните раздели от долната лента.</string>

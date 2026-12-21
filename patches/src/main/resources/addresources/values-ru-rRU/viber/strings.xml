@@ -32,6 +32,7 @@
   <string name="hx_patch_name_gmscore_support">Поддержка GmsCore</string>
   <string name="hx_patch_name_hide_ads">Скрыть рекламу</string>
   <string name="hx_patch_name_floating_navigation_bar">Плавающая панель навигации</string>
+  <string name="hx_patch_name_hide_foldered_groups">Скрытие групп из папок</string>
   <string name="hx_patch_name_hide_image_remix">Скрыть ремикс изображений</string>
   <string name="hx_patch_name_hide_more_screen_items">Скрыть пункты экрана «Ещё»</string>
   <string name="hx_patch_name_hide_navigation_buttons">Скрыть кнопки навигации</string>
@@ -73,6 +74,7 @@
   <string name="hx_patch_description_hide_viber_out_and_channel_promotions">Скрывает баннеры и вводный экран Viber Out на вкладке «Вызовы» и в номеронабирателе, а также предложения каналов и ботов в списке чатов.</string>
   <string name="hx_patch_description_floating_navigation_bar">Показывает нижние вкладки на плавающей панели поверх страницы в стиле Liquid glass или Material 3. Размытие стекла работает на Android 12 и новее, стеклянная линза на Android 13 и новее.</string>
   <string name="hx_patch_description_hide_ads">Скрывает рекламу в списке чатов, на экране «Ещё», в разделе «Интересное», в поиске и после звонков.</string>
+  <string name="hx_patch_description_hide_foldered_groups">Скрывает группы и сообщества из ваших папок на вкладке «Все»</string>
   <string name="hx_patch_description_hide_image_remix">Скрывает действия «Создать ремикс» и всплывающую подсказку о ремиксе на изображениях.</string>
   <string name="hx_patch_description_hide_navigation_buttons">Убирает выбранные вкладки с нижней панели.</string>
   <string name="hx_patch_description_ignore_accents_in_contact_search">Находит контакты с диакритикой в имени, даже если в запросе её нет.</string>

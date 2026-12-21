@@ -28,12 +28,12 @@ public final class AppliedPatches {
     private static final List<String> KEYS = List.of("removeListGaps", "removeTypingPrivacyBanner", "disableAiFeatures",
             "removeChatPayments", "removeDeletedMessageNotices", "keepDeletedMessages", "hideImageRemix", "hideAds",
             "hidePromotions", "hideMoreItems", "hideNavigationButtons", "startFolder", "unfiledChats",
-            "raiseFolderLimit", "disappearingMediaPrivacy", "saveDisappearingMedia", "filterBusinessChats",
-            "ignoreAccentsInContactSearch", "snoozeChatsForever", "removeOnlineStatusLimit", "disableAnalytics",
-            "disableUpdatePrompts", "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport", "explainDriveErrors",
-            "unlockViberPlus", "hidePolishMessage", "hideViberDating", "removeCallerIdPrompts", "removeLockedPlusItems",
-            "floatingNavigationBar", "keepEditHistory", "fixDraftChatTime", "showWhoCalledInGroups",
-            "chatBackupToFile", "compactChatGptReplies", "sendAnyFileType");
+            "hideFolderedGroups", "raiseFolderLimit", "disappearingMediaPrivacy", "saveDisappearingMedia",
+            "filterBusinessChats", "ignoreAccentsInContactSearch", "snoozeChatsForever", "removeOnlineStatusLimit",
+            "disableAnalytics", "disableUpdatePrompts", "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport",
+            "explainDriveErrors", "unlockViberPlus", "hidePolishMessage", "hideViberDating", "removeCallerIdPrompts",
+            "removeLockedPlusItems", "floatingNavigationBar", "keepEditHistory", "fixDraftChatTime",
+            "showWhoCalledInGroups", "chatBackupToFile", "compactChatGptReplies", "sendAnyFileType");
 
     private AppliedPatches() {
     }
@@ -160,6 +160,18 @@ public final class AppliedPatches {
 
     public static String unfiledChatsDescription() {
         return description("unfiledChats");
+    }
+
+    public static boolean hideFolderedGroups() {
+        return isApplied("hideFolderedGroups");
+    }
+
+    public static String hideFolderedGroupsName() {
+        return name("hideFolderedGroups");
+    }
+
+    public static String hideFolderedGroupsDescription() {
+        return description("hideFolderedGroups");
     }
 
     public static boolean raiseFolderLimit() {

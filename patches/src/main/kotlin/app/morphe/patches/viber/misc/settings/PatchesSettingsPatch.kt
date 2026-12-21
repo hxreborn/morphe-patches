@@ -121,6 +121,7 @@ internal val patchesSettingsPatch = patch {
                 "floating_navigation_bar" to "floating_navigation",
                 "unlock_viber_plus" to "workspace_premium",
                 "unfiled_chats" to "folder_off",
+                "hide_foldered_groups" to "groups",
                 "filter_business_chats" to "filter_alt",
                 "ignore_accents_in_contact_search" to "match_case",
                 "snooze_chats_forever" to "notifications_paused",

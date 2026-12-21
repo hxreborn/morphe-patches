@@ -87,7 +87,8 @@ public final class PatchSettings {
     }
 
     public static boolean isEnabled(String key) {
-        boolean defaultValue = !PatchSetting.DISAPPEARING_MEDIA_PRIVACY.key.equals(key);
+        boolean defaultValue = !PatchSetting.DISAPPEARING_MEDIA_PRIVACY.key.equals(key)
+                && !PatchSetting.HIDE_FOLDERED_GROUPS.key.equals(key);
         return (preferences != null) ? preferences.getBoolean(key, defaultValue) : defaultValue;
     }
 
@@ -294,6 +295,10 @@ public final class PatchSettings {
 
     public static boolean unfiledChats() {
         return AppliedPatches.unfiledChats() && isEnabled(PatchSetting.UNFILED_CHATS.key);
+    }
+
+    public static boolean hideFolderedGroups() {
+        return AppliedPatches.hideFolderedGroups() && isEnabled(PatchSetting.HIDE_FOLDERED_GROUPS.key);
     }
 
     public static boolean raiseFolderLimit() {

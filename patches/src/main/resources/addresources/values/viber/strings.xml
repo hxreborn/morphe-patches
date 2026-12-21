@@ -32,6 +32,7 @@
   <string name="hx_patch_name_gmscore_support">GmsCore support</string>
   <string name="hx_patch_name_hide_ads">Hide ads</string>
   <string name="hx_patch_name_floating_navigation_bar">Floating navigation bar</string>
+  <string name="hx_patch_name_hide_foldered_groups">Hide foldered groups</string>
   <string name="hx_patch_name_hide_image_remix">Hide image remix</string>
   <string name="hx_patch_name_hide_more_screen_items">Hide More screen items</string>
   <string name="hx_patch_name_hide_navigation_buttons">Hide navigation buttons</string>
@@ -73,6 +74,7 @@
   <string name="hx_patch_description_hide_viber_out_and_channel_promotions">Hides the Viber Out banners and intro on the Calls tab and keypad, and the channel and bot suggestions in the chat list.</string>
   <string name="hx_patch_description_floating_navigation_bar">Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.</string>
   <string name="hx_patch_description_hide_ads">Hides ads in the chat list, the More screen, Explore, search and after calls.</string>
+  <string name="hx_patch_description_hide_foldered_groups">Hides groups and communities in your folders from the All tab</string>
   <string name="hx_patch_description_hide_image_remix">Hides Remix actions and the Remix introduction popup on images.</string>
   <string name="hx_patch_description_hide_navigation_buttons">Hides the chosen tabs from the bottom bar.</string>
   <string name="hx_patch_description_ignore_accents_in_contact_search">Matches accented contact names when the search has no accents.</string>

@@ -44,6 +44,7 @@ public enum PatchSetting {
     IGNORE_ACCENTS_IN_CONTACT_SEARCH("Chats", "ignoreAccentsInContactSearch", RestartPolicy.LIVE),
     SNOOZE_CHATS_FOREVER("Chats", "snoozeChatsForever", RestartPolicy.LIVE),
     UNFILED_CHATS("Folders", "unfiledChats", RestartPolicy.REQUIRED),
+    HIDE_FOLDERED_GROUPS("Folders", "hideFolderedGroups", RestartPolicy.REQUIRED),
     START_FOLDER("Folders", "startFolder", RestartPolicy.REQUIRED, true),
     RAISE_FOLDER_LIMIT("Folders", "raiseFolderLimit", RestartPolicy.LIVE),
     HIDE_ADS("Ads", "Hide ads", RestartPolicy.LIVE), HIDE_PROMOTIONS("Ads", "hidePromotions", RestartPolicy.REQUIRED),
@@ -89,6 +90,7 @@ public enum PatchSetting {
             case COMPACT_CHATGPT_REPLIES -> AppliedPatches.compactChatGptRepliesName();
             case START_FOLDER -> AppliedPatches.startFolderName();
             case UNFILED_CHATS -> AppliedPatches.unfiledChatsName();
+            case HIDE_FOLDERED_GROUPS -> AppliedPatches.hideFolderedGroupsName();
             case RAISE_FOLDER_LIMIT -> AppliedPatches.raiseFolderLimitName();
             case DISAPPEARING_MEDIA_PRIVACY -> AppliedPatches.disappearingMediaPrivacyName();
             case SAVE_DISAPPEARING_MEDIA -> AppliedPatches.saveDisappearingMediaName();
@@ -140,6 +142,7 @@ public enum PatchSetting {
             case SNOOZE_CHATS_FOREVER -> AppliedPatches.snoozeChatsForeverDescription();
             case START_FOLDER -> AppliedPatches.startFolderDescription();
             case UNFILED_CHATS -> AppliedPatches.unfiledChatsDescription();
+            case HIDE_FOLDERED_GROUPS -> AppliedPatches.hideFolderedGroupsDescription();
             case RAISE_FOLDER_LIMIT -> AppliedPatches.raiseFolderLimitDescription();
             case HIDE_ADS -> AppliedPatches.hideAdsDescription();
             case HIDE_PROMOTIONS -> AppliedPatches.hidePromotionsDescription();
@@ -167,6 +170,7 @@ public enum PatchSetting {
             case COMPACT_CHATGPT_REPLIES -> AppliedPatches.compactChatGptReplies();
             case START_FOLDER -> AppliedPatches.startFolder();
             case UNFILED_CHATS -> AppliedPatches.unfiledChats();
+            case HIDE_FOLDERED_GROUPS -> AppliedPatches.hideFolderedGroups();
             case RAISE_FOLDER_LIMIT -> AppliedPatches.raiseFolderLimit();
             case DISAPPEARING_MEDIA_PRIVACY -> AppliedPatches.disappearingMediaPrivacy();
             case SAVE_DISAPPEARING_MEDIA -> AppliedPatches.saveDisappearingMedia();
