@@ -1,3 +1,13 @@
+## [1.110.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.1...v1.110.0-dev.2) (2026-12-21)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** adapt to 21/12/2026 changes for 1080p ([f62c8bb](https://github.com/hxreborn/morphe-patches/commit/f62c8bbf5b0d22e42f0365388176cc68882eb9f8))
+
+### New Features
+
+* **MovieBox - Copy debug info:** explain missing download qualities ([7eaca5e](https://github.com/hxreborn/morphe-patches/commit/7eaca5e55950a99dccf5a79d92866a58d0ea2231))
+
 ## [1.110.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.109.0...v1.110.0-dev.1) (2026-12-21)
 
 ### Bug Fixes

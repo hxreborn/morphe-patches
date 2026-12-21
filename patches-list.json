@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.110.0-dev.1",
+  "version": "1.110.0-dev.2",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -4091,7 +4091,7 @@
     },
     {
       "name": "Copy debug info",
-      "description": "Adds a Debug info button to the player's top bar and, with Save downloads to phone, a Copy debug info row to Save to phone in Downloads. The report copies app, device and network details plus the source and server of each stream, leaves out IP addresses and opens the share sheet.",
+      "description": "Adds a Debug info button to the player's top bar and, with Save downloads to phone, a Copy debug info row to Save to phone in Downloads. The report copies app, device and network details plus the source and server of each stream and download quality, leaves out IP addresses and opens the share sheet.",
       "default": true,
       "category": null,
       "compatiblePackages": [
