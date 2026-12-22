@@ -210,23 +210,9 @@ FEATURED_PACKAGES = [
     "com.bereal.ft",
     "com.viber.voip",
 ]
-SHOWCASE_HEADING = "Hot patch: Liquid glass navbar"
-SHOWCASE_TAGLINE = "Make even a 2013 app look like it was designed in 2026."
-SHOWCASE_APPS_PREFIX = "Available for"
 SHOWCASE_IMAGE_URL = "https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase.gif"
 SHOWCASE_IMAGE_WIDTH = 640
-SHOWCASE_IMAGE_ALT = "Animated tour of the patches: liquid glass and Material 3 navbars, account swipe, Material You colors, M3E controls and DeepSeek effects"
-SHOWCASE_APPS = [
-    "ch.protonvpn.android",
-    "proton.android.pass",
-    "com.tradingview.tradingviewapp",
-    "com.michaldrabik.showly2",
-    "com.viber.voip",
-    "com.alibaba.aliexpresshd",
-    "com.pepperdeals",
-    "com.microsoft.office.outlook",
-]
-SHOWCASE_LABELS = {"com.pepperdeals": "the Pepper apps"}
+SHOWCASE_IMAGE_ALT = "Animated tour of the patches: liquid glass and Material 3 navbars, Material You colors, M3E controls, account swipe, AMOLED black and DeepSeek emoji rain"
 HOT_LIMIT = 6
 REPORT_WEIGHT = 2
 CHANGELOG_SUBJECT = re.compile(r"^(feat|fix|perf|bump)\(([^)]+)\)!?: (.*)")
@@ -540,20 +526,8 @@ def featured_packages():
     return [pkg for pkg in FEATURED_PACKAGES if pkg in by_pkg]
 
 
-def patches_link(pkg, label=None):
-    return f'<a href="{patches_href(pkg)}">{escape(label or by_pkg[pkg]["name"], quote=False)}</a>'
-
-
 def showcase():
-    apps = [pkg for pkg in SHOWCASE_APPS if pkg in by_pkg]
-    if not apps:
-        return ""
-    links = [patches_link(pkg, SHOWCASE_LABELS.get(pkg)) for pkg in apps]
-    apps_text = f"{', '.join(links[:-1])} and {links[-1]}" if len(links) > 1 else links[0]
-    return (f"### {SHOWCASE_HEADING}\n\n"
-            f'<p align="center">{SHOWCASE_TAGLINE}</p>\n\n'
-            f'<p align="center">{SHOWCASE_APPS_PREFIX} {apps_text}.</p>\n\n'
-            f'<p align="center"><a href="PATCHES.md"><img src="{SHOWCASE_IMAGE_URL}" width="{SHOWCASE_IMAGE_WIDTH}" alt="{SHOWCASE_IMAGE_ALT}"></a></p>\n')
+    return f'<p align="center"><a href="PATCHES.md"><img src="{SHOWCASE_IMAGE_URL}" width="{SHOWCASE_IMAGE_WIDTH}" alt="{SHOWCASE_IMAGE_ALT}"></a></p>\n'
 
 
 def build_readme_section():
@@ -565,8 +539,7 @@ def build_readme_section():
     ]
 
     lines.append("")
-    if showcase_section := showcase():
-        lines.append(showcase_section)
+    lines.append(showcase())
     if featured := featured_packages():
         featured_block = f"### Featured apps\n\n{app_grid([grid_cell(pkg) for pkg in featured])}"
         if FEATURED_APPS_VISIBLE:

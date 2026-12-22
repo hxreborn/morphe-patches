@@ -29,13 +29,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <!-- PATCHES_START -->
 > **[v1.110.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.110.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**898 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-### Hot patch: Liquid glass navbar
-
-<p align="center">Make even a 2013 app look like it was designed in 2026.</p>
-
-<p align="center">Available for <a href="PATCHES.md#proton-vpn-chprotonvpnandroid">Proton VPN</a>, <a href="PATCHES.md#proton-pass-protonandroidpass">Proton Pass</a>, <a href="PATCHES.md#tradingview-comtradingviewtradingviewapp">TradingView</a>, <a href="PATCHES.md#showly-commichaldrabikshowly2">Showly</a>, <a href="PATCHES.md#viber-comvibervoip">Viber</a>, <a href="PATCHES.md#aliexpress-comalibabaaliexpresshd">AliExpress</a>, <a href="PATCHES.md#pepper-compepperdeals">the Pepper apps</a> and <a href="PATCHES.md#outlook-commicrosoftofficeoutlook">Outlook</a>.</p>
-
-<p align="center"><a href="PATCHES.md"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase.gif" width="640" alt="Animated tour of the patches: liquid glass and Material 3 navbars, account swipe, Material You colors, M3E controls and DeepSeek effects"></a></p>
+<p align="center"><a href="PATCHES.md"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase.gif" width="640" alt="Animated tour of the patches: liquid glass and Material 3 navbars, Material You colors, M3E controls, account swipe, AMOLED black and DeepSeek emoji rain"></a></p>
 
 <!--
 ### Featured apps

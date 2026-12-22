@@ -119,10 +119,7 @@ with tempfile.TemporaryDirectory() as temp:
     generated = readme.split("<!-- PATCHES_START -->")[1].split("<!-- PATCHES_END -->")[0]
     image_lines = [line for line in generated.splitlines() if "<img" in line]
     assert len(image_lines) == 1 and SHOWCASE_IMAGE_PATH in image_lines[0], image_lines
-    showcase = next(line for line in generated.splitlines() if "Available for <a href=" in line)
-    assert ">Showly</a>, <a href=\"PATCHES.md#viber-comvibervoip\">Viber</a>, <a href=" in showcase, showcase
-    assert "#aliexpress-comalibabaaliexpresshd\">AliExpress</a>, <a href=" in showcase, showcase
-    assert ">the Pepper apps</a> and <a href=\"PATCHES.md#outlook-commicrosoftofficeoutlook\">Outlook</a>." in showcase, showcase
+    assert "Hot patch" not in generated and "Available for" not in generated
     anchors = heading_anchors(patches_doc)
     links = PATCHES_DOC_LINK.findall(readme)
     assert UNIVERSAL_HEADING_ANCHOR in anchors
@@ -221,8 +218,7 @@ with tempfile.TemporaryDirectory() as temp:
     assert result.returncode == 0, result.stderr
     assert "### Featured apps" in readme and FEATURED_PACKAGE not in readme and patches_doc
     assert FEATURED_PACKAGE in result.stderr
-    positions = [readme.index(text) for text in ("### Hot patch: Liquid glass navbar", "Make even a 2013 app look like it was designed in 2026.",
-                                                 "Available for <a href=", SHOWCASE_IMAGE_PATH, FEATURED_COMMENT_START)]
+    positions = [readme.index(text) for text in (SHOWCASE_IMAGE_PATH, FEATURED_COMMENT_START)]
     assert positions == sorted(positions), positions
     featured_comment = readme[readme.index(FEATURED_COMMENT_START) + len("<!--"):]
     featured_comment = featured_comment[:featured_comment.index("-->")]
@@ -291,4 +287,4 @@ with tempfile.TemporaryDirectory() as temp:
     headings = [line[3:] for line in patches_doc.splitlines() if line.startswith("## ")]
     assert not [heading for heading in headings if MARKDOWN_IN_HEADING.search(heading)]
 
-print("PASS README and patches page without icons, with icons, index anchors, markers, featured apps, navigation bar showcase and Hot apps")
+print("PASS README and patches page without icons, with icons, index anchors, markers, featured apps, showcase and Hot apps")
