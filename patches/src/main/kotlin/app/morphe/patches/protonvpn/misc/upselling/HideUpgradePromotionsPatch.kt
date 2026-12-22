@@ -196,7 +196,10 @@ private fun hideTvPlanAdverts() {
 
     tvCountryPageFingerprint().match().run {
         val (_, setDescription, setLogosAlpha) = instructionMatches
-        val hiddenViews = listOf(setDescription to "hideTvPlanDescription", setLogosAlpha to "hideTvStreamingLogos")
+        val hiddenViews = listOf(
+            setDescription to "$PROMOTIONS_CLASS->hideTvPlanDescription(Landroid/view/View;ZZ)V",
+            setLogosAlpha to "$PROMOTIONS_CLASS->hideTvStreamingLogos(Landroid/view/View;ZZ)V",
+        )
         hiddenViews.asReversed().forEach { (call, hideMethod) ->
             val view = "v${call.instruction.argumentRegister(0)}"
             method.addInstructions(
@@ -204,7 +207,7 @@ private fun hideTvPlanAdverts() {
                 """
                     iget-boolean t0, p1, $accessible
                     iget-boolean t1, p1, $plusUser
-                    invoke-static { $view, t0, t1 }, $PROMOTIONS_CLASS->$hideMethod(Landroid/view/View;ZZ)V
+                    invoke-static { $view, t0, t1 }, $hideMethod
                 """,
             )
         }
