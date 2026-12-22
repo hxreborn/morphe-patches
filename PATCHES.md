@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.110.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**880 patches** across **253 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.110.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**886 patches** across **253 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -524,7 +524,7 @@
 | <a id="bereal-remove-late-label"></a>[**Remove late label**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/late/RemoveLateLabelPatch.kt) | Replaces the late label on friends' BeReals with how long ago they posted. |
 | <a id="bereal-remove-promotions"></a>[**Remove promotions**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/promos/RemovePromotionsPatch.kt) | Removes Recap cards, the "How's BeReal?" review prompt, the profile completion card, the notifications banner and the music tooltip. |
 | <a id="bereal-remove-streak-prompts"></a>[**Remove streak prompts**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/streak/RemoveStreakPromptsPatch.kt) | Removes the offers to recover your streak and the Save your streak sheet. Your streak count doesn't change. |
-| <a id="bereal-remove-update-prompts"></a>[**Remove update prompts**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/update/RemoveUpdatePromptsPatch.kt) | Removes BeReal's required and suggested update dialogs and the Play Store update prompt. |
+| <a id="bereal-remove-update-prompts"></a>[**Remove update prompts**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/update/RemoveUpdatePromptsPatch.kt) | Removes BeReal's required and suggested update dialogs, the Play Store update prompt and the Update BeReal notification. |
 | <a id="bereal-remove-watermark"></a>[**Remove watermark**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/download/RemoveWatermarkPatch.kt) | Saves downloaded BeReals at full size without the BeReal logo. |
 | <a id="bereal-save-friends-bereals"></a>[**Save friends' BeReals**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/download/SaveFriendsBeRealsPatch.kt) | Adds Download to the 3-dot menu of friends' BeReals in the feed and on the RealMoji screen. |
 | <a id="bereal-show-friends-posts-before-posting"></a>[**Show friends' posts before posting**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/blur/ShowFriendsPostsPatch.kt) | Shows friends' BeReals in My Friends and Friends of Friends before you post your own. |
@@ -2393,6 +2393,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="moviebox-reduce-background-activity"></a>[**Reduce background activity**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/background/ReduceBackgroundActivityPatch.kt) | Stops the push poller, the network report and the notification refresh service from waking MovieBox in the background. Downloads keep running. |
 | <a id="moviebox-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/moviebox/ads/RemoveAdsPatch.kt) | Removes ads. |
 | <a id="moviebox-save-downloads-to-phone"></a>[**Save downloads to phone**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/downloads/SaveDownloadsPatch.kt) | Adds Save to phone to Downloads. It copies finished movies and episodes to Movies/MovieBox, where any video player can open them. |
+| <a id="moviebox-spoof-idle-data-sharing"></a>[**Spoof idle data sharing**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/idledata/SpoofIdleDataSharingPatch.kt) | Tells MovieBox servers that Idle Data Sharing is on while the proxy service behind it never loads, so no one else's traffic goes through your connection. |
 | <a id="moviebox-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. |
 
 ---
@@ -3126,6 +3127,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="perplexity-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="perplexity-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/tracking/DisableTrackingPatch.kt) | Stops usage events, crash reports and performance data from reaching Perplexity, Singular and Firebase. |
 | <a id="perplexity-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
+| <a id="perplexity-hide-assistant-promotions"></a>[**Hide assistant promotions**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/home/HideAssistantPromotionsPatch.kt) | Hides the Perplexity Assistant banner and the assistant setup card from the Home screen. |
 | <a id="perplexity-hide-search-mode-and-model-buttons"></a>[**Hide search mode and model buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideModeAndModelButtonsPatch.kt) | Hides the search mode switch and the model picker below the ask box. Keeps the plus, microphone, voice mode and Send buttons. |
 | <a id="perplexity-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the subscription offer after signing in, the Upgrade plan banner, home screen promotions and upgrade cards in answers. Plan limits still apply. |
 | <a id="perplexity-hide-voice-buttons"></a>[**Hide voice buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideVoiceButtonsPatch.kt) | Hides the microphone and voice mode buttons below the ask box. Keeps the plus, search mode, model and Send buttons. |
@@ -4039,6 +4041,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="spike-stats-valorant-tracker-remove-banner-ads"></a>[**Remove banner ads**](patches/src/main/kotlin/app/morphe/patches/spikestats/ads/RemoveBannerAdsPatch.kt) | Removes banner ads from match summaries and details. |
+| <a id="spike-stats-valorant-tracker-remove-full-screen-ads"></a>[**Remove full-screen ads**](patches/src/main/kotlin/app/morphe/patches/spikestats/ads/RemoveFullScreenAdsPatch.kt) | Removes the full-screen ads shown when opening a match. |
 
 ---
 
@@ -4351,7 +4354,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="viber-chat-backup-to-file"></a>[**Chat backup to file**](patches/src/main/kotlin/app/morphe/patches/viber/misc/chatbackup/ChatBackupToFilePatch.kt) | Adds Back up chats and Restore chats to the patches menu. Saves messages to a file you choose and reads them back, without Google Drive. |
+| <a id="viber-chat-backup-to-file"></a>[**Chat backup to file**](patches/src/main/kotlin/app/morphe/patches/viber/misc/chatbackup/ChatBackupToFilePatch.kt) | Adds a Chat backups screen to the patches menu. Back up chats saves messages to a file you choose and Restore chats reads them back, without Google Drive. Scheduled backups save to a folder on a timer while Viber is open. |
+| <a id="viber-clone-app"></a>[**Clone app**](patches/src/main/kotlin/app/morphe/patches/viber/misc/clone/CloneAppPatch.kt) | Installs Viber as a separate app with its own data. Also applies Spoof signature.<br><sub>Options: Package name, App name</sub> |
 | <a id="viber-compact-chatgpt-replies"></a>[**Compact ChatGPT replies**](patches/src/main/kotlin/app/morphe/patches/viber/layout/ai/CompactChatGptRepliesPatch.kt) | Shows ChatGPT text replies in chats as one line with an Expand link that opens the reply, the quoted message and the rating buttons, all in the normal message bubble. |
 | <a id="viber-disable-ai-features"></a>[**Disable AI features**](patches/src/main/kotlin/app/morphe/patches/viber/layout/ai/DisableAiFeaturesPatch.kt) | Removes AI, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link. |
 | <a id="viber-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/viber/misc/analytics/DisableAnalyticsPatch.kt) | Stops Viber's own analytics, Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data, and stops Meta Audience Network from starting with the app. |
@@ -4368,6 +4372,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="viber-hide-viber-dating"></a>[**Hide Viber Dating**](patches/src/main/kotlin/app/morphe/patches/viber/layout/dating/HideViberDatingPatch.kt) | Hides the Viber Dating entry in Settings and the Start dating banner in Chats, and sets the top bar dating icon to Hide by default. |
 | <a id="viber-hide-viber-out-and-channel-promotions"></a>[**Hide Viber Out and channel promotions**](patches/src/main/kotlin/app/morphe/patches/viber/layout/promotions/HidePromotionsPatch.kt) | Hides the Viber Out banners and intro on the Calls tab and keypad, and the channel and bot suggestions in the chat list. |
 | <a id="viber-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/viber/ads/HideAdsPatch.kt) | Hides ads in the chat list, the More screen, Explore, search and after calls. |
+| <a id="viber-hide-foldered-groups"></a>[**Hide foldered groups**](patches/src/main/kotlin/app/morphe/patches/viber/layout/folderedgroups/HideFolderedGroupsPatch.kt) | Hides groups and communities in your folders from the All tab |
 | <a id="viber-hide-image-remix"></a>[**Hide image remix**](patches/src/main/kotlin/app/morphe/patches/viber/layout/remix/HideImageRemixPatch.kt) | Hides Remix actions and the Remix introduction popup on images. |
 | <a id="viber-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/viber/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the chosen tabs from the bottom bar. |
 | <a id="viber-ignore-accents-in-contact-search"></a>[**Ignore accents in contact search**](patches/src/main/kotlin/app/morphe/patches/viber/misc/contactsearch/IgnoreAccentsInContactSearchPatch.kt) | Matches accented contact names when the search has no accents. |
@@ -4383,6 +4388,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="viber-remove-online-status-limit"></a>[**Remove online status limit**](patches/src/main/kotlin/app/morphe/patches/viber/misc/onlinestatus/RemoveOnlineStatusLimitPatch.kt) | Removes the 24-hour wait between online status changes. |
 | <a id="viber-remove-typing-privacy-banner"></a>[**Remove typing privacy banner**](patches/src/main/kotlin/app/morphe/patches/viber/layout/typingbanner/RemoveTypingPrivacyBannerPatch.kt) | Removes typing privacy promotions. |
 | <a id="viber-save-disappearing-media"></a>[**Save disappearing media**](patches/src/main/kotlin/app/morphe/patches/viber/layout/media/SaveDisappearingMediaPatch.kt) | Shows Save to gallery for disappearing photos and videos. |
+| <a id="viber-send-any-file-type"></a>[**Send any file type**](patches/src/main/kotlin/app/morphe/patches/viber/misc/filetypes/SendAnyFileTypePatch.kt) | Lets you pick and send files of any type, such as APK files, from the Send file browser and from other apps. |
 | <a id="viber-show-who-called-in-groups"></a>[**Show who called in groups**](patches/src/main/kotlin/app/morphe/patches/viber/layout/calls/ShowWhoCalledInGroupsPatch.kt) | Shows the caller's name under missed and answered calls in group chats. |
 | <a id="viber-snooze-chats-forever"></a>[**Snooze chats forever**](patches/src/main/kotlin/app/morphe/patches/viber/misc/snooze/SnoozeChatsForeverPatch.kt) | Keeps snoozed chats muted at the bottom of the chat list until you unsnooze them. |
 | <a id="viber-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/viber/misc/fix/signature/SpoofSignaturePatch.kt) | Lets the app send and receive messages and get its push token. |

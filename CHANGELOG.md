@@ -1,3 +1,23 @@
+## [1.110.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.3...v1.110.0-dev.4) (2026-12-22)
+
+### Bug Fixes
+
+* **BeReal - Remove update prompts:** hide Update BeReal notification ([6c6660f](https://github.com/hxreborn/morphe-patches/commit/6c6660f6743cd10bd9f603b975e4608a71e43c82))
+* **Viber:** add names and descriptions of new patches ([088a48b](https://github.com/hxreborn/morphe-patches/commit/088a48b13dd60c1c2dbf6ab2233a3b6dab90bb26))
+* **Viber:** style patches menu dialogs like Viber's own ([d785210](https://github.com/hxreborn/morphe-patches/commit/d78521047494d473a5dfa98daee3f6b0d6c5be33))
+
+### New Features
+
+* **MovieBox - Hide Midnight tab:** add runtime toggle ([64ac650](https://github.com/hxreborn/morphe-patches/commit/64ac6509cfeb354c03c61f7491adcff20da013a3))
+* **MovieBox - Save downloads to phone:** add runtime toggle ([2b3b894](https://github.com/hxreborn/morphe-patches/commit/2b3b894e64eb6f584a671d3c7ceb6e25d6917b66))
+* **MovieBox - Spoof idle data sharing:** skip the proxy service ([5f10ff8](https://github.com/hxreborn/morphe-patches/commit/5f10ff836d9a5fb975d2307fbe17512ad9f1113a))
+* **Perplexity - Hide assistant promotions:** keep Home to the ask box ([6a151ec](https://github.com/hxreborn/morphe-patches/commit/6a151ec79d978891da268b15bc6beb0992293c4b))
+* **Spike Stats - Remove full-screen ads:** open matches straight away ([f1a5b53](https://github.com/hxreborn/morphe-patches/commit/f1a5b535158cc1fd2550885a3e539ce300d08afb))
+* **Viber - Chat backup to file:** save to a folder on a schedule ([77513d2](https://github.com/hxreborn/morphe-patches/commit/77513d23b7e453a2b3bfaa2689e66e4523c54d65)), closes [#1603](https://github.com/hxreborn/morphe-patches/issues/1603)
+* **Viber - Clone app:** install as a separate app ([0b57ce1](https://github.com/hxreborn/morphe-patches/commit/0b57ce185449e16258fdea4c871d878ac6a6e152))
+* **Viber - Hide foldered groups:** list groups only in their folder ([72e52ca](https://github.com/hxreborn/morphe-patches/commit/72e52ca4346d087351f573931900262dcf557896)), closes [#1626](https://github.com/hxreborn/morphe-patches/issues/1626)
+* **Viber - Send any file type:** unlock APK and other blocked files ([a613cd0](https://github.com/hxreborn/morphe-patches/commit/a613cd053a9eb1453839fbb85735d8939d332799)), closes [#1601](https://github.com/hxreborn/morphe-patches/issues/1601)
+
 ## [1.110.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.2...v1.110.0-dev.3) (2026-12-21)
 
 ### Bug Fixes

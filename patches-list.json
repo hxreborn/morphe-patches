@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.110.0-dev.3",
+  "version": "1.110.0-dev.4",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -2942,7 +2942,7 @@
     },
     {
       "name": "Chat backup to file",
-      "description": "Adds Back up chats and Restore chats to the patches menu. Saves messages to a file you choose and reads them back, without Google Drive.",
+      "description": "Adds a Chat backups screen to the patches menu. Back up chats saves messages to a file you choose and Restore chats reads them back, without Google Drive. Scheduled backups save to a folder on a timer while Viber is open.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -3415,6 +3415,89 @@
           "key": "appName",
           "title": "App name",
           "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty for TeraBox followed by the last part of the package name.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Clone app",
+      "description": "Installs Viber as a separate app with its own data. Also applies Spoof signature.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.viber.voip",
+          "name": "Viber",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#7360F2",
+          "signatures": [
+            "6e9857865c0d4568e02ef76dc838ed282a3d24b12c7027b3926190d99b42fe09"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "29.10.1-b.0",
+              "versionCodes": {
+                "ARM64_V8A": 1291011,
+                "ARMEABI_V7A": 1291011,
+                "X86_64": 1291011,
+                "X86": 1291011
+              },
+              "isExperimental": true,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.9.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290900,
+                "ARMEABI_V7A": 1290900,
+                "X86_64": 1290900,
+                "X86": 1290900
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.8.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290801,
+                "ARMEABI_V7A": 1290801,
+                "X86_64": 1290801,
+                "X86": 1290801
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "Package name of this copy. At most 14 characters.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "com.viber.voi1",
+          "values": {
+            "Clone 1": "com.viber.voi1",
+            "Clone 2": "com.viber.voi2",
+            "Clone 3": "com.viber.voi3",
+            "Clone 4": "com.viber.voi4",
+            "Clone 5": "com.viber.voi5"
+          }
+        },
+        {
+          "key": "appName",
+          "title": "App name",
+          "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty for Viber followed by the last part of the package name.",
           "required": false,
           "type": "kotlin.String",
           "default": null,
@@ -20482,6 +20565,62 @@
       "options": []
     },
     {
+      "name": "Hide assistant promotions",
+      "description": "Hides the Perplexity Assistant banner and the assistant setup card from the Home screen.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ai.perplexity.app.android",
+          "name": "Perplexity",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#20808D",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.106.0",
+              "versionCodes": {
+                "ARM64_V8A": 260682,
+                "ARMEABI_V7A": 260682,
+                "X86_64": 260682,
+                "X86": 260682
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "2.106.1",
+              "versionCodes": {
+                "ARM64_V8A": 260683,
+                "ARMEABI_V7A": 260683,
+                "X86_64": 260683,
+                "X86": 260683
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "2.107.0",
+              "versionCodes": {
+                "ARM64_V8A": 260688,
+                "ARMEABI_V7A": 260688,
+                "X86_64": 260688,
+                "X86": 260688
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide broker UI",
       "description": "Hides Trade actions, broker entry points and connect prompts across Explore, symbol pages and the chart.",
       "default": true,
@@ -21336,6 +21475,64 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide foldered groups",
+      "description": "Hides groups and communities in your folders from the All tab",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.viber.voip",
+          "name": "Viber",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#7360F2",
+          "signatures": [
+            "6e9857865c0d4568e02ef76dc838ed282a3d24b12c7027b3926190d99b42fe09"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "29.10.1-b.0",
+              "versionCodes": {
+                "ARM64_V8A": 1291011,
+                "ARMEABI_V7A": 1291011,
+                "X86_64": 1291011,
+                "X86": 1291011
+              },
+              "isExperimental": true,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.9.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290900,
+                "ARMEABI_V7A": 1290900,
+                "X86_64": 1290900,
+                "X86": 1290900
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.8.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290801,
+                "ARMEABI_V7A": 1290801,
+                "X86_64": 1290801,
+                "X86": 1290801
+              },
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
@@ -34914,6 +35111,40 @@
       "options": []
     },
     {
+      "name": "Remove full-screen ads",
+      "description": "Removes the full-screen ads shown when opening a match.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "crocusgames.com.spikestats",
+          "name": "Spike Stats - Valorant Tracker",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": "#AE4B54",
+          "signatures": [
+            "baace0920be433094133183417b0773e30147b34555d68e94b45c727a29ed149"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.0.554",
+              "versionCodes": {
+                "ARM64_V8A": 54,
+                "ARMEABI_V7A": 54,
+                "X86_64": 54,
+                "X86": 54
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove inbox ads",
       "description": "Removes sponsored messages from Focused and Other.",
       "default": true,
@@ -37417,7 +37648,7 @@
     },
     {
       "name": "Remove update prompts",
-      "description": "Removes BeReal's required and suggested update dialogs and the Play Store update prompt.",
+      "description": "Removes BeReal's required and suggested update dialogs, the Play Store update prompt and the Update BeReal notification.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -38235,6 +38466,64 @@
               },
               "isExperimental": false,
               "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Send any file type",
+      "description": "Lets you pick and send files of any type, such as APK files, from the Send file browser and from other apps.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.viber.voip",
+          "name": "Viber",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#7360F2",
+          "signatures": [
+            "6e9857865c0d4568e02ef76dc838ed282a3d24b12c7027b3926190d99b42fe09"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "29.10.1-b.0",
+              "versionCodes": {
+                "ARM64_V8A": 1291011,
+                "ARMEABI_V7A": 1291011,
+                "X86_64": 1291011,
+                "X86": 1291011
+              },
+              "isExperimental": true,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.9.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290900,
+                "ARMEABI_V7A": 1290900,
+                "X86_64": 1290900,
+                "X86": 1290900
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.8.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290801,
+                "ARMEABI_V7A": 1290801,
+                "X86_64": 1290801,
+                "X86": 1290801
+              },
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
@@ -41810,6 +42099,40 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoof idle data sharing",
+      "description": "Tells MovieBox servers that Idle Data Sharing is on while the proxy service behind it never loads, so no one else's traffic goes through your connection.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.community.oneroom",
+          "name": "MovieBox",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#30E66D",
+          "signatures": [
+            "03d4b741632d136bc23e2de4c6adcdb7712f1980b619c183221801730bbd0410"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.03.1020.03",
+              "versionCodes": {
+                "ARM64_V8A": 50020133,
+                "ARMEABI_V7A": 50020133,
+                "X86_64": 50020133,
+                "X86": 50020133
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
