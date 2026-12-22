@@ -153,3 +153,21 @@ internal fun upgradeCarouselFingerprint() = freeUserCheckFingerprint(
         opcode(Opcode.MUL_INT_LIT8, MatchAfterImmediately()),
     ),
 )
+
+internal object TvCountryStateToStringFingerprint : ToStringFingerprint("ViewState(countryCard=")
+
+private fun textViewSetText(parameter: String) = methodCall(
+    definingClass = "Landroid/widget/TextView;",
+    name = "setText",
+    parameters = listOf(parameter),
+)
+
+internal fun tvCountryPageFingerprint() = Fingerprint(
+    returnType = "V",
+    parameters = listOf(TvCountryStateToStringFingerprint.originalClassDef.type),
+    filters = listOf(
+        textViewSetText("Ljava/lang/CharSequence;"),
+        textViewSetText("I"),
+        methodCall(definingClass = "Landroid/view/View;", name = "setAlpha"),
+    ),
+)

@@ -35,6 +35,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.view.View;
+import android.widget.FrameLayout;
 
 import app.hxreborn.extension.proton.PatchedBuild;
 
@@ -322,6 +323,71 @@ public final class PromotionsTest {
 
         // then
         assertFalse(hidden);
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Amoled.class, PatchedBuild.Accent.class, PatchedBuild.Upselling.class,
+            PatchedBuild.Applied.class })
+    public void tvPlanAdvertsAreHiddenOnFreeCountries() {
+        // given
+        final View logos = logosInContainer();
+        final View description = new View(this.context);
+
+        // when
+        Promotions.hideTvPlanDescription(description, true, false);
+        Promotions.hideTvStreamingLogos(logos, true, false);
+
+        // then
+        assertFalse(Promotions.showsTvStreamingButton(true, true, false));
+        assertEquals(View.INVISIBLE, description.getVisibility());
+        assertEquals(View.INVISIBLE, ((View) logos.getParent()).getVisibility());
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Amoled.class, PatchedBuild.Accent.class, PatchedBuild.Upselling.class,
+            PatchedBuild.Applied.class })
+    public void lockedCountryAndPlusUserKeepTheTvPlanAdverts() {
+        // given
+        final View logos = logosInContainer();
+        final View description = new View(this.context);
+
+        // when
+        Promotions.hideTvPlanDescription(description, false, false);
+        Promotions.hideTvPlanDescription(description, true, true);
+        Promotions.hideTvStreamingLogos(logos, false, false);
+        Promotions.hideTvStreamingLogos(logos, true, true);
+
+        // then
+        assertTrue(Promotions.showsTvStreamingButton(true, false, false));
+        assertTrue(Promotions.showsTvStreamingButton(true, true, true));
+        assertFalse(Promotions.showsTvStreamingButton(false, true, true));
+        assertEquals(View.VISIBLE, description.getVisibility());
+        assertEquals(View.VISIBLE, ((View) logos.getParent()).getVisibility());
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Amoled.class, PatchedBuild.Accent.class, PatchedBuild.Upselling.class,
+            PatchedBuild.Applied.class })
+    public void tvPlanAdvertsStayOnceUpsellsAreShownAgain() {
+        // given
+        PatchedBuild.setUpgradePromotionsHidden(false);
+        final View logos = logosInContainer();
+        final View description = new View(this.context);
+
+        // when
+        Promotions.hideTvPlanDescription(description, true, false);
+        Promotions.hideTvStreamingLogos(logos, true, false);
+
+        // then
+        assertTrue(Promotions.showsTvStreamingButton(true, true, false));
+        assertEquals(View.VISIBLE, description.getVisibility());
+        assertEquals(View.VISIBLE, ((View) logos.getParent()).getVisibility());
+    }
+
+    private View logosInContainer() {
+        View logos = new View(this.context);
+        new FrameLayout(this.context).addView(logos);
+        return logos;
     }
 
 }

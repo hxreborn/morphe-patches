@@ -99,6 +99,26 @@ public final class Promotions {
         }
     }
 
+    public static boolean showsTvStreamingButton(boolean shown, boolean accessible, boolean plusUser) {
+        return shown && !isTvPlanAdvertHidden(accessible, plusUser);
+    }
+
+    public static void hideTvPlanDescription(View description, boolean accessible, boolean plusUser) {
+        if (isTvPlanAdvertHidden(accessible, plusUser)) {
+            description.setVisibility(View.INVISIBLE);
+        }
+    }
+
+    public static void hideTvStreamingLogos(View logos, boolean accessible, boolean plusUser) {
+        if (isTvPlanAdvertHidden(accessible, plusUser)) {
+            ((View) logos.getParent()).setVisibility(View.INVISIBLE);
+        }
+    }
+
+    private static boolean isTvPlanAdvertHidden(boolean accessible, boolean plusUser) {
+        return accessible && !plusUser && UpsellingVisibility.isHidden();
+    }
+
     @SuppressWarnings("deprecation")
     public static boolean hidesOnboardingUpgrade(Activity activity) {
         if (!UpsellingVisibility.isHidden()) {
