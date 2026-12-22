@@ -1,6 +1,7 @@
 app/hxreborn/extension/shared/patchesmenu/AppliedPatchNames
 app/hxreborn/extension/shared/patchesmenu/ChevronDrawable
 app/hxreborn/extension/shared/patchesmenu/ChoiceAction
+app/hxreborn/extension/shared/patchesmenu/LargeTitlePage
 app/hxreborn/extension/shared/patchesmenu/LargeTopAppBar
 app/hxreborn/extension/shared/patchesmenu/LargeTopAppBar$1
 app/hxreborn/extension/shared/patchesmenu/MaterialDialogStyle

@@ -27,8 +27,6 @@ import android.view.View;
 
 public interface AppSettings {
 
-    void accountRows(SettingsScreen screen, List<View> rows);
-
     void generalRows(SettingsScreen screen, List<View> rows);
 
     void layoutRows(SettingsScreen screen, List<View> rows);

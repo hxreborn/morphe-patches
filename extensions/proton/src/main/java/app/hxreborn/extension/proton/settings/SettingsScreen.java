@@ -20,19 +20,17 @@
  */
 package app.hxreborn.extension.proton.settings;
 
-import android.app.Activity;
+import java.util.List;
+
 import android.view.View;
+import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
-import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 
-public interface SettingsScreen {
-
-    Activity activity();
-
-    RestartSetting setting(String key, RestartPolicy policy, SettingValue value);
+public interface SettingsScreen extends PatchesMenuScreen {
 
     View choiceRow(String iconName, String title, String value, RestartSetting change, ChoiceAction action);
 
@@ -43,6 +41,10 @@ public interface SettingsScreen {
             CheckedChangeListener onChange);
 
     View layoutSwitchRow(String iconName, String title, String summary, String key, RestartPolicy policy);
+
+    View pageRow(String iconName, String title, String summary, Runnable open);
+
+    void addSection(LinearLayout column, String title, List<View> sectionRows);
 
     void reportPatchState(String patchName, boolean active);
 

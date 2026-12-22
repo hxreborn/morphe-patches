@@ -76,6 +76,17 @@ public final class PatchedBuild {
 
     @Implements(AppSettingsBinding.class)
     @SuppressWarnings("unused")
+    public static final class MailBinding {
+
+        @Implementation
+        public static AppSettings current() {
+            return new MailSettings();
+        }
+
+    }
+
+    @Implements(AppSettingsBinding.class)
+    @SuppressWarnings("unused")
     public static final class PassBinding {
 
         @Implementation

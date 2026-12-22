@@ -24,17 +24,21 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import android.app.Activity;
 import android.view.View;
+import android.widget.LinearLayout;
 
 import org.robolectric.Robolectric;
 
 import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
+import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartReminder;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingValue;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 public final class RecordingSettingsScreen implements SettingsScreen {
 
@@ -69,9 +73,7 @@ public final class RecordingSettingsScreen implements SettingsScreen {
         this.views.clear();
         this.titles.clear();
         this.icons.clear();
-        if ("account".equals(section)) {
-            settings.accountRows(this, this.views);
-        } else if ("general".equals(section)) {
+        if ("general".equals(section)) {
             settings.generalRows(this, this.views);
         } else {
             settings.layoutRows(this, this.views);
@@ -121,7 +123,52 @@ public final class RecordingSettingsScreen implements SettingsScreen {
     }
 
     @Override
+    public View pageRow(String iconName, String title, String summary, Runnable open) {
+        return record(iconName, title);
+    }
+
+    @Override
     public void recreateContent() {
+    }
+
+    @Override
+    public void addSection(LinearLayout column, String title, List<View> sectionRows) {
+        throw new AssertionError("No section added");
+    }
+
+    @Override
+    public void openPage(View page) {
+        throw new AssertionError("No page opened");
+    }
+
+    @Override
+    public void closePage() {
+        throw new AssertionError("No page closed");
+    }
+
+    @Override
+    public void confirm(MenuConfirmation confirmation) {
+        throw new AssertionError("No confirmation requested");
+    }
+
+    @Override
+    public SettingsStyle style() {
+        throw new AssertionError("No style read");
+    }
+
+    @Override
+    public SettingsRows rows() {
+        throw new AssertionError("No shared rows read");
+    }
+
+    @Override
+    public Set<String> appliedPatchNames() {
+        return this.patchStates.keySet();
+    }
+
+    @Override
+    public boolean usesLargeTopAppBar() {
+        return true;
     }
 
     private View record(String iconName, String title) {

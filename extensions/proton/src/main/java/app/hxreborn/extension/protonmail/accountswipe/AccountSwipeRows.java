@@ -26,7 +26,6 @@ import android.view.View;
 
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
-import app.hxreborn.extension.protonmail.settings.MailSettings;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
@@ -35,14 +34,13 @@ public final class AccountSwipeRows {
     private AccountSwipeRows() {
     }
 
-    public static void add(SettingsScreen screen, List<View> rows) {
-        screen.reportPatchState(MailSettings.swipeToSwitchAccountsName(), true);
+    public static void add(SettingsScreen screen, List<View> rows, Runnable refresh) {
         rows.add(screen.choiceRow(PatchesIcons.SWIPE, AvatarSwitchStyleDialog.TITLE,
                 AccountAvatarSwipe.getSwitchStyle().getLabel(),
                 screen.setting(AccountAvatarSwipe.SWITCH_STYLE_KEY, RestartPolicy.LIVE,
                         AccountAvatarSwipe::getSwitchStyle),
                 (change) -> AvatarSwitchStyleDialog.show(screen.activity(), () -> {
-                    screen.recreateContent();
+                    refresh.run();
                     change.changed();
                 })));
         rows.add(screen.switchRow(PatchesIcons.VIBRATE, "Vibrate on switch", "Vibrates when the account changes",

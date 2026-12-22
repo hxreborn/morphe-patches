@@ -32,10 +32,6 @@ public final class AppSettingsBinding {
     private static final AppSettings NONE = new AppSettings() {
 
         @Override
-        public void accountRows(SettingsScreen screen, List<View> rows) {
-        }
-
-        @Override
         public void generalRows(SettingsScreen screen, List<View> rows) {
         }
 

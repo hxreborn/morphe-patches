@@ -66,10 +66,6 @@ public final class PassSettings implements AppSettings {
     }
 
     @Override
-    public void accountRows(SettingsScreen screen, List<View> rows) {
-    }
-
-    @Override
     public void generalRows(SettingsScreen screen, List<View> rows) {
         if (AutofillConfirmation.isPatched()) {
             rows.add(screen.patchSwitchRow(PatchesIcons.FAST_FORWARD, skipAutofillConfirmationName(),
