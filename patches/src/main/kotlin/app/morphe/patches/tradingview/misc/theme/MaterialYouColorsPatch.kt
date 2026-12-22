@@ -36,6 +36,10 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/theme/MaterialYouColors;"
+private const val RECOLOR = "$EXTENSION_CLASS->recolor(J)J"
+private const val RECOLOR_CONTROL = "$EXTENSION_CLASS->recolorControl(J)J"
+private const val RECOLOR_CARD = "$EXTENSION_CLASS->recolorCard(J)J"
+private const val RESTORE_BUY_BLUE = "$EXTENSION_CLASS->restoreBuyBlue(J)J"
 private const val COLOR_REFERENCE = "@color/"
 private const val COLORS_FILE = "res/values/colors.xml"
 private const val STYLES_FILE = "res/values/styles.xml"
@@ -105,13 +109,13 @@ val materialYouColorsPatch: Patch = patch(
             LightAppColorsFingerprint,
             DarkAppColorsFingerprint,
         ).forEach { fingerprint ->
-            if (fingerprint.method.recolorGetterResults("recolor") { !it.readsPaletteGray() } == 0) {
+            if (fingerprint.method.recolorGetterResults(RECOLOR) { !it.readsPaletteGray() } == 0) {
                 throw PatchException("${fingerprint.method.name} reads no palette colors")
             }
         }
-        recolorField(DESIGN_COLORS_CLASS, "buttonBrandBackgroundColor", "recolorControl")
-        recolorField(DESIGN_FILL_CLASS, "primaryNeutralExtraHeavy", "recolorControl")
-        recolorField(APP_COLORS_CLASS, "settingsCardColor", "recolorCard")
+        recolorField(DESIGN_COLORS_CLASS, "buttonBrandBackgroundColor", RECOLOR_CONTROL)
+        recolorField(DESIGN_FILL_CLASS, "primaryNeutralExtraHeavy", RECOLOR_CONTROL)
+        recolorField(APP_COLORS_CLASS, "settingsCardColor", RECOLOR_CARD)
         listOfNotNull(
             OrderSideTextFingerprint.method,
             OrderSubmitButtonFingerprint.method,
@@ -183,15 +187,15 @@ private fun MutableMethod.recolorGetterResults(hook: String, isColorGetter: (Met
 private fun MethodReference.readsPaletteGray() = COMPOSE_GRAY_PREFIXES.any { name.startsWith("get" + it.replaceFirstChar(Char::uppercase)) }
 
 private fun MutableMethod.restoreBuyBlue() {
-    if (recolorGetterResults("restoreBuyBlue") { it.name.startsWith(ACCENT_GETTER) } != 1) {
+    if (recolorGetterResults(RESTORE_BUY_BLUE) { it.name.startsWith(ACCENT_GETTER) } != 1) {
         throw PatchException("$definingClass->$name does not read the accent color exactly once")
     }
 }
 
-private fun MutableMethod.recolorRegister(index: Int, register: Int, hook: String = "recolor") = addInstructions(
+private fun MutableMethod.recolorRegister(index: Int, register: Int, hook: String = RECOLOR) = addInstructions(
     index,
     """
-        invoke-static/range { v$register .. v${register + 1} }, $EXTENSION_CLASS->$hook(J)J
+        invoke-static/range { v$register .. v${register + 1} }, $hook
         move-result-wide v$register
     """,
 )
