@@ -96,6 +96,14 @@ public final class MovieBoxSource implements DashFileSource {
         if (matchesOrigin(label, origin, originSize)) {
             return null;
         }
+        if (DirectFiles.isPreview(signed.manifestUrl)) {
+            redirectToDirectFile(label, subjectId, resourceId, origin);
+            if (!isEpisodeLink(origin)) {
+                throw new DashServer.UnavailableException(label + ": only a preview and no direct file");
+            }
+            Log.i(Logs.TAG, label + ": redirect to origin, the DASH stream is a preview");
+            return null;
+        }
         if (isHandedOff(label, subjectId, signed, resourceId, origin, fromStart)) {
             throw new DashServer.UnavailableException(label + ": DASH on " + Uri.parse(signed.manifestUrl).getHost()
                     + ", leaving the download to the app's direct file");
@@ -182,9 +190,12 @@ public final class MovieBoxSource implements DashFileSource {
         return false;
     }
 
+    private static boolean isEpisodeLink(String origin) {
+        return origin != null && !origin.contains(Endpoints.UPGRADE_NOTICE_PATH);
+    }
+
     private boolean matchesOrigin(String label, String origin, long originSize) {
-        if (origin == null || origin.contains(Endpoints.UPGRADE_NOTICE_PATH) || originSize <= 0
-                || originLength(origin) != originSize) {
+        if (!isEpisodeLink(origin) || originSize <= 0 || originLength(origin) != originSize) {
             return false;
         }
         Log.i(Logs.TAG, label + ": redirect to origin, size " + originSize + " matches");

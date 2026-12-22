@@ -248,6 +248,10 @@ final class DirectFiles {
         }
     }
 
+    static boolean isPreview(String url) {
+        return hasPathPrefix(url, PREVIEW_PATH_PREFIX);
+    }
+
     private static int previewSeconds(String playInfo) {
         return firstStreamInt(playInfo, PREVIEW_PATH_PREFIX, "duration");
     }

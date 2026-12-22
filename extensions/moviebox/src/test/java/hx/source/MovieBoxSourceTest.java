@@ -29,6 +29,7 @@ import hx.dash.DashFile;
 import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
 import hx.testing.LocalCdn;
+import hx.testing.PlayInfoFixtures;
 import okhttp3.OkHttpClient;
 import org.assertj.core.api.Assertions;
 import org.junit.After;
@@ -47,6 +48,8 @@ public final class MovieBoxSourceTest {
     private static final String POSITION = "/" + Endpoints.RESOURCE_POSITION;
 
     private static final String UPGRADE_NOTICE = "/macdn." + Endpoints.UPGRADE_NOTICE_PATH + "notice.mp4";
+
+    private static final String PREVIEW = "https://cdn.example/preview/1/v1/2/";
 
     private static final int ORIGIN_SIZE = 2048;
 
@@ -109,6 +112,31 @@ public final class MovieBoxSourceTest {
     }
 
     @Test
+    public void redirectsToTheOriginInsteadOfServingAPreview() throws IOException {
+        // given
+        servePreviewPlayInfo();
+
+        // when
+        DashFile file = this.source.open("77", 1, 2, 480, this.server.url("/origin.mp4"), ORIGIN_SIZE + 1, "r1", true);
+
+        // then
+        Assertions.assertThat(file).isNull();
+    }
+
+    @Test
+    public void refusesToServeAPreviewWithoutAnOrigin() {
+        // given
+        servePreviewPlayInfo();
+
+        // when
+        Throwable failure = Assertions
+            .catchThrowable(() -> this.source.open("77", 1, 2, 1080, null, ORIGIN_SIZE, "r1", true));
+
+        // then
+        Assertions.assertThat(failure).isInstanceOf(DashServer.UnavailableException.class);
+    }
+
+    @Test
     public void readsAWebsiteFileInMebibyteChunks() throws IOException {
         // given
         this.server.put("/" + Endpoints.SUBJECT, ("{\"data\":{\"detailUrl\":\"" + this.server.url("/detail/moana")
@@ -137,6 +165,11 @@ public final class MovieBoxSourceTest {
         Assertions.assertThat(failure)
             .isInstanceOf(IOException.class)
             .hasMessageContaining("no website file movie.mp4");
+    }
+
+    private void servePreviewPlayInfo() {
+        this.server.put(PLAY_INFO,
+                PlayInfoFixtures.playInfo(PlayInfoFixtures.edgeCacheCookie(PREVIEW)).getBytes(StandardCharsets.UTF_8));
     }
 
 }
