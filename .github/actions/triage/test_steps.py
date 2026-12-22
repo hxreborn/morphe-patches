@@ -21,6 +21,7 @@ PATCHES_LIST = {"version": "test", "patches": [{"compatiblePackages": [
     {"name": "Supported", "packageName": "com.supported.app", "targets": [{"version": "1.0.0"}]},
 ]}, {"compatiblePackages": [
     {"name": "Supported", "packageName": "com.supported.app", "targets": [{"version": "1.0.0"}]},
+    {"name": "Supported TV", "packageName": "com.supported.tv", "targets": [{"version": "1.0.0"}]},
 ]}]}
 
 REGISTRY = {"bundles": [
@@ -717,6 +718,19 @@ check(status == 0 and issues["20"]["labels"] == ["bug", "needs info", "possible 
 status, issues, mutations = run({"20": flagged_report}, BUG, issue_number=20, event_issue=flagged_payload, action="opened")
 check(status == 0 and issues["20"]["labels"] == ["bug", "needs info"],
       "a flagged new report with no related reports is not labeled possible duplicate")
+
+tv_report = issue("bug(Supported TV): Broken", runtime_body, labels=("bug",))
+status, issues, mutations = run({"19": tv_report, "20": flagged_report}, BUG,
+                                issue_number=20, event_issue=flagged_payload, action="opened")
+check(status == 0 and issues["20"]["labels"] == ["bug", "needs info"],
+      "a flagged new report does not link a report about another app with a longer name")
+
+both_apps = issue("feat(Supported & Supported TV): Dark theme", runtime_body, labels=("feature",))
+status, issues, mutations = run({"18": both_apps, "19": tv_report, "20": flagged_report}, BUG,
+                                issue_number=20, event_issue=flagged_payload, action="opened")
+check(status == 0 and "issues/18)" in issues["20"]["comments"][0]["body"]
+      and "issues/19)" not in issues["20"]["comments"][0]["body"],
+      "a flagged new report links a report that names its app beside the longer one")
 
 stale_label = {**restore_payload, "labels": ["bug", "possible duplicate"]}
 related_comment = "<!-- related-issues-bot -->\nThese issues may be about the same problem:\n\n- [#19](https://x)"
