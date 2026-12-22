@@ -1026,6 +1026,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val FPS_OVERLAY = Compatibility(
+        name = "FPS Monitor - FPS Meter",
+        packageName = "yugi.oh.fps_overlay",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x90F070,
+        signatures = setOf("36766c54606dac4bf99bd02aae4fd9cbeeed75de06c1169c9f2b0a79ece98a0d"),
+        targets = listOf(AppTarget(version = "1.1.5", versionCode = 29, minSdk = 29)),
+    )
+
     val FREEDOM = Compatibility(
         name = "Freedom",
         packageName = "to.freedom.android2",

@@ -50,6 +50,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.FILMISH,
         AppCompatibilities.FLIPACLIP,
         AppCompatibilities.FLIGHTS25,
+        AppCompatibilities.FPS_OVERLAY,
         AppCompatibilities.GLASS_WIDGETS,
         AppCompatibilities.GLASSIFY,
         AppCompatibilities.HABITIFY,
