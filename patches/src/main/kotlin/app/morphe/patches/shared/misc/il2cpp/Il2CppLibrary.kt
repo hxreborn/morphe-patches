@@ -110,6 +110,11 @@ internal class Il2CppLibrary(private val bytes: ByteArray, private val metadata:
         if (references != 1) {
             throw PatchException("The method at 0x${offset.toString(16)} is named by $references pointers instead of 1")
         }
+        return bodyBytes(offset)
+    }
+
+    fun bodyBytes(offset: Int): Int {
+        val address = virtualAddress(offset)
         val next = relocationAddends.filter { it > address }.minOrNull()
             ?: throw PatchException("No code pointer follows the method at 0x${offset.toString(16)}")
         return (next - address).toInt()

@@ -917,6 +917,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val EXTREME_CAR_DRIVING = Compatibility(
+        name = "Extreme Car Driving Simulator",
+        packageName = "com.aim.racing",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "5df9a45ee5ced770414c8521edab8fce7edbd7dfbd75680ffba5480ea7fbf79d",
+        ),
+        targets = listOf(
+            AppTarget(version = "7.28.0", versionCode = 74081, minSdk = 24),
+        ),
+    )
+
     val FAST_STL_VIEWER = Compatibility(
         name = "Fast STL Viewer",
         packageName = "com.performance.meshview",
