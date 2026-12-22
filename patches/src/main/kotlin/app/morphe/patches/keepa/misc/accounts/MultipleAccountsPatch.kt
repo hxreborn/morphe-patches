@@ -47,10 +47,10 @@ val multipleAccountsPatch = patch(
 
     execute {
         hostedComponents.host(ACCOUNTS_ACTIVITY_CLASS, licenseCheckActivityHost)
-        mutableClassDefBy(ACCOUNTS_ACTIVITY_TYPE).replaceResourceIdStubs(
-            ResourceType.STYLE,
-            mapOf("appTheme" to ACCOUNTS_ACTIVITY_THEME_NAME),
-        )
+        mutableClassDefBy(ACCOUNTS_ACTIVITY_TYPE).apply {
+            replaceResourceIdStubs(ResourceType.STYLE, mapOf("appTheme" to ACCOUNTS_ACTIVITY_THEME_NAME))
+            replaceResourceIdStubs(ResourceType.COLOR, mapOf("appBackground" to "ns_background"))
+        }
         val runtime = inputStreamFromBundledResource("keepa", "accounts.js")
             ?.bufferedReader()?.use { it.readText() }
             ?: throw PatchException("Runtime resource keepa/accounts.js is unavailable")

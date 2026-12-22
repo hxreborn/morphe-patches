@@ -108,8 +108,6 @@ public final class AccountsActivity extends Activity {
 
     private static final long MINUTE_MS = 60_000L;
 
-    private static final int DARK_BACKGROUND = 0xFF0F172A;
-
     private static final int DARK_CARD = 0xFF1E293B;
 
     private static final int DARK_TEXT = 0xFFF8FAFC;
@@ -118,11 +116,11 @@ public final class AccountsActivity extends Activity {
 
     private static final int DARK_ACCENT = 0xFF60A5FA;
 
+    private static final int DARK_BUTTON_TEXT = 0xFF0F172A;
+
     private static final int DARK_DANGER = 0xFFF87171;
 
     private static final int DARK_BORDER = 0xFF334155;
-
-    private static final int LIGHT_BACKGROUND = 0xFFF1F5F9;
 
     private static final int LIGHT_CARD = 0xFFFFFFFF;
 
@@ -176,7 +174,6 @@ public final class AccountsActivity extends Activity {
         }
         super.onCreate(savedInstanceState);
         this.dark = NightMode.isActive(this);
-        final int backgroundColor = (this.dark) ? DARK_BACKGROUND : LIGHT_BACKGROUND;
         this.cardColor = (this.dark) ? DARK_CARD : LIGHT_CARD;
         this.textColor = (this.dark) ? DARK_TEXT : LIGHT_TEXT;
         this.mutedColor = (this.dark) ? DARK_MUTED : LIGHT_MUTED;
@@ -198,7 +195,7 @@ public final class AccountsActivity extends Activity {
         add.setLayoutParams(addParams);
 
         final View screen = new AccountsScreen(this, header, this.scroll, add).createContent();
-        screen.setBackgroundColor(backgroundColor);
+        screen.setBackgroundResource(appBackground());
         screen.setPadding(0, systemBarHeight("status_bar_height", STATUS_BAR_FALLBACK_DP), 0,
                 systemBarHeight("navigation_bar_height", 0));
         setContentView(screen);
@@ -508,7 +505,7 @@ public final class AccountsActivity extends Activity {
         final Button button = new Button(this);
         button.setText(label);
         button.setAllCaps(false);
-        button.setTextColor((this.dark) ? DARK_BACKGROUND : LIGHT_CARD);
+        button.setTextColor((this.dark) ? DARK_BUTTON_TEXT : LIGHT_CARD);
         button.setTextSize(TypedValue.COMPLEX_UNIT_SP, TITLE_SP);
         button.setTypeface(Typeface.DEFAULT_BOLD);
         button.setStateListAnimator(null);
@@ -639,6 +636,10 @@ public final class AccountsActivity extends Activity {
     }
 
     static int appTheme() {
+        return 0;
+    }
+
+    static int appBackground() {
         return 0;
     }
 
