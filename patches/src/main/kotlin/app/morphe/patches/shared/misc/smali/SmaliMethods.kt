@@ -203,6 +203,18 @@ internal fun MutableClass.replaceMethod(original: Method, registers: Int, smali:
     )
 }
 
+internal fun MutableClass.replaceArrayStub(name: String, elementType: String, width: Int, literals: List<String>) =
+    replaceStub(name, 1, buildString {
+        appendLine("const/16 v0, ${literals.size}")
+        appendLine("new-array v0, v0, [$elementType")
+        appendLine("fill-array-data v0, :values")
+        appendLine("return-object v0")
+        appendLine(":values")
+        appendLine(".array-data $width")
+        literals.forEach { appendLine(it) }
+        appendLine(".end array-data")
+    })
+
 internal fun MutableClass.makePublic() {
     accessFlags = accessFlags or AccessFlags.PUBLIC.value
 }
