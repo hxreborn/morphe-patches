@@ -138,7 +138,7 @@ internal fun onboardingLaunchCoroutineFingerprint() = Fingerprint(
 )
 
 internal object UpgradeDialogCreateFingerprint : Fingerprint(
-    definingClass = "/UpgradeDialogActivityV2;",
+    definingClass = "Lcom/protonvpn/android/ui/planupgrade/comparison_table/UpgradeDialogActivity",
     name = "onCreate",
     returnType = "V",
     parameters = listOf("Landroid/os/Bundle;"),
