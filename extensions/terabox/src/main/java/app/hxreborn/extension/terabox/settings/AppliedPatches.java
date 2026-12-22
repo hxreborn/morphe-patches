@@ -49,8 +49,8 @@ public final class AppliedPatches {
         return Arrays.asList(cloneAppName(), downloadAiFilesName(), fixGoogleLoginName(), fixTransfersOverVpnName(),
                 gmsCoreSupportName(), hideAdsName(), hideConsentFormName(), hideHomeShortcutsName(),
                 hideNavigationButtonsName(), hidePendingBackupCardName(), hidePromotionsName(),
-                hideVideoRecommendationsName(), removeRecentPanelName(), showBackupCountName(),
-                sortByOriginalDateName(), startPageName(), unlockPremiumName());
+                hideVideoRecommendationsName(), multiLineFileNamesName(), removeRecentPanelName(),
+                showBackupCountName(), sortByOriginalDateName(), startPageName(), unlockPremiumName());
     }
 
     private static String metadata(String key, boolean description) {
@@ -151,6 +151,10 @@ public final class AppliedPatches {
 
     public static String hideVideoRecommendationsDescription() {
         return description("hideVideoRecommendations");
+    }
+
+    public static String multiLineFileNamesName() {
+        return name("multiLineFileNames");
     }
 
     public static boolean removeRecentPanel() {
