@@ -50,7 +50,15 @@ final class WebsiteFiles {
 
     private static final int RETENTION = 512;
 
-    private static final int TIMEOUT_MS = 10000;
+    private static final int CONNECT_TIMEOUT_MS = 3000;
+
+    private static final int PAGE_CHECK_READ_TIMEOUT_MS = 3000;
+
+    private static final int PLAY_READ_TIMEOUT_MS = 10000;
+
+    private static final String FALLBACK_SITE = "https://moviebox01.com";
+
+    private static final String FALLBACK_PLAY_ORIGIN = "https://h5-api.aoneroom.com";
 
     private static final String FILE_NAME_PREFIX = "web";
 
@@ -66,18 +74,28 @@ final class WebsiteFiles {
 
     private final MobileApi api;
 
+    private final String fallbackSite;
+
+    private final String fallbackPlayOrigin;
+
     private volatile boolean served = true;
 
     private final Map<String, String> detailUrls = new LruMap<>(RETENTION);
 
-    private final Map<String, FutureTask<String>> currentPages = new LruMap<>(RETENTION);
+    private final Map<String, FutureTask<WebsitePage>> currentPages = new LruMap<>(RETENTION);
 
     private final Map<String, WebsiteFile> files = new LruMap<>(RETENTION);
 
     private final Map<String, List<JSONObject>> streamsByEpisode = new LruMap<>(RETENTION);
 
     WebsiteFiles(MobileApi api) {
+        this(api, FALLBACK_SITE, FALLBACK_PLAY_ORIGIN);
+    }
+
+    WebsiteFiles(MobileApi api, String fallbackSite, String fallbackPlayOrigin) {
         this.api = api;
+        this.fallbackSite = fallbackSite;
+        this.fallbackPlayOrigin = fallbackPlayOrigin;
     }
 
     void stopServing() {
@@ -102,10 +120,40 @@ final class WebsiteFiles {
         if (listedUrl.isEmpty()) {
             return Collections.emptyList();
         }
-        String detailUrl = currentPageOf(subjectId, listedUrl);
+        String key = SignedResource.key(subjectId, season, episode);
+        WebsitePage page = currentPageOf(subjectId, listedUrl);
+        if (page.answered) {
+            try {
+                return fetchStreamsFrom(originOf(page.url), page.url, subjectId, season, episode);
+            } catch (IOException | JSONException ex) {
+                Logs.warn("website streams of " + key + " not read from the site", ex);
+                return fetchStreamsFrom(this.fallbackPlayOrigin, page.url, subjectId, season, episode);
+            }
+        }
+        String fallbackPage = page.url.equals(listedUrl) ? this.fallbackSite + Uri.parse(listedUrl).getEncodedPath()
+                : page.url;
+        try {
+            List<JSONObject> streams = fetchStreamsFrom(this.fallbackPlayOrigin, fallbackPage, subjectId, season,
+                    episode);
+            if (!streams.isEmpty()) {
+                return streams;
+            }
+        } catch (IOException | JSONException ex) {
+            Logs.warn("website streams of " + key + " not read from the fallback server", ex);
+        }
+        return fetchStreamsFrom(originOf(listedUrl), listedUrl, subjectId, season, episode);
+    }
+
+    private static String originOf(String pageUrl) {
+        Uri page = Uri.parse(pageUrl);
+        return page.getScheme() + "://" + page.getAuthority();
+    }
+
+    private List<JSONObject> fetchStreamsFrom(String origin, String detailUrl, String subjectId, int season,
+            int episode) throws IOException, JSONException {
         Uri detail = Uri.parse(detailUrl);
-        String playUrl = detail.getScheme() + "://" + detail.getAuthority() + "/" + Endpoints.WEBSITE_PLAY
-                + "?subjectId=" + subjectId + "&se=" + season + "&ep=" + episode;
+        String playUrl = origin + "/" + Endpoints.WEBSITE_PLAY + "?subjectId=" + subjectId + "&se=" + season + "&ep="
+                + episode;
         String key = SignedResource.key(subjectId, season, episode);
         JSONObject play = new JSONObject(fetchPlay(key, playUrl, detailUrl, detail.getHost()));
         JSONObject data = play.optJSONObject("data");
@@ -190,8 +238,8 @@ final class WebsiteFiles {
         return detailUrl;
     }
 
-    private String currentPageOf(String subjectId, String listedUrl) {
-        FutureTask<String> lookup;
+    private WebsitePage currentPageOf(String subjectId, String listedUrl) {
+        FutureTask<WebsitePage> lookup;
         synchronized (this.currentPages) {
             lookup = this.currentPages.get(subjectId);
             if (lookup == null) {
@@ -200,29 +248,27 @@ final class WebsiteFiles {
             }
         }
         lookup.run();
-        String current;
+        WebsitePage page = new WebsitePage(listedUrl, false);
         try {
-            current = lookup.get();
+            page = lookup.get();
         } catch (ExecutionException ex) {
             Logs.warn("website page of " + subjectId + " not checked for a move", ex.getCause());
-            current = null;
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
-            current = null;
         }
-        if (current != null) {
-            return current;
-        }
-        synchronized (this.currentPages) {
-            if (this.currentPages.get(subjectId) == lookup) {
-                this.currentPages.remove(subjectId);
+        if (!page.answered) {
+            synchronized (this.currentPages) {
+                if (this.currentPages.get(subjectId) == lookup) {
+                    this.currentPages.remove(subjectId);
+                }
             }
         }
-        return listedUrl;
+        return page;
     }
 
-    private static String followMoves(String subjectId, String listedUrl) {
+    private static WebsitePage followMoves(String subjectId, String listedUrl) {
         String current = listedUrl;
+        boolean answered = true;
         try {
             for (int moves = 0; moves < MAX_PAGE_MOVES; moves++) {
                 String moved = movedAddressOf(current);
@@ -233,21 +279,21 @@ final class WebsiteFiles {
             }
         } catch (IOException ex) {
             Logs.warn("website page of " + subjectId + " not checked for a move", ex);
-            return null;
+            answered = false;
         }
         if (!current.equals(listedUrl)) {
             Log.i(Logs.TAG, "website page of " + subjectId + " moved from " + Uri.parse(listedUrl).getHost() + " to "
                     + Uri.parse(current).getHost());
         }
-        return current;
+        return new WebsitePage(current, answered);
     }
 
     private static String movedAddressOf(String pageUrl) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(pageUrl).openConnection();
         connection.setInstanceFollowRedirects(false);
         connection.setRequestMethod("HEAD");
-        connection.setConnectTimeout(TIMEOUT_MS);
-        connection.setReadTimeout(TIMEOUT_MS);
+        connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
+        connection.setReadTimeout(PAGE_CHECK_READ_TIMEOUT_MS);
         try {
             int code = connection.getResponseCode();
             String location = connection.getHeaderField("Location");
@@ -283,8 +329,8 @@ final class WebsiteFiles {
 
     private static String fetchPlay(String key, String url, String referer, String refererHost) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
-        connection.setConnectTimeout(TIMEOUT_MS);
-        connection.setReadTimeout(TIMEOUT_MS);
+        connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
+        connection.setReadTimeout(PLAY_READ_TIMEOUT_MS);
         connection.setRequestProperty("Accept", "application/json");
         connection.setRequestProperty("Referer", referer);
         try {

@@ -117,6 +117,7 @@ hx/source/SignedResource
 hx/source/UserUploads
 hx/source/WebsiteFile
 hx/source/WebsiteFiles
+hx/source/WebsitePage
 hx/source/WithoutCookies
 hx/tabs/HomeTabs
 hx/util/Logs
