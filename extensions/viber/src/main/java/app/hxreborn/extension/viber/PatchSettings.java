@@ -195,6 +195,10 @@ public final class PatchSettings {
         return snoozeChatsForever() ? NO_SNOOZE_END_TIME : endTime;
     }
 
+    public static boolean muteReactionSound() {
+        return AppliedPatches.muteReactionSound() && isEnabled(PatchSetting.MUTE_REACTION_SOUND.key);
+    }
+
     public static boolean disappearingMediaPrivacy() {
         return AppliedPatches.disappearingMediaPrivacy() && isEnabled(PatchSetting.DISAPPEARING_MEDIA_PRIVACY.key);
     }

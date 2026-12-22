@@ -29,11 +29,11 @@ public final class AppliedPatches {
             "removeChatPayments", "removeDeletedMessageNotices", "keepDeletedMessages", "hideImageRemix", "hideAds",
             "hidePromotions", "hideMoreItems", "hideNavigationButtons", "startFolder", "unfiledChats",
             "hideFolderedGroups", "raiseFolderLimit", "disappearingMediaPrivacy", "saveDisappearingMedia",
-            "filterBusinessChats", "ignoreAccentsInContactSearch", "snoozeChatsForever", "removeOnlineStatusLimit",
-            "disableAnalytics", "disableUpdatePrompts", "linkAsSecondaryDevice", "spoofSignature", "gmsCoreSupport",
-            "explainDriveErrors", "unlockViberPlus", "hidePolishMessage", "hideViberDating", "removeCallerIdPrompts",
-            "removeLockedPlusItems", "floatingNavigationBar", "keepEditHistory", "fixDraftChatTime",
-            "showWhoCalledInGroups", "chatBackupToFile", "compactChatGptReplies",
+            "filterBusinessChats", "ignoreAccentsInContactSearch", "snoozeChatsForever", "muteReactionSound",
+            "removeOnlineStatusLimit", "disableAnalytics", "disableUpdatePrompts", "linkAsSecondaryDevice",
+            "spoofSignature", "gmsCoreSupport", "explainDriveErrors", "unlockViberPlus", "hidePolishMessage",
+            "hideViberDating", "removeCallerIdPrompts", "removeLockedPlusItems", "floatingNavigationBar",
+            "keepEditHistory", "fixDraftChatTime", "showWhoCalledInGroups", "chatBackupToFile", "compactChatGptReplies",
             "sendAnyFileType", "cloneApp");
 
     private AppliedPatches() {
@@ -233,6 +233,18 @@ public final class AppliedPatches {
 
     public static String snoozeChatsForeverDescription() {
         return description("snoozeChatsForever");
+    }
+
+    public static boolean muteReactionSound() {
+        return isApplied("muteReactionSound");
+    }
+
+    public static String muteReactionSoundName() {
+        return name("muteReactionSound");
+    }
+
+    public static String muteReactionSoundDescription() {
+        return description("muteReactionSound");
     }
 
     public static boolean removeOnlineStatusLimit() {

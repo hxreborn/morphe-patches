@@ -106,11 +106,12 @@ public final class PatchesSettingsActivityTest {
                 "Keep deleted messages", "Keep edit history", "Chat backup to file", "Hide image remix",
                 "Remove typing privacy banner", "Remove list gaps", "Disable AI features", "Compact ChatGPT replies",
                 "Injected disappearing media title", "Injected business name", "Ignore accents in contact search",
-                "Snooze chats forever", "Injected folder title", "Injected foldered groups title",
-                "Injected start folder title", "Injected folder limit title", "Hide ads", "Injected promotions title",
-                "Hide navigation buttons", "Floating navigation bar", "Hide More screen items",
-                "Injected online status title", "Injected media privacy title", "Disable analytics",
-                "Injected secondary device title", PLUS_TITLE), titles);
+                "Snooze chats forever", "Mute reaction sound", "Injected folder title",
+                "Injected foldered groups title", "Injected start folder title", "Injected folder limit title",
+                "Hide ads", "Injected promotions title", "Hide navigation buttons",
+                "Floating navigation bar", "Hide More screen items", "Injected online status title",
+                "Injected media privacy title", "Disable analytics", "Injected secondary device title",
+                PLUS_TITLE), titles);
     }
 
     @Test
@@ -976,6 +977,21 @@ public final class PatchesSettingsActivityTest {
         @Implementation
         protected static String snoozeChatsForeverDescription() {
             return "Injected snoozeChatsForever description.";
+        }
+
+        @Implementation
+        protected static boolean muteReactionSound() {
+            return true;
+        }
+
+        @Implementation
+        protected static String muteReactionSoundName() {
+            return "Mute reaction sound";
+        }
+
+        @Implementation
+        protected static String muteReactionSoundDescription() {
+            return "Injected muteReactionSound description.";
         }
 
         @Implementation

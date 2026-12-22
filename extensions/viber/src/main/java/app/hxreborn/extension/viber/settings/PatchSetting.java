@@ -43,6 +43,7 @@ public enum PatchSetting {
     FILTER_BUSINESS_CHATS("Chats", "filterBusinessChats", RestartPolicy.REQUIRED),
     IGNORE_ACCENTS_IN_CONTACT_SEARCH("Chats", "ignoreAccentsInContactSearch", RestartPolicy.LIVE),
     SNOOZE_CHATS_FOREVER("Chats", "snoozeChatsForever", RestartPolicy.LIVE),
+    MUTE_REACTION_SOUND("Chats", "muteReactionSound", RestartPolicy.LIVE),
     UNFILED_CHATS("Folders", "unfiledChats", RestartPolicy.REQUIRED),
     HIDE_FOLDERED_GROUPS("Folders", "hideFolderedGroups", RestartPolicy.REQUIRED),
     START_FOLDER("Folders", "startFolder", RestartPolicy.REQUIRED, true),
@@ -102,6 +103,7 @@ public enum PatchSetting {
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChatsName();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearchName();
             case SNOOZE_CHATS_FOREVER -> AppliedPatches.snoozeChatsForeverName();
+            case MUTE_REACTION_SOUND -> AppliedPatches.muteReactionSoundName();
             case REMOVE_ONLINE_STATUS_LIMIT -> AppliedPatches.removeOnlineStatusLimitName();
             case DISABLE_ANALYTICS -> AppliedPatches.disableAnalyticsName();
             case LINK_AS_SECONDARY_DEVICE -> AppliedPatches.linkAsSecondaryDeviceName();
@@ -140,6 +142,7 @@ public enum PatchSetting {
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChatsDescription();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearchDescription();
             case SNOOZE_CHATS_FOREVER -> AppliedPatches.snoozeChatsForeverDescription();
+            case MUTE_REACTION_SOUND -> AppliedPatches.muteReactionSoundDescription();
             case START_FOLDER -> AppliedPatches.startFolderDescription();
             case UNFILED_CHATS -> AppliedPatches.unfiledChatsDescription();
             case HIDE_FOLDERED_GROUPS -> AppliedPatches.hideFolderedGroupsDescription();
@@ -182,6 +185,7 @@ public enum PatchSetting {
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChats();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearch();
             case SNOOZE_CHATS_FOREVER -> AppliedPatches.snoozeChatsForever();
+            case MUTE_REACTION_SOUND -> AppliedPatches.muteReactionSound();
             case REMOVE_ONLINE_STATUS_LIMIT -> AppliedPatches.removeOnlineStatusLimit();
             case DISABLE_ANALYTICS -> AppliedPatches.disableAnalytics();
             case LINK_AS_SECONDARY_DEVICE -> AppliedPatches.linkAsSecondaryDevice();
