@@ -307,6 +307,16 @@ public final class PatchedBuild {
             return "GmsCore support";
         }
 
+        @Implementation
+        public static boolean keepListPosition() {
+            return true;
+        }
+
+        @Implementation
+        public static String keepListPositionName() {
+            return "Keep list position";
+        }
+
     }
 
     @Implements(PassSettings.class)

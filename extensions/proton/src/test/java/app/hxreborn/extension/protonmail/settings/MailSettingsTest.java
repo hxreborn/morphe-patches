@@ -78,8 +78,17 @@ public final class MailSettingsTest {
     public void patchedBuildListsTheMailPatchesInDisplayOrder() {
         assertEquals(Arrays.asList("Remove 'Sent from' signature", "Remove free accounts limit",
                 "Scheduled Trash and Spam deletion", "Unlock custom time picker", "Swipe to switch accounts",
-                "Per-account notifications", "GmsCore support"),
+                "Per-account notifications", "GmsCore support", "Keep list position"),
                 new ArrayList<>(new MailSettings().appliedPatchIcons().keySet()));
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Mail.class })
+    public void patchedBuildAddsTheListPositionRow() {
+        this.screen.rowsFrom(new MailSettings(), "general");
+
+        assertEquals(Collections.singletonList("Keep list position"), this.screen.titles());
+        assertEquals(Collections.singletonList(PatchesIcons.SWIPE_VERTICAL), this.screen.icons());
     }
 
     @Test
