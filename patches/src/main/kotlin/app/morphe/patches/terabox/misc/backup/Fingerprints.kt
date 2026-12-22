@@ -18,7 +18,10 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
-private const val COMPACT_TITLE_STATE_WINDOW = 2
+private const val TITLE_STATE_WINDOW = 4
+
+private fun composable(name: String) =
+    string("com.dubox.drive.photo.collection.components.$name (BackupModuleContent.kt:", STARTS_WITH)
 
 internal object BackupProviderFingerprint : Fingerprint(
     strings = listOf("state = 106 AND extra_info IN ("),
@@ -44,14 +47,20 @@ internal fun pendingBackupCountFingerprint(stateType: String) = Fingerprint(
 )
 
 internal object CompactTitleFingerprint : Fingerprint(
-    filters = listOf(string("com.dubox.drive.photo.collection.components.compactTitle (BackupModuleContent.kt:", STARTS_WITH)),
+    filters = listOf(composable("compactTitle")),
 )
 
-internal fun compactBackupModuleFingerprint(stateType: String, titleMethod: String, displayStateType: String) = Fingerprint(
+internal object ExpandedTitleFingerprint : Fingerprint(
+    classFingerprint = CompactTitleFingerprint,
+    filters = listOf(composable("expandedTitle")),
+)
+
+internal fun backupModuleFingerprint(module: String, stateType: String, titleMethod: String, displayStateType: String) = Fingerprint(
+    classFingerprint = CompactTitleFingerprint,
     filters = listOf(
-        string("com.dubox.drive.photo.collection.components.CompactBackupModule (BackupModuleContent.kt:", STARTS_WITH),
+        composable(module),
         methodCall(definingClass = stateType, returnType = displayStateType),
-        methodCall(titleMethod, location = MatchAfterWithin(COMPACT_TITLE_STATE_WINDOW)),
+        methodCall(titleMethod, location = MatchAfterWithin(TITLE_STATE_WINDOW)),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
     ),
 )

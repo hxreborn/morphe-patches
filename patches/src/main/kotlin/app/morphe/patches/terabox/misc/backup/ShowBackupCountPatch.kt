@@ -17,12 +17,12 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.smali.argumentRegister
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.terabox.misc.settings.markPatchApplied
 import app.morphe.patches.terabox.misc.settings.patchesSettingsPatch
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
@@ -65,7 +65,7 @@ val showBackupCountPatch: Patch = patch(
         }
         homeQuery.classDef.methods.add(homePendingQuery)
         val (queryCall) = homeQuery.instructionMatches
-        val receiver = (queryCall.instruction as FiveRegisterInstruction).registerC
+        val receiver = queryCall.instruction.argumentRegister(0)
         homePendingQuery.replaceInstruction(queryCall.index, "invoke-virtual { v$receiver }, ${descriptor(pendingQuery)}")
         mutableClassDefBy(EXTENSION_CLASS).replaceStub(
             "queryPendingFiles",
@@ -78,7 +78,7 @@ val showBackupCountPatch: Patch = patch(
         )
         homeBackupCountDispatchFingerprint(monitorType).matchAll(2..2).forEach { match ->
             val (_, _, backupCount) = match.instructionMatches
-            val register = (backupCount.instruction as FiveRegisterInstruction).registerC
+            val register = backupCount.instruction.argumentRegister(0)
             match.method.addInstructions(
                 backupCount.index,
                 """
@@ -90,28 +90,31 @@ val showBackupCountPatch: Patch = patch(
         val stateType = BackupUiStateFingerprint.match().classDef.type
         val pendingCount = descriptor(pendingBackupCountFingerprint(stateType).method)
         val compactTitle = CompactTitleFingerprint.method
-        compactBackupModuleFingerprint(stateType, descriptor(compactTitle), compactTitle.parameterTypes.first().toString())
-            .match().apply {
+        val displayStateType = compactTitle.parameterTypes.first().toString()
+        mapOf(
+            "CompactBackupModule" to compactTitle,
+            "ExpandedBackupModule" to ExpandedTitleFingerprint.method,
+        ).forEach { (module, title) ->
+            backupModuleFingerprint(module, stateType, descriptor(title), displayStateType).match().apply {
                 val (_, stateRead, _, titleRead) = instructionMatches
-                val stateRegister = (stateRead.instruction as FiveRegisterInstruction).registerC
+                val stateRegister = stateRead.instruction.argumentRegister(0)
                 val titleRegister = (titleRead.instruction as OneRegisterInstruction).registerA
-                method.apply {
-                    addInstructions(
-                        titleRead.index + 1,
-                        """
-                            invoke-virtual { v$stateRegister }, $pendingCount
-                            move-result t0
-                            invoke-static { v$titleRegister, t0 }, $EXTENSION_CLASS->withRemaining(Ljava/lang/String;I)Ljava/lang/String;
-                            move-result-object v$titleRegister
-                        """,
-                    )
-                }
+                method.addInstructions(
+                    titleRead.index + 1,
+                    """
+                        invoke-virtual { v$stateRegister }, $pendingCount
+                        move-result t0
+                        invoke-static { v$titleRegister, t0 }, $EXTENSION_CLASS->withRemaining(Ljava/lang/String;I)Ljava/lang/String;
+                        move-result-object v$titleRegister
+                    """,
+                )
             }
+        }
         val nativeTitle = nativeBackupTitleFingerprint(stateType).match()
         nativeTitle.apply {
             val (stateCast, titleWrite) = instructionMatches
             val stateRegister = (stateCast.instruction as OneRegisterInstruction).registerA
-            val titleRegister = (titleWrite.instruction as FiveRegisterInstruction).registerD
+            val titleRegister = titleWrite.instruction.argumentRegister(1)
             method.apply {
                 addInstructions(
                     titleWrite.index,
@@ -127,9 +130,9 @@ val showBackupCountPatch: Patch = patch(
                 )
             }
         }
-        renderBackupTitleFingerprint(nativeTitle.classDef.type, descriptor(nativeTitle.method), stateType, compactTitle.parameterTypes.first().toString()).match().apply {
+        renderBackupTitleFingerprint(nativeTitle.classDef.type, descriptor(nativeTitle.method), stateType, displayStateType).match().apply {
             val (_, stateRead, cachedStatus, _) = instructionMatches
-            val stateRegister = (stateRead.instruction as FiveRegisterInstruction).registerC
+            val stateRegister = stateRead.instruction.argumentRegister(0)
             val statusField = cachedStatus.instruction.getReference<FieldReference>()!!
             method.apply {
                 addInstructions(
