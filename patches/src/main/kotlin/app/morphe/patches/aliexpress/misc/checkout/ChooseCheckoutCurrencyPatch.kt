@@ -13,24 +13,27 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.aliexpress.misc.settings.markPatchApplied
 import app.morphe.patches.aliexpress.misc.signin.spoofSignaturePatch
+import app.morphe.patches.all.misc.resources.addAppResources
+import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.extension.aliexpressPayInUsdAtCheckoutExtensionPatch
+import app.morphe.patches.shared.misc.extension.aliexpressChooseCheckoutCurrencyExtensionPatch
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/aliexpress/checkout/CheckoutCurrency;"
 private const val CHECKOUT_REQUEST_INTERFACE = "Lapp/hxreborn/extension/aliexpress/checkout/CheckoutRequest;"
 
 @Suppress("unused")
-val payInUsdAtCheckoutPatch: Patch = patch(
-    name = "Pay in USD at checkout",
-    description = "Sends checkout and payment requests in US dollars and keeps the rest of the app " +
-        "in your currency. Starts after you turn it on in the Patches menu.",
+val chooseCheckoutCurrencyPatch: Patch = patch(
+    name = "Choose checkout currency",
+    description = "Sends checkout and payment requests in the currency you pick and keeps the rest " +
+        "of the app in yours. Starts after you pick one in the Patches menu.",
     default = false,
 ) {
-    dependsOn(aliexpressPayInUsdAtCheckoutExtensionPatch, spoofSignaturePatch)
+    dependsOn(aliexpressChooseCheckoutCurrencyExtensionPatch, spoofSignaturePatch, addResourcesPatch)
     compatibleWith(AppCompatibilities.ALIEXPRESS)
 
     execute {
-        markPatchApplied("payInUsdAtCheckout", payInUsdAtCheckoutPatch)
+        addAppResources("aliexpress")
+        markPatchApplied("chooseCheckoutCurrency", chooseCheckoutCurrencyPatch)
         MtopRequestGetApiNameFingerprint.classDef.addPatchInterface(
             CHECKOUT_REQUEST_INTERFACE,
             "patch_getApiName",

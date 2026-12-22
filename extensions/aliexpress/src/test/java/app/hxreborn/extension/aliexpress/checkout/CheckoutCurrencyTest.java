@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.aliexpress.checkout;
 
+import java.util.List;
+
 import android.content.Context;
 
 import org.junit.After;
@@ -32,7 +34,6 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
-import app.hxreborn.extension.aliexpress.settings.AppliedPatches;
 import app.hxreborn.extension.aliexpress.settings.FakeHostStyle;
 
 @RunWith(RobolectricTestRunner.class)
@@ -65,7 +66,7 @@ public class CheckoutCurrencyTest {
     }
 
     private static String rewrite(String apiName, String body) {
-        PatchSettings.setEnabled(AppliedPatches.PAY_IN_USD_AT_CHECKOUT, true);
+        PatchSettings.setCheckoutCurrency("USD");
         return CheckoutCurrency.rewriteRequestData(() -> apiName, body);
     }
 
@@ -109,17 +110,75 @@ public class CheckoutCurrencyTest {
     }
 
     @Test
-    public void stayOffUntilTurnedOn() {
-        Assert.assertFalse(PatchSettings.isEnabled(AppliedPatches.PAY_IN_USD_AT_CHECKOUT));
-        CheckoutRequest renderOrder = () -> RENDER_ORDER;
-        Assert.assertEquals(EUR_BODY, CheckoutCurrency.rewriteRequestData(renderOrder, EUR_BODY));
+    public void keepTheAppCurrencyUntilOneIsPicked() {
+        Assert.assertEquals(EUR_BODY, CheckoutCurrency.rewriteRequestData(() -> RENDER_ORDER, EUR_BODY));
 
-        PatchSettings.setEnabled(AppliedPatches.PAY_IN_USD_AT_CHECKOUT, true);
-        Assert.assertEquals(USD_BODY, CheckoutCurrency.rewriteRequestData(renderOrder, EUR_BODY));
-        Assert.assertEquals(EUR_BODY, CheckoutCurrency.rewriteRequestData(() -> CART_RENDER, EUR_BODY));
+        PatchSettings.setCheckoutCurrency("USD");
+        Assert.assertEquals(USD_BODY, CheckoutCurrency.rewriteRequestData(() -> RENDER_ORDER, EUR_BODY));
 
-        PatchSettings.setEnabled(AppliedPatches.PAY_IN_USD_AT_CHECKOUT, false);
-        Assert.assertEquals(EUR_BODY, CheckoutCurrency.rewriteRequestData(renderOrder, EUR_BODY));
+        PatchSettings.setCheckoutCurrency(PatchSettings.APP_CURRENCY);
+        Assert.assertEquals(EUR_BODY, CheckoutCurrency.rewriteRequestData(() -> RENDER_ORDER, EUR_BODY));
+    }
+
+    @Test
+    public void sendEveryOfferedCurrency() {
+        for (String currency : List.of("EUR", "GBP", "JPY", "PLN", "SEK", "USD")) {
+            PatchSettings.setCheckoutCurrency(currency);
+
+            Assert.assertEquals(USD_BODY.replace("USD", currency),
+                    CheckoutCurrency.rewriteRequestData(() -> RENDER_ORDER, USD_BODY));
+        }
+    }
+
+    @Test
+    public void ignoreAStoredCurrencyThatIsNotOffered() {
+        PatchSettings.setCheckoutCurrency("AUD");
+
+        Assert.assertEquals(EUR_BODY, CheckoutCurrency.rewriteRequestData(() -> RENDER_ORDER, EUR_BODY));
+    }
+
+    @Test
+    public void keepPayingInUsdAfterUpdatingFromTheUsdSwitch() {
+        savePayInUsdSwitch(true);
+
+        Assert.assertEquals("USD", PatchSettings.checkoutCurrency());
+        Assert.assertEquals(USD_BODY, CheckoutCurrency.rewriteRequestData(() -> RENDER_ORDER, EUR_BODY));
+    }
+
+    @Test
+    public void keepTheAppCurrencyAfterUpdatingWithTheUsdSwitchOff() {
+        savePayInUsdSwitch(false);
+
+        Assert.assertEquals(PatchSettings.APP_CURRENCY, PatchSettings.checkoutCurrency());
+    }
+
+    @Test
+    public void replaceTheUsdSwitchWithALaterPick() {
+        savePayInUsdSwitch(true);
+
+        PatchSettings.setCheckoutCurrency("GBP");
+        Assert.assertEquals("GBP", PatchSettings.checkoutCurrency());
+
+        PatchSettings.setCheckoutCurrency(PatchSettings.APP_CURRENCY);
+        Assert.assertEquals(PatchSettings.APP_CURRENCY, PatchSettings.checkoutCurrency());
+    }
+
+    @Test
+    public void resetReturnsToTheAppCurrency() {
+        savePayInUsdSwitch(true);
+        PatchSettings.setCheckoutCurrency("GBP");
+
+        PatchSettings.resetToDefaults();
+
+        Assert.assertEquals(PatchSettings.APP_CURRENCY, PatchSettings.checkoutCurrency());
+    }
+
+    private static void savePayInUsdSwitch(boolean enabled) {
+        RuntimeEnvironment.getApplication()
+            .getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean("Pay in USD at checkout", enabled)
+            .commit();
     }
 
 }

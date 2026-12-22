@@ -45,9 +45,9 @@ internal val aliexpressClaimGoGoMatchCheckInExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/aliexpress-claim-gogo-match-check-in.mpe")
 }
 
-internal val aliexpressPayInUsdAtCheckoutExtensionPatch = patch {
+internal val aliexpressChooseCheckoutCurrencyExtensionPatch = patch {
     dependsOn(aliexpressSettingsExtensionPatch)
-    extendWithLicensed("extensions/hxreborn/aliexpress-pay-in-usd-at-checkout.mpe")
+    extendWithLicensed("extensions/hxreborn/aliexpress-choose-checkout-currency.mpe")
 }
 
 internal val aliexpressEnableImageSavingExtensionPatch = patch {

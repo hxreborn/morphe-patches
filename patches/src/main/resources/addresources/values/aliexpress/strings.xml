@@ -7,4 +7,6 @@
   <string name="hx_aliexpress_tab_choice">Choice</string>
   <string name="hx_aliexpress_tab_cart">Cart</string>
   <string name="hx_aliexpress_tab_account">Account</string>
+  <string name="hx_aliexpress_checkout_currency_summary">Used only for checkout and payment</string>
+  <string name="hx_aliexpress_checkout_currency_app">App currency</string>
 </resources>

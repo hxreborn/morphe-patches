@@ -23,12 +23,9 @@ package app.hxreborn.extension.aliexpress.checkout;
 import java.util.List;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
-import app.hxreborn.extension.aliexpress.settings.AppliedPatches;
 
 @SuppressWarnings("unused")
 public final class CheckoutCurrency {
-
-    private static final String CHECKOUT_CURRENCY = "USD";
 
     private static final String CURRENCY_FIELD = "\"_currency\":\"";
 
@@ -39,24 +36,24 @@ public final class CheckoutCurrency {
     }
 
     public static String rewriteRequestData(CheckoutRequest request, String data) {
-        if (data == null || !isCheckoutApi(request.patch_getApiName())
-                || !PatchSettings.isEnabled(AppliedPatches.PAY_IN_USD_AT_CHECKOUT)) {
+        if (data == null || !isCheckoutApi(request.patch_getApiName())) {
             return data;
         }
-        return withCheckoutCurrency(data);
+        String currency = PatchSettings.checkoutCurrency();
+        return currency.isEmpty() ? data : withCheckoutCurrency(data, currency);
     }
 
-    private static String withCheckoutCurrency(String data) {
+    private static String withCheckoutCurrency(String data, String currency) {
         int field = data.indexOf(CURRENCY_FIELD);
         if (field < 0) {
             return data;
         }
         int start = field + CURRENCY_FIELD.length();
-        int end = start + CHECKOUT_CURRENCY.length();
+        int end = start + currency.length();
         if (end >= data.length() || data.charAt(end) != '"' || !isCurrencyCode(data, start, end)) {
             return data;
         }
-        return data.substring(0, start) + CHECKOUT_CURRENCY + data.substring(end);
+        return data.substring(0, start) + currency + data.substring(end);
     }
 
     private static boolean isCheckoutApi(String apiName) {
