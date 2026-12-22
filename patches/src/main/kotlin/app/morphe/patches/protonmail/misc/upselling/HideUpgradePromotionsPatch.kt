@@ -40,10 +40,11 @@ private val unhandledSidebarUpsellingPatch = patch {
                 .mapNotNull { resources.item(it) as? Element }
                 .filter { it.getAttribute("type") == ResourceType.STRING.value }
                 .map { it.getAttribute("name") }
-                .filter { it.startsWith(SIDEBAR_UPSELLING_LABEL_PREFIX) }
+                .filter { it.startsWith(SIDEBAR_LABEL_PREFIX) }
+                .filterNot { label -> SIDEBAR_NAVIGATION_LABEL_PREFIXES.any(label::startsWith) }
         }
 
-        val unhandled = declared - SIDEBAR_UPSELLING_LABELS.toSet()
+        val unhandled = declared - (SIDEBAR_UPSELLING_LABELS + GMAIL_CARD_LABELS).toSet()
 
         if (unhandled.isNotEmpty()) {
             throw PatchException("Unhandled sidebar upselling rows: ${unhandled.joinToString()}")
@@ -54,7 +55,7 @@ private val unhandledSidebarUpsellingPatch = patch {
 @Suppress("unused")
 val hideUpgradePromotionsPatch: Patch = patch(
     name = "Hide upgrade promotions",
-    description = "Hides upgrade buttons, sidebar promotions, upgrade banners and sale screens.",
+    description = "Hides upgrade buttons, sidebar promotions, upgrade banners and promotional screens.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_MAIL)
     dependsOn(protonUpgradePromotionRowsExtensionPatch)
@@ -74,6 +75,9 @@ val hideUpgradePromotionsPatch: Patch = patch(
         if (rows.isEmpty()) throw PatchException("No sidebar upselling rows matched")
 
         rows.forEach { it.returnVoidWhenUpsellingHidden() }
+
+        GmailCardFingerprint.method.returnVoidWhenUpsellingHidden()
+        skipGmailSpotlight()
 
         UpgradeUpsellingButtonFingerprint.matchAll(UPGRADE_BUTTON_COUNT..UPGRADE_BUTTON_COUNT).forEach {
             it.method.returnVoidWhenUpsellingHidden()
