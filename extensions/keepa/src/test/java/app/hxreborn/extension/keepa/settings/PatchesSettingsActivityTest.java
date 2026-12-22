@@ -56,7 +56,7 @@ public final class PatchesSettingsActivityTest {
 
     private static final Map<String, String> PATCH_NAMES = Map.of("amoledTheme", "AMOLED dark theme", "offerCounts",
             "Show offer counts", "priceIncrease", "Unlock price increase tracking", "disableTracking",
-            "Disable tracking", "multipleAccounts", "Multiple accounts");
+            "Disable tracking", "multipleAccounts", "Multiple accounts", "wishlistSync", "Amazon wishlist sync");
 
     private static Set<String> applied = PATCH_NAMES.keySet();
 
@@ -70,8 +70,8 @@ public final class PatchesSettingsActivityTest {
     public void showsEveryRowWhenEveryPatchIsApplied() {
         List<String> texts = ViewTexts.texts(activity());
 
-        assertTrue(texts.containsAll(List.of("Accounts", "Appearance", "AMOLED dark theme", "Products",
-                "Show offer counts", "Unlock price increase tracking", "Reset to defaults")));
+        assertTrue(texts.containsAll(List.of("Accounts", "Amazon wishlist", "Appearance", "AMOLED dark theme",
+                "Products", "Show offer counts", "Unlock price increase tracking", "Reset to defaults")));
         assertFalse(texts.contains("Disable tracking"));
     }
 
@@ -86,6 +86,7 @@ public final class PatchesSettingsActivityTest {
         // then
         assertTrue(texts.containsAll(List.of("Products", "Show offer counts")));
         assertFalse(texts.contains("Accounts"));
+        assertFalse(texts.contains("Amazon wishlist"));
         assertFalse(texts.contains("Appearance"));
         assertFalse(texts.contains("Unlock price increase tracking"));
     }
@@ -93,6 +94,20 @@ public final class PatchesSettingsActivityTest {
     @Test
     public void listsPatchesWithoutASwitchAsApplied() {
         assertEquals(Set.copyOf(PATCH_NAMES.values()), activity().appliedPatchNames());
+    }
+
+    @Test
+    public void wishlistRowOpensTheWishlistScreen() {
+        // given
+        applied = Set.of("wishlistSync");
+        PatchesSettingsActivity activity = activity();
+
+        // when
+        row(activity.findViewById(android.R.id.content), "Amazon wishlist").performClick();
+
+        // then
+        Intent started = Shadows.shadowOf(activity).getNextStartedActivityForResult().intent;
+        assertEquals("app.hxreborn.extension.keepa.wishlist.WishlistActivity", started.getComponent().getClassName());
     }
 
     @Test

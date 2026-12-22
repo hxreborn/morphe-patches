@@ -25,7 +25,7 @@ import app.morphe.patches.shared.misc.hostedcomponents.licenseCheckActivityHost
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.extension.keepaMultipleAccountsExtensionPatch
-import app.morphe.patches.shared.misc.extension.openBundledResource
+import app.morphe.patches.shared.misc.extension.readBundledText
 import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
 
 private const val ACCOUNTS_ACTIVITY_CLASS = "app.hxreborn.extension.keepa.accounts.AccountsActivity"
@@ -53,7 +53,7 @@ val multipleAccountsPatch: Patch = patch(
         mutableClassDefBy(ACCOUNTS_ACTIVITY_TYPE).apply {
             replaceResourceIdStubs(ResourceType.STYLE, mapOf("appTheme" to ACCOUNTS_ACTIVITY_THEME_NAME))
         }
-        val runtime = openBundledResource("keepa/accounts.js").bufferedReader().use { it.readText() }
+        val runtime = readBundledText("keepa/accounts.js")
 
         val bundle = resourceFile(BUNDLE)
         val settings = resourceFile(SETTINGS_CHUNK)

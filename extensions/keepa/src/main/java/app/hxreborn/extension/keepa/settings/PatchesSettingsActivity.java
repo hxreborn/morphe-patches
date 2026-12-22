@@ -43,9 +43,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
-    private static final int ACCOUNTS_REQUEST = 1;
+    private static final int SCREEN_REQUEST = 1;
 
     private static final String ACCOUNTS_ACTIVITY = "app.hxreborn.extension.keepa.accounts.AccountsActivity";
+
+    private static final String WISHLIST_ACTIVITY = "app.hxreborn.extension.keepa.wishlist.WishlistActivity";
 
     private static final String OPERATION_QUEUED_STATE = "hx_keepa_operation_queued";
 
@@ -72,7 +74,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == ACCOUNTS_REQUEST && resultCode == RESULT_OK) {
+        if (requestCode == SCREEN_REQUEST && resultCode == RESULT_OK) {
             closeForQueuedOperation();
         }
     }
@@ -96,10 +98,17 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
                 this.style.dp(CONTENT_BOTTOM_PADDING_DP));
 
+        LinearLayout screens = this.rows.card();
         if (AppliedPatches.multipleAccounts()) {
-            LinearLayout accounts = this.rows.card();
-            addAccountsRow(accounts);
-            column.addView(accounts);
+            addScreenRow(screens, "hx_keepa_ic_accounts", text("hx_keepa_menu_accounts", "Accounts"),
+                    text("hx_keepa_menu_accounts_description", "Manages Keepa accounts"), ACCOUNTS_ACTIVITY);
+        }
+        if (AppliedPatches.wishlistSync()) {
+            addScreenRow(screens, "hx_keepa_ic_wishlist", text("hx_keepa_menu_wishlist", "Amazon wishlist"),
+                    text("hx_keepa_menu_wishlist_description", "Tracks the products on a wishlist"), WISHLIST_ACTIVITY);
+        }
+        if (screens.getChildCount() > 0) {
+            column.addView(screens);
         }
 
         LinearLayout appearance = this.rows.card();
@@ -129,9 +138,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return column;
     }
 
-    private void addAccountsRow(LinearLayout card) {
-        this.rows.pageRow(card, "hx_keepa_ic_accounts", text("hx_keepa_menu_accounts", "Accounts"),
-                text("hx_keepa_menu_accounts_description", "Manages Keepa accounts"), this::openAccounts);
+    private void addScreenRow(LinearLayout card, String icon, String title, String description, String activity) {
+        this.rows.pageRow(card, icon, title, description, () -> openScreen(activity));
     }
 
     private void addSwitchRow(LinearLayout card, String icon, String patchName, String description, String key) {
@@ -153,11 +161,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         column.addView(card);
     }
 
-    private void openAccounts() {
-        Intent intent = HostedComponents.routeOrShowUnreachableMessage(this,
-                new Intent().setClassName(this, ACCOUNTS_ACTIVITY));
+    private void openScreen(String activity) {
+        Intent intent = HostedComponents.routeOrShowUnreachableMessage(this, new Intent().setClassName(this, activity));
         if (intent != null) {
-            startActivityForResult(intent, ACCOUNTS_REQUEST);
+            startActivityForResult(intent, SCREEN_REQUEST);
         }
     }
 
@@ -167,7 +174,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected Collection<String> extraAppliedPatchNames() {
-        return Arrays.asList(AppliedPatches.disableTrackingName(), AppliedPatches.multipleAccountsName());
+        return Arrays.asList(AppliedPatches.disableTrackingName(), AppliedPatches.multipleAccountsName(),
+                AppliedPatches.wishlistSyncName());
     }
 
     @Override

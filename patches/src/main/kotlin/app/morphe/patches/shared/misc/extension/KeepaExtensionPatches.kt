@@ -15,6 +15,11 @@ internal val keepaSettingsExtensionPatch = patch {
 }
 
 internal val keepaMultipleAccountsExtensionPatch = patch {
-    dependsOn(keepaSettingsExtensionPatch, sharedNightModeExtensionPatch, sharedPatchesMenuLayoutExtensionPatch, sharedHostedComponentsExtensionPatch)
+    dependsOn(keepaSettingsExtensionPatch, sharedNightModeExtensionPatch, sharedHostedComponentsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/keepa-multiple-accounts.mpe")
+}
+
+internal val keepaWishlistSyncExtensionPatch = patch {
+    dependsOn(keepaSettingsExtensionPatch, sharedHostedComponentsExtensionPatch, sharedStreamsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/keepa-wishlist-sync.mpe")
 }

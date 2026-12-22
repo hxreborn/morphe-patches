@@ -95,8 +95,15 @@ final class Account {
     }
 
     boolean canTrack(long now) {
-        return this.state != AccountState.INVALID && !isThrottled(now)
-                && (this.limit <= 0 || this.tracked < this.limit);
+        return this.state != AccountState.INVALID && !isThrottled(now) && hasSpace();
+    }
+
+    boolean hasSpace() {
+        return this.limit <= 0 || this.tracked < this.limit;
+    }
+
+    int importCapacity() {
+        return Math.max(1, limitOrDefault() - this.tracked);
     }
 
     int limitOrDefault() {

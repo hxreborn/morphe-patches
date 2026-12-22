@@ -140,20 +140,49 @@ final class Accounts {
         if (existing != null && existing.length() > 0) {
             return existing.getString(0);
         }
+        final Account account = accountWithSpace(now);
+        return (account != null) ? account.id : "";
+    }
+
+    JSONObject allocateImport(JSONArray asins, long now) throws JSONException {
+        final Account account = accountWithSpace(now);
+        final JSONArray batch = new JSONArray();
+        for (int i = 0; account != null && i < Math.min(asins.length(), account.importCapacity()); i++) {
+            batch.put(asins.getString(i));
+        }
+        return new JSONObject().put("accountId", (account != null) ? account.id : "")
+            .put("asins", batch)
+            .put("refused", (account != null) ? "" : importRefusal(now));
+    }
+
+    private String importRefusal(long now) {
+        String refusal = "full";
+        for (Account account : this.accounts) {
+            if (account.hasSpace()) {
+                if (account.isThrottled(now)) {
+                    return "busy";
+                }
+                refusal = "signedOut";
+            }
+        }
+        return refusal;
+    }
+
+    private Account accountWithSpace(long now) {
         final Account selected = find(allocationId());
         if (selected != null && selected.canTrack(now)) {
-            return selected.id;
+            return selected;
         }
         final Account primary = find(primaryId());
         if (primary != null && primary.canTrack(now)) {
-            return primary.id;
+            return primary;
         }
         for (Account account : this.accounts) {
             if (account.canTrack(now)) {
-                return account.id;
+                return account;
             }
         }
-        return "";
+        return null;
     }
 
     JSONObject mergeOverviews(JSONObject responses, long now) throws JSONException {
@@ -195,6 +224,10 @@ final class Accounts {
                 }
                 addOwner(asin, account.id);
             }
+            final int returnedCount = (trackings != null) ? trackings.length() : 0;
+            if (returnedCount < account.tracked) {
+                keepOwnership(previousOwners, account.id);
+            }
             addProducts(productsByKey, response.optJSONArray("products"));
             addProducts(productsByKey, response.optJSONArray("noHistoryProducts"));
         }
@@ -212,15 +245,29 @@ final class Accounts {
             return;
         }
         if (succeeded) {
-            if (addOwner(asin, accountId)) {
-                account.tracked += 1;
-            }
+            recordOwner(account, asin);
             account.markHealthy();
         } else if ("maxTrackingReached".equals(errorType)) {
             if (account.limit <= 0) {
                 account.limit = Math.max(account.tracked, 1);
             }
             account.tracked = Math.max(account.tracked, account.limit);
+        }
+    }
+
+    void applyImport(JSONArray asins, String accountId) throws JSONException {
+        final Account account = find(accountId);
+        if (account == null) {
+            return;
+        }
+        for (int i = 0; i < asins.length(); i++) {
+            recordOwner(account, asins.getString(i));
+        }
+    }
+
+    private void recordOwner(Account account, String asin) throws JSONException {
+        if (addOwner(asin, account.id)) {
+            account.tracked += 1;
         }
     }
 

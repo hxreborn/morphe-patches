@@ -20,7 +20,7 @@ import app.morphe.patches.keepa.misc.keepaHostedComponents
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.extension.keepaSettingsExtensionPatch
-import app.morphe.patches.shared.misc.extension.openBundledResource
+import app.morphe.patches.shared.misc.extension.readBundledText
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.hostedcomponents.licenseCheckActivityHost
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
@@ -59,7 +59,7 @@ internal val patchesSettingsPatch = patch {
         WindowColorStubFingerprint.classDef
             .replaceResourceIdStubs(ResourceType.COLOR, mapOf("windowColor" to "ns_background"))
 
-        val prelude = openBundledResource("keepa/switches.js").bufferedReader().use { it.readText() }
+        val prelude = readBundledText("keepa/switches.js")
         val bundle = resourceFile(BUNDLE)
         val settings = resourceFile(SETTINGS_CHUNK)
         val editedBundle = insertAfterBundleImport(bundle.readText(), prelude)

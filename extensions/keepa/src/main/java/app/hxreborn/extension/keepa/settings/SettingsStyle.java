@@ -24,18 +24,15 @@ import android.content.Context;
 import android.graphics.Typeface;
 
 import app.hxreborn.extension.keepa.theme.KeepaColors;
+import app.hxreborn.extension.keepa.theme.KeepaViews;
 import app.hxreborn.extension.keepa.theme.ScreenBackground;
 import app.hxreborn.extension.shared.nightmode.NightMode;
 
-final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
+public final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
     private static final String BACK_ICON = "hx_keepa_ic_back";
 
-    private static final int DARK_RIPPLE = 0x4060A5FA;
-
-    private static final int LIGHT_RIPPLE = 0x403B82F6;
-
-    SettingsStyle(Context context) {
+    public SettingsStyle(Context context) {
         this(context, NightMode.isActive(context));
     }
 
@@ -45,7 +42,7 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
 
     private SettingsStyle(Context context, boolean dark, KeepaColors colors) {
         super(context, dark, ScreenBackground.color(context), colors.card, colors.border, colors.text, colors.muted,
-                colors.accent, dark ? DARK_RIPPLE : LIGHT_RIPPLE,
+                colors.accent, colorWithAlpha(colors.accent, KeepaViews.RIPPLE_ALPHA),
                 Typeface.create("sans-serif-medium", Typeface.NORMAL));
     }
 

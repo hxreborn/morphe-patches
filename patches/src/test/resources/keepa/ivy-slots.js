@@ -58,9 +58,9 @@ function run(source, instructions, flags) {
 }
 
 function check(name, decls, vars) {
-  const start = chunk.indexOf(`function ${name}(e,t){`);
+  const start = chunk.search(new RegExp(`function ${name.replace(/\$/g, "\\$")}\\(e,[\\w$]+\\)\\{`));
   const source = chunk.slice(start, blockEnd(chunk, chunk.indexOf("{", start), "{", "}"));
-  const opening = source.match(/^function [\w$]+\(e,t\)\{if\(1&e\)\{(?:const [\w$]+=[\w$]+\.[\w$]+\(\);)?([\w$]+)\./);
+  const opening = source.match(/^function [\w$]+\(e,[\w$]+\)\{if\(1&e\)\{(?:const [\w$]+=[\w$]+\.[\w$]+\(\);)?([\w$]+)\./);
   if (!opening) return null;
   const instructions = opening[1];
   const component = name.slice(0, name.indexOf("_"));

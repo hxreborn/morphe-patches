@@ -62,6 +62,14 @@ public final class AppliedPatches {
         return metadata("multipleAccounts", false) != null;
     }
 
+    public static boolean wishlistSync() {
+        return metadata("wishlistSync", false) != null;
+    }
+
+    public static String wishlistSyncName() {
+        return metadata("wishlistSync", false);
+    }
+
     public static String multipleAccountsName() {
         return metadata("multipleAccounts", false);
     }
