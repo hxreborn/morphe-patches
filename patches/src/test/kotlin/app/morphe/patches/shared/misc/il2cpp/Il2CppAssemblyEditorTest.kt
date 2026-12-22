@@ -97,6 +97,17 @@ class Il2CppAssemblyEditorTest {
     }
 
     @Test
+    fun `finds the call to a method and fails when the caller never calls it`() {
+        val editor = editor(39)
+        val caller = offsetOf(5)
+        val callee = offsetOf(7)
+        editor.writeInstructions(caller + 4, editor.call(caller + 4, callee))
+
+        assertEquals(caller + 4, editor.callOffsetInMethod(caller, callee))
+        assertFailsWith<PatchException> { editor.callOffsetInMethod(caller, offsetOf(6)) }
+    }
+
+    @Test
     fun `accepts an unused method body only when the routine fits before the next method`() {
         val editor = editor(39)
         val closure = editor.nestedTypeWithField(editor.topLevelType("Helper", "Util"), "internet")

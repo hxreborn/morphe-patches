@@ -60,6 +60,15 @@ internal class Il2CppAssemblyEditor(
                 "${pattern.name} is not in the method at 0x${methodOffset.toString(16)}",
             )
 
+    fun callOffsetInMethod(methodOffset: Int, callee: Int): Int =
+        firstOffsetInMethod(methodOffset) {
+            val instruction = readInstruction(it)
+            Arm64.isBranchLink(instruction) && Arm64.branchLinkTarget(instruction, it) == callee
+        }
+            ?: throw PatchException(
+                "The method at 0x${methodOffset.toString(16)} does not call the one at 0x${callee.toString(16)}",
+            )
+
     fun unusedMethodBody(type: Int, name: String, instructionCount: Int): Int {
         val offset = methodOffset(type, name)
         val available = library.exclusiveBodyBytes(offset)
@@ -86,6 +95,8 @@ internal class Il2CppAssemblyEditor(
     }
 
     fun branch(from: Int, to: Int) = Arm64.branch((to - from) / Arm64.INSTRUCTION_BYTES)
+
+    fun call(from: Int, to: Int) = Arm64.branchLink((to - from) / Arm64.INSTRUCTION_BYTES)
 
     private fun firstOffsetInMethod(methodOffset: Int, predicate: (Int) -> Boolean): Int? =
         (methodOffset until methodOffset + library.bodyBytes(methodOffset) step Arm64.INSTRUCTION_BYTES)
