@@ -12,6 +12,8 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patches.shared.misc.pepper.filter.API_PACKAGE
+import app.morphe.patches.shared.misc.pepper.filter.THREAD_ADDITIONAL_DATA
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val SUGGESTIONS_HEADER_DISTANCE = 20
@@ -45,4 +47,16 @@ internal object DealVotePromptFingerprint : Fingerprint(
     isStatic = true,
     returnType = "L",
     filters = listOf(resourceLiteral(ResourceType.STRING, "thread_secondary_vote_title")),
+)
+
+internal object VoteClubProgressFingerprint : Fingerprint(
+    definingClass = "$API_PACKAGE/WeeklyVotesInstantFeedbackAdditionalDataApiRepresentation;",
+    name = "getInstantFeedbackWeeklyVotesData",
+    parameters = emptyList(),
+)
+
+internal object VisitChallengeFingerprint : Fingerprint(
+    definingClass = THREAD_ADDITIONAL_DATA,
+    name = "getViewsChallengeData",
+    parameters = emptyList(),
 )
