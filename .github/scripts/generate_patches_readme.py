@@ -211,7 +211,6 @@ FEATURED_PACKAGES = [
     "com.viber.voip",
 ]
 SHOWCASE_IMAGE_URL = "https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase.gif"
-SHOWCASE_IMAGE_WIDTH = 640
 SHOWCASE_IMAGE_ALT = "Animated tour of the patches: liquid glass and Material 3 navbars, Material You colors, M3E controls, account swipe, AMOLED black and DeepSeek emoji rain"
 HOT_LIMIT = 6
 REPORT_WEIGHT = 2
@@ -527,7 +526,7 @@ def featured_packages():
 
 
 def showcase():
-    return f'<p align="center"><a href="PATCHES.md"><img src="{SHOWCASE_IMAGE_URL}" width="{SHOWCASE_IMAGE_WIDTH}" alt="{SHOWCASE_IMAGE_ALT}"></a></p>\n'
+    return f'<p align="center"><a href="PATCHES.md"><img src="{SHOWCASE_IMAGE_URL}" width="{readme_graphics.TAPE_WIDTH}" alt="{SHOWCASE_IMAGE_ALT}"></a></p>'
 
 
 def build_readme_section():
@@ -539,7 +538,6 @@ def build_readme_section():
     ]
 
     lines.append("")
-    lines.append(showcase())
     if featured := featured_packages():
         featured_block = f"### Featured apps\n\n{app_grid([grid_cell(pkg) for pkg in featured])}"
         if FEATURED_APPS_VISIBLE:
@@ -566,28 +564,10 @@ def build_readme_section():
 INDEX_START = "<!-- INDEX_START -->"
 INDEX_END = "<!-- INDEX_END -->"
 GRAPHICS_PATH = ".github/readme"
-ASSETS_REF = "origin/assets"
-INDEX_BUTTON_WIDTH = "42%"
-INDEX_BUTTON_WIDE_MEDIA = "(min-width: 768px)"
-INDEX_BUTTON_WIDE_WIDTH = 298
-INDEX_BUTTON_WIDE_HEIGHT = 79
-INDEX_BUTTONS = [
-    ("install", "Install", "Add the source", "installing", "#-installing"),
-    ("patches", "Patches", None, "full-list", "#-patches-list"),
-    ("request", "Request", "Vote or ask", "requests", "#-requests"),
-    ("build", "Build", "From source", "building", "#-building"),
-    ("disclaimer", "Disclaimer", "Read first", "disclaimer", "#-disclaimer"),
-    ("license", "License", "GPLv3 and notices", "license", "#-license"),
-]
 TAPE_ITEMS = 14
 TAPE_VERSION = re.compile(r"^(?:add )?support (?:for )?(.+)$")
 TAPE_VERSION_TOKEN = re.compile(r"`([^`]+)`|(\w[\w.+-]*\d[\w.+-]*)")
 TAPE_THEMES = ("light", "dark")
-
-
-def assets_icon(name):
-    result = subprocess.run(["git", "show", f"{ASSETS_REF}:aqua/icons/{name}.png"], capture_output=True)
-    return result.stdout if result.returncode == 0 and result.stdout else None
 
 
 def tape_items():
@@ -639,25 +619,9 @@ def tape_items():
 
 
 def build_index():
-    icons = {icon: assets_icon(icon) for _, _, _, icon, _ in INDEX_BUTTONS}
-    missing = sorted(icon for icon, png in icons.items() if png is None)
-    if missing:
-        sys.stderr.write(f"⚠️  Icons {missing} not on {ASSETS_REF}, index buttons and release tape left as they are\n")
-        return None
-    buttons = [(key, label, caption or f"{total} for {len(apps)} apps", icon, anchor) for key, label, caption, icon, anchor in INDEX_BUTTONS]
-    font_text = "".join(label + caption for _, label, caption, _, _ in buttons)
-    try:
-        files = {f"{key}.svg": readme_graphics.badge_svg(label, caption, icons[icon], font_text) for key, label, caption, icon, _ in buttons}
-    except ValueError as error:
-        sys.stderr.write(f"⚠️  {error}. Nothing written.\n")
-        sys.exit(1)
-    links = [f'<a href="{anchor}"><picture><source media="{INDEX_BUTTON_WIDE_MEDIA}" srcset="{GRAPHICS_PATH}/{key}.svg" '
-             f'width="{INDEX_BUTTON_WIDE_WIDTH}" height="{INDEX_BUTTON_WIDE_HEIGHT}">'
-             f'<img src="{GRAPHICS_PATH}/{key}.svg" width="{INDEX_BUTTON_WIDTH}" alt="{label}"></picture></a>' for key, label, _, _, anchor in buttons]
-    lines = ['<p align="center">', "<br>\n".join("&nbsp;".join(links[row:row + 2]) for row in range(0, len(links), 2)), "</p>"]
     tape = tape_items()
-    for theme in TAPE_THEMES:
-        files[f"tape-{theme}.svg"] = readme_graphics.tape_svg(tape, theme) if tape else None
+    files = {f"tape-{theme}.svg": readme_graphics.tape_svg(tape, theme) if tape else None for theme in TAPE_THEMES}
+    lines = [showcase()]
     if tape:
         tape_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{GRAPHICS_PATH}/tape"
         picture = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{tape_url}-dark.svg">'

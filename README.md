@@ -13,11 +13,7 @@
 AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps.
 
 <!-- INDEX_START -->
-<p align="center">
-<a href="#-installing"><picture><source media="(min-width: 768px)" srcset=".github/readme/install.svg" width="298" height="79"><img src=".github/readme/install.svg" width="42%" alt="Install"></picture></a>&nbsp;<a href="#-patches-list"><picture><source media="(min-width: 768px)" srcset=".github/readme/patches.svg" width="298" height="79"><img src=".github/readme/patches.svg" width="42%" alt="Patches"></picture></a><br>
-<a href="#-requests"><picture><source media="(min-width: 768px)" srcset=".github/readme/request.svg" width="298" height="79"><img src=".github/readme/request.svg" width="42%" alt="Request"></picture></a>&nbsp;<a href="#-building"><picture><source media="(min-width: 768px)" srcset=".github/readme/build.svg" width="298" height="79"><img src=".github/readme/build.svg" width="42%" alt="Build"></picture></a><br>
-<a href="#-disclaimer"><picture><source media="(min-width: 768px)" srcset=".github/readme/disclaimer.svg" width="298" height="79"><img src=".github/readme/disclaimer.svg" width="42%" alt="Disclaimer"></picture></a>&nbsp;<a href="#-license"><picture><source media="(min-width: 768px)" srcset=".github/readme/license.svg" width="298" height="79"><img src=".github/readme/license.svg" width="42%" alt="License"></picture></a>
-</p>
+<p align="center"><a href="PATCHES.md"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase.gif" width="600" alt="Animated tour of the patches: liquid glass and Material 3 navbars, Material You colors, M3E controls, account swipe, AMOLED black and DeepSeek emoji rain"></a></p>
 
 <p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
 <!-- INDEX_END -->
@@ -28,8 +24,6 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <!-- PATCHES_START -->
 > **[v1.110.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.110.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**898 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
-
-<p align="center"><a href="PATCHES.md"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase.gif" width="640" alt="Animated tour of the patches: liquid glass and Material 3 navbars, Material You colors, M3E controls, account swipe, AMOLED black and DeepSeek emoji rain"></a></p>
 
 <!--
 ### Featured apps
