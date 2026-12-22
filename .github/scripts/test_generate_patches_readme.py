@@ -27,6 +27,8 @@ INDEX_CODE = re.compile(r"`([^`]+)`")
 MARKDOWN_IN_HEADING = re.compile(r"[*`\[\]<>\\~]|&(#?\w+);|(^|\W)_|_(\W|$)")
 START_MARKER = "<!-- PATCHES_START -->"
 END_MARKER = "<!-- PATCHES_END -->"
+INDEX_START = "<!-- INDEX_START -->"
+INDEX_END = "<!-- INDEX_END -->"
 FEATURED_PACKAGE = "com.viber.voip"
 SHOWCASE_IMAGE_PATH = "assets/showcase.gif"
 FEATURED_COMMENT_START = "<!--\n### Featured apps"
@@ -117,9 +119,7 @@ with tempfile.TemporaryDirectory() as temp:
     assert OVERRIDE_ICON_HOST not in readme and OVERRIDE_ICON_HOST not in patches_doc
     assert "<img" not in patches_doc
     generated = readme.split("<!-- PATCHES_START -->")[1].split("<!-- PATCHES_END -->")[0]
-    image_lines = [line for line in generated.splitlines() if "<img" in line]
-    assert len(image_lines) == 1 and SHOWCASE_IMAGE_PATH in image_lines[0], image_lines
-    assert "Hot patch" not in generated and "Available for" not in generated
+    assert "<img" not in generated
     anchors = heading_anchors(patches_doc)
     links = PATCHES_DOC_LINK.findall(readme)
     assert UNIVERSAL_HEADING_ANCHOR in anchors
@@ -158,11 +158,9 @@ with tempfile.TemporaryDirectory() as temp:
     result, readme, patches_doc = run_generator(Path(temp), original)
     assert result.returncode == 0, result.stderr
     assert original.count(START_MARKER) == 1 and original.count(END_MARKER) == 1
-    assert readme.split(START_MARKER)[0] == original.split(START_MARKER)[0]
+    assert readme.split(INDEX_START)[0] == original.split(INDEX_START)[0]
     assert readme.split(END_MARKER)[1] == original.split(END_MARKER)[1]
 
-INDEX_START = "<!-- INDEX_START -->"
-INDEX_END = "<!-- INDEX_END -->"
 PATCHES_BLOCK = f"{START_MARKER}\n{END_MARKER}\n"
 
 for name, markers in {
@@ -182,31 +180,17 @@ with tempfile.TemporaryDirectory() as temp:
     result, readme, patches_doc = run_generator(Path(temp), original, cwd=ROOT)
     assert result.returncode == 0, result.stderr
     graphics = Path(temp) / ".github/readme"
-    for button in ("install", "patches", "request", "build", "disclaimer", "license"):
-        assert (graphics / f"{button}.svg").read_bytes() == (ROOT / ".github/readme" / f"{button}.svg").read_bytes(), button
-        assert f'src=".github/readme/{button}.svg" width="42%"' in readme, button
     tape_files = {(graphics / f"tape-{theme}.svg").is_file() for theme in ("light", "dark")}
     assert tape_files == {"/.github/readme/tape-light.svg" in readme}
+    index_block = readme.split(INDEX_START)[1].split(INDEX_END)[0]
+    assert index_block.count(SHOWCASE_IMAGE_PATH) == readme.count(SHOWCASE_IMAGE_PATH) == 1
     assert readme.split(INDEX_START)[0] == original.split(INDEX_START)[0]
 
 with tempfile.TemporaryDirectory() as temp:
-    stale_index = f"{INDEX_START}\nold index\n{INDEX_END}\n"
-    result, readme, patches_doc = run_generator(Path(temp), stale_index + PATCHES_BLOCK)
+    result, readme, patches_doc = run_generator(Path(temp), f"{INDEX_START}\nold index\n{INDEX_END}\n{PATCHES_BLOCK}")
     assert result.returncode == 0, result.stderr
-    assert readme.startswith(stale_index) and "index buttons and release tape left as they are" in result.stderr
-    assert not (Path(temp) / ".github").exists()
-
-sys.path.insert(0, str(SCRIPT.parent))
-import readme_graphics
-
-icon = (ROOT / ".github/readme/install.svg").read_bytes()
-for label, caption in (("Install", "A caption far too long for the badge"), ("Install", "Add the source ✓")):
-    try:
-        readme_graphics.badge_svg(label, caption, icon, label + caption)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError(f"badge_svg accepted {caption!r}")
+    assert "old index" not in readme and SHOWCASE_IMAGE_PATH in readme and "readme/tape" not in readme
+    assert not list((Path(temp) / ".github/readme").glob("*.svg"))
 
 with tempfile.TemporaryDirectory() as temp:
     catalog = Path(temp) / "patches-list.json"
@@ -218,13 +202,10 @@ with tempfile.TemporaryDirectory() as temp:
     assert result.returncode == 0, result.stderr
     assert "### Featured apps" in readme and FEATURED_PACKAGE not in readme and patches_doc
     assert FEATURED_PACKAGE in result.stderr
-    positions = [readme.index(text) for text in (SHOWCASE_IMAGE_PATH, FEATURED_COMMENT_START)]
-    assert positions == sorted(positions), positions
     featured_comment = readme[readme.index(FEATURED_COMMENT_START) + len("<!--"):]
     featured_comment = featured_comment[:featured_comment.index("-->")]
     assert "</table>" in featured_comment and "--" not in featured_comment
     assert readme.count("### Featured apps") == 1
-    assert readme.count(SHOWCASE_IMAGE_PATH) == 1
 
 with tempfile.TemporaryDirectory() as temp:
     generator = load_generator(Path(temp))
