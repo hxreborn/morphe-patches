@@ -23,6 +23,7 @@ package hx.gateway;
 import java.io.IOException;
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import okhttp3.Interceptor;
@@ -55,6 +56,14 @@ public final class ClientAddressInterceptorTest {
     private static final String RESOURCE_POSITION = API + "resource-position/v2?subjectId=77&resourceId=5";
 
     private static final String PLAY_INFO = API + "play-info/v2?subjectId=77";
+
+    private static final String SEARCH = API + "search/v2";
+
+    private static final String UPLOADS = "https://api.example.com/wefeed-mobile-bff/ugc/";
+
+    private static final List<String> LINK_REQUESTS = Arrays.asList(RESOURCE_LIST, V1_RESOURCE_LIST, RESOURCE_POSITION,
+            PLAY_INFO, API + "play-info?subjectId=77", UPLOADS + "video/first-by-subject?subjectId=77",
+            UPLOADS + "video/download?ugcVideoId=5", UPLOADS + "collection/download-list?collectionId=9&page=1");
 
     private static final String APP_ADDRESS = "103.145.50.154";
 
@@ -98,6 +107,10 @@ public final class ClientAddressInterceptorTest {
     private final List<String> clientInfosSent = new ArrayList<>();
 
     private final List<String> viewerAddressesSent = new ArrayList<>();
+
+    private final List<String> urlsSent = new ArrayList<>();
+
+    private long nowMillis = 1_000_000L;
 
     private String laboratoryCountry = "";
 
@@ -364,21 +377,35 @@ public final class ClientAddressInterceptorTest {
     }
 
     @Test
-    public void sendsTheDeviceAddressWithoutResendingTheBlockedLaboratoryCountryAddress() throws IOException {
+    public void sendsTheDeviceAddressOnceTheLaboratoryCountryIsRegionBlocked() throws IOException {
         // given
         Interceptor interceptor = proxy(false);
         this.laboratoryCountry = "us";
         send(HOME_FEED, interceptor, blocking(CountryAddresses.addressIn("US")));
         this.addressesSent.clear();
+        this.viewerAddressesSent.clear();
 
         // when
-        Response response = send(HOME_FEED, interceptor,
-                refusingTheWithheldAddressAndBlocking(CountryAddresses.addressIn("US")));
+        send(HOME_FEED, interceptor, blocking(CountryAddresses.addressIn("US")));
 
         // then
-        Assertions.assertThat(response.code()).isEqualTo(200);
+        Assertions.assertThat(this.addressesSent).containsExactly(APP_ADDRESS);
+        Assertions.assertThat(this.viewerAddressesSent).containsOnlyNulls();
+    }
+
+    @Test
+    public void withholdsTheAddressWhenTheDeviceAndTheLaboratoryCountryAreRegionBlocked() throws IOException {
+        // given
+        this.laboratoryCountry = "us";
+
+        // when
+        Response response = send(HOME_FEED, true, blockingTheAppAddress());
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(FEED);
         Assertions.assertThat(this.addressesSent)
-            .containsExactly(ClientAddressInterceptor.WITHHELD_ADDRESS, APP_ADDRESS);
+            .containsExactly(CountryAddresses.addressIn("US"), APP_ADDRESS, ClientAddressInterceptor.WITHHELD_ADDRESS);
+        Assertions.assertThat(this.viewerAddressesSent.get(2)).isNull();
     }
 
     @Test
@@ -404,6 +431,149 @@ public final class ClientAddressInterceptorTest {
     }
 
     @Test
+    public void sendsAViewerAddressInTheLaboratoryCountry() throws IOException {
+        // given
+        this.laboratoryCountry = "in";
+
+        // when
+        send(HOME_FEED, true, answering(200, FEED));
+        send(post(SEARCH), proxy(false), answering(200, FEED));
+
+        // then
+        String indianAddress = CountryAddresses.addressIn("IN") + ":443";
+        Assertions.assertThat(this.viewerAddressesSent).containsExactly(indianAddress, indianAddress);
+    }
+
+    @Test
+    public void sendsCatalogRequestsWithACountryToAHostThatReadsTheViewerAddress() throws IOException {
+        // given
+        this.laboratoryCountry = "in";
+
+        // when
+        send(HOME_FEED, true, answering(200, FEED));
+        send(HOME_FEED.replace("api.example.com", "api5.aoneroom.com"), true, answering(200, FEED));
+
+        // then
+        Assertions.assertThat(this.urlsSent)
+            .containsExactly(HOME_FEED.replace("api.example.com", ClientAddressInterceptor.VIEWER_ADDRESS_HOST),
+                    HOME_FEED.replace("api.example.com", "api5.aoneroom.com"));
+    }
+
+    @Test
+    public void resendsToTheAppHostWhenTheCountryRequestCannotConnect() throws IOException {
+        // given
+        this.laboratoryCountry = "in";
+
+        // when
+        Response response = send(HOME_FEED, true, unreachable(ClientAddressInterceptor.VIEWER_ADDRESS_HOST));
+
+        // then
+        Assertions.assertThat(response.code()).isEqualTo(200);
+        Assertions.assertThat(this.urlsSent).last().isEqualTo(HOME_FEED);
+        Assertions.assertThat(this.addressesSent).containsExactly(CountryAddresses.addressIn("IN"), APP_ADDRESS);
+    }
+
+    @Test
+    public void sendsAPostToTheAppHostAfterAGetFoundTheCountryHostUnreachable() throws IOException {
+        // given
+        this.laboratoryCountry = "in";
+        Interceptor interceptor = proxy(true);
+        Interceptor network = unreachable(ClientAddressInterceptor.VIEWER_ADDRESS_HOST);
+        send(HOME_FEED, interceptor, network);
+        this.urlsSent.clear();
+
+        // when
+        Response response = send(post(SEARCH), interceptor, network);
+
+        // then
+        Assertions.assertThat(response.code()).isEqualTo(200);
+        Assertions.assertThat(this.urlsSent).containsExactly(SEARCH);
+    }
+
+    @Test
+    public void sendsTheCountryAddressAgainAfterTheUnreachableHostPause() throws IOException {
+        // given
+        this.laboratoryCountry = "in";
+        Interceptor interceptor = proxy(true);
+        send(HOME_FEED, interceptor, unreachable(ClientAddressInterceptor.VIEWER_ADDRESS_HOST));
+        this.addressesSent.clear();
+
+        // when
+        this.nowMillis += ClientAddressInterceptor.UNREACHABLE_HOST_PAUSE_MS;
+        send(HOME_FEED, interceptor, answering(200, FEED));
+
+        // then
+        Assertions.assertThat(this.addressesSent).containsExactly(CountryAddresses.addressIn("IN"));
+    }
+
+    @Test
+    public void keepsTheCountryAddressAfterARequestWhileOffline() throws IOException {
+        // given
+        this.laboratoryCountry = "in";
+        Interceptor interceptor = proxy(true);
+        Interceptor offline = (chain) -> {
+            throw new IOException("network unreachable");
+        };
+        Assertions.assertThatThrownBy(() -> send(HOME_FEED, interceptor, offline)).isInstanceOf(IOException.class);
+        this.addressesSent.clear();
+
+        // when
+        send(HOME_FEED, interceptor, answering(200, FEED));
+
+        // then
+        Assertions.assertThat(this.addressesSent).containsExactly(CountryAddresses.addressIn("IN"));
+    }
+
+    @Test
+    public void sendsAPostOnceWhenTheCountryRequestCannotConnect() {
+        // given
+        this.laboratoryCountry = "in";
+
+        // when
+        Throwable failure = Assertions.catchThrowable(
+                () -> send(post(SEARCH), proxy(true), unreachable(ClientAddressInterceptor.VIEWER_ADDRESS_HOST)));
+
+        // then
+        Assertions.assertThat(failure).isInstanceOf(IOException.class);
+        Assertions.assertThat(this.addressesSent).hasSize(1);
+    }
+
+    @Test
+    public void sendsTheSameLinkRequestsWithALaboratoryCountry() throws IOException {
+        for (String url : LINK_REQUESTS) {
+            for (boolean premiumUnlocked : new boolean[] { true, false }) {
+                for (String body : new String[] { LINKED_ROWS, ROWS_WITHOUT_HD_LINKS, THROTTLED_PLAY_INFO }) {
+                    // given
+                    List<String> automatic = locationsSent(url, premiumUnlocked, body, "");
+
+                    // when
+                    List<String> withCountry = locationsSent(url, premiumUnlocked, body, "in");
+
+                    // then
+                    Assertions.assertThat(withCountry).as(url).isNotEmpty().isEqualTo(automatic);
+                }
+            }
+        }
+    }
+
+    @Test
+    public void keepsTheLearnedLinkProfileOutOfTheCatalog() throws IOException {
+        // given
+        Interceptor interceptor = proxy(true);
+        this.laboratoryCountry = "in";
+        send(RESOURCE_LIST, interceptor, withholdingLinksWithoutAViewerAddress(ROWS_WITHOUT_HD_LINKS));
+        this.viewerAddressesSent.clear();
+
+        // when
+        send(HOME_FEED, interceptor, answering(200, FEED));
+        send(RESOURCE_LIST, interceptor, answering(200, LINKED_ROWS));
+
+        // then
+        Assertions.assertThat(this.viewerAddressesSent.get(0)).isEqualTo(CountryAddresses.viewerAddressIn("IN"));
+        Assertions.assertThat(this.viewerAddressesSent.get(1)).matches(DUTCH_VIEWER_ADDRESS);
+    }
+
+    @Test
     public void followsAChangedLaboratoryCountry() throws IOException {
         // given
         Interceptor interceptor = proxy(true);
@@ -416,6 +586,7 @@ public final class ClientAddressInterceptorTest {
 
         // then
         Assertions.assertThat(this.addressesSent).containsExactly(CountryAddresses.addressIn("NL"), APP_ADDRESS);
+        Assertions.assertThat(this.viewerAddressesSent).containsExactly(CountryAddresses.viewerAddressIn("NL"), null);
     }
 
     @Test
@@ -443,7 +614,7 @@ public final class ClientAddressInterceptorTest {
     }
 
     @Test
-    public void withholdsTheAddressWhenTheLaboratoryCountryIsRegionBlocked() throws IOException {
+    public void resendsWithTheClientAddressWhenTheLaboratoryCountryIsRegionBlocked() throws IOException {
         // given
         this.laboratoryCountry = "us";
 
@@ -452,8 +623,7 @@ public final class ClientAddressInterceptorTest {
 
         // then
         Assertions.assertThat(response.body().string()).isEqualTo(FEED);
-        Assertions.assertThat(this.addressesSent)
-            .containsExactly(CountryAddresses.addressIn("US"), ClientAddressInterceptor.WITHHELD_ADDRESS);
+        Assertions.assertThat(this.addressesSent).containsExactly(CountryAddresses.addressIn("US"), APP_ADDRESS);
     }
 
     @Test
@@ -483,6 +653,7 @@ public final class ClientAddressInterceptorTest {
         // then
         Assertions.assertThat(response.code()).isEqualTo(200);
         Assertions.assertThat(this.addressesSent).containsExactly(CountryAddresses.addressIn("NL"), APP_ADDRESS);
+        Assertions.assertThat(this.viewerAddressesSent).containsExactly(CountryAddresses.viewerAddressIn("NL"), null);
     }
 
     @Test
@@ -691,6 +862,19 @@ public final class ClientAddressInterceptorTest {
         Assertions.assertThat(this.viewerAddressesSent).containsOnlyNulls();
     }
 
+    private List<String> locationsSent(String url, boolean premiumUnlocked, String body, String country)
+            throws IOException {
+        this.urlsSent.clear();
+        this.addressesSent.clear();
+        this.viewerAddressesSent.clear();
+        this.laboratoryCountry = country;
+        send(url, premiumUnlocked, answering(200, body));
+        List<String> locations = new ArrayList<>(this.urlsSent);
+        locations.addAll(this.addressesSent);
+        locations.addAll(this.viewerAddressesSent);
+        return locations;
+    }
+
     private Response send(String url, boolean premiumUnlocked, Interceptor server) throws IOException {
         return send(url, proxy(premiumUnlocked), server);
     }
@@ -710,6 +894,7 @@ public final class ClientAddressInterceptorTest {
             return chain.proceed(request.build());
         };
         Interceptor recorder = (chain) -> {
+            this.urlsSent.add(chain.request().url().toString());
             this.addressesSent.add(chain.request().header(ClientAddressInterceptor.FORWARDED_FOR_HEADER));
             this.clientInfosSent.add(chain.request().header(ClientAddressInterceptor.CLIENT_INFO_HEADER));
             this.viewerAddressesSent.add(chain.request().header(ClientAddressInterceptor.VIEWER_ADDRESS_HEADER));
@@ -724,7 +909,7 @@ public final class ClientAddressInterceptorTest {
 
     private Interceptor proxy(boolean premiumUnlocked) {
         return (Interceptor) Proxy.newProxyInstance(this.loader, new Class<?>[] { Interceptor.class },
-                new ClientAddressInterceptor(premiumUnlocked, () -> this.laboratoryCountry));
+                new ClientAddressInterceptor(premiumUnlocked, () -> this.laboratoryCountry, () -> this.nowMillis));
     }
 
     private static Interceptor withholdingLinksWithoutAViewerAddress(String withheldBody) {
@@ -758,14 +943,12 @@ public final class ClientAddressInterceptorTest {
         };
     }
 
-    private static Interceptor refusingTheWithheldAddressAndBlocking(String address) {
+    private static Interceptor unreachable(String host) {
         return (chain) -> {
-            String sent = chain.request().header(ClientAddressInterceptor.FORWARDED_FOR_HEADER);
-            if (ClientAddressInterceptor.WITHHELD_ADDRESS.equals(sent)) {
-                return response(chain.request(), 403, "{}");
+            if (host.equals(chain.request().url().host())) {
+                throw new IOException("connection reset");
             }
-            return address.equals(sent) ? response(chain.request(), 403, REGION_BLOCK)
-                    : response(chain.request(), 200, FEED);
+            return response(chain.request(), 200, FEED);
         };
     }
 

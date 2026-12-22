@@ -98,6 +98,11 @@ public final class Endpoints {
         return isPlayInfo(path) || listsResourceLinks(path);
     }
 
+    public static boolean issuesLinks(String path) {
+        return limitsStreamsByLocation(path) || path.endsWith(UPLOAD_OF_SUBJECT) || path.endsWith(UPLOAD_DOWNLOADS)
+                || path.endsWith(UPLOAD_COLLECTION_DOWNLOADS);
+    }
+
     public static boolean listsResourceLinks(String path) {
         return isResourceList(path) || isResourcePosition(path);
     }
