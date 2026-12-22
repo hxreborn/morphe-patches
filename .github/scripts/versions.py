@@ -6,6 +6,10 @@ HELD_UPDATE_PACKAGES = {"com.bereal.ft", "com.community.mbox.tv", "com.community
                         "org.kustom.widget", "tech.coddy.coddyapp"}
 APK_DOWNLOAD_WARNING = "Always verify the downloaded APK's SHA-256 against a trusted checksum before patching."
 APK_VERSION_URLS = {
+    ("com.community.mbox.tv", "1.2.4.1214.03"): (
+        "https://apk.aoneroom.com/apk/moviebox/release/1.2.4.1214/50040023/"
+        "com.community.mbox.tv-release-1.2.4.1214-of-50040023.apk"
+    ),
     ("com.community.mbox.tv", "1.2.3.1113.03"): (
         "https://apk.aoneroom.com/apk/moviebox/release/1.2.3.1113/50040022/"
         "com.community.mbox.tv-release-1.2.3.1113-of-50040022.apk"
