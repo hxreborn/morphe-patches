@@ -57,6 +57,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.HINDU_CALENDAR,
         AppCompatibilities.HOURLY_CHIME,
         AppCompatibilities.INFINITE_PAINTER,
+        AppCompatibilities.INK_CRAFT,
         AppCompatibilities.INTERNET_SPEED_METER_LITE,
         AppCompatibilities.IOTOTOY,
         AppCompatibilities.JUJO,

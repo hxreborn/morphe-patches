@@ -1246,6 +1246,17 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "7.2.12", versionCode = 400803, minSdk = 29)),
     )
 
+    val INK_CRAFT = Compatibility(
+        name = "Ink Craft",
+        packageName = "com.intellectx.platen",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xEAE3D2,
+        signatures = setOf(
+            "fdaf2ec17cc396741db77420db9e68ca14e63f47138b0ee40701e0a93272eb4f",
+        ),
+        targets = listOf(AppTarget(version = "1.8.5", versionCode = 32, minSdk = 24)),
+    )
+
     val INTERNET_SPEED_METER_LITE = Compatibility(
         name = "Internet Speed Meter Lite",
         packageName = "com.internet.speed.meter.lite",
