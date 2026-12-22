@@ -2325,7 +2325,6 @@ internal object AppCompatibilities {
             "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853",
         ),
         targets = listOf(
-            AppTarget(version = "5.21.57.0", versionCode = 605215700, minSdk = 26),
             AppTarget(version = "5.22.3.0", versionCode = 605220300, minSdk = 26),
             AppTarget(version = "5.22.38.0", versionCode = 605223800, minSdk = 26),
         ),
@@ -2340,7 +2339,6 @@ internal object AppCompatibilities {
             "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853",
         ),
         targets = listOf(
-            AppTarget(version = "5.21.57.0", versionCode = 605215700, minSdk = 26),
             AppTarget(version = "5.22.3.0", versionCode = 605220300, minSdk = 26),
             AppTarget(version = "5.22.38.0", versionCode = 605223800, minSdk = 26),
         ),
