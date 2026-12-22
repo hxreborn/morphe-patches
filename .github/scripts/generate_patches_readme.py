@@ -213,9 +213,9 @@ FEATURED_PACKAGES = [
 SHOWCASE_HEADING = "Hot patch: Liquid glass navbar"
 SHOWCASE_TAGLINE = "Make even a 2013 app look like it was designed in 2026."
 SHOWCASE_APPS_PREFIX = "Available for"
-SHOWCASE_IMAGE_URL = "https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/floating-navigation-bar.gif"
-SHOWCASE_IMAGE_WIDTH = 300
-SHOWCASE_IMAGE_ALT = "Floating navigation bar in Proton VPN"
+SHOWCASE_IMAGE_URL = "https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase.gif"
+SHOWCASE_IMAGE_WIDTH = 640
+SHOWCASE_IMAGE_ALT = "Animated tour of the patches: liquid glass and Material 3 navbars, account swipe, Material You colors, M3E controls and DeepSeek effects"
 SHOWCASE_APPS = [
     "ch.protonvpn.android",
     "proton.android.pass",
@@ -553,7 +553,7 @@ def showcase():
     return (f"### {SHOWCASE_HEADING}\n\n"
             f'<p align="center">{SHOWCASE_TAGLINE}</p>\n\n'
             f'<p align="center">{SHOWCASE_APPS_PREFIX} {apps_text}.</p>\n\n'
-            f'<p align="center"><a href="{patches_href(apps[0])}"><img src="{SHOWCASE_IMAGE_URL}" width="{SHOWCASE_IMAGE_WIDTH}" alt="{SHOWCASE_IMAGE_ALT}"></a></p>\n')
+            f'<p align="center"><a href="PATCHES.md"><img src="{SHOWCASE_IMAGE_URL}" width="{SHOWCASE_IMAGE_WIDTH}" alt="{SHOWCASE_IMAGE_ALT}"></a></p>\n')
 
 
 def build_readme_section():
