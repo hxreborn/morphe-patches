@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="hx_keepa_menu_accounts">Accounts</string>
+  <string name="hx_keepa_menu_accounts_description">Manages Keepa accounts</string>
+  <string name="hx_keepa_menu_appearance">Appearance</string>
+  <string name="hx_keepa_menu_products">Products</string>
+  <string name="hx_keepa_menu_amoled_description">Uses pure black in the dark theme</string>
+  <string name="hx_keepa_menu_offer_counts_description">Shows new and used offer counts</string>
+  <string name="hx_keepa_menu_price_increase_description">Adds the rise option to price watches</string>
+  <string name="hx_keepa_menu_restart_message">%1$s must restart to apply the change</string>
+  <string name="hx_patch_name_amoled_dark_theme">AMOLED dark theme</string>
+  <string name="hx_patch_description_amoled_dark_theme">Replaces the dark theme background with pure black.</string>
+  <string name="hx_patch_name_disable_tracking">Disable tracking</string>
+  <string name="hx_patch_description_disable_tracking">Stops Firebase Analytics and Crashlytics from collecting usage data.</string>
+  <string name="hx_patch_name_multiple_accounts">Multiple accounts</string>
+  <string name="hx_patch_description_multiple_accounts">Signs in to several Keepa accounts at once and lists their price watches together. Accounts are added and removed in Settings &gt; Accounts.</string>
+  <string name="hx_patch_name_show_offer_counts">Show offer counts</string>
+  <string name="hx_patch_description_show_offer_counts">Shows the new and used offer counts in the product overview.</string>
+  <string name="hx_patch_name_unlock_price_increase_tracking">Unlock price increase tracking</string>
+  <string name="hx_patch_description_unlock_price_increase_tracking">Adds the rise option when creating or editing a price watch.</string>
+</resources>

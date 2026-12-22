@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="hx_keepa_menu_accounts">Акаунти</string>
+  <string name="hx_keepa_menu_accounts_description">Управлява акаунтите в Keepa</string>
+  <string name="hx_keepa_menu_appearance">Изглед</string>
+  <string name="hx_keepa_menu_products">Продукти</string>
+  <string name="hx_keepa_menu_amoled_description">Чисто черно в тъмната тема</string>
+  <string name="hx_keepa_menu_offer_counts_description">Показва броя на новите и използваните оферти</string>
+  <string name="hx_keepa_menu_price_increase_description">Добавя опция за поскъпване в ценовите известия</string>
+  <string name="hx_keepa_menu_restart_message">%1$s трябва да се рестартира, за да приложи промяната</string>
+  <string name="hx_patch_name_amoled_dark_theme">AMOLED тъмна тема</string>
+  <string name="hx_patch_description_amoled_dark_theme">Заменя фона на тъмната тема с чисто черно.</string>
+  <string name="hx_patch_name_disable_tracking">Изключване на проследяването</string>
+  <string name="hx_patch_description_disable_tracking">Спира Firebase Analytics и Crashlytics да събират данни за използването.</string>
+  <string name="hx_patch_name_multiple_accounts">Няколко акаунта</string>
+  <string name="hx_patch_description_multiple_accounts">Позволява вход в няколко акаунта в Keepa едновременно и показва ценовите им известия заедно. Акаунтите се добавят и премахват от Настройки &gt; Акаунти.</string>
+  <string name="hx_patch_name_show_offer_counts">Брой на офертите</string>
+  <string name="hx_patch_description_show_offer_counts">Показва броя на новите и използваните оферти в прегледа на продукта.</string>
+  <string name="hx_patch_name_unlock_price_increase_tracking">Известия за поскъпване</string>
+  <string name="hx_patch_description_unlock_price_increase_tracking">Добавя опция за поскъпване при създаване или редактиране на ценово известие.</string>
+</resources>

@@ -50,6 +50,9 @@ import android.widget.Toast;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import app.hxreborn.extension.keepa.theme.KeepaColors;
+import app.hxreborn.extension.keepa.theme.ScreenBackground;
+import app.hxreborn.extension.keepa.theme.StartupTheme;
 import app.hxreborn.extension.shared.nightmode.NightMode;
 
 @SuppressLint("SetTextI18n")
@@ -108,31 +111,11 @@ public final class AccountsActivity extends Activity {
 
     private static final long MINUTE_MS = 60_000L;
 
-    private static final int DARK_CARD = 0xFF1E293B;
-
-    private static final int DARK_TEXT = 0xFFF8FAFC;
-
-    private static final int DARK_MUTED = 0xFF94A3B8;
-
-    private static final int DARK_ACCENT = 0xFF60A5FA;
-
     private static final int DARK_BUTTON_TEXT = 0xFF0F172A;
 
     private static final int DARK_DANGER = 0xFFF87171;
 
-    private static final int DARK_BORDER = 0xFF334155;
-
-    private static final int LIGHT_CARD = 0xFFFFFFFF;
-
-    private static final int LIGHT_TEXT = 0xFF1E293B;
-
-    private static final int LIGHT_MUTED = 0xFF64748B;
-
-    private static final int LIGHT_ACCENT = 0xFF3B82F6;
-
     private static final int LIGHT_DANGER = 0xFFDC2626;
-
-    private static final int LIGHT_BORDER = 0xFFE2E8F0;
 
     private static final String ICON_FONT_ASSET = "app/fonts/MaterialIcons-Regular.ttf";
 
@@ -170,16 +153,17 @@ public final class AccountsActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         int theme = appTheme();
         if (theme != 0) {
-            setTheme(theme);
+            setTheme(StartupTheme.select(this, theme));
         }
         super.onCreate(savedInstanceState);
         this.dark = NightMode.isActive(this);
-        this.cardColor = (this.dark) ? DARK_CARD : LIGHT_CARD;
-        this.textColor = (this.dark) ? DARK_TEXT : LIGHT_TEXT;
-        this.mutedColor = (this.dark) ? DARK_MUTED : LIGHT_MUTED;
-        this.accentColor = (this.dark) ? DARK_ACCENT : LIGHT_ACCENT;
+        KeepaColors colors = new KeepaColors(this.dark);
+        this.cardColor = colors.card;
+        this.textColor = colors.text;
+        this.mutedColor = colors.muted;
+        this.accentColor = colors.accent;
         this.dangerColor = (this.dark) ? DARK_DANGER : LIGHT_DANGER;
-        this.trackColor = (this.dark) ? DARK_BORDER : LIGHT_BORDER;
+        this.trackColor = colors.border;
         this.dividerColor = this.trackColor;
         this.rippleColor = withAlpha(this.accentColor, RIPPLE_ALPHA);
         this.badgeBackgroundColor = withAlpha(this.accentColor, BADGE_ALPHA);
@@ -195,7 +179,7 @@ public final class AccountsActivity extends Activity {
         add.setLayoutParams(addParams);
 
         final View screen = new AccountsScreen(this, header, this.scroll, add).createContent();
-        screen.setBackgroundResource(appBackground());
+        screen.setBackgroundColor(ScreenBackground.color(this));
         screen.setPadding(0, systemBarHeight("status_bar_height", STATUS_BAR_FALLBACK_DP), 0,
                 systemBarHeight("navigation_bar_height", 0));
         setContentView(screen);
@@ -505,7 +489,7 @@ public final class AccountsActivity extends Activity {
         final Button button = new Button(this);
         button.setText(label);
         button.setAllCaps(false);
-        button.setTextColor((this.dark) ? DARK_BUTTON_TEXT : LIGHT_CARD);
+        button.setTextColor((this.dark) ? DARK_BUTTON_TEXT : this.cardColor);
         button.setTextSize(TypedValue.COMPLEX_UNIT_SP, TITLE_SP);
         button.setTypeface(Typeface.DEFAULT_BOLD);
         button.setStateListAnimator(null);
@@ -523,6 +507,7 @@ public final class AccountsActivity extends Activity {
                 pending.put("id", id);
             }
             AccountBridge.requestOperation(this, pending);
+            setResult(RESULT_OK);
             finish();
         } catch (JSONException exception) {
             showSaveError();
@@ -636,10 +621,6 @@ public final class AccountsActivity extends Activity {
     }
 
     static int appTheme() {
-        return 0;
-    }
-
-    static int appBackground() {
         return 0;
     }
 

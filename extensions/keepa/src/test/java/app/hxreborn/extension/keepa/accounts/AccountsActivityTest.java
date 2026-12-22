@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.keepa.accounts;
 
+import android.app.Activity;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -29,10 +30,13 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
+import app.hxreborn.extension.keepa.theme.StockWindowColor;
+
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 28)
+@Config(sdk = 28, shadows = StockWindowColor.class)
 public final class AccountsActivityTest {
 
     private static final int SCREEN_CHILDREN = 3;
@@ -55,6 +59,21 @@ public final class AccountsActivityTest {
 
         Button add = (Button) screen.getChildAt(screen.getChildCount() - 1);
         Assert.assertEquals("Add account", add.getText().toString());
+    }
+
+    @Test
+    public void addAccountReportsAQueuedOperation() {
+        // given
+        AccountsActivity activity = Robolectric.buildActivity(AccountsActivity.class).setup().get();
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        LinearLayout screen = (LinearLayout) content.getChildAt(0);
+
+        // when
+        screen.getChildAt(screen.getChildCount() - 1).performClick();
+
+        // then
+        Assert.assertTrue(activity.isFinishing());
+        Assert.assertEquals(Activity.RESULT_OK, Shadows.shadowOf(activity).getResultCode());
     }
 
 }

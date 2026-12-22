@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="hx_keepa_menu_accounts">Аккаунты</string>
+  <string name="hx_keepa_menu_accounts_description">Управление аккаунтами Keepa</string>
+  <string name="hx_keepa_menu_appearance">Оформление</string>
+  <string name="hx_keepa_menu_products">Товары</string>
+  <string name="hx_keepa_menu_amoled_description">Чисто чёрный фон в тёмной теме</string>
+  <string name="hx_keepa_menu_offer_counts_description">Показывает число новых и б/у предложений</string>
+  <string name="hx_keepa_menu_price_increase_description">Добавляет отслеживание роста цены</string>
+  <string name="hx_keepa_menu_restart_message">Чтобы применить изменение, нужно перезапустить %1$s</string>
+  <string name="hx_patch_name_amoled_dark_theme">Тёмная тема AMOLED</string>
+  <string name="hx_patch_description_amoled_dark_theme">Заменяет фон тёмной темы на чисто чёрный.</string>
+  <string name="hx_patch_name_disable_tracking">Отключение слежки</string>
+  <string name="hx_patch_description_disable_tracking">Запрещает Firebase Analytics и Crashlytics собирать данные об использовании.</string>
+  <string name="hx_patch_name_multiple_accounts">Несколько аккаунтов</string>
+  <string name="hx_patch_description_multiple_accounts">Позволяет войти сразу в несколько аккаунтов Keepa и показывает их отслеживания вместе. Аккаунты добавляются и удаляются в меню Настройки &gt; Аккаунты.</string>
+  <string name="hx_patch_name_show_offer_counts">Число предложений</string>
+  <string name="hx_patch_description_show_offer_counts">Показывает число новых и б/у предложений в обзоре товара.</string>
+  <string name="hx_patch_name_unlock_price_increase_tracking">Отслеживание роста цены</string>
+  <string name="hx_patch_description_unlock_price_increase_tracking">Добавляет вариант роста цены при создании и изменении отслеживания.</string>
+</resources>
