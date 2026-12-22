@@ -2676,6 +2676,15 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "1.6.1", versionCode = 106001, minSdk = 26)),
     )
 
+    val SIRO = Compatibility(
+        name = "Siro: Data Usage Monitor",
+        packageName = "com.mosh.siro",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x006982,
+        signatures = setOf("5bd6aceece3f9529a827bfc0fa6477758084c43a32957acaff8fa7eaae068e37"),
+        targets = listOf(AppTarget(version = "3.0.1", versionCode = 100, minSdk = 29)),
+    )
+
     val SPIKE_STATS = Compatibility(
         name = "Spike Stats - Valorant Tracker",
         packageName = "crocusgames.com.spikestats",

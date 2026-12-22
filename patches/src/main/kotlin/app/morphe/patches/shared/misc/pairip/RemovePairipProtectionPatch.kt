@@ -87,6 +87,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.RPG_COMPANION,
         AppCompatibilities.RUBBER_BANDS,
         AppCompatibilities.SHOTSY,
+        AppCompatibilities.SIRO,
         AppCompatibilities.STORYWISE,
         AppCompatibilities.TUNNELDOOM_VPN,
         AppCompatibilities.ULTIMATE_GUITAR,
