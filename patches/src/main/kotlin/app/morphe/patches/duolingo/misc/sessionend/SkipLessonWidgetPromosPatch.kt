@@ -43,8 +43,8 @@ val skipLessonWidgetPromosPatch: Patch = patch(
         val responseType = SessionEndMessagesResponseToStringFingerprint.classDef.type
         val messageType = SessionEndMessageGetTypeFingerprint.classDef.type
         val messageTypeNames = classDefBy(SESSION_END_MESSAGE_TYPE).fields.map { it.name }.toSet()
-        val missingTypes = WIDGET_PROMO_MESSAGE_TYPES - messageTypeNames
-        if (missingTypes.isNotEmpty()) throw PatchException("Session end message types not found: $missingTypes")
+        val availablePromoTypes = WIDGET_PROMO_MESSAGE_TYPES.filter { it in messageTypeNames }
+            .ifEmpty { throw PatchException("Session end message types not found: $WIDGET_PROMO_MESSAGE_TYPES") }
 
         val match = sessionEndMessagesResponseConstructorFingerprint(responseType).match()
         val method = match.method
@@ -56,7 +56,7 @@ val skipLessonWidgetPromosPatch: Patch = patch(
         }
         val (response, firstString, secondString, messages) =
             listOf(constructor.registerC, constructor.registerD, constructor.registerE, constructor.registerF)
-        val typeChecks = WIDGET_PROMO_MESSAGE_TYPES.joinToString("\n") {
+        val typeChecks = availablePromoTypes.joinToString("\n") {
             """
                 sget-object t2, $SESSION_END_MESSAGE_TYPE->$it:$SESSION_END_MESSAGE_TYPE
                 if-eq t1, t2, :hidden
