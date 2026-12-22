@@ -47,7 +47,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "fbf80b9d1e44cc257b3ff3e51abece20d911fe76c0210b21ff58602c734c0153",
         ),
-        targets = listOf(AppTarget(version = "8.22.0", versionCode = 108220000, minSdk = 29)),
+        targets = listOf(
+            AppTarget(version = "8.22.0", versionCode = 108220000, minSdk = 29),
+            AppTarget(version = "8.23.0", versionCode = 108230002, minSdk = 29),
+        ),
     )
 
     val AIR_EXPLORER = Compatibility(
