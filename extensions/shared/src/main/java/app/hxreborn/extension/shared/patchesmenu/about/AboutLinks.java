@@ -38,6 +38,8 @@ final class AboutLinks {
 
     static final String KOFI_URL = "https://ko-fi.com/hxreborn";
 
+    static final String TRANSLATIONS_URL = GITHUB_URL + "/tree/dev/patches/src/main/resources/addresources";
+
     static final String MANAGER_PACKAGE = "app.morphe.manager";
 
     static final String ADD_SOURCE_URL = "https://morphe.software/add-source?github=hxreborn/morphe-patches";

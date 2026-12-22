@@ -65,6 +65,8 @@
   <string name="hx_menu_field_architecture">Архитектура</string>
   <string name="hx_menu_language">Език</string>
   <string name="hx_menu_language_system">Системен език</string>
+  <string name="hx_menu_translation_feedback">Нещо звучи странно? %1$s</string>
+  <string name="hx_menu_translation_fix">Подобри го в GitHub</string>
   <string name="hx_menu_license">Лиценз</string>
   <string name="hx_menu_read_license">Прочетете лиценза</string>
   <string name="hx_menu_terms">Условия</string>
