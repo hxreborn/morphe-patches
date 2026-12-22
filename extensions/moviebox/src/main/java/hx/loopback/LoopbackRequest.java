@@ -36,6 +36,8 @@ final class LoopbackRequest {
 
     static final String RESOURCE_ID_PARAMETER = "resourceId";
 
+    static final String DOWNLOAD_PARAMETER = "download";
+
     private static final int MAX_HEAD_BYTES = 8192;
 
     private static final byte[] HEAD_END = "\r\n\r\n".getBytes(StandardCharsets.ISO_8859_1);
@@ -69,6 +71,8 @@ final class LoopbackRequest {
 
     final String resourceId;
 
+    final boolean download;
+
     final RangeHeader range;
 
     @SuppressWarnings("DataFlowIssue")
@@ -83,6 +87,7 @@ final class LoopbackRequest {
         this.origin = validOrigin(uri.getQueryParameter(ORIGIN_PARAMETER));
         this.originSize = parseSize(uri.getQueryParameter(ORIGIN_SIZE_PARAMETER));
         this.resourceId = uri.getQueryParameter(RESOURCE_ID_PARAMETER);
+        this.download = uri.getQueryParameter(DOWNLOAD_PARAMETER) != null;
         this.range = range;
     }
 

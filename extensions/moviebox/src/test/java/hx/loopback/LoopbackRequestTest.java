@@ -144,6 +144,21 @@ public final class LoopbackRequestTest {
     }
 
     @Test
+    public void tellsADownloadLinkFromAStreamingLink() {
+        // given
+        String url = DashServer.buildCdnUrl("77", 1, 3, "web1080-id5.mp4");
+
+        // when
+        LoopbackRequest streaming = LoopbackRequest.parse(get(targetOf(url)));
+        LoopbackRequest download = LoopbackRequest.parse(get(targetOf(DashServer.asDownload(url))));
+
+        // then
+        Assertions.assertThat(streaming.download).isFalse();
+        Assertions.assertThat(download.download).isTrue();
+        Assertions.assertThat(download.cdnFileName).isEqualTo("web1080-id5.mp4");
+    }
+
+    @Test
     public void leavesTheCdnFileNameOutOfADashRequest() {
         // when
         LoopbackRequest request = LoopbackRequest.parse(get("/dash/77/0/0/720.mp4"));

@@ -21,9 +21,11 @@
 package hx.settings;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Set;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
@@ -34,10 +36,12 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import hx.debuginfo.DebugInfo;
 import hx.debuginfo.DebugReport;
+import hx.downloads.DownloadConnections;
 import hx.menu.SettingsEntry;
 import hx.platform.PatchSwitches;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
@@ -61,6 +65,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String SAVE_DOWNLOADS_DESCRIPTION = "Adds Save to phone to Downloads";
 
     private static final String SAVE_DOWNLOADS_ICON = "hx_moviebox_ic_download";
+
+    private static final String PREMIUM_PATCH = "Unlock premium";
+
+    private static final String CONNECTIONS_ICON = "hx_moviebox_ic_tune";
 
     private final Activity activity;
 
@@ -114,6 +122,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             addSwitch(patches, SAVE_DOWNLOADS_ICON, SAVE_DOWNLOADS_PATCH, SAVE_DOWNLOADS_DESCRIPTION,
                     PatchSwitches.SAVE_DOWNLOADS);
         }
+        if (applied.contains(PREMIUM_PATCH)) {
+            addDownloadConnectionsRow(patches);
+        }
         addSection(column, PATCHES_SECTION, patches);
 
         LinearLayout support = this.rows.card();
@@ -145,6 +156,53 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 () -> PatchSwitches.isEnabled(this.activity, key));
         this.rows.savedPatchSwitchRow(card, icon, patchName, description, PatchSwitches.isEnabled(this.activity, key),
                 setting, (enabled) -> PatchSettings.setEnabled(this.activity, key, enabled));
+    }
+
+    private void addDownloadConnectionsRow(LinearLayout card) {
+        int connections = DownloadConnections.read(this.activity);
+        this.rows.choiceRow(card, CONNECTIONS_ICON, connectionsTitle(),
+                MenuStrings.text(this.activity, "hx_moviebox_download_connections_description",
+                        "Per part of a website download"),
+                connectionsLabel(connections),
+                setting(DownloadConnections.KEY, RestartPolicy.LIVE, () -> DownloadConnections.read(this.activity)),
+                this::showConnectionsPicker);
+    }
+
+    private String connectionsTitle() {
+        return MenuStrings.text(this.activity, "hx_moviebox_download_connections", "Download connections");
+    }
+
+    private String connectionsLabel(int connections) {
+        return MenuStrings.text(this.activity, "hx_moviebox_download_connections_limit", "Up to %1$d", connections);
+    }
+
+    private void showConnectionsPicker(RestartSetting setting) {
+        List<Integer> choices = DownloadConnections.CHOICES;
+        String[] labels = new String[choices.size()];
+        for (int index = 0; index < labels.length; index++) {
+            int choice = choices.get(index);
+            labels[index] = (choice == DownloadConnections.DEFAULT) ? MenuStrings.text(this.activity,
+                    "hx_moviebox_download_connections_default", "Up to %1$d (default)", choice)
+                    : connectionsLabel(choice);
+        }
+        AlertDialog picker = new AlertDialog.Builder(this.activity, this.style.dialogTheme())
+            .setTitle(connectionsTitle())
+            .setSingleChoiceItems(labels, choices.indexOf(DownloadConnections.read(this.activity)), (dialog, index) -> {
+                dialog.dismiss();
+                if (PatchSettings.setDownloadConnections(this.activity, choices.get(index))) {
+                    refreshContent(this.scroll);
+                    setting.changed();
+                }
+            })
+            .setNegativeButton(MenuStrings.text(this.activity, "hx_menu_cancel", "Cancel"), null)
+            .create();
+        picker.show();
+        styleConfirmation(picker);
+    }
+
+    @Override
+    protected void styleConfirmation(AlertDialog confirmation) {
+        this.style.styleDialog(confirmation);
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {

@@ -93,6 +93,10 @@ public final class DashServer implements Runnable {
         return urlPrefix() + "cdn/" + subjectId + "/" + season + "/" + episode + "/" + fileName;
     }
 
+    public static String asDownload(String cdnUrl) {
+        return cdnUrl + "?" + LoopbackRequest.DOWNLOAD_PARAMETER + "=1";
+    }
+
     public static boolean isLoopbackUrl(String url) {
         return url.startsWith(urlPrefix());
     }
@@ -210,7 +214,7 @@ public final class DashServer implements Runnable {
         CdnFile file;
         try {
             file = this.source.openCdnFile(request.subjectId, request.season, request.episode, request.cdnFileName,
-                    start);
+                    start, request.download);
         } catch (IOException ex) {
             Log.e(Logs.TAG, "cannot open " + request.target, ex);
             LoopbackResponse.writeUnavailable(out);

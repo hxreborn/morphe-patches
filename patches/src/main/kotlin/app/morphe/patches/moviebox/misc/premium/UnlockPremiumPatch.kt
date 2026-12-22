@@ -119,7 +119,7 @@ private val PREMIUM_NAMES = mapOf(
 val unlockPremiumPatch: Patch = patch(
     name = "Unlock premium",
     description = "Unlocks premium, unlimited playback time, unlimited downloads, every resolution " +
-        "and the Laboratory menu, and removes membership offers.",
+        "and the Laboratory menu, and removes membership offers. Adds a limit for website download connections.",
 ) {
     compatibleWith(AppCompatibilities.MOVIEBOX)
     dependsOn(playbackPatch, patchesSettingsPatch)

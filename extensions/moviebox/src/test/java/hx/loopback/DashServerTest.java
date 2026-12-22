@@ -216,8 +216,8 @@ public final class DashServerTest {
         }
 
         @Override
-        public CdnFile openCdnFile(String subjectId, int season, int episode, String fileName, long start)
-                throws IOException {
+        public CdnFile openCdnFile(String subjectId, int season, int episode, String fileName, long start,
+                boolean download) throws IOException {
             return CdnFile.open(DashServerTest.this.fixture.cdn.url("/" + fileName), start, new CdnCookies() {
                 @Override
                 public String current() {

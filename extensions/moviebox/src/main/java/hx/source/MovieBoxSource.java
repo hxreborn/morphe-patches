@@ -30,7 +30,9 @@ import android.os.SystemClock;
 import android.util.Log;
 import hx.dash.CdnCookies;
 import hx.dash.CdnFile;
+import hx.dash.ConnectionLimit;
 import hx.dash.DashFile;
+import hx.downloads.DownloadConnections;
 import hx.gateway.PlayInfoLookup;
 import hx.loopback.DashFileSource;
 import hx.loopback.DashServer;
@@ -56,6 +58,8 @@ public final class MovieBoxSource implements DashFileSource {
     private final DirectFiles directFiles;
 
     private final PlayInfoLookup replacementLookup;
+
+    private final ConnectionLimit downloadLimit = new ConnectionLimit(DownloadConnections::read);
 
     private final Map<String, SignedResource> resources = new LruMap<>(RESOURCE_RETENTION);
 
@@ -112,7 +116,7 @@ public final class MovieBoxSource implements DashFileSource {
     }
 
     @Override
-    public CdnFile openCdnFile(String subjectId, int season, int episode, String fileName, long start)
+    public CdnFile openCdnFile(String subjectId, int season, int episode, String fileName, long start, boolean download)
             throws IOException {
         WebsiteFile websiteFile = this.directFiles.lookUpWebsiteFile(subjectId, season, episode, fileName);
         if (websiteFile != null) {
@@ -120,7 +124,8 @@ public final class MovieBoxSource implements DashFileSource {
                 Log.i(Logs.TAG, "website CDN " + SignedResource.key(subjectId, season, episode) + " " + fileName
                         + " on " + Uri.parse(websiteFile.url).getHost());
             }
-            return CdnFile.openWebsiteFile(websiteFile.url, start, WithoutCookies.INSTANCE, websiteFile.referer);
+            return CdnFile.openWebsiteFile(websiteFile.url, start, WithoutCookies.INSTANCE, websiteFile.referer,
+                    download ? this.downloadLimit : null);
         }
         if (fileName.endsWith(".mp4")) {
             throw new IOException(

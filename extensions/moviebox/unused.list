@@ -7,6 +7,7 @@ hx/dash/CdnClient
 hx/dash/CdnCookies
 hx/dash/CdnFile
 hx/dash/CdnRequest
+hx/dash/ConnectionLimit
 hx/dash/DashFile
 hx/dash/DashFile$RangeTransfer
 hx/dash/DashManifest
@@ -14,8 +15,10 @@ hx/dash/DashManifest$Interval
 hx/dash/DashManifest$Representation
 hx/dash/DashManifest$Template
 hx/dash/DashManifestParser
+hx/dash/HttpStatusException
 hx/dash/Piece
 hx/dash/ReadGroup
+hx/dash/RequestedConnections
 hx/dash/SegmentProbe
 hx/dash/TransferLog
 hx/debuginfo/DebugInfo
@@ -27,6 +30,7 @@ hx/downloads/CipherWindow
 hx/downloads/DefaultDownloadKey
 hx/downloads/DefaultKeyNames
 hx/downloads/DownloadCipher
+hx/downloads/DownloadConnections
 hx/downloads/DownloadRow
 hx/downloads/DownloadsSheet
 hx/downloads/DownloadsSheet$1

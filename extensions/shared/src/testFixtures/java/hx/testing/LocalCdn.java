@@ -77,6 +77,12 @@ public final class LocalCdn implements AutoCloseable {
 
     private volatile boolean rangesIgnored;
 
+    private volatile int refusedAbove = Integer.MAX_VALUE;
+
+    private volatile String refusalStatus;
+
+    private final AtomicInteger refusedRanges = new AtomicInteger();
+
     private final AtomicLong stalledRangeStart = new AtomicLong(-1);
 
     public LocalCdn(String requiredCookie) throws IOException {
@@ -117,6 +123,15 @@ public final class LocalCdn implements AutoCloseable {
 
     public void stallRangeOnce(long start) {
         this.stalledRangeStart.set(start);
+    }
+
+    public void refuseRangesAbove(int concurrentRanges, String status) {
+        this.refusalStatus = status;
+        this.refusedAbove = concurrentRanges;
+    }
+
+    public int refusedRanges() {
+        return this.refusedRanges.get();
     }
 
     public List<String> rangesOn(String path) {
@@ -217,6 +232,11 @@ public final class LocalCdn implements AutoCloseable {
                 return;
             }
             pauseBeforeAnswering();
+            if (inFlight > this.refusedAbove) {
+                this.refusedRanges.incrementAndGet();
+                respond(out, this.refusalStatus, new byte[0], null);
+                return;
+            }
             respond(out, "206 Partial Content", Arrays.copyOfRange(body, start, end + 1),
                     "Content-Range: bytes " + start + "-" + end + "/" + body.length);
         } finally {

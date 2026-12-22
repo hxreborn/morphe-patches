@@ -139,19 +139,22 @@ public final class MovieBoxSourceTest {
     @Test
     public void readsAWebsiteFileInMebibyteChunks() throws IOException {
         // given
-        this.server.put("/" + Endpoints.SUBJECT, ("{\"data\":{\"detailUrl\":\"" + this.server.url("/detail/moana")
-                + "\"}}").getBytes(StandardCharsets.UTF_8));
+        this.server.put("/" + Endpoints.SUBJECT,
+                ("{\"data\":{\"detailUrl\":\"" + this.server.url("/detail/moana") + "\"}}")
+                    .getBytes(StandardCharsets.UTF_8));
         this.server.put("/" + Endpoints.WEBSITE_PLAY, ("{\"data\":{\"streams\":[{\"url\":\""
-                + this.server.url(WEBSITE_FILE) + "\",\"resolutions\":\"1080\"}]}}").getBytes(StandardCharsets.UTF_8));
+                + this.server.url(WEBSITE_FILE) + "\",\"resolutions\":\"1080\"}]}}")
+            .getBytes(StandardCharsets.UTF_8));
 
         // when
-        CdnFile file = this.source.openCdnFile("77", 0, 0, "web1080.mp4", 0);
+        CdnFile file = this.source.openCdnFile("77", 0, 0, "web1080.mp4", 0, false);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         file.write(out, file.length - 1);
 
         // then
         Assertions.assertThat(out.size()).isEqualTo(WEBSITE_FILE_SIZE);
-        Assertions.assertThat(this.server.rangesOn(WEBSITE_FILE)).startsWith("0-" + (FIRST_READ_BYTES - 1))
+        Assertions.assertThat(this.server.rangesOn(WEBSITE_FILE))
+            .startsWith("0-" + (FIRST_READ_BYTES - 1))
             .contains(FIRST_READ_BYTES + "-" + (FIRST_READ_BYTES + WEBSITE_READ_BYTES - 1))
             .hasSize(4);
     }
@@ -159,7 +162,7 @@ public final class MovieBoxSourceTest {
     @Test
     public void refusesAnMp4OutsideTheWebsiteFilesBesideTheSignedManifest() {
         // when
-        Throwable failure = Assertions.catchThrowable(() -> this.source.openCdnFile("77", 1, 2, "movie.mp4", 0));
+        Throwable failure = Assertions.catchThrowable(() -> this.source.openCdnFile("77", 1, 2, "movie.mp4", 0, false));
 
         // then
         Assertions.assertThat(failure)

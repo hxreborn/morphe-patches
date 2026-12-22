@@ -24,6 +24,7 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 import app.morphe.extension.shared.Utils;
+import hx.downloads.DownloadConnections;
 import hx.platform.PatchSwitches;
 
 public final class PatchSettings {
@@ -40,6 +41,14 @@ public final class PatchSettings {
         return context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
             .edit()
             .putBoolean(key, enabled)
+            .commit();
+    }
+
+    @SuppressLint("ApplySharedPref")
+    static boolean setDownloadConnections(Context context, int connections) {
+        return context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putInt(DownloadConnections.KEY, connections)
             .commit();
     }
 

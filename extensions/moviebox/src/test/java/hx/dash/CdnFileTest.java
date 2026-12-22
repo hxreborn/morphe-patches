@@ -22,8 +22,12 @@ package hx.dash;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.time.Duration;
 import java.util.Arrays;
 
+import android.content.Context;
+import hx.downloads.DownloadConnections;
+import hx.platform.PatchSwitches;
 import hx.testing.LocalCdn;
 import hx.testing.Mp4Fixtures;
 import org.assertj.core.api.Assertions;
@@ -32,7 +36,9 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowSystemClock;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
@@ -48,7 +54,7 @@ public final class CdnFileTest {
 
     private static final String WEBSITE_FILE = "/web1080.mp4";
 
-    private static final byte[] WEBSITE_BODY = Mp4Fixtures.bytes(3_500_000, 11);
+    private static final byte[] WEBSITE_BODY = Mp4Fixtures.bytes(5 * 1024 * 1024, 11);
 
     private static final long FIRST_READ_BYTES = 48 * 1024;
 
@@ -140,15 +146,16 @@ public final class CdnFileTest {
     @Test
     public void readsAWebsiteFileInMebibyteChunksAfterASmallFirstRead() throws IOException {
         // when
-        CdnFile file = CdnFile.openWebsiteFile(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null);
+        CdnFile file = CdnFile.openWebsiteFile(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null, null);
         byte[] written = write(file, file.length - 1);
 
         // then
         Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
-        Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE)).contains("0-" + (FIRST_READ_BYTES - 1),
-                FIRST_READ_BYTES + "-" + (FIRST_READ_BYTES + WEBSITE_READ_BYTES - 1),
-                STALLED_WEBSITE_CHUNK_START + "-" + (STALLED_WEBSITE_CHUNK_START + WEBSITE_READ_BYTES - 1));
-        Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE)).hasSize(5);
+        Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE))
+            .contains("0-" + (FIRST_READ_BYTES - 1),
+                    FIRST_READ_BYTES + "-" + (FIRST_READ_BYTES + WEBSITE_READ_BYTES - 1),
+                    STALLED_WEBSITE_CHUNK_START + "-" + (STALLED_WEBSITE_CHUNK_START + WEBSITE_READ_BYTES - 1));
+        Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE)).hasSize(6);
     }
 
     @Test
@@ -158,7 +165,7 @@ public final class CdnFileTest {
         long startedMs = System.currentTimeMillis();
 
         // when
-        CdnFile file = CdnFile.openWebsiteFile(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null);
+        CdnFile file = CdnFile.openWebsiteFile(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null, null);
         byte[] written = write(file, file.length - 1);
 
         // then
@@ -167,6 +174,105 @@ public final class CdnFileTest {
         Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE))
             .filteredOn((range) -> range.startsWith(STALLED_WEBSITE_CHUNK_START + "-"))
             .hasSize(2);
+    }
+
+    @Test
+    public void aHigherChoiceReadsMorePartsAtOnceInTheSameWindow() throws IOException {
+        // given
+        this.cdn.delayRanges(200);
+        saveConnections(16);
+
+        // when
+        byte[] written = download(new ConnectionLimit(DownloadConnections::read));
+
+        // then
+        Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
+        Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE))
+            .contains(FIRST_READ_BYTES + "-" + (FIRST_READ_BYTES + WEBSITE_READ_BYTES / 2 - 1));
+        Assertions.assertThat(this.cdn.peakConcurrentRanges()).isGreaterThan(8);
+    }
+
+    @Test
+    public void streamingIgnoresAHigherChoice() throws IOException {
+        // given
+        saveConnections(16);
+
+        // when
+        byte[] written = download(null);
+
+        // then
+        Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
+        Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE)).hasSize(6);
+    }
+
+    @Test
+    public void finishesADownloadRefusedWithTooManyRequests() throws IOException {
+        assertFinishesWhenRefused("429 Too Many Requests");
+    }
+
+    @Test
+    public void finishesADownloadRefusedAsUnavailable() throws IOException {
+        assertFinishesWhenRefused("503 Service Unavailable");
+    }
+
+    @Test
+    public void keepsTheDefaultForTheNextPartAfterARefusal() throws IOException {
+        // given
+        ConnectionLimit limit = new ConnectionLimit(DownloadConnections::read);
+        this.cdn.delayRanges(200);
+        this.cdn.refuseRangesAbove(8, "429 Too Many Requests");
+        saveConnections(16);
+        download(limit);
+        int refused = this.cdn.refusedRanges();
+
+        // when
+        byte[] written = download(limit);
+
+        // then
+        Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
+        Assertions.assertThat(this.cdn.refusedRanges()).isEqualTo(refused);
+    }
+
+    @Test
+    public void triesTheChoiceAgainAfterAWhile() throws IOException {
+        // given
+        ConnectionLimit limit = new ConnectionLimit(DownloadConnections::read);
+        saveConnections(16);
+        limit.lower(16, new IOException("refused"));
+        Assertions.assertThat(limit.current()).isEqualTo(8);
+
+        // when
+        ShadowSystemClock.advanceBy(Duration.ofMinutes(6));
+
+        // then
+        Assertions.assertThat(limit.current()).isEqualTo(16);
+    }
+
+    private void assertFinishesWhenRefused(String status) throws IOException {
+        // given
+        this.cdn.delayRanges(200);
+        this.cdn.refuseRangesAbove(8, status);
+        saveConnections(16);
+
+        // when
+        byte[] written = download(new ConnectionLimit(DownloadConnections::read));
+
+        // then
+        Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
+        Assertions.assertThat(this.cdn.refusedRanges()).isPositive();
+    }
+
+    private byte[] download(ConnectionLimit limit) throws IOException {
+        CdnFile file = CdnFile.openWebsiteFile(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null, limit);
+        return write(file, file.length - 1);
+    }
+
+    private static void saveConnections(int connections) {
+        RuntimeEnvironment.getApplication()
+            .getSharedPreferences(PatchSwitches.PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putInt(DownloadConnections.KEY, connections)
+            .commit();
     }
 
     private static byte[] write(CdnFile file, long end) throws IOException {

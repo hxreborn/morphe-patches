@@ -43,7 +43,8 @@ internal val MOVIEBOX_MENU_PAYLOADS = listOf(
     "extensions/hxreborn/moviebox-settings.mpe",
 )
 
-private val ICON_RESOURCES = listOf("back", "debug", "reset", "visibility_off", "download").map { "hx_moviebox_ic_$it" }
+private val ICON_RESOURCES =
+    listOf("back", "debug", "reset", "visibility_off", "download", "tune").map { "hx_moviebox_ic_$it" }
 
 private object MovieBoxBundleResources
 
@@ -75,6 +76,7 @@ internal val patchesSettingsPatch = patch {
 
     execute {
         addAppResources("patchesmenu")
+        addAppResources("moviebox")
         ICON_RESOURCES.forEach(::copyIcon)
 
         val dex = ExtensionDex(menuPayloads())
