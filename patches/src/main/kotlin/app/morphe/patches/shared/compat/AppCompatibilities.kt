@@ -1040,7 +1040,6 @@ internal object AppCompatibilities {
             "b279c5ef7c476e8ac4f6c4acf5dca4ada9b0375da328dc98400745300080c536",
         ),
         targets = listOf(
-            AppTarget(version = "7.18.2", versionCode = 9634, minSdk = 25),
             AppTarget(version = "7.20.0", versionCode = 9641, minSdk = 25),
             AppTarget(version = "7.21.0", versionCode = 9645, minSdk = 25),
         ),
