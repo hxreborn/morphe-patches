@@ -68,6 +68,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.LUMO,
         AppCompatibilities.MANGATIME,
         AppCompatibilities.MEDICNEET,
+        AppCompatibilities.MOTU,
         AppCompatibilities.MUSICOLET,
         AppCompatibilities.MUSICOLET_CAST_PLUGIN,
         AppCompatibilities.MUVIZ_WIDGETS,

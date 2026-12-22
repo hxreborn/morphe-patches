@@ -1595,6 +1595,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val MOTU = Compatibility(
+        name = "Motu",
+        packageName = "com.rabpaulo.motu",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x0A0B0D,
+        signatures = setOf(
+            "ca566803fb718f60e1a5491c3ef3c464cf1a0b1bb949880d2bb01208757d47d6",
+        ),
+        targets = listOf(AppTarget(version = "1.3.6", versionCode = 61, minSdk = 26)),
+    )
+
     val MOVIEBOX = Compatibility(
         name = "MovieBox",
         packageName = "com.community.oneroom",
