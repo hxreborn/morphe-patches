@@ -114,6 +114,32 @@ public final class AccountBridgeTest {
     }
 
     @Test
+    public void allocateImportReturnsAnAccountAndItsBatch() throws JSONException {
+        final JSONObject allocation = (JSONObject) call("allocateImport",
+                new JSONObject().put("asins", new JSONArray().put("X").put("Y")));
+        assertEquals(idOf("bob"), allocation.getString("accountId"));
+        assertEquals(2, allocation.getJSONArray("asins").length());
+    }
+
+    @Test
+    public void applyImportRecordsEveryProductForTheAccount() throws JSONException {
+        call("applyImport", new JSONObject().put("accountId", idOf("alice")).put("asins", new JSONArray().put("X").put("Y")));
+        assertEquals(idOf("alice"), snapshot().getJSONObject("owners").getJSONArray("X").getString(0));
+        assertEquals(idOf("alice"), snapshot().getJSONObject("owners").getJSONArray("Y").getString(0));
+        assertEquals(2, accountNamed("alice").getInt("tracked"));
+    }
+
+    @Test
+    public void applyImportKeepsANewerRefusal() throws JSONException {
+        call("applyReject", new JSONObject().put("accountId", idOf("alice")).put("status", 401));
+
+        call("applyImport", new JSONObject().put("accountId", idOf("alice")).put("asins", new JSONArray().put("X")));
+
+        assertEquals("invalid", accountNamed("alice").getString("state"));
+        assertEquals(1, accountNamed("alice").getInt("tracked"));
+    }
+
+    @Test
     public void rejectInvalidateAndRemoveChangeAccountState() throws JSONException {
         call("applyReject", new JSONObject().put("accountId", idOf("alice")).put("status", 401));
         assertEquals("invalid", accountNamed("alice").getString("state"));

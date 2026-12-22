@@ -22,3 +22,6 @@ private object BundledResources
 internal fun openBundledResource(resource: String): InputStream =
     BundledResources::class.java.classLoader.getResourceAsStream(resource)
         ?: throw PatchException("$resource is missing from the patch bundle")
+
+internal fun readBundledText(resource: String): String =
+    openBundledResource(resource).bufferedReader().use { it.readText() }

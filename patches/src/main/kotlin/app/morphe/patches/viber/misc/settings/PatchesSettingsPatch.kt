@@ -36,7 +36,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
-import app.morphe.patches.all.misc.resources.localesViber
+import app.morphe.patches.all.misc.resources.localesBulgarianRussian
 import app.morphe.patches.all.misc.resources.setAddResourceLocale
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 
@@ -67,7 +67,7 @@ internal val patchesSettingsPatch = patch {
     dependsOn(patch {
         dependsOn(addResourcesPatch)
         execute {
-            setAddResourceLocale(localesViber)
+            setAddResourceLocale(localesBulgarianRussian)
             addAppResources("viber")
             document("res/values/ids.xml").use { document ->
                 val id = document.createElement("item")

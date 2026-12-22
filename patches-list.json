@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.110.0-dev.6",
+  "version": "1.110.0-dev.7",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -2321,6 +2321,52 @@
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Amazon wishlist sync",
+      "description": "Adds a sync button that tracks the products of an Amazon wishlist in Keepa. The wishlist is picked in Browse and synced in hxreborn patches > Amazon wishlist.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.keepa.mobile",
+          "name": "Keepa",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#256A93",
+          "signatures": [
+            "43329e3a67415def40f307e5a7b3343498db9a821f436785d0a5487c636b9bcd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.9.0",
+              "versionCodes": {
+                "ARM64_V8A": 60320,
+                "ARMEABI_V7A": 60320,
+                "X86_64": 60320,
+                "X86": 60320
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "6.9.1",
+              "versionCodes": {
+                "ARM64_V8A": 64339,
+                "ARMEABI_V7A": 64339,
+                "X86_64": 64339,
+                "X86": 64339
+              },
+              "isExperimental": false,
+              "minSdk": 30,
               "description": null
             }
           ]

@@ -1,0 +1,11 @@
+app/hxreborn/extension/keepa/PatchSettings
+app/hxreborn/extension/keepa/settings/AppliedPatches
+app/hxreborn/extension/keepa/settings/PatchesSettingsActivity
+app/hxreborn/extension/keepa/settings/SettingsBridge
+app/hxreborn/extension/keepa/settings/SettingsRows
+app/hxreborn/extension/keepa/settings/SettingsStyle
+app/hxreborn/extension/keepa/theme/KeepaColors
+app/hxreborn/extension/keepa/theme/KeepaScreen
+app/hxreborn/extension/keepa/theme/KeepaViews
+app/hxreborn/extension/keepa/theme/ScreenBackground
+app/hxreborn/extension/keepa/theme/StartupTheme

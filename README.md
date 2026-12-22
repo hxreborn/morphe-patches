@@ -23,7 +23,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.110.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.110.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**898 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.110.0-dev.7](https://github.com/hxreborn/morphe-patches/releases/tag/v1.110.0-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**899 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <!--
 ### Featured apps
@@ -52,7 +52,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 </tr>
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>1&nbsp;new&nbsp;patch<br>7&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>38&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>1&nbsp;new&nbsp;patch<br>6&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#duolingo-comduolingo"><img src="https://publicmetadata.co.uk/com.duolingo" width="40" height="40" align="top" alt=""><br>Duolingo</a><br><sub>3&nbsp;new&nbsp;patches<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 </table>
@@ -174,7 +174,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 108 | <img src="https://publicmetadata.co.uk/at.zappn" width="24" height="24" align="top" alt=""> [**Joyn Austria**](PATCHES.md#joyn-austria-atzappn) | 1 | `6.9.0-AOS-JOYN_…`&nbsp;+1 | [`at.zappn`](https://play.google.com/store/apps/details?id=at.zappn) |
 | 109 | <img src="https://publicmetadata.co.uk/com.dev2a.junk_journal" width="24" height="24" align="top" alt=""> [**Jujo**](PATCHES.md#jujo-comdev2ajunk_journal) | 2 | `1.2.6`, `1.3.0` | [`com.dev2a.junk_journal`](https://play.google.com/store/apps/details?id=com.dev2a.junk_journal) |
 | 110 | <img src="https://publicmetadata.co.uk/ru.iiec.jvdroid" width="24" height="24" align="top" alt=""> [**Jvdroid**](PATCHES.md#jvdroid-ruiiecjvdroid) | 3 | `2.8`, `2.9` | [`ru.iiec.jvdroid`](https://play.google.com/store/apps/details?id=ru.iiec.jvdroid) |
-| 111 | <img src="https://publicmetadata.co.uk/com.keepa.mobile" width="24" height="24" align="top" alt=""> [**Keepa**](PATCHES.md#keepa-comkeepamobile) | 5 | `6.9.0`, `6.9.1` | [`com.keepa.mobile`](https://play.google.com/store/apps/details?id=com.keepa.mobile) |
+| 111 | <img src="https://publicmetadata.co.uk/com.keepa.mobile" width="24" height="24" align="top" alt=""> [**Keepa**](PATCHES.md#keepa-comkeepamobile) | 6 | `6.9.0`, `6.9.1` | [`com.keepa.mobile`](https://play.google.com/store/apps/details?id=com.keepa.mobile) |
 | 112 | <img src="https://publicmetadata.co.uk/com.kick.mobile" width="24" height="24" align="top" alt=""> [**Kick**](PATCHES.md#kick-comkickmobile) | 1 | `Any version` | [`com.kick.mobile`](https://play.google.com/store/apps/details?id=com.kick.mobile) |
 | 113 | <img src="https://publicmetadata.co.uk/de.klassikradio.app" width="24" height="24" align="top" alt=""> [**Klassik Radio+**](PATCHES.md#klassik-radio-deklassikradioapp) | 1 | `p5.12.3`, `p5.12.4` | [`de.klassikradio.app`](https://play.google.com/store/apps/details?id=de.klassikradio.app) |
 | 114 | <img src="https://publicmetadata.co.uk/org.kustom.widget" width="24" height="24" align="top" alt=""> [**KWGT**](PATCHES.md#kwgt-orgkustomwidget) | 2 | `3.82b621115` | [`org.kustom.widget`](https://play.google.com/store/apps/details?id=org.kustom.widget) |

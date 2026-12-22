@@ -9,8 +9,17 @@ package app.morphe.patches.shared.misc.extension
 
 import app.morphe.patcher.patch.patch
 
+internal val keepaSettingsExtensionPatch = patch {
+    dependsOn(sharedPatchesMenuExtensionPatch, sharedPatchesAboutExtensionPatch, sharedHostedComponentsExtensionPatch, sharedNightModeExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/keepa-settings.mpe")
+}
 
 internal val keepaMultipleAccountsExtensionPatch = patch {
-    dependsOn(sharedNightModeExtensionPatch, sharedPatchesMenuLayoutExtensionPatch, sharedHostedComponentsExtensionPatch)
+    dependsOn(keepaSettingsExtensionPatch, sharedNightModeExtensionPatch, sharedHostedComponentsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/keepa-multiple-accounts.mpe")
+}
+
+internal val keepaWishlistSyncExtensionPatch = patch {
+    dependsOn(keepaSettingsExtensionPatch, sharedHostedComponentsExtensionPatch, sharedStreamsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/keepa-wishlist-sync.mpe")
 }

@@ -26,6 +26,7 @@ const hxAccountsRuntime = (() => {
   const STATUS_OK = 200;
   const STATUS_UNAUTHORIZED = 401;
   const STATUS_RATE_LIMITED = 429;
+  const STATE_REFUSALS = { throttled: "busy", invalid: "signedOut" };
   const LOGIN_ROUTE = "/login";
   const FORCE_LOGOUT_QUERY = "forceLogout";
   const MODULES = {
@@ -42,7 +43,8 @@ const hxAccountsRuntime = (() => {
     bridgeMethod = null,
     constructing = null,
     settingsComponent = null,
-    ownershipRevision = 0;
+    ownershipRevision = 0,
+    committedOverviews = 0;
   let state = {
     accounts: { primaryId: "", allocation: "auto", accounts: [] },
     owners: {},
@@ -55,7 +57,8 @@ const hxAccountsRuntime = (() => {
   const notificationOwners = {};
 
   function logFailure(where, err) {
-    const detail = err instanceof Error ? err.stack || err.message : JSON.stringify(err);
+    const { status, error } = (err && err.data) || {};
+    const detail = err instanceof Error ? err.stack || err.message : JSON.stringify({ status, type: error && error.type });
     console.error("HX " + where + ": " + detail);
   }
   function exportNamed(exports, name) {
@@ -211,7 +214,15 @@ const hxAccountsRuntime = (() => {
       }
       transports.set(account.id, created);
     }
+    if (primaryService.isAppInForeground && !created.isAppInForeground) created.handleAppResume();
     return created;
+  }
+  function suspendTransportsWith(service) {
+    const suspend = service.handleAppSuspend;
+    service.handleAppSuspend = function () {
+      suspend.call(this);
+      transports.forEach((secondary) => secondary.handleAppSuspend());
+    };
   }
   function closeTransport(id) {
     const closing = transports.get(id);
@@ -234,15 +245,20 @@ const hxAccountsRuntime = (() => {
   }
 
   function convertRejection(account, err) {
-    const status = err && err.data && err.data.status;
-    if (status === STATUS_UNAUTHORIZED || status === STATUS_RATE_LIMITED)
-      update("applyReject", { accountId: account.id, status: status });
     const current = byId(account.id);
     if (account.id === primaryId() || !current || current.state === "ok") return err;
     return readableRejection(account.username + (current.state === "invalid" ? " is signed out" : " is rate limited"));
   }
-  function sendOn(account, src, extra) {
+  function requestOn(account, src, extra) {
     return Promise.resolve(transport(account).request(clone(src, extra))).catch((err) => {
+      const status = err?.data?.status;
+      if (status === STATUS_UNAUTHORIZED || status === STATUS_RATE_LIMITED)
+        update("applyReject", { accountId: account.id, status });
+      throw err;
+    });
+  }
+  function sendOn(account, src, extra) {
+    return requestOn(account, src, extra).catch((err) => {
       throw convertRejection(account, err);
     });
   }
@@ -268,10 +284,22 @@ const hxAccountsRuntime = (() => {
     });
   }
 
+  function overviewRevision() {
+    return `${ownershipRevision}.${committedOverviews}`;
+  }
   function mergeOverviews(responses, startRevision) {
-    const merged = callJava("mergeOverviews", { responses: responses, commit: startRevision === ownershipRevision });
+    const commit = startRevision === ownershipRevision;
+    const merged = callJava("mergeOverviews", { responses, commit });
+    if (commit) committedOverviews++;
     refresh();
     return merged;
+  }
+  function overviewRefusal(responses) {
+    const states = list()
+      .filter(({ id }) => !responses[id] || (responses[id].trackings || []).length < responses[id].trackingCount)
+      .map((account) => account.state);
+    if (!states.length) return "";
+    return STATE_REFUSALS[["throttled", "invalid"].find((state) => states.includes(state))] ?? "failed";
   }
   function routeOverview(src) {
     const startRevision = ownershipRevision;
@@ -282,7 +310,13 @@ const hxAccountsRuntime = (() => {
         return response;
       });
     }
-    return fanOut(src).then((responses) => mergeOverviews(responses, startRevision));
+    return fanOut(src).then((responses) =>
+      Object.assign(mergeOverviews(responses, startRevision), {
+        hxRefused: startRevision === ownershipRevision ? overviewRefusal(responses) : "failed",
+        hxOverviewRevision: overviewRevision(),
+        hxShared: Object.keys(state.owners).filter((asin) => ownerIds(asin).length > 1),
+      }),
+    );
   }
 
   function fanOutNotifications(src) {
@@ -316,6 +350,12 @@ const hxAccountsRuntime = (() => {
     });
   }
 
+  function isTrackingLimit(err) {
+    return !!(err && err.data && err.data.error && err.data.error.type === "maxTrackingReached");
+  }
+  function markFull(accountId, asin) {
+    updateOwnership("applyAddResult", { asin, accountId, ok: false, errorType: "maxTrackingReached" });
+  }
   function routeAdd(src) {
     const asin = src.trackingRequest && src.trackingRequest.asin;
     if (!asin) return null;
@@ -338,20 +378,56 @@ const hxAccountsRuntime = (() => {
         );
       tried.push(account.id);
       return sendOn(account, src).then(recordAdd(account), (err) => {
-        const full = !!(err && err.data && err.data.error && err.data.error.type === "maxTrackingReached");
+        const full = isTrackingLimit(err);
         const current = byId(account.id);
         if (!full && current && current.state === "ok") throw err;
-        if (full)
-          updateOwnership("applyAddResult", {
-            asin: asin,
-            accountId: account.id,
-            ok: false,
-            errorType: "maxTrackingReached",
-          });
+        if (full) markFull(account.id, asin);
         return attempt();
       });
     };
     return attempt();
+  }
+
+  async function importInto(account, src, asinList, imported) {
+    let reply, rejection;
+    try {
+      reply = await requestOn(account, src, { trackingRequest: { ...src.trackingRequest, asinList } });
+    } catch (err) {
+      if (!err?.data?.error && !err?.data?.trackings) throw err;
+      reply = err.data;
+      rejection = err;
+    }
+    const { trackings = [], productNotKnown = [], error } = reply;
+    const added = trackings.map(({ asin }) => asin);
+    updateOwnership("applyImport", { accountId: account.id, asins: added });
+    imported.trackings.push(...trackings);
+    imported.productNotKnown.push(...productNotKnown);
+    if (error?.type === "maxTrackingReached") {
+      markFull(account.id, asinList[0]);
+      return added;
+    }
+    if ((error || rejection) && error?.type !== "productNotKnown") throw rejection ?? new (RejectReason())(reply);
+    return asinList;
+  }
+  async function routeImport(src) {
+    const imported = { status: STATUS_OK, trackings: [], productNotKnown: [], hxRefused: "" };
+    let remaining = src.trackingRequest.asinList;
+    while (remaining.length) {
+      const { accountId, asins, refused } = callJava("allocateImport", { asins: remaining });
+      const account = byId(accountId);
+      if (!account) return { ...imported, hxRefused: refused };
+      try {
+        const handled = await importInto(account, src, asins, imported);
+        remaining = remaining.filter((asin) => !handled.includes(asin));
+      } catch (err) {
+        const refusal = STATE_REFUSALS[byId(accountId)?.state];
+        if (refusal) return { ...imported, hxRefused: refusal };
+        if (!imported.trackings.length) throw err;
+        logFailure("import", err);
+        return { ...imported, hxRefused: "failed" };
+      }
+    }
+    return imported;
   }
 
   function routeDelete(src) {
@@ -387,7 +463,14 @@ const hxAccountsRuntime = (() => {
     return fanOut(src).then(() => ({ status: STATUS_OK }));
   }
 
+  function requireCurrentOverview(msg) {
+    const checkedRevision = msg.hxOverviewRevision;
+    delete msg.hxOverviewRevision;
+    if (checkedRevision !== undefined && checkedRevision !== overviewRevision())
+      throw readableRejection("Tracked products changed");
+  }
   function dispatch(msg) {
+    requireCurrentOverview(msg);
     if (appStorage().getSettings().accountType !== SIGNED_IN_ACCOUNT_TYPE) return null;
     const path = msg.path,
       type = msg.type;
@@ -395,6 +478,7 @@ const hxAccountsRuntime = (() => {
     if (list().length < 2) return null;
     if (path === "track" && type === "getTracking") return routeGetTracking(msg);
     if (path === "track" && type === "addTracking") return routeAdd(msg);
+    if (path === "track" && type === "listImport") return routeImport(msg);
     if (path === "track" && type === "deleteTracking") return routeDelete(msg);
     if (path === "user/notification" && type === "website") return fanOutNotifications(msg);
     if (path === "user/notification" && type === "delete") return routeNotificationDelete(msg);
@@ -430,7 +514,6 @@ const hxAccountsRuntime = (() => {
     appStorage().setSettings(settings, false);
   }
   function makePrimary(id) {
-    ownershipRevision++;
     closeTransport(id);
     writeAppStorage(byId(id));
     primaryService.reconnect(true);
@@ -581,6 +664,7 @@ const hxAccountsRuntime = (() => {
       }
       for (const id of [...transports.keys()]) closeTransport(id);
       primaryService = service;
+      suspendTransportsWith(service);
       injector = inject(exportNamed(core, "EnvironmentInjector"));
       refresh();
       watchNavigation();

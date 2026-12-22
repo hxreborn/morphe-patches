@@ -58,9 +58,9 @@ function run(source, instructions, flags) {
 }
 
 function check(name, decls, vars) {
-  const start = chunk.indexOf(`function ${name}(e,t){`);
+  const start = chunk.search(new RegExp(`function ${name.replace(/\$/g, "\\$")}\\(e,[\\w$]+\\)\\{`));
   const source = chunk.slice(start, blockEnd(chunk, chunk.indexOf("{", start), "{", "}"));
-  const opening = source.match(/^function [\w$]+\(e,t\)\{if\(1&e\)\{(?:const [\w$]+=[\w$]+\.[\w$]+\(\);)?([\w$]+)\./);
+  const opening = source.match(/^function [\w$]+\(e,[\w$]+\)\{if\(1&e\)\{(?:const [\w$]+=[\w$]+\.[\w$]+\(\);)?([\w$]+)\./);
   if (!opening) return null;
   const instructions = opening[1];
   const component = name.slice(0, name.indexOf("_"));
@@ -108,6 +108,7 @@ function check(name, decls, vars) {
 }
 
 const declarations = [...chunk.matchAll(/\b([\w$]+_Template),(\d+),(\d+)[,)]/g)];
+for (const m of chunk.matchAll(/type:(SettingsComponent),[\s\S]{0,400}?decls:(\d+),vars:(\d+),/g)) declarations.push([m[0], `${m[1]}_Template`, m[2], m[3]]);
 const checked = declarations.map(([, name, decls, vars]) => [name, check(name, Number(decls), Number(vars))]).filter(([, e]) => e);
 const failures = checked.filter(([, e]) => e.length);
 for (const [name, errors] of failures) console.log(`${name}: ${errors.join("; ")}`);

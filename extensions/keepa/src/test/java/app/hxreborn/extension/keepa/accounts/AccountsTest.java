@@ -152,6 +152,22 @@ public final class AccountsTest {
     }
 
     @Test
+    public void mergeKeepsOwnershipWhenAnAccountReportsOnlyPartOfItsProducts() throws JSONException {
+        final Accounts accounts = accounts("a", "auto", "{\"X\":[\"b\"],\"Z\":[\"b\"]}",
+                account("a", "ok", 0, 200, 0), account("b", "ok", 2, 200, 0));
+        accounts.mergeOverviews(new JSONObject().put("a", overview(0, 200)).put("b", overview(2, 200, "X")), NOW);
+        assertEquals("[\"b\"]", accounts.owners().getJSONArray("X").toString());
+        assertEquals("[\"b\"]", accounts.owners().getJSONArray("Z").toString());
+    }
+
+    @Test
+    public void mergeDropsOwnershipWhenAnAccountHasNoProductsLeft() throws JSONException {
+        final Accounts accounts = accounts("a", "auto", "{\"X\":[\"a\"]}", account("a", "ok", 1, 200, 0));
+        accounts.mergeOverviews(new JSONObject().put("a", new JSONObject().put("status", 200)), NOW);
+        assertFalse(accounts.owners().has("X"));
+    }
+
+    @Test
     public void mergeDropsOwnershipTheAnsweringAccountNoLongerReports() throws JSONException {
         final Accounts accounts = accounts("a", "auto", "{\"X\":[\"a\"]}", account("a", "ok", 1, 200, 0));
         accounts.mergeOverviews(new JSONObject().put("a", overview(0, 200)), NOW);
@@ -428,4 +444,40 @@ public final class AccountsTest {
     public void accountWithoutIdFailsLoudly() throws JSONException {
         Accounts.parse("{\"accounts\":[{\"username\":\"a\"}]}", "{}");
     }
+
+    @Test
+    public void allocateImportTakesOnlyTheFreeSpaceOfOneAccount() throws JSONException {
+        final JSONObject allocation = accounts("a", "auto", account("a", "ok", 198, 200, 0),
+                account("b", "ok", 0, 200, 0)).allocateImport(new JSONArray().put("X").put("Y").put("Z"), NOW);
+        assertEquals("a", allocation.getString("accountId"));
+        assertEquals("[\"X\",\"Y\"]", allocation.getJSONArray("asins").toString());
+    }
+
+    @Test
+    public void allocateImportMovesPastAFullAccount() throws JSONException {
+        final JSONObject allocation = accounts("a", "auto", account("a", "ok", 200, 200, 0),
+                account("b", "ok", 0, 200, 0)).allocateImport(new JSONArray().put("X"), NOW);
+        assertEquals("b", allocation.getString("accountId"));
+        assertEquals(1, allocation.getJSONArray("asins").length());
+    }
+
+    @Test
+    public void allocateImportIsEmptyWhenNoAccountHasSpace() throws JSONException {
+        final JSONObject allocation = accounts("a", "auto", account("a", "ok", 200, 200, 0),
+                account("b", "invalid", 0, 200, 0)).allocateImport(new JSONArray().put("X"), NOW);
+        assertEquals("", allocation.getString("accountId"));
+        assertEquals(0, allocation.getJSONArray("asins").length());
+        assertEquals("signedOut", allocation.getString("refused"));
+    }
+
+    @Test
+    public void allocateImportNamesABusyAccountBeforeTheLimit() throws JSONException {
+        final JSONObject full = account("a", "ok", 200, 200, 0);
+        final JSONObject busy = account("b", "throttled", 0, 200, NOW + 1);
+        final JSONObject busyAndFull = account("b", "throttled", 200, 200, NOW + 1);
+        final JSONArray asins = new JSONArray().put("X");
+        assertEquals("busy", accounts("a", "auto", full, busy).allocateImport(asins, NOW).getString("refused"));
+        assertEquals("full", accounts("a", "auto", full, busyAndFull).allocateImport(asins, NOW).getString("refused"));
+    }
+
 }
