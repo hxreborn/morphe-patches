@@ -63,13 +63,9 @@ public final class MenuStrings {
     }
 
     public static void initialize(Context context) {
-        if (!Utils.isContextSet()) {
-            applyLanguage(context);
+        if (!Utils.isContextSet() || !MenuLanguage.isApplied()) {
+            MenuLanguage.apply(context);
         }
-    }
-
-    public static void applyLanguage(Context context) {
-        Utils.setContext(context.getApplicationContext());
     }
 
     public static String text(Context context, String name, String english, Object... arguments) {

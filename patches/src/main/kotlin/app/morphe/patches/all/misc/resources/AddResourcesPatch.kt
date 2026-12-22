@@ -46,6 +46,9 @@ internal val localesEnglish = listOf(
 
 internal val localesViber = localesEnglish + AppLocale("bg-rBG", "bg", false) + AppLocale("ru-rRU", "ru", false)
 
+internal val localesDeepSeek =
+    localesEnglish + AppLocale("zh-rCN", "zh-rCN", false) + AppLocale("zh-rTW", "zh-rTW", false)
+
 internal class AppLocale(
     private val srcLocale: String,
     private val destLocale: String,
