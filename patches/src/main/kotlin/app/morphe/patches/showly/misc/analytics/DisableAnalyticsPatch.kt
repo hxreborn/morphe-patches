@@ -35,7 +35,8 @@ val disableAnalyticsPatch: Patch = patch(
     name = "Disable analytics",
     description = "Stops Firebase Analytics, Crashlytics and Sessions, Play Billing diagnostics, " +
         "Qonversion crash reports and Facebook attribution, advertising ID and install referrer " +
-        "collection, and Play Store update checks. Drops the permission to change network state.",
+        "collection, and Play Store update checks. Drops the permission to change network state. " +
+        "Qonversion, Firebase Remote Config and push messaging still connect.",
 ) {
     compatibleWith(AppCompatibilities.SHOWLY)
     dependsOn(
