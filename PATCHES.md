@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.110.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**893 patches** across **258 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.110.0-dev.6** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**898 patches** across **259 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1422,6 +1422,23 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Extreme Car Driving Simulator (com.aim.racing)
+
+<img src="https://publicmetadata.co.uk/com.aim.racing" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 7.28.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="extreme-car-driving-simulator-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/extremecardriving/misc/ads/RemoveAdsPatch.kt) | Removes banner, interstitial, app open and billboard ads, and the ad-free offer. Grants ad rewards without a video. |
+| <a id="extreme-car-driving-simulator-unlimited-currency"></a>[**Unlimited currency**](patches/src/main/kotlin/app/morphe/patches/extremecardriving/misc/currency/UnlimitedCurrencyPatch.kt) | Sets gold, gears and diamonds to 999,999 at each start and makes spending them free. |
+| <a id="extreme-car-driving-simulator-unlock-all-cars"></a>[**Unlock all cars**](patches/src/main/kotlin/app/morphe/patches/extremecardriving/misc/cars/UnlockCarsPatch.kt) | Makes every car in the garage free to claim at any level. Cars missing from the APK download from the game server. |
+
+---
+
 ## Fast STL Viewer (com.performance.meshview)
 
 <img src="https://publicmetadata.co.uk/com.performance.meshview" width="48" height="48" align="top" alt="">
@@ -2454,7 +2471,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="moviebox-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/moviebox/ads/RemoveAdsPatch.kt) | Removes ads. |
 | <a id="moviebox-save-downloads-to-phone"></a>[**Save downloads to phone**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/downloads/SaveDownloadsPatch.kt) | Adds Save to phone to Downloads. It copies finished movies and episodes to Movies/MovieBox, where any video player can open them. |
 | <a id="moviebox-spoof-idle-data-sharing"></a>[**Spoof idle data sharing**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/idledata/SpoofIdleDataSharingPatch.kt) | Tells MovieBox servers that Idle Data Sharing is on while the proxy service behind it never loads, so no one else's traffic goes through your connection. |
-| <a id="moviebox-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. |
+| <a id="moviebox-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. Adds a limit for website download connections. |
 
 ---
 
@@ -3492,7 +3509,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-mail-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/theme/AccentColorPatch.kt) | Changes the accent color. Choose a color in the patches menu. |
 | <a id="proton-mail-gmscore-support"></a>**GmsCore support** | Receives push notifications through GmsCore. Requires GmsCore to be installed. |
 | <a id="proton-mail-hide-layout-components"></a>[**Hide layout components**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/layout/HideLayoutComponentsPatch.kt) | Adds settings to hide the Subscription and Report a problem sidebar entries. |
-| <a id="proton-mail-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides upgrade buttons, sidebar promotions, upgrade banners and sale screens. |
+| <a id="proton-mail-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides upgrade buttons, sidebar promotions, upgrade banners and promotional screens. |
+| <a id="proton-mail-keep-list-position"></a>[**Keep list position**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/listposition/KeepListPositionPatch.kt) | Keeps the message list in place when selecting emails and shows Select All in the toolbar. |
 | <a id="proton-mail-m3e-loading-indicator"></a>[**M3E loading indicator**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/loadingindicator/LoadingIndicatorPatch.kt) | Shows the pull to refresh indicator as the Material 3 Expressive shape-morphing loading indicator. |
 | <a id="proton-mail-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/materialswitch/MaterialSwitchesPatch.kt) | Shows switches in the Material 3 style with check and close icons. |
 | <a id="proton-mail-per-account-notifications"></a>[**Per-account notifications**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/notifications/AccountNotificationsPatch.kt) | Turns off new mail notifications for chosen signed-in accounts, with a switch for each account in the patches menu. |
@@ -3568,6 +3586,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
 | <a id="proton-vpn-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/AccentColorPatch.kt) | Changes the accent color. Choose a color in the patches menu. |
 | <a id="proton-vpn-disable-telemetry"></a>[**Disable telemetry**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/telemetry/DisableTelemetryPatch.kt) | Stops sending usage statistics and diagnostics to Proton. |
+| <a id="proton-vpn-enable-guest-mode"></a>[**Enable guest mode**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/guest/EnableGuestModePatch.kt) | Adds Continue as guest to the welcome screen and the Android TV sign-in screen, and moves the human check puzzle piece with remote arrow keys. |
 | <a id="proton-vpn-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="proton-vpn-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers. |
 | <a id="proton-vpn-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/MaterialSwitchesPatch.kt) | Adds check and close icons to switches. |
@@ -3598,7 +3617,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-f-droid-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
 | <a id="proton-vpn-f-droid-custom-accent-color"></a>**Custom accent color** | Changes the accent color. Choose a color in the patches menu. |
 | <a id="proton-vpn-f-droid-disable-telemetry"></a>**Disable telemetry** | Stops sending usage statistics and diagnostics to Proton. |
-| <a id="proton-vpn-f-droid-enable-guest-mode"></a>[**Enable guest mode**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/guest/EnableGuestModePatch.kt) | Adds Continue as guest to the welcome screen. |
+| <a id="proton-vpn-f-droid-enable-guest-mode"></a>**Enable guest mode** | Adds Continue as guest to the welcome screen and the Android TV sign-in screen, and moves the human check puzzle piece with remote arrow keys. |
 | <a id="proton-vpn-f-droid-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="proton-vpn-f-droid-hide-upgrade-promotions"></a>**Hide upgrade promotions** | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers. |
 | <a id="proton-vpn-f-droid-material-3-switches"></a>**Material 3 switches** | Adds check and close icons to switches. |
@@ -4273,6 +4292,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="tradingview-hide-referral-and-rating-rows"></a>[**Hide referral and rating rows**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/menu/HideMenuRowsPatch.kt) | Hides Refer a friend and Rate us in the Menu tab. |
 | <a id="tradingview-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the Upgrade button, plan banners, subscription card, full-screen sale offers and paywalls. Extra indicators, watchlists, flag colors, alerts, second and tick intervals, and intraday replay are not unlocked. |
 | <a id="tradingview-hide-watchlist-bar"></a>[**Hide watchlist bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/watchlist/HideWatchlistBarPatch.kt) | Hides Add list on free and signed-out accounts, and the watchlist bar when only one watchlist exists. Paid plans keep the bar. Starts after you turn it on in the Patches menu. |
+| <a id="tradingview-material-you-colors"></a>[**Material You colors**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/theme/MaterialYouColorsPatch.kt) | Adds Neutral, Balance and Vivid color styles that follow your wallpaper. Requires Android 12 or later. Starts after you pick a style in the Patches menu. |
 | <a id="tradingview-skip-chart-tour"></a>[**Skip chart tour**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/tutorial/SkipChartTourPatch.kt) | Skips the toolbar tour that covers the chart on first use and after app updates. |
 | <a id="tradingview-skip-sign-up-screen"></a>[**Skip sign-up screen**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/onboarding/SkipSignUpPatch.kt) | Opens the app without signing in. Sign in later from the menu. |
 | <a id="tradingview-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/fix/signature/SpoofSignaturePatch.kt) | Enables push notifications for alerts. |

@@ -1,3 +1,30 @@
+## [1.110.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.5...v1.110.0-dev.6) (2026-12-22)
+
+### Bug Fixes
+
+* **TradingView - Floating navigation bar:** show messages above bar ([e4e772f](https://github.com/hxreborn/morphe-patches/commit/e4e772f82cda50ed91f5943011724824029b32f0))
+
+### New Features
+
+* **DeepSeek - Patches menu:** add Simplified and Traditional Chinese ([951326b](https://github.com/hxreborn/morphe-patches/commit/951326b05a4dfc8dac6be16aa82317828ac75b89)), closes [#1642](https://github.com/hxreborn/morphe-patches/issues/1642)
+* **Extreme Car Driving Simulator - Remove ads:** pay ad rewards at once ([1301062](https://github.com/hxreborn/morphe-patches/commit/1301062996771e8eee900c5e166978d4f1332361))
+* **Extreme Car Driving Simulator - Unlimited currency:** spend for free ([16114da](https://github.com/hxreborn/morphe-patches/commit/16114da0297bd7b775c15f5d624519bf23274470))
+* **Extreme Car Driving Simulator - Unlock all cars:** claim for free ([74a6fae](https://github.com/hxreborn/morphe-patches/commit/74a6fae85a6f0ded86babe7ecfb39f3ab6fbd8f9))
+* **MovieBox - Unlock premium:** choose website download connections ([1068d79](https://github.com/hxreborn/morphe-patches/commit/1068d7964cdfcac3d4edc742a5ce971ad6c79e2d))
+* **Proton Mail - Hide upgrade promotions:** hide Gmail card and promo ([b7b3166](https://github.com/hxreborn/morphe-patches/commit/b7b31669cb85bfcf33ddd57766b4e4e6a7715b0d))
+* **Proton Mail - Keep list position:** show Select All in toolbar ([62a0470](https://github.com/hxreborn/morphe-patches/commit/62a047060a4eb066f4e421e2b1eb621c18380569)), closes [#1634](https://github.com/hxreborn/morphe-patches/issues/1634)
+* **Proton Mail - Patches menu:** open accounts on their own page ([a08f725](https://github.com/hxreborn/morphe-patches/commit/a08f72514f16ba5086b89cc92964ad8e502972d5))
+* **Proton VPN - AMOLED dark theme:** add support for Android TV ([b17b7f2](https://github.com/hxreborn/morphe-patches/commit/b17b7f2e84774e8c48240b937cc2ea18277edc46))
+* **Proton VPN - Enable guest mode:** add support for Android TV ([b670193](https://github.com/hxreborn/morphe-patches/commit/b670193542869aecb533cd596d49fda108c43e61)), closes [#1614](https://github.com/hxreborn/morphe-patches/issues/1614)
+* **Proton VPN - Hide upgrade promotions:** add support for Android TV ([da41add](https://github.com/hxreborn/morphe-patches/commit/da41add1008987cb104dd1f8abb7d2331f070269))
+* **Proton VPN - Unlock custom DNS:** add support for Android TV ([e1243c9](https://github.com/hxreborn/morphe-patches/commit/e1243c93ec21cec88a4669f3738c079934750d27))
+* **Proton VPN - Unlock LAN connections:** add support for Android TV ([dc7650c](https://github.com/hxreborn/morphe-patches/commit/dc7650cd30b275e5feaf0131e87b75ff5ac5a9e0))
+* **Proton VPN - Unlock NetShield:** add support for Android TV ([c61e53b](https://github.com/hxreborn/morphe-patches/commit/c61e53b95222ad089053d12bcadec154603417a2))
+* **Proton VPN - Unlock split tunneling:** add support for Android TV ([a4838c8](https://github.com/hxreborn/morphe-patches/commit/a4838c87011f9489347ab87160ac27d9dcf64249))
+* **Shared - Patches menu:** add link to improve translations ([4eed0da](https://github.com/hxreborn/morphe-patches/commit/4eed0daddf4b88b3a3f4b2cfeaf3d952611c7108))
+  * AliExpress, BeReal, BitTorrent, Chollometro, Dealabs, DeepSeek, DSeek, Duolingo, Hidden Settings, HotUKDeals, Liftoff, LocalSend, Mydealz, Network Analyzer, Outlook, Patreon, Pepper, Pepper NL, Pepper PL, Pepper SE, Photo Editor Pro, Preisjäger, PromoDescuentos, Proton Authenticator, Proton Mail, Proton Pass, Proton Pass (F-Droid), Proton VPN, Proton VPN (F-Droid), ReadEra, RedReader, RedReader Alpha, Showly, TeraBox, TradingView, ULTIMEA, Viber, VPN Super Unlimited Proxy and µTorrent
+* **TradingView - Material You colors:** add three styles from wallpaper ([0d4a549](https://github.com/hxreborn/morphe-patches/commit/0d4a549e9c2f88fa45d87514171e24ca53ce99fb)), closes [#1633](https://github.com/hxreborn/morphe-patches/issues/1633)
+
 ## [1.110.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.4...v1.110.0-dev.5) (2026-12-22)
 
 ### Bug Fixes

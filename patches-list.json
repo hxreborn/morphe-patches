@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.110.0-dev.5",
+  "version": "1.110.0-dev.6",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -12458,10 +12458,47 @@
     },
     {
       "name": "Enable guest mode",
-      "description": "Adds Continue as guest to the welcome screen.",
+      "description": "Adds Continue as guest to the welcome screen and the Android TV sign-in screen, and moves the human check puzzle piece with remote arrow keys.",
       "default": true,
       "category": null,
       "compatiblePackages": [
+        {
+          "packageName": "ch.protonvpn.android",
+          "name": "Proton VPN",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 605220300,
+                "ARMEABI_V7A": 605220300,
+                "X86_64": 605220300,
+                "X86": 605220300
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "5.22.38.0",
+              "versionCodes": {
+                "ARM64_V8A": 605223800,
+                "ARMEABI_V7A": 605223800,
+                "X86_64": 605223800,
+                "X86": 605223800
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
         {
           "packageName": "ch.protonvpn.android.reproducible",
           "name": "Proton VPN (F-Droid)",
@@ -22646,7 +22683,7 @@
     },
     {
       "name": "Hide upgrade promotions",
-      "description": "Hides upgrade buttons, sidebar promotions, upgrade banners and sale screens.",
+      "description": "Hides upgrade buttons, sidebar promotions, upgrade banners and promotional screens.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -23940,6 +23977,52 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Keep list position",
+      "description": "Keeps the message list in place when selecting emails and shows Select All in the toolbar.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ch.protonmail.android",
+          "name": "Proton Mail",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.12.13",
+              "versionCodes": {
+                "ARM64_V8A": 19432,
+                "ARMEABI_V7A": 19432,
+                "X86_64": 19432,
+                "X86": 19432
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "7.12.14",
+              "versionCodes": {
+                "ARM64_V8A": 19532,
+                "ARMEABI_V7A": 19532,
+                "X86_64": 19532,
+                "X86": 19532
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -27208,6 +27291,52 @@
                 "ARMEABI_V7A": 82302,
                 "X86_64": 82302,
                 "X86": 82302
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Material You colors",
+      "description": "Adds Neutral, Balance and Vivid color styles that follow your wallpaper. Requires Android 12 or later. Starts after you pick a style in the Patches menu.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.tradingview.tradingviewapp",
+          "name": "TradingView",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#131722",
+          "signatures": [
+            "44f047fc6b34b0ba0c491f825bb4e43770d2bc941220d290a70f3a8467aed601"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.20.86.0.1002565",
+              "versionCodes": {
+                "ARM64_V8A": 1002565,
+                "ARMEABI_V7A": 1002565,
+                "X86_64": 1002565,
+                "X86": 1002565
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "1.20.87.2.1002610",
+              "versionCodes": {
+                "ARM64_V8A": 1002610,
+                "ARMEABI_V7A": 1002610,
+                "X86_64": 1002610,
+                "X86": 1002610
               },
               "isExperimental": false,
               "minSdk": 26,
@@ -30970,6 +31099,40 @@
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Removes banner, interstitial, app open and billboard ads, and the ad-free offer. Grants ad rewards without a video.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.aim.racing",
+          "name": "Extreme Car Driving Simulator",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "5df9a45ee5ced770414c8521edab8fce7edbd7dfbd75680ffba5480ea7fbf79d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.28.0",
+              "versionCodes": {
+                "ARM64_V8A": 74081,
+                "ARMEABI_V7A": 74081,
+                "X86_64": 74081,
+                "X86": 74081
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -42322,6 +42485,40 @@
       "options": []
     },
     {
+      "name": "Unlimited currency",
+      "description": "Sets gold, gears and diamonds to 999,999 at each start and makes spending them free.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.aim.racing",
+          "name": "Extreme Car Driving Simulator",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "5df9a45ee5ced770414c8521edab8fce7edbd7dfbd75680ffba5480ea7fbf79d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.28.0",
+              "versionCodes": {
+                "ARM64_V8A": 74081,
+                "ARMEABI_V7A": 74081,
+                "X86_64": 74081,
+                "X86": 74081
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Unlimited energy",
       "description": "Flight and every ability use no energy.",
       "default": true,
@@ -43639,6 +43836,40 @@
               },
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock all cars",
+      "description": "Makes every car in the garage free to claim at any level. Cars missing from the APK download from the game server.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.aim.racing",
+          "name": "Extreme Car Driving Simulator",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "5df9a45ee5ced770414c8521edab8fce7edbd7dfbd75680ffba5480ea7fbf79d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.28.0",
+              "versionCodes": {
+                "ARM64_V8A": 74081,
+                "ARMEABI_V7A": 74081,
+                "X86_64": 74081,
+                "X86": 74081
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -47478,7 +47709,7 @@
     },
     {
       "name": "Unlock premium",
-      "description": "Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers.",
+      "description": "Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. Adds a limit for website download connections.",
       "default": true,
       "category": null,
       "compatiblePackages": [
