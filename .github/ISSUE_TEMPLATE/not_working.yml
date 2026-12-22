@@ -726,11 +726,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.110.0-dev.7"
         - "1.110.0-dev.6"
         - "1.110.0-dev.5"
         - "1.110.0-dev.4"
         - "1.110.0-dev.3"
-        - "1.110.0-dev.2"
         - "1.109.0"
         - "Older than these"
         # /generated
@@ -1305,6 +1305,7 @@ body:
         - "Jvdroid \u00b7 AMOLED dark theme"
         - "Jvdroid \u00b7 Disable tracking"
         - "Jvdroid \u00b7 Unlock premium"
+        - "Keepa \u00b7 Amazon wishlist sync"
         - "Keepa \u00b7 AMOLED dark theme"
         - "Keepa \u00b7 Disable tracking"
         - "Keepa \u00b7 Multiple accounts"

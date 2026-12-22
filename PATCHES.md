@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.110.0-dev.6** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**898 patches** across **259 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.110.0-dev.7** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**899 patches** across **259 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -2084,6 +2084,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="keepa-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
+| <a id="keepa-amazon-wishlist-sync"></a>[**Amazon wishlist sync**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/wishlist/AmazonWishlistSyncPatch.kt) | Adds a sync button that tracks the products of an Amazon wishlist in Keepa. The wishlist is picked in Browse and synced in hxreborn patches &gt; Amazon wishlist. |
 | <a id="keepa-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics and Crashlytics from collecting usage data. |
 | <a id="keepa-multiple-accounts"></a>[**Multiple accounts**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/accounts/MultipleAccountsPatch.kt) | Signs in to several Keepa accounts at once and lists their price watches together. Accounts are added and removed in Settings &gt; Accounts. |
 | <a id="keepa-show-offer-counts"></a>[**Show offer counts**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/offercount/ShowOfferCountsPatch.kt) | Shows the new and used offer counts in the product overview. |

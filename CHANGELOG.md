@@ -1,3 +1,14 @@
+## [1.110.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.6...v1.110.0-dev.7) (2026-12-22)
+
+### Bug Fixes
+
+* **Keepa - Multiple accounts:** match AMOLED dark theme background ([701fd0a](https://github.com/hxreborn/morphe-patches/commit/701fd0a13df99116b81cf209e878b6b852dbc018))
+
+### New Features
+
+* **Keepa - Amazon wishlist sync:** track wishlist products in Keepa ([5c4910b](https://github.com/hxreborn/morphe-patches/commit/5c4910b9b91972676be12ce6556f835cbb1a73ae))
+* **Keepa:** add patches menu ([e8ef7e2](https://github.com/hxreborn/morphe-patches/commit/e8ef7e23efe26e100ae40acac5f91dca78c58ddc))
+
 ## [1.110.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.5...v1.110.0-dev.6) (2026-12-22)
 
 ### Bug Fixes
