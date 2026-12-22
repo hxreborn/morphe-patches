@@ -28,7 +28,7 @@ MARKDOWN_IN_HEADING = re.compile(r"[*`\[\]<>\\~]|&(#?\w+);|(^|\W)_|_(\W|$)")
 START_MARKER = "<!-- PATCHES_START -->"
 END_MARKER = "<!-- PATCHES_END -->"
 FEATURED_PACKAGE = "com.viber.voip"
-SHOWCASE_IMAGE_PATH = "assets/floating-navigation-bar.gif"
+SHOWCASE_IMAGE_PATH = "assets/showcase.gif"
 FEATURED_COMMENT_START = "<!--\n### Featured apps"
 RUN_WITH_SWITCH = (
     "import re, sys, os\n"

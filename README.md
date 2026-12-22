@@ -35,7 +35,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <p align="center">Available for <a href="PATCHES.md#proton-vpn-chprotonvpnandroid">Proton VPN</a>, <a href="PATCHES.md#proton-pass-protonandroidpass">Proton Pass</a>, <a href="PATCHES.md#tradingview-comtradingviewtradingviewapp">TradingView</a>, <a href="PATCHES.md#showly-commichaldrabikshowly2">Showly</a>, <a href="PATCHES.md#viber-comvibervoip">Viber</a>, <a href="PATCHES.md#aliexpress-comalibabaaliexpresshd">AliExpress</a>, <a href="PATCHES.md#pepper-compepperdeals">the Pepper apps</a> and <a href="PATCHES.md#outlook-commicrosoftofficeoutlook">Outlook</a>.</p>
 
-<p align="center"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/floating-navigation-bar.gif" width="300" alt="Floating navigation bar in Proton VPN"></a></p>
+<p align="center"><a href="PATCHES.md"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase.gif" width="640" alt="Animated tour of the patches: liquid glass and Material 3 navbars, account swipe, Material You colors, M3E controls and DeepSeek effects"></a></p>
 
 <!--
 ### Featured apps
