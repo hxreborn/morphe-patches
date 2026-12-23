@@ -9,6 +9,7 @@ package app.morphe.patches.deepseek.chat.newchatswipe
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
@@ -25,6 +26,7 @@ import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.parameterRegister
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.fiveRegisters
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -45,6 +47,15 @@ private fun Method.hasShape(returnType: String) = parameterTypes.isEmpty() && th
 private fun canScrollForward(listStateType: String): Method {
     val (_, canScrollForwardState) = applyListLayoutFingerprint(listStateType).instructionMatches
     return booleanStateReaderFingerprint(canScrollForwardState.fieldReference).method
+}
+
+internal fun fillMessageListHeight() {
+    val (_, fillMaxWidthCall) = MessageListWidthFingerprint.instructionMatches
+    val fillMaxSize = fillMaxSizeFingerprint(fillMaxWidthCall.methodReference).method
+    MessageListWidthFingerprint.method.apply {
+        val arguments = fiveRegisters(fillMaxWidthCall.index)
+        replaceInstruction(fillMaxWidthCall.index, "invoke-static { $arguments }, ${descriptor(fillMaxSize)}")
+    }
 }
 
 @Suppress("unused")
@@ -88,6 +99,7 @@ val swipeUpForNewChatPatch: Patch = patch(
             "invoke-static { ${messageList.parameterRegister(LIST_STATE_PARAMETER)} }, " +
                 "$NEW_CHAT_SWIPE_CLASS->onMessageList(Ljava/lang/Object;)V",
         )
+        fillMessageListHeight()
         listScrollFingerprint(listStateType, userInput.type).method.addInstructions(
             0,
             """

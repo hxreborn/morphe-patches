@@ -114,6 +114,37 @@ public final class PullTrackerTest {
     }
 
     @Test
+    public void keepPullWhileNewTextMovesTheListEnd() {
+        PullTracker tracker = pulling(VIEWPORT_PX);
+        tracker.move(X, LONG_PULL_Y, SLOW_MS, true);
+        tracker.move(X, LONG_PULL_Y - 50f, SLOW_MS + 100L, false);
+        tracker.move(X, LONG_PULL_Y - 60f, SLOW_MS + 200L, true);
+
+        Assert.assertTrue(isReady(tracker, SLOW_MS + 200L));
+    }
+
+    @Test
+    public void keepHeldPullReadyWhenNewTextArrives() {
+        PullTracker tracker = pulling(VIEWPORT_PX);
+        tracker.move(X, LONG_PULL_Y, SLOW_MS, true);
+        tracker.move(X, LONG_PULL_Y + 1f, SLOW_MS + 100L, false);
+
+        Assert.assertTrue(isReady(tracker, SLOW_MS + 100L));
+    }
+
+    @Test
+    public void restartPullAfterScrollingBackPastItsOrigin() {
+        PullTracker tracker = pulling(VIEWPORT_PX);
+        tracker.move(X, LONG_PULL_Y, SLOW_MS, true);
+        tracker.move(X, START_Y, SLOW_MS + 500L, false);
+        tracker.move(X, LONG_PULL_Y, SLOW_MS + 1000L, false);
+        Assert.assertEquals(0f, tracker.progress(), 0f);
+
+        tracker.move(X, LONG_PULL_Y - 100f, SLOW_MS + 1100L, true);
+        Assert.assertTrue(tracker.progress() > 0f);
+    }
+
+    @Test
     public void ignoreDragOutsideTheMessageList() {
         PullTracker tracker = new PullTracker(VIEWPORT_PX, DENSITY, TOUCH_SLOP_PX, LONG_PRESS_MS);
         tracker.down(X, START_Y, 0L);

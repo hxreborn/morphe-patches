@@ -79,7 +79,8 @@ final class PullTracker {
     }
 
     boolean move(float x, float y, long timeMs, boolean atEnd) {
-        if (Math.abs(y - this.lastY) > this.flingPxPerMs * (timeMs - this.lastTimeMs)) {
+        float travel = y - this.lastY;
+        if (Math.abs(travel) > this.flingPxPerMs * (timeMs - this.lastTimeMs)) {
             this.lastFlingTimeMs = timeMs;
         }
         this.lastY = y;
@@ -91,9 +92,8 @@ final class PullTracker {
             }
             this.pulling = true;
             this.originY = y;
-        }
-        if (!atEnd) {
-            this.originY = y;
+        } else if (!atEnd) {
+            this.originY = Math.max(this.originY + Math.min(travel, 0f), y);
         }
         return true;
     }

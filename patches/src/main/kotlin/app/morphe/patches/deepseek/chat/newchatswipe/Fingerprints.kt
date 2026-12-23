@@ -12,13 +12,17 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val CLICK_ACTION_WINDOW = 12
+
+private const val FILL_WIDTH_AND_HEIGHT = 3
 
 internal object MessageListFingerprint : Fingerprint(
     isStatic = true,
@@ -28,6 +32,24 @@ internal object MessageListFingerprint : Fingerprint(
             "com.deepseek.chat.ui.pages.chat.session.views.ChatMessageList (ChatMessageList.kt:",
             StringComparisonType.STARTS_WITH,
         ),
+    ),
+)
+
+internal object MessageListWidthFingerprint : Fingerprint(
+    filters = listOf(
+        string("chat_message_list"),
+        methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("L", "F"), returnType = "L"),
+    ),
+)
+
+internal fun fillMaxSizeFingerprint(fillMaxWidth: MethodReference) = Fingerprint(
+    definingClass = fillMaxWidth.definingClass,
+    isStatic = true,
+    returnType = fillMaxWidth.returnType,
+    parameters = fillMaxWidth.parameterTypes.map { it.toString() },
+    filters = listOf(
+        opcode(Opcode.NEW_INSTANCE),
+        literal(FILL_WIDTH_AND_HEIGHT, location = MatchAfterImmediately()),
     ),
 )
 
