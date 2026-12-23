@@ -23,6 +23,8 @@
   window.hxPlanLimits = true;
   var CHART_HOST = 'widgetdata.tradingview.com';
   var REPLAY_HOST = 'history-data.tradingview.com';
+  var REPLAY_SESSION_TIMEOUT_MS = 15000;
+  var REPLAY_PREFIX = '{"m":"replay_';
   var REPLAY_CREATE_PREFIX = '{"m":"replay_create_session"';
   var REPLAY_DELETE_PREFIX = '{"m":"replay_delete_session"';
   var SERVER_LIMITED_FEATURES = [
@@ -127,9 +129,6 @@
       }
       return cut === -Infinity ? Math.min(0, firstIndex(chart)) - 1 : cut;
     }
-    function marksUpTo(marks, index) {
-      return marks.filter(function (mark) { return mark[2] <= index; });
-    }
     function storeAndTrimRows(chart, objects, cut) {
       for (var id in objects) {
         var object = objects[id];
@@ -150,7 +149,7 @@
     function recordTimescale(chart, scale) {
       if (!scale || typeof scale.index !== 'number') return;
       if (scale.changes) for (var k = 0; k < scale.changes.length; k++) chart.times[scale.index + k] = scale.changes[k];
-      if (scale.marks) chart.marks = scale.marks;
+      if (scale.marks) scale.marks.forEach(function (mark) { chart.marks[mark[2]] = mark; });
       chart.zoffset = scale.zoffset || 0;
     }
     function trimTimescale(scale, cut) {
@@ -161,7 +160,10 @@
       } else if (scale.changes) {
         scale.changes = scale.changes.slice(0, cut + 1 - scale.index);
       }
-      if (scale.marks) scale.marks = marksUpTo(scale.marks, cut);
+      if (scale.marks) scale.marks = scale.marks.filter(function (mark) { return mark[2] <= cut; });
+    }
+    function hasPoints(scale) {
+      return !!scale && ['changes', 'marks', 'index_diff'].some(function (field) { return scale[field] && scale[field].length; });
     }
     function filterIncoming(message, body) {
       var params = message.p;
@@ -175,11 +177,16 @@
         if (params[2] === 'streaming') params[2] = 'replay';
         if (chart.cutSeriesPending) setTimeout(function () { deliverCutSeries(chart); }, 0);
       } else if (message.m === 'timescale_update' || message.m === 'du') {
-        var isTimescale = message.m === 'timescale_update';
-        if (isTimescale) recordTimescale(chart, params[2]);
+        var scale = message.m === 'timescale_update' ? params[2] : null;
+        recordTimescale(chart, scale);
         var cut = cutIndex(chart);
-        if (isTimescale) trimTimescale(params[2], cut);
+        var hadPoints = hasPoints(scale);
+        trimTimescale(scale, cut);
         storeAndTrimRows(chart, params[1], cut);
+        if (hadPoints && !hasPoints(scale)) {
+          message.m = 'du';
+          message.p = params.slice(0, 2);
+        }
       } else {
         return body;
       }
@@ -194,17 +201,22 @@
         for (var i = start; i <= to; i++) if (stored.rows[i]) rows.push(stored.rows[i]);
         if (!rows.length) continue;
         var object = {};
-        for (var field in stored.meta) if (includeGraphics || field !== 'ns') object[field] = stored.meta[field];
+        for (var field in stored.meta) object[field] = stored.meta[field];
+        if (!includeGraphics) object.ns = {d: '', indexes: 'nochange'};
         object[stored.key] = rows;
         objects[id] = object;
       }
       var changes = [];
-      for (var t = start; t <= to; t++) changes.push(chart.times[t]);
+      var marks = [];
+      for (var t = start; t <= to; t++) {
+        changes.push(chart.times[t]);
+        if (chart.marks[t]) marks.push(chart.marks[t]);
+      }
       deliver('timescale_update', [chart.id, objects, {
         index: start,
         zoffset: chart.zoffset || 0,
         changes: changes,
-        marks: marksUpTo(chart.marks, to),
+        marks: marks,
         index_diff: [],
         last_session_switches: {}
       }]);
@@ -261,7 +273,7 @@
       seriesParams[3] = plainId;
       seriesParams[isCreate ? 6 : 5] = 'r,' + (point - seconds * LOOKBACK_BARS) + ':' + point;
       localCharts[chartSession] = {id: chartSession, session: replay.session, seconds: seconds, seriesParams: seriesParams,
-        times: {}, objects: {}, marks: [], cutSeriesPending: true};
+        times: {}, objects: {}, marks: {}, cutSeriesPending: true};
       sendToServer(isCreate ? 'create_series' : 'modify_series', seriesParams);
       return true;
     }
@@ -376,19 +388,32 @@
   });
   function routeReplayToReplayHost(backendConnection) {
     var originalSend = backendConnection.send;
+    var replaySessionTimer = null;
+    var replayRetryAt = 0;
     function reconnectTo(host) {
       if (backendConnection._suggestedHost === host) return;
       backendConnection._suggestedHost = host;
       backendConnection.disconnect();
       backendConnection.connect();
     }
+    function connectToReplayHost() {
+      reconnectTo(REPLAY_HOST);
+      clearTimeout(replaySessionTimer);
+      replaySessionTimer = setTimeout(function () {
+        if (!backendConnection.isConnected()) replayRetryAt = Date.now() + REPLAY_SESSION_TIMEOUT_MS;
+        reconnectTo(CHART_HOST);
+      }, REPLAY_SESSION_TIMEOUT_MS);
+    }
     backendConnection.send = function (message) {
       if (typeof message === 'string') {
-        if (message.indexOf(REPLAY_CREATE_PREFIX) === 0 && backendConnection._suggestedHost === CHART_HOST) {
-          reconnectTo(REPLAY_HOST);
-          return false;
+        var deletesReplay = message.indexOf(REPLAY_DELETE_PREFIX) === 0;
+        if (deletesReplay) replayRetryAt = 0;
+        if (deletesReplay || message.indexOf(REPLAY_CREATE_PREFIX) === 0) clearTimeout(replaySessionTimer);
+        if (message.indexOf(REPLAY_PREFIX) === 0 && backendConnection._suggestedHost === CHART_HOST) {
+          if (!deletesReplay && Date.now() >= replayRetryAt) setTimeout(connectToReplayHost, 0);
+          return true;
         }
-        if (message.indexOf(REPLAY_DELETE_PREFIX) === 0 && backendConnection._suggestedHost === REPLAY_HOST) {
+        if (deletesReplay && backendConnection._suggestedHost === REPLAY_HOST) {
           var sent = originalSend.apply(this, arguments);
           setTimeout(function () { reconnectTo(CHART_HOST); }, 0);
           return sent;
