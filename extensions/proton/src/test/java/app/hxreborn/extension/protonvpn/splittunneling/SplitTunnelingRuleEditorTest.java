@@ -219,8 +219,7 @@ public final class SplitTunnelingRuleEditorTest {
         SplitTunnelingRuleEditor.show(this.activity, () -> {
         });
 
-        assertNotNull(
-                findText(ShadowDialog.getLatestDialog().getWindow().getDecorView(), "Custom category"));
+        assertNotNull(findText(ShadowDialog.getLatestDialog().getWindow().getDecorView(), "Custom category"));
     }
 
     @Test
@@ -359,6 +358,23 @@ public final class SplitTunnelingRuleEditorTest {
         findText(decor, "Save").performClick();
 
         assertEquals(Collections.singletonList(BANK_APP), SplitTunnelingRuleSettings.matchedApps());
+    }
+
+    @Test
+    public void addsATypedPrefixThatIsNoWholeWordOfAnInstalledApp() throws InterruptedException {
+        installApp("com.example.banking");
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+        assertNotNull(awaitDescribed(decor, "No category, 1 app. Opens the list."));
+
+        findEditText(decor).setText("bank");
+        assertNotNull(findText(decor, "bank" + SplitTunnelingRuleEditor.SUMMARY_SEPARATOR + "1"));
+        findDescribed(decor, "bank").performClick();
+        findText(decor, "Save").performClick();
+
+        assertEquals(Collections.singletonList("bank"), SplitTunnelingRuleSettings.keywords());
+        assertEquals(Collections.singletonList("com.example.banking"), SplitTunnelingRuleSettings.matchedApps());
     }
 
     @Test

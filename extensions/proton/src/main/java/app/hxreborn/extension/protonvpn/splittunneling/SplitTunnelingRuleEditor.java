@@ -35,8 +35,10 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
@@ -48,6 +50,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -72,6 +75,8 @@ final class SplitTunnelingRuleEditor {
     private static final int TOUCH_TARGET_DP = 48;
 
     private static final int SECTION_SPACING_DP = 16;
+
+    private static final int SCROLLBAR_GUTTER_DP = 12;
 
     private static final int SCROLL_FADE_DP = 24;
 
@@ -105,8 +110,6 @@ final class SplitTunnelingRuleEditor {
     private final Set<String> selectedTags = new LinkedHashSet<>(SplitTunnelingRuleSettings.keywords());
 
     private List<Map.Entry<String, Integer>> wordCounts = Collections.emptyList();
-
-    private boolean suggestionsVisible;
 
     private final TextView matchSummary;
 
@@ -169,16 +172,41 @@ final class SplitTunnelingRuleEditor {
         final Window window = this.dialog.getWindow();
         if (window != null) {
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            keepAboveKeyboard(window);
         }
         refreshPreview();
         this.dialog.show();
         readInstalledApps();
     }
 
+    private static void keepAboveKeyboard(Window window) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            final WindowManager.LayoutParams attributes = window.getAttributes();
+            attributes.setFitInsetsTypes(WindowInsets.Type.systemBars() | WindowInsets.Type.ime());
+            window.setAttributes(attributes);
+            window.getDecorView().setOnApplyWindowInsetsListener((view, insets) -> {
+                view.requestLayout();
+                return view.onApplyWindowInsets(insets);
+            });
+        }
+    }
+
+    private void scrollToKeywordInput(ScrollView scroll) {
+        if (this.keywordInput.hasFocus()) {
+            final Rect bounds = new Rect(0, 0, this.keywordInput.getWidth(), this.keywordInput.getHeight());
+            scroll.offsetDescendantRectToMyCoords(this.keywordInput, bounds);
+            scroll.scrollTo(0, bounds.top);
+        }
+    }
+
     private LinearLayout buildSurface() {
         final LinearLayout surface = PatchesDialog.createContentLayout(this.activity);
         surface.addView(PatchesDialog.createTitle(this.activity, SETTINGS_ROW_TITLE));
-        surface.addView(categoryScroll(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        surface.setClipToPadding(false);
+        final LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        scrollParams.rightMargin = -dp(SCROLLBAR_GUTTER_DP);
+        surface.addView(categoryScroll(), scrollParams);
         surface.addView(previewRow(), matchWidth());
         surface.addView(actionRow(), matchWidth());
         return surface;
@@ -195,8 +223,7 @@ final class SplitTunnelingRuleEditor {
         final Set<SplitTunnelingCategory> savedCategories = SplitTunnelingRuleSettings.categories();
         for (SplitTunnelingCategory category : sortedCategories()) {
             final SplitTunnelingCategoryRow row = new SplitTunnelingCategoryRow(this.activity, category,
-                    savedCategories.contains(category), this.accentColor,
-                    this::refreshPreview);
+                    savedCategories.contains(category), this.accentColor, this::refreshPreview);
             this.categoryRows.put(category, row);
             content.addView(row, matchWidth());
         }
@@ -206,10 +233,17 @@ final class SplitTunnelingRuleEditor {
         content.addView(this.suggestionContainer, matchWidth());
 
         final ScrollView scroll = new ScrollView(this.activity);
-        scroll.setVerticalScrollBarEnabled(false);
+        scroll.setPadding(0, 0, dp(SCROLLBAR_GUTTER_DP), 0);
+        scroll.setScrollBarStyle(View.SCROLLBARS_OUTSIDE_OVERLAY);
+        scroll.setVerticalScrollBarEnabled(true);
         scroll.setVerticalFadingEdgeEnabled(true);
         scroll.setFadingEdgeLength(dp(SCROLL_FADE_DP));
         scroll.addView(content);
+        scroll.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (bottom - top != oldBottom - oldTop) {
+                scroll.post(() -> scrollToKeywordInput(scroll));
+            }
+        });
         return scroll;
     }
 
@@ -220,8 +254,7 @@ final class SplitTunnelingRuleEditor {
                 categories.add(category);
             }
         }
-        Collections.sort(categories,
-                (left, right) -> String.CASE_INSENSITIVE_ORDER.compare(left.label, right.label));
+        Collections.sort(categories, (left, right) -> String.CASE_INSENSITIVE_ORDER.compare(left.label, right.label));
         categories.add(SplitTunnelingCategory.UNCATEGORIZED);
         return categories;
     }
@@ -233,8 +266,9 @@ final class SplitTunnelingRuleEditor {
         final LinearLayout.LayoutParams labelParams = matchWidth();
         labelParams.topMargin = dp(SECTION_SPACING_DP);
         section.addView(bodyText("Custom category", this.textWeakColor), labelParams);
-        section.addView(bodyText("Tap a word to preview its apps. Tap + to add it, x to remove it.",
-                this.textWeakColor), matchWidth());
+        section.addView(
+                bodyText("Tap a word to preview its apps. Tap + to add it, x to remove it.", this.textWeakColor),
+                matchWidth());
 
         this.keywordInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         this.keywordInput.setSingleLine(true);
@@ -244,16 +278,6 @@ final class SplitTunnelingRuleEditor {
         this.keywordInput.setTextColor(PatchesTheme.textNorm(this.activity));
         this.keywordInput.setHintTextColor(this.textWeakColor);
         PatchesTheme.tintTextInput(this.keywordInput, this.accentColor);
-        this.keywordInput.setOnClickListener((ignored) -> {
-            this.suggestionsVisible = true;
-            refreshSuggestions();
-        });
-        this.keywordInput.setOnFocusChangeListener((ignored, hasFocus) -> {
-            if (hasFocus) {
-                this.suggestionsVisible = true;
-                refreshSuggestions();
-            }
-        });
         this.keywordInput.addTextChangedListener(new TextWatcher() {
 
             @Override
@@ -266,14 +290,10 @@ final class SplitTunnelingRuleEditor {
 
             @Override
             public void afterTextChanged(Editable text) {
-                SplitTunnelingRuleEditor.this.suggestionsVisible = true;
                 refreshSuggestions();
             }
 
         });
-        // Main categories and icons load first; keyword harvesting and
-        // counting runs behind this indicator and enables search when
-        // ready. With a current keyword cache this clears almost at once.
         this.keywordLoading.setOrientation(LinearLayout.HORIZONTAL);
         this.keywordLoading.setGravity(Gravity.CENTER_VERTICAL);
         this.keywordLoading.addView(new ProgressBar(this.activity), wrapContent());
@@ -293,24 +313,25 @@ final class SplitTunnelingRuleEditor {
 
     private void refreshSuggestions() {
         this.suggestionContainer.removeAllViews();
-        if (!this.suggestionsVisible) {
+        final String query = this.keywordInput.getText().toString().trim().toLowerCase(Locale.ROOT);
+        if (query.isEmpty()) {
             return;
         }
-        final String query = this.keywordInput.getText().toString().trim().toLowerCase(Locale.ROOT);
         int shown = 0;
+        if (!this.selectedTags.contains(query)) {
+            this.suggestionContainer.addView(tagChip(query, matchCount(query), false));
+            shown++;
+        }
         for (Map.Entry<String, Integer> entry : this.wordCounts) {
             final String word = entry.getKey();
-            if (this.selectedTags.contains(word) || (!query.isEmpty() && !word.contains(query))) {
+            if (word.equals(query) || this.selectedTags.contains(word) || !word.contains(query)) {
                 continue;
             }
-            this.suggestionContainer.addView(tagChip(word, entry.getValue(), false));
+            this.suggestionContainer.addView(tagChip(word, matchCount(word), false));
             shown++;
             if (shown >= MAX_SUGGESTIONS) {
                 break;
             }
-        }
-        if (shown == 0 && this.installedApps != null) {
-            this.suggestionContainer.addView(bodyText("No matching word", this.textWeakColor), matchWidth());
         }
     }
 
@@ -326,7 +347,10 @@ final class SplitTunnelingRuleEditor {
         background.setStroke(dp(1), selected ? this.accentColor : this.textWeakColor);
         chip.setBackground(background);
         final String label = (count != null) ? word + SUMMARY_SEPARATOR + count : word;
-        chip.addView(bodyText(label, PatchesTheme.textNorm(this.activity)), wrapContent());
+        final TextView labelView = bodyText(label, PatchesTheme.textNorm(this.activity));
+        labelView.setSingleLine(true);
+        labelView.setEllipsize(TextUtils.TruncateAt.END);
+        chip.addView(labelView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         final TextView action = bodyText(selected ? "\u00d7" : "+", this.accentColor);
         action.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
         action.setGravity(Gravity.CENTER);
@@ -339,7 +363,8 @@ final class SplitTunnelingRuleEditor {
             if (selected) {
                 this.selectedTags.remove(word);
             } else {
-                this.selectedTags.add(word);
+                this.selectedTags.addAll(SplitTunnelingRuleSettings.split(word));
+                this.keywordInput.setText("");
             }
             refreshTags();
             refreshSuggestions();
@@ -355,17 +380,23 @@ final class SplitTunnelingRuleEditor {
         if (this.installedApps == null) {
             return;
         }
-        final List<SplitTunnelingApp> apps = new SplitTunnelingRuleMatcher(EnumSet.noneOf(
-                SplitTunnelingCategory.class), Collections.singletonList(word)).select(this.installedApps);
-        SplitTunnelingAppList.show(this.activity, word, apps);
+        SplitTunnelingAppList.show(this.activity, word, appsMatching(word));
+    }
+
+    private List<SplitTunnelingApp> appsMatching(String word) {
+        return new SplitTunnelingRuleMatcher(EnumSet.noneOf(SplitTunnelingCategory.class),
+                SplitTunnelingRuleSettings.split(word))
+            .select(this.installedApps);
+    }
+
+    private Integer matchCount(String word) {
+        return (this.installedApps != null) ? appsMatching(word).size() : null;
     }
 
     private static synchronized List<Map.Entry<String, Integer>> computeWordCounts(List<SplitTunnelingApp> apps) {
         if (apps == null) {
             return Collections.emptyList();
         }
-        // The in-memory app snapshot returns the same list on a repeat
-        // open with no app changes, so counts are reused as-is.
         if (apps == countedApps && countedWordCounts != null) {
             return countedWordCounts;
         }
@@ -421,15 +452,9 @@ final class SplitTunnelingRuleEditor {
             List<Map.Entry<String, Integer>> wordCounts = Collections.emptyList();
             try {
                 grouped = (readApps != null) ? groupByCategory(readApps) : Collections.emptyMap();
-                // Icons and word counts are computed here, off the UI thread,
-                // so main category rows and icons appear in one update and
-                // keyword search enables in the same update.
                 icons = previewIcons(context, grouped);
                 wordCounts = computeWordCounts(readApps);
             } catch (RuntimeException ex) {
-                // The UI update below must still run so an unreadable app
-                // list shows its error and Save keeps the unknown count
-                // and reconnect instruction.
                 Log.w(VpnSettings.LOG_TAG, "Installed app preview failed, the preview has no result", ex);
             }
             final Map<SplitTunnelingCategory, List<SplitTunnelingApp>> groups = grouped;
@@ -474,8 +499,6 @@ final class SplitTunnelingRuleEditor {
     private static Map<SplitTunnelingCategory, List<Drawable>> previewIcons(Context context,
             Map<SplitTunnelingCategory, List<SplitTunnelingApp>> groups) {
         if (groups.isEmpty()) {
-            // Nothing to show icons for, and the package manager may be
-            // the thing that failed in the first place.
             return Collections.emptyMap();
         }
         final Map<SplitTunnelingCategory, List<Drawable>> icons = new EnumMap<>(SplitTunnelingCategory.class);
@@ -599,7 +622,7 @@ final class SplitTunnelingRuleEditor {
                 if (child.getVisibility() == GONE) {
                     continue;
                 }
-                measureChild(child, widthMeasureSpec, heightMeasureSpec);
+                measureChildWithMargins(child, widthMeasureSpec, 0, heightMeasureSpec, 0);
                 final MarginLayoutParams params = (MarginLayoutParams) child.getLayoutParams();
                 final int childWidth = child.getMeasuredWidth() + params.leftMargin + params.rightMargin;
                 final int childHeight = child.getMeasuredHeight() + params.topMargin + params.bottomMargin;

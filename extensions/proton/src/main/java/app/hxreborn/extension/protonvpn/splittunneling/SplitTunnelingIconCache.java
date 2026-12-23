@@ -42,6 +42,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.TextUtils;
 import android.util.Log;
 import android.widget.ImageView;
 import androidx.annotation.AnyThread;
@@ -50,13 +51,6 @@ import androidx.annotation.WorkerThread;
 
 import app.hxreborn.extension.protonvpn.settings.VpnSettings;
 
-// Preview and app-list icons, cached in memory and as downscaled PNGs
-// in app-private storage. Keyed by the same installed-apps fingerprint
-// as the app snapshot cache: any app install, removal, or update
-// changes the fingerprint and clears both caches, so a stale icon is
-// never shown for an updated app. Repeat opens in the same process hit
-// memory; after a process restart they decode small PNGs instead of
-// loading full icons through the package manager.
 final class SplitTunnelingIconCache {
 
     private static final int SCHEMA = 2;
@@ -65,14 +59,12 @@ final class SplitTunnelingIconCache {
 
     private static final String FINGERPRINT_FILE = "fingerprint.txt";
 
-    // Preview icons render at 20dp and list icons at 40dp; 96px covers
-    // both at high density while keeping each cached bitmap small.
     private static final int ICON_PX = 96;
 
     private static final int MAX_MEMORY_ICONS = 160;
 
-    private static final Map<String, Drawable> MEMORY = new LinkedHashMap<String, Drawable>(
-            MAX_MEMORY_ICONS, 0.75f, true) {
+    private static final Map<String, Drawable> MEMORY = new LinkedHashMap<String, Drawable>(MAX_MEMORY_ICONS, 0.75f,
+            true) {
 
         @Override
         protected boolean removeEldestEntry(Map.Entry<String, Drawable> eldest) {
@@ -91,9 +83,6 @@ final class SplitTunnelingIconCache {
 
     }
 
-    // Called with current per-app entry keys before icons are read.
-    // Only added, updated, or removed apps lose their cached icon;
-    // unchanged apps keep memory and disk icons.
     @WorkerThread
     static synchronized void useEntries(Context context, Map<String, String> current) {
         if (current.equals(entryKeys)) {
@@ -121,9 +110,6 @@ final class SplitTunnelingIconCache {
         }
     }
 
-    // App-list rows bind on the UI thread, so a memory miss loads on
-    // the loader thread and posts back, guarded by the row tag so a
-    // recycled row never shows the previous app icon.
     @UiThread
     static void loadIconAsync(Context context, String packageName, ImageView target) {
         final Context appContext = context.getApplicationContext();
@@ -139,32 +125,41 @@ final class SplitTunnelingIconCache {
 
     @WorkerThread
     static Drawable icon(Context context, String packageName) {
+        final String loadedKey;
         synchronized (SplitTunnelingIconCache.class) {
             final Drawable memory = MEMORY.get(packageName);
             if (memory != null) {
                 return memory;
             }
+            loadedKey = entryKey(packageName);
         }
-        Drawable icon = readDisk(context, packageName);
-        if (icon == null) {
-            icon = loadAndStore(context, packageName);
-        }
+        final Bitmap stored = readDisk(context, packageName);
+        final Bitmap bitmap = (stored != null) ? stored : loadIcon(context, packageName);
+        final Drawable icon = new BitmapDrawable(context.getResources(), bitmap);
         synchronized (SplitTunnelingIconCache.class) {
-            MEMORY.put(packageName, icon);
+            if (TextUtils.equals(loadedKey, entryKey(packageName))) {
+                if (stored == null) {
+                    writeDisk(context, packageName, bitmap);
+                }
+                MEMORY.put(packageName, icon);
+            }
         }
         return icon;
     }
 
-    private static Drawable readDisk(Context context, String packageName) {
+    private static String entryKey(String packageName) {
+        return (entryKeys != null) ? entryKeys.get(packageName) : null;
+    }
+
+    private static Bitmap readDisk(Context context, String packageName) {
         final File file = iconFile(context, packageName);
         if (!file.isFile()) {
             return null;
         }
-        final Bitmap bitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
-        return (bitmap != null) ? new BitmapDrawable(context.getResources(), bitmap) : null;
+        return BitmapFactory.decodeFile(file.getAbsolutePath());
     }
 
-    private static Drawable loadAndStore(Context context, String packageName) {
+    private static Bitmap loadIcon(Context context, String packageName) {
         final PackageManager packageManager = context.getPackageManager();
         Drawable loaded;
         try {
@@ -173,10 +168,7 @@ final class SplitTunnelingIconCache {
             Log.w(VpnSettings.LOG_TAG, "App icon lookup failed for " + packageName, ex);
             loaded = packageManager.getDefaultActivityIcon();
         }
-        final Bitmap bitmap = downscale(loaded);
-        final Drawable icon = new BitmapDrawable(context.getResources(), bitmap);
-        writeDisk(context, packageName, bitmap);
-        return icon;
+        return downscale(loaded);
     }
 
     private static Bitmap downscale(Drawable drawable) {
@@ -214,7 +206,6 @@ final class SplitTunnelingIconCache {
         }
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             if (!String.valueOf(SCHEMA).equals(reader.readLine())) {
-                // Schema bump: every icon is stale.
                 deleteIcons(dir);
                 return keys;
             }

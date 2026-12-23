@@ -120,8 +120,6 @@ public final class SplitTunnelingRulesTest {
         }
     }
 
-    // MAIN activity with no LAUNCHER category: a no-launch
-    // component, the kind the v1.125.1 MAIN query flooded in.
     private void installMainOnly(String packageName, String label, boolean internet, int flags) {
         install(packageName, label, ApplicationInfo.CATEGORY_UNDEFINED, false, internet, flags);
         final ComponentName activity = new ComponentName(packageName, packageName + ".Main");
@@ -339,8 +337,7 @@ public final class SplitTunnelingRulesTest {
         install("com.example.systemservice", "System Service", ApplicationInfo.CATEGORY_UNDEFINED, false, false,
                 ApplicationInfo.FLAG_SYSTEM);
 
-        final Map<String, SplitTunnelingApp> apps = byPackage(
-                SplitTunnelingRules.installedApps(this.context));
+        final Map<String, SplitTunnelingApp> apps = byPackage(SplitTunnelingRules.installedApps(this.context));
         assertTrue(apps.containsKey("com.example.clock"));
         assertTrue(apps.get("com.example.clock").detected.contains(SplitTunnelingCategory.SYSTEM));
         assertFalse(apps.containsKey("com.example.offlineuser"));
@@ -349,27 +346,21 @@ public final class SplitTunnelingRulesTest {
 
     @Test
     public void clockOnASystemPartitionIsSystemWithoutTheFlagBit() {
-        // Clock on the phone: selectable, no FLAG_SYSTEM bit read,
-        // landed in No category. Install path on a system partition
-        // must mark it System and keep it without INTERNET.
         install("com.example.clock", "Clock", ApplicationInfo.CATEGORY_UNDEFINED, true, false, 0,
                 "/product/app/Clock/Clock.apk");
 
-        final Map<String, SplitTunnelingApp> apps = byPackage(
-                SplitTunnelingRules.installedApps(this.context));
+        final Map<String, SplitTunnelingApp> apps = byPackage(SplitTunnelingRules.installedApps(this.context));
         assertTrue(apps.containsKey("com.example.clock"));
         assertTrue(apps.get("com.example.clock").detected.contains(SplitTunnelingCategory.SYSTEM));
-        assertFalse(SplitTunnelingCategory.UNCATEGORIZED.contains(apps.get("com.example.clock")));
+        assertTrue(SplitTunnelingCategory.UNCATEGORIZED.contains(apps.get("com.example.clock")));
     }
 
     @Test
     public void mainOnlyComponentsAreNotSelectable() {
-        installMainOnly("com.example.nolaunchsystem", "No Launch System", false,
-                ApplicationInfo.FLAG_SYSTEM);
+        installMainOnly("com.example.nolaunchsystem", "No Launch System", false, ApplicationInfo.FLAG_SYSTEM);
         installMainOnly("com.example.nolaunchuser", "No Launch User", true, 0);
 
-        final Map<String, SplitTunnelingApp> apps = byPackage(
-                SplitTunnelingRules.installedApps(this.context));
+        final Map<String, SplitTunnelingApp> apps = byPackage(SplitTunnelingRules.installedApps(this.context));
         assertFalse(apps.containsKey("com.example.nolaunchsystem"));
         assertFalse(apps.containsKey("com.example.nolaunchuser"));
     }
@@ -477,7 +468,6 @@ public final class SplitTunnelingRulesTest {
         assertEquals(list(PICKED_APP), SplitTunnelingRules.withMatchingApps(failingPackageManager(), list(PICKED_APP)));
     }
 
-
     @Test
     public void fingerprintIsStableWithNoAppChanges() {
         final String first = SplitTunnelingRules.appFingerprint(this.context.getPackageManager());
@@ -489,8 +479,6 @@ public final class SplitTunnelingRulesTest {
     public void repeatOpenWithNoAppChangesReusesTheSnapshot() {
         final List<SplitTunnelingApp> first = SplitTunnelingRules.installedApps(this.context);
 
-        // Same process, no app changes: the in-memory snapshot is
-        // returned as-is, no detection or word harvesting reruns.
         assertSame(first, SplitTunnelingRules.installedApps(this.context));
     }
 
@@ -536,8 +524,6 @@ public final class SplitTunnelingRulesTest {
         installBrowser("com.example.cachedbrowser", "Cached Browser");
         SplitTunnelingRules.installedApps(this.context);
 
-        // Second read is served from the snapshot cache, categories
-        // and harvested words included.
         for (SplitTunnelingApp app : SplitTunnelingRules.installedApps(this.context)) {
             if ("com.example.cachedbrowser".equals(app.packageName)) {
                 assertTrue(app.detected.contains(SplitTunnelingCategory.BROWSER));
@@ -550,8 +536,7 @@ public final class SplitTunnelingRulesTest {
 
     @Test
     public void updatingOneAppRebuildsOnlyThatCacheEntry() {
-        final Map<String, SplitTunnelingApp> before = byPackage(
-                SplitTunnelingRules.installedApps(this.context));
+        final Map<String, SplitTunnelingApp> before = byPackage(SplitTunnelingRules.installedApps(this.context));
         final PackageInfo updated = new PackageInfo();
         updated.packageName = BANK_APP;
         updated.versionCode = 2;
@@ -563,8 +548,7 @@ public final class SplitTunnelingRulesTest {
         updated.requestedPermissionsFlags = new int[] { PackageInfo.REQUESTED_PERMISSION_GRANTED };
         this.packages.installPackage(updated);
 
-        final Map<String, SplitTunnelingApp> after = byPackage(
-                SplitTunnelingRules.installedApps(this.context));
+        final Map<String, SplitTunnelingApp> after = byPackage(SplitTunnelingRules.installedApps(this.context));
         assertNotSame(before.get(BANK_APP), after.get(BANK_APP));
         assertSame(before.get(PICKED_APP), after.get(PICKED_APP));
         assertSame(before.get(GAME_APP), after.get(GAME_APP));
@@ -573,12 +557,10 @@ public final class SplitTunnelingRulesTest {
     @Test
     public void removingAnAppDropsItsCacheEntry() {
         install("com.example.dropped", "Dropped", ApplicationInfo.CATEGORY_UNDEFINED, true, true);
-        final Map<String, SplitTunnelingApp> before = byPackage(
-                SplitTunnelingRules.installedApps(this.context));
+        final Map<String, SplitTunnelingApp> before = byPackage(SplitTunnelingRules.installedApps(this.context));
         this.packages.removePackage("com.example.dropped");
 
-        final Map<String, SplitTunnelingApp> after = byPackage(
-                SplitTunnelingRules.installedApps(this.context));
+        final Map<String, SplitTunnelingApp> after = byPackage(SplitTunnelingRules.installedApps(this.context));
         assertFalse(after.containsKey("com.example.dropped"));
         assertSame(before.get(PICKED_APP), after.get(PICKED_APP));
     }

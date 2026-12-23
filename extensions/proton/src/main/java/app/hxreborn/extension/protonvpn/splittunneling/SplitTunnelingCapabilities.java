@@ -69,8 +69,7 @@ final class SplitTunnelingCapabilities {
 
     private static final String VOICE_COMMAND_ACTION = "android.intent.action.VOICE_COMMAND";
 
-    private static final String VOICE_INTERACTION_SERVICE_ACTION =
-            "android.service.voice.VoiceInteractionService";
+    private static final String VOICE_INTERACTION_SERVICE_ACTION = "android.service.voice.VoiceInteractionService";
 
     private static final String RECOGNITION_SERVICE_ACTION = "android.speech.RecognitionService";
 
@@ -80,14 +79,7 @@ final class SplitTunnelingCapabilities {
 
     private static final String AID_GROUP_TAG = "aid-group";
 
-    private static final String ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android";
-
-    private static final String CATEGORY_ATTRIBUTE = "category";
-
     private static final String PAYMENT_AID_CATEGORY = "payment";
-
-    private static final String TAP_AND_PAY_ISSUER_ACTION = "com.google.android.gms.tapandpay.issuer"
-            + ".GENERATE_PAYMENT_CREDENTIALS";
 
     private static final String SAMSUNG_PAY_ISSUER_METADATA = "spay_sdk_api_level";
 
@@ -99,68 +91,30 @@ final class SplitTunnelingCapabilities {
 
     private static final String MORPHE_EXTENSION_PREFIX = "app.morphe.extension.";
 
-    private static final String CAST_OPTIONS_PROVIDER_METADATA =
-            "com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME";
+    private static final String CAST_OPTIONS_PROVIDER_METADATA = "com.google.android.gms.cast.framework"
+            + ".OPTIONS_PROVIDER_CLASS_NAME";
 
-    // Partitions a preinstalled app can live on. Clock showed in
-    // No category on a Samsung phone while selectable, so the
-    // FLAG_SYSTEM/FLAG_UPDATED_SYSTEM_APP bits alone are not a
-    // reliable system read there; the install path backs them up.
-    // A MATCH_SYSTEM_ONLY query is not used: it cannot be trusted
-    // to filter in every environment, and an unfiltered result
-    // would mark every app System.
-    private static final String[] SYSTEM_PARTITION_PREFIXES = {
-        "/system/", "/system_ext/", "/product/", "/vendor/", "/odm/", "/apex/"
-    };
+    private static final String[] SYSTEM_PARTITION_PREFIXES = { "/system/", "/system_ext/", "/product/", "/vendor/",
+            "/odm/", "/apex/" };
 
-    private static final String[] AGGREGATOR_SDK_PREFIXES = {
-        "com.plaid.link.",
-        "com.yodlee.",
-        "com.finicity.",
-        "com.akoya.",
-        "com.flinks."
-    };
+    private static final String[] AGGREGATOR_SDK_PREFIXES = { "com.plaid.link.", "com.yodlee.", "com.finicity.",
+            "com.akoya.", "com.flinks." };
 
-    private static final String[] FINANCE_SDK_PREFIXES = {
-        "com.miteksystems.",
-        "com.ensenta.",
-        "com.alogent.",
-        "com.vertifi.",
-        "com.flinks.",
-        "com.ondotsystems.",
-        "com.zellepay.",
-        "com.zerohash.",
-        "xyz.connect.sdk.",
-        "com.q2ebanking.",
-        "com.alkami.",
-        "com.fiserv.",
-        "com.jackhenry.",
-        "com.banno.",
-        "com.narmi.",
-        "com.apiture.",
-        "com.lumin.",
-        "com.bankjoy.",
-        "com.tyfone.",
-        "com.accesssoftek.",
-        "com.backbase.",
-        "com.temenos.",
-        "com.finastra."
-    };
+    private static final String[] FINANCE_SDK_PREFIXES = { "com.miteksystems.", "com.ensenta.", "com.alogent.",
+            "com.vertifi.", "com.ondotsystems.", "com.zellepay.", "com.zerohash.", "xyz.connect.sdk.",
+            "com.q2ebanking.", "com.alkami.", "com.fiserv.", "com.jackhenry.", "com.banno.", "com.narmi.",
+            "com.apiture.", "com.lumin.", "com.bankjoy.", "com.tyfone.", "com.accesssoftek.", "com.backbase.",
+            "com.temenos.", "com.finastra." };
 
     private static final int FLAG_SUPPORTS_PICTURE_IN_PICTURE = 0x400000;
 
-
-
-    private static final Set<String> STOP_WORDS = new HashSet<>(Arrays.asList(
-            "activity", "analytics", "android", "androidx", "app", "application", "com", "crashlytics",
-            "firebase", "google", "gms", "internal", "kotlin", "main", "net", "org",
-            "permission", "provider", "receiver", "service"));
+    private static final Set<String> STOP_WORDS = new HashSet<>(Arrays.asList("activity", "analytics", "android",
+            "androidx", "app", "application", "com", "crashlytics", "firebase", "google", "gms", "internal", "kotlin",
+            "main", "net", "org", "permission", "provider", "receiver", "service"));
 
     private SplitTunnelingCapabilities() {
 
     }
-
-
 
     static Map<String, Set<SplitTunnelingCategory>> read(PackageManager packageManager,
             List<ApplicationInfo> selectableApps) {
@@ -171,8 +125,6 @@ final class SplitTunnelingCapabilities {
         return readDetection(packageManager, selectableApps, true);
     }
 
-    // harvestWords false when cached keywords are current: word harvesting
-    // is skipped, category detection still reads live package state.
     static Detection readDetection(PackageManager packageManager, List<ApplicationInfo> selectableApps,
             boolean harvestWords) {
         return readDetection(packageManager, selectableApps, harvestWords, null);
@@ -195,7 +147,7 @@ final class SplitTunnelingCapabilities {
                 Arrays.asList(new Intent(Intent.ACTION_VIEW, Uri.parse(GEO_PROBE_URL))));
         markPaymentApps(detected, packageManager);
         markAssistantApps(detected, packageManager);
-        markBankingApps(detected, packageManager, selectableApps);
+        markBankingApps(detected, selectableApps);
         markHealthAndVideoApps(detected, words, packageManager, selectableApps, harvestWords, hostPackage);
         return new Detection(detected, words);
     }
@@ -205,7 +157,7 @@ final class SplitTunnelingCapabilities {
             return;
         }
         final String spaced = text.replaceAll("(?<=[a-z0-9])(?=[A-Z])", " ")
-                .replaceAll("(?<=[A-Z])(?=[A-Z][a-z])", " ");
+            .replaceAll("(?<=[A-Z])(?=[A-Z][a-z])", " ");
         for (String word : spaced.toLowerCase(Locale.ROOT).split("[^a-z0-9]+")) {
             if (word.length() >= 3 && !STOP_WORDS.contains(word)) {
                 words.add(word);
@@ -216,7 +168,16 @@ final class SplitTunnelingCapabilities {
     static boolean registersPaymentGroup(XmlPullParser parser) throws XmlPullParserException, IOException {
         for (int event = parser.getEventType(); event != XmlPullParser.END_DOCUMENT; event = parser.next()) {
             if (event == XmlPullParser.START_TAG && AID_GROUP_TAG.equals(parser.getName())
-                    && PAYMENT_AID_CATEGORY.equals(parser.getAttributeValue(ANDROID_NAMESPACE, CATEGORY_ATTRIBUTE))) {
+                    && hasAttributeValue(parser, PAYMENT_AID_CATEGORY)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasAttributeValue(XmlPullParser parser, String value) {
+        for (int index = 0; index < parser.getAttributeCount(); index++) {
+            if (value.equals(parser.getAttributeValue(index))) {
                 return true;
             }
         }
@@ -253,11 +214,6 @@ final class SplitTunnelingCapabilities {
         }
     }
 
-    // Assistant signal only, not generic AI: assist/voice-command handlers,
-    // voice interaction and speech recognition services. Service component
-    // names and bind permissions are checked in the per-app pass.
-    // No keywords at all: no assistant/copilot/AI label or package word,
-    // no ML Kit or TensorFlow alone.
     private static void markAssistantApps(Map<String, Set<SplitTunnelingCategory>> detected,
             PackageManager packageManager) {
         markOpeners(detected, packageManager, SplitTunnelingCategory.ASSISTANT,
@@ -289,26 +245,18 @@ final class SplitTunnelingCapabilities {
     }
 
     private static void markBankingApps(Map<String, Set<SplitTunnelingCategory>> detected,
-            PackageManager packageManager, List<ApplicationInfo> selectableApps) {
-        final Set<String> issuers = new HashSet<>();
-        for (ResolveInfo resolved : packageManager.queryIntentServices(new Intent(TAP_AND_PAY_ISSUER_ACTION),
-                PackageManager.MATCH_ALL)) {
-            issuers.add(resolved.serviceInfo.packageName);
-        }
-
+            List<ApplicationInfo> selectableApps) {
         for (ApplicationInfo info : selectableApps) {
-            if (issuers.contains(info.packageName) || info.packageName.startsWith(MFOUNDRY_PACKAGE_PREFIX)
+            if (SplitTunnelingBankingApps.PACKAGES.contains(info.packageName)
+                    || info.packageName.startsWith(MFOUNDRY_PACKAGE_PREFIX)
                     || (info.metaData != null && info.metaData.containsKey(SAMSUNG_PAY_ISSUER_METADATA))) {
                 mark(detected, info.packageName, SplitTunnelingCategory.BANKING);
             }
         }
     }
 
-    // System read, robust to a missing flag bit: either system
-    // flag, or an install path on a system partition.
     static boolean isSystemApp(ApplicationInfo info) {
-        if ((info.flags & (ApplicationInfo.FLAG_SYSTEM
-                | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0) {
+        if ((info.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0) {
             return true;
         }
         return isSystemPath(info.sourceDir) || isSystemPath(info.publicSourceDir);
@@ -329,14 +277,13 @@ final class SplitTunnelingCapabilities {
     private static void markHealthAndVideoApps(Map<String, Set<SplitTunnelingCategory>> detected,
             Map<String, Set<String>> wordsByPackage, PackageManager packageManager,
             List<ApplicationInfo> selectableApps, boolean harvestWords, String hostPackage) {
-        final Set<String> hostSigners = (hostPackage != null)
-                ? signersOf(packageManager, hostPackage) : new HashSet<>();
+        final Set<String> hostSigners = (hostPackage != null) ? signersOf(packageManager, hostPackage)
+                : new HashSet<>();
         for (ApplicationInfo info : selectableApps) {
             try {
                 final PackageInfo packageInfo = packageManager.getPackageInfo(info.packageName,
-                        PackageManager.GET_PERMISSIONS | PackageManager.GET_ACTIVITIES
-                                | PackageManager.GET_SERVICES | PackageManager.GET_RECEIVERS
-                                | PackageManager.GET_PROVIDERS
+                        PackageManager.GET_PERMISSIONS | PackageManager.GET_ACTIVITIES | PackageManager.GET_SERVICES
+                                | PackageManager.GET_RECEIVERS | PackageManager.GET_PROVIDERS
                                 | PackageManager.GET_DISABLED_COMPONENTS);
                 if (packageInfo.requestedPermissions != null) {
                     for (String permission : packageInfo.requestedPermissions) {
@@ -366,30 +313,22 @@ final class SplitTunnelingCapabilities {
                 if (harvestWords) {
                     wordsByPackage.put(info.packageName, wordsOf(info, packageInfo));
                 }
-            } catch (PackageManager.NameNotFoundException ex) {
-                Log.w(VpnSettings.LOG_TAG, "An installed app could not be checked for health or video", ex);
+            } catch (PackageManager.NameNotFoundException | RuntimeException ex) {
+                Log.w(VpnSettings.LOG_TAG, "Category detection failed for " + info.packageName, ex);
             }
         }
     }
 
-
-    // Morphed, generic signals only: signing certificate shared
-    // with the host app (Morphe signs patched apps with one
-    // reusable keystore), installed by Morphe Manager, or an
-    // app.morphe.extension. component or meta-data name. No
-    // patch-bundle-specific namespaces.
-    private static boolean isMorphedApp(PackageManager packageManager, ApplicationInfo info,
-            PackageInfo packageInfo, Set<String> hostSigners) {
+    private static boolean isMorphedApp(PackageManager packageManager, ApplicationInfo info, PackageInfo packageInfo,
+            Set<String> hostSigners) {
         return morphedBy(hostSigners, signersOf(packageManager, info.packageName),
-                installerOf(packageManager, info.packageName),
-                initiatingInstallerOf(packageManager, info.packageName),
+                installerOf(packageManager, info.packageName), initiatingInstallerOf(packageManager, info.packageName),
                 morpheNamesOf(info, packageInfo));
     }
 
     static boolean morphedBy(Set<String> hostSigners, Set<String> appSigners, String installer,
             String initiatingInstaller, Collection<String> names) {
-        if (MORPHE_MANAGER_PACKAGE.equals(installer)
-                || MORPHE_MANAGER_PACKAGE.equals(initiatingInstaller)) {
+        if (MORPHE_MANAGER_PACKAGE.equals(installer) || MORPHE_MANAGER_PACKAGE.equals(initiatingInstaller)) {
             return true;
         }
         for (String signer : appSigners) {
@@ -405,8 +344,7 @@ final class SplitTunnelingCapabilities {
         return false;
     }
 
-    private static Collection<String> morpheNamesOf(ApplicationInfo info,
-            PackageInfo packageInfo) {
+    private static Collection<String> morpheNamesOf(ApplicationInfo info, PackageInfo packageInfo) {
         final List<String> names = new ArrayList<>();
         if (info.metaData != null) {
             names.addAll(info.metaData.keySet());
@@ -444,8 +382,7 @@ final class SplitTunnelingCapabilities {
                 }
             } else {
                 @SuppressWarnings("deprecation")
-                final PackageInfo info = packageManager.getPackageInfo(packageName,
-                        PackageManager.GET_SIGNATURES);
+                final PackageInfo info = packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNATURES);
                 if (info.signatures != null) {
                     for (Signature signature : info.signatures) {
                         signers.add(signature.toCharsString());
@@ -485,17 +422,14 @@ final class SplitTunnelingCapabilities {
     private static boolean isAssistantApp(PackageInfo packageInfo) {
         return hasComponentNameContaining(packageInfo.services, "voiceinteractionservice")
                 || hasComponentNameContaining(packageInfo.services, "recognitionservice")
-                || hasServicePermission(packageInfo.services,
-                        "android.permission.BIND_VOICE_INTERACTION")
-                || hasServicePermission(packageInfo.services,
-                        "android.permission.BIND_SPEECH_RECOGNITION_SERVICE");
+                || hasServicePermission(packageInfo.services, "android.permission.BIND_VOICE_INTERACTION")
+                || hasServicePermission(packageInfo.services, "android.permission.BIND_SPEECH_RECOGNITION_SERVICE");
     }
 
     private static boolean hasComponentNameContaining(ComponentInfo[] components, String needle) {
         if (components != null) {
             for (ComponentInfo component : components) {
-                if (component.name != null
-                        && component.name.toLowerCase(Locale.ROOT).contains(needle)) {
+                if (component.name != null && component.name.toLowerCase(Locale.ROOT).contains(needle)) {
                     return true;
                 }
             }
@@ -522,11 +456,6 @@ final class SplitTunnelingCapabilities {
                 addWords(words, key);
             }
         }
-        if (packageInfo.requestedPermissions != null) {
-            for (String permission : packageInfo.requestedPermissions) {
-                addWords(words, permission);
-            }
-        }
         addComponentWords(words, packageInfo.activities);
         addComponentWords(words, packageInfo.services);
         addComponentWords(words, packageInfo.receivers);
@@ -546,8 +475,7 @@ final class SplitTunnelingCapabilities {
         if (matchesAnyPrefix(info, packageInfo, FINANCE_SDK_PREFIXES)) {
             return true;
         }
-        return matchesAnyPrefix(info, packageInfo, AGGREGATOR_SDK_PREFIXES)
-                && hasBiometric(packageInfo);
+        return matchesAnyPrefix(info, packageInfo, AGGREGATOR_SDK_PREFIXES) && hasBiometric(packageInfo);
     }
 
     private static boolean hasBiometric(PackageInfo packageInfo) {
@@ -580,10 +508,8 @@ final class SplitTunnelingCapabilities {
                 }
             }
         }
-        return hasComponent(packageInfo.activities, prefixes)
-                || hasComponent(packageInfo.services, prefixes)
-                || hasComponent(packageInfo.receivers, prefixes)
-                || hasComponent(packageInfo.providers, prefixes);
+        return hasComponent(packageInfo.activities, prefixes) || hasComponent(packageInfo.services, prefixes)
+                || hasComponent(packageInfo.receivers, prefixes) || hasComponent(packageInfo.providers, prefixes);
     }
 
     private static boolean hasComponent(ComponentInfo[] components, String[] prefixes) {
@@ -638,5 +564,7 @@ final class SplitTunnelingCapabilities {
             this.categories = categories;
             this.words = words;
         }
+
     }
+
 }

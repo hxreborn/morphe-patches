@@ -40,10 +40,6 @@ internal fun appsSplitTunnelingFingerprint() = Fingerprint(
         "Z",
     ),
     filters = listOf(
-        // Field reads, not getter calls: Proton 5.22.3.0 release builds
-        // inline the included/excluded getters and remove the methods, so
-        // requiring a getter failed the whole rules patch. The fields are
-        // identified structurally from the toString labels, not by name.
         propertyRead(SplitTunnelingSettingsToStringFingerprint, "includedApps"),
         propertyRead(SplitTunnelingSettingsToStringFingerprint, "excludedApps"),
     ),

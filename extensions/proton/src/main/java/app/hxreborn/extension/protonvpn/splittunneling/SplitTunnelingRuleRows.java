@@ -68,7 +68,6 @@ public final class SplitTunnelingRuleRows {
     }
 
     public static String appsSummary(String pickedApps) {
-        SplitTunnelingRules.warmCacheInBackground();
         final int count = SplitTunnelingRuleSettings.matchCount();
         if (!SplitTunnelingRuleSettings.isActive() || count <= 0) {
             return pickedApps;

@@ -119,11 +119,8 @@ internal fun propertyGetter(toString: Fingerprint, property: String) =
 internal fun propertyGetterCall(toString: Fingerprint, property: String): InstructionFilter {
     val field = findPropertyField(toString, property)
     val getters = propertyGetters(toString, field)
-    // Release builds may inline every trivial getter call site and remove the
-    // getter method itself, leaving only direct field reads. Match those too
-    // instead of failing the whole patch on a missing getter.
-    val read = fieldAccess(field, listOf(Opcode.IGET, Opcode.IGET_OBJECT, Opcode.IGET_BOOLEAN))
-    return anyInstruction(read, *getters.map { methodCall(it) }.toTypedArray())
+    if (getters.isEmpty()) throw PatchException("No getter for $field")
+    return anyInstruction(*getters.map { methodCall(it) }.toTypedArray())
 }
 
 internal fun propertyRead(toString: Fingerprint, property: String): InstructionFilter {

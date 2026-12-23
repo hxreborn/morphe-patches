@@ -26,7 +26,6 @@ enum SplitTunnelingCategory {
 
     GAME("game", "Games", ApplicationInfo.CATEGORY_GAME),
     AUDIO("audio", "Music and audio", ApplicationInfo.CATEGORY_AUDIO),
-    // Manifest video category OR Cast plus picture-in-picture.
     VIDEO("video", "Video", ApplicationInfo.CATEGORY_VIDEO),
     IMAGE("image", "Photos and images", ApplicationInfo.CATEGORY_IMAGE),
     SOCIAL("social", "Social", ApplicationInfo.CATEGORY_SOCIAL),
@@ -40,12 +39,8 @@ enum SplitTunnelingCategory {
     PAYMENTS("payments", "NFC payments", ApplicationInfo.CATEGORY_UNDEFINED),
     BANKING("banking", "Banking and finance", ApplicationInfo.CATEGORY_UNDEFINED),
     ASSISTANT("assistant", "Assistant", ApplicationInfo.CATEGORY_UNDEFINED),
-    // Health Connect permissions only.
     HEALTH("health", "Health", ApplicationInfo.CATEGORY_UNDEFINED),
     SYSTEM("system", "System", ApplicationInfo.CATEGORY_UNDEFINED),
-    // Morphed: signer matches the host app (Morphe signs patched
-    // apps with one reusable key), installed by Morphe Manager, or
-    // an app.morphe.extension. component/meta-data name.
     MORPHED("morphed", "Morphed", ApplicationInfo.CATEGORY_UNDEFINED);
 
     final String id;
@@ -70,7 +65,7 @@ enum SplitTunnelingCategory {
 
     private boolean inAnotherCategory(SplitTunnelingApp app) {
         for (SplitTunnelingCategory category : values()) {
-            if (category != this && category.contains(app)) {
+            if (category != this && category != SYSTEM && category != MORPHED && category.contains(app)) {
                 return true;
             }
         }

@@ -142,72 +142,52 @@ val splitTunnelingRulesPatch: Patch = patch(
 
         try {
             captureSplitTunnelingResultHandler()
-        } catch (ex: Exception) {
+        } catch (ex: PatchException) {
             logger.warning("Skipped the split tunneling result handler capture: ${ex.message}")
         }
 
-        // Core union: rule matches join the included/excluded list the VPN
-        // config reads. Hook EVERY included/excluded read in the matched
-        // method, as upstream did for getter calls: the config may read a
-        // list again after the fingerprint-matched read, and hooking only
-        // the matched reads left that later read sending the manual list
-        // alone. The reads may be getter calls or, when R8 inlined the
-        // getters, direct field reads whose destination register holds the
-        // list with no move-result after it. Handle both. Wrapping a read
-        // twice is harmless: withMatchingApps unions into a set. Never let
-        // this anchor fail the whole patch.
-        try {
-            val appsSplitTunneling = appsSplitTunnelingFingerprint().match()
-            val readReferences = listOf("includedApps", "excludedApps").flatMap { property ->
-                propertyReadReferences(SplitTunnelingSettingsToStringFingerprint, property)
-            }.toSet()
-            appsSplitTunneling.method.apply {
-                val reads = implementation!!.instructions.withIndex().filter { (_, instruction) ->
-                    val field = instruction.getReference<FieldReference>()
-                    val method = instruction.getReference<MethodReference>()
-                    val key = when {
-                        instruction.opcode == Opcode.IGET_OBJECT && field != null ->
-                            "${field.definingClass}->${field.name}:${field.type}"
-                        method != null ->
-                            "${method.definingClass}->${method.name}" +
-                                "(${method.parameterTypes.joinToString("")})${method.returnType}"
-                        else -> null
-                    }
-                    key in readReferences
-                }.map { it.index }
-                if (reads.isEmpty()) {
-                    throw PatchException("No included/excluded reads found in $this")
+        val appsSplitTunneling = appsSplitTunnelingFingerprint().match()
+        val readReferences = listOf("includedApps", "excludedApps").flatMap { property ->
+            propertyReadReferences(SplitTunnelingSettingsToStringFingerprint, property)
+        }.toSet()
+        appsSplitTunneling.method.apply {
+            val reads = implementation!!.instructions.withIndex().filter { (_, instruction) ->
+                val field = instruction.getReference<FieldReference>()
+                val method = instruction.getReference<MethodReference>()
+                val key = when {
+                    instruction.opcode == Opcode.IGET_OBJECT && field != null ->
+                        "${field.definingClass}->${field.name}:${field.type}"
+                    method != null ->
+                        "${method.definingClass}->${method.name}" +
+                            "(${method.parameterTypes.joinToString("")})${method.returnType}"
+                    else -> null
                 }
+                key in readReferences
+            }.map { it.index }
+            if (reads.isEmpty()) {
+                throw PatchException("No included/excluded reads found in $this")
+            }
 
-                // Resolve and validate every read before inserting anything,
-                // so a bad read cannot leave a half-hooked method behind.
-                val hooks = reads.map { read ->
-                    val instruction = getInstruction(read)
-                    if (instruction.opcode == Opcode.IGET_OBJECT) {
-                        (instruction as OneRegisterInstruction).registerA to read + 1
-                    } else {
-                        if (getInstruction(read + 1).opcode != Opcode.MOVE_RESULT_OBJECT) {
-                            throw PatchException("No result move after the read at $read in $this")
-                        }
-                        getInstruction<OneRegisterInstruction>(read + 1).registerA to read + 2
+            val hooks = reads.map { read ->
+                val instruction = getInstruction(read)
+                if (instruction.opcode == Opcode.IGET_OBJECT) {
+                    (instruction as OneRegisterInstruction).registerA to read + 1
+                } else {
+                    if (getInstruction(read + 1).opcode != Opcode.MOVE_RESULT_OBJECT) {
+                        throw PatchException("No result move after the read at $read in $this")
                     }
+                    getInstruction<OneRegisterInstruction>(read + 1).registerA to read + 2
                 }
-                hooks.asReversed().forEach { (list, insertAt) ->
-                    addInstructions(
-                        insertAt,
-                        """
-                            invoke-static { v$list }, $WITH_MATCHING_APPS
-                            move-result-object v$list
-                        """,
-                    )
-                }
-                logger.info(
-                    "Split tunneling rules union hook in ${appsSplitTunneling.classDef.type} " +
-                        "${appsSplitTunneling.method.name}: ${reads.size} included/excluded reads hooked $reads",
+            }
+            hooks.asReversed().forEach { (list, insertAt) ->
+                addInstructions(
+                    insertAt,
+                    """
+                        invoke-static { v$list }, $WITH_MATCHING_APPS
+                        move-result-object v$list
+                    """,
                 )
             }
-        } catch (ex: Exception) {
-            logger.warning("Skipped the split tunneling rules union hook: ${ex.message}")
         }
     }
 }
