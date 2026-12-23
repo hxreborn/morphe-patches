@@ -69,6 +69,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String COLOR_STYLE_ICON = "hx_tradingview_ic_colors";
 
+    private static final String BADGE_ICON = "hx_tradingview_ic_badge";
+
     private static final String REFER_ICON = "hx_tradingview_ic_refer";
 
     private static final String RATE_ICON = "hx_tradingview_ic_rate";
@@ -146,6 +148,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         addSection(column, "Interface", interfaceCard);
         LinearLayout menuCard = this.rows.card();
+        addSwitch(menuCard, BADGE_ICON, AppliedPatches.SHOW_ULTIMATE_BADGE, PatchSettings.SHOW_ULTIMATE_BADGE);
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_MENU_ROWS)) {
             addMenuRowSwitch(menuCard, REFER_ICON, "Hide Refer a friend", "Removes the Refer a friend row",
                     PatchSettings.HIDE_REFER_FRIEND);

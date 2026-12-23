@@ -41,10 +41,12 @@ public final class AppliedPatches {
 
     public static final String MATERIAL_YOU_COLORS = "materialYouColors";
 
+    public static final String SHOW_ULTIMATE_BADGE = "showUltimateBadge";
+
     private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList("disableAnalytics",
             "fixGoogleSignIn", FLOATING_NAVIGATION_BAR, "gmsCoreSupport", "hideAds", HIDE_BROKER_UI, HIDE_COMMUNITY_TAB,
             HIDE_MENU_ROWS, HIDE_MINDS_IDEAS_TABS, "hideUpgradePromotions", HIDE_WATCHLIST_BAR, MATERIAL_YOU_COLORS,
-            "skipChartTour", "skipSignUp", "spoofSignature", "unlockChartFeatures"));
+            SHOW_ULTIMATE_BADGE, "skipChartTour", "skipSignUp", "spoofSignature", "unlockChartFeatures"));
 
     private AppliedPatches() {
     }
