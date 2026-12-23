@@ -54,6 +54,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowPackageManager;
 
 @RunWith(RobolectricTestRunner.class)
@@ -480,6 +481,46 @@ public final class SplitTunnelingRulesTest {
         final List<SplitTunnelingApp> first = SplitTunnelingRules.installedApps(this.context);
 
         assertSame(first, SplitTunnelingRules.installedApps(this.context));
+    }
+
+    @Test
+    public void ignoresMatchesSavedByAnotherDetectionVersion() {
+        SplitTunnelingRuleSettings.saveKeywordText("bank");
+        SplitTunnelingRules.withMatchingApps(this.context, Collections.emptyList());
+        assertTrue(SplitTunnelingRuleSettings.hasCurrentMatches());
+        final String saved = PatchSettings.getString("split_tunneling_rule_matches", "");
+
+        PatchSettings.setString("split_tunneling_rule_matches", saved.substring(saved.indexOf('\n') + 1));
+
+        assertFalse(SplitTunnelingRuleSettings.hasCurrentMatches());
+    }
+
+    @Test
+    @Config(shadows = FailingDetailsPackageManager.class)
+    public void failedSignerLookupIsRetriedOnTheNextLookup() {
+        installBrowser("com.example.unsigned", "Unsigned");
+        FailingDetailsPackageManager.failingSigner = "com.example.unsigned";
+        final SplitTunnelingApp partial = byPackage(SplitTunnelingRules.installedApps(this.context))
+            .get("com.example.unsigned");
+        FailingDetailsPackageManager.failingSigner = null;
+
+        assertNotSame(partial, byPackage(SplitTunnelingRules.installedApps(this.context)).get("com.example.unsigned"));
+    }
+
+    @Test
+    @Config(shadows = FailingDetailsPackageManager.class)
+    public void failedDetectionIsRetriedOnTheNextLookup() {
+        installBrowser("com.example.flaky", "Flaky");
+        FailingDetailsPackageManager.failingPackage = "com.example.flaky";
+        final SplitTunnelingApp partial = byPackage(SplitTunnelingRules.installedApps(this.context))
+            .get("com.example.flaky");
+        FailingDetailsPackageManager.failingPackage = null;
+
+        final SplitTunnelingApp complete = byPackage(SplitTunnelingRules.installedApps(this.context))
+            .get("com.example.flaky");
+
+        assertFalse(partial.words.contains("example"));
+        assertTrue(complete.words.contains("example"));
     }
 
     @Test

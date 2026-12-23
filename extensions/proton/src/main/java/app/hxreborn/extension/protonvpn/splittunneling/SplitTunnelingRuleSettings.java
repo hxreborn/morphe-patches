@@ -144,7 +144,8 @@ final class SplitTunnelingRuleSettings {
     }
 
     private static String matchesPrefix(Set<SplitTunnelingCategory> categories, List<String> keywords) {
-        return ruleConfiguration(categories, keywords) + CONFIGURATION_SEPARATOR;
+        return SplitTunnelingRules.KEYWORD_CACHE_SCHEMA + CONFIGURATION_SEPARATOR
+                + ruleConfiguration(categories, keywords) + CONFIGURATION_SEPARATOR;
     }
 
     private static String ruleConfiguration(Set<SplitTunnelingCategory> categories, List<String> keywords) {

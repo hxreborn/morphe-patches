@@ -27,6 +27,7 @@ import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
 import java.io.IOException;
+import java.lang.reflect.Proxy;
 import java.io.StringReader;
 import java.util.Arrays;
 import java.util.Collections;
@@ -41,6 +42,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.res.XmlResourceParser;
 import android.content.pm.ServiceInfo;
 import android.util.Xml;
 
@@ -365,6 +367,33 @@ public final class SplitTunnelingCapabilitiesTest {
     public void acceptsAPaymentAidGroupWithoutTheAttributeNamespace() throws XmlPullParserException, IOException {
         assertTrue(SplitTunnelingCapabilities
             .registersPaymentGroup(parser("<host-apdu-service><aid-group category=\"payment\"/></host-apdu-service>")));
+    }
+
+    @Test
+    public void acceptsAPaymentAidGroupWithOnlyTheAttributeResource() throws XmlPullParserException, IOException {
+        assertTrue(SplitTunnelingCapabilities.registersPaymentGroup(strippedNames(PAYMENT_DESCRIPTION)));
+    }
+
+    @Test
+    public void rejectsAnotherAidGroupDescribedAsPayment() throws XmlPullParserException, IOException {
+        assertFalse(SplitTunnelingCapabilities.registersPaymentGroup(parser(
+                "<host-apdu-service><aid-group category=\"other\" description=\"payment\"/></host-apdu-service>")));
+    }
+
+    private static XmlPullParser strippedNames(String document) throws XmlPullParserException {
+        final XmlPullParser named = parser(document);
+        return (XmlPullParser) Proxy.newProxyInstance(XmlResourceParser.class.getClassLoader(),
+                new Class<?>[] { XmlResourceParser.class }, (proxy, method, arguments) -> {
+                    if ("getAttributeName".equals(method.getName())) {
+                        return "";
+                    }
+                    if ("getAttributeNameResource".equals(method.getName())) {
+                        return "category".equals(named.getAttributeName((int) arguments[0])) ? android.R.attr.category
+                                : 0;
+                    }
+                    return XmlPullParser.class.getMethod(method.getName(), method.getParameterTypes())
+                        .invoke(named, arguments);
+                });
     }
 
     @Test

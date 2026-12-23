@@ -45,6 +45,7 @@ import android.content.pm.Signature;
 import android.content.res.XmlResourceParser;
 import android.net.Uri;
 import android.os.Build;
+import android.util.AttributeSet;
 import android.util.Log;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
@@ -78,6 +79,8 @@ final class SplitTunnelingCapabilities {
     private static final String HOST_APDU_METADATA = "android.nfc.cardemulation.host_apdu_service";
 
     private static final String AID_GROUP_TAG = "aid-group";
+
+    private static final String CATEGORY_ATTRIBUTE = "category";
 
     private static final String PAYMENT_AID_CATEGORY = "payment";
 
@@ -168,20 +171,25 @@ final class SplitTunnelingCapabilities {
     static boolean registersPaymentGroup(XmlPullParser parser) throws XmlPullParserException, IOException {
         for (int event = parser.getEventType(); event != XmlPullParser.END_DOCUMENT; event = parser.next()) {
             if (event == XmlPullParser.START_TAG && AID_GROUP_TAG.equals(parser.getName())
-                    && hasAttributeValue(parser, PAYMENT_AID_CATEGORY)) {
+                    && hasCategory(parser, PAYMENT_AID_CATEGORY)) {
                 return true;
             }
         }
         return false;
     }
 
-    private static boolean hasAttributeValue(XmlPullParser parser, String value) {
+    private static boolean hasCategory(XmlPullParser parser, String category) {
         for (int index = 0; index < parser.getAttributeCount(); index++) {
-            if (value.equals(parser.getAttributeValue(index))) {
+            if (isCategoryAttribute(parser, index) && category.equals(parser.getAttributeValue(index))) {
                 return true;
             }
         }
         return false;
+    }
+
+    private static boolean isCategoryAttribute(XmlPullParser parser, int index) {
+        return CATEGORY_ATTRIBUTE.equals(parser.getAttributeName(index)) || (parser instanceof AttributeSet
+                && ((AttributeSet) parser).getAttributeNameResource(index) == android.R.attr.category);
     }
 
     private static List<Intent> browserProbes() {
@@ -277,10 +285,12 @@ final class SplitTunnelingCapabilities {
     private static void markHealthAndVideoApps(Map<String, Set<SplitTunnelingCategory>> detected,
             Map<String, Set<String>> wordsByPackage, PackageManager packageManager,
             List<ApplicationInfo> selectableApps, boolean harvestWords, String hostPackage) {
-        final Set<String> hostSigners = (hostPackage != null) ? signersOf(packageManager, hostPackage)
-                : new HashSet<>();
+        Set<String> hostSigners = null;
         for (ApplicationInfo info : selectableApps) {
             try {
+                if (hostSigners == null) {
+                    hostSigners = (hostPackage != null) ? signersOf(packageManager, hostPackage) : new HashSet<>();
+                }
                 final PackageInfo packageInfo = packageManager.getPackageInfo(info.packageName,
                         PackageManager.GET_PERMISSIONS | PackageManager.GET_ACTIVITIES | PackageManager.GET_SERVICES
                                 | PackageManager.GET_RECEIVERS | PackageManager.GET_PROVIDERS
@@ -320,7 +330,7 @@ final class SplitTunnelingCapabilities {
     }
 
     private static boolean isMorphedApp(PackageManager packageManager, ApplicationInfo info, PackageInfo packageInfo,
-            Set<String> hostSigners) {
+            Set<String> hostSigners) throws PackageManager.NameNotFoundException {
         return morphedBy(hostSigners, signersOf(packageManager, info.packageName),
                 installerOf(packageManager, info.packageName), initiatingInstallerOf(packageManager, info.packageName),
                 morpheNamesOf(info, packageInfo));
@@ -364,33 +374,29 @@ final class SplitTunnelingCapabilities {
         }
     }
 
-    private static Set<String> signersOf(PackageManager packageManager, String packageName) {
+    private static Set<String> signersOf(PackageManager packageManager, String packageName)
+            throws PackageManager.NameNotFoundException {
         final Set<String> signers = new HashSet<>();
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                final PackageInfo info = packageManager.getPackageInfo(packageName,
-                        PackageManager.GET_SIGNING_CERTIFICATES);
-                if (info.signingInfo != null) {
-                    final Signature[] certificates = info.signingInfo.hasMultipleSigners()
-                            ? info.signingInfo.getApkContentsSigners()
-                            : info.signingInfo.getSigningCertificateHistory();
-                    if (certificates != null) {
-                        for (Signature certificate : certificates) {
-                            signers.add(certificate.toCharsString());
-                        }
-                    }
-                }
-            } else {
-                @SuppressWarnings("deprecation")
-                final PackageInfo info = packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNATURES);
-                if (info.signatures != null) {
-                    for (Signature signature : info.signatures) {
-                        signers.add(signature.toCharsString());
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            final PackageInfo info = packageManager.getPackageInfo(packageName,
+                    PackageManager.GET_SIGNING_CERTIFICATES);
+            if (info.signingInfo != null) {
+                final Signature[] certificates = info.signingInfo.hasMultipleSigners()
+                        ? info.signingInfo.getApkContentsSigners() : info.signingInfo.getSigningCertificateHistory();
+                if (certificates != null) {
+                    for (Signature certificate : certificates) {
+                        signers.add(certificate.toCharsString());
                     }
                 }
             }
-        } catch (PackageManager.NameNotFoundException | RuntimeException ex) {
-            Log.w(VpnSettings.LOG_TAG, "An app signer could not be read", ex);
+        } else {
+            @SuppressWarnings("deprecation")
+            final PackageInfo info = packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNATURES);
+            if (info.signatures != null) {
+                for (Signature signature : info.signatures) {
+                    signers.add(signature.toCharsString());
+                }
+            }
         }
         return signers;
     }

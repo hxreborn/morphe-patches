@@ -23,9 +23,11 @@ package app.hxreborn.extension.protonvpn.splittunneling;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
@@ -47,6 +49,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.os.Build;
 import android.text.TextUtils;
+import android.util.AtomicFile;
 import android.util.Log;
 import app.morphe.extension.shared.Utils;
 
@@ -57,11 +60,11 @@ public final class SplitTunnelingRules {
 
     static final String REFRESH_THREAD_NAME = "hxSplitTunnelingRules";
 
+    static final int KEYWORD_CACHE_SCHEMA = 12;
+
     private static final AtomicBoolean REFRESHING = new AtomicBoolean();
 
     private static final AtomicBoolean WARMED = new AtomicBoolean();
-
-    private static final int KEYWORD_CACHE_SCHEMA = 12;
 
     private static final String KEYWORD_CACHE_FILE = "split_tunneling_keywords_cache.txt";
 
@@ -198,6 +201,7 @@ public final class SplitTunnelingRules {
         final Map<String, String> selectableKeys = new HashMap<>();
         final Map<String, CachedEntry> entries = new HashMap<>();
         final List<SplitTunnelingApp> apps = new ArrayList<>();
+        boolean complete = true;
         for (ApplicationInfo info : selectable) {
             final String key = keys.get(info.packageName);
             selectableKeys.put(info.packageName, key);
@@ -219,6 +223,8 @@ public final class SplitTunnelingRules {
                         detectedCategories(detection.categories, info.packageName), words);
                 if (detectionSucceeded) {
                     entries.put(info.packageName, new CachedEntry(key, app));
+                } else {
+                    complete = false;
                 }
             }
             apps.add(app);
@@ -227,7 +233,7 @@ public final class SplitTunnelingRules {
         Collections.sort(apps, (left, right) -> String.CASE_INSENSITIVE_ORDER.compare(left.label, right.label));
         writeAppCache(context, entries);
         cachedEntries = entries;
-        cachedFingerprint = fingerprint;
+        cachedFingerprint = complete ? fingerprint : null;
         cachedApps = apps;
         return apps;
     }
@@ -267,11 +273,12 @@ public final class SplitTunnelingRules {
 
     private static Map<String, CachedEntry> readAppCache(Context context) {
         final Map<String, CachedEntry> entries = new HashMap<>();
-        final File file = new File(context.getFilesDir(), KEYWORD_CACHE_FILE);
-        if (!file.isFile()) {
+        final AtomicFile file = appCacheFile(context);
+        if (!file.getBaseFile().isFile()) {
             return entries;
         }
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(file.openRead(), StandardCharsets.UTF_8))) {
             if (!String.valueOf(KEYWORD_CACHE_SCHEMA).equals(reader.readLine())) {
                 return entries;
             }
@@ -315,9 +322,16 @@ public final class SplitTunnelingRules {
         return null;
     }
 
+    private static AtomicFile appCacheFile(Context context) {
+        return new AtomicFile(new File(context.getFilesDir(), KEYWORD_CACHE_FILE));
+    }
+
     private static void writeAppCache(Context context, Map<String, CachedEntry> entries) {
-        final File file = new File(context.getFilesDir(), KEYWORD_CACHE_FILE);
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+        final AtomicFile file = appCacheFile(context);
+        FileOutputStream output = null;
+        try {
+            output = file.startWrite();
+            final BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(output, StandardCharsets.UTF_8));
             writer.write(String.valueOf(KEYWORD_CACHE_SCHEMA));
             writer.newLine();
             for (CachedEntry entry : entries.values()) {
@@ -339,7 +353,10 @@ public final class SplitTunnelingRules {
                 writer.write(TextUtils.join(",", app.words));
                 writer.newLine();
             }
+            writer.flush();
+            file.finishWrite(output);
         } catch (IOException ex) {
+            file.failWrite(output);
             Log.w(VpnSettings.LOG_TAG, "App cache could not be saved", ex);
         }
     }
