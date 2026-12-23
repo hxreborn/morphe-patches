@@ -17,6 +17,14 @@
   <string name="hx_keepa_wishlist_open">Open</string>
   <string name="hx_keepa_wishlist_open_list_first">Open one of your lists first</string>
   <string name="hx_keepa_wishlist_tap_sync_icon">Open your list, then tap the sync icon</string>
+  <string name="hx_keepa_wishlist_link">Use a list link</string>
+  <string name="hx_keepa_wishlist_link_description">Public lists need no Amazon sign-in</string>
+  <string name="hx_keepa_wishlist_link_paste">Paste</string>
+  <string name="hx_keepa_wishlist_link_hint">Amazon wishlist link</string>
+  <string name="hx_keepa_wishlist_link_use">Use list</string>
+  <string name="hx_keepa_wishlist_link_unsupported">This is not a wishlist link from an Amazon site that Keepa supports</string>
+  <string name="hx_keepa_wishlist_link_short">Short links do not work here. Open the link in a browser and paste the full address</string>
+  <string name="hx_keepa_wishlist_link_unreadable">This list cannot be read. If it is private, sign in to Amazon in Browse and choose it there</string>
   <string name="hx_keepa_wishlist_products">%1$d products</string>
   <string name="hx_keepa_wishlist_last_sync">Last sync</string>
   <string name="hx_keepa_wishlist_today">Today %1$s</string>
@@ -46,7 +54,7 @@
   <string name="hx_keepa_wishlist_keepa_failed">Keepa did not answer. Try again</string>
   <string name="hx_keepa_wishlist_stopped">Stopped</string>
   <string name="hx_patch_name_amazon_wishlist_sync">Amazon wishlist sync</string>
-  <string name="hx_patch_description_amazon_wishlist_sync">Adds a sync button that tracks the products of an Amazon wishlist in Keepa. The wishlist is picked in Browse and synced in hxreborn patches &gt; Amazon wishlist.</string>
+  <string name="hx_patch_description_amazon_wishlist_sync">Adds a sync button that tracks the products of an Amazon wishlist in Keepa. The wishlist is picked in Browse or from its public link and synced in hxreborn patches &gt; Amazon wishlist.</string>
   <string name="hx_patch_name_amoled_dark_theme">AMOLED dark theme</string>
   <string name="hx_patch_description_amoled_dark_theme">Replaces the dark theme background with pure black.</string>
   <string name="hx_patch_name_disable_tracking">Disable tracking</string>

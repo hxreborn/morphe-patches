@@ -17,6 +17,14 @@
   <string name="hx_keepa_wishlist_open">Открыть</string>
   <string name="hx_keepa_wishlist_open_list_first">Сначала откройте один из списков</string>
   <string name="hx_keepa_wishlist_tap_sync_icon">Откройте список и нажмите значок синхронизации</string>
+  <string name="hx_keepa_wishlist_link">Список по ссылке</string>
+  <string name="hx_keepa_wishlist_link_description">Для открытых списков вход в Amazon не нужен</string>
+  <string name="hx_keepa_wishlist_link_paste">Вставить</string>
+  <string name="hx_keepa_wishlist_link_hint">Ссылка на список желаний Amazon</string>
+  <string name="hx_keepa_wishlist_link_use">Выбрать</string>
+  <string name="hx_keepa_wishlist_link_unsupported">Это не ссылка на список желаний с сайта Amazon, который поддерживает Keepa</string>
+  <string name="hx_keepa_wishlist_link_short">Короткие ссылки здесь не работают. Откройте ссылку в браузере и вставьте полный адрес</string>
+  <string name="hx_keepa_wishlist_link_unreadable">Этот список не удалось прочитать. Если он закрытый, войдите в Amazon на вкладке с Amazon и выберите его там</string>
   <string name="hx_keepa_wishlist_products">товаров: %1$d</string>
   <string name="hx_keepa_wishlist_last_sync">Последняя синхронизация</string>
   <string name="hx_keepa_wishlist_today">Сегодня %1$s</string>
@@ -46,7 +54,7 @@
   <string name="hx_keepa_wishlist_keepa_failed">Keepa не ответила. Повторите</string>
   <string name="hx_keepa_wishlist_stopped">Остановлено</string>
   <string name="hx_patch_name_amazon_wishlist_sync">Синхронизация списка желаний Amazon</string>
-  <string name="hx_patch_description_amazon_wishlist_sync">Добавляет кнопку, которая отслеживает в Keepa товары из списка желаний Amazon. Список выбирается на вкладке с Amazon, а синхронизация запускается в меню hxreborn patches &gt; Список желаний Amazon.</string>
+  <string name="hx_patch_description_amazon_wishlist_sync">Добавляет кнопку, которая отслеживает в Keepa товары из списка желаний Amazon. Список выбирается на вкладке с Amazon или по публичной ссылке, а синхронизация запускается в меню hxreborn patches &gt; Список желаний Amazon.</string>
   <string name="hx_patch_name_amoled_dark_theme">Тёмная тема AMOLED</string>
   <string name="hx_patch_description_amoled_dark_theme">Заменяет фон тёмной темы на чисто чёрный.</string>
   <string name="hx_patch_name_disable_tracking">Отключение слежки</string>

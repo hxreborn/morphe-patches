@@ -95,6 +95,14 @@ final class SyncText {
         return TextUtils.join(SEPARATOR, parts);
     }
 
+    String linkRefusal(SyncStatus status) {
+        if (status == SyncStatus.LIST_EMPTY || status == SyncStatus.AMAZON_SIGN_IN) {
+            return text("hx_keepa_wishlist_link_unreadable",
+                    "This list cannot be read. If it is private, sign in to Amazon in Browse and choose it there");
+        }
+        return reason(status);
+    }
+
     private String reason(SyncStatus status) {
         switch (status) {
             case LIMIT_REACHED:

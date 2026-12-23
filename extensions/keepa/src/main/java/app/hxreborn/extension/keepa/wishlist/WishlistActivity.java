@@ -63,6 +63,8 @@ public final class WishlistActivity extends Activity implements SyncListener {
 
     private WishlistSync sync;
 
+    private WishlistLinkDialog linkDialog;
+
     private boolean inBackground;
 
     @Override
@@ -108,6 +110,9 @@ public final class WishlistActivity extends Activity implements SyncListener {
         super.onDestroy();
         if (this.sync != null) {
             this.sync.stop();
+        }
+        if (this.linkDialog != null) {
+            this.linkDialog.dismiss();
         }
     }
 
@@ -191,24 +196,41 @@ public final class WishlistActivity extends Activity implements SyncListener {
                                         "Open your list in Browse and tap the sync icon. "
                                                 + "Sign in to Amazon there if the list is private")),
                                 null, null, null));
-            return card;
+        } else {
+            card.addView(this.views.row(list.name, this.views.secondaryLine(this.syncText.products(list)),
+                    trailingText(text("hx_keepa_wishlist_change", "Change"), this.views.accent),
+                    this.views.topRoundedRipple(), () -> chooseList(list)));
+            if (this.sync != null) {
+                this.syncSummary = this.views.secondaryLine(this.syncText.reading(0));
+                card.addView(this.views.divider());
+                card.addView(this.views.row(text("hx_keepa_wishlist_syncing", "Syncing"), this.syncSummary, null, null,
+                        null));
+            } else {
+                SyncResult last = this.store.lastSync();
+                if (last != null) {
+                    card.addView(this.views.divider());
+                    card.addView(lastSyncRow(list, last));
+                }
+            }
         }
-        SyncResult last = this.store.lastSync();
-        boolean hasSyncRow = this.sync != null || last != null;
-        card.addView(this.views.row(list.name, this.views.secondaryLine(this.syncText.products(list)),
-                trailingText(text("hx_keepa_wishlist_change", "Change"), this.views.accent),
-                hasSyncRow ? this.views.topRoundedRipple() : this.views.roundedRipple(this.views.surface),
-                () -> chooseList(list)));
-        if (this.sync != null) {
-            this.syncSummary = this.views.secondaryLine(this.syncText.reading(0));
+        if (this.sync == null) {
             card.addView(this.views.divider());
-            card.addView(
-                    this.views.row(text("hx_keepa_wishlist_syncing", "Syncing"), this.syncSummary, null, null, null));
-        } else if (last != null) {
-            card.addView(this.views.divider());
-            card.addView(lastSyncRow(list, last));
+            card.addView(linkRow());
         }
         return card;
+    }
+
+    private View linkRow() {
+        return this.views.row(text("hx_keepa_wishlist_link", "Use a list link"),
+                this.views
+                    .secondaryLine(text("hx_keepa_wishlist_link_description", "Public lists need no Amazon sign-in")),
+                trailingText(text("hx_keepa_wishlist_link_paste", "Paste"), this.views.accent),
+                this.views.bottomRoundedRipple(), this::showLinkDialog);
+    }
+
+    private void showLinkDialog() {
+        this.linkDialog = new WishlistLinkDialog(this, this.views, this.store, new WishlistReader(this), this::render);
+        this.linkDialog.show();
     }
 
     private View lastSyncRow(Wishlist list, SyncResult last) {
@@ -220,7 +242,7 @@ public final class WishlistActivity extends Activity implements SyncListener {
         if (last.status.opensAmazon()) {
             return this.views.row(title, summary,
                     trailingText(text("hx_keepa_wishlist_open", "Open"), this.views.accent),
-                    this.views.bottomRoundedRipple(), () -> openBrowse(list, list.path()));
+                    this.views.rectangularRipple(), () -> openBrowse(list, list.path()));
         }
         return this.views.row(title, summary, trailingText(this.syncText.time(last.finishedAt), this.views.muted), null,
                 null);
