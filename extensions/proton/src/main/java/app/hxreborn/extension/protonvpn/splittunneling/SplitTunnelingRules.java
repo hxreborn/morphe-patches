@@ -23,6 +23,7 @@ package app.hxreborn.extension.protonvpn.splittunneling;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -132,10 +133,7 @@ public final class SplitTunnelingRules {
     private static List<SplitTunnelingApp> findAndSaveMatches(Context context) {
         final Set<SplitTunnelingCategory> categories = SplitTunnelingRuleSettings.categories();
         final List<String> keywords = SplitTunnelingRuleSettings.keywords();
-        final List<SplitTunnelingApp> matches = new SplitTunnelingRuleMatcher(categories, keywords)
-            .select(installedApps(context));
-        SplitTunnelingRuleSettings.saveMatchesIfCurrent(categories, keywords, matches);
-        return matches;
+        return SplitTunnelingRuleSettings.saveMatchesIfCurrent(categories, keywords, installedApps(context));
     }
 
     private static void refreshMatchesInBackground(Context context) {
@@ -196,15 +194,17 @@ public final class SplitTunnelingRules {
             }
         }
         final SplitTunnelingCapabilities.Detection detection = changed.isEmpty()
-                ? new SplitTunnelingCapabilities.Detection(Collections.emptyMap(), Collections.emptyMap())
+                ? new SplitTunnelingCapabilities.Detection(Collections.emptyMap(), Collections.emptyMap(),
+                        Collections.emptySet())
                 : SplitTunnelingCapabilities.readDetection(packageManager, changed, true, context.getPackageName());
         final Map<String, String> selectableKeys = new HashMap<>();
         final Map<String, CachedEntry> entries = new HashMap<>();
         final List<SplitTunnelingApp> apps = new ArrayList<>();
-        boolean complete = true;
         for (ApplicationInfo info : selectable) {
             final String key = keys.get(info.packageName);
-            selectableKeys.put(info.packageName, key);
+            if (key != null) {
+                selectableKeys.put(info.packageName, key);
+            }
             final CachedEntry entry = cachedEntries.get(info.packageName);
             final SplitTunnelingApp app;
             if (entry != null && entry.key.equals(key)) {
@@ -214,17 +214,15 @@ public final class SplitTunnelingRules {
                 final String label = packageManager.getApplicationLabel(info).toString();
                 final Set<String> words = new HashSet<>();
                 final Set<String> detectedWords = detection.words.get(info.packageName);
-                final boolean detectionSucceeded = detectedWords != null;
-                if (detectionSucceeded) {
+                if (detectedWords != null) {
                     words.addAll(detectedWords);
                 }
                 SplitTunnelingCapabilities.addWords(words, label);
                 app = new SplitTunnelingApp(info.packageName, label, applicationCategory(info),
-                        detectedCategories(detection.categories, info.packageName), words);
-                if (detectionSucceeded) {
+                        detectedCategories(detection.categories, info.packageName), words,
+                        !detection.unreadable.contains(info.packageName));
+                if (app.fullyRead && key != null) {
                     entries.put(info.packageName, new CachedEntry(key, app));
-                } else {
-                    complete = false;
                 }
             }
             apps.add(app);
@@ -233,7 +231,7 @@ public final class SplitTunnelingRules {
         Collections.sort(apps, (left, right) -> String.CASE_INSENSITIVE_ORDER.compare(left.label, right.label));
         writeAppCache(context, entries);
         cachedEntries = entries;
-        cachedFingerprint = complete ? fingerprint : null;
+        cachedFingerprint = SplitTunnelingApp.allFullyRead(apps) ? fingerprint : null;
         cachedApps = apps;
         return apps;
     }
@@ -271,12 +269,9 @@ public final class SplitTunnelingRules {
         return fingerprint.toString();
     }
 
-    private static Map<String, CachedEntry> readAppCache(Context context) {
+    static Map<String, CachedEntry> readAppCache(Context context) {
         final Map<String, CachedEntry> entries = new HashMap<>();
         final AtomicFile file = appCacheFile(context);
-        if (!file.getBaseFile().isFile()) {
-            return entries;
-        }
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(file.openRead(), StandardCharsets.UTF_8))) {
             if (!String.valueOf(KEYWORD_CACHE_SCHEMA).equals(reader.readLine())) {
@@ -306,6 +301,8 @@ public final class SplitTunnelingRules {
                         detected, words);
                 entries.put(fields[1], new CachedEntry(fields[0], app));
             }
+            return entries;
+        } catch (FileNotFoundException ex) {
             return entries;
         } catch (IOException | NumberFormatException ex) {
             Log.w(VpnSettings.LOG_TAG, "App cache could not be read, detecting again", ex);
@@ -406,7 +403,7 @@ public final class SplitTunnelingRules {
         return (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ? info.category : ApplicationInfo.CATEGORY_UNDEFINED;
     }
 
-    private static final class CachedEntry {
+    static final class CachedEntry {
 
         private final String key;
 

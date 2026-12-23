@@ -27,6 +27,7 @@ import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -50,6 +51,7 @@ import android.content.pm.PackageManager;
 import app.hxreborn.extension.proton.PatchSettings;
 import app.hxreborn.extension.proton.PatchedBuild;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -82,6 +84,12 @@ public final class SplitTunnelingRulesTest {
         install(PICKED_APP, ApplicationInfo.CATEGORY_UNDEFINED, true, true);
         install(BANK_APP, ApplicationInfo.CATEGORY_UNDEFINED, true, true);
         install(GAME_APP, ApplicationInfo.CATEGORY_GAME, true, true);
+    }
+
+    @After
+    public void clearTheFailures() {
+        FailingDetailsPackageManager.failingPackage = null;
+        FailingDetailsPackageManager.failingSigner = null;
     }
 
     private void install(String packageName, int category, boolean launchable, boolean internet) {
@@ -505,6 +513,82 @@ public final class SplitTunnelingRulesTest {
         FailingDetailsPackageManager.failingSigner = null;
 
         assertNotSame(partial, byPackage(SplitTunnelingRules.installedApps(this.context)).get("com.example.unsigned"));
+    }
+
+    @Test
+    @Config(shadows = FailingDetailsPackageManager.class)
+    public void failedSignerLookupKeepsTheOtherSignals() {
+        install("com.example.unsigned", "Unsigned", ApplicationInfo.CATEGORY_UNDEFINED, true, true,
+                ApplicationInfo.FLAG_SYSTEM);
+        FailingDetailsPackageManager.failingSigner = "com.example.unsigned";
+
+        final SplitTunnelingApp app = byPackage(SplitTunnelingRules.installedApps(this.context))
+            .get("com.example.unsigned");
+
+        assertFalse(app.fullyRead);
+        assertTrue(app.detected.contains(SplitTunnelingCategory.SYSTEM));
+        assertTrue(app.words.contains("example"));
+    }
+
+    @Test
+    @Config(shadows = FailingDetailsPackageManager.class)
+    public void failedHostSignerLookupKeepsTheOtherSignalsAndIsRetried() {
+        install("com.example.hostless", "Hostless", ApplicationInfo.CATEGORY_UNDEFINED, true, true);
+        FailingDetailsPackageManager.failingSigner = this.context.getPackageName();
+        final SplitTunnelingApp partial = byPackage(SplitTunnelingRules.installedApps(this.context))
+            .get("com.example.hostless");
+        FailingDetailsPackageManager.failingSigner = null;
+
+        assertFalse(partial.fullyRead);
+        assertTrue(partial.words.contains("example"));
+        assertTrue(byPackage(SplitTunnelingRules.installedApps(this.context)).get("com.example.hostless").fullyRead);
+    }
+
+    @Test
+    @Config(shadows = FailingDetailsPackageManager.class)
+    public void incompleteFirstScanLeavesTheMatchesUnknown() {
+        install("com.example.flaky", "Flaky", ApplicationInfo.CATEGORY_UNDEFINED, true, true);
+        SplitTunnelingRuleSettings.saveKeywordText("example");
+        FailingDetailsPackageManager.failingPackage = "com.example.flaky";
+
+        assertEquals(list(BANK_APP, GAME_APP, PICKED_APP),
+                SplitTunnelingRules.withMatchingApps(this.context, Collections.emptyList()));
+        assertFalse(SplitTunnelingRuleSettings.hasCurrentMatches());
+        assertEquals(SplitTunnelingRuleSettings.UNKNOWN_MATCH_COUNT, SplitTunnelingRuleSettings.matchCount());
+        FailingDetailsPackageManager.failingPackage = null;
+
+        assertTrue(SplitTunnelingRules.withMatchingApps(this.context, Collections.emptyList())
+            .contains("com.example.flaky"));
+        assertEquals(4, SplitTunnelingRuleSettings.matchCount());
+    }
+
+    @Test
+    @Config(shadows = FailingDetailsPackageManager.class)
+    public void incompleteRefreshKeepsTheUnreadableMatchAndAddsNewApps() throws InterruptedException {
+        install("com.example.flaky", "Flaky", ApplicationInfo.CATEGORY_UNDEFINED, true, true);
+        SplitTunnelingRuleSettings.saveKeywordText("flaky, later");
+        SplitTunnelingRules.withMatchingApps(this.context, Collections.emptyList());
+        final PackageInfo updated = this.packages.getInternalMutablePackageInfo("com.example.flaky");
+        updated.versionCode = 2;
+        updated.applicationInfo.nonLocalizedLabel = "Renamed";
+        install("com.later.bank", ApplicationInfo.CATEGORY_UNDEFINED, true, true);
+        FailingDetailsPackageManager.failingPackage = "com.example.flaky";
+
+        SplitTunnelingRules.withMatchingApps(this.context, Collections.emptyList());
+        awaitRefreshEnd();
+
+        assertEquals(list("com.later.bank", "com.example.flaky"), SplitTunnelingRuleSettings.matchedApps());
+    }
+
+    @Test
+    public void readsTheAppCacheFromItsBackup() {
+        final File cache = new File(this.context.getFilesDir(), "split_tunneling_keywords_cache.txt");
+        SplitTunnelingRules.installedApps(this.context);
+        final File backup = new File(cache.getPath() + ".bak");
+        assertTrue(cache.renameTo(backup));
+
+        assertFalse(SplitTunnelingRules.readAppCache(this.context).isEmpty());
+        assertTrue(cache.isFile());
     }
 
     @Test

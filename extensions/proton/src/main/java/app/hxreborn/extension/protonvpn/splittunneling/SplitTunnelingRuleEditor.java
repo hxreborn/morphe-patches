@@ -553,8 +553,8 @@ final class SplitTunnelingRuleEditor {
         if (this.installedApps == null) {
             SplitTunnelingRuleSettings.saveMatchCount(SplitTunnelingRuleSettings.UNKNOWN_MATCH_COUNT);
         } else {
-            SplitTunnelingRuleSettings.saveMatches(categories, SplitTunnelingRuleSettings.split(keywordText),
-                    this.matchedApps);
+            SplitTunnelingRuleSettings.saveMatchesIfCurrent(categories, SplitTunnelingRuleSettings.split(keywordText),
+                    this.installedApps);
         }
         final boolean matchesKnown = SplitTunnelingRuleSettings.matchesKnown();
         final boolean matchesChanged = matchesKnown

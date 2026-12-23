@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -137,6 +138,7 @@ final class SplitTunnelingCapabilities {
             boolean harvestWords, String hostPackage) {
         final Map<String, Set<SplitTunnelingCategory>> detected = new HashMap<>();
         final Map<String, Set<String>> words = new HashMap<>();
+        final Set<String> unreadable = new HashSet<>();
         markOpeners(detected, packageManager, SplitTunnelingCategory.BROWSER, browserProbes());
         markOpeners(detected, packageManager, SplitTunnelingCategory.EMAIL,
                 Arrays.asList(new Intent(Intent.ACTION_VIEW, Uri.parse(EMAIL_PROBE_URL)),
@@ -151,8 +153,8 @@ final class SplitTunnelingCapabilities {
         markPaymentApps(detected, packageManager);
         markAssistantApps(detected, packageManager);
         markBankingApps(detected, selectableApps);
-        markHealthAndVideoApps(detected, words, packageManager, selectableApps, harvestWords, hostPackage);
-        return new Detection(detected, words);
+        markHealthAndVideoApps(detected, words, unreadable, packageManager, selectableApps, harvestWords, hostPackage);
+        return new Detection(detected, words, unreadable);
     }
 
     static void addWords(Set<String> words, String text) {
@@ -283,14 +285,12 @@ final class SplitTunnelingCapabilities {
     }
 
     private static void markHealthAndVideoApps(Map<String, Set<SplitTunnelingCategory>> detected,
-            Map<String, Set<String>> wordsByPackage, PackageManager packageManager,
+            Map<String, Set<String>> wordsByPackage, Set<String> unreadable, PackageManager packageManager,
             List<ApplicationInfo> selectableApps, boolean harvestWords, String hostPackage) {
-        Set<String> hostSigners = null;
+        final Set<String> hostSigners = (hostPackage != null) ? readableSignersOf(packageManager, hostPackage)
+                : Collections.emptySet();
         for (ApplicationInfo info : selectableApps) {
             try {
-                if (hostSigners == null) {
-                    hostSigners = (hostPackage != null) ? signersOf(packageManager, hostPackage) : new HashSet<>();
-                }
                 final PackageInfo packageInfo = packageManager.getPackageInfo(info.packageName,
                         PackageManager.GET_PERMISSIONS | PackageManager.GET_ACTIVITIES | PackageManager.GET_SERVICES
                                 | PackageManager.GET_RECEIVERS | PackageManager.GET_PROVIDERS
@@ -313,9 +313,18 @@ final class SplitTunnelingCapabilities {
                 if (hasFinanceSdk(info, packageInfo)) {
                     mark(detected, info.packageName, SplitTunnelingCategory.BANKING);
                 }
-                if (!info.packageName.equals(hostPackage)
-                        && isMorphedApp(packageManager, info, packageInfo, hostSigners)) {
-                    mark(detected, info.packageName, SplitTunnelingCategory.MORPHED);
+                if (!info.packageName.equals(hostPackage)) {
+                    final Set<String> appSigners = readableSignersOf(packageManager, info.packageName);
+                    final boolean signersRead = hostSigners != null && appSigners != null;
+                    if (morphedBy(signersRead ? hostSigners : Collections.emptySet(),
+                            signersRead ? appSigners : Collections.emptySet(),
+                            installerOf(packageManager, info.packageName),
+                            initiatingInstallerOf(packageManager, info.packageName),
+                            morpheNamesOf(info, packageInfo))) {
+                        mark(detected, info.packageName, SplitTunnelingCategory.MORPHED);
+                    } else if (!signersRead) {
+                        unreadable.add(info.packageName);
+                    }
                 }
                 if (isAssistantApp(packageInfo)) {
                     mark(detected, info.packageName, SplitTunnelingCategory.ASSISTANT);
@@ -324,16 +333,10 @@ final class SplitTunnelingCapabilities {
                     wordsByPackage.put(info.packageName, wordsOf(info, packageInfo));
                 }
             } catch (PackageManager.NameNotFoundException | RuntimeException ex) {
+                unreadable.add(info.packageName);
                 Log.w(VpnSettings.LOG_TAG, "Category detection failed for " + info.packageName, ex);
             }
         }
-    }
-
-    private static boolean isMorphedApp(PackageManager packageManager, ApplicationInfo info, PackageInfo packageInfo,
-            Set<String> hostSigners) throws PackageManager.NameNotFoundException {
-        return morphedBy(hostSigners, signersOf(packageManager, info.packageName),
-                installerOf(packageManager, info.packageName), initiatingInstallerOf(packageManager, info.packageName),
-                morpheNamesOf(info, packageInfo));
     }
 
     static boolean morphedBy(Set<String> hostSigners, Set<String> appSigners, String installer,
@@ -371,6 +374,15 @@ final class SplitTunnelingCapabilities {
             for (ComponentInfo component : components) {
                 names.add(component.name);
             }
+        }
+    }
+
+    private static Set<String> readableSignersOf(PackageManager packageManager, String packageName) {
+        try {
+            return signersOf(packageManager, packageName);
+        } catch (PackageManager.NameNotFoundException | RuntimeException ex) {
+            Log.w(VpnSettings.LOG_TAG, "Signer lookup failed for " + packageName, ex);
+            return null;
         }
     }
 
@@ -566,9 +578,13 @@ final class SplitTunnelingCapabilities {
 
         final Map<String, Set<String>> words;
 
-        Detection(Map<String, Set<SplitTunnelingCategory>> categories, Map<String, Set<String>> words) {
+        final Set<String> unreadable;
+
+        Detection(Map<String, Set<SplitTunnelingCategory>> categories, Map<String, Set<String>> words,
+                Set<String> unreadable) {
             this.categories = categories;
             this.words = words;
+            this.unreadable = unreadable;
         }
 
     }
