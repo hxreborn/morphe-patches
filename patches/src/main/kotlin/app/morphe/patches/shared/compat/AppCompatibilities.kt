@@ -634,6 +634,17 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "b3105a4-googleplay", versionCode = 33510292, minSdk = 29)),
     )
 
+    val CLEVER_TANKEN = Compatibility(
+        name = "clever-tanken",
+        packageName = "de.mobilesoftwareag.clevertanken",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x132946,
+        signatures = setOf(
+            "ee766478a97f08c71f13a60523247f67226f8f29840b399c68c9e65f068b65ff",
+        ),
+        targets = listOf(AppTarget(version = "8.5.0", versionCode = 80781, minSdk = 25)),
+    )
+
     val CLINK = Compatibility(
         name = "Clink",
         packageName = "ltd.anti.clink",
