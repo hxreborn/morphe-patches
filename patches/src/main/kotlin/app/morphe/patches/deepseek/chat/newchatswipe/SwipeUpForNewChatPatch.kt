@@ -21,7 +21,6 @@ import app.morphe.patches.deepseek.chat.touch.observeMainActivityTouches
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
 import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.extension.deepseekThemeExtensionPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.parameterRegister
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
@@ -55,7 +54,7 @@ val swipeUpForNewChatPatch: Patch = patch(
     default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
-    dependsOn(mainActivityTouchPatch, deepseekThemeExtensionPatch, patchesSettingsPatch)
+    dependsOn(mainActivityTouchPatch, patchesSettingsPatch)
 
     execute {
         markPatchApplied("swipeUpForNewChat", swipeUpForNewChatPatch)

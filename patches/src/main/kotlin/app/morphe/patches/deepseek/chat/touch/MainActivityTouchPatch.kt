@@ -11,6 +11,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.extension.deepseekSwipeExtensionPatch
+import app.morphe.patches.shared.misc.extension.deepseekThemeExtensionPatch
 import app.morphe.patches.shared.misc.smali.addOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 
@@ -32,7 +33,7 @@ internal fun observeMainActivityTouches(observerClass: String) =
     )
 
 internal val mainActivityTouchPatch = patch {
-    dependsOn(deepseekSwipeExtensionPatch)
+    dependsOn(deepseekSwipeExtensionPatch, deepseekThemeExtensionPatch)
 
     execute {
         val mainActivity = MainActivityFingerprint.classDef
