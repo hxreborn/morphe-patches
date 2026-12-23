@@ -2,6 +2,6 @@
 <resources>
     <string name="hx_deepseek_copy_markdown">复制为 Markdown</string>
     <string name="hx_deepseek_message_details">详情</string>
-    <string name="hx_deepseek_copy_reasoning">复制思考过程</string>
+    <string name="hx_deepseek_copy_reasoning">复制推理过程</string>
     <string name="hx_deepseek_save_chat">保存对话</string>
 </resources>
