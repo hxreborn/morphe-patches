@@ -318,6 +318,18 @@ public final class AppliedPatches {
         return metadata("swipeToOpenSettings", true);
     }
 
+    public static boolean swipeUpForNewChat() {
+        return metadata("swipeUpForNewChat", false) != null;
+    }
+
+    public static String swipeUpForNewChatName() {
+        return metadata("swipeUpForNewChat", false);
+    }
+
+    public static String swipeUpForNewChatDescription() {
+        return metadata("swipeUpForNewChat", true);
+    }
+
     public static boolean chooseLauncherIcon() {
         return metadata("chooseLauncherIcon", false) != null;
     }

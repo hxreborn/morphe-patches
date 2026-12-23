@@ -105,6 +105,8 @@
   <string name="hx_patch_description_pause_patches_after_a_crash">閃退後的下一次啟動停用修補程式</string>
   <string name="hx_patch_name_swipe_to_open_settings">滑動開啟設定</string>
   <string name="hx_patch_description_swipe_to_open_settings">從右側往左滑即可開啟設定</string>
+  <string name="hx_patch_name_swipe_up_to_start_a_new_chat">上滑開新對話</string>
+  <string name="hx_patch_description_swipe_up_to_start_a_new_chat">在對話底部向上滑動</string>
   <string name="hx_deepseek_launcher_icon_default">預設</string>
   <string name="hx_deepseek_launcher_icon_blue">藍色</string>
   <string name="hx_deepseek_launcher_icon_dark">深色</string>

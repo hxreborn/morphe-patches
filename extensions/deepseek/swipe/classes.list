@@ -1,4 +1,9 @@
 app/hxreborn/extension/deepseek/swipe/EdgeSwipeDetector
+app/hxreborn/extension/deepseek/swipe/NewChatIndicator
+app/hxreborn/extension/deepseek/swipe/NewChatPull
+app/hxreborn/extension/deepseek/swipe/NewChatSwipe
+app/hxreborn/extension/deepseek/swipe/NewChatSwipeHost
+app/hxreborn/extension/deepseek/swipe/PullTracker
 app/hxreborn/extension/deepseek/swipe/SettingsSwipe
 app/hxreborn/extension/deepseek/swipe/SettingsSwipeHost
 app/hxreborn/extension/deepseek/swipe/SwipeMetrics

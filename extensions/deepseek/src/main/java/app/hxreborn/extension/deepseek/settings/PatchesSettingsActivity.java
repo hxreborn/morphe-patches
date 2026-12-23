@@ -102,6 +102,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static final String COPY_MARKDOWN_ICON = "hx_deepseek_ic_copy_markdown";
     private static final String SWIPE_ICON = "hx_deepseek_ic_swipe";
 
+    private static final String SWIPE_UP_ICON = "hx_deepseek_ic_swipe_up";
+
     private static final String MESSAGE_DETAILS_ICON = "hx_deepseek_ic_message_details";
 
     private static final String MESSAGE_LIMITS_ICON = "hx_deepseek_ic_message_limits";
@@ -333,6 +335,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.swipeToOpenSettings()) {
             addSwitchRow(home, SWIPE_ICON, PatchSettings.SWIPE_TO_SETTINGS, AppliedPatches.swipeToOpenSettingsName(),
                     AppliedPatches.swipeToOpenSettingsDescription(), RestartPolicy.LIVE);
+        }
+        if (AppliedPatches.swipeUpForNewChat()) {
+            addSwitchRow(home, SWIPE_UP_ICON, PatchSettings.SWIPE_UP_FOR_NEW_CHAT,
+                    AppliedPatches.swipeUpForNewChatName(), AppliedPatches.swipeUpForNewChatDescription(),
+                    RestartPolicy.LIVE);
         }
         LinearLayout appearance = this.rows.card();
         if (AppliedPatches.amoledTheme()) {

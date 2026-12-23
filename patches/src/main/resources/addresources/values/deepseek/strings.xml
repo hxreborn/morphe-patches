@@ -106,6 +106,8 @@
   <string name="hx_patch_description_pause_patches_after_a_crash">Turns patches off for one launch after a crash</string>
   <string name="hx_patch_name_swipe_to_open_settings">Swipe to open settings</string>
   <string name="hx_patch_description_swipe_to_open_settings">Opens settings with a swipe from the right</string>
+  <string name="hx_patch_name_swipe_up_to_start_a_new_chat">Swipe up to start a new chat</string>
+  <string name="hx_patch_description_swipe_up_to_start_a_new_chat">Swipe up at the bottom of a chat</string>
   <string name="hx_deepseek_launcher_icon_default">Default</string>
   <string name="hx_deepseek_launcher_icon_blue">Blue</string>
   <string name="hx_deepseek_launcher_icon_dark">Dark</string>

@@ -78,6 +78,8 @@ public final class PatchSettings {
 
     public static final String SWIPE_TO_SETTINGS = "swipe_to_settings";
 
+    public static final String SWIPE_UP_FOR_NEW_CHAT = "swipe_up_for_new_chat";
+
     public static final String SPIN_HOME_WHALE = "spin_home_whale";
 
     public static final String WHALE_SPIN_SPEED = "whale_spin_speed";
@@ -264,6 +266,10 @@ public final class PatchSettings {
 
     public static boolean swipeToSettings() {
         return AppliedPatches.swipeToOpenSettings() && active(SWIPE_TO_SETTINGS);
+    }
+
+    public static boolean swipeUpForNewChat() {
+        return AppliedPatches.swipeUpForNewChat() && active(SWIPE_UP_FOR_NEW_CHAT);
     }
 
     public static boolean showExpertAndVisionModels() {

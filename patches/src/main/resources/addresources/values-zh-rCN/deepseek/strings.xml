@@ -105,6 +105,8 @@
   <string name="hx_patch_description_pause_patches_after_a_crash">崩溃后的下一次启动停用补丁</string>
   <string name="hx_patch_name_swipe_to_open_settings">滑动打开设置</string>
   <string name="hx_patch_description_swipe_to_open_settings">从右侧向左滑打开设置</string>
+  <string name="hx_patch_name_swipe_up_to_start_a_new_chat">上滑开启新对话</string>
+  <string name="hx_patch_description_swipe_up_to_start_a_new_chat">在对话底部向上滑动</string>
   <string name="hx_deepseek_launcher_icon_default">默认</string>
   <string name="hx_deepseek_launcher_icon_blue">蓝色</string>
   <string name="hx_deepseek_launcher_icon_dark">深色</string>
