@@ -726,11 +726,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.111.0-dev.2"
         - "1.111.0-dev.1"
         - "1.110.0-dev.7"
         - "1.110.0-dev.6"
         - "1.110.0-dev.5"
-        - "1.110.0-dev.4"
         - "1.110.0"
         - "Older than these"
         # /generated
@@ -798,6 +798,7 @@ body:
         - "Albo \u00b7 Unlock premium"
         - "AliExpress \u00b7 Choose checkout currency"
         - "AliExpress \u00b7 Claim GoGo Match check-in"
+        - "AliExpress \u00b7 Clone app"
         - "AliExpress \u00b7 Collect daily coins"
         - "AliExpress \u00b7 Disable analytics"
         - "AliExpress \u00b7 Disable update prompts"

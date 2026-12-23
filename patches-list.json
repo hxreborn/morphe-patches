@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.111.0-dev.1",
+  "version": "1.111.0-dev.2",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -2330,7 +2330,7 @@
     },
     {
       "name": "Amazon wishlist sync",
-      "description": "Adds a sync button that tracks the products of an Amazon wishlist in Keepa. The wishlist is picked in Browse and synced in hxreborn patches > Amazon wishlist.",
+      "description": "Adds a sync button that tracks the products of an Amazon wishlist in Keepa. The wishlist is picked in Browse or from its public link and synced in hxreborn patches > Amazon wishlist.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -3239,6 +3239,77 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Clone app",
+      "description": "Changes the app package name to allow installing AliExpress multiple times. By default \".clone1\" is appended to the package name. Each cloned install must use a unique package name.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.alibaba.aliexpresshd",
+          "name": "AliExpress",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FF4747",
+          "signatures": [
+            "4fc3b267393ea2351c4716b37e6910517f197eb479bc43d9c9a5a46d49dd700e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.180.1",
+              "versionCodes": {
+                "ARM64_V8A": 80005998,
+                "ARMEABI_V7A": 80005998,
+                "X86_64": 80005998,
+                "X86": 80005998
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "8.180.6",
+              "versionCodes": {
+                "ARM64_V8A": 80006006,
+                "ARMEABI_V7A": 80006006,
+                "X86_64": 80006006,
+                "X86": 80006006
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "Package name of this copy.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "com.alibaba.aliexpresshd.clone1",
+          "values": {
+            "Clone 1": "com.alibaba.aliexpresshd.clone1",
+            "Clone 2": "com.alibaba.aliexpresshd.clone2",
+            "Clone 3": "com.alibaba.aliexpresshd.clone3",
+            "Clone 4": "com.alibaba.aliexpresshd.clone4",
+            "Clone 5": "com.alibaba.aliexpresshd.clone5"
+          }
+        },
+        {
+          "key": "appName",
+          "title": "App name",
+          "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty for AliExpress followed by the last part of the package name.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Clone app",

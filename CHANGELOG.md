@@ -1,3 +1,21 @@
+## [1.111.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.1...v1.111.0-dev.2) (2026-12-23)
+
+### Bug Fixes
+
+* **DeepSeek:** swipe up for new chat in short and streaming chats ([5748cb9](https://github.com/hxreborn/morphe-patches/commit/5748cb93564d1ae60afd2adac4a81566988afac1))
+* **Proton VPN - Split tunneling rules:** detect banks and NFC wallets ([b4dccf3](https://github.com/hxreborn/morphe-patches/commit/b4dccf3d10dc55db9b485d1bda55ec01f1706ce7))
+* **Proton VPN - Split tunneling rules:** detect US banks and brokerages ([d35f5eb](https://github.com/hxreborn/morphe-patches/commit/d35f5eb443433369a5abebe9b08ae9e4ff9a28f3))
+* **Proton VPN - Split tunneling rules:** keep matches on partial scans ([9ea283a](https://github.com/hxreborn/morphe-patches/commit/9ea283aa0d09ef174caf917e64597f0e655af9ef))
+* **Proton VPN - Split tunneling rules:** retry failed app scans ([c60590e](https://github.com/hxreborn/morphe-patches/commit/c60590ec391389694f69a5e5e2f4fb9c93943671))
+* **Proton VPN - Split tunneling rules:** skip system apps in No category ([98161bb](https://github.com/hxreborn/morphe-patches/commit/98161bb08767c8ae9fd20f4d093138cd76d7a0ca))
+* **Proton VPN - Split tunneling rules:** skip unread uncategorized apps ([46fef3c](https://github.com/hxreborn/morphe-patches/commit/46fef3c2deaa6e6089706fdb9cd480b98f11bf76))
+
+### New Features
+
+* **AliExpress - Clone app:** install separate app with its own account ([e8790c1](https://github.com/hxreborn/morphe-patches/commit/e8790c149ad16f8fd2e64fd9259098c19ca6c2cb))
+* **Keepa - Amazon wishlist sync:** pick public list by pasting its link ([cf84045](https://github.com/hxreborn/morphe-patches/commit/cf8404528e0f8e78b469a51f4d0f96b9865a0494))
+* **Proton VPN:** Add split tunneling rule categories ([dc10c14](https://github.com/hxreborn/morphe-patches/commit/dc10c1457be547069161bda7e5481ce6f668ca4c))
+
 ## [1.111.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.110.0...v1.111.0-dev.1) (2026-12-23)
 
 ### Bug Fixes

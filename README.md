@@ -23,7 +23,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.111.0-dev.1](https://github.com/hxreborn/morphe-patches/releases/tag/v1.111.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**902 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.111.0-dev.2](https://github.com/hxreborn/morphe-patches/releases/tag/v1.111.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**903 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <!--
 ### Featured apps
@@ -47,12 +47,12 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <table align="center">
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>2&nbsp;new&nbsp;patches<br>4&nbsp;improved<br>9&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>8&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>3&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>2&nbsp;new&nbsp;patches<br>7&nbsp;improved<br>2&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>7&nbsp;new&nbsp;patches<br>3&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>1&nbsp;new&nbsp;patch<br>7&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>1&nbsp;new&nbsp;patch<br>7&nbsp;improved<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>2&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>2&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>2&nbsp;new&nbsp;patches<br>7&nbsp;improved<br>3&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>2&nbsp;new&nbsp;patches<br>5&nbsp;improved<br>2&nbsp;fixed</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#duolingo-comduolingo"><img src="https://publicmetadata.co.uk/com.duolingo" width="40" height="40" align="top" alt=""><br>Duolingo</a><br><sub>3&nbsp;new&nbsp;patches<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 </table>
@@ -71,7 +71,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 5 | <img src="https://publicmetadata.co.uk/com.mobile.airexplorer" width="24" height="24" align="top" alt=""> [**Air Explorer**](PATCHES.md#air-explorer-commobileairexplorer) | 1 | `1.6.0`, `1.6.1` | [`com.mobile.airexplorer`](https://play.google.com/store/apps/details?id=com.mobile.airexplorer) |
 | 6 | <img src="https://publicmetadata.co.uk/com.magicv.airbrush" width="24" height="24" align="top" alt=""> [**Airbrush**](PATCHES.md#airbrush-commagicvairbrush) | 3 | `8.22.0`, `8.23.0` | [`com.magicv.airbrush`](https://play.google.com/store/apps/details?id=com.magicv.airbrush) |
 | 7 | <img src="https://publicmetadata.co.uk/com.thesortdapp.sortd" width="24" height="24" align="top" alt=""> [**Albo**](PATCHES.md#albo-comthesortdappsortd) | 4 | `1.28.2` | [`com.thesortdapp.sortd`](https://play.google.com/store/apps/details?id=com.thesortdapp.sortd) |
-| 8 | <img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="24" height="24" align="top" alt=""> [**AliExpress**](PATCHES.md#aliexpress-comalibabaaliexpresshd) | 16 | `8.180.1`, `8.180.6` | [`com.alibaba.aliexpresshd`](https://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd) |
+| 8 | <img src="https://publicmetadata.co.uk/com.alibaba.aliexpresshd" width="24" height="24" align="top" alt=""> [**AliExpress**](PATCHES.md#aliexpress-comalibabaaliexpresshd) | 17 | `8.180.1`, `8.180.6` | [`com.alibaba.aliexpresshd`](https://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd) |
 | 9 | <img src="https://publicmetadata.co.uk/com.allformatplayer.streamvideoplayer" width="24" height="24" align="top" alt=""> [**All Video Player App**](PATCHES.md#all-video-player-app-comallformatplayerstreamvideoplayer) | 8 | `1.4` | [`com.allformatplayer.str…`](https://play.google.com/store/apps/details?id=com.allformatplayer.streamvideoplayer "com.allformatplayer.streamvideoplayer") |
 | 10 | <img src="https://publicmetadata.co.uk/all.in.one.calculator" width="24" height="24" align="top" alt=""> [**All-In-One…**](PATCHES.md#all-in-one-calculator-allinonecalculator "All-In-One Calculator") | 2 | `3.4.0`, `3.4.4` | [`all.in.one.calculator`](https://play.google.com/store/apps/details?id=all.in.one.calculator) |
 | 11 | <img src="https://publicmetadata.co.uk/com.getaloa.app" width="24" height="24" align="top" alt=""> [**Aloa**](PATCHES.md#aloa-comgetaloaapp) | 3 | `1.3.6`, `1.3.7` | [`com.getaloa.app`](https://play.google.com/store/apps/details?id=com.getaloa.app) |
