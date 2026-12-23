@@ -24,3 +24,4 @@ app/hxreborn/extension/deepseek/settings/StandardGreetingOverride
 app/hxreborn/extension/deepseek/settings/StatusStrip
 app/hxreborn/extension/deepseek/host/ForegroundActivity
 app/hxreborn/extension/deepseek/host/ForegroundCallbacks
+app/hxreborn/extension/deepseek/host/AccountLabel

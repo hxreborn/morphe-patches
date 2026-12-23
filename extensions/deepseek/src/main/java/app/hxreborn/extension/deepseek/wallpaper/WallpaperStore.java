@@ -39,8 +39,6 @@ final class WallpaperStore {
 
     static final int MAX_EDGE_PX = 2560;
 
-    private static final String FILE_NAME = "hx_chat_wallpaper.jpg";
-
     private static final String TEMPORARY_SUFFIX = ".tmp";
 
     private static final int JPEG_QUALITY = 90;
@@ -59,7 +57,7 @@ final class WallpaperStore {
     }
 
     static File file(Context context) {
-        return new File(context.getFilesDir(), FILE_NAME);
+        return new File(PatchSettings.personalFiles(context), PatchSettings.WALLPAPER_FILE);
     }
 
     static boolean exists(Context context) {
@@ -217,6 +215,10 @@ final class WallpaperStore {
     }
 
     private static File write(File staged, Bitmap picture) throws IOException {
+        File folder = staged.getParentFile();
+        if (!folder.isDirectory() && !folder.mkdirs()) {
+            throw new IOException("Wallpaper folder could not be created");
+        }
         boolean written = false;
         try {
             try (FileOutputStream output = new FileOutputStream(staged)) {
@@ -235,7 +237,9 @@ final class WallpaperStore {
             return false;
         }
         synchronized (STATE_LOCK) {
-            boolean published = generation == ticket && replaceSaved(staged, file(context), stamp);
+            File saved = file(context);
+            boolean published = generation == ticket && saved.getParentFile().equals(staged.getParentFile())
+                    && replaceSaved(staged, saved, stamp);
             if (!published) {
                 discard(staged);
             }

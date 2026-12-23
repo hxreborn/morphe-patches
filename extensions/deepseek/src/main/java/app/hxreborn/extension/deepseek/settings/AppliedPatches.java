@@ -138,6 +138,18 @@ public final class AppliedPatches {
         return metadata("exportChatBackup", true);
     }
 
+    public static boolean accountSwitcher() {
+        return metadata("accountSwitcher", false) != null;
+    }
+
+    public static String accountSwitcherName() {
+        return metadata("accountSwitcher", false);
+    }
+
+    public static String accountSwitcherDescription() {
+        return metadata("accountSwitcher", true);
+    }
+
     public static boolean customAssistantAvatar() {
         return metadata("customAssistantAvatar", false) != null;
     }

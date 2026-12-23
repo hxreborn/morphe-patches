@@ -26,24 +26,13 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
+import app.hxreborn.extension.deepseek.host.AccountLabel;
 
 final class AccountNames {
 
     static final String USER_INFO_KEY = "key_user_info";
 
     private static final String ID_FIELD = "id";
-
-    private static final String EMAIL_FIELD = "email";
-
-    private static final String MOBILE_FIELD = "mobile_number";
-
-    private static final int MOBILE_LENGTH = 11;
-
-    private static final int MOBILE_MASK_START = 3;
-
-    private static final int MOBILE_MASK_END = 7;
-
-    private static final String MOBILE_MASK = "****";
 
     private static final AccountNames NONE = new AccountNames("", "");
 
@@ -77,7 +66,7 @@ final class AccountNames {
         try {
             JSONObject user = new JSONObject(json);
             String id = user.optString(ID_FIELD, "");
-            String label = label(user.optString(EMAIL_FIELD, ""), user.optString(MOBILE_FIELD, ""));
+            String label = AccountLabel.of(user);
             return (id.isEmpty() || label.isEmpty()) ? NONE : new AccountNames(id, label);
         } catch (JSONException ex) {
             Log.w(PatchSettings.LOG_TAG, "Signed-in account info could not be read", ex);
@@ -87,16 +76,6 @@ final class AccountNames {
 
     String labelFor(String accountId) {
         return (!this.signedInId.isEmpty() && this.signedInId.equals(accountId)) ? this.label : null;
-    }
-
-    private static String label(String email, String mobile) {
-        if (!email.isEmpty()) {
-            return email;
-        }
-        if (mobile.length() == MOBILE_LENGTH) {
-            return mobile.substring(0, MOBILE_MASK_START) + MOBILE_MASK + mobile.substring(MOBILE_MASK_END);
-        }
-        return "";
     }
 
     private static SharedPreferences store() {

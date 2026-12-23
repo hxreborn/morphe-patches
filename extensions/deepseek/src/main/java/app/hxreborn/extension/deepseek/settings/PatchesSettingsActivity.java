@@ -51,9 +51,13 @@ import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
+    static final String OPEN_ACCOUNTS = "hx_open_accounts";
+
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
     private static final String SECTION_PREFIX = "hx_deepseek_section_";
+
+    private static final String ACCOUNTS_SECTION = "Accounts";
 
     private static final String PRIVACY_SECTION = "Privacy";
 
@@ -138,6 +142,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         for (Map.Entry<String, String> entry : failures.entrySet()) {
             applyImport(entry.getKey(), null, entry.getValue());
+        }
+        if (savedInstanceState == null && getIntent().getBooleanExtra(OPEN_ACCOUNTS, false)) {
+            openAccountsPage(this);
         }
     }
 
@@ -242,6 +249,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
                 this.style.dp(CONTENT_BOTTOM_PADDING_DP));
 
+        LinearLayout accounts = this.rows.card();
+        if (AppliedPatches.accountSwitcher()) {
+            addAccountsRow(accounts, this);
+        }
         LinearLayout replies = this.rows.card();
         if (AppliedPatches.copyReplyAsMarkdown()) {
             addSwitchRow(replies, COPY_MARKDOWN_ICON, PatchSettings.COPY_REPLY_AS_MARKDOWN,
@@ -417,6 +428,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     RestartPolicy.REQUIRED);
         }
         LinearLayout[] cards = { replies, messageBox, home, appearance, voice, privacy, storage, updates, stability };
+        addSection(column, ACCOUNTS_SECTION, accounts);
         addSection(column, REPLIES_SECTION, replies);
         addSection(column, MESSAGE_BOX_SECTION, messageBox);
         addSection(column, HOME_SECTION, home);
@@ -451,6 +463,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         this.rows.savedPatchSwitchRow(card, icon, name, MenuStrings.patchDescription(this, name, description),
                 PatchSettings.isEnabled(key), setting(key, policy, () -> PatchSettings.isEnabled(key)),
                 (enabled) -> PatchSettings.setEnabled(key, enabled));
+    }
+
+    private static void addAccountsRow(LinearLayout card, PatchesMenuScreen menu) {
+    }
+
+    private static void openAccountsPage(PatchesMenuScreen menu) {
     }
 
     private static void addCustomGreetingRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {

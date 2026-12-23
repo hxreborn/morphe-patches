@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.deepseek;
 
+import java.io.File;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -115,6 +117,16 @@ public final class PatchSettings {
 
     public static final String ATTACHMENT_SIZE = "attachment_size";
 
+    public static final String PERSONAL_SETTINGS_OWNER = "personal_settings_owner";
+
+    public static final String PERSONAL_FILES_FOLDER = "personal_files_folder";
+
+    public static final String WALLPAPER_FILE = "hx_chat_wallpaper.jpg";
+
+    public static final String AVATAR_DIRECTORY = "hx_deepseek";
+
+    private static final String PERSONAL_FILES_DIRECTORY = "hx_deepseek_accounts";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -143,6 +155,15 @@ public final class PatchSettings {
 
     public static Context applicationContext() {
         return applicationContext;
+    }
+
+    public static File personalFiles(Context context) {
+        return personalFiles(context, text(PERSONAL_FILES_FOLDER));
+    }
+
+    public static File personalFiles(Context context, String folder) {
+        return folder.isEmpty() ? context.getFilesDir()
+                : new File(new File(context.getFilesDir(), PERSONAL_FILES_DIRECTORY), folder);
     }
 
     public static boolean isEnabled(String key) {
@@ -200,7 +221,17 @@ public final class PatchSettings {
     @SuppressLint("ApplySharedPref")
     public static boolean resetToDefaults() {
         SharedPreferences saved = preferences;
-        return (saved != null) && saved.edit().clear().commit();
+        if (saved == null) {
+            return false;
+        }
+        SharedPreferences.Editor editor = saved.edit().clear();
+        for (String key : new String[] { PERSONAL_SETTINGS_OWNER, PERSONAL_FILES_FOLDER }) {
+            String value = saved.getString(key, null);
+            if (value != null) {
+                editor.putString(key, value);
+            }
+        }
+        return editor.commit();
     }
 
     public static boolean disableRootChecks() {
@@ -220,8 +251,7 @@ public final class PatchSettings {
     }
 
     public static boolean removeModelSwitchSuggestions() {
-        return AppliedPatches.removeModelSwitchSuggestions()
-                && active(REMOVE_MODEL_SWITCH_SUGGESTIONS);
+        return AppliedPatches.removeModelSwitchSuggestions() && active(REMOVE_MODEL_SWITCH_SUGGESTIONS);
     }
 
     public static boolean thinkingCodeCopy() {
