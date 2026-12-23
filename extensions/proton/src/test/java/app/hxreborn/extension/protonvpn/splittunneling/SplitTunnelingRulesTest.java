@@ -546,6 +546,20 @@ public final class SplitTunnelingRulesTest {
 
     @Test
     @Config(shadows = FailingDetailsPackageManager.class)
+    public void unreadAppIsNotMatchedAsUncategorized() {
+        install("com.example.plain", "Plain", ApplicationInfo.CATEGORY_UNDEFINED, true, true);
+        SplitTunnelingRuleSettings.saveCategories(EnumSet.of(SplitTunnelingCategory.UNCATEGORIZED));
+        FailingDetailsPackageManager.failingPackage = "com.example.plain";
+        assertFalse(SplitTunnelingRules.withMatchingApps(this.context, Collections.emptyList())
+            .contains("com.example.plain"));
+        FailingDetailsPackageManager.failingPackage = null;
+
+        assertTrue(SplitTunnelingRules.withMatchingApps(this.context, Collections.emptyList())
+            .contains("com.example.plain"));
+    }
+
+    @Test
+    @Config(shadows = FailingDetailsPackageManager.class)
     public void incompleteFirstScanLeavesTheMatchesUnknown() {
         install("com.example.flaky", "Flaky", ApplicationInfo.CATEGORY_UNDEFINED, true, true);
         SplitTunnelingRuleSettings.saveKeywordText("example");

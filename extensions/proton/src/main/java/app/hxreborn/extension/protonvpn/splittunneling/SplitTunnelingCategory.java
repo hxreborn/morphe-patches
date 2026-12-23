@@ -57,7 +57,7 @@ enum SplitTunnelingCategory {
 
     boolean contains(SplitTunnelingApp app) {
         if (this == UNCATEGORIZED) {
-            return !inAnotherCategory(app);
+            return app.fullyRead && !inAnotherCategory(app);
         }
         return app.detected.contains(this) || (this.applicationCategory != ApplicationInfo.CATEGORY_UNDEFINED
                 && app.category == this.applicationCategory);
