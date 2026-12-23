@@ -64,6 +64,8 @@ hx/gateway/MillisClock
 hx/gateway/PlayInfoAcceptance
 hx/gateway/PlayInfoLookup
 hx/gateway/SharedHeaders
+hx/gateway/TvBuildTag
+hx/gateway/TvBuildTag$Stock
 hx/gateway/WithheldLinks
 hx/laboratory/Laboratory
 hx/laboratory/LaboratoryCountry
@@ -101,6 +103,7 @@ hx/platform/ProcessName
 hx/playback/PlayInfoRewriter
 hx/playback/ResourceListRewriter
 hx/premium/MemberInfoRewriter
+hx/quality/NoticeClip
 hx/quality/TvPlayInfo
 hx/quality/TvPlayInfo$Client
 hx/rewrite/DashInterceptor
