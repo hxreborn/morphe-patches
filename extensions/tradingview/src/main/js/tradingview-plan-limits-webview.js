@@ -24,6 +24,8 @@
   var CHART_HOST = 'widgetdata.tradingview.com';
   var REPLAY_HOST = 'history-data.tradingview.com';
   var REPLAY_SESSION_TIMEOUT_MS = 15000;
+  var REPLAY_ANSWER_TIMEOUT_MS = 5000;
+  var REPLAY_CONNECT_DELAY_MS = 100;
   var REPLAY_PREFIX = '{"m":"replay_';
   var REPLAY_CREATE_PREFIX = '{"m":"replay_create_session"';
   var REPLAY_DELETE_PREFIX = '{"m":"replay_delete_session"';
@@ -38,6 +40,9 @@
   var NativeWebSocket = window.WebSocket;
   var FRAME = '~m~';
   var LOOKBACK_BARS = 1500;
+  var FULL_HISTORY_RANGE = 'r,0:1';
+  var LONGEST_RESOLUTION = '12M';
+  var DEPTH_SESSION_PREFIX = 'hx_depth_';
   var LOCAL_COMMANDS = ['replay_step', 'replay_start', 'replay_stop', 'replay_reset'];
   function localReplaySeconds(resolution) {
     var plan = (window.user && window.user.pro_plan) || 'free';
@@ -77,7 +82,7 @@
   function parseMessage(body) {
     try { return originalParse(body); } catch (e) { return null; }
   }
-  function attachLocalReplay(socket) {
+  function attachLocalReplay(socket, isChartHost) {
     var nativeSend = socket.send;
     var nativeOnMessageSetter = Object.getOwnPropertyDescriptor(NativeWebSocket.prototype, 'onmessage').set;
     var pageOnMessage = null;
@@ -85,6 +90,10 @@
     var replaySymbols = {};
     var autoplayTimers = {};
     var localCharts = {};
+    var chartResolutions = {};
+    var depthRequests = {};
+    var seriesAwaitingPoint = {};
+    var refusedPoints = {};
     var closed = false;
     function deliver(method, params) {
       if (!closed && pageOnMessage) pageOnMessage.call(socket, {data: frame(method, params)});
@@ -95,8 +104,9 @@
     function sendToServer(method, params) {
       nativeSend.call(socket, frame(method, params));
     }
-    function hasLocalCharts() {
-      for (var id in localCharts) return true;
+    function hasLocalRequests() {
+      for (var chart in localCharts) return true;
+      for (var request in depthRequests) return true;
       return false;
     }
     function sessionCharts(session) {
@@ -106,12 +116,19 @@
     }
     function deleteChartSession(session) {
       delete localCharts[session];
+      delete chartResolutions[session];
+      delete seriesAwaitingPoint[session];
       var prefix = session + '|';
       for (var key in replaySymbols) if (key.indexOf(prefix) === 0) delete replaySymbols[key];
     }
     function deleteReplaySession(session) {
       stopAutoplay(session);
       delete autoplayTimers[session];
+      for (var id in seriesAwaitingPoint) {
+        if (seriesAwaitingPoint[id].replaySession !== session) continue;
+        requestLiveSeries(id);
+        delete seriesAwaitingPoint[id];
+      }
       delete replayPoints[session];
       for (var key in replaySymbols) if (replaySymbols[key].session === session) delete replaySymbols[key];
       sessionCharts(session).forEach(function (chart) { delete localCharts[chart.id]; });
@@ -146,8 +163,23 @@
         delete object.lbs;
       }
     }
+    function reindexRows(chart, indexDiff) {
+      for (var id in chart.objects) {
+        var rows = chart.objects[id].rows;
+        var moved = [];
+        indexDiff.forEach(function (change) {
+          var row = rows[change[0]];
+          if (!row) return;
+          delete rows[change[0]];
+          row.i = change[1];
+          moved.push(row);
+        });
+        moved.forEach(function (row) { rows[row.i] = row; });
+      }
+    }
     function recordTimescale(chart, scale) {
       if (!scale || typeof scale.index !== 'number') return;
+      if (scale.index_diff) reindexRows(chart, scale.index_diff);
       if (scale.changes) for (var k = 0; k < scale.changes.length; k++) chart.times[scale.index + k] = scale.changes[k];
       if (scale.marks) scale.marks.forEach(function (mark) { chart.marks[mark[2]] = mark; });
       chart.zoffset = scale.zoffset || 0;
@@ -162,13 +194,42 @@
       }
       if (scale.marks) scale.marks = scale.marks.filter(function (mark) { return mark[2] <= cut; });
     }
+    function requestLocalDepth(params) {
+      if (!localReplaySeconds(params[3]) || Object.values(chartResolutions).indexOf(params[3]) < 0) return false;
+      var depthSession = DEPTH_SESSION_PREFIX + params[1];
+      depthRequests[depthSession] = params;
+      sendToServer('chart_create_session', [depthSession, '']);
+      sendToServer('resolve_symbol', [depthSession, 'symbol', params[2]]);
+      sendToServer('create_series', [depthSession, 'series', 's1', 'symbol', params[3], 1, FULL_HISTORY_RANGE]);
+      setTimeout(function () { if (depthRequests[depthSession] === params) finishLocalDepth(depthSession, null); }, REPLAY_ANSWER_TIMEOUT_MS);
+      return true;
+    }
+    function answerLocalDepth(depthSession, message) {
+      if (!depthRequests[depthSession]) return;
+      var firstTime = message.m === 'timescale_update' && message.p[2] && message.p[2].changes && message.p[2].changes[0];
+      if (firstTime || /(_error|series_completed)$/.test(message.m)) finishLocalDepth(depthSession, firstTime);
+    }
+    function finishLocalDepth(depthSession, firstTime) {
+      var params = depthRequests[depthSession];
+      delete depthRequests[depthSession];
+      sendToServer('chart_delete_session', [depthSession]);
+      if (firstTime) deliverLater('replay_depth', [params[0], params[1], firstTime + localReplaySeconds(params[3]), 'limit']);
+      else sendToServer('replay_get_depth', params);
+    }
     function hasPoints(scale) {
       return !!scale && ['changes', 'marks', 'index_diff'].some(function (field) { return scale[field] && scale[field].length; });
     }
     function filterIncoming(message, body) {
       var params = message.p;
-      if (message.m === 'replay_point') replayPoints[params[0]] = params[1];
+      if (message.m === 'replay_point') {
+        replayPoints[params[0]] = params[1];
+        requestAwaitingSeries(params[0]);
+      }
       if (message.m === 'replay_ok' && params[1] === 'hx_sync') return null;
+      if (params && String(params[0]).indexOf(DEPTH_SESSION_PREFIX) === 0) {
+        answerLocalDepth(params[0], message);
+        return null;
+      }
       var chart = params && localCharts[params[0]];
       if (!chart) return body;
       if (message.m === 'symbol_resolved' && String(params[1]).indexOf('hx_') === 0) return null;
@@ -223,9 +284,18 @@
     }
     function deliverCutSeries(chart) {
       if (localCharts[chart.id] !== chart) return;
-      chart.cutSeriesPending = firstIndex(chart) === Infinity;
+      var first = firstIndex(chart);
+      chart.cutSeriesPending = first === Infinity;
       if (chart.cutSeriesPending) return;
-      deliverRange(chart, -Infinity, cutIndex(chart), true);
+      var cut = cutIndex(chart);
+      if (cut < first) {
+        replayPoints[chart.session] = chart.times[first] + chart.seconds - 1;
+        deliver('replay_point', [chart.session, replayPoints[chart.session]]);
+        sessionCharts(chart.session).forEach(deliverCutSeries);
+        return;
+      }
+      deliver('timescale_update', [chart.id, {}, {index: 0, zoffset: 0, changes: [], marks: [], index_diff: []}]);
+      deliverRange(chart, first, cut, true);
       deliver('series_completed', [chart.id, chart.seriesParams[1], 'replay', chart.seriesParams[2], {rt_update_period: 1}]);
     }
     function stepSession(session) {
@@ -253,44 +323,125 @@
       if (autoplayTimers[session]) clearInterval(autoplayTimers[session]);
       autoplayTimers[session] = null;
     }
-    function requestLocalSeries(params, isCreate) {
-      var chartSession = params[0];
-      var symbolId = params[3];
-      var replay = replaySymbols[chartSession + '|' + symbolId];
-      var seconds = localReplaySeconds(params[4]);
-      if (!replay || !seconds || replayPoints[replay.session] === undefined) {
-        delete localCharts[chartSession];
-        return false;
+    function localRange(seconds, point) {
+      return 'r,' + (point - seconds * LOOKBACK_BARS) + ':' + point;
+    }
+    function reloadChart(chart) {
+      var range = localRange(chart.seconds, replayPoints[chart.session]);
+      if (chart.range !== range) {
+        chart.range = range;
+        chart.cutSeriesPending = true;
+        sendToServer('modify_series', chart.seriesParams.slice(0, 5).concat(range));
+      } else if (!chart.cutSeriesPending) {
+        setTimeout(function () {
+          deliver('series_loading', chart.seriesParams.slice(0, 3));
+          deliverCutSeries(chart);
+        }, 0);
       }
+    }
+    function resolvePlainSymbol(chartSession, symbolId) {
+      var replay = replaySymbols[chartSession + '|' + symbolId];
       var plainId = 'hx_' + symbolId;
       if (!replay.plainSymbolResolved) {
         replay.plainSymbolResolved = true;
         sendToServer('resolve_symbol', [chartSession, plainId, '=' + JSON.stringify(replay.symbol)]);
       }
+      return plainId;
+    }
+    function requestLocalSeries(params, isCreate) {
+      var chartSession = params[0];
+      var awaiting = seriesAwaitingPoint[chartSession];
+      var replacesCreate = !isCreate && !!awaiting && awaiting.isCreate;
+      if (replacesCreate) {
+        isCreate = true;
+        params = params.slice(0, 5).concat(awaiting.params[5], params[5]);
+      }
+      chartResolutions[chartSession] = params[4];
+      var symbolId = params[3];
+      var replay = replaySymbols[chartSession + '|' + symbolId];
+      var seconds = localReplaySeconds(params[4]);
+      delete seriesAwaitingPoint[chartSession];
+      if (!replay || !seconds) {
+        delete localCharts[chartSession];
+        if (replacesCreate) sendToServer('create_series', params);
+        return replacesCreate;
+      }
+      if (replayPoints[replay.session] === undefined) {
+        var pending = {replaySession: replay.session, params: params, isCreate: isCreate};
+        seriesAwaitingPoint[chartSession] = pending;
+        setTimeout(function () { if (seriesAwaitingPoint[chartSession] === pending) requestLiveSeries(chartSession); }, REPLAY_ANSWER_TIMEOUT_MS);
+        return true;
+      }
       if (!(replay.session in autoplayTimers)) autoplayTimers[replay.session] = null;
-      var point = replayPoints[replay.session];
+      var range = localRange(seconds, replayPoints[replay.session]);
       var seriesParams = params.slice();
-      seriesParams[3] = plainId;
-      seriesParams[isCreate ? 6 : 5] = 'r,' + (point - seconds * LOOKBACK_BARS) + ':' + point;
-      localCharts[chartSession] = {id: chartSession, session: replay.session, seconds: seconds, seriesParams: seriesParams,
+      seriesParams[3] = resolvePlainSymbol(chartSession, symbolId);
+      seriesParams[isCreate ? 6 : 5] = range;
+      localCharts[chartSession] = {id: chartSession, session: replay.session, seconds: seconds, seriesParams: seriesParams, range: range,
         times: {}, objects: {}, marks: {}, cutSeriesPending: true};
       sendToServer(isCreate ? 'create_series' : 'modify_series', seriesParams);
       return true;
     }
+    function requestLiveSeries(chartSession) {
+      var series = seriesAwaitingPoint[chartSession];
+      var liveParams = series.params.slice();
+      liveParams[3] = resolvePlainSymbol(chartSession, series.params[3]);
+      sendToServer(series.isCreate ? 'create_series' : 'modify_series', liveParams);
+      if (series.isCreate) series.params = series.params.slice(0, 5).concat(series.params[6]);
+      series.isCreate = false;
+    }
+    function requestAwaitingSeries(replaySession) {
+      for (var id in seriesAwaitingPoint) {
+        var series = seriesAwaitingPoint[id];
+        if (series.replaySession === replaySession) requestLocalSeries(series.params, series.isCreate);
+      }
+    }
+    function encodeSymbol(symbol) {
+      return Object.keys(symbol).length === 1 ? symbol.symbol : '=' + JSON.stringify(symbol);
+    }
+    function refuseStartPoint(params) {
+      if (refusedPoints[params[0]] === params[2]) return;
+      refusedPoints[params[0]] = params[2];
+      var refusedSymbols = {};
+      for (var key in replaySymbols) {
+        var replay = replaySymbols[key];
+        if (replay.session === params[0]) refusedSymbols[encodeSymbol(replay.symbol)] = LONGEST_RESOLUTION;
+      }
+      deliver('replay_error', [params[0], params[1], 'point_too_deep', JSON.stringify({point: params[2], bad_resolutions: refusedSymbols})]);
+    }
     function filterOutgoing(message, body) {
       var params = message.p || [];
       var method = message.m;
+      if (isChartHost && method.indexOf('replay_') === 0) {
+        if (method === 'replay_get_depth') deliverLater('replay_depth', [params[0], params[1], 0, 'limit']);
+        if (method === 'replay_reset') setTimeout(function () { refuseStartPoint(params); }, 0);
+        return null;
+      }
       if (method === 'resolve_symbol') {
         var symbol = parseMessage(String(params[2]).substring(1));
         if (symbol && symbol.replay) replaySymbols[params[0] + '|' + params[1]] = {session: symbol.replay, symbol: symbol.symbol};
+        if (isChartHost && symbol && symbol.symbol && symbol.symbol.replay) {
+          var wrappedReplay = symbol.symbol;
+          symbol.symbol = wrappedReplay.symbol;
+          replaySymbols[params[0] + '|' + params[1]] = {session: wrappedReplay.replay, symbol: symbol};
+        }
         return body;
       }
-      if (method === 'create_series' || method === 'modify_series') return requestLocalSeries(params, method === 'create_series') ? null : body;
+      if (!isChartHost && (method === 'create_series' || method === 'modify_series')) return requestLocalSeries(params, method === 'create_series') ? null : body;
+      var awaiting = seriesAwaitingPoint[params[0]];
+      if (method === 'remove_series' && awaiting && awaiting.params[1] === params[1]) {
+        delete seriesAwaitingPoint[params[0]];
+        if (awaiting.isCreate) return null;
+      }
       if (method === 'chart_delete_session') deleteChartSession(params[0]);
       if (method === 'request_more_tickmarks' && localCharts[params[0]]) return null;
       var session = params[0];
       var isLocalSession = session in autoplayTimers;
-      if (method === 'replay_reset') replayPoints[session] = params[2];
+      if (method === 'replay_get_depth') return requestLocalDepth(params) ? null : body;
+      if (method === 'replay_reset') {
+        replayPoints[session] = params[2];
+        requestAwaitingSeries(session);
+      }
       if (method === 'replay_add_series' || method === 'replay_remove_series') {
         if (!localReplaySeconds(params[3])) {
           if (isLocalSession && method === 'replay_add_series') sendToServer('replay_reset', [session, 'hx_sync', replayPoints[session]]);
@@ -317,6 +468,7 @@
         autoplayTimers[session] = setInterval(function () { stepSession(session); }, params[2] || 1000);
       } else {
         deliverLater('replay_point', [session, replayPoints[session]]);
+        if (method === 'replay_reset') sessionCharts(session).forEach(reloadChart);
       }
       return null;
     }
@@ -337,6 +489,9 @@
       replaySymbols = {};
       autoplayTimers = {};
       localCharts = {};
+      chartResolutions = {};
+      depthRequests = {};
+      seriesAwaitingPoint = {};
     });
     Object.defineProperty(socket, 'onmessage', {
       configurable: true,
@@ -346,7 +501,7 @@
         nativeOnMessageSetter.call(socket, handler && function (event) {
           var data = event.data;
           if (typeof data !== 'string' || data.indexOf(FRAME) !== 0) return handler.call(socket, event);
-          if (data.indexOf('"replay_') < 0 && !hasLocalCharts()) return handler.call(socket, event);
+          if (data.indexOf('"replay_') < 0 && !hasLocalRequests()) return handler.call(socket, event);
           var kept;
           try {
             kept = filterFrames(data, filterIncoming);
@@ -362,7 +517,7 @@
     var socket = arguments.length > 1 ? new NativeWebSocket(url, protocols) : new NativeWebSocket(url);
     if (String(url).indexOf('/socket.io/websocket') >= 0) {
       try {
-        attachLocalReplay(socket);
+        attachLocalReplay(socket, String(url).indexOf(CHART_HOST) >= 0);
       } catch (e) {
         return socket;
       }
@@ -388,31 +543,52 @@
   });
   function routeReplayToReplayHost(backendConnection) {
     var originalSend = backendConnection.send;
-    var replaySessionTimer = null;
+    var replayTimer = null;
     var replayRetryAt = 0;
+    var replaySessionOpened = false;
     function reconnectTo(host) {
       if (backendConnection._suggestedHost === host) return;
       backendConnection._suggestedHost = host;
       backendConnection.disconnect();
       backendConnection.connect();
     }
-    function connectToReplayHost() {
-      reconnectTo(REPLAY_HOST);
-      clearTimeout(replaySessionTimer);
-      replaySessionTimer = setTimeout(function () {
-        if (!backendConnection.isConnected()) replayRetryAt = Date.now() + REPLAY_SESSION_TIMEOUT_MS;
+    function stopWaitingForReplaySession() {
+      clearTimeout(replayTimer);
+      replayTimer = null;
+    }
+    function waitForReplaySession() {
+      stopWaitingForReplaySession();
+      replayTimer = setTimeout(function () {
+        replayTimer = null;
+        if (!backendConnection.isConnected() && !replaySessionOpened) replayRetryAt = Date.now() + REPLAY_SESSION_TIMEOUT_MS;
+        replaySessionOpened = false;
         reconnectTo(CHART_HOST);
       }, REPLAY_SESSION_TIMEOUT_MS);
+    }
+    function connectToReplayHost() {
+      if (backendConnection._suggestedHost === REPLAY_HOST) return;
+      reconnectTo(REPLAY_HOST);
+      waitForReplaySession();
+      backendConnection.on('disconnect', function () {
+        if (backendConnection._suggestedHost === REPLAY_HOST && !replayTimer) waitForReplaySession();
+      });
     }
     backendConnection.send = function (message) {
       if (typeof message === 'string') {
         var deletesReplay = message.indexOf(REPLAY_DELETE_PREFIX) === 0;
-        if (deletesReplay) replayRetryAt = 0;
-        if (deletesReplay || message.indexOf(REPLAY_CREATE_PREFIX) === 0) clearTimeout(replaySessionTimer);
+        if (deletesReplay) {
+          replayRetryAt = 0;
+          replaySessionOpened = false;
+        }
+        if (deletesReplay || message.indexOf(REPLAY_CREATE_PREFIX) === 0) stopWaitingForReplaySession();
         if (message.indexOf(REPLAY_PREFIX) === 0 && backendConnection._suggestedHost === CHART_HOST) {
-          if (!deletesReplay && Date.now() >= replayRetryAt) setTimeout(connectToReplayHost, 0);
+          if (deletesReplay) return true;
+          if (Date.now() < replayRetryAt) return originalSend.apply(this, arguments);
+          stopWaitingForReplaySession();
+          replayTimer = setTimeout(connectToReplayHost, REPLAY_CONNECT_DELAY_MS);
           return true;
         }
+        if (message.indexOf(REPLAY_CREATE_PREFIX) === 0) replaySessionOpened = backendConnection.isConnected();
         if (deletesReplay && backendConnection._suggestedHost === REPLAY_HOST) {
           var sent = originalSend.apply(this, arguments);
           setTimeout(function () { reconnectTo(CHART_HOST); }, 0);
