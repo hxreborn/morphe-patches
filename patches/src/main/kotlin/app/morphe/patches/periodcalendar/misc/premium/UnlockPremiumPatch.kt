@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 @Suppress("unused")
@@ -19,6 +20,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks Premium and the cycle synchronization workbook. Removes ads.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.PERIOD_CALENDAR)
 
     execute {

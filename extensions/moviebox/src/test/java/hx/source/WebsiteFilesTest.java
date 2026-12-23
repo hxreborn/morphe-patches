@@ -22,11 +22,17 @@ package hx.source;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
 import hx.testing.LocalCdn;
+import hx.util.Logs;
 import okhttp3.OkHttpClient;
 import org.assertj.core.api.Assertions;
 import org.json.JSONException;
@@ -37,6 +43,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowLog;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
@@ -48,6 +55,16 @@ public final class WebsiteFilesTest {
 
     private static final String WEBSITE_FILE = "https://bcdnxw.example.com/resource/1080.mp4";
 
+    private static final String ONE_STREAM = "{\"data\":{\"streams\":[{\"id\":\"s1\",\"url\":\"" + WEBSITE_FILE
+            + "\",\"resolutions\":\"1080\"}]}}";
+
+    private static final String PLAY_V2_REQUIRED = "{\"code\":403,\"reason\":\"PLAY_V2_REQUIRED\","
+            + "\"message\":\"PLAY_V2_REQUIRED\"}";
+
+    private static final String UNREACHABLE_SITE = "http://127.0.0.1:1";
+
+    private static final int EPISODES = 8;
+
     private LocalCdn server;
 
     private WebsiteFiles websiteFiles;
@@ -55,8 +72,7 @@ public final class WebsiteFilesTest {
     @Before
     public void startServer() throws IOException {
         this.server = new LocalCdn(null);
-        ApiClient api = new ApiClient(getClass().getClassLoader(), new OkHttpClient(), this.server.url(""));
-        this.websiteFiles = new WebsiteFiles(api);
+        this.websiteFiles = websiteFilesWithFallback(this.server.url(""));
     }
 
     @After
@@ -263,6 +279,174 @@ public final class WebsiteFilesTest {
 
         // when
         this.websiteFiles.fetchStreams("77", 0, 0);
+    }
+
+    @Test
+    public void asksForStreamsFromTheAddressTheDetailPageMovedTo() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        this.server.redirect("/detail/moana-abc", this.server.url("/moved/detail/moana-abc"));
+        putPlay("{\"data\":{\"streams\":[{\"id\":\"s1\",\"url\":\"" + WEBSITE_FILE + "\",\"resolutions\":\"1080\"}]}}");
+        this.server.requireReferer(PLAY, this.server.url("/moved/detail/moana-abc"),
+                PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+
+        // when
+        List<JSONObject> streams = this.websiteFiles.fetchStreams("77", 0, 0);
+
+        // then
+        Assertions.assertThat(streams).hasSize(1);
+        Assertions.assertThat(this.websiteFiles.knownFile("77", 0, 0, "web1080-ids1.mp4").referer)
+            .isEqualTo(this.server.url("/moved/detail/moana-abc"));
+    }
+
+    @Test
+    public void followsARelativeMoveOfTheDetailPageOncePerTitle() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/panchayat-abc"));
+        this.server.redirect("/detail/panchayat-abc", "/moved/detail/panchayat-abc");
+        putPlay("{\"data\":{\"streams\":[]}}");
+        this.server.requireReferer(PLAY, this.server.url("/moved/detail/panchayat-abc"),
+                PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+
+        // when
+        this.websiteFiles.fetchStreams("77", 1, 1);
+        this.websiteFiles.fetchStreams("77", 1, 2);
+
+        // then
+        Assertions.assertThat(this.server.hitsOn("/detail/panchayat-abc")).isEqualTo(1);
+        Assertions.assertThat(this.server.hitsOn(PLAY)).isEqualTo(2);
+    }
+
+    @Test
+    public void checksTheDetailPageOnceForEpisodesLookedUpTogether() throws Exception {
+        // given
+        putSubject(this.server.url("/detail/panchayat-abc"));
+        this.server.redirect("/detail/panchayat-abc", "/moved/detail/panchayat-abc");
+        putPlay("{\"data\":{\"streams\":[]}}");
+        ExecutorService lookups = Executors.newFixedThreadPool(EPISODES);
+        List<Future<List<JSONObject>>> episodes = new ArrayList<>();
+
+        // when
+        for (int episode = 1; episode <= EPISODES; episode++) {
+            int number = episode;
+            episodes.add(lookups.submit(() -> this.websiteFiles.fetchStreams("77", 1, number)));
+        }
+        for (Future<List<JSONObject>> episode : episodes) {
+            episode.get(10, TimeUnit.SECONDS);
+        }
+        lookups.shutdown();
+
+        // then
+        Assertions.assertThat(this.server.hitsOn("/detail/panchayat-abc")).isEqualTo(1);
+        Assertions.assertThat(this.server.hitsOn(PLAY)).isEqualTo(EPISODES);
+    }
+
+    @Test
+    public void asksForTheFallbackPageWhenTheListedSiteIsUnreachable() throws IOException, JSONException {
+        // given
+        putSubject(UNREACHABLE_SITE + "/detail/alya-abc");
+        putPlay(ONE_STREAM);
+        this.server.requireReferer(PLAY, "https://fallback.example/detail/alya-abc",
+                PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+
+        // when
+        List<JSONObject> streams = this.websiteFiles.fetchStreams("77", 1, 5);
+
+        // then
+        Assertions.assertThat(streams).hasSize(1);
+        Assertions.assertThat(this.websiteFiles.knownFile("77", 1, 5, "web1080-ids1.mp4").referer)
+            .isEqualTo("https://fallback.example/detail/alya-abc");
+    }
+
+    @Test
+    public void asksTheFallbackServerForTheMovedPageWhenItsSiteIsUnreachable() throws IOException, JSONException {
+        // given
+        String movedPage = UNREACHABLE_SITE + "/moved/detail/alya-abc";
+        putSubject(this.server.url("/detail/alya-abc"));
+        this.server.redirect("/detail/alya-abc", movedPage);
+        putPlay(ONE_STREAM);
+        this.server.requireReferer(PLAY, movedPage, PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+
+        // when
+        List<JSONObject> streams = this.websiteFiles.fetchStreams("77", 1, 5);
+
+        // then
+        Assertions.assertThat(streams).hasSize(1);
+        Assertions.assertThat(this.websiteFiles.knownFile("77", 1, 5, "web1080-ids1.mp4").referer).isEqualTo(movedPage);
+    }
+
+    @Test
+    public void asksTheFallbackServerForTheSamePageWhenTheSiteFailsThePlayRequest() throws IOException, JSONException {
+        try (LocalCdn site = new LocalCdn(null)) {
+            // given
+            String page = site.url("/detail/alya-abc");
+            putSubject(page);
+            putPlay(ONE_STREAM);
+            this.server.requireReferer(PLAY, page, PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+
+            // when
+            List<JSONObject> streams = this.websiteFiles.fetchStreams("77", 1, 5);
+
+            // then
+            Assertions.assertThat(streams).hasSize(1);
+            Assertions.assertThat(site.hitsOn(PLAY)).isEqualTo(1);
+            Assertions.assertThat(this.websiteFiles.knownFile("77", 1, 5, "web1080-ids1.mp4").referer).isEqualTo(page);
+        }
+    }
+
+    @Test
+    public void asksTheListedSiteWhenItsPageCheckAndTheFallbackFail() throws IOException, JSONException {
+        // given
+        String listedPage = this.server.url("/detail/alya-abc");
+        WebsiteFiles files = websiteFilesWithFallback(UNREACHABLE_SITE);
+        putSubject(listedPage);
+        this.server.redirect("/detail/alya-abc", UNREACHABLE_SITE + "/detail/alya-abc");
+        putPlay(ONE_STREAM);
+        this.server.requireReferer(PLAY, listedPage, PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+
+        // when
+        List<JSONObject> streams = files.fetchStreams("77", 1, 5);
+
+        // then
+        Assertions.assertThat(streams).hasSize(1);
+        Assertions.assertThat(files.knownFile("77", 1, 5, "web1080-ids1.mp4").referer).isEqualTo(listedPage);
+    }
+
+    @Test
+    public void logsTheReasonAndRefererHostOfARefusedPlayRequest() throws JSONException {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        this.server.requireReferer(PLAY, "https://moviebox.example/detail/moana-abc",
+                PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+
+        // when
+        Throwable refusal = Assertions.catchThrowable(() -> this.websiteFiles.fetchStreams("77", 0, 0));
+
+        // then
+        Assertions.assertThat(refusal).hasMessageContaining("HTTP 403 PLAY_V2_REQUIRED");
+        Assertions.assertThat(ShadowLog.getLogsForTag(Logs.TAG))
+            .extracting((log) -> log.msg)
+            .contains("website play 77/0/0: HTTP 403 PLAY_V2_REQUIRED, referer host 127.0.0.1");
+    }
+
+    @Test
+    public void logsTheCodeAndStreamCountOfAnsweredPlayRequest() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        putPlay("{\"code\":0,\"data\":{\"streams\":[]}}");
+
+        // when
+        this.websiteFiles.fetchStreams("77", 0, 0);
+
+        // then
+        Assertions.assertThat(ShadowLog.getLogsForTag(Logs.TAG))
+            .extracting((log) -> log.msg)
+            .contains("website play 77/0/0: HTTP 200, code 0, 0 streams, referer host 127.0.0.1");
+    }
+
+    private WebsiteFiles websiteFilesWithFallback(String playOrigin) {
+        ApiClient api = new ApiClient(getClass().getClassLoader(), new OkHttpClient(), this.server.url(""));
+        return new WebsiteFiles(api, "https://fallback.example", playOrigin);
     }
 
     private void putSubject(String detailUrl) {

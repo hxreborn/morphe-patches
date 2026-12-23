@@ -14,6 +14,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.ads.failAdMobLoadsPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -24,7 +25,7 @@ val hideAdsPatch = patch(
     description = "Removes app open, interstitial and native ads, and the promoted apps list.",
 ) {
     compatibleWith(AppCompatibilities.ALL_VIDEO_PLAYER)
-    dependsOn(failAdMobLoadsPatch)
+    dependsOn(failAdMobLoadsPatch, spoofCertificateHeaderPatch)
 
     execute {
         val applyRemoteConfig = ApplyRemoteConfigFingerprint.match()

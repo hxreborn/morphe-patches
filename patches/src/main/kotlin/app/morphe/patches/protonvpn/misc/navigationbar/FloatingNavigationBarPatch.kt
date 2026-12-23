@@ -19,15 +19,16 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.protonVpnFloatingNavigationBarExtensionPatch
-import app.morphe.patches.shared.misc.proton.GraphicsLayerElementFingerprint
 import app.morphe.patches.shared.misc.proton.FLOATING_BAR_CLASS
 import app.morphe.patches.shared.misc.proton.FLOATING_BAR_TABS_CLASS
+import app.morphe.patches.shared.misc.proton.GraphicsLayerElementFingerprint
 import app.morphe.patches.shared.misc.proton.attachFloatingBar
 import app.morphe.patches.shared.misc.proton.installFloatingBar
 import app.morphe.patches.shared.misc.proton.installFloatingBarPlaceholder
@@ -35,10 +36,10 @@ import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.proton.paddingElementFingerprint
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.addStaticMethod
+import app.morphe.patches.shared.misc.smali.argumentRegister
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.makePublic
 import app.morphe.patches.shared.misc.smali.replaceStub
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -547,10 +548,4 @@ private fun settingsContentLambdaType(settings: Match): String? {
         it.opcode == Opcode.NEW_INSTANCE && (it as OneRegisterInstruction).registerA == lambdaRegister
     } ?: return null
     return allocation.getReference<TypeReference>()?.type
-}
-
-private fun Instruction.argumentRegister(index: Int): Int = when (this) {
-    is RegisterRangeInstruction -> startRegister + index
-    is FiveRegisterInstruction -> listOf(registerC, registerD, registerE, registerF, registerG)[index]
-    else -> error("Expected method invocation")
 }

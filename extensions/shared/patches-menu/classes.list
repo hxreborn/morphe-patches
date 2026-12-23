@@ -1,6 +1,7 @@
 app/hxreborn/extension/shared/patchesmenu/AppliedPatchNames
 app/hxreborn/extension/shared/patchesmenu/ChevronDrawable
 app/hxreborn/extension/shared/patchesmenu/ChoiceAction
+app/hxreborn/extension/shared/patchesmenu/LargeTitlePage
 app/hxreborn/extension/shared/patchesmenu/LargeTopAppBar
 app/hxreborn/extension/shared/patchesmenu/LargeTopAppBar$1
 app/hxreborn/extension/shared/patchesmenu/MaterialDialogStyle
@@ -9,6 +10,7 @@ app/hxreborn/extension/shared/patchesmenu/MaterialSwitch
 app/hxreborn/extension/shared/patchesmenu/MenuMotion
 app/hxreborn/extension/shared/patchesmenu/MenuAboutRows
 app/hxreborn/extension/shared/patchesmenu/MenuConfirmation
+app/hxreborn/extension/shared/patchesmenu/MenuLanguage
 app/hxreborn/extension/shared/patchesmenu/MenuPages
 app/hxreborn/extension/shared/patchesmenu/MenuRestart
 app/hxreborn/extension/shared/patchesmenu/MenuStrings

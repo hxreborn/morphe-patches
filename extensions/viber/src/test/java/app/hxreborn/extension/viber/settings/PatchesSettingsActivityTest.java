@@ -25,6 +25,7 @@ import android.app.Dialog;
 import android.database.sqlite.SQLiteDatabase;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -52,6 +53,8 @@ import org.robolectric.shadows.ShadowLooper;
 
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.viber.PatchSettings;
+import app.hxreborn.extension.viber.chatbackup.BackupInterval;
+import app.hxreborn.extension.viber.chatbackup.BackupKeep;
 import app.hxreborn.extension.viber.folders.StartFolder;
 import app.hxreborn.extension.viber.folders.StartFolderTest;
 
@@ -73,6 +76,10 @@ public final class PatchesSettingsActivityTest {
     private static final String RESTART_TITLE = "Restart required";
 
     private static final long PICKER_TIMEOUT_MS = 5000;
+
+    private static final String BACKUP_NOTE = "Each backup is an unencrypted zip in Viber's local backup format";
+
+    private static final String BACKUP_TREE = "content://com.android.externalstorage.documents/tree/primary%3ABackups%2FViber";
 
     @After
     public void deleteMessagesDatabase() {
@@ -99,11 +106,12 @@ public final class PatchesSettingsActivityTest {
                 "Keep deleted messages", "Keep edit history", "Chat backup to file", "Hide image remix",
                 "Remove typing privacy banner", "Remove list gaps", "Disable AI features", "Compact ChatGPT replies",
                 "Injected disappearing media title", "Injected business name", "Ignore accents in contact search",
-                "Snooze chats forever", "Injected folder title", "Injected start folder title",
-                "Injected folder limit title", "Hide ads", "Injected promotions title", "Hide navigation buttons",
+                "Snooze chats forever", "Mute reaction sound", "Injected folder title",
+                "Injected foldered groups title", "Injected start folder title", "Injected folder limit title",
+                "Hide ads", "Injected promotions title", "Hide navigation buttons",
                 "Floating navigation bar", "Hide More screen items", "Injected online status title",
-                "Injected media privacy title", "Disable analytics", "Injected secondary device title", PLUS_TITLE),
-                titles);
+                "Injected media privacy title", "Disable analytics", "Injected secondary device title",
+                PLUS_TITLE), titles);
     }
 
     @Test
@@ -116,19 +124,163 @@ public final class PatchesSettingsActivityTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
-    public void showBackUpAndRestoreRowsWhenChatBackupIsApplied() {
+    public void showOneChatBackupsRowInsteadOfBackupRows() {
         List<String> texts = shownTexts();
 
-        Assert.assertTrue(texts.contains("Back up chats"));
-        Assert.assertTrue(texts.contains("Restore chats"));
+        Assert.assertTrue(texts.contains("Chat backups"));
+        Assert.assertFalse(texts.contains("Back up chats"));
+        Assert.assertFalse(texts.contains("Restore chats"));
+        Assert.assertFalse(texts.contains("Interval"));
+        Assert.assertFalse(texts.contains("Folder"));
     }
 
     @Test
-    public void hideBackUpAndRestoreRowsWhenChatBackupIsNotApplied() {
+    public void hideChatBackupsRowWhenChatBackupIsNotApplied() {
         List<String> texts = shownTexts();
 
-        Assert.assertFalse(texts.contains("Back up chats"));
-        Assert.assertFalse(texts.contains("Restore chats"));
+        Assert.assertFalse(texts.contains("Chat backups"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showManualAndScheduledSectionsOnChatBackupsScreen() {
+        List<String> texts = textsOf(openChatBackupsScreen());
+
+        Assert.assertTrue(texts.contains("Manual"));
+        Assert.assertTrue(texts.contains("Back up chats"));
+        Assert.assertTrue(texts.contains("Restore chats"));
+        Assert.assertTrue(texts.contains("Scheduled"));
+        Assert.assertTrue(texts.contains("Interval"));
+        Assert.assertTrue(texts.contains("Off"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void hideFolderMaximumAndLastBackupWhileIntervalIsOff() {
+        List<String> texts = textsOf(openChatBackupsScreen());
+
+        Assert.assertFalse(texts.contains("Folder"));
+        Assert.assertFalse(texts.contains("Maximum backups"));
+        Assert.assertFalse(texts.contains("Last backup"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showScheduleRowsOnceIntervalIsSet() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setAutoBackupHours(BackupInterval.HOUR.hours());
+        PatchSettings.chooseAutoBackupTree(BACKUP_TREE);
+
+        List<String> texts = textsOf(openChatBackupsScreen());
+
+        Assert.assertTrue(texts.contains("1 hour"));
+        Assert.assertTrue(texts.contains("Folder"));
+        Assert.assertTrue(texts.contains("Viber"));
+        Assert.assertTrue(texts.contains("Maximum backups"));
+        Assert.assertTrue(texts.contains("5"));
+        Assert.assertTrue(texts.contains("Last backup"));
+        Assert.assertTrue(texts.contains("Never"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showBackupNoteUnderScheduleOnceIntervalIsSet() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setAutoBackupHours(BackupInterval.HOUR.hours());
+        PatchSettings.chooseAutoBackupTree(BACKUP_TREE);
+
+        PatchesSettingsActivity activity = openChatBackupsScreen();
+        View note = findText(activity.getWindow().getDecorView(), BACKUP_NOTE);
+
+        Assert.assertEquals(View.VISIBLE, note.getVisibility());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void hideBackupNoteWhileIntervalIsOff() {
+        PatchesSettingsActivity activity = openChatBackupsScreen();
+        View note = findText(activity.getWindow().getDecorView(), BACKUP_NOTE);
+
+        Assert.assertEquals(View.GONE, note.getVisibility());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showNotSetFolderWhenIntervalHasNoFolder() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setAutoBackupHours(BackupInterval.SIX_HOURS.hours());
+
+        List<String> texts = textsOf(openChatBackupsScreen());
+
+        Assert.assertTrue(texts.contains("Folder"));
+        Assert.assertTrue(texts.contains("Not set"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showLastBackupResultAndTime() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setAutoBackupHours(BackupInterval.HOUR.hours());
+        PatchSettings.chooseAutoBackupTree(BACKUP_TREE);
+        PatchSettings.recordAutoBackup(System.currentTimeMillis(), "folder_access_lost");
+
+        List<String> texts = textsOf(openChatBackupsScreen());
+
+        Assert.assertTrue(texts.stream().anyMatch((text) -> text.startsWith("Folder access lost, ")));
+        Assert.assertFalse(texts.contains("Never"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void saveChosenIntervalWithoutRestartPrompt() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.chooseAutoBackupTree(BACKUP_TREE);
+        PatchesSettingsActivity activity = openChatBackupsScreen();
+        clickableParent(findText(activity.getWindow().getDecorView(), "Interval")).performClick();
+        AlertDialog picker = (AlertDialog) ShadowDialog.getLatestDialog();
+
+        picker.getListView().performItemClick(null, BackupInterval.SIX_HOURS.ordinal(), 0);
+        ShadowLooper.idleMainLooper();
+
+        Assert.assertEquals(BackupInterval.SIX_HOURS.hours(), PatchSettings.autoBackupHours());
+        Assert.assertNotNull(findText(activity.getWindow().getDecorView(), "6 hours"));
+        Assert.assertNotNull(findText(activity.getWindow().getDecorView(), "Maximum backups"));
+        Assert.assertNotEquals(RESTART_TITLE, latestDialogTitle());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void hideScheduleRowsAgainWhenIntervalIsTurnedOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setAutoBackupHours(BackupInterval.HOUR.hours());
+        PatchSettings.chooseAutoBackupTree(BACKUP_TREE);
+        PatchesSettingsActivity activity = openChatBackupsScreen();
+        clickableParent(findText(activity.getWindow().getDecorView(), "Interval")).performClick();
+        AlertDialog picker = (AlertDialog) ShadowDialog.getLatestDialog();
+
+        picker.getListView().performItemClick(null, BackupInterval.OFF.ordinal(), 0);
+        ShadowLooper.idleMainLooper();
+
+        Assert.assertEquals(0, PatchSettings.autoBackupHours());
+        Assert.assertNull(findText(activity.getWindow().getDecorView(), "Maximum backups"));
+        Assert.assertNull(findText(activity.getWindow().getDecorView(), "Last backup"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void saveChosenMaximumAndShowItInTheRow() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setAutoBackupHours(BackupInterval.HOUR.hours());
+        PatchSettings.chooseAutoBackupTree(BACKUP_TREE);
+        PatchesSettingsActivity activity = openChatBackupsScreen();
+        clickableParent(findText(activity.getWindow().getDecorView(), "Maximum backups")).performClick();
+        AlertDialog picker = (AlertDialog) ShadowDialog.getLatestDialog();
+
+        picker.getListView().performItemClick(null, 0, 0);
+        ShadowLooper.idleMainLooper();
+
+        Assert.assertEquals(BackupKeep.UNLIMITED, PatchSettings.autoBackupKeep());
+        Assert.assertNotNull(findText(activity.getWindow().getDecorView(), "Unlimited"));
     }
 
     @Test
@@ -209,6 +361,15 @@ public final class PatchesSettingsActivityTest {
         ShadowLooper.idleMainLooper();
 
         Assert.assertNotEquals(RESTART_TITLE, latestDialogTitle());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showDefaultMaximumOfFiveBackups() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertEquals(5, PatchSettings.autoBackupKeep());
+        Assert.assertEquals(0, PatchSettings.autoBackupHours());
     }
 
     @Test
@@ -407,6 +568,21 @@ public final class PatchesSettingsActivityTest {
     }
 
     @SuppressWarnings("resource")
+    private static PatchesSettingsActivity openChatBackupsScreen() {
+        Settings.Global.putFloat(RuntimeEnvironment.getApplication().getContentResolver(),
+                Settings.Global.ANIMATOR_DURATION_SCALE, 0f);
+        PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
+        clickableParent(findText(activity.getWindow().getDecorView(), "Chat backups")).performClick();
+        ShadowLooper.idleMainLooper();
+        return activity;
+    }
+
+    private static List<String> textsOf(PatchesSettingsActivity activity) {
+        List<String> texts = new ArrayList<>();
+        collectTexts(activity.getWindow().getDecorView(), texts);
+        return texts;
+    }
+
     private static List<String> shownTexts() {
         View root = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get().getWindow().getDecorView();
         List<String> texts = new ArrayList<>();
@@ -546,6 +722,21 @@ public final class PatchesSettingsActivityTest {
         @Implementation
         protected static String startFolderDescription() {
             return "Opens Chats in the selected folder.";
+        }
+
+        @Implementation
+        protected static boolean hideFolderedGroups() {
+            return true;
+        }
+
+        @Implementation
+        protected static String hideFolderedGroupsName() {
+            return "Injected foldered groups title";
+        }
+
+        @Implementation
+        protected static String hideFolderedGroupsDescription() {
+            return "Injected hideFolderedGroups description.";
         }
 
         @Implementation
@@ -786,6 +977,21 @@ public final class PatchesSettingsActivityTest {
         @Implementation
         protected static String snoozeChatsForeverDescription() {
             return "Injected snoozeChatsForever description.";
+        }
+
+        @Implementation
+        protected static boolean muteReactionSound() {
+            return true;
+        }
+
+        @Implementation
+        protected static String muteReactionSoundName() {
+            return "Mute reaction sound";
+        }
+
+        @Implementation
+        protected static String muteReactionSoundDescription() {
+            return "Injected muteReactionSound description.";
         }
 
         @Implementation

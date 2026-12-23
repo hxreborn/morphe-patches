@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.etsyHideAdsExtensionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -27,7 +28,7 @@ val hideAdsPatch = patch(
     name = "Hide ads",
     description = "Removes promoted listings and the \"with Ads\" label from search results.",
 ) {
-    dependsOn(etsyHideAdsExtensionPatch)
+    dependsOn(etsyHideAdsExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.ETSY)
     execute {
         SearchGridBoxFingerprint.method.apply {

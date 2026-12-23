@@ -7,8 +7,11 @@
  */
 package app.morphe.patches.moviebox.misc.buzzbox
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.moviebox.misc.playback.playbackPatch
+import app.morphe.patches.moviebox.misc.settings.markPatchApplied
+import app.morphe.patches.moviebox.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.ijiami.editIjiamiPayload
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
@@ -22,15 +25,17 @@ private const val COMMUNITY_HOME_TAB_VALUE = "CommunityTab"
 private const val COMMUNITY_HOME_TAB_ENUM_NAME = "SUB_ROOM"
 
 @Suppress("unused")
-val hideBuzzBoxPatch = patch(
+val hideBuzzBoxPatch: Patch = patch(
     name = "Hide BuzzBox",
     description = "Removes the BuzzBox tabs from the bottom navigation bar and the home screen.",
 ) {
     compatibleWith(AppCompatibilities.MOVIEBOX)
-    dependsOn(playbackPatch)
+    dependsOn(playbackPatch, patchesSettingsPatch)
     availability(requireArm64StandardInstall)
 
     execute {
+        markPatchApplied(hideBuzzBoxPatch)
+
         editIjiamiPayload {
             methodWithString(BOTTOM_TAB_TYPE, COMMUNITY_BOTTOM_TAB_VALUE)
                 .replaceString(COMMUNITY_BOTTOM_TAB_VALUE, COMMUNITY_BOTTOM_TAB_ENUM_NAME)

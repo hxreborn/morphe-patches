@@ -39,14 +39,15 @@ import hx.gateway.SharedHeaders;
 import hx.laboratory.Laboratory;
 import hx.laboratory.LaboratoryCountry;
 import hx.loopback.DashServer;
+import hx.menu.SettingsEntry;
 import hx.okhttp.ApiClient;
 import hx.okhttp.AppNetwork;
 import hx.okhttp.ClientInterceptors;
+import hx.platform.AssetMarker;
 import hx.platform.HostConfig;
 import hx.platform.HotPatches;
 import hx.platform.InstalledApp;
 import hx.platform.Notices;
-import hx.platform.PremiumMarker;
 import hx.platform.ProcessName;
 import hx.rewrite.DashInterceptor;
 import hx.source.MovieBoxSource;
@@ -225,7 +226,7 @@ public final class AppPatch {
                 return false;
             }
             if (!this.laboratoryChecked) {
-                this.premiumUnlocked = PremiumMarker.read();
+                this.premiumUnlocked = AssetMarker.exists(AssetMarker.PREMIUM);
                 if (this.premiumUnlocked) {
                     Laboratory.unlock(manager.getClassLoader());
                 }
@@ -285,6 +286,7 @@ public final class AppPatch {
                 }
                 SaveDownloads.installIfEnabled(context);
                 DebugInfo.installIfEnabled(context);
+                SettingsEntry.installIfEnabled(context);
                 StoppedWorkers.cancelIfEnabled(context);
                 return true;
             } catch (ReflectiveOperationException ex) {
@@ -299,7 +301,8 @@ public final class AppPatch {
                 return false;
             }
             this.buildTag = tag;
-            this.tagger = new BuildTagInterceptor(tag, sharedHeaders(loader, this.hostConfig.sharedHeaders()));
+            this.tagger = new BuildTagInterceptor(tag, sharedHeaders(loader, this.hostConfig.sharedHeaders()),
+                    AssetMarker.exists(AssetMarker.SPOOFED_IDLE_DATA));
             return true;
         }
 

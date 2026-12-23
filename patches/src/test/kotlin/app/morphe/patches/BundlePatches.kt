@@ -10,6 +10,8 @@ package app.morphe.patches
 import app.morphe.patcher.patch.Patch
 import app.morphe.patches.brainout.ads.removeAdsPatch
 import app.morphe.patches.devcheck.misc.pairip.restoreVirtualizedMethodsPatch
+import app.morphe.patches.moviebox.misc.settings.MOVIEBOX_MENU_PAYLOADS
+import app.morphe.patches.moviebox.misc.settings.patchesSettingsPatch
 import app.morphe.patches.vllo.misc.pairip.restoreStartupPatch
 import java.io.File
 import java.io.InputStream
@@ -52,6 +54,12 @@ internal object BundlePatches {
         restoreStartupPatch,
     )
 
+    private val payloadsAssembledAtPatchTime = mapOf<Patch, Set<String>>(
+        patchesSettingsPatch to MOVIEBOX_MENU_PAYLOADS.toSet(),
+    )
+
+    fun payloadsAssembledBy(patch: Patch): Set<String> = payloadsAssembledAtPatchTime[patch].orEmpty()
+
     fun addsDex(patch: Patch): Boolean = (extensionStreamProviders.get(patch) as List<*>).isNotEmpty()
 
     fun payloadsLoadedDirectlyBy(patch: Patch): Set<String> {
@@ -70,7 +78,7 @@ internal object BundlePatches {
 
     fun payloadsLoadedBy(patch: Patch, visited: MutableSet<Patch> = mutableSetOf()): Set<String> {
         if (!visited.add(patch)) return emptySet()
-        val own = payloadsLoadedDirectlyBy(patch)
+        val own = payloadsLoadedDirectlyBy(patch) + payloadsAssembledBy(patch)
         return own + patch.dependencies.flatMap { payloadsLoadedBy(it, visited) }
     }
 }

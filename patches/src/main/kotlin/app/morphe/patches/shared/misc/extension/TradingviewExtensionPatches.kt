@@ -34,3 +34,12 @@ internal val tradingviewUnlockChartFeaturesExtensionPatch = patch {
 internal val tradingviewHideWatchlistBarExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/tradingview-hide-watchlist-bar.mpe")
 }
+
+internal val tradingviewMaterialYouColorsExtensionPatch = patch {
+    dependsOn(
+        tradingviewSettingsExtensionPatch,
+        sharedColorResourceTableExtensionPatch,
+        sharedActivityCallbacksAdapterExtensionPatch,
+    )
+    extendWithLicensed("extensions/hxreborn/tradingview-material-you-colors.mpe")
+}

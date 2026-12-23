@@ -13,6 +13,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -24,6 +25,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks the premium music channels, on-demand playback and unlimited track skipping, " +
         "and hides the trial banner. Requires a signed-in account.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.KLASSIK_RADIO)
 
     execute {

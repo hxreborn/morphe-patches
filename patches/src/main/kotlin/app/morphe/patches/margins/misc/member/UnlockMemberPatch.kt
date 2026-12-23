@@ -12,6 +12,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val ENTITLEMENT = "membership"
 private const val PRODUCT = "membership"
@@ -21,7 +22,7 @@ val unlockMemberPatch = patch(
     name = "Unlock member",
     description = "Unlocks Member color themes and extra days for logging past reading sessions.",
 ) {
-    dependsOn(sharedRevenuecatExtensionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.MARGINS)
 
     dependsOn(removePairipProtectionPatch)

@@ -13,6 +13,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.dart.DART_AOT_LIBRARY
 import app.morphe.patches.shared.misc.dart.dartAotLibrary
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.replaceMasked
 import java.io.File
 
@@ -97,6 +98,7 @@ val unlockLockedModePatch = patch(
     name = "Unlock Locked Mode",
     description = "Unlocks Locked Mode on free accounts.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.FREEDOM)
     availability(requireArm64)
 

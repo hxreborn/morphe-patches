@@ -29,6 +29,7 @@ import app.morphe.patches.shared.misc.hostedcomponents.addStyle
 import app.morphe.patches.shared.misc.hostedcomponents.replaceThemeStub
 import app.morphe.patches.shared.misc.hostedcomponents.googleSignInActivityHost
 import app.morphe.patches.shared.misc.hostedcomponents.workManagerReceiverHost
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.adoptChild
@@ -106,7 +107,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks the notification dialog, smart notifications, themes, notification accent and " +
         "the starting hour of the day. On a mount install, the quick overview has no per-app usage.",
 ) {
-    dependsOn(internetspeedmeterUnlockPremiumExtensionPatch)
+    dependsOn(internetspeedmeterUnlockPremiumExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.INTERNET_SPEED_METER_LITE)
 
     dependsOn(removeAppProtectionPatch, removeAdsPatch, addPremiumComponentsPatch, sessionCounterPatch)

@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -34,7 +35,7 @@ val unlockPremiumPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.BLUETOOTH_KEYBOARD_MOUSE)
 
-    dependsOn(removePairipProtectionPatch)
+    dependsOn(removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         val stored = StoredSkuStateFingerprint.match().method

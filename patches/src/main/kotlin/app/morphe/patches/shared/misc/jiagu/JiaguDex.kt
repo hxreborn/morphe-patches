@@ -57,8 +57,8 @@ internal class JiaguDex(private val bytes: ByteArray) {
             val magic = payload.copyOf(SUPPORTED_PAYLOAD_MAGIC.size)
             if (!magic.contentEquals(SUPPORTED_PAYLOAD_MAGIC)) {
                 throw PatchException(
-                    "Unsupported Jiagu payload magic: ${magic.joinToString("") { "%02x".format(it) }}; " +
-                        "expected ${SUPPORTED_PAYLOAD_MAGIC.joinToString("") { "%02x".format(it) }}",
+                    "Unsupported Jiagu payload magic: ${magic.toHexString()}; " +
+                        "expected ${SUPPORTED_PAYLOAD_MAGIC.toHexString()}",
                 )
             }
             return CONFIG_OFFSET + payload.readInt(8)

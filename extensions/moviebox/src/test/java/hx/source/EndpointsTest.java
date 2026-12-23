@@ -95,4 +95,15 @@ public final class EndpointsTest {
         Assertions.assertThat(Endpoints.listsResourceLinks(API + "play-info/v2")).isFalse();
     }
 
+    @Test
+    public void issuesLinksFromStreamAndUserUploadEndpoints() {
+        Assertions.assertThat(Endpoints.issuesLinks(API + "play-info/v2")).isTrue();
+        Assertions.assertThat(Endpoints.issuesLinks(API + "resource/v2")).isTrue();
+        Assertions.assertThat(Endpoints.issuesLinks("/" + Endpoints.UPLOAD_OF_SUBJECT)).isTrue();
+        Assertions.assertThat(Endpoints.issuesLinks("/" + Endpoints.UPLOAD_DOWNLOADS)).isTrue();
+        Assertions.assertThat(Endpoints.issuesLinks("/" + Endpoints.UPLOAD_COLLECTION_DOWNLOADS)).isTrue();
+        Assertions.assertThat(Endpoints.issuesLinks("/" + Endpoints.SUBJECT)).isFalse();
+        Assertions.assertThat(Endpoints.issuesLinks("/" + Endpoints.OPERATING_PAGE)).isFalse();
+    }
+
 }

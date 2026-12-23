@@ -143,8 +143,13 @@ internal class ExtensionPayloadsTest {
             }
             .groupBy({ it.first }, { it.second })
             .mapValues { (_, patches) -> patches.toSet().size }
+        val assembledOnly = BundlePatches.declared
+            .flatMap { declared -> BundlePatches.payloadsAssembledBy(declared.patch).map { it to declared.patch } }
+            .filter { (resource, _) -> resource !in loadersByResource }
+            .groupBy({ it.first }, { it.second })
+            .mapValues { (_, patches) -> patches.toSet().size }
 
-        assertEquals(ExtensionPayloads.resourceNames.associateWith { 1 }, loadersByResource)
+        assertEquals(ExtensionPayloads.resourceNames.associateWith { 1 }, loadersByResource + assembledOnly)
     }
 
     private val syntheticSuffix = Regex("""(?:-IA|[$]-CC|[$][$]ExternalSynthetic.*)$""")

@@ -13,10 +13,10 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.digest
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import java.security.MessageDigest
 
 private const val DIGEST_PREFIX_LENGTH = 10
 
@@ -134,9 +134,8 @@ val spoofSignaturePatch = patch {
     dependsOn(disableNativeSignatureCheckPatch)
 
     execute {
-        val stockDigestPrefix = MessageDigest.getInstance("SHA-1")
-            .digest(packageMetadata.stockSigningCertificate().encoded)
-            .joinToString("") { "%02x".format(it) }
+        val stockDigestPrefix = packageMetadata.stockSigningCertificate().digest("SHA-1")
+            .toHexString()
             .take(DIGEST_PREFIX_LENGTH)
 
         CertificateDigestFingerprint.method.returnEarly(stockDigestPrefix)

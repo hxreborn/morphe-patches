@@ -2,15 +2,6 @@ rootProject.name = "morphe-patches"
 
 pluginManagement {
     repositories {
-        maven {
-            name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/MorpheApp/registry")
-            content { includeGroupByRegex("app\\.morphe(\\..*)?") }
-            credentials {
-                username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GITHUB_ACTOR")
-                password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GITHUB_TOKEN")
-            }
-        }
         gradlePluginPortal()
         google()
         maven { url = uri("https://jitpack.io") }
@@ -18,7 +9,7 @@ pluginManagement {
 }
 
 plugins {
-    id("app.morphe.patches") version "2.2.0"
+    id("software.morphe.patches") version "2.3.1"
 }
 
 val extensionsDirectory = rootDir.resolve("extensions")

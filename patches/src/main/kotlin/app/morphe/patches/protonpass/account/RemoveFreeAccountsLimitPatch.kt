@@ -14,6 +14,7 @@ import app.morphe.patches.protonpass.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.proton.PASS_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.markPatchApplied
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val USER_CHECK_SUCCESS_CLASS =
     "Lme/proton/core/auth/domain/usecase/PostLoginAccountSetup\$UserCheckResult\$Success;"
@@ -29,12 +30,21 @@ val removeFreeAccountsLimitPatch: Patch = patch(
     execute {
         markPatchApplied(PASS_SETTINGS_CLASS, "removeFreeAccountsLimit", removeFreeAccountsLimitPatch)
 
-        FreeAccountsLimitCheckFingerprint.method.addInstructions(
-            0,
-            """
-                sget-object t0, $USER_CHECK_SUCCESS_CLASS->INSTANCE:$USER_CHECK_SUCCESS_CLASS
-                return-object t0
-            """,
-        )
+        val limitFlag = FreeAccountsLimitFlagFingerprint.matchOrNull()
+        if (limitFlag != null) {
+            val limitReached = limitFlag.instructionMatches[1]
+            limitFlag.method.addInstructions(
+                limitReached.index + 1,
+                "const/4 v${limitReached.getInstruction<OneRegisterInstruction>().registerA}, 0x0",
+            )
+        } else {
+            FreeAccountsLimitUserCheckFingerprint.method.addInstructions(
+                0,
+                """
+                    sget-object t0, $USER_CHECK_SUCCESS_CLASS->INSTANCE:$USER_CHECK_SUCCESS_CLASS
+                    return-object t0
+                """,
+            )
+        }
     }
 }

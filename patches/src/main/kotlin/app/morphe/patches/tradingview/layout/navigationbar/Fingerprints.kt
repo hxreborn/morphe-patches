@@ -8,6 +8,10 @@
 package app.morphe.patches.tradingview.layout.navigationbar
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.fieldAccess
+import com.android.tools.smali.dexlib2.Opcode
+
+internal const val SNACKBAR_CLASS = "Lcom/google/android/material/snackbar/BaseTransientBottomBar;"
 
 internal object WatchlistInsetsFingerprint : Fingerprint(
     definingClass = "Lcom/tradingview/tradingviewapp/watchlist/impl/module/symbols/view/WatchlistFragment;",
@@ -28,4 +32,14 @@ internal object ChartInsetsFingerprint : Fingerprint(
     name = "setInsetsListeners",
     returnType = "V",
     parameters = listOf("Landroid/view/View;"),
+)
+
+internal object SnackbarMarginsFingerprint : Fingerprint(
+    definingClass = SNACKBAR_CLASS,
+    name = "updateMargins",
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        fieldAccess(definingClass = SNACKBAR_CLASS, name = "extraBottomMarginWindowInset", type = "I", opcode = Opcode.IGET),
+    ),
 )

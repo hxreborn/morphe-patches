@@ -20,6 +20,8 @@
  */
 package hx.gateway;
 
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -27,6 +29,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.regex.Pattern;
 
 import android.util.Log;
 import hx.okhttp.ChainInterceptor;
@@ -53,6 +56,12 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
 
     static final String REGION_BLOCK_MESSAGE = "Service not available in current region";
 
+    static final String VIEWER_ADDRESS_HOST = "api6.aoneroom.com";
+
+    static final long UNREACHABLE_HOST_PAUSE_MS = 2L * 60 * 1000;
+
+    private static final String VIEWER_ADDRESS_DOMAIN = ".aoneroom.com";
+
     private static final int FORBIDDEN = 403;
 
     private static final int TOO_MANY_REQUESTS = 429;
@@ -71,21 +80,28 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
 
     private final ChosenCountry chosenCountry;
 
+    private final MillisClock clock;
+
     private final LinkProfiles linkProfiles;
 
     private final Set<String> regionBlockedCountries = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     private final AtomicReference<String> loggedCountry = new AtomicReference<>(DEVICE_COUNTRY);
 
+    private volatile boolean deviceAddressBlocked;
+
+    private volatile long countryRequestsPausedUntilMs;
+
     public ClientAddressInterceptor(boolean premiumUnlocked, ChosenCountry chosenCountry) {
-        this(premiumUnlocked, chosenCountry, new LinkProfiles(System::currentTimeMillis));
+        this(premiumUnlocked, chosenCountry, System::currentTimeMillis);
     }
 
-    ClientAddressInterceptor(boolean premiumUnlocked, ChosenCountry chosenCountry, LinkProfiles linkProfiles) {
+    ClientAddressInterceptor(boolean premiumUnlocked, ChosenCountry chosenCountry, MillisClock clock) {
         super("MovieBoxClientAddressInterceptor", "MovieBox client address override failed");
         this.premiumUnlocked = premiumUnlocked;
         this.chosenCountry = chosenCountry;
-        this.linkProfiles = linkProfiles;
+        this.clock = clock;
+        this.linkProfiles = new LinkProfiles(clock);
     }
 
     @Override
@@ -94,7 +110,7 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         String path = path(request);
         String country = chosenCountryWithAddress();
         if (!this.premiumUnlocked || !Endpoints.limitsStreamsByLocation(path)) {
-            return proceedWithCountryAddress(chain, request, country, path);
+            return proceedWithChosenCountry(chain, request, country, path);
         }
         Object response = proceedWithLinkProfiles(chain, request, path);
         if (!isSuccessful(response)) {
@@ -154,44 +170,66 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
             country = DEVICE_COUNTRY;
         }
         if (!country.equals(this.loggedCountry.getAndSet(country))) {
-            Log.i(Logs.TAG, country.equals(DEVICE_COUNTRY) ? "API requests use the device address"
-                    : "API requests use an address in " + country + ", chosen in the Laboratory");
+            Log.i(Logs.TAG, country.equals(DEVICE_COUNTRY) ? "catalog requests use the device address"
+                    : "catalog requests use an address in " + country + ", chosen in the Laboratory");
         }
         return country;
     }
 
-    private Object proceedWithCountryAddress(Object chain, Object request, String country, String path)
+    private Object proceedWithChosenCountry(Object chain, Object request, String country, String path)
             throws ReflectiveOperationException {
-        if (country.equals(DEVICE_COUNTRY) || !path.startsWith(Endpoints.API_PATH_PREFIX)) {
-            return proceedWithinRegion(chain, request, DEVICE_COUNTRY, path);
+        if (country.equals(DEVICE_COUNTRY) || this.regionBlockedCountries.contains(country)
+                || !path.startsWith(Endpoints.API_PATH_PREFIX) || Endpoints.issuesLinks(path)
+                || this.clock.nowMillis() < this.countryRequestsPausedUntilMs) {
+            return proceedWithDeviceAddress(chain, request, path);
         }
-        Object response = proceedWithinRegion(chain, withForwardedFor(request, CountryAddresses.addressIn(country)),
-                country, path);
+        Object accepted;
+        try {
+            accepted = acceptedCountryResponseOrNull(chain, request, country, path);
+        } catch (InvocationTargetException ex) {
+            if (!(ex.getCause() instanceof IOException) || !isSafeMethod(request)) {
+                throw ex;
+            }
+            Log.w(Logs.TAG, path + " got no answer to the address in " + country + " ("
+                    + ex.getCause().getClass().getSimpleName() + "), resending with the device address");
+            Object response = proceedWithDeviceAddress(chain, request, path);
+            this.countryRequestsPausedUntilMs = this.clock.nowMillis() + UNREACHABLE_HOST_PAUSE_MS;
+            return response;
+        }
+        return (accepted != null) ? accepted : proceedWithDeviceAddress(chain, request, path);
+    }
+
+    private Object acceptedCountryResponseOrNull(Object chain, Object request, String country, String path)
+            throws ReflectiveOperationException {
+        Object response = proceed(chain, withCountryAddress(request, country));
         int code = (Integer) Reflect.call(response, "code");
         if (!isRefusal(code)) {
             return response;
         }
-        Log.w(Logs.TAG, path + " answered HTTP " + code + " to the address in " + country
-                + ", resending with the device address");
+        if (isRegionBlock(response)) {
+            Log.w(Logs.TAG, path + " is blocked in " + country + ", using the device address from now on");
+            this.regionBlockedCountries.add(country);
+        } else {
+            Log.w(Logs.TAG, path + " answered HTTP " + code + " to the address in " + country
+                    + ", resending with the device address");
+        }
         Reflect.call(response, "close");
-        return proceedWithinRegion(chain, request, DEVICE_COUNTRY, path);
+        return null;
     }
 
-    private Object proceedWithinRegion(Object chain, Object request, String country, String path)
+    private Object proceedWithDeviceAddress(Object chain, Object request, String path)
             throws ReflectiveOperationException {
-        if (this.regionBlockedCountries.contains(country)) {
+        if (this.deviceAddressBlocked) {
             Object response = proceed(chain, withLocationReplaced(request, path, this.linkProfiles.preferred()));
-            return (country.equals(DEVICE_COUNTRY) && isSafeMethod(request)
-                    && isRefusal((Integer) Reflect.call(response, "code")))
-                            ? resendAppRequest(chain, request, response, path) : response;
+            return (isSafeMethod(request) && isRefusal((Integer) Reflect.call(response, "code")))
+                    ? resendAppRequest(chain, request, response, path) : response;
         }
         Object response = proceed(chain, request);
         if (!isRegionBlock(response)) {
             return response;
         }
-        Log.w(Logs.TAG, path + " is blocked in " + (country.equals(DEVICE_COUNTRY) ? "this region" : country)
-                + ", withholding the client location from now on");
-        this.regionBlockedCountries.add(country);
+        Log.w(Logs.TAG, path + " is blocked in this region, withholding the client location from now on");
+        this.deviceAddressBlocked = true;
         Reflect.call(response, "close");
         return proceed(chain, withLocationReplaced(request, path, this.linkProfiles.preferred()));
     }
@@ -249,6 +287,19 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
     private static Object withForwardedFor(Object request, String address) throws ReflectiveOperationException {
         Object builder = Reflect.call(request, "newBuilder");
         setHeader(builder, FORWARDED_FOR_HEADER, address);
+        return Reflect.call(builder, "build");
+    }
+
+    private static Object withCountryAddress(Object request, String country) throws ReflectiveOperationException {
+        Object builder = Reflect.call(request, "newBuilder");
+        setHeader(builder, FORWARDED_FOR_HEADER, CountryAddresses.addressIn(country));
+        setHeader(builder, VIEWER_ADDRESS_HEADER, CountryAddresses.viewerAddressIn(country));
+        Object url = Reflect.call(request, "url");
+        String host = (String) Reflect.call(url, "host");
+        if (!host.endsWith(VIEWER_ADDRESS_DOMAIN)) {
+            Reflect.call(builder, "url", new Class<?>[] { String.class },
+                    url.toString().replaceFirst(Pattern.quote(host), VIEWER_ADDRESS_HOST));
+        }
         return Reflect.call(builder, "build");
     }
 

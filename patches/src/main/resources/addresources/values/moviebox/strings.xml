@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="hx_moviebox_download_connections">Download connections</string>
+  <string name="hx_moviebox_download_connections_description">Per part of a website download</string>
+  <string name="hx_moviebox_download_connections_limit">Up to %1$d</string>
+  <string name="hx_moviebox_download_connections_default">Up to %1$d (default)</string>
+</resources>

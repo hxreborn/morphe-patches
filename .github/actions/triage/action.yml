@@ -301,8 +301,17 @@ runs:
 
         app=$(jq -r .app verdict.json)
         same_app_reports() {
-          gh search issues "$app" label:bug,feature,enhancement --repo "$REPO" --match title --limit 4 --json number,title --jq \
-            "map(select(.number != $ISSUE)) | .[0:3] | map(\"- [#\(.number)](https://redirect.github.com/$REPO/issues/\(.number)) \`\(.title | gsub(\"\`\"; \"'\") | gsub(\"\\\\s+\"; \" \"))\`\") | join(\"\n\")"
+          gh search issues --repo "$REPO" --match title --limit 30 --json number,title -- \
+            label:bug,feature,enhancement "$app" |
+            jq -r --arg app "$app" --arg repo "$REPO" --argjson issue "$ISSUE" --slurpfile list "$list" '
+              ($app | ascii_downcase) as $name
+              | ([$list[0].patches[].compatiblePackages[]?.name | ascii_downcase | select(. != $name and contains($name))]
+                 | unique | sort_by(-length)) as $longer_names
+              | map(select(.number != $issue
+                  and (reduce $longer_names[] as $longer (.title | ascii_downcase; split($longer) | join(" ")) | contains($name))))
+              | .[0:3]
+              | map("- [#\(.number)](https://redirect.github.com/\($repo)/issues/\(.number)) `\(.title | gsub("`"; "\u0027") | gsub("\\s+"; " "))`")
+              | join("\n")'
         }
         dupes=""
         if [ -z "${PREVIEW_ISSUE:-}" ] && [ -n "$app" ] && [ "$verdict" != "pass" ] && [ "$ACTION" = "opened" ]; then

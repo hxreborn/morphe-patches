@@ -14,6 +14,7 @@ import app.morphe.patcher.newInstance
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -24,6 +25,7 @@ val hideAdsPatch = patch(
     name = "Hide ads",
     description = "Removes ads before and during videos. Live TV is unavailable from outside Joyn's supported countries.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.JOYN, AppCompatibilities.JOYN_AT)
 
     execute {

@@ -21,6 +21,7 @@
 package app.hxreborn.extension.aliexpress.settings;
 
 import java.util.Collection;
+import java.util.Currency;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
@@ -57,6 +58,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String NAVIGATION_BAR_ICON = "hx_aliexpress_ic_tune";
 
     private static final String HIDE_NAVIGATION_BUTTONS_ICON = "hx_aliexpress_ic_bottom_navigation";
+
+    private static final String CHECKOUT_CURRENCY_ICON = "hx_aliexpress_ic_currency";
 
     private final Activity activity;
 
@@ -172,10 +175,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         addSection(column, "Rewards", rewards);
         LinearLayout checkout = this.rows.card();
-        if (AppliedPatches.payInUsdAtCheckout()) {
-            addSwitch(checkout, "hx_aliexpress_ic_currency", AppliedPatches.payInUsdAtCheckoutName(),
-                    AppliedPatches.payInUsdAtCheckoutDescription(), AppliedPatches.PAY_IN_USD_AT_CHECKOUT,
-                    RestartPolicy.LIVE);
+        if (AppliedPatches.chooseCheckoutCurrency()) {
+            addCheckoutCurrencyRow(checkout);
         }
         addSection(column, "Checkout", checkout);
         LinearLayout launch = this.rows.card();
@@ -247,6 +248,44 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             this.rows.pageRow(card, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.STYLES_SUMMARY,
                     () -> openNavigationBar(this.activity, this, this.style, this.rows));
         }
+    }
+
+    private void addCheckoutCurrencyRow(LinearLayout card) {
+        String name = AppliedPatches.chooseCheckoutCurrencyName();
+        String saved = PatchSettings.checkoutCurrency();
+        this.rows.choiceRow(card, CHECKOUT_CURRENCY_ICON, MenuStrings.patchName(this.activity, name),
+                MenuStrings.text(this.activity, "hx_aliexpress_checkout_currency_summary",
+                        "Used only for checkout and payment"),
+                saved.isEmpty() ? checkoutCurrencyLabel(saved) : saved,
+                setting(PatchSettings.CHECKOUT_CURRENCY_KEY, RestartPolicy.LIVE, PatchSettings::checkoutCurrency),
+                this::showCheckoutCurrencySelection);
+        this.rows.patchStates().report(name, !saved.isEmpty());
+    }
+
+    private void showCheckoutCurrencySelection(RestartSetting change) {
+        List<String> currencies = PatchSettings.CHECKOUT_CURRENCIES;
+        String[] labels = new String[currencies.size()];
+        for (int index = 0; index < labels.length; index++) {
+            labels[index] = checkoutCurrencyLabel(currencies.get(index));
+        }
+        AlertDialog selection = new AlertDialog.Builder(this.activity, this.style.dialogTheme())
+            .setTitle(MenuStrings.patchName(this.activity, AppliedPatches.chooseCheckoutCurrencyName()))
+            .setSingleChoiceItems(labels, currencies.indexOf(PatchSettings.checkoutCurrency()), (shown, index) -> {
+                PatchSettings.setCheckoutCurrency(currencies.get(index));
+                change.changed();
+                shown.dismiss();
+                refreshContent(this.scroll);
+            })
+            .setNegativeButton(MenuStrings.text(this.activity, "hx_menu_cancel", "Cancel"), null)
+            .show();
+        this.style.styleDialog(selection);
+    }
+
+    private String checkoutCurrencyLabel(String currency) {
+        if (currency.isEmpty()) {
+            return MenuStrings.text(this.activity, "hx_aliexpress_checkout_currency_app", "App currency");
+        }
+        return Currency.getInstance(currency).getDisplayName() + " (" + currency + ")";
     }
 
     private void showHiddenTabSelection(RestartSetting change) {

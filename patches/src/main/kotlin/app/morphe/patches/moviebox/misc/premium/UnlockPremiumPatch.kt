@@ -10,9 +10,12 @@
  */
 package app.morphe.patches.moviebox.misc.premium
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.moviebox.misc.playback.playbackPatch
+import app.morphe.patches.moviebox.misc.settings.markPatchApplied
+import app.morphe.patches.moviebox.misc.settings.patchesSettingsPatch
 import app.morphe.patches.moviebox.shared.FREE
 import app.morphe.patches.moviebox.shared.MEMBER_PROVIDER
 import app.morphe.patches.moviebox.shared.MOVIEBOX_4_0_03
@@ -113,16 +116,18 @@ private val PREMIUM_NAMES = mapOf(
 )
 
 @Suppress("unused")
-val unlockPremiumPatch = patch(
+val unlockPremiumPatch: Patch = patch(
     name = "Unlock premium",
     description = "Unlocks premium, unlimited playback time, unlimited downloads, every resolution " +
-        "and the Laboratory menu, and removes membership offers.",
+        "and the Laboratory menu, and removes membership offers. Adds a limit for website download connections.",
 ) {
     compatibleWith(AppCompatibilities.MOVIEBOX)
-    dependsOn(playbackPatch)
+    dependsOn(playbackPatch, patchesSettingsPatch)
     availability(requireArm64StandardInstall)
 
     execute {
+        markPatchApplied(unlockPremiumPatch)
+
         resourceFile(PREMIUM_MARKER_ASSET, copy = false).writeText(PREMIUM_MARKER_CONTENT)
 
         val names = PREMIUM_NAMES.forPatchedVersion()

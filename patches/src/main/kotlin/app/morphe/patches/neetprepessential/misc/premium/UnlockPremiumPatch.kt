@@ -13,6 +13,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.dart.DART_AOT_LIBRARY
 import app.morphe.patches.shared.misc.dart.dartAotLibrary
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.replaceMasked
 
 private const val USER_COURSES_PATH = "$.data.me.userCourses.edges"
@@ -53,6 +54,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks all chapters, practice sets, flashcards, hardest questions, mock tests and PYQ Marked NCERT questions.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.NEETPREP_ESSENTIAL)
     availability(requireArm64)
 

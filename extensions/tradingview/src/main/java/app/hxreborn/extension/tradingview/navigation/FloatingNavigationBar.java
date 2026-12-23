@@ -29,6 +29,7 @@ import android.content.SharedPreferences;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.widget.FrameLayout;
 
 import app.hxreborn.extension.shared.glass.LabelsSetting;
@@ -58,6 +59,10 @@ public final class FloatingNavigationBar {
     }
 
     static int overlayId() {
+        return 0;
+    }
+
+    static int contentId() {
         return 0;
     }
 
@@ -134,6 +139,32 @@ public final class FloatingNavigationBar {
             group.setClipToPadding(false);
         }
         new BottomSpace(content).start();
+    }
+
+    public static int snackbarBottomInset(View snackbar, int systemInset) {
+        if (!isEnabled() || !(snackbar.getParent() instanceof View parent)) {
+            return systemInset;
+        }
+        View root = snackbar.getRootView();
+        View overlay = root.findViewById(overlayId());
+        if (overlay == null || !overlay.isShown() || !isInside(root.findViewById(contentId()), parent)) {
+            return systemInset;
+        }
+        return Math.max(systemInset, topInWindow(parent) + parent.getHeight() - topInWindow(overlay));
+    }
+
+    private static boolean isInside(View container, View view) {
+        ViewParent ancestor = view.getParent();
+        while (ancestor != null && ancestor != container) {
+            ancestor = ancestor.getParent();
+        }
+        return ancestor != null;
+    }
+
+    private static int topInWindow(View view) {
+        int[] location = new int[2];
+        view.getLocationInWindow(location);
+        return location[1];
     }
 
     private static void floatOverContent(View bar) {

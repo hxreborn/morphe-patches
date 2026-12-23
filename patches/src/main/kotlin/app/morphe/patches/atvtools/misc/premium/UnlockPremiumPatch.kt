@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.atvtools.misc.fix.signature.disableSignatureCheckPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -18,7 +19,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks all features and removes the ads.",
 ) {
     compatibleWith(AppCompatibilities.ATVTOOLS)
-    dependsOn(disableSignatureCheckPatch)
+    dependsOn(disableSignatureCheckPatch, spoofCertificateHeaderPatch)
 
     execute {
         val purchaseType = PurchaseToStringFingerprint.match().classDef.type

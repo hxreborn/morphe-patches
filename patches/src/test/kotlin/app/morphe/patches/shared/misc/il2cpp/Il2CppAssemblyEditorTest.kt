@@ -82,10 +82,29 @@ class Il2CppAssemblyEditorTest {
     fun `finds a pattern inside a method body and fails when the body lacks it`() {
         val editor = editor(39)
         val method = offsetOf(5)
-        editor.writeInstructions(method + 8, 0x11223344, 0x55667788)
+        editor.writeInstructions(method, 0x11223344, 0x55667788)
 
-        assertEquals(method + 8, editor.patternOffsetInMethod(method, MaskedPattern("pair", "44 33 22 11 ?? ?? 66 55")))
+        assertEquals(method, editor.patternOffsetInMethod(method, MaskedPattern("pair", "44 33 22 11 ?? ?? 66 55")))
         assertFailsWith<PatchException> { editor.patternOffsetInMethod(method, MaskedPattern("absent", "de ad be ef")) }
+    }
+
+    @Test
+    fun `ignores a pattern in the method that follows`() {
+        val editor = editor(39)
+        editor.writeInstructions(offsetOf(6), 0x11223344)
+
+        assertFailsWith<PatchException> { editor.patternOffsetInMethod(offsetOf(5), MaskedPattern("next", "44 33 22 11")) }
+    }
+
+    @Test
+    fun `finds the call to a method and fails when the caller never calls it`() {
+        val editor = editor(39)
+        val caller = offsetOf(5)
+        val callee = offsetOf(7)
+        editor.writeInstructions(caller + 4, editor.call(caller + 4, callee))
+
+        assertEquals(caller + 4, editor.callOffsetInMethod(caller, callee))
+        assertFailsWith<PatchException> { editor.callOffsetInMethod(caller, offsetOf(6)) }
     }
 
     @Test

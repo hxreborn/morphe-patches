@@ -36,7 +36,7 @@ public final class AccountNotificationRows {
     private AccountNotificationRows() {
     }
 
-    public static void add(SettingsScreen screen, List<View> rows) {
+    public static void add(SettingsScreen screen, List<View> rows, Runnable refresh) {
         int index = 0;
         for (SignedInAccount account : AccountNotifications.cachedAccounts()) {
             final String userId = account.userId();
@@ -46,7 +46,7 @@ public final class AccountNotificationRows {
                             () -> AccountNotifications.isEnabled(userId)),
                     (checked) -> AccountNotifications.setEnabled(userId, checked)));
         }
-        AccountNotifications.refreshAccounts(screen::recreateContent);
+        AccountNotifications.refreshAccounts(refresh);
     }
 
 }

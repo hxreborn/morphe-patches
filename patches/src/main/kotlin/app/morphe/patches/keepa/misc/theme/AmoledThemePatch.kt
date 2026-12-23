@@ -7,80 +7,118 @@
  */
 package app.morphe.patches.keepa.misc.theme
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.decode
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patches.keepa.misc.settings.markPatchApplied
+import app.morphe.patches.keepa.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.hostedcomponents.addStyle
+import app.morphe.patches.shared.misc.hostedcomponents.replaceThemeStub
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.findElementByAttributeValueOrThrow
+import org.w3c.dom.Document
+import org.w3c.dom.Element
 
-private const val BLACK = "#000000"
-private const val SLATE = "#1e293b"
-private const val DAY_COLORS = "res/values/colors.xml"
-private const val NIGHT_COLORS = "res/values-night/colors.xml"
-private val NIGHT_NATIVE_COLORS = listOf("ns_background", "ns_splash")
-private const val DIALOG_COLOR = "ns_card_dark"
 private const val ASSETS = "assets/app"
-private const val BUNDLE = "bundle.mjs"
+private const val VENDOR = "vendor.mjs"
+private const val STYLES = "res/values/styles.xml"
+private const val NIGHT_STYLES = "res/values-night/styles.xml"
+private const val V31_STYLES = "res/values-v31/styles.xml"
+private const val COLORS = "res/values/colors.xml"
+private const val NIGHT_COLORS = "res/values-night/colors.xml"
+private const val BLACK_COLOR = "@android:color/black"
+private const val SPLASH_COLOR = "hx_keepa_splash"
+private const val STOCK_SPLASH_COLOR = "@color/ns_splash"
+private const val SPLASH_ITEM = "windowSplashScreenBackground"
+private const val LAUNCH_THEME = "LaunchScreenTheme"
+private const val STOCK_SPLASH_STYLE = "HxKeepaStockSplash"
+private const val APP_THEME = "AppTheme"
+private const val BLACK_THEME = "HxKeepaAmoled"
+private const val DIALOG_STYLE = "HxKeepaAmoledDialog"
+private const val STOCK_DIALOG_STYLE = "@style/AppTheme.Dialog"
 
-private val chunkAppBackground = Regex("""--bg-app: #0f172a;""")
-private val graphCardBackground = Regex("""(\.graph-theme\.graph-dark\[_ngcontent-%COMP%] \{\\n\s*--bg-app: #000000;\\n\s*--bg-card: )#1e293b""")
-private val graphDarkTheme = Regex("""(theme\(e\)\{return e\?\{background:)"#1e293b"(,gridColor:"#cbd5e1",tickColor:"rgba\(203, 213, 225, 0\.11\)",symbolFill:)"#1e293b"""")
-private val graphImageBackground = Regex("""cBackground:"1e293b"""")
-private val bundleAppBackground = Regex(""""--bg-app","value":"#0f172a"""")
-private val bundleInputBackground = Regex(""""--bg-input","value":"rgba\(15, 23, 42, 0\.5\)"""")
-private val bundleDarkRule = Regex("""\{"type":"rule","selectors":\[".ns-dark"(?:,".ns-dark .ns-modal")?],"declarations":\[[^\]]*\]\}""")
-private const val DARK_CONTAINER_RULE =
-    """,{"type":"rule","selectors":[".ns-dark .card",".ns-dark .bg-card"],""" +
-        """"declarations":[{"type":"declaration","property":"background-color","value":"var(--bg-app)"}]}"""
+private fun Document.addElement(tag: String, name: String): Element =
+    createElement(tag).also {
+        it.setAttribute("name", name)
+        documentElement.appendChild(it)
+    }
+
+private fun Element.addItem(name: String, value: String) {
+    val item = ownerDocument.createElement("item")
+    item.setAttribute("name", name)
+    item.textContent = value
+    appendChild(item)
+}
+
+private fun Document.style(name: String): Element =
+    getElementsByTagName("style").findElementByAttributeValueOrThrow("name", name)
+
+private fun addSplashStyles(): Long {
+    document(COLORS).use { it.addElement("color", SPLASH_COLOR).textContent = STOCK_SPLASH_COLOR }
+    document(NIGHT_COLORS).use { it.addElement("color", SPLASH_COLOR).textContent = BLACK_COLOR }
+    document(V31_STYLES).use { document ->
+        val item = document.style(LAUNCH_THEME).getElementsByTagName("item")
+            .findElementByAttributeValueOrThrow("name", SPLASH_ITEM)
+        if (item.textContent != STOCK_SPLASH_COLOR) {
+            throw PatchException("$V31_STYLES: $LAUNCH_THEME does not use $STOCK_SPLASH_COLOR")
+        }
+        item.textContent = "@color/$SPLASH_COLOR"
+    }
+    val stockSplash = addStyle(STOCK_SPLASH_STYLE, "@style/$LAUNCH_THEME")
+    document(STYLES).use { it.style(STOCK_SPLASH_STYLE).addItem(SPLASH_ITEM, STOCK_SPLASH_COLOR) }
+    return stockSplash
+}
+
+private fun addBlackTheme(): Long {
+    addStyle(DIALOG_STYLE, STOCK_DIALOG_STYLE)
+    val blackTheme = addStyle(BLACK_THEME, "@style/$APP_THEME")
+    document(NIGHT_STYLES).use { document ->
+        document.addElement("style", DIALOG_STYLE).apply {
+            setAttribute("parent", STOCK_DIALOG_STYLE)
+            addItem("android:background", BLACK_COLOR)
+            addItem("colorSurface", BLACK_COLOR)
+        }
+        document.addElement("style", BLACK_THEME).apply {
+            setAttribute("parent", "@style/$APP_THEME")
+            addItem("android:windowBackground", BLACK_COLOR)
+            addItem("android:alertDialogTheme", "@style/$DIALOG_STYLE")
+            addItem("materialAlertDialogTheme", "@style/$DIALOG_STYLE")
+        }
+    }
+    return blackTheme
+}
 
 @Suppress("unused")
-val amoledThemePatch = patch(
+val amoledThemePatch: Patch = patch(
     name = "AMOLED dark theme",
     description = "Replaces the dark theme background with pure black.",
 ) {
     compatibleWith(AppCompatibilities.KEEPA)
-    dependsOn(removePairipProtectionPatch)
+    dependsOn(removePairipProtectionPatch, patchesSettingsPatch)
 
     execute {
-        document(NIGHT_COLORS).use { document ->
-            val colors = document.getElementsByTagName("color")
+        markPatchApplied("amoledTheme", amoledThemePatch)
 
-            NIGHT_NATIVE_COLORS.forEach { name ->
-                colors.findElementByAttributeValueOrThrow("name", name).textContent = BLACK
-            }
-        }
-
-        document(DAY_COLORS).use { document ->
-            document.getElementsByTagName("color")
-                .findElementByAttributeValueOrThrow("name", DIALOG_COLOR)
-                .textContent = BLACK
+        val stockSplash = addSplashStyles()
+        val blackTheme = addBlackTheme()
+        AppThemeStubFingerprint.classDef.apply {
+            replaceResourceIdStubs(ResourceType.STYLE, mapOf("appTheme" to APP_THEME))
+            replaceThemeStub("blackTheme", blackTheme)
+            replaceThemeStub("stockSplashStyle", stockSplash)
         }
 
         decode("$ASSETS/*.mjs")
         val scripts = resourceFile(ASSETS).listFiles { file -> file.extension == "mjs" }
             ?: throw PatchException("Could not read the application bundle directory.")
-
-        scripts.forEach { script ->
-            val source = script.readText()
-            val updated = if (script.name == BUNDLE) {
-                if (bundleAppBackground.findAll(source).count() != 1) {
-                    throw PatchException("Could not uniquely find the dark app background in $BUNDLE.")
-                }
-                val darkRule = bundleDarkRule.findAll(source).singleOrNull()
-                    ?: throw PatchException("Could not uniquely find the dark theme rule in $BUNDLE.")
-                source.replace(darkRule.value, darkRule.value + DARK_CONTAINER_RULE)
-                    .replace(bundleAppBackground, """"--bg-app","value":"$BLACK"""")
-                    .replace(bundleInputBackground, """"--bg-input","value":"$SLATE"""")
-            } else {
-                source.replace(chunkAppBackground, "--bg-app: $BLACK;")
-                    .replace(graphCardBackground, "$1$BLACK")
-                    .replace(graphDarkTheme, """$1"$BLACK"$2"$BLACK"""")
-                    .replace(graphImageBackground, """cBackground:"000000"""")
-            }
-            if (updated != source) script.writeText(updated)
-        }
+        val sources = scripts.associate { it.name to it.readText() }
+        val switched = switchableColors(sources)
+        val edited = switched + (VENDOR to selectThemeOnLaunch(switched.getValue(VENDOR)))
+        scripts.filter { edited[it.name] != sources[it.name] }.forEach { it.writeText(edited.getValue(it.name)) }
     }
 }

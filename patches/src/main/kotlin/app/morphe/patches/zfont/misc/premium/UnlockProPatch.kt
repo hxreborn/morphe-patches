@@ -11,12 +11,14 @@ import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val unlockProPatch = patch(
     name = "Unlock Pro",
     description = "Unlocks Pro features and removes ads.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.ZFONT)
 
     execute {

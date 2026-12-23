@@ -10,8 +10,11 @@
  */
 package app.morphe.patches.moviebox.ads
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.moviebox.misc.playback.playbackPatch
+import app.morphe.patches.moviebox.misc.settings.markPatchApplied
+import app.morphe.patches.moviebox.misc.settings.patchesSettingsPatch
 import app.morphe.patches.moviebox.shared.MOVIEBOX_4_0_03
 import app.morphe.patches.moviebox.shared.forPatchedVersion
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -36,15 +39,17 @@ private val MINTEGRAL_LOADERS = listOf(
 )
 
 @Suppress("unused")
-val removeAdsPatch = patch(
+val removeAdsPatch: Patch = patch(
     name = "Remove ads",
     description = "Removes ads.",
 ) {
     compatibleWith(AppCompatibilities.MOVIEBOX)
-    dependsOn(playbackPatch)
+    dependsOn(playbackPatch, patchesSettingsPatch)
     availability(requireArm64StandardInstall)
 
     execute {
+        markPatchApplied(removeAdsPatch)
+
         val names = AD_NAMES.forPatchedVersion()
 
         editIjiamiPayload {

@@ -245,7 +245,7 @@ public final class DirectFilesTest {
 
         // then
         JSONObject item = new JSONObject(filled).getJSONObject("data").getJSONArray("list").getJSONObject(0);
-        String loopbackUrl = DashServer.buildCdnUrl("77", 1, 2, "web1080-idw1.mp4");
+        String loopbackUrl = DashServer.asDownload(DashServer.buildCdnUrl("77", 1, 2, "web1080-idw1.mp4"));
         Assertions.assertThat(item.getString("resourceId")).isEqualTo("w1");
         Assertions.assertThat(item.getString("resourceLink")).isEqualTo(loopbackUrl);
         Assertions.assertThat(item.getString("size")).isEqualTo("978");
@@ -361,7 +361,7 @@ public final class DirectFilesTest {
         JSONObject item = new JSONObject(filled).getJSONObject("data").getJSONArray("list").getJSONObject(0);
         Assertions.assertThat(item.getString("resourceId")).isEqualTo("w1");
         Assertions.assertThat(item.getString("resourceLink"))
-            .isEqualTo(DashServer.buildCdnUrl("77", 0, 0, "web1080-idw1.mp4"));
+            .isEqualTo(DashServer.asDownload(DashServer.buildCdnUrl("77", 0, 0, "web1080-idw1.mp4")));
         Assertions.assertThat(this.server.hitsOn(POSITION_V2)).isEqualTo(1);
     }
 
@@ -405,7 +405,7 @@ public final class DirectFilesTest {
         Assertions.assertThat(added.getInt("resolution")).isEqualTo(2160);
         Assertions.assertThat(added.getString("resourceId")).isEqualTo("w2");
         Assertions.assertThat(added.getString("resourceLink"))
-            .isEqualTo(DashServer.buildCdnUrl("77", 0, 0, "web2160-idw2.mp4"));
+            .isEqualTo(DashServer.asDownload(DashServer.buildCdnUrl("77", 0, 0, "web2160-idw2.mp4")));
         Assertions.assertThat(added.getString("size")).isEqualTo("5233");
         Assertions.assertThat(added.getString("title")).isEqualTo("Moana");
     }

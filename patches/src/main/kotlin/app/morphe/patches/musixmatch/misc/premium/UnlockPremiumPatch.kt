@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val ENTITLEMENT = "community_premium"
 private const val PRODUCT = "com.musixmatch.offers.removeads.autorenewable.oneyear.1582713041"
@@ -20,7 +21,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks offline lyrics, animated backgrounds and Android Auto lyrics.",
 ) {
-    dependsOn(sharedRevenuecatExtensionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.MUSIXMATCH)
     execute {
         grantRevenueCatEntitlements(ENTITLEMENT to PRODUCT)

@@ -19,13 +19,14 @@ import app.morphe.patcher.patch.replaceStrings
 import app.morphe.patcher.string
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.analytics.putApplicationMetaData
+import app.morphe.patches.shared.misc.signature.digest
 import app.morphe.patches.shared.misc.signature.replaceString
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.patches.shared.misc.smali.toJavaClassName
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
-import java.security.MessageDigest
 
 internal const val GMS_CORE_SIGN_IN_CLASS = "Lapp/hxreborn/extension/shared/gms/GmsCoreSignIn;"
 
@@ -34,10 +35,11 @@ private const val GMS_PACKAGE_NAME = "com.google.android.gms"
 private const val GMS_CORE_PACKAGE_NAME = "app.revanced.android.gms"
 
 internal val gmsCoreSpoofedSignaturePatch = patch {
+    dependsOn(spoofCertificateHeaderPatch)
+
     execute {
-        val certificateSha1 = MessageDigest.getInstance("SHA-1")
-            .digest(packageMetadata.stockSigningCertificate().encoded)
-            .joinToString("") { "%02x".format(it) }
+        val certificateSha1 = packageMetadata.stockSigningCertificate().digest("SHA-1")
+            .toHexString()
 
         document("AndroidManifest.xml").use { document ->
             document.putApplicationMetaData("$GMS_CORE_PACKAGE_NAME.SPOOFED_PACKAGE_SIGNATURE", certificateSha1)

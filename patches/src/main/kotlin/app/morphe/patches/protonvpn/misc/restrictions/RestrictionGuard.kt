@@ -20,12 +20,10 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.protonvpn.misc.anchors.vpnUserType
+import app.morphe.patches.shared.misc.smali.argumentRegisters
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val LOCAL_USER_SETTINGS = "Lcom/protonvpn/android/settings/data/LocalUserSettings;"
@@ -47,12 +45,6 @@ internal fun restrictionGuardFingerprint(settingGetter: String): Fingerprint {
                 method.parameterTypes.any { it.toString() == vpnUser }
         },
     )
-}
-
-private fun Instruction.argumentRegisters() = when (this) {
-    is RegisterRangeInstruction -> List(registerCount) { startRegister + it }
-    is FiveRegisterInstruction -> listOf(registerC, registerD, registerE, registerF, registerG).take(registerCount)
-    else -> throw PatchException("$opcode is not an invoke")
 }
 
 private fun MethodReference.argumentSlotTypes() = (listOf(definingClass) + parameterTypes.map { it.toString() })

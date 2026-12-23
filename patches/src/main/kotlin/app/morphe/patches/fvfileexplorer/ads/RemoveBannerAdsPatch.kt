@@ -10,6 +10,7 @@ package app.morphe.patches.fvfileexplorer.ads
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val VIEW_GONE = 8
 
@@ -18,6 +19,7 @@ val removeBannerAdsPatch = patch(
     name = "Remove banner ads",
     description = "Removes banner ads from the home screen and archive viewer.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.FV_FILE_EXPLORER)
 
     execute {

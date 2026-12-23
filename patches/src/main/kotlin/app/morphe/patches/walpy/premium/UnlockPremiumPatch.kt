@@ -10,12 +10,14 @@ package app.morphe.patches.walpy.premium
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks unlimited favorites, featured topics, filters and history.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.WALPY)
 
     execute {

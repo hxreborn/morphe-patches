@@ -7,9 +7,12 @@
  */
 package app.morphe.patches.moviebox.misc.background
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.moviebox.misc.playback.playbackPatch
+import app.morphe.patches.moviebox.misc.settings.markPatchApplied
+import app.morphe.patches.moviebox.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.ijiami.editIjiamiPayload
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
@@ -27,16 +30,18 @@ private val STOPPED_WORKERS = listOf(
 )
 
 @Suppress("unused")
-val reduceBackgroundActivityPatch = patch(
+val reduceBackgroundActivityPatch: Patch = patch(
     name = "Reduce background activity",
     description = "Stops the push poller, the network report and the notification refresh service from " +
         "waking MovieBox in the background. Downloads keep running.",
 ) {
     compatibleWith(AppCompatibilities.MOVIEBOX)
-    dependsOn(playbackPatch)
+    dependsOn(playbackPatch, patchesSettingsPatch)
     availability(requireArm64StandardInstall)
 
     execute {
+        markPatchApplied(reduceBackgroundActivityPatch)
+
         editIjiamiPayload {
             method(PUSH_WORKER_SCHEDULER, "a").returnEarly()
             method(NETWORK_REPORT_SCHEDULER, "a").returnEarly()

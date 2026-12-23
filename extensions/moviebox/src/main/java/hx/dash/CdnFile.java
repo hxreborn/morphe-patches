@@ -33,11 +33,11 @@ import hx.util.Tasks;
 
 public final class CdnFile {
 
+    public static final int WEBSITE_PARALLEL_READS = 8;
+
     private static final int CHUNK_READ_TIMEOUT_MS = 5000;
 
     private static final int WEBSITE_READ_CHUNK_BYTES = 1024 * 1024;
-
-    private static final int WEBSITE_PARALLEL_READS = 8;
 
     public final long length;
 
@@ -55,8 +55,10 @@ public final class CdnFile {
 
     private final int parallelReads;
 
+    private final ConnectionLimit limit;
+
     private CdnFile(String url, CdnCookies cookies, String referer, long start, byte[] firstChunk, long length,
-            int readChunkBytes, int parallelReads) {
+            int readChunkBytes, int parallelReads, ConnectionLimit limit) {
         this.url = url;
         this.cookies = cookies;
         this.referer = referer;
@@ -65,19 +67,20 @@ public final class CdnFile {
         this.length = length;
         this.readChunkBytes = readChunkBytes;
         this.parallelReads = parallelReads;
+        this.limit = limit;
     }
 
     public static CdnFile open(String url, long start, CdnCookies cookies, String referer) throws IOException {
-        return open(url, start, cookies, referer, DashFile.PACED_READ_CHUNK_BYTES, DashFile.PACED_PARALLEL_READS);
+        return open(url, start, cookies, referer, DashFile.PACED_READ_CHUNK_BYTES, DashFile.PACED_PARALLEL_READS, null);
     }
 
-    public static CdnFile openWebsiteFile(String url, long start, CdnCookies cookies, String referer)
-            throws IOException {
-        return open(url, start, cookies, referer, WEBSITE_READ_CHUNK_BYTES, WEBSITE_PARALLEL_READS);
+    public static CdnFile openWebsiteFile(String url, long start, CdnCookies cookies, String referer,
+            ConnectionLimit limit) throws IOException {
+        return open(url, start, cookies, referer, WEBSITE_READ_CHUNK_BYTES, WEBSITE_PARALLEL_READS, limit);
     }
 
     private static CdnFile open(String url, long start, CdnCookies cookies, String referer, int readChunkBytes,
-            int parallelReads) throws IOException {
+            int parallelReads, ConnectionLimit limit) throws IOException {
         long end = start + DashFile.PACED_READ_CHUNK_BYTES - 1;
         return CdnClient.withRetries(() -> {
             HttpURLConnection connection = CdnClient.connect(url, "bytes=" + start + "-" + end, cookies, referer, null,
@@ -86,7 +89,8 @@ public final class CdnFile {
                 long length = totalLength(connection, url);
                 byte[] firstChunk = new byte[(int) (Math.min(end, length - 1) - start + 1)];
                 DashFile.readFully(in, firstChunk, url);
-                return new CdnFile(url, cookies, referer, start, firstChunk, length, readChunkBytes, parallelReads);
+                return new CdnFile(url, cookies, referer, start, firstChunk, length, readChunkBytes, parallelReads,
+                        limit);
             }
         });
     }
@@ -95,26 +99,54 @@ public final class CdnFile {
         int firstCount = (int) Math.min(this.firstChunk.length, end - this.start + 1);
         out.write(this.firstChunk, 0, firstCount);
         long next = this.start + firstCount;
-        if (next > end) {
-            return;
+        int connections = (this.limit != null) ? this.limit.current() : this.parallelReads;
+        if (connections > this.parallelReads) {
+            next = copy(out, next, end, connections);
+            if (next > end) {
+                return;
+            }
+            CdnClient.pauseBeforeRetry();
         }
-        ExecutorService pool = Executors.newFixedThreadPool(this.parallelReads);
+        copy(out, next, end, this.parallelReads);
+    }
+
+    private long copy(OutputStream out, long from, long end, int connections) throws IOException {
+        if (from > end) {
+            return from;
+        }
+        boolean raised = connections > this.parallelReads;
+        int chunkBytes = this.parallelReads * this.readChunkBytes / connections;
+        long next = from;
+        long written = from;
+        ExecutorService pool = Executors.newFixedThreadPool(connections);
         ReadGroup reads = new ReadGroup();
         ArrayDeque<Future<byte[]>> pending = new ArrayDeque<>();
         try {
-            while (next <= end || !pending.isEmpty()) {
-                while (pending.size() < this.parallelReads && next <= end) {
-                    long from = next;
-                    long to = Math.min(end, from + this.readChunkBytes - 1);
-                    pending.add(pool.submit(() -> CdnClient.withRetries(() -> read(from, to, reads))));
-                    next = to + 1;
+            while (written <= end) {
+                while (pending.size() < connections && next <= end) {
+                    long first = next;
+                    long last = Math.min(end, first + chunkBytes - 1);
+                    pending.add(pool.submit(() -> CdnClient.withRetries(() -> read(first, last, reads), raised)));
+                    next = last + 1;
                 }
-                out.write(Tasks.await(pending.poll()));
+                byte[] chunk;
+                try {
+                    chunk = Tasks.await(pending.poll());
+                } catch (IOException ex) {
+                    if (!raised || Thread.currentThread().isInterrupted()) {
+                        throw ex;
+                    }
+                    this.limit.lower(connections, ex);
+                    break;
+                }
+                out.write(chunk);
+                written += chunk.length;
             }
         } finally {
             reads.close();
             pool.shutdownNow();
         }
+        return written;
     }
 
     private byte[] read(long from, long to, ReadGroup reads) throws IOException {

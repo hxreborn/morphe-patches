@@ -51,6 +51,10 @@ public final class DocumentRequest extends Fragment {
         start(activity, openIntent(mimeType), receiver);
     }
 
+    public static void openTree(Activity activity, DocumentReceiver receiver) {
+        start(activity, openTreeIntent(), receiver);
+    }
+
     static Intent createIntent(String mimeType, String fileName) {
         return new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
             .setType(mimeType)
@@ -59,6 +63,11 @@ public final class DocumentRequest extends Fragment {
 
     static Intent openIntent(String mimeType) {
         return new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(mimeType);
+    }
+
+    static Intent openTreeIntent() {
+        return new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
+                | Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
     }
 
     private static void start(Activity activity, Intent intent, DocumentReceiver receiver) {

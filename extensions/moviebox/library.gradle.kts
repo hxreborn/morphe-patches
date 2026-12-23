@@ -4,6 +4,10 @@ val okhttpVersion = catalog.findVersion("okhttp").get().requiredVersion
 extra["extensionCheckstyleSources"] = files("src/main/java", "src/test/java")
 
 dependencies {
+    add("compileOnly", project(":extensions:shared"))
+    add("compileOnly", catalog.findLibrary("morphe-extensions-library").get())
+    add("testImplementation", project(":extensions:shared"))
+    add("testImplementation", catalog.findLibrary("morphe-extensions-library").get())
     add("testImplementation", testFixtures(project(":extensions:shared")))
     add("testImplementation", catalog.findLibrary("assertj-core").get())
     add("testImplementation", "com.squareup.okhttp3:okhttp-jvm:$okhttpVersion")

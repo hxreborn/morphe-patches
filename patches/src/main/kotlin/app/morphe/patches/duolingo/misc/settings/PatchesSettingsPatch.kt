@@ -25,6 +25,7 @@ import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -33,6 +34,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstructio
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.logging.Logger
@@ -80,12 +82,28 @@ private fun MutableMethod.lastInstructionWriting(callIndex: Int, register: Int) 
         it.opcode.setsRegister() && (it as? OneRegisterInstruction)?.registerA == register
     } ?: throw PatchException("No write to v$register before the call at $callIndex in $name")
 
+private fun MutableMethod.lazyStaticField(callIndex: Int, register: Int): FieldReference {
+    fun lastFieldBeforeCall(filter: Instruction.() -> Boolean) =
+        getInstruction(indexOfFirstInstructionReversedOrThrow(callIndex - 1, filter)).getReference<FieldReference>()!!
+
+    val loadedField = lastFieldBeforeCall {
+        opcode == Opcode.SGET_OBJECT && (this as OneRegisterInstruction).registerA == register
+    }
+    val storedField = lastFieldBeforeCall { opcode == Opcode.SPUT_OBJECT }
+    if (loadedField != storedField) {
+        throw PatchException("v$register loads $loadedField but the last stored static is $storedField in $name")
+    }
+    return loadedField
+}
+
 private fun MutableMethod.argumentWrittenBefore(callIndex: Int, register: Int): String {
     val write = lastInstructionWriting(callIndex, register)
     return when {
         write is NarrowLiteralInstruction -> "const v%d, ${write.narrowLiteral}"
         write.opcode == Opcode.SGET_OBJECT ->
             "sget-object v%d, ${descriptor((write as ReferenceInstruction).reference as FieldReference)}"
+        write.opcode == Opcode.MOVE_OBJECT ->
+            "sget-object v%d, ${descriptor(lazyStaticField(callIndex, (write as TwoRegisterInstruction).registerB))}"
         else -> throw PatchException("Unsupported argument write ${write.opcode} to v$register in $name")
     }
 }

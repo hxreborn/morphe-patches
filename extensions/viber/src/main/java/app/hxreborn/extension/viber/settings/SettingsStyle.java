@@ -20,10 +20,17 @@
  */
 package app.hxreborn.extension.viber.settings;
 
+import android.annotation.SuppressLint;
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.util.TypedValue;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ListView;
 import android.widget.TextView;
 
 final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
@@ -54,6 +61,26 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
         return 0;
     }
 
+    static int lightDialogTheme() {
+        return 0;
+    }
+
+    static int darknightDialogTheme() {
+        return 0;
+    }
+
+    static int dialogTitleAppearance() {
+        return 0;
+    }
+
+    static int dialogBodyAppearance() {
+        return 0;
+    }
+
+    static int dialogItemColorAttribute() {
+        return 0;
+    }
+
     static int mainBackgroundAttribute() {
         return 0;
     }
@@ -76,6 +103,63 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
 
     static int theme() {
         return isDarknightTheme() ? darknightTheme() : lightTheme();
+    }
+
+    @Override
+    public int dialogTheme() {
+        return this.dark ? darknightDialogTheme() : lightDialogTheme();
+    }
+
+    @Override
+    public boolean usesHostDialogs() {
+        return true;
+    }
+
+    @Override
+    public void styleDialog(AlertDialog dialog) {
+        TextView headline = dialog.findViewById(systemId("alertTitle"));
+        if (headline != null) {
+            headline.setTextAppearance(dialogTitleAppearance());
+        }
+        TextView body = dialog.findViewById(android.R.id.message);
+        if (body != null) {
+            body.setTextAppearance(dialogBodyAppearance());
+        }
+        ListView list = dialog.getListView();
+        if (list != null) {
+            int itemColor = color(dialog.getContext(), dialogItemColorAttribute());
+            for (int index = 0; index < list.getChildCount(); index++) {
+                colorItem(list.getChildAt(index), itemColor);
+            }
+            list.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener() {
+                @Override
+                public void onChildViewAdded(View parent, View child) {
+                    colorItem(child, itemColor);
+                }
+
+                @Override
+                public void onChildViewRemoved(View parent, View child) {
+                }
+            });
+        }
+        for (int which : new int[] { AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE,
+                AlertDialog.BUTTON_NEUTRAL }) {
+            Button action = dialog.getButton(which);
+            if (action != null) {
+                action.setAllCaps(false);
+            }
+        }
+    }
+
+    private static void colorItem(View child, int color) {
+        if (child instanceof TextView item) {
+            item.setTextColor(color);
+        }
+    }
+
+    @SuppressLint("DiscouragedApi")
+    private static int systemId(String name) {
+        return Resources.getSystem().getIdentifier(name, "id", "android");
     }
 
     private static int color(Context context, int attribute) {

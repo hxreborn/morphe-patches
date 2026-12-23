@@ -19,7 +19,6 @@ private const val ARM64_ABI = "arm64-v8a"
 private const val IL2CPP_LIBRARY_NAME = "libil2cpp.so"
 private const val IL2CPP_METADATA = "assets/bin/Data/Managed/Metadata/global-metadata.dat"
 private const val CONSTRUCTOR = ".ctor"
-private const val METHOD_SEARCH_BYTES = 0x1000
 
 internal const val GAME_ASSEMBLY = "Assembly-CSharp.dll"
 
@@ -56,10 +55,18 @@ internal class Il2CppAssemblyEditor(
     }
 
     fun patternOffsetInMethod(methodOffset: Int, pattern: MaskedPattern): Int =
-        (methodOffset until minOf(methodOffset + METHOD_SEARCH_BYTES, libraryBytes.size) step Arm64.INSTRUCTION_BYTES)
-            .firstOrNull { pattern.matchesAt(libraryBytes, it) }
+        firstOffsetInMethod(methodOffset) { pattern.matchesAt(libraryBytes, it) }
             ?: throw PatchException(
-                "${pattern.name} is not in the first $METHOD_SEARCH_BYTES bytes of the method at 0x${methodOffset.toString(16)}",
+                "${pattern.name} is not in the method at 0x${methodOffset.toString(16)}",
+            )
+
+    fun callOffsetInMethod(methodOffset: Int, callee: Int): Int =
+        firstOffsetInMethod(methodOffset) {
+            val instruction = readInstruction(it)
+            Arm64.isBranchLink(instruction) && Arm64.branchLinkTarget(instruction, it) == callee
+        }
+            ?: throw PatchException(
+                "The method at 0x${methodOffset.toString(16)} does not call the one at 0x${callee.toString(16)}",
             )
 
     fun unusedMethodBody(type: Int, name: String, instructionCount: Int): Int {
@@ -88,6 +95,12 @@ internal class Il2CppAssemblyEditor(
     }
 
     fun branch(from: Int, to: Int) = Arm64.branch((to - from) / Arm64.INSTRUCTION_BYTES)
+
+    fun call(from: Int, to: Int) = Arm64.branchLink((to - from) / Arm64.INSTRUCTION_BYTES)
+
+    private fun firstOffsetInMethod(methodOffset: Int, predicate: (Int) -> Boolean): Int? =
+        (methodOffset until methodOffset + library.bodyBytes(methodOffset) step Arm64.INSTRUCTION_BYTES)
+            .firstOrNull(predicate)
 
     private fun singleMethodOffset(type: Int, description: String, predicate: (Il2CppMethod) -> Boolean): Int {
         val matches = metadata.methods(type).filter(predicate)

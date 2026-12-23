@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val ENTITLEMENT_ID = "subscribed"
 private const val ENTITLEMENT_CLASS = "Lcom/superwall/sdk/models/entitlements/Entitlement;"
@@ -23,7 +24,7 @@ val unlockPremiumPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.ALOA)
 
-    dependsOn(removePairipProtectionPatch)
+    dependsOn(removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         SetSubscriptionStatusFingerprint.method.addInstructions(

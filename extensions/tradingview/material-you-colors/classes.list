@@ -1,0 +1,6 @@
+app/hxreborn/extension/tradingview/theme/ChartFrameStyle
+app/hxreborn/extension/tradingview/theme/ColorLoaderCallbacks
+app/hxreborn/extension/tradingview/theme/HostColorMapper
+app/hxreborn/extension/tradingview/theme/HostColorTable
+app/hxreborn/extension/tradingview/theme/MaterialYouColors
+app/hxreborn/extension/tradingview/theme/ToneRamp

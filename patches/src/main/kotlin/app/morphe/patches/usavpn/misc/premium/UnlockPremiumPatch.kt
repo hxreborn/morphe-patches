@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.usavpn.misc.pairip.restoreVirtualizedMethodsPatch
 
 @Suppress("unused")
@@ -20,7 +21,7 @@ val unlockPremiumPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.USA_VPN, AppCompatibilities.VPN_INDIA)
 
-    dependsOn(removePairipProtectionPatch, restoreVirtualizedMethodsPatch)
+    dependsOn(removePairipProtectionPatch, restoreVirtualizedMethodsPatch, spoofCertificateHeaderPatch)
 
     execute {
         SubscriptionStatusFingerprint.method.returnEarly(1)

@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private val accountBeans = setOf(
@@ -38,6 +39,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks full-length playback and VIP titles, and removes region blocks.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.MOVIEBOX_TV)
 
     execute {

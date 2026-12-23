@@ -7,7 +7,7 @@
  */
 package app.morphe.patches.deepseek.chat.quota
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
@@ -28,7 +28,7 @@ val liftEditAndRegenerateLimitsPatch: Patch = patch(
 
     execute {
         markPatchApplied("liftEditAndRegenerateLimits", liftEditAndRegenerateLimitsPatch)
-        MessageVersionCountFingerprint.method.addInstructionsWithLabels(
+        MessageVersionCountFingerprint.method.addInstructions(
             0,
             """
                 invoke-static {}, $MESSAGE_LIMITS_CLASS->liftEditAndRegenerateLimits()Z

@@ -12,6 +12,8 @@ package app.morphe.patches.protonvpn.misc.splittunneling
 
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.protonvpn.misc.restrictions.TvSetting
+import app.morphe.patches.protonvpn.misc.restrictions.unlockTvSetting
 import app.morphe.patches.protonvpn.misc.restrictions.unlockUserSetting
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -32,5 +34,6 @@ val unlockSplitTunnelingPatch: Patch = patch(
             SplitTunnelingViewStateFingerprint,
             splitTunnelingRestrictionFingerprint(),
         )
+        unlockTvSetting(TvSetting.SPLIT_TUNNELING)
     }
 }

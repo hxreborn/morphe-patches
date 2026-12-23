@@ -15,6 +15,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.iiec.misc.fix.signature.bypassSignatureCheckPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.ads.removeMobileAdsInitProviderPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 
 private const val MOBILE_ADS_CLASS = "Lcom/google/android/gms/ads/MobileAds;"
@@ -26,7 +27,7 @@ val unlockPremiumPatch = patch(
 ) {
     compatibleWith(*AppCompatibilities.IIEC_APPS)
 
-    dependsOn(bypassSignatureCheckPatch, removeMobileAdsInitProviderPatch)
+    dependsOn(bypassSignatureCheckPatch, removeMobileAdsInitProviderPatch, spoofCertificateHeaderPatch)
 
     execute {
         EditorNavigationFingerprint.match()

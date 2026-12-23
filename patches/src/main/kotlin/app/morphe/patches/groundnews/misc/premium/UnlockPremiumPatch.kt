@@ -10,6 +10,7 @@ package app.morphe.patches.groundnews.misc.premium
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val UNLIMITED_FEATURE_LIMIT = -1
 private const val VANTAGE_SUBSCRIPTION_STATUS = "vantage"
@@ -19,6 +20,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks premium features.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.GROUND_NEWS)
 
     execute {

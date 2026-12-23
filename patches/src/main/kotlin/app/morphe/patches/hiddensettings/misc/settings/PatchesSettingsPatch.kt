@@ -7,7 +7,7 @@
  */
 package app.morphe.patches.hiddensettings.misc.settings
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
@@ -83,7 +83,7 @@ private fun interceptPatchesRowLink() {
     val cast = match.instructionMatches.last().index
     match.method.apply {
         val activity = getInstruction<OneRegisterInstruction>(cast).registerA
-        addInstructionsWithLabels(
+        addInstructions(
             cast + 1,
             """
                 invoke-static { v$activity, p1 }, $OPEN_PATCHES_MENU

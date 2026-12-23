@@ -13,6 +13,8 @@ import com.android.tools.smali.dexlib2.AccessFlags
 
 internal const val CHAT_BACKUP_CLASS = "Lapp/hxreborn/extension/viber/chatbackup/ChatBackup;"
 
+internal const val AUTO_BACKUP_CLASS = "Lapp/hxreborn/extension/viber/chatbackup/AutoBackup;"
+
 private const val SETTINGS_ACTIVITY_CLASS = "Lapp/hxreborn/extension/viber/settings/PatchesSettingsActivity;"
 
 internal object StartBackupStubFingerprint : Fingerprint(
@@ -28,6 +30,16 @@ internal object StartRestoreStubFingerprint : Fingerprint(
 internal object BackUpChatsStubFingerprint : Fingerprint(
     definingClass = SETTINGS_ACTIVITY_CLASS,
     name = "backUpChats",
+)
+
+internal object ChooseBackupFolderStubFingerprint : Fingerprint(
+    definingClass = SETTINGS_ACTIVITY_CLASS,
+    name = "chooseBackupFolder",
+)
+
+internal object BackupFolderUsageStubFingerprint : Fingerprint(
+    definingClass = SETTINGS_ACTIVITY_CLASS,
+    name = "backupFolderUsage",
 )
 
 internal object RestoreChatsStubFingerprint : Fingerprint(

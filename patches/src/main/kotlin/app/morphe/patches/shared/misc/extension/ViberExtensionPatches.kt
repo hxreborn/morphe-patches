@@ -72,6 +72,11 @@ internal val viberUnfiledChatsExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/viber-unfiled-chats.mpe")
 }
 
+internal val viberHideFolderedGroupsExtensionPatch = patch {
+    dependsOn(viberSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/viber-hide-foldered-groups.mpe")
+}
+
 internal val viberIgnoreAccentsInContactSearchExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/viber-ignore-accents-in-contact-search.mpe")

@@ -4,6 +4,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.util.findElementByAttributeValueOrThrow
 
 @Suppress("unused")
@@ -11,6 +12,7 @@ val removeAdsPatch = patch(
     name = "Remove ads",
     description = "Removes ads.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.VIDEO_MP3_CONVERTER)
 
     execute {

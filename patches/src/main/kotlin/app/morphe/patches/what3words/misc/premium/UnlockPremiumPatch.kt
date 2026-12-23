@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val FREE_PLAN = "FREE"
 private const val PRO_PLAN = "PRO_ANNUAL"
@@ -23,6 +24,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks Live Scan, photo import and navigation. Chat and Voice AI are not included.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.WHAT3WORDS)
 
     execute {

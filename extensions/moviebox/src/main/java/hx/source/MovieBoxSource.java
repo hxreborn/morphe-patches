@@ -30,7 +30,9 @@ import android.os.SystemClock;
 import android.util.Log;
 import hx.dash.CdnCookies;
 import hx.dash.CdnFile;
+import hx.dash.ConnectionLimit;
 import hx.dash.DashFile;
+import hx.downloads.DownloadConnections;
 import hx.gateway.PlayInfoLookup;
 import hx.loopback.DashFileSource;
 import hx.loopback.DashServer;
@@ -56,6 +58,8 @@ public final class MovieBoxSource implements DashFileSource {
     private final DirectFiles directFiles;
 
     private final PlayInfoLookup replacementLookup;
+
+    private final ConnectionLimit downloadLimit = new ConnectionLimit(DownloadConnections::read);
 
     private final Map<String, SignedResource> resources = new LruMap<>(RESOURCE_RETENTION);
 
@@ -96,6 +100,14 @@ public final class MovieBoxSource implements DashFileSource {
         if (matchesOrigin(label, origin, originSize)) {
             return null;
         }
+        if (DirectFiles.isPreview(signed.manifestUrl)) {
+            redirectToDirectFile(label, subjectId, resourceId, origin);
+            if (!isEpisodeLink(origin)) {
+                throw new DashServer.UnavailableException(label + ": only a preview and no direct file");
+            }
+            Log.i(Logs.TAG, label + ": redirect to origin, the DASH stream is a preview");
+            return null;
+        }
         if (isHandedOff(label, subjectId, signed, resourceId, origin, fromStart)) {
             throw new DashServer.UnavailableException(label + ": DASH on " + Uri.parse(signed.manifestUrl).getHost()
                     + ", leaving the download to the app's direct file");
@@ -104,7 +116,7 @@ public final class MovieBoxSource implements DashFileSource {
     }
 
     @Override
-    public CdnFile openCdnFile(String subjectId, int season, int episode, String fileName, long start)
+    public CdnFile openCdnFile(String subjectId, int season, int episode, String fileName, long start, boolean download)
             throws IOException {
         WebsiteFile websiteFile = this.directFiles.lookUpWebsiteFile(subjectId, season, episode, fileName);
         if (websiteFile != null) {
@@ -112,7 +124,8 @@ public final class MovieBoxSource implements DashFileSource {
                 Log.i(Logs.TAG, "website CDN " + SignedResource.key(subjectId, season, episode) + " " + fileName
                         + " on " + Uri.parse(websiteFile.url).getHost());
             }
-            return CdnFile.openWebsiteFile(websiteFile.url, start, WithoutCookies.INSTANCE, websiteFile.referer);
+            return CdnFile.openWebsiteFile(websiteFile.url, start, WithoutCookies.INSTANCE, websiteFile.referer,
+                    download ? this.downloadLimit : null);
         }
         if (fileName.endsWith(".mp4")) {
             throw new IOException(
@@ -182,9 +195,12 @@ public final class MovieBoxSource implements DashFileSource {
         return false;
     }
 
+    private static boolean isEpisodeLink(String origin) {
+        return origin != null && !origin.contains(Endpoints.UPGRADE_NOTICE_PATH);
+    }
+
     private boolean matchesOrigin(String label, String origin, long originSize) {
-        if (origin == null || origin.contains(Endpoints.UPGRADE_NOTICE_PATH) || originSize <= 0
-                || originLength(origin) != originSize) {
+        if (!isEpisodeLink(origin) || originSize <= 0 || originLength(origin) != originSize) {
             return false;
         }
         Log.i(Logs.TAG, label + ": redirect to origin, size " + originSize + " matches");

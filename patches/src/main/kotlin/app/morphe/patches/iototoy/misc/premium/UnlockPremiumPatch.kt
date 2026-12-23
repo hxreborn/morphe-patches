@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -18,7 +19,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks premium blocks, diagrams over 25 blocks and runs longer than 15 minutes. Removes ads.",
 ) {
     compatibleWith(AppCompatibilities.IOTOTOY)
-    dependsOn(removePairipProtectionPatch)
+    dependsOn(removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         IsProductPurchasedFingerprint.method.returnEarly(true)

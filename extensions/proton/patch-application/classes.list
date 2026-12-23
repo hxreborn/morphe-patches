@@ -1,3 +1,5 @@
 app/hxreborn/extension/proton/settings/PatchApplication
+app/hxreborn/extension/protonmail/settings/AccountsPage
 app/hxreborn/extension/protonmail/settings/MailSettings
 app/hxreborn/extension/protonmail/layout/SidebarEntries
+app/hxreborn/extension/protonmail/listposition/ListPosition

@@ -84,6 +84,8 @@ public final class AccountBridge {
                 return snapshot(store, accounts);
             case "allocate":
                 return accounts.allocate(arguments.getString("asin"), now);
+            case "allocateImport":
+                return accounts.allocateImport(arguments.getJSONArray("asins"), now);
             case "mergeOverviews":
                 final JSONObject merged = accounts.mergeOverviews(arguments.getJSONObject("responses"), now);
                 if (arguments.getBoolean("commit")) {
@@ -109,6 +111,9 @@ public final class AccountBridge {
             case "applyAddResult":
                 accounts.applyAddResult(arguments.getString("asin"), arguments.getString("accountId"),
                         arguments.getBoolean("ok"), arguments.optString("errorType", ""));
+                break;
+            case "applyImport":
+                accounts.applyImport(arguments.getJSONArray("asins"), arguments.getString("accountId"));
                 break;
             case "applyReject":
                 accounts.applyReject(arguments.getString("accountId"), arguments.getInt("status"), now);

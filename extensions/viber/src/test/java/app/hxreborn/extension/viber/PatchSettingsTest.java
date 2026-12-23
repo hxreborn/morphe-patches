@@ -170,6 +170,24 @@ public class PatchSettingsTest {
         Assert.assertEquals(SNOOZE_END_TIME, PatchSettings.snoozeEndTime(SNOOZE_END_TIME));
     }
 
+    @Test
+    public void playReactionSoundWithoutAppliedPatch() {
+        Assert.assertFalse(PatchSettings.muteReactionSound());
+    }
+
+    @Test
+    @Config(shadows = AppliedMuteReactionSound.class)
+    public void muteReactionSoundWithAppliedPatch() {
+        Assert.assertTrue(PatchSettings.muteReactionSound());
+    }
+
+    @Test
+    @Config(shadows = AppliedMuteReactionSound.class)
+    public void playReactionSoundWithDisabledPatch() {
+        PatchSettings.setEnabled(PatchSetting.MUTE_REACTION_SOUND.key, false);
+        Assert.assertFalse(PatchSettings.muteReactionSound());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static class AppliedTypingBanner {
@@ -187,6 +205,17 @@ public class PatchSettingsTest {
 
         @Implementation
         protected static boolean snoozeChatsForever() {
+            return true;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static class AppliedMuteReactionSound {
+
+        @Implementation
+        protected static boolean muteReactionSound() {
             return true;
         }
 

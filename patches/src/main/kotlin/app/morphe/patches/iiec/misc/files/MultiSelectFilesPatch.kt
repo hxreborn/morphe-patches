@@ -9,7 +9,6 @@ package app.morphe.patches.iiec.misc.files
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -98,7 +97,7 @@ val multiSelectFilesPatch = patch(
             )
         }
 
-        FilePickerMenuFingerprint.method.addInstructionsWithLabels(
+        FilePickerMenuFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p0, p1 }, $EXTENSION_CLASS->addSelectionActions(Landroid/app/Activity;Landroid/view/Menu;)Z
@@ -109,7 +108,7 @@ val multiSelectFilesPatch = patch(
             ExternalLabel("host_menu", FilePickerMenuFingerprint.method.getInstruction(0)),
         )
 
-        FilePickerBackFingerprint.method.addInstructionsWithLabels(
+        FilePickerBackFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p0 }, $EXTENSION_CLASS->clearSelection(Landroid/app/Activity;)Z

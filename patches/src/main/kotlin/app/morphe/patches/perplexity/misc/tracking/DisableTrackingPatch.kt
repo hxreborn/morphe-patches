@@ -18,6 +18,7 @@ import app.morphe.patches.shared.misc.analytics.SingularInitFingerprint
 import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.putApplicationMetaData
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -42,6 +43,7 @@ val disableTrackingPatch = patch(
         disableAnalyticsCollectionPatch,
         disableCrashlyticsCollectionPatch,
         disableFirebaseSessionsAndPerformancePatch,
+        spoofCertificateHeaderPatch,
     )
 
     execute {

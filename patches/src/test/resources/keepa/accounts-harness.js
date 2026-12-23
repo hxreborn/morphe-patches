@@ -19,6 +19,8 @@
  * this code.
  */
 const assert = require("node:assert/strict");
+const logged = [];
+console.error = (...args) => logged.push(args.map(String).join(" "));
 const fs = require("node:fs");
 
 const runtime = fs.readFileSync(process.argv[2], "utf8");
@@ -35,12 +37,24 @@ const store = {
 const bridgeCalls = [];
 const allocations = [];
 let bridgeFailure = null;
+let countsTrackings = false;
+let noSpaceRefusal = "full";
 let snapshot = () => ({ ...store, pending: store.pending ? JSON.parse(store.pending) : null, summary: "3 accounts", limitTotal: 600 });
 const bridge = (method, json) => {
   const args = json ? JSON.parse(json) : null;
   bridgeCalls.push([method, args]);
   if (bridgeFailure) return JSON.stringify({ error: bridgeFailure });
   if (method === "allocate") return JSON.stringify({ value: allocations.shift() || "" });
+  if (method === "allocateImport") {
+    const account = store.accounts.accounts.find(a => a.state === "ok" && a.tracked < a.limit);
+    return JSON.stringify({ value: { accountId: account ? account.id : "", refused: account ? "" : noSpaceRefusal, asins: account ? args.asins.slice(0, account.limit - account.tracked) : [] } });
+  }
+  if (method === "applyImport")
+    store.accounts.accounts.find(a => a.id === args.accountId).tracked += args.asins.length;
+  if (method === "applyAddResult" && countsTrackings) {
+    const account = store.accounts.accounts.find(a => a.id === args.accountId);
+    account.tracked = args.ok ? account.tracked + 1 : account.limit;
+  }
   if (method === "mergeOverviews") return JSON.stringify({ value: { merged: args.responses, commit: args.commit } });
   if (method === "applyReject") store.accounts.accounts.find(a => a.id === args.accountId).state = args.status === 401 ? "invalid" : "throttled";
   if (method === "setPrimary") store.accounts.primaryId = args.id;
@@ -96,6 +110,8 @@ class NetworkService {
     hxAccountsRuntime.attach(this, e.WQX, e);
     this.reconnect(true);
   }
+  handleAppResume() { this.resumed = (this.resumed || 0) + 1; this.isAppInForeground = true; }
+  handleAppSuspend() { this.isAppInForeground = false; }
   reconnect() { this.connectedAs = this.storageService.getSettings().token[0]; }
   ngOnDestroy() { this.destroyed = true; }
   flushAllRequests() { this.flushed = true; }
@@ -105,7 +121,8 @@ class NetworkService {
     const r = hxAccountsRuntime.route(this, m);
     if (r) return r;
     const reply = replies.get(this.connectedAs + ":" + m.path + ":" + m.type);
-    return reply ? reply(m) : Promise.reject(new (hxRequire("./src/app/services/network/web-socket-reject-reason.ts").V)({ status: 400 }));
+    const answer = reply ? reply(m) : Promise.reject(new (hxRequire("./src/app/services/network/web-socket-reject-reason.ts").V)({ status: 400 }));
+    return { then: (resolve, reject) => answer.then(resolve, reject) };
   }
 }
 return { hx: hxAccountsRuntime, NetworkService };`)(hxRequire, core, java, android, replies, navigation, sockets);
@@ -251,5 +268,157 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
   hx.applyPending();
   assert.equal(hx.onReset(), false, "a single-account logout keeps stock behaviour");
   assert.deepEqual(store.accounts.accounts, [], "the logged-out only account is removed from the store");
+  countsTrackings = true;
+  const twoAccounts = (limitA, limitB) => {
+    store.accounts = { primaryId: "a", allocation: "auto", accounts: [
+      { id: "a", username: "alice", token: token("a"), state: "ok", limit: limitA, tracked: 0 },
+      { id: "b", username: "bob", token: token("b"), state: "ok", limit: limitB, tracked: 0 },
+    ] };
+    store.owners = {};
+    primary.storageService.settings = { token: token("a"), accountType: 2, username: "alice", pushToken: "fcm" };
+    primary.connectedAs = "a";
+    hx.applyPending();
+    bridgeCalls.length = 0;
+  };
+  const batches = [];
+  const accepts = id => m => {
+    batches.push([id, m.trackingRequest.asinList.join(), m.trackingRequest.ttl]);
+    return Promise.resolve({ status: 200, trackings: m.trackingRequest.asinList.map(asin => ({ asin })) });
+  };
+  const fails = data => () => Promise.reject(new WebSocketRejectReason(data));
+  const limitReached = { status: 200, error: { type: "maxTrackingReached" } };
+  const importing = (a, b) => {
+    batches.length = 0;
+    replies.set("a:track:listImport", a);
+    replies.set("b:track:listImport", b);
+    return primary.request(message("track", "listImport", { trackingRequest: { asinList: ["P1", "P2", "P3", "P4", "P5"], ttl: 7 } }));
+  };
+  const asinsOf = reply => reply.trackings.map(tracking => tracking.asin).join();
+
+  twoAccounts(2, 200);
+  let imported = await importing(accepts("a"), accepts("b"));
+  assert.deepEqual(batches, [["a", "P1,P2", 7], ["b", "P3,P4,P5", 7]], "an import is split by the free space of each account");
+  assert.equal(asinsOf(imported), "P1,P2,P3,P4,P5");
+  assert.equal(imported.hxRefused, "");
+  assert.deepEqual(calls("applyImport"), [{ accountId: "a", asins: ["P1", "P2"] }, { accountId: "b", asins: ["P3", "P4", "P5"] }], "each batch is recorded in one call");
+
+  twoAccounts(200, 200);
+  imported = await importing(fails(limitReached), accepts("b"));
+  assert.deepEqual(batches, [["b", "P1,P2,P3,P4,P5", 7]], "a full account hands the import to the next one");
+  assert.equal(imported.hxRefused, "");
+
+  const rejectsWith = (id, error, fitting) => m => {
+    batches.push([id, m.trackingRequest.asinList.join(), m.trackingRequest.ttl]);
+    return Promise.reject(new WebSocketRejectReason({ status: 200, error, trackings: fitting.map(asin => ({ asin })) }));
+  };
+  const ownership = () => calls("applyImport").flatMap(j => j.asins.map(asin => j.accountId + ":" + asin));
+
+  twoAccounts(200, 200);
+  imported = await importing(rejectsWith("a", limitReached.error, ["P1", "P2"]), accepts("b"));
+  assert.deepEqual(batches, [["a", "P1,P2,P3,P4,P5", 7], ["b", "P3,P4,P5", 7]], "products already added are not sent again");
+  assert.deepEqual(ownership(), ["a:P1", "a:P2", "b:P3", "b:P4", "b:P5"], "a partly filled account keeps what fitted");
+  assert.equal(asinsOf(imported), "P1,P2,P3,P4,P5");
+  assert.equal(imported.hxRefused, "");
+
+  twoAccounts(3, 200);
+  let rejected = false;
+  const unknownOnce = m => {
+    if (rejected) return accepts("a")(m);
+    rejected = true;
+    return rejectsWith("a", { type: "productNotKnown", details: "P2" }, ["P1", "P3"])(m);
+  };
+  imported = await importing(unknownOnce, accepts("b"));
+  assert.deepEqual(batches, [["a", "P1,P2,P3", 7], ["a", "P4", 7], ["b", "P5", 7]], "an unknown product does not stop the import");
+  assert.deepEqual(ownership(), ["a:P1", "a:P3", "a:P4", "b:P5"]);
+  assert.equal(imported.hxRefused, "");
+
+  twoAccounts(200, 200);
+  imported = await importing(fails(limitReached), fails(limitReached));
+  assert.equal(imported.hxRefused, "full");
+  assert.equal(asinsOf(imported), "");
+
+  twoAccounts(2, 200);
+  imported = await importing(accepts("a"), fails({ status: 429 }));
+  assert.equal(imported.hxRefused, "busy");
+  assert.equal(asinsOf(imported), "P1,P2", "a busy account keeps what was added before it");
+
+  twoAccounts(2, 200);
+  imported = await importing(accepts("a"), fails({ status: 429, trackings: [{ asin: "P3" }] }));
+  assert.equal(imported.hxRefused, "busy");
+  assert.equal(asinsOf(imported), "P1,P2,P3", "products confirmed by an account that turns busy are kept");
+  assert.deepEqual(ownership(), ["a:P1", "a:P2", "b:P3"]);
+
+  twoAccounts(2, 0);
+  noSpaceRefusal = "busy";
+  imported = await importing(accepts("a"), accepts("b"));
+  noSpaceRefusal = "full";
+  assert.equal(imported.hxRefused, "busy", "the reason comes from the account store");
+
+  twoAccounts(2, 200);
+  imported = await importing(accepts("a"), fails({ status: 500, trackings: [{ asin: "B0SECRET01" }] }));
+  assert.equal(imported.hxRefused, "failed");
+  assert.equal(asinsOf(imported), "P1,P2,B0SECRET01");
+
+  twoAccounts(2, 200);
+  imported = await importing(accepts("a"), rejectsWith("b", { type: "other" }, ["P3"]));
+  assert.equal(imported.hxRefused, "failed");
+  assert.equal(asinsOf(imported), "P1,P2,P3", "products confirmed next to an error are kept");
+
+  twoAccounts(2, 200);
+  imported = await importing(accepts("a"), fails({ status: 401 }));
+  assert.equal(imported.hxRefused, "signedOut");
+  assert.equal(asinsOf(imported), "P1,P2");
+
+  twoAccounts(200, 200);
+  await assert.rejects(importing(fails({ status: 500 }), accepts("b")), e => e.data.status === 500);
+  assert.deepEqual(batches, []);
+
+  const overviewOf = (count, ...asins) => () => Promise.resolve({ status: 200, trackingCount: count, trackings: asins.map(asin => ({ asin })) });
+  const overviewWith = async (a, b) => {
+    replies.set("a:user/trackingoverview:get", a);
+    replies.set("b:user/trackingoverview:get", b);
+    return primary.request(message("user/trackingoverview", "get"));
+  };
+  twoAccounts(200, 200);
+  store.owners = { S1: ["a", "b"], S2: ["a"] };
+  hx.applyPending();
+  const complete = await overviewWith(overviewOf(1, "A"), overviewOf(0));
+  assert.equal(complete.hxRefused, "");
+  assert.deepEqual(complete.hxShared, ["S1"]);
+  const deleted = [];
+  replies.set("a:track:deleteTracking", m => { deleted.push([m.asinBatch, "hxOverviewRevision" in m]); return Promise.resolve({ status: 200 }); });
+  const removing = hxOverviewRevision => primary.request(message("track", "deleteTracking", { asinBatch: ["S2"], hxOverviewRevision }));
+  await removing(complete.hxOverviewRevision);
+  assert.deepEqual(deleted, [[["S2"], false]], "the revision is not sent to Keepa");
+  await assert.rejects(removing(complete.hxOverviewRevision));
+  assert.equal(deleted.length, 1, "a removal checked against older owners is refused");
+  const checked = await overviewWith(overviewOf(1, "A"), overviewOf(0));
+  await overviewWith(overviewOf(1, "A"), overviewOf(1, "S2"));
+  await assert.rejects(removing(checked.hxOverviewRevision));
+  assert.equal(deleted.length, 1, "a removal checked before a newer overview is refused");
+  assert.equal((await overviewWith(overviewOf(1, "A"), overviewOf(2, "B"))).hxRefused, "failed", "one account with a partial overview");
+  assert.equal((await overviewWith(overviewOf(1, "A"), fails({ status: 500 }))).hxRefused, "failed", "one account without an overview");
+  assert.equal((await overviewWith(overviewOf(1, "A"), fails({ status: 429 }))).hxRefused, "busy");
+  twoAccounts(200, 200);
+  assert.equal((await overviewWith(overviewOf(1, "A"), fails({ status: 401 }))).hxRefused, "signedOut");
+  assert.doesNotMatch(logged.join("\n"), /B0SECRET|P[1-5]\b/, "no product code is logged");
+  twoAccounts(200, 200);
+  const overviews = () => overviewWith(overviewOf(0), overviewOf(0));
+  await overviews();
+  const follower = sockets.filter(socket => socket.hxAccountId === "b" && !socket.destroyed).at(-1);
+  const resumedAfter = async (primaryForeground, secondaryForeground) => {
+    primary.isAppInForeground = primaryForeground;
+    follower.isAppInForeground = secondaryForeground;
+    follower.resumed = 0;
+    await overviews();
+    return follower.resumed;
+  };
+  assert.equal(await resumedAfter(true, false), 1, "a secondary socket follows the foreground primary");
+  assert.equal(await resumedAfter(true, true), 0);
+  assert.equal(await resumedAfter(false, false), 0, "a background primary resumes no other socket");
+  await resumedAfter(true, true);
+  primary.handleAppSuspend();
+  assert.equal(primary.isAppInForeground, false);
+  assert.equal(follower.isAppInForeground, false, "suspending the primary suspends the other sockets");
   console.log("accounts.js harness passed");
-})().catch(error => { console.error(error); process.exit(1); });
+})().catch(error => { process.stdout.write(String(error.stack || error) + "\n"); process.exit(1); });

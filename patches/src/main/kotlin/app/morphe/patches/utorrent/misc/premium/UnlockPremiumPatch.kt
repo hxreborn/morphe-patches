@@ -15,6 +15,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.fillPatchNameIfPresent
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.torrent.ProStatusFingerprint
 import app.morphe.patches.shared.misc.torrent.removeAdsPatch
 import app.morphe.patches.shared.misc.extension.utorrentSettingsExtensionPatch
@@ -24,7 +25,7 @@ val unlockPremiumPatch: Patch = patch(
     name = "Unlock premium",
     description = "Unlocks Pro features and removes ads.",
 ) {
-    dependsOn(utorrentSettingsExtensionPatch)
+    dependsOn(utorrentSettingsExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.UTORRENT)
     availability(requireArm64)
     dependsOn(removeAdsPatch)

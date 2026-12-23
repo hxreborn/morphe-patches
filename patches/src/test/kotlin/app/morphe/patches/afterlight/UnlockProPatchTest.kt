@@ -10,6 +10,7 @@ package app.morphe.patches.afterlight
 import app.morphe.patches.afterlight.misc.premium.unlockProPatch
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -17,7 +18,7 @@ import kotlin.test.assertNull
 internal class UnlockProPatchTest {
     @Test
     fun `depends on RevenueCat extension and PairIP removal`() {
-        assertEquals(setOf(sharedRevenuecatExtensionPatch, removePairipProtectionPatch), unlockProPatch.dependencies)
+        assertEquals(setOf(sharedRevenuecatExtensionPatch, removePairipProtectionPatch, spoofCertificateHeaderPatch), unlockProPatch.dependencies)
     }
 
     @Test

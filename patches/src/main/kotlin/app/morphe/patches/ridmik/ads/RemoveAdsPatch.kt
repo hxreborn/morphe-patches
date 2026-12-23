@@ -16,6 +16,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.util.doRecursively
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import java.io.File
@@ -61,7 +62,7 @@ val removeAdsPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.RIDMIK_KEYBOARD)
 
-    dependsOn(collapseAdSlotsPatch)
+    dependsOn(collapseAdSlotsPatch, spoofCertificateHeaderPatch)
 
     execute {
         KeyboardPremiumStatusFingerprint.method.returnEarly(true)

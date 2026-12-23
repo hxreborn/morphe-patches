@@ -10,7 +10,6 @@ package app.morphe.patches.viber.layout.navigation
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
@@ -189,7 +188,7 @@ val floatingNavigationBarPatch: Patch = patch(
             "invoke-static { p0 }, $EXTENSION_CLASS->attach(Landroid/view/View;)V",
         )
         BottomNavigationMeasureFingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { p0 }, $EXTENSION_CLASS->measuresFreely(Landroid/view/View;)Z

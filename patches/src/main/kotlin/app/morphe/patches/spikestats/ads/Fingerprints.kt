@@ -39,3 +39,15 @@ internal object MatchDetailsInlineAdFingerprint : Fingerprint(
         string("ca-app-pub-2974783845334399/7977563295"),
     ),
 )
+
+internal object LoadMatchInterstitialFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;"),
+    filters = listOf(
+        string("ca-app-pub-2974783845334399/4520120700"),
+        methodCall(
+            definingClass = "Lcom/google/android/gms/ads/interstitial/InterstitialAd;",
+            name = "load",
+        ),
+    ),
+)

@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val ENTITLEMENT = "premium"
 private const val PRODUCT = "bujo.premium.lifetime"
@@ -20,7 +21,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks premium features.",
 ) {
-    dependsOn(sharedRevenuecatExtensionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.MAY_BULLET_JOURNAL)
     execute {
         grantRevenueCatEntitlements(ENTITLEMENT to PRODUCT)

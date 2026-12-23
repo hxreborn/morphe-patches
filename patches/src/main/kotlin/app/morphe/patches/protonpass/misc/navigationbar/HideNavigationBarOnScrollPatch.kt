@@ -23,11 +23,12 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.protonpass.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.proton.PASS_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.indexOfLastWriteOrNull
 import app.morphe.patches.shared.misc.proton.literalWrittenTo
-import app.morphe.patches.shared.misc.proton.PASS_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.markFeaturePatched
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
+import app.morphe.patches.shared.misc.smali.argumentRegisters
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
@@ -35,9 +36,9 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -206,7 +207,7 @@ private fun MutableMethod.hookContentPadding(match: Match, nestedScroll: String,
     if (paddingParameters != listOf(modifier, "F", "F", "F", "F", "I")) {
         throw PatchException("Unexpected content padding parameters $paddingParameters")
     }
-    val bottom = argumentRegisters(paddingCall)[PADDING_BOTTOM_ARGUMENT]
+    val bottom = paddingCall.argumentRegisters()[PADDING_BOTTOM_ARGUMENT]
 
     val touchedBeforeSizeAnimation = (paddingResultIndex + 1..sizeAnimationResultIndex)
         .flatMap { registersOf(getInstruction(it)) }
@@ -250,7 +251,7 @@ private fun MutableMethod.hookContentPadding(match: Match, nestedScroll: String,
 
 private fun MutableMethod.offsetModifierArgument(callIndex: Int, offset: String, distanceGetter: String) {
     val call = getInstruction(callIndex)
-    val arguments = argumentRegisters(call)
+    val arguments = call.argumentRegisters()
     val modifier = arguments.first()
     val changed = changedArgumentRegister(call, arguments)
     val ownsChanged = arguments.count { it == changed } == 1
@@ -295,17 +296,10 @@ private fun changedArgumentRegister(call: Instruction, arguments: List<Int>): In
 }
 
 private fun registersOf(instruction: Instruction): List<Int> = when (instruction) {
-    is RegisterRangeInstruction, is FiveRegisterInstruction -> argumentRegisters(instruction)
+    is RegisterRangeInstruction, is FiveRegisterInstruction -> instruction.argumentRegisters()
     is TwoRegisterInstruction -> listOf(instruction.registerA, instruction.registerB)
     is OneRegisterInstruction -> listOf(instruction.registerA)
     else -> emptyList()
-}
-
-private fun argumentRegisters(call: Instruction): List<Int> = when (call) {
-    is RegisterRangeInstruction -> List(call.registerCount) { call.startRegister + it }
-    is FiveRegisterInstruction -> listOf(call.registerC, call.registerD, call.registerE, call.registerF, call.registerG)
-        .take(call.registerCount)
-    else -> throw PatchException("Expected an invoke, found ${call.opcode}")
 }
 
 private fun MutableMethod.lowFreeRegisters(index: Int, count: Int, vararg excluded: Int): List<Int> {

@@ -10,3 +10,5 @@ app/hxreborn/extension/tradingview/settings/PatchesSettingsDialog
 app/hxreborn/extension/tradingview/settings/SettingsRows
 app/hxreborn/extension/tradingview/settings/SettingsStyle
 app/hxreborn/extension/tradingview/symbol/SymbolTabs
+app/hxreborn/extension/tradingview/theme/ColorStyle
+app/hxreborn/extension/tradingview/theme/SystemShades

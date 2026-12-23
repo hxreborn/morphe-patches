@@ -11,6 +11,8 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.protonvpn.misc.restrictions.clearFreeUserCheck
 import app.morphe.patches.protonvpn.misc.restrictions.clearFreeUserChecks
+import app.morphe.patches.protonvpn.misc.restrictions.TvSetting
+import app.morphe.patches.protonvpn.misc.restrictions.unlockTvSetting
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
@@ -29,5 +31,6 @@ val unlockNetShieldPatch: Patch = patch(
         clearFreeUserChecks(netShieldAvailabilityFingerprint())
         clearFreeUserCheck(netShieldResetFingerprint())
         clearFreeUserCheck(netShieldStatsPollFingerprint())
+        unlockTvSetting(TvSetting.NET_SHIELD)
     }
 }

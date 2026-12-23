@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val LIFETIME_PLAN_CLASS = "Lcom/oneweather/premium/domain/model/UserPlan\$LifetimePlan;"
 
@@ -21,6 +22,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks premium and removes ads.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.ONE_WEATHER)
 
     execute {

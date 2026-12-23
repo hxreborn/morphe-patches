@@ -45,11 +45,15 @@ final class CdnClient {
     }
 
     static <T> T withRetries(CdnRequest<T> request) throws IOException {
+        return withRetries(request, false);
+    }
+
+    static <T> T withRetries(CdnRequest<T> request, boolean stopWhenRefused) throws IOException {
         for (int attempt = 1;; attempt++) {
             try {
                 return request.send();
             } catch (IOException ex) {
-                if (attempt == ATTEMPTS || isCancelled(ex)) {
+                if (attempt == ATTEMPTS || isCancelled(ex) || (stopWhenRefused && isRefusal(ex))) {
                     throw ex;
                 }
                 TransferLog.SHARED.retry();
@@ -83,16 +87,20 @@ final class CdnClient {
         int code = connection.getResponseCode();
         if (code != HttpURLConnection.HTTP_OK && code != HttpURLConnection.HTTP_PARTIAL) {
             connection.disconnect();
-            throw new IOException("HTTP " + code + " for " + url);
+            throw new HttpStatusException(code, url);
         }
         return connection;
+    }
+
+    private static boolean isRefusal(IOException failure) {
+        return failure instanceof HttpStatusException && ((HttpStatusException) failure).asksToSlowDown();
     }
 
     private static boolean isCancelled(IOException failure) {
         return failure instanceof InterruptedIOException && !(failure instanceof SocketTimeoutException);
     }
 
-    private static void pauseBeforeRetry() throws IOException {
+    static void pauseBeforeRetry() throws IOException {
         try {
             Thread.sleep(RETRY_DELAY_MS);
         } catch (InterruptedException ex) {

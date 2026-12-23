@@ -1,11 +1,4 @@
 version: 2
-registries:
-  morphe:
-    type: maven-repository
-    url: https://maven.pkg.github.com/MorpheApp/registry
-    username: hxreborn
-    password: ${{ secrets.MORPHE_PACKAGES_TOKEN }}
-
 updates:
   - package-ecosystem: github-actions
     commit-message:
@@ -40,8 +33,6 @@ updates:
   - package-ecosystem: gradle
     commit-message:
       prefix: "ci(deps)"
-    registries:
-      - morphe
     labels: []
     directory: /
     target-branch: dev

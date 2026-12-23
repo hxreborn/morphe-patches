@@ -33,7 +33,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 final class BugReportDialog {
@@ -102,29 +101,40 @@ final class BugReportDialog {
         String url = new BugReport(this.content.appName, this.content.appVersion, this.content.bundleVersion,
                 this.device)
             .url();
-        AlertDialog dialog = new AlertDialog.Builder(this.context, this.style.dialogTheme()).setCustomTitle(titleView())
-            .setMessage(this.content.text("hx_menu_bug_message", MESSAGE))
+        AlertDialog.Builder builder = new AlertDialog.Builder(this.context, this.style.dialogTheme());
+        if (this.style.usesHostDialogs()) {
+            builder.setTitle(this.content.text("hx_menu_report_bug", TITLE));
+        } else {
+            builder.setCustomTitle(titleView());
+        }
+        AlertDialog dialog = builder.setMessage(this.content.text("hx_menu_bug_message", MESSAGE))
             .setView(fieldsView())
             .setPositiveButton(this.content.text("hx_menu_open_form", OPEN_FORM),
                     (shown, which) -> AboutLinks.openUrl(this.context, url))
             .setNegativeButton(this.content.text("hx_menu_cancel", CANCEL), null)
             .show();
-        MaterialDialogStyle.apply(dialog, this.style);
-        Button open = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
-        if (open != null) {
-            int inset = this.style.dp(ACTION_VERTICAL_INSET_DP);
-            int label = SettingsStyle.contentColorOn(this.style.accent);
-            open.setBackgroundTintList(null);
-            open.setBackground(new InsetDrawable(
-                    new RippleDrawable(
-                            ColorStateList.valueOf(SettingsStyle.colorWithAlpha(label, SettingsStyle.PRESSED_ALPHA)),
-                            this.style.rounded(this.style.accent, ACTION_RADIUS_DP), null),
-                    0, inset, 0, inset));
-            open.setTextColor(label);
-            open.setPadding(this.style.dp(ACTION_HORIZONTAL_PADDING_DP), open.getPaddingTop(),
-                    this.style.dp(ACTION_HORIZONTAL_PADDING_DP), open.getPaddingBottom());
+        this.style.styleDialog(dialog);
+        if (!this.style.usesHostDialogs()) {
+            fillOpenButton(dialog.getButton(AlertDialog.BUTTON_POSITIVE));
         }
         return dialog;
+    }
+
+    private void fillOpenButton(Button open) {
+        if (open == null) {
+            return;
+        }
+        int inset = this.style.dp(ACTION_VERTICAL_INSET_DP);
+        int label = SettingsStyle.contentColorOn(this.style.accent);
+        open.setBackgroundTintList(null);
+        open.setBackground(new InsetDrawable(
+                new RippleDrawable(
+                        ColorStateList.valueOf(SettingsStyle.colorWithAlpha(label, SettingsStyle.PRESSED_ALPHA)),
+                        this.style.rounded(this.style.accent, ACTION_RADIUS_DP), null),
+                0, inset, 0, inset));
+        open.setTextColor(label);
+        open.setPadding(this.style.dp(ACTION_HORIZONTAL_PADDING_DP), open.getPaddingTop(),
+                this.style.dp(ACTION_HORIZONTAL_PADDING_DP), open.getPaddingBottom());
     }
 
     private View titleView() {

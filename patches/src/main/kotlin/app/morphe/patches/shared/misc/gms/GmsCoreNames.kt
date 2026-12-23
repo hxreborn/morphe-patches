@@ -20,6 +20,7 @@ import app.morphe.patcher.patch.replaceStrings
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.string
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.all.misc.gms.gmsCorePackageQueriesPatch
 
 private const val GOOGLE_VENDOR_GROUP_ID = "com.google"
 
@@ -312,15 +313,13 @@ internal fun renameCloudMessagingToGmsCore() {
 }
 
 internal val gmsCoreManifestPatch = patch {
+    dependsOn(gmsCorePackageQueriesPatch)
+
     execute {
         val manifest = resourceFile("AndroidManifest.xml")
         manifest.writeText(
             manifest.readText()
-                .replace("$GOOGLE_VENDOR_GROUP_ID.android.c2dm", "$GMS_CORE_VENDOR_GROUP_ID.android.c2dm")
-                .replace(
-                    "</queries>",
-                    "<package android:name=\"$GMS_CORE_VENDOR_GROUP_ID.android.gms\"/></queries>",
-                ),
+                .replace("$GOOGLE_VENDOR_GROUP_ID.android.c2dm", "$GMS_CORE_VENDOR_GROUP_ID.android.c2dm"),
         )
     }
 }

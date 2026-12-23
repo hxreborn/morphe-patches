@@ -32,6 +32,7 @@ import java.util.concurrent.Future;
 import hx.mp4.Mp4Boxes;
 import hx.mp4.Segment;
 import hx.util.RemoteFile;
+import hx.util.Streams;
 import hx.util.Tasks;
 
 final class SegmentProbe {
@@ -96,7 +97,7 @@ final class SegmentProbe {
         try (InputStream in = connection.getInputStream()) {
             segment.byteLength = totalLength(connection, segment.url);
             byte[] prefix = new byte[PROBE_BYTES];
-            int got = readFully(in, prefix);
+            int got = Streams.readUpTo(in, prefix);
             segment.prefixBytes = prefixLength(prefix, got);
             segment.trackIdOffset = trackIdOffset(prefix, segment.prefixBytes, got);
         } catch (NumberFormatException ex) {
@@ -113,18 +114,6 @@ final class SegmentProbe {
             throw new IOException("no size for " + url);
         }
         return length;
-    }
-
-    private static int readFully(InputStream in, byte[] buffer) throws IOException {
-        int got = 0;
-        while (got < buffer.length) {
-            int count = in.read(buffer, got, buffer.length - got);
-            if (count < 0) {
-                break;
-            }
-            got += count;
-        }
-        return got;
     }
 
     private static int findTfhd(byte[] prefix, int traf, int trafEnd) throws IOException {

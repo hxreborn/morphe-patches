@@ -114,4 +114,8 @@ public final class AppliedPatches {
         return name("skipLessonWidgetPromos");
     }
 
+    public static String disableTrackingName() {
+        return name("disableTracking");
+    }
+
 }

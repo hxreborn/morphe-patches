@@ -7,8 +7,11 @@
  */
 package app.morphe.patches.keepa.misc.accounts
 
-import org.junit.jupiter.api.Assumptions.assumeTrue
-import java.io.File
+import app.morphe.patches.keepa.misc.KeepaScripts.node
+import app.morphe.patches.keepa.misc.KeepaScripts.resource
+import app.morphe.patches.keepa.misc.KeepaScripts.stockFile
+import app.morphe.patches.keepa.misc.KeepaScripts.temp
+import app.morphe.patches.keepa.misc.constsCount
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -17,30 +20,7 @@ internal class MultipleAccountsAnchorsTest {
 
     private val STOCK_MANAGE_CONSTS = 104
 
-    private val stockDir: File? = System.getenv("KEEPA_STOCK_DIR")?.let(::File)
-
-    private val node: File? = System.getenv("PATH").orEmpty().split(File.pathSeparator)
-        .map { File(it, "node") }.firstOrNull { it.canExecute() }
-
-    private fun resource(name: String): File =
-        File(MultipleAccountsAnchorsTest::class.java.getResource("/keepa/$name")!!.toURI())
-
-    private fun stockFile(name: String): File {
-        assumeTrue(stockDir != null, "KEEPA_STOCK_DIR not set")
-        return File(stockDir, name)
-    }
-
     private fun stock(name: String) = stockFile(name).readText()
-
-    private fun runNode(vararg args: String): Pair<Int, String> {
-        assumeTrue(node != null, "node not on PATH")
-        val process = ProcessBuilder(node!!.absolutePath, *args).redirectErrorStream(true).start()
-        val output = process.inputStream.bufferedReader().use { it.readText() }
-        return process.waitFor() to output
-    }
-
-    private fun temp(text: String): String =
-        File.createTempFile("keepa-edited", ".mjs").apply { deleteOnExit(); writeText(text) }.absolutePath
 
     private fun editedBundle() = applyNetworkEdits(stock("bundle.mjs"), resource("accounts.js").readText())
     private fun editedSettings() = applySettingsEdits(stock("src_app_features_settings_settings_component_ts.mjs"))
@@ -49,7 +29,7 @@ internal class MultipleAccountsAnchorsTest {
     @Test
     fun editedFilesPassNodeSyntaxCheck() {
         for (edited in listOf(editedBundle(), editedSettings(), editedManage())) {
-            val (exit, output) = runNode("--check", temp(edited))
+            val (exit, output) = node("--check", temp(edited))
             assertEquals(0, exit, "node --check failed: $output")
         }
     }
@@ -65,16 +45,16 @@ internal class MultipleAccountsAnchorsTest {
         val vendor = stockFile("vendor.mjs").absolutePath
         val checker = resource("ivy-slots.js").absolutePath
         for (edited in listOf(editedSettings(), editedManage())) {
-            val (exit, output) = runNode(checker, vendor, temp(edited))
+            val (exit, output) = node(checker, vendor, temp(edited))
             assertEquals(0, exit, output)
         }
         val misnumbered = editedSettings().replace("s.eq3(13,hxAccountsRow", "s.eq3(12,hxAccountsRow")
-        assertNotEquals(0, runNode(checker, vendor, temp(misnumbered)).first, "slot checker accepted a misnumbered binding")
+        assertNotEquals(0, node(checker, vendor, temp(misnumbered)).first, "slot checker accepted a misnumbered binding")
     }
 
     @Test
     fun runtimeRoutesAcrossAccounts() {
-        val (exit, output) = runNode(resource("accounts-harness.js").absolutePath, resource("accounts.js").absolutePath)
+        val (exit, output) = node(resource("accounts-harness.js").absolutePath, resource("accounts.js").absolutePath)
         assertEquals(0, exit, output)
     }
 }

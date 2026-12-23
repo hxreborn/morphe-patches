@@ -16,6 +16,7 @@ import app.morphe.patches.shared.misc.analytics.disableBranchPatch
 import app.morphe.patches.shared.misc.analytics.disableComScorePatch
 import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val disableTrackingPatch = patch(
@@ -33,5 +34,6 @@ val disableTrackingPatch = patch(
         disableAdjustPatch,
         disableComScorePatch,
         disableBranchPatch,
+        spoofCertificateHeaderPatch,
     )
 }

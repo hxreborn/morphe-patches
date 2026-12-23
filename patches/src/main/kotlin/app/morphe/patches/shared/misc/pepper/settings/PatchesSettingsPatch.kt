@@ -21,6 +21,7 @@ import app.morphe.patches.shared.misc.extension.extendWithLicensed
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesMenuExtensionPatch
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
@@ -39,7 +40,11 @@ internal fun markPatchApplied(key: String, patch: Patch, withDescription: Boolea
     addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch, withDescription)
 
 internal val patchesSettingsPatch = patch {
-    dependsOn(sharedPatchesMenuExtensionPatch, sharedPatchesAboutExtensionPatch)
+    dependsOn(
+        sharedPatchesMenuExtensionPatch,
+        sharedPatchesAboutExtensionPatch,
+        spoofCertificateHeaderPatch,
+    )
     extendWithLicensed("extensions/hxreborn/pepper-menu.mpe")
 
     execute {

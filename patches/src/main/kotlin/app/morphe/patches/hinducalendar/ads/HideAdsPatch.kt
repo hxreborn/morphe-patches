@@ -13,6 +13,7 @@ import app.morphe.patches.hinducalendar.misc.pairip.restoreReminderReceiversPatc
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 @Suppress("unused")
@@ -22,7 +23,12 @@ val hideAdsPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.HINDU_CALENDAR)
 
-    dependsOn(removePairipVirtualizationPatch, removePairipProtectionPatch, restoreReminderReceiversPatch)
+    dependsOn(
+        removePairipVirtualizationPatch,
+        removePairipProtectionPatch,
+        restoreReminderReceiversPatch,
+        spoofCertificateHeaderPatch,
+    )
 
     execute {
         val match = OnQueryPurchasesResponseFingerprint.match()

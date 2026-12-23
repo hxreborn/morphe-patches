@@ -14,6 +14,7 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField
+import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -22,8 +23,12 @@ import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.dexbacked.DexBackedDexFile
 import com.android.tools.smali.dexlib2.formatter.DexFormatter
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import java.nio.ByteBuffer
@@ -99,6 +104,22 @@ internal fun MutableClass.addMethod(
     smali,
 ).also(methods::add)
 
+internal fun MutableClass.addOverride(
+    name: String,
+    parameters: List<String>,
+    returnType: String,
+    access: AccessFlags,
+    registers: Int,
+    smali: String,
+) {
+    if (methods.any { it.name == name }) throw PatchException("$type already declares $name")
+    addMethod(name, parameters, returnType, access.value, registers, smali)
+}
+
+internal fun MutableClass.addPublicField(name: String, fieldType: String): String = descriptor(
+    ImmutableField(type, name, fieldType, AccessFlags.PUBLIC.value, null, null, null).toMutable().also(fields::add),
+)
+
 internal fun MutableClass.addStaticMethod(
     name: String,
     parameters: List<String>,
@@ -115,11 +136,13 @@ internal fun MutableClass.replaceStub(name: String, registers: Int, smali: Strin
     addStaticMethod(name, stub.parameterTypes.map(CharSequence::toString), stub.returnType, registers, smali)
 }
 
-internal fun forwardStub(stubClass: String, stubName: String, targetClass: String, targetName: String = "add") {
-    val stubs = mutableClassDefBy(stubClass)
-    val parameterTypes = stubs.methods.single { it.name == stubName }.parameterTypes
+internal fun forwardStub(stubClass: String, stubName: String, targetClass: String, targetName: String = "add") =
+    mutableClassDefBy(stubClass).forwardStub(stubName, targetClass, targetName)
+
+internal fun MutableClass.forwardStub(stubName: String, targetClass: String, targetName: String = "add") {
+    val parameterTypes = methods.single { it.name == stubName }.parameterTypes
     val registers = parameterTypes.indices.joinToString { "p$it" }
-    stubs.replaceStub(
+    replaceStub(
         stubName,
         parameterTypes.size,
         """
@@ -180,6 +203,18 @@ internal fun MutableClass.replaceMethod(original: Method, registers: Int, smali:
     )
 }
 
+internal fun MutableClass.replaceArrayStub(name: String, elementType: String, width: Int, literals: List<String>) =
+    replaceStub(name, 1, buildString {
+        appendLine("const/16 v0, ${literals.size}")
+        appendLine("new-array v0, v0, [$elementType")
+        appendLine("fill-array-data v0, :values")
+        appendLine("return-object v0")
+        appendLine(":values")
+        appendLine(".array-data $width")
+        literals.forEach { appendLine(it) }
+        appendLine(".end array-data")
+    })
+
 internal fun MutableClass.makePublic() {
     accessFlags = accessFlags or AccessFlags.PUBLIC.value
 }
@@ -201,3 +236,11 @@ internal fun MutableClass.addDefaultConstructor() {
         ),
     )
 }
+
+internal fun Instruction.argumentRegisters(): List<Int> = when (this) {
+    is RegisterRangeInstruction -> List(registerCount) { startRegister + it }
+    is FiveRegisterInstruction -> listOf(registerC, registerD, registerE, registerF, registerG).take(registerCount)
+    else -> throw PatchException("Expected an invoke, found $opcode")
+}
+
+internal fun Instruction.argumentRegister(position: Int): Int = argumentRegisters()[position]

@@ -12,10 +12,11 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.blossomblast.shared.MODIFIERS
 import app.morphe.patches.blossomblast.shared.blossomBlastModifiersPatch
-import app.morphe.patches.blossomblast.shared.replaceArrayStub
 import app.morphe.patches.blossomblast.shared.replaceStringStub
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64StandardInstall
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
+import app.morphe.patches.shared.misc.smali.replaceArrayStub
 import app.morphe.patches.shared.misc.smali.replaceStub
 
 private const val BOOSTER_SLOT_TYPE_NAME = "NSt6__ndk110__function6__funcINS_6__bindIM20CPreLevelPopupScreen" +
@@ -34,7 +35,7 @@ val unlockBoosterSlotsPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.BLOSSOM_BLAST_SAGA)
     availability(requireArm64StandardInstall)
-    dependsOn(blossomBlastModifiersPatch)
+    dependsOn(blossomBlastModifiersPatch, spoofCertificateHeaderPatch)
 
     execute {
         mutableClassDefBy(MODIFIERS).apply {

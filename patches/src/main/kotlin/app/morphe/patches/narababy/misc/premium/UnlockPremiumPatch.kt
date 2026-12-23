@@ -14,6 +14,7 @@ import app.morphe.patches.narababy.shared.DATABASE_SNAPSHOTS_CLASS
 import app.morphe.patches.narababy.shared.rewriteDatabaseSnapshots
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.narababyDatabaseSnapshotsExtensionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -25,7 +26,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks Nara Lifetime for every family the account belongs to.",
 ) {
-    dependsOn(narababyDatabaseSnapshotsExtensionPatch)
+    dependsOn(narababyDatabaseSnapshotsExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.NARA_BABY)
     execute {
         ResponseBuilderBuildFingerprint.method.apply {

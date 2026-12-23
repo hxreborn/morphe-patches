@@ -57,6 +57,12 @@ public final class LocalCdn implements AutoCloseable {
 
     private final Map<String, byte[]> files = new ConcurrentHashMap<>();
 
+    private final Map<String, String> requiredReferers = new ConcurrentHashMap<>();
+
+    private final Map<String, byte[]> refusals = new ConcurrentHashMap<>();
+
+    private final Map<String, String> redirects = new ConcurrentHashMap<>();
+
     private final Map<String, AtomicInteger> hits = new ConcurrentHashMap<>();
 
     private final Map<String, List<String>> ranges = new ConcurrentHashMap<>();
@@ -71,6 +77,12 @@ public final class LocalCdn implements AutoCloseable {
 
     private volatile boolean rangesIgnored;
 
+    private volatile int refusedAbove = Integer.MAX_VALUE;
+
+    private volatile String refusalStatus;
+
+    private final AtomicInteger refusedRanges = new AtomicInteger();
+
     private final AtomicLong stalledRangeStart = new AtomicLong(-1);
 
     public LocalCdn(String requiredCookie) throws IOException {
@@ -81,6 +93,15 @@ public final class LocalCdn implements AutoCloseable {
 
     public void put(String path, byte[] body) {
         this.files.put(path, body);
+    }
+
+    public void requireReferer(String path, String referer, byte[] refusal) {
+        this.requiredReferers.put(path, referer);
+        this.refusals.put(path, refusal);
+    }
+
+    public void redirect(String path, String location) {
+        this.redirects.put(path, location);
     }
 
     public String url(String path) {
@@ -102,6 +123,15 @@ public final class LocalCdn implements AutoCloseable {
 
     public void stallRangeOnce(long start) {
         this.stalledRangeStart.set(start);
+    }
+
+    public void refuseRangesAbove(int concurrentRanges, String status) {
+        this.refusalStatus = status;
+        this.refusedAbove = concurrentRanges;
+    }
+
+    public int refusedRanges() {
+        return this.refusedRanges.get();
     }
 
     public List<String> rangesOn(String path) {
@@ -147,26 +177,35 @@ public final class LocalCdn implements AutoCloseable {
             String requestLine = in.readLine();
             String range = null;
             String cookie = null;
+            String referer = null;
             for (String line = in.readLine(); line != null && !line.isEmpty(); line = in.readLine()) {
                 String lower = line.toLowerCase(java.util.Locale.ROOT);
                 if (lower.startsWith("range:")) {
                     range = line.substring("range:".length()).trim();
                 } else if (lower.startsWith("cookie:")) {
                     cookie = line.substring("cookie:".length()).trim();
+                } else if (lower.startsWith("referer:")) {
+                    referer = line.substring("referer:".length()).trim();
                 }
             }
             if (requestLine != null) {
-                answer(connection.getOutputStream(), pathOf(requestLine), range, cookie);
+                answer(connection.getOutputStream(), pathOf(requestLine), range, cookie, referer);
             }
         } catch (IOException ex) {
             return;
         }
     }
 
-    private void answer(OutputStream out, String path, String range, String cookie) throws IOException {
+    private void answer(OutputStream out, String path, String range, String cookie, String referer) throws IOException {
         this.hits.computeIfAbsent(path, (key) -> new AtomicInteger()).incrementAndGet();
         byte[] body = this.files.get(path);
-        if (body == null) {
+        String requiredReferer = this.requiredReferers.get(path);
+        String location = this.redirects.get(path);
+        if (location != null) {
+            respond(out, "301 Moved Permanently", new byte[0], "Location: " + location);
+        } else if (requiredReferer != null && !requiredReferer.equals(referer)) {
+            respond(out, "403 Forbidden", this.refusals.get(path), null);
+        } else if (body == null) {
             respond(out, "404 Not Found", new byte[0], null);
         } else if (this.requiredCookie != null && !this.requiredCookie.equals(cookie)) {
             respond(out, "403 Forbidden", new byte[0], null);
@@ -193,8 +232,13 @@ public final class LocalCdn implements AutoCloseable {
                 return;
             }
             pauseBeforeAnswering();
+            if (inFlight > this.refusedAbove) {
+                this.refusedRanges.incrementAndGet();
+                respond(out, this.refusalStatus, new byte[0], null);
+                return;
+            }
             respond(out, "206 Partial Content", Arrays.copyOfRange(body, start, end + 1),
-                    "bytes " + start + "-" + end + "/" + body.length);
+                    "Content-Range: bytes " + start + "-" + end + "/" + body.length);
         } finally {
             this.active.decrementAndGet();
         }
@@ -222,11 +266,11 @@ public final class LocalCdn implements AutoCloseable {
         return (query >= 0) ? target.substring(0, query) : target;
     }
 
-    private static void respond(OutputStream out, String status, byte[] body, String contentRange) throws IOException {
+    private static void respond(OutputStream out, String status, byte[] body, String header) throws IOException {
         StringBuilder head = new StringBuilder("HTTP/1.1 ").append(status).append("\r\n");
         head.append("Content-Length: ").append(body.length).append("\r\n");
-        if (contentRange != null) {
-            head.append("Content-Range: ").append(contentRange).append("\r\n");
+        if (header != null) {
+            head.append(header).append("\r\n");
         }
         head.append("Connection: close\r\n\r\n");
         out.write(head.toString().getBytes(StandardCharsets.ISO_8859_1));

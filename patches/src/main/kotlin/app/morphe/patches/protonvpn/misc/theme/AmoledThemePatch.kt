@@ -45,6 +45,17 @@ private val SPLASH_STYLE_BACKGROUNDS = mapOf(
     "res/values-v31/styles.xml" to SPLASH_BACKGROUND_COLOR_V31,
 )
 
+private const val TV_BACKGROUND_COLOR = "tvBackground"
+
+private val amoledTvBackgroundPatch = patch {
+    execute {
+        document("res/values/colors.xml").use { document ->
+            document.getElementsByTagName("color").findElementByAttributeValueOrThrow("name", TV_BACKGROUND_COLOR)
+                .textContent = "@android:color/black"
+        }
+    }
+}
+
 private val amoledSplashBackgroundPatch = patch {
     execute {
         SPLASH_BACKGROUND_VALUES.forEach { (color, values) ->
@@ -82,7 +93,7 @@ val amoledThemePatch: Patch = patch(
     description = "Replaces the dark theme background with pure black and can dim menus, bars and buttons.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)
-    dependsOn(patchesSettingsPatch, amoledBackgroundOverlayPatch, amoledSplashBackgroundPatch)
+    dependsOn(patchesSettingsPatch, amoledBackgroundOverlayPatch, amoledSplashBackgroundPatch, amoledTvBackgroundPatch)
 
     execute {
         markPatchMetadata("amoledDarkTheme", amoledThemePatch, withDescription = true)

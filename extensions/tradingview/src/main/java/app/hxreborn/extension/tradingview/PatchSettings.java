@@ -27,6 +27,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 
+import app.hxreborn.extension.tradingview.theme.ColorStyle;
+
 public final class PatchSettings {
 
     public static final String LOG_TAG = "hxTradingView";
@@ -44,6 +46,8 @@ public final class PatchSettings {
     public static final String FLOATING_NAVIGATION_BAR = "floating_navigation_bar";
 
     public static final String HIDE_WATCHLIST_BAR = "hide_watchlist_bar";
+
+    public static final String MATERIAL_YOU_COLORS = "material_you_colors";
 
     static final String PREFERENCES_NAME = "hx_tradingview_patches";
 
@@ -64,6 +68,15 @@ public final class PatchSettings {
     @SuppressLint("ApplySharedPref")
     public static void setEnabled(Context context, String key, boolean enabled) {
         preferences(context).edit().putBoolean(key, enabled).commit();
+    }
+
+    public static ColorStyle colorStyle(Context context) {
+        return ColorStyle.fromName(preferences(context).getString(MATERIAL_YOU_COLORS, ColorStyle.OFF.name()));
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static void setColorStyle(Context context, ColorStyle style) {
+        preferences(context).edit().putString(MATERIAL_YOU_COLORS, style.name()).commit();
     }
 
     @SuppressLint("ApplySharedPref")

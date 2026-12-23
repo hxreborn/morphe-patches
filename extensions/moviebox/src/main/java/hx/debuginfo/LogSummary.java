@@ -20,6 +20,8 @@
  */
 package hx.debuginfo;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -75,6 +77,23 @@ final class LogSummary {
 
     private static final Pattern WEBSITE_FILES = Pattern
         .compile("website files " + TITLE + ": (\\d+) on " + HOST + "(?:, files on " + HOSTS + ")?");
+
+    private static final Pattern WEBSITE_PLAY = Pattern.compile(
+            "website play " + TITLE + ": (?:HTTP (\\d{3})(?: ([A-Z0-9_]{1,64}))?(?:, code (-?\\d+), (\\d+) streams)?"
+                    + "|no answer \\(([A-Za-z]+)\\)), referer host " + HOST);
+
+    private static final String NOT_READ = " not read(, response not parsed)?";
+
+    private static final Pattern SOURCE_UNREAD = Pattern
+        .compile("(legacy resource list|user uploads|website page) of (\\d+)" + NOT_READ);
+
+    private static final Pattern DIRECT_SIZE_UNREAD = Pattern
+        .compile("resource list (\\d+): direct file size" + NOT_READ);
+
+    private static final Pattern LISTING_UNREAD = Pattern
+        .compile("resource list (\\d+)/(\\d+/\\d+ at \\d+p)" + NOT_READ);
+
+    private static final Set<String> SOURCES_EXPLAINED_BY_WEBSITE = new HashSet<>(Arrays.asList("website", "none"));
 
     private static final Pattern DASH_FILE = Pattern.compile("DASH file " + TITLE + "@(\\d+): (\\d+) bytes from " + HOST
             + ", ready in (\\d+) ms, (\\d+) x (\\d+) KiB reads");
@@ -142,7 +161,7 @@ final class LogSummary {
     void writeTo(JSONObject report) throws JSONException {
         JSONObject byTitle = new JSONObject();
         for (Map.Entry<String, JSONObject> title : this.titles.entrySet()) {
-            byTitle.put(title.getKey(), title.getValue());
+            byTitle.put(title.getKey(), withWebsiteAnswerOnRows(title.getValue()));
         }
         report.put("titles", byTitle);
         report.put("resourceLists", this.resourceLists);
@@ -154,6 +173,26 @@ final class LogSummary {
         report.put("websiteFileReads", this.websiteFileReads);
         report.put("failures", this.failures);
         report.put("hooks", new JSONArray(this.hooks));
+    }
+
+    private static JSONObject withWebsiteAnswerOnRows(JSONObject title) throws JSONException {
+        JSONArray links = title.optJSONArray("links");
+        JSONObject answer = title.optJSONObject("websitePlay");
+        if (links == null || answer == null) {
+            return title;
+        }
+        boolean attached = false;
+        for (int i = 0; i < links.length(); i++) {
+            JSONObject link = links.getJSONObject(i);
+            if (SOURCES_EXPLAINED_BY_WEBSITE.contains(link.optString("source"))) {
+                link.put("websitePlay", answer);
+                attached = true;
+            }
+        }
+        if (attached) {
+            title.remove("websitePlay");
+        }
+        return title;
     }
 
     private boolean addApiChoice(String line) throws JSONException {
@@ -195,6 +234,21 @@ final class LogSummary {
             resourceList(dropped.group(1)).put("dropped", Integer.parseInt(dropped.group(2)));
             return true;
         }
+        Matcher source = SOURCE_UNREAD.matcher(line);
+        if (source.matches()) {
+            resourceList(source.group(2)).put(unreadSourceKey(source.group(1)), unreadState(source.group(3)));
+            return true;
+        }
+        Matcher size = DIRECT_SIZE_UNREAD.matcher(line);
+        if (size.matches()) {
+            resourceList(size.group(1)).put("directFileSize", unreadState(size.group(2)));
+            return true;
+        }
+        Matcher listing = LISTING_UNREAD.matcher(line);
+        if (listing.matches()) {
+            appendOnce(resourceList(listing.group(1)), "listingsNotRead", listing.group(2));
+            return true;
+        }
         Matcher withheld = ROWS_WITHHELD.matcher(line);
         if (withheld.matches()) {
             this.withheldLinks.put(withheld.group(1),
@@ -204,6 +258,21 @@ final class LogSummary {
             return true;
         }
         return false;
+    }
+
+    private static String unreadSourceKey(String source) {
+        switch (source) {
+            case "legacy resource list":
+                return "legacyList";
+            case "user uploads":
+                return "userUploads";
+            default:
+                return "websitePage";
+        }
+    }
+
+    private static String unreadState(String notParsed) {
+        return (notParsed != null) ? "not parsed" : "not read";
     }
 
     private JSONObject resourceList(String subjectId) throws JSONException {
@@ -301,6 +370,11 @@ final class LogSummary {
                     new JSONObject().put("height", Integer.parseInt(cdn.group(2))).put("host", cdn.group(3)));
             return true;
         }
+        Matcher play = WEBSITE_PLAY.matcher(line);
+        if (play.matches()) {
+            entryFor(play.group(1)).put("websitePlay", websitePlay(play));
+            return true;
+        }
         Matcher files = WEBSITE_FILES.matcher(line);
         if (files.matches()) {
             JSONObject page = new JSONObject().put("streams", Integer.parseInt(files.group(2)))
@@ -312,6 +386,23 @@ final class LogSummary {
             return true;
         }
         return false;
+    }
+
+    private static JSONObject websitePlay(Matcher play) throws JSONException {
+        JSONObject answer = new JSONObject();
+        if (play.group(2) != null) {
+            answer.put("status", Integer.parseInt(play.group(2)));
+        }
+        if (play.group(3) != null) {
+            answer.put("reason", play.group(3));
+        }
+        if (play.group(4) != null) {
+            answer.put("code", Integer.parseInt(play.group(4))).put("streams", Integer.parseInt(play.group(5)));
+        }
+        if (play.group(6) != null) {
+            answer.put("failure", play.group(6));
+        }
+        return answer.put("refererHost", play.group(7));
     }
 
     private boolean addDashFile(String line) throws JSONException {

@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.playwire.stopPlaywireSdkPatch
 import app.morphe.patches.shared.misc.extension.serializdRemoveAdsExtensionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/serializd/ads/AdFlags;"
 
@@ -20,7 +21,7 @@ val removeAdsPatch = patch(
     name = "Remove ads",
     description = "Removes ad placements and the advertising consent prompt.",
 ) {
-    dependsOn(serializdRemoveAdsExtensionPatch)
+    dependsOn(serializdRemoveAdsExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.SERIALIZD)
 
     dependsOn(stopPlaywireSdkPatch)

@@ -7,7 +7,7 @@
  */
 package app.morphe.patches.iiec.misc.fix.signature
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.packageMetadata
@@ -39,7 +39,7 @@ internal val repositoryPluginAccessPatch = patch {
         val intentIndex = match.instructionMatches.first().index
         val freeRegister = method.getInstruction<OneRegisterInstruction>(intentIndex).registerA
 
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             intentIndex,
             """
                 invoke-static { ${method.parameterRegister(ACTIVITY_PARAMETER_INDEX)} }, $EXTENSION_CLASS->requestAccess(Landroid/app/Activity;)Z

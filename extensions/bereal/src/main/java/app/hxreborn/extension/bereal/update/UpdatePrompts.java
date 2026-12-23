@@ -20,8 +20,16 @@
  */
 package app.hxreborn.extension.bereal.update;
 
+import android.net.Uri;
+
 @SuppressWarnings("unused")
 public final class UpdatePrompts {
+
+    private static final String BEREAL_PACKAGE = "com.bereal.ft";
+
+    private static final String STORE_WEB_HOST = "play.google.com";
+
+    private static final String STORE_APP_SCHEME = "market";
 
     private UpdatePrompts() {
     }
@@ -36,6 +44,16 @@ public final class UpdatePrompts {
 
     public static String patchDescription() {
         return null;
+    }
+
+    public static String withoutStoreListing(String link) {
+        return (link == null || isOwnStoreListing(Uri.parse(link))) ? null : link;
+    }
+
+    private static boolean isOwnStoreListing(Uri link) {
+        boolean opensStore = STORE_APP_SCHEME.equalsIgnoreCase(link.getScheme())
+                || STORE_WEB_HOST.equalsIgnoreCase(link.getHost());
+        return opensStore && link.isHierarchical() && BEREAL_PACKAGE.equals(link.getQueryParameter("id"));
     }
 
 }

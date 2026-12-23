@@ -10,12 +10,14 @@ package app.morphe.patches.fddb.misc.premium
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks the weekly report, intermittent fasting, the calorie and nutrient planners, and custom nutrient targets.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.FDDB)
 
     execute {

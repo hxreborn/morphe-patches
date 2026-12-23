@@ -36,7 +36,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
-import app.morphe.patches.all.misc.resources.localesViber
+import app.morphe.patches.all.misc.resources.localesBulgarianRussian
 import app.morphe.patches.all.misc.resources.setAddResourceLocale
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 
@@ -67,7 +67,7 @@ internal val patchesSettingsPatch = patch {
     dependsOn(patch {
         dependsOn(addResourcesPatch)
         execute {
-            setAddResourceLocale(localesViber)
+            setAddResourceLocale(localesBulgarianRussian)
             addAppResources("viber")
             document("res/values/ids.xml").use { document ->
                 val id = document.createElement("item")
@@ -109,7 +109,7 @@ internal val patchesSettingsPatch = patch {
                 "remove_deleted_message_notices" to "speaker_notes_off",
                 "keep_deleted_messages" to "restore_from_trash",
                 "keep_edit_history" to "history",
-                "chat_backup_to_file" to "upload",
+                "chat_backup_to_file" to "archive", "auto_backup_last" to "event_available",
                 "export" to "upload", "import" to "download", "clear" to "delete",
                 "hide_image_remix" to "wand_stars",
                 "remove_list_gaps" to "vertical_align_center",
@@ -121,9 +121,11 @@ internal val patchesSettingsPatch = patch {
                 "floating_navigation_bar" to "floating_navigation",
                 "unlock_viber_plus" to "workspace_premium",
                 "unfiled_chats" to "folder_off",
+                "hide_foldered_groups" to "groups",
                 "filter_business_chats" to "filter_alt",
                 "ignore_accents_in_contact_search" to "match_case",
                 "snooze_chats_forever" to "notifications_paused",
+                "mute_reaction_sound" to "volume_off",
                 "select_business_chats" to "business_messages",
                 "remove_online_status_limit" to "visibility",
                 "hide_promotions" to "campaign",
@@ -169,7 +171,14 @@ internal val patchesSettingsPatch = patch {
             )
             replaceResourceIdStubs(
                 ResourceType.STYLE,
-                mapOf("lightTheme" to "Theme.Viber.NoActionBar", "darknightTheme" to "Darknight.Theme.Viber.NoActionBar"),
+                mapOf(
+                    "lightTheme" to "Theme.Viber.NoActionBar",
+                    "darknightTheme" to "Darknight.Theme.Viber.NoActionBar",
+                    "lightDialogTheme" to "Theme.Viber.AlertDialog",
+                    "darknightDialogTheme" to "Darknight.Theme.Viber.AlertDialog",
+                    "dialogTitleAppearance" to "Viber.Text.DialogTitle",
+                    "dialogBodyAppearance" to "Viber.Text.DialogBody",
+                ),
             )
             replaceResourceIdStubs(
                 ResourceType.ATTR,
@@ -178,6 +187,7 @@ internal val patchesSettingsPatch = patch {
                     "secondaryBackgroundAttribute" to "secondaryBackgroundColor",
                     "textPrimaryAttribute" to "textPrimaryColor",
                     "textSecondaryAttribute" to "textSecondaryColor",
+                    "dialogItemColorAttribute" to "dialogTextColor",
                 ),
             )
         }

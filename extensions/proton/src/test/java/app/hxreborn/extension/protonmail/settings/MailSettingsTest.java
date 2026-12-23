@@ -50,7 +50,6 @@ public final class MailSettingsTest {
     public void unpatchedBuildAddsNoRowAndNoName() {
         final MailSettings settings = new MailSettings();
 
-        assertTrue(this.screen.rowsFrom(settings, "account").isEmpty());
         assertTrue(this.screen.rowsFrom(settings, "general").isEmpty());
         assertTrue(this.screen.rowsFrom(settings, "layout").isEmpty());
         assertTrue(settings.appliedPatchIcons().isEmpty());
@@ -58,7 +57,8 @@ public final class MailSettingsTest {
 
     @Test
     public void accountSwipeRowsAddTheStyleAndVibrationRowsInOrder() {
-        AccountSwipeRows.add(this.screen, this.screen.views());
+        AccountSwipeRows.add(this.screen, this.screen.views(), () -> {
+        });
 
         assertEquals(Arrays.asList(AvatarSwitchStyleDialog.TITLE, "Vibrate on switch"), this.screen.titles());
         assertEquals(Arrays.asList(PatchesIcons.SWIPE, PatchesIcons.VIBRATE), this.screen.icons());
@@ -76,10 +76,23 @@ public final class MailSettingsTest {
     @Test
     @Config(shadows = { PatchedBuild.Mail.class })
     public void patchedBuildListsTheMailPatchesInDisplayOrder() {
-        assertEquals(Arrays.asList("Remove 'Sent from' signature", "Remove free accounts limit",
-                "Scheduled Trash and Spam deletion", "Unlock custom time picker", "Swipe to switch accounts",
-                "Per-account notifications", "GmsCore support"),
+        assertEquals(
+                Arrays.asList("Remove 'Sent from' signature", "Remove free accounts limit",
+                        "Scheduled Trash and Spam deletion", "Unlock custom time picker", "Swipe to switch accounts",
+                        "Per-account notifications", "GmsCore support", "Keep list position"),
                 new ArrayList<>(new MailSettings().appliedPatchIcons().keySet()));
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Mail.class })
+    public void patchedBuildAddsTheAccountsAndListPositionRows() {
+        final MailSettings settings = new MailSettings();
+
+        this.screen.rowsFrom(settings, "general");
+
+        assertEquals(Arrays.asList(AccountsPage.TITLE, "Keep list position"), this.screen.titles());
+        assertEquals(Arrays.asList(PatchesIcons.SUPERVISOR_ACCOUNT, PatchesIcons.SWIPE_VERTICAL), this.screen.icons());
+        assertEquals(Collections.singletonMap("Swipe to switch accounts", true), this.screen.patchStates());
     }
 
     @Test

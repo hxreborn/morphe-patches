@@ -26,6 +26,8 @@ import java.util.Random;
 
 final class CountryAddresses {
 
+    private static final String VIEWER_PORT = ":443";
+
     private static final int FIRST_HOST = 1;
 
     private static final int HOSTS_PER_NETWORK = 254;
@@ -256,6 +258,11 @@ final class CountryAddresses {
     static String addressIn(String isoCode) {
         String network = NETWORKS.get(isoCode);
         return (network != null) ? network + "." + HOST : null;
+    }
+
+    static String viewerAddressIn(String isoCode) {
+        String address = addressIn(isoCode);
+        return (address != null) ? address + VIEWER_PORT : null;
     }
 
 }

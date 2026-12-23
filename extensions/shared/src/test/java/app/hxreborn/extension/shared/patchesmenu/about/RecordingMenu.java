@@ -27,6 +27,7 @@ import android.view.View;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RestartReminder;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
@@ -37,9 +38,14 @@ final class RecordingMenu implements SettingsMenu {
 
     int closes;
 
+    int restartPrompts;
+
+    private final RestartReminder reminder = new RestartReminder((prompt) -> this.restartPrompts++, () -> {
+    });
+
     @Override
     public RestartSetting setting(String key, RestartPolicy policy, SettingValue value) {
-        return null;
+        return this.reminder.setting(key, policy, value);
     }
 
     @Override

@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.depthpix.misc.installer.playStoreInstallerHeaderPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -27,7 +28,7 @@ val unlockPremiumPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.DEPTHPIX)
 
-    dependsOn(removePairipProtectionPatch, playStoreInstallerHeaderPatch)
+    dependsOn(removePairipProtectionPatch, playStoreInstallerHeaderPatch, spoofCertificateHeaderPatch)
 
     execute {
         val userToString = UserToStringFingerprint.match()

@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val PREMIUM_DECISION_COUNT = 5
 private const val AD_ELIGIBILITY_COUNT = 3
@@ -22,7 +23,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks premium chime settings and removes ads.",
 ) {
     compatibleWith(AppCompatibilities.HOURLY_CHIME)
-    dependsOn(removePairipProtectionPatch)
+    dependsOn(removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         LicenseStateFingerprint.method.addInstructions(

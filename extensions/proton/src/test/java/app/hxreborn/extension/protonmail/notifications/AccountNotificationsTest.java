@@ -136,7 +136,8 @@ public final class AccountNotificationsTest {
         final RecordingSettingsScreen screen = new RecordingSettingsScreen();
         PatchSettings.setString(AccountNotifications.ACCOUNTS_KEY, AccountNotifications.encode(twoAccounts()));
 
-        AccountNotificationRows.add(screen, screen.views());
+        AccountNotificationRows.add(screen, screen.views(), () -> {
+        });
 
         assertEquals(Arrays.asList(MAIN_EMAIL, SECONDARY_EMAIL), screen.titles());
         assertEquals(Arrays.asList(PatchesIcons.ACCOUNT_CIRCLE, PatchesIcons.FACE), screen.icons());
@@ -146,7 +147,8 @@ public final class AccountNotificationsTest {
     public void rowsAreEmptyBeforeAnyAccountIsCached() {
         final RecordingSettingsScreen screen = new RecordingSettingsScreen();
 
-        AccountNotificationRows.add(screen, screen.views());
+        AccountNotificationRows.add(screen, screen.views(), () -> {
+        });
 
         assertTrue(screen.titles().isEmpty());
     }

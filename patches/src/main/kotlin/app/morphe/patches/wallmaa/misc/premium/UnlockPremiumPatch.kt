@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatLifetimeEntitlement
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val ENTITLEMENT = "pro"
 private const val PRODUCT = "pro_lifetime_launch"
@@ -20,7 +21,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Unlocks every collection and removes ads and the download and apply limits.",
 ) {
-    dependsOn(sharedRevenuecatExtensionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.WALLMAA)
     execute {
         grantRevenueCatLifetimeEntitlement(ENTITLEMENT, PRODUCT)

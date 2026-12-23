@@ -30,6 +30,7 @@ import app.hxreborn.extension.proton.settings.AppSettings;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
 import app.hxreborn.extension.protonmail.layout.SidebarEntries;
+import app.hxreborn.extension.protonmail.listposition.ListPosition;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @SuppressWarnings("unused")
@@ -63,6 +64,10 @@ public final class MailSettings implements AppSettings {
         return false;
     }
 
+    public static boolean keepListPosition() {
+        return false;
+    }
+
     public static String removeSentFromSignatureName() {
         return null;
     }
@@ -91,21 +96,38 @@ public final class MailSettings implements AppSettings {
         return null;
     }
 
-    @Override
-    public void accountRows(SettingsScreen screen, List<View> rows) {
-        addSwipeToSwitchAccountsRows(screen, rows);
-        addAccountNotificationsRows(screen, rows);
+    public static String keepListPositionName() {
+        return null;
     }
 
-    public static void addSwipeToSwitchAccountsRows(SettingsScreen screen, List<View> rows) {
+    public static void addSwipeToSwitchAccountsRows(SettingsScreen screen, List<View> rows, Runnable refresh) {
     }
 
-    public static void addAccountNotificationsRows(SettingsScreen screen, List<View> rows) {
+    public static void addAccountNotificationsRows(SettingsScreen screen, List<View> rows, Runnable refresh) {
     }
 
     @Override
     public void generalRows(SettingsScreen screen, List<View> rows) {
+        if (swipeToSwitchAccounts() || accountNotifications()) {
+            rows.add(screen.pageRow(PatchesIcons.SUPERVISOR_ACCOUNT, AccountsPage.TITLE, accountsSummary(),
+                    () -> new AccountsPage(screen).open()));
+        }
+        if (swipeToSwitchAccounts()) {
+            screen.reportPatchState(swipeToSwitchAccountsName(), true);
+        }
         addScheduledDeletionRows(screen, rows);
+        if (keepListPosition()) {
+            rows.add(screen.patchSwitchRow(PatchesIcons.SWIPE_VERTICAL, keepListPositionName(),
+                    "Shows Select All in the toolbar", ListPosition.isKept(),
+                    screen.setting(ListPosition.KEY, RestartPolicy.LIVE, ListPosition::isKept), ListPosition::setKept));
+        }
+    }
+
+    private static String accountsSummary() {
+        if (!accountNotifications()) {
+            return "Swipe animation and vibration";
+        }
+        return swipeToSwitchAccounts() ? "Swipe to switch and notifications" : "Notifications for each account";
     }
 
     public static void addScheduledDeletionRows(SettingsScreen screen, List<View> rows) {
@@ -151,6 +173,9 @@ public final class MailSettings implements AppSettings {
         }
         if (gmsCoreSupport()) {
             icons.put(gmsCoreSupportName(), PatchesIcons.NOTIFICATIONS);
+        }
+        if (keepListPosition()) {
+            icons.put(keepListPositionName(), PatchesIcons.SWIPE_VERTICAL);
         }
         return icons;
     }

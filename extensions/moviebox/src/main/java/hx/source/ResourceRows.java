@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import hx.loopback.DashServer;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -188,7 +189,7 @@ final class ResourceRows {
 
     private static JSONObject copyStreamInto(JSONObject stream, JSONObject row) throws JSONException {
         return row.put("resourceId", stream.getString("id"))
-            .put("resourceLink", stream.getString("url"))
+            .put("resourceLink", DashServer.asDownload(stream.getString("url")))
             .put("size", stream.optString("size"))
             .put("codecName", stream.optString("codecName"))
             .put("duration", stream.optInt("duration"));

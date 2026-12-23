@@ -16,6 +16,7 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.shared.misc.extension.blossomblastGameModifiersExtensionPatch
 import app.morphe.patches.shared.misc.smali.descriptor
+import app.morphe.patches.shared.misc.smali.replaceArrayStub
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.sha256Hex
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -48,7 +49,6 @@ private const val ENGINE_TYPE_NAME = "N2ff7Console7Command6EngineE"
 private const val ENGINE_REFERENCE = "console_autoexec.txt"
 private const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android"
 private const val HEX_CHARACTERS_PER_BYTE = 2
-private const val ARRAY_REGISTERS = 1
 private const val BYTE_WIDTH = 1
 private const val STRING_ARRAY_REGISTERS = 3
 
@@ -114,16 +114,4 @@ internal fun MutableClass.replaceStringArrayStub(name: String, values: List<Stri
             appendLine("aput-object v2, v0, v1")
         }
         appendLine("return-object v0")
-    })
-
-internal fun MutableClass.replaceArrayStub(name: String, elementType: String, width: Int, literals: List<String>) =
-    replaceStub(name, ARRAY_REGISTERS, buildString {
-        appendLine("const/16 v0, ${literals.size}")
-        appendLine("new-array v0, v0, [$elementType")
-        appendLine("fill-array-data v0, :values")
-        appendLine("return-object v0")
-        appendLine(":values")
-        appendLine(".array-data $width")
-        literals.forEach { appendLine(it) }
-        appendLine(".end array-data")
     })

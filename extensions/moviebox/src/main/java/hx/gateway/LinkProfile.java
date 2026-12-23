@@ -24,8 +24,6 @@ enum LinkProfile {
 
     ADDRESS_WITHHELD(null), VIEWER_IN_NL("NL"), VIEWER_IN_DE("DE"), VIEWER_IN_ES("ES");
 
-    private static final String VIEWER_PORT = ":443";
-
     private final String country;
 
     LinkProfile(String country) {
@@ -33,7 +31,7 @@ enum LinkProfile {
     }
 
     String viewerAddress() {
-        return (this.country != null) ? CountryAddresses.addressIn(this.country) + VIEWER_PORT : null;
+        return CountryAddresses.viewerAddressIn(this.country);
     }
 
     @Override

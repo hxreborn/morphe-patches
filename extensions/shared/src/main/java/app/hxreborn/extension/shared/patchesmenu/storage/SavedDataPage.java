@@ -29,28 +29,18 @@ import android.net.Uri;
 import android.text.format.Formatter;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowInsets;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import app.hxreborn.extension.shared.patchesmenu.LargeTopAppBar;
+import app.hxreborn.extension.shared.patchesmenu.LargeTitlePage;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
-import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 public final class SavedDataPage {
-
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
-
-    private static final int NOTE_TOP_MARGIN_DP = 16;
-
-    private static final int NOTE_HORIZONTAL_PADDING_DP = 16;
 
     private final PatchesMenuScreen menu;
 
@@ -74,11 +64,8 @@ public final class SavedDataPage {
     }
 
     private View create() {
-        SettingsStyle style = this.menu.style();
         SettingsRows rows = this.menu.rows();
         LinearLayout column = MenuLayout.createColumn(this.activity);
-        int inset = style.dp(SettingsStyle.SCREEN_INSET_DP);
-        column.setPadding(inset, 0, inset, style.dp(CONTENT_BOTTOM_PADDING_DP));
         LinearLayout backup = rows.card();
         rows.actionRow(backup, this.labels.exportIcon(), text("hx_menu_data_export", "Export database"),
                 text("hx_menu_data_export_summary", "Saves everything to a file you choose"), this::chooseExportFile);
@@ -93,24 +80,8 @@ public final class SavedDataPage {
         showSize();
         column.addView(rows.sectionHeader(text("hx_menu_data_danger_zone", "Danger zone")));
         column.addView(dangerZone);
-        View note = style.text(this.labels.note, SettingsStyle.BODY_SP, style.secondaryText, null);
-        note.setPadding(style.dp(NOTE_HORIZONTAL_PADDING_DP), 0, style.dp(NOTE_HORIZONTAL_PADDING_DP), 0);
-        LinearLayout.LayoutParams noteParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        noteParams.topMargin = style.dp(NOTE_TOP_MARGIN_DP);
-        column.addView(note, noteParams);
-        LargeTopAppBar appBar = style.largeTopAppBar(this.labels.title, this.menu::closePage, null);
-        ScrollView scroll = new ScrollView(this.activity);
-        style.fadeScrollEdges(scroll);
-        scroll.addView(appBar.wrapWithLargeTitle(column),
-                new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        appBar.collapseOnScroll(scroll);
-        LinearLayout page = MenuLayout.createColumn(this.activity);
-        page.setBackgroundColor(style.screenBackground);
-        page.setOnApplyWindowInsetsListener(SavedDataPage::applySystemBarInsets);
-        page.addView(appBar.pinnedRow());
-        MenuLayout.addWeightedContent(page, scroll);
-        return page;
+        rows.footerNote(column, this.labels.note);
+        return LargeTitlePage.create(this.menu, this.labels.title, column);
     }
 
     private void showSize() {
@@ -183,13 +154,6 @@ public final class SavedDataPage {
 
     private void toast(String message) {
         Toast.makeText(this.activity, message, Toast.LENGTH_SHORT).show();
-    }
-
-    @SuppressWarnings("deprecation")
-    private static WindowInsets applySystemBarInsets(View view, WindowInsets insets) {
-        view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
-        return insets.consumeSystemWindowInsets();
     }
 
 }

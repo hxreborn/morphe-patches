@@ -11,12 +11,14 @@ import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val hideAdsPatch = patch(
     name = "Hide ads",
     description = "Disables banner, interstitial, and native ads, and removes the Remove ads row from the side menu.",
 ) {
+    dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.GAMMA_SCAN)
 
     execute {

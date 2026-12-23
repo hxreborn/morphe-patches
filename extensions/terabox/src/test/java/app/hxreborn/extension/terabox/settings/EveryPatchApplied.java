@@ -128,6 +128,11 @@ public final class EveryPatchApplied {
     }
 
     @Implementation
+    public static String multiLineFileNamesName() {
+        return "Multi-line file names";
+    }
+
+    @Implementation
     public static boolean removeRecentPanel() {
         return true;
     }

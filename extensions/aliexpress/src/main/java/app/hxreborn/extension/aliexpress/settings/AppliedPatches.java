@@ -55,12 +55,10 @@ public final class AppliedPatches {
 
     public static final String CLAIM_GOGO_MATCH_CHECK_IN = "Claim GoGo Match check-in";
 
-    public static final String PAY_IN_USD_AT_CHECKOUT = "Pay in USD at checkout";
-
-    public static final List<String> SWITCH_KEYS = Collections.unmodifiableList(Arrays.asList(REMOVE_SPONSORED_ITEMS,
-            REMOVE_BUNDLE_DEALS, HIDE_SUPER_DEALS, DISABLE_ANALYTICS, DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING,
-            REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS, COLLECT_DAILY_COINS, USE_DAILY_SPIN,
-            CLAIM_GOGO_MATCH_CHECK_IN, PAY_IN_USD_AT_CHECKOUT, FLOATING_NAVIGATION_BAR));
+    public static final List<String> SWITCH_KEYS = Collections.unmodifiableList(
+            Arrays.asList(REMOVE_SPONSORED_ITEMS, REMOVE_BUNDLE_DEALS, HIDE_SUPER_DEALS, DISABLE_ANALYTICS,
+                    DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING, REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS,
+                    COLLECT_DAILY_COINS, USE_DAILY_SPIN, CLAIM_GOGO_MATCH_CHECK_IN, FLOATING_NAVIGATION_BAR));
 
     private AppliedPatches() {
     }
@@ -70,7 +68,7 @@ public final class AppliedPatches {
                 enableImageSavingName(), darkThemeName(), floatingNavigationBarName(), gmsCoreSupportName(),
                 hideNavigationButtonsName(), removePromotionalPopupsName(), removeBundleDealsName(),
                 removeSponsoredItemsName(), skipSplashPromotionsName(), spoofSignatureName(), useDailySpinName(),
-                claimGoGoMatchCheckInName(), payInUsdAtCheckoutName());
+                claimGoGoMatchCheckInName(), chooseCheckoutCurrencyName());
     }
 
     private static String metadata(String key, boolean description) {
@@ -241,16 +239,12 @@ public final class AppliedPatches {
         return description("claimGoGoMatchCheckIn");
     }
 
-    public static boolean payInUsdAtCheckout() {
-        return isApplied("payInUsdAtCheckout");
+    public static boolean chooseCheckoutCurrency() {
+        return isApplied("chooseCheckoutCurrency");
     }
 
-    public static String payInUsdAtCheckoutName() {
-        return name("payInUsdAtCheckout");
-    }
-
-    public static String payInUsdAtCheckoutDescription() {
-        return description("payInUsdAtCheckout");
+    public static String chooseCheckoutCurrencyName() {
+        return name("chooseCheckoutCurrency");
     }
 
     public static boolean useDailySpin() {

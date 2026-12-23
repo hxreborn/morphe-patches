@@ -57,9 +57,15 @@ private fun propertyConstructor(toString: Fingerprint, property: String): Pair<M
 
 private fun MutableMethod.parameterAssignedTo(field: FieldReference) = "p${fieldAssignment(field)!!.registerA - thisRegister}"
 
-internal fun filterConstructorProperty(toString: Fingerprint, property: String, filter: String) {
+internal fun filterConstructorProperty(
+    toString: Fingerprint,
+    property: String,
+    filter: String,
+    extraFields: List<FieldReference> = emptyList(),
+) {
     val (constructor, field) = propertyConstructor(toString, property)
     val parameter = constructor.parameterAssignedTo(field)
+    val arguments = listOf(parameter) + extraFields.map(constructor::parameterAssignedTo)
     val filterResult = if (field.type == "Z") {
         "move-result $parameter"
     } else {
@@ -71,7 +77,7 @@ internal fun filterConstructorProperty(toString: Fingerprint, property: String, 
     constructor.addInstructions(
         0,
         """
-            invoke-static { $parameter }, $filter
+            invoke-static { ${arguments.joinToString()} }, $filter
             $filterResult
         """,
     )

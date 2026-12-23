@@ -138,7 +138,7 @@ internal fun onboardingLaunchCoroutineFingerprint() = Fingerprint(
 )
 
 internal object UpgradeDialogCreateFingerprint : Fingerprint(
-    definingClass = "/UpgradeDialogActivityV2;",
+    definingClass = "Lcom/protonvpn/android/ui/planupgrade/comparison_table/UpgradeDialogActivity",
     name = "onCreate",
     returnType = "V",
     parameters = listOf("Landroid/os/Bundle;"),
@@ -151,5 +151,23 @@ internal fun upgradeCarouselFingerprint() = freeUserCheckFingerprint(
     followingFilters = arrayOf(
         opcode(Opcode.DIV_INT_LIT8),
         opcode(Opcode.MUL_INT_LIT8, MatchAfterImmediately()),
+    ),
+)
+
+internal object TvCountryStateToStringFingerprint : ToStringFingerprint("ViewState(countryCard=")
+
+private fun textViewSetText(parameter: String) = methodCall(
+    definingClass = "Landroid/widget/TextView;",
+    name = "setText",
+    parameters = listOf(parameter),
+)
+
+internal fun tvCountryPageFingerprint() = Fingerprint(
+    returnType = "V",
+    parameters = listOf(TvCountryStateToStringFingerprint.originalClassDef.type),
+    filters = listOf(
+        textViewSetText("Ljava/lang/CharSequence;"),
+        textViewSetText("I"),
+        methodCall(definingClass = "Landroid/view/View;", name = "setAlpha"),
     ),
 )

@@ -16,6 +16,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.util.asSequence
 import app.morphe.util.findElementByAttributeValueOrThrow
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -75,7 +76,7 @@ val unlockPremiumPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.CLONE_APP)
 
-    dependsOn(removeVipOfferEntriesPatch)
+    dependsOn(removeVipOfferEntriesPatch, spoofCertificateHeaderPatch)
 
     execute {
         val expiry = "0x${VIP_EXPIRY_MILLIS.toString(16)}L"

@@ -29,6 +29,7 @@ import app.morphe.patches.shared.misc.extension.protonUpgradePromotionRowsExtens
 import app.morphe.patches.shared.misc.proton.UPSELLING_VISIBILITY_CLASS
 import app.morphe.patches.shared.misc.proton.markUpgradePromotionsPatched
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
+import app.morphe.patches.shared.misc.smali.argumentRegister
 import app.morphe.patches.shared.misc.smali.toJavaClassName
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -130,6 +131,8 @@ val hideUpgradePromotionsPatch: Patch = patch(
             "$PROMOTIONS_CLASS->showsUpsell(Z)Z",
         )
 
+        hideTvPlanAdverts()
+
         UpgradeDialogCreateFingerprint.match().run {
             val (superOnCreate) = instructionMatches
             method.addInstructions(
@@ -177,6 +180,36 @@ val hideUpgradePromotionsPatch: Patch = patch(
                     ExternalLabel("shown", method.getInstruction(launcher.index)),
                 )
             }
+        }
+    }
+}
+
+private fun hideTvPlanAdverts() {
+    val accessible = findPropertyField(TvCountryStateToStringFingerprint, "isAccessible")
+    val plusUser = findPropertyField(TvCountryStateToStringFingerprint, "isPlusUser")
+    filterConstructorProperty(
+        TvCountryStateToStringFingerprint,
+        "showConnectToStreaming",
+        "$PROMOTIONS_CLASS->showsTvStreamingButton(ZZZ)Z",
+        extraFields = listOf(accessible, plusUser),
+    )
+
+    tvCountryPageFingerprint().match().run {
+        val (_, setDescription, setLogosAlpha) = instructionMatches
+        val hiddenViews = listOf(
+            setDescription to "$PROMOTIONS_CLASS->hideTvPlanDescription(Landroid/view/View;ZZ)V",
+            setLogosAlpha to "$PROMOTIONS_CLASS->hideTvStreamingLogos(Landroid/view/View;ZZ)V",
+        )
+        hiddenViews.asReversed().forEach { (call, hideMethod) ->
+            val view = "v${call.instruction.argumentRegister(0)}"
+            method.addInstructions(
+                call.index + 1,
+                """
+                    iget-boolean t0, p1, $accessible
+                    iget-boolean t1, p1, $plusUser
+                    invoke-static { $view, t0, t1 }, $hideMethod
+                """,
+            )
         }
     }
 }

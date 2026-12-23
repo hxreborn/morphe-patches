@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -38,7 +39,7 @@ val amoledThemePatch = patch(
 ) {
     compatibleWith(AppCompatibilities.REALME_LINK)
 
-    dependsOn(amoledThemeResourcesPatch)
+    dependsOn(amoledThemeResourcesPatch, spoofCertificateHeaderPatch)
 
     execute {
         CommonTitleBarBackIconFingerprint.match().apply {
