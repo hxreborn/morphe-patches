@@ -65,7 +65,7 @@ enum SplitTunnelingCategory {
 
     private boolean inAnotherCategory(SplitTunnelingApp app) {
         for (SplitTunnelingCategory category : values()) {
-            if (category != this && category != SYSTEM && category != MORPHED && category.contains(app)) {
+            if (category != this && category.contains(app)) {
                 return true;
             }
         }

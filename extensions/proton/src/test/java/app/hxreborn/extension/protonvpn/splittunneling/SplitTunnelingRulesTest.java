@@ -361,7 +361,7 @@ public final class SplitTunnelingRulesTest {
         final Map<String, SplitTunnelingApp> apps = byPackage(SplitTunnelingRules.installedApps(this.context));
         assertTrue(apps.containsKey("com.example.clock"));
         assertTrue(apps.get("com.example.clock").detected.contains(SplitTunnelingCategory.SYSTEM));
-        assertTrue(SplitTunnelingCategory.UNCATEGORIZED.contains(apps.get("com.example.clock")));
+        assertFalse(SplitTunnelingCategory.UNCATEGORIZED.contains(apps.get("com.example.clock")));
     }
 
     @Test

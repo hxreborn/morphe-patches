@@ -237,12 +237,11 @@ public final class SplitTunnelingRuleMatcherTest {
     }
 
     @Test
-    public void keepsSystemAndMorphedAppsWithoutAnotherCategoryInNoCategory() {
-        final SplitTunnelingApp app = new SplitTunnelingApp("com.example.plain", "Plain",
-                ApplicationInfo.CATEGORY_UNDEFINED,
-                EnumSet.of(SplitTunnelingCategory.SYSTEM, SplitTunnelingCategory.MORPHED));
+    public void skipsSystemAndMorphedAppsInTheNoCategoryGroup() {
+        final SplitTunnelingRuleMatcher matcher = matcher(EnumSet.of(SplitTunnelingCategory.UNCATEGORIZED));
 
-        assertTrue(matcher(EnumSet.of(SplitTunnelingCategory.UNCATEGORIZED)).matches(app));
+        assertFalse(matcher.matches(detected("com.example.clock", SplitTunnelingCategory.SYSTEM)));
+        assertFalse(matcher.matches(detected("com.example.patched", SplitTunnelingCategory.MORPHED)));
     }
 
 }
