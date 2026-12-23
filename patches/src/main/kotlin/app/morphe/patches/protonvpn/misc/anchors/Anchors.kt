@@ -119,8 +119,11 @@ internal fun propertyGetter(toString: Fingerprint, property: String) =
 internal fun propertyGetterCall(toString: Fingerprint, property: String): InstructionFilter {
     val field = findPropertyField(toString, property)
     val getters = propertyGetters(toString, field)
-    if (getters.isEmpty()) throw PatchException("No getter for $field")
-    return anyInstruction(*getters.map { methodCall(it) }.toTypedArray())
+    // Release builds may inline every trivial getter call site and remove the
+    // getter method itself, leaving only direct field reads. Match those too
+    // instead of failing the whole patch on a missing getter.
+    val read = fieldAccess(field, listOf(Opcode.IGET, Opcode.IGET_OBJECT, Opcode.IGET_BOOLEAN))
+    return anyInstruction(read, *getters.map { methodCall(it) }.toTypedArray())
 }
 
 internal fun propertyRead(toString: Fingerprint, property: String): InstructionFilter {
@@ -128,4 +131,19 @@ internal fun propertyRead(toString: Fingerprint, property: String): InstructionF
     val read = fieldAccess(field, listOf(Opcode.IGET, Opcode.IGET_OBJECT, Opcode.IGET_BOOLEAN))
     val getters = propertyGetters(toString, field)
     return anyInstruction(read, *getters.map { methodCall(it) }.toTypedArray())
+}
+
+/**
+ * Reference keys for every way [property] can be read: the field itself and
+ * each trivial getter for it, formatted as the field or method reference an
+ * instruction carries. Lets a patch scan a matched method and hook every
+ * read, not only the reads its fingerprint happened to match.
+ */
+internal fun propertyReadReferences(toString: Fingerprint, property: String): Set<String> {
+    val field = findPropertyField(toString, property)
+    val fieldKey = "${field.definingClass}->${field.name}:${field.type}"
+    val getterKeys = propertyGetters(toString, field).map { getter ->
+        "${getter.definingClass}->${getter.name}(${getter.parameterTypes.joinToString("")})${getter.returnType}"
+    }
+    return setOf(fieldKey, *getterKeys.toTypedArray())
 }

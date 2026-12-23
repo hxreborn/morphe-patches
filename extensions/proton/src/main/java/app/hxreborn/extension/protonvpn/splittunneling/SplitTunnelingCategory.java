@@ -26,16 +26,27 @@ enum SplitTunnelingCategory {
 
     GAME("game", "Games", ApplicationInfo.CATEGORY_GAME),
     AUDIO("audio", "Music and audio", ApplicationInfo.CATEGORY_AUDIO),
+    // Manifest video category OR Cast plus picture-in-picture.
     VIDEO("video", "Video", ApplicationInfo.CATEGORY_VIDEO),
     IMAGE("image", "Photos and images", ApplicationInfo.CATEGORY_IMAGE),
-    SOCIAL("social", "Social", ApplicationInfo.CATEGORY_SOCIAL), NEWS("news", "News", ApplicationInfo.CATEGORY_NEWS),
+    SOCIAL("social", "Social", ApplicationInfo.CATEGORY_SOCIAL),
+    MESSAGING("messaging", "SMS and messaging", ApplicationInfo.CATEGORY_UNDEFINED),
+    NEWS("news", "News", ApplicationInfo.CATEGORY_NEWS),
     MAPS("maps", "Maps and navigation", ApplicationInfo.CATEGORY_MAPS),
     PRODUCTIVITY("productivity", "Productivity", ApplicationInfo.CATEGORY_PRODUCTIVITY),
-    BROWSER("browser", "Browsers", ApplicationInfo.CATEGORY_UNDEFINED),
-    PAYMENTS("payments", "Payments", ApplicationInfo.CATEGORY_UNDEFINED),
     EMAIL("email", "Email", ApplicationInfo.CATEGORY_UNDEFINED),
-    MESSAGING("messaging", "SMS and messaging", ApplicationInfo.CATEGORY_UNDEFINED),
-    UNCATEGORIZED("uncategorized", "No category", ApplicationInfo.CATEGORY_UNDEFINED);
+    UNCATEGORIZED("uncategorized", "No category", ApplicationInfo.CATEGORY_UNDEFINED),
+    BROWSER("browser", "Browsers", ApplicationInfo.CATEGORY_UNDEFINED),
+    PAYMENTS("payments", "NFC payments", ApplicationInfo.CATEGORY_UNDEFINED),
+    BANKING("banking", "Banking and finance", ApplicationInfo.CATEGORY_UNDEFINED),
+    ASSISTANT("assistant", "Assistant", ApplicationInfo.CATEGORY_UNDEFINED),
+    // Health Connect permissions only.
+    HEALTH("health", "Health", ApplicationInfo.CATEGORY_UNDEFINED),
+    SYSTEM("system", "System", ApplicationInfo.CATEGORY_UNDEFINED),
+    // Morphed: signer matches the host app (Morphe signs patched
+    // apps with one reusable key), installed by Morphe Manager, or
+    // an app.morphe.extension. component/meta-data name.
+    MORPHED("morphed", "Morphed", ApplicationInfo.CATEGORY_UNDEFINED);
 
     final String id;
 

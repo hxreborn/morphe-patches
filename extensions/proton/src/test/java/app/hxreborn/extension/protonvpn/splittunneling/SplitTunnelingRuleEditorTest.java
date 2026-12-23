@@ -215,12 +215,12 @@ public final class SplitTunnelingRuleEditorTest {
     }
 
     @Test
-    public void asksForTheStartOfAWordInTheName() {
+    public void asksForACustomCategoryWord() {
         SplitTunnelingRuleEditor.show(this.activity, () -> {
         });
 
         assertNotNull(
-                findText(ShadowDialog.getLatestDialog().getWindow().getDecorView(), "A word in the name starts with"));
+                findText(ShadowDialog.getLatestDialog().getWindow().getDecorView(), "Custom category"));
     }
 
     @Test
@@ -351,6 +351,9 @@ public final class SplitTunnelingRuleEditorTest {
         });
         final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
         findEditText(decor).setText("bank");
+        final View bankTag = awaitDescribed(decor, "bank");
+        assertNotNull(bankTag);
+        bankTag.performClick();
 
         assertNotNull(awaitText(decor, "1 app matches"));
         findText(decor, "Save").performClick();
@@ -429,11 +432,11 @@ public final class SplitTunnelingRuleEditorTest {
     @Test
     public void keepsTheReconnectInstructionWhenSavedBeforeTheAppsLoad() {
         installBankApp();
+        SplitTunnelingRuleSettings.saveKeywordText("bank");
         SplitTunnelingReconnect.captureResultHandler(this.resultHandler);
         SplitTunnelingRuleEditor.show(this.activity, () -> {
         });
         final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
-        findEditText(decor).setText("bank");
 
         findText(decor, "Save").performClick();
 
@@ -445,7 +448,12 @@ public final class SplitTunnelingRuleEditorTest {
         SplitTunnelingRuleEditor.show(this.activity, () -> {
         });
         final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
-        findEditText(decor).setText(keyword);
+        if (!SplitTunnelingRuleSettings.keywords().contains(keyword)) {
+            findEditText(decor).setText(keyword);
+            final View tag = awaitDescribed(decor, keyword);
+            assertNotNull(tag);
+            tag.performClick();
+        }
         assertNotNull(awaitText(decor, "1 app matches"));
         findText(decor, "Save").performClick();
     }

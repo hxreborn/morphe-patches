@@ -28,7 +28,10 @@ import static org.robolectric.Shadows.shadowOf;
 
 import java.io.IOException;
 import java.io.StringReader;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -61,6 +64,10 @@ public final class SplitTunnelingCapabilitiesTest {
     private static final String MAPS_APP = "com.example.places";
 
     private static final String WALLET_APP = "com.example.wallet";
+
+    private static final String BANK_APP = "com.example.bankapp";
+
+    private static final String SHOP_APP = "com.example.shopapp";
 
     private static final String PLAIN_APP = "com.example.plain";
 
@@ -99,7 +106,9 @@ public final class SplitTunnelingCapabilitiesTest {
         this.packages.addActivityIfNotPresent(activity);
         final IntentFilter filter = new IntentFilter(action);
         filter.addCategory(Intent.CATEGORY_DEFAULT);
-        filter.addDataScheme(scheme);
+        if (scheme != null) {
+            filter.addDataScheme(scheme);
+        }
         this.packages.addIntentFilterForActivity(activity, filter);
     }
 
@@ -113,6 +122,110 @@ public final class SplitTunnelingCapabilitiesTest {
         this.packages.addOrUpdateService(service);
         this.packages.addIntentFilterForService(new ComponentName(packageName, service.name),
                 new IntentFilter(HOST_APDU_ACTION));
+    }
+
+    private void installIssuerService(String packageName) throws PackageManager.NameNotFoundException {
+        install(packageName);
+        final ServiceInfo service = new ServiceInfo();
+        service.packageName = packageName;
+        service.name = packageName + ".Issuer";
+        service.applicationInfo = this.packageManager.getApplicationInfo(packageName, 0);
+        this.packages.addOrUpdateService(service);
+        this.packages.addIntentFilterForService(new ComponentName(packageName, service.name),
+                new IntentFilter("com.google.android.gms.tapandpay.issuer.GENERATE_PAYMENT_CREDENTIALS"));
+    }
+
+    private void installWithMetaData(String packageName, String key) {
+        final PackageInfo info = new PackageInfo();
+        info.packageName = packageName;
+        info.applicationInfo = new android.content.pm.ApplicationInfo();
+        info.applicationInfo.packageName = packageName;
+        info.applicationInfo.metaData = new android.os.Bundle();
+        info.applicationInfo.metaData.putString(key, "2.20");
+        this.packages.installPackage(info);
+    }
+
+    private void installWithBooleanMetaData(String packageName, String key, boolean value) {
+        final PackageInfo info = new PackageInfo();
+        info.packageName = packageName;
+        info.applicationInfo = new android.content.pm.ApplicationInfo();
+        info.applicationInfo.packageName = packageName;
+        info.applicationInfo.metaData = new android.os.Bundle();
+        info.applicationInfo.metaData.putBoolean(key, value);
+        this.packages.installPackage(info);
+    }
+
+    private void installCheckoutAppWithPermissions(String packageName, String... permissions) {
+        final PackageInfo info = new PackageInfo();
+        info.packageName = packageName;
+        info.applicationInfo = new android.content.pm.ApplicationInfo();
+        info.applicationInfo.packageName = packageName;
+        info.applicationInfo.metaData = new android.os.Bundle();
+        info.applicationInfo.metaData.putBoolean("com.google.android.gms.wallet.api.enabled", true);
+        info.requestedPermissions = permissions;
+        this.packages.installPackage(info);
+    }
+
+    private void installWithPermissions(String packageName, String... permissions) {
+        final PackageInfo info = new PackageInfo();
+        info.packageName = packageName;
+        info.applicationInfo = new android.content.pm.ApplicationInfo();
+        info.applicationInfo.packageName = packageName;
+        info.requestedPermissions = permissions;
+        this.packages.installPackage(info);
+    }
+
+
+    private void installStreamingApp(String packageName, boolean cast, boolean pictureInPicture) {
+        final PackageInfo info = new PackageInfo();
+        info.packageName = packageName;
+        info.applicationInfo = new android.content.pm.ApplicationInfo();
+        info.applicationInfo.packageName = packageName;
+        if (cast) {
+            info.applicationInfo.metaData = new android.os.Bundle();
+            info.applicationInfo.metaData.putString(
+                    "com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME",
+                    "com.example.CastOptionsProvider");
+        }
+        final android.content.pm.ActivityInfo activity = new android.content.pm.ActivityInfo();
+        activity.packageName = packageName;
+        activity.name = packageName + ".PlayerActivity";
+        if (pictureInPicture) {
+            activity.flags = 0x400000;
+        }
+        info.activities = new android.content.pm.ActivityInfo[] {activity};
+        this.packages.installPackage(info);
+    }
+
+    private void installPlaidApp(String packageName, boolean activity, boolean metaData, String... permissions) {
+        final PackageInfo info = new PackageInfo();
+        info.packageName = packageName;
+        info.applicationInfo = new android.content.pm.ApplicationInfo();
+        info.applicationInfo.packageName = packageName;
+        if (metaData) {
+            info.applicationInfo.metaData = new android.os.Bundle();
+            info.applicationInfo.metaData.putString("com.plaid.link.public_key", "test");
+        }
+        info.requestedPermissions = permissions;
+        if (activity) {
+            final android.content.pm.ActivityInfo plaidActivity = new android.content.pm.ActivityInfo();
+            plaidActivity.packageName = packageName;
+            plaidActivity.name = "com.plaid.link.LinkActivity";
+            info.activities = new android.content.pm.ActivityInfo[] {plaidActivity};
+        }
+        this.packages.installPackage(info);
+    }
+
+    private void installFinanceSdkApp(String packageName, String activityName) {
+        final PackageInfo info = new PackageInfo();
+        info.packageName = packageName;
+        info.applicationInfo = new android.content.pm.ApplicationInfo();
+        info.applicationInfo.packageName = packageName;
+        final android.content.pm.ActivityInfo activity = new android.content.pm.ActivityInfo();
+        activity.packageName = packageName;
+        activity.name = activityName;
+        info.activities = new android.content.pm.ActivityInfo[] {activity};
+        this.packages.installPackage(info);
     }
 
     private void install(String packageName) {
@@ -135,7 +248,7 @@ public final class SplitTunnelingCapabilitiesTest {
         installOpener(MAIL_APP, Intent.ACTION_SENDTO, "mailto");
         installOpener(PLAIN_APP, Intent.ACTION_SENDTO, "tel");
 
-        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities.read(this.packageManager);
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities.read(this.packageManager, this.packageManager.getInstalledApplications(0));
 
         assertEquals(EnumSet.of(SplitTunnelingCategory.EMAIL), detected.get(MAIL_APP));
         assertNull(detected.get(PLAIN_APP));
@@ -147,7 +260,7 @@ public final class SplitTunnelingCapabilitiesTest {
         installOpener("com.example.dialer", Intent.ACTION_VIEW, "sms");
         installOpener(MAIL_APP, Intent.ACTION_SENDTO, "mailto");
 
-        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities.read(this.packageManager);
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities.read(this.packageManager, this.packageManager.getInstalledApplications(0));
 
         assertEquals(EnumSet.of(SplitTunnelingCategory.MESSAGING), detected.get(MESSAGES_APP));
         assertEquals(EnumSet.of(SplitTunnelingCategory.MESSAGING), detected.get("com.example.dialer"));
@@ -155,10 +268,61 @@ public final class SplitTunnelingCapabilitiesTest {
     }
 
     @Test
+    public void ignoresTelOnlyHandlers() {
+        installOpener("com.example.dialer", Intent.ACTION_DIAL, "tel");
+        installOpener("com.example.voip", Intent.ACTION_VIEW, "tel");
+        install(PLAIN_APP);
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager.getInstalledApplications(0));
+
+        assertNull(detected.get("com.example.dialer"));
+        assertNull(detected.get("com.example.voip"));
+        assertNull(detected.get(PLAIN_APP));
+    }
+
+    @Test
+    public void ignoresTelecomServiceAppsNoCallsCategory() throws PackageManager.NameNotFoundException {
+        install("com.example.screening");
+        final ServiceInfo service = new ServiceInfo();
+        service.packageName = "com.example.screening";
+        service.name = "com.example.screening.CallScreeningService";
+        service.permission = "android.permission.BIND_SCREENING_SERVICE";
+        service.applicationInfo = this.packageManager.getApplicationInfo("com.example.screening", 0);
+        this.packages.addOrUpdateService(service);
+        this.packages.addIntentFilterForService(
+                new ComponentName("com.example.screening", service.name),
+                new IntentFilter("android.telecom.CallScreeningService"));
+        install(PLAIN_APP);
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager.getInstalledApplications(0));
+
+        assertNull(detected.get("com.example.screening"));
+        assertNull(detected.get(PLAIN_APP));
+    }
+
+    @Test
+    public void ignoresLooseInCallComponentNames() throws PackageManager.NameNotFoundException {
+        install("com.example.genericcalling");
+        final ServiceInfo service = new ServiceInfo();
+        service.packageName = "com.example.genericcalling";
+        service.name = "com.example.genericcalling.InCallService";
+        service.applicationInfo = this.packageManager.getApplicationInfo("com.example.genericcalling", 0);
+        this.packages.addOrUpdateService(service);
+        install(PLAIN_APP);
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager.getInstalledApplications(0));
+
+        assertNull(detected.get("com.example.genericcalling"));
+    }
+
+    @Test
     public void detectsAMapsAppByItsGeoHandler() {
         installOpener(MAPS_APP, Intent.ACTION_VIEW, "geo");
 
-        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities.read(this.packageManager);
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities.read(this.packageManager, this.packageManager.getInstalledApplications(0));
 
         assertEquals(EnumSet.of(SplitTunnelingCategory.MAPS), detected.get(MAPS_APP));
     }
@@ -168,7 +332,7 @@ public final class SplitTunnelingCapabilitiesTest {
         installOpener(MAIL_APP, Intent.ACTION_SENDTO, "mailto");
         addOpener(MAIL_APP, Intent.ACTION_SENDTO, "smsto");
 
-        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities.read(this.packageManager);
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities.read(this.packageManager, this.packageManager.getInstalledApplications(0));
 
         assertEquals(EnumSet.of(SplitTunnelingCategory.EMAIL, SplitTunnelingCategory.MESSAGING),
                 detected.get(MAIL_APP));
@@ -179,14 +343,17 @@ public final class SplitTunnelingCapabilitiesTest {
             throws PackageManager.NameNotFoundException {
         installCardService(WALLET_APP, null);
 
-        assertNull(SplitTunnelingCapabilities.read(this.packageManager).get(WALLET_APP));
+        assertNull(
+                SplitTunnelingCapabilities.read(this.packageManager,
+                        this.packageManager.getInstalledApplications(0)).get(WALLET_APP));
     }
 
     @Test
     public void ignoresACardServiceWithoutADescription() throws PackageManager.NameNotFoundException {
         installCardService(WALLET_APP, BIND_NFC_SERVICE);
 
-        assertNull(SplitTunnelingCapabilities.read(this.packageManager).get(WALLET_APP));
+        assertNull(SplitTunnelingCapabilities.read(this.packageManager,
+                        this.packageManager.getInstalledApplications(0)).get(WALLET_APP));
     }
 
     @Test
@@ -202,6 +369,267 @@ public final class SplitTunnelingCapabilitiesTest {
     @Test
     public void rejectsAServiceDescriptionWithoutAidGroups() throws XmlPullParserException, IOException {
         assertFalse(SplitTunnelingCapabilities.registersPaymentGroup(parser(EMPTY_DESCRIPTION)));
+    }
+
+
+    @Test
+    public void detectsABankingAppByItsTapAndPayIssuerService() throws PackageManager.NameNotFoundException {
+        installIssuerService(BANK_APP);
+        install(PLAIN_APP);
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager.getInstalledApplications(0));
+
+        assertEquals(EnumSet.of(SplitTunnelingCategory.BANKING), detected.get(BANK_APP));
+        assertNull(detected.get(PLAIN_APP));
+    }
+
+    @Test
+    public void detectsABankingAppByItsSamsungPayIssuerMetaData() {
+        installWithMetaData(BANK_APP, "spay_sdk_api_level");
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager
+                .getInstalledApplications(PackageManager.GET_META_DATA));
+
+        assertEquals(EnumSet.of(SplitTunnelingCategory.BANKING), detected.get(BANK_APP));
+    }
+
+    @Test
+    public void detectsABankingAppByItsMfoundryPackagePrefix() {
+        install("com.mfoundry.mb.android.mb_447_1");
+        install(PLAIN_APP);
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager.getInstalledApplications(0));
+
+        assertEquals(EnumSet.of(SplitTunnelingCategory.BANKING),
+                detected.get("com.mfoundry.mb.android.mb_447_1"));
+        assertNull(detected.get(PLAIN_APP));
+    }
+
+
+
+
+
+
+
+
+
+
+    private void installCategorisedCheckoutApp(String packageName, int category,
+            String... activityNames) {
+        final PackageInfo info = new PackageInfo();
+        info.packageName = packageName;
+        info.applicationInfo = new android.content.pm.ApplicationInfo();
+        info.applicationInfo.packageName = packageName;
+        info.applicationInfo.category = category;
+        info.activities = new android.content.pm.ActivityInfo[activityNames.length];
+        for (int index = 0; index < activityNames.length; index++) {
+            final android.content.pm.ActivityInfo activity = new android.content.pm.ActivityInfo();
+            activity.packageName = packageName;
+            activity.name = activityNames[index];
+            info.activities[index] = activity;
+        }
+        this.packages.installPackage(info);
+    }
+
+
+    @Test
+    public void detectsSystemApps() {
+        installSystemApp("com.example.camera", android.content.pm.ApplicationInfo.FLAG_SYSTEM);
+        installSystemApp("com.example.updated",
+                android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP);
+        install("com.example.userapp");
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager
+                .getInstalledApplications(PackageManager.GET_META_DATA));
+
+        assertEquals(EnumSet.of(SplitTunnelingCategory.SYSTEM), detected.get("com.example.camera"));
+        assertEquals(EnumSet.of(SplitTunnelingCategory.SYSTEM), detected.get("com.example.updated"));
+        assertNull(detected.get("com.example.userapp"));
+    }
+
+    private void installSystemApp(String packageName, int flags) {
+        final PackageInfo info = new PackageInfo();
+        info.packageName = packageName;
+        info.applicationInfo = new android.content.pm.ApplicationInfo();
+        info.applicationInfo.packageName = packageName;
+        info.applicationInfo.flags = flags;
+        this.packages.installPackage(info);
+    }
+
+
+
+
+    @Test
+    public void detectsAssistantBySignalNotAiKeyword() {
+        installOpener("com.example.helper", "android.intent.action.ASSIST", null);
+        install("com.example.copilotapp");
+        install("com.example.aiapp");
+        install(PLAIN_APP);
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager
+                .getInstalledApplications(PackageManager.GET_META_DATA));
+
+        assertTrue(detected.get("com.example.helper")
+                .contains(SplitTunnelingCategory.ASSISTANT));
+        // No keywords for Assistant: copilot/assistant names alone do not count.
+        assertNull(detected.get("com.example.copilotapp"));
+        assertNull(detected.get("com.example.aiapp"));
+        assertNull(detected.get(PLAIN_APP));
+    }
+
+    @Test
+    public void detectsAHealthAppByItsHealthConnectPermission() {
+        installWithPermissions("com.example.healthapp", "android.permission.health.READ_STEPS");
+        installWithPermissions(PLAIN_APP, "android.permission.INTERNET");
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager.getInstalledApplications(0));
+
+        assertEquals(EnumSet.of(SplitTunnelingCategory.HEALTH),
+                detected.get("com.example.healthapp"));
+        assertNull(detected.get(PLAIN_APP));
+    }
+
+    @Test
+    public void healthOnlyByHealthConnectPermission() {
+        // Health Connect permission: Health.
+        installWithPermissions("com.example.healthonly",
+                "android.permission.health.READ_HEART_RATE");
+        // Activity recognition or body sensors alone: too loose, no
+        // Activity recognition and body sensors are not Health Connect.
+        installWithPermissions("com.example.fitnessonly",
+                "android.permission.ACTIVITY_RECOGNITION");
+        installWithPermissions("com.example.bodyfitness", "android.permission.BODY_SENSORS");
+        install(PLAIN_APP);
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager
+                .getInstalledApplications(PackageManager.GET_META_DATA));
+
+        assertEquals(EnumSet.of(SplitTunnelingCategory.HEALTH),
+                detected.get("com.example.healthonly"));
+        assertNull(detected.get("com.example.fitnessonly"));
+        assertNull(detected.get("com.example.bodyfitness"));
+        assertNull(detected.get(PLAIN_APP));
+    }
+
+    @Test
+    public void detectsABankingAppByItsPlaidLinkSdk() {
+        installPlaidApp("com.example.plaidactivity", true, false, "android.permission.USE_BIOMETRIC");
+        installPlaidApp("com.example.plaidmetadata", false, true, "android.permission.USE_FINGERPRINT");
+        installPlaidApp("com.example.plaidplain", true, false, "android.permission.CAMERA");
+        install(PLAIN_APP);
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager
+                .getInstalledApplications(PackageManager.GET_META_DATA));
+
+        assertEquals(EnumSet.of(SplitTunnelingCategory.BANKING), detected.get("com.example.plaidactivity"));
+        assertEquals(EnumSet.of(SplitTunnelingCategory.BANKING), detected.get("com.example.plaidmetadata"));
+        assertNull(detected.get("com.example.plaidplain"));
+        assertNull(detected.get(PLAIN_APP));
+    }
+
+    @Test
+    public void detectsBankingAppsByFinanceSdkPrefixes() {
+        installFinanceSdkApp("com.example.mitekapp",
+                "com.miteksystems.misnap.workflow.MiSnapWorkflowActivity");
+        installFinanceSdkApp("com.example.zerohashapp", "xyz.connect.sdk.CoinbaseLoginActivity");
+        install("com.zellepay.zelle");
+        install(PLAIN_APP);
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager
+                .getInstalledApplications(PackageManager.GET_META_DATA));
+
+        assertEquals(EnumSet.of(SplitTunnelingCategory.BANKING), detected.get("com.example.mitekapp"));
+        assertEquals(EnumSet.of(SplitTunnelingCategory.BANKING),
+                detected.get("com.example.zerohashapp"));
+        assertEquals(EnumSet.of(SplitTunnelingCategory.BANKING), detected.get("com.zellepay.zelle"));
+        assertNull(detected.get(PLAIN_APP));
+    }
+
+    @Test
+    public void detectsAVideoAppByCastAndPictureInPicture() {
+        installStreamingApp("com.example.streamingapp", true, true);
+        installStreamingApp("com.example.castapp", true, false);
+        installStreamingApp("com.example.pipapp", false, true);
+        installStreamingApp(PLAIN_APP, false, false);
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager
+                .getInstalledApplications(PackageManager.GET_META_DATA));
+
+        // Single Video category: Cast+PiP alone qualifies.
+        assertEquals(EnumSet.of(SplitTunnelingCategory.VIDEO),
+                detected.get("com.example.streamingapp"));
+        assertNull(detected.get("com.example.castapp"));
+        assertNull(detected.get("com.example.pipapp"));
+        assertNull(detected.get(PLAIN_APP));
+    }
+
+    @Test
+    public void manifestVideoIsInSingleVideoCategory() {
+        installCategorisedCheckoutApp("com.example.manifestvideo",
+                android.content.pm.ApplicationInfo.CATEGORY_VIDEO,
+                "com.example.PlayerActivity");
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities
+            .read(this.packageManager, this.packageManager
+                .getInstalledApplications(PackageManager.GET_META_DATA));
+
+        // Manifest category is read through category contains(), not detected.
+        final SplitTunnelingApp app = new SplitTunnelingApp("com.example.manifestvideo",
+                "Manifest Video", android.content.pm.ApplicationInfo.CATEGORY_VIDEO,
+                detected.containsKey("com.example.manifestvideo")
+                        ? detected.get("com.example.manifestvideo")
+                        : java.util.Collections.<SplitTunnelingCategory>emptySet(),
+                java.util.Collections.emptySet());
+        assertTrue(SplitTunnelingCategory.VIDEO.contains(app));
+    }
+
+    @Test
+    public void morphedBySignerMatchWithHost() {
+        assertTrue(SplitTunnelingCapabilities.morphedBy(
+                new HashSet<>(Arrays.asList("hostcert")),
+                new HashSet<>(Arrays.asList("hostcert")), null, null,
+                Collections.emptyList()));
+    }
+
+    @Test
+    public void morphedByMorpheManagerInstaller() {
+        assertTrue(SplitTunnelingCapabilities.morphedBy(
+                Collections.emptySet(), Collections.emptySet(),
+                "app.morphe.manager", null, Collections.emptyList()));
+        assertTrue(SplitTunnelingCapabilities.morphedBy(
+                Collections.emptySet(), Collections.emptySet(),
+                null, "app.morphe.manager", Collections.emptyList()));
+    }
+
+    @Test
+    public void morphedByMorpheExtensionNamespaceOnly() {
+        assertTrue(SplitTunnelingCapabilities.morphedBy(
+                Collections.emptySet(), Collections.emptySet(), null, null,
+                Arrays.asList("app.morphe.extension.shared.Utils")));
+        // Patch-bundle namespaces do not count.
+        assertFalse(SplitTunnelingCapabilities.morphedBy(
+                Collections.emptySet(), Collections.emptySet(), null, null,
+                Arrays.asList("app.hxreborn.extension.protonvpn.Foo",
+                        "app.revanced.extension.shared.Utils")));
+    }
+
+    @Test
+    public void notMorphedWithoutAnySignal() {
+        assertFalse(SplitTunnelingCapabilities.morphedBy(
+                new HashSet<>(Arrays.asList("hostcert")),
+                new HashSet<>(Arrays.asList("othercert")),
+                "com.android.vending", null,
+                Arrays.asList("com.example.Main")));
     }
 
 }
