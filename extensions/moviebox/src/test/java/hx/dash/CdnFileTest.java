@@ -24,6 +24,11 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import android.content.Context;
 import hx.downloads.DownloadConnections;
@@ -190,6 +195,67 @@ public final class CdnFileTest {
         Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE))
             .contains(FIRST_READ_BYTES + "-" + (FIRST_READ_BYTES + WEBSITE_READ_BYTES / 2 - 1));
         Assertions.assertThat(this.cdn.peakConcurrentRanges()).isGreaterThan(8);
+    }
+
+    @Test
+    public void writesTheWholeFileAtEveryKindOfNumber() throws IOException {
+        for (int connections : new int[] { 1, 3, 5, 7, 9, 50, 100 }) {
+            // given
+            saveConnections(connections);
+
+            // when
+            byte[] written = download(new ConnectionLimit(DownloadConnections::read));
+
+            // then
+            Assertions.assertThat(written).as("%d connections", connections).isEqualTo(WEBSITE_BODY);
+        }
+    }
+
+    @Test
+    public void aLowerChoiceReadsNoMoreThanThatAtOnce() throws IOException {
+        // given
+        this.cdn.delayRanges(50);
+        saveConnections(1);
+
+        // when
+        byte[] written = download(new ConnectionLimit(DownloadConnections::read));
+
+        // then
+        Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
+        Assertions.assertThat(this.cdn.peakConcurrentRanges()).isEqualTo(1);
+        Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE)).hasSize(6);
+    }
+
+    @Test
+    public void partsAtTheHighestNumberShareOneLimit() throws Exception {
+        // given
+        this.cdn.delayRanges(200);
+        saveConnections(100);
+        ConnectionLimit limit = new ConnectionLimit(DownloadConnections::read);
+        ExecutorService parts = Executors.newFixedThreadPool(4);
+
+        // when
+        List<Future<byte[]>> written = parts.invokeAll(Collections.nCopies(4, () -> download(limit)));
+        parts.shutdown();
+
+        // then
+        for (Future<byte[]> part : written) {
+            Assertions.assertThat(part.get()).isEqualTo(WEBSITE_BODY);
+        }
+        Assertions.assertThat(this.cdn.peakConcurrentRanges()).isBetween(65, 128);
+    }
+
+    @Test
+    public void aRefusalKeepsALowerChoice() {
+        // given
+        ConnectionLimit limit = new ConnectionLimit(DownloadConnections::read);
+        limit.lower(16, new IOException("refused"));
+
+        // when
+        saveConnections(3);
+
+        // then
+        Assertions.assertThat(limit.current()).isEqualTo(3);
     }
 
     @Test

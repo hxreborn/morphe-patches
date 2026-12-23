@@ -52,8 +52,8 @@ public final class DownloadConnectionsTest {
     }
 
     @Test
-    public void readsEverySavedChoice() {
-        for (int choice : new int[] { 8, 16 }) {
+    public void readsEverySavedNumberInRange() {
+        for (int choice : new int[] { 1, 5, 8, 16, 50, 100 }) {
             // when
             this.preferences.edit().putInt(DownloadConnections.KEY, choice).commit();
 
@@ -63,12 +63,14 @@ public final class DownloadConnectionsTest {
     }
 
     @Test
-    public void readsEightForAnUnknownNumber() {
-        // when
-        this.preferences.edit().putInt(DownloadConnections.KEY, 1000).commit();
+    public void readsEightForANumberOutOfRange() {
+        for (int saved : new int[] { -1, 0, 101, 1000 }) {
+            // when
+            this.preferences.edit().putInt(DownloadConnections.KEY, saved).commit();
 
-        // then
-        Assertions.assertThat(DownloadConnections.read(this.context)).isEqualTo(8);
+            // then
+            Assertions.assertThat(DownloadConnections.read(this.context)).isEqualTo(8);
+        }
     }
 
     @Test

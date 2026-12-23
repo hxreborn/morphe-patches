@@ -21,6 +21,10 @@
 package hx.dash;
 
 import java.io.IOException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 import android.os.SystemClock;
 import android.util.Log;
@@ -30,17 +34,30 @@ public final class ConnectionLimit {
 
     private static final long LOWERED_MS = 5 * 60 * 1000L;
 
+    private static final int MAX_READS_ACROSS_PARTS = 128;
+
+    private static final long IDLE_THREAD_SECONDS = 30L;
+
+    private final ThreadPoolExecutor sharedReads = new ThreadPoolExecutor(MAX_READS_ACROSS_PARTS,
+            MAX_READS_ACROSS_PARTS, IDLE_THREAD_SECONDS, TimeUnit.SECONDS, new LinkedBlockingQueue<>());
+
     private final RequestedConnections requested;
 
     private volatile long loweredUntilMs;
 
     public ConnectionLimit(RequestedConnections requested) {
         this.requested = requested;
+        this.sharedReads.allowCoreThreadTimeOut(true);
+    }
+
+    ExecutorService sharedReads() {
+        return this.sharedReads;
     }
 
     int current() {
-        return (SystemClock.elapsedRealtime() < this.loweredUntilMs) ? CdnFile.WEBSITE_PARALLEL_READS
-                : this.requested.read();
+        int connections = this.requested.read();
+        return (SystemClock.elapsedRealtime() < this.loweredUntilMs)
+                ? Math.min(connections, CdnFile.WEBSITE_PARALLEL_READS) : connections;
     }
 
     void lower(int connections, IOException cause) {

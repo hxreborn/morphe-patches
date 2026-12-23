@@ -36,6 +36,8 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
 
     static final int ACCENT = 0xFF1FB6FF;
 
+    static final int ERROR_TEXT = 0xFFF2B8B5;
+
     private static final int RIPPLE = 0x33FFFFFF;
 
     private static final String BACK_ICON = "hx_moviebox_ic_back";

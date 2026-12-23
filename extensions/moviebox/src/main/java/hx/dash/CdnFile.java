@@ -106,8 +106,9 @@ public final class CdnFile {
                 return;
             }
             CdnClient.pauseBeforeRetry();
+            connections = this.parallelReads;
         }
-        copy(out, next, end, this.parallelReads);
+        copy(out, next, end, connections);
     }
 
     private long copy(OutputStream out, long from, long end, int connections) throws IOException {
@@ -115,10 +116,10 @@ public final class CdnFile {
             return from;
         }
         boolean raised = connections > this.parallelReads;
-        int chunkBytes = this.parallelReads * this.readChunkBytes / connections;
+        int chunkBytes = Math.min(this.readChunkBytes, this.parallelReads * this.readChunkBytes / connections);
         long next = from;
         long written = from;
-        ExecutorService pool = Executors.newFixedThreadPool(connections);
+        ExecutorService pool = raised ? this.limit.sharedReads() : Executors.newFixedThreadPool(connections);
         ReadGroup reads = new ReadGroup();
         ArrayDeque<Future<byte[]>> pending = new ArrayDeque<>();
         try {
@@ -131,7 +132,8 @@ public final class CdnFile {
                 }
                 byte[] chunk;
                 try {
-                    chunk = Tasks.await(pending.poll());
+                    chunk = Tasks.await(pending.peek());
+                    pending.remove();
                 } catch (IOException ex) {
                     if (!raised || Thread.currentThread().isInterrupted()) {
                         throw ex;
@@ -144,7 +146,12 @@ public final class CdnFile {
             }
         } finally {
             reads.close();
-            pool.shutdownNow();
+            for (Future<byte[]> read : pending) {
+                read.cancel(true);
+            }
+            if (!raised) {
+                pool.shutdownNow();
+            }
         }
         return written;
     }

@@ -4,4 +4,8 @@
   <string name="hx_moviebox_download_connections_description">Per part of a website download</string>
   <string name="hx_moviebox_download_connections_limit">Up to %1$d</string>
   <string name="hx_moviebox_download_connections_default">Up to %1$d (default)</string>
+  <string name="hx_moviebox_download_connections_custom">Custom</string>
+  <string name="hx_moviebox_download_connections_per_part">Connections per part</string>
+  <string name="hx_moviebox_download_connections_warning">Leave this unchanged if you\'re not sure. High numbers can make downloads slower or fail</string>
+  <string name="hx_moviebox_download_connections_range">Enter a whole number from %1$d to %2$d</string>
 </resources>
