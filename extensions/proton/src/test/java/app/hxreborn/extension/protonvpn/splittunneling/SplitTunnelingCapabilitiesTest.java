@@ -437,6 +437,16 @@ public final class SplitTunnelingCapabilitiesTest {
     }
 
     @Test
+    public void detectsAUnitedStatesBankByItsPackageName() {
+        install("com.infonow.bofa");
+
+        final Map<String, Set<SplitTunnelingCategory>> detected = SplitTunnelingCapabilities.read(this.packageManager,
+                this.packageManager.getInstalledApplications(0));
+
+        assertEquals(EnumSet.of(SplitTunnelingCategory.BANKING), detected.get("com.infonow.bofa"));
+    }
+
+    @Test
     public void detectsABankingAppByItsMfoundryPackagePrefix() {
         install("com.mfoundry.mb.android.mb_447_1");
         install(PLAIN_APP);

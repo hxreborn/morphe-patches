@@ -61,7 +61,7 @@ public final class SplitTunnelingRules {
 
     static final String REFRESH_THREAD_NAME = "hxSplitTunnelingRules";
 
-    static final int KEYWORD_CACHE_SCHEMA = 12;
+    static final int KEYWORD_CACHE_SCHEMA = 13;
 
     private static final AtomicBoolean REFRESHING = new AtomicBoolean();
 
