@@ -28,14 +28,20 @@ enum SplitTunnelingCategory {
     AUDIO("audio", "Music and audio", ApplicationInfo.CATEGORY_AUDIO),
     VIDEO("video", "Video", ApplicationInfo.CATEGORY_VIDEO),
     IMAGE("image", "Photos and images", ApplicationInfo.CATEGORY_IMAGE),
-    SOCIAL("social", "Social", ApplicationInfo.CATEGORY_SOCIAL), NEWS("news", "News", ApplicationInfo.CATEGORY_NEWS),
+    SOCIAL("social", "Social", ApplicationInfo.CATEGORY_SOCIAL),
+    MESSAGING("messaging", "SMS and messaging", ApplicationInfo.CATEGORY_UNDEFINED),
+    NEWS("news", "News", ApplicationInfo.CATEGORY_NEWS),
     MAPS("maps", "Maps and navigation", ApplicationInfo.CATEGORY_MAPS),
     PRODUCTIVITY("productivity", "Productivity", ApplicationInfo.CATEGORY_PRODUCTIVITY),
-    BROWSER("browser", "Browsers", ApplicationInfo.CATEGORY_UNDEFINED),
-    PAYMENTS("payments", "Payments", ApplicationInfo.CATEGORY_UNDEFINED),
     EMAIL("email", "Email", ApplicationInfo.CATEGORY_UNDEFINED),
-    MESSAGING("messaging", "SMS and messaging", ApplicationInfo.CATEGORY_UNDEFINED),
-    UNCATEGORIZED("uncategorized", "No category", ApplicationInfo.CATEGORY_UNDEFINED);
+    UNCATEGORIZED("uncategorized", "No category", ApplicationInfo.CATEGORY_UNDEFINED),
+    BROWSER("browser", "Browsers", ApplicationInfo.CATEGORY_UNDEFINED),
+    PAYMENTS("payments", "NFC payments", ApplicationInfo.CATEGORY_UNDEFINED),
+    BANKING("banking", "Banking and finance", ApplicationInfo.CATEGORY_UNDEFINED),
+    ASSISTANT("assistant", "Assistant", ApplicationInfo.CATEGORY_UNDEFINED),
+    HEALTH("health", "Health", ApplicationInfo.CATEGORY_UNDEFINED),
+    SYSTEM("system", "System", ApplicationInfo.CATEGORY_UNDEFINED),
+    MORPHED("morphed", "Morphed", ApplicationInfo.CATEGORY_UNDEFINED);
 
     final String id;
 
@@ -51,7 +57,7 @@ enum SplitTunnelingCategory {
 
     boolean contains(SplitTunnelingApp app) {
         if (this == UNCATEGORIZED) {
-            return !inAnotherCategory(app);
+            return app.fullyRead && !inAnotherCategory(app);
         }
         return app.detected.contains(this) || (this.applicationCategory != ApplicationInfo.CATEGORY_UNDEFINED
                 && app.category == this.applicationCategory);

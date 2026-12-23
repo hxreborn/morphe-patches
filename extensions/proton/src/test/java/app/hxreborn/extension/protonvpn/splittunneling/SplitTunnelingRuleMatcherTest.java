@@ -236,4 +236,12 @@ public final class SplitTunnelingRuleMatcherTest {
                 matcher.select(Arrays.asList(first, app("com.example.c", "Chat"), second)));
     }
 
+    @Test
+    public void skipsSystemAndMorphedAppsInTheNoCategoryGroup() {
+        final SplitTunnelingRuleMatcher matcher = matcher(EnumSet.of(SplitTunnelingCategory.UNCATEGORIZED));
+
+        assertFalse(matcher.matches(detected("com.example.clock", SplitTunnelingCategory.SYSTEM)));
+        assertFalse(matcher.matches(detected("com.example.patched", SplitTunnelingCategory.MORPHED)));
+    }
+
 }

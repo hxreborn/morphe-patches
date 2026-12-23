@@ -16,6 +16,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.protonvpn.misc.anchors.propertyReadReferences
 import app.morphe.patches.protonvpn.misc.anchors.resourceFieldsPatch
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -31,6 +32,7 @@ import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import java.util.logging.Logger
@@ -46,6 +48,7 @@ private const val RULES_ROW_CLICK = "${SPLIT_TUNNELING_RULE_ROWS}->rulesRowOnCli
 private const val RULES_ROW_SUMMARY = "${SPLIT_TUNNELING_RULE_ROWS}->rulesRowSummary()Ljava/lang/String;"
 private const val APPS_SUMMARY = "${SPLIT_TUNNELING_RULE_ROWS}->appsSummary(Ljava/lang/String;)Ljava/lang/String;"
 private const val RULES_ROW_METHOD = "splitTunnelingRulesRow"
+
 private const val ICON_PARAMETER = 1
 private const val TITLE_PARAMETER = 2
 private const val SUMMARY_PARAMETER = 3
@@ -137,22 +140,48 @@ val splitTunnelingRulesPatch: Patch = patch(
             logger.warning("Skipped the rules row on the split tunneling screen: ${ex.message}")
         }
 
-        captureSplitTunnelingResultHandler()
+        try {
+            captureSplitTunnelingResultHandler()
+        } catch (ex: PatchException) {
+            logger.warning("Skipped the split tunneling result handler capture: ${ex.message}")
+        }
 
         val appsSplitTunneling = appsSplitTunnelingFingerprint().match()
-        val appListGetters = appsSplitTunneling.instructionMatches.map { it.methodReference.name }.toSet()
+        val readReferences = listOf("includedApps", "excludedApps").flatMap { property ->
+            propertyReadReferences(SplitTunnelingSettingsToStringFingerprint, property)
+        }.toSet()
         appsSplitTunneling.method.apply {
             val reads = implementation!!.instructions.withIndex().filter { (_, instruction) ->
-                instruction.getReference<MethodReference>()?.name in appListGetters
-            }.map { it.index }
-
-            reads.asReversed().forEach { read ->
-                if (getInstruction(read + 1).opcode != Opcode.MOVE_RESULT_OBJECT) {
-                    throw PatchException("No result move after the read at $read in $this")
+                val field = instruction.getReference<FieldReference>()
+                val method = instruction.getReference<MethodReference>()
+                val key = when {
+                    instruction.opcode == Opcode.IGET_OBJECT && field != null ->
+                        "${field.definingClass}->${field.name}:${field.type}"
+                    method != null ->
+                        "${method.definingClass}->${method.name}" +
+                            "(${method.parameterTypes.joinToString("")})${method.returnType}"
+                    else -> null
                 }
-                val list = getInstruction<OneRegisterInstruction>(read + 1).registerA
+                key in readReferences
+            }.map { it.index }
+            if (reads.isEmpty()) {
+                throw PatchException("No included/excluded reads found in $this")
+            }
+
+            val hooks = reads.map { read ->
+                val instruction = getInstruction(read)
+                if (instruction.opcode == Opcode.IGET_OBJECT) {
+                    (instruction as OneRegisterInstruction).registerA to read + 1
+                } else {
+                    if (getInstruction(read + 1).opcode != Opcode.MOVE_RESULT_OBJECT) {
+                        throw PatchException("No result move after the read at $read in $this")
+                    }
+                    getInstruction<OneRegisterInstruction>(read + 1).registerA to read + 2
+                }
+            }
+            hooks.asReversed().forEach { (list, insertAt) ->
                 addInstructions(
-                    read + 2,
+                    insertAt,
                     """
                         invoke-static { v$list }, $WITH_MATCHING_APPS
                         move-result-object v$list

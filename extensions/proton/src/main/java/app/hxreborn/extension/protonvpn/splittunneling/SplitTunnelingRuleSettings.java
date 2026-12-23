@@ -130,13 +130,25 @@ final class SplitTunnelingRuleSettings {
         saveMatchCount(matches.size());
     }
 
-    static synchronized boolean saveMatchesIfCurrent(Set<SplitTunnelingCategory> categories, List<String> keywords,
-            List<SplitTunnelingApp> matches) {
+    static synchronized List<SplitTunnelingApp> saveMatchesIfCurrent(Set<SplitTunnelingCategory> categories,
+            List<String> keywords, List<SplitTunnelingApp> apps) {
+        final SplitTunnelingRuleMatcher matcher = new SplitTunnelingRuleMatcher(categories, keywords);
         if (!currentMatchesPrefix().equals(matchesPrefix(categories, keywords))) {
-            return false;
+            return matcher.select(apps);
+        }
+        if (!SplitTunnelingApp.allFullyRead(apps) && !hasCurrentMatches()) {
+            saveMatchCount(UNKNOWN_MATCH_COUNT);
+            return matcher.select(apps);
+        }
+        final List<String> previousMatches = matchedApps();
+        final List<SplitTunnelingApp> matches = new ArrayList<>();
+        for (SplitTunnelingApp app : apps) {
+            if (matcher.matches(app) || (!app.fullyRead && previousMatches.contains(app.packageName))) {
+                matches.add(app);
+            }
         }
         saveMatches(categories, keywords, matches);
-        return true;
+        return matches;
     }
 
     private static String currentMatchesPrefix() {
@@ -144,7 +156,8 @@ final class SplitTunnelingRuleSettings {
     }
 
     private static String matchesPrefix(Set<SplitTunnelingCategory> categories, List<String> keywords) {
-        return ruleConfiguration(categories, keywords) + CONFIGURATION_SEPARATOR;
+        return SplitTunnelingRules.KEYWORD_CACHE_SCHEMA + CONFIGURATION_SEPARATOR
+                + ruleConfiguration(categories, keywords) + CONFIGURATION_SEPARATOR;
     }
 
     private static String ruleConfiguration(Set<SplitTunnelingCategory> categories, List<String> keywords) {
