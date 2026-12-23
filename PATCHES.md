@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.110.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**899 patches** across **259 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.111.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**902 patches** across **259 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -894,6 +894,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="chollometro-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="chollometro-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="chollometro-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
 | <a id="chollometro-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
 | <a id="chollometro-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="chollometro-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
@@ -1117,6 +1118,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="dealabs-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="dealabs-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="dealabs-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
 | <a id="dealabs-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
 | <a id="dealabs-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="dealabs-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
@@ -1184,6 +1186,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="deepseek-show-standard-home-greeting"></a>**Show standard home greeting** | Shows the standard heading on the empty chat home instead of the rotating greetings. |
 | <a id="deepseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. |
 | <a id="deepseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
+| <a id="deepseek-swipe-up-to-start-a-new-chat"></a>**Swipe up to start a new chat** | Swipe up at the bottom of a chat to start a new one. |
 | <a id="deepseek-text-math-and-search-defaults"></a>**Text, math and search defaults** | Adds rows in the Replies section to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one. |
 | <a id="deepseek-voice-input-timing-and-bitrate"></a>**Voice input timing and bitrate** | Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing. |
 
@@ -1300,6 +1303,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dseek-show-standard-home-greeting"></a>**Show standard home greeting** | Shows the standard heading on the empty chat home instead of the rotating greetings. |
 | <a id="dseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. |
 | <a id="dseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
+| <a id="dseek-swipe-up-to-start-a-new-chat"></a>**Swipe up to start a new chat** | Swipe up at the bottom of a chat to start a new one. |
 | <a id="dseek-text-math-and-search-defaults"></a>**Text, math and search defaults** | Adds rows in the Replies section to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one. |
 | <a id="dseek-voice-input-timing-and-bitrate"></a>**Voice input timing and bitrate** | Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing. |
 
@@ -1770,6 +1774,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="hotukdeals-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="hotukdeals-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="hotukdeals-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
 | <a id="hotukdeals-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
 | <a id="hotukdeals-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="hotukdeals-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
@@ -2599,6 +2604,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="mydealz-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="mydealz-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="mydealz-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
 | <a id="mydealz-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
 | <a id="mydealz-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="mydealz-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
@@ -3033,6 +3039,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="pepper-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="pepper-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
 | <a id="pepper-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
 | <a id="pepper-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="pepper-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
@@ -3074,6 +3081,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="pepper-nl-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-nl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="pepper-nl-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
 | <a id="pepper-nl-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
 | <a id="pepper-nl-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="pepper-nl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
@@ -3115,6 +3123,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="pepper-pl-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-pl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="pepper-pl-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
 | <a id="pepper-pl-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
 | <a id="pepper-pl-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="pepper-pl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
@@ -3156,6 +3165,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="pepper-se-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-se-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="pepper-se-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
 | <a id="pepper-se-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
 | <a id="pepper-se-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="pepper-se-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
@@ -3381,6 +3391,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="preisj-ger-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="preisj-ger-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="preisj-ger-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
 | <a id="preisj-ger-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
 | <a id="preisj-ger-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="preisj-ger-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
@@ -3437,6 +3448,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="promodescuentos-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="promodescuentos-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="promodescuentos-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
 | <a id="promodescuentos-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
 | <a id="promodescuentos-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="promodescuentos-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
@@ -4294,6 +4306,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="tradingview-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the Upgrade button, plan banners, subscription card, full-screen sale offers and paywalls. Extra indicators, watchlists, flag colors, alerts, second and tick intervals, and intraday replay are not unlocked. |
 | <a id="tradingview-hide-watchlist-bar"></a>[**Hide watchlist bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/watchlist/HideWatchlistBarPatch.kt) | Hides Add list on free and signed-out accounts, and the watchlist bar when only one watchlist exists. Paid plans keep the bar. Starts after you turn it on in the Patches menu. |
 | <a id="tradingview-material-you-colors"></a>[**Material You colors**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/theme/MaterialYouColorsPatch.kt) | Adds Neutral, Balance and Vivid color styles that follow your wallpaper. Requires Android 12 or later. Starts after you pick a style in the Patches menu. |
+| <a id="tradingview-show-ultimate-badge"></a>[**Show Ultimate badge**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/badge/ShowUltimateBadgePatch.kt) | Shows the Ultimate badge next to your username in the Menu tab and on your profile. Only you see it, and it unlocks nothing. Starts after you turn it on in the Patches menu. |
 | <a id="tradingview-skip-chart-tour"></a>[**Skip chart tour**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/tutorial/SkipChartTourPatch.kt) | Skips the toolbar tour that covers the chart on first use and after app updates. |
 | <a id="tradingview-skip-sign-up-screen"></a>[**Skip sign-up screen**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/onboarding/SkipSignUpPatch.kt) | Opens the app without signing in. Sign in later from the menu. |
 | <a id="tradingview-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/fix/signature/SpoofSignaturePatch.kt) | Enables push notifications for alerts. |

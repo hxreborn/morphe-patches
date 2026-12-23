@@ -1,3 +1,19 @@
+## [1.111.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.110.0...v1.111.0-dev.1) (2026-12-23)
+
+### Bug Fixes
+
+* **DeepSeek - Patches menu:** improve Simplified Chinese wording ([f5abf26](https://github.com/hxreborn/morphe-patches/commit/f5abf26340a1cc915fc62c49c54b226f7f20ca38))
+* **MovieBox TV - Fix quality selection:** play full episodes and films ([197987a](https://github.com/hxreborn/morphe-patches/commit/197987a082e87bf4e16d331da493ecff08c778bb))
+* **TradingView - Unlock chart features:** start replay at chosen date ([5c091cf](https://github.com/hxreborn/morphe-patches/commit/5c091cfe65b13cb0cfd6baa5135145fddbb2bc34)), closes [#1656](https://github.com/hxreborn/morphe-patches/issues/1656)
+
+### New Features
+
+* **DeepSeek:** swipe up at bottom of chat to start new one ([d8b532d](https://github.com/hxreborn/morphe-patches/commit/d8b532dc2ee7c2c717da746d2c2afa59a12fdaf8)), closes [#1655](https://github.com/hxreborn/morphe-patches/issues/1655)
+* **MovieBox - Unlock premium:** set your own download connection limit ([b889d9d](https://github.com/hxreborn/morphe-patches/commit/b889d9de95ff08b4726af5325851c34b735fb35a))
+* **Pepper - Hide Club popups:** keep deals in view after voting ([3995ede](https://github.com/hxreborn/morphe-patches/commit/3995edeb4155e2e26eaf4c16c8e84af590d51991))
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* **TradingView:** show Ultimate badge next to your username ([2083935](https://github.com/hxreborn/morphe-patches/commit/2083935ac781d980416ee17a7596442ca3680a07))
+
 ## [1.110.0](https://github.com/hxreborn/morphe-patches/compare/v1.109.0...v1.110.0) (2026-12-23)
 
 ### Bug Fixes
