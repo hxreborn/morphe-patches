@@ -350,5 +350,6 @@ internal fun gmsCoreSupportPatchFor(
 
     execute {
         renameGmsReferencesToGmsCore()
+        requireGmsCoreForMaps()
     }
 }

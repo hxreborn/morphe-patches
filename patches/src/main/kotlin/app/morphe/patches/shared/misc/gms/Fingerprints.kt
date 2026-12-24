@@ -131,3 +131,32 @@ internal object GooglePlayServicesPackageSignaturesFingerprint : Fingerprint(
         " requires Google Play Store, but its signature is invalid.",
     ),
 )
+
+internal object MapsCreatorFingerprint : Fingerprint(
+    strings = listOf("com.google.android.gms.maps.internal.CreatorImpl"),
+)
+
+private const val MAPS_MIN_GMS_APK_VERSION = 13400000
+
+internal object MapsPlayServicesCheckFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "L",
+    filters = listOf(
+        literal(MAPS_MIN_GMS_APK_VERSION),
+        methodCall(returnType = "I", opcode = Opcode.INVOKE_STATIC, location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_NEZ, location = MatchAfterImmediately()),
+    ),
+    custom = { method, _ -> method.parameterTypes.firstOrNull()?.toString() == "Landroid/content/Context;" },
+)
+
+private const val ANDROID_BUTTON1_ID = 0x1020019
+
+internal object MapUnavailableMessageFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(definingClass = "Landroid/widget/LinearLayout;", name = "<init>"),
+        methodCall(definingClass = "Landroid/widget/TextView;", name = "setText"),
+        methodCall(definingClass = "Landroid/widget/Button;", name = "<init>"),
+        literal(ANDROID_BUTTON1_ID),
+    ),
+)
