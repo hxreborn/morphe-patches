@@ -1037,7 +1037,7 @@ internal object AppCompatibilities {
     val FORUS = Compatibility(
         name = "ForusApp",
         packageName = "com.myvitale.forus",
-        apkFileType = ApkFileType.APK,
+        apkFileType = ApkFileType.APKS_REQUIRED,
         appIconColor = 0x0772BA,
         targets = listOf(
             AppTarget(version = "3.0.18", versionCode = 99, minSdk = 26),
