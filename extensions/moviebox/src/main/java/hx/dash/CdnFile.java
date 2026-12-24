@@ -99,6 +99,7 @@ public final class CdnFile {
     public void write(OutputStream out, long end) throws IOException {
         int firstCount = (int) Math.min(this.firstChunk.length, end - this.start + 1);
         out.write(this.firstChunk, 0, firstCount);
+        out.flush();
         long next = this.start + firstCount;
         int connections = (this.limit != null) ? this.limit.current() : this.parallelReads;
         if (connections > this.parallelReads) {
@@ -143,6 +144,7 @@ public final class CdnFile {
                     break;
                 }
                 out.write(chunk);
+                out.flush();
                 written += chunk.length;
             }
         } finally {

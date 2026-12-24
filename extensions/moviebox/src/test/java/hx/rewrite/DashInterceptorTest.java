@@ -23,19 +23,27 @@ package hx.rewrite;
 import java.io.IOException;
 import java.lang.reflect.Proxy;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
+import hx.gateway.PlayInfoLookup;
 import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
 import hx.source.MovieBoxSource;
 import hx.testing.LocalCdn;
 import hx.testing.PlayInfoFixtures;
+import hx.util.Logs;
+import hx.util.PlayBudget;
 import okhttp3.Interceptor;
+import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
+import okhttp3.Protocol;
 import okhttp3.Request;
 import okhttp3.Response;
+import okhttp3.ResponseBody;
 import org.assertj.core.api.Assertions;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -45,6 +53,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowLog;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
@@ -77,10 +86,14 @@ public final class DashInterceptorTest {
 
     private static final int FILM_BYTES = 64 * 1024;
 
+    private static final String REFUSAL = "{\"code\":1,\"message\":\"refused\"}";
+
     private static final String UNSIGNED_PLAY_INFO = "{\"data\":{\"streams\":[{\"url\":"
             + "\"https://origin.example.com/a.mp4\",\"resolutions\":\"720\",\"size\":100,\"signCookie\":\"\"}]}}";
 
     private final ClassLoader loader = getClass().getClassLoader();
+
+    private final List<Long> lookupBudgetsMs = new ArrayList<>();
 
     private LocalCdn server;
 
@@ -243,6 +256,107 @@ public final class DashInterceptorTest {
     }
 
     @Test
+    public void offersOnlyThePlayableHeightWhenNoTallerFileExists() throws JSONException, IOException {
+        // given
+        putLowStream();
+
+        // when
+        String body = fetch(PLAY_INFO + "?subjectId=77&se=0&ep=0", true, Collections.emptySet());
+
+        // then
+        JSONObject data = new JSONObject(body).getJSONObject("data");
+        Assertions.assertThat(data.getString("displayResolutions")).isEqualTo("480");
+        Assertions.assertThat(data.getJSONArray("streams").getJSONObject(0).getString("resolutions")).isEqualTo("480");
+    }
+
+    @Test
+    public void playsTheTvFileWhenThePlayRequestIsRefused() throws JSONException, IOException {
+        // given
+        putTvFile();
+
+        // when
+        String body = fetch(PLAY_INFO + "?subjectId=77&se=0&ep=0", true, Collections.emptySet());
+
+        // then
+        JSONObject stream = new JSONObject(body).getJSONObject("data").getJSONArray("streams").getJSONObject(0);
+        Assertions.assertThat(stream.getString("url")).isEqualTo(DashServer.buildCdnUrl("77", 0, 0, "tv480.mp4"));
+    }
+
+    @Test
+    public void keepsAnUnauthorizedPlayAnswerForTheAppToSignInAgain() throws IOException {
+        // given
+        putTvFile();
+
+        // when
+        try (Response response = answerToRefusedPlay(401)) {
+            // then
+            Assertions.assertThat(response.code()).isEqualTo(401);
+            Assertions.assertThat(response.body().string()).isEqualTo(REFUSAL);
+        }
+    }
+
+    @Test
+    public void answersAFailedPlayRequestWithTheTvFile() throws IOException {
+        // given
+        putTvFile();
+
+        // when
+        try (Response response = answerToRefusedPlay(502)) {
+            // then
+            Assertions.assertThat(response.code()).isEqualTo(200);
+            Assertions.assertThat(response.body().string()).contains("tv480.mp4");
+        }
+    }
+
+    @Test
+    public void playsTheTvFileWhenTheDirectFileOfAnEmptyAnswerIsShort() throws IOException {
+        // given
+        putPreviewWithALongerDirectFile();
+        this.server.put(PLAY_INFO, "{\"data\":{\"streams\":[]}}".getBytes(StandardCharsets.UTF_8));
+        this.server.put(RESOURCE_LIST,
+                ("{\"data\":{\"list\":[{\"se\":0,\"ep\":0,\"resolution\":720,\"resourceId\":\"r1\","
+                        + "\"resourceLink\":\"https://origin.example.com/a.mp4\",\"duration\":" + PREVIEW_SECONDS
+                        + "},{\"se\":0,\"ep\":0,\"resolution\":1080,\"resourceId\":\"0\",\"duration\":" + FILM_SECONDS
+                        + "}]}}")
+                    .getBytes(StandardCharsets.UTF_8));
+        putTvFile();
+
+        // when
+        String body = fetch(PLAY_INFO + "?subjectId=77&se=0&ep=0", true, Collections.emptySet());
+
+        // then
+        Assertions.assertThat(body).contains("tv480.mp4").doesNotContain("full.mp4");
+    }
+
+    @Test
+    public void limitsThePlayRequestToOneBudget() throws IOException {
+        // given
+        putPreview(900);
+
+        // when
+        fetch(PLAY_INFO + "?subjectId=77&se=0&ep=0", true, Collections.emptySet());
+
+        // then
+        Assertions.assertThat(this.lookupBudgetsMs).containsExactly(PlayBudget.TOTAL_MS);
+        Assertions.assertThat(PlayBudget.remainingMs(Long.MAX_VALUE, 0)).isEqualTo(Long.MAX_VALUE);
+    }
+
+    @Test
+    public void namesEveryRouteWhenOnlyThePreviewIsLeft() throws IOException {
+        // given
+        putPreview(900);
+
+        // when
+        String body = fetch(PLAY_INFO + "?subjectId=77&se=0&ep=0", true, Collections.emptySet());
+
+        // then
+        Assertions.assertThat(body).contains("900");
+        Assertions.assertThat(ShadowLog.getLogsForTag(Logs.TAG))
+            .extracting((entry) -> entry.msg)
+            .contains("play-info 77/0/0: no full length, app answer 900 s, direct failed, website failed, TV failed");
+    }
+
+    @Test
     public void keepsALowStreamWithoutPremium() throws JSONException, IOException {
         // given
         putLowStreamWithATallerDirectFile();
@@ -252,7 +366,7 @@ public final class DashInterceptorTest {
 
         // then
         JSONObject stream = new JSONObject(body).getJSONObject("data").getJSONArray("streams").getJSONObject(0);
-        Assertions.assertThat(stream.getString("resolutions")).isEqualTo("480");
+        Assertions.assertThat(stream.getString("resolutions")).isEqualTo("1080,720,480");
     }
 
     @Test
@@ -507,11 +621,15 @@ public final class DashInterceptorTest {
                     .getBytes(StandardCharsets.UTF_8));
     }
 
-    private void putLowStreamWithATallerDirectFile() {
+    private void putLowStream() {
         String cookie = PlayInfoFixtures.edgeCacheCookie("https://cdn.example.com/low/480p/32924648/v1/410527/");
         String low = "{\"data\":{\"streams\":[{\"url\":\"https://cdn.example.com/low/480p/32924648/v1/410527/index.mpd\","
-                + "\"resolutions\":\"480\",\"duration\":6261,\"signCookie\":\"" + cookie + "\"}]}}";
+                + "\"resolutions\":\"1080,720,480\",\"duration\":6261,\"signCookie\":\"" + cookie + "\"}]}}";
         this.server.put(PLAY_INFO, low.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private void putLowStreamWithATallerDirectFile() {
+        putLowStream();
         this.server
             .put(RESOURCE_LIST, ("{\"data\":{\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,\"resourceId\":\"r1\","
                     + "\"resourceLink\":\"https://origin.example.com/a.mp4\",\"size\":\"2048\",\"duration\":6261}]}}")
@@ -531,16 +649,38 @@ public final class DashInterceptorTest {
 
     private String fetch(String pathAndQuery, boolean routeDownloads, Set<String> hiddenTabs, boolean premiumUnlocked)
             throws IOException {
-        ApiClient api = new ApiClient(this.loader, new OkHttpClient(), this.server.url(""));
-        DashInterceptor interceptor = new DashInterceptor(this.loader,
-                new MovieBoxSource(api, (path, accepted) -> null), routeDownloads, hiddenTabs, premiumUnlocked);
-        Interceptor proxy = (Interceptor) Proxy.newProxyInstance(this.loader, new Class<?>[] { Interceptor.class },
-                interceptor);
-        OkHttpClient client = new OkHttpClient.Builder().addInterceptor(proxy).build();
+        OkHttpClient client = new OkHttpClient.Builder()
+            .addInterceptor(proxy(routeDownloads, hiddenTabs, premiumUnlocked))
+            .build();
         Request request = new Request.Builder().url(this.server.url(pathAndQuery)).build();
         try (Response response = client.newCall(request).execute()) {
             return response.body().string();
         }
+    }
+
+    private Response answerToRefusedPlay(int code) throws IOException {
+        Interceptor refusal = (chain) -> new Response.Builder().request(chain.request())
+            .protocol(Protocol.HTTP_1_1)
+            .code(code)
+            .message("HTTP " + code)
+            .body(ResponseBody.create(REFUSAL, MediaType.get("application/json")))
+            .build();
+        OkHttpClient client = new OkHttpClient.Builder().addInterceptor(proxy(true, Collections.emptySet(), true))
+            .addInterceptor(refusal)
+            .build();
+        Request request = new Request.Builder().url(this.server.url(PLAY_INFO + "?subjectId=77&se=0&ep=0")).build();
+        return client.newCall(request).execute();
+    }
+
+    private Interceptor proxy(boolean routeDownloads, Set<String> hiddenTabs, boolean premiumUnlocked) {
+        ApiClient api = new ApiClient(this.loader, new OkHttpClient(), this.server.url(""));
+        PlayInfoLookup lookup = (path, accepted) -> {
+            this.lookupBudgetsMs.add(PlayBudget.remainingMs(Long.MAX_VALUE, 0));
+            return null;
+        };
+        DashInterceptor interceptor = new DashInterceptor(this.loader, new MovieBoxSource(api, lookup), routeDownloads,
+                hiddenTabs, premiumUnlocked);
+        return (Interceptor) Proxy.newProxyInstance(this.loader, new Class<?>[] { Interceptor.class }, interceptor);
     }
 
 }

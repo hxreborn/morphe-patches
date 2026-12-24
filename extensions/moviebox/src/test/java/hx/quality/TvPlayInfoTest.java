@@ -36,6 +36,8 @@ import hx.source.MovieBoxSource;
 import hx.testing.LocalCdn;
 import hx.testing.PlayInfoFixtures;
 import hx.testing.PrivateLogs;
+import hx.util.Logs;
+import hx.util.PlayBudget;
 import okhttp3.OkHttpClient;
 import org.assertj.core.api.Assertions;
 import org.json.JSONArray;
@@ -47,6 +49,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowLog;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
@@ -58,7 +61,7 @@ public final class TvPlayInfoTest {
 
     private static final byte[] ORIGINAL = ("{\"code\":0,\"data\":{\"title\":\"Episode\","
             + "\"resources\":[{\"resolution\":\"360p\",\"resourceId\":\"0\",\"url\":\"preview.mp4\",\"duration\":600},"
-            + "{\"resolution\":\"1080p\",\"resourceId\":\"tv1080\",\"url\":\"preview.mp4\",\"duration\":600}]}}")
+            + "{\"resolution\":\"1080p\",\"resourceId\":\"tv1080\",\"url\":\"preview1080.mp4\",\"duration\":600}]}}")
         .getBytes(StandardCharsets.UTF_8);
 
     private static final byte[] ORIGINAL_WITHOUT_RESOURCES = "{\"code\":0,\"data\":{\"title\":\"Episode\"}}"
@@ -208,7 +211,7 @@ public final class TvPlayInfoTest {
     }
 
     @Test
-    public void keepsARepeatedTvFileForAHeightNoOtherSourceHas() throws Exception {
+    public void leavesOutAHeightThatRepeatsALowerTvFile() throws Exception {
         // given
         putEpisodeFiles(UPLOAD_SIZE);
         byte[] original = tvPlayInfo(tvResource("480p", "tv/b.mp4", EPISODE_SECONDS),
@@ -219,7 +222,7 @@ public final class TvPlayInfoTest {
 
         // then
         Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("resources")))
-            .containsExactly("tv/b.mp4", this.server.url("/1080.mp4"), "tv/b.mp4");
+            .containsExactly("tv/b.mp4", this.server.url("/1080.mp4"));
     }
 
     @Test
@@ -299,7 +302,7 @@ public final class TvPlayInfoTest {
     }
 
     @Test
-    public void leavesTheWebsiteFilesOutWhenTheLoopbackPortIsTaken() throws Exception {
+    public void servesTheWebsiteFilesOnAFreePortWhenTheLoopbackPortIsTaken() throws Exception {
         // given
         putEpisodeFiles(UPLOAD_SIZE);
         putWebsite2160();
@@ -311,8 +314,11 @@ public final class TvPlayInfoTest {
         }
 
         // then
-        Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("resources")))
-            .containsExactly(this.server.url("/480.mp4"), this.server.url("/1080.mp4"));
+        List<String> urls = urlsOf(dataOf(rewritten).getJSONArray("resources"));
+        Assertions.assertThat(urls)
+            .containsExactly(this.server.url("/480.mp4"), this.server.url("/1080.mp4"),
+                    DashServer.buildCdnUrl("77", 2, 5, "web2160-idw4k.mp4"));
+        Assertions.assertThat(urls.get(2)).doesNotContain(":" + TvPlayInfo.LOOPBACK_PORT + "/");
     }
 
     @Test
@@ -329,13 +335,27 @@ public final class TvPlayInfoTest {
         Assertions.assertThat(streams.length()).isEqualTo(1);
         Assertions.assertThat(streams.getJSONObject(0).getString("format")).isEqualTo("DASH");
         Assertions.assertThat(streams.getJSONObject(0).getString("url")).isEqualTo(LOW_STREAM_PREFIX + "index.mpd");
+        Assertions.assertThat(streams.getJSONObject(0).getString("resolutions")).isEqualTo("480");
+    }
+
+    @Test
+    public void keepsATvFileTallerThanTheSignedLowStream() throws Exception {
+        // given
+        byte[] original = tvPlayInfo(tvResource("480p", "tv/b.mp4", EPISODE_SECONDS),
+                tvResource("1080p", "tv/c.mp4", EPISODE_SECONDS));
+
+        // when
+        byte[] rewritten = rewriteLowStream(original, this.source);
+
+        // then
+        Assertions.assertThat(rewritten).isSameAs(original);
     }
 
     @Test
     public void keepsTheFullLengthTvFilesInPlaceOfAPreviewStream() throws Exception {
         // given
         byte[] original = tvPlayInfo(tvResource("480p", "tv/b.mp4", EPISODE_SECONDS),
-                tvResource("1080p", "tv/b.mp4", EPISODE_SECONDS));
+                tvResource("1080p", "tv/c.mp4", EPISODE_SECONDS));
 
         // when
         byte[] rewritten = TvPlayInfo.rewrite(REQUEST, original,
@@ -343,6 +363,22 @@ public final class TvPlayInfoTest {
 
         // then
         Assertions.assertThat(rewritten).isSameAs(original);
+    }
+
+    @Test
+    public void limitsEveryLookupToThePlayBudget() {
+        // given
+        List<Long> remainingMs = new ArrayList<>();
+
+        // when
+        TvPlayInfo.rewrite(REQUEST, ORIGINAL, (path, acceptance) -> {
+            remainingMs.add(PlayBudget.remainingMs(Long.MAX_VALUE, 0));
+            return null;
+        }, this.source);
+
+        // then
+        Assertions.assertThat(remainingMs).containsExactly(PlayBudget.TOTAL_MS);
+        Assertions.assertThat(PlayBudget.remainingMs(Long.MAX_VALUE, 0)).isEqualTo(Long.MAX_VALUE);
     }
 
     @Test
@@ -354,6 +390,9 @@ public final class TvPlayInfoTest {
         // then
         Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("streams")))
             .containsExactly(PREVIEW_PREFIX + "index.mpd");
+        Assertions.assertThat(ShadowLog.getLogsForTag(Logs.TAG))
+            .extracting((entry) -> entry.msg)
+            .anyMatch((line) -> line.contains(": no full length, app answer " + PREVIEW_SECONDS + " s, direct "));
     }
 
     @Test
@@ -469,6 +508,22 @@ public final class TvPlayInfoTest {
     }
 
     @Test
+    public void leavesOutRepeatedHeightsWhenThePhoneStreamsAreShorter() throws Exception {
+        // given
+        byte[] original = tvPlayInfo(tvResource("480p", "tv/b.mp4", EPISODE_SECONDS),
+                tvResource("1080p", "tv/b.mp4", EPISODE_SECONDS));
+
+        // when
+        byte[] rewritten = TvPlayInfo.rewrite(REQUEST, original,
+                (path, acceptance) -> signedPlayInfo(PREVIEW_PREFIX, PREVIEW_SECONDS), this.source);
+
+        // then
+        JSONArray resources = dataOf(rewritten).getJSONArray("resources");
+        Assertions.assertThat(resources.length()).isEqualTo(1);
+        Assertions.assertThat(resources.getJSONObject(0).getString("resolution")).isEqualTo("480p");
+    }
+
+    @Test
     public void keepsTheTvFilesAsTallAsTheHlsStreams() throws Exception {
         // given
         byte[] original = tvPlayInfo(tvResource("720p", "tv/b.mp4", EPISODE_SECONDS));
@@ -533,6 +588,48 @@ public final class TvPlayInfoTest {
 
         // then
         Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("resources"))).containsExactly("tv/b.mp4");
+    }
+
+    @Test
+    public void playsThePhoneStreamWhenTheTvRequestIsRefused() throws Exception {
+        // given
+        byte[] refusal = "{\"code\":403,\"message\":\"premium only\"}".getBytes(StandardCharsets.UTF_8);
+
+        // when
+        byte[] rewritten = TvPlayInfo.rewrite(REQUEST, refusal, (path, acceptance) -> hlsPlayInfo("720"), this.source);
+
+        // then
+        Assertions.assertThat(new JSONObject(new String(rewritten, StandardCharsets.UTF_8)).getInt("code")).isZero();
+        Assertions.assertThat(dataOf(rewritten).getJSONArray("streams").length()).isEqualTo(1);
+    }
+
+    @Test
+    public void playsTheDirectFilesWhenTheTvRequestIsRefusedWithoutJson() throws Exception {
+        // given
+        putEpisodeFiles(UPLOAD_SIZE);
+
+        // when
+        byte[] rewritten = TvPlayInfo.rewrite(REQUEST, "<html>".getBytes(StandardCharsets.UTF_8),
+                (path, acceptance) -> null, this.source);
+
+        // then
+        Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("resources"))).isNotEmpty();
+    }
+
+    @Test
+    public void keepsTheTvFilesWhenThePreviewClaimsTheFullLength() throws Exception {
+        // given
+        byte[] original = tvPlayInfo(tvResource("1080p", "https://tv.example.com/1080.mp4", EPISODE_SECONDS));
+
+        // when
+        byte[] rewritten = TvPlayInfo.rewrite(REQUEST, original,
+                (path, acceptance) -> signedPlayInfo("https://cdn.example.com/preview/1/v1/2/", EPISODE_SECONDS),
+                this.source);
+
+        // then
+        Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("resources")))
+            .containsExactly("https://tv.example.com/1080.mp4");
+        Assertions.assertThat(new String(rewritten, StandardCharsets.UTF_8)).doesNotContain("/preview/");
     }
 
     @Test

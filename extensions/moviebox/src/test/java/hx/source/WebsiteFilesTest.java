@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -216,6 +217,44 @@ public final class WebsiteFilesTest {
         Assertions.assertThat(streams).hasSize(1);
         Assertions.assertThat(files.knownFile(MOANA, 0, 0, "web1080-ids1.mp4").referer)
             .isEqualTo(this.server.url(MOANA_PAGE));
+    }
+
+    @Test
+    public void computesTheDetailPageWhenTheApiRefusesTheTitle() {
+        // when
+        String page = this.websiteFiles.lookUpDetailUrl("5154075108704669480");
+
+        // then
+        Assertions.assertThat(page).isEqualTo("https://fallback.example/detail/ChBgfByIJ86");
+    }
+
+    @Test
+    public void computesTheDetailPageWhenTheApiNeverAnswers() {
+        // given
+        CountDownLatch neverAnswered = new CountDownLatch(1);
+        MobileApi api = new MobileApi() {
+            @Override
+            public String url(String path) {
+                return path;
+            }
+
+            @Override
+            public String get(String url) throws IOException {
+                try {
+                    neverAnswered.await();
+                } catch (InterruptedException ex) {
+                    throw new IOException(ex);
+                }
+                return "";
+            }
+        };
+
+        // when
+        String page = new WebsiteFiles(api, "https://fallback.example", "https://fallback.example")
+            .lookUpDetailUrl("5154075108704669480");
+
+        // then
+        Assertions.assertThat(page).isEqualTo("https://fallback.example/detail/ChBgfByIJ86");
     }
 
     @Test

@@ -72,8 +72,10 @@ final class LogSummary {
             + ": (only a \\d+p stream, looking for taller direct files|no direct file(?: above \\d+p)?"
             + "|no signed DASH resource|direct files not resolved|no website answer in \\d+ ms"
             + "|\\d+ s preview, looking for a longer direct file|no usable TV file longer than the preview"
-            + "|TV files? not (?:resolved|read)|TV file size not read in \\d+ ms|no TV answer in \\d+ ms)"
-            + "(?:, response not parsed)?");
+            + "|TV files? not (?:resolved|read)|website files not resolved|no direct answer in \\d+ ms"
+            + "|no stream, looking for a longer direct file|TV file size not read in \\d+ ms|no TV answer in \\d+ ms"
+            + "|(?:episode length|manifest heights) not read(?: in \\d+ ms)?|no full length, app answer \\d+ s"
+            + "(?:, (?:direct|website|TV) (?:none|failed|no answer)){0,3})" + "(?:, response not parsed)?");
 
     private static final Pattern MP4_CDN = Pattern
         .compile("(website|TV) CDN " + TITLE + " " + MP4_FILE + " on " + HOST);
@@ -108,14 +110,14 @@ final class LogSummary {
 
     private static final Pattern EDGE_CACHE = Pattern
         .compile("play-info: (?:no unpaced CDN from \\[[a-zA-Z0-9., -]*\\] within (\\d+) ms"
-                + "|(every API host is cooling down)), staying on Edge-Cache");
+                + "|(every API host is cooling down|no time left for an unpaced CDN)), staying on Edge-Cache");
 
     private static final Pattern ALTERNATIVE_PLAY_INFO = Pattern
         .compile("alternative play-info (?:is on " + HOST + "|(has no signed DASH resource|is a preview))");
 
-    private static final Pattern PREVIEW_ANSWER = Pattern
-        .compile("/[a-zA-Z0-9/_-]+ answered a preview, ((?:full length|no answer) with " + PROFILE
-                + "|no full length (?:with any profile|within \\d+ ms))");
+    private static final Pattern ANSWER_WITHOUT_FULL_LENGTH = Pattern
+        .compile("/[a-zA-Z0-9/_-]+ answered without a full-length stream, ((?:full length|no answer) with " + PROFILE
+                + " on " + HOST_NAME + "|no full length (?:with any profile|within \\d+ ms))");
 
     private static final Pattern ROWS_FILLED = Pattern.compile(
             "(legacy resource list|user upload) (\\d+): (?:filled (\\d+) of|none for) (\\d+) items without a link");
@@ -127,8 +129,8 @@ final class LogSummary {
         .compile("(/[a-zA-Z0-9/_-]+): (\\d+) of (\\d+) rows have no link" + " with every profile \\[(" + PROFILE
                 + "(?:, " + PROFILE + ")*)\\]");
 
-    private static final Pattern FAILURE = Pattern
-        .compile("(CDN read attempt \\d+ of \\d+ failed)|DASH request failed");
+    private static final Pattern FAILURE = Pattern.compile("(CDN read attempt \\d+ of \\d+ failed)|DASH request failed"
+            + "|loopback port \\d+ is taken, using a free port");
 
     private static final Pattern HOOK = Pattern.compile("DASH interceptor installed|build tag interceptor installed"
             + "|shared request headers found|save downloads activity callbacks registered"
@@ -225,9 +227,9 @@ final class LogSummary {
             this.alternativeHosts.add((alternative.group(1) != null) ? alternative.group(1) : alternative.group(2));
             return true;
         }
-        Matcher preview = PREVIEW_ANSWER.matcher(line);
-        if (preview.matches()) {
-            this.cdn.put("previewAnswer", preview.group(1));
+        Matcher withoutFullLength = ANSWER_WITHOUT_FULL_LENGTH.matcher(line);
+        if (withoutFullLength.matches()) {
+            this.cdn.put("answerWithoutFullLength", withoutFullLength.group(1));
             return true;
         }
         return false;

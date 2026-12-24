@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -32,11 +33,15 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Pattern;
 
+import android.net.Uri;
 import android.os.SystemClock;
 import android.util.Log;
 import hx.okhttp.ChainInterceptor;
 import hx.source.Endpoints;
+import hx.source.EpisodeLengths;
+import hx.source.SignedResource;
 import hx.util.Logs;
+import hx.util.PlayBudget;
 import hx.util.Reflect;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -58,11 +63,13 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
 
     static final String REGION_BLOCK_MESSAGE = "Service not available in current region";
 
-    static final String VIEWER_ADDRESS_HOST = "api6.aoneroom.com";
+    static final String VIEWER_ADDRESS_HOST = CloudFrontPlayInfoClient.API_HOSTS[0];
 
     static final long UNREACHABLE_HOST_PAUSE_MS = 2L * 60 * 1000;
 
     static final long FULL_LENGTH_RETRY_BUDGET_MS = 5000L;
+
+    static final long RETRY_TIMEOUT_MS = 2500L;
 
     private static final String VIEWER_ADDRESS_DOMAIN = ".aoneroom.com";
 
@@ -88,6 +95,8 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
 
     private final LinkProfiles linkProfiles;
 
+    private final EpisodeLengths lengths;
+
     private final Set<String> regionBlockedCountries = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     private final AtomicReference<String> loggedCountry = new AtomicReference<>(DEVICE_COUNTRY);
@@ -96,14 +105,16 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
 
     private volatile long countryRequestsPausedUntilMs;
 
-    public ClientAddressInterceptor(boolean premiumUnlocked, ChosenCountry chosenCountry) {
-        this(premiumUnlocked, chosenCountry, System::currentTimeMillis);
+    public ClientAddressInterceptor(boolean premiumUnlocked, ChosenCountry chosenCountry, EpisodeLengths lengths) {
+        this(premiumUnlocked, chosenCountry, lengths, System::currentTimeMillis);
     }
 
-    ClientAddressInterceptor(boolean premiumUnlocked, ChosenCountry chosenCountry, MillisClock clock) {
+    ClientAddressInterceptor(boolean premiumUnlocked, ChosenCountry chosenCountry, EpisodeLengths lengths,
+            MillisClock clock) {
         super("MovieBoxClientAddressInterceptor", "MovieBox client address override failed");
         this.premiumUnlocked = premiumUnlocked;
         this.chosenCountry = chosenCountry;
+        this.lengths = lengths;
         this.clock = clock;
         this.linkProfiles = new LinkProfiles(clock);
     }
@@ -126,10 +137,11 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
     private Object proceedWithPlayInfo(Object chain, Object request, String path) throws ReflectiveOperationException {
         LinkProfile profile = this.linkProfiles.preferred();
         Object response = proceed(chain, withLocationReplaced(request, path, profile));
+        PlayBudget.start();
         if (!isSuccessful(response)) {
             return resendAppRequest(chain, request, response, path);
         }
-        if (isPreview(response) && isSafeMethod(request)) {
+        if (isSafeMethod(request) && !hasFullLengthStreams(request, response)) {
             Object fullLength = fullLengthPlayInfoOrNull(chain, request, path, profile);
             if (fullLength != null) {
                 Reflect.call(response, "close");
@@ -139,10 +151,12 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         return retryIfThrottled(chain, request, response, path, profile);
     }
 
-    private static Object fullLengthPlayInfoOrNull(Object chain, Object request, String path, LinkProfile previewed)
+    private Object fullLengthPlayInfoOrNull(Object chain, Object request, String path, LinkProfile previewed)
             throws ReflectiveOperationException {
         Object viewerHostRequest = withViewerAddressHost(request);
-        long deadlineMs = SystemClock.elapsedRealtime() + FULL_LENGTH_RETRY_BUDGET_MS;
+        Set<String> unansweredHosts = new HashSet<>();
+        long budgetMs = PlayBudget.remainingMs(FULL_LENGTH_RETRY_BUDGET_MS, PlayBudget.LIMITS_AND_FILES_RESERVE_MS);
+        long deadlineMs = SystemClock.elapsedRealtime() + budgetMs;
         for (LinkProfile profile : LinkProfile.values()) {
             if (profile == previewed) {
                 continue;
@@ -150,24 +164,38 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
             long remainingMs = deadlineMs - SystemClock.elapsedRealtime();
             if (remainingMs <= 0) {
                 Log.w(Logs.TAG,
-                        path + " answered a preview, no full length within " + FULL_LENGTH_RETRY_BUDGET_MS + " ms");
+                        path + " answered without a full-length stream, no full length within " + budgetMs + " ms");
                 return null;
             }
-            Object limitedChain = withTimeouts(chain, (int) remainingMs);
+            String host = urlOf(viewerHostRequest).getHost();
+            Object limitedChain = withTimeouts(chain, (int) Math.min(remainingMs, RETRY_TIMEOUT_MS));
             try {
                 Object response = proceed(limitedChain, withLocationReplaced(viewerHostRequest, path, profile));
-                if (isSuccessful(response) && Endpoints.hasFullLengthStreams(peekedData(response))) {
-                    Log.i(Logs.TAG, path + " answered a preview, full length with " + profile);
-                    return retryIfThrottled(limitedChain, viewerHostRequest, response, path, profile);
+                if (isSuccessful(response) && hasFullLengthStreams(request, response)) {
+                    Log.i(Logs.TAG, path + " answered without a full-length stream, full length with " + profile
+                            + " on " + host);
+                    return retryIfThrottled(chain, viewerHostRequest, response, path, profile);
                 }
                 Reflect.call(response, "close");
             } catch (InvocationTargetException ex) {
                 rethrowUnlessIoFailure(ex);
-                Log.w(Logs.TAG, path + " answered a preview, no answer with " + profile);
+                Log.w(Logs.TAG,
+                        path + " answered without a full-length stream, no answer with " + profile + " on " + host);
+                unansweredHosts.add(host);
+                viewerHostRequest = withHost(viewerHostRequest, firstHostNotIn(unansweredHosts));
             }
         }
-        Log.w(Logs.TAG, path + " answered a preview, no full length with any profile");
+        Log.w(Logs.TAG, path + " answered without a full-length stream, no full length with any profile");
         return null;
+    }
+
+    private static String firstHostNotIn(Set<String> unansweredHosts) {
+        for (String host : CloudFrontPlayInfoClient.API_HOSTS) {
+            if (!unansweredHosts.contains(host)) {
+                return host;
+            }
+        }
+        return VIEWER_ADDRESS_HOST;
     }
 
     private static Object withTimeouts(Object chain, int timeoutMs) throws ReflectiveOperationException {
@@ -176,9 +204,12 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         return Reflect.call(connectLimited, "withReadTimeout", types, timeoutMs, TimeUnit.MILLISECONDS);
     }
 
-    private static Object retryIfThrottled(Object chain, Object request, Object response, String path,
-            LinkProfile profile) throws ReflectiveOperationException {
-        return isThrottled(response) ? retryWithCountryAddress(chain, request, response, path, profile) : response;
+    private Object retryIfThrottled(Object chain, Object request, Object response, String path, LinkProfile profile)
+            throws ReflectiveOperationException {
+        long remainingMs = PlayBudget.remainingMs(RETRY_TIMEOUT_MS, PlayBudget.LIMITS_AND_FILES_RESERVE_MS);
+        return (remainingMs > 0 && isThrottled(response))
+                ? retryWithCountryAddress(withTimeouts(chain, (int) remainingMs), request, response, path, profile)
+                : response;
     }
 
     private Object proceedWithLinkProfiles(Object chain, Object request, String path)
@@ -196,6 +227,9 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
                 return response;
             }
             JSONObject data = peekedData(response);
+            if (data != null) {
+                recordLengths(request, data.optJSONArray("list"));
+            }
             if (!WithheldLinks.areWithheld(path, data)) {
                 recordLinks(path, profile, withheld);
                 return response;
@@ -209,6 +243,13 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
             }
         }
         return response;
+    }
+
+    private void recordLengths(Object request, JSONArray rows) throws ReflectiveOperationException {
+        String subjectId = urlOf(request).getQueryParameter("subjectId");
+        if (subjectId != null) {
+            this.lengths.recordRows(subjectId, rows);
+        }
     }
 
     private void recordLinks(String path, LinkProfile issuing, List<LinkProfile> withheld) {
@@ -301,7 +342,7 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         return proceed(chain, request);
     }
 
-    private static Object retryWithCountryAddress(Object chain, Object request, Object throttled, String path,
+    private Object retryWithCountryAddress(Object chain, Object request, Object throttled, String path,
             LinkProfile profile) throws ReflectiveOperationException {
         Log.w(Logs.TAG,
                 path + " answered with a CDN throttle level, retrying with an address in " + THROTTLE_RETRY_COUNTRY);
@@ -309,7 +350,8 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         try {
             Object retry = proceed(chain,
                     withForwardedFor(located, CountryAddresses.addressIn(THROTTLE_RETRY_COUNTRY)));
-            if (isSuccessful(retry) && !isThrottled(retry) && (isPreview(throttled) || !isPreview(retry))) {
+            if (isSuccessful(retry) && !isThrottled(retry)
+                    && (!hasFullLengthStreams(request, throttled) || hasFullLengthStreams(request, retry))) {
                 Reflect.call(throttled, "close");
                 return retry;
             }
@@ -333,8 +375,9 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         return data != null && data.optInt(THROTTLE_FIELD) > 0;
     }
 
-    private static boolean isPreview(Object response) throws ReflectiveOperationException {
-        return Endpoints.hasPreviewStream(peekedData(response));
+    private boolean hasFullLengthStreams(Object request, Object response) throws ReflectiveOperationException {
+        String key = SignedResource.key(urlOf(request));
+        return this.lengths.hasFullLengthStreams(key, peekedData(response));
     }
 
     private static boolean isRefusal(int code) {
@@ -372,14 +415,15 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
     }
 
     private static Object withViewerAddressHost(Object request) throws ReflectiveOperationException {
-        Object url = Reflect.call(request, "url");
-        String host = (String) Reflect.call(url, "host");
-        if (host.endsWith(VIEWER_ADDRESS_DOMAIN)) {
-            return request;
-        }
+        return urlOf(request).getHost().endsWith(VIEWER_ADDRESS_DOMAIN) ? request
+                : withHost(request, VIEWER_ADDRESS_HOST);
+    }
+
+    private static Object withHost(Object request, String host) throws ReflectiveOperationException {
+        Uri url = urlOf(request);
         Object builder = Reflect.call(request, "newBuilder");
         Reflect.call(builder, "url", new Class<?>[] { String.class },
-                url.toString().replaceFirst(Pattern.quote(host), VIEWER_ADDRESS_HOST));
+                url.toString().replaceFirst(Pattern.quote(url.getHost()), host));
         return Reflect.call(builder, "build");
     }
 

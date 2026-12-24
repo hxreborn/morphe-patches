@@ -38,6 +38,7 @@ import hx.loopback.DashFileSource;
 import hx.loopback.DashServer;
 import hx.platform.Notices;
 import hx.util.Logs;
+import hx.util.PlayBudget;
 import hx.util.RemoteFile;
 import hx.util.Tasks;
 
@@ -55,7 +56,11 @@ public final class MovieBoxSource implements DashFileSource {
 
     private final MobileApi api;
 
+    private final EpisodeLengths lengths;
+
     private final DirectFiles directFiles;
+
+    private final StreamLimits streamLimits;
 
     private final PlayInfoLookup replacementLookup;
 
@@ -72,14 +77,16 @@ public final class MovieBoxSource implements DashFileSource {
     private final Map<String, FutureTask<DashFile>> files = new LruMap<>(FILE_RETENTION);
 
     public MovieBoxSource(MobileApi api, PlayInfoLookup replacementLookup) {
-        this(api, replacementLookup, new TvFiles(api));
+        this(api, replacementLookup, api, new EpisodeLengths());
     }
 
-    public MovieBoxSource(MobileApi api, PlayInfoLookup replacementLookup, TvFiles tvFiles) {
+    public MovieBoxSource(MobileApi api, PlayInfoLookup replacementLookup, MobileApi tvApi, EpisodeLengths lengths) {
         this.api = api;
-        this.directFiles = new DirectFiles(api);
+        this.lengths = lengths;
+        this.directFiles = new DirectFiles(api, lengths);
+        this.streamLimits = new StreamLimits(this.directFiles, lengths);
         this.replacementLookup = replacementLookup;
-        this.tvFiles = tvFiles;
+        this.tvFiles = new TvFiles(tvApi, lengths);
     }
 
     @Override
@@ -107,13 +114,16 @@ public final class MovieBoxSource implements DashFileSource {
         if (matchesOrigin(label, origin, originSize)) {
             return null;
         }
-        if (Endpoints.isPreview(signed.manifestUrl)) {
+        if (Endpoints.isPreview(signed.manifestUrl)
+                || this.lengths.isShortened(SignedResource.key(subjectId, season, episode), signed.seconds)) {
             redirectToDirectFile(label, subjectId, resourceId, origin);
-            if (!isEpisodeLink(origin)) {
+            if (isEpisodeLink(origin)) {
+                Log.i(Logs.TAG, label + ": redirect to origin, the DASH stream is a preview");
+                return null;
+            }
+            if (Endpoints.isPreview(signed.manifestUrl)) {
                 throw new DashServer.UnavailableException(label + ": only a preview and no direct file");
             }
-            Log.i(Logs.TAG, label + ": redirect to origin, the DASH stream is a preview");
-            return null;
         }
         if (isHandedOff(label, subjectId, signed, resourceId, origin, fromStart)) {
             throw new DashServer.UnavailableException(label + ": DASH on " + Uri.parse(signed.manifestUrl).getHost()
@@ -166,8 +176,11 @@ public final class MovieBoxSource implements DashFileSource {
         return resource;
     }
 
-    public String fetchReplacementPlayInfo(String pathAndQuery) {
-        return this.replacementLookup.fetchPlayInfo(pathAndQuery, MovieBoxSource::isFullLengthUnpacedPlayInfo);
+    public String fetchReplacementPlayInfo(String pathAndQuery, String playInfo) {
+        SignedResource replaced = SignedResource.fromPlayInfo(playInfo);
+        int replacedSeconds = (replaced != null) ? replaced.seconds : 0;
+        return this.replacementLookup.fetchPlayInfo(pathAndQuery,
+                (body) -> isFullLengthUnpacedPlayInfo(body, replacedSeconds));
     }
 
     public void stopServingMp4Files() {
@@ -175,18 +188,22 @@ public final class MovieBoxSource implements DashFileSource {
         this.tvFiles.stopServing();
     }
 
-    public String directFilePlayInfo(String playInfo, String subjectId, int season, int episode) {
-        return this.directFiles.playInfoFor(playInfo, subjectId, season, episode);
+    public PlayAnswer findLimit(PlayAnswer answer) {
+        SignedResource signed = SignedResource.fromPlayInfo(answer.playInfo);
+        return this.streamLimits.find(answer, (signed != null)
+                ? new PinnedCookies(signed, answer.subjectId, answer.season, answer.episode) : WithoutCookies.INSTANCE);
     }
 
-    public String directFilePlayInfoBeyondLimitedStream(String playInfo, String subjectId, int season, int episode) {
-        String fullLength = this.directFiles.playInfoLongerThanPreview(playInfo, subjectId, season, episode);
-        return (fullLength != null) ? fullLength
-                : this.directFiles.playInfoTallerThanLowStream(playInfo, subjectId, season, episode);
+    public String directFilePlayInfo(PlayAnswer limited, long reservedMs) {
+        return this.directFiles.resolvePlayInfo(limited, reservedMs);
     }
 
-    public String tvPlayInfoLongerThanPreview(String playInfo, String subjectId, int season, int episode) {
-        return this.tvFiles.playInfoLongerThanPreview(playInfo, subjectId, season, episode);
+    public String directFilePlayInfoBeyond(PlayAnswer limited, long reservedMs) {
+        return this.directFiles.playInfoBeyond(limited, reservedMs);
+    }
+
+    public String tvPlayInfoLongerThan(PlayAnswer limited) {
+        return this.tvFiles.playInfoLongerThan(limited);
     }
 
     public String withDirectFileSizes(String resourceList) {
@@ -202,9 +219,10 @@ public final class MovieBoxSource implements DashFileSource {
         }
     }
 
-    private static boolean isFullLengthUnpacedPlayInfo(String body) {
+    private static boolean isFullLengthUnpacedPlayInfo(String body, int replacedSeconds) {
         SignedResource resource = SignedResource.fromPlayInfo(body);
-        if (resource != null && Endpoints.isPreview(resource.manifestUrl)) {
+        if (resource != null && (Endpoints.isPreview(resource.manifestUrl)
+                || EpisodeLengths.isShortened(resource.seconds, replacedSeconds))) {
             Log.i(Logs.TAG, "alternative play-info is a preview");
             return false;
         }
@@ -336,9 +354,14 @@ public final class MovieBoxSource implements DashFileSource {
         String pathAndQuery = Endpoints.PLAY_INFO + "?subjectId=" + subjectId + "&se=" + season + "&ep=" + episode
                 + "&isVip=true";
         String url = this.api.url(pathAndQuery);
-        String body = getPlayInfoWithRetry(url, key);
+        String body;
+        try {
+            body = getPlayInfoWithRetry(url, key);
+        } finally {
+            PlayBudget.end();
+        }
         if (SignedResource.isEdgeCachePlayInfo(body)) {
-            String replacement = fetchReplacementPlayInfo("/" + pathAndQuery);
+            String replacement = fetchReplacementPlayInfo("/" + pathAndQuery, body);
             if (replacement != null) {
                 body = replacement;
             }

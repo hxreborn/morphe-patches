@@ -207,6 +207,10 @@ public final class DashInterceptorReplacementTest {
             return new FakeBody();
         }
 
+        public boolean isSuccessful() {
+            return true;
+        }
+
         public FakeBuilder newBuilder() {
             return this.builder;
         }

@@ -58,6 +58,7 @@ hx/gateway/Digests
 hx/gateway/GatewayClient
 hx/gateway/GatewayHeaders
 hx/gateway/GatewaySignature
+hx/gateway/HostCooldowns
 hx/gateway/LinkProfile
 hx/gateway/LinkProfiles
 hx/gateway/MillisClock
@@ -114,6 +115,7 @@ hx/rewrite/JsonObjectRewrite
 hx/rewrite/JsonTree
 hx/source/DirectFiles
 hx/source/Endpoints
+hx/source/EpisodeLengths
 hx/source/LegacyResourceList
 hx/source/LinkSource
 hx/source/LruMap
@@ -122,8 +124,10 @@ hx/source/MovieBoxSource
 hx/source/MovieBoxSource$NoSignedResourceException
 hx/source/MovieBoxSource$PinnedCookies
 hx/source/Mp4Link
+hx/source/PlayAnswer
 hx/source/ResourceRows
 hx/source/SignedResource
+hx/source/StreamLimits
 hx/source/TvFiles
 hx/source/UserUploads
 hx/source/WebsiteAnswer
@@ -133,6 +137,7 @@ hx/source/WebsitePage
 hx/source/WithoutCookies
 hx/tabs/HomeTabs
 hx/util/Logs
+hx/util/PlayBudget
 hx/util/Reflect
 hx/util/RemoteFile
 hx/util/RetrySchedule

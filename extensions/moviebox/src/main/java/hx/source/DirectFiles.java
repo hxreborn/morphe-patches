@@ -31,14 +31,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Callable;
+import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import android.net.Uri;
 import android.text.TextUtils;
@@ -46,30 +45,26 @@ import android.util.Log;
 import hx.loopback.DashServer;
 import hx.playback.ResourceListRewriter;
 import hx.util.Logs;
+import hx.util.PlayBudget;
 import hx.util.RemoteFile;
+import hx.util.Tasks;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 final class DirectFiles {
 
-    static final int NO_PREVIEW = -1;
-
     private static final int RETENTION = 512;
 
     private static final long SIZE_LOOKUP_TIMEOUT_MS = 5000L;
 
-    private static final long WEBSITE_LOOKUP_TIMEOUT_MS = 10000L;
-
-    private static final String LOW_PATH_PREFIX = "/low/";
-
-    private static final Pattern LOW_TIER = Pattern.compile("/low/(\\d+)p/");
+    private static final long FILE_LOOKUP_TIMEOUT_MS = 10000L;
 
     private static final int ANY_DURATION = 0;
 
-    private static final int ANY_HEIGHT = 0;
-
     private final MobileApi api;
+
+    private final EpisodeLengths lengths;
 
     private final LegacyResourceList legacyResourceList;
 
@@ -81,10 +76,11 @@ final class DirectFiles {
 
     private final Map<String, Long> sizes = new LruMap<>(RETENTION);
 
-    private final ExecutorService sizeLookups = Executors.newCachedThreadPool();
+    private final ExecutorService executor = Executors.newCachedThreadPool();
 
-    DirectFiles(MobileApi api) {
+    DirectFiles(MobileApi api, EpisodeLengths lengths) {
         this.api = api;
+        this.lengths = lengths;
         this.legacyResourceList = new LegacyResourceList(api);
         this.userUploads = new UserUploads(api);
         this.websiteFiles = new WebsiteFiles(api);
@@ -133,73 +129,89 @@ final class DirectFiles {
         return url;
     }
 
-    String playInfoFor(String playInfo, String subjectId, int season, int episode) {
-        return playInfoFor(playInfo, subjectId, season, episode, ANY_DURATION, ANY_HEIGHT);
-    }
-
-    String playInfoLongerThanPreview(String playInfo, String subjectId, int season, int episode) {
-        int previewSeconds = previewSeconds(playInfo);
-        if (previewSeconds <= 0) {
+    String playInfoBeyond(PlayAnswer limited, long reservedMs) {
+        if (!limited.isLimited()) {
             return null;
         }
-        Log.i(Logs.TAG, "play-info " + subjectId + "/" + season + "/" + episode + ": " + previewSeconds
-                + " s preview, looking for a longer direct file");
-        return playInfoFor(playInfo, subjectId, season, episode, previewSeconds, ANY_HEIGHT);
+        String limit = "only a " + limited.height + "p stream, looking for taller direct files";
+        if (limited.shortened) {
+            limit = ((limited.seconds > 0) ? limited.seconds + " s preview" : "no stream")
+                    + ", looking for a longer direct file";
+        }
+        Log.i(Logs.TAG, "play-info " + limited.key() + ": " + limit);
+        return resolvePlayInfo(limited, reservedMs);
     }
 
-    String playInfoTallerThanLowStream(String playInfo, String subjectId, int season, int episode) {
-        int lowHeight = lowStreamHeight(playInfo);
-        if (lowHeight <= 0) {
-            return null;
-        }
-        Log.i(Logs.TAG, "play-info " + subjectId + "/" + season + "/" + episode + ": only a " + lowHeight
-                + "p stream, looking for taller direct files");
-        return playInfoFor(playInfo, subjectId, season, episode, ANY_DURATION, lowHeight);
+    void recordLengths(String subjectId, int season, int episode) throws IOException, JSONException {
+        fetchResourceListing(subjectId, season, episode, 0);
     }
 
-    private String playInfoFor(String playInfo, String subjectId, int season, int episode, int longerThanSeconds,
-            int tallerThanHeight) {
-        if (subjectId == null || season < 0 || episode < 0) {
+    String resolvePlayInfo(PlayAnswer limited, long reservedMs) {
+        if (!limited.namesEpisode()) {
             return null;
         }
-        String key = SignedResource.key(subjectId, season, episode);
-        Future<List<JSONObject>> websiteLookup = this.sizeLookups
-            .submit(() -> this.websiteFiles.streamsOf(subjectId, season, episode));
+        String key = limited.key();
+        long timeoutMs = PlayBudget.remainingMs(FILE_LOOKUP_TIMEOUT_MS, reservedMs);
+        long deadlineMs = System.currentTimeMillis() + timeoutMs;
+        Map<Integer, JSONObject> directStreams = new ConcurrentSkipListMap<>();
+        Future<List<JSONObject>> websiteLookup = this.executor
+            .submit(() -> this.websiteFiles.streamsOf(limited.subjectId, limited.season, limited.episode));
+        Future<List<JSONObject>> directLookup = this.executor.submit(() -> {
+            addDirectStreams(directStreams, limited);
+            return Collections.emptyList();
+        });
         try {
-            JSONObject root = new JSONObject(playInfo);
-            List<JSONObject> rows = rowsLongerThan(fetchEpisodeRows(subjectId, season, episode), longerThanSeconds);
-            List<JSONObject> streams = (tallerThanHeight == ANY_HEIGHT
-                    || ResourceRows.hasHeightAbove(rows, "resolution", tallerThanHeight))
-                            ? directStreams(subjectId, rows, key) : new ArrayList<>();
+            awaitStreams(limited, "direct", directLookup, deadlineMs, timeoutMs);
+            List<JSONObject> website = awaitStreams(limited, "website", websiteLookup, deadlineMs, timeoutMs);
+            List<JSONObject> direct = new ArrayList<>(directStreams.values());
+            int episodeSeconds = Math.max(this.lengths.longestOf(key), Math.max(
+                    Endpoints.longestSeconds(new JSONArray(direct)), Endpoints.longestSeconds(new JSONArray(website))));
+            List<JSONObject> streams = fullLengthRows(direct, limited, episodeSeconds);
             List<JSONObject> websiteStreams = ResourceRows.addMissingHeights(streams,
-                    rowsLongerThan(awaitWebsiteStreams(key, websiteLookup), longerThanSeconds));
+                    fullLengthRows(website, limited, episodeSeconds));
             if (!websiteStreams.isEmpty()) {
                 Log.i(Logs.TAG, "play-info " + key + ": website files at " + joinResolutions(websiteStreams) + "p");
             }
-            if (!ResourceRows.hasHeightAbove(streams, "resolutions", tallerThanHeight)) {
+            if (!ResourceRows.hasHeightAbove(streams, "resolutions", limited.height)) {
                 Log.w(Logs.TAG, "play-info " + key + ": no direct file"
-                        + ((tallerThanHeight != ANY_HEIGHT) ? " above " + tallerThanHeight + "p" : ""));
+                        + ((limited.height != PlayAnswer.ANY_HEIGHT) ? " above " + limited.height + "p" : ""));
                 return null;
             }
-            return withStreams(root, streams, key, "direct");
-        } catch (IOException | JSONException ex) {
+            return withStreams(limited.playInfo, streams, key, "direct");
+        } catch (JSONException ex) {
             Logs.warn("play-info " + key + ": direct files not resolved", ex);
             return null;
-        } finally {
-            websiteLookup.cancel(true);
+        }
+    }
+
+    private void addDirectStreams(Map<Integer, JSONObject> streams, PlayAnswer limited)
+            throws IOException, JSONException, InterruptedException, ExecutionException {
+        List<JSONObject> listed = fetchEpisodeRows(limited.subjectId, limited.season, limited.episode);
+        List<JSONObject> rows = fullLengthRows(listed, limited, this.lengths.longestOf(limited.key()));
+        if (limited.height == PlayAnswer.ANY_HEIGHT
+                || ResourceRows.hasHeightAbove(rows, "resolution", limited.height)) {
+            List<Callable<Boolean>> lookups = new ArrayList<>();
+            for (int i = 0; i < rows.size(); i++) {
+                int index = i;
+                lookups.add(() -> addDirectStream(streams, index, rows.get(index), limited));
+            }
+            for (Future<Boolean> lookup : this.executor.invokeAll(lookups)) {
+                lookup.get();
+            }
         }
     }
 
     @SuppressWarnings("ComparatorCombinators")
-    static String withStreams(JSONObject playInfo, List<JSONObject> streams, String key, String source)
+    static String withStreams(String playInfo, List<JSONObject> streams, String key, String source)
             throws JSONException {
+        JSONObject root = PlayAnswer.successEnvelopeOf(playInfo);
         Collections.sort(streams, (a, b) -> Integer.compare(a.optInt("resolutions"), b.optInt("resolutions")));
         String resolutions = joinResolutions(streams);
-        playInfo.getJSONObject("data").put("streams", new JSONArray(streams)).put("displayResolutions", resolutions);
+        root.getJSONObject("data").put("streams", new JSONArray(streams)).put("displayResolutions", resolutions);
         String hosts = joinHosts(streams);
         Log.i(Logs.TAG, "play-info " + key + ": " + source + " files at " + resolutions + "p"
                 + (hosts.isEmpty() ? "" : " on " + hosts));
-        return playInfo.toString();
+        return root.toString();
     }
 
     String withSizes(String resourceList) {
@@ -211,6 +223,7 @@ final class DirectFiles {
             if (subjectId.isEmpty() || list == null) {
                 return resourceList;
             }
+            this.lengths.recordRows(subjectId, list);
             List<JSONObject> rows = rowsOf(list);
             Map<JSONObject, LinkSource> sources = new IdentityHashMap<>();
             for (JSONObject row : rows) {
@@ -219,11 +232,11 @@ final class DirectFiles {
                 }
             }
             int appLinks = sources.size();
-            long websiteDeadline = System.currentTimeMillis() + WEBSITE_LOOKUP_TIMEOUT_MS;
+            long websiteDeadline = System.currentTimeMillis() + FILE_LOOKUP_TIMEOUT_MS;
             Map<String, Future<List<JSONObject>>> websiteLookups = submitWebsiteLookups(subjectId, rows);
             List<Callable<Boolean>> lookups = sizeLookupsFor(subjectId, list);
             int sized = countSized(subjectId,
-                    this.sizeLookups.invokeAll(lookups, SIZE_LOOKUP_TIMEOUT_MS, TimeUnit.MILLISECONDS));
+                    this.executor.invokeAll(lookups, SIZE_LOOKUP_TIMEOUT_MS, TimeUnit.MILLISECONDS));
             Log.i(Logs.TAG, "resource list " + subjectId + ": sized " + sized + " of " + lookups.size() + " items");
             List<JSONObject> rowsWithoutLink = recordResourcePositionLinks(rows, sources);
             fillMissingLinks(subjectId, rowsWithoutLink, sources);
@@ -251,67 +264,50 @@ final class DirectFiles {
         }
     }
 
-    static int previewSeconds(String playInfo) {
-        JSONObject preview = firstStreamUnder(playInfo, Endpoints.PREVIEW_PATH_PREFIX);
-        return (preview != null) ? preview.optInt("duration") : NO_PREVIEW;
-    }
-
-    private static int lowStreamHeight(String playInfo) {
-        JSONObject low = firstStreamUnder(playInfo, LOW_PATH_PREFIX);
-        if (low == null) {
-            return ANY_HEIGHT;
-        }
-        Matcher tier = LOW_TIER.matcher(Uri.parse(low.optString("url")).getPath());
-        return tier.lookingAt() ? Integer.parseInt(tier.group(1)) : ANY_HEIGHT;
-    }
-
-    private static JSONObject firstStreamUnder(String playInfo, String pathPrefix) {
-        try {
-            return Endpoints.firstStreamUnder(new JSONObject(playInfo).optJSONObject("data"), pathPrefix);
-        } catch (JSONException ex) {
-            return null;
-        }
-    }
-
-    private static List<JSONObject> rowsLongerThan(List<JSONObject> rows, int seconds) {
-        List<JSONObject> longer = new ArrayList<>();
+    private static List<JSONObject> fullLengthRows(List<JSONObject> rows, PlayAnswer limited, int episodeSeconds) {
+        List<JSONObject> fullLength = new ArrayList<>();
         for (JSONObject row : rows) {
-            if (seconds == ANY_DURATION || row.optInt("duration") > seconds) {
-                longer.add(row);
+            int seconds = row.optInt("duration");
+            boolean beyondAnswer = limited.seconds == ANY_DURATION || seconds > limited.seconds;
+            if (beyondAnswer && !EpisodeLengths.isShortened(seconds, episodeSeconds)) {
+                fullLength.add(row);
             }
         }
-        return longer;
+        return fullLength;
     }
 
-    private static List<JSONObject> awaitWebsiteStreams(String key, Future<List<JSONObject>> lookup) {
+    private static List<JSONObject> awaitStreams(PlayAnswer limited, String route, Future<List<JSONObject>> lookup,
+            long deadlineMs, long timeoutMs) {
+        String note = "play-info " + limited.key() + ": ";
+        limited.recordRoute(route, "failed");
         try {
-            return lookup.get(WEBSITE_LOOKUP_TIMEOUT_MS, TimeUnit.MILLISECONDS);
+            List<JSONObject> streams = Tasks.awaitUntil(lookup, deadlineMs);
+            limited.recordRoute(route, "none");
+            return streams;
         } catch (TimeoutException ex) {
-            lookup.cancel(true);
-            Log.w(Logs.TAG, "play-info " + key + ": no website answer in " + WEBSITE_LOOKUP_TIMEOUT_MS + " ms");
+            limited.recordRoute(route, "no answer");
+            Log.w(Logs.TAG, note + "no " + route + " answer in " + timeoutMs + " ms");
         } catch (ExecutionException ex) {
-            Logs.warn("play-info " + key + ": website files not resolved", ex.getCause());
+            Logs.warn(note + route + " files not resolved", ex.getCause());
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
         }
-        return Collections.emptyList();
+        return new ArrayList<>();
     }
 
-    private List<JSONObject> directStreams(String subjectId, List<JSONObject> rows, String key) {
-        List<JSONObject> streams = new ArrayList<>();
-        for (int i = 0; i < rows.size(); i++) {
-            try {
-                JSONObject row = rows.get(i);
-                String resourceId = row.getString("resourceId");
-                String url = fetchUrl(subjectId, resourceId, row.optString("resourceLink"));
-                if (!url.isEmpty()) {
-                    streams.add(streamOf(row, resourceId, url));
-                }
-            } catch (IOException | JSONException ex) {
-                Logs.warn("play-info " + key + ": direct file row " + i + " not resolved", ex);
+    private boolean addDirectStream(Map<Integer, JSONObject> streams, int index, JSONObject row, PlayAnswer limited) {
+        try {
+            String resourceId = row.getString("resourceId");
+            String url = fetchUrl(limited.subjectId, resourceId, row.optString("resourceLink"));
+            if (url.isEmpty()) {
+                return false;
             }
+            streams.put(index, streamOf(row, resourceId, url));
+            return true;
+        } catch (IOException | JSONException ex) {
+            Logs.warn("play-info " + limited.key() + ": direct file row " + index + " not resolved", ex);
+            return false;
         }
-        return streams;
     }
 
     static JSONObject streamOf(JSONObject row, String resourceId, String url) throws JSONException {
@@ -404,7 +400,10 @@ final class DirectFiles {
             throws IOException, JSONException {
         String query = "?subjectId=" + subjectId + "&page=1&perPage=8&all=0&startPosition=1&endPosition=1"
                 + "&pagerMode=2&resolution=" + resolution + "&se=" + season + "&epFrom=" + episode + "&epTo=" + episode;
-        return new JSONObject(this.api.get(this.api.url(Endpoints.RESOURCE_LIST_V2 + query))).getJSONObject("data");
+        JSONObject listing = new JSONObject(this.api.get(this.api.url(Endpoints.RESOURCE_LIST_V2 + query)))
+            .getJSONObject("data");
+        this.lengths.recordRows(subjectId, listing.optJSONArray("list"));
+        return listing;
     }
 
     private static void addEpisodeRows(List<JSONObject> rows, JSONArray list, int season, int episode, int resolution)
@@ -559,20 +558,14 @@ final class DirectFiles {
             int episode = row.optInt("ep");
             String key = SignedResource.key(subjectId, season, episode);
             if (!lookups.containsKey(key)) {
-                lookups.put(key,
-                        this.sizeLookups.submit(() -> this.websiteFiles.streamsOf(subjectId, season, episode)));
+                lookups.put(key, this.executor.submit(() -> this.websiteFiles.streamsOf(subjectId, season, episode)));
             }
         }
         return lookups;
     }
 
     private boolean hasWebsitePage(String subjectId) {
-        try {
-            return !this.websiteFiles.lookUpDetailUrl(subjectId).isEmpty();
-        } catch (IOException | JSONException ex) {
-            Logs.warn("website page of " + subjectId + " not read", ex);
-            return false;
-        }
+        return !this.websiteFiles.lookUpDetailUrl(subjectId).isEmpty();
     }
 
     private static Map<String, List<JSONObject>> awaitWebsiteStreams(Map<String, Future<List<JSONObject>>> lookups,
@@ -580,12 +573,10 @@ final class DirectFiles {
         Map<String, List<JSONObject>> streams = new LinkedHashMap<>();
         for (Map.Entry<String, Future<List<JSONObject>>> lookup : lookups.entrySet()) {
             try {
-                streams.put(lookup.getKey(), lookup.getValue()
-                    .get(Math.max(0, deadline - System.currentTimeMillis()), TimeUnit.MILLISECONDS));
+                streams.put(lookup.getKey(), Tasks.awaitUntil(lookup.getValue(), deadline));
             } catch (TimeoutException ex) {
-                lookup.getValue().cancel(true);
                 Log.w(Logs.TAG,
-                        "website files " + lookup.getKey() + ": no answer in " + WEBSITE_LOOKUP_TIMEOUT_MS + " ms");
+                        "website files " + lookup.getKey() + ": no answer in " + FILE_LOOKUP_TIMEOUT_MS + " ms");
             } catch (ExecutionException ex) {
                 Logs.warn("website files " + lookup.getKey() + " not read", ex.getCause());
             }

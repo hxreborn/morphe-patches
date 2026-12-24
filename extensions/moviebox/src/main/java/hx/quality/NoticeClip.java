@@ -60,7 +60,7 @@ public final class NoticeClip {
         NoticeClip clip = new NoticeClip();
         for (JSONObject file : files) {
             String url = file.optString("url");
-            if (!isNotice(file) && !clip.sizeLookups.containsKey(url)) {
+            if (!isNotice(file)) {
                 FutureTask<Long> lookup = new FutureTask<>(() -> RemoteFile.probeLength(url));
                 clip.sizeLookups.put(url, lookup);
                 Thread worker = new Thread(lookup, "hx-tv-file-size");

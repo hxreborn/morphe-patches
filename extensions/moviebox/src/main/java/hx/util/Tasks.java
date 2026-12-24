@@ -23,6 +23,8 @@ package hx.util;
 import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 public final class Tasks {
 
@@ -37,6 +39,15 @@ public final class Tasks {
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
             throw new IOException(ex);
+        }
+    }
+
+    public static <T> T awaitUntil(Future<T> task, long deadlineMs)
+            throws ExecutionException, InterruptedException, TimeoutException {
+        try {
+            return task.get(Math.max(0, deadlineMs - System.currentTimeMillis()), TimeUnit.MILLISECONDS);
+        } finally {
+            task.cancel(true);
         }
     }
 

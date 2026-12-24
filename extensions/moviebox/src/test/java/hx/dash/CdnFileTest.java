@@ -20,9 +20,11 @@
  */
 package hx.dash;
 
+import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -109,6 +111,25 @@ public final class CdnFileTest {
         Assertions.assertThat(file.length).isEqualTo(BODY.length);
         Assertions.assertThat(written).isEqualTo(BODY);
         Assertions.assertThat(this.cdn.rangesOn(SEGMENT)).contains("49152-98303").hasSize(7);
+    }
+
+    @Test
+    public void sendsEachPartBeforeTheNextOneArrives() throws IOException {
+        // given
+        List<Integer> sentBytes = new ArrayList<>();
+        ByteArrayOutputStream client = new ByteArrayOutputStream() {
+            @Override
+            public void flush() {
+                sentBytes.add(size());
+            }
+        };
+
+        // when
+        CdnFile file = CdnFile.open(this.cdn.url(SEGMENT), 0, FIXED_COOKIES, null);
+        file.write(new BufferedOutputStream(client, 1 << 16), 99_999);
+
+        // then
+        Assertions.assertThat(sentBytes).containsExactly(49_152, 98_304, 100_000);
     }
 
     @Test

@@ -106,6 +106,13 @@ public final class DashFile {
         return new DashFile(cookies, head, layOut(head.length, ordered), isUnpacedCdn(manifestUrl));
     }
 
+    public static int readTallestHeight(String manifestUrl, CdnCookies cookies) throws IOException {
+        byte[] xml = CdnClient.fetch(manifestUrl, cookies);
+        DashManifest.Representation tallest = DashManifestParser.parse(xml, manifestUrl)
+            .select("video", Integer.MAX_VALUE);
+        return (tallest != null) ? tallest.height : 0;
+    }
+
     public static boolean isUnpacedCdn(String manifestUrl) {
         return UNPACED_CDN_HOST.equals(Uri.parse(manifestUrl).getHost());
     }

@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import hx.gateway.ClientAddressInterceptor;
+import hx.source.EpisodeLengths;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.Protocol;
@@ -87,8 +88,8 @@ public final class ClientInterceptorsTest {
         OkHttpClient app = new OkHttpClient.Builder().addInterceptor(this::addAppClientAddress)
             .addInterceptor(this::answerWithoutNetwork)
             .build();
-        Object withAddress = ClientInterceptors.addBeforeTerminal(app,
-                ClientInterceptors.proxy(this.loader, new ClientAddressInterceptor(true, () -> "")));
+        Object withAddress = ClientInterceptors.addBeforeTerminal(app, ClientInterceptors.proxy(this.loader,
+                new ClientAddressInterceptor(true, () -> "", new EpisodeLengths())));
         OkHttpClient client = (OkHttpClient) ClientInterceptors.addFirst(withAddress,
                 ClientInterceptors.proxy(this.loader, new RewritingInterceptor()));
 

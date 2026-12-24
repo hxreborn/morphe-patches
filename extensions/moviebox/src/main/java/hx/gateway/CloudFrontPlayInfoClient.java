@@ -22,13 +22,10 @@ package hx.gateway;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
@@ -37,23 +34,22 @@ import android.util.Log;
 import hx.source.Endpoints;
 import hx.source.MobileApi;
 import hx.util.Logs;
+import hx.util.PlayBudget;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi {
 
-    private static final String[] API_HOSTS = { "api6.aoneroom.com", "api4sg.aoneroom.com", "api5.aoneroom.com",
+    static final String[] API_HOSTS = { "api6.aoneroom.com", "api4sg.aoneroom.com", "api5.aoneroom.com",
             "api4.aoneroom.com", "api3.aoneroom.com" };
 
     private static final String VISITOR_LOGIN = "/wefeed-mobile-bff/user-api/visitor-login";
 
     private static final long LOOKUP_BUDGET_MS = 5000L;
 
-    private static final long RETRY_COOLDOWN_MS = 10 * 60 * 1000L;
-
     private final GatewayClient gateway;
 
-    private final Map<String, Long> hostRetryAtMs = new ConcurrentHashMap<>();
+    private final HostCooldowns cooldowns = new HostCooldowns();
 
     private volatile String answeringHost = API_HOSTS[0];
 
@@ -80,23 +76,26 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
         if (SigningKey.VALUE == null) {
             return null;
         }
+        long budgetMs = PlayBudget.remainingMs(LOOKUP_BUDGET_MS, PlayBudget.LIMITS_AND_FILES_RESERVE_MS);
+        if (budgetMs == 0) {
+            Log.i(Logs.TAG, "play-info: no time left for an unpaced CDN, staying on Edge-Cache");
+            return null;
+        }
         long startedMs = SystemClock.elapsedRealtime();
-        List<String> hosts = hostsReadyAt(startedMs);
+        List<String> hosts = this.cooldowns.hostsReady(API_HOSTS);
         if (hosts.isEmpty()) {
             Log.i(Logs.TAG, "play-info: every API host is cooling down, staying on Edge-Cache");
             return null;
         }
         BlockingQueue<Answer> answers = startLookups(hosts, pathAndQuery, acceptance, startedMs);
         Set<String> unanswered = new HashSet<>(hosts);
-        String body = awaitAccepted(answers, unanswered, startedMs + LOOKUP_BUDGET_MS);
+        String body = awaitAccepted(answers, unanswered, startedMs + budgetMs);
         if (body != null) {
             return body;
         }
-        for (String host : unanswered) {
-            coolDown(host);
-        }
-        Log.i(Logs.TAG, "play-info: no unpaced CDN from " + hosts + " within " + LOOKUP_BUDGET_MS
-                + " ms, staying on Edge-Cache");
+        this.cooldowns.startForUnanswered(unanswered, budgetMs);
+        Log.i(Logs.TAG,
+                "play-info: no unpaced CDN from " + hosts + " within " + budgetMs + " ms, staying on Edge-Cache");
         return null;
     }
 
@@ -108,17 +107,6 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
     @Override
     public String get(String url) throws IOException {
         return this.gateway.get(new URL(url));
-    }
-
-    private List<String> hostsReadyAt(long nowMs) {
-        List<String> hosts = new ArrayList<>();
-        for (String host : API_HOSTS) {
-            Long retryAtMs = this.hostRetryAtMs.get(host);
-            if (retryAtMs == null || nowMs >= retryAtMs) {
-                hosts.add(host);
-            }
-        }
-        return hosts;
     }
 
     private BlockingQueue<Answer> startLookups(List<String> hosts, String pathAndQuery, PlayInfoAcceptance acceptance,
@@ -153,17 +141,13 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
         return null;
     }
 
-    private void coolDown(String host) {
-        this.hostRetryAtMs.put(host, SystemClock.elapsedRealtime() + RETRY_COOLDOWN_MS);
-    }
-
     private String fetchAccepted(String host, String pathAndQuery, PlayInfoAcceptance acceptance, long startedMs) {
         try {
             String body = this.gateway.get(new URL("https://" + host + pathAndQuery));
             long elapsedMs = SystemClock.elapsedRealtime() - startedMs;
             if (acceptance.accepts(body)) {
                 if (elapsedMs <= LOOKUP_BUDGET_MS) {
-                    this.hostRetryAtMs.remove(host);
+                    this.cooldowns.clear(host);
                 }
                 this.answeringHost = host;
                 Log.i(Logs.TAG, "play-info from " + host + ": unpaced CDN instead of Edge-Cache, " + elapsedMs + " ms");
@@ -171,14 +155,14 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
             }
             Log.i(Logs.TAG, "play-info from " + host + " not used, " + elapsedMs + " ms");
             if (!Endpoints.hasPreviewStream(new JSONObject(body).optJSONObject("data"))) {
-                coolDown(host);
+                this.cooldowns.start(host);
             }
             return null;
         } catch (Throwable ex) {
             Logs.warn("play-info from " + host + " failed after " + (SystemClock.elapsedRealtime() - startedMs) + " ms",
                     ex);
         }
-        coolDown(host);
+        this.cooldowns.start(host);
         return null;
     }
 

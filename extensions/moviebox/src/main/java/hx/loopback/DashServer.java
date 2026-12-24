@@ -23,6 +23,7 @@ package hx.loopback;
 import java.io.BufferedOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.net.BindException;
 import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -44,6 +45,8 @@ public final class DashServer implements Runnable {
     static final int PORT = 47291;
 
     private static final byte[] LOOPBACK = { 127, 0, 0, 1 };
+
+    private static final int ANY_FREE_PORT = 0;
 
     private static final int BACKLOG = 16;
 
@@ -76,9 +79,23 @@ public final class DashServer implements Runnable {
     }
 
     public static DashServer bind(DashFileSource source, int port) throws IOException {
-        ServerSocket serverSocket = new ServerSocket(port, BACKLOG, InetAddress.getByAddress(LOOPBACK));
+        ServerSocket serverSocket = openSocket(port);
         boundPort = serverSocket.getLocalPort();
         return new DashServer(source, serverSocket);
+    }
+
+    private static ServerSocket openSocket(int port) throws IOException {
+        InetAddress loopback = InetAddress.getByAddress(LOOPBACK);
+        try {
+            return new ServerSocket(port, BACKLOG, loopback);
+        } catch (BindException ex) {
+            Log.w(Logs.TAG, "loopback port " + port + " is taken, using a free port");
+            return new ServerSocket(ANY_FREE_PORT, BACKLOG, loopback);
+        }
+    }
+
+    public boolean isOnDefaultPort() {
+        return this.serverSocket.getLocalPort() == PORT;
     }
 
     public static String buildUrl(String subjectId, int season, int episode, int height, String origin, long originSize,

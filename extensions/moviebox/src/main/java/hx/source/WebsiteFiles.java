@@ -31,7 +31,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeoutException;
 import java.util.regex.Pattern;
 
 import android.net.Uri;
@@ -39,6 +42,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import hx.loopback.DashServer;
 import hx.util.Logs;
+import hx.util.Tasks;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -64,6 +68,10 @@ final class WebsiteFiles {
     private static final Pattern REASON = Pattern.compile("[A-Z0-9_]{1,64}");
 
     private static final int MAX_PAGE_MOVES = 3;
+
+    private static final long PAGE_LOOKUP_TIMEOUT_MS = 2000L;
+
+    private final ExecutorService executor = Executors.newCachedThreadPool();
 
     private final MobileApi api;
 
@@ -180,8 +188,10 @@ final class WebsiteFiles {
                 .put("signCookie", "")
                 .put("idType", ""));
         }
-        synchronized (this.streamsByEpisode) {
-            this.streamsByEpisode.put(key, streams);
+        if (!streams.isEmpty()) {
+            synchronized (this.streamsByEpisode) {
+                this.streamsByEpisode.put(key, streams);
+            }
         }
         Log.i(Logs.TAG, "website files " + key + ": " + streams.size() + " on " + detail.getHost()
                 + (cdnHosts.isEmpty() ? "" : ", files on " + TextUtils.join(", ", cdnHosts)));
@@ -212,7 +222,7 @@ final class WebsiteFiles {
         }
     }
 
-    String lookUpDetailUrl(String subjectId) throws IOException, JSONException {
+    String lookUpDetailUrl(String subjectId) {
         if (!this.served) {
             return "";
         }
@@ -222,9 +232,21 @@ final class WebsiteFiles {
                 return known;
             }
         }
-        JSONObject data = new JSONObject(this.api.get(this.api.url(Endpoints.SUBJECT + "?subjectId=" + subjectId)))
-            .optJSONObject("data");
-        String detailUrl = (data != null) ? data.optString("detailUrl", "") : "";
+        String detailUrl;
+        try {
+            detailUrl = Tasks.awaitUntil(this.executor.submit(() -> fetchDetailUrl(subjectId)),
+                    System.currentTimeMillis() + PAGE_LOOKUP_TIMEOUT_MS);
+        } catch (ExecutionException ex) {
+            Logs.warn("website page of " + subjectId + " not listed, using the computed page", ex.getCause());
+            return computeDetailUrl(subjectId);
+        } catch (TimeoutException ex) {
+            Log.w(Logs.TAG, "website page of " + subjectId + " not listed in " + PAGE_LOOKUP_TIMEOUT_MS
+                    + " ms, using the computed page");
+            return computeDetailUrl(subjectId);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            return "";
+        }
         if (detailUrl.isEmpty()) {
             detailUrl = computeDetailUrl(subjectId);
         }
@@ -232,6 +254,12 @@ final class WebsiteFiles {
             this.detailUrls.put(subjectId, detailUrl);
         }
         return detailUrl;
+    }
+
+    private String fetchDetailUrl(String subjectId) throws IOException, JSONException {
+        JSONObject data = new JSONObject(this.api.get(this.api.url(Endpoints.SUBJECT + "?subjectId=" + subjectId)))
+            .optJSONObject("data");
+        return (data != null) ? data.optString("detailUrl", "") : "";
     }
 
     private String computeDetailUrl(String subjectId) {
@@ -251,10 +279,10 @@ final class WebsiteFiles {
     private WebsitePage currentPageOf(String subjectId, String listedUrl) {
         FutureTask<WebsitePage> lookup;
         synchronized (this.currentPages) {
-            lookup = this.currentPages.get(subjectId);
+            lookup = this.currentPages.get(listedUrl);
             if (lookup == null) {
                 lookup = new FutureTask<>(() -> followMoves(subjectId, listedUrl));
-                this.currentPages.put(subjectId, lookup);
+                this.currentPages.put(listedUrl, lookup);
             }
         }
         lookup.run();
@@ -268,8 +296,8 @@ final class WebsiteFiles {
         }
         if (!page.answered) {
             synchronized (this.currentPages) {
-                if (this.currentPages.get(subjectId) == lookup) {
-                    this.currentPages.remove(subjectId);
+                if (this.currentPages.get(listedUrl) == lookup) {
+                    this.currentPages.remove(listedUrl);
                 }
             }
         }
