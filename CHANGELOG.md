@@ -1,3 +1,14 @@
+## [1.111.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.3...v1.111.0-dev.4) (2026-12-24)
+
+### Bug Fixes
+
+* **clever-tanken - GmsCore support:** keep app open on map tab ([26246ae](https://github.com/hxreborn/morphe-patches/commit/26246ae1af704612800fad1cbdad2079d8df998d))
+* **TradingView - Unlock chart features:** show drawings in replay ([704f984](https://github.com/hxreborn/morphe-patches/commit/704f98433eb120383353e8987cbe0e6621714f5a))
+
+### New Features
+
+* **clever-tanken - Disable tracking:** skip consent screen at launch ([396d1a1](https://github.com/hxreborn/morphe-patches/commit/396d1a1cab8ee028c8faea86b6c4e8500c0c77d1))
+
 ## [1.111.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.2...v1.111.0-dev.3) (2026-12-24)
 
 ### Bug Fixes
