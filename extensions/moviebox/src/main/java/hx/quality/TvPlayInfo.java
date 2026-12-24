@@ -155,7 +155,12 @@ public final class TvPlayInfo {
         if (useDirectFiles(data, tvFiles, longerOrTaller)) {
             return true;
         }
-        JSONArray streams = streamsOf(replacement);
+        JSONArray phoneStreams = streamsOf(replacement);
+        JSONArray streams = fullLengthStreams(phoneStreams, tvFiles);
+        if (streams.length() == 0 && phoneStreams.length() > 0) {
+            Log.i(Logs.TAG, "TV playback keeps its full-length files, the phone streams are shorter");
+            return false;
+        }
         JSONArray signedStreams = signedStreams(streams);
         if (signedStreams.length() > 0) {
             setSources(data, signedStreams, new JSONArray());
@@ -203,12 +208,28 @@ public final class TvPlayInfo {
     private static List<JSONObject> fullLengthFiles(List<JSONObject> tvFiles, int episodeSeconds) {
         List<JSONObject> files = new ArrayList<>();
         for (JSONObject file : tvFiles) {
-            int seconds = file.optInt("duration");
-            if (seconds <= 0 || seconds * 100L >= episodeSeconds * (long) FULL_LENGTH_PERCENT) {
+            if (isFullLength(file, episodeSeconds)) {
                 files.add(file);
             }
         }
         return files;
+    }
+
+    private static JSONArray fullLengthStreams(JSONArray streams, List<JSONObject> tvFiles) throws JSONException {
+        int tvSeconds = largest(new JSONArray(tvFiles), "duration");
+        JSONArray fullLength = new JSONArray();
+        for (int i = 0; i < streams.length(); i++) {
+            JSONObject stream = streams.getJSONObject(i);
+            if (isFullLength(stream, tvSeconds)) {
+                fullLength.put(stream);
+            }
+        }
+        return fullLength;
+    }
+
+    private static boolean isFullLength(JSONObject source, int episodeSeconds) {
+        int seconds = source.optInt("duration");
+        return seconds <= 0 || seconds * 100L >= episodeSeconds * (long) FULL_LENGTH_PERCENT;
     }
 
     private static JSONArray mergedResources(String captionResourceId, List<JSONObject> tvFiles,

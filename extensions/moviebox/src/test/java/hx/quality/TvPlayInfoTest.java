@@ -332,6 +332,31 @@ public final class TvPlayInfoTest {
     }
 
     @Test
+    public void keepsTheFullLengthTvFilesInPlaceOfAPreviewStream() throws Exception {
+        // given
+        byte[] original = tvPlayInfo(tvResource("480p", "tv/b.mp4", EPISODE_SECONDS),
+                tvResource("1080p", "tv/b.mp4", EPISODE_SECONDS));
+
+        // when
+        byte[] rewritten = TvPlayInfo.rewrite(REQUEST, original,
+                (path, acceptance) -> signedPlayInfo(PREVIEW_PREFIX, PREVIEW_SECONDS), this.source);
+
+        // then
+        Assertions.assertThat(rewritten).isSameAs(original);
+    }
+
+    @Test
+    public void playsThePreviewStreamWhenTheTvHasNoFiles() throws Exception {
+        // when
+        byte[] rewritten = TvPlayInfo.rewrite(REQUEST, ORIGINAL_WITHOUT_RESOURCES,
+                (path, acceptance) -> signedPlayInfo(PREVIEW_PREFIX, PREVIEW_SECONDS), this.source);
+
+        // then
+        Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("streams")))
+            .containsExactly(PREVIEW_PREFIX + "index.mpd");
+    }
+
+    @Test
     public void requestsTheSelectedEpisode() {
         PlayInfoLookup lookup = (path, acceptance) -> {
             Uri request = Uri.parse(path);
