@@ -3059,6 +3059,15 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "2.78.2", versionCode = 1515278200, minSdk = 24)),
     )
 
+    val WEEKLY_CALENDAR = Compatibility(
+        name = "Weekly Calendar",
+        packageName = "net.brilliantseasons.weeklycalendar_notes",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x485870,
+        signatures = setOf("42d2a4f0468ba93535e9de150346f8ca4d9b1183d45b843cbd57e9ea724a4f1b"),
+        targets = listOf(AppTarget(version = "1.31", versionCode = 39, minSdk = 28)),
+    )
+
     val WONDER_WEEKS = Compatibility(
         name = "The Wonder Weeks - Baby Leaps",
         packageName = "org.twisevictory.apps.ex",
