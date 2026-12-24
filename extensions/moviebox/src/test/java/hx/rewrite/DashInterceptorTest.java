@@ -78,6 +78,10 @@ public final class DashInterceptorTest {
 
     private static final String DIRECT_FILE_POSITION = "/wefeed-mobile-bff/subject-api/resource-position/v2";
 
+    private static final String SUBJECT = "/wefeed-mobile-bff/subject-api/get";
+
+    private static final String WEBSITE_PLAY = "/wefeed-h5api-bff/subject/play";
+
     private static final String TV_PLAY_INFO = "/wefeed-tv-bff/subject/play-info/v2";
 
     private static final int PREVIEW_SECONDS = 2;
@@ -345,6 +349,7 @@ public final class DashInterceptorTest {
     public void namesEveryRouteWhenOnlyThePreviewIsLeft() throws IOException {
         // given
         putPreview(900);
+        putWebsitePageWithoutStreams();
 
         // when
         String body = fetch(PLAY_INFO + "?subjectId=77&se=0&ep=0", true, Collections.emptySet());
@@ -353,7 +358,7 @@ public final class DashInterceptorTest {
         Assertions.assertThat(body).contains("900");
         Assertions.assertThat(ShadowLog.getLogsForTag(Logs.TAG))
             .extracting((entry) -> entry.msg)
-            .contains("play-info 77/0/0: no full length, app answer 900 s, direct failed, website failed, TV failed");
+            .contains("play-info 77/0/0: no full length, app answer 900 s, direct failed, website none, TV failed");
     }
 
     @Test
@@ -606,6 +611,14 @@ public final class DashInterceptorTest {
         String preview = "{\"data\":{\"streams\":[{\"url\":\"https://cdn.example.com/preview/20684872/v1/116943/index.mpd\","
                 + "\"duration\":" + seconds + ",\"signCookie\":\"" + cookie + "\"}]}}";
         this.server.put(PLAY_INFO, preview.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private void putWebsitePageWithoutStreams() {
+        String page = "/detail/film";
+        this.server.put(SUBJECT,
+                ("{\"data\":{\"detailUrl\":\"" + this.server.url(page) + "\"}}").getBytes(StandardCharsets.UTF_8));
+        this.server.put(page, new byte[0]);
+        this.server.put(WEBSITE_PLAY, "{\"code\":0,\"data\":{\"streams\":[]}}".getBytes(StandardCharsets.UTF_8));
     }
 
     private void putPreviewWithATvFile() {
