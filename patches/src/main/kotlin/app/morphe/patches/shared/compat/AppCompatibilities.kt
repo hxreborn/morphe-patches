@@ -3082,6 +3082,15 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "5.11", versionCode = 30662, minSdk = 25)),
     )
 
+    val WORD_FINDER = Compatibility(
+        name = "Word Finder",
+        packageName = "com.uluza.wordmachine.android",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xE3CFA7,
+        signatures = setOf("1c234bee3611389c3a4f22c8838aa7014c36ffad0c530db87b7c379d7a2353e5"),
+        targets = listOf(AppTarget(version = "2.4.1+fdc365c4", versionCode = 40000001, minSdk = 24)),
+    )
+
     val WRITE_IT = Compatibility(
         name = "Write It! - Learn Languages",
         packageName = "com.jernung.writeit.android",

@@ -99,6 +99,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.VLLO,
         AppCompatibilities.VPN_INDIA,
         AppCompatibilities.WALP,
+        AppCompatibilities.WORD_FINDER,
         AppCompatibilities.WRITE_IT,
         AppCompatibilities.YUKA,
         AppCompatibilities.ZERO_CLEANER,
