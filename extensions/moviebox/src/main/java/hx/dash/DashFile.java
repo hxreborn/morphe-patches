@@ -173,7 +173,7 @@ public final class DashFile {
             }
         } catch (IOException ex) {
             if (reads.isClosed()) {
-                throw new InterruptedIOException("read cancelled: " + piece.url);
+                throw new InterruptedIOException("read cancelled: " + Logs.hostAndPath(piece.url));
             }
             if (connection != null) {
                 connection.disconnect();
@@ -192,7 +192,8 @@ public final class DashFile {
         String contentRange = connection.getHeaderField("Content-Range");
         if (connection.getResponseCode() != HttpURLConnection.HTTP_PARTIAL || contentRange == null
                 || !contentRange.startsWith("bytes " + start + "-" + end + "/")) {
-            throw new IOException("expected bytes " + start + "-" + end + ", got " + contentRange + " for " + url);
+            throw new IOException(
+                    "expected bytes " + start + "-" + end + ", got " + contentRange + " for " + Logs.hostAndPath(url));
         }
     }
 
@@ -200,7 +201,7 @@ public final class DashFile {
         for (int got = 0; got < bytes.length;) {
             int count = in.read(bytes, got, bytes.length - got);
             if (count < 0) {
-                throw new IOException("segment ended early: " + url);
+                throw new IOException("segment ended early: " + Logs.hostAndPath(url));
             }
             got += count;
         }

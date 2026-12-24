@@ -77,7 +77,7 @@ final class WebsiteFiles {
 
     private final Map<String, FutureTask<WebsitePage>> currentPages = new LruMap<>(RETENTION);
 
-    private final Map<String, WebsiteFile> files = new LruMap<>(RETENTION);
+    private final Map<String, Mp4Link> files = new LruMap<>(RETENTION);
 
     private final Map<String, List<JSONObject>> streamsByEpisode = new LruMap<>(RETENTION);
 
@@ -168,7 +168,7 @@ final class WebsiteFiles {
             String fileId = fileIdOf(height, id, filesPerHeight);
             String fileName = FILE_NAME_PREFIX + fileId + FILE_NAME_SUFFIX;
             synchronized (this.files) {
-                this.files.put(fileKey(subjectId, season, episode, fileName), new WebsiteFile(url, detailUrl));
+                this.files.put(fileKey(subjectId, season, episode, fileName), new Mp4Link(url, detailUrl));
             }
             streams.add(new JSONObject().put("format", "MP4")
                 .put("id", id.isEmpty() ? FILE_NAME_PREFIX + fileId : id)
@@ -188,8 +188,8 @@ final class WebsiteFiles {
         return new ArrayList<>(streams);
     }
 
-    WebsiteFile lookUpFile(String subjectId, int season, int episode, String fileName) throws IOException {
-        WebsiteFile known = knownFile(subjectId, season, episode, fileName);
+    Mp4Link lookUpFile(String subjectId, int season, int episode, String fileName) throws IOException {
+        Mp4Link known = knownFile(subjectId, season, episode, fileName);
         if (known != null || !isFileName(fileName)) {
             return known;
         }
@@ -199,14 +199,14 @@ final class WebsiteFiles {
             throw new IOException(
                     "website streams of " + SignedResource.key(subjectId, season, episode) + " unreadable");
         }
-        WebsiteFile fetched = knownFile(subjectId, season, episode, fileName);
+        Mp4Link fetched = knownFile(subjectId, season, episode, fileName);
         if (fetched == null) {
             throw new IOException("no website file " + fileKey(subjectId, season, episode, fileName));
         }
         return fetched;
     }
 
-    WebsiteFile knownFile(String subjectId, int season, int episode, String fileName) {
+    Mp4Link knownFile(String subjectId, int season, int episode, String fileName) {
         synchronized (this.files) {
             return this.files.get(fileKey(subjectId, season, episode, fileName));
         }
@@ -333,7 +333,7 @@ final class WebsiteFiles {
         return name.startsWith(FILE_NAME_PREFIX) && name.endsWith(FILE_NAME_SUFFIX);
     }
 
-    private static String fileKey(String subjectId, int season, int episode, String fileName) {
+    static String fileKey(String subjectId, int season, int episode, String fileName) {
         return SignedResource.key(subjectId, season, episode) + "/" + fileName;
     }
 

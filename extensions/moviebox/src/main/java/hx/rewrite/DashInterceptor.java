@@ -155,6 +155,9 @@ public final class DashInterceptor extends ChainInterceptor {
         if (direct == null && this.premiumUnlocked) {
             direct = this.source.directFilePlayInfoBeyondLimitedStream(playInfo, subjectId, season, episode);
         }
+        if (direct == null && this.premiumUnlocked) {
+            direct = this.source.tvPlayInfoLongerThanPreview(playInfo, subjectId, season, episode);
+        }
         if (direct != null) {
             Log.i(Logs.TAG, "play-info " + subjectId + "/" + season + "/" + episode + ": app API host " + apiHost);
             return direct;

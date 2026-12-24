@@ -36,6 +36,7 @@ import hx.gateway.BuildTagInterceptor;
 import hx.gateway.ClientAddressInterceptor;
 import hx.gateway.CloudFrontPlayInfoClient;
 import hx.gateway.SharedHeaders;
+import hx.gateway.TvApiClient;
 import hx.laboratory.Laboratory;
 import hx.laboratory.LaboratoryCountry;
 import hx.loopback.DashServer;
@@ -51,6 +52,7 @@ import hx.platform.Notices;
 import hx.platform.ProcessName;
 import hx.rewrite.DashInterceptor;
 import hx.source.MovieBoxSource;
+import hx.source.TvFiles;
 import hx.tabs.HomeTabs;
 import hx.util.Logs;
 import hx.util.RetrySchedule;
@@ -103,11 +105,11 @@ public final class AppPatch {
         Object gatewayClient = ClientInterceptors.addBeforeTerminal(taggedClient,
                 ClientInterceptors.proxy(network.loader, addressInterceptor));
         MovieBoxSource source = new MovieBoxSource(new ApiClient(network.loader, gatewayClient, network.apiBase),
-                new CloudFrontPlayInfoClient(buildTag));
+                new CloudFrontPlayInfoClient(buildTag), new TvFiles(new TvApiClient(buildTag)));
         DashServer server = bindServer(source);
         boolean routeDownloads = !isMainProcess() || server != null;
         if (!routeDownloads) {
-            source.stopServingWebsiteFiles();
+            source.stopServingMp4Files();
         }
         try {
             if (server != null) {

@@ -53,13 +53,13 @@ import org.json.JSONObject;
 
 final class DirectFiles {
 
+    static final int NO_PREVIEW = -1;
+
     private static final int RETENTION = 512;
 
     private static final long SIZE_LOOKUP_TIMEOUT_MS = 5000L;
 
     private static final long WEBSITE_LOOKUP_TIMEOUT_MS = 10000L;
-
-    private static final String PREVIEW_PATH_PREFIX = "/preview/";
 
     private static final String LOW_PATH_PREFIX = "/low/";
 
@@ -94,7 +94,7 @@ final class DirectFiles {
         this.websiteFiles.stopServing();
     }
 
-    WebsiteFile lookUpWebsiteFile(String subjectId, int season, int episode, String fileName) throws IOException {
+    Mp4Link lookUpWebsiteFile(String subjectId, int season, int episode, String fileName) throws IOException {
         return this.websiteFiles.lookUpFile(subjectId, season, episode, fileName);
     }
 
@@ -157,7 +157,6 @@ final class DirectFiles {
         return playInfoFor(playInfo, subjectId, season, episode, ANY_DURATION, lowHeight);
     }
 
-    @SuppressWarnings("ComparatorCombinators")
     private String playInfoFor(String playInfo, String subjectId, int season, int episode, int longerThanSeconds,
             int tallerThanHeight) {
         if (subjectId == null || season < 0 || episode < 0) {
@@ -168,7 +167,6 @@ final class DirectFiles {
             .submit(() -> this.websiteFiles.streamsOf(subjectId, season, episode));
         try {
             JSONObject root = new JSONObject(playInfo);
-            JSONObject data = root.getJSONObject("data");
             List<JSONObject> rows = rowsLongerThan(fetchEpisodeRows(subjectId, season, episode), longerThanSeconds);
             List<JSONObject> streams = (tallerThanHeight == ANY_HEIGHT
                     || ResourceRows.hasHeightAbove(rows, "resolution", tallerThanHeight))
@@ -183,20 +181,25 @@ final class DirectFiles {
                         + ((tallerThanHeight != ANY_HEIGHT) ? " above " + tallerThanHeight + "p" : ""));
                 return null;
             }
-            Collections.sort(streams, (a, b) -> Integer.compare(a.optInt("resolutions"), b.optInt("resolutions")));
-            String resolutions = joinResolutions(streams);
-            data.put("streams", new JSONArray(streams));
-            data.put("displayResolutions", resolutions);
-            String hosts = joinHosts(streams);
-            Log.i(Logs.TAG, "play-info " + key + ": direct files at " + resolutions + "p"
-                    + (hosts.isEmpty() ? "" : " on " + hosts));
-            return root.toString();
+            return withStreams(root, streams, key, "direct");
         } catch (IOException | JSONException ex) {
             Logs.warn("play-info " + key + ": direct files not resolved", ex);
             return null;
         } finally {
             websiteLookup.cancel(true);
         }
+    }
+
+    @SuppressWarnings("ComparatorCombinators")
+    static String withStreams(JSONObject playInfo, List<JSONObject> streams, String key, String source)
+            throws JSONException {
+        Collections.sort(streams, (a, b) -> Integer.compare(a.optInt("resolutions"), b.optInt("resolutions")));
+        String resolutions = joinResolutions(streams);
+        playInfo.getJSONObject("data").put("streams", new JSONArray(streams)).put("displayResolutions", resolutions);
+        String hosts = joinHosts(streams);
+        Log.i(Logs.TAG, "play-info " + key + ": " + source + " files at " + resolutions + "p"
+                + (hosts.isEmpty() ? "" : " on " + hosts));
+        return playInfo.toString();
     }
 
     String withSizes(String resourceList) {
@@ -248,56 +251,26 @@ final class DirectFiles {
         }
     }
 
-    static boolean isPreview(String url) {
-        return hasPathPrefix(url, PREVIEW_PATH_PREFIX);
-    }
-
-    private static int previewSeconds(String playInfo) {
-        return firstStreamInt(playInfo, PREVIEW_PATH_PREFIX, "duration");
+    static int previewSeconds(String playInfo) {
+        JSONObject preview = firstStreamUnder(playInfo, Endpoints.PREVIEW_PATH_PREFIX);
+        return (preview != null) ? preview.optInt("duration") : NO_PREVIEW;
     }
 
     private static int lowStreamHeight(String playInfo) {
-        String url = firstStreamUrl(playInfo, LOW_PATH_PREFIX);
-        if (url == null) {
+        JSONObject low = firstStreamUnder(playInfo, LOW_PATH_PREFIX);
+        if (low == null) {
             return ANY_HEIGHT;
         }
-        Matcher tier = LOW_TIER.matcher(Uri.parse(url).getPath());
+        Matcher tier = LOW_TIER.matcher(Uri.parse(low.optString("url")).getPath());
         return tier.lookingAt() ? Integer.parseInt(tier.group(1)) : ANY_HEIGHT;
     }
 
-    private static String firstStreamUrl(String playInfo, String pathPrefix) {
+    private static JSONObject firstStreamUnder(String playInfo, String pathPrefix) {
         try {
-            JSONArray streams = new JSONObject(playInfo).getJSONObject("data").getJSONArray("streams");
-            for (int i = 0; i < streams.length(); i++) {
-                JSONObject stream = streams.optJSONObject(i);
-                if (stream != null && hasPathPrefix(stream.optString("url"), pathPrefix)) {
-                    return stream.optString("url");
-                }
-            }
-            return null;
+            return Endpoints.firstStreamUnder(new JSONObject(playInfo).optJSONObject("data"), pathPrefix);
         } catch (JSONException ex) {
             return null;
         }
-    }
-
-    private static int firstStreamInt(String playInfo, String pathPrefix, String field) {
-        try {
-            JSONArray streams = new JSONObject(playInfo).getJSONObject("data").getJSONArray("streams");
-            for (int i = 0; i < streams.length(); i++) {
-                JSONObject stream = streams.optJSONObject(i);
-                if (stream != null && hasPathPrefix(stream.optString("url"), pathPrefix)) {
-                    return stream.optInt(field);
-                }
-            }
-            return 0;
-        } catch (JSONException ex) {
-            return 0;
-        }
-    }
-
-    private static boolean hasPathPrefix(String url, String prefix) {
-        String path = Uri.parse(url).getPath();
-        return path != null && path.startsWith(prefix);
     }
 
     private static List<JSONObject> rowsLongerThan(List<JSONObject> rows, int seconds) {
@@ -341,7 +314,7 @@ final class DirectFiles {
         return streams;
     }
 
-    private static JSONObject streamOf(JSONObject row, String resourceId, String url) throws JSONException {
+    static JSONObject streamOf(JSONObject row, String resourceId, String url) throws JSONException {
         return new JSONObject().put("format", "MP4")
             .put("id", resourceId)
             .put("url", url)

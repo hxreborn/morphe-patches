@@ -21,11 +21,7 @@
 package hx.gateway;
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -33,20 +29,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
 import android.os.SystemClock;
-import android.util.Base64;
 import android.util.Log;
-import hx.platform.InstalledApp;
+import hx.source.Endpoints;
 import hx.source.MobileApi;
 import hx.util.Logs;
-import hx.util.Streams;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -57,32 +47,32 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
 
     private static final String VISITOR_LOGIN = "/wefeed-mobile-bff/user-api/visitor-login";
 
-    private static final int REQUEST_TIMEOUT_MS = 5000;
-
     private static final long LOOKUP_BUDGET_MS = 5000L;
 
     private static final long RETRY_COOLDOWN_MS = 10 * 60 * 1000L;
 
-    private final GatewayHeaders gatewayHeaders;
-
-    private final ConcurrentMap<String, String> tokens = new ConcurrentHashMap<>();
+    private final GatewayClient gateway;
 
     private final Map<String, Long> hostRetryAtMs = new ConcurrentHashMap<>();
 
     private volatile String answeringHost = API_HOSTS[0];
 
     public CloudFrontPlayInfoClient(BuildTag buildTag) {
-        this.gatewayHeaders = new GatewayHeaders(ClientInfo.forInstalledApp(), buildTag);
+        this.gateway = gatewayClient(ClientInfo.forInstalledApp(), buildTag);
     }
 
     public CloudFrontPlayInfoClient(BuildTag buildTag, int playbackVersion) {
         try {
             String clientInfo = new JSONObject(ClientInfo.forInstalledApp()).put("version_code", playbackVersion)
                 .toString();
-            this.gatewayHeaders = new GatewayHeaders(clientInfo, buildTag);
+            this.gateway = gatewayClient(clientInfo, buildTag);
         } catch (JSONException ex) {
             throw new IllegalStateException(ex);
         }
+    }
+
+    private static GatewayClient gatewayClient(String clientInfo, BuildTag buildTag) {
+        return new GatewayClient(new GatewayHeaders(clientInfo, buildTag), SigningKey.VALUE, VISITOR_LOGIN);
     }
 
     @Override
@@ -117,15 +107,7 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
 
     @Override
     public String get(String url) throws IOException {
-        if (SigningKey.VALUE == null) {
-            throw new IOException("no gateway signing key");
-        }
-        URL target = new URL(url);
-        try {
-            return getWithVisitorToken(target.getHost(), target.getFile());
-        } catch (JSONException ex) {
-            throw new IOException("visitor login on " + target.getHost() + " is unreadable");
-        }
+        return this.gateway.get(new URL(url));
     }
 
     private List<String> hostsReadyAt(long nowMs) {
@@ -177,7 +159,7 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
 
     private String fetchAccepted(String host, String pathAndQuery, PlayInfoAcceptance acceptance, long startedMs) {
         try {
-            String body = getWithVisitorToken(host, pathAndQuery);
+            String body = this.gateway.get(new URL("https://" + host + pathAndQuery));
             long elapsedMs = SystemClock.elapsedRealtime() - startedMs;
             if (acceptance.accepts(body)) {
                 if (elapsedMs <= LOOKUP_BUDGET_MS) {
@@ -188,7 +170,9 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
                 return body;
             }
             Log.i(Logs.TAG, "play-info from " + host + " not used, " + elapsedMs + " ms");
-            coolDown(host);
+            if (!Endpoints.hasPreviewStream(new JSONObject(body).optJSONObject("data"))) {
+                coolDown(host);
+            }
             return null;
         } catch (Throwable ex) {
             Logs.warn("play-info from " + host + " failed after " + (SystemClock.elapsedRealtime() - startedMs) + " ms",
@@ -196,65 +180,6 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
         }
         coolDown(host);
         return null;
-    }
-
-    private String getWithVisitorToken(String host, String pathAndQuery) throws IOException, JSONException {
-        String token = visitorToken(host);
-        try {
-            return sendRequest("GET", host, pathAndQuery, null, token);
-        } catch (IOException ex) {
-            this.tokens.remove(host, token);
-            throw ex;
-        }
-    }
-
-    private String visitorToken(String host) throws IOException, JSONException {
-        String token = this.tokens.get(host);
-        if (token != null) {
-            return token;
-        }
-        String login = sendRequest("POST", host, VISITOR_LOGIN, "{}", null);
-        token = new JSONObject(login).getJSONObject("data").getString("token");
-        this.tokens.put(host, token);
-        return token;
-    }
-
-    private String sendRequest(String method, String host, String pathAndQuery, String body, String token)
-            throws IOException {
-        HttpURLConnection connection = (HttpURLConnection) new URL("https://" + host + pathAndQuery).openConnection();
-        try {
-            connection.setConnectTimeout(REQUEST_TIMEOUT_MS);
-            connection.setReadTimeout(REQUEST_TIMEOUT_MS);
-            connection.setRequestMethod(method);
-            addHeaders(connection, method, pathAndQuery, body, token);
-            if (body != null) {
-                connection.setDoOutput(true);
-                try (OutputStream out = connection.getOutputStream()) {
-                    out.write(body.getBytes(StandardCharsets.UTF_8));
-                }
-            }
-            return readSuccessful(connection, host);
-        } finally {
-            connection.disconnect();
-        }
-    }
-
-    private void addHeaders(HttpURLConnection connection, String method, String pathAndQuery, String body, String token)
-            throws IOException {
-        Map<String, String> headers = this.gatewayHeaders.create(SigningKey.VALUE, method, pathAndQuery, body, token);
-        for (Map.Entry<String, String> header : headers.entrySet()) {
-            connection.setRequestProperty(header.getKey(), header.getValue());
-        }
-    }
-
-    private static String readSuccessful(HttpURLConnection connection, String host) throws IOException {
-        int code = connection.getResponseCode();
-        if (code < HttpURLConnection.HTTP_OK || code >= HttpURLConnection.HTTP_MULT_CHOICE) {
-            throw new IOException("HTTP " + code + " from " + host);
-        }
-        try (InputStream in = connection.getInputStream()) {
-            return new String(Streams.readAll(in), StandardCharsets.UTF_8);
-        }
     }
 
     private static final class Answer {
@@ -266,30 +191,6 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
         Answer(String host, String body) {
             this.host = host;
             this.body = body;
-        }
-
-    }
-
-    private static final class SigningKey {
-
-        static final byte[] VALUE = read();
-
-        private static final String META_DATA_KEY = "gateway_secret_online";
-
-        private static byte[] read() {
-            try {
-                Context context = InstalledApp.context();
-                Bundle metaData = context.getPackageManager()
-                    .getApplicationInfo(context.getPackageName(), PackageManager.GET_META_DATA).metaData;
-                String declared = (metaData != null) ? metaData.getString(META_DATA_KEY) : null;
-                if (declared != null) {
-                    return Base64.decode(declared, Base64.DEFAULT);
-                }
-                Log.w(Logs.TAG, META_DATA_KEY + " missing from the manifest, staying on Edge-Cache");
-            } catch (Exception ex) {
-                Log.w(Logs.TAG, META_DATA_KEY + " unreadable, staying on Edge-Cache", ex);
-            }
-            return null;
         }
 
     }

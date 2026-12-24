@@ -20,6 +20,7 @@
  */
 package hx.util;
 
+import android.net.Uri;
 import android.util.Log;
 import org.json.JSONException;
 
@@ -28,6 +29,11 @@ public final class Logs {
     public static final String TAG = "hxreborn/moviebox";
 
     private Logs() {
+    }
+
+    public static String hostAndPath(String url) {
+        Uri uri = Uri.parse(url);
+        return uri.getHost() + uri.getPath();
     }
 
     public static void warn(String message, Throwable failure) {

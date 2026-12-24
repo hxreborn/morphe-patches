@@ -187,11 +187,11 @@ public final class DashServer implements Runnable {
             LoopbackResponse.writeRedirect(out, ex.location);
             return;
         } catch (UnavailableException ex) {
-            Log.i(Logs.TAG, "unavailable " + request.target + ": " + ex.getMessage());
+            Log.i(Logs.TAG, "unavailable " + request.path + ": " + ex.getMessage());
             LoopbackResponse.writeNotFound(out);
             return;
         } catch (IOException ex) {
-            Log.e(Logs.TAG, "cannot open " + request.target, ex);
+            Log.e(Logs.TAG, "cannot open " + request.path, ex);
             LoopbackResponse.writeUnavailable(out);
             return;
         }
@@ -200,7 +200,7 @@ public final class DashServer implements Runnable {
             return;
         }
         if (isSizedForAnotherFile(request, file)) {
-            Log.w(Logs.TAG, "unavailable " + request.target + ": file is " + file.length + " bytes, the app expects "
+            Log.w(Logs.TAG, "unavailable " + request.path + ": file is " + file.length + " bytes, the app expects "
                     + request.originSize);
             LoopbackResponse.writeNotFound(out);
             return;
@@ -216,7 +216,7 @@ public final class DashServer implements Runnable {
             file = this.source.openCdnFile(request.subjectId, request.season, request.episode, request.cdnFileName,
                     start, request.download);
         } catch (IOException ex) {
-            Log.e(Logs.TAG, "cannot open " + request.target, ex);
+            Log.e(Logs.TAG, "cannot open " + request.path, ex);
             LoopbackResponse.writeUnavailable(out);
             return;
         }
@@ -268,7 +268,7 @@ public final class DashServer implements Runnable {
         final String location;
 
         public RedirectException(String location) {
-            super("redirect to " + location);
+            super("redirect to " + Logs.hostAndPath(location));
             this.location = location;
         }
 

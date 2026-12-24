@@ -23,6 +23,10 @@ package hx.source;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import android.net.Uri;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 public final class Endpoints {
 
     public static final String API_PATH_PREFIX = "/wefeed-mobile-bff/";
@@ -58,6 +62,10 @@ public final class Endpoints {
     static final String UPLOAD_COLLECTION_DOWNLOADS = "wefeed-mobile-bff/ugc/collection/download-list";
 
     static final String UPGRADE_NOTICE_PATH = "aoneroom.com/other/";
+
+    static final String PREVIEW_PATH_PREFIX = "/preview/";
+
+    static final String TV_PLAY_INFO = "wefeed-tv-bff/subject/play-info/v2";
 
     private static final String ESCAPED_UPGRADE_NOTICE_PATH = "aoneroom.com\\/other\\/";
 
@@ -109,6 +117,35 @@ public final class Endpoints {
 
     public static boolean carriesUpgradeNotice(String body) {
         return body.contains(UPGRADE_NOTICE_PATH) || body.contains(ESCAPED_UPGRADE_NOTICE_PATH);
+    }
+
+    public static boolean isPreview(String url) {
+        return hasPathPrefix(url, PREVIEW_PATH_PREFIX);
+    }
+
+    public static boolean hasPreviewStream(JSONObject playInfoData) {
+        return firstStreamUnder(playInfoData, PREVIEW_PATH_PREFIX) != null;
+    }
+
+    public static boolean hasFullLengthStreams(JSONObject playInfoData) {
+        JSONArray streams = (playInfoData != null) ? playInfoData.optJSONArray("streams") : null;
+        return streams != null && streams.length() > 0 && !hasPreviewStream(playInfoData);
+    }
+
+    static JSONObject firstStreamUnder(JSONObject playInfoData, String pathPrefix) {
+        JSONArray streams = (playInfoData != null) ? playInfoData.optJSONArray("streams") : null;
+        for (int i = 0; streams != null && i < streams.length(); i++) {
+            JSONObject stream = streams.optJSONObject(i);
+            if (stream != null && hasPathPrefix(stream.optString("url"), pathPrefix)) {
+                return stream;
+            }
+        }
+        return null;
+    }
+
+    private static boolean hasPathPrefix(String url, String prefix) {
+        String path = Uri.parse(url).getPath();
+        return path != null && path.startsWith(prefix);
     }
 
     private static Pattern endpointPattern(String endpoint) {

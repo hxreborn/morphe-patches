@@ -79,6 +79,13 @@ public final class DebugReportTest {
             "resource list 784222266707137040: direct file size not read",
             "resource list 784222266707137040/0/0 at 1080p not read");
 
+    private static final String PREVIEW_LOG = String.join("\n",
+            "/wefeed-mobile-bff/subject-api/play-info/v2 answered a preview, no answer with viewer address in NL",
+            "play-info " + TITLE + ": 900 s preview, looking for a longer direct file",
+            "play-info " + TITLE + ": no direct file",
+            "play-info " + TITLE + ": TV files at 360,480p on tv.example.com",
+            "TV CDN " + TITLE + " tv480.mp4 on tv.example.com");
+
     private static final String PRIVATE_LOG = String.join("\n", "java.io.IOException: " + PrivateLogs.UNTERMINATED_JSON,
             "origin https://cdn.example.com/file?sign=secret",
             "website CDN " + TITLE + " web1080.mp4 on cdn.example.com?token=secret", "Authorization: Bearer secret",
@@ -116,6 +123,34 @@ public final class DebugReportTest {
         Assertions.assertThat(report.getJSONObject("failures").getInt("CDN read attempt failed")).isEqualTo(2);
         Assertions.assertThat(report.getJSONArray("hooks").getString(0)).isEqualTo("DASH interceptor installed");
         Assertions.assertThat(report.getString("log")).isEqualTo("read");
+    }
+
+    @Test
+    public void recordsHowAPreviewWasReplaced() throws IOException, JSONException {
+        // when
+        JSONObject report = summarize(PREVIEW_LOG);
+
+        // then
+        JSONObject title = report.getJSONObject("titles").getJSONObject(TITLE);
+        Assertions.assertThat(title.getJSONObject("TVFiles").toString())
+            .isEqualTo("{\"heights\":[360,480],\"hosts\":[\"tv.example.com\"]}");
+        Assertions.assertThat(title.getJSONArray("TVCdn").toString())
+            .isEqualTo("[{\"height\":480,\"host\":\"tv.example.com\"}]");
+        Assertions.assertThat(title.getJSONArray("notes").toString())
+            .isEqualTo("[\"900 s preview, looking for a longer direct file\",\"no direct file\"]");
+        Assertions.assertThat(report.getJSONObject("playInfo").getJSONObject("cdn").getString("previewAnswer"))
+            .isEqualTo("no answer with viewer address in NL");
+    }
+
+    @Test
+    public void recordsThatNoViewerAddressReplacedThePreview() throws IOException, JSONException {
+        // when
+        JSONObject report = summarize(PREVIEW_LOG
+                + "\n/wefeed-mobile-bff/subject-api/play-info/v2 answered a preview, no full length within 5000 ms");
+
+        // then
+        Assertions.assertThat(report.getJSONObject("playInfo").getJSONObject("cdn").getString("previewAnswer"))
+            .isEqualTo("no full length within 5000 ms");
     }
 
     @Test

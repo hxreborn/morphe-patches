@@ -35,6 +35,7 @@ import hx.downloads.DownloadConnections;
 import hx.platform.PatchSwitches;
 import hx.testing.LocalCdn;
 import hx.testing.Mp4Fixtures;
+import hx.testing.PrivateLogs;
 import org.assertj.core.api.Assertions;
 import org.junit.After;
 import org.junit.Before;
@@ -43,6 +44,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowLog;
 import org.robolectric.shadows.ShadowSystemClock;
 
 @RunWith(RobolectricTestRunner.class)
@@ -68,6 +70,8 @@ public final class CdnFileTest {
     private static final long STALLED_WEBSITE_CHUNK_START = FIRST_READ_BYTES + WEBSITE_READ_BYTES;
 
     private static final long STALLED_WRITE_LIMIT_MS = 15_000L;
+
+    private static final String SIGNATURE = "private-signature-marker";
 
     private static final CdnCookies FIXED_COOKIES = new CdnCookies() {
         @Override
@@ -105,6 +109,20 @@ public final class CdnFileTest {
         Assertions.assertThat(file.length).isEqualTo(BODY.length);
         Assertions.assertThat(written).isEqualTo(BODY);
         Assertions.assertThat(this.cdn.rangesOn(SEGMENT)).contains("49152-98303").hasSize(7);
+    }
+
+    @Test
+    public void logsARefusedReadWithoutTheUrlSignature() {
+        assertReadFailureOmitsTheSignature("/expired.mp4", "HTTP 404 for 127.0.0.1/expired.mp4");
+    }
+
+    @Test
+    public void logsAMissingContentRangeWithoutTheUrlSignature() {
+        // given
+        this.cdn.ignoreRanges();
+
+        // when
+        assertReadFailureOmitsTheSignature(SEGMENT, "no Content-Range length for 127.0.0.1" + SEGMENT);
     }
 
     @Test
@@ -151,7 +169,7 @@ public final class CdnFileTest {
     @Test
     public void readsAWebsiteFileInMebibyteChunksAfterASmallFirstRead() throws IOException {
         // when
-        CdnFile file = CdnFile.openWebsiteFile(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null, null);
+        CdnFile file = CdnFile.openMp4File(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null, null);
         byte[] written = write(file, file.length - 1);
 
         // then
@@ -170,7 +188,7 @@ public final class CdnFileTest {
         long startedMs = System.currentTimeMillis();
 
         // when
-        CdnFile file = CdnFile.openWebsiteFile(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null, null);
+        CdnFile file = CdnFile.openMp4File(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null, null);
         byte[] written = write(file, file.length - 1);
 
         // then
@@ -329,7 +347,7 @@ public final class CdnFileTest {
     }
 
     private byte[] download(ConnectionLimit limit) throws IOException {
-        CdnFile file = CdnFile.openWebsiteFile(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null, limit);
+        CdnFile file = CdnFile.openMp4File(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null, limit);
         return write(file, file.length - 1);
     }
 
@@ -339,6 +357,21 @@ public final class CdnFileTest {
             .edit()
             .putInt(DownloadConnections.KEY, connections)
             .commit();
+    }
+
+    private void assertReadFailureOmitsTheSignature(String path, String message) {
+        String signedUrl = this.cdn.url(path + "?sign=" + SIGNATURE);
+        Thread.currentThread().interrupt();
+        Throwable failure;
+        try {
+            failure = Assertions.catchThrowable(() -> CdnFile.open(signedUrl, 0, FIXED_COOKIES, null));
+        } finally {
+            Thread.interrupted();
+        }
+        Assertions.assertThat(failure).isInstanceOf(IOException.class);
+        Assertions.assertThat(ShadowLog.getLogs())
+            .anyMatch((entry) -> entry.throwable != null && message.equals(entry.throwable.getMessage()));
+        PrivateLogs.assertLogOmits(SIGNATURE);
     }
 
     private static byte[] write(CdnFile file, long end) throws IOException {

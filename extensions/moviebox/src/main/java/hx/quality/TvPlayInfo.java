@@ -328,7 +328,7 @@ public final class TvPlayInfo {
             DashServer.bind(source, LOOPBACK_PORT).start();
         } catch (IOException ex) {
             Log.e(Logs.TAG, "loopback server unavailable, TV playback leaves out website files", ex);
-            source.stopServingWebsiteFiles();
+            source.stopServingMp4Files();
         }
         return source;
     }

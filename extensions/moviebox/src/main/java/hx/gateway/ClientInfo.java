@@ -33,6 +33,10 @@ import org.json.JSONObject;
 
 final class ClientInfo {
 
+    private static final String TV_PACKAGE = "com.community.mbox.tv";
+
+    private static final int TV_VERSION_CODE = 50040023;
+
     private ClientInfo() {
     }
 
@@ -45,17 +49,22 @@ final class ClientInfo {
         }
     }
 
+    static String forTvApp() {
+        return withPackage(identity(), TV_PACKAGE, TV_VERSION_CODE);
+    }
+
     @SuppressWarnings("deprecation")
     static String create(Context application) throws PackageManager.NameNotFoundException {
-        JSONObject info = identity();
+        return withPackage(identity(), application.getPackageName(),
+                application.getPackageManager().getPackageInfo(application.getPackageName(), 0).versionCode);
+    }
+
+    private static String withPackage(JSONObject info, String packageName, int versionCode) {
         try {
-            info.put("package_name", application.getPackageName())
-                .put("version_code",
-                        application.getPackageManager().getPackageInfo(application.getPackageName(), 0).versionCode);
+            return info.put("package_name", packageName).put("version_code", versionCode).toString();
         } catch (JSONException ex) {
             throw new IllegalStateException(ex);
         }
-        return info.toString();
     }
 
     private static String withoutPackageIdentity() {

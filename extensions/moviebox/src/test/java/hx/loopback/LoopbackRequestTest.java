@@ -46,6 +46,7 @@ public final class LoopbackRequestTest {
         LoopbackRequest request = LoopbackRequest.parse(get(targetOf(url)));
 
         // then
+        Assertions.assertThat(request.path).isEqualTo("/dash/7700000000000000001/2/5/1080.mp4");
         Assertions.assertThat(request.subjectId).isEqualTo("7700000000000000001");
         Assertions.assertThat(request.season).isEqualTo(2);
         Assertions.assertThat(request.episode).isEqualTo(5);

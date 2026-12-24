@@ -22,6 +22,8 @@ package hx.dash;
 
 import java.io.IOException;
 
+import hx.util.Logs;
+
 final class HttpStatusException extends IOException {
 
     @SuppressWarnings("MissingSerialAnnotation")
@@ -34,7 +36,7 @@ final class HttpStatusException extends IOException {
     private final int code;
 
     HttpStatusException(int code, String url) {
-        super("HTTP " + code + " for " + url);
+        super("HTTP " + code + " for " + Logs.hostAndPath(url));
         this.code = code;
     }
 

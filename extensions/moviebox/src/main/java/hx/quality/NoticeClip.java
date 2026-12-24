@@ -37,7 +37,7 @@ import hx.util.Logs;
 import hx.util.RemoteFile;
 import org.json.JSONObject;
 
-final class NoticeClip {
+public final class NoticeClip {
 
     private static final long MIN_BYTES_PER_SECOND = 12 * 1024L;
 
@@ -52,7 +52,7 @@ final class NoticeClip {
     private NoticeClip() {
     }
 
-    static boolean isNotice(JSONObject file) {
+    public static boolean isNotice(JSONObject file) {
         return Endpoints.carriesUpgradeNotice(file.optString("url")) || isTooSmall(file.optLong("size"), file);
     }
 

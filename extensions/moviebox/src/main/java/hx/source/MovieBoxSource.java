@@ -59,6 +59,8 @@ public final class MovieBoxSource implements DashFileSource {
 
     private final PlayInfoLookup replacementLookup;
 
+    private final TvFiles tvFiles;
+
     private final ConnectionLimit downloadLimit = new ConnectionLimit(DownloadConnections::read);
 
     private final Map<String, SignedResource> resources = new LruMap<>(RESOURCE_RETENTION);
@@ -70,9 +72,14 @@ public final class MovieBoxSource implements DashFileSource {
     private final Map<String, FutureTask<DashFile>> files = new LruMap<>(FILE_RETENTION);
 
     public MovieBoxSource(MobileApi api, PlayInfoLookup replacementLookup) {
+        this(api, replacementLookup, new TvFiles(api));
+    }
+
+    public MovieBoxSource(MobileApi api, PlayInfoLookup replacementLookup, TvFiles tvFiles) {
         this.api = api;
         this.directFiles = new DirectFiles(api);
         this.replacementLookup = replacementLookup;
+        this.tvFiles = tvFiles;
     }
 
     @Override
@@ -100,7 +107,7 @@ public final class MovieBoxSource implements DashFileSource {
         if (matchesOrigin(label, origin, originSize)) {
             return null;
         }
-        if (DirectFiles.isPreview(signed.manifestUrl)) {
+        if (Endpoints.isPreview(signed.manifestUrl)) {
             redirectToDirectFile(label, subjectId, resourceId, origin);
             if (!isEpisodeLink(origin)) {
                 throw new DashServer.UnavailableException(label + ": only a preview and no direct file");
@@ -118,18 +125,23 @@ public final class MovieBoxSource implements DashFileSource {
     @Override
     public CdnFile openCdnFile(String subjectId, int season, int episode, String fileName, long start, boolean download)
             throws IOException {
-        WebsiteFile websiteFile = this.directFiles.lookUpWebsiteFile(subjectId, season, episode, fileName);
-        if (websiteFile != null) {
+        String linkSource = "website";
+        Mp4Link file = this.directFiles.lookUpWebsiteFile(subjectId, season, episode, fileName);
+        if (file == null) {
+            linkSource = "TV";
+            file = this.tvFiles.lookUpFile(subjectId, season, episode, fileName);
+        }
+        if (file != null) {
             if (start == 0) {
-                Log.i(Logs.TAG, "website CDN " + SignedResource.key(subjectId, season, episode) + " " + fileName
-                        + " on " + Uri.parse(websiteFile.url).getHost());
+                Log.i(Logs.TAG, linkSource + " CDN " + SignedResource.key(subjectId, season, episode) + " " + fileName
+                        + " on " + Uri.parse(file.url).getHost());
             }
-            return CdnFile.openWebsiteFile(websiteFile.url, start, WithoutCookies.INSTANCE, websiteFile.referer,
+            return CdnFile.openMp4File(file.url, start, WithoutCookies.INSTANCE, file.referer,
                     download ? this.downloadLimit : null);
         }
         if (fileName.endsWith(".mp4")) {
             throw new IOException(
-                    "no website file " + fileName + " for " + SignedResource.key(subjectId, season, episode));
+                    "no website or TV file " + fileName + " for " + SignedResource.key(subjectId, season, episode));
         }
         SignedResource signed = resource(subjectId, season, episode, null);
         String directory = signed.manifestUrl.substring(0, signed.manifestUrl.lastIndexOf('/') + 1);
@@ -155,11 +167,12 @@ public final class MovieBoxSource implements DashFileSource {
     }
 
     public String fetchReplacementPlayInfo(String pathAndQuery) {
-        return this.replacementLookup.fetchPlayInfo(pathAndQuery, MovieBoxSource::isUnpacedPlayInfo);
+        return this.replacementLookup.fetchPlayInfo(pathAndQuery, MovieBoxSource::isFullLengthUnpacedPlayInfo);
     }
 
-    public void stopServingWebsiteFiles() {
+    public void stopServingMp4Files() {
         this.directFiles.stopServingWebsiteFiles();
+        this.tvFiles.stopServing();
     }
 
     public String directFilePlayInfo(String playInfo, String subjectId, int season, int episode) {
@@ -170,6 +183,10 @@ public final class MovieBoxSource implements DashFileSource {
         String fullLength = this.directFiles.playInfoLongerThanPreview(playInfo, subjectId, season, episode);
         return (fullLength != null) ? fullLength
                 : this.directFiles.playInfoTallerThanLowStream(playInfo, subjectId, season, episode);
+    }
+
+    public String tvPlayInfoLongerThanPreview(String playInfo, String subjectId, int season, int episode) {
+        return this.tvFiles.playInfoLongerThanPreview(playInfo, subjectId, season, episode);
     }
 
     public String withDirectFileSizes(String resourceList) {
@@ -185,8 +202,12 @@ public final class MovieBoxSource implements DashFileSource {
         }
     }
 
-    private static boolean isUnpacedPlayInfo(String body) {
+    private static boolean isFullLengthUnpacedPlayInfo(String body) {
         SignedResource resource = SignedResource.fromPlayInfo(body);
+        if (resource != null && Endpoints.isPreview(resource.manifestUrl)) {
+            Log.i(Logs.TAG, "alternative play-info is a preview");
+            return false;
+        }
         if (resource != null && DashFile.isUnpacedCdn(resource.manifestUrl)) {
             return true;
         }
@@ -247,10 +268,10 @@ public final class MovieBoxSource implements DashFileSource {
         try {
             length = RemoteFile.probeLength(origin);
         } catch (IOException | NumberFormatException ex) {
-            Logs.warn("origin " + origin + " not probed", ex);
+            Logs.warn("origin " + Logs.hostAndPath(origin) + " not probed", ex);
             return -1;
         }
-        Log.i(Logs.TAG, "origin " + origin + ": " + length + " bytes");
+        Log.i(Logs.TAG, "origin " + Logs.hostAndPath(origin) + ": " + length + " bytes");
         synchronized (this.originLengths) {
             this.originLengths.put(origin, length);
         }

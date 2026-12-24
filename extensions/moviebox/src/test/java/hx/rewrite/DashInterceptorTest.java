@@ -69,6 +69,14 @@ public final class DashInterceptorTest {
 
     private static final String DIRECT_FILE_POSITION = "/wefeed-mobile-bff/subject-api/resource-position/v2";
 
+    private static final String TV_PLAY_INFO = "/wefeed-tv-bff/subject/play-info/v2";
+
+    private static final int PREVIEW_SECONDS = 2;
+
+    private static final int FILM_SECONDS = 4;
+
+    private static final int FILM_BYTES = 64 * 1024;
+
     private static final String UNSIGNED_PLAY_INFO = "{\"data\":{\"streams\":[{\"url\":"
             + "\"https://origin.example.com/a.mp4\",\"resolutions\":\"720\",\"size\":100,\"signCookie\":\"\"}]}}";
 
@@ -149,6 +157,74 @@ public final class DashInterceptorTest {
         JSONObject stream = new JSONObject(body).getJSONObject("data").getJSONArray("streams").getJSONObject(0);
         Assertions.assertThat(stream.getString("url")).isEqualTo(this.server.url("/full.mp4"));
         Assertions.assertThat(stream.getInt("duration")).isEqualTo(6261);
+    }
+
+    @Test
+    public void replacesAPreviewWithTheTvFileWhenNoDirectFileIsListed() throws JSONException, IOException {
+        // given
+        putPreviewWithATvFile();
+
+        // when
+        String body = fetch(PLAY_INFO + "?subjectId=77&se=0&ep=0", true, Collections.emptySet());
+
+        // then
+        JSONObject stream = new JSONObject(body).getJSONObject("data").getJSONArray("streams").getJSONObject(0);
+        Assertions.assertThat(stream.getString("url")).isEqualTo(DashServer.buildCdnUrl("77", 0, 0, "tv480.mp4"));
+    }
+
+    @Test
+    public void prefersTheDirectFileOverTheTvFile() throws JSONException, IOException {
+        // given
+        putPreviewWithALongerDirectFile();
+        putTvFile();
+
+        // when
+        String body = fetch(PLAY_INFO + "?subjectId=77&se=0&ep=0", true, Collections.emptySet());
+
+        // then
+        JSONObject stream = new JSONObject(body).getJSONObject("data").getJSONArray("streams").getJSONObject(0);
+        Assertions.assertThat(stream.getString("url")).isEqualTo(this.server.url("/full.mp4"));
+        Assertions.assertThat(this.server.hitsOn(TV_PLAY_INFO)).isZero();
+    }
+
+    @Test
+    public void asksForNoTvFileWithoutPremium() throws IOException {
+        // given
+        putPreviewWithATvFile();
+
+        // when
+        fetchWithoutPremium(PLAY_INFO + "?subjectId=77&se=0&ep=0");
+
+        // then
+        Assertions.assertThat(this.server.hitsOn(TV_PLAY_INFO)).isZero();
+    }
+
+    @Test
+    public void asksForNoTvFileWhenTheStreamIsNoPreview() throws IOException {
+        // given
+        String cookie = PlayInfoFixtures.cloudFrontCookie("https://sacdn.example.com/abc/*");
+        this.server.put(PLAY_INFO, PlayInfoFixtures.playInfo(cookie).getBytes(StandardCharsets.UTF_8));
+        putTvFile();
+
+        // when
+        fetch(PLAY_INFO + "?subjectId=77&se=0&ep=0", true, Collections.emptySet());
+
+        // then
+        Assertions.assertThat(this.server.hitsOn(TV_PLAY_INFO)).isZero();
+    }
+
+    @Test
+    public void asksForNoTvFileWhenTheLowStreamIsFullLength() throws IOException {
+        // given
+        putLowStreamWithATallerDirectFile();
+        this.server.put(RESOURCE_LIST, "{\"data\":{\"list\":[]}}".getBytes(StandardCharsets.UTF_8));
+        putTvFile();
+
+        // when
+        fetch(PLAY_INFO + "?subjectId=77&se=0&ep=0", true, Collections.emptySet());
+
+        // then
+        Assertions.assertThat(this.server.hitsOn(TV_PLAY_INFO)).isZero();
     }
 
     @Test
@@ -401,16 +477,33 @@ public final class DashInterceptorTest {
     }
 
     private void putPreviewWithALongerDirectFile() {
-        String cookie = PlayInfoFixtures.edgeCacheCookie("https://cdn.example.com/preview/20684872/v1/116943/");
-        String preview = "{\"data\":{\"streams\":[{\"url\":\"https://cdn.example.com/preview/20684872/v1/116943/index.mpd\","
-                + "\"duration\":900,\"signCookie\":\"" + cookie + "\"}]}}";
-        this.server.put(PLAY_INFO, preview.getBytes(StandardCharsets.UTF_8));
+        putPreview(900);
         this.server
             .put(RESOURCE_LIST, ("{\"data\":{\"list\":[{\"se\":0,\"ep\":0,\"resolution\":720,\"resourceId\":\"r1\","
                     + "\"resourceLink\":\"https://origin.example.com/a.mp4\",\"size\":\"2048\",\"duration\":6261}]}}")
                 .getBytes(StandardCharsets.UTF_8));
         this.server.put(DIRECT_FILE_POSITION,
                 ("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/full.mp4") + "\",\"size\":2048}]}}")
+                    .getBytes(StandardCharsets.UTF_8));
+    }
+
+    private void putPreview(int seconds) {
+        String cookie = PlayInfoFixtures.edgeCacheCookie("https://cdn.example.com/preview/20684872/v1/116943/");
+        String preview = "{\"data\":{\"streams\":[{\"url\":\"https://cdn.example.com/preview/20684872/v1/116943/index.mpd\","
+                + "\"duration\":" + seconds + ",\"signCookie\":\"" + cookie + "\"}]}}";
+        this.server.put(PLAY_INFO, preview.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private void putPreviewWithATvFile() {
+        putPreview(PREVIEW_SECONDS);
+        putTvFile();
+    }
+
+    private void putTvFile() {
+        this.server.put("/tv.mp4", new byte[FILM_BYTES]);
+        this.server.put(TV_PLAY_INFO,
+                ("{\"data\":{\"resources\":[{\"resolution\":\"480p\",\"resourceId\":\"r9\",\"url\":\""
+                        + this.server.url("/tv.mp4") + "\",\"duration\":" + FILM_SECONDS + "}]}}")
                     .getBytes(StandardCharsets.UTF_8));
     }
 

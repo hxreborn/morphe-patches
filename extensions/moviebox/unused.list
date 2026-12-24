@@ -53,9 +53,9 @@ hx/gateway/ClientIdentity
 hx/gateway/ClientInfo
 hx/gateway/CloudFrontPlayInfoClient
 hx/gateway/CloudFrontPlayInfoClient$Answer
-hx/gateway/CloudFrontPlayInfoClient$SigningKey
 hx/gateway/CountryAddresses
 hx/gateway/Digests
+hx/gateway/GatewayClient
 hx/gateway/GatewayHeaders
 hx/gateway/GatewaySignature
 hx/gateway/LinkProfile
@@ -64,6 +64,8 @@ hx/gateway/MillisClock
 hx/gateway/PlayInfoAcceptance
 hx/gateway/PlayInfoLookup
 hx/gateway/SharedHeaders
+hx/gateway/SigningKey
+hx/gateway/TvApiClient
 hx/gateway/TvBuildTag
 hx/gateway/TvBuildTag$Stock
 hx/gateway/WithheldLinks
@@ -119,12 +121,13 @@ hx/source/MobileApi
 hx/source/MovieBoxSource
 hx/source/MovieBoxSource$NoSignedResourceException
 hx/source/MovieBoxSource$PinnedCookies
+hx/source/Mp4Link
 hx/source/ResourceRows
 hx/source/SignedResource
+hx/source/TvFiles
 hx/source/UserUploads
 hx/source/WebsiteAnswer
 hx/source/WebsiteClient
-hx/source/WebsiteFile
 hx/source/WebsiteFiles
 hx/source/WebsitePage
 hx/source/WithoutCookies

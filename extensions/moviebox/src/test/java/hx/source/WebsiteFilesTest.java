@@ -101,7 +101,7 @@ public final class WebsiteFilesTest {
             .isEqualTo(DashServer.buildCdnUrl("77", 0, 0, "web1080-ids1.mp4"));
         Assertions.assertThat(stream.getString("resolutions")).isEqualTo("1080");
         Assertions.assertThat(stream.getInt("duration")).isEqualTo(6261);
-        WebsiteFile file = this.websiteFiles.knownFile("77", 0, 0, "web1080-ids1.mp4");
+        Mp4Link file = this.websiteFiles.knownFile("77", 0, 0, "web1080-ids1.mp4");
         Assertions.assertThat(file.url).isEqualTo(WEBSITE_FILE);
         Assertions.assertThat(file.referer).isEqualTo(this.server.url("/detail/moana-abc"));
         Assertions.assertThat(this.websiteFiles.knownFile("77", 0, 1, "web1080-ids1.mp4")).isNull();
@@ -307,7 +307,7 @@ public final class WebsiteFilesTest {
         putPlay("{\"data\":{\"streams\":[{\"id\":\"s1\",\"url\":\"" + WEBSITE_FILE + "\",\"resolutions\":\"1080\"}]}}");
 
         // when
-        WebsiteFile file = this.websiteFiles.lookUpFile("77", 1, 2, "web1080-ids1.mp4");
+        Mp4Link file = this.websiteFiles.lookUpFile("77", 1, 2, "web1080-ids1.mp4");
 
         // then
         Assertions.assertThat(file.url).isEqualTo(WEBSITE_FILE);
@@ -342,7 +342,7 @@ public final class WebsiteFilesTest {
     @Test
     public void asksTheWebsiteNothingForAnotherFileName() throws IOException {
         // when
-        WebsiteFile file = this.websiteFiles.lookUpFile("77", 1, 2, "index_web.mpd");
+        Mp4Link file = this.websiteFiles.lookUpFile("77", 1, 2, "index_web.mpd");
 
         // then
         Assertions.assertThat(file).isNull();

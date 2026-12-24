@@ -56,14 +56,14 @@ public final class ConnectionLimit {
 
     int current() {
         int connections = this.requested.read();
-        return (SystemClock.elapsedRealtime() < this.loweredUntilMs)
-                ? Math.min(connections, CdnFile.WEBSITE_PARALLEL_READS) : connections;
+        return (SystemClock.elapsedRealtime() < this.loweredUntilMs) ? Math.min(connections, CdnFile.MP4_PARALLEL_READS)
+                : connections;
     }
 
     void lower(int connections, IOException cause) {
         this.loweredUntilMs = SystemClock.elapsedRealtime() + LOWERED_MS;
         Log.w(Logs.TAG,
-                "download read failed with " + connections + " connections, using " + CdnFile.WEBSITE_PARALLEL_READS,
+                "download read failed with " + connections + " connections, using " + CdnFile.MP4_PARALLEL_READS,
                 cause);
     }
 

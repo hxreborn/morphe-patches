@@ -50,7 +50,7 @@ final class LogSummary {
 
     private static final String TITLE = "(\\d+/\\d+/\\d+)";
 
-    private static final String WEBSITE_FILE = "web(\\d+)(?:-(?:id)?[A-Za-z0-9]+)?\\.mp4";
+    private static final String MP4_FILE = "(?:web|tv)(\\d+)(?:-(?:id)?[A-Za-z0-9]+)?\\.mp4";
 
     private static final Pattern RESOURCE_LIST = Pattern.compile("resource list (\\d+) links: (.+)");
 
@@ -66,14 +66,17 @@ final class LogSummary {
     private static final Pattern API_HOST = Pattern.compile("play-info " + TITLE + ": app API host " + HOST);
 
     private static final Pattern FILES_AT = Pattern
-        .compile("play-info " + TITLE + ": (direct|website) files at ([\\d,]+)p(?: on " + HOSTS + ")?");
+        .compile("play-info " + TITLE + ": (direct|website|TV) files at ([\\d,]+)p(?: on " + HOSTS + ")?");
 
     private static final Pattern PLAY_INFO_NOTE = Pattern.compile("play-info " + TITLE
             + ": (only a \\d+p stream, looking for taller direct files|no direct file(?: above \\d+p)?"
-            + "|no signed DASH resource|direct files not resolved|no website answer in \\d+ ms)");
+            + "|no signed DASH resource|direct files not resolved|no website answer in \\d+ ms"
+            + "|\\d+ s preview, looking for a longer direct file|no usable TV file longer than the preview"
+            + "|TV files? not (?:resolved|read)|TV file size not read in \\d+ ms|no TV answer in \\d+ ms)"
+            + "(?:, response not parsed)?");
 
-    private static final Pattern WEBSITE_CDN = Pattern
-        .compile("website CDN " + TITLE + " " + WEBSITE_FILE + " on " + HOST);
+    private static final Pattern MP4_CDN = Pattern
+        .compile("(website|TV) CDN " + TITLE + " " + MP4_FILE + " on " + HOST);
 
     private static final Pattern WEBSITE_FILES = Pattern
         .compile("website files " + TITLE + ": (\\d+) on " + HOST + "(?:, files on " + HOSTS + ")?");
@@ -98,7 +101,7 @@ final class LogSummary {
     private static final Pattern DASH_FILE = Pattern.compile("DASH file " + TITLE + "@(\\d+): (\\d+) bytes from " + HOST
             + ", ready in (\\d+) ms, (\\d+) x (\\d+) KiB reads");
 
-    private static final Pattern CDN_FILE = Pattern.compile("CDN file " + WEBSITE_FILE + ": (\\d+) bytes in (\\d+) ms");
+    private static final Pattern CDN_FILE = Pattern.compile("CDN file " + MP4_FILE + ": (\\d+) bytes in (\\d+) ms");
 
     private static final Pattern API_ANSWER = Pattern
         .compile("play-info from " + HOST + "(?: not used|: (unpaced CDN) instead of Edge-Cache), (\\d+) ms");
@@ -108,7 +111,11 @@ final class LogSummary {
                 + "|(every API host is cooling down)), staying on Edge-Cache");
 
     private static final Pattern ALTERNATIVE_PLAY_INFO = Pattern
-        .compile("alternative play-info (?:is on " + HOST + "|(has no signed DASH resource))");
+        .compile("alternative play-info (?:is on " + HOST + "|(has no signed DASH resource|is a preview))");
+
+    private static final Pattern PREVIEW_ANSWER = Pattern
+        .compile("/[a-zA-Z0-9/_-]+ answered a preview, ((?:full length|no answer) with " + PROFILE
+                + "|no full length (?:with any profile|within \\d+ ms))");
 
     private static final Pattern ROWS_FILLED = Pattern.compile(
             "(legacy resource list|user upload) (\\d+): (?:filled (\\d+) of|none for) (\\d+) items without a link");
@@ -148,7 +155,7 @@ final class LogSummary {
     private boolean matched;
 
     void add(String line) throws JSONException {
-        if (addResourceList(line) || addRowFill(line) || addPlayInfo(line) || addApiChoice(line) || addWebsite(line)
+        if (addResourceList(line) || addRowFill(line) || addPlayInfo(line) || addApiChoice(line) || addMp4Source(line)
                 || addDashFile(line) || addCdnFile(line) || addFailure(line) || addHook(line)) {
             this.matched = true;
         }
@@ -216,6 +223,11 @@ final class LogSummary {
         Matcher alternative = ALTERNATIVE_PLAY_INFO.matcher(line);
         if (alternative.matches()) {
             this.alternativeHosts.add((alternative.group(1) != null) ? alternative.group(1) : alternative.group(2));
+            return true;
+        }
+        Matcher preview = PREVIEW_ANSWER.matcher(line);
+        if (preview.matches()) {
+            this.cdn.put("previewAnswer", preview.group(1));
             return true;
         }
         return false;
@@ -363,11 +375,11 @@ final class LogSummary {
         return false;
     }
 
-    private boolean addWebsite(String line) throws JSONException {
-        Matcher cdn = WEBSITE_CDN.matcher(line);
+    private boolean addMp4Source(String line) throws JSONException {
+        Matcher cdn = MP4_CDN.matcher(line);
         if (cdn.matches()) {
-            appendOnce(entryFor(cdn.group(1)), "websiteCdn",
-                    new JSONObject().put("height", Integer.parseInt(cdn.group(2))).put("host", cdn.group(3)));
+            appendOnce(entryFor(cdn.group(2)), cdn.group(1) + "Cdn",
+                    new JSONObject().put("height", Integer.parseInt(cdn.group(3))).put("host", cdn.group(4)));
             return true;
         }
         Matcher play = WEBSITE_PLAY.matcher(line);

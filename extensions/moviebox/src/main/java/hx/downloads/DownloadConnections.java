@@ -35,7 +35,7 @@ public final class DownloadConnections {
 
     public static final String KEY = "download_connections";
 
-    public static final int DEFAULT = CdnFile.WEBSITE_PARALLEL_READS;
+    public static final int DEFAULT = CdnFile.MP4_PARALLEL_READS;
 
     public static final List<Integer> CHOICES = Collections.unmodifiableList(Arrays.asList(DEFAULT, 16));
 

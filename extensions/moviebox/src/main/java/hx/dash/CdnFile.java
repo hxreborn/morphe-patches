@@ -29,15 +29,16 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+import hx.util.Logs;
 import hx.util.Tasks;
 
 public final class CdnFile {
 
-    public static final int WEBSITE_PARALLEL_READS = 8;
+    public static final int MP4_PARALLEL_READS = 8;
 
     private static final int CHUNK_READ_TIMEOUT_MS = 5000;
 
-    private static final int WEBSITE_READ_CHUNK_BYTES = 1024 * 1024;
+    private static final int MP4_READ_CHUNK_BYTES = 1024 * 1024;
 
     public final long length;
 
@@ -74,9 +75,9 @@ public final class CdnFile {
         return open(url, start, cookies, referer, DashFile.PACED_READ_CHUNK_BYTES, DashFile.PACED_PARALLEL_READS, null);
     }
 
-    public static CdnFile openWebsiteFile(String url, long start, CdnCookies cookies, String referer,
-            ConnectionLimit limit) throws IOException {
-        return open(url, start, cookies, referer, WEBSITE_READ_CHUNK_BYTES, WEBSITE_PARALLEL_READS, limit);
+    public static CdnFile openMp4File(String url, long start, CdnCookies cookies, String referer, ConnectionLimit limit)
+            throws IOException {
+        return open(url, start, cookies, referer, MP4_READ_CHUNK_BYTES, MP4_PARALLEL_READS, limit);
     }
 
     private static CdnFile open(String url, long start, CdnCookies cookies, String referer, int readChunkBytes,
@@ -173,12 +174,12 @@ public final class CdnFile {
         String contentRange = connection.getHeaderField("Content-Range");
         int slash = (contentRange != null) ? contentRange.lastIndexOf('/') : -1;
         if (connection.getResponseCode() != HttpURLConnection.HTTP_PARTIAL || slash < 0) {
-            throw new IOException("no Content-Range length for " + url);
+            throw new IOException("no Content-Range length for " + Logs.hostAndPath(url));
         }
         try {
             return Long.parseLong(contentRange.substring(slash + 1));
         } catch (NumberFormatException ex) {
-            throw new IOException("unreadable Content-Range " + contentRange + " for " + url, ex);
+            throw new IOException("unreadable Content-Range " + contentRange + " for " + Logs.hostAndPath(url), ex);
         }
     }
 

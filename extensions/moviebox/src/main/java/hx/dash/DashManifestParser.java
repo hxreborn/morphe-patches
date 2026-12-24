@@ -28,6 +28,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import android.util.Xml;
+import hx.util.Logs;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
@@ -68,7 +69,7 @@ final class DashManifestParser {
         try {
             return new DashManifestParser(xml, manifestUrl).read();
         } catch (XmlPullParserException | NumberFormatException | MalformedURLException ex) {
-            throw new IOException("cannot parse manifest " + manifestUrl, ex);
+            throw new IOException("cannot parse manifest " + Logs.hostAndPath(manifestUrl), ex);
         }
     }
 
