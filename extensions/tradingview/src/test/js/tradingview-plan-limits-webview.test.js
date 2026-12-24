@@ -103,6 +103,50 @@ withTimers('start point sent by the server releases the series', () => {
   assert.deepStrictEqual(chart.received.filter(message => message.m === 'replay_point').length, 1, 'page still gets the point');
 });
 
+function openReplayWithDrawing() {
+  const chart = openReplayBeforeStartPoint();
+  chart.send('replay_reset', 'rs_1', 'reset', POINT);
+  mock.timers.tick(10);
+  const times = [-3, -2, -1, 0].map(hours => POINT + 1 + hours * 3600);
+  chart.receive('timescale_update', 'cs_1', { s1: { s: times.map((time, i) => ({ i, v: [time, 1, 1, 1, 1] })), t: 't1' } },
+    { index: 0, zoffset: 0, changes: times, marks: [], index_diff: [] });
+  chart.receive('du', 'cs_1', { pointset_1: DRAWING });
+  return chart;
+}
+
+const DRAWING = { plots: [{ index: 0, value: [0, 1] }, { index: 1, value: [5, 2] }], t: 'turnaround' };
+
+function finishSeries(chart) {
+  chart.receive('series_completed', 'cs_1', 's1', 'streaming', 't1');
+  mock.timers.tick(10);
+  const cleared = chart.received.findIndex(message => message.m === 'timescale_update' && !message.p[2].changes.length);
+  assert.notStrictEqual(cleared, -1, 'chart is cleared before the cut candles');
+  return chart.received.slice(cleared + 1);
+}
+
+const drawingsIn = messages => messages.filter(message => message.m === 'du').map(message => message.p[1]);
+
+withTimers('drawings keep their points after a jump, also past the last candle', () => {
+  const afterClear = finishSeries(openReplayWithDrawing());
+  assert.deepStrictEqual(drawingsIn(afterClear), [{ pointset_1: DRAWING }]);
+  assert.deepStrictEqual(afterClear.map(message => message.m), ['timescale_update', 'du', 'series_completed']);
+});
+
+withTimers('drawings keep their points when the same start point is chosen again', () => {
+  const chart = openReplayWithDrawing();
+  finishSeries(chart);
+  chart.received.length = 0;
+  chart.send('replay_reset', 'rs_1', 'again', POINT);
+  mock.timers.tick(10);
+  assert.deepStrictEqual(drawingsIn(chart.received), [{ pointset_1: DRAWING }]);
+});
+
+withTimers('a jump skips deleted drawings', () => {
+  const chart = openReplayWithDrawing();
+  chart.send('remove_pointset', 'cs_1', 'pointset_1');
+  assert.deepStrictEqual(drawingsIn(finishSeries(chart)), [{}]);
+});
+
 withTimers('resolution switch before the start point still creates the series', () => {
   const chart = openReplayBeforeStartPoint();
   chart.send('modify_series', 'cs_1', 's1', 't2', 'sym_1', '15', '');

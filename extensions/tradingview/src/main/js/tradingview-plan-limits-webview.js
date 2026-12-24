@@ -149,6 +149,7 @@
     function storeAndTrimRows(chart, objects, cut) {
       for (var id in objects) {
         var object = objects[id];
+        if (object.plots) chart.drawingPoints[id] = object;
         var key = object.s ? 's' : object.st ? 'st' : null;
         if (!key) continue;
         var stored = chart.objects[id] || (chart.objects[id] = {key: key, rows: {}, meta: {}});
@@ -296,6 +297,7 @@
       }
       deliver('timescale_update', [chart.id, {}, {index: 0, zoffset: 0, changes: [], marks: [], index_diff: []}]);
       deliverRange(chart, first, cut, true);
+      deliver('du', [chart.id, chart.drawingPoints]);
       deliver('series_completed', [chart.id, chart.seriesParams[1], 'replay', chart.seriesParams[2], {rt_update_period: 1}]);
     }
     function stepSession(session) {
@@ -378,7 +380,7 @@
       seriesParams[3] = resolvePlainSymbol(chartSession, symbolId);
       seriesParams[isCreate ? 6 : 5] = range;
       localCharts[chartSession] = {id: chartSession, session: replay.session, seconds: seconds, seriesParams: seriesParams, range: range,
-        times: {}, objects: {}, marks: {}, cutSeriesPending: true};
+        times: {}, objects: {}, marks: {}, drawingPoints: {}, cutSeriesPending: true};
       sendToServer(isCreate ? 'create_series' : 'modify_series', seriesParams);
       return true;
     }
@@ -434,6 +436,7 @@
         if (awaiting.isCreate) return null;
       }
       if (method === 'chart_delete_session') deleteChartSession(params[0]);
+      if (method === 'remove_pointset' && localCharts[params[0]]) delete localCharts[params[0]].drawingPoints[params[1]];
       if (method === 'request_more_tickmarks' && localCharts[params[0]]) return null;
       var session = params[0];
       var isLocalSession = session in autoplayTimers;
