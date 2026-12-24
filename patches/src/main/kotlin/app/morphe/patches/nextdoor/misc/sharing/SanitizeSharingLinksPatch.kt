@@ -16,12 +16,12 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 
-private const val UTM_PREFIX = "utm_"
+private const val TRACKING_PARAMETER_REGEX = "utm_.*|extras|share_action_id|share_platform"
 
 @Suppress("unused")
-val removeUtmFromSharedLinksPatch = patch(
-    name = "Remove utm tracking from shared links",
-    description = "Removes utm parameters from the links you share.",
+val sanitizeSharingLinksPatch = patch(
+    name = "Sanitize sharing links",
+    description = "Removes utm parameters, your account ID and the share ID from post and alert links.",
 ) {
     compatibleWith(AppCompatibilities.NEXTDOOR)
 
@@ -30,16 +30,17 @@ val removeUtmFromSharedLinksPatch = patch(
             fun indexOf(filter: InstructionFilter) = instructionMatches.single { it.filter === filter }.index
 
             method.apply {
-                removeInstructions(indexOf(campaignAppend), 2)
+                val firstAppendIndex = indexOf(campaignAppend)
+                removeInstructions(firstAppendIndex, indexOf(shareIdAppendResult) - firstAppendIndex + 1)
 
                 val comparisonIndex = indexOf(campaignNameComparison)
                 val comparison = getInstruction<FiveRegisterInstruction>(comparisonIndex)
                 replaceInstruction(
                     comparisonIndex,
                     "invoke-virtual { v${comparison.registerC}, v${comparison.registerD} }, " +
-                        "Ljava/lang/String;->startsWith(Ljava/lang/String;)Z",
+                        "Ljava/lang/String;->matches(Ljava/lang/String;)Z",
                 )
-                addInstruction(comparisonIndex, "const-string v${comparison.registerD}, \"$UTM_PREFIX\"")
+                addInstruction(comparisonIndex, "const-string v${comparison.registerD}, \"$TRACKING_PARAMETER_REGEX\"")
             }
         }
     }

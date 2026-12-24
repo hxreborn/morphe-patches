@@ -17,10 +17,17 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val NAME_COMPARISON_WINDOW = 6
+private const val URI_BUILDER = "Landroid/net/Uri\$Builder;"
 
 internal val utmCampaignName = string("utm_campaign")
-internal val campaignNameComparison = opcode(Opcode.INVOKE_STATIC, location = MatchAfterWithin(NAME_COMPARISON_WINDOW))
-internal val campaignAppend = methodCall(name = "appendQueryParameter")
+internal val campaignNameComparison = methodCall(
+    opcode = Opcode.INVOKE_STATIC,
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+    returnType = "Z",
+    location = MatchAfterWithin(NAME_COMPARISON_WINDOW),
+)
+internal val campaignAppend = methodCall(definingClass = URI_BUILDER, name = "appendQueryParameter")
+internal val shareIdAppendResult = opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
 
 internal object ShareLinkFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
@@ -33,5 +40,11 @@ internal object ShareLinkFingerprint : Fingerprint(
         campaignAppend,
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         string("share_action_id", location = MatchAfterImmediately()),
+        methodCall(
+            definingClass = URI_BUILDER,
+            name = "appendQueryParameter",
+            location = MatchAfterImmediately(),
+        ),
+        shareIdAppendResult,
     ),
 )
