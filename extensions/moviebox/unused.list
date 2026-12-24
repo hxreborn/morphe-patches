@@ -122,6 +122,8 @@ hx/source/MovieBoxSource$PinnedCookies
 hx/source/ResourceRows
 hx/source/SignedResource
 hx/source/UserUploads
+hx/source/WebsiteAnswer
+hx/source/WebsiteClient
 hx/source/WebsiteFile
 hx/source/WebsiteFiles
 hx/source/WebsitePage

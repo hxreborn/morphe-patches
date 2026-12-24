@@ -63,6 +63,10 @@ public final class WebsiteFilesTest {
 
     private static final String UNREACHABLE_SITE = "http://127.0.0.1:1";
 
+    private static final String MOANA = "784222266707137040";
+
+    private static final String MOANA_PAGE = "/detail/KHgXxMgKVV";
+
     private static final int EPISODES = 8;
 
     private LocalCdn server;
@@ -196,12 +200,85 @@ public final class WebsiteFilesTest {
     }
 
     @Test
-    public void asksTheWebsiteNothingWithoutADetailPage() throws IOException, JSONException {
+    public void computesTheDetailPageOfATitleTheApiListsNoneFor() throws IOException, JSONException {
+        // given
+        putSubject("");
+        this.server.put(MOANA_PAGE, new byte[0]);
+        putPlay(ONE_STREAM);
+        this.server.requireReferer(PLAY, this.server.url(MOANA_PAGE),
+                PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+        WebsiteFiles files = websiteFilesWithFallback(this.server.url(""), this.server.url(""));
+
+        // when
+        List<JSONObject> streams = files.fetchStreams(MOANA, 0, 0);
+
+        // then
+        Assertions.assertThat(streams).hasSize(1);
+        Assertions.assertThat(files.knownFile(MOANA, 0, 0, "web1080-ids1.mp4").referer)
+            .isEqualTo(this.server.url(MOANA_PAGE));
+    }
+
+    @Test
+    public void computesTheDetailPageOfATitleTheApiHasNoDataFor() throws IOException, JSONException {
+        // given
+        this.server.put(SUBJECT, "{\"code\":404}".getBytes(StandardCharsets.UTF_8));
+
+        // when
+        String page = this.websiteFiles.lookUpDetailUrl("5154075108704669480");
+
+        // then
+        Assertions.assertThat(page).isEqualTo("https://fallback.example/detail/ChBgfByIJ86");
+    }
+
+    @Test
+    public void followsAMoveOfTheComputedDetailPage() throws IOException, JSONException {
+        // given
+        putSubject("");
+        this.server.redirect(MOANA_PAGE, "/moved" + MOANA_PAGE);
+        putPlay(ONE_STREAM);
+        this.server.requireReferer(PLAY, this.server.url("/moved" + MOANA_PAGE),
+                PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+        WebsiteFiles files = websiteFilesWithFallback(this.server.url(""), this.server.url(""));
+
+        // when
+        List<JSONObject> streams = files.fetchStreams(MOANA, 0, 0);
+
+        // then
+        Assertions.assertThat(streams).hasSize(1);
+    }
+
+    @Test
+    public void prefersTheDetailPageTheApiLists() throws IOException, JSONException {
+        // given
+        putSubject("https://moviebox.example/detail/moana-KHgXxMgKVV");
+
+        // when
+        String page = this.websiteFiles.lookUpDetailUrl(MOANA);
+
+        // then
+        Assertions.assertThat(page).isEqualTo("https://moviebox.example/detail/moana-KHgXxMgKVV");
+    }
+
+    @Test
+    public void sendsTheHeaderOfTheSiteWithASingleByteSpace() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        putPlay(ONE_STREAM);
+
+        // when
+        this.websiteFiles.fetchStreams("77", 0, 0);
+
+        // then
+        Assertions.assertThat(this.server.lastHeadersOn(PLAY)).contains("x-fetc-url: h5sec\u00a0");
+    }
+
+    @Test
+    public void asksTheWebsiteNothingForAnIdThatIsNotANumber() throws IOException, JSONException {
         // given
         putSubject("");
 
         // when
-        List<JSONObject> streams = this.websiteFiles.fetchStreams("77", 1, 2);
+        List<JSONObject> streams = this.websiteFiles.fetchStreams("moana", 1, 2);
 
         // then
         Assertions.assertThat(streams).isEmpty();
@@ -445,8 +522,12 @@ public final class WebsiteFilesTest {
     }
 
     private WebsiteFiles websiteFilesWithFallback(String playOrigin) {
+        return websiteFilesWithFallback("https://fallback.example", playOrigin);
+    }
+
+    private WebsiteFiles websiteFilesWithFallback(String site, String playOrigin) {
         ApiClient api = new ApiClient(getClass().getClassLoader(), new OkHttpClient(), this.server.url(""));
-        return new WebsiteFiles(api, "https://fallback.example", playOrigin);
+        return new WebsiteFiles(api, site, playOrigin);
     }
 
     private void putSubject(String detailUrl) {

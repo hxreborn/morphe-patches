@@ -290,10 +290,10 @@ public final class DirectFilesTest {
     }
 
     @Test
-    public void asksTheWebsiteNothingForATitleWithoutAWebsitePage() {
+    public void asksTheWebsiteNothingForAnIdThatIsNotANumber() {
         // given
         this.server.put("/" + Endpoints.SUBJECT, "{\"data\":{\"detailUrl\":\"\"}}".getBytes(StandardCharsets.UTF_8));
-        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,"
+        String list = "{\"data\":{\"subjectId\":\"moana\",\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,"
                 + "\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"472\"}]}}";
 
         // when
