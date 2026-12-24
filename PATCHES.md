@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.111.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**912 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.111.0-dev.6** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**913 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -959,7 +959,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="clever-tanken-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/clevertanken/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Facebook and Netcheck from collecting usage and network data. Skips the consent screen without accepting anything, and hides the Netcheck request and switch. |
-| <a id="clever-tanken-gmscore-support"></a>[**GmsCore support**](patches/src/main/kotlin/app/morphe/patches/clevertanken/misc/gms/GmsCoreSupportPatch.kt) | Shows the map and its price markers through GmsCore. Requires GmsCore for the device's architecture. Price alerts keep using Google Play Services. |
+| <a id="clever-tanken-gmscore-support"></a>[**GmsCore support**](patches/src/main/kotlin/app/morphe/patches/clevertanken/misc/gms/GmsCoreSupportPatch.kt) | Shows the map and its price markers through GmsCore. Requires GmsCore for the device's architecture. The position dot also needs GmsCore to have precise location access all the time. Price alerts keep using Google Play Services. |
 | <a id="clever-tanken-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/clevertanken/ads/RemoveAdsPatch.kt) | Removes ads from the station lists and news, sponsored pins from the map, the ad-free offer, recommended apps and rating requests. |
 
 ---
@@ -2326,6 +2326,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="margins-hide-home-cards"></a>[**Hide home cards**](patches/src/main/kotlin/app/morphe/patches/margins/layout/home/HideHomeCardsPatch.kt) | Hides Search by Vibes, You Might Also Like and Book clubs from the Home tab. Each card has its own option. Disables OTA updates.<br><sub>Options: Hide Search by Vibes, Hide You Might Also Like, Hide Book clubs</sub> |
 | <a id="margins-unlock-member"></a>[**Unlock member**](patches/src/main/kotlin/app/morphe/patches/margins/misc/member/UnlockMemberPatch.kt) | Unlocks Member color themes and extra days for logging past reading sessions. |
 
 ---
@@ -3544,7 +3545,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-mail-hide-layout-components"></a>[**Hide layout components**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/layout/HideLayoutComponentsPatch.kt) | Adds settings to hide the Subscription and Report a problem sidebar entries. |
 | <a id="proton-mail-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides upgrade buttons, sidebar promotions, upgrade banners and promotional screens. |
 | <a id="proton-mail-keep-list-position"></a>[**Keep list position**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/listposition/KeepListPositionPatch.kt) | Keeps the message list in place when selecting emails and shows Select All in the toolbar. |
-| <a id="proton-mail-m3e-loading-indicator"></a>[**M3E loading indicator**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/loadingindicator/LoadingIndicatorPatch.kt) | Shows the pull to refresh indicator as the Material 3 Expressive shape-morphing loading indicator. |
+| <a id="proton-mail-m3e-loading-indicator"></a>[**M3E loading indicator**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/loadingindicator/LoadingIndicatorPatch.kt) | Shows pull to refresh and loading spinners as the Material 3 Expressive shape-morphing loading indicator. |
 | <a id="proton-mail-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/materialswitch/MaterialSwitchesPatch.kt) | Shows switches in the Material 3 style with check and close icons. |
 | <a id="proton-mail-per-account-notifications"></a>[**Per-account notifications**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/notifications/AccountNotificationsPatch.kt) | Turns off new mail notifications for chosen signed-in accounts, with a switch for each account in the patches menu. |
 | <a id="proton-mail-remove-sent-from-signature"></a>[**Remove 'Sent from' signature**](patches/src/main/kotlin/app/morphe/patches/protonmail/signature/RemoveSentFromSignaturePatch.kt) | Removes the 'Sent from Proton Mail' signature and unlocks the mobile signature setting. |

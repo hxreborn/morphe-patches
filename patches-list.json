@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.111.0-dev.5",
+  "version": "1.111.0-dev.6",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -16475,7 +16475,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Shows the map and its price markers through GmsCore. Requires GmsCore for the device's architecture. Price alerts keep using Google Play Services.",
+      "description": "Shows the map and its price markers through GmsCore. Requires GmsCore for the device's architecture. The position dot also needs GmsCore to have precise location access all the time. Price alerts keep using Google Play Services.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -21541,6 +21541,68 @@
       "options": []
     },
     {
+      "name": "Hide home cards",
+      "description": "Hides Search by Vibes, You Might Also Like and Book clubs from the Home tab. Each card has its own option. Disables OTA updates.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.margins.margins",
+          "name": "Margins",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#2A2A2A",
+          "signatures": [
+            "3dc91b5fc3d05202c169267dccbb7c8132c5cc146a6c1e9102e3eb2a942b1add"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.12",
+              "versionCodes": {
+                "ARM64_V8A": 142,
+                "ARMEABI_V7A": 142,
+                "X86_64": 142,
+                "X86": 142
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hideSearchByVibes",
+          "title": "Hide Search by Vibes",
+          "description": "Hides the Search by Vibes card from the Home tab.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideYouMightAlsoLike",
+          "title": "Hide You Might Also Like",
+          "description": "Hides the You Might Also Like card from the Home tab.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideBookClubs",
+          "title": "Hide Book clubs",
+          "description": "Hides the Book clubs card from the Home tab.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Hide home promo cards",
       "description": "Hides the sponsored card, the Remove ads banner, and the Google Calendar and notification settings prompts on the home screen.",
       "default": true,
@@ -25848,7 +25910,7 @@
     },
     {
       "name": "M3E loading indicator",
-      "description": "Shows the pull to refresh indicator as the Material 3 Expressive shape-morphing loading indicator.",
+      "description": "Shows pull to refresh and loading spinners as the Material 3 Expressive shape-morphing loading indicator.",
       "default": true,
       "category": null,
       "compatiblePackages": [

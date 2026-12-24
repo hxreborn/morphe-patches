@@ -23,7 +23,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.111.0-dev.5](https://github.com/hxreborn/morphe-patches/releases/tag/v1.111.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**912 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.111.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.111.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**913 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <!--
 ### Featured apps
@@ -53,7 +53,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>2&nbsp;new&nbsp;patches<br>5&nbsp;improved<br>4&nbsp;fixed</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>1&nbsp;new&nbsp;patch<br>7&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#duolingo-comduolingo"><img src="https://publicmetadata.co.uk/com.duolingo" width="40" height="40" align="top" alt=""><br>Duolingo</a><br><sub>3&nbsp;new&nbsp;patches<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-mail-chprotonmailandroid"><img src="https://publicmetadata.co.uk/ch.protonmail.android" width="40" height="40" align="top" alt=""><br>Proton Mail</a><br><sub>2&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>1&nbsp;fixed</sub></td>
 </tr>
 </table>
 
@@ -188,7 +188,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 122 | <img src="https://publicmetadata.co.uk/com.generalmagic.magicearth" width="24" height="24" align="top" alt=""> [**Magic Earth**](PATCHES.md#magic-earth-comgeneralmagicmagicearth) | 1 | `7.1.26.42.F9918…`&nbsp;+1 | [`com.generalmagic.magice…`](https://play.google.com/store/apps/details?id=com.generalmagic.magicearth "com.generalmagic.magicearth") |
 | 123 | <img src="https://publicmetadata.co.uk/com.magicposernew" width="24" height="24" align="top" alt=""> [**Magic Poser**](PATCHES.md#magic-poser-commagicposernew) | 2 | `3.1` | [`com.magicposernew`](https://play.google.com/store/apps/details?id=com.magicposernew) |
 | 124 | <img src="https://publicmetadata.co.uk/net.mangatime.app" width="24" height="24" align="top" alt=""> [**MangaTime**](PATCHES.md#mangatime-netmangatimeapp) | 2 | `1.27.0`, `1.27.2` | [`net.mangatime.app`](https://play.google.com/store/apps/details?id=net.mangatime.app) |
-| 125 | <img src="https://publicmetadata.co.uk/app.margins.margins" width="24" height="24" align="top" alt=""> [**Margins**](PATCHES.md#margins-appmarginsmargins) | 1 | `2026.11.12` | [`app.margins.margins`](https://play.google.com/store/apps/details?id=app.margins.margins) |
+| 125 | <img src="https://publicmetadata.co.uk/app.margins.margins" width="24" height="24" align="top" alt=""> [**Margins**](PATCHES.md#margins-appmarginsmargins) | 2 | `2026.11.12` | [`app.margins.margins`](https://play.google.com/store/apps/details?id=app.margins.margins) |
 | 126 | <img src="https://publicmetadata.co.uk/com.azeravn.bulletjournal" width="24" height="24" align="top" alt=""> [**May: Beautiful…**](PATCHES.md#may-beautiful-bullet-journal-comazeravnbulletjournal "May: Beautiful Bullet Journal") | 1 | `1.0.216` | [`com.azeravn.bulletjourn…`](https://play.google.com/store/apps/details?id=com.azeravn.bulletjournal "com.azeravn.bulletjournal") |
 | 127 | <img src="https://publicmetadata.co.uk/net.mbc.shahid" width="24" height="24" align="top" alt=""> [**MBC Shahid**](PATCHES.md#mbc-shahid-netmbcshahid) | 7 | `8.13.1`, `8.14.0` | [`net.mbc.shahid`](https://play.google.com/store/apps/details?id=net.mbc.shahid) |
 | 128 | <img src="https://publicmetadata.co.uk/tv.medal.recorder" width="24" height="24" align="top" alt=""> [**Medal**](PATCHES.md#medal-tvmedalrecorder) | 2 | `7.7.2`, `7.8.0` | [`tv.medal.recorder`](https://play.google.com/store/apps/details?id=tv.medal.recorder) |

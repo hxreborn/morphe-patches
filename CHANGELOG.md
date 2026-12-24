@@ -1,3 +1,14 @@
+## [1.111.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.5...v1.111.0-dev.6) (2026-12-24)
+
+### Bug Fixes
+
+* **clever-tanken - GmsCore support:** open map without GmsCore location ([e9385bc](https://github.com/hxreborn/morphe-patches/commit/e9385bc21419d5a0839121b47633a71bd215d96f))
+
+### New Features
+
+* **Margins - Hide home cards:** remove book suggestions and club prompt ([f787fbc](https://github.com/hxreborn/morphe-patches/commit/f787fbc807ccf4364d781f18ef31f15397a5aafb))
+* **Proton Mail - M3E loading indicator:** replace loading spinners ([c669e5b](https://github.com/hxreborn/morphe-patches/commit/c669e5b23208d17e0f80e337c1c49cdd7b7ec6fb))
+
 ## [1.111.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.4...v1.111.0-dev.5) (2026-12-24)
 
 ### Bug Fixes

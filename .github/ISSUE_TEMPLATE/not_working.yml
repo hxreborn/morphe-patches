@@ -734,11 +734,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.111.0-dev.6"
         - "1.111.0-dev.5"
         - "1.111.0-dev.4"
         - "1.111.0-dev.3"
         - "1.111.0-dev.2"
-        - "1.111.0-dev.1"
         - "1.110.0"
         - "Older than these"
         # /generated
@@ -1360,6 +1360,7 @@ body:
         - "Magic Poser \u00b7 Unlock premium"
         - "MangaTime \u00b7 GmsCore support"
         - "MangaTime \u00b7 Unlock premium"
+        - "Margins \u00b7 Hide home cards"
         - "Margins \u00b7 Unlock member"
         - "May: Beautiful Bullet Journal \u00b7 Unlock premium"
         - "MBC Shahid \u00b7 Android TV support"
