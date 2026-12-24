@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.111.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**903 patches** across **259 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.111.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**912 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -947,6 +947,23 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## clever-tanken (de.mobilesoftwareag.clevertanken)
+
+<img src="https://publicmetadata.co.uk/de.mobilesoftwareag.clevertanken" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.5.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="clever-tanken-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/clevertanken/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Facebook and Netcheck from collecting usage and network data, and hides the Netcheck request and switch. |
+| <a id="clever-tanken-gmscore-support"></a>[**GmsCore support**](patches/src/main/kotlin/app/morphe/patches/clevertanken/misc/gms/GmsCoreSupportPatch.kt) | Shows the map and its price markers through GmsCore. Requires GmsCore to be installed. Price alerts keep using Google Play Services. |
+| <a id="clever-tanken-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/clevertanken/ads/RemoveAdsPatch.kt) | Removes ads from the station lists and news, sponsored pins from the map, the ad-free offer, recommended apps and rating requests. |
+
+---
+
 ## Clink (ltd.anti.clink)
 
 <img src="https://publicmetadata.co.uk/ltd.anti.clink" width="48" height="48" align="top" alt="">
@@ -1188,6 +1205,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="deepseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. |
 | <a id="deepseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
 | <a id="deepseek-swipe-up-to-start-a-new-chat"></a>**Swipe up to start a new chat** | Swipe up at the bottom of a chat to start a new one. |
+| <a id="deepseek-switch-between-saved-accounts"></a>**Switch between saved accounts** | Adds an Accounts page to the patches menu that keeps several accounts signed in and switches between them. Saved sign-ins are encrypted on this device. Each account keeps its own chats, custom instructions, greeting, wallpaper, assistant picture and emoji rain. Switching restarts the app. |
 | <a id="deepseek-text-math-and-search-defaults"></a>**Text, math and search defaults** | Adds rows in the Replies section to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one. |
 | <a id="deepseek-voice-input-timing-and-bitrate"></a>**Voice input timing and bitrate** | Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing. |
 
@@ -1305,6 +1323,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. |
 | <a id="dseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
 | <a id="dseek-swipe-up-to-start-a-new-chat"></a>**Swipe up to start a new chat** | Swipe up at the bottom of a chat to start a new one. |
+| <a id="dseek-switch-between-saved-accounts"></a>**Switch between saved accounts** | Adds an Accounts page to the patches menu that keeps several accounts signed in and switches between them. Saved sign-ins are encrypted on this device. Each account keeps its own chats, custom instructions, greeting, wallpaper, assistant picture and emoji rain. Switching restarts the app. |
 | <a id="dseek-text-math-and-search-defaults"></a>**Text, math and search defaults** | Adds rows in the Replies section to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one. |
 | <a id="dseek-voice-input-timing-and-bitrate"></a>**Voice input timing and bitrate** | Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing. |
 
@@ -2803,7 +2822,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="nextdoor-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/nextdoor/misc/tracking/DisableTrackingPatch.kt) | Stops Sentry error reporting and session replay, Datadog logs and traces, Firebase Analytics and Mapbox telemetry from collecting usage data. |
 | <a id="nextdoor-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="nextdoor-remove-sponsored-posts"></a>[**Remove sponsored posts**](patches/src/main/kotlin/app/morphe/patches/nextdoor/ads/RemoveSponsoredPostsPatch.kt) | Removes sponsored posts from the feed and For Sale ads from listings and search results. |
-| <a id="nextdoor-remove-utm-tracking-from-shared-links"></a>[**Remove utm tracking from shared links**](patches/src/main/kotlin/app/morphe/patches/nextdoor/misc/sharing/RemoveUtmFromSharedLinksPatch.kt) | Removes utm parameters from the links you share. |
+| <a id="nextdoor-sanitize-sharing-links"></a>[**Sanitize sharing links**](patches/src/main/kotlin/app/morphe/patches/nextdoor/misc/sharing/SanitizeSharingLinksPatch.kt) | Removes utm parameters, your account ID and the share ID from post and alert links. |
 
 ---
 
@@ -3685,6 +3704,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="public-remove-promotions"></a>[**Remove promotions**](patches/src/main/kotlin/app/morphe/patches/publicvideos/promotions/RemovePromotionsPatch.kt) | Removes advertiser banners under posts, the VIP package and advertising offers on the profile, and the pop-ups over bottom bar tabs. |
 | <a id="public-remove-screenshot-restriction"></a>[**Remove screenshot restriction**](patches/src/main/kotlin/app/morphe/patches/publicvideos/misc/screenshot/RemoveScreenshotRestrictionPatch.kt) | Allows screenshots and screen recording on every screen. |
 | <a id="public-remove-startup-animation"></a>[**Remove startup animation**](patches/src/main/kotlin/app/morphe/patches/publicvideos/misc/splash/RemoveStartupAnimationPatch.kt) | Opens the app without playing the animated logo on launch. |
+
+---
+
+## Punto (com.meloni.punto.app)
+
+<img src="https://publicmetadata.co.uk/com.meloni.punto.app" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="punto-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/punto/misc/premium/UnlockPremiumPatch.kt) | Removes ads, the premium card and the premium pop-up, puts Restore Purchases in place of the Rate row in Settings, and unlocks all colors and the Golden Theme. |
 
 ---
 
@@ -4733,6 +4767,22 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 ---
 
+## Weekly Calendar (net.brilliantseasons.weeklycalendar_notes)
+
+<img src="https://publicmetadata.co.uk/net.brilliantseasons.weeklycalendar_notes" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.31 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="weekly-calendar-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/weeklycalendar/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Firebase Sessions and Play Billing diagnostics from sending usage data. |
+| <a id="weekly-calendar-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/weeklycalendar/misc/premium/UnlockPremiumPatch.kt) | Unlocks all color categories, statuses and progress levels, event times, longer recurrences, search, sorting, app themes, 24-hour format, and note export and import. Removes the rating dialog and the Rate menu item. |
+
+---
+
 ## what3words (com.what3words.android)
 
 <img src="https://publicmetadata.co.uk/com.what3words.android" width="48" height="48" align="top" alt="">
@@ -4746,6 +4796,22 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 |---|---|
 | <a id="what3words-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/what3words/misc/premium/UnlockPremiumPatch.kt) | Unlocks Live Scan, photo import and navigation. Chat and Voice AI are not included. |
 | <a id="what3words-use-mapbox-map"></a>[**Use Mapbox map**](patches/src/main/kotlin/app/morphe/patches/what3words/misc/map/UseMapboxMapPatch.kt) | Draws the map with Mapbox instead of Google Maps. |
+
+---
+
+## Word Finder (com.uluza.wordmachine.android)
+
+<img src="https://publicmetadata.co.uk/com.uluza.wordmachine.android" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.4.1+fdc365c4 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="word-finder-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/wordmachine/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
+| <a id="word-finder-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/wordmachine/misc/ads/RemoveAdsPatch.kt) | Removes banner, full-screen and rewarded video ads, the ad consent form, Market offers, the Rate App entry and the review prompt. Start on the Ghost Mode page opens Ghost Mode for 15 minutes without a video. Restore Purchases replaces Market in the menu. |
 
 ---
 

@@ -1,3 +1,23 @@
+## [1.111.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.2...v1.111.0-dev.3) (2026-12-24)
+
+### Bug Fixes
+
+* **GmsCore support:** open map screens on phones without GmsCore ([21db797](https://github.com/hxreborn/morphe-patches/commit/21db797e930be8a1294bce40c11e420c8b41a334))
+* **Nextdoor - Sanitize sharing links:** remove account and share IDs ([3dee608](https://github.com/hxreborn/morphe-patches/commit/3dee6087182dad11e917c5462b88e7df3fc2fbaa))
+* **TradingView - Unlock chart features:** start replay at any chosen bar ([91a18e6](https://github.com/hxreborn/morphe-patches/commit/91a18e6f05fa6d698029d4301c8ffe9b82c24123))
+
+### New Features
+
+* **clever-tanken - Disable tracking:** block usage and network reports ([9988587](https://github.com/hxreborn/morphe-patches/commit/9988587e335732bf0331a1ccd62c8ac3152d32d0))
+* **clever-tanken - GmsCore support:** show map with price markers ([f6030a6](https://github.com/hxreborn/morphe-patches/commit/f6030a6e59c87d2763bc7a458cb74bcfa5fd02df))
+* **clever-tanken - Remove ads:** clear station lists and menu ([43ee19a](https://github.com/hxreborn/morphe-patches/commit/43ee19a06e636ac6ebca7bf07729706bafcbbd8a))
+* **DeepSeek:** switch between saved accounts ([4469806](https://github.com/hxreborn/morphe-patches/commit/44698062a472dada01954b65cf0c0ee4b6ba3d0c))
+* **Punto - Unlock premium:** remove ads and upgrade prompts ([6950d9f](https://github.com/hxreborn/morphe-patches/commit/6950d9f19891e1d827f2dfd7b191829f02516adb))
+* **Weekly Calendar - Disable tracking:** stop Firebase and billing logs ([8cfc973](https://github.com/hxreborn/morphe-patches/commit/8cfc97302691b501501594b36d092fe2d35f6709))
+* **Weekly Calendar - Unlock premium:** use search and note export ([2f57e08](https://github.com/hxreborn/morphe-patches/commit/2f57e08f7eb65ccf0b37598471bfea49ed748cba))
+* **Word Finder - Disable tracking:** stop Firebase data ([03eed63](https://github.com/hxreborn/morphe-patches/commit/03eed63149ed9a338591ffdc3703b735358a4c1c))
+* **Word Finder - Remove ads:** open Ghost Mode without video or offers ([54caddd](https://github.com/hxreborn/morphe-patches/commit/54caddd1cc5442f85f6cf66c80344cb08415384a))
+
 ## [1.111.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.1...v1.111.0-dev.2) (2026-12-23)
 
 ### Bug Fixes
