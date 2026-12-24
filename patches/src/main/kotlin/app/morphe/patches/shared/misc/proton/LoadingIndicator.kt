@@ -124,19 +124,27 @@ internal fun drawPullRefreshAsLoadingIndicator(
     val composerType = androidView.parameterTypes[ANDROID_VIEW_COMPOSER_PARAMETER].toString()
     bindLoadingIndicatorView(androidView, modifierCompanionOf(match), indicatorClass)
 
-    redirectToLoadingIndicator(content, progressCallIndex(match), "loadingIndicatorRefreshing", composerType, indicatorClass) { _ ->
-        """
-            const/4 v1, 0x1
-            const/4 v2, 0x0
-            invoke-static { v0, v1, v2 }, $indicatorClass->show(Ljava/lang/Object;ZF)V
-        """
-    }
+    drawProgressAsLoadingIndicator(content, progressCallIndex(match), "loadingIndicatorRefreshing", composerType, indicatorClass)
     redirectToLoadingIndicator(content, pullCallIndex(match), "loadingIndicatorPulling", composerType, indicatorClass) { target ->
         """
             ${loadPullProgress(target.parameterTypes.first().toString(), PULL_STATE_PARAMETER, "v1", "v2")}
             invoke-static { v0, v1 }, $indicatorClass->showProgress(Ljava/lang/Object;F)V
         """
     }
+}
+
+internal fun drawProgressAsLoadingIndicator(
+    caller: MutableMethod,
+    index: Int,
+    wrapperName: String,
+    composerType: String,
+    indicatorClass: String,
+) = redirectToLoadingIndicator(caller, index, wrapperName, composerType, indicatorClass) { _ ->
+    """
+        const/4 v1, 0x1
+        const/4 v2, 0x0
+        invoke-static { v0, v1, v2 }, $indicatorClass->show(Ljava/lang/Object;ZF)V
+    """
 }
 
 private fun redirectToLoadingIndicator(

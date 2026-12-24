@@ -22,6 +22,7 @@ import app.morphe.patches.shared.misc.proton.LOADING_INDICATOR_CLASS
 import app.morphe.patches.shared.misc.proton.SHOW_LOADING_INDICATOR
 import app.morphe.patches.shared.misc.proton.androidViewFingerprint
 import app.morphe.patches.shared.misc.proton.bindLoadingIndicatorView
+import app.morphe.patches.shared.misc.proton.drawProgressAsLoadingIndicator
 import app.morphe.patches.shared.misc.proton.markLoadingIndicatorPatched
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.proton.resizeLoadingIndicatorContainer
@@ -42,7 +43,7 @@ private const val INDICATOR_BOX_MODIFIER_REGISTER = 3
 @Suppress("unused")
 val loadingIndicatorPatch: Patch = patch(
     name = "M3E loading indicator",
-    description = "Shows the pull to refresh indicator as the Material 3 Expressive shape-morphing loading indicator.",
+    description = "Shows pull to refresh and loading spinners as the Material 3 Expressive shape-morphing loading indicator.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_MAIL)
     dependsOn(protonLoadingIndicatorExtensionPatch)
@@ -65,6 +66,20 @@ val loadingIndicatorPatch: Patch = patch(
         val androidView = androidViewFingerprint(modifierType, composerType, ANDROID_VIEW_PARAMETERS)
             .originalMethod
         bindLoadingIndicatorView(androidView, null, LOADING_INDICATOR_CLASS)
+
+        mapOf(
+            "loadingIndicatorProgress" to ProtonProgressFingerprint,
+            "loadingIndicatorCenteredProgress" to ProtonCenteredProgressFingerprint,
+        ).forEach { (wrapperName, fingerprint) ->
+            val match = fingerprint.match()
+            drawProgressAsLoadingIndicator(
+                match.method,
+                match.instructionMatches.last().index,
+                wrapperName,
+                composerType,
+                LOADING_INDICATOR_CLASS,
+            )
+        }
 
         PullToRefreshSpinnerFingerprint.method.addInstructions(
             0,
