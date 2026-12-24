@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.111.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**912 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.111.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**912 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -2821,7 +2821,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="nextdoor-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/nextdoor/misc/tracking/DisableTrackingPatch.kt) | Stops Sentry error reporting and session replay, Datadog logs and traces, Firebase Analytics and Mapbox telemetry from collecting usage data. |
 | <a id="nextdoor-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
-| <a id="nextdoor-remove-sponsored-posts"></a>[**Remove sponsored posts**](patches/src/main/kotlin/app/morphe/patches/nextdoor/ads/RemoveSponsoredPostsPatch.kt) | Removes sponsored posts from the feed and For Sale ads from listings and search results. |
+| <a id="nextdoor-remove-sponsored-posts"></a>[**Remove sponsored posts**](patches/src/main/kotlin/app/morphe/patches/nextdoor/ads/RemoveSponsoredPostsPatch.kt) | Removes sponsored posts from the feed, ads from post comments, and For Sale ads from listings and search results. |
 | <a id="nextdoor-sanitize-sharing-links"></a>[**Sanitize sharing links**](patches/src/main/kotlin/app/morphe/patches/nextdoor/misc/sharing/SanitizeSharingLinksPatch.kt) | Removes utm parameters, your account ID and the share ID from post and alert links. |
 
 ---
@@ -4870,13 +4870,13 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 1.8.12 | 2.0.10 |
+| 2.0.10 | 2.6.22 |
 | :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="xtream-player-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/xtreamplayer/misc/tracking/DisableTrackingPatch.kt) | Disables ML Kit usage reporting. |
-| <a id="xtream-player-full-android-auto-screen"></a>[**Full Android Auto screen**](patches/src/main/kotlin/app/morphe/patches/xtreamplayer/misc/androidauto/AndroidAutoSupportPatch.kt) | Shows full app in Android Auto while parked. Requires Android 15 or newer and Unknown sources in Android Auto developer settings. |
+| <a id="xtream-player-full-android-auto-screen"></a>[**Full Android Auto screen**](patches/src/main/kotlin/app/morphe/patches/xtreamplayer/misc/androidauto/AndroidAutoSupportPatch.kt) | Shows full app in Android Auto while parked. Requires Android 15 or newer and Unknown sources in Android Auto developer settings. Xtream's own driving screens, with Video in motion, show instead when Android records Google Play as the installer. Install as Play Store in Morphe Manager does not set that on Android 15 and 17. |
 | <a id="xtream-player-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/xtreamplayer/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium media features and visualizers. |
 
 ---

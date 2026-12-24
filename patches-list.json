@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.111.0-dev.4",
+  "version": "1.111.0-dev.5",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -10312,24 +10312,24 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.8.12",
-              "versionCodes": {
-                "ARM64_V8A": 614,
-                "ARMEABI_V7A": 614,
-                "X86_64": 614,
-                "X86": 614
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
               "version": "2.0.10",
               "versionCodes": {
                 "ARM64_V8A": 625,
                 "ARMEABI_V7A": 625,
                 "X86_64": 625,
                 "X86": 625
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "2.6.22",
+              "versionCodes": {
+                "ARM64_V8A": 864,
+                "ARMEABI_V7A": 864,
+                "X86_64": 864,
+                "X86": 864
               },
               "isExperimental": false,
               "minSdk": 28,
@@ -15869,7 +15869,7 @@
     },
     {
       "name": "Full Android Auto screen",
-      "description": "Shows full app in Android Auto while parked. Requires Android 15 or newer and Unknown sources in Android Auto developer settings.",
+      "description": "Shows full app in Android Auto while parked. Requires Android 15 or newer and Unknown sources in Android Auto developer settings. Xtream's own driving screens, with Video in motion, show instead when Android records Google Play as the installer. Install as Play Store in Morphe Manager does not set that on Android 15 and 17.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -15885,24 +15885,24 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.8.12",
-              "versionCodes": {
-                "ARM64_V8A": 614,
-                "ARMEABI_V7A": 614,
-                "X86_64": 614,
-                "X86": 614
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
               "version": "2.0.10",
               "versionCodes": {
                 "ARM64_V8A": 625,
                 "ARMEABI_V7A": 625,
                 "X86_64": 625,
                 "X86": 625
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "2.6.22",
+              "versionCodes": {
+                "ARM64_V8A": 864,
+                "ARMEABI_V7A": 864,
+                "X86_64": 864,
+                "X86": 864
               },
               "isExperimental": false,
               "minSdk": 28,
@@ -36735,7 +36735,7 @@
     },
     {
       "name": "Remove sponsored posts",
-      "description": "Removes sponsored posts from the feed and For Sale ads from listings and search results.",
+      "description": "Removes sponsored posts from the feed, ads from post comments, and For Sale ads from listings and search results.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -47192,7 +47192,7 @@
           "packageName": "com.myvitale.forus",
           "name": "ForusApp",
           "description": null,
-          "apkFileType": "APK",
+          "apkFileType": "APKS_REQUIRED",
           "appIconColor": "#0772BA",
           "signatures": null,
           "formFactor": "MOBILE",
@@ -51263,24 +51263,24 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.8.12",
-              "versionCodes": {
-                "ARM64_V8A": 614,
-                "ARMEABI_V7A": 614,
-                "X86_64": 614,
-                "X86": 614
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
               "version": "2.0.10",
               "versionCodes": {
                 "ARM64_V8A": 625,
                 "ARMEABI_V7A": 625,
                 "X86_64": 625,
                 "X86": 625
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "2.6.22",
+              "versionCodes": {
+                "ARM64_V8A": 864,
+                "ARMEABI_V7A": 864,
+                "X86_64": 864,
+                "X86": 864
               },
               "isExperimental": false,
               "minSdk": 28,

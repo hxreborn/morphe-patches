@@ -23,7 +23,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.111.0-dev.4](https://github.com/hxreborn/morphe-patches/releases/tag/v1.111.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**912 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.111.0-dev.5](https://github.com/hxreborn/morphe-patches/releases/tag/v1.111.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**912 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <!--
 ### Featured apps
@@ -46,7 +46,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>2&nbsp;new&nbsp;patches<br>4&nbsp;improved<br>9&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>2&nbsp;new&nbsp;patches<br>4&nbsp;improved<br>12&nbsp;fixed</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>7&nbsp;new&nbsp;patches<br>3&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>3&nbsp;new&nbsp;patches<br>8&nbsp;improved<br>3&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
@@ -319,7 +319,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 253 | <img src="https://publicmetadata.co.uk/com.jernung.writeit.android" width="24" height="24" align="top" alt=""> [**Write It! - Learn…**](PATCHES.md#write-it---learn-languages-comjernungwriteitandroid "Write It! - Learn Languages") | 2 | `2026.11.6`&nbsp;+1 | [`com.jernung.writeit.and…`](https://play.google.com/store/apps/details?id=com.jernung.writeit.android "com.jernung.writeit.android") |
 | 254 | <img src="https://publicmetadata.co.uk/com.lonelycatgames.Xplore" width="24" height="24" align="top" alt=""> [**X-plore File Manager**](PATCHES.md#x-plore-file-manager-comlonelycatgamesxplore) | 3 | `4.54.00` | [`com.lonelycatgames.Xplo…`](https://play.google.com/store/apps/details?id=com.lonelycatgames.Xplore "com.lonelycatgames.Xplore") |
 | 255 | <img src="https://publicmetadata.co.uk/com.taobao.idlefish" width="24" height="24" align="top" alt=""> [**Xianyu**](PATCHES.md#xianyu-comtaobaoidlefish) | 2 | `7.28.86.1`&nbsp;+1 | [`com.taobao.idlefish`](https://play.google.com/store/apps/details?id=com.taobao.idlefish) |
-| 256 | <img src="https://publicmetadata.co.uk/me.aap.fermatamod.dear.google.why.bingo2.rec" width="24" height="24" align="top" alt=""> [**Xtream Player**](PATCHES.md#xtream-player-meaapfermatamoddeargooglewhybingo2rec) | 3 | `1.8.12`, `2.0.10` | [`me.aap.fermatamod.dear.…`](https://play.google.com/store/apps/details?id=me.aap.fermatamod.dear.google.why.bingo2.rec "me.aap.fermatamod.dear.google.why.bingo2.rec") |
+| 256 | <img src="https://publicmetadata.co.uk/me.aap.fermatamod.dear.google.why.bingo2.rec" width="24" height="24" align="top" alt=""> [**Xtream Player**](PATCHES.md#xtream-player-meaapfermatamoddeargooglewhybingo2rec) | 3 | `2.0.10`, `2.6.22` | [`me.aap.fermatamod.dear.…`](https://play.google.com/store/apps/details?id=me.aap.fermatamod.dear.google.why.bingo2.rec "me.aap.fermatamod.dear.google.why.bingo2.rec") |
 | 257 | <img src="https://publicmetadata.co.uk/pl.neptis.yanosik.mobi.android" width="24" height="24" align="top" alt=""> [**Yanosik**](PATCHES.md#yanosik-plneptisyanosikmobiandroid) | 1 | `26.10.0` | [`pl.neptis.yanosik.mobi.…`](https://play.google.com/store/apps/details?id=pl.neptis.yanosik.mobi.android "pl.neptis.yanosik.mobi.android") |
 | 258 | <img src="https://publicmetadata.co.uk/com.yunyi.smartcamera" width="24" height="24" align="top" alt=""> [**Yi iot**](PATCHES.md#yi-iot-comyunyismartcamera) | 1 | `5.2.2_20261124`&nbsp;+1 | [`com.yunyi.smartcamera`](https://play.google.com/store/apps/details?id=com.yunyi.smartcamera) |
 | 259 | <img src="https://publicmetadata.co.uk/io.yuka.android" width="24" height="24" align="top" alt=""> [**Yuka**](PATCHES.md#yuka-ioyukaandroid) | 3 | `5.9.1` | [`io.yuka.android`](https://play.google.com/store/apps/details?id=io.yuka.android) |

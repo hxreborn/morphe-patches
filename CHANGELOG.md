@@ -1,3 +1,19 @@
+## [1.111.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.4...v1.111.0-dev.5) (2026-12-24)
+
+### Bug Fixes
+
+* **ForusApp - Unlock premium:** patch full app bundle ([cc2f7d9](https://github.com/hxreborn/morphe-patches/commit/cc2f7d9ffe02c5d786c4cb89b15fa99b394fab99))
+* **MovieBox - Unlock premium:** adapt to 24/12/2026 changes for 4K ([27f9b68](https://github.com/hxreborn/morphe-patches/commit/27f9b68a2214a69dfd48c4a222ea032d9ea68761))
+* **MovieBox - Unlock premium:** adapt to 24/12/2026 changes for accounts ([f9012ba](https://github.com/hxreborn/morphe-patches/commit/f9012ba2031b7112af06ae5cb72f06ee65ed78f7))
+* **MovieBox - Unlock premium:** adapt to 24/12/2026 film limit ([d45d329](https://github.com/hxreborn/morphe-patches/commit/d45d3290a2d6583d461337fd422fc704c987a35e))
+* **MovieBox TV - Fix quality selection:** adapt to 24/12/2026 film limit ([58b010b](https://github.com/hxreborn/morphe-patches/commit/58b010b88990d4e9a5cab29c70d45bbc5aa6cab6))
+* **MovieBox TV - Fix quality selection:** adapt to 24/12/2026 refusals ([f2c285b](https://github.com/hxreborn/morphe-patches/commit/f2c285bfda98d50708bbb3091cceac10610e6c66))
+* **Xtream Player - Full Android Auto screen:** support Video in motion ([eb28d51](https://github.com/hxreborn/morphe-patches/commit/eb28d51c7ab6f8d976049fdbc1172a5b3012375d))
+
+### New Features
+
+* **Nextdoor - Remove sponsored posts:** remove ads above comments ([59744dc](https://github.com/hxreborn/morphe-patches/commit/59744dcbd8b4786dfcf7d33c2381e2918b82166e))
+
 ## [1.111.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.3...v1.111.0-dev.4) (2026-12-24)
 
 ### Bug Fixes

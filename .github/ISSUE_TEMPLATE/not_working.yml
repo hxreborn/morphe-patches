@@ -699,8 +699,8 @@ body:
         - "Xianyu 7.28.86.1"
         - "Xianyu 7.29.52.2"
         - "Xianyu (another version, type it below)"
-        - "Xtream Player 1.8.12"
         - "Xtream Player 2.0.10"
+        - "Xtream Player 2.6.22"
         - "Xtream Player (another version, type it below)"
         - "Yanosik 26.10.0"
         - "Yanosik (another version, type it below)"
@@ -734,11 +734,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.111.0-dev.5"
         - "1.111.0-dev.4"
         - "1.111.0-dev.3"
         - "1.111.0-dev.2"
         - "1.111.0-dev.1"
-        - "1.110.0-dev.7"
         - "1.110.0"
         - "Older than these"
         # /generated
