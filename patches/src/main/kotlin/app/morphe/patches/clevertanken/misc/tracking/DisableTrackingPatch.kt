@@ -28,7 +28,8 @@ private val NETCHECK_BROADCAST_RECEIVERS = setOf(
 val disableTrackingPatch = patch(
     name = "Disable tracking",
     description = "Stops Firebase Analytics, Crashlytics, Facebook and Netcheck from collecting " +
-        "usage and network data, and hides the Netcheck request and switch.",
+        "usage and network data. Skips the consent screen without accepting anything, " +
+        "and hides the Netcheck request and switch.",
 ) {
     compatibleWith(AppCompatibilities.CLEVER_TANKEN)
 
@@ -46,6 +47,7 @@ val disableTrackingPatch = patch(
         NetcheckStartFingerprint.method.returnEarly()
         WasAskedForNetcheckFingerprint.method.returnEarly(true)
         ParticipatesInNetcheckFingerprint.method.returnEarly(false)
+        ShouldShowConsentFingerprint.method.returnEarly(false)
 
         NetcheckToggleFingerprint.match().let { match ->
             match.method.removeInstruction(match.instructionMatches.last().index)

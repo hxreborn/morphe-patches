@@ -47,6 +47,12 @@ internal object ParticipatesInNetcheckFingerprint : Fingerprint(
     returnType = "Z",
 )
 
+internal object ShouldShowConsentFingerprint : Fingerprint(
+    definingClass = "Lde/mobilesoftwareag/clevertanken/base/tools/ConsentExtension;",
+    name = "shouldShowConsentDialog",
+    returnType = "Z",
+)
+
 internal object NetcheckToggleFingerprint : Fingerprint(
     definingClass = "$SIDE_MENU_PACKAGE/SideMenuInfoComposableKt;",
     name = "SideMenuInfoComposable",
