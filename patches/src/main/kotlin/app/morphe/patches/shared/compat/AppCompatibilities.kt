@@ -2405,6 +2405,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val PUNTO = Compatibility(
+        name = "Punto",
+        packageName = "com.meloni.punto.app",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x2B63F4,
+        signatures = setOf(
+            "35aadd63b8ec3c333b0ab71828afdf279e115bda7524d5147eba30339292f104",
+        ),
+        targets = listOf(AppTarget(version = "8.1", versionCode = 53, minSdk = 24)),
+    )
+
     val PYDROID = Compatibility(
         name = "Pydroid 3",
         packageName = "ru.iiec.pydroid3",
