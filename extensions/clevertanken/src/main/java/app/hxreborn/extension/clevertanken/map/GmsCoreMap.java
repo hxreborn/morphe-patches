@@ -22,10 +22,12 @@ package app.hxreborn.extension.clevertanken.map;
 
 import java.io.File;
 
+import android.Manifest;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.os.Build;
 import android.util.Log;
 import android.view.Gravity;
 import android.widget.TextView;
@@ -61,6 +63,13 @@ public final class GmsCoreMap {
         return SERVICES_MISSING;
     }
 
+    public static boolean canShowPosition(Context gmsCoreContext, boolean requested) {
+        return requested && isGranted(gmsCoreContext, Manifest.permission.ACCESS_COARSE_LOCATION)
+                && isGranted(gmsCoreContext, Manifest.permission.ACCESS_FINE_LOCATION)
+                && (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+                        || isGranted(gmsCoreContext, Manifest.permission.ACCESS_BACKGROUND_LOCATION));
+    }
+
     public static void styleUnavailableMessage(TextView message) {
         int padding = Math.round(MESSAGE_PADDING_DP * message.getResources().getDisplayMetrics().density);
         message.setPadding(padding, padding, padding, padding);
@@ -68,6 +77,15 @@ public final class GmsCoreMap {
         message.setMinimumHeight(LARGER_THAN_ANY_SCREEN_PX);
         message.setGravity(Gravity.CENTER);
         message.setTextColor(Color.WHITE);
+    }
+
+    private static boolean isGranted(Context gmsCoreContext, String permission) {
+        if (gmsCoreContext.getPackageManager()
+            .checkPermission(permission, gmsCoreContext.getPackageName()) == PackageManager.PERMISSION_GRANTED) {
+            return true;
+        }
+        Log.w(LOG_TAG, "The map hides the position, GmsCore lacks " + permission);
+        return false;
     }
 
     private static String getArchitecture(ApplicationInfo application) {

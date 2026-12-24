@@ -31,6 +31,9 @@ private const val GMS_CORE_MAP = "Lapp/hxreborn/extension/clevertanken/map/GmsCo
 private const val GET_SERVICES_STATUS =
     "$GMS_CORE_MAP->getServicesStatus(Landroid/content/Context;Ljava/lang/String;)I"
 
+private const val CAN_SHOW_POSITION =
+    "$GMS_CORE_MAP->canShowPosition(Landroid/content/Context;Z)Z"
+
 private const val STYLE_UNAVAILABLE_MESSAGE =
     "$GMS_CORE_MAP->styleUnavailableMessage(Landroid/widget/TextView;)V"
 
@@ -44,7 +47,8 @@ private const val GMS_CORE_REQUIRED_MESSAGE =
 val gmsCoreSupportPatch = patch(
     name = "GmsCore support",
     description = "Shows the map and its price markers through GmsCore. Requires GmsCore for the device's " +
-        "architecture. Price alerts keep using Google Play Services.",
+        "architecture. The position dot also needs GmsCore to have precise location access all the time. " +
+        "Price alerts keep using Google Play Services.",
     default = true,
 ) {
     compatibleWith(AppCompatibilities.CLEVER_TANKEN)
@@ -80,6 +84,14 @@ val gmsCoreSupportPatch = patch(
                     goto :store_context
                 """,
                 ExternalLabel("store_context", match.method.getInstruction(storeContext.index)),
+            )
+            ShowPositionFingerprint.method.addInstructions(
+                0,
+                """
+                    sget-object t0, ${storeContext.fieldReference}
+                    invoke-static { t0, p1 }, $CAN_SHOW_POSITION
+                    move-result p1
+                """,
             )
         }
 

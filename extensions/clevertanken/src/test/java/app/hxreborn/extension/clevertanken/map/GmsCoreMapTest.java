@@ -21,10 +21,17 @@
 package app.hxreborn.extension.clevertanken.map;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
+import java.util.Arrays;
+
+import android.Manifest;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
+import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -36,6 +43,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
+import org.robolectric.annotation.Config;
 
 @RunWith(RobolectricTestRunner.class)
 public final class GmsCoreMapTest {
@@ -50,13 +58,26 @@ public final class GmsCoreMapTest {
         this.context.getApplicationInfo().nativeLibraryDir = "/data/app/host/lib/arm64";
     }
 
-    private void installGmsCore(String nativeLibraryDir) {
+    private void installGmsCore(String nativeLibraryDir, String... permissions) {
         PackageInfo gmsCore = new PackageInfo();
         gmsCore.packageName = GMS_CORE;
         gmsCore.applicationInfo = new ApplicationInfo();
         gmsCore.applicationInfo.packageName = GMS_CORE;
         gmsCore.applicationInfo.nativeLibraryDir = nativeLibraryDir;
+        gmsCore.requestedPermissions = permissions;
+        gmsCore.requestedPermissionsFlags = new int[permissions.length];
+        Arrays.fill(gmsCore.requestedPermissionsFlags, PackageInfo.REQUESTED_PERMISSION_GRANTED);
         Shadows.shadowOf(this.context.getPackageManager()).installPackage(gmsCore);
+    }
+
+    private Context gmsCoreWithPermissions(String... permissions) {
+        installGmsCore("/data/app/gmscore/lib/arm64", permissions);
+        return new ContextWrapper(this.context) {
+            @Override
+            public String getPackageName() {
+                return GMS_CORE;
+            }
+        };
     }
 
     @Test
@@ -76,6 +97,37 @@ public final class GmsCoreMapTest {
     @Test
     public void reportsMissingGmsCore() {
         assertEquals(1, GmsCoreMap.getServicesStatus(this.context, GMS_CORE));
+    }
+
+    @Test
+    public void showsPositionWhenGmsCoreMayAlwaysReadLocation() {
+        Context gmsCore = gmsCoreWithPermissions(Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_BACKGROUND_LOCATION);
+
+        assertTrue(GmsCoreMap.canShowPosition(gmsCore, true));
+        assertFalse(GmsCoreMap.canShowPosition(gmsCore, false));
+    }
+
+    @Test
+    public void hidesPositionWithoutGmsCoreLocationAccess() {
+        assertFalse(GmsCoreMap.canShowPosition(gmsCoreWithPermissions(), true));
+    }
+
+    @Test
+    public void hidesPositionWhenGmsCoreReadsLocationOnlyInUse() {
+        Context gmsCore = gmsCoreWithPermissions(Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.ACCESS_FINE_LOCATION);
+
+        assertFalse(GmsCoreMap.canShowPosition(gmsCore, true));
+    }
+
+    @Test
+    @Config(sdk = Build.VERSION_CODES.P)
+    public void needsNoBackgroundAccessBeforeAndroid10() {
+        Context gmsCore = gmsCoreWithPermissions(Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.ACCESS_FINE_LOCATION);
+
+        assertTrue(GmsCoreMap.canShowPosition(gmsCore, true));
     }
 
     @Test

@@ -41,3 +41,11 @@ internal object ShowMissingMapServicesFingerprint : Fingerprint(
     definingClass = BASE_MAP_FRAGMENT,
     name = "showNoGooglePlayServicesDialog",
 )
+
+internal object ShowPositionFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/gms/maps/GoogleMap;",
+    name = "setMyLocationEnabled",
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf("Z"),
+)
