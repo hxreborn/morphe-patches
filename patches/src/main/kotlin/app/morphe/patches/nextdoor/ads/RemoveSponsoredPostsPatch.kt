@@ -32,7 +32,7 @@ private fun Match.match(filter: InstructionFilter) = instructionMatches.single {
 @Suppress("unused")
 val removeSponsoredPostsPatch = patch(
     name = "Remove sponsored posts",
-    description = "Removes sponsored posts from the feed and For Sale ads from listings and search results.",
+    description = "Removes sponsored posts from the feed, ads from post comments, and For Sale ads from listings and search results.",
 ) {
     compatibleWith(AppCompatibilities.NEXTDOOR)
 
@@ -52,6 +52,23 @@ val removeSponsoredPostsPatch = patch(
                     ExternalLabel("return_without_rows", returnWithoutRows),
                 )
             }
+        }
+
+        val postConverter = CommentAdsConverterFingerprint.match()
+        postConverter.method.apply {
+            fun targetIndexOf(checkIndex: Int) =
+                getInstruction<BuilderOffsetInstruction>(checkIndex).target.location.index
+
+            val secondCheckIndex = postConverter.match(secondCommentAdsCheck).index
+            val withoutCommentAdsIndex = targetIndexOf(secondCheckIndex)
+            check(targetIndexOf(postConverter.match(firstCommentAdsCheck).index) == withoutCommentAdsIndex) {
+                "The comment ad checks do not share the branch without ads"
+            }
+            addInstructions(
+                secondCheckIndex + 1,
+                "goto/16 :without_comment_ads",
+                ExternalLabel("without_comment_ads", withoutCommentAdsIndex),
+            )
         }
 
         val gridRollup = ClassifiedGridRollupFingerprint.match()

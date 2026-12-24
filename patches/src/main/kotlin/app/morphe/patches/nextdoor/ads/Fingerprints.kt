@@ -13,7 +13,9 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val FEED_ITEM_TYPE_CLASS = "Lcom/nextdoor/feedmodel/NewsFeedRecyclerViewItemType;"
@@ -43,6 +45,18 @@ internal object AdsDataItemConverterFingerprint : Fingerprint(
     strings = listOf("Unexpected ad type in AdsDataItemConverter"),
     filters = feedItemTypeCheck("GAM_IS_LOADING", adPlaceholderTypeBranch) +
         feedItemTypeCheck("GAM_AD", adTypeBranch) + missingAdBranch,
+)
+
+internal val firstCommentAdsCheck = opcode(Opcode.IF_EQZ)
+internal val secondCommentAdsCheck = opcode(Opcode.IF_EQZ, location = MatchAfterImmediately())
+
+internal object CommentAdsConverterFingerprint : Fingerprint(
+    filters = listOf(
+        firstCommentAdsCheck,
+        secondCommentAdsCheck,
+        newInstance("Lcom/nextdoor/thirdparty/ad/Ad\$PostDetailViewPlaceholder;"),
+        string("promo_mock_pdv_comment_ad"),
+    ),
 )
 
 internal val gridAdWrapperConstructor = methodCall(
