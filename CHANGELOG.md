@@ -1,3 +1,9 @@
+## [1.112.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.2...v1.112.0-dev.3) (2026-12-25)
+
+### Bug Fixes
+
+* **MovieBox:** adapt to 25/12/2026 changes for 1080p and 4K ([1812d0c](https://github.com/hxreborn/morphe-patches/commit/1812d0c37b467444c7b67188a83ac0095f28ddaa))
+
 ## [1.112.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.1...v1.112.0-dev.2) (2026-12-25)
 
 ### New Features
