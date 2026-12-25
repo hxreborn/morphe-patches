@@ -41,6 +41,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowAccountManager;
+import org.robolectric.shadows.ShadowToast;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 36 },
@@ -54,7 +55,7 @@ public final class GoogleLoginChromeClientTest {
         Accounts.callback = null;
         Delivery.listener = null;
         GmsCoreSignIn.signIn(activity, "native-client", listener);
-        Assert.assertEquals("app.revanced", Accounts.accountType);
+        Assert.assertEquals("<account-type>", Accounts.accountType);
         Assert.assertEquals("audience:server:client_id:native-client", Accounts.tokenType);
         Assert.assertSame(activity, Accounts.activity);
         Bundle bundle = new Bundle();
@@ -97,6 +98,7 @@ public final class GoogleLoginChromeClientTest {
         Assert.assertSame(listener, Delivery.failureListener);
         Assert.assertEquals("cracked app blocked", Delivery.failureMessage);
         Assert.assertEquals(-1, Delivery.failureCode);
+        Assert.assertEquals("Google sign-in needs <microg-label>", ShadowToast.getTextOfLatestToast());
     }
 
     @Test
@@ -126,7 +128,7 @@ public final class GoogleLoginChromeClientTest {
                 return new AuthenticatorDescription[0];
             }
             return new AuthenticatorDescription[] {
-                    new AuthenticatorDescription("app.revanced", "app.revanced.android.gms", 0, 0, 0, 0) };
+                    new AuthenticatorDescription("<account-type>", "microg", 0, 0, 0, 0) };
         }
 
         @Implementation

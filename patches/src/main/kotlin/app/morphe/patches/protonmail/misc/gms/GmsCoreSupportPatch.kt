@@ -10,6 +10,7 @@ package app.morphe.patches.protonmail.misc.gms
 import app.morphe.patcher.patch.Patch
 import app.morphe.patches.protonmail.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.gms.MICROG_REQUIREMENT
 import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatchFor
 import app.morphe.patches.shared.misc.proton.MAIL_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.appliedPatchMarkerPatch
@@ -22,5 +23,5 @@ val gmsCoreSupportPatch: Patch = gmsCoreSupportPatchFor(
     AppCompatibilities.PROTON_MAIL,
     patchesSettingsPatch,
     gmsCoreSupportMarkerPatch,
-    description = "Receives push notifications through GmsCore. Requires GmsCore to be installed.",
+    description = "Receives push notifications through MicroG. $MICROG_REQUIREMENT",
 )

@@ -11,11 +11,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.gms.GMS_CORE_SIGN_IN_CLASS
+import app.morphe.patches.shared.misc.gms.MICROG_SIGN_IN_DESCRIPTION
 import app.morphe.patches.shared.misc.gms.bindGmsCoreSignInTypes
 import app.morphe.patches.shared.misc.gms.gmsCoreSpoofedSignaturePatch
+import app.morphe.patches.shared.misc.gms.microGSignInExtensionPatch
+import app.morphe.patches.shared.misc.gms.microGVersionOption
 import app.morphe.patches.shared.misc.gms.redirectGmsPackageToGmsCore
 import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
-import app.morphe.patches.shared.misc.extension.sharedGmsSignInExtensionPatch
 
 private const val REQUEST_PARAMS_CLASS =
     "Lio/flutter/plugins/googlesignin/GetCredentialRequestParams;"
@@ -23,11 +25,11 @@ private const val REQUEST_PARAMS_CLASS =
 @Suppress("unused")
 val gmsCoreSupportPatch = patch(
     name = "GmsCore support",
-    description = "Signs in through GmsCore instead of Google Play Services. " +
-        "Requires GmsCore to be installed.",
+    description = MICROG_SIGN_IN_DESCRIPTION,
 ) {
-    dependsOn(sharedGmsSignInExtensionPatch)
+    dependsOn(microGSignInExtensionPatch)
     compatibleWith(AppCompatibilities.ALL_IN_ONE_CALCULATOR)
+    microGVersionOption()
 
     dependsOn(removePairipVirtualizationPatch, gmsCoreSpoofedSignaturePatch)
 

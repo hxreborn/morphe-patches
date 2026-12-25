@@ -244,7 +244,7 @@
   <string name="hx_deepseek_reply_ready">Reply ready</string>
   <string name="hx_deepseek_reply_ready_channel">Finished replies</string>
   <string name="hx_patch_name_gmscore_support">GmsCore support</string>
-  <string name="hx_patch_description_gmscore_support">Opens DeepSeek on phones without Google Play Services and signs in with Google through GmsCore. Requires GmsCore to be installed.</string>
+  <string name="hx_patch_description_gmscore_support">Opens DeepSeek on phones without Google Play Services and signs in with Google through MicroG. Requires MicroG 7, or MicroG 8 if selected in the options.</string>
   <string name="hx_deepseek_section_accounts">Accounts</string>
   <string name="hx_patch_name_switch_between_saved_accounts">Switch between saved accounts</string>
   <string name="hx_patch_description_switch_between_saved_accounts">Changes account without signing out</string>

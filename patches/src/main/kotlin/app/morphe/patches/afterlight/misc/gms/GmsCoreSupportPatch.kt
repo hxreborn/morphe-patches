@@ -8,6 +8,7 @@
 package app.morphe.patches.afterlight.misc.gms
 
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.gms.MICROG_REQUIREMENT
 import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatchFor
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 
@@ -15,6 +16,6 @@ import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
     AppCompatibilities.AFTERLIGHT,
     removePairipProtectionPatch,
-    description = "Signs in through GmsCore instead of Google Play Services. " +
-        "Google Drive backup and restore of Fusions work only with this patch. Requires GmsCore to be installed.",
+    description = "Signs in through MicroG instead of Google Play Services. " +
+        "Google Drive backup and restore of Fusions work only with this patch. $MICROG_REQUIREMENT",
 )

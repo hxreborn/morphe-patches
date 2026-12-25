@@ -37,6 +37,10 @@ internal val sharedGmsSignInExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/shared-gms-sign-in.mpe")
 }
 
+internal val sharedMicroGExtensionPatch = patch {
+    extendWithLicensed("extensions/hxreborn/shared-microg.mpe")
+}
+
 internal val sharedInstalledCertificateExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/shared-installed-certificate.mpe")
 }

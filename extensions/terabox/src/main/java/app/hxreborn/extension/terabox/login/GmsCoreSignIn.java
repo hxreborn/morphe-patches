@@ -25,7 +25,6 @@ import java.io.IOException;
 import android.accounts.AccountManager;
 import android.accounts.AccountManagerCallback;
 import android.accounts.AccountManagerFuture;
-import android.accounts.AuthenticatorDescription;
 import android.accounts.AuthenticatorException;
 import android.accounts.OperationCanceledException;
 import android.app.Activity;
@@ -35,20 +34,17 @@ import android.webkit.WebView;
 import android.widget.Toast;
 import org.json.JSONObject;
 
+import app.hxreborn.extension.shared.gms.MicroG;
 import app.hxreborn.extension.terabox.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class GmsCoreSignIn {
-
-    private static final String ACCOUNT_TYPE = "app.revanced";
 
     private static final String SILENT_FAILURE_MESSAGE = "cracked app blocked";
 
     private static final int SILENT_FAILURE_CODE = -1;
 
     private static final String SIGN_IN_FAILED = "Google sign-in failed";
-
-    private static final String GMS_CORE_MISSING = "Google sign-in needs MicroG-RE";
 
     private GmsCoreSignIn() {
     }
@@ -57,28 +53,19 @@ public final class GmsCoreSignIn {
         if (activity == null || clientId == null || clientId.isEmpty() || listener == null) {
             return;
         }
-        if (!hasGmsCoreAuthenticator(activity)) {
-            Log.w(PatchSettings.LOG_TAG, "GmsCore authenticator is not installed");
-            failSignIn(activity, listener, GMS_CORE_MISSING);
+        if (!MicroG.isInstalled(activity)) {
+            Log.w(PatchSettings.LOG_TAG, MicroG.label() + " is not installed");
+            failSignIn(activity, listener, MicroG.signInRequirement());
             return;
         }
         try {
             AccountManager.get(activity)
-                .getAuthTokenByFeatures(ACCOUNT_TYPE, "audience:server:client_id:" + clientId, null, activity, null,
-                        null, new TokenCallback(activity, listener), null);
+                .getAuthTokenByFeatures(MicroG.accountType(), "audience:server:client_id:" + clientId, null, activity,
+                        null, null, new TokenCallback(activity, listener), null);
         } catch (RuntimeException ex) {
             Log.w(PatchSettings.LOG_TAG, "Cannot start GmsCore sign-in: " + ex.getClass().getSimpleName());
             failSignIn(activity, listener, SIGN_IN_FAILED);
         }
-    }
-
-    private static boolean hasGmsCoreAuthenticator(Activity activity) {
-        for (AuthenticatorDescription authenticator : AccountManager.get(activity).getAuthenticatorTypes()) {
-            if (ACCOUNT_TYPE.equals(authenticator.type)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     private static void failSignIn(Activity activity, Object listener, String message) {

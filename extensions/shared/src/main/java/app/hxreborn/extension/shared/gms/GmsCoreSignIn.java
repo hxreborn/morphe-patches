@@ -35,14 +35,13 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.util.Base64;
 import android.util.Log;
+import android.widget.Toast;
 import org.json.JSONObject;
 
 @SuppressWarnings("unused")
 public final class GmsCoreSignIn {
 
     private static final String TAG = "GmsCoreSignIn";
-
-    private static final String ACCOUNT_TYPE = "app.revanced";
 
     private static final char MARKER = '\u0001';
 
@@ -61,9 +60,15 @@ public final class GmsCoreSignIn {
             return;
         }
 
+        if (!MicroG.isInstalled(activity)) {
+            Toast.makeText(activity, MicroG.signInRequirement(), Toast.LENGTH_LONG).show();
+            fail(callback, "UNKNOWN", MicroG.label() + " is not installed");
+            return;
+        }
+
         AccountManager.get(activity)
-            .getAuthTokenByFeatures(ACCOUNT_TYPE, "audience:server:client_id:" + serverClientId, null, activity, null,
-                    null, new TokenCallback(callback), null);
+            .getAuthTokenByFeatures(MicroG.accountType(), "audience:server:client_id:" + serverClientId, null, activity,
+                    null, null, new TokenCallback(callback), null);
     }
 
     private static Class<?> successClass() throws ClassNotFoundException {

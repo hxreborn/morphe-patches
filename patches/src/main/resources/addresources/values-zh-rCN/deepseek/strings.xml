@@ -240,7 +240,7 @@
   <string name="hx_deepseek_reply_ready">回复已完成</string>
   <string name="hx_deepseek_reply_ready_channel">已完成的回复</string>
   <string name="hx_patch_name_gmscore_support">GmsCore 支持</string>
-  <string name="hx_patch_description_gmscore_support">没有 Google Play 服务的手机也能打开 DeepSeek，并通过 GmsCore 登录 Google 账号。需要安装 GmsCore</string>
+  <string name="hx_patch_description_gmscore_support">没有 Google Play 服务的手机也能打开 DeepSeek，并通过 MicroG 登录 Google 账号。需要安装 MicroG 7，若在选项中选择 MicroG 8 则需要 MicroG 8</string>
   <string name="hx_deepseek_section_accounts">账号</string>
   <string name="hx_patch_name_switch_between_saved_accounts">切换已保存的账号</string>
   <string name="hx_patch_description_switch_between_saved_accounts">切换账号时无需退出登录</string>
