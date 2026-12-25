@@ -224,8 +224,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private void addCountryRow(LinearLayout card) {
         this.rows.choiceRow(card, COUNTRY_ICON, CountryPicker.title(this.activity),
-                MenuStrings.text(this.activity, "hx_moviebox_content_country_description", "Titles and dubs to show"),
-                CountryPicker.name(this.activity, contentCountry()),
+                MenuStrings.text(this.activity, "hx_moviebox_region_description", "Country for titles and dubs"),
+                CountryPicker.nameWithFlag(this.activity, contentCountry()),
                 setting(COUNTRY_KEY, RestartPolicy.LIVE, this::contentCountry), this::showCountryPicker);
     }
 
@@ -239,8 +239,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             if (!isoCode.equals(saved) && this.country.save(isoCode)) {
                 refreshContent(this.scroll);
                 setting.changed();
-                Notices.show(MenuStrings.text(this.activity, "hx_moviebox_content_country_refresh",
-                        "Pull down on Home to refresh"));
+                Notices.show(
+                        MenuStrings.text(this.activity, "hx_moviebox_region_refresh", "Pull down on Home to refresh"));
             }
         });
     }

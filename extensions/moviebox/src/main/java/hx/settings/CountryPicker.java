@@ -52,6 +52,12 @@ final class CountryPicker implements TextWatcher {
 
     private static final String DIALOG_CHOICE_LAYOUT = "select_dialog_singlechoice_material";
 
+    private static final String AUTOMATIC_SYMBOL = "\uD83C\uDF10";
+
+    private static final String FLAG_GAP = "  ";
+
+    private static final int REGIONAL_INDICATOR_A = 0x1F1E6;
+
     private static final float SCREEN_HEIGHT_SHARE = 0.75f;
 
     private static final int FIELD_INSET_DP = 24;
@@ -98,12 +104,27 @@ final class CountryPicker implements TextWatcher {
     }
 
     static String title(Activity activity) {
-        return MenuStrings.text(activity, "hx_moviebox_content_country", "Content country");
+        return MenuStrings.text(activity, "hx_moviebox_region", "Region");
     }
 
-    static String name(Activity activity, String isoCode) {
-        return isoCode.isEmpty() ? MenuStrings.text(activity, "hx_moviebox_content_country_automatic", "Automatic")
+    static String nameWithFlag(Activity activity, String isoCode) {
+        return flag(isoCode) + FLAG_GAP + name(activity, isoCode);
+    }
+
+    private static String name(Activity activity, String isoCode) {
+        return isoCode.isEmpty() ? MenuStrings.text(activity, "hx_moviebox_region_automatic", "Automatic")
                 : new Locale("", isoCode).getDisplayCountry();
+    }
+
+    private static String flag(String isoCode) {
+        if (isoCode.isEmpty()) {
+            return AUTOMATIC_SYMBOL;
+        }
+        StringBuilder indicators = new StringBuilder();
+        for (char letter : isoCode.toCharArray()) {
+            indicators.appendCodePoint(REGIONAL_INDICATOR_A + letter - 'A');
+        }
+        return indicators.toString();
     }
 
     void show(CountryListener listener) {
@@ -141,7 +162,7 @@ final class CountryPicker implements TextWatcher {
 
     private LinearLayout content() {
         EditText search = new EditText(this.activity);
-        String hint = MenuStrings.text(this.activity, "hx_moviebox_content_country_search", "Search countries");
+        String hint = MenuStrings.text(this.activity, "hx_moviebox_region_search", "Search countries");
         search.setHint(hint);
         search.setSingleLine(true);
         search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
@@ -176,7 +197,7 @@ final class CountryPicker implements TextWatcher {
             String name = this.namesByCode.get(code);
             if (name.toLowerCase(Locale.getDefault()).contains(wanted)) {
                 this.shownCodes.add(code);
-                this.adapter.add(name);
+                this.adapter.add(nameWithFlag(this.activity, code));
             }
         }
         this.adapter.notifyDataSetChanged();

@@ -70,8 +70,11 @@ public final class CountryPickerTest {
 
     @Test
     public void listsAutomaticFirstAndTicksTheSavedCountry() {
-        Assertions.assertThat(names()).startsWith("Automatic", "Afghanistan").contains("India");
-        Assertions.assertThat(this.list.getItemAtPosition(this.list.getCheckedItemPosition())).isEqualTo("India");
+        Assertions.assertThat(names())
+            .startsWith("\uD83C\uDF10  Automatic", "\uD83C\uDDE6\uD83C\uDDEB  Afghanistan")
+            .contains("\uD83C\uDDEE\uD83C\uDDF3  India");
+        Assertions.assertThat(this.list.getItemAtPosition(this.list.getCheckedItemPosition()))
+            .isEqualTo("\uD83C\uDDEE\uD83C\uDDF3  India");
     }
 
     @Test
@@ -81,7 +84,7 @@ public final class CountryPickerTest {
         this.list.performItemClick(null, 0, 0);
 
         // then
-        Assertions.assertThat(names()).containsExactly("Indonesia");
+        Assertions.assertThat(names()).containsExactly("\uD83C\uDDEE\uD83C\uDDE9  Indonesia");
         Assertions.assertThat(this.chosen).containsExactly("ID");
         Assertions.assertThat(this.dialog.isShowing()).isFalse();
     }

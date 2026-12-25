@@ -22,9 +22,9 @@
   <string name="hx_moviebox_banner_row">Banner</string>
   <string name="hx_moviebox_untitled_row">Untitled row</string>
   <string name="hx_moviebox_content_section">Content</string>
-  <string name="hx_moviebox_content_country">Content country</string>
-  <string name="hx_moviebox_content_country_description">Titles and dubs to show</string>
-  <string name="hx_moviebox_content_country_automatic">Automatic</string>
-  <string name="hx_moviebox_content_country_search">Search countries</string>
-  <string name="hx_moviebox_content_country_refresh">Pull down on Home to refresh</string>
+  <string name="hx_moviebox_region">Region</string>
+  <string name="hx_moviebox_region_description">Country for titles and dubs</string>
+  <string name="hx_moviebox_region_automatic">Automatic</string>
+  <string name="hx_moviebox_region_search">Search countries</string>
+  <string name="hx_moviebox_region_refresh">Pull down on Home to refresh</string>
 </resources>
