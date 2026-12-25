@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T17:57:26",
-  "description": "## [1.112.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.4...v1.112.0-dev.5) (2026-12-25)\n\n### Bug Fixes\n\n* **GmsCore support:** register for notifications after MicroG reinstall ([6f51f94](https://github.com/hxreborn/morphe-patches/commit/6f51f94d3eb9c498200e6021411e554eb337b606))\n\n### New Features\n\n* **GmsCore support:** show which MicroG version to install ([bf86e72](https://github.com/hxreborn/morphe-patches/commit/bf86e7297ec72dd4caa89672cf8e797f0ade4b57))\n* **Ultimate Guitar - Fix silent audio:** play strumming after pauses ([45b871a](https://github.com/hxreborn/morphe-patches/commit/45b871aaadb0350a58f177b296753eca28676a15))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.112.0-dev.5/patches-1.112.0-dev.5.mpp",
+  "created_at": "2026-12-25T22:48:35",
+  "description": "## [1.112.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.5...v1.112.0-dev.6) (2026-12-25)\n\n### Bug Fixes\n\n* **MovieBox TV - Fix quality selection:** select quality by touch ([837fc5a](https://github.com/hxreborn/morphe-patches/commit/837fc5ace1f928f07dc6971cb2e2ca2215b4fd26))\n\n### New Features\n\n* **Duolingo - Linear lesson progress:** show real progress in the lesson bar ([f19fc0e](https://github.com/hxreborn/morphe-patches/commit/f19fc0e278ee2a95895cdfdcb4ca031e9cbf1850))\n* **MovieBox TV - Fix region selection:** show the chosen region ([d55d88f](https://github.com/hxreborn/morphe-patches/commit/d55d88f3be8cd4bded03025717da62fc1bf64385))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.112.0-dev.6/patches-1.112.0-dev.6.mpp",
   "signature_download_url": "",
-  "version": "1.112.0-dev.5"
+  "version": "1.112.0-dev.6"
 }
