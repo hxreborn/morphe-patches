@@ -1,3 +1,9 @@
+## [1.112.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.6...v1.112.0-dev.7) (2026-12-25)
+
+### New Features
+
+* **MovieBox:** choose content region from a list with flags ([f8d4ddc](https://github.com/hxreborn/morphe-patches/commit/f8d4ddcbaf12118cd28e1499be041c25f3d7011d))
+
 ## [1.112.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.5...v1.112.0-dev.6) (2026-12-25)
 
 ### Bug Fixes
