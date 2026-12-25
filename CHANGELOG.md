@@ -1,3 +1,13 @@
+## [1.112.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.3...v1.112.0-dev.4) (2026-12-25)
+
+### Bug Fixes
+
+* **MovieBox:** request website files like the site player ([f22c3ba](https://github.com/hxreborn/morphe-patches/commit/f22c3ba8fc428899157402c62d6a4d5685939d5c))
+
+### New Features
+
+* **MovieBox:** get new website headers without repatching ([a4c0c66](https://github.com/hxreborn/morphe-patches/commit/a4c0c665e07209e5b3410886450b4e9701540366))
+
 ## [1.112.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.2...v1.112.0-dev.3) (2026-12-25)
 
 ### Bug Fixes
