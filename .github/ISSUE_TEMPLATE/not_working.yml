@@ -734,11 +734,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.112.0-dev.6"
         - "1.112.0-dev.5"
         - "1.112.0-dev.4"
         - "1.112.0-dev.3"
         - "1.112.0-dev.2"
-        - "1.112.0-dev.1"
         - "1.111.0"
         - "Older than these"
         # /generated
@@ -1148,6 +1148,7 @@ body:
         - "Duolingo \u00b7 Disable dynamic app icon"
         - "Duolingo \u00b7 Disable tracking"
         - "Duolingo \u00b7 Enable debug mode"
+        - "Duolingo \u00b7 Linear lesson progress"
         - "Duolingo \u00b7 Prevent screenshot detection"
         - "Duolingo \u00b7 Skip collected puzzle pieces"
         - "Duolingo \u00b7 Skip lesson widget promos"
@@ -1386,6 +1387,7 @@ body:
         - "MovieBox TV \u00b7 Custom skip length"
         - "MovieBox TV \u00b7 Disable update prompts"
         - "MovieBox TV \u00b7 Fix quality selection"
+        - "MovieBox TV \u00b7 Fix region selection"
         - "MovieBox TV \u00b7 Prefer highest resolution"
         - "MovieBox TV \u00b7 Remove ads"
         - "MovieBox TV \u00b7 Unlock premium"

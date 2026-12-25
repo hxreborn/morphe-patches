@@ -23,7 +23,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.112.0-dev.5](https://github.com/hxreborn/morphe-patches/releases/tag/v1.112.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**916 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.112.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.112.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**918 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <!--
 ### Featured apps
@@ -52,8 +52,8 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 </tr>
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>2&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>4&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-mail-chprotonmailandroid"><img src="https://publicmetadata.co.uk/ch.protonmail.android" width="40" height="40" align="top" alt=""><br>Proton Mail</a><br><sub>3&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>1&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>2&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>2&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#duolingo-comduolingo"><img src="https://publicmetadata.co.uk/com.duolingo" width="40" height="40" align="top" alt=""><br>Duolingo</a><br><sub>3&nbsp;new&nbsp;patches<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-tv-comcommunitymboxtv"><img src="https://publicmetadata.co.uk/com.community.mbox.tv" width="40" height="40" align="top" alt=""><br>MovieBox TV</a><br><sub>1&nbsp;new&nbsp;patch<br>5&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 </table>
 
@@ -133,7 +133,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 67 | <img src="https://publicmetadata.co.uk/flar2.devcheck" width="24" height="24" align="top" alt=""> [**DevCheck**](PATCHES.md#devcheck-flar2devcheck) | 2 | `6.63`, `6.68` | [`flar2.devcheck`](https://play.google.com/store/apps/details?id=flar2.devcheck) |
 | 68 | <img src="https://publicmetadata.co.uk/io.github.dokuendev.dokuenreader" width="24" height="24" align="top" alt=""> [**Dokuen Japanese…**](PATCHES.md#dokuen-japanese-reader-iogithubdokuendevdokuenreader "Dokuen Japanese Reader") | 1 | `1.11.0`, `1.10.1` | [`io.github.dokuendev.dok…`](https://play.google.com/store/apps/details?id=io.github.dokuendev.dokuenreader "io.github.dokuendev.dokuenreader") |
 | 69 | <img src="https://publicmetadata.co.uk/com.deepseek.chat.nov" width="24" height="24" align="top" alt=""> [**DSeek**](PATCHES.md#dseek-comdeepseekchatnov) | 40 | `2.10.4` | [`com.deepseek.chat.nov`](https://play.google.com/store/apps/details?id=com.deepseek.chat.nov) |
-| 70 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="top" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 9 | `6.108.3`, `6.109.5` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
+| 70 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="top" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 10 | `6.108.3`, `6.109.5` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
 | 71 | <img src="https://publicmetadata.co.uk/com.gstarmc.android" width="24" height="24" align="top" alt=""> [**DWG FastView**](PATCHES.md#dwg-fastview-comgstarmcandroid) | 3 | `5.20.0`, `5.21.0` | [`com.gstarmc.android`](https://play.google.com/store/apps/details?id=com.gstarmc.android) |
 | 72 | <img src="https://publicmetadata.co.uk/com.aaltostudio.sa.buds.android" width="24" height="24" align="top" alt=""> [**Earbuds for Galaxy…**](PATCHES.md#earbuds-for-galaxy-buds-comaaltostudiosabudsandroid "Earbuds for Galaxy Buds") | 2 | `experimental 1.…` | [`com.aaltostudio.sa.buds…`](https://play.google.com/store/apps/details?id=com.aaltostudio.sa.buds.android "com.aaltostudio.sa.buds.android") |
 | 73 | <img src="https://publicmetadata.co.uk/com.hapibits.soundlift" width="24" height="24" align="top" alt=""> [**Echo Equalizer**](PATCHES.md#echo-equalizer-comhapibitssoundlift) | 1 | `10.3`, `10.4` | [`com.hapibits.soundlift`](https://play.google.com/store/apps/details?id=com.hapibits.soundlift) |
@@ -199,7 +199,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 133 | <img src="https://publicmetadata.co.uk/com.flyersoft.moonreader" width="24" height="24" align="top" alt=""> [**Moon+ Reader**](PATCHES.md#moon-reader-comflyersoftmoonreader) | 3 | `10.7`, `10.8` | [`com.flyersoft.moonreader`](https://play.google.com/store/apps/details?id=com.flyersoft.moonreader) |
 | 134 | <img src="https://publicmetadata.co.uk/com.rabpaulo.motu" width="24" height="24" align="top" alt=""> [**Motu**](PATCHES.md#motu-comrabpaulomotu) | 1 | `1.3.6` | [`com.rabpaulo.motu`](https://play.google.com/store/apps/details?id=com.rabpaulo.motu) |
 | 135 | <img src="https://publicmetadata.co.uk/com.community.oneroom" width="24" height="24" align="top" alt=""> [**MovieBox**](PATCHES.md#moviebox-comcommunityoneroom) | 11 | `4.0.03.1020.03` | [`com.community.oneroom`](https://play.google.com/store/apps/details?id=com.community.oneroom) |
-| 136 | <img src="https://publicmetadata.co.uk/com.community.mbox.tv" width="24" height="24" align="top" alt=""> [**MovieBox TV**](PATCHES.md#moviebox-tv-comcommunitymboxtv) | 6 | `1.2.4.1214.03`&nbsp;+1 | [`com.community.mbox.tv`](https://play.google.com/store/apps/details?id=com.community.mbox.tv) |
+| 136 | <img src="https://publicmetadata.co.uk/com.community.mbox.tv" width="24" height="24" align="top" alt=""> [**MovieBox TV**](PATCHES.md#moviebox-tv-comcommunitymboxtv) | 7 | `1.2.4.1214.03`&nbsp;+1 | [`com.community.mbox.tv`](https://play.google.com/store/apps/details?id=com.community.mbox.tv) |
 | 137 | <img src="https://publicmetadata.co.uk/com.musclewiki.macro" width="24" height="24" align="top" alt=""> [**MuscleWiki**](PATCHES.md#musclewiki-commusclewikimacro) | 4 | `3.2.7`, `3.2.8` | [`com.musclewiki.macro`](https://play.google.com/store/apps/details?id=com.musclewiki.macro) |
 | 138 | <img src="https://publicmetadata.co.uk/in.krosbits.musicolet" width="24" height="24" align="top" alt=""> [**Musicolet**](PATCHES.md#musicolet-inkrosbitsmusicolet) | 1 | `6.14.1 build540` | [`in.krosbits.musicolet`](https://play.google.com/store/apps/details?id=in.krosbits.musicolet) |
 | 139 | <img src="https://publicmetadata.co.uk/com.musixmatch.android.lyrify" width="24" height="24" align="top" alt=""> [**Musixmatch**](PATCHES.md#musixmatch-commusixmatchandroidlyrify) | 1 | `8.5.0` | [`com.musixmatch.android.…`](https://play.google.com/store/apps/details?id=com.musixmatch.android.lyrify "com.musixmatch.android.lyrify") |

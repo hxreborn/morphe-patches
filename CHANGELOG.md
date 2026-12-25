@@ -1,3 +1,14 @@
+## [1.112.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.5...v1.112.0-dev.6) (2026-12-25)
+
+### Bug Fixes
+
+* **MovieBox TV - Fix quality selection:** select quality by touch ([837fc5a](https://github.com/hxreborn/morphe-patches/commit/837fc5ace1f928f07dc6971cb2e2ca2215b4fd26))
+
+### New Features
+
+* **Duolingo - Linear lesson progress:** show real progress in the lesson bar ([f19fc0e](https://github.com/hxreborn/morphe-patches/commit/f19fc0e278ee2a95895cdfdcb4ca031e9cbf1850))
+* **MovieBox TV - Fix region selection:** show the chosen region ([d55d88f](https://github.com/hxreborn/morphe-patches/commit/d55d88f3be8cd4bded03025717da62fc1bf64385))
+
 ## [1.112.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.4...v1.112.0-dev.5) (2026-12-25)
 
 ### Bug Fixes
