@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T23:04:25",
-  "description": "## [1.112.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.6...v1.112.0-dev.7) (2026-12-25)\n\n### New Features\n\n* **MovieBox:** choose content region from a list with flags ([f8d4ddc](https://github.com/hxreborn/morphe-patches/commit/f8d4ddcbaf12118cd28e1499be041c25f3d7011d))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.112.0-dev.7/patches-1.112.0-dev.7.mpp",
+  "created_at": "2026-12-25T23:24:02",
+  "description": "## [1.112.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.7...v1.112.0-dev.8) (2026-12-25)\n\n### Bug Fixes\n\n* **MovieBox:** restart after choosing a region ([540238f](https://github.com/hxreborn/morphe-patches/commit/540238fab0841cc4d5a82b35d34561658dff2681))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.112.0-dev.8/patches-1.112.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "1.112.0-dev.7"
+  "version": "1.112.0-dev.8"
 }
