@@ -1,3 +1,14 @@
+## [1.112.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.4...v1.112.0-dev.5) (2026-12-25)
+
+### Bug Fixes
+
+* **GmsCore support:** register for notifications after MicroG reinstall ([6f51f94](https://github.com/hxreborn/morphe-patches/commit/6f51f94d3eb9c498200e6021411e554eb337b606))
+
+### New Features
+
+* **GmsCore support:** show which MicroG version to install ([bf86e72](https://github.com/hxreborn/morphe-patches/commit/bf86e7297ec72dd4caa89672cf8e797f0ade4b57))
+* **Ultimate Guitar - Fix silent audio:** play strumming after pauses ([45b871a](https://github.com/hxreborn/morphe-patches/commit/45b871aaadb0350a58f177b296753eca28676a15))
+
 ## [1.112.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.3...v1.112.0-dev.4) (2026-12-25)
 
 ### Bug Fixes

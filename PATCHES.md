@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.112.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**915 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.112.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**916 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -4429,6 +4429,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="ultimate-guitar-disable-ad-sdks"></a>[**Disable ad SDKs**](patches/src/main/kotlin/app/morphe/patches/ultimateguitar/misc/ads/DisableAdSdksPatch.kt) | Stops AdMob, AppLovin, Unity Ads, Vungle and Facebook Audience Network from starting with the app. |
+| <a id="ultimate-guitar-fix-silent-audio"></a>[**Fix silent audio**](patches/src/main/kotlin/app/morphe/patches/ultimateguitar/misc/fix/audio/FixSilentAudioPatch.kt) | Keeps strumming patterns audible after a long pause on phones where they go silent until the app is restarted. |
 | <a id="ultimate-guitar-gmscore-support"></a>**GmsCore support** | Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.<br><sub>Options: MicroG version</sub> |
 | <a id="ultimate-guitar-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/ultimateguitar/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro, Sing and Practice features and removes ads. Paid course lessons and Songbooks are not unlocked. |
 

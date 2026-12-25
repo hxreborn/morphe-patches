@@ -23,7 +23,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.112.0-dev.4](https://github.com/hxreborn/morphe-patches/releases/tag/v1.112.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**915 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.112.0-dev.5](https://github.com/hxreborn/morphe-patches/releases/tag/v1.112.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**916 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <!--
 ### Featured apps
@@ -295,7 +295,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 229 | <img src="https://publicmetadata.co.uk/com.droid27.transparentclockweather" width="24" height="24" align="top" alt=""> [**Transparent clock…**](PATCHES.md#transparent-clock--weather-comdroid27transparentclockweather "Transparent clock &amp; weather") | 2 | `9.19.0` | [`com.droid27.transparent…`](https://play.google.com/store/apps/details?id=com.droid27.transparentclockweather "com.droid27.transparentclockweather") |
 | 230 | <img src="https://publicmetadata.co.uk/com.tunneldoom.http" width="24" height="24" align="top" alt=""> [**TunnelDOOM VPN**](PATCHES.md#tunneldoom-vpn-comtunneldoomhttp) | 2 | `4.3.5` | [`com.tunneldoom.http`](https://play.google.com/store/apps/details?id=com.tunneldoom.http) |
 | 231 | <img src="https://publicmetadata.co.uk/com.youdao.hindict" width="24" height="24" align="top" alt=""> [**U Dictionary**](PATCHES.md#u-dictionary-comyoudaohindict) | 2 | `6.7.7` | [`com.youdao.hindict`](https://play.google.com/store/apps/details?id=com.youdao.hindict) |
-| 232 | <img src="https://publicmetadata.co.uk/com.ultimateguitar.tabs" width="24" height="24" align="top" alt=""> [**Ultimate Guitar**](PATCHES.md#ultimate-guitar-comultimateguitartabs) | 3 | `7.3.38` | [`com.ultimateguitar.tabs`](https://play.google.com/store/apps/details?id=com.ultimateguitar.tabs) |
+| 232 | <img src="https://publicmetadata.co.uk/com.ultimateguitar.tabs" width="24" height="24" align="top" alt=""> [**Ultimate Guitar**](PATCHES.md#ultimate-guitar-comultimateguitartabs) | 4 | `7.3.38` | [`com.ultimateguitar.tabs`](https://play.google.com/store/apps/details?id=com.ultimateguitar.tabs) |
 | 233 | <img src="https://publicmetadata.co.uk/com.dynanic.ultimea" width="24" height="24" align="top" alt=""> [**ULTIMEA**](PATCHES.md#ultimea-comdynanicultimea) | 9 | `1.4.4`, `1.4.5` | [`com.dynanic.ultimea`](https://play.google.com/store/apps/details?id=com.dynanic.ultimea) |
 | 234 | <img src="https://publicmetadata.co.uk/com.ufoneselfcare" width="24" height="24" align="top" alt=""> [**UPTCL**](PATCHES.md#uptcl-comufoneselfcare) | 5 | `11.0.41` | [`com.ufoneselfcare`](https://play.google.com/store/apps/details?id=com.ufoneselfcare) |
 | 235 | <img src="https://publicmetadata.co.uk/vpn.usa_tap2free" width="24" height="24" align="top" alt=""> [**USA VPN**](PATCHES.md#usa-vpn-vpnusa_tap2free) | 1 | `1.176` | [`vpn.usa_tap2free`](https://play.google.com/store/apps/details?id=vpn.usa_tap2free) |

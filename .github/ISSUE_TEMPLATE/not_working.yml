@@ -734,11 +734,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.112.0-dev.5"
         - "1.112.0-dev.4"
         - "1.112.0-dev.3"
         - "1.112.0-dev.2"
         - "1.112.0-dev.1"
-        - "1.111.0-dev.6"
         - "1.111.0"
         - "Older than these"
         # /generated
@@ -1961,6 +1961,7 @@ body:
         - "U Dictionary \u00b7 Disable tracking"
         - "U Dictionary \u00b7 Unlock premium"
         - "Ultimate Guitar \u00b7 Disable ad SDKs"
+        - "Ultimate Guitar \u00b7 Fix silent audio"
         - "Ultimate Guitar \u00b7 GmsCore support"
         - "Ultimate Guitar \u00b7 Unlock premium"
         - "ULTIMEA \u00b7 Accent color"
