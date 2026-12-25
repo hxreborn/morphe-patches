@@ -41,6 +41,11 @@ internal val sharedMicroGExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/shared-microg.mpe")
 }
 
+internal val sharedMicroGStartupExtensionPatch = patch {
+    dependsOn(sharedMicroGExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/shared-microg-startup.mpe")
+}
+
 internal val sharedInstalledCertificateExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/shared-installed-certificate.mpe")
 }

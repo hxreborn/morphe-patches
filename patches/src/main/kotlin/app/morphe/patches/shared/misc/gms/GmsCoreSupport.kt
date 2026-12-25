@@ -22,20 +22,25 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.analytics.putApplicationMetaData
 import app.morphe.patches.shared.misc.extension.sharedGmsSignInExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedMicroGExtensionPatch
+import app.morphe.patches.shared.misc.extension.sharedMicroGStartupExtensionPatch
 import app.morphe.patches.shared.misc.manifest.queryPackage
 import app.morphe.patches.shared.misc.signature.digest
 import app.morphe.patches.shared.misc.signature.replaceString
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.patches.shared.misc.smali.toJavaClassName
+import app.morphe.util.adoptChild
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Document
+import org.w3c.dom.Element
 
 internal const val GMS_CORE_SIGN_IN_CLASS = "Lapp/hxreborn/extension/shared/gms/GmsCoreSignIn;"
 
 private const val MICROG_CLASS = "Lapp/hxreborn/extension/shared/gms/MicroG;"
+
+private const val MICROG_STARTUP_PROVIDER = "app.hxreborn.extension.shared.gms.MicroGStartupProvider"
 
 private const val GMS_PACKAGE_NAME = "com.google.android.gms"
 
@@ -59,7 +64,29 @@ internal val microGExtensionPatch = patch {
         val microG = selectedMicroG
         val methods = mutableClassDefBy(MICROG_CLASS).methods
         methods.single { it.name == "accountType" }.returnEarly(microG.vendorGroupId)
-        methods.single { it.name == "label" }.returnEarly(microG.label)
+        mapOf(
+            "label" to microG.label,
+            "packageName" to microG.packageName,
+            "pushTokenStore" to microG.pushTokenStore,
+        ).forEach { (name, value) -> methods.single { it.name == name }.returnEarly(value) }
+    }
+}
+
+internal fun Document.declareMicroGStartup() {
+    val application = getElementsByTagName("application").item(0) as Element
+    application.adoptChild("provider") {
+        setAttribute("android:name", MICROG_STARTUP_PROVIDER)
+        setAttribute("android:authorities", "${documentElement.getAttribute("package")}.hxreborn.microg")
+        setAttribute("android:exported", "false")
+        setAttribute("android:initOrder", Int.MAX_VALUE.toString())
+    }
+}
+
+internal val microGStartupPatch = patch {
+    dependsOn(microGExtensionPatch, sharedMicroGStartupExtensionPatch)
+
+    execute {
+        document("AndroidManifest.xml").use { it.declareMicroGStartup() }
     }
 }
 

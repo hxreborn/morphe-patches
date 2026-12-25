@@ -37,6 +37,14 @@ public final class MicroG {
         return "<microg-label>";
     }
 
+    static String packageName() {
+        return "<microg-package>";
+    }
+
+    static String pushTokenStore() {
+        return "<push-token-store>";
+    }
+
     public static String signInRequirement() {
         return "Google sign-in needs " + label();
     }

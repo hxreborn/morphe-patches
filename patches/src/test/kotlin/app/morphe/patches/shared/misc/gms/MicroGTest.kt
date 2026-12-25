@@ -10,13 +10,16 @@ package app.morphe.patches.shared.misc.gms
 import app.morphe.patcher.patch.OptionException
 import app.morphe.patcher.patch.Patch
 import app.morphe.patches.BundlePatches
+import app.morphe.patches.clevertanken.misc.gms.gmsCoreSupportPatch as cleverTankenGmsCoreSupportPatch
 import app.morphe.patches.elements
 import app.morphe.patches.parseManifest
+import app.morphe.patches.terabox.misc.gms.gmsCoreSupportPatch as teraboxGmsCoreSupportPatch
 import app.morphe.patches.viber.misc.gms.gmsCoreSupportPatch
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import org.w3c.dom.Document
@@ -115,5 +118,27 @@ internal class MicroGTest {
         manifest.declareMicroG(MicroG.MICROG_8)
 
         assertEquals(listOf(MicroG.MICROG_8.packageName), manifest.queriedPackages())
+    }
+
+    @Test
+    fun `starts the MicroG checks with the app`() {
+        val manifest = manifestDeclaring(MicroG.MICROG_8)
+
+        manifest.declareMicroGStartup()
+
+        val provider = manifest.elements("provider").single()
+        assertEquals("com.example.hxreborn.microg", provider.getAttribute("android:authorities"))
+        assertEquals("false", provider.getAttribute("android:exported"))
+    }
+
+    @Test
+    fun `adds the startup checks only where push goes through MicroG`() {
+        fun Patch.startsMicroGChecks(): Boolean =
+            this === microGStartupPatch || dependencies.any { it.startsMicroGChecks() }
+
+        assertTrue(gmsCoreSupportPatch.startsMicroGChecks())
+        assertTrue(getCredentialGmsCoreSupportPatch.startsMicroGChecks())
+        assertFalse(teraboxGmsCoreSupportPatch.startsMicroGChecks())
+        assertFalse(cleverTankenGmsCoreSupportPatch.startsMicroGChecks())
     }
 }

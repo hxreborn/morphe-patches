@@ -319,7 +319,7 @@ private fun MicroG.separatePushTokens() {
 }
 
 internal val gmsCoreManifestPatch = patch {
-    dependsOn(microGDeclarationPatch)
+    dependsOn(microGDeclarationPatch, microGStartupPatch)
 
     execute {
         val manifest = resourceFile("AndroidManifest.xml")
