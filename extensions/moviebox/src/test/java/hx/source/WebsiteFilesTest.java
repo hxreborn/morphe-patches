@@ -308,7 +308,8 @@ public final class WebsiteFilesTest {
         this.websiteFiles.fetchStreams("77", 0, 0);
 
         // then
-        Assertions.assertThat(this.server.lastHeadersOn(PLAY)).contains("x-fetc-url: h5sec\u00a0");
+        Assertions.assertThat(this.server.lastHeadersOn(PLAY)).contains("x-fetc-url: h5sec\u00a0",
+                "x-fetch-thief: everyday\u00a0");
     }
 
     @Test

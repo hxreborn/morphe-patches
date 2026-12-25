@@ -45,7 +45,7 @@ final class WebsiteClient {
 
     private static final int MAX_ANSWER_BYTES = 65536;
 
-    private static final String SITE_HEADER = "x-fetc-url: h5sec\u00a0";
+    private static final String SITE_HEADERS = "x-fetc-url: h5sec\u00a0\r\nx-fetch-thief: everyday\u00a0";
 
     private static final Pattern STATUS_LINE = Pattern.compile("HTTP/1\\.[01] ([0-9]{3})\\b");
 
@@ -57,7 +57,7 @@ final class WebsiteClient {
     static WebsiteAnswer get(String address, String referer) throws IOException {
         URL url = new URL(address);
         String request = "GET " + url.getFile() + " HTTP/1.0\r\nHost: " + url.getAuthority()
-                + "\r\nAccept: application/json\r\nReferer: " + referer + "\r\n" + SITE_HEADER + HEAD_END;
+                + "\r\nAccept: application/json\r\nReferer: " + referer + "\r\n" + SITE_HEADERS + HEAD_END;
         try (Socket socket = open(url); InputStream in = socket.getInputStream()) {
             socket.getOutputStream().write(request.getBytes(StandardCharsets.ISO_8859_1));
             return parse(readAnswer(in));
