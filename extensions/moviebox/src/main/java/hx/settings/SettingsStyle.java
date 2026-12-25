@@ -30,6 +30,8 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
 
     static final int CARD_SURFACE = 0xFF1E1F22;
 
+    static final int FIELD_SURFACE = 0xFF2B2C30;
+
     static final int DIVIDER = 0xFF353638;
 
     static final int SECONDARY_TEXT = 0xFFA5A5A7;

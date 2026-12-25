@@ -53,6 +53,7 @@ import hx.platform.ProcessName;
 import hx.rewrite.DashInterceptor;
 import hx.source.EpisodeLengths;
 import hx.source.MovieBoxSource;
+import hx.tabs.HomeInterceptor;
 import hx.tabs.HomeTabs;
 import hx.util.Logs;
 import hx.util.RetrySchedule;
@@ -119,7 +120,8 @@ public final class AppPatch {
             DashInterceptor dash = new DashInterceptor(network.loader, source, routeDownloads, HomeTabs.readHidden(),
                     premiumUnlocked);
             Object dashProxy = ClientInterceptors.proxy(network.loader, dash);
-            network.useClient(ClientInterceptors.addFirst(gatewayClient, dashProxy));
+            network
+                .useClient(withHomeInterceptor(network.loader, ClientInterceptors.addFirst(gatewayClient, dashProxy)));
         } catch (ReflectiveOperationException | RuntimeException ex) {
             if (server != null) {
                 server.close();
@@ -127,6 +129,14 @@ public final class AppPatch {
             throw ex;
         }
         Log.i(Logs.TAG, "DASH interceptor installed");
+    }
+
+    private static Object withHomeInterceptor(ClassLoader loader, Object client) throws ReflectiveOperationException {
+        if (!AssetMarker.exists(AssetMarker.HIDDEN_HOME_ITEMS)) {
+            return client;
+        }
+        HomeInterceptor home = new HomeInterceptor(loader, InstalledApp.context());
+        return ClientInterceptors.addFirst(client, ClientInterceptors.proxy(loader, home));
     }
 
     private static Object withBuildTagInterceptor(ClassLoader loader, Object client, BuildTagInterceptor tagger)

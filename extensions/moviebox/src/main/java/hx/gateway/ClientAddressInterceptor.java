@@ -271,7 +271,7 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         }
         if (!country.equals(this.loggedCountry.getAndSet(country))) {
             Log.i(Logs.TAG, country.equals(DEVICE_COUNTRY) ? "catalog requests use the device address"
-                    : "catalog requests use an address in " + country + ", chosen in the Laboratory");
+                    : "catalog requests use an address in " + country + ", the chosen content country");
         }
         return country;
     }
@@ -387,10 +387,6 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
     private static boolean isSafeMethod(Object request) throws ReflectiveOperationException {
         String method = (String) Reflect.call(request, "method");
         return "GET".equals(method) || "HEAD".equals(method);
-    }
-
-    private static boolean isSuccessful(Object response) throws ReflectiveOperationException {
-        return (Boolean) Reflect.call(response, "isSuccessful");
     }
 
     private static boolean isRegionBlock(Object response) throws ReflectiveOperationException {

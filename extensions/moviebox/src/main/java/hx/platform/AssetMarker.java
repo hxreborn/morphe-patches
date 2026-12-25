@@ -33,6 +33,8 @@ public final class AssetMarker {
 
     public static final String SPOOFED_IDLE_DATA = "hx_spoof_idle_data";
 
+    public static final String HIDDEN_HOME_ITEMS = "hx_hidden_home_items";
+
     private AssetMarker() {
     }
 

@@ -76,6 +76,10 @@ public abstract class ChainInterceptor implements InvocationHandler {
         return Reflect.call(chain, "proceed", new Class<?>[] { request.getClass() }, request);
     }
 
+    protected static boolean isSuccessful(Object response) throws ReflectiveOperationException {
+        return (Boolean) Reflect.call(response, "isSuccessful");
+    }
+
     private Object interceptAsIoFailure(Object chain) throws IOException {
         try {
             return intercept(chain);

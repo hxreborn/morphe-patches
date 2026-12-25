@@ -71,6 +71,9 @@ public final class Endpoints {
 
     private static final String ESCAPED_UPGRADE_NOTICE_PATH = "aoneroom.com\\/other\\/";
 
+    private static final Pattern HOME_ROWS = Pattern.compile(
+            "\\A/wefeed-mobile-bff/(?:(?:ugc/operating/)?tab-operating|tab-operating-page|tv-channel-operating)/?\\z");
+
     private static final Pattern HEIGHT = Pattern.compile("\\d{3,4}");
 
     private static final Pattern PLAY_INFO_PATTERN = endpointPattern("play-info");
@@ -84,6 +87,10 @@ public final class Endpoints {
 
     public static boolean isApi(String path) {
         return path != null && path.contains(API_PATH_PREFIX);
+    }
+
+    public static boolean isHomeRows(String path) {
+        return matches(HOME_ROWS, path);
     }
 
     public static boolean isPlayInfo(String path) {

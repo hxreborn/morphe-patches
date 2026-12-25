@@ -40,7 +40,7 @@ public final class Laboratory {
 
     public static void unlock(ClassLoader loader) {
         try {
-            SharedPreferences.Editor store = (SharedPreferences.Editor) openStore(loader, MMKV_APP_ID);
+            SharedPreferences.Editor store = openStore(loader, MMKV_APP_ID).edit();
             store.putLong(PASSWORD_TIME_KEY, Long.MAX_VALUE);
             Log.i(Logs.TAG, "Laboratory unlocked");
         } catch (Exception ex) {
@@ -48,7 +48,7 @@ public final class Laboratory {
         }
     }
 
-    static SharedPreferences openStore(ClassLoader loader, String mmkvId) throws ReflectiveOperationException {
+    public static SharedPreferences openStore(ClassLoader loader, String mmkvId) throws ReflectiveOperationException {
         Class<?> mmkvClass = Class.forName(MMKV_CLASS, false, loader);
         Method mmkvWithId = findFactory(mmkvClass);
         if (mmkvWithId == null) {
