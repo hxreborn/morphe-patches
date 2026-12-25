@@ -60,6 +60,11 @@ internal val protonVpnFloatingNavigationBarExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/proton-vpn-floating-navigation-bar.mpe")
 }
 
+internal val protonLauncherIconExtensionPatch = patch {
+    dependsOn(protonPatchApplicationExtensionPatch, protonSettingsThemeExtensionPatch, protonSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/proton-launcher-icon.mpe")
+}
+
 internal val protonUniffiCallsExtensionPatch = patch {
     dependsOn(sharedProxyHandlerExtensionPatch)
     extendWithLicensed("extensions/hxreborn/proton-uniffi-calls.mpe")
