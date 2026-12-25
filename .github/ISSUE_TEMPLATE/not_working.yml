@@ -734,12 +734,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
-        - "1.111.0"
+        - "1.112.0-dev.1"
         - "1.111.0-dev.6"
         - "1.111.0-dev.5"
         - "1.111.0-dev.4"
         - "1.111.0-dev.3"
-        - "1.111.0-dev.2"
+        - "1.111.0"
         - "Older than these"
         # /generated
     validations:
@@ -1392,6 +1392,7 @@ body:
         - "MovieBox \u00b7 Copy debug info"
         - "MovieBox \u00b7 Disable update prompts"
         - "MovieBox \u00b7 Hide BuzzBox"
+        - "MovieBox \u00b7 Hide Home categories and rows"
         - "MovieBox \u00b7 Hide Midnight tab"
         - "MovieBox \u00b7 Hide permanent notification"
         - "MovieBox \u00b7 Reduce background activity"

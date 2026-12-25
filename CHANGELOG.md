@@ -1,3 +1,10 @@
+## [1.112.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.111.0...v1.112.0-dev.1) (2026-12-25)
+
+### New Features
+
+* **GmsCore support:** add MicroG 8 ([3234e52](https://github.com/hxreborn/morphe-patches/commit/3234e526ca62a136fdbb6b70f506cda17074097c))
+* **MovieBox:** hide Home sections and choose content country ([55bcee3](https://github.com/hxreborn/morphe-patches/commit/55bcee3f4932829bddb866520e2efb2de37c09d6))
+
 ## [1.111.0](https://github.com/hxreborn/morphe-patches/compare/v1.110.0...v1.111.0) (2026-12-25)
 
 ### Bug Fixes
