@@ -67,6 +67,12 @@ final class WebsiteFiles {
 
     private static final Pattern REASON = Pattern.compile("[A-Z0-9_]{1,64}");
 
+    private static final String UPGRADE_NOTICE = "UPGRADE_NOTICE";
+
+    private static final String VIP_LOCKED = "VIP_LOCKED";
+
+    private static final String NO_REASON = "";
+
     private static final int MAX_PAGE_MOVES = 3;
 
     private static final long PAGE_LOOKUP_TIMEOUT_MS = 2000L;
@@ -156,11 +162,13 @@ final class WebsiteFiles {
         String playUrl = origin + "/" + Endpoints.WEBSITE_PLAY + "?subjectId=" + subjectId + "&se=" + season + "&ep="
                 + episode;
         String key = SignedResource.key(subjectId, season, episode);
-        JSONObject play = new JSONObject(fetchPlay(key, playUrl, detailUrl, detail.getHost()));
+        JSONObject play = new JSONObject(fetchPlay(key, playUrl, detail));
         JSONObject data = play.optJSONObject("data");
         JSONArray listed = (data != null) ? data.optJSONArray("streams") : null;
-        Log.i(Logs.TAG, "website play " + key + ": HTTP 200" + reasonOf(play) + ", code " + play.optInt("code", -1)
-                + ", " + ((listed != null) ? listed.length() : 0) + " streams, referer host " + detail.getHost());
+        Log.i(Logs.TAG,
+                "website play " + key + ": HTTP 200" + suffixOf(reasonOf(play)) + ", code " + play.optInt("code", -1)
+                        + ", " + ((listed != null) ? listed.length() : 0) + " streams, referer host "
+                        + detail.getHost());
         List<JSONObject> streams = new ArrayList<>();
         Map<Integer, Integer> filesPerHeight = new HashMap<>();
         Set<String> cdnHosts = new LinkedHashSet<>();
@@ -365,34 +373,74 @@ final class WebsiteFiles {
         return SignedResource.key(subjectId, season, episode) + "/" + fileName;
     }
 
-    private static String fetchPlay(String key, String url, String referer, String refererHost) throws IOException {
-        WebsiteAnswer answer;
+    private static String fetchPlay(String key, String playUrl, Uri page) throws IOException {
+        String playerUrl = playUrl + playerQueryOf(page);
+        WebsiteAnswer answer = request(key, playerUrl,
+                WebsiteHeaders.ofPlayer(new URL(playerUrl), new URL(page.toString())), page.getHost());
+        String reason = reasonOf(answer.body);
+        if (isRefused(answer.code, reason)) {
+            logRefusal(key, answer.code, reason, page.getHost());
+            answer = request(key, playUrl, WebsiteHeaders.required(page.toString()), page.getHost());
+            reason = reasonOf(answer.body);
+        }
+        if (answer.code != HttpURLConnection.HTTP_OK || UPGRADE_NOTICE.equals(reason)) {
+            logRefusal(key, answer.code, reason, page.getHost());
+            throw new IOException("HTTP " + answer.code + suffixOf(reason) + " for " + Uri.parse(playUrl).getPath());
+        }
+        return answer.body;
+    }
+
+    private static String playerQueryOf(Uri page) {
+        String detailPath = page.getLastPathSegment();
+        return ((detailPath != null) ? "&detailPath=" + Uri.encode(detailPath) : "") + "&streamSignType=1";
+    }
+
+    private static WebsiteAnswer request(String key, String url, List<String> headers, String refererHost)
+            throws IOException {
         try {
-            answer = WebsiteClient.get(url, referer);
+            return WebsiteClient.get(url, headers);
         } catch (IOException ex) {
             Log.w(Logs.TAG, "website play " + key + ": no answer (" + ex.getClass().getSimpleName() + "), referer host "
                     + refererHost);
             throw ex;
         }
-        if (answer.code != HttpURLConnection.HTTP_OK) {
-            String reason = refusalReasonOf(answer.body);
-            Log.w(Logs.TAG, "website play " + key + ": HTTP " + answer.code + reason + ", referer host " + refererHost);
-            throw new IOException("HTTP " + answer.code + reason + " for " + Uri.parse(url).getPath());
-        }
-        return answer.body;
     }
 
-    private static String refusalReasonOf(String body) {
+    private static boolean isRefused(int code, String reason) {
+        return code == HttpURLConnection.HTTP_UNAUTHORIZED || code == HttpURLConnection.HTTP_FORBIDDEN
+                || UPGRADE_NOTICE.equals(reason) || VIP_LOCKED.equals(reason);
+    }
+
+    private static void logRefusal(String key, int code, String reason, String refererHost) {
+        Log.w(Logs.TAG, "website play " + key + ": HTTP " + code + suffixOf(reason) + ", referer host " + refererHost);
+    }
+
+    private static String reasonOf(String body) {
+        if (Endpoints.carriesUpgradeNotice(body)) {
+            return UPGRADE_NOTICE;
+        }
         try {
             return reasonOf(new JSONObject(body));
         } catch (JSONException ex) {
-            return "";
+            return NO_REASON;
         }
     }
 
     private static String reasonOf(JSONObject answer) {
-        String reason = answer.optString("reason", "");
-        return REASON.matcher(reason).matches() ? " " + reason : "";
+        JSONObject data = answer.optJSONObject("data");
+        JSONArray streams = (data != null) ? data.optJSONArray("streams") : null;
+        for (int i = 0; streams != null && i < streams.length(); i++) {
+            JSONObject stream = streams.optJSONObject(i);
+            if (stream != null && stream.optBoolean("vipLocked") && stream.optString("url").isEmpty()) {
+                return VIP_LOCKED;
+            }
+        }
+        String reason = answer.optString("reason", NO_REASON);
+        return REASON.matcher(reason).matches() ? reason : NO_REASON;
+    }
+
+    private static String suffixOf(String reason) {
+        return reason.isEmpty() ? "" : " " + reason;
     }
 
 }

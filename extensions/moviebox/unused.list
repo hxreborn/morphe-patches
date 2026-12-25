@@ -134,6 +134,7 @@ hx/source/UserUploads
 hx/source/WebsiteAnswer
 hx/source/WebsiteClient
 hx/source/WebsiteFiles
+hx/source/WebsiteHeaders
 hx/source/WebsitePage
 hx/source/WithoutCookies
 hx/tabs/HiddenHomeItems
