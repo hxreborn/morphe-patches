@@ -1,3 +1,9 @@
+## [1.112.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.7...v1.112.0-dev.8) (2026-12-25)
+
+### Bug Fixes
+
+* **MovieBox:** restart after choosing a region ([540238f](https://github.com/hxreborn/morphe-patches/commit/540238fab0841cc4d5a82b35d34561658dff2681))
+
 ## [1.112.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.6...v1.112.0-dev.7) (2026-12-25)
 
 ### New Features
