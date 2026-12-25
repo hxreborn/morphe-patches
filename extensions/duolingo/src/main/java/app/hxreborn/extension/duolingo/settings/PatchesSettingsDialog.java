@@ -94,7 +94,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     protected Collection<String> extraAppliedPatchNames() {
         return Arrays.asList(AppliedPatches.amoledDarkThemeName(), AppliedPatches.preventScreenshotDetectionName(),
                 AppliedPatches.skipCollectedPuzzlePiecesName(), AppliedPatches.skipLessonWidgetPromosName(),
-                AppliedPatches.disableTrackingName());
+                AppliedPatches.linearLessonProgressName(), AppliedPatches.disableTrackingName());
     }
 
     @Override
