@@ -1,3 +1,5 @@
+# Adapted from https://github.com/hyzor/hyzor-morphe-patches/blob/cee4abe46840812b6f9b1817ef0ad654d444127e/.github/scripts/shared_change_notes.py (GPL-3.0)
+
 import io
 import re
 import subprocess
@@ -6,7 +8,7 @@ import tarfile
 LIBRARY_VERSIONS = "gradle/libs.versions.toml"
 PATCH_SOURCES = "patches/src/main/kotlin/app/morphe/patches"
 COMPATIBILITIES = f"{PATCH_SOURCES}/shared/compat/AppCompatibilities.kt"
-SHIPPED_SOURCE = re.compile(r"^(patches|extensions/.+)/src/main/")
+SHIPPED_SOURCE = re.compile(r"^(?:patches|extensions/.+)/src/main/")
 COMPATIBILITY = re.compile(r"^    val (\w+) = (.*?)(?=^    val |\Z)", re.MULTILINE | re.DOTALL)
 PACKAGE_NAME = re.compile(r'packageName = "([^"]+)"')
 CONSTANT = re.compile(r"\b[A-Z][A-Z0-9_]+\b")
@@ -56,7 +58,7 @@ class PatchTree:
     def direct_users(self, used):
         if used not in self.users_by_path:
             self.users_by_path[used] = {path for path, source in self.sources.items()
-                                        if path != used and source.uses(self.sources[used])}
+                                        if source.uses(self.sources[used])}
         return self.users_by_path[used]
 
     def declared_packages(self, paths):

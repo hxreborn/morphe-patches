@@ -114,8 +114,7 @@ def add_unscoped_app_lines(changelog, groups, packages_of_commit):
             packages, complete = packages_of_commit(commit)
         except (KeyError, subprocess.CalledProcessError) as error:
             print(f"Changed files of {commit} not read: {error}", file=sys.stderr)
-            unmatched_entries.append(subject)
-            continue
+            packages, complete = set(), False
         apps_line = groups.apps_line(None, packages)
         if not (apps_line and complete):
             unmatched_entries.append(subject)
