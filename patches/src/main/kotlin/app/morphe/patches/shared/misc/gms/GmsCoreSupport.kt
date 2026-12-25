@@ -63,11 +63,14 @@ internal val microGExtensionPatch = patch {
     execute {
         val microG = selectedMicroG
         val methods = mutableClassDefBy(MICROG_CLASS).methods
-        methods.single { it.name == "accountType" }.returnEarly(microG.vendorGroupId)
         mapOf(
+            "accountType" to microG.vendorGroupId,
             "label" to microG.label,
             "packageName" to microG.packageName,
             "pushTokenStore" to microG.pushTokenStore,
+            "otherAccountType" to microG.other.vendorGroupId,
+            "missingNotice" to microG.missingNotice,
+            "downloadUrl" to microG.downloadUrl,
         ).forEach { (name, value) -> methods.single { it.name == name }.returnEarly(value) }
     }
 }
@@ -80,6 +83,7 @@ internal fun Document.declareMicroGStartup() {
         setAttribute("android:exported", "false")
         setAttribute("android:initOrder", Int.MAX_VALUE.toString())
     }
+    MicroG.entries.forEach { queryPackage(it.packageName) }
 }
 
 internal val microGStartupPatch = patch {

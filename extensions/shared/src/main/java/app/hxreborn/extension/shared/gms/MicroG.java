@@ -45,13 +45,33 @@ public final class MicroG {
         return "<push-token-store>";
     }
 
+    static String otherAccountType() {
+        return "<other-account-type>";
+    }
+
+    static String missingNotice() {
+        return "<missing-notice>";
+    }
+
+    static String downloadUrl() {
+        return "<download-url>";
+    }
+
     public static String signInRequirement() {
         return "Google sign-in needs " + label();
     }
 
     public static boolean isInstalled(Context context) {
+        return hasAuthenticator(context, accountType());
+    }
+
+    static boolean isOnlyOtherInstalled(Context context) {
+        return !isInstalled(context) && hasAuthenticator(context, otherAccountType());
+    }
+
+    private static boolean hasAuthenticator(Context context, String type) {
         for (AuthenticatorDescription authenticator : AccountManager.get(context).getAuthenticatorTypes()) {
-            if (accountType().equals(authenticator.type)) {
+            if (type.equals(authenticator.type)) {
                 return true;
             }
         }

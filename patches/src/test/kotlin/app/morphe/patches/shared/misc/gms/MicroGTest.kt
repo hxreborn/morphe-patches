@@ -32,8 +32,8 @@ internal class MicroGTest {
     @AfterTest
     fun resetOption() = option.reset()
 
-    private fun Patch.dependsOnMicroG(): Boolean =
-        this === microGDeclarationPatch || dependencies.any { it.dependsOnMicroG() }
+    private fun Patch.requires(target: Patch): Boolean =
+        this === target || dependencies.any { it.requires(target) }
 
     private fun manifestDeclaring(microG: MicroG, queries: String = ""): Document = parseManifest(
         """
@@ -61,7 +61,7 @@ internal class MicroGTest {
 
     @Test
     fun `every named patch that uses MicroG offers the version`() {
-        val users = BundlePatches.declared.map { it.patch }.filter { it.name != null && it.dependsOnMicroG() }
+        val users = BundlePatches.declared.map { it.patch }.filter { it.name != null && it.requires(microGDeclarationPatch) }
 
         assertTrue(users.size >= 50, "found only ${users.size} patches that use MicroG")
         assertEquals(
@@ -129,16 +129,14 @@ internal class MicroGTest {
         val provider = manifest.elements("provider").single()
         assertEquals("com.example.hxreborn.microg", provider.getAttribute("android:authorities"))
         assertEquals("false", provider.getAttribute("android:exported"))
+        assertEquals(MicroG.entries.map { it.packageName }.toSet(), manifest.queriedPackages().toSet())
     }
 
     @Test
     fun `adds the startup checks only where push goes through MicroG`() {
-        fun Patch.startsMicroGChecks(): Boolean =
-            this === microGStartupPatch || dependencies.any { it.startsMicroGChecks() }
-
-        assertTrue(gmsCoreSupportPatch.startsMicroGChecks())
-        assertTrue(getCredentialGmsCoreSupportPatch.startsMicroGChecks())
-        assertFalse(teraboxGmsCoreSupportPatch.startsMicroGChecks())
-        assertFalse(cleverTankenGmsCoreSupportPatch.startsMicroGChecks())
+        assertTrue(gmsCoreSupportPatch.requires(microGStartupPatch))
+        assertTrue(getCredentialGmsCoreSupportPatch.requires(microGStartupPatch))
+        assertFalse(teraboxGmsCoreSupportPatch.requires(microGStartupPatch))
+        assertFalse(cleverTankenGmsCoreSupportPatch.requires(microGStartupPatch))
     }
 }

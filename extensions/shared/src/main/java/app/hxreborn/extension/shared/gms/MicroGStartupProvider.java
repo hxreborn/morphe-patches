@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.shared.gms;
 
+import android.app.Application;
 import android.content.ContentProvider;
 import android.content.ContentValues;
 import android.content.Context;
@@ -36,6 +37,10 @@ public final class MicroGStartupProvider extends ContentProvider {
             return false;
         }
         new StalePushTokens(context).clearAfterReinstall();
+        Context application = context.getApplicationContext();
+        if (application instanceof Application && MicroG.isOnlyOtherInstalled(context)) {
+            ((Application) application).registerActivityLifecycleCallbacks(new MissingMicroGNotice());
+        }
         return true;
     }
 

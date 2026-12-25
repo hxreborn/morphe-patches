@@ -16,14 +16,29 @@ internal const val MICROG_SIGN_IN_DESCRIPTION =
 
 internal const val FIREBASE_TOKEN_STORE = "com.google.android.gms.appid"
 
-internal enum class MicroG(val version: String, val vendorGroupId: String, val pushTokenStore: String) {
-    MICROG_7("7", "app.revanced", FIREBASE_TOKEN_STORE),
-    MICROG_8("8", "app.morphe", "app.morphe.android.gms.appid"),
+internal enum class MicroG(
+    val version: String,
+    val vendorGroupId: String,
+    val pushTokenStore: String,
+    val downloadUrl: String,
+) {
+    MICROG_7("7", "app.revanced", FIREBASE_TOKEN_STORE, "https://github.com/MorpheApp/MicroG-RE/releases"),
+    MICROG_8("8", "app.morphe", "app.morphe.android.gms.appid", "https://morphe.software/microg"),
     ;
 
     val label = "MicroG $version"
 
     val packageName = "$vendorGroupId.android.gms"
+
+    val other get() = entries.single { it != this }
+
+    val missingNotice
+        get() = "Google features and notifications won't work until you install $label. " + when (this) {
+            MICROG_7 -> "It installs next to ${other.label}. To use only ${other.label}, patch this app again with " +
+                "${other.label} selected."
+            MICROG_8 -> "It installs next to ${other.label} and copies your accounts, so keep ${other.label} until " +
+                "that's done."
+        }
 }
 
 internal val microGVersionOption = stringOption(
