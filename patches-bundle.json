@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T22:48:35",
-  "description": "## [1.112.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.5...v1.112.0-dev.6) (2026-12-25)\n\n### Bug Fixes\n\n* **MovieBox TV - Fix quality selection:** select quality by touch ([837fc5a](https://github.com/hxreborn/morphe-patches/commit/837fc5ace1f928f07dc6971cb2e2ca2215b4fd26))\n\n### New Features\n\n* **Duolingo - Linear lesson progress:** show real progress in the lesson bar ([f19fc0e](https://github.com/hxreborn/morphe-patches/commit/f19fc0e278ee2a95895cdfdcb4ca031e9cbf1850))\n* **MovieBox TV - Fix region selection:** show the chosen region ([d55d88f](https://github.com/hxreborn/morphe-patches/commit/d55d88f3be8cd4bded03025717da62fc1bf64385))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.112.0-dev.6/patches-1.112.0-dev.6.mpp",
+  "created_at": "2026-12-25T23:04:25",
+  "description": "## [1.112.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.6...v1.112.0-dev.7) (2026-12-25)\n\n### New Features\n\n* **MovieBox:** choose content region from a list with flags ([f8d4ddc](https://github.com/hxreborn/morphe-patches/commit/f8d4ddcbaf12118cd28e1499be041c25f3d7011d))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.112.0-dev.7/patches-1.112.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.112.0-dev.6"
+  "version": "1.112.0-dev.7"
 }
