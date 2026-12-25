@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.112.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**914 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.112.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**915 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -3541,6 +3541,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="proton-mail-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
+| <a id="proton-mail-choose-launcher-icon"></a>[**Choose launcher icon**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/launchericon/ChooseLauncherIconPatch.kt) | Adds Dark, Purple and Black Proton Mail icons to the patches menu. Unavailable while the discreet app icon is on. |
 | <a id="proton-mail-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/theme/AccentColorPatch.kt) | Changes the accent color. Choose a color in the patches menu. |
 | <a id="proton-mail-gmscore-support"></a>**GmsCore support** | Receives push notifications through MicroG. Requires MicroG 7, or MicroG 8 if selected in the options.<br><sub>Options: MicroG version</sub> |
 | <a id="proton-mail-hide-layout-components"></a>[**Hide layout components**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/layout/HideLayoutComponentsPatch.kt) | Adds settings to hide the Subscription and Report a problem sidebar entries. |

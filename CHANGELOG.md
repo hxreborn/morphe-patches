@@ -1,3 +1,9 @@
+## [1.112.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.1...v1.112.0-dev.2) (2026-12-25)
+
+### New Features
+
+* **Proton Mail - Choose launcher icon:** add three Proton icon colors ([259ae03](https://github.com/hxreborn/morphe-patches/commit/259ae0308079319d1660002d19fbb7d8913c18c5))
+
 ## [1.112.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.111.0...v1.112.0-dev.1) (2026-12-25)
 
 ### New Features

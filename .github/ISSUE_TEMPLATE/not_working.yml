@@ -734,11 +734,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.112.0-dev.2"
         - "1.112.0-dev.1"
         - "1.111.0-dev.6"
         - "1.111.0-dev.5"
         - "1.111.0-dev.4"
-        - "1.111.0-dev.3"
         - "1.111.0"
         - "Older than these"
         # /generated
@@ -1733,6 +1733,7 @@ body:
         - "Proton Lumo \u00b7 Store encryption key in TEE"
         - "Proton Lumo \u00b7 Unlock premium"
         - "Proton Mail \u00b7 AMOLED dark theme"
+        - "Proton Mail \u00b7 Choose launcher icon"
         - "Proton Mail \u00b7 Custom accent color"
         - "Proton Mail \u00b7 GmsCore support"
         - "Proton Mail \u00b7 Hide layout components"
