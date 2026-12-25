@@ -26,5 +26,4 @@
   <string name="hx_moviebox_region_description">Country for titles and dubs</string>
   <string name="hx_moviebox_region_automatic">Automatic</string>
   <string name="hx_moviebox_region_search">Search countries</string>
-  <string name="hx_moviebox_region_refresh">Pull down on Home to refresh</string>
 </resources>

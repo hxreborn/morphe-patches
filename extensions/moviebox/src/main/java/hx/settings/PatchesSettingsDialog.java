@@ -40,7 +40,6 @@ import hx.debuginfo.DebugReport;
 import hx.downloads.DownloadConnections;
 import hx.laboratory.LaboratoryCountry;
 import hx.menu.SettingsEntry;
-import hx.platform.Notices;
 import hx.platform.PatchSwitches;
 import hx.tabs.HiddenHomeItems;
 import hx.tabs.HomeCache;
@@ -226,7 +225,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         this.rows.choiceRow(card, COUNTRY_ICON, CountryPicker.title(this.activity),
                 MenuStrings.text(this.activity, "hx_moviebox_region_description", "Country for titles and dubs"),
                 CountryPicker.nameWithFlag(this.activity, contentCountry()),
-                setting(COUNTRY_KEY, RestartPolicy.LIVE, this::contentCountry), this::showCountryPicker);
+                setting(COUNTRY_KEY, RestartPolicy.REQUIRED, this::contentCountry), this::showCountryPicker);
     }
 
     private String contentCountry() {
@@ -239,8 +238,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             if (!isoCode.equals(saved) && this.country.save(isoCode)) {
                 refreshContent(this.scroll);
                 setting.changed();
-                Notices.show(
-                        MenuStrings.text(this.activity, "hx_moviebox_region_refresh", "Pull down on Home to refresh"));
             }
         });
     }
