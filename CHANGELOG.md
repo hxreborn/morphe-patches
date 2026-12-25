@@ -1,3 +1,55 @@
+## [1.111.0](https://github.com/hxreborn/morphe-patches/compare/v1.110.0...v1.111.0) (2026-12-25)
+
+### Bug Fixes
+
+* **clever-tanken - GmsCore support:** keep app open on map tab ([26246ae](https://github.com/hxreborn/morphe-patches/commit/26246ae1af704612800fad1cbdad2079d8df998d))
+* **clever-tanken - GmsCore support:** open map without GmsCore location ([e9385bc](https://github.com/hxreborn/morphe-patches/commit/e9385bc21419d5a0839121b47633a71bd215d96f))
+* **DeepSeek - Patches menu:** improve Simplified Chinese wording ([f5abf26](https://github.com/hxreborn/morphe-patches/commit/f5abf26340a1cc915fc62c49c54b226f7f20ca38))
+* **DeepSeek:** swipe up for new chat in short and streaming chats ([5748cb9](https://github.com/hxreborn/morphe-patches/commit/5748cb93564d1ae60afd2adac4a81566988afac1))
+* **ForusApp - Unlock premium:** patch full app bundle ([cc2f7d9](https://github.com/hxreborn/morphe-patches/commit/cc2f7d9ffe02c5d786c4cb89b15fa99b394fab99))
+* **GmsCore support:** open map screens on phones without GmsCore ([21db797](https://github.com/hxreborn/morphe-patches/commit/21db797e930be8a1294bce40c11e420c8b41a334))
+* **MovieBox - Unlock premium:** adapt to 24/12/2026 changes for 4K ([27f9b68](https://github.com/hxreborn/morphe-patches/commit/27f9b68a2214a69dfd48c4a222ea032d9ea68761))
+* **MovieBox - Unlock premium:** adapt to 24/12/2026 changes for accounts ([f9012ba](https://github.com/hxreborn/morphe-patches/commit/f9012ba2031b7112af06ae5cb72f06ee65ed78f7))
+* **MovieBox - Unlock premium:** adapt to 24/12/2026 film limit ([d45d329](https://github.com/hxreborn/morphe-patches/commit/d45d3290a2d6583d461337fd422fc704c987a35e))
+* **MovieBox TV - Fix quality selection:** adapt to 24/12/2026 film limit ([58b010b](https://github.com/hxreborn/morphe-patches/commit/58b010b88990d4e9a5cab29c70d45bbc5aa6cab6))
+* **MovieBox TV - Fix quality selection:** adapt to 24/12/2026 refusals ([f2c285b](https://github.com/hxreborn/morphe-patches/commit/f2c285bfda98d50708bbb3091cceac10610e6c66))
+* **MovieBox TV - Fix quality selection:** play full episodes and films ([197987a](https://github.com/hxreborn/morphe-patches/commit/197987a082e87bf4e16d331da493ecff08c778bb))
+* **Nextdoor - Sanitize sharing links:** remove account and share IDs ([3dee608](https://github.com/hxreborn/morphe-patches/commit/3dee6087182dad11e917c5462b88e7df3fc2fbaa))
+* **Proton VPN - Split tunneling rules:** detect banks and NFC wallets ([b4dccf3](https://github.com/hxreborn/morphe-patches/commit/b4dccf3d10dc55db9b485d1bda55ec01f1706ce7))
+* **Proton VPN - Split tunneling rules:** detect US banks and brokerages ([d35f5eb](https://github.com/hxreborn/morphe-patches/commit/d35f5eb443433369a5abebe9b08ae9e4ff9a28f3))
+* **Proton VPN - Split tunneling rules:** keep matches on partial scans ([9ea283a](https://github.com/hxreborn/morphe-patches/commit/9ea283aa0d09ef174caf917e64597f0e655af9ef))
+* **Proton VPN - Split tunneling rules:** retry failed app scans ([c60590e](https://github.com/hxreborn/morphe-patches/commit/c60590ec391389694f69a5e5e2f4fb9c93943671))
+* **Proton VPN - Split tunneling rules:** skip system apps in No category ([98161bb](https://github.com/hxreborn/morphe-patches/commit/98161bb08767c8ae9fd20f4d093138cd76d7a0ca))
+* **Proton VPN - Split tunneling rules:** skip unread uncategorized apps ([46fef3c](https://github.com/hxreborn/morphe-patches/commit/46fef3c2deaa6e6089706fdb9cd480b98f11bf76))
+* **TradingView - Unlock chart features:** show drawings in replay ([704f984](https://github.com/hxreborn/morphe-patches/commit/704f98433eb120383353e8987cbe0e6621714f5a))
+* **TradingView - Unlock chart features:** start replay at any chosen bar ([91a18e6](https://github.com/hxreborn/morphe-patches/commit/91a18e6f05fa6d698029d4301c8ffe9b82c24123))
+* **TradingView - Unlock chart features:** start replay at chosen date ([5c091cf](https://github.com/hxreborn/morphe-patches/commit/5c091cfe65b13cb0cfd6baa5135145fddbb2bc34)), closes [#1656](https://github.com/hxreborn/morphe-patches/issues/1656)
+* **Xtream Player - Full Android Auto screen:** support Video in motion ([eb28d51](https://github.com/hxreborn/morphe-patches/commit/eb28d51c7ab6f8d976049fdbc1172a5b3012375d))
+
+### New Features
+
+* **AliExpress - Clone app:** install separate app with its own account ([e8790c1](https://github.com/hxreborn/morphe-patches/commit/e8790c149ad16f8fd2e64fd9259098c19ca6c2cb))
+* **clever-tanken - Disable tracking:** block usage and network reports ([9988587](https://github.com/hxreborn/morphe-patches/commit/9988587e335732bf0331a1ccd62c8ac3152d32d0))
+* **clever-tanken - Disable tracking:** skip consent screen at launch ([396d1a1](https://github.com/hxreborn/morphe-patches/commit/396d1a1cab8ee028c8faea86b6c4e8500c0c77d1))
+* **clever-tanken - GmsCore support:** show map with price markers ([f6030a6](https://github.com/hxreborn/morphe-patches/commit/f6030a6e59c87d2763bc7a458cb74bcfa5fd02df))
+* **clever-tanken - Remove ads:** clear station lists and menu ([43ee19a](https://github.com/hxreborn/morphe-patches/commit/43ee19a06e636ac6ebca7bf07729706bafcbbd8a))
+* **DeepSeek:** swipe up at bottom of chat to start new one ([d8b532d](https://github.com/hxreborn/morphe-patches/commit/d8b532dc2ee7c2c717da746d2c2afa59a12fdaf8)), closes [#1655](https://github.com/hxreborn/morphe-patches/issues/1655)
+* **DeepSeek:** switch between saved accounts ([4469806](https://github.com/hxreborn/morphe-patches/commit/44698062a472dada01954b65cf0c0ee4b6ba3d0c))
+* **Keepa - Amazon wishlist sync:** pick public list by pasting its link ([cf84045](https://github.com/hxreborn/morphe-patches/commit/cf8404528e0f8e78b469a51f4d0f96b9865a0494))
+* **Margins - Hide home cards:** remove book suggestions and club prompt ([f787fbc](https://github.com/hxreborn/morphe-patches/commit/f787fbc807ccf4364d781f18ef31f15397a5aafb))
+* **MovieBox - Unlock premium:** set your own download connection limit ([b889d9d](https://github.com/hxreborn/morphe-patches/commit/b889d9de95ff08b4726af5325851c34b735fb35a))
+* **Nextdoor - Remove sponsored posts:** remove ads above comments ([59744dc](https://github.com/hxreborn/morphe-patches/commit/59744dcbd8b4786dfcf7d33c2381e2918b82166e))
+* **Pepper - Hide Club popups:** keep deals in view after voting ([3995ede](https://github.com/hxreborn/morphe-patches/commit/3995edeb4155e2e26eaf4c16c8e84af590d51991))
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* **Proton Mail - M3E loading indicator:** replace loading spinners ([c669e5b](https://github.com/hxreborn/morphe-patches/commit/c669e5b23208d17e0f80e337c1c49cdd7b7ec6fb))
+* **Proton VPN:** Add split tunneling rule categories ([dc10c14](https://github.com/hxreborn/morphe-patches/commit/dc10c1457be547069161bda7e5481ce6f668ca4c))
+* **Punto - Unlock premium:** remove ads and upgrade prompts ([6950d9f](https://github.com/hxreborn/morphe-patches/commit/6950d9f19891e1d827f2dfd7b191829f02516adb))
+* **TradingView:** show Ultimate badge next to your username ([2083935](https://github.com/hxreborn/morphe-patches/commit/2083935ac781d980416ee17a7596442ca3680a07))
+* **Weekly Calendar - Disable tracking:** stop Firebase and billing logs ([8cfc973](https://github.com/hxreborn/morphe-patches/commit/8cfc97302691b501501594b36d092fe2d35f6709))
+* **Weekly Calendar - Unlock premium:** use search and note export ([2f57e08](https://github.com/hxreborn/morphe-patches/commit/2f57e08f7eb65ccf0b37598471bfea49ed748cba))
+* **Word Finder - Disable tracking:** stop Firebase data ([03eed63](https://github.com/hxreborn/morphe-patches/commit/03eed63149ed9a338591ffdc3703b735358a4c1c))
+* **Word Finder - Remove ads:** open Ghost Mode without video or offers ([54caddd](https://github.com/hxreborn/morphe-patches/commit/54caddd1cc5442f85f6cf66c80344cb08415384a))
+
 ## [1.111.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.5...v1.111.0-dev.6) (2026-12-24)
 
 ### Bug Fixes
