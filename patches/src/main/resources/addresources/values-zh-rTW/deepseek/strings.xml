@@ -105,6 +105,8 @@
   <string name="hx_patch_description_pause_patches_after_a_crash">閃退後的下一次啟動停用修補程式</string>
   <string name="hx_patch_name_swipe_to_open_settings">滑動開啟設定</string>
   <string name="hx_patch_description_swipe_to_open_settings">從右側往左滑即可開啟設定</string>
+  <string name="hx_patch_name_swipe_up_to_start_a_new_chat">上滑開新對話</string>
+  <string name="hx_patch_description_swipe_up_to_start_a_new_chat">在對話底部向上滑動</string>
   <string name="hx_deepseek_launcher_icon_default">預設</string>
   <string name="hx_deepseek_launcher_icon_blue">藍色</string>
   <string name="hx_deepseek_launcher_icon_dark">深色</string>
@@ -152,7 +154,7 @@
   <string name="hx_deepseek_backup_none">找不到對話資料庫</string>
   <string name="hx_deepseek_backup_failed">對話備份失敗</string>
   <string name="hx_patch_name_export_chat_database_backup">匯出對話資料庫備份</string>
-  <string name="hx_patch_description_export_chat_database_backup">把在這台裝置開過的對話打包成 ZIP</string>
+  <string name="hx_patch_description_export_chat_database_backup">把這台裝置用過的所有帳號的對話打包成 ZIP</string>
   <string name="hx_deepseek_wallpaper_choose">選擇圖片</string>
   <string name="hx_deepseek_wallpaper_remove">移除圖片</string>
   <string name="hx_deepseek_wallpaper_set">已設定圖片</string>
@@ -239,4 +241,29 @@
   <string name="hx_deepseek_reply_ready_channel">已完成的回覆</string>
   <string name="hx_patch_name_gmscore_support">GmsCore 支援</string>
   <string name="hx_patch_description_gmscore_support">沒有 Google Play 服務的手機也能開啟 DeepSeek，並透過 GmsCore 登入 Google 帳號。需要安裝 GmsCore</string>
+  <string name="hx_deepseek_section_accounts">帳號</string>
+  <string name="hx_patch_name_switch_between_saved_accounts">切換已儲存的帳號</string>
+  <string name="hx_patch_description_switch_between_saved_accounts">切換帳號時不必登出</string>
+  <string name="hx_deepseek_accounts_title">帳號</string>
+  <string name="hx_deepseek_accounts_current_description">目前的帳號</string>
+  <string name="hx_deepseek_accounts_switch_description">點一下即可切換</string>
+  <string name="hx_deepseek_accounts_unreadable_description">無法開啟。請移除後重新登入</string>
+  <string name="hx_deepseek_accounts_unnamed">已儲存的帳號</string>
+  <string name="hx_deepseek_accounts_add_title">新增其他帳號</string>
+  <string name="hx_deepseek_accounts_add_description">目前的帳號會保持登入</string>
+  <string name="hx_deepseek_accounts_note">對話、自訂指示、問候語、桌布、助理頭像和表情符號雨會依帳號分開保存</string>
+  <string name="hx_deepseek_accounts_switch_title">要切換帳號嗎？</string>
+  <string name="hx_deepseek_accounts_switch_message">App 會重新啟動並開啟 %1$s</string>
+  <string name="hx_deepseek_accounts_switch_confirm">切換</string>
+  <string name="hx_deepseek_accounts_add_confirm_title">要新增其他帳號嗎？</string>
+  <string name="hx_deepseek_accounts_add_message">App 會重新啟動並顯示登入畫面。%1$s 會保持登入，並儲存在這份清單中</string>
+  <string name="hx_deepseek_accounts_add_confirm">繼續</string>
+  <string name="hx_deepseek_accounts_remove_label">移除 %1$s</string>
+  <string name="hx_deepseek_accounts_remove_title">要從這份清單移除嗎？</string>
+  <string name="hx_deepseek_accounts_remove_message">會移除這台裝置為 %1$s 儲存的登入資訊、自訂指示、問候語、桌布、助理頭像和表情符號雨。帳號和其中的對話不會刪除</string>
+  <string name="hx_deepseek_accounts_remove_confirm">移除</string>
+  <string name="hx_deepseek_accounts_open_failed">無法開啟這個已儲存的帳號。請移除後重新登入</string>
+  <string name="hx_deepseek_accounts_save_failed">無法儲存帳號。未做任何變更</string>
+  <string name="hx_deepseek_accounts_remove_failed">無法移除帳號。請再試一次</string>
+  <string name="hx_deepseek_accounts_sign_in_label">已儲存的帳號</string>
 </resources>

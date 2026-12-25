@@ -15,8 +15,11 @@ import app.morphe.util.asSequence
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
+internal const val STRING_REFERENCE = "@string/"
+
 private const val QUERIES_TAG = "queries"
 private const val CLONE_COUNT = 5
+private const val PACKAGE_SEPARATORS = ".:"
 private val PACKAGE_NAME_PATTERN = Regex("^[a-z]\\w*(\\.[a-z]\\w*)+$")
 
 internal class CloneOptions(
@@ -33,7 +36,7 @@ internal class CloneOptions(
             ?: "$appLabel ${labelSuffixOf(clonePackageName.substringAfterLast('.'))}"
 
     fun cloneName(name: String) =
-        if (name == originalPackageName || name.startsWith("$originalPackageName.")) {
+        if (name == originalPackageName || PACKAGE_SEPARATORS.any { name.startsWith("$originalPackageName$it") }) {
             clonePackageName + name.removePrefix(originalPackageName)
         } else {
             "${clonePackageName}_$name"
@@ -85,6 +88,7 @@ internal fun Document.renameCloneManifest(
         getElementsByTagName(tag).asSequence()
             .filterIsInstance<Element>()
             .filter { it.parentNode.nodeName != QUERIES_TAG }
+            .filter { !it.getAttribute(attribute).startsWith(STRING_REFERENCE) }
             .filter { !prefixedOnly || it.getAttribute(attribute).startsWith("${options.originalPackageName}.") }
             .forEach {
                 val name = it.getAttribute(attribute)

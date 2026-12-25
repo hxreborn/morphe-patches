@@ -77,11 +77,11 @@ public final class ApiClientTest {
             ApiClient api = new ApiClient(this.loader, new OkHttpClient(), server.url(""));
 
             // when
-            Throwable failure = Assertions.catchThrowable(() -> api.get(api.url("missing")));
+            Throwable failure = Assertions.catchThrowable(() -> api.get(api.url("missing?sign=private")));
 
             // then
             Assertions.assertThat(failure).isInstanceOf(IOException.class);
-            Assertions.assertThat(failure.getMessage()).isEqualTo("HTTP 404 for " + api.url("missing"));
+            Assertions.assertThat(failure.getMessage()).isEqualTo("HTTP 404 for 127.0.0.1/missing");
         }
     }
 

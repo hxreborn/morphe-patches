@@ -1,0 +1,8 @@
+app/hxreborn/extension/deepseek/accounts/AccountSwitcher
+app/hxreborn/extension/deepseek/accounts/AccountsPage
+app/hxreborn/extension/deepseek/accounts/AccountsRow
+app/hxreborn/extension/deepseek/accounts/KeystoreSessionCipher
+app/hxreborn/extension/deepseek/accounts/PersonalSettings
+app/hxreborn/extension/deepseek/accounts/SavedAccount
+app/hxreborn/extension/deepseek/accounts/SavedAccounts
+app/hxreborn/extension/deepseek/accounts/SessionCipher

@@ -38,6 +38,8 @@ internal class CloneManifestTest {
                 <activity android:name="$originalPackageName.MainActivity" android:label="Example"/>
                 <provider android:authorities="$originalPackageName.share"/>
                 <provider android:authorities="vendor.sync"/>
+                <provider android:authorities="$originalPackageName:channel"/>
+                <provider android:authorities="@string/authority"/>
             </application>
         </manifest>
     """.trimIndent()
@@ -64,6 +66,7 @@ internal class CloneManifestTest {
         assertEquals(listOf("$clonePackageName.DYNAMIC_PERMISSION"), document.attributes("permission", "android:name"))
         assertEquals("$clonePackageName.share", renames["$originalPackageName.share"])
         assertEquals("${clonePackageName}_vendor.sync", renames["vendor.sync"])
+        assertEquals("$clonePackageName:channel", renames["$originalPackageName:channel"])
     }
 
     @Test
@@ -71,7 +74,13 @@ internal class CloneManifestTest {
         val (document, renames) = clonedManifest()
 
         assertEquals(
-            listOf("com.facebook.katana.provider.PlatformProvider", "$clonePackageName.share", "${clonePackageName}_vendor.sync"),
+            listOf(
+                "com.facebook.katana.provider.PlatformProvider",
+                "$clonePackageName.share",
+                "${clonePackageName}_vendor.sync",
+                "$clonePackageName:channel",
+                "@string/authority",
+            ),
             document.attributes("provider", "android:authorities"),
         )
         assertFalse(renames.containsKey("com.facebook.katana.provider.PlatformProvider"))

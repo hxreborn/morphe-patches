@@ -31,7 +31,7 @@ final class WithheldLinks {
 
     static boolean areWithheld(String path, JSONObject data) {
         JSONArray rows = (data != null) ? data.optJSONArray("list") : null;
-        if (rows == null || Endpoints.isPlayInfo(path)) {
+        if (rows == null) {
             return false;
         }
         if (Endpoints.isResourcePosition(path)) {

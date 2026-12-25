@@ -27,9 +27,10 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val PLAY_INFO_REWRITER = "Lhx/quality/TvPlayInfo;"
 private const val CERTIFICATE_ASSET = "assets/hx.cer"
-private const val STRING = "Ljava/lang/String;"
 private const val BYTE_ARRAY = "[B"
 private const val COUNTRY_INTERCEPTOR_RETURNS = 4
+private const val HTTP_OK = 200
+private const val HTTP_UNAUTHORIZED = 401
 
 internal fun installQualityStreams() {
     resourceFile(CERTIFICATE_ASSET, copy = false).writeBytes(packageMetadata.stockSigningCertificate().encoded)
@@ -73,6 +74,7 @@ private fun playbackResponseRewrite(response: ClassDef, request: ClassDef): Stri
         }
     }
     val readRequest = response.noArgumentMethodReturning(request.type)
+    val readCode = response.noArgumentMethodReturning("I")
     val readBody = response.noArgumentMethodReturning(responseBody.type)
     val url = response.methods.single { it.name == "toString" }.implementation!!.instructions
         .mapNotNull { it.getReference<MethodReference>() }
@@ -90,6 +92,7 @@ private fun playbackResponseRewrite(response: ClassDef, request: ClassDef): Stri
     val setBody = builder.methods.single {
         it.parameterTypes == listOf(responseBody.type) && it.returnType == builder.type
     }
+    val setCode = builder.methods.single { it.parameterTypes == listOf("I") && it.returnType == builder.type }
     val headers = response.instanceFields.single { field ->
         classDefByOrNull(field.type)?.interfaces?.contains("Ljava/lang/Iterable;") == true
     }
@@ -115,6 +118,10 @@ private fun playbackResponseRewrite(response: ClassDef, request: ClassDef): Stri
         invoke-static { v0 }, $PLAY_INFO_REWRITER->isPlayInfo(Ljava/lang/String;)Z
         move-result v1
         if-eqz v1, :unchanged
+        invoke-virtual { p0 }, $readCode
+        move-result v1
+        const/16 v2, $HTTP_UNAUTHORIZED
+        if-eq v1, v2, :unchanged
         invoke-virtual { p0 }, $readBody
         move-result-object v1
         if-eqz v1, :unchanged
@@ -123,13 +130,18 @@ private fun playbackResponseRewrite(response: ClassDef, request: ClassDef): Stri
         invoke-virtual { v1 }, $readBytes
         move-result-object v1
         invoke-static { v0, v1 }, $PLAY_INFO_REWRITER->rewrite(Ljava/lang/String;[B)[B
-        move-result-object v0
-        invoke-static { v0, v2 }, $createBody
+        move-result-object v3
+        invoke-static { v3, v2 }, $createBody
         move-result-object v0
         invoke-virtual { p0 }, $newBuilder
-        move-result-object v1
-        invoke-virtual { v1, v0 }, $setBody
+        move-result-object v2
+        invoke-virtual { v2, v0 }, $setBody
         move-result-object v0
+        if-eq v3, v1, :same_answer
+        const/16 v1, $HTTP_OK
+        invoke-virtual { v0, v1 }, $setCode
+        move-result-object v0
+        :same_answer
         const-string v1, "Content-Length"
         iget-object v2, v0, $headersField
         invoke-virtual { v2, v1 }, $removeHeader

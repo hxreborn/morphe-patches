@@ -30,6 +30,7 @@ import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
 import hx.testing.LocalCdn;
 import hx.testing.PlayInfoFixtures;
+import hx.testing.PrivateLogs;
 import okhttp3.OkHttpClient;
 import org.assertj.core.api.Assertions;
 import org.junit.After;
@@ -38,6 +39,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowLog;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
@@ -52,6 +54,8 @@ public final class MovieBoxSourceTest {
     private static final String PREVIEW = "https://cdn.example/preview/1/v1/2/";
 
     private static final int ORIGIN_SIZE = 2048;
+
+    private static final String SIGNATURE = "private-signature-marker";
 
     private static final String WEBSITE_FILE = "/web1080.mp4";
 
@@ -89,6 +93,17 @@ public final class MovieBoxSourceTest {
 
         // then
         Assertions.assertThat(file).isNull();
+    }
+
+    @Test
+    public void logsTheOriginWithoutItsUrlSignature() throws IOException {
+        // when
+        this.source.open("77", 1, 2, 720, this.server.url("/origin.mp4?sign=" + SIGNATURE), ORIGIN_SIZE, "r1", false);
+
+        // then
+        Assertions.assertThat(ShadowLog.getLogs())
+            .anyMatch((entry) -> entry.msg.equals("origin 127.0.0.1/origin.mp4: " + ORIGIN_SIZE + " bytes"));
+        PrivateLogs.assertLogOmits(SIGNATURE);
     }
 
     @Test
@@ -160,6 +175,23 @@ public final class MovieBoxSourceTest {
     }
 
     @Test
+    public void readsATvFileFromTheTvServer() throws IOException {
+        // given
+        this.server.put("/tv.mp4", new byte[WEBSITE_FILE_SIZE]);
+        this.server.put("/" + Endpoints.TV_PLAY_INFO, ("{\"data\":{\"resources\":[{\"resolution\":\"480p\",\"url\":\""
+                + this.server.url("/tv.mp4") + "\",\"duration\":6617}]}}")
+            .getBytes(StandardCharsets.UTF_8));
+
+        // when
+        CdnFile file = this.source.openCdnFile("77", 0, 0, "tv480.mp4", 0, false);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        file.write(out, file.length - 1);
+
+        // then
+        Assertions.assertThat(out.size()).isEqualTo(WEBSITE_FILE_SIZE);
+    }
+
+    @Test
     public void refusesAnMp4OutsideTheWebsiteFilesBesideTheSignedManifest() {
         // when
         Throwable failure = Assertions.catchThrowable(() -> this.source.openCdnFile("77", 1, 2, "movie.mp4", 0, false));
@@ -167,7 +199,7 @@ public final class MovieBoxSourceTest {
         // then
         Assertions.assertThat(failure)
             .isInstanceOf(IOException.class)
-            .hasMessageContaining("no website file movie.mp4");
+            .hasMessageContaining("no website or TV file movie.mp4");
     }
 
     private void servePreviewPlayInfo() {

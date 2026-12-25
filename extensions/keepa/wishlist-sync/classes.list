@@ -15,6 +15,8 @@ app/hxreborn/extension/keepa/wishlist/Wishlist
 app/hxreborn/extension/keepa/wishlist/WishlistActivity
 app/hxreborn/extension/keepa/wishlist/WishlistBridge
 app/hxreborn/extension/keepa/wishlist/WishlistItem
+app/hxreborn/extension/keepa/wishlist/WishlistLink
+app/hxreborn/extension/keepa/wishlist/WishlistLinkDialog
 app/hxreborn/extension/keepa/wishlist/WishlistRead
 app/hxreborn/extension/keepa/wishlist/WishlistReader
 app/hxreborn/extension/keepa/wishlist/WishlistStore

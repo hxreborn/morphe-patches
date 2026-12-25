@@ -128,6 +128,32 @@ public final class WishlistActivityTest {
     }
 
     @Test
+    public void aListLinkCanBePastedUntilASyncRuns() throws JSONException {
+        assertTrue(ViewTexts.texts(activity()).contains("Use a list link"));
+        this.store.selectList(new Wishlist(1, "LIST000001", "Gifts", 0));
+        WishlistActivity activity = activity();
+        assertTrue(ViewTexts.texts(activity).contains("Use a list link"));
+        WishlistBridge.connect((json) -> {
+        });
+
+        click(activity, "Sync now");
+
+        assertFalse(ViewTexts.texts(activity).contains("Use a list link"));
+        click(activity, "Stop");
+    }
+
+    @Test
+    public void closingTheScreenClosesTheLinkDialog() {
+        ActivityController<WishlistActivity> controller = Robolectric.buildActivity(WishlistActivity.class).setup();
+        click(controller.get(), "Use a list link");
+        assertTrue(ShadowDialog.getLatestDialog().isShowing());
+
+        controller.pause().stop().destroy();
+
+        assertFalse(ShadowDialog.getLatestDialog().isShowing());
+    }
+
+    @Test
     public void leavingTheScreenSuspendsKeepa() {
         List<String> operations = connectRecordingOperations();
 

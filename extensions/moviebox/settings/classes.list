@@ -2,5 +2,7 @@ hx/settings/PatchSettings
 hx/settings/AppliedPatches
 hx/settings/PatchesMenu
 hx/settings/PatchesSettingsDialog
+hx/settings/CustomConnectionsDialog
+hx/settings/ConnectionsListener
 hx/settings/SettingsStyle
 hx/settings/SettingsRows

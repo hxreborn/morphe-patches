@@ -40,9 +40,16 @@ public final class SignedResource {
 
     final String cookie;
 
+    final int seconds;
+
     private SignedResource(String cookie, String manifestUrl) {
+        this(cookie, manifestUrl, 0);
+    }
+
+    private SignedResource(String cookie, String manifestUrl, int seconds) {
         this.cookie = cookie;
         this.manifestUrl = manifestUrl;
+        this.seconds = seconds;
     }
 
     public static SignedResource fromCookie(String cookie) {
@@ -51,7 +58,12 @@ public final class SignedResource {
     }
 
     public static SignedResource fromStream(JSONObject stream) {
-        return HLS_FORMAT.equals(stream.optString("format")) ? null : fromCookie(stream.optString("signCookie", ""));
+        if (HLS_FORMAT.equals(stream.optString("format"))) {
+            return null;
+        }
+        SignedResource resource = fromCookie(stream.optString("signCookie", ""));
+        return (resource != null) ? new SignedResource(resource.cookie, resource.manifestUrl, stream.optInt("duration"))
+                : null;
     }
 
     public static SignedResource fromPlayInfo(String body) {
@@ -67,11 +79,11 @@ public final class SignedResource {
         return resource != null && resource.isEdgeCache();
     }
 
-    static String key(String subjectId, int season, int episode) {
+    public static String key(String subjectId, int season, int episode) {
         return subjectId + "/" + season + "/" + episode;
     }
 
-    static String key(Uri playInfoRequest) {
+    public static String key(Uri playInfoRequest) {
         String subjectId = playInfoRequest.getQueryParameter("subjectId");
         String season = playInfoRequest.getQueryParameter("se");
         String episode = playInfoRequest.getQueryParameter("ep");

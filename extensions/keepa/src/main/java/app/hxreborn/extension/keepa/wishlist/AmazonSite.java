@@ -37,7 +37,11 @@ final class AmazonSite {
         if (host == null || !host.startsWith(HOST_PREFIX)) {
             return 0;
         }
-        return TLDS.indexOf(host.substring(HOST_PREFIX.length())) + 1;
+        return domainOfTld(host.substring(HOST_PREFIX.length()));
+    }
+
+    static int domainOfTld(String tld) {
+        return TLDS.indexOf(tld) + 1;
     }
 
     static String name(int domain) {

@@ -16,6 +16,7 @@ import app.morphe.patches.shared.misc.extension.outlookAppliedPatchesExtensionPa
 import app.morphe.patches.shared.misc.gms.gmsCoreManifestPatch
 import app.morphe.patches.shared.misc.gms.gmsCoreSpoofedSignaturePatch
 import app.morphe.patches.shared.misc.gms.renameGmsReferencesToGmsCore
+import app.morphe.patches.shared.misc.gms.requireGmsCoreForMaps
 import app.morphe.patches.shared.misc.requireStandardInstall
 
 @Suppress("unused")
@@ -33,5 +34,6 @@ val gmsCoreSupportPatch: Patch = patch(
     execute {
         markPatchApplied("gmsCoreSupport", gmsCoreSupportPatch)
         renameGmsReferencesToGmsCore()
+        requireGmsCoreForMaps()
     }
 }

@@ -21,10 +21,8 @@
 package hx.source;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -33,7 +31,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeoutException;
 import java.util.regex.Pattern;
 
 import android.net.Uri;
@@ -41,7 +42,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import hx.loopback.DashServer;
 import hx.util.Logs;
-import hx.util.Streams;
+import hx.util.Tasks;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -50,11 +51,7 @@ final class WebsiteFiles {
 
     private static final int RETENTION = 512;
 
-    private static final int CONNECT_TIMEOUT_MS = 3000;
-
     private static final int PAGE_CHECK_READ_TIMEOUT_MS = 3000;
-
-    private static final int PLAY_READ_TIMEOUT_MS = 10000;
 
     private static final String FALLBACK_SITE = "https://moviebox01.com";
 
@@ -64,13 +61,17 @@ final class WebsiteFiles {
 
     private static final String FILE_NAME_SUFFIX = ".mp4";
 
+    private static final String BASE62_DIGITS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
     private static final Pattern STREAM_ID = Pattern.compile("[0-9A-Za-z]{1,40}");
 
     private static final Pattern REASON = Pattern.compile("[A-Z0-9_]{1,64}");
 
-    private static final int MAX_REFUSAL_BYTES = 4096;
-
     private static final int MAX_PAGE_MOVES = 3;
+
+    private static final long PAGE_LOOKUP_TIMEOUT_MS = 2000L;
+
+    private final ExecutorService executor = Executors.newCachedThreadPool();
 
     private final MobileApi api;
 
@@ -84,7 +85,7 @@ final class WebsiteFiles {
 
     private final Map<String, FutureTask<WebsitePage>> currentPages = new LruMap<>(RETENTION);
 
-    private final Map<String, WebsiteFile> files = new LruMap<>(RETENTION);
+    private final Map<String, Mp4Link> files = new LruMap<>(RETENTION);
 
     private final Map<String, List<JSONObject>> streamsByEpisode = new LruMap<>(RETENTION);
 
@@ -175,7 +176,7 @@ final class WebsiteFiles {
             String fileId = fileIdOf(height, id, filesPerHeight);
             String fileName = FILE_NAME_PREFIX + fileId + FILE_NAME_SUFFIX;
             synchronized (this.files) {
-                this.files.put(fileKey(subjectId, season, episode, fileName), new WebsiteFile(url, detailUrl));
+                this.files.put(fileKey(subjectId, season, episode, fileName), new Mp4Link(url, detailUrl));
             }
             streams.add(new JSONObject().put("format", "MP4")
                 .put("id", id.isEmpty() ? FILE_NAME_PREFIX + fileId : id)
@@ -187,16 +188,18 @@ final class WebsiteFiles {
                 .put("signCookie", "")
                 .put("idType", ""));
         }
-        synchronized (this.streamsByEpisode) {
-            this.streamsByEpisode.put(key, streams);
+        if (!streams.isEmpty()) {
+            synchronized (this.streamsByEpisode) {
+                this.streamsByEpisode.put(key, streams);
+            }
         }
         Log.i(Logs.TAG, "website files " + key + ": " + streams.size() + " on " + detail.getHost()
                 + (cdnHosts.isEmpty() ? "" : ", files on " + TextUtils.join(", ", cdnHosts)));
         return new ArrayList<>(streams);
     }
 
-    WebsiteFile lookUpFile(String subjectId, int season, int episode, String fileName) throws IOException {
-        WebsiteFile known = knownFile(subjectId, season, episode, fileName);
+    Mp4Link lookUpFile(String subjectId, int season, int episode, String fileName) throws IOException {
+        Mp4Link known = knownFile(subjectId, season, episode, fileName);
         if (known != null || !isFileName(fileName)) {
             return known;
         }
@@ -206,20 +209,20 @@ final class WebsiteFiles {
             throw new IOException(
                     "website streams of " + SignedResource.key(subjectId, season, episode) + " unreadable");
         }
-        WebsiteFile fetched = knownFile(subjectId, season, episode, fileName);
+        Mp4Link fetched = knownFile(subjectId, season, episode, fileName);
         if (fetched == null) {
             throw new IOException("no website file " + fileKey(subjectId, season, episode, fileName));
         }
         return fetched;
     }
 
-    WebsiteFile knownFile(String subjectId, int season, int episode, String fileName) {
+    Mp4Link knownFile(String subjectId, int season, int episode, String fileName) {
         synchronized (this.files) {
             return this.files.get(fileKey(subjectId, season, episode, fileName));
         }
     }
 
-    String lookUpDetailUrl(String subjectId) throws IOException, JSONException {
+    String lookUpDetailUrl(String subjectId) {
         if (!this.served) {
             return "";
         }
@@ -229,22 +232,57 @@ final class WebsiteFiles {
                 return known;
             }
         }
-        JSONObject data = new JSONObject(this.api.get(this.api.url(Endpoints.SUBJECT + "?subjectId=" + subjectId)))
-            .optJSONObject("data");
-        String detailUrl = (data != null) ? data.optString("detailUrl", "") : "";
+        String detailUrl;
+        try {
+            detailUrl = Tasks.awaitUntil(this.executor.submit(() -> fetchDetailUrl(subjectId)),
+                    System.currentTimeMillis() + PAGE_LOOKUP_TIMEOUT_MS);
+        } catch (ExecutionException ex) {
+            Logs.warn("website page of " + subjectId + " not listed, using the computed page", ex.getCause());
+            return computeDetailUrl(subjectId);
+        } catch (TimeoutException ex) {
+            Log.w(Logs.TAG, "website page of " + subjectId + " not listed in " + PAGE_LOOKUP_TIMEOUT_MS
+                    + " ms, using the computed page");
+            return computeDetailUrl(subjectId);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            return "";
+        }
+        if (detailUrl.isEmpty()) {
+            detailUrl = computeDetailUrl(subjectId);
+        }
         synchronized (this.detailUrls) {
             this.detailUrls.put(subjectId, detailUrl);
         }
         return detailUrl;
     }
 
+    private String fetchDetailUrl(String subjectId) throws IOException, JSONException {
+        JSONObject data = new JSONObject(this.api.get(this.api.url(Endpoints.SUBJECT + "?subjectId=" + subjectId)))
+            .optJSONObject("data");
+        return (data != null) ? data.optString("detailUrl", "") : "";
+    }
+
+    private String computeDetailUrl(String subjectId) {
+        long rest;
+        try {
+            rest = Long.parseLong(subjectId);
+        } catch (NumberFormatException ex) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder(this.fallbackSite).append("/detail/");
+        for (; rest > 0; rest /= BASE62_DIGITS.length()) {
+            sb.append(BASE62_DIGITS.charAt((int) (rest % BASE62_DIGITS.length())));
+        }
+        return sb.toString();
+    }
+
     private WebsitePage currentPageOf(String subjectId, String listedUrl) {
         FutureTask<WebsitePage> lookup;
         synchronized (this.currentPages) {
-            lookup = this.currentPages.get(subjectId);
+            lookup = this.currentPages.get(listedUrl);
             if (lookup == null) {
                 lookup = new FutureTask<>(() -> followMoves(subjectId, listedUrl));
-                this.currentPages.put(subjectId, lookup);
+                this.currentPages.put(listedUrl, lookup);
             }
         }
         lookup.run();
@@ -258,8 +296,8 @@ final class WebsiteFiles {
         }
         if (!page.answered) {
             synchronized (this.currentPages) {
-                if (this.currentPages.get(subjectId) == lookup) {
-                    this.currentPages.remove(subjectId);
+                if (this.currentPages.get(listedUrl) == lookup) {
+                    this.currentPages.remove(listedUrl);
                 }
             }
         }
@@ -292,7 +330,7 @@ final class WebsiteFiles {
         HttpURLConnection connection = (HttpURLConnection) new URL(pageUrl).openConnection();
         connection.setInstanceFollowRedirects(false);
         connection.setRequestMethod("HEAD");
-        connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
+        connection.setConnectTimeout(WebsiteClient.CONNECT_TIMEOUT_MS);
         connection.setReadTimeout(PAGE_CHECK_READ_TIMEOUT_MS);
         try {
             int code = connection.getResponseCode();
@@ -323,47 +361,31 @@ final class WebsiteFiles {
         return name.startsWith(FILE_NAME_PREFIX) && name.endsWith(FILE_NAME_SUFFIX);
     }
 
-    private static String fileKey(String subjectId, int season, int episode, String fileName) {
+    static String fileKey(String subjectId, int season, int episode, String fileName) {
         return SignedResource.key(subjectId, season, episode) + "/" + fileName;
     }
 
     private static String fetchPlay(String key, String url, String referer, String refererHost) throws IOException {
-        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
-        connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
-        connection.setReadTimeout(PLAY_READ_TIMEOUT_MS);
-        connection.setRequestProperty("Accept", "application/json");
-        connection.setRequestProperty("Referer", referer);
+        WebsiteAnswer answer;
         try {
-            int code;
-            try {
-                code = connection.getResponseCode();
-            } catch (IOException ex) {
-                Log.w(Logs.TAG, "website play " + key + ": no answer (" + ex.getClass().getSimpleName()
-                        + "), referer host " + refererHost);
-                throw ex;
-            }
-            if (code != HttpURLConnection.HTTP_OK) {
-                String reason = refusalReasonOf(connection);
-                Log.w(Logs.TAG, "website play " + key + ": HTTP " + code + reason + ", referer host " + refererHost);
-                throw new IOException("HTTP " + code + reason + " for " + Uri.parse(url).getPath());
-            }
-            try (InputStream in = connection.getInputStream()) {
-                return new String(Streams.readAll(in), StandardCharsets.UTF_8);
-            }
-        } finally {
-            connection.disconnect();
+            answer = WebsiteClient.get(url, referer);
+        } catch (IOException ex) {
+            Log.w(Logs.TAG, "website play " + key + ": no answer (" + ex.getClass().getSimpleName() + "), referer host "
+                    + refererHost);
+            throw ex;
         }
+        if (answer.code != HttpURLConnection.HTTP_OK) {
+            String reason = refusalReasonOf(answer.body);
+            Log.w(Logs.TAG, "website play " + key + ": HTTP " + answer.code + reason + ", referer host " + refererHost);
+            throw new IOException("HTTP " + answer.code + reason + " for " + Uri.parse(url).getPath());
+        }
+        return answer.body;
     }
 
-    private static String refusalReasonOf(HttpURLConnection connection) {
-        try (InputStream in = connection.getErrorStream()) {
-            if (in == null) {
-                return "";
-            }
-            byte[] body = new byte[MAX_REFUSAL_BYTES];
-            int length = Streams.readUpTo(in, body);
-            return reasonOf(new JSONObject(new String(body, 0, length, StandardCharsets.UTF_8)));
-        } catch (IOException | JSONException ex) {
+    private static String refusalReasonOf(String body) {
+        try {
+            return reasonOf(new JSONObject(body));
+        } catch (JSONException ex) {
             return "";
         }
     }

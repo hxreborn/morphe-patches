@@ -20,8 +20,14 @@
  */
 package hx.source;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import android.net.Uri;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public final class Endpoints {
 
@@ -59,7 +65,13 @@ public final class Endpoints {
 
     static final String UPGRADE_NOTICE_PATH = "aoneroom.com/other/";
 
+    static final String TV_PLAY_INFO = "wefeed-tv-bff/subject/play-info/v2";
+
+    private static final String PREVIEW_PATH_PREFIX = "/preview/";
+
     private static final String ESCAPED_UPGRADE_NOTICE_PATH = "aoneroom.com\\/other\\/";
+
+    private static final Pattern HEIGHT = Pattern.compile("\\d{3,4}");
 
     private static final Pattern PLAY_INFO_PATTERN = endpointPattern("play-info");
 
@@ -109,6 +121,66 @@ public final class Endpoints {
 
     public static boolean carriesUpgradeNotice(String body) {
         return body.contains(UPGRADE_NOTICE_PATH) || body.contains(ESCAPED_UPGRADE_NOTICE_PATH);
+    }
+
+    public static boolean isPreview(String url) {
+        String path = Uri.parse(url).getPath();
+        return path != null && path.startsWith(PREVIEW_PATH_PREFIX);
+    }
+
+    static JSONArray previewsIn(JSONArray streams) {
+        JSONArray previews = new JSONArray();
+        for (int i = 0; i < streams.length(); i++) {
+            JSONObject stream = streams.optJSONObject(i);
+            if (stream != null && isPreview(stream.optString("url"))) {
+                previews.put(stream);
+            }
+        }
+        return previews;
+    }
+
+    public static boolean hasPreviewStream(JSONObject playInfoData) {
+        return previewsIn(streamsOf(playInfoData)).length() > 0;
+    }
+
+    public static JSONArray streamsOf(JSONObject playInfoData) {
+        JSONArray streams = (playInfoData != null) ? playInfoData.optJSONArray("streams") : null;
+        return (streams != null) ? streams : new JSONArray();
+    }
+
+    public static int longestSeconds(JSONArray streams) {
+        int longest = 0;
+        for (int i = 0; i < streams.length(); i++) {
+            JSONObject stream = streams.optJSONObject(i);
+            longest = Math.max(longest, (stream != null) ? stream.optInt("duration") : 0);
+        }
+        return longest;
+    }
+
+    public static int tallestHeight(JSONArray streams) {
+        int tallest = 0;
+        for (int i = 0; i < streams.length(); i++) {
+            JSONObject stream = streams.optJSONObject(i);
+            tallest = Math.max(tallest, (stream != null) ? tallestIn(stream.optString("resolutions")) : 0);
+        }
+        return tallest;
+    }
+
+    public static int tallestIn(String resolutions) {
+        int tallest = 0;
+        for (int height : heightsIn(resolutions)) {
+            tallest = Math.max(tallest, height);
+        }
+        return tallest;
+    }
+
+    static List<Integer> heightsIn(String resolutions) {
+        List<Integer> heights = new ArrayList<>();
+        Matcher height = HEIGHT.matcher(resolutions);
+        while (height.find()) {
+            heights.add(Integer.parseInt(height.group()));
+        }
+        return heights;
     }
 
     private static Pattern endpointPattern(String endpoint) {

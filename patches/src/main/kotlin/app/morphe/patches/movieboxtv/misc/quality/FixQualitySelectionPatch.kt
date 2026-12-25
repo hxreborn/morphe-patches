@@ -28,5 +28,6 @@ val fixQualitySelectionPatch = patch(
 
     execute {
         installQualityStreams()
+        sendStockBuildTag()
     }
 }

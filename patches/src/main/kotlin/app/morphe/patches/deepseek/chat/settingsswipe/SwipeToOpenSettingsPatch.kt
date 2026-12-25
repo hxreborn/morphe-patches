@@ -15,16 +15,15 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.deepseek.chat.touch.mainActivityTouchPatch
+import app.morphe.patches.deepseek.chat.touch.observeMainActivityTouches
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
 import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.extension.deepseekSwipeExtensionPatch
-import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.parameterRegister
 import app.morphe.patches.shared.misc.smali.registerWidth
 import app.morphe.patches.shared.misc.smali.replaceStub
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -36,8 +35,6 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 private const val SETTINGS_SWIPE_CLASS = "Lapp/hxreborn/extension/deepseek/swipe/SettingsSwipe;"
 
 private const val SETTINGS_SWIPE_HOST_CLASS = "Lapp/hxreborn/extension/deepseek/swipe/SettingsSwipeHost;"
-
-private const val DISPATCH_TOUCH_EVENT = "dispatchTouchEvent"
 
 private const val DRAWER_STATE_PARAMETER = 0
 
@@ -66,8 +63,6 @@ private const val ROUTE_FACTORY_FIELD_MATCH = 1
 private const val ROUTE_FACTORY_METHOD_MATCH = 2
 
 private const val BACK_STACK_ENTRY_MATCH = 4
-
-private const val DISPATCH_REGISTERS = 3
 
 private const val ONE_REGISTER = 1
 
@@ -114,7 +109,7 @@ val swipeToOpenSettingsPatch: Patch = patch(
     default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
-    dependsOn(deepseekSwipeExtensionPatch, patchesSettingsPatch)
+    dependsOn(mainActivityTouchPatch, patchesSettingsPatch)
 
     execute {
         markPatchApplied("swipeToOpenSettings", swipeToOpenSettingsPatch)
@@ -237,22 +232,6 @@ val swipeToOpenSettingsPatch: Patch = patch(
             )
         }
 
-        val mainActivity = MainActivityFingerprint.classDef
-        if (mainActivity.methods.any { it.name == DISPATCH_TOUCH_EVENT }) {
-            throw PatchException("${mainActivity.type} already overrides $DISPATCH_TOUCH_EVENT")
-        }
-        mainActivity.addMethod(
-            DISPATCH_TOUCH_EVENT,
-            listOf("Landroid/view/MotionEvent;"),
-            "Z",
-            AccessFlags.PUBLIC.value,
-            DISPATCH_REGISTERS,
-            """
-                invoke-static { p0, p1 }, $SETTINGS_SWIPE_CLASS->observe(Landroid/app/Activity;Landroid/view/MotionEvent;)V
-                invoke-super { p0, p1 }, ${mainActivity.superclass}->$DISPATCH_TOUCH_EVENT(Landroid/view/MotionEvent;)Z
-                move-result p0
-                return p0
-            """,
-        )
+        observeMainActivityTouches(SETTINGS_SWIPE_CLASS)
     }
 }

@@ -129,3 +129,18 @@ internal fun propertyRead(toString: Fingerprint, property: String): InstructionF
     val getters = propertyGetters(toString, field)
     return anyInstruction(read, *getters.map { methodCall(it) }.toTypedArray())
 }
+
+/**
+ * Reference keys for every way [property] can be read: the field itself and
+ * each trivial getter for it, formatted as the field or method reference an
+ * instruction carries. Lets a patch scan a matched method and hook every
+ * read, not only the reads its fingerprint happened to match.
+ */
+internal fun propertyReadReferences(toString: Fingerprint, property: String): Set<String> {
+    val field = findPropertyField(toString, property)
+    val fieldKey = "${field.definingClass}->${field.name}:${field.type}"
+    val getterKeys = propertyGetters(toString, field).map { getter ->
+        "${getter.definingClass}->${getter.name}(${getter.parameterTypes.joinToString("")})${getter.returnType}"
+    }
+    return setOf(fieldKey, *getterKeys.toTypedArray())
+}

@@ -13,6 +13,12 @@ dependencies {
     add("testImplementation", "com.squareup.okhttp3:okhttp-jvm:$okhttpVersion")
 }
 
+tasks.withType<Test>().configureEach {
+    val hosts = layout.projectDirectory.file("src/test/hosts").asFile
+    inputs.file(hosts)
+    systemProperty("jdk.net.hosts.file", hosts.path)
+}
+
 val android = extensions.getByType<com.android.build.api.dsl.LibraryExtension>()
 val sdkComponents = extensions.getByType<com.android.build.api.variant.LibraryAndroidComponentsExtension>().sdkComponents
 

@@ -178,26 +178,39 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private void showConnectionsPicker(RestartSetting setting) {
         List<Integer> choices = DownloadConnections.CHOICES;
-        String[] labels = new String[choices.size()];
-        for (int index = 0; index < labels.length; index++) {
+        int custom = choices.size();
+        String[] labels = new String[custom + 1];
+        for (int index = 0; index < custom; index++) {
             int choice = choices.get(index);
             labels[index] = (choice == DownloadConnections.DEFAULT) ? MenuStrings.text(this.activity,
                     "hx_moviebox_download_connections_default", "Up to %1$d (default)", choice)
                     : connectionsLabel(choice);
         }
+        labels[custom] = MenuStrings.text(this.activity, "hx_moviebox_download_connections_custom", "Custom");
+        int connections = DownloadConnections.read(this.activity);
+        int selected = choices.contains(connections) ? choices.indexOf(connections) : custom;
         AlertDialog picker = new AlertDialog.Builder(this.activity, this.style.dialogTheme())
             .setTitle(connectionsTitle())
-            .setSingleChoiceItems(labels, choices.indexOf(DownloadConnections.read(this.activity)), (dialog, index) -> {
+            .setSingleChoiceItems(labels, selected, (dialog, index) -> {
                 dialog.dismiss();
-                if (PatchSettings.setDownloadConnections(this.activity, choices.get(index))) {
-                    refreshContent(this.scroll);
-                    setting.changed();
+                if (index == custom) {
+                    new CustomConnectionsDialog(this.activity, this.style).show(connections,
+                            (typed) -> saveConnections(typed, setting));
+                } else {
+                    saveConnections(choices.get(index), setting);
                 }
             })
             .setNegativeButton(MenuStrings.text(this.activity, "hx_menu_cancel", "Cancel"), null)
             .create();
         picker.show();
         styleConfirmation(picker);
+    }
+
+    private void saveConnections(int connections, RestartSetting setting) {
+        if (PatchSettings.setDownloadConnections(this.activity, connections)) {
+            refreshContent(this.scroll);
+            setting.changed();
+        }
     }
 
     @Override

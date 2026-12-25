@@ -55,7 +55,8 @@ public final class DebugReportTest {
             "website CDN " + TITLE + " web1080-id6061706999673285936.mp4 on bcdnxw.example.com",
             "DASH file " + TITLE + "@720: 1048576 bytes from dash.example.com, ready in 300 ms, 16 x 48 KiB reads",
             "CDN file web1080.mp4: 2097152 bytes in 400 ms", "CDN read attempt 1 of 3 failed",
-            "CDN read attempt 2 of 3 failed", "DASH interceptor installed");
+            "CDN read attempt 2 of 3 failed", "loopback port 47291 is taken, using a free port",
+            "DASH interceptor installed");
 
     private static final String DEVICE_LOG = String.join("\n", "alternative play-info is on sbcdn5.hakunaymatata.com",
             "play-info from api4sg.aoneroom.com not used, 2289 ms",
@@ -78,6 +79,14 @@ public final class DebugReportTest {
             "user uploads of 784222266707137040 not read",
             "resource list 784222266707137040: direct file size not read",
             "resource list 784222266707137040/0/0 at 1080p not read");
+
+    private static final String PREVIEW_LOG = String.join("\n",
+            "/wefeed-mobile-bff/subject-api/play-info/v2 answered without a full-length stream, "
+                    + "no answer with viewer address in NL on api6.example.com",
+            "play-info " + TITLE + ": 900 s preview, looking for a longer direct file",
+            "play-info " + TITLE + ": no direct file",
+            "play-info " + TITLE + ": TV files at 360,480p on tv.example.com",
+            "TV CDN " + TITLE + " tv480.mp4 on tv.example.com");
 
     private static final String PRIVATE_LOG = String.join("\n", "java.io.IOException: " + PrivateLogs.UNTERMINATED_JSON,
             "origin https://cdn.example.com/file?sign=secret",
@@ -114,8 +123,52 @@ public final class DebugReportTest {
         Assertions.assertThat(report.getJSONObject("websiteFileReads").getJSONObject("1080").toString())
             .isEqualTo("{\"count\":1,\"bytes\":2097152,\"ms\":400}");
         Assertions.assertThat(report.getJSONObject("failures").getInt("CDN read attempt failed")).isEqualTo(2);
+        Assertions.assertThat(report.getJSONObject("failures").has("loopback port 47291 is taken, using a free port"))
+            .isTrue();
         Assertions.assertThat(report.getJSONArray("hooks").getString(0)).isEqualTo("DASH interceptor installed");
         Assertions.assertThat(report.getString("log")).isEqualTo("read");
+    }
+
+    @Test
+    public void recordsHowAPreviewWasReplaced() throws IOException, JSONException {
+        // when
+        JSONObject report = summarize(PREVIEW_LOG);
+
+        // then
+        JSONObject title = report.getJSONObject("titles").getJSONObject(TITLE);
+        Assertions.assertThat(title.getJSONObject("TVFiles").toString())
+            .isEqualTo("{\"heights\":[360,480],\"hosts\":[\"tv.example.com\"]}");
+        Assertions.assertThat(title.getJSONArray("TVCdn").toString())
+            .isEqualTo("[{\"height\":480,\"host\":\"tv.example.com\"}]");
+        Assertions.assertThat(title.getJSONArray("notes").toString())
+            .isEqualTo("[\"900 s preview, looking for a longer direct file\",\"no direct file\"]");
+        Assertions
+            .assertThat(report.getJSONObject("playInfo").getJSONObject("cdn").getString("answerWithoutFullLength"))
+            .isEqualTo("no answer with viewer address in NL on api6.example.com");
+    }
+
+    @Test
+    public void recordsTheResultOfEachRouteWhenNoneHasTheFullLength() throws IOException, JSONException {
+        // when
+        JSONObject report = summarize(
+                "play-info " + TITLE + ": no full length, app answer 900 s, direct none, website failed, TV no answer");
+
+        // then
+        Assertions.assertThat(report.getJSONObject("titles").getJSONObject(TITLE).getJSONArray("notes").getString(0))
+            .isEqualTo("no full length, app answer 900 s, direct none, website failed, TV no answer");
+    }
+
+    @Test
+    public void recordsThatNoViewerAddressReplacedThePreview() throws IOException, JSONException {
+        // when
+        JSONObject report = summarize(
+                PREVIEW_LOG + "\n/wefeed-mobile-bff/subject-api/play-info/v2 answered without a full-length stream, "
+                        + "no full length within 5000 ms");
+
+        // then
+        Assertions
+            .assertThat(report.getJSONObject("playInfo").getJSONObject("cdn").getString("answerWithoutFullLength"))
+            .isEqualTo("no full length within 5000 ms");
     }
 
     @Test

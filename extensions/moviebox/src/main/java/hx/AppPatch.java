@@ -36,6 +36,7 @@ import hx.gateway.BuildTagInterceptor;
 import hx.gateway.ClientAddressInterceptor;
 import hx.gateway.CloudFrontPlayInfoClient;
 import hx.gateway.SharedHeaders;
+import hx.gateway.TvApiClient;
 import hx.laboratory.Laboratory;
 import hx.laboratory.LaboratoryCountry;
 import hx.loopback.DashServer;
@@ -50,6 +51,7 @@ import hx.platform.InstalledApp;
 import hx.platform.Notices;
 import hx.platform.ProcessName;
 import hx.rewrite.DashInterceptor;
+import hx.source.EpisodeLengths;
 import hx.source.MovieBoxSource;
 import hx.tabs.HomeTabs;
 import hx.util.Logs;
@@ -98,16 +100,17 @@ public final class AppPatch {
             boolean premiumUnlocked) throws ReflectiveOperationException {
         AppNetwork network = AppNetwork.locate(manager);
         Object taggedClient = withBuildTagInterceptor(network.loader, network.client, tagger);
+        EpisodeLengths lengths = new EpisodeLengths();
         ClientAddressInterceptor addressInterceptor = new ClientAddressInterceptor(premiumUnlocked,
-                new LaboratoryCountry(network.loader));
+                new LaboratoryCountry(network.loader), lengths);
         Object gatewayClient = ClientInterceptors.addBeforeTerminal(taggedClient,
                 ClientInterceptors.proxy(network.loader, addressInterceptor));
         MovieBoxSource source = new MovieBoxSource(new ApiClient(network.loader, gatewayClient, network.apiBase),
-                new CloudFrontPlayInfoClient(buildTag));
+                new CloudFrontPlayInfoClient(buildTag), new TvApiClient(buildTag), lengths);
         DashServer server = bindServer(source);
-        boolean routeDownloads = !isMainProcess() || server != null;
-        if (!routeDownloads) {
-            source.stopServingWebsiteFiles();
+        boolean routeDownloads = !isMainProcess() || (server != null && server.isOnDefaultPort());
+        if (isMainProcess() && server == null) {
+            source.stopServingMp4Files();
         }
         try {
             if (server != null) {

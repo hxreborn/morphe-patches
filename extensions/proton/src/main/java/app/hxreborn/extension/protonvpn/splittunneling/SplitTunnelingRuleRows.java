@@ -40,6 +40,7 @@ public final class SplitTunnelingRuleRows {
     }
 
     public static void add(SettingsScreen screen, List<View> rows) {
+        SplitTunnelingRules.warmCacheInBackground();
         screen.reportPatchState(VpnSettings.splitTunnelingRulesName(), SplitTunnelingRuleSettings.isActive());
         rows.add(screen.choiceRow(PatchesIcons.ALT_ROUTE, SplitTunnelingRuleEditor.SETTINGS_ROW_TITLE,
                 SplitTunnelingRuleEditor.summary(),
@@ -62,6 +63,7 @@ public final class SplitTunnelingRuleRows {
     }
 
     public static String rulesRowSummary() {
+        SplitTunnelingRules.warmCacheInBackground();
         return SplitTunnelingRuleEditor.summary();
     }
 

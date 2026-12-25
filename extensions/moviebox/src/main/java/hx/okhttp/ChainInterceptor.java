@@ -25,6 +25,7 @@ import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
+import android.net.Uri;
 import hx.util.Reflect;
 
 public abstract class ChainInterceptor implements InvocationHandler {
@@ -58,6 +59,10 @@ public abstract class ChainInterceptor implements InvocationHandler {
     }
 
     protected abstract Object intercept(Object chain) throws Throwable;
+
+    protected static Uri urlOf(Object request) throws ReflectiveOperationException {
+        return Uri.parse(String.valueOf(Reflect.call(request, "url")));
+    }
 
     protected static Object request(Object chain) throws ReflectiveOperationException {
         return Reflect.call(chain, "request");

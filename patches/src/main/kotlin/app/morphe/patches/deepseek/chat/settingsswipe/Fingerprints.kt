@@ -92,10 +92,3 @@ internal object ChatEntryLookupFingerprint : Fingerprint(
         string("key_chat_viewmodel", MatchAfterWithin(4)),
     ),
 )
-
-internal object MainActivityFingerprint : Fingerprint(
-    definingClass = "Lcom/deepseek/chat/MainActivity;",
-    name = "dispatchKeyEvent",
-    returnType = "Z",
-    parameters = listOf("Landroid/view/KeyEvent;"),
-)

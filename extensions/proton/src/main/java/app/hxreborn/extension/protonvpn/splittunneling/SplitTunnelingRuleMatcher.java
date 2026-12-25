@@ -53,13 +53,21 @@ final class SplitTunnelingRuleMatcher {
             }
         }
 
-        final String name = app.label.toLowerCase(Locale.ROOT);
+        final String name = normalize(app.label);
         for (String keyword : this.keywords) {
-            if (startsAWord(name, keyword)) {
+            final String normalizedKeyword = normalize(keyword);
+            if (startsAWord(name, normalizedKeyword)) {
+                return true;
+            }
+            if (app.words.contains(normalizedKeyword)) {
                 return true;
             }
         }
         return false;
+    }
+
+    private static String normalize(String text) {
+        return text.toLowerCase(Locale.ROOT);
     }
 
     private static boolean startsAWord(String name, String keyword) {

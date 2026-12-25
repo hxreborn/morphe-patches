@@ -37,7 +37,9 @@ public final class LoadingIndicatorView extends View {
 
     private static final double NANOS_PER_SECOND = 1e9;
 
-    private static final float INDICATOR_SIZE_RATIO = 38f / 48f;
+    private static final float CONTAINER_SIZE_DP = 48f;
+
+    private static final float INDICATOR_SIZE_RATIO = 38f / CONTAINER_SIZE_DP;
 
     private static final float DETERMINATE_DEGREES_PER_PROGRESS = -180f;
 
@@ -100,6 +102,12 @@ public final class LoadingIndicatorView extends View {
             this.progress = progress;
             invalidate();
         }
+    }
+
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        final int size = Math.round(CONTAINER_SIZE_DP * getResources().getDisplayMetrics().density);
+        setMeasuredDimension(resolveSize(size, widthMeasureSpec), resolveSize(size, heightMeasureSpec));
     }
 
     @Override

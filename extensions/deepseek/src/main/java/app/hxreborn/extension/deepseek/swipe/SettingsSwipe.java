@@ -163,12 +163,16 @@ public final class SettingsSwipe {
         return (insets != null) ? insets.getSystemGestureInsets().right : 0;
     }
 
-    private static boolean isKeyboardVisible(View decor) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+    @SuppressWarnings("deprecation")
+    static boolean isKeyboardVisible(View decor) {
+        WindowInsets insets = decor.getRootWindowInsets();
+        if (insets == null) {
             return false;
         }
-        WindowInsets insets = decor.getRootWindowInsets();
-        return insets != null && insets.isVisible(WindowInsets.Type.ime());
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            return insets.getSystemWindowInsetBottom() > insets.getStableInsetBottom();
+        }
+        return insets.isVisible(WindowInsets.Type.ime());
     }
 
 }

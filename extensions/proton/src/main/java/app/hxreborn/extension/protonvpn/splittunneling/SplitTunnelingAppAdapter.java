@@ -26,6 +26,7 @@ import android.app.Activity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import androidx.annotation.UiThread;
 
 final class SplitTunnelingAppAdapter extends BaseAdapter {
 
@@ -53,6 +54,7 @@ final class SplitTunnelingAppAdapter extends BaseAdapter {
         return position;
     }
 
+    @UiThread
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
         final SplitTunnelingAppRow row = (convertView instanceof SplitTunnelingAppRow)

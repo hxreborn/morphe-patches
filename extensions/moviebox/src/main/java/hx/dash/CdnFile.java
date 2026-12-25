@@ -29,15 +29,16 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+import hx.util.Logs;
 import hx.util.Tasks;
 
 public final class CdnFile {
 
-    public static final int WEBSITE_PARALLEL_READS = 8;
+    public static final int MP4_PARALLEL_READS = 8;
 
     private static final int CHUNK_READ_TIMEOUT_MS = 5000;
 
-    private static final int WEBSITE_READ_CHUNK_BYTES = 1024 * 1024;
+    private static final int MP4_READ_CHUNK_BYTES = 1024 * 1024;
 
     public final long length;
 
@@ -74,9 +75,9 @@ public final class CdnFile {
         return open(url, start, cookies, referer, DashFile.PACED_READ_CHUNK_BYTES, DashFile.PACED_PARALLEL_READS, null);
     }
 
-    public static CdnFile openWebsiteFile(String url, long start, CdnCookies cookies, String referer,
-            ConnectionLimit limit) throws IOException {
-        return open(url, start, cookies, referer, WEBSITE_READ_CHUNK_BYTES, WEBSITE_PARALLEL_READS, limit);
+    public static CdnFile openMp4File(String url, long start, CdnCookies cookies, String referer, ConnectionLimit limit)
+            throws IOException {
+        return open(url, start, cookies, referer, MP4_READ_CHUNK_BYTES, MP4_PARALLEL_READS, limit);
     }
 
     private static CdnFile open(String url, long start, CdnCookies cookies, String referer, int readChunkBytes,
@@ -98,6 +99,7 @@ public final class CdnFile {
     public void write(OutputStream out, long end) throws IOException {
         int firstCount = (int) Math.min(this.firstChunk.length, end - this.start + 1);
         out.write(this.firstChunk, 0, firstCount);
+        out.flush();
         long next = this.start + firstCount;
         int connections = (this.limit != null) ? this.limit.current() : this.parallelReads;
         if (connections > this.parallelReads) {
@@ -106,8 +108,9 @@ public final class CdnFile {
                 return;
             }
             CdnClient.pauseBeforeRetry();
+            connections = this.parallelReads;
         }
-        copy(out, next, end, this.parallelReads);
+        copy(out, next, end, connections);
     }
 
     private long copy(OutputStream out, long from, long end, int connections) throws IOException {
@@ -115,10 +118,10 @@ public final class CdnFile {
             return from;
         }
         boolean raised = connections > this.parallelReads;
-        int chunkBytes = this.parallelReads * this.readChunkBytes / connections;
+        int chunkBytes = Math.min(this.readChunkBytes, this.parallelReads * this.readChunkBytes / connections);
         long next = from;
         long written = from;
-        ExecutorService pool = Executors.newFixedThreadPool(connections);
+        ExecutorService pool = raised ? this.limit.sharedReads() : Executors.newFixedThreadPool(connections);
         ReadGroup reads = new ReadGroup();
         ArrayDeque<Future<byte[]>> pending = new ArrayDeque<>();
         try {
@@ -131,7 +134,8 @@ public final class CdnFile {
                 }
                 byte[] chunk;
                 try {
-                    chunk = Tasks.await(pending.poll());
+                    chunk = Tasks.await(pending.peek());
+                    pending.remove();
                 } catch (IOException ex) {
                     if (!raised || Thread.currentThread().isInterrupted()) {
                         throw ex;
@@ -140,11 +144,17 @@ public final class CdnFile {
                     break;
                 }
                 out.write(chunk);
+                out.flush();
                 written += chunk.length;
             }
         } finally {
             reads.close();
-            pool.shutdownNow();
+            for (Future<byte[]> read : pending) {
+                read.cancel(true);
+            }
+            if (!raised) {
+                pool.shutdownNow();
+            }
         }
         return written;
     }
@@ -166,12 +176,12 @@ public final class CdnFile {
         String contentRange = connection.getHeaderField("Content-Range");
         int slash = (contentRange != null) ? contentRange.lastIndexOf('/') : -1;
         if (connection.getResponseCode() != HttpURLConnection.HTTP_PARTIAL || slash < 0) {
-            throw new IOException("no Content-Range length for " + url);
+            throw new IOException("no Content-Range length for " + Logs.hostAndPath(url));
         }
         try {
             return Long.parseLong(contentRange.substring(slash + 1));
         } catch (NumberFormatException ex) {
-            throw new IOException("unreadable Content-Range " + contentRange + " for " + url, ex);
+            throw new IOException("unreadable Content-Range " + contentRange + " for " + Logs.hostAndPath(url), ex);
         }
     }
 

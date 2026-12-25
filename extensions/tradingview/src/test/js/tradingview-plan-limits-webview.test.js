@@ -1,0 +1,401 @@
+/*
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
+ */
+const fs = require('fs');
+const assert = require('assert');
+const { test, mock } = require('node:test');
+const script = fs.readFileSync(__dirname + '/../../main/js/tradingview-plan-limits-webview.js', 'utf8');
+
+const LIVE = 'widgetdata.tradingview.com';
+const REPLAY = 'history-data.tradingview.com';
+const LIVE_SYMBOL = '={"currency-id":"USD","symbol":"NZDUSD"}';
+const REPLAY_SYMBOL = '={"replay":"rs_1","symbol":{"currency-id":"USD","symbol":"NZDUSD"}}';
+const POINT = 1766440799;
+
+const encode = (m, p) => {
+  const body = JSON.stringify({ m, p });
+  return `~m~${body.length}~m~${body}`;
+};
+const decode = data => data.split(/~m~\d+~m~/).filter(Boolean).map(body => JSON.parse(body));
+
+function loadScript() {
+  class NativeWebSocket extends EventTarget {
+    constructor(url) {
+      super();
+      this.url = url;
+      this.sent = [];
+    }
+    get onmessage() { return this.handler; }
+    set onmessage(handler) { this.handler = handler; }
+    send(data) { this.sent.push(...decode(data)); }
+  }
+  global.window = { WebSocket: NativeWebSocket, user: {} };
+  (0, eval)(script);
+  return window;
+}
+
+function openChart(host = REPLAY) {
+  const socket = new (loadScript().WebSocket)('wss://' + host + '/socket.io/websocket');
+  const received = [];
+  socket.onmessage = event => received.push(...decode(event.data));
+  return {
+    socket,
+    received,
+    send: (m, ...p) => socket.send(encode(m, p)),
+    receive: (m, ...p) => socket.handler({ data: encode(m, p) }),
+    sent: (...methods) => socket.sent.filter(message => methods.includes(message.m)),
+  };
+}
+
+function openReplayBeforeStartPoint() {
+  const chart = openChart();
+  chart.send('chart_create_session', 'cs_1', '');
+  chart.send('replay_create_session', 'rs_1');
+  chart.send('resolve_symbol', 'cs_1', 'sym_1', REPLAY_SYMBOL);
+  chart.send('replay_add_series', 'rs_1', 'add', LIVE_SYMBOL, '60');
+  chart.send('create_series', 'cs_1', 's1', 't1', 'sym_1', '60', 300, '');
+  assert.deepStrictEqual(chart.sent('create_series'), [], 'series waits for the start point');
+  return chart;
+}
+
+const localRange = (point, seconds) => `r,${point - seconds * 1500}:${point}`;
+
+function withTimers(name, body) {
+  test(name, () => {
+    mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'] });
+    try {
+      body();
+    } finally {
+      mock.timers.reset();
+    }
+  });
+}
+
+withTimers('start point set by the page releases the series', () => {
+  const chart = openReplayBeforeStartPoint();
+  chart.send('replay_reset', 'rs_1', 'reset', POINT);
+  assert.deepStrictEqual(chart.sent('create_series').map(message => message.p),
+    [['cs_1', 's1', 't1', 'hx_sym_1', '60', 300, localRange(POINT, 3600)]]);
+});
+
+withTimers('start point sent by the server releases the series', () => {
+  const chart = openReplayBeforeStartPoint();
+  chart.receive('replay_point', 'rs_1', POINT);
+  assert.deepStrictEqual(chart.sent('create_series').map(message => message.p),
+    [['cs_1', 's1', 't1', 'hx_sym_1', '60', 300, localRange(POINT, 3600)]]);
+  assert.deepStrictEqual(chart.received.filter(message => message.m === 'replay_point').length, 1, 'page still gets the point');
+});
+
+function openReplayWithDrawing() {
+  const chart = openReplayBeforeStartPoint();
+  chart.send('replay_reset', 'rs_1', 'reset', POINT);
+  mock.timers.tick(10);
+  const times = [-3, -2, -1, 0].map(hours => POINT + 1 + hours * 3600);
+  chart.receive('timescale_update', 'cs_1', { s1: { s: times.map((time, i) => ({ i, v: [time, 1, 1, 1, 1] })), t: 't1' } },
+    { index: 0, zoffset: 0, changes: times, marks: [], index_diff: [] });
+  chart.receive('du', 'cs_1', { pointset_1: DRAWING });
+  return chart;
+}
+
+const DRAWING = { plots: [{ index: 0, value: [0, 1] }, { index: 1, value: [5, 2] }], t: 'turnaround' };
+
+function finishSeries(chart) {
+  chart.receive('series_completed', 'cs_1', 's1', 'streaming', 't1');
+  mock.timers.tick(10);
+  const cleared = chart.received.findIndex(message => message.m === 'timescale_update' && !message.p[2].changes.length);
+  assert.notStrictEqual(cleared, -1, 'chart is cleared before the cut candles');
+  return chart.received.slice(cleared + 1);
+}
+
+const drawingsIn = messages => messages.filter(message => message.m === 'du').map(message => message.p[1]);
+
+withTimers('drawings keep their points after a jump, also past the last candle', () => {
+  const afterClear = finishSeries(openReplayWithDrawing());
+  assert.deepStrictEqual(drawingsIn(afterClear), [{ pointset_1: DRAWING }]);
+  assert.deepStrictEqual(afterClear.map(message => message.m), ['timescale_update', 'du', 'series_completed']);
+});
+
+withTimers('drawings keep their points when the same start point is chosen again', () => {
+  const chart = openReplayWithDrawing();
+  finishSeries(chart);
+  chart.received.length = 0;
+  chart.send('replay_reset', 'rs_1', 'again', POINT);
+  mock.timers.tick(10);
+  assert.deepStrictEqual(drawingsIn(chart.received), [{ pointset_1: DRAWING }]);
+});
+
+withTimers('a jump skips deleted drawings', () => {
+  const chart = openReplayWithDrawing();
+  chart.send('remove_pointset', 'cs_1', 'pointset_1');
+  assert.deepStrictEqual(drawingsIn(finishSeries(chart)), [{}]);
+});
+
+withTimers('resolution switch before the start point still creates the series', () => {
+  const chart = openReplayBeforeStartPoint();
+  chart.send('modify_series', 'cs_1', 's1', 't2', 'sym_1', '15', '');
+  chart.send('replay_reset', 'rs_1', 'reset', POINT);
+  assert.deepStrictEqual(chart.sent('create_series', 'modify_series'),
+    [{ m: 'create_series', p: ['cs_1', 's1', 't2', 'hx_sym_1', '15', 300, localRange(POINT, 900)] }]);
+});
+
+withTimers('switch to a daily chart before the start point creates the series on the server', () => {
+  const chart = openReplayBeforeStartPoint();
+  chart.send('modify_series', 'cs_1', 's1', 't2', 'sym_1', '1D', '');
+  assert.deepStrictEqual(chart.sent('create_series', 'modify_series'),
+    [{ m: 'create_series', p: ['cs_1', 's1', 't2', 'sym_1', '1D', 300, ''] }]);
+});
+
+withTimers('leaving Replay before the start point creates the live series', () => {
+  const chart = openReplayBeforeStartPoint();
+  chart.send('resolve_symbol', 'cs_1', 'sym_2', LIVE_SYMBOL);
+  chart.send('modify_series', 'cs_1', 's1', 't2', 'sym_2', '60', '');
+  chart.send('replay_delete_session', 'rs_1');
+  assert.deepStrictEqual(chart.sent('create_series', 'modify_series'),
+    [{ m: 'create_series', p: ['cs_1', 's1', 't2', 'sym_2', '60', 300, ''] }]);
+  mock.timers.tick(60000);
+  assert.strictEqual(chart.sent('create_series', 'modify_series').length, 1, 'no second request later');
+});
+
+withTimers('series modified before the start point is sent as modify_series', () => {
+  const chart = openChart();
+  chart.send('create_series', 'cs_1', 's1', 't1', 'sym_0', '60', 300, '');
+  chart.send('resolve_symbol', 'cs_1', 'sym_1', REPLAY_SYMBOL);
+  chart.send('modify_series', 'cs_1', 's1', 't2', 'sym_1', '60', '');
+  chart.send('replay_reset', 'rs_1', 'reset', POINT);
+  assert.deepStrictEqual(chart.sent('modify_series').map(message => message.p),
+    [['cs_1', 's1', 't2', 'hx_sym_1', '60', localRange(POINT, 3600)]]);
+});
+
+withTimers('missing start point loads the live series and a late one starts replay', () => {
+  const chart = openReplayBeforeStartPoint();
+  mock.timers.tick(10000);
+  assert.deepStrictEqual(chart.sent('resolve_symbol').map(message => message.p[1]), ['sym_1', 'hx_sym_1']);
+  assert.deepStrictEqual(chart.sent('create_series').map(message => message.p), [['cs_1', 's1', 't1', 'hx_sym_1', '60', 300, '']]);
+  chart.send('replay_reset', 'rs_1', 'reset', POINT);
+  assert.deepStrictEqual(chart.sent('modify_series').map(message => message.p),
+    [['cs_1', 's1', 't1', 'hx_sym_1', '60', localRange(POINT, 3600)]]);
+});
+
+withTimers('replay session deleted before the start point loads the live series', () => {
+  const chart = openReplayBeforeStartPoint();
+  chart.send('replay_delete_session', 'rs_1');
+  chart.send('resolve_symbol', 'cs_1', 'sym_2', LIVE_SYMBOL);
+  chart.send('modify_series', 'cs_1', 's1', 't2', 'sym_2', '60', '');
+  mock.timers.tick(10000);
+  assert.deepStrictEqual(chart.sent('create_series', 'modify_series').map(message => [message.m, message.p[3]]),
+    [['create_series', 'hx_sym_1'], ['modify_series', 'sym_2']]);
+});
+
+withTimers('series removed before the start point is never requested', () => {
+  const chart = openReplayBeforeStartPoint();
+  chart.send('remove_series', 'cs_1', 's1');
+  chart.send('replay_reset', 'rs_1', 'reset', POINT);
+  mock.timers.tick(60000);
+  assert.deepStrictEqual(chart.sent('create_series', 'modify_series', 'remove_series'), []);
+});
+
+function requestDepth() {
+  const chart = openReplayBeforeStartPoint();
+  chart.send('replay_get_depth', 'rs_1', 'depth', LIVE_SYMBOL, '60');
+  assert.strictEqual(chart.sent('replay_get_depth').length, 0, 'depth read from the chart history first');
+  return chart;
+}
+const DEPTH_REQUEST = [{ m: 'replay_get_depth', p: ['rs_1', 'depth', LIVE_SYMBOL, '60'] }];
+
+withTimers('first bar of the history answers the depth request once', () => {
+  const chart = requestDepth();
+  chart.receive('timescale_update', 'hx_depth_depth', {}, { index: 0, changes: [1735794000] });
+  mock.timers.tick(60000);
+  assert.deepStrictEqual(chart.received.filter(message => message.m === 'replay_depth').map(message => message.p),
+    [['rs_1', 'depth', 1735794000 + 3600, 'limit']]);
+  assert.deepStrictEqual(chart.sent('replay_get_depth'), []);
+});
+
+for (const [name, method, params] of [
+  ['refused depth session', 'critical_error', ['hx_depth_depth', 'max sessions', '']],
+  ['protocol error', 'protocol_error', ['wrong data']],
+  ['silent server', null, []],
+]) {
+  withTimers(`${name} hands the depth request to the server`, () => {
+    const chart = requestDepth();
+    if (method) chart.receive(method, ...params);
+    mock.timers.tick(10000);
+    assert.deepStrictEqual(chart.sent('replay_get_depth'), DEPTH_REQUEST);
+    assert.deepStrictEqual(chart.sent('chart_delete_session').map(message => message.p), [['hx_depth_depth']]);
+  });
+}
+
+function openPage() {
+  const page = loadScript();
+  const network = { live: true, replay: true };
+  const reached = [];
+  const connection = {
+    _suggestedHost: LIVE,
+    connected: true,
+    listeners: [],
+    isConnected() { return this.connected; },
+    on(event, listener) { if (event === 'disconnect') this.listeners.push(listener); },
+    drop() {
+      if (!this.connected) return;
+      this.connected = false;
+      this.listeners.splice(0).forEach(listener => listener());
+    },
+    disconnect() {
+      clearTimeout(this.retry);
+      this.drop();
+    },
+    connect() {
+      this.retry = setTimeout(() => {
+        this.connected = this._suggestedHost === LIVE ? network.live : network.replay;
+        if (!this.connected) this.retry = setTimeout(() => this.connect(), 5000);
+        else if (this.replaying) restoreReplay();
+      }, 300);
+    },
+    send(message) {
+      if (this.connected) reached.push([this._suggestedHost, JSON.parse(message).m]);
+      return this.connected;
+    },
+  };
+  page.WSBackendConnection = connection;
+  const send = (m, ...p) => connection.send(JSON.stringify({ m, p }));
+  function restoreReplay() {
+    send('replay_create_session', 'rs_1');
+    if (connection.started) setTimeout(() => {
+      assert.ok(connection.connected, 'replay restored on an open connection');
+      send('replay_reset', 'rs_1', 'reset', POINT);
+    }, 0);
+  }
+  return {
+    network,
+    connection,
+    send,
+    restoreReplay,
+    reached: method => reached.filter(([, name]) => name === method).map(([host]) => host),
+    cut() {
+      network.live = network.replay = false;
+      connection.drop();
+      connection.connect();
+    },
+    wait(milliseconds) {
+      for (let passed = 0; passed < milliseconds; passed += 100) mock.timers.tick(100);
+    },
+  };
+}
+
+function startReplay() {
+  const page = openPage();
+  page.connection.replaying = true;
+  page.restoreReplay();
+  page.wait(1000);
+  page.connection.started = true;
+  page.restoreReplay();
+  page.wait(1000);
+  assert.deepStrictEqual(page.reached('replay_reset'), [REPLAY]);
+  return page;
+}
+
+for (const seconds of [4, 12, 17, 20, 28, 60]) {
+  withTimers(`Replay comes back after ${seconds} s without network`, () => {
+    const page = startReplay();
+    page.cut();
+    page.wait(seconds * 1000);
+    page.network.live = page.network.replay = true;
+    page.wait(30000);
+    assert.strictEqual(page.connection._suggestedHost, REPLAY);
+    assert.deepStrictEqual(page.reached('replay_reset'), [REPLAY, REPLAY]);
+  });
+}
+
+withTimers('unreachable replay server ends on the live server and refuses the start point', () => {
+  const page = startReplay();
+  page.network.replay = false;
+  page.connection.drop();
+  page.connection.connect();
+  page.wait(40000);
+  assert.strictEqual(page.connection._suggestedHost, LIVE);
+  assert.deepStrictEqual(page.reached('replay_reset').slice(-1), [LIVE], 'request reaches the socket that refuses it');
+});
+
+withTimers('Replay opened without a reachable server leaves the live chart alone after one try', () => {
+  const page = openPage();
+  page.network.replay = false;
+  page.send('replay_create_session', 'rs_1');
+  page.wait(17000);
+  assert.strictEqual(page.connection._suggestedHost, LIVE);
+  page.send('replay_create_session', 'rs_2');
+  page.wait(10000);
+  assert.strictEqual(page.connection._suggestedHost, LIVE);
+  assert.ok(page.connection.connected);
+});
+
+withTimers('Replay closed right after opening keeps the live server', () => {
+  const page = openPage();
+  page.send('replay_create_session', 'rs_1');
+  page.send('replay_delete_session', 'rs_1');
+  page.wait(1000);
+  assert.strictEqual(page.connection._suggestedHost, LIVE);
+  assert.ok(page.connection.connected);
+});
+
+for (const [name, replaySymbol, plainSymbol] of [
+  ['a Renko chart', '={"inputs":{"style":"ATR"},"symbol":{"replay":"rs_1","symbol":{"symbol":"FX:EURUSD"}},"type":"Renko!"}', '={"inputs":{"style":"ATR"},"symbol":{"symbol":"FX:EURUSD"},"type":"Renko!"}'],
+  ['a symbol without options', '={"replay":"rs_1","symbol":{"symbol":"FX:EURUSD"}}', 'FX:EURUSD'],
+]) {
+  withTimers(`live server socket refuses the start point for ${name}`, () => {
+    const { received, send } = openChart(LIVE);
+    send('resolve_symbol', 'cs_1', 'sym_1', replaySymbol);
+    send('replay_reset', 'rs_1', 'reset', POINT);
+    mock.timers.tick(10);
+    assert.deepStrictEqual(received.map(message => Object.keys(JSON.parse(message.p[3]).bad_resolutions)), [[plainSymbol]]);
+  });
+}
+
+withTimers('live server socket refuses each start point of a session once', () => {
+  const { received, send } = openChart(LIVE);
+  send('replay_reset', 'rs_1', 'reset_1', POINT);
+  mock.timers.tick(10);
+  send('replay_reset', 'rs_1', 'reset_2', POINT);
+  send('replay_reset', 'rs_1', 'reset_3', POINT + 60);
+  send('replay_reset', 'rs_2', 'reset_4', POINT);
+  mock.timers.tick(10);
+  assert.deepStrictEqual(received.map(message => message.p[1]), ['reset_1', 'reset_3', 'reset_4']);
+});
+
+withTimers('live server socket sends every series request at once', () => {
+  const chart = openChart(LIVE);
+  chart.send('resolve_symbol', 'cs_1', 'sym_1', REPLAY_SYMBOL);
+  chart.send('modify_series', 'cs_1', 's1', 't2', 'sym_1', '60', '');
+  chart.send('modify_series', 'cs_1', 's1', 't3', 'sym_2', '60', '');
+  assert.deepStrictEqual(chart.sent('modify_series').map(message => message.p[3]), ['sym_1', 'sym_2']);
+});
+
+withTimers('live server socket refuses the start point for every replay symbol', () => {
+  const { socket, received, send } = openChart(LIVE);
+  send('replay_create_session', 'rs_1');
+  send('replay_get_depth', 'rs_1', 'depth', LIVE_SYMBOL, '1D');
+  send('replay_reset', 'rs_1', 'reset', POINT);
+  send('resolve_symbol', 'cs_1', 'sym_1', REPLAY_SYMBOL);
+  mock.timers.tick(10);
+  assert.deepStrictEqual(socket.sent.map(message => message.m), ['resolve_symbol']);
+  assert.deepStrictEqual(received, [
+    { m: 'replay_depth', p: ['rs_1', 'depth', 0, 'limit'] },
+    { m: 'replay_error', p: ['rs_1', 'reset', 'point_too_deep', JSON.stringify({ point: POINT, bad_resolutions: { [LIVE_SYMBOL]: '12M' } })] },
+  ]);
+});

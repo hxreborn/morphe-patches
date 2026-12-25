@@ -48,8 +48,6 @@ final class AvatarImage {
 
     private static final int MAX_LONG_EDGE_PX = 8192;
 
-    private static final String DIRECTORY = "hx_deepseek";
-
     private static final String FILE_PREFIX = "assistant_avatar_";
 
     private static final String FILE_SUFFIX = ".png";
@@ -155,7 +153,7 @@ final class AvatarImage {
         if (context == null || !isAvatarFile(name)) {
             return null;
         }
-        return new File(new File(context.getFilesDir(), DIRECTORY), name);
+        return new File(new File(PatchSettings.personalFiles(context), PatchSettings.AVATAR_DIRECTORY), name);
     }
 
     static boolean hasSavedPicture() {
@@ -197,7 +195,7 @@ final class AvatarImage {
 
     static boolean deleteFiles(Context context) {
         synchronized (STATE_LOCK) {
-            return deleteOthers(new File(context.getFilesDir(), DIRECTORY), null);
+            return deleteOthers(new File(PatchSettings.personalFiles(context), PatchSettings.AVATAR_DIRECTORY), null);
         }
     }
 
@@ -225,8 +223,7 @@ final class AvatarImage {
     }
 
     static boolean isAvatarFile(String name) {
-        return name != null && name.startsWith(FILE_PREFIX) && name.endsWith(FILE_SUFFIX)
-                && name.indexOf('/') < 0;
+        return name != null && name.startsWith(FILE_PREFIX) && name.endsWith(FILE_SUFFIX) && name.indexOf('/') < 0;
     }
 
     static int rotationDegrees(int orientation) {
@@ -323,7 +320,7 @@ final class AvatarImage {
     }
 
     private static File directory(Context context) {
-        File directory = new File(context.getFilesDir(), DIRECTORY);
+        File directory = new File(PatchSettings.personalFiles(context), PatchSettings.AVATAR_DIRECTORY);
         return (directory.isDirectory() || directory.mkdirs()) ? directory : null;
     }
 

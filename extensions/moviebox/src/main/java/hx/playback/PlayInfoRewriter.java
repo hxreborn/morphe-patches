@@ -23,6 +23,7 @@ package hx.playback;
 import android.util.Log;
 import hx.loopback.DashServer;
 import hx.rewrite.JsonTree;
+import hx.source.Endpoints;
 import hx.source.SignedResource;
 import hx.util.Logs;
 import org.json.JSONArray;
@@ -86,11 +87,7 @@ public final class PlayInfoRewriter {
         if (subjectId == null || season < 0 || episode < 0) {
             return false;
         }
-        JSONObject data = root.optJSONObject("data");
-        JSONArray streams = (data != null) ? data.optJSONArray("streams") : null;
-        if (streams == null) {
-            return false;
-        }
+        JSONArray streams = Endpoints.streamsOf(root.optJSONObject("data"));
         boolean changed = false;
         for (int i = 0; i < streams.length(); i++) {
             JSONObject stream = streams.optJSONObject(i);
@@ -107,29 +104,13 @@ public final class PlayInfoRewriter {
             return false;
         }
         String origin = stream.optString("url", "");
-        int height = highestResolution(stream.optString("resolutions", ""));
+        int height = Endpoints.tallestIn(stream.optString("resolutions", ""));
         if (origin.isEmpty() || height <= 0) {
             return false;
         }
         stream.put("url",
                 DashServer.buildUrl(subjectId, season, episode, height, origin, stream.optLong("size", 0), null));
         return true;
-    }
-
-    private static int highestResolution(String resolutions) {
-        int best = 0;
-        for (String part : resolutions.split(",")) {
-            best = Math.max(best, parseResolution(part));
-        }
-        return best;
-    }
-
-    private static int parseResolution(String part) {
-        try {
-            return Integer.parseInt(part.trim());
-        } catch (NumberFormatException ex) {
-            return 0;
-        }
     }
 
 }

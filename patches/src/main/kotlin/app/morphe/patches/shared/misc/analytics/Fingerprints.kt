@@ -51,6 +51,11 @@ internal object AdjustInitFingerprint : Fingerprint(
     parameters = listOf("Lcom/adjust/sdk/AdjustConfig;"),
 )
 
+internal object BillingLoggerSendFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf("Skipping logging since initialization failed.", "logging failed."),
+)
+
 internal object SetCrashlyticsCollectionEnabledFingerprint : Fingerprint(
     definingClass = "Lcom/google/firebase/crashlytics/FirebaseCrashlytics;",
     name = "setCrashlyticsCollectionEnabled",

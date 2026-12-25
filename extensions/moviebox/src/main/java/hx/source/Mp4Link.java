@@ -20,13 +20,13 @@
  */
 package hx.source;
 
-final class WebsiteFile {
+final class Mp4Link {
 
     final String url;
 
     final String referer;
 
-    WebsiteFile(String url, String referer) {
+    Mp4Link(String url, String referer) {
         this.url = url;
         this.referer = referer;
     }

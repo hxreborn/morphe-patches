@@ -82,6 +82,8 @@ final class WishlistReader extends WebViewClient implements ListReader {
     public void read(Wishlist wishlist, ReadListener readListener) {
         this.list = wishlist;
         this.listener = readListener;
+        this.products = 0;
+        this.scriptStarted = false;
         this.page = new WebView(this.context);
         this.page.getSettings().setJavaScriptEnabled(true);
         this.page.getSettings().setDomStorageEnabled(true);
@@ -160,8 +162,8 @@ final class WishlistReader extends WebViewClient implements ListReader {
                 if (count != this.products) {
                     this.products = count;
                     restartTimeout();
+                    this.listener.onProgress(count);
                 }
-                this.listener.onProgress(count);
                 this.handler.postDelayed(this::poll, POLL_INTERVAL_MS);
             } else {
                 finish(WishlistRead.fromJson(read, this.list.id));

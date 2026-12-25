@@ -22,10 +22,12 @@ package hx.source;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 
 import hx.loopback.DashServer;
 import hx.okhttp.ApiClient;
 import hx.testing.LocalCdn;
+import hx.util.PlayBudget;
 import okhttp3.OkHttpClient;
 import org.assertj.core.api.Assertions;
 import org.json.JSONArray;
@@ -37,6 +39,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowSystemClock;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
@@ -72,19 +75,38 @@ public final class DirectFilesTest {
             + "\"https://cdn.example.com/low/480p/32924648/v1/410527/index.mpd\",\"resolutions\":\"1080,720,480\","
             + "\"duration\":2981}]}}";
 
+    private static final String LOW_TIERS_PLAY_INFO = "{\"data\":{\"streams\":["
+            + "{\"url\":\"https://cdn.example.com/low/480p/1/v1/2/index.mpd\",\"resolutions\":\"480\",\"duration\":2981},"
+            + "{\"url\":\"https://cdn.example.com/low/360p/1/v1/2/index.mpd\",\"resolutions\":\"360\",\"duration\":2981}"
+            + "]}}";
+
+    private static final String NO_STREAMS = "{\"data\":{\"streams\":[]}}";
+
+    private static final String SHORT_FILE_LISTING = "{\"data\":{\"list\":[{\"se\":1,\"ep\":2,\"resolution\":720,"
+            + "\"resourceId\":\"r1\",\"resourceLink\":\"" + ORIGIN + "\",\"size\":\"2048\",\"duration\":901},"
+            + "{\"se\":1,\"ep\":2,\"resolution\":1080,\"resourceId\":\"0\",\"resourceLink\":\"\",\"duration\":6261}]}}";
+
     private static final String FULL_PLAY_INFO = "{\"data\":{\"streams\":[{\"url\":"
             + "\"https://cdn.example.com/dash/77_0_0_360_h265_977/index_web.mpd\",\"duration\":6261}]}}";
 
+    private static final long TIME_LEFT_MS = 1500L;
+
     private LocalCdn server;
 
+    private ApiClient api;
+
     private DirectFiles directFiles;
+
+    private StreamLimits streamLimits;
 
     @Before
     public void startServer() throws IOException {
         this.server = new LocalCdn(null);
         this.server.put("/f.mp4", new byte[2048]);
-        ApiClient api = new ApiClient(getClass().getClassLoader(), new OkHttpClient(), this.server.url(""));
-        this.directFiles = new DirectFiles(api);
+        this.api = new ApiClient(getClass().getClassLoader(), new OkHttpClient(), this.server.url(""));
+        EpisodeLengths lengths = new EpisodeLengths();
+        this.directFiles = new DirectFiles(this.api, lengths);
+        this.streamLimits = new StreamLimits(this.directFiles, lengths);
     }
 
     @After
@@ -290,10 +312,10 @@ public final class DirectFilesTest {
     }
 
     @Test
-    public void asksTheWebsiteNothingForATitleWithoutAWebsitePage() {
+    public void asksTheWebsiteNothingForAnIdThatIsNotANumber() {
         // given
         this.server.put("/" + Endpoints.SUBJECT, "{\"data\":{\"detailUrl\":\"\"}}".getBytes(StandardCharsets.UTF_8));
-        String list = "{\"data\":{\"subjectId\":\"77\",\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,"
+        String list = "{\"data\":{\"subjectId\":\"moana\",\"list\":[{\"se\":0,\"ep\":0,\"resolution\":1080,"
                 + "\"resourceId\":\"0\",\"resourceLink\":\"\",\"size\":\"472\"}]}}";
 
         // when
@@ -530,7 +552,8 @@ public final class DirectFilesTest {
             .getBytes(StandardCharsets.UTF_8));
 
         // when
-        String playInfo = this.directFiles.playInfoFor("{\"data\":{\"streams\":[]}}", "77", 1, 2);
+        String playInfo = this.directFiles
+            .resolvePlayInfo(PlayAnswer.unlimited("{\"data\":{\"streams\":[]}}", "77", 1, 2), 0);
 
         // then
         JSONObject data = new JSONObject(playInfo).getJSONObject("data");
@@ -552,7 +575,8 @@ public final class DirectFilesTest {
                 + "\"resolutions\":\"1080\"}]}}");
 
         // when
-        String playInfo = this.directFiles.playInfoFor("{\"data\":{\"streams\":[]}}", "77", 1, 2);
+        String playInfo = this.directFiles
+            .resolvePlayInfo(PlayAnswer.unlimited("{\"data\":{\"streams\":[]}}", "77", 1, 2), 0);
 
         // then
         JSONObject data = new JSONObject(playInfo).getJSONObject("data");
@@ -574,7 +598,8 @@ public final class DirectFilesTest {
         this.directFiles.stopServingWebsiteFiles();
 
         // when
-        String playInfo = this.directFiles.playInfoFor("{\"data\":{\"streams\":[]}}", "77", 1, 2);
+        String playInfo = this.directFiles
+            .resolvePlayInfo(PlayAnswer.unlimited("{\"data\":{\"streams\":[]}}", "77", 1, 2), 0);
 
         // then
         Assertions.assertThat(new JSONObject(playInfo).getJSONObject("data").getString("displayResolutions"))
@@ -589,7 +614,7 @@ public final class DirectFilesTest {
         this.server.put(LISTING, episodeListing(6261).getBytes(StandardCharsets.UTF_8));
 
         // when
-        String playInfo = this.directFiles.playInfoLongerThanPreview(PREVIEW_PLAY_INFO, "77", 1, 2);
+        String playInfo = playInfoBeyondLimitOf(PREVIEW_PLAY_INFO);
 
         // then
         JSONObject stream = new JSONObject(playInfo).getJSONObject("data").getJSONArray("streams").getJSONObject(0);
@@ -601,10 +626,10 @@ public final class DirectFilesTest {
     public void keepsAPreviewWhenNoDirectFileIsLonger() {
         // given
         putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
-        this.server.put(LISTING, episodeListing(900).getBytes(StandardCharsets.UTF_8));
+        this.server.put(LISTING, episodeListing(600).getBytes(StandardCharsets.UTF_8));
 
         // when
-        String playInfo = this.directFiles.playInfoLongerThanPreview(PREVIEW_PLAY_INFO, "77", 1, 2);
+        String playInfo = playInfoBeyondLimitOf(PREVIEW_PLAY_INFO);
 
         // then
         Assertions.assertThat(playInfo).isNull();
@@ -612,16 +637,87 @@ public final class DirectFilesTest {
     }
 
     @Test
-    public void asksForNoDirectFileWhenTheStreamIsNoPreview() {
+    public void refusesAFileOneSecondLongerThanThePreview() {
         // given
-        this.server.put(LISTING, episodeListing(6261).getBytes(StandardCharsets.UTF_8));
+        putSizedPosition();
+        this.server.put(LISTING, SHORT_FILE_LISTING.getBytes(StandardCharsets.UTF_8));
 
         // when
-        String playInfo = this.directFiles.playInfoLongerThanPreview(FULL_PLAY_INFO, "77", 1, 2);
+        String playInfo = playInfoBeyondLimitOf(PREVIEW_PLAY_INFO);
 
         // then
         Assertions.assertThat(playInfo).isNull();
-        Assertions.assertThat(this.server.hitsOn(LISTING)).isZero();
+    }
+
+    @Test
+    public void refusesAShortFileWhenTheAnswerHasNoStreams() {
+        // given
+        putSizedPosition();
+        this.server.put(LISTING, SHORT_FILE_LISTING.getBytes(StandardCharsets.UTF_8));
+
+        // when
+        String playInfo = playInfoBeyondLimitOf(NO_STREAMS);
+
+        // then
+        Assertions.assertThat(playInfo).isNull();
+    }
+
+    @Test
+    public void playsTheFullWebsiteFileAtTheHeightOfAShortDirectFile() throws JSONException {
+        // given
+        putSizedPosition();
+        this.server.put(LISTING, episodeListing(901).getBytes(StandardCharsets.UTF_8));
+        putWebsite("{\"data\":{\"streams\":[{\"url\":\"https://bcdnxw.example.com/720.mp4\",\"resolutions\":\"720\","
+                + "\"duration\":6261}]}}");
+
+        // when
+        String playInfo = playInfoBeyondLimitOf(PREVIEW_PLAY_INFO);
+
+        // then
+        JSONArray streams = new JSONObject(playInfo).getJSONObject("data").getJSONArray("streams");
+        Assertions.assertThat(streams.length()).isEqualTo(1);
+        Assertions.assertThat(streams.getJSONObject(0).getString("url"))
+            .isEqualTo(DashServer.buildCdnUrl("77", 1, 2, "web720.mp4"));
+    }
+
+    @Test
+    public void keepsTheDirectFilesFoundBeforeTheDeadline() throws JSONException {
+        // given
+        this.server.put(LISTING,
+                ("{\"data\":{\"list\":[{\"se\":1,\"ep\":2,\"resolution\":480,\"resourceId\":\"r1\","
+                        + "\"resourceLink\":\"" + ORIGIN + "\",\"duration\":60},{\"se\":1,\"ep\":2,\"resolution\":720,"
+                        + "\"resourceId\":\"slow\",\"resourceLink\":\"" + ORIGIN + "\",\"duration\":60}]}}")
+                    .getBytes(StandardCharsets.UTF_8));
+        putSizedPosition();
+        DirectFiles slowFiles = new DirectFiles(new SlowApi(this.api, "slow"), new EpisodeLengths());
+        PlayBudget.start();
+        ShadowSystemClock.advanceBy(Duration.ofMillis(PlayBudget.TOTAL_MS - TIME_LEFT_MS));
+
+        // when
+        String playInfo;
+        try {
+            playInfo = slowFiles.resolvePlayInfo(PlayAnswer.unlimited(NO_STREAMS, "77", 1, 2), 0);
+        } finally {
+            PlayBudget.end();
+        }
+
+        // then
+        Assertions.assertThat(new JSONObject(playInfo).getJSONObject("data").getString("displayResolutions"))
+            .isEqualTo("480");
+    }
+
+    @Test
+    public void replacesSeveralLowStreamsWithTheTallerDirectFile() throws JSONException {
+        // given
+        putSizedPosition();
+        this.server.put(LISTING, episodeListing(2981, 1080).getBytes(StandardCharsets.UTF_8));
+
+        // when
+        String playInfo = playInfoBeyondLimitOf(LOW_TIERS_PLAY_INFO);
+
+        // then
+        Assertions.assertThat(new JSONObject(playInfo).getJSONObject("data").getString("displayResolutions"))
+            .isEqualTo("1080");
     }
 
     @Test
@@ -631,7 +727,7 @@ public final class DirectFilesTest {
         this.server.put(LISTING, episodeListing(2981, 1080).getBytes(StandardCharsets.UTF_8));
 
         // when
-        String playInfo = this.directFiles.playInfoTallerThanLowStream(LOW_PLAY_INFO, "77", 1, 2);
+        String playInfo = playInfoBeyondLimitOf(LOW_PLAY_INFO);
 
         // then
         JSONObject data = new JSONObject(playInfo).getJSONObject("data");
@@ -647,7 +743,7 @@ public final class DirectFilesTest {
         this.server.put(LISTING, episodeListing(2981, 1080).getBytes(StandardCharsets.UTF_8));
 
         // when
-        String playInfo = this.directFiles.playInfoTallerThanLowStream(LISTED_TIERS_PLAY_INFO, "77", 1, 2);
+        String playInfo = playInfoBeyondLimitOf(LISTED_TIERS_PLAY_INFO);
 
         // then
         JSONObject data = new JSONObject(playInfo).getJSONObject("data");
@@ -663,7 +759,7 @@ public final class DirectFilesTest {
                 + "\"duration\":2981}]}}");
 
         // when
-        String playInfo = this.directFiles.playInfoTallerThanLowStream(LOW_PLAY_INFO, "77", 1, 2);
+        String playInfo = playInfoBeyondLimitOf(LOW_PLAY_INFO);
 
         // then
         JSONObject data = new JSONObject(playInfo).getJSONObject("data");
@@ -679,7 +775,7 @@ public final class DirectFilesTest {
         this.server.put(LISTING, episodeListing(2981, 1080).getBytes(StandardCharsets.UTF_8));
 
         // when
-        String playInfo = this.directFiles.playInfoTallerThanLowStream(LOW_PLAY_INFO, "77", 1, 2);
+        String playInfo = playInfoBeyondLimitOf(LOW_PLAY_INFO);
 
         // then
         Assertions.assertThat(playInfo).isNull();
@@ -704,7 +800,7 @@ public final class DirectFilesTest {
         this.server.put(LISTING, episodeListing(2981, 480).getBytes(StandardCharsets.UTF_8));
 
         // when
-        String playInfo = this.directFiles.playInfoTallerThanLowStream(LOW_PLAY_INFO, "77", 1, 2);
+        String playInfo = playInfoBeyondLimitOf(LOW_PLAY_INFO);
 
         // then
         Assertions.assertThat(playInfo).isNull();
@@ -712,26 +808,79 @@ public final class DirectFilesTest {
     }
 
     @Test
-    public void asksForNoDirectFileWhenTheStreamIsNoLowStream() {
+    public void asksForNoDirectFileWhenTheStreamHasTheListedLength() {
         // given
+        putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
         this.server.put(LISTING, episodeListing(6261).getBytes(StandardCharsets.UTF_8));
 
         // when
-        String playInfo = this.directFiles.playInfoTallerThanLowStream(FULL_PLAY_INFO, "77", 1, 2);
+        String playInfo = playInfoBeyondLimitOf(FULL_PLAY_INFO);
 
         // then
         Assertions.assertThat(playInfo).isNull();
-        Assertions.assertThat(this.server.hitsOn(LISTING)).isZero();
+        Assertions.assertThat(this.server.hitsOn(POSITION_V2)).isZero();
     }
 
     @Test
-    public void asksForNoDirectFileWhenThePlayInfoIsUnreadable() {
+    public void replacesAShortStreamWhosePathNamesNoPreview() throws JSONException {
+        // given
+        putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
+        this.server.put(LISTING, episodeListing(6261).getBytes(StandardCharsets.UTF_8));
+
         // when
-        String playInfo = this.directFiles.playInfoLongerThanPreview("<html>", "77", 1, 2);
+        String playInfo = playInfoBeyondLimitOf(PREVIEW_PLAY_INFO.replace("/preview/", "/trial/"));
 
         // then
-        Assertions.assertThat(playInfo).isNull();
-        Assertions.assertThat(this.server.hitsOn(LISTING)).isZero();
+        JSONObject stream = new JSONObject(playInfo).getJSONObject("data").getJSONArray("streams").getJSONObject(0);
+        Assertions.assertThat(stream.getInt("duration")).isEqualTo(6261);
+    }
+
+    @Test
+    public void replacesAPreviewThatClaimsTheFullLength() throws JSONException {
+        // given
+        putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
+        this.server.put(LISTING, episodeListing(6261).getBytes(StandardCharsets.UTF_8));
+
+        // when
+        String playInfo = playInfoBeyondLimitOf(PREVIEW_PLAY_INFO.replace("900", "6262"));
+
+        // then
+        JSONObject stream = new JSONObject(playInfo).getJSONObject("data").getJSONArray("streams").getJSONObject(0);
+        Assertions.assertThat(stream.getString("url")).isEqualTo(this.server.url("/f.mp4"));
+    }
+
+    @Test
+    public void playsTheWebsiteFileWhenTheAppListingIsRefused() throws JSONException {
+        // given
+        putWebsite("{\"data\":{\"streams\":[{\"url\":\"https://bcdnxw.example.com/1080.mp4\",\"resolutions\":\"1080\","
+                + "\"duration\":6261}]}}");
+
+        // when
+        String playInfo = playInfoBeyondLimitOf(PREVIEW_PLAY_INFO);
+
+        // then
+        JSONObject stream = new JSONObject(playInfo).getJSONObject("data").getJSONArray("streams").getJSONObject(0);
+        Assertions.assertThat(stream.getString("url")).isEqualTo(DashServer.buildCdnUrl("77", 1, 2, "web1080.mp4"));
+    }
+
+    @Test
+    public void playsTheDirectFileWhenThePlayRequestIsRefusedWithoutJson() throws JSONException {
+        // when
+        JSONObject playInfo = playInfoAfterRefusal("<html>");
+
+        // then
+        Assertions.assertThat(playInfo.getInt("code")).isZero();
+        Assertions.assertThat(playInfo.getJSONObject("data").getJSONArray("streams").length()).isEqualTo(1);
+    }
+
+    @Test
+    public void clearsTheRefusalCodeWhenADirectFileReplacesTheAnswer() throws JSONException {
+        // when
+        JSONObject playInfo = playInfoAfterRefusal("{\"code\":403,\"data\":{\"streams\":[]}}");
+
+        // then
+        Assertions.assertThat(playInfo.getInt("code")).isZero();
+        Assertions.assertThat(playInfo.getJSONObject("data").getJSONArray("streams").length()).isEqualTo(1);
     }
 
     @Test
@@ -743,7 +892,8 @@ public final class DirectFilesTest {
             .getBytes(StandardCharsets.UTF_8));
 
         // when
-        String playInfo = this.directFiles.playInfoFor("{\"data\":{\"streams\":[]}}", "77", 1, 2);
+        String playInfo = this.directFiles
+            .resolvePlayInfo(PlayAnswer.unlimited("{\"data\":{\"streams\":[]}}", "77", 1, 2), 0);
 
         // then
         Assertions.assertThat(playInfo).isNull();
@@ -753,7 +903,7 @@ public final class DirectFilesTest {
     @SuppressWarnings("ConstantValue")
     public void givesNoPlayInfoWithoutASubject() {
         // when
-        String playInfo = this.directFiles.playInfoFor("{}", null, 1, 2);
+        String playInfo = this.directFiles.resolvePlayInfo(PlayAnswer.unlimited("{}", null, 1, 2), 0);
 
         // then
         Assertions.assertThat(playInfo).isNull();
@@ -762,7 +912,7 @@ public final class DirectFilesTest {
     @Test
     public void givesNoPlayInfoWithoutASeason() {
         // when
-        String playInfo = this.directFiles.playInfoFor("{}", "77", -1, 2);
+        String playInfo = this.directFiles.resolvePlayInfo(PlayAnswer.unlimited("{}", "77", -1, 2), 0);
 
         // then
         Assertions.assertThat(playInfo).isNull();
@@ -771,10 +921,24 @@ public final class DirectFilesTest {
     @Test
     public void givesNoPlayInfoWithoutAnEpisode() {
         // when
-        String playInfo = this.directFiles.playInfoFor("{}", "77", 1, -1);
+        String playInfo = this.directFiles.resolvePlayInfo(PlayAnswer.unlimited("{}", "77", 1, -1), 0);
 
         // then
         Assertions.assertThat(playInfo).isNull();
+    }
+
+    private JSONObject playInfoAfterRefusal(String refusal) throws JSONException {
+        putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
+        this.server.put(LISTING, episodeListing(6261).getBytes(StandardCharsets.UTF_8));
+        return new JSONObject(playInfoBeyondLimitOf(refusal));
+    }
+
+    private String playInfoBeyondLimitOf(String playInfo) {
+        return this.directFiles.playInfoBeyond(limitOf(playInfo), 0);
+    }
+
+    private PlayAnswer limitOf(String playInfo) {
+        return this.streamLimits.find(PlayAnswer.unlimited(playInfo, "77", 1, 2), WithoutCookies.INSTANCE);
     }
 
     private static String episodeListing(int durationSeconds) {
@@ -803,6 +967,10 @@ public final class DirectFilesTest {
         this.server.put("/" + Endpoints.SUBJECT, ("{\"data\":{\"detailUrl\":\"" + this.server.url("/detail/a") + "\"}}")
             .getBytes(StandardCharsets.UTF_8));
         this.server.put("/" + Endpoints.WEBSITE_PLAY, playJson.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private void putSizedPosition() {
+        putPosition("{\"data\":{\"list\":[{\"resourceLink\":\"" + this.server.url("/f.mp4") + "\",\"size\":2048}]}}");
     }
 
     private void putPosition(String json) {

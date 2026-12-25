@@ -35,9 +35,13 @@ public final class DownloadConnections {
 
     public static final String KEY = "download_connections";
 
-    public static final int DEFAULT = CdnFile.WEBSITE_PARALLEL_READS;
+    public static final int DEFAULT = CdnFile.MP4_PARALLEL_READS;
 
     public static final List<Integer> CHOICES = Collections.unmodifiableList(Arrays.asList(DEFAULT, 16));
+
+    public static final int MIN = 1;
+
+    public static final int MAX = 100;
 
     private DownloadConnections() {
     }
@@ -55,7 +59,11 @@ public final class DownloadConnections {
         Object saved = context.getSharedPreferences(PatchSwitches.PREFERENCES_NAME, Context.MODE_PRIVATE)
             .getAll()
             .get(KEY);
-        return CHOICES.contains(saved) ? (Integer) saved : DEFAULT;
+        return (saved instanceof Integer && isAllowed((Integer) saved)) ? (Integer) saved : DEFAULT;
+    }
+
+    public static boolean isAllowed(int connections) {
+        return connections >= MIN && connections <= MAX;
     }
 
 }

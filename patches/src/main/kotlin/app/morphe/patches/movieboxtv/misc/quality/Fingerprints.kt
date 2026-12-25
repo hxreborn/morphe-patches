@@ -8,16 +8,36 @@
 package app.morphe.patches.movieboxtv.misc.quality
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.Opcode
 
 private const val RESOLUTION_MANAGER = "Lcom/transsion/tvplayer/TvResolutionManager;"
 internal const val LIST = "Ljava/util/List;"
-private const val STRING = "Ljava/lang/String;"
+internal const val STRING = "Ljava/lang/String;"
 private const val STOCK_DEFAULT_RESOLUTION = "480"
 
 internal object CountryHeaderFingerprint : Fingerprint(
     strings = listOf("CountryIsoCodeHeader"),
+)
+
+internal object BuildTagFingerprint : Fingerprint(
+    returnType = STRING,
+    parameters = listOf(),
+    strings = listOf("getBuildTag fail e:"),
+)
+
+internal object SavedBuildTagFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("build_tag"),
+        methodCall(name = "getString", returnType = STRING),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        string("X-Client-Build"),
+    ),
 )
 
 internal object ResponseToStringFingerprint : Fingerprint(

@@ -30,6 +30,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.shared.dimensions.Dimensions;
@@ -47,6 +48,10 @@ final class LoginEntry {
 
     private static final String LABEL_ENGLISH = "Patches";
 
+    private static final String ACCOUNTS_LABEL_NAME = "hx_deepseek_accounts_sign_in_label";
+
+    private static final String ACCOUNTS_LABEL_ENGLISH = "Saved accounts";
+
     private static final int CORNER_RADIUS_DP = 16;
 
     private static final int STROKE_DP = 1;
@@ -63,7 +68,9 @@ final class LoginEntry {
 
     private final WeakReference<Activity> activity;
 
-    private WeakReference<View> pill = new WeakReference<>(null);
+    private boolean opensAccounts;
+
+    private WeakReference<TextView> pill = new WeakReference<>(null);
 
     private boolean onEntryRoute;
 
@@ -98,15 +105,31 @@ final class LoginEntry {
     }
 
     private void refresh() {
-        View view = this.pill.get();
+        TextView view = this.pill.get();
         if (view == null) {
             return;
         }
-        boolean show = shouldShow(this.onEntryRoute, PatchSettings.loginScreenButton());
+        this.opensAccounts = this.onEntryRoute && canReturnToSavedAccount();
+        boolean show = shouldShow(this.onEntryRoute, this.opensAccounts || PatchSettings.loginScreenButton());
         view.setVisibility(show ? View.VISIBLE : View.GONE);
         if (show) {
+            view.setText(this.opensAccounts
+                    ? MenuStrings.text(view.getContext(), ACCOUNTS_LABEL_NAME, ACCOUNTS_LABEL_ENGLISH)
+                    : MenuStrings.text(view.getContext(), LABEL_NAME, LABEL_ENGLISH));
             view.bringToFront();
         }
+    }
+
+    private void openMenu() {
+        if (this.opensAccounts) {
+            PatchesRowClick.openAccounts();
+        } else {
+            PatchesRowClick.open();
+        }
+    }
+
+    private static boolean canReturnToSavedAccount() {
+        return false;
     }
 
     private boolean attachPill(Activity host) {
@@ -116,13 +139,14 @@ final class LoginEntry {
             return false;
         }
         FrameLayout frame = (FrameLayout) content;
-        View existing = frame.findViewWithTag(PILL_TAG);
+        TextView existing = frame.findViewWithTag(PILL_TAG);
         if (existing != null) {
             this.pill = new WeakReference<>(existing);
             return true;
         }
         LoginEntryPill view = createPill(host);
         frame.addView(view);
+        view.requestApplyInsets();
         this.pill = new WeakReference<>(view);
         return true;
     }
@@ -131,7 +155,6 @@ final class LoginEntry {
         MenuPalette palette = MenuPalette.read(host);
         LoginEntryPill view = new LoginEntryPill(host, this::refresh);
         view.setTag(PILL_TAG);
-        view.setText(MenuStrings.text(host, LABEL_NAME, LABEL_ENGLISH));
         view.setTextSize(TypedValue.COMPLEX_UNIT_SP, LABEL_SP);
         view.setTextColor(palette.primaryText);
         view.setGravity(Gravity.CENTER);
@@ -147,7 +170,7 @@ final class LoginEntry {
         params.setMarginStart(Dimensions.dp(host, START_MARGIN_DP));
         params.topMargin = Dimensions.dp(host, TOP_MARGIN_DP);
         view.setLayoutParams(params);
-        view.setOnClickListener((clicked) -> PatchesRowClick.open());
+        view.setOnClickListener((clicked) -> openMenu());
         view.setOnApplyWindowInsetsListener((target, insets) -> {
             FrameLayout.LayoutParams current = (FrameLayout.LayoutParams) target.getLayoutParams();
             current.topMargin = insets.getSystemWindowInsetTop() + Dimensions.dp(host, TOP_MARGIN_DP);

@@ -40,6 +40,14 @@ public final class PatchesRowClick {
     }
 
     public static Object open() {
+        return start(false);
+    }
+
+    static void openAccounts() {
+        start(true);
+    }
+
+    private static Object start(boolean accounts) {
         Context context = PatchSettings.applicationContext();
         long now = SystemClock.uptimeMillis();
         if (context == null || now - lastOpenMs < CLICK_GUARD_MS) {
@@ -47,7 +55,8 @@ public final class PatchesRowClick {
         }
         lastOpenMs = now;
         HostedComponents.startActivity(context,
-                new Intent(context, PatchesSettingsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                new Intent(context, PatchesSettingsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    .putExtra(PatchesSettingsActivity.OPEN_ACCOUNTS, accounts));
         return null;
     }
 

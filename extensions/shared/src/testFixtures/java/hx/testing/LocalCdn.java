@@ -65,6 +65,8 @@ public final class LocalCdn implements AutoCloseable {
 
     private final Map<String, AtomicInteger> hits = new ConcurrentHashMap<>();
 
+    private final Map<String, List<String>> headers = new ConcurrentHashMap<>();
+
     private final Map<String, List<String>> ranges = new ConcurrentHashMap<>();
 
     private final AtomicInteger active = new AtomicInteger();
@@ -111,6 +113,10 @@ public final class LocalCdn implements AutoCloseable {
     public int hitsOn(String path) {
         AtomicInteger count = this.hits.get(path);
         return (count != null) ? count.get() : 0;
+    }
+
+    public List<String> lastHeadersOn(String path) {
+        return this.headers.getOrDefault(path, Collections.emptyList());
     }
 
     public void ignoreRanges() {
@@ -178,7 +184,9 @@ public final class LocalCdn implements AutoCloseable {
             String range = null;
             String cookie = null;
             String referer = null;
+            List<String> received = new ArrayList<>();
             for (String line = in.readLine(); line != null && !line.isEmpty(); line = in.readLine()) {
+                received.add(line);
                 String lower = line.toLowerCase(java.util.Locale.ROOT);
                 if (lower.startsWith("range:")) {
                     range = line.substring("range:".length()).trim();
@@ -189,6 +197,7 @@ public final class LocalCdn implements AutoCloseable {
                 }
             }
             if (requestLine != null) {
+                this.headers.put(pathOf(requestLine), received);
                 answer(connection.getOutputStream(), pathOf(requestLine), range, cookie, referer);
             }
         } catch (IOException ex) {

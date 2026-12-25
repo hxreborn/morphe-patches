@@ -31,6 +31,7 @@ import java.util.concurrent.Future;
 
 import hx.mp4.Mp4Boxes;
 import hx.mp4.Segment;
+import hx.util.Logs;
 import hx.util.RemoteFile;
 import hx.util.Streams;
 import hx.util.Tasks;
@@ -101,7 +102,7 @@ final class SegmentProbe {
             segment.prefixBytes = prefixLength(prefix, got);
             segment.trackIdOffset = trackIdOffset(prefix, segment.prefixBytes, got);
         } catch (NumberFormatException ex) {
-            throw new IOException("unreadable Content-Range for " + segment.url, ex);
+            throw new IOException("unreadable Content-Range for " + Logs.hostAndPath(segment.url), ex);
         }
         return null;
     }
@@ -111,7 +112,7 @@ final class SegmentProbe {
         boolean ranged = contentRange != null && contentRange.indexOf('/') >= 0;
         long length = ranged ? RemoteFile.totalFromContentRange(contentRange) : connection.getContentLength();
         if (length <= 0) {
-            throw new IOException("no size for " + url);
+            throw new IOException("no size for " + Logs.hostAndPath(url));
         }
         return length;
     }

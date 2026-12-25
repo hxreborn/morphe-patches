@@ -21,6 +21,7 @@
 package hx.rewrite;
 
 import java.lang.reflect.Method;
+import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.Set;
 
@@ -33,9 +34,11 @@ import hx.playback.ResourceListRewriter;
 import hx.premium.MemberInfoRewriter;
 import hx.source.Endpoints;
 import hx.source.MovieBoxSource;
+import hx.source.PlayAnswer;
 import hx.source.SignedResource;
 import hx.tabs.HomeTabs;
 import hx.util.Logs;
+import hx.util.PlayBudget;
 import hx.util.Reflect;
 
 public final class DashInterceptor extends ChainInterceptor {
@@ -70,17 +73,37 @@ public final class DashInterceptor extends ChainInterceptor {
         Object requestUrl = Reflect.call(request, "url");
         String url = String.valueOf(requestUrl);
         String path = (String) Reflect.call(requestUrl, "encodedPath");
-        Object response = proceed(chain, request);
         Endpoint endpoint = classify(path);
-        if (endpoint == Endpoint.OTHER) {
-            return response;
+        if (endpoint != Endpoint.PLAY_INFO) {
+            Object response = proceed(chain, request);
+            return (endpoint != Endpoint.OTHER) ? rewriteResponse(endpoint, url, response) : response;
         }
+        try {
+            Object response = proceed(chain, request);
+            PlayBudget.startIfAbsent();
+            return rewriteResponse(endpoint, url, response);
+        } finally {
+            PlayBudget.end();
+        }
+    }
+
+    private Object rewriteResponse(Endpoint endpoint, String url, Object response) throws ReflectiveOperationException {
         Object body = Reflect.call(response, "body");
         if (body == null) {
             return response;
         }
+        boolean successful = (Boolean) Reflect.call(response, "isSuccessful");
+        if (!successful && (endpoint != Endpoint.PLAY_INFO || !this.premiumUnlocked || isUnauthorized(response))) {
+            return response;
+        }
         byte[] bytes = (byte[]) Reflect.call(body, "bytes");
-        return withBody(response, body, rewriteOrKeep(endpoint, url, response, bytes));
+        byte[] rewritten = rewriteOrKeep(endpoint, url, response, bytes);
+        Object answered = (successful || rewritten == bytes) ? response : withStatusOk(response);
+        return withBody(answered, body, rewritten);
+    }
+
+    private static boolean isUnauthorized(Object response) throws ReflectiveOperationException {
+        return (Integer) Reflect.call(response, "code") == HttpURLConnection.HTTP_UNAUTHORIZED;
     }
 
     private Endpoint classify(String path) {
@@ -148,17 +171,24 @@ public final class DashInterceptor extends ChainInterceptor {
         String subjectId = requested.getQueryParameter("subjectId");
         int season = MovieBoxSource.queryInt(requested, "se");
         int episode = MovieBoxSource.queryInt(requested, "ep");
-        Object sent = Reflect.call(response, "request");
-        String apiHost = Uri.parse(String.valueOf(Reflect.call(sent, "url"))).getHost();
+        String apiHost = urlOf(Reflect.call(response, "request")).getHost();
+        PlayAnswer answer = PlayAnswer.unlimited(playInfo, subjectId, season, episode);
+        PlayAnswer limited = this.premiumUnlocked ? this.source.findLimit(answer) : answer;
+        long reservedMs = limited.shortened ? PlayBudget.TV_RESERVE_MS : 0;
         String direct = (SignedResource.fromPlayInfo(playInfo) == null)
-                ? this.source.directFilePlayInfo(playInfo, subjectId, season, episode) : null;
-        if (direct == null && this.premiumUnlocked) {
-            direct = this.source.directFilePlayInfoBeyondLimitedStream(playInfo, subjectId, season, episode);
+                ? this.source.directFilePlayInfo(limited, reservedMs)
+                : this.source.directFilePlayInfoBeyond(limited, reservedMs);
+        if (direct == null) {
+            direct = this.source.tvPlayInfoLongerThan(limited);
         }
         if (direct != null) {
             Log.i(Logs.TAG, "play-info " + subjectId + "/" + season + "/" + episode + ": app API host " + apiHost);
             return direct;
         }
+        if (limited.shortened) {
+            Log.w(Logs.TAG, limited.describeRoutes());
+        }
+        playInfo = limited.playInfoWithPlayableHeights();
         this.source.observePlayInfo(url, playInfo, apiHost);
         return this.routeDownloads ? PlayInfoRewriter.rewrite(playInfo, subjectId, season, episode)
                 : PlayInfoRewriter.pointAtManifests(playInfo);
@@ -169,8 +199,14 @@ public final class DashInterceptor extends ChainInterceptor {
             return playInfo;
         }
         String replacement = this.source
-            .fetchReplacementPlayInfo(requested.getEncodedPath() + "?" + requested.getEncodedQuery());
+            .fetchReplacementPlayInfo(requested.getEncodedPath() + "?" + requested.getEncodedQuery(), playInfo);
         return (replacement != null) ? replacement : playInfo;
+    }
+
+    private static Object withStatusOk(Object response) throws ReflectiveOperationException {
+        Object builder = Reflect.call(response, "newBuilder");
+        Reflect.call(builder, "code", new Class<?>[] { int.class }, HttpURLConnection.HTTP_OK);
+        return Reflect.call(builder, "build");
     }
 
     private Object withBody(Object response, Object body, byte[] payload) throws ReflectiveOperationException {

@@ -53,7 +53,7 @@ final class LoopbackRequest {
 
     final boolean headOnly;
 
-    final String target;
+    final String path;
 
     final String subjectId;
 
@@ -76,14 +76,14 @@ final class LoopbackRequest {
     final RangeHeader range;
 
     @SuppressWarnings("DataFlowIssue")
-    private LoopbackRequest(boolean headOnly, String target, Matcher path, Uri uri, RangeHeader range) {
+    private LoopbackRequest(boolean headOnly, Matcher pathMatch, Uri uri, RangeHeader range) {
         this.headOnly = headOnly;
-        this.target = target;
-        this.subjectId = path.group(1);
-        this.season = Integer.parseInt(path.group(2));
-        this.episode = Integer.parseInt(path.group(3));
-        this.cdnFileName = (path.pattern() == CDN_PATH) ? path.group(4) : null;
-        this.height = (this.cdnFileName == null) ? Integer.parseInt(path.group(4)) : 0;
+        this.path = pathMatch.group();
+        this.subjectId = pathMatch.group(1);
+        this.season = Integer.parseInt(pathMatch.group(2));
+        this.episode = Integer.parseInt(pathMatch.group(3));
+        this.cdnFileName = (pathMatch.pattern() == CDN_PATH) ? pathMatch.group(4) : null;
+        this.height = (this.cdnFileName == null) ? Integer.parseInt(pathMatch.group(4)) : 0;
         this.origin = validOrigin(uri.getQueryParameter(ORIGIN_PARAMETER));
         this.originSize = parseSize(uri.getQueryParameter(ORIGIN_SIZE_PARAMETER));
         this.resourceId = uri.getQueryParameter(RESOURCE_ID_PARAMETER);
@@ -126,7 +126,7 @@ final class LoopbackRequest {
         if (!path.matches()) {
             return null;
         }
-        return new LoopbackRequest(headOnly, request[1], path, uri, RangeHeader.parse(findRange(lines)));
+        return new LoopbackRequest(headOnly, path, uri, RangeHeader.parse(findRange(lines)));
     }
 
     boolean startsAtBeginning() {

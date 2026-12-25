@@ -37,7 +37,7 @@ public class PatchSettingsTest {
 
     private static final List<String> OFF_BY_DEFAULT_KEYS = List.of(PatchSettings.HIDE_COMMUNITY_TAB,
             PatchSettings.HIDE_MINDS_IDEAS_TABS, PatchSettings.FLOATING_NAVIGATION_BAR,
-            PatchSettings.HIDE_WATCHLIST_BAR);
+            PatchSettings.HIDE_WATCHLIST_BAR, PatchSettings.SHOW_ULTIMATE_BADGE);
 
     private static final List<String> ON_BY_DEFAULT_KEYS = List.of(PatchSettings.HIDE_BROKER_UI,
             PatchSettings.HIDE_REFER_FRIEND, PatchSettings.HIDE_RATE_US);

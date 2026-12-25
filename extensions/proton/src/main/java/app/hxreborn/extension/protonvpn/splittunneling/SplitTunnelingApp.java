@@ -21,6 +21,7 @@
 package app.hxreborn.extension.protonvpn.splittunneling;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
@@ -34,11 +35,36 @@ final class SplitTunnelingApp {
 
     final Set<SplitTunnelingCategory> detected;
 
+    final Set<String> words;
+
+    final boolean fullyRead;
+
     SplitTunnelingApp(String packageName, String label, int category, Set<SplitTunnelingCategory> detected) {
+        this(packageName, label, category, detected, Collections.emptySet());
+    }
+
+    SplitTunnelingApp(String packageName, String label, int category, Set<SplitTunnelingCategory> detected,
+            Set<String> words) {
+        this(packageName, label, category, detected, words, true);
+    }
+
+    SplitTunnelingApp(String packageName, String label, int category, Set<SplitTunnelingCategory> detected,
+            Set<String> words, boolean fullyRead) {
         this.packageName = packageName;
         this.label = label;
         this.category = category;
         this.detected = detected;
+        this.words = words;
+        this.fullyRead = fullyRead;
+    }
+
+    static boolean allFullyRead(List<SplitTunnelingApp> apps) {
+        for (SplitTunnelingApp app : apps) {
+            if (!app.fullyRead) {
+                return false;
+            }
+        }
+        return true;
     }
 
     static List<String> packageNames(List<SplitTunnelingApp> apps) {

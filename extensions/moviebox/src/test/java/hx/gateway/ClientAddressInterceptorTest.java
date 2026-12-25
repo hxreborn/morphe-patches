@@ -22,10 +22,12 @@ package hx.gateway;
 
 import java.io.IOException;
 import java.lang.reflect.Proxy;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import hx.source.EpisodeLengths;
 import okhttp3.Interceptor;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
@@ -42,6 +44,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowLog;
+import org.robolectric.shadows.ShadowSystemClock;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
@@ -64,6 +67,8 @@ public final class ClientAddressInterceptorTest {
     private static final List<String> LINK_REQUESTS = Arrays.asList(RESOURCE_LIST, V1_RESOURCE_LIST, RESOURCE_POSITION,
             PLAY_INFO, API + "play-info?subjectId=77", UPLOADS + "video/first-by-subject?subjectId=77",
             UPLOADS + "video/download?ugcVideoId=5", UPLOADS + "collection/download-list?collectionId=9&page=1");
+
+    private static final int SLOW_ANSWER_MS = 3000;
 
     private static final String APP_ADDRESS = "103.145.50.154";
 
@@ -90,9 +95,31 @@ public final class ClientAddressInterceptorTest {
 
     private static final String UNREADABLE_CLIENT_INFO = "sp_code=405840";
 
-    private static final String THROTTLED_PLAY_INFO = "{\"data\":{\"cdnThrottleLevel\":1,\"streams\":[]}}";
+    private static final String THROTTLED_PLAY_INFO = playInfo(1, "https://sacdn.example.com/dash/77/index.mpd", 6261);
 
-    private static final String FREE_PLAY_INFO = "{\"data\":{\"cdnThrottleLevel\":0,\"streams\":[]}}";
+    private static final String FREE_PLAY_INFO = playInfo(0, "https://sacdn.example.com/dash/77/index.mpd", 6261);
+
+    private static final String NO_STREAMS = "{\"data\":{\"cdnThrottleLevel\":0,\"streams\":[]}}";
+
+    private static final String EPISODE_PLAY_INFO = PLAY_INFO + "&se=0&ep=0";
+
+    private static final String EPISODE_ROWS = "{\"data\":{\"list\":[{\"se\":0,\"ep\":0,\"resolution\":480,"
+            + "\"resourceLink\":\"https://bcdn.example.com/480.mp4\",\"duration\":6261}]}}";
+
+    private static final String AUTHORIZATION = "Authorization";
+
+    private static final String ACCOUNT_TOKEN = "Bearer signed-in-account";
+
+    private static final String PREVIEW = playInfo(0, "https://sbcdn5.example.com/preview/77/v1/1/index.mpd", 900);
+
+    private static final String THROTTLED_PREVIEW = playInfo(1, "https://sbcdn5.example.com/preview/77/v1/1/index.mpd",
+            900);
+
+    private static final String FULL_LENGTH = playInfo(0, "https://sbcdn7.example.com/low/480p/77/v1/1/index.mpd",
+            6618);
+
+    private static final String THROTTLED_FULL_LENGTH = playInfo(1,
+            "https://sbcdn7.example.com/low/480p/77/v1/1/index.mpd", 6618);
 
     private static final String EMPTY_POSITION = "{\"data\":{\"list\":[]}}";
 
@@ -146,7 +173,7 @@ public final class ClientAddressInterceptorTest {
     @Test
     public void withholdsTheClientAddressFromPlayInfoRequests() throws IOException {
         // when
-        send(PLAY_INFO, true, answering(200, FEED));
+        send(PLAY_INFO, true, answering(200, FREE_PLAY_INFO));
 
         // then
         Assertions.assertThat(this.addressesSent).containsExactly(ClientAddressInterceptor.WITHHELD_ADDRESS);
@@ -167,7 +194,7 @@ public final class ClientAddressInterceptorTest {
         this.appClientInfo = INDIAN_CARRIER_INFO;
 
         // when
-        send(PLAY_INFO, true, answering(200, FEED));
+        send(PLAY_INFO, true, answering(200, FREE_PLAY_INFO));
 
         // then
         JSONObject sent = new JSONObject(this.clientInfosSent.get(0));
@@ -232,7 +259,7 @@ public final class ClientAddressInterceptorTest {
         this.appClientInfo = UNREADABLE_CLIENT_INFO;
 
         // when
-        send(PLAY_INFO, true, answering(200, FEED));
+        send(PLAY_INFO, true, answering(200, FREE_PLAY_INFO));
 
         // then
         Assertions.assertThat(this.clientInfosSent).containsExactly(UNREADABLE_CLIENT_INFO);
@@ -845,6 +872,260 @@ public final class ClientAddressInterceptorTest {
     }
 
     @Test
+    public void replacesAPreviewWithTheFullLengthAnswerToAViewerAddress() throws IOException {
+        // when
+        Response response = send(PLAY_INFO, true, answeringTheViewerAddress(PREVIEW, FULL_LENGTH));
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(FULL_LENGTH);
+        Assertions.assertThat(this.viewerAddressesSent).hasSize(2);
+        Assertions.assertThat(this.viewerAddressesSent.get(0)).isNull();
+        Assertions.assertThat(this.viewerAddressesSent.get(1)).matches(DUTCH_VIEWER_ADDRESS);
+    }
+
+    @Test
+    public void retriesAPreviewOnAHostThatReadsTheViewerAddress() throws IOException {
+        // when
+        send(PLAY_INFO, true, answeringTheViewerAddress(PREVIEW, FULL_LENGTH));
+
+        // then
+        Assertions.assertThat(this.urlsSent)
+            .containsExactly(PLAY_INFO,
+                    PLAY_INFO.replace("api.example.com", ClientAddressInterceptor.VIEWER_ADDRESS_HOST));
+    }
+
+    @Test
+    public void retriesAPreviewWithTheTokenOfTheSignedInAccount() throws IOException {
+        // given
+        Request app = new Request.Builder().url(PLAY_INFO).header(AUTHORIZATION, ACCOUNT_TOKEN).build();
+        List<String> tokensSent = new ArrayList<>();
+        Interceptor server = answeringTheViewerAddress(PREVIEW, FULL_LENGTH);
+
+        // when
+        Response response = send(app, proxy(true), (chain) -> {
+            tokensSent.add(chain.request().header(AUTHORIZATION));
+            return server.intercept(chain);
+        });
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(FULL_LENGTH);
+        Assertions.assertThat(tokensSent).containsExactly(ACCOUNT_TOKEN, ACCOUNT_TOKEN);
+    }
+
+    @Test
+    public void requestsAFullLengthPlayInfoOnce() throws IOException {
+        // when
+        Response response = send(PLAY_INFO, true, answering(200, FULL_LENGTH));
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(FULL_LENGTH);
+        Assertions.assertThat(this.urlsSent).containsExactly(PLAY_INFO);
+    }
+
+    @Test
+    public void keepsAPreviewThatEveryProfileAnswers() throws IOException {
+        // when
+        Response response = send(PLAY_INFO, true, answering(200, PREVIEW));
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(PREVIEW);
+        Assertions.assertThat(this.viewerAddressesSent).hasSize(LinkProfile.values().length).doesNotHaveDuplicates();
+    }
+
+    @Test
+    public void keepsAPreviewWhenAViewerAddressGetsNoStreams() throws IOException {
+        // when
+        Response response = send(PLAY_INFO, true, answeringTheViewerAddress(PREVIEW, NO_STREAMS));
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(PREVIEW);
+    }
+
+    @Test
+    public void keepsAPreviewWhenTheViewerAddressRequestFails() throws IOException {
+        // given
+        Interceptor server = (chain) -> {
+            if (chain.request().header(ClientAddressInterceptor.VIEWER_ADDRESS_HEADER) != null) {
+                throw new IOException("connection reset");
+            }
+            return response(chain.request(), 200, PREVIEW);
+        };
+
+        // when
+        Response response = send(PLAY_INFO, true, server);
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(PREVIEW);
+        Assertions.assertThat(this.viewerAddressesSent).hasSize(LinkProfile.values().length);
+    }
+
+    @Test
+    public void retriesAnAnswerWithoutStreams() throws IOException {
+        // when
+        Response response = send(PLAY_INFO, true, answeringTheViewerAddress(NO_STREAMS, FULL_LENGTH));
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(FULL_LENGTH);
+    }
+
+    @Test
+    public void retriesAStreamShorterThanTheListedEpisodeWhenItsPathNamesNoPreview() throws IOException {
+        // given
+        Interceptor interceptor = proxy(true);
+        send(RESOURCE_LIST, interceptor, answering(200, EPISODE_ROWS));
+        String shortened = PREVIEW.replace("/preview/", "/trial/");
+
+        // when
+        Response response = send(EPISODE_PLAY_INFO, interceptor, answeringTheViewerAddress(shortened, FULL_LENGTH));
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(FULL_LENGTH);
+    }
+
+    @Test
+    public void retriesAPreviewOnTheNextHostWhenOneIsUnreachable() throws IOException {
+        // given
+        Interceptor server = answeringTheViewerAddress(PREVIEW, FULL_LENGTH);
+
+        // when
+        Response response = send(PLAY_INFO, true, (chain) -> {
+            if (ClientAddressInterceptor.VIEWER_ADDRESS_HOST.equals(chain.request().url().host())) {
+                throw new IOException("connection reset");
+            }
+            return server.intercept(chain);
+        });
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(FULL_LENGTH);
+        Assertions.assertThat(this.urlsSent.get(this.urlsSent.size() - 1))
+            .isEqualTo(PLAY_INFO.replace("api.example.com", CloudFrontPlayInfoClient.API_HOSTS[1]));
+    }
+
+    @Test
+    public void skipsTheAppHostThatGaveNoAnswer() throws IOException {
+        // given
+        String appHost = CloudFrontPlayInfoClient.API_HOSTS[1];
+        Interceptor server = answeringTheViewerAddress(PREVIEW, FULL_LENGTH);
+
+        // when
+        Response response = send(PLAY_INFO.replace("api.example.com", appHost), true, (chain) -> {
+            boolean located = chain.request().header(ClientAddressInterceptor.VIEWER_ADDRESS_HEADER) != null;
+            if (located && appHost.equals(chain.request().url().host())) {
+                throw new IOException("connection reset");
+            }
+            return server.intercept(chain);
+        });
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(FULL_LENGTH);
+        Assertions.assertThat(this.viewerAddressesSent).hasSize(3);
+    }
+
+    @Test
+    public void triesTheNextViewerAddressWhenOneGetsNoAnswer() throws IOException {
+        // given
+        String unanswered = LinkProfile.VIEWER_IN_NL.viewerAddress();
+        Interceptor server = answeringTheViewerAddress(PREVIEW, FULL_LENGTH);
+
+        // when
+        Response response = send(PLAY_INFO, true, (chain) -> {
+            if (unanswered.equals(chain.request().header(ClientAddressInterceptor.VIEWER_ADDRESS_HEADER))) {
+                throw new IOException("connection reset");
+            }
+            return server.intercept(chain);
+        });
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(FULL_LENGTH);
+        Assertions.assertThat(this.viewerAddressesSent)
+            .containsExactly(null, unanswered, LinkProfile.VIEWER_IN_DE.viewerAddress());
+    }
+
+    @Test
+    public void stopsTryingViewerAddressesWhenTheRetryBudgetIsSpent() throws IOException {
+        // given
+        List<Integer> connectTimeouts = new ArrayList<>();
+        List<Integer> readTimeouts = new ArrayList<>();
+
+        // when
+        Response response = send(PLAY_INFO, true, (chain) -> {
+            if (chain.request().header(ClientAddressInterceptor.VIEWER_ADDRESS_HEADER) != null) {
+                connectTimeouts.add(chain.connectTimeoutMillis());
+                readTimeouts.add(chain.readTimeoutMillis());
+                ShadowSystemClock.advanceBy(Duration.ofMillis(SLOW_ANSWER_MS));
+            }
+            return response(chain.request(), 200, PREVIEW);
+        });
+
+        // then
+        int budgetMs = (int) ClientAddressInterceptor.FULL_LENGTH_RETRY_BUDGET_MS;
+        Assertions.assertThat(response.body().string()).isEqualTo(PREVIEW);
+        Assertions.assertThat(connectTimeouts)
+            .containsExactly((int) ClientAddressInterceptor.RETRY_TIMEOUT_MS, budgetMs - SLOW_ANSWER_MS);
+        Assertions.assertThat(readTimeouts).isEqualTo(connectTimeouts);
+    }
+
+    @Test
+    public void keepsAPreviewWithoutPremium() throws IOException {
+        // when
+        Response response = send(PLAY_INFO, false, answeringTheViewerAddress(PREVIEW, FULL_LENGTH));
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(PREVIEW);
+    }
+
+    @Test
+    public void keepsTheFullLengthAnswerWhenTheThrottleRetryIsAPreview() throws IOException {
+        // given
+        Interceptor server = (chain) -> {
+            boolean withheld = ClientAddressInterceptor.WITHHELD_ADDRESS
+                .equals(chain.request().header(ClientAddressInterceptor.FORWARDED_FOR_HEADER));
+            boolean located = chain.request().header(ClientAddressInterceptor.VIEWER_ADDRESS_HEADER) != null;
+            return response(chain.request(), 200,
+                    (withheld && located) ? THROTTLED_FULL_LENGTH : withheld ? THROTTLED_PREVIEW : PREVIEW);
+        };
+
+        // when
+        Response response = send(PLAY_INFO, true, server);
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(THROTTLED_FULL_LENGTH);
+    }
+
+    @Test
+    public void keepsTheFullLengthAnswerWhenTheThrottleRetryGetsNoAnswer() throws IOException {
+        // given
+        Interceptor server = answeringTheViewerAddress(PREVIEW, THROTTLED_FULL_LENGTH);
+
+        // when
+        Response response = send(PLAY_INFO, true, (chain) -> {
+            boolean withheld = ClientAddressInterceptor.WITHHELD_ADDRESS
+                .equals(chain.request().header(ClientAddressInterceptor.FORWARDED_FOR_HEADER));
+            if (!withheld) {
+                throw new IOException("connection reset");
+            }
+            return server.intercept(chain);
+        });
+
+        // then
+        Assertions.assertThat(response.body().string()).isEqualTo(THROTTLED_FULL_LENGTH);
+    }
+
+    @Test
+    public void sendsNoViewerAddressWithLinkRequestsAfterAPreview() throws IOException {
+        // given
+        Interceptor interceptor = proxy(true);
+        send(PLAY_INFO, interceptor, answeringTheViewerAddress(PREVIEW, FULL_LENGTH));
+        this.viewerAddressesSent.clear();
+
+        // when
+        send(RESOURCE_LIST, interceptor, answering(200, LINKED_ROWS));
+
+        // then
+        Assertions.assertThat(this.viewerAddressesSent).containsExactly((String) null);
+    }
+
+    @Test
     public void sendsNoViewerAddressWithOtherRequests() throws IOException {
         // when
         send(HOME_FEED, true, answering(200, FEED));
@@ -909,14 +1190,24 @@ public final class ClientAddressInterceptorTest {
 
     private Interceptor proxy(boolean premiumUnlocked) {
         return (Interceptor) Proxy.newProxyInstance(this.loader, new Class<?>[] { Interceptor.class },
-                new ClientAddressInterceptor(premiumUnlocked, () -> this.laboratoryCountry, () -> this.nowMillis));
+                new ClientAddressInterceptor(premiumUnlocked, () -> this.laboratoryCountry, new EpisodeLengths(),
+                        () -> this.nowMillis));
     }
 
     private static Interceptor withholdingLinksWithoutAViewerAddress(String withheldBody) {
+        return answeringTheViewerAddress(withheldBody, LINKED_ROWS);
+    }
+
+    private static Interceptor answeringTheViewerAddress(String withheldBody, String locatedBody) {
         return (chain) -> {
             boolean located = chain.request().header(ClientAddressInterceptor.VIEWER_ADDRESS_HEADER) != null;
-            return response(chain.request(), 200, located ? LINKED_ROWS : withheldBody);
+            return response(chain.request(), 200, located ? locatedBody : withheldBody);
         };
+    }
+
+    private static String playInfo(int throttleLevel, String url, int seconds) {
+        return "{\"data\":{\"cdnThrottleLevel\":" + throttleLevel + ",\"streams\":[{\"format\":\"DASH\",\"url\":\""
+                + url + "\",\"duration\":" + seconds + "}]}}";
     }
 
     private static Interceptor blockingTheAppAddress() {

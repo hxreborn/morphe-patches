@@ -14,6 +14,7 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object PullToRefreshSpinnerFingerprint : Fingerprint(
@@ -23,6 +24,26 @@ internal object PullToRefreshSpinnerFingerprint : Fingerprint(
 )
 
 private const val ROTATION_CALL_WINDOW = 1
+
+private val circularProgressCall = methodCall(
+    parameters = listOf("L", "J", "F", "J", "I", "F", "L", "I", "I"),
+    returnType = "V",
+    opcode = Opcode.INVOKE_STATIC_RANGE,
+)
+
+internal object ProtonProgressFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("I", "I", "L", "L"),
+    filters = listOf(string("ProtonProgress"), circularProgressCall),
+)
+
+internal object ProtonCenteredProgressFingerprint : Fingerprint(
+    classFingerprint = ProtonProgressFingerprint,
+    returnType = "V",
+    parameters = listOf("I", "I", "L", "L"),
+    filters = listOf(circularProgressCall),
+    custom = { method, _ -> method.name != ProtonProgressFingerprint.originalMethod.name },
+)
 
 internal object PullToRefreshPullingIconFingerprint : Fingerprint(
     filters = listOf(

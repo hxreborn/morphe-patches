@@ -24,10 +24,8 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.TreeMap;
 
 import android.net.Uri;
@@ -37,9 +35,13 @@ import hx.gateway.BuildTagFormat;
 import hx.gateway.CloudFrontPlayInfoClient;
 import hx.gateway.PlayInfoLookup;
 import hx.loopback.DashServer;
+import hx.source.Endpoints;
 import hx.source.MovieBoxSource;
+import hx.source.PlayAnswer;
 import hx.source.SignedResource;
+import hx.source.TvFiles;
 import hx.util.Logs;
+import hx.util.PlayBudget;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -56,6 +58,10 @@ public final class TvPlayInfo {
     private static final int MOBILE_PLAYBACK_VERSION = 50020132;
 
     private static final String NO_RESOURCE_ID = "0";
+
+    private static final String HLS_FORMAT = "HLS";
+
+    private static final String EMPTY_PLAY_INFO = "{\"data\":{}}";
 
     private static final int FULL_LENGTH_PERCENT = 90;
 
@@ -86,66 +92,181 @@ public final class TvPlayInfo {
             .appendQueryParameter("ep", episode)
             .build()
             .toString();
-        String replacement = lookup.fetchPlayInfo(path, (answer) -> SignedResource.fromPlayInfo(answer) != null);
-        if (replacement == null) {
-            return body;
-        }
+        PlayBudget.start();
         try {
-            JSONObject original = new JSONObject(new String(body, StandardCharsets.UTF_8));
-            JSONObject data = original.getJSONObject("data");
-            String directFiles = source.directFilePlayInfoBeyondLimitedStream(replacement, subjectId,
-                    MovieBoxSource.queryInt(request, "se"), MovieBoxSource.queryInt(request, "ep"));
-            if (directFiles != null) {
-                JSONArray resources = mergedResources(data.optJSONArray("resources"), streamsOf(directFiles));
-                data.put("streams", new JSONArray()).put("resources", resources);
-                Log.i(Logs.TAG, "TV playback uses direct files");
-            } else {
-                JSONArray streams = signedStreams(replacement);
-                if (streams.length() == 0) {
-                    return body;
-                }
-                data.put("streams", streams).put("resources", new JSONArray());
-                Log.i(Logs.TAG, "TV playback uses signed DASH streams");
-            }
-            return original.toString().getBytes(StandardCharsets.UTF_8);
+            JSONObject answer = PlayAnswer.successEnvelopeOf(new String(body, StandardCharsets.UTF_8));
+            return replaceSources(answer.getJSONObject("data"), request, path, lookup, source)
+                    ? answer.toString().getBytes(StandardCharsets.UTF_8) : body;
         } catch (JSONException ex) {
             Log.w(Logs.TAG, "TV playback response is invalid");
             return body;
+        } finally {
+            PlayBudget.end();
         }
+    }
+
+    private static boolean replaceSources(JSONObject data, Uri request, String path, PlayInfoLookup lookup,
+            MovieBoxSource source) throws JSONException {
+        List<JSONObject> listedFiles = tvResourcesByHeight(data.optJSONArray("resources"));
+        List<JSONObject> tvFiles = TvFiles.withoutRepeatedFiles(listedFiles);
+        boolean repeatsListed = tvFiles.size() < listedFiles.size();
+        NoticeClip noticeClip = NoticeClip.startSizeLookups(tvFiles);
+        try {
+            String replacement = lookup.fetchPlayInfo(path, TvPlayInfo::listsEpisode);
+            List<JSONObject> episodeFiles = noticeClip.removeFrom(tvFiles);
+            JSONArray tvStreams = data.optJSONArray("streams");
+            boolean noticeListed = episodeFiles.size() < tvFiles.size() || (tvStreams != null && hasNotice(tvStreams));
+            if (replacement != null) {
+                if (useReplacement(data, episodeFiles, replacement, request, source)) {
+                    return true;
+                }
+            } else if (episodeFiles.isEmpty() && (noticeListed || tvStreams == null || tvStreams.length() == 0)
+                    && useDirectFiles(data, episodeFiles,
+                            source.directFilePlayInfo(answerTo(request, EMPTY_PLAY_INFO), 0))) {
+                return true;
+            }
+            if (noticeListed) {
+                setSources(data, new JSONArray(), new JSONArray(episodeFiles));
+                Log.w(Logs.TAG,
+                        "TV playback leaves out the unofficial app notice, " + episodeFiles.size() + " files left");
+            } else if (repeatsListed) {
+                data.put("resources", new JSONArray(episodeFiles));
+                Log.i(Logs.TAG, "TV playback leaves out qualities that repeat a lower file");
+            }
+            return noticeListed || repeatsListed;
+        } finally {
+            noticeClip.cancelSizeLookups();
+        }
+    }
+
+    private static boolean listsEpisode(String playInfo) {
+        try {
+            JSONArray streams = streamsOf(playInfo);
+            return streams.length() > 0 && !hasNotice(streams);
+        } catch (JSONException ex) {
+            return false;
+        }
+    }
+
+    private static boolean hasNotice(JSONArray files) throws JSONException {
+        for (int i = 0; i < files.length(); i++) {
+            if (NoticeClip.isNotice(files.getJSONObject(i))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean useReplacement(JSONObject data, List<JSONObject> tvFiles, String replacement, Uri request,
+            MovieBoxSource source) throws JSONException {
+        PlayAnswer answer = answerTo(request, replacement);
+        PlayAnswer limited = source.findLimit(answer);
+        if (useDirectFiles(data, tvFiles, source.directFilePlayInfoBeyond(limited, 0))) {
+            return true;
+        }
+        JSONArray phoneStreams = streamsOf(limited.playInfoWithPlayableHeights());
+        JSONArray streams = fullLengthStreams(phoneStreams, tvFiles);
+        if ((streams.length() == 0 && phoneStreams.length() > 0) || (limited.shortened && !tvFiles.isEmpty())) {
+            Log.i(Logs.TAG, "TV playback keeps its full-length files, the phone streams are shorter");
+            return false;
+        }
+        List<JSONObject> fullLengthFiles = fullLengthFiles(tvFiles, Endpoints.longestSeconds(streams));
+        int tallestTvFile = tallestFile(fullLengthFiles);
+        JSONArray signedStreams = signedStreams(streams);
+        int signedHeight = Endpoints.tallestHeight(signedStreams);
+        if (signedStreams.length() > 0 && (signedHeight == 0 || signedHeight >= tallestTvFile)) {
+            usePhoneStreams(data, signedStreams, "DASH", limited);
+            return true;
+        }
+        JSONArray hlsStreams = signedHlsStreams(streams);
+        if (Endpoints.tallestHeight(hlsStreams) > tallestTvFile) {
+            usePhoneStreams(data, hlsStreams, HLS_FORMAT, limited);
+            return true;
+        }
+        return fullLengthFiles.isEmpty() && useDirectFiles(data, tvFiles, source.directFilePlayInfo(answer, 0));
+    }
+
+    private static void usePhoneStreams(JSONObject data, JSONArray streams, String format, PlayAnswer limited)
+            throws JSONException {
+        setSources(data, streams, new JSONArray());
+        Log.i(Logs.TAG, "TV playback uses signed " + format + " streams");
+        if (limited.shortened) {
+            Log.w(Logs.TAG, limited.describeRoutes());
+        }
+    }
+
+    private static PlayAnswer answerTo(Uri request, String playInfo) {
+        return PlayAnswer.unlimited(playInfo, request.getQueryParameter("subjectId"),
+                MovieBoxSource.queryInt(request, "se"), MovieBoxSource.queryInt(request, "ep"));
+    }
+
+    private static boolean useDirectFiles(JSONObject data, List<JSONObject> tvFiles, String directFiles)
+            throws JSONException {
+        if (directFiles == null) {
+            return false;
+        }
+        JSONArray resources = mergedResources(captionResourceId(data.optJSONArray("resources")), tvFiles,
+                streamsOf(directFiles));
+        if (resources.length() == 0) {
+            return false;
+        }
+        setSources(data, new JSONArray(), resources);
+        Log.i(Logs.TAG, "TV playback uses direct files");
+        return true;
+    }
+
+    private static void setSources(JSONObject data, JSONArray streams, JSONArray resources) throws JSONException {
+        data.put("streams", streams).put("resources", resources);
     }
 
     private static JSONArray streamsOf(String playInfo) throws JSONException {
         return new JSONObject(playInfo).getJSONObject("data").getJSONArray("streams");
     }
 
-    private static JSONArray mergedResources(JSONArray tvResources, JSONArray directStreams) throws JSONException {
-        String captionResourceId = captionResourceId(tvResources);
-        int longestDirectSeconds = longestDuration(directStreams);
-        Map<Integer, JSONObject> byHeight = new TreeMap<>();
-        List<JSONObject> repeatedFiles = new ArrayList<>();
-        Set<String> lowerHeightUrls = new HashSet<>();
-        for (JSONObject resource : tvResourcesByHeight(tvResources)) {
-            boolean ownFile = lowerHeightUrls.add(resource.optString("url"));
-            int durationSeconds = resource.optInt("duration");
-            if (durationSeconds <= 0 || durationSeconds * 100L >= longestDirectSeconds * (long) FULL_LENGTH_PERCENT) {
-                if (ownFile) {
-                    putIfAbsent(byHeight, resource);
-                } else {
-                    repeatedFiles.add(resource);
-                }
+    private static List<JSONObject> fullLengthFiles(List<JSONObject> tvFiles, int episodeSeconds) {
+        List<JSONObject> files = new ArrayList<>();
+        for (JSONObject file : tvFiles) {
+            if (isFullLength(file, episodeSeconds)) {
+                files.add(file);
             }
+        }
+        return files;
+    }
+
+    private static JSONArray fullLengthStreams(JSONArray streams, List<JSONObject> tvFiles) throws JSONException {
+        int tvSeconds = Endpoints.longestSeconds(new JSONArray(tvFiles));
+        JSONArray fullLength = new JSONArray();
+        for (int i = 0; i < streams.length(); i++) {
+            JSONObject stream = streams.getJSONObject(i);
+            if (isFullLength(stream, tvSeconds)) {
+                fullLength.put(stream);
+            }
+        }
+        return fullLength;
+    }
+
+    private static boolean isFullLength(JSONObject source, int episodeSeconds) {
+        int seconds = source.optInt("duration");
+        return seconds <= 0 || seconds * 100L >= episodeSeconds * (long) FULL_LENGTH_PERCENT;
+    }
+
+    private static JSONArray mergedResources(String captionResourceId, List<JSONObject> tvFiles,
+            JSONArray directStreams) throws JSONException {
+        Map<Integer, JSONObject> byHeight = new TreeMap<>();
+        for (JSONObject resource : fullLengthFiles(tvFiles, Endpoints.longestSeconds(directStreams))) {
+            putIfAbsent(byHeight, resource);
         }
         for (int i = 0; i < directStreams.length(); i++) {
             JSONObject stream = directStreams.getJSONObject(i);
+            if (NoticeClip.isNotice(stream)) {
+                continue;
+            }
             putIfAbsent(byHeight,
                     new JSONObject()
                         .put("resourceId", (captionResourceId != null) ? captionResourceId : stream.getString("id"))
                         .put("url", stream.getString("url"))
                         .put("resolution", stream.getString("resolutions") + "p")
                         .put("duration", stream.optInt("duration")));
-        }
-        for (JSONObject resource : repeatedFiles) {
-            putIfAbsent(byHeight, resource);
         }
         return new JSONArray(byHeight.values());
     }
@@ -169,12 +290,12 @@ public final class TvPlayInfo {
         }
     }
 
-    private static int longestDuration(JSONArray streams) throws JSONException {
-        int longest = 0;
-        for (int i = 0; i < streams.length(); i++) {
-            longest = Math.max(longest, streams.getJSONObject(i).optInt("duration"));
+    private static int tallestFile(List<JSONObject> tvFiles) {
+        int tallest = 0;
+        for (JSONObject file : tvFiles) {
+            tallest = Math.max(tallest, heightOf(file));
         }
-        return longest;
+        return tallest;
     }
 
     private static int heightOf(JSONObject resource) {
@@ -205,13 +326,12 @@ public final class TvPlayInfo {
             DashServer.bind(source, LOOPBACK_PORT).start();
         } catch (IOException ex) {
             Log.e(Logs.TAG, "loopback server unavailable, TV playback leaves out website files", ex);
-            source.stopServingWebsiteFiles();
+            source.stopServingMp4Files();
         }
         return source;
     }
 
-    private static JSONArray signedStreams(String playInfo) throws JSONException {
-        JSONArray streams = streamsOf(playInfo);
+    private static JSONArray signedStreams(JSONArray streams) throws JSONException {
         JSONArray signedStreams = new JSONArray();
         for (int i = 0; i < streams.length(); i++) {
             JSONObject stream = streams.getJSONObject(i);
@@ -222,6 +342,17 @@ public final class TvPlayInfo {
             }
         }
         return signedStreams;
+    }
+
+    private static JSONArray signedHlsStreams(JSONArray streams) throws JSONException {
+        JSONArray hlsStreams = new JSONArray();
+        for (int i = 0; i < streams.length(); i++) {
+            JSONObject stream = streams.getJSONObject(i);
+            if (HLS_FORMAT.equals(stream.optString("format")) && !stream.optString("signCookie").isEmpty()) {
+                hlsStreams.put(stream);
+            }
+        }
+        return hlsStreams;
     }
 
     private static final class Client {

@@ -117,6 +117,20 @@ public final class DashInterceptorReplacementTest {
     }
 
     @Test
+    public void keepsTheEdgeCachePlayInfoWhenTheUnpacedOneIsAPreview()
+            throws ReflectiveOperationException, JSONException {
+        // given
+        DashInterceptor interceptor = givenInterceptorFinding(PlayInfoFixtures
+            .playInfo(PlayInfoFixtures.cloudFrontCookie("https://sacdn.hakunaymatata.com/preview/77/v1/1/*")));
+
+        // when
+        String body = intercept(interceptor, true);
+
+        // then
+        Assertions.assertThat(firstStreamUrl(body)).isEqualTo(EDGE_MANIFEST_THROUGH_LOOPBACK);
+    }
+
+    @Test
     public void returnsTheStockBodyWhenTheRewriteFailsAfterAReplacement() throws ReflectiveOperationException {
         // given
         DashInterceptor interceptor = givenInterceptorFinding(UNPACED_PLAY_INFO);
@@ -191,6 +205,10 @@ public final class DashInterceptorReplacementTest {
 
         public FakeBody body() {
             return new FakeBody();
+        }
+
+        public boolean isSuccessful() {
+            return true;
         }
 
         public FakeBuilder newBuilder() {

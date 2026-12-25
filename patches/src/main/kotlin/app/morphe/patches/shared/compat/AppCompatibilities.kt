@@ -634,6 +634,17 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "b3105a4-googleplay", versionCode = 33510292, minSdk = 29)),
     )
 
+    val CLEVER_TANKEN = Compatibility(
+        name = "clever-tanken",
+        packageName = "de.mobilesoftwareag.clevertanken",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x132946,
+        signatures = setOf(
+            "ee766478a97f08c71f13a60523247f67226f8f29840b399c68c9e65f068b65ff",
+        ),
+        targets = listOf(AppTarget(version = "8.5.0", versionCode = 80781, minSdk = 25)),
+    )
+
     val CLINK = Compatibility(
         name = "Clink",
         packageName = "ltd.anti.clink",
@@ -1026,7 +1037,7 @@ internal object AppCompatibilities {
     val FORUS = Compatibility(
         name = "ForusApp",
         packageName = "com.myvitale.forus",
-        apkFileType = ApkFileType.APK,
+        apkFileType = ApkFileType.APKS_REQUIRED,
         appIconColor = 0x0772BA,
         targets = listOf(
             AppTarget(version = "3.0.18", versionCode = 99, minSdk = 26),
@@ -2394,6 +2405,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val PUNTO = Compatibility(
+        name = "Punto",
+        packageName = "com.meloni.punto.app",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x2B63F4,
+        signatures = setOf(
+            "35aadd63b8ec3c333b0ab71828afdf279e115bda7524d5147eba30339292f104",
+        ),
+        targets = listOf(AppTarget(version = "8.1", versionCode = 53, minSdk = 24)),
+    )
+
     val PYDROID = Compatibility(
         name = "Pydroid 3",
         packageName = "ru.iiec.pydroid3",
@@ -3048,6 +3070,15 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "2.78.2", versionCode = 1515278200, minSdk = 24)),
     )
 
+    val WEEKLY_CALENDAR = Compatibility(
+        name = "Weekly Calendar",
+        packageName = "net.brilliantseasons.weeklycalendar_notes",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x485870,
+        signatures = setOf("42d2a4f0468ba93535e9de150346f8ca4d9b1183d45b843cbd57e9ea724a4f1b"),
+        targets = listOf(AppTarget(version = "1.31", versionCode = 39, minSdk = 28)),
+    )
+
     val WONDER_WEEKS = Compatibility(
         name = "The Wonder Weeks - Baby Leaps",
         packageName = "org.twisevictory.apps.ex",
@@ -3069,6 +3100,15 @@ internal object AppCompatibilities {
             "5a18dc1e9dc2d3f3c752555fe5ec840ee11d7ac236cfe2b4c8b24669caa63412",
         ),
         targets = listOf(AppTarget(version = "5.11", versionCode = 30662, minSdk = 25)),
+    )
+
+    val WORD_FINDER = Compatibility(
+        name = "Word Finder",
+        packageName = "com.uluza.wordmachine.android",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xE3CFA7,
+        signatures = setOf("1c234bee3611389c3a4f22c8838aa7014c36ffad0c530db87b7c379d7a2353e5"),
+        targets = listOf(AppTarget(version = "2.4.1+fdc365c4", versionCode = 40000001, minSdk = 24)),
     )
 
     val WRITE_IT = Compatibility(
@@ -3114,8 +3154,8 @@ internal object AppCompatibilities {
             "54eff60e74a11da72c81ddf4001c548f66f316747e164310539256e965e3e429",
         ),
         targets = listOf(
-            AppTarget(version = "1.8.12", versionCode = 614, minSdk = 28),
             AppTarget(version = "2.0.10", versionCode = 625, minSdk = 28),
+            AppTarget(version = "2.6.22", versionCode = 864, minSdk = 28),
         ),
     )
 

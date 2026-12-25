@@ -32,7 +32,7 @@ internal const val GMS_CORE_SIGN_IN_CLASS = "Lapp/hxreborn/extension/shared/gms/
 
 private const val GMS_PACKAGE_NAME = "com.google.android.gms"
 
-private const val GMS_CORE_PACKAGE_NAME = "app.revanced.android.gms"
+internal const val GMS_CORE_PACKAGE_NAME = "app.revanced.android.gms"
 
 internal val gmsCoreSpoofedSignaturePatch = patch {
     dependsOn(spoofCertificateHeaderPatch)

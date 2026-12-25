@@ -87,6 +87,23 @@ public final class DashServerTest {
     }
 
     @Test
+    public void bindsAFreePortWhenItsOwnIsTaken() throws IOException {
+        // given
+        int takenPort = linkPort();
+
+        // when
+        DashServer second = DashServer.bind(new FixtureSource(), takenPort);
+
+        // then
+        try {
+            Assertions.assertThat(linkPort()).isPositive().isNotEqualTo(takenPort);
+            Assertions.assertThat(second.isOnDefaultPort()).isFalse();
+        } finally {
+            second.close();
+        }
+    }
+
+    @Test
     public void answersAHeadRequestWithoutABody() throws IOException {
         // when
         byte[] response = send("HEAD");

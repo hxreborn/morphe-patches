@@ -46,11 +46,6 @@ internal object QonversionKidsModeFingerprint : Fingerprint(
     parameters = listOf(),
 )
 
-internal object BillingLoggerSendFingerprint : Fingerprint(
-    returnType = "V",
-    strings = listOf("Skipping logging since initialization failed.", "logging failed."),
-)
-
 internal object NetworkStatusStartFingerprint : Fingerprint(
     name = "onStart",
     returnType = "V",

@@ -106,6 +106,8 @@
   <string name="hx_patch_description_pause_patches_after_a_crash">Turns patches off for one launch after a crash</string>
   <string name="hx_patch_name_swipe_to_open_settings">Swipe to open settings</string>
   <string name="hx_patch_description_swipe_to_open_settings">Opens settings with a swipe from the right</string>
+  <string name="hx_patch_name_swipe_up_to_start_a_new_chat">Swipe up to start a new chat</string>
+  <string name="hx_patch_description_swipe_up_to_start_a_new_chat">Swipe up at the bottom of a chat</string>
   <string name="hx_deepseek_launcher_icon_default">Default</string>
   <string name="hx_deepseek_launcher_icon_blue">Blue</string>
   <string name="hx_deepseek_launcher_icon_dark">Dark</string>
@@ -156,7 +158,7 @@
   <string name="hx_deepseek_backup_none">No chat database found</string>
   <string name="hx_deepseek_backup_failed">Chat backup failed</string>
   <string name="hx_patch_name_export_chat_database_backup">Export chat database backup</string>
-  <string name="hx_patch_description_export_chat_database_backup">Zips the chats opened here</string>
+  <string name="hx_patch_description_export_chat_database_backup">Zips the chats of all accounts used on this device</string>
   <string name="hx_deepseek_wallpaper_choose">Choose a picture</string>
   <string name="hx_deepseek_wallpaper_remove">Remove picture</string>
   <string name="hx_deepseek_wallpaper_set">Picture set</string>
@@ -243,4 +245,29 @@
   <string name="hx_deepseek_reply_ready_channel">Finished replies</string>
   <string name="hx_patch_name_gmscore_support">GmsCore support</string>
   <string name="hx_patch_description_gmscore_support">Opens DeepSeek on phones without Google Play Services and signs in with Google through GmsCore. Requires GmsCore to be installed.</string>
+  <string name="hx_deepseek_section_accounts">Accounts</string>
+  <string name="hx_patch_name_switch_between_saved_accounts">Switch between saved accounts</string>
+  <string name="hx_patch_description_switch_between_saved_accounts">Changes account without signing out</string>
+  <string name="hx_deepseek_accounts_title">Accounts</string>
+  <string name="hx_deepseek_accounts_current_description">Current account</string>
+  <string name="hx_deepseek_accounts_switch_description">Tap to switch</string>
+  <string name="hx_deepseek_accounts_unreadable_description">Can\'t be opened. Remove it and sign in again</string>
+  <string name="hx_deepseek_accounts_unnamed">Saved account</string>
+  <string name="hx_deepseek_accounts_add_title">Add another account</string>
+  <string name="hx_deepseek_accounts_add_description">Keeps the current account signed in</string>
+  <string name="hx_deepseek_accounts_note">Each account keeps its own chats, custom instructions, greeting, wallpaper, assistant picture and emoji rain</string>
+  <string name="hx_deepseek_accounts_switch_title">Switch account?</string>
+  <string name="hx_deepseek_accounts_switch_message">The app restarts and opens %1$s</string>
+  <string name="hx_deepseek_accounts_switch_confirm">Switch</string>
+  <string name="hx_deepseek_accounts_add_confirm_title">Add another account?</string>
+  <string name="hx_deepseek_accounts_add_message">The app restarts at the sign-in screen. %1$s is saved in this list and not signed out</string>
+  <string name="hx_deepseek_accounts_add_confirm">Continue</string>
+  <string name="hx_deepseek_accounts_remove_label">Remove %1$s</string>
+  <string name="hx_deepseek_accounts_remove_title">Remove from this list?</string>
+  <string name="hx_deepseek_accounts_remove_message">Removes the sign-in, custom instructions, greeting, wallpaper, assistant picture and emoji rain saved on this device for %1$s. The account and its chats are not deleted</string>
+  <string name="hx_deepseek_accounts_remove_confirm">Remove</string>
+  <string name="hx_deepseek_accounts_open_failed">Couldn\'t open this saved account. Remove it and sign in again</string>
+  <string name="hx_deepseek_accounts_save_failed">Couldn\'t save the account. Nothing was changed</string>
+  <string name="hx_deepseek_accounts_remove_failed">Couldn\'t remove the account. Try again</string>
+  <string name="hx_deepseek_accounts_sign_in_label">Saved accounts</string>
 </resources>

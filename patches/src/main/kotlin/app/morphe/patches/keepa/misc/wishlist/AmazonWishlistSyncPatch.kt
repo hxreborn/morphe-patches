@@ -35,7 +35,7 @@ private const val READ_SCRIPT_ASSET = "assets/hx_keepa/wishlist-read.js"
 val amazonWishlistSyncPatch: Patch = patch(
     name = "Amazon wishlist sync",
     description = "Adds a sync button that tracks the products of an Amazon wishlist in Keepa. " +
-        "The wishlist is picked in Browse and synced in hxreborn patches > Amazon wishlist.",
+        "The wishlist is picked in Browse or from its public link and synced in hxreborn patches > Amazon wishlist.",
 ) {
     compatibleWith(AppCompatibilities.KEEPA)
     dependsOn(keepaWishlistSyncExtensionPatch)
