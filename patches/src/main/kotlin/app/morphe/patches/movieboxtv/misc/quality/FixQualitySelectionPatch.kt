@@ -17,7 +17,7 @@ import app.morphe.util.inputStreamFromBundledResource
 @Suppress("unused")
 val fixQualitySelectionPatch = patch(
     name = "Fix quality selection",
-    description = "Makes the quality choices in the player switch the stream to 480p, 720p or 1080p.",
+    description = "Makes the quality choices in the player switch the stream to 480p, 720p or 1080p, by remote or by touch.",
 ) {
     compatibleWith(AppCompatibilities.MOVIEBOX_TV)
     dependsOn(unlockPremiumPatch, licenseFilesPatch)
@@ -29,5 +29,6 @@ val fixQualitySelectionPatch = patch(
     execute {
         installQualityStreams()
         sendStockBuildTag()
+        enableTouchSelection()
     }
 }
