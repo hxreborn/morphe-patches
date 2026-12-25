@@ -85,6 +85,8 @@ final class WebsiteFiles {
 
     private final String fallbackPlayOrigin;
 
+    private final PublishedHeaders publishedHeaders;
+
     private volatile boolean served = true;
 
     private final Map<String, String> detailUrls = new LruMap<>(RETENTION);
@@ -96,13 +98,14 @@ final class WebsiteFiles {
     private final Map<String, List<JSONObject>> streamsByEpisode = new LruMap<>(RETENTION);
 
     WebsiteFiles(MobileApi api) {
-        this(api, FALLBACK_SITE, FALLBACK_PLAY_ORIGIN);
+        this(api, FALLBACK_SITE, FALLBACK_PLAY_ORIGIN, new PublishedHeaders(PublishedHeaders.ADDRESS));
     }
 
-    WebsiteFiles(MobileApi api, String fallbackSite, String fallbackPlayOrigin) {
+    WebsiteFiles(MobileApi api, String fallbackSite, String fallbackPlayOrigin, PublishedHeaders publishedHeaders) {
         this.api = api;
         this.fallbackSite = fallbackSite;
         this.fallbackPlayOrigin = fallbackPlayOrigin;
+        this.publishedHeaders = publishedHeaders;
     }
 
     void stopServing() {
@@ -373,21 +376,29 @@ final class WebsiteFiles {
         return SignedResource.key(subjectId, season, episode) + "/" + fileName;
     }
 
-    private static String fetchPlay(String key, String playUrl, Uri page) throws IOException {
-        String playerUrl = playUrl + playerQueryOf(page);
-        WebsiteAnswer answer = request(key, playerUrl,
-                WebsiteHeaders.ofPlayer(new URL(playerUrl), new URL(page.toString())), page.getHost());
-        String reason = reasonOf(answer.body);
-        if (isRefused(answer.code, reason)) {
-            logRefusal(key, answer.code, reason, page.getHost());
-            answer = request(key, playUrl, WebsiteHeaders.required(page.toString()), page.getHost());
-            reason = reasonOf(answer.body);
+    private String fetchPlay(String key, String playUrl, Uri page) throws IOException {
+        List<String> siteHeaders = this.publishedHeaders.latest();
+        WebsiteAnswer answer = requestPlay(key, playUrl, page, siteHeaders);
+        if (isRefused(answer)) {
+            List<String> published = this.publishedHeaders.refresh();
+            if (!published.equals(siteHeaders)) {
+                answer = requestPlay(key, playUrl, page, published);
+            }
         }
+        String reason = reasonOf(answer.body);
         if (answer.code != HttpURLConnection.HTTP_OK || UPGRADE_NOTICE.equals(reason)) {
-            logRefusal(key, answer.code, reason, page.getHost());
             throw new IOException("HTTP " + answer.code + suffixOf(reason) + " for " + Uri.parse(playUrl).getPath());
         }
         return answer.body;
+    }
+
+    private static WebsiteAnswer requestPlay(String key, String playUrl, Uri page, List<String> siteHeaders)
+            throws IOException {
+        String playerUrl = playUrl + playerQueryOf(page);
+        WebsiteAnswer answer = request(key, playerUrl,
+                WebsiteHeaders.ofPlayer(new URL(playerUrl), new URL(page.toString()), siteHeaders), page.getHost());
+        return isRefused(answer)
+                ? request(key, playUrl, WebsiteHeaders.required(page.toString(), siteHeaders), page.getHost()) : answer;
     }
 
     private static String playerQueryOf(Uri page) {
@@ -398,7 +409,11 @@ final class WebsiteFiles {
     private static WebsiteAnswer request(String key, String url, List<String> headers, String refererHost)
             throws IOException {
         try {
-            return WebsiteClient.get(url, headers);
+            WebsiteAnswer answer = WebsiteClient.get(url, headers);
+            if (answer.code != HttpURLConnection.HTTP_OK || isRefused(answer)) {
+                logRefusal(key, answer.code, reasonOf(answer.body), refererHost);
+            }
+            return answer;
         } catch (IOException ex) {
             Log.w(Logs.TAG, "website play " + key + ": no answer (" + ex.getClass().getSimpleName() + "), referer host "
                     + refererHost);
@@ -406,8 +421,9 @@ final class WebsiteFiles {
         }
     }
 
-    private static boolean isRefused(int code, String reason) {
-        return code == HttpURLConnection.HTTP_UNAUTHORIZED || code == HttpURLConnection.HTTP_FORBIDDEN
+    private static boolean isRefused(WebsiteAnswer answer) {
+        String reason = reasonOf(answer.body);
+        return answer.code == HttpURLConnection.HTTP_UNAUTHORIZED || answer.code == HttpURLConnection.HTTP_FORBIDDEN
                 || UPGRADE_NOTICE.equals(reason) || VIP_LOCKED.equals(reason);
     }
 

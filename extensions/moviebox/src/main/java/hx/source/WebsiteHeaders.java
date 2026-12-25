@@ -47,14 +47,15 @@ final class WebsiteHeaders {
     private WebsiteHeaders() {
     }
 
-    static List<String> required(String referer) {
-        return Arrays.asList("Accept: application/json", "Referer: " + referer, "x-fetc-url: h5sec\u00a0",
-                "x-fetch-thief: everyday\u00a0");
+    static List<String> required(String referer, List<String> siteHeaders) {
+        List<String> headers = new ArrayList<>(Arrays.asList("Accept: application/json", "Referer: " + referer));
+        headers.addAll(siteHeaders);
+        return headers;
     }
 
-    static List<String> ofPlayer(URL url, URL page) {
+    static List<String> ofPlayer(URL url, URL page, List<String> siteHeaders) {
         boolean sameOrigin = url.getAuthority().equals(page.getAuthority());
-        List<String> headers = new ArrayList<>(required(page.toString()));
+        List<String> headers = required(page.toString(), siteHeaders);
         headers.addAll(Arrays.asList(
                 "User-Agent: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/"
                         + BROWSER_VERSION + ".0.0.0 Mobile Safari/537.36",

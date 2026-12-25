@@ -38,13 +38,17 @@ public final class WebsiteHeadersTest {
 
     @Test
     public void namesThePageAsOriginOfARequestToAnotherHost() throws MalformedURLException {
-        Assertions.assertThat(WebsiteHeaders.ofPlayer(new URL("https://api.example.com/play"), new URL(PAGE)))
+        Assertions
+            .assertThat(WebsiteHeaders.ofPlayer(new URL("https://api.example.com/play"), new URL(PAGE),
+                    PublishedHeaders.BUILT_IN))
             .contains("sec-fetch-site: cross-site", "Origin: https://site.example.com", "Referer: " + PAGE);
     }
 
     @Test
     public void sendsNoOriginToTheHostOfThePage() throws MalformedURLException {
-        Assertions.assertThat(WebsiteHeaders.ofPlayer(new URL("https://site.example.com/play"), new URL(PAGE)))
+        Assertions
+            .assertThat(WebsiteHeaders.ofPlayer(new URL("https://site.example.com/play"), new URL(PAGE),
+                    PublishedHeaders.BUILT_IN))
             .contains("sec-fetch-site: same-origin")
             .noneMatch((header) -> header.startsWith("Origin:"));
     }

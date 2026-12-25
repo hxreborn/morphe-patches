@@ -62,6 +62,8 @@ public final class WebsiteFilesTest {
     private static final String PLAY_V2_REQUIRED = "{\"code\":403,\"reason\":\"PLAY_V2_REQUIRED\","
             + "\"message\":\"PLAY_V2_REQUIRED\"}";
 
+    private static final String PUBLISHED = "/published.json";
+
     private static final String UNREACHABLE_SITE = "http://127.0.0.1:1";
 
     private static final String MOANA = "784222266707137040";
@@ -250,7 +252,8 @@ public final class WebsiteFilesTest {
         };
 
         // when
-        String page = new WebsiteFiles(api, "https://fallback.example", "https://fallback.example")
+        String page = new WebsiteFiles(api, "https://fallback.example", "https://fallback.example",
+                new PublishedHeaders(this.server.url(PUBLISHED)))
             .lookUpDetailUrl("5154075108704669480");
 
         // then
@@ -598,13 +601,62 @@ public final class WebsiteFilesTest {
             .noneMatch((header) -> header.startsWith("User-Agent:"));
     }
 
+    @Test
+    public void asksWithThePublishedHeadersAfterARefusal() {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        putPlay(ONE_STREAM);
+        this.server.requireReferer(PLAY, "https://refused.example", PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+        publish("{\"x-new-check\":\"open\\u00a0\"}");
+
+        // when
+        Throwable refusal = Assertions.catchThrowable(() -> this.websiteFiles.fetchStreams("77", 0, 0));
+
+        // then
+        Assertions.assertThat(refusal).hasMessageContaining("HTTP 403");
+        Assertions.assertThat(this.server.lastHeadersOn(PLAY))
+            .contains("x-new-check: open\u00a0")
+            .noneMatch((header) -> header.startsWith("x-fetch-thief"));
+    }
+
+    @Test
+    public void keepsTheBuiltInHeadersWhenAPublishedValueHoldsALineBreak() {
+        // given
+        publish("{\"x-new-check\":\"open\\r\\nCookie: a\"}");
+
+        // when
+        List<String> headers = new PublishedHeaders(this.server.url(PUBLISHED)).refresh();
+
+        // then
+        Assertions.assertThat(headers).isEqualTo(PublishedHeaders.BUILT_IN);
+    }
+
+    @Test
+    public void readsThePublishedHeadersOnceForSeveralRefusals() {
+        // given
+        PublishedHeaders published = new PublishedHeaders(this.server.url(PUBLISHED));
+        publish("{\"x-new-check\":\"open\"}");
+
+        // when
+        published.refresh();
+        List<String> headers = published.refresh();
+
+        // then
+        Assertions.assertThat(headers).containsExactly("x-new-check: open");
+        Assertions.assertThat(this.server.hitsOn(PUBLISHED)).isEqualTo(1);
+    }
+
+    private void publish(String json) {
+        this.server.put(PUBLISHED, json.getBytes(StandardCharsets.UTF_8));
+    }
+
     private WebsiteFiles websiteFilesWithFallback(String playOrigin) {
         return websiteFilesWithFallback("https://fallback.example", playOrigin);
     }
 
     private WebsiteFiles websiteFilesWithFallback(String site, String playOrigin) {
         ApiClient api = new ApiClient(getClass().getClassLoader(), new OkHttpClient(), this.server.url(""));
-        return new WebsiteFiles(api, site, playOrigin);
+        return new WebsiteFiles(api, site, playOrigin, new PublishedHeaders(this.server.url(PUBLISHED)));
     }
 
     private void putSubject(String detailUrl) {

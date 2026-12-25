@@ -126,6 +126,7 @@ hx/source/MovieBoxSource$NoSignedResourceException
 hx/source/MovieBoxSource$PinnedCookies
 hx/source/Mp4Link
 hx/source/PlayAnswer
+hx/source/PublishedHeaders
 hx/source/ResourceRows
 hx/source/SignedResource
 hx/source/StreamLimits
