@@ -36,10 +36,6 @@ public final class LateLabel {
         return original && !PatchSettings.REMOVE_LATE_LABEL.get();
     }
 
-    public static long lateBy(long original) {
-        return PatchSettings.REMOVE_LATE_LABEL.get() ? 0L : original;
-    }
-
     public static Integer lateSeconds(Integer original) {
         return PatchSettings.REMOVE_LATE_LABEL.get() ? null : original;
     }
