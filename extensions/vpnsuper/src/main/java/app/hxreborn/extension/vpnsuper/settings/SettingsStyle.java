@@ -40,7 +40,8 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
     private final int switchOff;
 
     SettingsStyle(Context context) {
-        super(context, false, context.getColor(screenBackgroundColor()), context.getColor(cardBackgroundColor()),
+        super(context, isDarkColor(context.getColor(screenBackgroundColor())),
+                context.getColor(screenBackgroundColor()), context.getColor(cardBackgroundColor()),
                 context.getColor(screenBackgroundColor()), context.getColor(primaryTextColor()),
                 context.getColor(secondaryTextColor()), context.getColor(switchOnColor()),
                 context.getColor(screenBackgroundColor()), hostFont(context, mediumFont(), Typeface.DEFAULT_BOLD));

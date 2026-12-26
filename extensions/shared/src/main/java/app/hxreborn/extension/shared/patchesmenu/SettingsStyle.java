@@ -450,6 +450,10 @@ public abstract class SettingsStyle {
         return blend((dark && raisedCard) ? cardSurface : screenBackground, primaryText, ACTION_CIRCLE_TONE);
     }
 
+    public static boolean isDarkColor(int color) {
+        return contrastRatio(color, Color.WHITE) > contrastRatio(color, Color.BLACK);
+    }
+
     private static double relativeLuminance(int color) {
         return RED_WEIGHT * linearChannel(Color.red(color)) + GREEN_WEIGHT * linearChannel(Color.green(color))
                 + BLUE_WEIGHT * linearChannel(Color.blue(color));

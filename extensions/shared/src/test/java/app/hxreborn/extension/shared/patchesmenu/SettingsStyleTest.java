@@ -101,4 +101,11 @@ public final class SettingsStyleTest {
             .isEqualTo(SettingsStyle.blend(DARK_CARD, Color.WHITE, 0.06f));
     }
 
+    @Test
+    public void backgroundColorDecidesWhetherTheMenuIsDark() {
+        Assertions.assertThat(SettingsStyle.isDarkColor(DARK_SCREEN)).isTrue();
+        Assertions.assertThat(SettingsStyle.isDarkColor(DARK_CARD)).isTrue();
+        Assertions.assertThat(SettingsStyle.isDarkColor(LIGHT_CARD)).isFalse();
+    }
+
 }

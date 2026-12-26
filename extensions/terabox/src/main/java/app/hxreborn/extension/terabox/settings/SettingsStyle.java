@@ -30,10 +30,11 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
     private final Context context;
 
     SettingsStyle(Context context) {
-        super(context, false, context.getColor(pageBackgroundColor()), context.getColor(cardBackgroundColor()),
-                context.getColor(dividerColor()), context.getColor(primaryTextColor()),
-                context.getColor(secondaryTextColor()), context.getColor(primaryTextColor()),
-                context.getColor(dividerColor()), Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        super(context, isDarkColor(context.getColor(pageBackgroundColor())), context.getColor(pageBackgroundColor()),
+                context.getColor(cardBackgroundColor()), context.getColor(dividerColor()),
+                context.getColor(primaryTextColor()), context.getColor(secondaryTextColor()),
+                context.getColor(primaryTextColor()), context.getColor(dividerColor()),
+                Typeface.create("sans-serif-medium", Typeface.NORMAL));
         this.context = context;
     }
 

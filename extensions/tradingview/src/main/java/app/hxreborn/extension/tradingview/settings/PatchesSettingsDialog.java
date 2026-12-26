@@ -283,12 +283,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         MenuRestart.restart(this.activity, PatchSettings.preferences(this.activity), PatchSettings.LOG_TAG);
     }
 
-    @SuppressWarnings("deprecation")
     private void styleWindow(Window window) {
         window.setBackgroundDrawable(new ColorDrawable(this.style.screenBackground));
-        window.setStatusBarColor(this.style.screenBackground);
-        window.setNavigationBarColor(this.style.screenBackground);
-        window.getDecorView().setSystemUiVisibility(this.activity.getWindow().getDecorView().getSystemUiVisibility());
+        this.style.styleSystemBars(window);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             disableBarContrastScrims(window);
         }
