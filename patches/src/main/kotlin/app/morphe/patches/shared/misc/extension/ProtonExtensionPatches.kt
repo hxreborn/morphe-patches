@@ -172,6 +172,11 @@ internal val protonPauseVpnExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/proton-pause-vpn.mpe")
 }
 
+internal val protonVpnPromptsExtensionPatch = patch {
+    dependsOn(protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/proton-vpn-prompts.mpe")
+}
+
 internal val protonVpnGuestModeExtensionPatch = patch {
     dependsOn(protonVpnSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/proton-vpn-guest-mode.mpe")

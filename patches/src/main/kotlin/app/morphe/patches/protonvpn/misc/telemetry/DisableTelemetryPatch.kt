@@ -13,10 +13,10 @@ package app.morphe.patches.protonvpn.misc.telemetry
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.protonvpn.misc.anchors.isPlayBuild
 import app.morphe.patches.protonvpn.misc.anchors.resourceFieldsPatch
 import app.morphe.patches.protonvpn.misc.anchors.unitInstanceField
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
@@ -25,8 +25,6 @@ import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
 import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.markPatchApplied
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-
-private const val PLAY_BILLING_ACTIVITY = "Lcom/android/billingclient/api/ProxyBillingActivity;"
 
 @Suppress("unused")
 val disableTelemetryPatch: Patch = patch(
@@ -64,7 +62,7 @@ val disableTelemetryPatch: Patch = patch(
                 )
             }
         }
-        if (classDefByOrNull(PLAY_BILLING_ACTIVITY) != null) {
+        if (isPlayBuild) {
             MmpReferrerFingerprint.method.returnEarly(null)
             PlayBillingLogFingerprint.method.returnEarly()
         }

@@ -416,6 +416,16 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean hideUpdateAndFeedbackPrompts() {
+            return true;
+        }
+
+        @Implementation
+        public static String hideUpdateAndFeedbackPromptsName() {
+            return "Hide update and feedback prompts";
+        }
+
+        @Implementation
         public static boolean unlockLanConnections() {
             return true;
         }
