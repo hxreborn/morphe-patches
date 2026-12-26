@@ -16,6 +16,7 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
 import app.morphe.patches.bereal.misc.settings.filterRegisterAfter
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
+import app.morphe.patches.bereal.misc.settings.returnEarlyWhen
 import app.morphe.patches.bereal.misc.settings.settingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -34,6 +35,7 @@ val removeStreakPromptsPatch: Patch = patch(
         markFeaturePatched(EXTENSION_CLASS, removeStreakPromptsPatch)
 
         replaceComebackOffer()
+        if (ComebackHomeBannerToStringFingerprint.matchOrNull() != null) ignoreStoredComebackOffer()
         returnNotEligible(StreakSaveOfferEligibleToStringFingerprint.match().classDef)
     }
 }
@@ -71,4 +73,11 @@ private fun replaceComebackOffer() {
             sget-object v$offer, ${none.definingClass}->${none.name}:${none.type}
         """
     }
+}
+
+private fun ignoreStoredComebackOffer() {
+    val serialized = SerializedComebackOfferToStringFingerprint.match().classDef.type
+    val stored = StoredComebackOfferToStringFingerprint.match().classDef.type
+    readStoredComebackOfferFingerprint(serialized, stored).method
+        .returnEarlyWhen("$EXTENSION_CLASS->removed()Z", returnsNull = true)
 }

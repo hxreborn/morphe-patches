@@ -58,3 +58,30 @@ internal fun notEligibleSingletonFingerprint(eligibleInterfaces: List<String>) =
 internal fun notEligibleReadFingerprint(notEligible: FieldReference) = Fingerprint(
     filters = listOf(fieldAccess(reference = notEligible, opcode = Opcode.SGET_OBJECT)),
 )
+
+internal object ComebackHomeBannerToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    strings = listOf("ComebackHomeBannerUiModel(offerId="),
+)
+
+internal object SerializedComebackOfferToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    strings = listOf("ComebackOfferDataModel(offerId="),
+)
+
+internal object StoredComebackOfferToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    strings = listOf("StoredComebackOffer(offerId="),
+)
+
+internal fun readStoredComebackOfferFingerprint(serializedType: String, storedType: String) = Fingerprint(
+    isStatic = true,
+    returnType = storedType,
+    parameters = listOf(serializedType),
+)
