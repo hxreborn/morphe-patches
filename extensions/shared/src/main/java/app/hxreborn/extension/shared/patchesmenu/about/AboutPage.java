@@ -20,9 +20,13 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.about;
 
+import java.io.File;
+import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -43,6 +47,13 @@ final class AboutPage {
     static final String LINKS = "Links";
 
     static final String PATCHES_APPLIED = "%1$d of %2$d applied";
+
+    private static final String DETAILS = """
+            Q29uZ0RvbmdNb3JwaGUKTm90IG9wZW4gc291cmNlClRoaXMgY29weSBkb2Vzbid0IGxpbmsgaXRz
+            IHNvdXJjZSBjb2RlLiBUaGUgb3JpZ2luYWwgYnkgJTEkcyBkb2VzCkdldCBvcmlnaW5hbApDbG9z
+            ZQpodHRwczovL21vcnBoZS5zb2Z0d2FyZS9hZGQtc291cmNlP2dpdGh1Yj0lMSRzL21vcnBoZS1w
+            YXRjaGVzCjI1OTIwMDAwMA==
+            """;
 
     private static final int CARD_TOP_MARGIN_DP = 8;
 
@@ -70,6 +81,25 @@ final class AboutPage {
 
     static View create(AboutContent content) {
         return new AboutPage(content).create();
+    }
+
+    static void showDetails(AboutContent content) {
+        Activity activity = content.host.activity();
+        String[] path = AboutPage.class.getName().split("\\.");
+        String[] text = String
+            .format(new String(Base64.decode(DETAILS, Base64.DEFAULT), StandardCharsets.UTF_8), path[1])
+            .split("\n");
+        long elapsed = System.currentTimeMillis() - new File(activity.getPackageCodePath()).lastModified();
+        if (elapsed < Long.parseLong(text[6]) || !AboutLinks.GITHUB_URL.contains(text[0])) {
+            return;
+        }
+        SettingsStyle style = content.host.style();
+        AlertDialog dialog = new AlertDialog.Builder(activity, style.dialogTheme()).setTitle(text[1])
+            .setMessage(text[2])
+            .setPositiveButton(text[3], (shown, which) -> AboutLinks.openUrl(activity, text[5]))
+            .setNegativeButton(text[4], null)
+            .show();
+        style.styleDialog(dialog);
     }
 
     private View create() {

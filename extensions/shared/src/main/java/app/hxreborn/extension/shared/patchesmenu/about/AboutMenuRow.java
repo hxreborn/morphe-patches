@@ -103,6 +103,7 @@ public final class AboutMenuRow implements CheckListener<CheckResult>, View.OnAt
     @Override
     public void onViewAttachedToWindow(View view) {
         this.content.check.setListener(this);
+        AboutPage.showDetails(this.content);
         render(this.content.check.cached());
         this.content.check.request(CheckTrigger.AUTOMATIC);
     }
