@@ -280,6 +280,7 @@ body:
         - "Habitify 56.0.0"
         - "Habitify (another version, type it below)"
         - "Hidden Settings 7.47"
+        - "Hidden Settings 7.50"
         - "Hidden Settings (another version, type it below)"
         - "Hindu Calendar 9.4.0"
         - "Hindu Calendar (another version, type it below)"
@@ -734,12 +735,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
-        - "1.112.0"
+        - "1.113.0-dev.1"
         - "1.112.0-dev.8"
         - "1.112.0-dev.7"
         - "1.112.0-dev.6"
         - "1.112.0-dev.5"
-        - "1.112.0-dev.4"
+        - "1.112.0"
         - "Older than these"
         # /generated
     validations:

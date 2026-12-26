@@ -1,3 +1,20 @@
+## [1.113.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.112.0...v1.113.0-dev.1) (2026-12-26)
+
+### Bug Fixes
+
+* **FlipaClip:** open projects in the legacy editor ([abc3363](https://github.com/hxreborn/morphe-patches/commit/abc3363ea095e212c7c8352678872c3b6b618206))
+* **Viber - Clone app:** explain linked device mode ([40dd146](https://github.com/hxreborn/morphe-patches/commit/40dd14665e259c6f883459349eb0956c9982427d))
+* **Viber - Link as secondary device:** explain hidden Viber options ([ce8b29f](https://github.com/hxreborn/morphe-patches/commit/ce8b29fc3fcd8879675cd3f7dbd8336e920c88a0))
+
+### New Features
+
+* **Keepa - Amazon wishlist sync:** track new products every week ([0fcff26](https://github.com/hxreborn/morphe-patches/commit/0fcff26b4786dc5b41d481db66234c7e41e8f6a9))
+* **Proton - Floating navigation bar:** use pure black with AMOLED theme ([a1ab1a6](https://github.com/hxreborn/morphe-patches/commit/a1ab1a65b7cdde6b6ca865e4d4f89e5a22ef0a2c)), closes [#1705](https://github.com/hxreborn/morphe-patches/issues/1705)
+
+### Updated App Support
+
+* **Hidden Settings:** add support for `7.50` ([6caef89](https://github.com/hxreborn/morphe-patches/commit/6caef8914af7281a33d7c5ea5303f4c9f7d912ba))
+
 ## [1.112.0](https://github.com/hxreborn/morphe-patches/compare/v1.111.0...v1.112.0) (2026-12-26)
 
 ### Bug Fixes

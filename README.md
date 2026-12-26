@@ -15,7 +15,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <!-- INDEX_START -->
 <p align="center"><a href="PATCHES.md"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase.gif" width="600" alt="Animated tour of the patches: liquid glass and Material 3 navbars, Material You colors, M3E controls, account swipe, AMOLED black and DeepSeek emoji rain"></a></p>
 
-<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
+<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
 <!-- INDEX_END -->
 
 </div>
@@ -23,7 +23,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.112.0](https://github.com/hxreborn/morphe-patches/releases/tag/v1.112.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**918 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.113.0-dev.1](https://github.com/hxreborn/morphe-patches/releases/tag/v1.113.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**918 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <!--
 ### Featured apps
@@ -46,8 +46,8 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>3&nbsp;new&nbsp;patches<br>7&nbsp;improved<br>13&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>6&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>2&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>3&nbsp;new&nbsp;patches<br>7&nbsp;improved<br>12&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>6&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>4&nbsp;fixed</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>1&nbsp;new&nbsp;patch<br>7&nbsp;improved<br>7&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 <tr>
@@ -158,7 +158,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 92 | <img src="https://publicmetadata.co.uk/com.checkitt" width="24" height="24" align="top" alt=""> [**Ground News**](PATCHES.md#ground-news-comcheckitt) | 5 | `5.2.0`, `5.3.0` | [`com.checkitt`](https://play.google.com/store/apps/details?id=com.checkitt) |
 | 93 | <img src="https://publicmetadata.co.uk/com.gsmarena.android" width="24" height="24" align="top" alt=""> [**GSMArena**](PATCHES.md#gsmarena-comgsmarenaandroid) | 1 | `1.9.1` | [`com.gsmarena.android`](https://play.google.com/store/apps/details?id=com.gsmarena.android) |
 | 94 | <img src="https://publicmetadata.co.uk/co.unstatic.habitify" width="24" height="24" align="top" alt=""> [**Habitify**](PATCHES.md#habitify-counstatichabitify) | 2 | `55.0.0`, `56.0.0` | [`co.unstatic.habitify`](https://play.google.com/store/apps/details?id=co.unstatic.habitify) |
-| 95 | <img src="https://publicmetadata.co.uk/com.ceyhan.sets" width="24" height="24" align="top" alt=""> [**Hidden Settings**](PATCHES.md#hidden-settings-comceyhansets) | 4 | `7.47` | [`com.ceyhan.sets`](https://play.google.com/store/apps/details?id=com.ceyhan.sets) |
+| 95 | <img src="https://publicmetadata.co.uk/com.ceyhan.sets" width="24" height="24" align="top" alt=""> [**Hidden Settings**](PATCHES.md#hidden-settings-comceyhansets) | 4 | `7.47`, `7.50` | [`com.ceyhan.sets`](https://play.google.com/store/apps/details?id=com.ceyhan.sets) |
 | 96 | <img src="https://publicmetadata.co.uk/com.alokmandavgane.hinducalendar" width="24" height="24" align="top" alt=""> [**Hindu Calendar**](PATCHES.md#hindu-calendar-comalokmandavganehinducalendar) | 2 | `9.4.0` | [`com.alokmandavgane.hind…`](https://play.google.com/store/apps/details?id=com.alokmandavgane.hinducalendar "com.alokmandavgane.hinducalendar") |
 | 97 | <img src="https://publicmetadata.co.uk/com.tippingcanoe.hukd" width="24" height="24" align="top" alt=""> [**HotUKDeals**](PATCHES.md#hotukdeals-comtippingcanoehukd) | 28 | `8.22.05`, `8.23.02` | [`com.tippingcanoe.hukd`](https://play.google.com/store/apps/details?id=com.tippingcanoe.hukd) |
 | 98 | <img src="https://publicmetadata.co.uk/com.caynax.hourlychime" width="24" height="24" align="top" alt=""> [**Hourly Chime…**](PATCHES.md#hourly-chime-talking-clock-comcaynaxhourlychime "Hourly Chime: Talking Clock") | 1 | `16.3.1`, `16.5.2` | [`com.caynax.hourlychime`](https://play.google.com/store/apps/details?id=com.caynax.hourlychime) |
