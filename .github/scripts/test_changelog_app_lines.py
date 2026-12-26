@@ -30,6 +30,10 @@ PATCHES_LIST = {"patches": [
         {"name": "Proton Mail", "packageName": "ch.protonmail.android"},
         {"name": "Proton Pass", "packageName": "proton.android.pass"},
     ]},
+    {"name": "GmsCore support", "compatiblePackages": [
+        {"name": "Outlook", "packageName": "com.microsoft.office.outlook"},
+        {"name": "VPN Super Unlimited Proxy", "packageName": "com.free.vpn"},
+    ]},
     {"name": "Universal", "compatiblePackages": None},
 ]}
 CHANGELOG_SCOPES = "\n".join([
@@ -41,6 +45,7 @@ CHANGELOG_SCOPES = "\n".join([
     "family\tPepper\tcom.dealabs.apps.android",
     "family\tProton\tch.protonmail.android",
     "family\tProton\tproton.android.pass",
+    "family\tVPN Super\tcom.free.vpn",
 ])
 GROUPS = ChangelogGroups(PATCHES_LIST, CHANGELOG_SCOPES)
 
@@ -51,6 +56,7 @@ APP_FIX = "* **Outlook - Hide ads:** hide banners ([1234567](https://x/commit/12
 PEPPER_FIX = "* **Pepper - Remove ads:** hide banners ([2345678](https://x/commit/2345678))"
 PEPPER_FEATURE = "* **Pepper - Exact times:** show seconds ([3456789](https://x/commit/3456789))"
 PROTON_FIX = "* **Proton - AMOLED dark theme:** use black dialogs ([4567890](https://x/commit/4567890))"
+PROTON_FIX_FOR_APPS = PROTON_FIX.replace("**Proton", "**Proton Mail / Proton Pass, Proton")
 OLD_SHARED = "* **Shared - Patches menu:** older change ([7654321](https://x/commit/7654321))"
 CHANGELOG = "\n".join([
     "## [1.108.0](https://x/compare/v1.107.0...v1.108.0) (2026-12-18)",
@@ -99,7 +105,7 @@ class ChangelogAppLinesTest(unittest.TestCase):
             PEPPER_FIX,
             PEPPER_FEATURE,
             PEPPER_APPS,
-            PROTON_FIX,
+            PROTON_FIX_FOR_APPS,
             BAR_FIX,
             "",
             "### New Features",
@@ -144,8 +150,30 @@ class ChangelogAppLinesTest(unittest.TestCase):
         self.assertEqual(annotated, changelog)
         self.assertEqual(unmatched_scopes, ["Shared - Card layout"])
 
-    def test_patch_under_a_group_named_after_no_app_is_left_to_manager(self):
-        changelog = f"## [1.0.0](https://x) (2026-12-18)\n\n{PROTON_FIX}\n{BAR_FIX}"
+    def annotated_entry(self, entry):
+        annotated, unmatched_scopes = add_app_lines(f"## [1.0.0](https://x) (2026-12-18)\n\n{entry}", GROUPS)
+        self.assertEqual(unmatched_scopes, [])
+        return annotated.split("\n", 2)[2]
+
+    def test_family_named_after_no_app_carries_its_apps_in_the_scope(self):
+        self.assertEqual(self.annotated_entry(PROTON_FIX), PROTON_FIX_FOR_APPS)
+
+    def test_bare_family_named_after_no_app_carries_the_whole_family_in_the_scope(self):
+        self.assertEqual(self.annotated_entry("* **Proton:** fix menu ([1234567](https://x))"),
+                         "* **Proton Mail / Proton Pass, Proton:** fix menu ([1234567](https://x))")
+
+    def test_family_with_one_app_is_replaced_by_its_name(self):
+        self.assertEqual(self.annotated_entry("* **VPN Super - GmsCore support:** sign in ([1234567](https://x))"),
+                         "* **VPN Super Unlimited Proxy - GmsCore support:** sign in ([1234567](https://x))")
+
+    def test_family_scope_without_a_patch_keeps_its_scope(self):
+        changelog = "## [1.0.0](https://x) (2026-12-18)\n\n* **Proton - Card layout:** fix ([1234567](https://x))"
+        annotated, unmatched_scopes = add_app_lines(changelog, GROUPS)
+        self.assertEqual(annotated, changelog)
+        self.assertEqual(unmatched_scopes, ["Proton - Card layout"])
+
+    def test_shared_patch_is_left_to_manager(self):
+        changelog = f"## [1.0.0](https://x) (2026-12-18)\n\n{BAR_FIX}"
         annotated, unmatched_scopes = add_app_lines(changelog, GROUPS)
         self.assertEqual(annotated, changelog)
         self.assertEqual(unmatched_scopes, [])
