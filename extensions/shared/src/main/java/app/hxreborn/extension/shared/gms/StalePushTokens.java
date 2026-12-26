@@ -31,13 +31,17 @@ final class StalePushTokens {
 
     private static final String PREFERENCES = "hxreborn_microg";
 
+    private static final String ISSUING_INSTALL_SUFFIX = ".push_token_install";
+
+    private static final String TOKEN_KEY_MARKER = "|T|";
+
     private final Context context;
 
     StalePushTokens(Context context) {
         this.context = context;
     }
 
-    void clearAfterReinstall() {
+    void clearUnlessIssuedByCurrentInstall() {
         long installTime;
         try {
             installTime = this.context.getPackageManager().getPackageInfo(MicroG.packageName(), 0).firstInstallTime;
@@ -46,15 +50,25 @@ final class StalePushTokens {
             return;
         }
         SharedPreferences preferences = this.context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
-        long knownInstallTime = preferences.getLong(MicroG.packageName(), 0);
-        if (knownInstallTime == installTime) {
+        String key = MicroG.packageName() + ISSUING_INSTALL_SUFFIX;
+        if (preferences.getLong(key, 0) == installTime) {
             return;
         }
-        if (knownInstallTime != 0) {
-            Log.i(TAG, MicroG.label() + " was installed again, dropping the push token of the previous install");
-            this.context.getSharedPreferences(MicroG.pushTokenStore(), Context.MODE_PRIVATE).edit().clear().commit();
+        if (removeTokens()) {
+            preferences.edit().putLong(key, installTime).apply();
         }
-        preferences.edit().putLong(MicroG.packageName(), installTime).apply();
+    }
+
+    private boolean removeTokens() {
+        SharedPreferences store = this.context.getSharedPreferences(MicroG.pushTokenStore(), Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = store.edit();
+        for (String key : store.getAll().keySet()) {
+            if (key.contains(TOKEN_KEY_MARKER)) {
+                Log.i(TAG, "Dropping a push token that this install of " + MicroG.label() + " may not have issued");
+                editor.remove(key);
+            }
+        }
+        return editor.commit();
     }
 
 }
