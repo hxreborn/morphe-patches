@@ -53,7 +53,8 @@ public final class Promotions {
 
     private static final String UPGRADE_SOURCE_EXTRA = "Upgrade Type";
 
-    private static final String ONBOARDING_UPGRADE_SOURCE = "ONBOARDING";
+    private static final Set<String> AUTOMATIC_UPGRADE_SOURCES = new HashSet<>(
+            Arrays.asList("ONBOARDING", "STREAMING_ACTIVITY"));
 
     private static final Set<Integer> PROMO_NOTIFICATION_TYPES = new HashSet<>(Arrays.asList(TYPE_ONE_TIME_POPUP,
             TYPE_HOME_SCREEN_BANNER, TYPE_HOME_PROMINENT_BANNER, TYPE_ONE_TIME_IAP_POPUP,
@@ -120,12 +121,12 @@ public final class Promotions {
     }
 
     @SuppressWarnings("deprecation")
-    public static boolean hidesOnboardingUpgrade(Activity activity) {
+    public static boolean hidesAutomaticUpgrade(Activity activity) {
         if (!UpsellingVisibility.isHidden()) {
             return false;
         }
         Serializable source = activity.getIntent().getSerializableExtra(UPGRADE_SOURCE_EXTRA);
-        return (source instanceof Enum) && ONBOARDING_UPGRADE_SOURCE.equals(((Enum<?>) source).name());
+        return (source instanceof Enum) && AUTOMATIC_UPGRADE_SOURCES.contains(((Enum<?>) source).name());
     }
 
     private static int notificationType(Object notification) {
