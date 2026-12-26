@@ -11,8 +11,12 @@
 package app.morphe.patches.protonvpn.misc.telemetry
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.protonvpn.misc.anchors.resourceFieldsPatch
 import app.morphe.patches.protonvpn.misc.anchors.unitInstanceField
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
@@ -22,10 +26,12 @@ import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.markPatchApplied
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
+private const val PLAY_BILLING_ACTIVITY = "Lcom/android/billingclient/api/ProxyBillingActivity;"
+
 @Suppress("unused")
 val disableTelemetryPatch: Patch = patch(
     name = "Disable telemetry",
-    description = "Stops sending usage statistics and diagnostics to Proton.",
+    description = "Stops sending usage statistics, crash reports and the install source.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)
     dependsOn(patchesSettingsPatch, resourceFieldsPatch, disableAnalyticsCollectionPatch)
@@ -47,5 +53,20 @@ val disableTelemetryPatch: Patch = patch(
         ObservabilityUploadFingerprint.method.addInstructions(0, returnUnit)
         CoreTelemetryEnqueueFingerprint.method.addInstructions(0, returnUnit)
         PaymentsObservabilityWorkerFingerprint.method.addInstructions(0, returnUnit)
+
+        NotificationsInstallReferrerFingerprint.methodOrNull?.returnEarly(null)
+        if (packageMetadata.packageName == AppCompatibilities.PROTON_VPN.packageName) {
+            SentryDsnFingerprint.matchAll(2..2).forEach {
+                val dsn = it.instructionMatches.single()
+                it.method.replaceInstruction(
+                    dsn.index,
+                    "const-string v${dsn.getInstruction<OneRegisterInstruction>().registerA}, \"\"",
+                )
+            }
+        }
+        if (classDefByOrNull(PLAY_BILLING_ACTIVITY) != null) {
+            MmpReferrerFingerprint.method.returnEarly(null)
+            PlayBillingLogFingerprint.method.returnEarly()
+        }
     }
 }
