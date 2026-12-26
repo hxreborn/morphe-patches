@@ -14,6 +14,7 @@ import app.morphe.patches.shared.misc.dart.DART_AOT_LIBRARY
 import app.morphe.patches.shared.misc.dart.dartAotLibrary
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.replaceMasked
 
 private const val BRANCH_OFFSET = 24
@@ -54,7 +55,7 @@ val enableGuestSignInPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.ALBO)
     availability(requireArm64)
-    dependsOn(removePairipProtectionPatch)
+    dependsOn(removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         val library = dartAotLibrary()
