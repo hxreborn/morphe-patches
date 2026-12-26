@@ -1,3 +1,15 @@
+## [1.113.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.4...v1.113.0-dev.5) (2026-12-26)
+
+### Bug Fixes
+
+* **Albo:** receive push notifications without Unlock premium ([7f602f4](https://github.com/hxreborn/morphe-patches/commit/7f602f477cac2187ae7149a2d5c25f8c627855d9))
+* **TradingView - Unlock chart features:** load charts via a backup host ([fec29f3](https://github.com/hxreborn/morphe-patches/commit/fec29f3357f33107c264e1b790e8bed429b25a63))
+* **TradingView - Unlock chart features:** update charts every second ([40f3fe1](https://github.com/hxreborn/morphe-patches/commit/40f3fe1648a3c92fd99d7e5b9d93d33468e03793))
+
+### New Features
+
+* **TradingView - Unlock chart features:** set chart refresh speed ([dd381f6](https://github.com/hxreborn/morphe-patches/commit/dd381f6944f7a78acecea8efd6d50404fb6edaaa))
+
 ## [1.113.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.3...v1.113.0-dev.4) (2026-12-26)
 
 ### New Features
