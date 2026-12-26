@@ -85,7 +85,7 @@
   <string name="hx_patch_description_keep_edit_history">Keeps earlier versions of messages that you or other people edit and adds Edit history to the message menu. Saves the versions on this device, outside Viber backups.</string>
   <string name="hx_patch_description_chat_backup_to_file">Adds a Chat backups screen to the patches menu. Back up chats saves messages to a file you choose and Restore chats reads them back, without Google Drive. Scheduled backups save to a folder on a timer while Viber is open.</string>
   <string name="hx_patch_description_send_any_file_type">Lets you pick and send files of any type, such as APK files, from the Send file browser and from other apps.</string>
-  <string name="hx_patch_description_clone_app">Installs Viber as a separate app with its own data. Also applies Spoof signature.</string>
+  <string name="hx_patch_description_clone_app">Installs Viber as a separate app with its own data. The copy starts as a linked device when Link as secondary device is included. Also applies Spoof signature.</string>
   <string name="hx_patch_description_link_as_secondary_device">Starts a new install as a device linked to your main Viber phone. Viber hides Add contact and Hide chat on linked devices.</string>
   <string name="hx_patch_description_raise_folder_limit">Allows up to 10 chat folders.</string>
   <string name="hx_patch_description_remove_caller_id_prompts">Removes Caller ID introduction sheets and the Calls tab banner.</string>
