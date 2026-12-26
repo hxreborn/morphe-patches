@@ -30,6 +30,10 @@ PATCHES_LIST = {"patches": [
         {"name": "Proton Mail", "packageName": "ch.protonmail.android"},
         {"name": "Proton Pass", "packageName": "proton.android.pass"},
     ]},
+    {"name": "Skip autofill confirmation", "compatiblePackages": [
+        {"name": "Proton Pass", "packageName": "proton.android.pass"},
+        {"name": "Proton Pass (F-Droid)", "packageName": "proton.android.pass.fdroid"},
+    ]},
     {"name": "GmsCore support", "compatiblePackages": [
         {"name": "Outlook", "packageName": "com.microsoft.office.outlook"},
         {"name": "VPN Super Unlimited Proxy", "packageName": "com.free.vpn"},
@@ -45,6 +49,7 @@ CHANGELOG_SCOPES = "\n".join([
     "family\tPepper\tcom.dealabs.apps.android",
     "family\tProton\tch.protonmail.android",
     "family\tProton\tproton.android.pass",
+    "family\tProton Pass\tproton.android.pass.fdroid",
     "family\tVPN Super\tcom.free.vpn",
 ])
 GROUPS = ChangelogGroups(PATCHES_LIST, CHANGELOG_SCOPES)
@@ -171,6 +176,14 @@ class ChangelogAppLinesTest(unittest.TestCase):
         annotated, unmatched_scopes = add_app_lines(changelog, GROUPS)
         self.assertEqual(annotated, changelog)
         self.assertEqual(unmatched_scopes, ["Proton - Card layout"])
+
+    def test_app_entry_names_the_variant_build_carrying_the_patch(self):
+        entry = "* **Proton Pass - Skip autofill confirmation:** fix ([1234567](https://x))"
+        self.assertEqual(self.annotated_entry(entry), f"{entry}\n  * Proton Pass (F-Droid)")
+
+    def test_app_entry_for_a_patch_missing_in_the_variant_build_stays_unchanged(self):
+        entry = "* **Proton Pass - AMOLED dark theme:** fix ([1234567](https://x))"
+        self.assertEqual(self.annotated_entry(entry), entry)
 
     def test_shared_patch_is_left_to_manager(self):
         changelog = f"## [1.0.0](https://x) (2026-12-18)\n\n{BAR_FIX}"

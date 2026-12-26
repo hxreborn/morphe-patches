@@ -31,12 +31,12 @@ class ChangelogGroups:
         self.scope_packages = {}
         self.family_packages = {}
         self.patch_names = set()
-        self.bundle_app_names = set()
+        self.app_packages = {}
         for patch in patches_list["patches"]:
             self.patch_names.add(patch["name"])
             for package in patch.get("compatiblePackages") or []:
                 self.scope_packages.setdefault(patch["name"], set()).add(package["packageName"])
-                self.bundle_app_names.add(package.get("name"))
+                self.app_packages.setdefault(package.get("name"), set()).add(package["packageName"])
         for number, row in enumerate(changelog_scopes.splitlines(), start=1):
             fields = row.split("\t")
             if len(fields) != 3 or fields[0] not in (SCOPE_KIND, FAMILY_KIND):
@@ -44,6 +44,8 @@ class ChangelogGroups:
             kind, name, package = fields
             rows = self.family_packages if kind == FAMILY_KIND else self.scope_packages
             rows.setdefault(name, set()).add(package)
+        for group, packages in self.family_packages.items():
+            packages |= self.app_packages.get(group, set())
 
     def entry(self, line):
         match = GROUPED_ENTRY.match(line)
@@ -55,7 +57,7 @@ class ChangelogGroups:
         return group == SHARED_GROUP and scope in self.patch_names
 
     def needs_apps_in_scope(self, group):
-        return group in self.family_packages and group not in self.bundle_app_names
+        return group in self.family_packages and group not in self.app_packages
 
     def group_packages(self, group, scope):
         if scope is None:

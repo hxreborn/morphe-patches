@@ -120,6 +120,17 @@ internal class PatchCatalogTest {
     }
 
     @Test
+    fun `scope of an app lists its variant builds`() {
+        // when
+        val pass = changelogScopeRows("family", "Proton Pass")
+        val vpn = changelogScopeRows("family", "Proton VPN")
+
+        // then
+        assertEquals(setOf(AppCompatibilities.PROTON_PASS_FDROID.packageName), pass)
+        assertEquals(setOf(AppCompatibilities.PROTON_VPN_FDROID.packageName), vpn)
+    }
+
+    @Test
     fun `alias scopes list the apps they name`() {
         // when
         val torrent = changelogScopeRows("family", "Torrent menus")
