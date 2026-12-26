@@ -25,6 +25,7 @@ import app.morphe.patches.shared.misc.gms.microGVersionOption
 import app.morphe.patches.shared.misc.gms.selectedMicroG
 import app.morphe.patches.shared.misc.requireStandardInstall
 import app.morphe.patches.shared.misc.signature.replaceString
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -55,7 +56,7 @@ val gmsCoreSupportPatch = patch(
 
     availability(requireStandardInstall)
 
-    dependsOn(microGDeclarationPatch, cleverTankenGmsCoreMapExtensionPatch)
+    dependsOn(microGDeclarationPatch, cleverTankenGmsCoreMapExtensionPatch, spoofCertificateHeaderPatch)
 
     execute {
         val microG = selectedMicroG

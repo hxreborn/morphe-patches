@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.hermes.hermesVariantsPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.raindropAccentColorExtensionPatch
@@ -49,6 +50,7 @@ val accentColorPatch = patch(
 ) {
     dependsOn(raindropAccentColorExtensionPatch)
     compatibleWith(AppCompatibilities.RAINDROP)
+    dependsOn(spoofCertificateHeaderPatch)
     dependsOn(
         hermesVariantsPatch(
             setOf(
