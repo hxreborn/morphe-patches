@@ -10,8 +10,9 @@ package app.morphe.patches.bereal.misc.base
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.bereal.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.bereal.misc.fix.version.spoofVersionPatch
+import app.morphe.patches.bereal.misc.pairip.restoreVirtualizedMethodsPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 
 internal val beRealBasePatch = patch {
-    dependsOn(removePairipProtectionPatch, spoofSignaturePatch, spoofVersionPatch)
+    dependsOn(removePairipProtectionPatch, restoreVirtualizedMethodsPatch, spoofSignaturePatch, spoofVersionPatch)
 }
