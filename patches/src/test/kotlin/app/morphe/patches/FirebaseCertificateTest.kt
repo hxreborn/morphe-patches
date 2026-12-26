@@ -40,6 +40,7 @@ internal class FirebaseCertificateTest {
         AppCompatibilities.ULTIMATE_GUITAR,
         AppCompatibilities.U_DICTIONARY,
         AppCompatibilities.XPLORE,
+        AppCompatibilities.YUKA,
     ).map { it.packageName }
 
     private val appsWhoseSpoofSignaturePatchOffersPush = listOf(
