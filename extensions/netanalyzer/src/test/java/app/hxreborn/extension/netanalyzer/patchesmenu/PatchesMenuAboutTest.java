@@ -25,6 +25,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.widget.TextView;
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -80,6 +82,16 @@ public final class PatchesMenuAboutTest {
     public void menuAndAboutPagesUseTheLargeTopAppBar() {
         try (ActivityController<PatchesMenuActivity> controller = menu()) {
             Assert.assertTrue(controller.get().usesLargeTopAppBar());
+        }
+    }
+
+    @Test
+    public void menuTitleIsLargerThanTheRows() {
+        try (ActivityController<PatchesMenuActivity> controller = menu()) {
+            TextView headline = controller.get().style().text("Title", 36f, Color.BLACK, null);
+            TextView row = controller.get().style().text("Row", 16f, Color.BLACK, null);
+
+            Assert.assertTrue(headline.getTextSize() > 2 * row.getTextSize());
         }
     }
 
