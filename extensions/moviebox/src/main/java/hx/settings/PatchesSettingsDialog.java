@@ -22,6 +22,7 @@ package hx.settings;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import android.app.Activity;
@@ -37,8 +38,11 @@ import android.widget.ScrollView;
 import hx.debuginfo.DebugInfo;
 import hx.debuginfo.DebugReport;
 import hx.downloads.DownloadConnections;
+import hx.laboratory.LaboratoryCountry;
 import hx.menu.SettingsEntry;
 import hx.platform.PatchSwitches;
+import hx.tabs.HiddenHomeItems;
+import hx.tabs.HomeCache;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
@@ -68,6 +72,18 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String PREMIUM_PATCH = "Unlock premium";
 
+    private static final String HOME_ITEMS_PATCH = "Hide Home categories and rows";
+
+    private static final String BUZZBOX_PATCH = "Hide BuzzBox";
+
+    private static final String CATEGORIES_ICON = "hx_moviebox_ic_category";
+
+    private static final String ROWS_ICON = "hx_moviebox_ic_view_agenda";
+
+    private static final String COUNTRY_KEY = "content_country";
+
+    private static final String COUNTRY_ICON = "hx_moviebox_ic_language";
+
     private static final String CONNECTIONS_ICON = "hx_moviebox_ic_tune";
 
     private final Activity activity;
@@ -75,6 +91,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private final SettingsStyle style;
 
     private final SettingsRows rows;
+
+    private final LaboratoryCountry country;
 
     private final Dialog dialog;
 
@@ -87,6 +105,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 + " must restart to apply the change", PatchSettings.LOG_TAG, this::restartApp);
         this.style = new SettingsStyle(activity);
         this.rows = new SettingsRows(activity, this.style);
+        this.country = new LaboratoryCountry(activity.getClassLoader());
         this.dialog = dialog();
         this.scroll = new ScrollView(activity);
     }
@@ -118,6 +137,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (applied.contains(MIDNIGHT_PATCH)) {
             addSwitch(patches, MIDNIGHT_ICON, MIDNIGHT_PATCH, MIDNIGHT_DESCRIPTION, PatchSwitches.HIDE_MIDNIGHT_TAB);
         }
+        if (applied.contains(HOME_ITEMS_PATCH)) {
+            addHomeItemRows(patches, applied.contains(BUZZBOX_PATCH));
+        }
         if (applied.contains(SAVE_DOWNLOADS_PATCH)) {
             addSwitch(patches, SAVE_DOWNLOADS_ICON, SAVE_DOWNLOADS_PATCH, SAVE_DOWNLOADS_DESCRIPTION,
                     PatchSwitches.SAVE_DOWNLOADS);
@@ -127,6 +149,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         addSection(column, PATCHES_SECTION, patches);
 
+        LinearLayout contentCard = this.rows.card();
+        if (applied.contains(PREMIUM_PATCH)) {
+            addCountryRow(contentCard);
+        }
+        addSection(column, MenuStrings.text(this.activity, "hx_moviebox_content_section", "Content"), contentCard);
+
         LinearLayout support = this.rows.card();
         if (DebugInfo.isInstalled()) {
             this.rows.actionRow(support, SettingsRows.DEBUG_ICON, DebugReport.LABEL, DEBUG_INFO_DESCRIPTION,
@@ -134,7 +162,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         addSection(column, SUPPORT_SECTION, support);
 
-        column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
+        column.addView(this.rows.resetButton(() -> confirmReset(this::resetToDefaults,
                 () -> refreshContent(this.scroll), this::requestRestartIfPending)));
 
         this.rows.addAboutSection(column, aboutRows());
@@ -158,6 +186,31 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 setting, (enabled) -> PatchSettings.setEnabled(this.activity, key, enabled));
     }
 
+    private void resetToDefaults() {
+        if (!contentCountry().isEmpty()) {
+            this.country.save(LaboratoryCountry.NO_COUNTRY);
+        }
+        if (PatchSettings.resetToDefaults() && AppliedPatches.names().contains(HOME_ITEMS_PATCH)) {
+            HomeCache.applyHiddenItems(this.activity);
+        }
+    }
+
+    private void addHomeItemRows(LinearLayout card, boolean buzzBoxRemoved) {
+        HomeItemsPicker picker = new HomeItemsPicker(this.activity, this.style, buzzBoxRemoved,
+                () -> refreshContent(this.scroll));
+        this.rows.choiceRow(card, CATEGORIES_ICON, picker.categoriesTitle(),
+                MenuStrings.text(this.activity, "hx_moviebox_hide_home_categories_description", "At the top of Home"),
+                picker.hiddenCount(HiddenHomeItems.categories(this.activity).size()),
+                setting(HiddenHomeItems.CATEGORIES_KEY, RestartPolicy.REQUIRED,
+                        () -> HiddenHomeItems.categories(this.activity)),
+                picker::showCategories);
+        this.rows.choiceRow(card, ROWS_ICON, picker.rowsTitle(),
+                MenuStrings.text(this.activity, "hx_moviebox_hide_home_rows_description", "Inside each category"),
+                picker.hiddenCount(HiddenHomeItems.savedRows(this.activity).size()), setting(HiddenHomeItems.ROWS_KEY,
+                        RestartPolicy.REQUIRED, () -> HiddenHomeItems.savedRows(this.activity)),
+                picker::showRowCategories);
+    }
+
     private void addDownloadConnectionsRow(LinearLayout card) {
         int connections = DownloadConnections.read(this.activity);
         this.rows.choiceRow(card, CONNECTIONS_ICON, connectionsTitle(),
@@ -166,6 +219,27 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 connectionsLabel(connections),
                 setting(DownloadConnections.KEY, RestartPolicy.LIVE, () -> DownloadConnections.read(this.activity)),
                 this::showConnectionsPicker);
+    }
+
+    private void addCountryRow(LinearLayout card) {
+        this.rows.choiceRow(card, COUNTRY_ICON, CountryPicker.title(this.activity),
+                MenuStrings.text(this.activity, "hx_moviebox_region_description", "Country for titles and dubs"),
+                CountryPicker.nameWithFlag(this.activity, contentCountry()),
+                setting(COUNTRY_KEY, RestartPolicy.REQUIRED, this::contentCountry), this::showCountryPicker);
+    }
+
+    private String contentCountry() {
+        return this.country.isoCode().toUpperCase(Locale.ROOT);
+    }
+
+    private void showCountryPicker(RestartSetting setting) {
+        String saved = contentCountry();
+        new CountryPicker(this.activity, this.style, saved).show((isoCode) -> {
+            if (!isoCode.equals(saved) && this.country.save(isoCode)) {
+                refreshContent(this.scroll);
+                setting.changed();
+            }
+        });
     }
 
     private String connectionsTitle() {

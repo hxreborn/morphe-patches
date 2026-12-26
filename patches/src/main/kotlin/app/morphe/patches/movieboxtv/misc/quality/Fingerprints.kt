@@ -17,6 +17,7 @@ import com.android.tools.smali.dexlib2.Opcode
 private const val RESOLUTION_MANAGER = "Lcom/transsion/tvplayer/TvResolutionManager;"
 internal const val LIST = "Ljava/util/List;"
 internal const val STRING = "Ljava/lang/String;"
+private const val SETTINGS_PANEL = "Lcom/transsion/tvplayer/TvPlayerSettingsPanel;"
 private const val STOCK_DEFAULT_RESOLUTION = "480"
 
 internal object CountryHeaderFingerprint : Fingerprint(
@@ -60,4 +61,21 @@ internal object DefaultStreamFingerprint : Fingerprint(
         methodCall(parameters = listOf(), returnType = STRING),
         string(STOCK_DEFAULT_RESOLUTION),
     ),
+)
+
+internal object OptionRowFingerprint : Fingerprint(
+    definingClass = SETTINGS_PANEL,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(name = "setGravity"),
+        methodCall(name = "inflate"),
+        methodCall(name = "addView"),
+    ),
+)
+
+internal object ConfirmOptionFingerprint : Fingerprint(
+    definingClass = SETTINGS_PANEL,
+    parameters = listOf(),
+    filters = listOf(string("清晰度确认点击: option=")),
 )

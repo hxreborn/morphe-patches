@@ -28,6 +28,7 @@ import java.net.Socket;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -45,21 +46,24 @@ final class WebsiteClient {
 
     private static final int MAX_ANSWER_BYTES = 65536;
 
-    private static final String SITE_HEADER = "x-fetc-url: h5sec\u00a0";
-
     private static final Pattern STATUS_LINE = Pattern.compile("HTTP/1\\.[01] ([0-9]{3})\\b");
 
-    private static final String HEAD_END = "\r\n\r\n";
+    private static final String HEADERS_END = "\r\n\r\n";
 
     private WebsiteClient() {
     }
 
-    static WebsiteAnswer get(String address, String referer) throws IOException {
+    static WebsiteAnswer get(String address, List<String> headers) throws IOException {
         URL url = new URL(address);
-        String request = "GET " + url.getFile() + " HTTP/1.0\r\nHost: " + url.getAuthority()
-                + "\r\nAccept: application/json\r\nReferer: " + referer + "\r\n" + SITE_HEADER + HEAD_END;
+        StringBuilder request = new StringBuilder("GET ").append(url.getFile())
+            .append(" HTTP/1.0\r\nHost: ")
+            .append(url.getAuthority());
+        for (String header : headers) {
+            request.append("\r\n").append(header);
+        }
+        request.append(HEADERS_END);
         try (Socket socket = open(url); InputStream in = socket.getInputStream()) {
-            socket.getOutputStream().write(request.getBytes(StandardCharsets.ISO_8859_1));
+            socket.getOutputStream().write(request.toString().getBytes(StandardCharsets.ISO_8859_1));
             return parse(readAnswer(in));
         }
     }
@@ -74,13 +78,13 @@ final class WebsiteClient {
     }
 
     private static WebsiteAnswer parse(byte[] answer) throws IOException {
-        String head = new String(answer, StandardCharsets.ISO_8859_1);
-        Matcher status = STATUS_LINE.matcher(head);
-        int headEnd = head.indexOf(HEAD_END);
-        if (headEnd < 0 || !status.lookingAt()) {
+        String text = new String(answer, StandardCharsets.ISO_8859_1);
+        Matcher status = STATUS_LINE.matcher(text);
+        int headersEnd = text.indexOf(HEADERS_END);
+        if (headersEnd < 0 || !status.lookingAt()) {
             throw new IOException("no HTTP answer in " + answer.length + " bytes");
         }
-        int bodyStart = headEnd + HEAD_END.length();
+        int bodyStart = headersEnd + HEADERS_END.length();
         return new WebsiteAnswer(Integer.parseInt(status.group(1)),
                 new String(answer, bodyStart, answer.length - bodyStart, StandardCharsets.UTF_8));
     }

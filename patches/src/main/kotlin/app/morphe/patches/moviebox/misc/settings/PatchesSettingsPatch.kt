@@ -44,7 +44,8 @@ internal val MOVIEBOX_MENU_PAYLOADS = listOf(
 )
 
 private val ICON_RESOURCES =
-    listOf("back", "debug", "reset", "visibility_off", "download", "tune").map { "hx_moviebox_ic_$it" }
+    listOf("back", "debug", "reset", "visibility_off", "download", "tune", "category", "view_agenda", "language")
+        .map { "hx_moviebox_ic_$it" }
 
 private object MovieBoxBundleResources
 

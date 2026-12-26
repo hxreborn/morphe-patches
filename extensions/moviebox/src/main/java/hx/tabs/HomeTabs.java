@@ -23,6 +23,7 @@ package hx.tabs;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -40,6 +41,10 @@ public final class HomeTabs {
     static final String MIDNIGHT_TAB_CODE = "Midnight";
 
     private static final String HIDDEN_TABS_ASSET = "hx_hidden_home_tabs";
+
+    private static final String HOME_CODE = "HOME";
+
+    private static final String START_TAB = "defaultSubTabCode";
 
     private HomeTabs() {
     }
@@ -100,6 +105,83 @@ public final class HomeTabs {
             Log.w(Logs.TAG, "app tabs not rewritten");
             return body;
         }
+    }
+
+    static String recordAndHide(String body, HomeCatalog catalog, Set<String> tabCodes) {
+        try {
+            JSONObject root = new JSONObject(body);
+            JSONObject data = root.optJSONObject("data");
+            if (homeTab(data) == null) {
+                return body;
+            }
+            catalog.recordTabs(data);
+            if (tabCodes.isEmpty()) {
+                return body;
+            }
+            hideCategories(data, tabCodes);
+            return root.toString();
+        } catch (JSONException | RuntimeException ex) {
+            Log.w(Logs.TAG, "home categories not read, showing every category");
+            return body;
+        }
+    }
+
+    static void hideCategories(JSONObject data, Set<String> tabCodes) throws JSONException {
+        JSONObject homeTab = homeTab(data);
+        JSONArray subTabs = (homeTab != null) ? homeTab.optJSONArray("subTabs") : null;
+        if (subTabs == null || tabCodes.isEmpty()) {
+            return;
+        }
+        Set<String> hidden = new HashSet<>(tabCodes);
+        JSONObject start = firstWithRows(subTabs, hidden);
+        if (start == null) {
+            start = subTabWith(subTabs, "type", HomeCategory.TRENDING_TYPE);
+            start = (start != null) ? start : firstWithRows(subTabs, Collections.emptySet());
+            if (start == null) {
+                return;
+            }
+            hidden.remove(start.optString("tabCode"));
+        }
+        removeSubTabs(homeTab, hidden);
+        String hostStart = homeTab.optString(START_TAB);
+        boolean hostFindsStart = subTabWith(subTabs, "type", HomeCategory.TRENDING_TYPE) != null
+                || (!hostStart.isEmpty() && subTabWith(subTabs, "tabCode", hostStart) != null);
+        if (!hostFindsStart) {
+            homeTab.put(START_TAB, start.optString("tabCode"));
+        }
+        data.put("version", data.optString("version") + HiddenHomeItems.versionMark(hidden));
+    }
+
+    static JSONObject homeTab(JSONObject data) {
+        JSONArray bottomTabs = (data != null) ? data.optJSONArray("bottomTabs") : null;
+        for (int i = 0; bottomTabs != null && i < bottomTabs.length(); i++) {
+            JSONObject bottomTab = bottomTabs.optJSONObject(i);
+            if (bottomTab != null && HOME_CODE.equals(bottomTab.optString("btTabCode"))) {
+                return bottomTab;
+            }
+        }
+        return null;
+    }
+
+    private static JSONObject firstWithRows(JSONArray subTabs, Set<String> hidden) {
+        for (int i = 0; i < subTabs.length(); i++) {
+            JSONObject subTab = subTabs.optJSONObject(i);
+            if (subTab != null && HomeCategory.showsRows(subTab.optString("type"))
+                    && !hidden.contains(subTab.optString("tabCode"))) {
+                return subTab;
+            }
+        }
+        return null;
+    }
+
+    private static JSONObject subTabWith(JSONArray subTabs, String key, String value) {
+        for (int i = 0; i < subTabs.length(); i++) {
+            JSONObject subTab = subTabs.optJSONObject(i);
+            if (subTab != null && value.equals(subTab.optString(key))) {
+                return subTab;
+            }
+        }
+        return null;
     }
 
     private static int removeSubTabs(JSONObject bottomTab, Set<String> tabCodes) {

@@ -18,7 +18,6 @@ import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import app.morphe.patches.shared.misc.extension.sharedGmsSignInExtensionPatch
 
 private val GOTO_OPCODES = setOf(Opcode.GOTO, Opcode.GOTO_16, Opcode.GOTO_32)
 
@@ -58,7 +57,7 @@ private fun requireInlinedSignInSafe(
 }
 
 internal val getCredentialGmsCoreSignInPatch = patch {
-    dependsOn(sharedGmsSignInExtensionPatch)
+    dependsOn(microGSignInExtensionPatch)
 
     dependsOn(gmsCoreSpoofedSignaturePatch, gmsCoreManifestPatch)
 
@@ -103,10 +102,10 @@ internal val getCredentialGmsCoreSignInPatch = patch {
 @Suppress("unused")
 val getCredentialGmsCoreSupportPatch = patch(
     name = "GmsCore support",
-    description = "Signs in through GmsCore instead of Google Play Services. " +
-        "Requires GmsCore to be installed.",
+    description = MICROG_SIGN_IN_DESCRIPTION,
 ) {
     compatibleWith(AppCompatibilities.JUJO, AppCompatibilities.MEMONEET, AppCompatibilities.STORYWISE)
+    microGVersionOption()
 
     dependsOn(getCredentialGmsCoreSignInPatch)
 }

@@ -20,7 +20,6 @@
  */
 package hx.rewrite;
 
-import java.lang.reflect.Method;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.Set;
@@ -29,6 +28,7 @@ import android.net.Uri;
 import android.util.Log;
 import hx.ads.PromotionRewriter;
 import hx.okhttp.ChainInterceptor;
+import hx.okhttp.ResponseBodies;
 import hx.playback.PlayInfoRewriter;
 import hx.playback.ResourceListRewriter;
 import hx.premium.MemberInfoRewriter;
@@ -43,11 +43,7 @@ import hx.util.Reflect;
 
 public final class DashInterceptor extends ChainInterceptor {
 
-    private static final String RESPONSE_BODY = "okhttp3.ResponseBody";
-
-    private static final String MEDIA_TYPE = "okhttp3.MediaType";
-
-    private final ClassLoader loader;
+    private final ResponseBodies bodies;
 
     private final MovieBoxSource source;
 
@@ -60,7 +56,7 @@ public final class DashInterceptor extends ChainInterceptor {
     public DashInterceptor(ClassLoader loader, MovieBoxSource source, boolean routeDownloads,
             Set<String> hiddenHomeTabs, boolean premiumUnlocked) {
         super("MovieBoxDashInterceptor", "MovieBox interceptor failed");
-        this.loader = loader;
+        this.bodies = new ResponseBodies(loader);
         this.source = source;
         this.routeDownloads = routeDownloads;
         this.hiddenHomeTabs = hiddenHomeTabs;
@@ -92,14 +88,14 @@ public final class DashInterceptor extends ChainInterceptor {
         if (body == null) {
             return response;
         }
-        boolean successful = (Boolean) Reflect.call(response, "isSuccessful");
+        boolean successful = isSuccessful(response);
         if (!successful && (endpoint != Endpoint.PLAY_INFO || !this.premiumUnlocked || isUnauthorized(response))) {
             return response;
         }
         byte[] bytes = (byte[]) Reflect.call(body, "bytes");
         byte[] rewritten = rewriteOrKeep(endpoint, url, response, bytes);
         Object answered = (successful || rewritten == bytes) ? response : withStatusOk(response);
-        return withBody(answered, body, rewritten);
+        return this.bodies.replace(answered, body, rewritten);
     }
 
     private static boolean isUnauthorized(Object response) throws ReflectiveOperationException {
@@ -207,33 +203,6 @@ public final class DashInterceptor extends ChainInterceptor {
         Object builder = Reflect.call(response, "newBuilder");
         Reflect.call(builder, "code", new Class<?>[] { int.class }, HttpURLConnection.HTTP_OK);
         return Reflect.call(builder, "build");
-    }
-
-    private Object withBody(Object response, Object body, byte[] payload) throws ReflectiveOperationException {
-        Object newBody = createResponseBody(Reflect.call(body, "contentType"), payload);
-        Object builder = Reflect.call(response, "newBuilder");
-        Class<?> bodyClass = Class.forName(RESPONSE_BODY, false, this.loader);
-        Reflect.call(builder, "body", new Class<?>[] { bodyClass }, newBody);
-        Reflect.call(builder, "removeHeader", new Class<?>[] { String.class }, "Content-Length");
-        return Reflect.call(builder, "build");
-    }
-
-    private Object createResponseBody(Object mediaType, byte[] bytes) throws ReflectiveOperationException {
-        Class<?> bodyClass = Class.forName(RESPONSE_BODY, false, this.loader);
-        Class<?> mediaTypeClass = Class.forName(MEDIA_TYPE, false, this.loader);
-        for (Method create : bodyClass.getMethods()) {
-            Class<?>[] parameters = create.getParameterTypes();
-            if (!"create".equals(create.getName()) || parameters.length != 2) {
-                continue;
-            }
-            if (parameters[0] == mediaTypeClass && parameters[1] == byte[].class) {
-                return create.invoke(null, mediaType, bytes);
-            }
-            if (parameters[0] == byte[].class && parameters[1] == mediaTypeClass) {
-                return create.invoke(null, bytes, mediaType);
-            }
-        }
-        throw new IllegalStateException("no ResponseBody.create(byte[], MediaType) overload");
     }
 
     private enum Endpoint {

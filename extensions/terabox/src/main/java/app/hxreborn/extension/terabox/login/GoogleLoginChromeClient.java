@@ -107,7 +107,7 @@ public class GoogleLoginChromeClient extends WebChromeClient {
             if(prompt('hx-terabox-google:available','')!=='yes')return;\
             var row=h.parentElement,b=row.cloneNode(true),hidden=b.querySelector('.hidden-google-btn');\
             if(hidden)hidden.remove();var label=b.querySelector('.text');\
-            if(label)label.textContent='Continue with MicroG-RE (Recommended)';\
+            if(label)label.textContent='Continue with MicroG (Recommended)';\
             b.onclick=function(e){e.preventDefault();e.stopPropagation();prompt('hx-terabox-google:signin',clientId)};\
             row.parentNode.insertBefore(b,row);label=row.querySelector('.fake-btn .text');\
             if(label)label.textContent='Continue with Google manually';}\

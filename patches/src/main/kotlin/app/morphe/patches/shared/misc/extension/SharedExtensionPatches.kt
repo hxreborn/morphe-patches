@@ -37,6 +37,24 @@ internal val sharedGmsSignInExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/shared-gms-sign-in.mpe")
 }
 
+internal val sharedMicroGExtensionPatch = patch {
+    extendWithLicensed("extensions/hxreborn/shared-microg.mpe")
+}
+
+internal val sharedNightModeExtensionPatch = patch {
+    extendWithLicensed("extensions/hxreborn/shared-night-mode.mpe")
+}
+
+internal val sharedMicroGStartupExtensionPatch = patch {
+    dependsOn(
+        sharedMicroGExtensionPatch,
+        sharedNightModeExtensionPatch,
+        sharedDimensionsExtensionPatch,
+        sharedActivityCallbacksAdapterExtensionPatch,
+    )
+    extendWithLicensed("extensions/hxreborn/shared-microg-startup.mpe")
+}
+
 internal val sharedInstalledCertificateExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/shared-installed-certificate.mpe")
 }
@@ -56,10 +74,6 @@ internal val sharedLiappPackageFilterExtensionPatch = patch {
 
 internal val sharedColorResourceTableExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/shared-color-resource-table.mpe")
-}
-
-internal val sharedNightModeExtensionPatch = patch {
-    extendWithLicensed("extensions/hxreborn/shared-night-mode.mpe")
 }
 
 internal val sharedRevenuecatExtensionPatch = patch {

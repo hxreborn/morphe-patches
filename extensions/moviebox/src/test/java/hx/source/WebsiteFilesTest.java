@@ -62,6 +62,8 @@ public final class WebsiteFilesTest {
     private static final String PLAY_V2_REQUIRED = "{\"code\":403,\"reason\":\"PLAY_V2_REQUIRED\","
             + "\"message\":\"PLAY_V2_REQUIRED\"}";
 
+    private static final String PUBLISHED = "/published.json";
+
     private static final String UNREACHABLE_SITE = "http://127.0.0.1:1";
 
     private static final String MOANA = "784222266707137040";
@@ -250,7 +252,8 @@ public final class WebsiteFilesTest {
         };
 
         // when
-        String page = new WebsiteFiles(api, "https://fallback.example", "https://fallback.example")
+        String page = new WebsiteFiles(api, "https://fallback.example", "https://fallback.example",
+                new PublishedHeaders(this.server.url(PUBLISHED)))
             .lookUpDetailUrl("5154075108704669480");
 
         // then
@@ -299,7 +302,7 @@ public final class WebsiteFilesTest {
     }
 
     @Test
-    public void sendsTheHeaderOfTheSiteWithASingleByteSpace() throws IOException, JSONException {
+    public void sendsTheHeadersOfTheSitePlayer() throws IOException, JSONException {
         // given
         putSubject(this.server.url("/detail/moana-abc"));
         putPlay(ONE_STREAM);
@@ -308,7 +311,9 @@ public final class WebsiteFilesTest {
         this.websiteFiles.fetchStreams("77", 0, 0);
 
         // then
-        Assertions.assertThat(this.server.lastHeadersOn(PLAY)).contains("x-fetc-url: h5sec\u00a0");
+        Assertions.assertThat(this.server.lastHeadersOn(PLAY))
+            .contains("x-fetc-url: h5sec\u00a0", "x-fetch-thief: everyday\u00a0", "sec-fetch-site: same-origin",
+                    "x-vip-restrict: 0");
     }
 
     @Test
@@ -560,13 +565,98 @@ public final class WebsiteFilesTest {
             .contains("website play 77/0/0: HTTP 200, code 0, 0 streams, referer host 127.0.0.1");
     }
 
+    @Test
+    public void refusesTheUpgradeNoticeLabelledAsAFile() {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        putPlay("{\"code\":0,\"data\":{\"streams\":[{\"id\":\"1\",\"url\":\"https://macdn.aoneroom.com/other/a.mp4\","
+                + "\"resolutions\":\"1080\"}]}}");
+
+        // when
+        Throwable refusal = Assertions.catchThrowable(() -> this.websiteFiles.fetchStreams("77", 0, 0));
+
+        // then
+        Assertions.assertThat(refusal).hasMessageContaining("HTTP 200 UPGRADE_NOTICE");
+        Assertions.assertThat(ShadowLog.getLogsForTag(Logs.TAG))
+            .extracting((log) -> log.msg)
+            .contains("website play 77/0/0: HTTP 200 UPGRADE_NOTICE, referer host 127.0.0.1");
+    }
+
+    @Test
+    public void asksAgainWithTheRequiredHeadersAfterALockedAnswer() throws IOException, JSONException {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        putPlay("{\"code\":0,\"data\":{\"streams\":[{\"id\":\"1\",\"url\":\"" + WEBSITE_FILE
+                + "\",\"resolutions\":\"480\"},{\"id\":\"2\",\"url\":\"\",\"resolutions\":\"1080\","
+                + "\"vipLocked\":true}]}}");
+
+        // when
+        List<JSONObject> streams = this.websiteFiles.fetchStreams("77", 0, 0);
+
+        // then
+        Assertions.assertThat(streams).hasSize(1);
+        Assertions.assertThat(this.server.hitsOn(PLAY)).isEqualTo(2);
+        Assertions.assertThat(this.server.lastHeadersOn(PLAY))
+            .contains("x-fetch-thief: everyday\u00a0")
+            .noneMatch((header) -> header.startsWith("User-Agent:"));
+    }
+
+    @Test
+    public void asksWithThePublishedHeadersAfterARefusal() {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        putPlay(ONE_STREAM);
+        this.server.requireReferer(PLAY, "https://refused.example", PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+        publish("{\"x-new-check\":\"open\\u00a0\"}");
+
+        // when
+        Throwable refusal = Assertions.catchThrowable(() -> this.websiteFiles.fetchStreams("77", 0, 0));
+
+        // then
+        Assertions.assertThat(refusal).hasMessageContaining("HTTP 403");
+        Assertions.assertThat(this.server.lastHeadersOn(PLAY))
+            .contains("x-new-check: open\u00a0")
+            .noneMatch((header) -> header.startsWith("x-fetch-thief"));
+    }
+
+    @Test
+    public void keepsTheBuiltInHeadersWhenAPublishedValueHoldsALineBreak() {
+        // given
+        publish("{\"x-new-check\":\"open\\r\\nCookie: a\"}");
+
+        // when
+        List<String> headers = new PublishedHeaders(this.server.url(PUBLISHED)).refresh();
+
+        // then
+        Assertions.assertThat(headers).isEqualTo(PublishedHeaders.BUILT_IN);
+    }
+
+    @Test
+    public void readsThePublishedHeadersOnceForSeveralRefusals() {
+        // given
+        PublishedHeaders published = new PublishedHeaders(this.server.url(PUBLISHED));
+        publish("{\"x-new-check\":\"open\"}");
+
+        // when
+        published.refresh();
+        List<String> headers = published.refresh();
+
+        // then
+        Assertions.assertThat(headers).containsExactly("x-new-check: open");
+        Assertions.assertThat(this.server.hitsOn(PUBLISHED)).isEqualTo(1);
+    }
+
+    private void publish(String json) {
+        this.server.put(PUBLISHED, json.getBytes(StandardCharsets.UTF_8));
+    }
+
     private WebsiteFiles websiteFilesWithFallback(String playOrigin) {
         return websiteFilesWithFallback("https://fallback.example", playOrigin);
     }
 
     private WebsiteFiles websiteFilesWithFallback(String site, String playOrigin) {
         ApiClient api = new ApiClient(getClass().getClassLoader(), new OkHttpClient(), this.server.url(""));
-        return new WebsiteFiles(api, site, playOrigin);
+        return new WebsiteFiles(api, site, playOrigin, new PublishedHeaders(this.server.url(PUBLISHED)));
     }
 
     private void putSubject(String detailUrl) {

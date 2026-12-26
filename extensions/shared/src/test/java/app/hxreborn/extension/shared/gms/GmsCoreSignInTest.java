@@ -39,6 +39,7 @@ import java.util.concurrent.TimeUnit;
 import android.accounts.AccountManager;
 import android.accounts.AccountManagerCallback;
 import android.accounts.AccountManagerFuture;
+import android.accounts.AuthenticatorDescription;
 import android.accounts.AuthenticatorException;
 import android.app.Activity;
 import android.os.Bundle;
@@ -50,11 +51,14 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowAccountManager;
 import org.robolectric.shadows.ShadowLog;
+import org.robolectric.shadows.ShadowToast;
 
 @SuppressWarnings({ "resource", "unused", "NullableProblems", "DataFlowIssue" })
 @RunWith(RobolectricTestRunner.class)
@@ -66,7 +70,13 @@ public final class GmsCoreSignInTest {
         CapturingAccountManager.requests.clear();
     }
 
+    private static void installAuthenticator(String accountType) {
+        Shadows.shadowOf(AccountManager.get(RuntimeEnvironment.getApplication()))
+            .addAuthenticator(new AuthenticatorDescription(accountType, "com.example.microg", 0, 0, 0, 0));
+    }
+
     private static TokenRequest requestToken() {
+        installAuthenticator("<account-type>");
         final Activity activity = Robolectric.buildActivity(Activity.class).create().get();
         GmsCoreSignIn.getCredential(activity, "client-id", new Callback());
         assertEquals(1, CapturingAccountManager.requests.size());
@@ -156,8 +166,24 @@ public final class GmsCoreSignInTest {
     }
 
     @Test
+    public void namesTheMissingMicroGWithoutAskingForAToken() {
+        // given
+        installAuthenticator("other-account-type");
+        final Activity activity = Robolectric.buildActivity(Activity.class).create().get();
+
+        // when
+        GmsCoreSignIn.getCredential(activity, "client-id", new Callback());
+
+        // then
+        assertTrue(CapturingAccountManager.requests.isEmpty());
+        assertEquals("Google sign-in needs <microg-label>", ShadowToast.getTextOfLatestToast());
+        assertDeliveryFailed();
+    }
+
+    @Test
     public void asksGmsCoreForAnAudienceTokenOfTheServerClientId() {
         // given
+        installAuthenticator("<account-type>");
         final Activity activity = Robolectric.buildActivity(Activity.class).create().get();
 
         // when
@@ -166,7 +192,7 @@ public final class GmsCoreSignInTest {
         // then
         assertEquals(1, CapturingAccountManager.requests.size());
         final TokenRequest request = CapturingAccountManager.requests.get(0);
-        assertEquals("app.revanced", request.accountType);
+        assertEquals("<account-type>", request.accountType);
         assertEquals("audience:server:client_id:client-id", request.authTokenType);
         assertNull(request.features);
         assertSame(activity, request.activity);

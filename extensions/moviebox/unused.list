@@ -96,6 +96,7 @@ hx/okhttp/ApiClient
 hx/okhttp/AppNetwork
 hx/okhttp/ChainInterceptor
 hx/okhttp/ClientInterceptors
+hx/okhttp/ResponseBodies
 hx/platform/AssetMarker
 hx/platform/HostConfig
 hx/platform/HotPatches
@@ -125,6 +126,7 @@ hx/source/MovieBoxSource$NoSignedResourceException
 hx/source/MovieBoxSource$PinnedCookies
 hx/source/Mp4Link
 hx/source/PlayAnswer
+hx/source/PublishedHeaders
 hx/source/ResourceRows
 hx/source/SignedResource
 hx/source/StreamLimits
@@ -133,8 +135,17 @@ hx/source/UserUploads
 hx/source/WebsiteAnswer
 hx/source/WebsiteClient
 hx/source/WebsiteFiles
+hx/source/WebsiteHeaders
 hx/source/WebsitePage
 hx/source/WithoutCookies
+hx/tabs/HiddenHomeItems
+hx/tabs/HomeCache
+hx/tabs/HomeCatalog
+hx/tabs/HomeCategory
+hx/tabs/HomeInterceptor
+hx/tabs/HomeRow
+hx/tabs/HomeRowsFilter
+hx/tabs/HomeRowsPage
 hx/tabs/HomeTabs
 hx/util/Logs
 hx/util/PlayBudget

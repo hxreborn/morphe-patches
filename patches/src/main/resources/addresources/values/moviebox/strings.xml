@@ -8,4 +8,22 @@
   <string name="hx_moviebox_download_connections_per_part">Connections per part</string>
   <string name="hx_moviebox_download_connections_warning">Leave this unchanged if you\'re not sure. High numbers can make downloads slower or fail</string>
   <string name="hx_moviebox_download_connections_range">Enter a whole number from %1$d to %2$d</string>
+  <string name="hx_moviebox_hide_home_categories">Hide Home categories</string>
+  <string name="hx_moviebox_hide_home_categories_description">At the top of Home</string>
+  <string name="hx_moviebox_hide_home_rows">Hide Home rows</string>
+  <string name="hx_moviebox_hide_home_rows_description">Inside each category</string>
+  <string name="hx_moviebox_none_hidden">None</string>
+  <string name="hx_moviebox_hidden_count">%1$d hidden</string>
+  <string name="hx_moviebox_one_category_stays">Home always keeps one category</string>
+  <string name="hx_moviebox_home_not_loaded">Open Home once to list what it shows</string>
+  <string name="hx_moviebox_category_not_loaded">Open this category on Home once to list its rows</string>
+  <string name="hx_moviebox_category_without_rows">This category has no rows to hide</string>
+  <string name="hx_moviebox_every_row_hidden">To remove the whole category, use Hide Home categories</string>
+  <string name="hx_moviebox_banner_row">Banner</string>
+  <string name="hx_moviebox_untitled_row">Untitled row</string>
+  <string name="hx_moviebox_content_section">Content</string>
+  <string name="hx_moviebox_region">Region</string>
+  <string name="hx_moviebox_region_description">Country for titles and dubs</string>
+  <string name="hx_moviebox_region_automatic">Automatic</string>
+  <string name="hx_moviebox_region_search">Search countries</string>
 </resources>

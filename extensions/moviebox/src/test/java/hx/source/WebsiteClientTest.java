@@ -23,6 +23,8 @@ package hx.source;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 import hx.testing.LocalCdn;
 import org.assertj.core.api.Assertions;
@@ -34,7 +36,7 @@ public final class WebsiteClientTest {
 
     private static final String PLAY = "/play";
 
-    private static final String REFERER = "https://site.example.com/detail/abc";
+    private static final List<String> HEADERS = Collections.singletonList("Accept: application/json");
 
     private static final int LONG_BODY_BYTES = 60000;
 
@@ -59,7 +61,7 @@ public final class WebsiteClientTest {
         this.server.put(PLAY, body);
 
         // when
-        WebsiteAnswer answer = WebsiteClient.get(this.server.url(PLAY), REFERER);
+        WebsiteAnswer answer = WebsiteClient.get(this.server.url(PLAY), HEADERS);
 
         // then
         Assertions.assertThat(answer.code).isEqualTo(200);
@@ -70,7 +72,7 @@ public final class WebsiteClientTest {
     public void refusesAnAnswerPastTheSizeLimit() {
         this.server.put(PLAY, bodyOf(OVERSIZED_BODY_BYTES));
 
-        Assertions.assertThatThrownBy(() -> WebsiteClient.get(this.server.url(PLAY), REFERER))
+        Assertions.assertThatThrownBy(() -> WebsiteClient.get(this.server.url(PLAY), HEADERS))
             .isInstanceOf(IOException.class)
             .hasMessage("HTTP answer exceeds 65536 bytes");
     }

@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.deepseekSettingsExtensionPatch
+import app.morphe.patches.shared.misc.gms.MICROG_REQUIREMENT
 import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatchFor
 import app.morphe.patches.shared.misc.gms.playServicesCredentialProviderPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
@@ -31,6 +32,6 @@ val gmsCoreSupportPatch: Patch = gmsCoreSupportPatchFor(
     gmsCoreSupportMarkerPatch,
     default = true,
     additionalCompatibilities = listOf(AppCompatibilities.DSEEK_ANY_VERSION),
-    description = "Opens DeepSeek on phones without Google Play Services and signs in with Google through GmsCore. " +
-        "Requires GmsCore to be installed.",
+    description = "Opens DeepSeek on phones without Google Play Services and signs in with Google through MicroG. " +
+        MICROG_REQUIREMENT,
 )

@@ -268,7 +268,7 @@ public final class CdnFileTest {
     @Test
     public void partsAtTheHighestNumberShareOneLimit() throws Exception {
         // given
-        this.cdn.delayRanges(200);
+        this.cdn.delayRanges(1000);
         saveConnections(100);
         ConnectionLimit limit = new ConnectionLimit(DownloadConnections::read);
         ExecutorService parts = Executors.newFixedThreadPool(4);

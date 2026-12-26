@@ -60,7 +60,7 @@ internal class PatchCatalogTest {
         val catalog = patchCatalog(MAIL_PACKAGE)
 
         // then
-        assertEquals(14, catalog.size)
+        assertEquals(15, catalog.size)
         assertTrue(catalog.all { (_, description) -> description.isNotBlank() })
         assertEquals(listOf("Proton Mail"), changelogScopes(AppCompatibilities.PROTON_MAIL))
         assertEquals(listOf("Shared", "Proton"), familyScopes(changelogFamily(MAIL_PACKAGE)))

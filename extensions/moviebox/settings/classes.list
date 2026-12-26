@@ -2,6 +2,9 @@ hx/settings/PatchSettings
 hx/settings/AppliedPatches
 hx/settings/PatchesMenu
 hx/settings/PatchesSettingsDialog
+hx/settings/HomeItemsPicker
+hx/settings/CountryPicker
+hx/settings/CountryListener
 hx/settings/CustomConnectionsDialog
 hx/settings/ConnectionsListener
 hx/settings/SettingsStyle

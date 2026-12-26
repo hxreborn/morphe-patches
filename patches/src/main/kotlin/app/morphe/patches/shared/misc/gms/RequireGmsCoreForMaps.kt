@@ -23,6 +23,7 @@ private const val GRAVITY_CENTER_HORIZONTAL = 1
 internal fun requireGmsCoreForMaps() {
     if (classDefByOrNull(MAPS_SDK_CLASS) == null) return
 
+    val microG = selectedMicroG
     val mapsLoader = MapsCreatorFingerprint.matchSingle().originalClassDef
     MapsPlayServicesCheckFingerprint.matchAll(mapsLoader, 1..1).single().let { match ->
         val statusCheck = match.instructionMatches.last()
@@ -32,7 +33,7 @@ internal fun requireGmsCoreForMaps() {
             """
                 invoke-virtual { p0 }, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
                 move-result-object t0
-                const-string t1, "$GMS_CORE_PACKAGE_NAME"
+                const-string t1, "${microG.packageName}"
                 invoke-virtual { t0, t1, t1 }, Landroid/content/pm/PackageManager;->checkSignatures(Ljava/lang/String;Ljava/lang/String;)I
                 move-result v$statusRegister
                 if-eqz v$statusRegister, :gms_core_installed
@@ -54,7 +55,7 @@ internal fun requireGmsCoreForMaps() {
                 invoke-virtual { v${setTextCall.registerC}, t0 }, Landroid/view/View;->setMinimumWidth(I)V
                 const/4 t0, $GRAVITY_CENTER_HORIZONTAL
                 invoke-virtual { v${setTextCall.registerC}, t0 }, Landroid/widget/TextView;->setGravity(I)V
-                const-string v${setTextCall.registerD}, "Install GmsCore to see this map"
+                const-string v${setTextCall.registerD}, "Install ${microG.label} to see this map"
             """,
         )
     }

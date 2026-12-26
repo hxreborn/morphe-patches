@@ -3,15 +3,18 @@
 
 import json
 import re
+import subprocess
 import sys
 import zipfile
 from itertools import groupby
 from pathlib import Path
 
+from commit_apps import commit_packages
 from update_report import join_names
 from versions import app_names
 
 GROUPED_ENTRY = re.compile(r"^\* \*\*(.+?)(?: - (.+?))?:\*\* ")
+UNSCOPED_ENTRY = re.compile(r"^\* (.+) \(\[[0-9a-f]+\]\(\S+/commit/([0-9a-f]+)\)\)")
 RELEASE_HEADING = re.compile(r"^#{1,2} \[")
 CHANGELOG_SCOPES_FILE = "changelog-scopes.tsv"
 SHARED_GROUP = "Shared"
@@ -61,11 +64,15 @@ class ChangelogGroups:
         return APPS_PREFIX + join_names(names) if names else None
 
 
+def newest_section_end(lines):
+    return next((index for index, line in enumerate(lines) if index > 0 and RELEASE_HEADING.match(line)), len(lines))
+
+
 def add_app_lines(changelog, groups):
     # Morphe Manager offers a repatch only when a changelog line names the app, or names a patch it carries under a
     # group that is no app's name, so Patches menu, bare family and app-named family lines still need their apps
     lines = changelog.split("\n")
-    end = next((index for index, line in enumerate(lines) if index > 0 and RELEASE_HEADING.match(line)), len(lines))
+    end = newest_section_end(lines)
     section = lines[:end]
     annotated = []
     unmatched_scopes = []
@@ -92,6 +99,30 @@ def add_app_lines(changelog, groups):
     return "\n".join(annotated + lines[end:]), unmatched_scopes
 
 
+def add_unscoped_app_lines(changelog, groups, packages_of_commit):
+    lines = changelog.split("\n")
+    end = newest_section_end(lines)
+    annotated = []
+    unmatched_entries = []
+    for line, following in zip(lines[:end], [*lines[1:end], ""]):
+        annotated.append(line)
+        match = UNSCOPED_ENTRY.match(line)
+        if match is None or GROUPED_ENTRY.match(line):
+            continue
+        subject, commit = match.groups()
+        try:
+            packages, complete = packages_of_commit(commit)
+        except (KeyError, subprocess.CalledProcessError) as error:
+            print(f"Changed files of {commit} not read: {error}", file=sys.stderr)
+            packages, complete = set(), False
+        apps_line = groups.apps_line(None, packages)
+        if not (apps_line and complete):
+            unmatched_entries.append(subject)
+        if apps_line and following != apps_line:
+            annotated.append(apps_line)
+    return "\n".join(annotated + lines[end:]), unmatched_entries
+
+
 if __name__ == "__main__":
     changelog_path, list_path, bundle_path = (Path(path) for path in sys.argv[1:4])
     with zipfile.ZipFile(bundle_path) as bundle:
@@ -99,5 +130,8 @@ if __name__ == "__main__":
     groups = ChangelogGroups(json.loads(list_path.read_text(encoding="utf-8")), changelog_scopes)
     changelog, unmatched_scopes = add_app_lines(changelog_path.read_text(encoding="utf-8"), groups)
     changelog_path.write_text(changelog, encoding="utf-8")
-    for scope in unmatched_scopes:
-        print(f"Changelog scope {scope} matches no app, so its apps line leaves it out", file=sys.stderr)
+    changelog, unmatched_entries = add_unscoped_app_lines(changelog, groups, commit_packages)
+    changelog_path.write_text(changelog, encoding="utf-8")
+    for entry in unmatched_scopes + unmatched_entries:
+        print(f"Changelog entry {entry} has changes that match no app, so its apps line leaves them out",
+              file=sys.stderr)

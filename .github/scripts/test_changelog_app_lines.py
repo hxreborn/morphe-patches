@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """python3 .github/scripts/test_changelog_app_lines.py"""
 
+import contextlib
+import io
+import subprocess
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from changelog_app_lines import ChangelogGroups, add_app_lines
+from changelog_app_lines import ChangelogGroups, add_app_lines, add_unscoped_app_lines
 
 PATCHES_LIST = {"patches": [
     {"name": "Floating navigation bar", "compatiblePackages": [
@@ -73,6 +76,16 @@ CHANGELOG = "\n".join([
     "",
 ])
 
+PUSH_COMMIT = "a" * 40
+LIBRARY_COMMIT = "b" * 40
+MISSING_COMMIT = "c" * 40
+PUSH_FIX = f"* receive push notifications ([aaaaaaa](https://x/commit/{PUSH_COMMIT})), closes [#1](https://x/issues/1)"
+LIBRARY_UPDATE = f"* update to Patcher 2.9.1 ([bbbbbbb](https://x/commit/{LIBRARY_COMMIT}))"
+MISSING_FIX = f"* fix a gone commit ([ccccccc](https://x/commit/{MISSING_COMMIT}))"
+COMMIT_PACKAGES = {
+    PUSH_COMMIT: ({"com.microsoft.office.outlook", "com.pepperdeals", "com.removed.app"}, True),
+    LIBRARY_COMMIT: (set(), False),
+}
 MENU_APPS = "  * Outlook and Pepper"
 PEPPER_APPS = "  * Dealabs and Mydealz"
 
@@ -151,6 +164,48 @@ class ChangelogAppLinesTest(unittest.TestCase):
                      f"{FEATURE}\n  * note")
         annotated, _ = add_app_lines(changelog, GROUPS)
         self.assertIn(f"\n{MENU_APPS}\n  * note", annotated)
+
+
+class UnscopedAppLinesTest(unittest.TestCase):
+
+    def annotate(self, *entries, packages=COMMIT_PACKAGES):
+        def packages_of_commit(commit):
+            if commit == MISSING_COMMIT:
+                raise subprocess.CalledProcessError(128, "git")
+            return packages[commit]
+
+        changelog = "\n".join(["## [1.1.0](https://x) (2026-12-18)", "", *entries])
+        with contextlib.redirect_stderr(io.StringIO()):
+            annotated, unmatched_entries = add_unscoped_app_lines(changelog, GROUPS, packages_of_commit)
+        return annotated.split("\n")[2:], unmatched_entries
+
+    def test_entry_names_the_apps_of_its_commit(self):
+        self.assertEqual(self.annotate(PUSH_FIX), ([PUSH_FIX, MENU_APPS], []))
+
+    def test_library_update_beside_a_fix_is_reported_without_a_line(self):
+        self.assertEqual(self.annotate(PUSH_FIX, LIBRARY_UPDATE),
+                         ([PUSH_FIX, MENU_APPS, LIBRARY_UPDATE], ["update to Patcher 2.9.1"]))
+
+    def test_missing_commit_is_reported_without_a_line(self):
+        self.assertEqual(self.annotate(MISSING_FIX, PUSH_FIX),
+                         ([MISSING_FIX, PUSH_FIX, MENU_APPS], ["fix a gone commit"]))
+
+    def test_incomplete_commit_is_reported_with_its_line(self):
+        packages = {PUSH_COMMIT: ({"com.pepperdeals"}, False)}
+        self.assertEqual(self.annotate(PUSH_FIX, packages=packages),
+                         ([PUSH_FIX, "  * Pepper"], ["receive push notifications"]))
+
+    def test_scoped_entries_and_entries_without_a_commit_are_left_alone(self):
+        entries = [APP_FIX, FEATURE, MENU_APPS, "* a breaking change", ""]
+        self.assertEqual(self.annotate(*entries), (entries, []))
+
+    def test_running_twice_changes_nothing(self):
+        once, _ = self.annotate(PUSH_FIX, LIBRARY_UPDATE)
+        self.assertEqual(self.annotate(*once)[0], once)
+
+    def test_older_releases_stay_unchanged(self):
+        entries = [APP_FIX, "", "## [1.0.0](https://x) (2026-12-17)", "", PUSH_FIX]
+        self.assertEqual(self.annotate(*entries), (entries, []))
 
 
 if __name__ == "__main__":

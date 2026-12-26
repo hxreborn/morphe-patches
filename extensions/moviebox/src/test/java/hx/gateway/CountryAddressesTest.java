@@ -59,6 +59,13 @@ public final class CountryAddressesTest {
         Assertions.assertThat(address).isNull();
     }
 
+    @Test
+    public void offersOnlyCountriesWithACatalog() {
+        Assertions.assertThat(CountryAddresses.countriesWithCatalog())
+            .contains("IN", "BR")
+            .doesNotContain("US", "GB", "BN");
+    }
+
     private static String hostOf(String address) {
         return address.substring(address.lastIndexOf('.') + 1);
     }

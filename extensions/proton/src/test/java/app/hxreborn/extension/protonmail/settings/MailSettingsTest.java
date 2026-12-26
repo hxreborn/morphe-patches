@@ -79,7 +79,8 @@ public final class MailSettingsTest {
         assertEquals(
                 Arrays.asList("Remove 'Sent from' signature", "Remove free accounts limit",
                         "Scheduled Trash and Spam deletion", "Unlock custom time picker", "Swipe to switch accounts",
-                        "Per-account notifications", "GmsCore support", "Keep list position"),
+                        "Per-account notifications", "GmsCore support", "Keep list position",
+                        "Choose launcher icon"),
                 new ArrayList<>(new MailSettings().appliedPatchIcons().keySet()));
     }
 

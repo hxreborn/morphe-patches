@@ -20,17 +20,22 @@
  */
 package hx.gateway;
 
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 
-final class CountryAddresses {
+public final class CountryAddresses {
 
     private static final String VIEWER_PORT = ":443";
 
     private static final int FIRST_HOST = 1;
 
     private static final int HOSTS_PER_NETWORK = 254;
+
+    private static final Set<String> WITHOUT_CATALOG = new HashSet<>(Arrays.asList("BN", "CA", "CN", "GB", "HK", "US"));
 
     private static final Map<String, String> NETWORKS = new HashMap<>();
 
@@ -253,6 +258,12 @@ final class CountryAddresses {
     }
 
     private CountryAddresses() {
+    }
+
+    public static Set<String> countriesWithCatalog() {
+        Set<String> countries = new HashSet<>(NETWORKS.keySet());
+        countries.removeAll(WITHOUT_CATALOG);
+        return countries;
     }
 
     static String addressIn(String isoCode) {

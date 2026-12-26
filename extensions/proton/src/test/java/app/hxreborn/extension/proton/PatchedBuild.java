@@ -328,6 +328,16 @@ public final class PatchedBuild {
             return "Keep list position";
         }
 
+        @Implementation
+        public static boolean chooseLauncherIcon() {
+            return true;
+        }
+
+        @Implementation
+        public static String chooseLauncherIconName() {
+            return "Choose launcher icon";
+        }
+
     }
 
     @Implements(PassSettings.class)

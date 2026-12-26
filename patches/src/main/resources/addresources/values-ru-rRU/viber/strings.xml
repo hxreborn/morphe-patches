@@ -68,7 +68,7 @@
   <string name="hx_patch_description_explain_google_drive_errors">Объясняет, как исправить ошибки резервного копирования и восстановления в Google Drive, если поддержка GmsCore не применена.</string>
   <string name="hx_patch_description_fix_chat_time_after_draft">Восстанавливает время последнего сообщения и место чата в списке, когда вы удаляете его черновик.</string>
   <string name="hx_patch_description_filter_business_chats">Скрывает выбранные бизнес-чаты после прочтения и убирает подсказки о бизнес-чатах в списке чатов. Непрочитанные чаты и чаты с кодами подтверждения остаются на виду.</string>
-  <string name="hx_patch_description_gmscore_support">Выполняет вход через GmsCore вместо сервисов Google Play. Резервное копирование и восстановление в Google Drive работают только с этим патчем. Нужен установленный GmsCore.</string>
+  <string name="hx_patch_description_gmscore_support">Выполняет вход через MicroG вместо сервисов Google Play. Резервное копирование и восстановление в Google Drive работают только с этим патчем. Нужен MicroG 7 или MicroG 8, если он выбран в параметрах.</string>
   <string name="hx_patch_description_hide_more_screen_items">Скрывает выбранные пункты на главном экране и экране «Ещё».</string>
   <string name="hx_patch_description_hide_polish_message">Скрывает кнопку ИИ «Улучшить сообщение» над полем ввода.</string>
   <string name="hx_patch_description_hide_viber_dating">Скрывает пункт Viber Dating в настройках и баннер знакомств в чатах, а значок знакомств на верхней панели по умолчанию становится скрытым.</string>

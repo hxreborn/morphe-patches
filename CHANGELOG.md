@@ -1,3 +1,66 @@
+## [1.112.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.7...v1.112.0-dev.8) (2026-12-25)
+
+### Bug Fixes
+
+* **MovieBox:** restart after choosing a region ([540238f](https://github.com/hxreborn/morphe-patches/commit/540238fab0841cc4d5a82b35d34561658dff2681))
+
+## [1.112.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.6...v1.112.0-dev.7) (2026-12-25)
+
+### New Features
+
+* **MovieBox:** choose content region from a list with flags ([f8d4ddc](https://github.com/hxreborn/morphe-patches/commit/f8d4ddcbaf12118cd28e1499be041c25f3d7011d))
+
+## [1.112.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.5...v1.112.0-dev.6) (2026-12-25)
+
+### Bug Fixes
+
+* **MovieBox TV - Fix quality selection:** select quality by touch ([837fc5a](https://github.com/hxreborn/morphe-patches/commit/837fc5ace1f928f07dc6971cb2e2ca2215b4fd26))
+
+### New Features
+
+* **Duolingo - Linear lesson progress:** show real progress in the lesson bar ([f19fc0e](https://github.com/hxreborn/morphe-patches/commit/f19fc0e278ee2a95895cdfdcb4ca031e9cbf1850))
+* **MovieBox TV - Fix region selection:** show the chosen region ([d55d88f](https://github.com/hxreborn/morphe-patches/commit/d55d88f3be8cd4bded03025717da62fc1bf64385))
+
+## [1.112.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.4...v1.112.0-dev.5) (2026-12-25)
+
+### Bug Fixes
+
+* **GmsCore support:** register for notifications after MicroG reinstall ([6f51f94](https://github.com/hxreborn/morphe-patches/commit/6f51f94d3eb9c498200e6021411e554eb337b606))
+
+### New Features
+
+* **GmsCore support:** show which MicroG version to install ([bf86e72](https://github.com/hxreborn/morphe-patches/commit/bf86e7297ec72dd4caa89672cf8e797f0ade4b57))
+* **Ultimate Guitar - Fix silent audio:** play strumming after pauses ([45b871a](https://github.com/hxreborn/morphe-patches/commit/45b871aaadb0350a58f177b296753eca28676a15))
+
+## [1.112.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.3...v1.112.0-dev.4) (2026-12-25)
+
+### Bug Fixes
+
+* **MovieBox:** request website files like the site player ([f22c3ba](https://github.com/hxreborn/morphe-patches/commit/f22c3ba8fc428899157402c62d6a4d5685939d5c))
+
+### New Features
+
+* **MovieBox:** get new website headers without repatching ([a4c0c66](https://github.com/hxreborn/morphe-patches/commit/a4c0c665e07209e5b3410886450b4e9701540366))
+
+## [1.112.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.2...v1.112.0-dev.3) (2026-12-25)
+
+### Bug Fixes
+
+* **MovieBox:** adapt to 25/12/2026 changes for 1080p and 4K ([1812d0c](https://github.com/hxreborn/morphe-patches/commit/1812d0c37b467444c7b67188a83ac0095f28ddaa))
+
+## [1.112.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.112.0-dev.1...v1.112.0-dev.2) (2026-12-25)
+
+### New Features
+
+* **Proton Mail - Choose launcher icon:** add three Proton icon colors ([259ae03](https://github.com/hxreborn/morphe-patches/commit/259ae0308079319d1660002d19fbb7d8913c18c5))
+
+## [1.112.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.111.0...v1.112.0-dev.1) (2026-12-25)
+
+### New Features
+
+* **GmsCore support:** add MicroG 8 ([3234e52](https://github.com/hxreborn/morphe-patches/commit/3234e526ca62a136fdbb6b70f506cda17074097c))
+* **MovieBox:** hide Home sections and choose content country ([55bcee3](https://github.com/hxreborn/morphe-patches/commit/55bcee3f4932829bddb866520e2efb2de37c09d6))
+
 ## [1.111.0](https://github.com/hxreborn/morphe-patches/compare/v1.110.0...v1.111.0) (2026-12-25)
 
 ### Bug Fixes

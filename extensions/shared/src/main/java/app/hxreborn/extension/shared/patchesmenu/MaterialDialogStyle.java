@@ -82,9 +82,12 @@ public final class MaterialDialogStyle {
 
     public static void tintChoices(AlertDialog dialog, SettingsStyle style) {
         ListView list = dialog.getListView();
-        if (list == null) {
-            return;
+        if (list != null) {
+            tintChoices(list, style);
         }
+    }
+
+    public static void tintChoices(ListView list, SettingsStyle style) {
         ColorStateList tint = new ColorStateList(new int[][] { { android.R.attr.state_checked }, {} },
                 new int[] { style.accent, style.secondaryText });
         for (int index = 0; index < list.getChildCount(); index++) {

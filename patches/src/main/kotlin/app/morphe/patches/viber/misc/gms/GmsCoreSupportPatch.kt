@@ -14,6 +14,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.gms.MICROG_REQUIREMENT
 import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatchFor
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.viber.shared.markPatchApplied
@@ -65,6 +66,6 @@ val gmsCoreSupportPatch: Patch =
         AppCompatibilities.VIBER,
         spoofSignaturePatch,
         systemAccountChooserPatch,
-        description = "Signs in through GmsCore instead of Google Play Services. " +
-            "Google Drive backup and restore work only with this patch. Requires GmsCore to be installed.",
+        description = "Signs in through MicroG instead of Google Play Services. " +
+            "Google Drive backup and restore work only with this patch. $MICROG_REQUIREMENT",
     )

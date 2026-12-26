@@ -14,13 +14,15 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.smali.ExternalLabel
-import app.morphe.patches.all.misc.gms.gmsCorePackageQueriesPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.cleverTankenGmsCoreMapExtensionPatch
-import app.morphe.patches.shared.misc.gms.GMS_CORE_PACKAGE_NAME
+import app.morphe.patches.shared.misc.gms.MICROG_REQUIREMENT
 import app.morphe.patches.shared.misc.gms.MapUnavailableMessageFingerprint
 import app.morphe.patches.shared.misc.gms.MapsCreatorFingerprint
 import app.morphe.patches.shared.misc.gms.MapsPlayServicesCheckFingerprint
+import app.morphe.patches.shared.misc.gms.microGDeclarationPatch
+import app.morphe.patches.shared.misc.gms.microGVersionOption
+import app.morphe.patches.shared.misc.gms.selectedMicroG
 import app.morphe.patches.shared.misc.requireStandardInstall
 import app.morphe.patches.shared.misc.signature.replaceString
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -40,24 +42,25 @@ private const val STYLE_UNAVAILABLE_MESSAGE =
 private const val PLAY_SERVICES_REQUIRED_MESSAGE =
     "Bitte installieren Sie für diese Funktion Google Play Services."
 
-private const val GMS_CORE_REQUIRED_MESSAGE =
-    "Die Karte braucht GmsCore in der Version für dieses Gerät, zum Beispiel arm64-v8a."
-
 @Suppress("unused")
 val gmsCoreSupportPatch = patch(
     name = "GmsCore support",
-    description = "Shows the map and its price markers through GmsCore. Requires GmsCore for the device's " +
-        "architecture. The position dot also needs GmsCore to have precise location access all the time. " +
+    description = "Shows the map and its price markers through MicroG. $MICROG_REQUIREMENT It must match the " +
+        "device's architecture. The position dot also needs MicroG to have precise location access all the time. " +
         "Price alerts keep using Google Play Services.",
     default = true,
 ) {
     compatibleWith(AppCompatibilities.CLEVER_TANKEN)
+    microGVersionOption()
 
     availability(requireStandardInstall)
 
-    dependsOn(gmsCorePackageQueriesPatch, cleverTankenGmsCoreMapExtensionPatch)
+    dependsOn(microGDeclarationPatch, cleverTankenGmsCoreMapExtensionPatch)
 
     execute {
+        val microG = selectedMicroG
+        val microGRequiredMessage =
+            "Die Karte braucht ${microG.label} in der Version für dieses Gerät, zum Beispiel arm64-v8a."
         val mapsLoader = MapsCreatorFingerprint.matchSingle().originalClassDef
         MapsPlayServicesCheckFingerprint.matchAll(mapsLoader, 1..1).single().let { match ->
             val statusCheck = match.instructionMatches.last()
@@ -65,7 +68,7 @@ val gmsCoreSupportPatch = patch(
             match.method.addInstructions(
                 statusCheck.index,
                 """
-                    const-string t0, "$GMS_CORE_PACKAGE_NAME"
+                    const-string t0, "${microG.packageName}"
                     invoke-static { p0, t0 }, $GET_SERVICES_STATUS
                     move-result v$statusRegister
                 """,
@@ -77,7 +80,7 @@ val gmsCoreSupportPatch = patch(
             match.method.addInstructions(
                 loadModule.index,
                 """
-                    const-string t0, "$GMS_CORE_PACKAGE_NAME"
+                    const-string t0, "${microG.packageName}"
                     const/4 t1, 0x3
                     invoke-virtual { p0, t0, t1 }, Landroid/content/Context;->createPackageContext(Ljava/lang/String;I)Landroid/content/Context;
                     move-result-object p0
@@ -104,12 +107,12 @@ val gmsCoreSupportPatch = patch(
                 index,
                 "invoke-static { v$contextRegister, v$nameRegister }, $GET_SERVICES_STATUS",
             )
-            match.method.addInstruction(index, "const-string v$nameRegister, \"$GMS_CORE_PACKAGE_NAME\"")
+            match.method.addInstruction(index, "const-string v$nameRegister, \"${microG.packageName}\"")
         }
 
         ShowMissingMapServicesFingerprint.method.replaceString(
             PLAY_SERVICES_REQUIRED_MESSAGE,
-            GMS_CORE_REQUIRED_MESSAGE,
+            microGRequiredMessage,
         )
 
         MapUnavailableMessageFingerprint.matchSingle().let { match ->
@@ -119,7 +122,7 @@ val gmsCoreSupportPatch = patch(
                 setText.index,
                 """
                     invoke-static { v${setTextCall.registerC} }, $STYLE_UNAVAILABLE_MESSAGE
-                    const-string v${setTextCall.registerD}, "$GMS_CORE_REQUIRED_MESSAGE"
+                    const-string v${setTextCall.registerD}, "$microGRequiredMessage"
                 """,
             )
         }

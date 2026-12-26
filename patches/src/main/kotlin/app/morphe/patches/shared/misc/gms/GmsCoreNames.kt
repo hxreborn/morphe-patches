@@ -20,11 +20,8 @@ import app.morphe.patcher.patch.replaceStrings
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.string
 import app.morphe.patcher.util.returnEarly
-import app.morphe.patches.all.misc.gms.gmsCorePackageQueriesPatch
 
 private const val GOOGLE_VENDOR_GROUP_ID = "com.google"
-
-private const val GMS_CORE_VENDOR_GROUP_ID = "app.revanced"
 
 private val PERMISSIONS = setOf(
     "com.google.android.c2dm.permission.RECEIVE",
@@ -279,23 +276,24 @@ private val AUTHORITIES = setOf(
     "com.google.settings",
 )
 
-private val GMS_CORE_NAMES: Map<String, String> =
-    (setOf(GOOGLE_VENDOR_GROUP_ID, "$GOOGLE_VENDOR_GROUP_ID.android.gms") + PERMISSIONS + ACTIONS + AUTHORITIES)
-        .associateWith { it.replaceFirst(GOOGLE_VENDOR_GROUP_ID, GMS_CORE_VENDOR_GROUP_ID) }
+private val PLAY_SERVICES_NAMES: Set<String> =
+    setOf(GOOGLE_VENDOR_GROUP_ID, "$GOOGLE_VENDOR_GROUP_ID.android.gms") + PERMISSIONS + ACTIONS + AUTHORITIES
 
-private fun gmsCoreName(value: String): String? {
-    GMS_CORE_NAMES[value]?.let { return it }
-    if (!value.startsWith("content://")) return null
-    return AUTHORITIES.firstOrNull { value.startsWith("content://$it") }
-        ?.let { value.replaceFirst(GOOGLE_VENDOR_GROUP_ID, GMS_CORE_VENDOR_GROUP_ID) }
-}
-
-private val CLOUD_MESSAGING_NAMES: Map<String, String> =
-    GMS_CORE_NAMES.filterKeys { name ->
+private val CLOUD_MESSAGING_NAMES: List<String> =
+    PLAY_SERVICES_NAMES.filter { name ->
         name.startsWith("$GOOGLE_VENDOR_GROUP_ID.android.c2dm.") ||
             name.startsWith("$GOOGLE_VENDOR_GROUP_ID.android.gcm.") ||
             name.startsWith("$GOOGLE_VENDOR_GROUP_ID.iid.")
     }
+
+internal fun MicroG.nameOf(playServicesName: String): String? {
+    val isKnown = playServicesName in PLAY_SERVICES_NAMES ||
+        AUTHORITIES.any { playServicesName.startsWith("content://$it") }
+    return if (isKnown) rename(playServicesName) else null
+}
+
+private fun MicroG.rename(playServicesName: String) =
+    playServicesName.replaceFirst(GOOGLE_VENDOR_GROUP_ID, vendorGroupId)
 
 internal fun renameGmsReferencesToGmsCore() {
     (GooglePlayServicesAvailabilityFingerprint.methodOrNull
@@ -303,23 +301,31 @@ internal fun renameGmsReferencesToGmsCore() {
         ?: GooglePlayServicesPackageSignaturesFingerprint.method)
         .returnEarly(0)
 
-    val filters = GMS_CORE_NAMES.keys.map { string(it) } +
+    val microG = selectedMicroG
+    val filters = PLAY_SERVICES_NAMES.map { string(it) } +
         AUTHORITIES.map { string("content://$it", StringComparisonType.STARTS_WITH) }
-    replaceStrings(filters) { _, _, value -> gmsCoreName(value) }
+    replaceStrings(filters) { _, _, value -> microG.nameOf(value) }
+    microG.separatePushTokens()
 }
 
 internal fun renameCloudMessagingToGmsCore() {
-    replaceStrings(CLOUD_MESSAGING_NAMES.map { (old, new) -> string(old) to new })
+    val microG = selectedMicroG
+    replaceStrings(CLOUD_MESSAGING_NAMES.map { string(it) to microG.rename(it) })
+    microG.separatePushTokens()
+}
+
+private fun MicroG.separatePushTokens() {
+    replaceStrings(string(FIREBASE_TOKEN_STORE) to pushTokenStore)
 }
 
 internal val gmsCoreManifestPatch = patch {
-    dependsOn(gmsCorePackageQueriesPatch)
+    dependsOn(microGDeclarationPatch, microGStartupPatch)
 
     execute {
         val manifest = resourceFile("AndroidManifest.xml")
         manifest.writeText(
             manifest.readText()
-                .replace("$GOOGLE_VENDOR_GROUP_ID.android.c2dm", "$GMS_CORE_VENDOR_GROUP_ID.android.c2dm"),
+                .replace("$GOOGLE_VENDOR_GROUP_ID.android.c2dm", "${selectedMicroG.vendorGroupId}.android.c2dm"),
         )
     }
 }
@@ -328,8 +334,7 @@ internal fun gmsCoreSupportPatchFor(
     compatibility: Compatibility,
     vararg dependencies: Patch,
     default: Boolean = false,
-    description: String = "Signs in through GmsCore instead of Google Play Services. " +
-        "Requires GmsCore to be installed.",
+    description: String = MICROG_SIGN_IN_DESCRIPTION,
     additionalCompatibilities: List<Compatibility> = emptyList(),
 ) = patch(
     name = "GmsCore support",
@@ -337,6 +342,7 @@ internal fun gmsCoreSupportPatchFor(
     default = default,
 ) {
     compatibleWith(compatibility, *additionalCompatibilities.toTypedArray())
+    microGVersionOption()
 
     availability { installer, _ ->
         when {

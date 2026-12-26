@@ -68,6 +68,10 @@ public final class MailSettings implements AppSettings {
         return false;
     }
 
+    public static boolean chooseLauncherIcon() {
+        return false;
+    }
+
     public static String removeSentFromSignatureName() {
         return null;
     }
@@ -97,6 +101,10 @@ public final class MailSettings implements AppSettings {
     }
 
     public static String keepListPositionName() {
+        return null;
+    }
+
+    public static String chooseLauncherIconName() {
         return null;
     }
 
@@ -176,6 +184,9 @@ public final class MailSettings implements AppSettings {
         }
         if (keepListPosition()) {
             icons.put(keepListPositionName(), PatchesIcons.SWIPE_VERTICAL);
+        }
+        if (chooseLauncherIcon()) {
+            icons.put(chooseLauncherIconName(), PatchesIcons.APPS);
         }
         return icons;
     }
