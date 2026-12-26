@@ -46,12 +46,12 @@ internal class MicroGTest {
     private fun Document.queriedPackages() = elements("package").map { it.getAttribute("android:name") }
 
     @Test
-    fun `uses MicroG 7 unless MicroG 8 is selected`() {
-        assertEquals(MicroG.MICROG_7, selectedMicroG)
-
-        gmsCoreSupportPatch.options[OPTION] = "8"
-
+    fun `uses MicroG 8 unless MicroG 7 is selected`() {
         assertEquals(MicroG.MICROG_8, selectedMicroG)
+
+        gmsCoreSupportPatch.options[OPTION] = "7"
+
+        assertEquals(MicroG.MICROG_7, selectedMicroG)
     }
 
     @Test

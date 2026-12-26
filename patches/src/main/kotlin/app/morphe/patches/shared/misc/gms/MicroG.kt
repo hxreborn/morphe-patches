@@ -9,7 +9,7 @@ package app.morphe.patches.shared.misc.gms
 
 import app.morphe.patcher.patch.stringOption
 
-internal const val MICROG_REQUIREMENT = "Requires MicroG 7, or MicroG 8 if selected in the options."
+internal const val MICROG_REQUIREMENT = "Requires MicroG 8, or MicroG 7 if selected in the options."
 
 internal const val MICROG_SIGN_IN_DESCRIPTION =
     "Signs in through MicroG instead of Google Play Services. $MICROG_REQUIREMENT"
@@ -43,7 +43,7 @@ internal enum class MicroG(
 
 internal val microGVersionOption = stringOption(
     key = "microGVersion",
-    default = MicroG.MICROG_7.version,
+    default = MicroG.MICROG_8.version,
     values = MicroG.entries.associate { it.label to it.version },
     title = "MicroG version",
     description = "The MicroG that must be installed. " +
