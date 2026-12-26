@@ -1,3 +1,12 @@
+## [1.113.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.5...v1.113.0-dev.6) (2026-12-26)
+
+### Bug Fixes
+
+* **BeReal:** show friends' posts in My Friends ([bad6cec](https://github.com/hxreborn/morphe-patches/commit/bad6cec1f66f09a290df964a8c0f77e50527e4a8))
+* receive push notifications with fewer patches in six apps ([451bb47](https://github.com/hxreborn/morphe-patches/commit/451bb471570dc357cb68da97560c02fa2ca872b1))
+  * Audiomack, clever-tanken, ExifTool for photo and video, Nextdoor, Raindrop.io and Ultimate Guitar
+* **Yuka:** receive push notifications ([5eb0ef1](https://github.com/hxreborn/morphe-patches/commit/5eb0ef17a2f7af1d76fa2289dcf8ca9ffa806fb2))
+
 ## [1.113.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.4...v1.113.0-dev.5) (2026-12-26)
 
 ### Bug Fixes
