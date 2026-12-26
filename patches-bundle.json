@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T14:03:40",
-  "description": "## [1.113.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.2...v1.113.0-dev.3) (2026-12-26)\n\n### Bug Fixes\n\n* **Proton VPN - Disable telemetry:** stop crash and install reports ([cb5bde8](https://github.com/hxreborn/morphe-patches/commit/cb5bde8347a8de0f8dcdbe5a2632c53143e7dcac))\n* **Proton VPN - Hide upgrade promotions:** skip recommendation surveys ([3e42bab](https://github.com/hxreborn/morphe-patches/commit/3e42babffdd380eab226100796910312bbcd268b))\n* **Proton VPN - Hide upgrade promotions:** skip streaming upgrade offers ([1230fa4](https://github.com/hxreborn/morphe-patches/commit/1230fa45abb20610e881bce207436a6e4b821cc7))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.113.0-dev.3/patches-1.113.0-dev.3.mpp",
+  "created_at": "2026-12-26T14:25:05",
+  "description": "## [1.113.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.3...v1.113.0-dev.4) (2026-12-26)\n\n### New Features\n\n* **Proton VPN:** add Hide update and feedback prompts patch ([5970a5e](https://github.com/hxreborn/morphe-patches/commit/5970a5e2e4ae66bb3493db7aace4e40669bb65b1))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.113.0-dev.4/patches-1.113.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.113.0-dev.3"
+  "version": "1.113.0-dev.4"
 }
