@@ -1,3 +1,13 @@
+## [1.113.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.1...v1.113.0-dev.2) (2026-12-26)
+
+### Bug Fixes
+
+* **GmsCore support:** restore notifications after MicroG was replaced ([600a2eb](https://github.com/hxreborn/morphe-patches/commit/600a2ebffc63c56c913b7e9f6946ac22d2267dbf))
+
+### New Features
+
+* **GmsCore support:** use MicroG 8 by default ([dbc227d](https://github.com/hxreborn/morphe-patches/commit/dbc227d2359db639269f5928803b99675a681050)), closes [#1691](https://github.com/hxreborn/morphe-patches/issues/1691)
+
 ## [1.113.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.112.0...v1.113.0-dev.1) (2026-12-26)
 
 ### Bug Fixes
