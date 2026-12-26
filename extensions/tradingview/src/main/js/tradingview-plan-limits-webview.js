@@ -23,6 +23,8 @@
   window.hxPlanLimits = true;
   var CHART_HOST = 'widgetdata.tradingview.com';
   var REPLAY_HOST = 'history-data.tradingview.com';
+  var CONNECT_TIMEOUT_MS = 6000;
+  var CHART_HOST_RETRY_MS = 30000;
   var REPLAY_SESSION_TIMEOUT_MS = 15000;
   var REPLAY_ANSWER_TIMEOUT_MS = 5000;
   var REPLAY_CONNECT_DELAY_MS = 100;
@@ -563,11 +565,62 @@
       }
     });
   }
+  var connection;
+  var pageHost = CHART_HOST;
+  var connectTimeoutMs = CONNECT_TIMEOUT_MS;
+  function isLiveHost(host) {
+    return host === CHART_HOST || host === pageHost;
+  }
+  function reconnectTo(host) {
+    if (connection._suggestedHost === host) return;
+    connection._suggestedHost = host;
+    connection.disconnect();
+    connection.connect();
+  }
+  function switchHostWhenUnreachable(socket, host) {
+    var opened = false;
+    function isAwaited() {
+      return !opened && connection && !connection.isConnected() && connection.getHost() === host;
+    }
+    var timeout = setTimeout(function () {
+      if (!isAwaited()) return;
+      connectTimeoutMs *= 2;
+      reconnectTo(host === CHART_HOST ? pageHost : CHART_HOST);
+    }, connectTimeoutMs);
+    socket.addEventListener('open', function () {
+      opened = true;
+      clearTimeout(timeout);
+      connectTimeoutMs = CONNECT_TIMEOUT_MS;
+    });
+    socket.addEventListener('close', function () {
+      clearTimeout(timeout);
+      if (!isAwaited()) return;
+      if (host === CHART_HOST) reconnectTo(pageHost);
+      else connection._suggestedHost = CHART_HOST;
+    });
+  }
+  function returnWhenChartHostAnswers(socket) {
+    var probe = null;
+    var retryTimer = setInterval(function () {
+      if (probe) probe.close();
+      probe = new NativeWebSocket('wss://' + CHART_HOST + '/socket.io/websocket');
+      probe.addEventListener('open', function () {
+        if (connection.getHost() === pageHost) reconnectTo(CHART_HOST);
+      });
+    }, CHART_HOST_RETRY_MS);
+    socket.addEventListener('close', function () {
+      clearInterval(retryTimer);
+      if (probe) probe.close();
+    });
+  }
   function ChartWebSocket(url, protocols) {
     var socket = arguments.length > 1 ? new NativeWebSocket(url, protocols) : new NativeWebSocket(url);
     if (String(url).indexOf('/socket.io/websocket') >= 0) {
       try {
-        attachLocalReplay(socket, String(url).indexOf(CHART_HOST) >= 0);
+        var host = String(url).split('/')[2];
+        attachLocalReplay(socket, isLiveHost(host));
+        if (isLiveHost(host)) switchHostWhenUnreachable(socket, host);
+        if (host === pageHost && host !== CHART_HOST) returnWhenChartHostAnswers(socket);
       } catch (e) {
         return socket;
       }
@@ -580,9 +633,8 @@
   Object.defineProperty(window, 'WEBSOCKET_HOST', {
     configurable: true,
     get: function () { return CHART_HOST; },
-    set: function () {}
+    set: function (host) { pageHost = host; }
   });
-  var connection;
   Object.defineProperty(window, 'WSBackendConnection', {
     configurable: true,
     get: function () { return connection; },
@@ -596,12 +648,7 @@
     var replayTimer = null;
     var replayRetryAt = 0;
     var replaySessionOpened = false;
-    function reconnectTo(host) {
-      if (backendConnection._suggestedHost === host) return;
-      backendConnection._suggestedHost = host;
-      backendConnection.disconnect();
-      backendConnection.connect();
-    }
+    var hostBeforeReplay = CHART_HOST;
     function stopWaitingForReplaySession() {
       clearTimeout(replayTimer);
       replayTimer = null;
@@ -612,11 +659,12 @@
         replayTimer = null;
         if (!backendConnection.isConnected() && !replaySessionOpened) replayRetryAt = Date.now() + REPLAY_SESSION_TIMEOUT_MS;
         replaySessionOpened = false;
-        reconnectTo(CHART_HOST);
+        reconnectTo(hostBeforeReplay);
       }, REPLAY_SESSION_TIMEOUT_MS);
     }
     function connectToReplayHost() {
       if (backendConnection._suggestedHost === REPLAY_HOST) return;
+      hostBeforeReplay = backendConnection._suggestedHost;
       reconnectTo(REPLAY_HOST);
       waitForReplaySession();
       backendConnection.on('disconnect', function () {
@@ -631,7 +679,7 @@
           replaySessionOpened = false;
         }
         if (deletesReplay || message.indexOf(REPLAY_CREATE_PREFIX) === 0) stopWaitingForReplaySession();
-        if (message.indexOf(REPLAY_PREFIX) === 0 && backendConnection._suggestedHost === CHART_HOST) {
+        if (message.indexOf(REPLAY_PREFIX) === 0 && isLiveHost(backendConnection._suggestedHost)) {
           if (deletesReplay) return true;
           if (Date.now() < replayRetryAt) return originalSend.apply(this, arguments);
           stopWaitingForReplaySession();
@@ -641,7 +689,7 @@
         if (message.indexOf(REPLAY_CREATE_PREFIX) === 0) replaySessionOpened = backendConnection.isConnected();
         if (deletesReplay && backendConnection._suggestedHost === REPLAY_HOST) {
           var sent = originalSend.apply(this, arguments);
-          setTimeout(function () { reconnectTo(CHART_HOST); }, 0);
+          setTimeout(function () { reconnectTo(hostBeforeReplay); }, 0);
           return sent;
         }
       }
