@@ -25,6 +25,10 @@ enum SyncStatus {
     DONE, LIMIT_REACHED, RATE_LIMITED, AMAZON_SIGN_IN, AMAZON_CAPTCHA, LIST_EMPTY, LIST_UNREADABLE, KEEPA_SIGNED_OUT,
     KEEPA_FAILED, STOPPED;
 
+    boolean isComplete() {
+        return this == DONE || this == LIMIT_REACHED || this == LIST_EMPTY;
+    }
+
     boolean opensAmazon() {
         return this == AMAZON_SIGN_IN || this == AMAZON_CAPTCHA || this == LIST_EMPTY;
     }

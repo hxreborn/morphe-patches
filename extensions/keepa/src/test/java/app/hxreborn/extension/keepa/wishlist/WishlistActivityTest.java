@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.keepa.wishlist;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -27,6 +28,7 @@ import java.util.Map;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -133,13 +135,15 @@ public final class WishlistActivityTest {
         this.store.selectList(new Wishlist(1, "LIST000001", "Gifts", 0));
         WishlistActivity activity = activity();
         assertTrue(ViewTexts.texts(activity).contains("Use a list link"));
-        WishlistBridge.connect((json) -> {
-        });
+        List<String> requests = new ArrayList<>();
+        WishlistBridge.connect(requests::add);
 
         click(activity, "Sync now");
 
         assertFalse(ViewTexts.texts(activity).contains("Use a list link"));
         click(activity, "Stop");
+        WishlistBridge.answer(new JSONObject(requests.get(0)).getString("id"), "{}");
+        assertFalse(WishlistSync.isRunning());
     }
 
     @Test
@@ -273,6 +277,45 @@ public final class WishlistActivityTest {
         click(activity, "Remove deleted products");
 
         assertTrue(SyncOptions.read(this.context).removeDeleted);
+    }
+
+    @Test
+    public void weeklySwitchAppearsWithAListAndStartsOff() throws JSONException {
+        assertFalse(ViewTexts.texts(activity()).contains("Sync every week"));
+        this.store.selectList(new Wishlist(1, "LIST000001", "Gifts", 0));
+        WishlistActivity activity = activity();
+        assertTrue(ViewTexts.texts(activity)
+            .containsAll(List.of("Sync every week", "When Keepa opens and the last sync is over a week old")));
+        assertFalse(SyncOptions.syncsWeekly(this.context));
+
+        click(activity, "Sync every week");
+
+        assertTrue(SyncOptions.syncsWeekly(this.context));
+    }
+
+    @Test
+    public void screenOpenedDuringAnAutomaticSyncShowsItAndThenItsResult() throws JSONException {
+        // given
+        Wishlist list = new Wishlist(1, "LIST000001", "Gifts", 0);
+        this.store.selectList(list);
+        SyncOptions.saveSyncWeekly(this.context, true);
+        List<KeepaReply> held = new ArrayList<>();
+        new WishlistAutoSync((operation, arguments, reply) -> held.add(reply)).startIfDue(this.context,
+                new IdleReader());
+
+        // when
+        WishlistActivity activity = activity();
+        click(activity, "Sync now");
+
+        // then
+        assertEquals("A sync is running", ShadowToast.getTextOfLatestToast());
+        assertTrue(ViewTexts.texts(activity).containsAll(List.of("Syncing", "A sync is running", "Sync every week")));
+        assertFalse(ViewTexts.texts(activity).contains("Use a list link"));
+        held.get(0).onReply(new JSONObject().put("refused", "failed"));
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1));
+        assertTrue(ViewTexts.texts(activity)
+            .containsAll(List.of("Last sync", "Keepa did not answer. Try again", "Use a list link")));
+        assertFalse(ViewTexts.texts(activity).contains("Syncing"));
     }
 
     private static final class IdleReader implements ListReader {

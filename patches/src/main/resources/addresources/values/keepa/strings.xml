@@ -27,10 +27,13 @@
   <string name="hx_keepa_wishlist_link_unreadable">This list cannot be read. If it is private, sign in to Amazon in Browse and choose it there</string>
   <string name="hx_keepa_wishlist_products">%1$d products</string>
   <string name="hx_keepa_wishlist_last_sync">Last sync</string>
+  <string name="hx_keepa_wishlist_weekly">Sync every week</string>
+  <string name="hx_keepa_wishlist_weekly_description">When Keepa opens and the last sync is over a week old</string>
   <string name="hx_keepa_wishlist_today">Today %1$s</string>
   <string name="hx_keepa_wishlist_sync_now">Sync now</string>
   <string name="hx_keepa_wishlist_syncing">Syncing</string>
   <string name="hx_keepa_wishlist_still_stopping">The last sync is still stopping</string>
+  <string name="hx_keepa_wishlist_running">A sync is running</string>
   <string name="hx_keepa_wishlist_stop">Stop</string>
   <string name="hx_keepa_wishlist_reading">Reading the list, %1$d products</string>
   <string name="hx_keepa_wishlist_adding">Adding to Keepa, %1$d of %2$d</string>
