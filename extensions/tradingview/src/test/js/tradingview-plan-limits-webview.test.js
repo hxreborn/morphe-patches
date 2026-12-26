@@ -75,6 +75,27 @@ function openReplayBeforeStartPoint() {
   return chart;
 }
 
+const REALTIME_UPDATES = { m: 'set_data_quality', p: ['high'] };
+
+test('chart host sends updates in real time after every connect', () => {
+  const page = loadScript();
+  for (const connect of ['first', 'again']) {
+    const socket = new page.WebSocket('wss://' + LIVE + '/socket.io/websocket');
+    assert.deepStrictEqual(socket.sent, [], connect + ': nothing is sent before the socket opens');
+    socket.dispatchEvent(new Event('open'));
+    assert.deepStrictEqual(socket.sent, [REALTIME_UPDATES], connect);
+  }
+});
+
+test('other hosts keep their own update pace', () => {
+  const page = loadScript();
+  for (const host of [REPLAY, 'data.tradingview.com', 'prodata.tradingview.com']) {
+    const socket = new page.WebSocket('wss://' + host + '/socket.io/websocket');
+    socket.dispatchEvent(new Event('open'));
+    assert.deepStrictEqual(socket.sent, [], host);
+  }
+});
+
 const localRange = (point, seconds) => `r,${point - seconds * 1500}:${point}`;
 
 function withTimers(name, body) {

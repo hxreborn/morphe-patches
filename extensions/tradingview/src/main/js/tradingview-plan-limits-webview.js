@@ -485,6 +485,7 @@
       }
       if (kept) nativeSend.call(socket, kept);
     };
+    if (isChartHost) socket.addEventListener('open', function () { sendToServer('set_data_quality', ['high']); });
     socket.addEventListener('close', function () {
       closed = true;
       for (var session in autoplayTimers) stopAutoplay(session);
