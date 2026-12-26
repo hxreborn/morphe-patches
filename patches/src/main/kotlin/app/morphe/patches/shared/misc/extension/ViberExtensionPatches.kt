@@ -30,6 +30,11 @@ internal val viberFilterBusinessChatsExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/viber-filter-business-chats.mpe")
 }
 
+internal val viberMuteBusinessChatsExtensionPatch = patch {
+    dependsOn(viberSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/viber-mute-business-chats.mpe")
+}
+
 internal val viberRemoveChatPaymentActionsExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/viber-remove-chat-payment-actions.mpe")

@@ -123,6 +123,7 @@ internal val patchesSettingsPatch = patch {
                 "unfiled_chats" to "folder_off",
                 "hide_foldered_groups" to "groups",
                 "filter_business_chats" to "filter_alt",
+                "mute_business_chats" to "notifications_off",
                 "ignore_accents_in_contact_search" to "match_case",
                 "snooze_chats_forever" to "notifications_paused",
                 "mute_reaction_sound" to "volume_off",
