@@ -44,7 +44,7 @@ private const val IS_HIDDEN = "$UPSELLING_VISIBILITY_CLASS->isHidden()Z"
 @Suppress("unused")
 val hideUpgradePromotionsPatch: Patch = patch(
     name = "Hide upgrade promotions",
-    description = "Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers.",
+    description = "Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel, special offers and surveys.",
 ) {
     dependsOn(protonUpgradePromotionRowsExtensionPatch)
     dependsOn(protonHideUpgradePromotionsExtensionPatch, protonMembersExtensionPatch)

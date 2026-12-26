@@ -43,6 +43,8 @@ public final class Promotions {
 
     private static final int TYPE_HOME_PROMINENT_BANNER = 3;
 
+    private static final int TYPE_RECOMMENDATION_SURVEY = 4;
+
     private static final int TYPE_ONE_TIME_IAP_POPUP = 5;
 
     private static final int TYPE_BUILTIN_UPSELL_ONBOARDING = 6;
@@ -57,7 +59,7 @@ public final class Promotions {
             Arrays.asList("ONBOARDING", "STREAMING_ACTIVITY"));
 
     private static final Set<Integer> PROMO_NOTIFICATION_TYPES = new HashSet<>(Arrays.asList(TYPE_ONE_TIME_POPUP,
-            TYPE_HOME_SCREEN_BANNER, TYPE_HOME_PROMINENT_BANNER, TYPE_ONE_TIME_IAP_POPUP,
+            TYPE_HOME_SCREEN_BANNER, TYPE_HOME_PROMINENT_BANNER, TYPE_RECOMMENDATION_SURVEY, TYPE_ONE_TIME_IAP_POPUP,
             TYPE_BUILTIN_UPSELL_ONBOARDING, TYPE_BUILTIN_UPSELL_PADLOCK, TYPE_INTERNAL_ONE_TIME_IAP_POPUP));
 
     private Promotions() {

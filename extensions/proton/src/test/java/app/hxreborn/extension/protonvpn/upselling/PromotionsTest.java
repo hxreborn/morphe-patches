@@ -158,7 +158,7 @@ public final class PromotionsTest {
             PatchedBuild.Applied.class })
     public void everyPromoNotificationTypeIsRemoved() {
         // given
-        final List<Notification> promos = notificationsOf(1, 2, 3, 5, 6, 7, 1_000_000);
+        final List<Notification> promos = notificationsOf(1, 2, 3, 4, 5, 6, 7, 1_000_000);
 
         // when
         final List<?> kept = Promotions.withoutPromoNotifications(promos);
@@ -178,7 +178,7 @@ public final class PromotionsTest {
         final List<?> kept = Promotions.withoutPromoNotifications(notifications);
 
         // then
-        assertEquals(Arrays.asList(8, 4, 0, 999_999, 1_000_001, -1, 4), typesOf(kept));
+        assertEquals(Arrays.asList(8, 0, 999_999, 1_000_001, -1), typesOf(kept));
         assertEquals(10, notifications.size());
     }
 
