@@ -8,23 +8,20 @@
 package app.morphe.patches.deepseek.chat.bubble
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.StringComparisonType
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.deepseek.shared.composableKey
+import app.morphe.patches.deepseek.shared.paletteColorRead
+import app.morphe.patches.deepseek.shared.paletteGroupRead
 import com.android.tools.smali.dexlib2.Opcode
 
-private const val USER_MESSAGE_PACKAGE = "com.deepseek.chat.ui.pages.chat.session.components.message_items.user."
-
-private const val FONT_SIZE_PACKAGE = "com.deepseek.chat.ui.pages.settings.subpages.font_size."
+private const val BUBBLE_STATE_KEY_INFIX = ":uuid:"
 
 internal object BubbleContentLambdaFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
     filters = listOf(
-        string(
-            "${USER_MESSAGE_PACKAGE}UserChatMessageBubble.<anonymous>.<anonymous> (UserChatMessageBubble.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        string(BUBBLE_STATE_KEY_INFIX),
         methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("L", "J", "L"), returnType = "L"),
     ),
 )
@@ -32,23 +29,26 @@ internal object BubbleContentLambdaFingerprint : Fingerprint(
 internal object OverflowOverlayFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        string("${USER_MESSAGE_PACKAGE}MessageOverflowOverlay (UserChatMessageBubble.kt:", StringComparisonType.STARTS_WITH),
-        fieldAccess(opcode = Opcode.IGET_WIDE, type = "J"),
+        composableKey(-0x2d5013fa),
+        paletteGroupRead,
+        paletteColorRead,
     ),
 )
 
 internal object BubbleTextStyleFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        string("${USER_MESSAGE_PACKAGE}UserChatMessageBubble (UserChatMessageBubble.kt:", StringComparisonType.STARTS_WITH),
+        composableKey(0x65a4ad7b),
     ),
 )
 
 internal object FontSizePreviewFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        string("${FONT_SIZE_PACKAGE}UserMessage (FontSizePreferencePage.kt:", StringComparisonType.STARTS_WITH),
-        fieldAccess(opcode = Opcode.IGET_WIDE, type = "J"),
-        fieldAccess(opcode = Opcode.IGET_WIDE, type = "J"),
+        composableKey(-0x1856bb27),
+        paletteGroupRead,
+        paletteColorRead,
+        paletteGroupRead,
+        paletteColorRead,
     ),
 )

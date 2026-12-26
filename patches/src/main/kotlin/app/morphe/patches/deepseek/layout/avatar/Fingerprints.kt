@@ -10,7 +10,6 @@ package app.morphe.patches.deepseek.layout.avatar
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
@@ -18,6 +17,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.deepseek.shared.composableKey
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val BOOLEAN_READ_WINDOW = 20
@@ -32,10 +32,7 @@ internal object AssistantMessageCellFingerprint : Fingerprint(
     isStatic = true,
     returnType = "V",
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.session.components.message_items.assistant.AssistantChatMessageCell (AssistantChatMessageCell.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        composableKey(-0x343a975b),
         string("kv_remote_settings_id_hide_assistant_avatar"),
         methodCall(
             definingClass = "Ljava/lang/Boolean;",
@@ -53,10 +50,7 @@ internal object AssistantIconFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L", "L", "I"),
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.session.components.message_items.assistant.AssistantIcon (AssistantIcon.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        composableKey(0x1795ddbe),
         resourceLiteral(ResourceType.DRAWABLE, "assistant_message_avatar"),
         methodCall(
             parameters = listOf("L", "F"),
@@ -77,7 +71,20 @@ internal object CoilAsyncImageFingerprint : Fingerprint(
     isStatic = true,
     returnType = "V",
     parameters = listOf("Ljava/lang/Object;", "L", "L", "L", "L", "L", "I", "I"),
-    filters = listOf(string("coil3.compose.AsyncImage (SingletonAsyncImage.kt:117)")),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Landroid/content/Context;"),
+            returnType = "L",
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC_RANGE,
+            parameters = listOf(
+                "Ljava/lang/Object;", "Ljava/lang/String;", "L", "L", "L", "L", "L", "L", "L", "I", "I", "I",
+            ),
+            returnType = "V",
+        ),
+    ),
 )
 
 internal object ContentScaleCropFingerprint : Fingerprint(

@@ -8,19 +8,23 @@
 package app.morphe.patches.deepseek.chat
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.StringComparisonType
-import app.morphe.patcher.string
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.literal
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
+import app.morphe.patches.deepseek.shared.composableKey
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+
+private const val VISIBILITY_BRANCH_WINDOW = 4
 
 internal object ModelSwitchSuggestionTipFingerprint : Fingerprint(
     isStatic = true,
     returnType = "V",
     parameters = listOf("Z", "Ljava/lang/String;", "Z", "L", "L", "L", "I"),
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.session.input.model.ModelSwitchSuggestionTip (ModelSwitchSuggestionTip.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        composableKey(-0x30926786),
     ),
 )
 
@@ -29,11 +33,7 @@ internal object AssistantThinkingItemFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L", "I", "L", "L", "L", "L", "L", "L", "I"),
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.session.components.message_items.assistant.fragment." +
-                "AssistantThinkingItem (AssistantThinkingItem.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        composableKey(0x198dc119),
     ),
 )
 
@@ -42,13 +42,20 @@ internal object PromptTemplateSectionFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L", "L", "L", "Ljava/lang/String;", "L", "L", "Z", "J", "L", "L", "I", "I"),
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.session.input.prompt.PromptTemplateSection (PromptTemplateSection.kt:",
-            StringComparisonType.STARTS_WITH,
+        composableKey(0x7f75efcb),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+            returnType = "Z",
         ),
-        string(
-            "com.deepseek.chat.ui.pages.chat.session.input.prompt.rememberPromptTemplateSectionState (",
-            StringComparisonType.STARTS_WITH,
+        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+        opcode(Opcode.IF_NEZ, MatchAfterImmediately()),
+        literal(0, listOf(Opcode.CONST_4), MatchAfterWithin(VISIBILITY_BRANCH_WINDOW)),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = emptyList(),
+            returnType = "Ljava/lang/Object;",
+            location = MatchAfterImmediately(),
         ),
     ),
 )

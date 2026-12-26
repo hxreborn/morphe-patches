@@ -8,14 +8,13 @@
 package app.morphe.patches.deepseek.misc.theme
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.string
+import app.morphe.patches.deepseek.shared.composableKey
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object ForceDarkPaletteFingerprint : Fingerprint(
     filters = listOf(
-        string("com.deepseek.chat.ui.theme.ForceDark (Theme.kt:", StringComparisonType.STARTS_WITH),
+        composableKey(0x7b211bf1),
         methodCall(opcode = Opcode.INVOKE_STATIC, parameters = emptyList(), returnType = "L"),
     ),
 )

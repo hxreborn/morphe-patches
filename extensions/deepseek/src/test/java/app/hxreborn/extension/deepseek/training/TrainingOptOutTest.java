@@ -77,6 +77,11 @@ public final class TrainingOptOutTest {
     }
 
     @Test
+    public void leaveARequestThatDoesNotSetTheOptionUnchanged() {
+        Assert.assertNull(TrainingOptOut.requestValue(null));
+    }
+
+    @Test
     public void sendTheStockValueWhileTheSwitchIsOff() {
         PatchSettings.setEnabled(PatchSettings.KEEP_CHATS_OUT_OF_TRAINING, false);
 

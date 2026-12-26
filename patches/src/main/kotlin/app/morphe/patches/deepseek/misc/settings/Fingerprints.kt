@@ -8,17 +8,21 @@
 package app.morphe.patches.deepseek.misc.settings
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.InstructionLocation.MatchFirst
-import app.morphe.patcher.StringComparisonType
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
-import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
-private const val SETTINGS_PAGE_SINGLETONS =
-    "com.deepseek.chat.ui.pages.settings.ComposableSingletons\$SettingsPageKt"
+internal const val TEXT_DEFAULTS_MASK = 0x3fffe
+
+private const val TEXT_ARGUMENTS_WINDOW = 30
+
+private const val SECTION_FLAG_WINDOW = 3
 
 internal object ApplicationAttachFingerprint : Fingerprint(
     definingClass = "Lcom/deepseek/chat/App;",
@@ -28,30 +32,31 @@ internal object ApplicationAttachFingerprint : Fingerprint(
     filters = listOf(methodCall(opcode = Opcode.INVOKE_SUPER, name = "attachBaseContext", location = MatchFirst())),
 )
 
-internal object SettingItemFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+private val settingItemCall = methodCall(
+    opcode = Opcode.INVOKE_VIRTUAL_RANGE,
     returnType = "V",
-    filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.settings.components.SettingItem (SettingItem.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
-    ),
+    parameters = listOf("L", "L", "Z", "Z", "Z", "J", "L", "L", "L", "F", "L", "L", "L", "L", "I", "I", "I"),
 )
 
-internal object SettingsPageContentFingerprint : Fingerprint(
+internal object AppSettingsSectionFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.settings.SettingsPageContent (SettingsPage.kt:",
-            StringComparisonType.STARTS_WITH,
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        settingItemCall,
+        settingItemCall,
+        fieldAccess(
+            opcode = Opcode.IGET_BOOLEAN,
+            definingClass = "this",
+            location = MatchAfterWithin(SECTION_FLAG_WINDOW),
         ),
     ),
 )
 
 internal object FontSizeTitleFingerprint : Fingerprint(
     filters = listOf(
-        string("$SETTINGS_PAGE_SINGLETONS.lambda\$", StringComparisonType.STARTS_WITH),
         resourceLiteral(ResourceType.STRING, "font_size"),
+        literal(TEXT_DEFAULTS_MASK, location = MatchAfterWithin(TEXT_ARGUMENTS_WINDOW)),
         methodCall(
             opcode = Opcode.INVOKE_STATIC_RANGE,
             returnType = "V",
@@ -65,7 +70,6 @@ internal object FontSizeTitleFingerprint : Fingerprint(
 
 internal object FontSizeIconFingerprint : Fingerprint(
     filters = listOf(
-        string("$SETTINGS_PAGE_SINGLETONS.lambda\$", StringComparisonType.STARTS_WITH),
         resourceLiteral(ResourceType.DRAWABLE, "ic_size_regular"),
         methodCall(parameters = listOf("I", "I", "L"), returnType = "L"),
         methodCall(
