@@ -5,9 +5,11 @@
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
-package app.morphe.patches.bereal.misc.fix.signature
+package app.morphe.patches.bereal.misc.base
 
 import app.morphe.patcher.patch.Patch
+import app.morphe.patches.bereal.misc.fix.signature.spoofSignaturePatch
+import app.morphe.patches.bereal.misc.fix.version.spoofVersionPatch
 import java.lang.reflect.Modifier
 import java.nio.file.Files
 import java.nio.file.Path
@@ -18,14 +20,14 @@ import kotlin.test.assertTrue
 private const val BEREAL_PACKAGE_PATH = "app/morphe/patches/bereal"
 private const val EXPECTED_FEATURE_PATCHES = 22
 
-internal class SpoofSignatureDependenciesTest {
+internal class BasePatchTest {
     @Test
-    fun `include signature spoof with every named BeReal patch`() {
+    fun `include signature and version spoofs with every named BeReal patch`() {
         val features = namedBeRealPatches()
 
         assertEquals(EXPECTED_FEATURE_PATCHES, features.size)
         for (feature in features) {
-            assertTrue(spoofSignaturePatch in feature.allDependencies(), feature.name)
+            assertTrue(feature.allDependencies().containsAll(setOf(spoofSignaturePatch, spoofVersionPatch)), feature.name)
         }
     }
 
